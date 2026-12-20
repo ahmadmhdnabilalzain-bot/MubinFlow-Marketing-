@@ -7,6 +7,7 @@ import { createServer } from "node:http";
 import path from "node:path";
 import { chromium, signInAs, startApp } from "../tests/e2e/kit";
 import { CLIENT, jobWorld } from "../tests/job-world";
+import { payByEvent } from "../tests/pay-by-event";
 import { seedBuild } from "../tests/job-stage-view";
 import { payByEvent } from "../tests/pay-by-event";
 

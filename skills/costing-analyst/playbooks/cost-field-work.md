@@ -24,7 +24,7 @@ items, hours, 360, location); the [field-work card](
 6. If a price cannot be read, stop the quotation for that line and
    write what is missing. Done when no field holds a guess.
 7. Write the booking date before the first piece, the lapse dates, and
-   the reshoot rule (change order, paid first).
+   the reshoot rule (new order, paid first).
 8. Keep field-work lines outside the fixed-price total; the proposal shows
    them as their own lines.
 
@@ -47,7 +47,7 @@ The sheet's field-work section, in the
 
 ## Failure modes
 a multiple on a shoot; two sources taken as three; forcing AED 2,000; a
-reshoot inside the free revision; a client shown the 20%.
+reshoot inside a counted round; a client shown the 20%.
 
 ## Effort
 About 45 minutes with the sources readable.

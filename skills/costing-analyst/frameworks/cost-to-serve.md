@@ -66,7 +66,7 @@ exist.
 
 **Trap.** Allocating overhead by revenue. A client that runs few
 checks pays for the client that runs many. Allocate by the driver (runs,
-checks, change orders), and show the driver on the line.
+checks, new orders), and show the driver on the line.
 
 ## Client profitability
 
@@ -112,7 +112,7 @@ volume increase to repay a discount d at margin m is d / (m - d).
 1. Re-estimate the package with actual counts; if the equation was
    wrong, correct it for all clients.
 2. If the client's behaviour made the cost (more rounds, changes), bill
-   change orders from now; log the past ones.
+   new orders from now; log the past ones.
 3. If the package shape is wrong, offer a variant at the next renewal at
    its own fixed price ([price ladder and cuts](price-ladder-and-cuts.md)).
 4. Never end a client for cost alone (4gi). The decision is to

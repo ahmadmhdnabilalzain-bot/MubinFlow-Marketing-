@@ -1,13 +1,14 @@
 // The client API as one function of a request: matches the route
 // table, finds the seat (bearer token, or the web cookie), runs the
 // handler. The route file only hands requests to this.
-import { ROUTES, type ApiSeat, type Route } from
+import { RETRY_AFTER_SECONDS, ROUTES, type ApiSeat, type Route } from
   "@payroll/marketing-client-api";
 import { apiPorts } from "./api-ports";
 import { authOf, scriptedCode } from "./auth";
 import { config, kit } from "./host";
 import { SESSION_COOKIE, type Seat } from "./seat";
-import { allow, devicesOf, endDevice, issue, refresh, revokeRefresh,
+import { clientIp, wait } from "./rate-limit";
+import { devicesOf, endDevice, issue, refresh, revokeRefresh,
   seatOfAccess } from "./api-tokens";
 import { cleanEmail, openSession, sendCode } from "./sign-in-core";
 
@@ -59,8 +60,7 @@ async function whoIs(req: Request): Promise<Who | null> {
       ? "operator" : "client" } };
 }
 
-const ipOf = (req: Request) => req.headers.get("x-forwarded-for")
-  ?.split(",")[0]?.trim() || "local";
+const ipOf = (req: Request) => clientIp(req.headers);
 
 async function bodyOf(req: Request): Promise<unknown | Response> {
   const text = await req.text();
@@ -70,17 +70,27 @@ async function bodyOf(req: Request): Promise<unknown | Response> {
   }
 }
 
+/** The tries are counted over 10 minutes: that is the longest wait. */
+const tooMany = (secs = RETRY_AFTER_SECONDS) => json(429, { error: {
+  code: "too-many", message: "too many tries, wait a few minutes" } },
+{ "retry-after": String(secs) });
+
+/** The seat of a request from a bearer token or the web cookie, for
+ * the routes beside the API (a download); null when neither is good. */
+export async function seatOfRequest(req: Request): Promise<Seat | null> {
+  return (await whoIs(req))?.seat ?? null;
+}
+
 /** Sign-in routes: e-mailed code in, tokens out. */
 async function authRoute(r: Route, req: Request, body: any, ip: string):
 Promise<Response> {
   const email = cleanEmail(body.email);
-  const limited = (k: string, n: number) => !allow(`${r.id}:${k}`, n,
-    10 * MIN);
-  if (limited(`ip:${ip}`, 40) || (email && limited(email, 8))) {
-    return fail(429, "too-many", "too many tries, wait a few minutes");
-  }
+  const w = (k: string, n: number) => wait(`${r.id}:${k}`, n, 10 * MIN);
+  const late = Math.max(w(`ip:${ip}`, 40), email ? w(email, 8) : 0);
+  if (late) return tooMany(late);
   if (r.id === "code") {
-    const s = await sendCode(email);
+    const s = await sendCode(email, ip);
+    if (s === "limited") return tooMany();
     if (s === "bad-email") return fail(400, "bad-email", "not an address");
     if (s === "no-provider") return fail(503, "no-provider", "no sign-in");
     // the scripted provider sends nothing: it says the code, as its
@@ -88,7 +98,7 @@ Promise<Response> {
     const dev = authOf(config())?.scripted ? scriptedCode(email) : null;
     return json(200, { ok: true, ...(dev ? { devCode: dev } : {}) });
   }
-  if (r.id === "token") return tokenRoute(email, body);
+  if (r.id === "token") return tokenRoute(email, body, ip);
   if (r.id === "refresh") {
     const t = await refresh(String(body.refreshToken));
     return t ? json(200, t) : fail(401, "unauthenticated",
@@ -98,9 +108,10 @@ Promise<Response> {
   return json(200, { ok: true });
 }
 
-async function tokenRoute(email: string, body: any) {
-  const o = await openSession(email, String(body.code));
+async function tokenRoute(email: string, body: any, ip: string) {
+  const o = await openSession(email, String(body.code), ip);
   if (!o.ok) {
+    if (o.error === "limited") return tooMany();
     return o.error === "no-provider" ? fail(503, "no-provider", "no sign-in")
       : o.error === "refused" ? fail(403, "refused", "not allowed")
         : fail(401, "bad-code", "that code is not right");
@@ -129,11 +140,16 @@ Promise<Response> {
   }
   const who = await whoIs(req);
   if (!who) return fail(401, "unauthenticated", "sign in first");
-  if (who.cookie && r.method !== "GET" && !/json/.test(
-    req.headers.get("content-type") ?? "")
+  // a form cannot send this type without a preflight, a page of
+  // another site cannot pass one
+  const jsonType = /^application\/json\s*(;|$)/i.test(
+    req.headers.get("content-type") ?? "");
+  if (who.cookie && r.method !== "GET" && !jsonType
     && !req.headers.get("x-requested-with")) {
     return fail(403, "csrf", "send this as JSON from the app");
   }
+  const slow = r.method === "GET" ? 0 : writeWait(who, ipOf(req));
+  if (slow) return tooMany(slow);
   const refused = bad();
   if (refused) return refused;
   if (r.id === "devices" || r.id === "device-end") {
@@ -144,6 +160,13 @@ Promise<Response> {
     { ...(id ? { id } : {}), body: raw, ...(span ? { span } : {}) });
   return json(out.status, out.body);
 }
+
+/** Writes are counted for the person and for the caller: 30 a
+ * minute for a person, 120 for an address. */
+const writeWait = (who: Who, ip: string) => Math.max(
+  wait(`write:p:${who.seat.client ?? "-"}/${who.seat.signer.userId}`,
+    30, MIN),
+  wait(`write:i:${ip}`, 120, MIN));
 
 async function devices(which: string, who: Who, id?: string) {
   if (who.seat.reader !== "client") {

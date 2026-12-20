@@ -35,7 +35,7 @@ deadline third, and never write a sentence of law.
 - Field sheet, dated at the job: Sunbula Foods is **not listed**. The
   nearest look-alikes recorded were two other dairies, rated "far".
 - Routes signed by the client's approver with that sheet attached.
-- The one free revision is used; the sale is closed.
+- The two rounds are used; the sale is closed.
 - Sunbula's mark as seen: a wheat ear of seven strokes, gold, no
   circle.
 
@@ -65,7 +65,7 @@ Latin d, holding a single grain. One part, one grain, no ear.
 Plan: draw on the module, correct the overshoot, then the test sheet:
 16 px favicon, one colour, reversed on dark green, blur, the shelf
 beside Sunbula and the four nearest rivals, and a carton side at
-220 mm seen from 3 m. Quoted as a new route, a change order priced
+220 mm seen from 3 m. Quoted as a new route, a new order priced
 by the Costing Analyst and paid first.
 
 ## Before 10:00
@@ -75,13 +75,13 @@ by the Costing Analyst and paid first.
 | Name in both scripts, outlined | final, ready |
 | Logo layer | placeholder box, signed mark's size and clear space |
 | Print, signed mark | only on the client's written risk note, dated |
-| Print, new route | not before the change order is paid and signed |
+| Print, new route | not before the new order is paid and signed |
 
 ## Sent on
 
 - To the Creative Director: the record, because the sheet did not
   list the challenger, before any reply on fault.
 - To the Account Manager: the facts, the gap analysis, the dates, the
-  change order request.
+  new order request.
 - To the client, for their counsel: the letter and the record. We do
   not contact Sunbula.

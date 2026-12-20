@@ -4,7 +4,7 @@ Artifact id `cost-model`. Producer: Costing Analyst. Reviewer:
 `operations-manager`. Sign-off: `managing-director`. Never released:
 it stays inside the agency and the client never sees it. It prices one
 package line by line and feeds the proposal or the recommendation,
-whichever carries the price, and any change order.
+whichever carries the price, and any new order.
 
 ```
 # Cost model (`cost-model`)

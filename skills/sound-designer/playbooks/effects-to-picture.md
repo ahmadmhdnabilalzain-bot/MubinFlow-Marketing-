@@ -111,7 +111,7 @@ Ask before sending:
   speech?
 - Does each sound have a source and a right on its row?
 - Is the revision the client may ask for the one free round, on the
-  agency, with no line for it on the quote; is a new direction a
-  change order at the owner's price, paid first (ledger 4gg, 4ea)?
+  agency, with no line for it on the quote; is a new direction a new order, paid
+  first (ledger 4gg, 4qr)?
 - Does the first preview leave at least five days before the due date,
   with 48 hours for the client and silence taken as approval (4ft)?

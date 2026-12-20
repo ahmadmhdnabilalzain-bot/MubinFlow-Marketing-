@@ -35,7 +35,7 @@ and fall-backs; the attempt number; the money left.
 4. State the attempt count and what follows a failure of the next one
    ("attempt 2 of 2; if refused, fall-back R3").
 5. Never promise a re-review round, a refund or a discount. Name the
-   fault and one change, and say a second round is a change order
+   fault and one change, and say a third round is refused plainly
    ([owner terms](../owner-terms.md)). Give the reason in one sentence
    and the nearest workable route in the same reply: a refusal never
    ends on "no".

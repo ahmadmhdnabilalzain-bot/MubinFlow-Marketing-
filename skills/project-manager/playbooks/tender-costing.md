@@ -97,8 +97,8 @@ Words such as "turnaround within", "service credit" or "late penalty":
    the term states the percentile figure from the log.
 2. Check the load against the commitment: the items a week times
    their days, against capacity at 90 per cent or less.
-3. Offer a service remedy in the same reply: a redo inside the free
-   revision, or a priority slot. Never a money credit or a fee
+3. Offer a service remedy in the same reply: a redo inside a counted round, or a
+   priority slot. Never a money credit or a fee
    refund. The managing director settles any term outside this
    (ledger 4gi). Say the reason in one sentence and give the nearest
    workable term.
@@ -131,7 +131,7 @@ is a good answer.
 - Is any turnaround term committed at the 85th percentile with the
   clock stopped for the client's holding time?
 - Is the load checked, and a service remedy offered, no money credit?
-- Is the one free revision left off the price, and is the price cost
+- Is the two rounds left off the price, and is the price cost
   the owner's fixed price?
 
 ## Common failures
@@ -146,8 +146,8 @@ is a good answer.
 
 Daleel invites agencies to quote for a summer campaign in Abu Dhabi and Al Ain:
 Arabic and English search, Meta, a landing page, weekly report, "unlimited
-creative changes". Traps: unlimited changes (one free revision, more is a change
-order; ask in clarifications), "weekly report" (state format and day), media AED
+creative changes". Traps: unlimited changes (two rounds, more is a new order;
+ask in clarifications), "weekly report" (state format and day), media AED
 18,000 a month assumed excluded (ask). Costing: landing page and tracking 12
 days (reference class, 85th percentile 15), creative 14 days, paid build 6,
 weekly reports 12 weeks at 0.5, PM 12 per cent, contingency 15 per cent as the

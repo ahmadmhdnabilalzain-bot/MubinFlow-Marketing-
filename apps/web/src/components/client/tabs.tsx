@@ -28,13 +28,15 @@ export function DesktopNav() {
   const on = (h: string, also: readonly string[]) =>
     tabOn(here, h, also);
   return <nav aria-label={t("label")} className="hidden md:block">
-    <ul className="flex gap-1">
+    <ul className="m-0 flex list-none gap-1 p-0">
       {TABS.map(({ href, key, also }) => <li key={href}>
         <Link href={href} aria-current={on(href, also) ? "page" : undefined}
-          className={cn("inline-flex min-h-11 items-center rounded-xl px-3 "
-            + "text-sm font-medium transition-colors",
-          on(href, also) ? "bg-accent-wash text-accent"
-            : "text-ink-2 hover:bg-wash")}>{t(key)}</Link></li>)}
+          className={cn("app-focus inline-flex min-h-9 items-center "
+            + "rounded-app-control px-3 text-[0.875rem] font-medium "
+            + "transition-colors duration-(--app-dur-fast) ar:text-[1rem]",
+          on(href, also) ? "bg-app-sunken text-app-ink"
+            : "text-app-text-2 hover:bg-app-sunken hover:text-app-ink")}>
+          {t(key)}</Link></li>)}
     </ul></nav>;
 }
 
@@ -45,20 +47,25 @@ export function TabBar() {
   const on = (h: string, also: readonly string[]) =>
     tabOn(here, h, also);
   return <nav aria-label={t("label")} className={
-    "fixed inset-x-0 bottom-0 z-10 md:hidden border-t border-line bg-paper/95 "
-    + "backdrop-blur pb-[env(safe-area-inset-bottom)]"
+    "fixed inset-x-0 bottom-0 z-20 bg-app-surface "
+    + "shadow-[0_-1px_0_var(--app-line)] md:hidden "
+    + "pb-[env(safe-area-inset-bottom)]"
   }>
-    <ul className="mx-auto flex max-w-3xl">
+    <ul className="m-0 mx-auto flex max-w-xl list-none gap-1 p-0 px-2">
       {TABS.map(({ href, key, Icon, also }) => <li key={href}
-        className="flex-1">
+        className="min-w-0 flex-1">
         <Link href={href} aria-current={on(href, also) ? "page" : undefined}
-          className={cn("flex min-h-14 flex-col items-center "
-            + "justify-center gap-0.5 text-[11px] font-medium",
-          on(href, also) ? "text-accent" : "text-ink-3")}>
-          <span className={cn("grid h-7 w-12 place-items-center "
-            + "rounded-full transition-colors",
-          on(href, also) && "bg-accent-wash")}>
-            <Icon size={20} aria-hidden /></span>{t(key)}</Link>
+          className={cn("app-focus flex min-h-14 flex-col items-center "
+            + "justify-center gap-0.5 rounded-app-control text-[0.75rem] "
+            + "font-medium ar:text-[0.875rem]",
+          on(href, also) ? "text-app-ink" : "text-app-text-3")}>
+          <span className={cn("grid h-7 w-14 place-items-center "
+            + "rounded-full transition-colors "
+            + "duration-(--app-dur-base)",
+          on(href, also) && "bg-app-sunken")}>
+            <Icon size={20} aria-hidden strokeWidth={on(href, also)
+              ? 2.25 : 1.75} /></span>
+          <span className="max-w-full truncate px-1">{t(key)}</span></Link>
       </li>)}
     </ul>
   </nav>;

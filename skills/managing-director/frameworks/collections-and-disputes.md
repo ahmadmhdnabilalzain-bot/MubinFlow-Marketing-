@@ -3,7 +3,7 @@
 Verified: 2026-12-13. Read when an invoice is late, a client disputes
 quality or scope, a contract needs a forum clause, or a buyer's paper
 names a court or an arbitration centre. Payment in advance is final
-(4ea), so most months need none of this; it matters for change orders
+(4qr), so most months need none of this; it matters for new orders
 not yet paid, inherited accounts, pass-through lines and large buyers on
 terms. Facts about the agency's cash are in [pipeline and cash flow](
 pipeline-and-cash-flow.md).
@@ -88,7 +88,7 @@ payment order is unavailable [S5804].
 1. **Notice of dispute** in writing within 10 working days of the
    client's complaint, stating the clause and the facts.
 2. **Cure window**: re-perform work that departs from the signed brief
-   within 5 working days. A revision request is not a dispute (4ea).
+   within 5 working days. A revision request is not a dispute (4qr).
 3. **Managing director review**: the managing director decides inside
    the agency's standing rules (4gi); the answer states the reason, the
    facts relied on and the nearest workable alternative.
@@ -132,7 +132,7 @@ Fit the claim and the counterpart; do not copy the other side's paper.
 Why not the others goes in one line in the deal memo.
 
 Worked case: Hadiqa Organics (fictional) owes AED 33,000 for an unpaid
-change order, 40 days late. The agency sends the day-21 demand with five
+new order, 40 days late. The agency sends the day-21 demand with five
 days to pay, pauses work on day 30, and on day 45 files for a payment
 order with the SOW, the change-order approval email and the invoice.
 The managing director offers a two-part payment plan with dates in

@@ -12,12 +12,24 @@
 //     output, LEDGER 4lm) or, for our own site (--job agency-only)
 //     only, --stand-in-brief <file> (the recorded stand-in for the
 //     chat); neither: refused
+//     (a signed-intake order always: no step before the read-back seat
+//     has restated the brief and the client confirmed)
 //     [--brand existing|none --brand-file source.json --guidelines yes
 //     --logo-order id]   (LEDGER 4lu: the signed intake's brandSource;
 //     with none, a linked logo order is recorded and the job waits)
 //   node tools/visual-flow.mjs reintake <order.json> --intake <signed>
 //     (LEDGER 4pr: the client changed the list after confirming; only
 //     before any step is recorded; the old intake is kept superseded)
+//   node tools/visual-flow.mjs ask <order.json> --question <q.json>
+//     (an agent's question for the client: {question, why, options?,
+//     blocking, needs, by}; one bilingual message is queued; a blocking
+//     one holds only the steps in "needs")
+//   node tools/visual-flow.mjs answer <order.json> --id q1 --by <name>
+//     (--option <key> | --said "<words>")   remind <order.json>
+//     read-questions <order.json> (the read's open fields as questions)
+//     readback <order.json> (a second seat restates the signed brief;
+//     a fact mismatch holds the order)   readback-confirm <order.json>
+//     --typed <word> --by <name>   questions <order.json>
 //   node tools/visual-flow.mjs council <order.json> [--run-dir d]
 //     [--rehearse | --preflight]
 //     [--members <module, for a trial>] [--job-number C-NNNN-JNNN]
@@ -36,12 +48,8 @@
 //   node tools/visual-flow.mjs make <order.json> website-concept
 //     --job-number <n> [--council-run run.json] [--model m]  (the
 //     creative director's team writes the document around the council's
-//     five; blind bench and the director's review; filed awaiting the
-//     owner's go on our own site, LEDGER 4ld, 4lk)
-//   node tools/visual-flow.mjs show <order.json>   (the five, in plain
-//     text, filed as the sheet the owner is shown)
-//   node tools/visual-flow.mjs go <order.json> --by <owner's name>
-//     --said "<the owner's words>"  (the owner's go on the five shown)
+//     five; blind bench and the director's review; filed for the
+//     creative director's sign-off, LEDGER 4ld, 4lk, 4qp)
 //   node tools/visual-flow.mjs next <order.json>
 //   node tools/visual-flow.mjs step <order.json> <record.json>
 //     [--doc <document.json>]
@@ -94,6 +102,8 @@ import { gateProblems } from './lib/step-gates.mjs';
 import { init } from './lib/visual-flow-init.mjs';
 import { reintake } from './lib/visual-flow-reintake.mjs';
 import { amendCommand } from './lib/visual-flow-amend.mjs';
+import { clientCommand } from './lib/client-flow-commands.mjs';
+import { holdProblems } from './lib/order-holds.mjs';
 import { spendCommand } from './lib/spend-rule.mjs';
 import {
   logo, motion, pick,
@@ -111,7 +121,7 @@ import {
 } from './lib/delivery-dispatch.mjs';
 import { judgementProblems } from './media-review.mjs';
 import { readText } from './lib/read-text.mjs';
-import { goCommand, showCommand } from './lib/concept-show.mjs';
+import { signoffPreviewProblems } from './lib/preview-flow.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
@@ -137,7 +147,7 @@ const STEPS = ['council-record', 'website-concept', ...PICTURE_STEPS];
 // it needs the creative director's media-review file in the record.
 const approves = (rec, doc) => rec.artifact === 'website-concept'
   && (rec.kind === 'sign-off' || rec.verdict === 'approved'
-    || doc?.body?.conceptReview?.awaitingGo === true);
+    || doc?.body?.conceptReview?.job === 'agency-only');
 
 /** Every reason a record is refused for this order; [] when it stands. */
 export function refusals(order, rec, doc, needs, producer, row) {
@@ -162,18 +172,21 @@ export function refusals(order, rec, doc, needs, producer, row) {
     ...(rec.artifact === 'website-concept-pictures'
       && rec.kind === 'sign-off' ? floorSignProblems(order, doc?.body) : []),
     ...(PICTURE_STEPS.includes(rec.artifact) && order.job === 'agency-only'
-      && !order.ownerGo ? ['no picture call before the owner\'s go on '
-      + 'the five concepts'] : [])];
-  const awaiting = doc?.body?.conceptReview?.awaitingGo === true;
-  if (rec.kind !== 'sign-off' && !(awaiting
-    && rec.artifact === 'website-concept')) return out;
+      && !order.signed.includes('website-concept') ? ['no picture call '
+      + 'before the creative director has signed off the concept'] : []),
+    ...(rec.artifact === 'website-concept' && rec.kind === 'sign-off'
+      && order.job === 'agency-only'
+      ? signoffPreviewProblems(order, doc?.body) : [])];
+  const whole = rec.artifact === 'website-concept'
+    && order.job === 'agency-only';
+  if (rec.kind !== 'sign-off' && !whole) return out;
   out.push(...doneProblems(rec));
   if (rec.artifact === 'website-concept') {
     out.push(...conceptLoopProblems(doc?.body, { whole: true,
       job: order.job, brand: brandKept(order),
       suite: suiteRecordOf(order) }),
     ...citeProblems(doc?.body, order.signed),
-    ...conceptReviewProblems(doc?.body, order.job, awaiting));
+    ...conceptReviewProblems(doc?.body, order.job));
     if (order.job === 'agency-only') {
       out.push(...benchProblems(doc?.body?.conceptReview?.bench, readText));
     }
@@ -225,9 +238,6 @@ function step(file, recFile, opts) {
     order.shortlist = shortlistOf(doc.body);
   }
   if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
-  if (rec.artifact === 'website-concept' && rec.kind === 'sign-off') {
-    order.ownerGo = Boolean(doc?.body?.conceptReview?.ownerGo);
-  }
   write(file, order);
   console.log(`RECORDED ${rec.artifact} ${rec.kind} by ${rec.role}`);
 }
@@ -272,18 +282,21 @@ async function send(file, picture, opts) {
     `(${marked ? 'preview' : 'original'})`);
 }
 
+const CLIENT_TALK = ['ask', 'answer', 'remind', 'read-questions',
+  'readback', 'readback-confirm', 'questions'];
+
 export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
   // make and signoff make and judge no picture: text products only
-  if (!['init', 'paid', 'next', 'reintake', 'make', 'signoff', 'show',
-    'go', 'amend', 'spend']
+  if (!['init', 'paid', 'next', 'reintake', 'make', 'signoff',
+    'amend', 'spend', ...CLIENT_TALK]
     .includes(cmd)) {
     await ensureReferences({ pack: ['creative-director'],
       guidelines: true, evidence: true });
   }
   const opts = {};
-  const args = ['init', 'paid', 'next', 'reintake', 'council', 'show', 'go',
-    'amend', 'spend', ...NO_FILE]
+  const args = ['init', 'paid', 'next', 'reintake', 'council',
+    'amend', 'spend', ...CLIENT_TALK, ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
     const flag = args[i]?.startsWith('--');
@@ -296,6 +309,9 @@ export async function main(argv) {
   if (isDelivery(cmd)) await deliveryCommand(cmd, file, rec, opts);
   else if (cmd === 'init') init(file, opts);
   else if (cmd === 'reintake') reintake(file, opts);
+  else if (CLIENT_TALK.includes(cmd)) {
+    await clientCommand(cmd, file, opts, { read, write });
+  }
   else if (cmd === 'amend') await amendCommand(file, opts, { read, write });
   else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
   else if (cmd === 'step') step(file, rec, opts);
@@ -305,16 +321,22 @@ export async function main(argv) {
   }
   else if (cmd === 'logo') logo(file, rec);
   else if (cmd === 'council') {
+    const held = holdProblems(read(file), 'council-record');
+    if (held.length > 0) {
+      for (const h of held) console.log(`REFUSED ${h}`);
+      process.exitCode = 1;
+      return;
+    }
     await councilCommand(file, opts, { read, write, needsOf, refusals });
   }
   else if (cmd === 'next') {
     const o = read(file);
     const doc = (f) => { const t = readText(f); return t && JSON.parse(t); };
-    console.log(JSON.stringify(nextStep(o, await floorReady(o), doc)));
+    const n = nextStep(o, await floorReady(o), doc);
+    const held = holdProblems(o, n.step);
+    console.log(JSON.stringify(held.length > 0 ? { step: 'held', held: n.step,
+      why: held.join(' | ') } : n));
   }
-  else if (cmd === 'show') showCommand(file, { read });
-  else if (cmd === 'go') goCommand(file, opts, { read, write, needsOf,
-    refusals });
   else if (cmd === 'pick') pick(file, rec);
   else if (cmd === 'motion') motion(file, rec);
   else if (cmd === 'build') {

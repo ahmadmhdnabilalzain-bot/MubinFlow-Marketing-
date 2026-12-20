@@ -45,7 +45,7 @@ sit outside the total, never multiplied. Each line carries:
 
 ## No contingency line
 A hidden or labelled contingency is a margin by another name. An
-overrun on a supplier's quote is a change order against that quote,
+overrun on a supplier's quote is a new order against that quote,
 raised before the work, at the supplier's new figure. The cost sheet
 and the proposal carry no allowance for it (4ch). The P80 range
 ([simulation](../library/m5/cost-simulation.md)) appears only as

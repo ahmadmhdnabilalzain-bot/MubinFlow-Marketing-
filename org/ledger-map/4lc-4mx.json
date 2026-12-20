@@ -770,14 +770,15 @@
  {
   "id": "4ol",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "packages/contract/tests/marketing-knowledge.test.ts",
    "packages/marketing/tests/marketing/services/brief-line.test.ts",
-   "tools/judge-standards.test.mjs"
+   "tools/judge-standards.test.mjs",
+   "tools/order-context.test.mjs",
+   "test: 4ol: the judge and the makers read the brief one way"
   ],
-  "fix": "None needed",
-  "why": "packs shared; per-order brief and study not yet (4px)"
+  "fix": "None needed"
  },
  {
   "id": "4om",
@@ -1132,16 +1133,25 @@
  {
   "id": "4px",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "not built yet (debt 4px)"
+  "grade": "enforced",
+  "evidence": [
+   "tools/order-context.test.mjs",
+   "tools/lib/order-call-sites.mjs",
+   "test: 4px: an approval seat call carries the order context (4rd)"
+  ],
+  "fix": "None needed"
  },
  {
   "id": "4py",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "not built yet (debt 4py)"
+  "grade": "enforced",
+  "evidence": [
+   "tools/order-amend.test.mjs",
+   "tools/order-context.test.mjs",
+   "tools/live-mark.test.mjs",
+   "test: 4py: the command records an amendment, words verbatim"
+  ],
+  "fix": "None needed"
  },
  {
   "id": "4pz",
@@ -1195,7 +1205,6 @@
    "tools/lib/preview-flow.mjs",
    "tools/lib/make-preview.mjs",
    "tools/lib/brand-source.mjs",
-   "tools/lib/concept-show.mjs",
    "test: 4qf: a judge fail remakes once with the whole verdict, then holds"
   ],
   "why": "coded preview page replaced by one image per concept (4qf)"
@@ -1295,9 +1304,19 @@
  {
   "id": "4qp",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: no person from our side in any order step"
+  "grade": "partial",
+  "evidence": [
+   "tools/no-person-waits.test.mjs",
+   "tools/released-by.test.mjs",
+   "test: 4qp planted violations are caught (the check can fail)",
+   "test: 4qp: no client order step is named for a person of ours",
+   "test: 4qp: the website flow holds no state for a person of ours",
+   "test: 4qp: planted owner steps and held states are caught"
+  ],
+  "why": "owner: no person from our side in any order step",
+  "fix": [
+   "Open: timed runner; our own site pick still names the owner."
+  ]
  },
  {
   "id": "4qq",
@@ -1309,8 +1328,14 @@
  {
   "id": "4qr",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/adjust-chat.test.ts",
+   "apps/web/tests/job-change.test.ts",
+   "test: 4qr: two rounds by default, a number on the job and on each round",
+   "test: 4qr: the client is told up front and each round names itself",
+   "test: 4qr: a paid change order cannot open a third round"
+  ],
   "why": "owner: two revision rounds per order, no more"
  },
  {
@@ -1325,11 +1350,15 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "packages/marketing/tests/marketing/zip-delivery.test.ts 4qt",
+   "packages/marketing/tests/marketing/zip-delivery.test.ts",
+   "test: 4qt: nothing waits on the client getting a host",
    "tools/no-hosting.test.mjs",
    "docs/verification/4qt-zip-delivery-run.txt"
   ],
-  "why": "owner: no hosting; zip delivery; own CRM with follow-ups"
+  "why": "owner: no hosting; zip delivery; own CRM with follow-ups",
+  "fix": [
+   "Open: the timed follow-up runner and the download."
+  ]
  },
  {
   "id": "4qu",
@@ -1354,7 +1383,11 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "packages/marketing/tests/marketing/zip-delivery.test.ts 4qw"
+   "packages/marketing/tests/marketing/zip-delivery.test.ts",
+   "packages/client-api/tests/api.test.ts",
+   "apps/web/tests/client-api.test.ts",
+   "test: 4qw: the client record keeps the phone; no phone sign-in path exists",
+   "test: takes no phone number as a way in"
   ],
   "why": "owner: email OTP only; phone kept in the client record"
  },
@@ -1363,7 +1396,9 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "apps/web/tests/no-mark-paid.test.ts 4qx"
+   "apps/web/tests/no-mark-paid.test.ts",
+   "test: no file outside the allowed three writes the paid state",
+   "test: the manual paths are gone"
   ],
   "why": "owner: paid only by verified Stripe event; no mark paid"
  },
@@ -1372,16 +1407,24 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "apps/web/tests/job-change.test.ts 4qy"
+   "apps/web/tests/job-change.test.ts",
+   "test: 4qy: no screen, action or command sets or adjusts a price on an order"
   ],
   "why": "owner: no change orders, no manual price adjustment"
  },
  {
   "id": "4qz",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: live check automatic, no person"
+  "grade": "partial",
+  "evidence": [
+   "packages/site-deploy/tests/live-auto.test.ts",
+   "test: 4qz: the live check runs without a person and no screen confirms it"
+  ],
+  "why": "owner: live check automatic, no person",
+  "fix": [
+   "Automatic check and the no-screen scan are tested; the timed",
+   "runner and some operator notices are still open."
+  ]
  },
  {
   "id": "4ra",
@@ -1406,8 +1449,303 @@
  {
   "id": "4rc",
   "class": "rule",
+  "grade": "text only",
+  "evidence": [
+   "CLAUDE.md"
+  ],
+  "why": "conduct of the lead: where work runs; not checkable in code"
+ },
+ {
+  "id": "4rd",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: nothing waits on a person; senior approvals"
+ },
+ {
+  "id": "4re",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: client pays before concepts"
+ },
+ {
+  "id": "4rf",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: another five distinct concepts"
+ },
+ {
+  "id": "4rg",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: reminders when a paying client goes silent"
+ },
+ {
+  "id": "4rh",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: formal Arabic unless the client says otherwise"
+ },
+ {
+  "id": "4rj",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Stripe only for payment"
+ },
+ {
+  "id": "4rk",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: what is inside an order; other services by link, concept lock"
+ },
+ {
+  "id": "4rl",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: fact corrections outside the revision rounds"
+ },
+ {
+  "id": "4ri",
+  "class": "fact",
   "grade": "n/a",
   "evidence": [],
-  "why": "conduct of the lead: where work runs; not checkable in code"
+  "why": "owner: launch policy; nothing to enforce"
+ },
+ {
+  "id": "4rm",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: 7-day silence email; support page with FAQ and form"
+ },
+ {
+  "id": "4rn",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: concept pick can change for 5 minutes, then locks"
+ },
+ {
+  "id": "4ro",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: price list waits; real cost per order measured first"
+ },
+ {
+  "id": "4rp",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: concepts made and shown straight after payment"
+ },
+ {
+  "id": "4rq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/concept-chat.test.ts",
+   "tools/rules-4rq.test.mjs",
+   "test: 4rq: a third set is refused, and the refusal says what to do",
+   "test: 4rq: an adjustment of one concept is accepted, alone, not a round",
+   "test: 4rq: the adjusted concept keeps its id, in either set",
+   "test: 4rq: distinctness applies between sets, not to an adjustment"
+  ],
+  "why": "owner: no third concept set; chat agent adjusts one concept"
+ },
+ {
+  "id": "4rr",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: we write and rework all site text; skills in code"
+ },
+ {
+  "id": "4rs",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every site comes in English and Arabic"
+ },
+ {
+  "id": "4rt",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every support-form entry is emailed to management"
+ },
+ {
+  "id": "4ru",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no VAT anywhere"
+ },
+ {
+  "id": "4rv",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: a unit is done only with every gap closed, all green"
+ },
+ {
+  "id": "4rw",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: five services launch together, UGC later"
+ },
+ {
+  "id": "4rx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-guide.test.ts: guide pages",
+   "packages/marketing/tests/marketing/zip-guide-scenario.test.ts: live run"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4ry",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: content preview email, 48 h, one free revision"
+ },
+ {
+  "id": "4rz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-guide.test.ts: 4rz",
+   "tools/delivery-cli.test.mjs: steps point to the guides"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4sa",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: big-tech bar; dark space glass app look"
+ },
+ {
+  "id": "4sb",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Nano Banana imagery, follow the brand"
+ },
+ {
+  "id": "4sc",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: two mock-ups are the minimum app bar"
+ },
+ {
+  "id": "4sd",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: banned UI patterns for every agent"
+ },
+ {
+  "id": "4se",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: premium, never looks machine-made"
+ },
+ {
+  "id": "4sf",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: artwork and media rules, zero tolerance"
+ },
+ {
+  "id": "4sg",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: rules coded into our agents; Nano Banana 3 only"
+ },
+ {
+  "id": "4sh",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: 200 banned patterns for every agent"
+ },
+ {
+  "id": "4si",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: a rule is done only after prompt, check, live and owner run"
+ },
+ {
+  "id": "4sj",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: real-phone testing tool chosen later"
+ },
+ {
+  "id": "4sk",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every agent call carries its packs and rules, proven"
+ },
+ {
+  "id": "4sl",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: beat every filed rival on every aspect before launch"
+ },
+ {
+  "id": "4sm",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: judging lifts only after all built, tested, merged"
+ },
+ {
+  "id": "4sn",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: nothing a rival can do that we cannot"
+ },
+ {
+  "id": "4so",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: the named exceptions to rival parity"
+ },
+ {
+  "id": "4sp",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: our audience is every size of UAE business"
+ },
+ {
+  "id": "4sq",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: beat each rival's best output; gap list; 30 sessions"
  }
 ]

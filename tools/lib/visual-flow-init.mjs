@@ -114,6 +114,10 @@ export function openedOrder(opts) {
       briefVersion: signed?.version, writtenBy: opts['read-by'],
       signedBy: opts['read-signed-by'] } : undefined, pictures: 0,
     intake: intakeRecord(intake), ...intakeFields(signed),
+    // An order on a signed intake is always held until a second seat
+    // has restated the brief and the client confirmed it (read-back).
+    // A stand-in brief has no signed intake, so it is exempt.
+    ...(signed ? { readBackRequired: true } : {}),
     records: [], sent: [] } };
 }
 

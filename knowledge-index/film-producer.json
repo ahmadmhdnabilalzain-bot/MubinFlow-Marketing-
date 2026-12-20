@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7bc0b052a3",
+   "hash":"b53b5861de",
    "tags":[
    "planned","read","shot","playbooks","films","every","frameworks",
    "attempts"
@@ -82,20 +82,20 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"754b965feb",
+   "hash":"caac769f62",
    "tags":[
-   "plans","line","price","shoot","cost","shot","length","model"
+   "price","plans","line","shoot","cost","shot","length","model"
   ],"sections":[
    [1,1,"Tools"],
-   [10,2,"The generation interface (Higgsfield)"],
-   [30,2,"Blender (previs and the finishing engine)"],
-   [48,2,"FFmpeg and probes"],
-   [59,2,"The edit suite and the cost sheet"],
-   [85,2,"A shoot"],
-   [127,2,"The finishing and mixing tools"],
-   [140,2,"What no tool does for the plan"],
-   [149,2,"Choosing a route for a shot"],
-   [165,2,"Traps"]
+   [15,2,"The generation interface (Higgsfield)"],
+   [35,2,"Blender (previs and the finishing engine)"],
+   [53,2,"FFmpeg and probes"],
+   [64,2,"The edit suite and the cost sheet"],
+   [90,2,"A shoot"],
+   [132,2,"The finishing and mixing tools"],
+   [145,2,"What no tool does for the plan"],
+   [154,2,"Choosing a route for a shot"],
+   [170,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -391,7 +391,7 @@
  {"dir":"library/m10","files":[
   {"file":
    "animation-planning.md",
-   "hash":"47f3ecbd6a",
+   "hash":"38a2290060",
    "tags":[
    "cost","seconds","animatic","animation","characters","fits","motion",
    "number"
@@ -682,7 +682,7 @@
   ]},
   {"file":
    "playbook-quote-a-shoot.md",
-   "hash":"20ea77fb39",
+   "hash":"53d083c736",
    "tags":[
    "lines","quote","shoot","client","dates","fits","number","price"
   ],"sections":[

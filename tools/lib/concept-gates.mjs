@@ -9,6 +9,31 @@ import { suiteRecordOf } from './visual-flow-council.mjs';
 import { changeListFaults, changeListProblems } from './change-list.mjs';
 import { intakeOf } from './order-context.mjs';
 import { conceptAmbitionFaults } from './ambition-gate.mjs';
+import { distinctProblems } from './concept-distinct.mjs';
+import { judgeProblems } from './concept-distinct-judge.mjs';
+import {
+  adjustDocProblems, adjustedIds, earlierOf, moreSetDocProblems,
+} from './concept-more.mjs';
+import { readText } from './read-text.mjs';
+import { conceptFingerprint } from './step-loop.mjs';
+
+const approvedOf = (body) => (Array.isArray(body?.landingConcepts)
+  ? body.landingConcepts : []).filter((c) => c.status === 'approved');
+
+/** The distinctness gates of the five (LEDGER 4rf): each concept's
+ * fields differ from every other's, from the first set's when the
+ * client asked for another, and a blind judge rates each pair at the
+ * bar. `read`: the reader of the judge's file. */
+export function conceptDistinctFaults(order, body, read = readText) {
+  const approved = approvedOf(body);
+  const adj = adjustedIds(order);
+  const fields = [...distinctProblems(approved, earlierOf(body), adj),
+    ...moreSetDocProblems(order, body), ...adjustDocProblems(order, body)];
+  // the judge rates the five only once their fields say they differ
+  return fields.length > 0 ? fields : judgeProblems(
+    body?.conceptReview?.distinct, read, approved,
+    adj.length > 0 ? undefined : conceptFingerprint(approved), adj);
+}
 
 /** Every fault of the document `body` against the order: the kept five
  * (`kept`), the flow's design, signed-fact and review rules, then the
@@ -20,5 +45,6 @@ export function conceptGateFaults(m, order, body, kept) {
     ...changeListFaults(order, JSON.stringify(body ?? {}), {},
       intakeOf(order)),
     ...docProblems(body, order, suiteRecordOf(order)),
-    ...producedFaults(m, order, body), ...conceptAmbitionFaults(body)];
+    ...producedFaults(m, order, body), ...conceptAmbitionFaults(body),
+    ...conceptDistinctFaults(order, body)];
 }

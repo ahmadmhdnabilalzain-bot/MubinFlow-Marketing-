@@ -47,15 +47,14 @@ the data sheet holds (licence, certificate, company number).
    invented; a relative's phone as the business number needs the owner
    of the number to agree in writing and a plan for who answers when,
    because the QR breaks if the number changes.
-10. Explain the one free revision at the start. A second round is a
-   change order at the owner's price, paid first. Done when the plan says
-   what a second round costs.
+10. Explain the two rounds at the start. A third round is refused plainly. Done
+    when the plan says so.
 
 ## Decision points
 
 - The budget moves the number of items and the finish. It never moves
-  the one free revision, the quality gate, the claim rules or the
-  payment in advance (4ea).
+  the two rounds, the quality gate, the claim rules or the
+  payment in advance (4qr).
 - Price is the owner's fixed price per item, in AED, no discount (4ml). A
   smaller budget never lowers the price of a kept item. Hours are a
   delivery plan only, never a price.
@@ -69,7 +68,7 @@ the data sheet holds (licence, certificate, company number).
 
 | Changes | Does not change |
 | --- | --- |
-| number of items | the one free revision |
+| number of items | the two rounds |
 | the finish (first cut) | the quality gate and the checks |
 | size and stock where the idea holds | the claim rules |
 | delivery plan and reserve | payment in advance |
@@ -79,9 +78,9 @@ Worked (fictional): a tea seller's kit was planned at AED 4,000 for
 six items; the budget is now half. Kept: the card and the box sticker
 (the idea sits there), at the same the owner's fixed price each. Cut: the
 leaflet, the roll-up and the stationery set, moved to free digital or
-later. Finish removed: no foil, no spot gloss. The one free revision
-stays, with its rule (clear, workable feedback), and a second round is
-a change order, paid first. Promise now: two items, one revision, the
+later. Finish removed: no foil, no spot gloss. The two rounds
+stays, with its rule (clear, workable feedback), and a third round is refused
+plainly. Promise now: two items, two revision rounds, the
 same checks, payment in advance.
 
 ## Quality gate

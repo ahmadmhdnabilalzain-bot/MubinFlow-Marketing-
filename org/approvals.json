@@ -1,0 +1,146 @@
+{
+  "note": [
+        "Who approves what, by matter (LEDGER 4rd). A seat is an agent",
+        "of org.json, never a person of ours (4qp). seat = the sign-off seat",
+        "of org/artifacts.json. escalation = reportsTo of org.json; the",
+        "managing director is final. consult = seats the approving seat may",
+        "ask. The client approves its own steps; this file never names it."
+      ],
+  "maxReturns": 2,
+  "maxConsults": 2,
+  "escalation": {
+    "creative-director": "managing-director",
+    "account-manager": "managing-director",
+    "operations-manager": "managing-director",
+    "performance-lead": "managing-director",
+    "managing-director": null
+  },
+  "matters": {
+    "creative": {
+      "seat": "creative-director",
+      "consult": [
+        "graphic-designer", "copywriter", "quality-reviewer"
+      ],
+      "about": "Concepts, design, film, logo, kit: the idea and the craft.",
+      "artifacts": [
+        "website-concept", "website-concept-pictures", "website-visuals",
+        "website-design", "website-motion", "design-deliverable",
+        "production-plan", "generation-plan", "rough-cut",
+        "video-deliverable", "video-brief", "logo-brief", "logo-routes",
+        "business-kit", "assessment-design"
+      ]
+    },
+    "copy": {
+      "seat": "creative-director",
+      "consult": [
+        "copywriter", "arabic-editor"
+      ],
+      "about": "Words the client will read: voice, claims, clarity.",
+      "artifacts": [
+        "copy-deliverable", "website-copy", "assessment-copy"
+      ]
+    },
+    "arabic": {
+      "seat": "creative-director",
+      "consult": [
+        "arabic-editor", "gulf-reader"
+      ],
+      "about": "Arabic: formal Modern Standard Arabic, terms, direction.",
+      "artifacts": [
+        "arabic-brand-sheet", "assessment-arabic"
+      ]
+    },
+    "brand": {
+      "seat": "account-manager",
+      "consult": [
+        "creative-director"
+      ],
+      "about": "The brand as the client holds it: guidelines and direction.",
+      "artifacts": [
+        "brand-guidelines", "creative-direction"
+      ]
+    },
+    "strategy": {
+      "seat": "account-manager",
+      "consult": [
+        "marketing-strategist", "marketing-analyst"
+      ],
+      "about": "What the client should do and why: research, strategy, plan.",
+      "artifacts": [
+        "research-dossier", "competitor-watch", "marketing-strategy",
+        "roadmap-90d", "content-pillars", "measurement-plan",
+        "trend-watch"
+      ]
+    },
+    "client-comms": {
+      "seat": "account-manager",
+      "consult": [
+        "client-onboarding", "social-media-manager"
+      ],
+      "about": "What goes to the client, and the client brief.",
+      "artifacts": [
+        "client-brief", "access-checklist", "onboarding-pack",
+        "assessment-social", "content-calendar", "community-rules",
+        "performance-dashboard", "client-report", "service-plan"
+      ]
+    },
+    "build-qa": {
+      "seat": "operations-manager",
+      "consult": [
+        "quality-reviewer", "web-developer"
+      ],
+      "about": "Builds, quality and delivery: does it work and ship.",
+      "artifacts": [
+        "assessment-website", "project-plan", "landing-page-build",
+        "qa-report", "website-brief", "concept-preview", "council-record",
+        "website-motion-choice", "website-build", "website-launch"
+      ]
+    },
+    "performance": {
+      "seat": "performance-lead",
+      "consult": [
+        "marketing-analyst", "seo-specialist"
+      ],
+      "about": "Search, paid, conversion and lifecycle work.",
+      "artifacts": [
+        "assessment-search", "assessment-paid", "assessment-conversion",
+        "assessment-lifecycle", "seo-audit", "keyword-map",
+        "seo-change-set", "paid-media-plan", "campaign-build",
+        "cro-audit", "experiment-plan", "landing-page-spec",
+        "lifecycle-map", "email-campaign", "learning-log",
+        "ranking-report", "paid-report", "lifecycle-report"
+      ]
+    },
+    "money-scope": {
+      "seat": "managing-director",
+      "consult": [
+        "account-manager", "costing-analyst"
+      ],
+      "about": "Money and scope: costs, budget, change of scope.",
+      "artifacts": [
+        "budget-allocation", "change-order", "cost-model", "win-plan",
+        "agency-recommendation", "effectiveness-case", "account-plan"
+      ]
+    },
+    "governance": {
+      "seat": "managing-director",
+      "consult": [
+        "operations-manager"
+      ],
+      "about": "How the agency runs: security answers, reviews, SOPs.",
+      "artifacts": [
+        "security-questionnaire-answers", "ops-review", "usage-report",
+        "sop"
+      ]
+    }
+  },
+  "noApproval": [
+        "proposal", "resource-confirmation", "status-report", "task-log",
+        "work-request", "creative-brief", "review-decision",
+        "disclosure-record", "grade-pass", "sound-pass", "composite-pass",
+        "publishing-log", "engagement-log", "optimisation-plan",
+        "performance-report", "social-report", "client-update",
+        "escalation", "agency-scorecard", "service-update",
+        "meeting-notes"
+      ]
+}

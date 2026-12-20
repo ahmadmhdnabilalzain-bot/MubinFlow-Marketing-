@@ -13,7 +13,7 @@ import {
   type MarketingAdjustAgentTurn, type MarketingJobEnv, type MarketingStore,
 } from "../../src/marketing";
 import {
-  MARKETING_REVISION_ROUNDS, MARKETING_ROUNDS_TEXT,
+  MARKETING_REVISION_ROUNDS, MARKETING_ROUNDS_TEXT, marketingRoundLine,
 } from "@payroll/contract";
 import { passFloor } from "./floor-kit";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
@@ -273,7 +273,7 @@ describe("what the chat refuses", () => {
       expect(a.ok && a.say).toContain(MARKETING_ROUNDS_TEXT.included.ar);
       const b = await c.reply(C, w.job, "yes", me);
       expect(b.ok && b.say).toContain("Round 1 of 2");
-      expect(b.ok && b.say).toContain("الجولة 1 من 2");
+      expect(b.ok && b.say).toContain(marketingRoundLine(1).ar);
     });
   it("4qr: a paid change order cannot open a third round", async () => {
     const w = await world();

@@ -7720,3 +7720,316 @@ The owner's words are in
   sub-sessions on their own machines (Sonnet), each on its own branch,
   not to in-session workers on the lead's machine; the lead's machine
   keeps integration and review only.
+- **4rd** (2026-12-20) Owner: "yea it should not require. operation of
+  the app should be fully automated and senior agents in the
+  organization chart should approve stuff depending on the matter
+  itself. agents should act like a real company rather than having one
+  way workflow." Rule: 4qz is confirmed (no person confirms a live
+  check). Every approval inside an order is made by the senior agent
+  the org chart names for that matter (creative, copy, brand, build,
+  quality, money, client), with escalation to the next senior seat on
+  doubt or disagreement; agents consult each other as a company does,
+  not one fixed line of steps.
+- **4re** (2026-12-20) Owner: "once they start the service and share
+  their documents and request and the agent gets all the information
+  needed, a payment should happen prior even doing the concepts.
+  otherwise clients might take our concepts and apply them somewhere
+  else." Rule: the client pays the full amount once the intake is
+  complete (documents shared, brief confirmed) and before any concept
+  is made; no concept work starts on an unpaid order.
+- **4rf** (2026-12-20) Owner: "yea we can do another 5 concepts. and
+  btw concepts should be totally different from each other, so its not
+  a matter of just changing the layout or font or colors, it should be
+  literally totally different." Rule: the five concepts differ in idea,
+  story, structure and visual world, not in layout, font or colour
+  alone; a set that does not is remade. If the client likes none, one
+  more set of five is made, not counted as a revision round.
+- **4rg** (2026-12-20) Owner: "client goes silent after paying then we
+  make it clear in the terms and conditions that after a month their
+  request will be not valid and there is no refund and the case is
+  closed so they have to make a new order. if they get silent before
+  making the payment then its fine. however, we send reminders in both
+  cases every 24 hours once on their registered email which they
+  signed up with." Rule: a client silent on a step that needs them gets
+  one reminder every 24 hours to their sign-up email, before and after
+  payment. Thirty days of silence after payment closes the order, with
+  no refund; a new order is needed. The terms state this.
+- **4rh** (2026-12-20) Owner: "formal arabic always unless a client
+  asked for something specific like gulf or anything else". Rule: all
+  Arabic we write (app, messages, deliverables) is formal Modern
+  Standard Arabic, unless the client asks for a dialect.
+- **4ri** (2026-12-20) Owner: "all will be available, we wont launch
+  partially". Rule: every service of the module launches together; no
+  partial launch.
+- **4rj** (2026-12-20) Owner: "telr? who said telr? we use stripe
+  only". Rule: Stripe is the only payment provider; any other provider
+  code goes.
+- **4rk** (2026-12-20) Owner, on what is inside an order: a new page
+  and an extra language are fine inside the order; "a logo is a
+  different service so a different chat. every service has a different
+  chat, so we direct them with a link to the other service"; social
+  posts the same; "concepts cant be changed once approved". Rule: new
+  pages and extra languages are accepted within the order. A request
+  for another service (logo, social posts, any other) is answered with
+  a link to that service's own chat, never handled in this one. A
+  picked concept is locked: no change of direction after the pick.
+- **4rl** (2026-12-20) Owner: "we can accommodate all those edits you
+  mentioned such as phone number or staff name or price, our agent can
+  update that in a minute thats not a big a deal". Rule: corrections to
+  the client's own facts (phone, address, staff names, prices, hours)
+  are made by the agent on request, at any time, and never count as a
+  revision round.
+- **4rm** (2026-12-20) Owner: "if a client refuses to approve after
+  the 7 days, we share an email asking for his issue exactly. and on
+  the website their should be a support page with FAQ and form to fill
+  for complaints or any related matters". Rule: when the 7 days after
+  the last round pass with no approval, the client is emailed and asked
+  what exactly the issue is. The site has a support page: FAQ and a
+  form for complaints and related matters; each form entry is filed
+  and handled by the senior agent for that matter (4rd).
+- **4rn** (2026-12-20) Owner: "they cant change the concept after 5
+  mins of approving one". Rule: for 5 minutes after the pick the client
+  may change it to another concept of the same set; after 5 minutes the
+  pick is locked (4rk) and no work starts on it before then.
+- **4ro** (2026-12-20) Owner on prices: "will do it once all services
+  pass and i get the exact cost of each (all API's used)". Rule: the
+  price list waits; each service's real cost per order (every paid API
+  call) is measured and reported to the owner first.
+- **4rp** (2026-12-20) Owner: "we will share concepts directly after
+  payment (i dont think it would take more than 2-3 minutes to generate
+  the concepts". Rule: the concepts are made and shown straight after
+  payment, within minutes; there is no wait between paying and seeing
+  them, so no cancel-before-concepts case exists.
+- **4rq** (2026-12-20) Owner: "no third set. we ask for feedback to
+  adjust one of the concepts (its a live smart chat so the agent should
+  act like a proper sales guy and understand what is going on, i cant
+  draft a reply for every case". Rule: after the second set, no third;
+  the chat agent reasons like a senior salesperson, asks for feedback
+  and adjusts one concept. No scripted replies per case.
+- **4rr** (2026-12-20) Owner: "we have to fill in many text and even
+  upgrade their existing text from previous websites if they exist ...
+  all skills needed has to be injected in code for the agents to act
+  like seniors". Rule: we write all text, and rework any existing site
+  text, as part of the order; the skills for that live in the agents'
+  code and packs.
+- **4rs** (2026-12-20) Owner: "all websites come in english and arabic
+  by default". Rule: EN and AR are always included; a third language is
+  the "extra language" of 4rk.
+- **4rt** (2026-12-20) Owner: complaints "they fill the form and i will
+  check the email". Rule: every support-form entry is also emailed to
+  the owner's management address. The address lives in configuration,
+  never in this public repository.
+- **4ru** (2026-12-20) Owner: "we are not vat registered so ignore vat
+  totally". Rule: no VAT anywhere: no VAT line, rate or wording.
+- **4rv** (2026-12-20) Owner: "make sure not a single sub session is
+  left out with gaps. everything has to be closed fully and merged in
+  green ... when you say something is done, am assuming its perfect
+  and we wont end up with bugs later". Rule: a unit is done only when
+  every gap its worker reported is closed, the full check set is green
+  on the integration branch (not only the unit's own tests), and a live
+  run is filed. No unit is reported done with a known gap.
+- **4rw** (2026-12-20) Owner, the services of the module: "website /
+  logo including (business cards, email signatures, stamps) / social
+  media content creation / SEO, GEO AND RELATED SERVICES / social media
+  scheduling and campaigns management. for UGC, photography and
+  videography, we will need to start a campaign to collect talents and
+  influencers first then we can launch it". Rule: five services launch
+  together (4ri): website; logo with business cards, email signatures
+  and stamps; social media content creation; SEO, GEO and related
+  services; social media scheduling and campaign management. Each has
+  its own chat (4rk). UGC, photography and videography launch later,
+  after a talent and influencer recruiting campaign.
+- **4rx** (2026-12-20) Owner: "for the zip file it includes the full
+  delivery along with the guide for all possible domains in terms of
+  the set up guide". Rule: the delivery zip holds the full delivery
+  and a set-up guide that covers every common domain registrar and
+  host, step by step.
+- **4ry** (2026-12-20) Owner: "for the silence on social posts, yes
+  after 48 hours its automatically approved. and whenever we have any
+  content created an email with the preview link should be shared with
+  the customer with 48 hours reminder. they have to log in and approve
+  or share comments for a one free revision". Rule: every content piece
+  made for a client (social and the other content services) is emailed
+  to the sign-up address with a preview link at once; the client signs
+  in to approve it or comment. One free revision per piece. A reminder
+  is sent, and 48 hours of silence approves the piece. Websites keep
+  4rm: silence never approves a website.
+- **4rz** (2026-12-20) Owner: "we dont sell domains. we just guide how
+  to host". Rule: we never sell, register or resell domains, and never
+  host (4qt); our help with going live is guidance only: the zip guides
+  (4rx) and answers in the chat.
+- **4sa** (2026-12-20) Owner, on the app design: "would 'meta' for
+  example accept this app by their standard of design? if not then
+  you didnt do the right thing. think of me like 'meta' 'apple'
+  'openAI'", and "i am expecting such design for the app or even
+  better 'Smooth 3D UI motion graphics animation, a translucent
+  frosted glass dashboard floating in dark space, glowing holographic
+  data rings smoothly rotating and expanding, subtle camera push-in,
+  iridescent light reflections gliding across metallic edges, 60fps,
+  ultra-clean big tech product reveal style, Octane render.'" Rule:
+  the pass mark for every app screen is that a big-tech design team
+  would ship it unchanged. The app's look is dark space, frosted
+  glass panels, live holographic rings for state, camera push-in on
+  transitions and light gliding on edges, at 60 fps, with a
+  reduced-motion fallback and full Arabic RTL. Owner: "the app
+  visuals and pictures you shared with me earlier are 100% rejected
+  and no where near my vision": every earlier app look and shot is
+  rejected, none is a base.
+- **4sb** (2026-12-20) Owner: "you can generate pictures using nano
+  banana using google api you have and animate them as well. and in
+  terms of my logo and brand identity you have to follow". Rule: app
+  imagery is made with Nano Banana through the Google API and
+  animated; the app follows the MubinFlow logo and brand identity as
+  filed in the mubinflow.ae order (wordmark, ink 10151C and 232B36,
+  slates, paper F4F6F8, never pure white, one yellow F7C948; calm,
+  ultra-luxury, minimal, never loud).
+- **4sc** (2026-12-20) Owner sent two app mock-ups: "at least something
+  like this". Rule: those two are the minimum bar for the client app
+  (kept in the private references repo, ours/app-look-owner/): a dark
+  frosted glass panel floating in dark space, a warm amber rim light
+  and glow, a glowing gold node on the progress track, glass buttons,
+  cards and a glass pill language switch, a floating glass tab bar,
+  quiet light type. The 4sa vision goes further than them.
+- **4sd** (2026-12-20) Owner: "all our agents should have this as a
+  rule: BANNED UI/UX & VISUAL PATTERNS (STRICT ENFORCEMENT)", followed
+  by five lists: layout and containers, colour and lighting,
+  typography and bilingual, iconography, motion and interaction. Rule:
+  the full text is kept word for word in docs/standards/ui-bans.md.
+  Every agent that designs, builds, reviews or judges a screen, site,
+  app or visual works to it, for clients and for us, and every check
+  that can be made by code fails the work that breaks it.
+- **4se** (2026-12-20) Owner, on 4sd against older guidance: "which
+  2 contradicts, pick what is better"; "add more guidelines that would
+  prevent cheap and basic designs"; "anything that looks like it was
+  made with AI we also need to avoid it"; "no one should look at any
+  design we made and say 'it was made with ai in 2 minutes'; I want
+  them to have a premium feel of what we deliver". Rule: the lead's
+  ruling on each clash, the anti-cheap list and the machine-made list
+  are kept in docs/standards/ui-bans-2.md (text in
+  docs/briefs/w-k-ui-bans-2.md) and bind every agent like 4sd; every
+  picture and page faces a "would a viewer guess this was generated?"
+  judge, and a yes fails it.
+- **4sf** (2026-12-20) Owner: "ARTWORK, ILLUSTRATION & MEDIA RULES
+  (ZERO TOLERANCE)": no hand-coded SVG illustration (inline SVG only
+  for 16-24 px one-colour UI icons at 1.25 px), no flat geometric or
+  Corporate Memphis art, no wireframe-block previews, no flat
+  beige template cards; brand and content previews are studio-lit
+  editorial photographs or photoreal 3D renders, site previews are
+  live styled frames with real type and assets, ambient elements are
+  WebGL shaders, 3D scenes or soft light with film grain; a self-audit
+  before any UI ships deletes SVG over 28 px and solid decorative divs
+  and turns flat light card layouts into dark obsidian glass (08080A
+  void, heavy backdrop blur, 0.5 px hairlines). Full text in
+  docs/standards/ui-bans-2.md part E. Lead's reading: the obsidian
+  conversion binds our app and every in-app preview frame; a client's
+  own site keeps the palette of the concept the client chose, but
+  never flat template cards. 08080A is the deepest void; the brand
+  inks sit above it. Photographs from free libraries are allowed only
+  if editorial, licence-clear and free of the 4se stock cliches.
+- **4sg** (2026-12-20) Owner: "these guidelines i am sharing are not
+  for the sub sessions only. they are for the repo code. my agents
+  need to follow the guidelines fully." and "we always generate
+  pictures with nano banana 3 so we have no issues." Rule: 4sd, 4se
+  and 4sf are coded into the product: every MubinFlow agent that
+  designs, writes, reviews or judges carries them in its prompt and
+  its checks, and a test fails if one does not. Every picture is made
+  with Nano Banana 3 through our Google door; no stock or free-library
+  photographs anywhere (this replaces the free-library allowance in
+  4sf).
+- **4sh** (2026-12-20) Owner sent 200 banned patterns in ten groups
+  (layout, type, colour, artwork, icons, motion, forms and flows,
+  copy and bilingual craft, performance and engineering, brand
+  polish): "check these and add them as well to guidelines of the
+  agents ... verify" (not blindly). Rule: all 200 bind every MubinFlow
+  agent like 4sd to 4sg, in the prompts and the checks; the text and
+  the lead's rulings where they meet earlier rules (Arabic type,
+  WebGL budget, hero reveal, faces, UAE week and formats, the real
+  device gap) are in docs/standards/ui-bans-3.md, from
+  docs/briefs/w-k-ui-bans-3.md.
+- **4si** (2026-12-20) Owner: "i am assuming when i say add stuff
+  that in the future when i do any test, not a single mistake will
+  happen. so make sure this is the case." Rule: an owner rule is done
+  only when (1) it is in the prompt of every agent it binds, (2) a
+  code check or judge fails on a planted breach of it, (3) a live run
+  through the real agents on a realistic case shows it obeyed, and
+  (4) an owner-style acceptance run (the owner's own path, EN and AR,
+  phone and desktop) finds no breach. The lead reports a rule done to
+  the owner only after all four, with the run filed; anything short
+  of that is reported as not done, with the gap named.
+- **4sj** (2026-12-20) Owner, on testing on real phones (4sh item
+  180): "for phone test we will find a tool online later". Rule: no
+  paid device cloud for now; our checks run WebKit and mobile Chromium
+  with real device profiles, and every report names the real-phone
+  gap until the owner picks a tool.
+- **4sk** (2026-12-20) Owner: "you have to make sure the wiring in the
+  app is done correctly. so you wont tell me later that an agent made
+  a mistake because he couldn't access the knowledge or rules, or he
+  didnt use them or any excuse". Rule: every model call any agent
+  makes in the product goes through one door that assembles its
+  knowledge packs and the rules (4sd-4sh and every rule bound to its
+  role) and refuses the call if any is missing; each call records
+  which packs and rule versions it carried; a check fails if any call
+  site bypasses the door; each output is judged against the rules it
+  carried, and a breach sends it back before anyone sees it. "The
+  agent did not have or did not use the rule" is never an accepted
+  cause: if it happens, the wiring is the fault and is fixed with a
+  test.
+- **4sl** (2026-12-20) Owner: "you have seen the rivals i shared for
+  every service earlier? you understand that we have to beat them in
+  every aspect?" Rule: none of the five launch services (4rw) goes
+  live until it beats every rival filed for it (org/brand-rivals,
+  design-rivals with 4iq showcases and the Lovable, Figma and Wix bar
+  of 4ip, seo-rivals, social-rivals) on every aspect a client meets:
+  the work itself in a blind side-by-side on the same brief, speed to
+  first concepts, the app and ordering experience, Arabic as well as
+  English, revisions and support, delivery and hand-over, and price
+  once the price list is set (4ro). Each comparison is filed with its
+  sources; a single loss on any aspect blocks that service's launch
+  and is reported to the owner with the fix.
+- **4sm** (2026-12-20) Owner: "we will lift the judging once you
+  confirm that everything is built, tested, wiring is perfect, no
+  bugs, all test passed and merged". Rule: the judging hold (4oj,
+  4ok) stays until the lead reports all of that to the owner and the
+  owner lifts it. Until then every judge and comparison (machine-made
+  check, rival side-by-side 4sl, concept blind judge, Arabic gate) is
+  built and tested on fixtures to "ready to judge" and not run with a
+  paid model. The hold covers judging only: seats doing their work
+  (support replies, drafting, making) still run under 4kg caps.
+- **4sn** (2026-12-20) Owner, the most important part of 4sl: "there
+  isnt a thing that they can do and we cant". Rule: for each launch
+  service, every capability each filed rival offers (read from their
+  public pages, with the source) is listed and matched to ours; a
+  capability we lack blocks that service's launch until built and
+  proven, and is reported to the owner. Open with the owner: where a
+  rival's capability is one the owner has ruled out (selling domains
+  or hosting 4rz, UGC, photography and influencers later 4rw, markets
+  outside the UAE 4fq), the lead recommends those stay as owner
+  exceptions, listed by name.
+- **4so** (2026-12-20) Owner, on the exceptions to 4sn: "for domains
+  and market outside UAE i am fine as i have no plans for those. for
+  ugc and shoots, we will [need] time to register enough people thats
+  why i simply cant launch them at the same time". Rule: the only
+  exceptions to 4sn are selling domains or hosting (4rz), markets
+  outside the UAE (4fq), and UGC, influencer and photo or video
+  shoots until enough talent is registered (4rw). Everything else a
+  filed rival can do, each launch service must do too, and better.
+- **4sp** (2026-12-20) Owner, on the mubinflow.ae read-back: "we
+  serve all size. small, mid and big companies." Rule: MubinFlow's
+  audience is UAE businesses of every size, small, mid-sized and
+  large; no page, brief or pack for our own brand narrows it to small
+  or mid-sized. The site order takes this as amendment 3 through the
+  order's own amendment path, and the read-back is made again for the
+  owner's typed confirm.
+- **4sq** (2026-12-20) Owner, on 4sl and 4sn: "you see the quality
+  that horizonx.so can generate? we have to beat that. thats what i
+  meant. the same applies to everything else except what i confirmed
+  is excluded"; "for you not to miss a thing, you will need to
+  generate gaps list and start filling them otherwise you cant confirm
+  to me"; "you can raise the bar to 30 sub sessions". Rule: the bar
+  for each service is the best output of its strongest rival, studied
+  piece by piece (for websites, horizonx.so and the 4iq showcases).
+  A filed gap list (org/rival-gaps.json: rival, service, aspect or
+  capability, their best example with source, ours, gap, owner unit,
+  status) is kept and worked down; the lead cannot report "we beat
+  them" while any row is open. Up to 30 sub-sessions may run at once
+  (replaces 20 in 4fn).

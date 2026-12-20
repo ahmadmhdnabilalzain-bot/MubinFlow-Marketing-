@@ -1,5 +1,10 @@
 # Pricing an agency run by agents
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Verified: 2026-12-10
 
 Use when pricing work that AI agents produce and people review, when a
@@ -68,8 +73,8 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 - There is no minimum package price (4cl). No discount, margin
   test, fee review or retention offer changes the price (4ml, 4bh).
 - Define "approved": passed the automated reader check and was
-  released at the client's release level, with one free revision
-  of clear, workable feedback (4ea).
+  released at the client's release level, with two rounds
+  of clear, workable feedback (4qr).
   A changed brief after approval is a new sheet.
 - Unused pieces lapse at period end; a carry-over of one period is the
   most to offer. [judgment]
@@ -137,8 +142,8 @@ A package priced by the rule can still sit below what it costs to
 serve (review-heavy packages, many rounds, Arabic checks).
 
 1. **Cost to serve** = the sheet's API cost plus the automated review
-   and re-run cost the package really triggers: re-runs after the one
-   free revision (on the agency, never a sheet line: take them from
+   and re-run cost the package really triggers: re-runs after the two rounds (on
+   the agency, never a sheet line: take them from
    the run log), automated reader panels, OCR round trips. Take the
    rest from the Costing Analyst's sheet, or mark the missing line as
    a gap for the Costing Analyst. A human reviewer rate is never used.

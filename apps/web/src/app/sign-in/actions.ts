@@ -1,7 +1,8 @@
 "use server";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cookiePath } from "../../lib/base-path";
+import { clientIp } from "../../server/rate-limit";
 import { SESSION_COOKIE } from "../../server/seat";
 import { cleanEmail, openSession, sendCode } from
   "../../server/sign-in-core";
@@ -13,10 +14,10 @@ const emailOf = (f: FormData) => cleanEmail(f.get("email"));
  * a client. No link is ever sent (LEDGER 4ft). */
 export async function sendSignInCode(form: FormData) {
   const email = emailOf(form);
-  const r = await sendCode(email);
+  const r = await sendCode(email, clientIp(await headers()));
+  if (r === "limited") redirect("/sign-in?error=too-many");
   if (r === "no-provider") redirect("/sign-in?error=no-provider");
   if (r === "bad-email") redirect("/sign-in?error=bad-email");
-  if (r === "failed") redirect("/sign-in?error=code-failed");
   redirect(`/sign-in?${new URLSearchParams({ sent: "1", for: email })}`);
 }
 
@@ -25,8 +26,9 @@ export async function sendSignInCode(form: FormData) {
 export async function verifySignInCode(form: FormData) {
   const email = emailOf(form);
   const code = String(form.get("code") ?? "").trim();
-  const o = await openSession(email, code);
+  const o = await openSession(email, code, clientIp(await headers()));
   if (!o.ok) {
+    if (o.error === "limited") redirect("/sign-in?error=too-many");
     if (o.error === "no-provider") redirect("/sign-in?error=no-provider");
     redirect(`/sign-in?${new URLSearchParams({ sent: "1", for: email,
       error: o.error })}`);

@@ -269,9 +269,9 @@
   ]},
   {"file":
    "late-sign-film.md",
-   "hash":"f0f42ff914",
+   "hash":"77e6787955",
    "tags":[
-   "change","cost","sign","generation","plate","composite","goes","order"
+   "cost","sign","generation","plate","change","composite","goes","order"
   ],"sections":[
    [1,1,"Example: a late sign change (fictional)"],
    [10,2,"Method, step by step"],
@@ -326,7 +326,7 @@
   ]},
   {"file":
    "rak-reel-quote.md",
-   "hash":"b96301afd0",
+   "hash":"00fae0820d",
    "tags":[
    "shot","cost","line","accepted","attempt","kept","quote","reel"
   ],"sections":[
@@ -1949,9 +1949,9 @@
   ]},
   {"file":
    "client-in-the-room.md",
-   "hash":"584d9b2a70",
+   "hash":"5b271a2796",
    "tags":[
-   "change","consent","cost","label","first","client","line","never"
+   "consent","cost","label","first","change","client","line","never"
   ],"sections":[
    [1,1,"Playbook: the client in the room (a person's script)"],
    [5,2,"Trigger"],
@@ -2161,7 +2161,7 @@
   ]},
   {"file":
    "people-and-consent.md",
-   "hash":"071dd14810",
+   "hash":"b1e69d0e2b",
    "tags":[
    "person","consent","face","voice","real","invented","class",
    "compliance"
@@ -2246,7 +2246,7 @@
   ]},
   {"file":
    "product-and-place-fidelity.md",
-   "hash":"094344f106",
+   "hash":"81cdcb2005",
    "tags":[
    "place","product","real","label","shot","client's","generated",
    "reference"

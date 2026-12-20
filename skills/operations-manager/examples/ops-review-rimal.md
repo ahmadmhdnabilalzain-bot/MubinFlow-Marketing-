@@ -139,7 +139,7 @@ order: one change.
 
 | Change | Owner | Order or reason |
 |---|---|---|
-| Two Arabic story sets | `account-manager` | Reason: change order, paid first |
+| Two Arabic story sets | `account-manager` | Reason: new order, paid first |
 
 ## Changes reviewed
 

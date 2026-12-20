@@ -19,7 +19,7 @@ import { preflightOne } from './lib/preview-preflight.mjs';
 import { makeImage, wordmarkPng, wordmarkFile } from './lib/preview-image.mjs';
 import { preflightAll } from './lib/preview-preflight.mjs';
 import {
-  goPreviewProblems, headlinesOf, lastPrompt, previewLines,
+  signoffPreviewProblems, headlinesOf, lastPrompt, previewLines,
 } from './lib/preview-flow.mjs';
 import { estimate, readPrices } from './lib/preview-cost.mjs';
 import { UsageRefusal } from './lib/usage.mjs';
@@ -346,11 +346,9 @@ test('4qf: runFalOp runs from a tool with the gateway context: submit, '
   assert.equal(post[0].headers.authorization, 'Key x');
 });
 
-test('4qf: go refuses every concept while no preview stands', () => {
+test('4qf: the sign-off is refused while no preview stands', () => {
   const body = { landingConcepts: [{ ...concept(), status: 'approved' }] };
-  assert.match(goPreviewProblems({ records: [] }, body, [])[0],
-    /no concept preview stands/);
-  assert.match(goPreviewProblems({ records: [] }, body, ['council-1'])[0],
+  assert.match(signoffPreviewProblems({ records: [] }, body)[0],
     /no concept preview stands/);
 });
 

@@ -1,5 +1,8 @@
 // What a client may read of a council refusal: the plain line, in both
 // languages, never the precise reason (which keeps its ledger id).
+import {
+  marketingClientArabicLines, marketingClientArabicShown,
+} from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
   marketingCouncilPreflight, marketingCouncilPreflightSplit,
@@ -34,8 +37,14 @@ describe("the council's refusals in two voices", () => {
         for (const t of [p.client.en, p.client.ar]) {
           expect(clean(t, { strict: true }), t).toEqual([]);
         }
-        expect(p.client.ar).toMatch(/[\u0600-\u06ff]/);
+        // 4me: Arabic is shown only once its group has a gate record.
+        expect(/[\u0600-\u06ff]/.test(p.client.ar)).toBe(
+          marketingClientArabicShown("refusal"));
         expect(p.client.en).not.toBe(p.internal);
+      }
+      for (const l of marketingClientArabicLines("refusal")) {
+        expect(clean(l.ar, { strict: true }), l.id).toEqual([]);
+        expect(l.ar).toMatch(/[\u0600-\u06ff]/);
       }
     });
   it("find nothing for a sound order", () => {

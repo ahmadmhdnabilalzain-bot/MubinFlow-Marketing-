@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ROUTES } from "../src";
-import { fakePorts, seatOf } from "./fake";
+import { clock, fakePorts, seatOf } from "./fake";
 
 const A = seatOf("a"), B = seatOf("b");
 const call = (id: string, seat: typeof A | null, input = {}) => {
@@ -9,6 +9,8 @@ const call = (id: string, seat: typeof A | null, input = {}) => {
 };
 const reads = ROUTES.filter((r) => r.auth === "seat" && r.run
   && r.method === "GET" && !r.path.includes("{"));
+const writes = ROUTES.filter((r) => r.auth === "seat" && r.run
+  && r.method === "POST" && !r.body);
 
 describe("every endpoint", () => {
   for (const r of reads) {
@@ -21,6 +23,13 @@ describe("every endpoint", () => {
       expect((await call(r.id, null)).status).toBe(401);
       const op = await call(r.id, seatOf(null, "operator"));
       expect(op.status).toBe(403);
+    });
+  }
+  for (const r of writes) {
+    it(`${r.id}: 401 with no seat, 403 for the operator`, async () => {
+      expect((await call(r.id, null)).status).toBe(401);
+      expect((await call(r.id, seatOf(null, "operator"))).status)
+        .toBe(403);
     });
   }
   it("order detail: 200, 404 for another client's order", async () => {
@@ -41,13 +50,161 @@ describe("every endpoint", () => {
     expect((await call("answer", A, { body: { answers: { "a b": "x" } } }))
       .status).toBe(400);
   });
-  it("messages and the brief word: 200, 400 when empty", async () => {
-    for (const id of ["say", "confirm"]) {
+  it("messages: one thread in time order, in both languages", async () => {
+    const o = await call("messages", A);
+    const b = o.body as { entries: { at: string; text: { en: string;
+      ar: string }; unread: boolean }[]; unread: number;
+      reply: { chat: string } | null };
+    expect(b.entries.map((e) => e.at)).toEqual(
+      b.entries.map((e) => e.at).sort());
+    expect(b.entries.every((e) => e.text.en && e.text.ar)).toBe(true);
+    expect(b.unread).toBe(2);
+    expect(b.reply).toEqual({ chat: "intake", job: null });
+    expect(JSON.stringify(b)).toContain("Hello a");
+    expect(JSON.stringify(b)).not.toContain("Hello b");
+  });
+  it("a reply goes to the chat that takes one; read marks read",
+    async () => {
+      const p = fakePorts();
+      const r = ROUTES.find((x) => x.id === "say")!;
+      expect((await r.run!(p, A, { body: { text: "Hi" } })).status)
+        .toBe(200);
+      expect((await r.run!(p, A, { body: { text: "Hi", chat: "adjust",
+        job: "J-a" } })).status).toBe(200);
+      expect(p.said).toEqual(["intake:Hi", "adjust:Hi"]);
+      expect((await r.run!(p, A, { body: { text: " " } })).status)
+        .toBe(400);
+      expect((await r.run!(p, A, { body: { text: "Hi", extra: 1 } }))
+        .status).toBe(400);
+      const rd = await call("read", A);
+      expect(rd).toMatchObject({ status: 200,
+        body: { ok: true, marked: 2 } });
+    });
+  it("a reply is refused where no chat takes one", async () => {
+    const p = fakePorts();
+    const none = { ...p, thread: async () => ({ ok: true as const,
+      value: { entries: [], unread: 0, reply: null, intake: null } }) };
+    const r = ROUTES.find((x) => x.id === "say")!;
+    expect((await r.run!(none, A, { body: { text: "Hi" } })).status)
+      .toBe(409);
+  });
+  it("a reply into another client's chat is refused", async () => {
+    const r = ROUTES.find((x) => x.id === "say")!;
+    const p = { ...fakePorts(), thread: async () => ({ ok: true as const,
+      value: { entries: [], unread: 0, intake: null,
+        reply: { chat: "intake" as const, job: null } } }),
+    reply: async () => ({ ok: false as const, code: "not-permitted",
+      message: "not your client" }) };
+    expect((await r.run!(p, B, { body: { text: "x" } })).status)
+      .toBe(409);
+  });
+  it("the brief word: 200, 400 when empty", async () => {
+    for (const id of ["confirm"]) {
       expect((await call(id, A, { body: { text: "yes" } })).status)
         .toBe(200);
       expect((await call(id, A, { body: { text: " " } })).status)
         .toBe(400);
     }
+  });
+});
+
+describe("concepts, pick and brief (LEDGER 4qp)", () => {
+  it("concepts: 200 with five, 404 for another client's order", async () => {
+    const o = await call("concepts", A, { id: "ord-a" });
+    expect(o.status).toBe(200);
+    const body = o.body as { state: string; concepts: unknown[] };
+    expect(body.state).toBe("ready");
+    expect(body.concepts).toHaveLength(5);
+    expect((await call("concepts", A, { id: "ord-b" })).status).toBe(404);
+    expect((await call("concepts", null, { id: "ord-a" })).status)
+      .toBe(401);
+  });
+  it("pick: 200 once; the actor is the client", async () => {
+    const ports = fakePorts();
+    const r = ROUTES.find((x) => x.id === "pick")!;
+    const body = { concept: "c3", comments: "the colours" };
+    const one = await r.run!(ports, A, { id: "ord-a", body });
+    expect(one.status).toBe(200);
+    expect(ports.picks).toMatchObject([{ client: "a",
+      actor: "client", concept: "c3" }]);
+  });
+  it("pick: change at 4:59 accepted, at 5:01 refused (LEDGER 4rn)",
+    async () => {
+      const r = ROUTES.find((x) => x.id === "pick")!;
+      const get = ROUTES.find((x) => x.id === "concepts")!;
+      const ports = fakePorts();
+      const t0 = clock.now;
+      await r.run!(ports, A, { id: "ord-a", body: { concept: "c3" } });
+      clock.now = t0 + 299_000;
+      const seen = await get.run!(ports, A, { id: "ord-a" });
+      expect((seen.body as any).pick).toMatchObject({ secondsLeft: 1 });
+      const ok = await r.run!(ports, A, { id: "ord-a",
+        body: { concept: "c4" } });
+      expect(ok.status).toBe(200);
+      expect(ports.picks[0]!.concept).toBe("c4");
+      clock.now = t0 + 301_000;
+      const no = await r.run!(ports, A, { id: "ord-a",
+        body: { concept: "c1" } });
+      expect(no.status).toBe(409);
+      expect((no.body as any).error.code).toBe("locked");
+      const after = await get.run!(ports, A, { id: "ord-a" });
+      expect((after.body as any).pick).toMatchObject({ concept: "c4",
+        secondsLeft: 0 });
+      clock.now = t0;
+    });
+  it("pick: operator, member and other clients cannot pick",
+    async () => {
+    const ports = fakePorts();
+    const r = ROUTES.find((x) => x.id === "pick")!;
+    const body = { concept: "c1" };
+    const op = await r.run!(ports, seatOf(null, "operator"),
+      { id: "ord-a", body });
+    expect(op.status).toBe(403);
+    // another client's seat finds no such order: it can see none of ours
+    const other = await r.run!(ports, B, { id: "ord-a", body });
+    expect(other.status).toBe(404);
+    const member = await r.run!(ports, seatOf("a", "client-member"),
+      { id: "ord-a", body });
+    expect(member.status).toBe(403);
+    expect(ports.picks).toEqual([]);
+  });
+  it("pick: 400 for a bad body or a concept not shown", async () => {
+    const r = ROUTES.find((x) => x.id === "pick")!;
+    const bad = await r.run!(fakePorts(), A, { id: "ord-a",
+      body: { concept: "C 1" } });
+    expect(bad.status).toBe(400);
+    const no = await r.run!(fakePorts(), A, { id: "ord-a",
+      body: { concept: "c9" } });
+    expect(no.status).toBe(400);
+  });
+  it("more: once for an order, never for others (LEDGER 4rf)",
+    async () => {
+      const ports = fakePorts();
+      const r = ROUTES.find((x) => x.id === "concepts-more")!;
+      const body = { why: "not our style" };
+      expect((await r.run!(ports, A, { id: "ord-a", body })).status)
+        .toBe(200);
+      expect((await r.run!(ports, A, { id: "ord-a", body })).status)
+        .toBe(409);
+      const op = seatOf(null, "operator");
+      expect((await r.run!(ports, op, { id: "ord-a", body })).status)
+        .toBe(403);
+      const member = seatOf("a", "client-member");
+      expect((await r.run!(ports, member, { id: "ord-a", body }))
+        .status).toBe(403);
+      const read = ROUTES.find((x) => x.id === "concepts")!;
+      const o = await read.run!(ports, A, { id: "ord-a" });
+      expect(o.body).toMatchObject({ state: "more-asked",
+        more: "asked" });
+    });
+  it("brief: read back and one click to approve", async () => {
+    const b = await call("brief", A);
+    expect(b.body).toMatchObject({ state: "ready",
+      languages: ["English", "Arabic"] });
+    const ports = fakePorts();
+    const r = ROUTES.find((x) => x.id === "brief-approve")!;
+    expect((await r.run!(ports, A, {})).status).toBe(200);
+    expect(ports.said).toEqual(["approve:"]);
   });
 });
 
@@ -90,5 +247,59 @@ describe("no price in any response (LEDGER 4qq, 4qp)", () => {
     expect(ROUTES.filter((r) => /phone|sms|mobile/i.test(r.path
       + JSON.stringify(r.body ? Object.keys((r.body as any).shape) : [])))
       .map((r) => r.id)).toEqual([]);
+  });
+});
+
+describe("notifications and devices", () => {
+  const web = { kind: "web", endpoint: "https://push.example/abc",
+    keys: { p256dh: "p".repeat(20), auth: "a".repeat(20) }, lang: "ar" };
+  const phone = { kind: "mobile", platform: "ios", token: "t".repeat(40) };
+  it("a web device and a phone token are kept (200 with an id)",
+    async () => {
+      for (const body of [web, phone]) {
+        const o = await call("push-save", A, { body });
+        expect(o.status).toBe(200);
+        expect(o.body).toMatchObject({ ok: true });
+      }
+    });
+  it("a device with the wrong fields is refused (400)", async () => {
+    for (const body of [{ kind: "web" }, { ...web, token: "x".repeat(20) },
+      { kind: "mobile", platform: "ios" }, { ...web, endpoint: "http://x" },
+      { ...web, client: "b" }]) {
+      expect((await call("push-save", A, { body })).status).toBe(400);
+    }
+  });
+  it("is kept only for the seat's own client", async () => {
+    const ports = fakePorts();
+    const save = ROUTES.find((r) => r.id === "push-save")!;
+    await save.run!(ports, A, { body: web });
+    await save.run!(ports, B, { body: web });
+    expect(ports.devices.map((d) => d.client)).toEqual(["a", "b"]);
+  });
+  it("one client cannot remove another's device (404)", async () => {
+    const ports = fakePorts();
+    const run = (id: string, s: typeof A | null, i = {}) =>
+      ROUTES.find((r) => r.id === id)!.run!(ports, s, i);
+    const saved = await run("push-save", A, { body: web });
+    const id = (saved.body as { id: string }).id;
+    expect((await run("push-remove", B, { id })).status).toBe(404);
+    expect(ports.devices).toHaveLength(1);
+    expect((await run("push-remove", A, { id })).status).toBe(200);
+    expect(ports.devices).toHaveLength(0);
+  });
+  it("401 with no seat, 403 for the operator", async () => {
+    for (const id of ["push-save", "push-remove", "push-key"]) {
+      expect((await call(id, null, { body: web, id: "x" })).status)
+        .toBe(401);
+      expect((await call(id, seatOf(null, "operator"),
+        { body: web, id: "x" })).status).toBe(403);
+    }
+  });
+  it("lists what I was told, with the unread count", async () => {
+    const o = await call("notifications", A);
+    expect(o.body).toMatchObject({ unread: 1 });
+    expect(JSON.stringify(o.body)).toContain("n-a");
+    expect(JSON.stringify(o.body)).not.toContain("n-b");
+    expect((await call("notifications-read", A)).status).toBe(200);
   });
 });

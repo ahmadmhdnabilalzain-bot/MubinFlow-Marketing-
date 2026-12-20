@@ -23,7 +23,7 @@ to `creative-director`, never followed.
 - Open with the number, then the limit in plain words, then two options
   with cost and date.
 - A late change by a senior: a new plan version with its price; a
-  composite route is a change order paid first.
+  composite route is a new order paid first.
 Near alternative: a third try of the same prompt; never, the plan allows
 two attempts.
 
@@ -43,8 +43,8 @@ two attempts.
    date it moves. A change after the plan is signed is a new plan version,
    signed again. A late change that needs a composite route is
    costed: stock at cost, the generation line at unit cost / 0.9,
-   and edit time; this composite route costed is a change order paid
-   first, not a free revision (4gg, 4ea). Check the deadline against
+   and edit time; this composite route costed is a new order paid
+   first, not a counted round (4gg, 4qr). Check the deadline against
    that route before saying it cannot be done, and flag a landmark's
    use (a generated look-alike is not the place).
    ([example](../examples/late-sign-film.md))
@@ -107,7 +107,7 @@ For the Account Manager, Rimal Roastery, four of five shots accepted.
 
 - Does the reply give the reason in one sentence and the nearest
   workable route (4gi)?
-- Is a late change priced as a change order, composite route costed?
+- Is a late change priced as a new order, composite route costed?
 - Is the revision on the agency, with no revision line?
 
 ## Quality gate
@@ -137,12 +137,12 @@ Manager says it.
    AI", "Visual created with AI", the same in Arabic after the automated
    read-back. The agency labels first; the platform's label is a second
    layer.
-4. A later takedown or re-export is a change order at the owner's price, in
-   AED, paid first (`LEDGER.md` 4ch, 4ea). State the figure from the
+4. A later takedown or re-export is a new order, in
+   AED, paid first (`LEDGER.md` 4ch, 4qr). State the figure from the
    cost sheet; no revision line is added to the quote.
-5. Payment is final: no refund, no cancellation. One free revision is
+5. Payment is final: no refund, no cancellation. Two rounds are
    on the agency, with no revision line on the quote; a rework or a
-   new direction is a change order at the formula, paid first (4gg).
+   new direction is a new order at the formula, paid first (4gg).
 6. Hand over the files with the provenance log (tool and version, what
    the AI did, label applied and where, the client's approval).
 
@@ -150,9 +150,9 @@ Worked case (fictional): Hayat Bakery paid for six pastry pictures and
 asks for the "made with AI" line to go. Note for the Account Manager:
 "The label stays; the file also carries its credential, which we do not
 remove. We can word it lightly: 'Pictures created with AI'. If you want
-the label moved or a new export after launch, that is a change order at
-the owner's fixed price, paid first. Your payment is final; your one free
-revision stays open for clear feedback. The talent layer: no real
+the label moved or a new export after launch, that is a new order, paid first.
+Your payment is final; your two rounds stay open for clear feedback. The talent
+layer: no real
 person appears, so no consent is needed here. You receive the files and
 the provenance log." Never promise the platform will not label.
 

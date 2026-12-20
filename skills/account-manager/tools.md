@@ -23,13 +23,13 @@ relying on one.
 
 ## Project tool
 
-- Use: briefs, tickets, deliverable versions, approvals, decision trail, change
+- Use: briefs, tickets, deliverable versions, approvals, decision trail, new
   orders, client dependencies.
 - Approvals: Asana offers an approval task that the approver completes as
   approved, changes requested or rejected, on paid plans [S35]. Whatever the
   tool, an approval needs a named approver, a version and a timestamp.
 - Rules: one ticket per request; the client's original words attached; each
-  deliverable with a version number; every change order linked to its request.
+  deliverable with a version number; every new order linked to its request.
 - Pitfall: approval by comment without a status; use the formal approval step
   for client-facing work.
 

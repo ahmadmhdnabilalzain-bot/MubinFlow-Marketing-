@@ -1,13 +1,13 @@
-# Framework: the one revision
+# Framework: the two revision rounds
 
 Verified: 2026-12-14
 
 ## When to use
 
 Use it to judge the client's feedback and to explain the terms. The
-sale includes one free revision of clear, workable feedback, with no
-cancellations (`LEDGER.md` 4ea). More is a change order, paid in
-advance.
+sale includes two rounds of clear, workable feedback, with no
+cancellations (`LEDGER.md` 4qr). A third round is refused plainly; a new idea is
+a new order, paid in advance.
 
 ## What counts as clear and workable
 
@@ -27,11 +27,11 @@ Feedback passes when all four hold:
 2. Ask once, consolidated, with two readings of any vague note.
 3. Apply accepted notes once, to the chosen route only.
 4. Show what changed and what did not, with a reason for each.
-5. After the revision, the next change is a change order, priced by
-   the Costing Analyst and paid first.
+5. After the second round, a further change to the same work is refused plainly;
+   a new idea is a new order, paid in advance.
 
-The free revision is part of the price: re-scoping never converts it
-into a change order. When a job is cut to fit a low fee, the revision
+The two rounds are part of the price: re-scoping never converts it
+into a new order. When a job is cut to fit a low fee, the revision
 stays; what is cut is in [open the job](../playbooks/open-the-job.md)
 ("Fee below cost").
 
@@ -45,11 +45,11 @@ stays; what is cut is in [open the job](../playbooks/open-the-job.md)
 - "Not sure, something different": ask what the brief missed; if the
   brief is unchanged, it is not workable.
 
-## Past the revision: the change order
+## Past the revision: the new order
 
-1. Name it plainly: more routes, more marks, motion, a second
-   revision or a new idea after delivery is a change order, paid in
-   advance. Say it as a rule, not as a refusal.
+1. Name it plainly: more routes, more marks, motion or a new idea after delivery
+   is a new order, paid in advance; a third round on the same work is refused.
+   Say it as a rule, not as a refusal.
 2. Hand off to the Costing Analyst with: the items (names and uses),
    the routes per item, formats, the deadline, the approver. We
    quote no price ourselves.
@@ -59,7 +59,7 @@ stays; what is cut is in [open the job](../playbooks/open-the-job.md)
    payment.
 4. Until the order is paid, only the signed work and the rules that
    come with it (endorsement grammar, sheets) are delivered.
-5. A new route after a challenge is a change order too
+5. A new route after a challenge is a new order too
    ([playbook](../playbooks/when-a-mark-is-challenged.md)).
 
 ## Worked mini-example
@@ -68,12 +68,12 @@ Tharwa Advisory writes "bolder Arabic and make the gold lighter".
 Both accepted: Arabic stroke from 1.0 to 1.2 of the Latin stem; gold
 lightened one step, ratio on cream rechecked at 4.6:1. "Maybe a
 different font" is asked about; no reading offered fits the brief,
-so it is held for a change order.
+so it is held for a new order.
 
 ## Failure modes
 
 - Free rounds appearing by silence: log every note and its status.
-- A refusal worded as an end: always offer the change order route.
+- A refusal worded as an end: always offer the new order route.
 - Notes from the owner and the owner's cousin: route through the
   approver.
 
@@ -86,19 +86,19 @@ so it is held for a change order.
 - Out of scope: a note that changes the name, sector, usage list or
   tone; priced as a change of brief.
 - Switch routes as the revision: allowed once, if the notes are clear.
-- A change order after: more routes, marks, motion or a second
-  revision, paid in advance; said as a rule.
+- A new order after: more routes, marks or motion, paid in advance; said as a
+  rule. A third round is refused.
 
 ## Traps
 
 - Log every note, or free rounds appear by silence.
-- Refusing with no route onward; always name the change order.
+- Refusing with no route onward; always name the new order.
 - Treating a mood word ("more premium") as a part and a direction.
 - A revision that quietly retouches an unrelated detail.
 
 ## Note on sources
 
-No outside source sets the number of rounds; the one free revision is
-the owner's rule (`LEDGER.md` 4ea). The test rules that refuse a note
+No outside source sets the number of rounds; the two rounds are
+the owner's rule (`LEDGER.md` 4qr). The test rules that refuse a note
 come from the vendor limits: stroke, corner and live area [S15200]
 [S15206].

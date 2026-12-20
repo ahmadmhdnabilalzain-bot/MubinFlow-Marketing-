@@ -48,7 +48,7 @@ and again if the signature comes later.
 
 ## No contingency, no handling fee
 No contingency line on the sheet or in the proposal: an overrun is a
-change order against a quote. A shoot budget kept apart, if the
+new order against a quote. A shoot budget kept apart, if the
 client asks for one, may carry its own contingency line.
 
 No handling or production fee on the four shoot lines (38,000 +

@@ -6,7 +6,9 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { websiteOrderPort } from './lib/website-order-port.mjs';
+import { jobNumberOf, websiteOrderPort } from
+  './lib/website-order-port.mjs';
+import { BOUND } from './lib/website-steps.mjs';
 import { orderJobs } from '../packages/worker-service/src/website-order.ts';
 import { memoryRecords } from '../packages/worker-service/src/records.ts';
 import { queuedMessages } from
@@ -35,6 +37,12 @@ const ran = await orderJobs(env, { id: 'website-order', every: 'order',
 console.log('RAN', JSON.stringify(ran));
 console.log('STATE', JSON.stringify(await ports.websiteOrders.state(
   client, client)));
+const st = await ports.websiteOrders.state(client, client);
+const may = await ports.websiteOrders.maySpend(client, client, st.step);
+console.log('REPORT', JSON.stringify({ step: st.step,
+  bound: BOUND.includes(st.step), spend: may.ok ? 'allowed' : may.reason,
+  jobNumber: jobNumberOf(files[client], client),
+  stepsAhead: (st.ahead ?? []).length }));
 for (const m of await queuedMessages(records)) {
   console.log(`MSG [${m.kind}] EN: ${m.en}\n    AR: ${m.ar}`);
 }

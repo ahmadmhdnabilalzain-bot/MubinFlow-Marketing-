@@ -14,7 +14,8 @@ import {
 } from "@payroll/marketing-site-deploy";
 import { marketingLaunchProblems } from "@payroll/marketing/marketing";
 import { jobAct, jobOf } from "../src/server/data/mine-job";
-import { autoLiveCheck, buildName } from "../src/server/job-delivery";
+import { autoLiveCheck } from "../src/server/job-delivery";
+import { buildName } from "../src/server/job-delivery";
 import { payByEvent } from "../tests/pay-by-event";
 import { CLIENT, jobWorld } from "../tests/job-world";
 import {
@@ -87,7 +88,6 @@ async function main() {
     { ok: live.ok, folder: buildName(w.job) });
   log("5 the client says done: what is still wrong, or ready",
     await jobAct(w.owner, CLIENT, w.job, "checkConnected", form({})));
-  // the live check runs by itself (4qz): it reads the hosted domain
   const op = await autoLiveCheck(w.kit, CLIENT, w.job);
   log("6 live check read the folder the deploy wrote", op);
   log("7 launch problems", await marketingLaunchProblems(

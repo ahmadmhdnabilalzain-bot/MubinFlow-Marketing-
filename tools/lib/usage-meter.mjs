@@ -8,6 +8,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GOOGLE_HOSTS } from "./gemini-door.mjs";
 import {
+  anthropicActual, anthropicBatchActual, anthropicEstimate, BATCH_RESULTS,
+} from "./usage-anthropic.mjs";
+import {
   interactionAnswer, interactionImage, interactionIn, interactionModel,
   isInteractionsCreate, tableModel,
 } from "./usage-interactions.mjs";
@@ -25,6 +28,7 @@ export const PAID_HOSTS = {
   "api.higgsfield.ai": "higgsfield",
   "api.runpod.ai": "runpod", "api.runpod.io": "runpod",
   "rest.runpod.io": "runpod",
+  "api.anthropic.com": "anthropic",
 };
 /** What a call with no price row is estimated at, in micros. */
 export const FALLBACK_MICROS = {
@@ -72,6 +76,10 @@ export function readRequest(url, method, body) {
 
 /** Whether the request spends money, by the provider's own routes. */
 export function isPaid(r) {
+  if (r.provider === "anthropic") {
+    return r.method === "POST" ? r.path === "/v1/messages"
+      : r.method === "GET" && BATCH_RESULTS.test(r.path);
+  }
   if (r.method !== "POST") return false;
   switch (r.provider) {
     case "google": return isInteractionsCreate(r)
@@ -87,6 +95,9 @@ export function isPaid(r) {
 
 /** The model a request names. */
 export function modelOf(r) {
+  if (r.provider === "anthropic") {
+    return BATCH_RESULTS.test(r.path) ? "batch" : r.json?.model ?? "unknown";
+  }
   if (r.provider === "google") {
     if (isInteractionsCreate(r)) return interactionModel(r);
     return /\/models\/([^/:]+)/.exec(r.path)?.[1] ?? "unknown";
@@ -267,6 +278,9 @@ export function estimateCall(r) {
   if (r.provider === "google") e = googleEstimate(r, model);
   else if (r.provider === "elevenlabs") e = elevenEstimate(r, model);
   else if (r.provider === "fal") e = falEstimate(r, model);
+  else if (r.provider === "anthropic") {
+    e = anthropicEstimate(r, model, priceRow);
+  }
   else if (r.provider === "higgsfield") {
     e = perUnitEstimate(r, `higgsfield/${model}`, 5);
   } else e = runpodEstimate(r);
@@ -330,6 +344,12 @@ export function readAnswer(r, e, status, headers, body) {
     const a = isInteractionsCreate(r)
       ? interactionAnswer(e, j, priceRow, rowModel)
       : googleActual(r, e, j);
+    return { ...(a ?? { micros: null, units: e.units }), requestId };
+  }
+  if (r.provider === "anthropic") {
+    const a = BATCH_RESULTS.test(r.path)
+      ? anthropicBatchActual(Buffer.from(body).toString("utf8"), priceRow)
+      : anthropicActual(e, j, priceRow);
     return { ...(a ?? { micros: null, units: e.units }), requestId };
   }
   if (r.provider === "elevenlabs") {

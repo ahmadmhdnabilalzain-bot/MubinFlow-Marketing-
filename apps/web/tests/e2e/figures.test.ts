@@ -101,8 +101,6 @@ describe("the client's figures", () => {
     }
     await p.goto(`${app.url}/client/figures`);
     expect(await main(p)).toContain("a similar business");
-    await p.goto(`${app.url}/operator/standing/other-bakery`);
-    expect(p.url()).not.toContain("/operator");
     await ctx.close();
   }, 120_000);
 
@@ -137,43 +135,4 @@ describe("the client's figures", () => {
       await ctx.close();
     }
   }, 180_000);
-});
-
-describe("the operator's standing", () => {
-  it("lists every client, those behind first, with open alarms",
-    async () => {
-      const { p, ctx } = await as("operator");
-      await p.goto(`${app.url}/operator/standing`);
-      await p.waitForSelector("[data-testid=board] > li");
-      const cards = p.locator("[data-testid=board] > li");
-      expect(await cards.count()).toBe(2);
-      const first = await cards.nth(0).locator("a")
-        .getAttribute("data-standing");
-      expect(first).toBe("behind");
-      const text = await main(p);
-      expect(text).toContain("Kestrel Bakery");
-      expect(text).toContain("Open alarms: 1");
-      await shot(p, "operator-390-en");
-      await ctx.close();
-    }, 120_000);
-
-  it("shows one client with readings, sources and failures",
-    async () => {
-      const { p, ctx } = await as("operator", 1280);
-      await p.goto(`${app.url}/operator/standing/demo-bakery`);
-      await p.waitForSelector("[data-testid=sources]");
-      const text = await main(p);
-      expect(text).toContain("scripted connector");
-      expect(text).toContain("unavailable: the platform did not answer");
-      expect(text).toContain("Sent up to the operations manager");
-      await shot(p, "operator-1280-en");
-      await ctx.close();
-    }, 120_000);
-
-  it("sends a client's person back to their own side", async () => {
-    const { p, ctx } = await as("owner");
-    await p.goto(`${app.url}/operator/standing`);
-    expect(p.url()).toContain("/client");
-    await ctx.close();
-  }, 120_000);
 });

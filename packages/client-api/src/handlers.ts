@@ -3,8 +3,9 @@
 // the web pages call the same ones (LEDGER 4qu).
 import type { z } from "zod";
 import {
-  Accounts, AnswerBody, Done, Home, Me, MessageBody, Messages, Notes,
-  OrderDetail, Orders, Questions, Reports,
+  Accounts, AnswerBody, Brief, Concepts, Done, Home, Marked, Me, MessageBody,
+  Messages, MoreBody, Notes, Notifications, OrderDetail, Orders, PickBody,
+  PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports,
 } from "./schemas";
 import type { ApiSeat, ClientApiPorts, HistoryRow, Res } from "./ports";
 
@@ -15,7 +16,9 @@ const fail = (status: number, code: string, message: string): Out =>
 
 const STATUS: Record<string, number> = { "wrong-role": 403,
   "not-permitted": 403, "not-found": 404, "no-job": 404,
-  "bad-input": 400 };
+  "bad-input": 400, "already-picked": 409, "locked": 409,
+  "not-shown": 400, "unpaid": 409,
+  "already-asked": 409, "nothing-to-refuse": 409 };
 const refuse = (r: { code: string; message: string }): Out =>
   fail(STATUS[r.code] ?? 403, r.code, r.message);
 
@@ -159,9 +162,16 @@ export const accounts: H = (p, seat) => asClient(p, seat,
   });
 
 export const messages: H = (p, seat) => asClient(p, seat,
-  async (s, c) => give(Messages, { chat: await p.chat(s, c) }));
+  async (s, c) => {
+    const [t, chat] = await Promise.all([p.thread(s, c), p.chat(s, c)]);
+    if (!t.ok) return refuse(t);
+    const { entries, unread, reply } = t.value;
+    return give(Messages, { entries, unread, reply, chat: chat && {
+      status: chat.status, ready: chat.ready, notice: chat.notice,
+      turns: chat.turns } });
+  });
 
-/** One word to the chat: the same act the chat page's action runs. */
+/** One word to the intake chat: the same act the chat page runs. */
 export const say = (kind: "reply" | "confirm"): H =>
   (p, seat, input) => asClient(p, seat, async (s, c) => {
     const b = MessageBody.safeParse(input.body);
@@ -171,7 +181,111 @@ export const say = (kind: "reply" | "confirm"): H =>
       r.code ?? "refused", r.message ?? "that was not accepted");
   });
 
+/** A reply in the thread: to the chat that takes one now, or to the
+ * chat the body names when that one takes it. */
+export const reply: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const b = ReplyBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "say something");
+    const t = await p.thread(s, c);
+    if (!t.ok) return refuse(t);
+    const to = b.data.chat ? { chat: b.data.chat, job: b.data.job }
+      : t.value.reply && { chat: t.value.reply.chat,
+        job: t.value.reply.job ?? undefined };
+    if (!to) return fail(409, "not-open",
+      "no chat takes a reply just now");
+    const r = await p.reply(s, c, to, b.data.text);
+    return r.ok ? give(Done, { ok: true }) : fail(409, r.code,
+      r.message);
+  });
+
+export const read: H = (p, seat) => asClient(p, seat, async (s, c) => {
+  const r = await p.markThreadRead(s, c);
+  return r.ok ? give(Marked, { ok: true, marked: r.value.marked })
+    : refuse(r);
+});
+
 export const notes: H = (p, seat) => asClient(p, seat, async (s, c) => {
   const r = await p.notes(s, c);
   return r.ok ? give(Notes, r.value) : refuse(r);
 });
+
+/** A device says yes: always for the seat's own client. */
+export const pushSave: H = (p, seat, input) =>
+  asClient(p, seat, async (s, c) => {
+    const b = PushBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "the device is wrong");
+    const r = await p.pushSave(s, c, b.data);
+    return r.ok ? give(PushSaved, { ok: true, id: r.value.id })
+      : refuse(r);
+  });
+
+export const pushRemove: H = (p, seat, input) =>
+  asClient(p, seat, async (s, c) => {
+    const r = await p.pushRemove(s, c, input.id ?? "");
+    return r.ok ? give(Done, { ok: true }) : refuse(r);
+  });
+
+export const pushKey: H = (p, seat) => asClient(p, seat, async () => {
+  const key = await p.pushKey();
+  return key ? give(PushKey, { key })
+    : fail(503, "push-off", "notifications are not switched on");
+});
+
+export const notifications: H = (p, seat) => asClient(p, seat,
+  async (s, c) => {
+    const r = await p.inbox(s, c);
+    return r.ok ? give(Notifications, r.value) : refuse(r);
+  });
+
+export const notificationsRead: H = (p, seat) => asClient(p, seat,
+  async (s, c) => {
+    const r = await p.markRead(s, c);
+    return r.ok ? give(Done, { ok: true }) : refuse(r);
+  });
+
+/** The concept previews of one order of the seat's own client. */
+export const concepts: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const r = await p.concepts(s, c, String(input.id ?? ""));
+    if (!r.ok) return refuse(r);
+    const v = r.value;
+    const state = v.pick ? "picked" as const
+      : v.more === "asked" ? "more-asked" as const
+        : v.concepts.length > 0 ? "ready" as const : "none" as const;
+    return give(Concepts, { ...v, state });
+  });
+
+/** The client's own pick. The port refuses anyone but the client's
+ * owner; the filed record names the client as the actor. */
+export const pickConcept: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const b = PickBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "pick one concept");
+    const r = await p.pickConcept(s, c, String(input.id ?? ""),
+      { concept: b.data.concept, comments: b.data.comments ?? "" });
+    return r.ok ? give(Done, { ok: true }) : refuse(r);
+  });
+
+/** The confirmed brief read back, and the one click to approve it. */
+export const brief: H = (p, seat) => asClient(p, seat, async (s, c) => {
+  const r = await p.brief(s, c);
+  return r.ok ? give(Brief, r.value) : refuse(r);
+});
+
+export const approveBrief: H = (p, seat) => asClient(p, seat,
+  async (s, c) => {
+    const r = await p.say(s, c, "approve", "");
+    return r.ok ? give(Done, { ok: true }) : fail(409,
+      r.code ?? "refused", r.message ?? "that was not accepted");
+  });
+
+/** "None of these": one more set of five, once for an order. */
+export const moreConcepts: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const b = MoreBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "the words are wrong");
+    const r = await p.moreConcepts(s, c, String(input.id ?? ""),
+      b.data.why ?? "");
+    return r.ok ? give(Done, { ok: true }) : refuse(r);
+  });

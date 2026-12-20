@@ -23,22 +23,30 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(raw, a.order)' },
   { file: 'tools/concept-bench.mjs', call: 'blind bench (command)',
     needle: 'orderAsk(raw, a.order)' },
+  { file: 'tools/lib/approval-seats.mjs', call: 'approval seats (4rd)',
+    needle: 'orderAsk(call, order)' },
   { file: 'tools/media-review.mjs', call: 'media review',
     needle: 'orderAsk(claudeAsk, a.order)' },
 ];
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/client-flow-commands.mjs',
+    why: 'the read-back seat sees only the signed brief and its '
+      + 'amendments, never the order context, by design' },
   { file: 'tools/lib/floor-run.mjs',
     why: 'shared helpers of the floor tools; they ask nothing themselves' },
-  { file: 'tools/lib/bar-fresh.mjs',
-    why: 'the blind bar test baseline (4qn): deliberately no order, '
-      + 'pack or rule, only what a person would paste' },
-  { file: 'tools/lib/bar-judge.mjs',
-    why: 'the blind bar test judge (4qn): sees two unlabelled makes, '
-      + 'no order, pack or rule' },
+  { file: 'tools/lib/concept-distinct-paid.mjs',
+    why: 'the blind pairwise judge sees two concepts\' fields and no '
+      + 'order context, by design (4rf)' },
   { file: 'tools/lib/reference-consumers.mjs',
     why: 'a list of paid calls the references check scans for' },
+  { file: 'tools/lib/bar-fresh.mjs',
+    why: 'the blind bar test: a fresh model sees only the site and the '
+      + 'client\'s own words, and no order context, by design (4qn)' },
+  { file: 'tools/lib/bar-judge.mjs',
+    why: 'the blind bar comparison: sets are shuffled and stripped of '
+      + 'every mark of their maker, so no order context may reach it' },
   ...['cursors-beat', 'effects-beat', 'interface-beat', 'logo-beat',
     'mockup-beat', 'pack-beat', 'shaders-beat', 'templates-beat',
     'props-judge', 'scenes-judge', 'effects-imagery-judge'].map((n) => ({

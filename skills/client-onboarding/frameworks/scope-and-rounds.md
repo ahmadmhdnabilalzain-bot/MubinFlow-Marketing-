@@ -4,7 +4,8 @@ Verified: 2026-12-10. Use in the scope check, after the terms are
 accepted and before the plan is approved. The aim: the brief, the
 proposal and the accepted terms say the same thing about what is
 delivered, how many times it may be revised, who approves it and from
-when. Legal wording, price and terms are never yours (see
+when. Legal wording and terms are never yours, and prices are parked (never
+quote one) (see
 [the scope check](../playbooks/contract-scope-handoff.md)); you compare
 and report differences.
 
@@ -36,7 +37,7 @@ a cell with no source says "Not known:" and who is asked.
 | Service and channel | proposal | Instagram posts, Meta ads |
 | Deliverable count per month | proposal | 8 posts, 4 stories sets |
 | Languages | proposal, brief | English and Arabic |
-| Rounds per deliverable | proposal | one free revision |
+| Rounds per deliverable | proposal | two revision rounds |
 | Round clock | proposal | feedback within 3 working days |
 | Approver and turnaround | set-up screen | Dr Reem, 24 h |
 | Term and start date | terms record | 6 months from plan approval |
@@ -66,28 +67,28 @@ additions to it [judgment].
    deliverable is sent and stops when the approver's feedback arrives;
    silence beyond the stated window means nothing goes out, never
    "approved" [judgment].
-4. **Round limit reached**: the next round is a change order, not a
-   favour. A senior says so at kick-off, in the client's tone, before
+4. **Round limit reached**: two rounds per order; a third is refused plainly,
+   not given as a favour. A senior says so at kick-off, in the client's tone,
+   before
    the first deliverable (see the
    [kick-off script](../playbooks/kickoff-meeting.md)).
 5. **Approval from the wrong person**: an approval counts only from
    the named approver or a named deputy; record who, when and where
    the proof is.
 
-## Price and revision rules (owner rules; you quote them, you never set them)
+## Price and revision rules (owner rules; you state them, you never set them)
 
-- Price is the owner's fixed price, in AED. Hours data
-  inform capacity and cost, never the price. No discount, no margin
-  floor, no retention offer.
-- If internal hours show a cost the sheet leaves out (onboarding time
-  itself), flag it to the account manager as a cost line to add to the
-  sheet, with the evidence. Never put it in a quote yourself.
-- One free revision with clear, workable feedback, inside the signed
-  brief. A new direction or a reopened brief is a change order at the owner's
-  price, paid before work starts.
+- Pricing is parked (4qq): never quote or hint at a price. Every price
+  comes from the set price list once the owner sets it; nobody sets or
+  adjusts one by hand (4qy). The client pays the full amount in
+  advance, with no deposit (4qs); payment is confirmed automatically by
+  the provider and nobody marks an order paid (4qx).
+- Every order includes two revision rounds, with clear, workable
+  feedback inside the signed brief (4qr). The client is told up front.
+  A third round is refused plainly; a new direction is a new order.
 - No cancellations and no refund of work in progress. Where a law gives
   the client a right, the law prevails [judgment].
-- For any price or revision question: quote the rule, then pass to the
+- For any price or revision question: state the rule, then pass to the
   account manager.
 
 ### A new decision-maker reopens a signed brief
@@ -96,9 +97,10 @@ additions to it [judgment].
    log the request with its date, change nothing yet.
 2. Separate clarify from reopen. A clarify explains what the signed
    brief already says; a reopen changes goal, scope or direction.
-3. Apply the free revision to clear, workable feedback on delivered
-   work, once.
-4. Quote the rest as a change order at the owner's price, paid first.
+3. Apply a counted revision round (of the two) to clear, workable feedback on
+   delivered work.
+4. Treat the rest as a new order from the set price list, paid in full first; no
+   new order, no price adjustment (4qy).
 5. No refund of work done or in progress.
 6. Tell the account manager of the risk of losing the client, with
    the quoted lines, so the account manager decides how to hold them.
@@ -126,15 +128,15 @@ Onboarding does not price or write a change. When the client asks for
 something outside the grid, or a gap appears between the three
 documents, log the request in Open items with the line it breaks, and
 send it to the account manager, whose scope-change playbook (file
-`playbooks/scope-change`, plain text) classifies the request, measures
-hours and price, writes the change order and carries the client's
-approval. The managing director signs off every change order before it
-reaches the client. Never answer "yes" or "no" in a message, and never
+`playbooks/scope-change`, plain text) classifies the request and
+routes it: inside the signed brief it is a counted round; outside it
+is a new order the client places and pays for in advance. There are no
+new orders. Never answer "yes" or "no" in a message, and never
 agree a price. A reply that holds the line and keeps goodwill:
 
 > "Thank you, Faisal: noted, and we can look at it. It sits outside
 > the current scope, so I have passed it to the account manager, who
-> will come back with time and cost today."
+> will come back to you today."
 
 ## Common failures and how to catch them
 
@@ -155,18 +157,18 @@ Al Ain Google Business Profile posts and quick landing page changes".
 Grid check: Business Profile posts and landing page edits are not in
 the proposal; neither is a round count for reports. Action: log two
 requests in Open items quoting the proposal's service list; send to
-the account manager; hold the work; tell the client that a quote
-follows. Not agreed in the reply.
+the account manager; hold the work; tell the client the account manager will
+reply. Nothing is agreed or priced in the reply.
 
 ## Choosing
 
 - Brief, proposal and terms agree: confirm and proceed.
 - A difference in rounds or approver: report it to the account manager
   in one note; never change wording yourself.
-- Client assumes more than stated: record, do not argue; the account
-  manager prices it as a change.
-- Unlimited rounds asked: the stated rounds stand; offer extras as
-  priced add-ons.
+- Client assumes more than stated: record, do not argue; the account manager
+  routes it as a new order.
+- Unlimited rounds asked: the stated two rounds stand; a third is refused
+  plainly.
 
 ## Traps
 

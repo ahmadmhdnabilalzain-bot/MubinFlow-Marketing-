@@ -83,8 +83,8 @@ Request types for a package (starting set):
 - information (a number, a file): response only
 - access (add or remove a user, ad account): see
   [access management](../../frameworks/access-management.md)
-- change to scope (a new channel): goes to a change order
-  ([scope and change orders](../../playbooks/scope-and-change-orders.md))
+- change to scope (a new channel): goes to a new order
+  ([scope and new orders](../../playbooks/scope-and-change-orders.md))
 - incident (live error): severity rules, always first
 
 Clock rules: the clock starts when a complete request reaches the
@@ -114,7 +114,7 @@ problem log when the same fault appears three times; catalogue when
 requests are mixed and the clock disputes recur. Does not fit: a
 review for every small slip (set the trigger; track small ones by
 count); a budget with no measure behind it (measure first); a
-catalogue for one-off projects (the plan and change order cover it).
+catalogue for one-off projects (the plan and new order cover it).
 Near alternative: a formal ITIL framework adoption. Why not: the
 practices above carry the useful parts at the agency's size, and a
 full framework needs a team to run it. Near alternative: ad hoc

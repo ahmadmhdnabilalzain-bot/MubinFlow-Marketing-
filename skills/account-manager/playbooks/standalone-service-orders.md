@@ -2,7 +2,7 @@
 
 ## Trigger
 A client asks for a website, a logo or a company profile and kit on
-its own (LEDGER 4dw, 4ea), or sends revision feedback on one.
+its own (LEDGER 4dw, 4qr), or sends revision feedback on one.
 
 ## The service list the client is offered (LEDGER 4gk, 4gq)
 UGC content, website design, SEO, logo and brand identity and the
@@ -24,8 +24,8 @@ price; the terms of the order; the delivered items.
    items are asked at once, by date, never guessed. Done when the
    costing analyst has a whole inquiry.
 2. Show the estimate and the terms together: payment in full in
-   advance, no cancellation, one revision of clear feedback, more as
-   a change order. Done when the client owner has both on one screen.
+   advance, no cancellation, two revision rounds of clear feedback, more as
+   a new order. Done when the client owner has both on one screen.
 3. The client owner accepts the terms and pays through the
    `pay-for-service` release. Nothing is made before the charge has
    succeeded; you only read and draft until then.
@@ -35,11 +35,11 @@ price; the terms of the order; the delivered items.
    passes.
 5. A vague point goes back to the client with a plain question and a
    date. A new direction, a full rework or a change to the brief is
-   not a revision: write the change order (the costing analyst's
+   not a revision: write the new order (the costing analyst's
    price is asked through the operations manager) and tell the
    client it is paid before work starts.
 6. Count the round only when it starts. One round is sold; a second
-   is a change order.
+   is a new order.
 
 ## Decision points
 - The client says the work is not what was meant: compare it with
@@ -47,7 +47,7 @@ price; the terms of the order; the delivered items.
 - A refund or credit is asked for: there is none (LEDGER 4no). Show
   the client the chat record of what they chose and asked for, say
   the price held one minor revision, and offer that revision or a
-  paid change order. If the client says a law gives them a right,
+  paid new order. If the client says a law gives them a right,
   pass the facts to the managing director; promise nothing.
 
 ## Quality gate
@@ -72,4 +72,4 @@ Ten minutes to check a round; thirty to take an inquiry.
 - Client wants several: offer each on its own and a package option;
   each priced by its own formula.
 - Revision on a standalone order: within the stated rounds, else a
-  change order.
+  new order.

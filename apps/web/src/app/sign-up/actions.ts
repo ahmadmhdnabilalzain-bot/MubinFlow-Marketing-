@@ -1,8 +1,10 @@
 "use server";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cookiePath } from "../../lib/base-path";
 import { kit } from "../../server/host";
+import { clientIp } from "../../server/rate-limit";
+import { signupWait } from "../../server/signup-limits";
 import { SESSION_COOKIE } from "../../server/seat";
 import { signupWorld } from "../../server/signup";
 
@@ -13,7 +15,11 @@ const back = (q: Record<string, string>) =>
 /** Step 1: send a code to the address. */
 export async function sendCode(form: FormData) {
   const w = await signupWorld();
-  const r = await w.flow.start(text(form, "email"));
+  const email = text(form, "email");
+  if (signupWait("start", email, clientIp(await headers()))) {
+    return back({ error: "too-many" });
+  }
+  const r = await w.flow.start(email);
   if (!r.ok) back({ error: r.code });
   else back({ step: "code", proof: r.proof });
 }
@@ -22,9 +28,12 @@ export async function sendCode(form: FormData) {
 export async function checkCode(form: FormData) {
   const w = await signupWorld();
   const proof = text(form, "proof");
+  if (signupWait("check", proof, clientIp(await headers()))) {
+    return back({ step: "code", proof, error: "too-many" });
+  }
   const r = await w.flow.confirm(proof, text(form, "code"));
   if (!r.ok) back({ step: "code", proof, error: r.code });
-  else back({ step: "business", email: r.email });
+  else back({ step: "business", email: r.email, proof });
 }
 
 /** Step 3: the business, and the two acceptances. The client is made
@@ -33,11 +42,12 @@ export async function finish(form: FormData) {
   const w = await signupWorld();
   const email = text(form, "email");
   const ok = form.get("accept") === "on";
-  const r = await w.flow.complete({ email,
+  const r = await w.flow.complete({ email, proof: text(form, "proof"),
     business: text(form, "business"), mobile: text(form, "mobile"),
     terms: ok ? text(form, "terms") : "",
     privacy: ok ? text(form, "privacy") : "" });
-  if (!r.ok) return back({ step: "business", email, error: r.code });
+  if (!r.ok) return back({ step: "business", email,
+    proof: text(form, "proof"), error: r.code });
   await w.flow.startStudy(r.client);
   const owner = { ...r.owner, role: "client-owner" as const };
   // a client is opened for the walk once it has a profile; this is
@@ -45,7 +55,8 @@ export async function finish(form: FormData) {
   await (await kit()).prod?.openClient(r.client, owner);
   const s = (await kit()).signIn({ key: r.owner.userId, client: r.client,
     signer: { ...r.owner, role: "client-owner" } });
-  if (!s.ok) return back({ step: "business", email, error: "other" });
+  if (!s.ok) return back({ step: "business", email,
+    proof: text(form, "proof"), error: "other" });
   (await cookies()).set(SESSION_COOKIE, s.session, { httpOnly: true,
     sameSite: "lax", secure: process.env.NODE_ENV === "production",
     path: cookiePath(), maxAge: 60 * 60 * 12 });

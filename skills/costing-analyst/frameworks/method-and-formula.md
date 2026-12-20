@@ -70,9 +70,8 @@ price, so there is no flag.
   a stated assumption (the 90% pass rate), so the client's price
   moves only when the package does.
 - Floors a small package: a small mix prices small.
-- Adds a line for the one free revision: it is on the agency and the
-  fixed price covers it (LEDGER 4gg); an extra round is a change order, paid
-  first, and its own line.
+- Adds a line for the two rounds: it is on the agency and the
+  fixed price covers it (LEDGER 4gg); a third round is refused plainly.
 - Costs on a stated average post: a film costs several times a
   picture on the worked sheets; use the mix.
 

@@ -1,0 +1,41 @@
+=== full run: thread, unread, download (cookie and bearer), other client ===
+scheduler: [{"job":"C-0012-J001","ran":true,"passed":true}]
+run: client kestrel-bakery, job C-0012-J001, http://localhost:3142
+delivery sha256 51a8f726bde201116459a52fa4d8c86da668b87b68eea66e2027f41edf74a0a0 (871 bytes)
+en phone: dir=ltr unread="4 new" entries=intake,intake,intake,delivery,adjust,adjust,reminder,site-live
+en phone: after opening, unread badges = 1
+app-judge checks en phone: {"fail":0,"warn":0}
+owner: clicked Download -> C-0012-J001-v1.zip, sha256 matches the delivery record
+owner: GET download -> 200 application/zip
+en desktop: dir=ltr unread="1 new" entries=intake,intake,intake,delivery,adjust,adjust,reminder,site-live
+en desktop: after opening, unread badges = 1
+app-judge checks en desktop: {"fail":0,"warn":0}
+ar phone: dir=rtl unread="1 جديدة" entries=intake,intake,intake,delivery,adjust,adjust,reminder,site-live
+ar phone: after opening, unread badges = 1
+app-judge checks ar phone: {"fail":0,"warn":0}
+ar desktop: dir=rtl unread="1 جديدة" entries=intake,intake,intake,delivery,adjust,adjust,reminder,site-live
+ar desktop: after opening, unread badges = 1
+app-judge checks ar desktop: {"fail":0,"warn":0}
+bearer (owner, no cookie): GET download -> 200 sha256 matches the delivery record
+bearer (other client): GET download -> 404
+bearer (none): GET download -> 401
+bearer GET /messages -> 200, 8 entries (intake,delivery,adjust,reminder,site-live)
+not signed in: GET download -> 401
+other client (olive-cafe) signed in: GET C-0012-J001 v1 -> 404 (9 bytes)
+other client's thread entries: 0
+
+=== SCENARIO=intake: a reply reaches the real intake agent (MARKETING_CHAT_MODEL=sonnet) ===
+scheduler: [{"job":"C-0012-J001","ran":true,"passed":true}]
+run: client kestrel-bakery, job C-0012-J001, http://localhost:3142
+delivery sha256 51a8f726bde201116459a52fa4d8c86da668b87b68eea66e2027f41edf74a0a0 (871 bytes)
+intake reply sent: "We sell sourdough and cakes, and want orders by WhatsApp."
+intake entries 3 -> 5; page notice: ["Kept.","Rendering...","Messages\n2 new"]
+intake last entry: Agent · Website chat New Thank you, a family bakery in Dubai sounds lovely. I have your contact as Kestrel Bakery, +971500000000. Is that right? Do you have a website today? If yes, what is the address? If not, just say none. 20 Dec 2026, 08:29
+
+=== SCENARIO=adjust: a reply reaches the real adjustment agent ===
+scheduler: [{"job":"C-0012-J001","ran":true,"passed":true}]
+run: client kestrel-bakery, job C-0012-J001, http://localhost:3142
+delivery sha256 51a8f726bde201116459a52fa4d8c86da668b87b68eea66e2027f41edf74a0a0 (871 bytes)
+adjust reply sent: "Please make the phone number in the header larger."
+adjust entries 2 -> 4; page notice: ["Kept.","Thank you. Your answers are in, and work has started.","Rendering...","Messages\n1 new"]
+adjust last entry: Agent · Changes to your website · C-0012-J001 New Thanks, that's clear. I'll make the phone number in the header larger. This would use one of your two rounds of changes. Shall I go ahead? 20 Dec 2026, 08:31

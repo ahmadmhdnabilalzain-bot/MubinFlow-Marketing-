@@ -99,8 +99,8 @@ Monthly, per client, from the log:
   (see [continuous improvement](../frameworks/continuous-improvement.md))
   and, if capacity is the cause, a capacity fix before the next signing.
 - Remedies are in the contract only. We offer no credit or discount
-  (4ch, 4ea): a miss is redone within the one free revision, or priced
-  as a change order, the owner's price. Operations prices; the Managing
+  (4ch, 4qr): a miss is redone within the two rounds, or priced
+  as a new order, the owner's price. Operations prices; the Managing
   Director decides.
 
 ## Set each target from the log, and name its attainment
@@ -146,8 +146,8 @@ A target and the percentile it came from are one number. State both.
 ## What we refuse to offer: a credit clause, and the cost of one
 
 We offer no credit, no discount and no refund for a service miss (4ch,
-4ea). A service miss is cured by redoing the work within the one free
-revision (4ea), or priced as a change order when it is a new
+4qr). A service miss is cured by redoing the work within the two rounds (4qr),
+or priced as a new order when it is a new
 direction; the price is the owner's fixed price. The arithmetic below
 shows why a buyer's credit clause is declined: it is a cost line that
 Operations prices from the log so the Managing Director can say no with
@@ -160,8 +160,8 @@ numbers. Counsel reads any clause a buyer proposes.
   is AED 5,500; 2.3 x 5,500 is about AED 12,800 a month: 23 per cent
   of the fee. At a 48 per cent delivery margin, margin is AED 26,400, so
   the credit takes about half of it.
-- Do not propose a cap or a credit. The remedy is the redo inside the
-  one free revision (4ea), or a change order priced at the owner's price. No
+- Do not propose a cap or a credit. The remedy is the redo inside the two rounds
+  (4qr), or a new order priced at the owner's price. No
   credit or discount. A clause a buyer insists on, and any wording that
   the Arabic text prevails, goes to counsel [S83].
 - Never write "guarantee", "99.9 per cent" or "no cap". 99.9 per cent

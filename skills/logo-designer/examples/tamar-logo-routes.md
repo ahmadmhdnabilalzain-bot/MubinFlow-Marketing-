@@ -45,7 +45,7 @@ avoid them.
 
 ## Choice
 
-- Chosen: none yet. The one revision round is not used.
+- Chosen: none yet. The two revision rounds are not used.
 
 ## Open items
 

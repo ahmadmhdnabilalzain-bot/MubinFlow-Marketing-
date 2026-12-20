@@ -47,7 +47,7 @@ holds the conversations and owns hiring, pay and disciplinary steps.
    without it. Test it by asking someone else to run the next weekly
    update from it.
 7. **Grow people**: pick one stretch task a quarter (a QBR section, a
-   change order, a bad-news call with you listening); agree what good
+   new order, a bad-news call with you listening); agree what good
    looks like first; debrief within a day.
 8. **Spot early signals**: late replies, absorbed extras, vague notes,
    missed pre-wires. A pattern in two weeks gets a written expectation

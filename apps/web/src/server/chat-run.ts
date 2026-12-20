@@ -1,6 +1,7 @@
 // The acts of the intake chat page (LEDGER 4lm), over the ports and
 // an agent: no cookie, no redirect, so a test can run them. The page's
 // action file adds the signed-in person and the answer in the address.
+import type { MarketingIntakeService } from "@payroll/contract";
 import {
   marketingIntakeChat, type MarketingIntakeAgent,
   type MarketingIntakeReader, type MarketingIntakeReviewer,
@@ -10,7 +11,7 @@ import {
 export type ChatPorts = Pick<MarketingPorts, "store" | "files" | "clock"
   | "site" | "publicFigures">;
 export type ChatAct =
-  | { kind: "start"; client: string; order: string }
+  | { kind: "start"; client: string; order: string; service?: string }
   | { kind: "reply"; client: string; text: string }
   | { kind: "upload"; client: string; text: string;
     files: { name: string; bytes: Uint8Array }[] }
@@ -38,7 +39,7 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
   a: ChatAct) {
   switch (a.kind) {
     case "start": return chat.start({ client: a.client, order: a.order,
-      service: "website" });
+      service: (a.service ?? "website") as MarketingIntakeService });
     case "reply": return chat.reply(a.client, a.text);
     case "upload": return chat.upload(a.client, a.files, a.text);
     case "confirm": return chat.confirm(a.client, a.text);
@@ -62,6 +63,7 @@ export async function chatView(ports: ChatPorts, client: string) {
   if (!r.ok) return null;
   const s = r.record;
   return { status: s.status, ready: s.ready, order: s.order,
+    service: s.service,
     scenario: s.scenario, uploads: s.uploads.map((u) => u.name),
     turns: s.turns.map((t) => ({ from: t.from, text: t.text })),
     notice: s.notice ?? null };

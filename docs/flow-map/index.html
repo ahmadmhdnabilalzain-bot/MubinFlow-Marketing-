@@ -194,15 +194,16 @@ marker-end="url(#arrow-ok)"/>
 <path class="edge next ok" d="M825,4924 V5069" marker-end="url(#arrow-ok)"/>
 <path class="edge loop ok" d="M700,5140.5 H693 V4953.5 H500"
 marker-end="url(#arrow-ok)"/>
-<text x="689" y="5041" class="l ok" text-anchor="end">free round: fixed,</text>
-<text x="689" y="5053" class="l ok" text-anchor="end">client looks again</text>
+<text x="689" y="5041" class="l ok" text-anchor="end">round: fixed,
+client</text>
+<text x="689" y="5053" class="l ok" text-anchor="end">looks again</text>
 <path class="edge no ok" d="M825,5212 V5353" marker-end="url(#arrow-ok)"/>
-<text x="833" y="5228" class="l ok" text-anchor="start">no: free round
+<text x="833" y="5228" class="l ok" text-anchor="start">no: both rounds
 used</text>
 <path class="edge loop ok" d="M700,5390 H685 V4959.5 H500"
 marker-end="url(#arrow-ok)"/>
-<text x="681" y="5168.75" class="l ok" text-anchor="end">round done after</text>
-<text x="681" y="5180.75" class="l ok" text-anchor="end">payment</text>
+<text x="681" y="5174.75" class="l ok" text-anchor="end">client may ask
+again</text>
 <path class="edge no ok" d="M375,5009 V5069" marker-end="url(#arrow-ok)"/>
 <text x="383" y="5025" class="l ok" text-anchor="start">no: final version
 agreed</text>
@@ -648,7 +649,7 @@ client</text>
 </g>
 <g id="n-free">
 <polygon class="shape ok" points="825,5069 950,5140.5 825,5212 700,5140.5"/>
-<text x="825" y="5116" class="t" text-anchor="middle">Free revision</text>
+<text x="825" y="5116" class="t" text-anchor="middle">Revision round</text>
 <text x="825" y="5132" class="t" text-anchor="middle">left?</text>
 <text x="825" y="5146" class="s" text-anchor="middle">web-developer</text>
 <text x="825" y="5159" class="s" text-anchor="middle">(sonnet-5-5)</text>
@@ -656,10 +657,9 @@ client</text>
 </g>
 <g id="n-corder">
 <rect class="shape ok" x="700" y="5353" width="250" height="74" rx="8"/>
-<text x="825" y="5372" class="t" text-anchor="middle">Change order: quote,
-client</text>
-<text x="825" y="5388" class="t" text-anchor="middle">pays, then the
-round</text>
+<text x="825" y="5372" class="t" text-anchor="middle">Outside the order:
+refused,</text>
+<text x="825" y="5388" class="t" text-anchor="middle">may be a new order</text>
 <text x="825" y="5402" class="s" text-anchor="middle">web-developer
 (sonnet-5-5)</text>
 <text x="825" y="5419" class="p ok" text-anchor="middle">proof: 1 requirement
@@ -1195,11 +1195,11 @@ concept only<br>
 <br>
 <code>test: tools/concept-preview.test.mjs</code>
 </li>
-<li class="ok">4qe: no owner-go without a standing preview, and only on a
-concept whose preview passed<br>
+<li class="ok">4qe, 4qp: no creative director sign-off without a standing
+preview, and one that passed<br>
 <code>tools/lib/preview-flow.mjs</code>
 <br>
-<code>export: goPreviewProblems</code>
+<code>export: signoffPreviewProblems</code>
 <br>
 <code>test: tools/concept-preview.test.mjs</code>
 </li>
@@ -1627,45 +1627,27 @@ limit<br>
 </ul>
 </details>
 <details>
-<summary class="">decision: Free revision left? &mdash; proven</summary>
+<summary class="">decision: Revision round left? &mdash; proven</summary>
 <ul>
-<li class="ok">4ea: one revision is free; once used, the form refuses and the
-chat routes to a change order<br>
-<code>packages/marketing/src/marketing/services/job-adjust.ts</code>
+<li class="ok">4qr, 4qy: two revision rounds are included; a third is refused
+(rounds-used), and nothing is priced: no change order is opened<br>
+<code>packages/marketing/src/marketing/services/job-delivery.ts</code>
 <br>
-<code>export: marketingAdjustmentRefusal</code>
+<code>export: marketingAdjustmentAsked</code>
 <br>
 <code>test: packages/marketing/tests/marketing/adjust-chat.test.ts</code>
 </li>
 </ul>
 </details>
 <details>
-<summary class="">step: Change order: quote, client pays, then the round &mdash;
+<summary class="">step: Outside the order: refused, may be a new order &mdash;
 proven</summary>
 <ul>
-<li class="ok">4ea, 4ml, 4mm: past the free round a change order is opened,
-quoted, paid and then worked; its price is the owner's and open<br>
-<code>packages/marketing/src/marketing/services/job-change-order.ts</code>
+<li class="ok">4qr, 4qy: two revision rounds are included; a third is refused
+(rounds-used), and nothing is priced: no change order is opened<br>
+<code>packages/marketing/src/marketing/services/job-delivery.ts</code>
 <br>
-<code>export: marketingChangeOrderOpen</code>
-<br>
-<code>test: packages/marketing/tests/marketing/adjust-chat.test.ts</code>
-<br>
-<code>packages/marketing/src/marketing/services/job-change-order.ts</code>
-<br>
-<code>export: marketingChangeOrderQuote</code>
-<br>
-<code>test: packages/marketing/tests/marketing/adjust-chat.test.ts</code>
-<br>
-<code>packages/marketing/src/marketing/services/job-change-order.ts</code>
-<br>
-<code>export: marketingChangeOrderPaid</code>
-<br>
-<code>test: packages/marketing/tests/marketing/adjust-chat.test.ts</code>
-<br>
-<code>packages/marketing/src/marketing/services/job-change-order.ts</code>
-<br>
-<code>export: marketingChangeOrderRound</code>
+<code>export: marketingAdjustmentAsked</code>
 <br>
 <code>test: packages/marketing/tests/marketing/adjust-chat.test.ts</code>
 </li>
@@ -2226,14 +2208,14 @@ limit<br>
 </ul>
 </details>
 <details>
-<summary class="">loop: free to changes: free round: fixed, client looks again
+<summary class="">loop: free to changes: round: fixed, client looks again
 &mdash; proven</summary>
 <ul>
-<li class="ok">4ea: one revision is free; once used, the form refuses and the
-chat routes to a change order<br>
-<code>packages/marketing/src/marketing/services/job-adjust.ts</code>
+<li class="ok">4qr, 4qy: two revision rounds are included; a third is refused
+(rounds-used), and nothing is priced: no change order is opened<br>
+<code>packages/marketing/src/marketing/services/job-delivery.ts</code>
 <br>
-<code>export: marketingAdjustmentRefusal</code>
+<code>export: marketingAdjustmentAsked</code>
 <br>
 <code>test: packages/marketing/tests/marketing/adjust-chat.test.ts</code>
 </li>
@@ -2248,46 +2230,28 @@ limit<br>
 </ul>
 </details>
 <details>
-<summary class="">no: free to corder: no: free round used &mdash;
+<summary class="">no: free to corder: no: both rounds used &mdash;
 proven</summary>
 <ul>
-<li class="ok">4ea: one revision is free; once used, the form refuses and the
-chat routes to a change order<br>
-<code>packages/marketing/src/marketing/services/job-adjust.ts</code>
+<li class="ok">4qr, 4qy: two revision rounds are included; a third is refused
+(rounds-used), and nothing is priced: no change order is opened<br>
+<code>packages/marketing/src/marketing/services/job-delivery.ts</code>
 <br>
-<code>export: marketingAdjustmentRefusal</code>
+<code>export: marketingAdjustmentAsked</code>
 <br>
 <code>test: packages/marketing/tests/marketing/adjust-chat.test.ts</code>
 </li>
 </ul>
 </details>
 <details>
-<summary class="">loop: corder to changes: round done after payment &mdash;
+<summary class="">loop: corder to changes: client may ask again &mdash;
 proven</summary>
 <ul>
-<li class="ok">4ea, 4ml, 4mm: past the free round a change order is opened,
-quoted, paid and then worked; its price is the owner's and open<br>
-<code>packages/marketing/src/marketing/services/job-change-order.ts</code>
+<li class="ok">4qr, 4qy: two revision rounds are included; a third is refused
+(rounds-used), and nothing is priced: no change order is opened<br>
+<code>packages/marketing/src/marketing/services/job-delivery.ts</code>
 <br>
-<code>export: marketingChangeOrderOpen</code>
-<br>
-<code>test: packages/marketing/tests/marketing/adjust-chat.test.ts</code>
-<br>
-<code>packages/marketing/src/marketing/services/job-change-order.ts</code>
-<br>
-<code>export: marketingChangeOrderQuote</code>
-<br>
-<code>test: packages/marketing/tests/marketing/adjust-chat.test.ts</code>
-<br>
-<code>packages/marketing/src/marketing/services/job-change-order.ts</code>
-<br>
-<code>export: marketingChangeOrderPaid</code>
-<br>
-<code>test: packages/marketing/tests/marketing/adjust-chat.test.ts</code>
-<br>
-<code>packages/marketing/src/marketing/services/job-change-order.ts</code>
-<br>
-<code>export: marketingChangeOrderRound</code>
+<code>export: marketingAdjustmentAsked</code>
 <br>
 <code>test: packages/marketing/tests/marketing/adjust-chat.test.ts</code>
 </li>
@@ -2656,9 +2620,9 @@ reference list and its concept; a fail goes back once, a second holds that
 concept only<br>
 <code>tools/lib/preview-run.mjs previewOne</code>
 </li>
-<li class="ok">4qe: no owner-go without a standing preview, and only on a
-concept whose preview passed<br>
-<code>tools/lib/preview-flow.mjs goPreviewProblems</code>
+<li class="ok">4qe, 4qp: no creative director sign-off without a standing
+preview, and one that passed<br>
+<code>tools/lib/preview-flow.mjs signoffPreviewProblems</code>
 </li>
 </ul>
 </div>
@@ -2675,7 +2639,7 @@ concept whose preview passed<br>
 <b>concept-preview</b> &rarr; pictures</div>
 <h3>Gates in code</h3>
 <span class="chip">promptFaults</span>
-<span class="chip">goPreviewProblems</span>
+<span class="chip">signoffPreviewProblems</span>
 <span class="chip">startProblems</span>
 <span class="chip">checkLifecycle</span>
 </div>

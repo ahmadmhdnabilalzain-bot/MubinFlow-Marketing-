@@ -1,0 +1,22 @@
+# Engine dry run on jobs/mubinflow-ae-site, 2026-12-20T03:41:51Z
+# node --import tsx tools/website-tick.mjs jobs/mubinflow-ae-site
+RAN [{"job":"website-order:mubinflow-ae-site","slot":"owner-go","state":"waiting-client"}]
+STATE {"step":"owner-go","ahead":["website-concept-pictures","pick","website-visuals","website-design","website-motion-choice","website-motion","payment","website-build","approve","hosting","launch"]}
+REPORT {"step":"owner-go","bound":false,"spend":"allowed","jobNumber":"INT-mubinflow-ae-site","stepsAhead":11}
+MSG [stage] EN: Your turn: please choose the website concept you like best. We carry on within a day of your reply, and expect to finish by 2026-12-23.
+    AR: دورك الآن: اختر تصميم الموقع الذي يعجبك أكثر. نكمل خلال يوم من ردك، ونتوقع الانتهاء بحلول 2026-12-23.
+
+# Field checks against the real order
+# - step owner-go: right (concepts and previews filed; our own site waits
+#   for the owner's go). The message says "Your turn": fine for the owner.
+# - ahead: was [] (client steps were not in the list); now the 11 steps
+#   that follow, so the date promised counts the picture step (2026-12-23,
+#   was 2026-12-21). Earlier an automatic step counted every later step to
+#   the build in its date, now it stops at the client's next move.
+# - jobNumber: the port used the client id (no job folder, so a model call
+#   would be refused for metering); now INT-mubinflow-ae-site, read from
+#   the internal job folder beside the order.
+# - spend: allowed (own site, recorded spend rule); nothing was run.
+
+# Re-run after the gap-closing brief (2026-12-20T04:44:56Z): worker-service
+# full suite 14 files passed, 1 skipped; 57 tests passed, 1 skipped.
