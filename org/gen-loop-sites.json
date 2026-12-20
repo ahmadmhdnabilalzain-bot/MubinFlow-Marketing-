@@ -50,10 +50,11 @@
   },
   {
    "files": [
+    "apps/web/scripts/w-briefs-run.ts",
     "apps/web/src/server/chat-people.ts"
    ],
    "kind": "text",
-   "why": "client chat: loop, not held; review off (4ua)"
+   "why": "client chat: loop, not held; review off (4ua); the w-briefs driver uses it too"
   },
   {
    "files": [
