@@ -1,0 +1,35 @@
+W-CARD2 live run, 2026-12-20 (LEDGER 4tb, 4kg; ruling 1: screen surfaces)
+command: node --import tsx tools/card-bans-run.mjs w-card2 --records-only
+real generator (packages/business-kit), fixture client Zaytoon Cafe (a shop: store true), no model call (USD 0), no PDF or PNG written.
+WHAT THE GATES MADE THE GENERATOR CHANGE: signature: Phone:/Email: prefixes dropped (36), https:// shown bare (51), numbers and addresses in left-to-right islands in the Arabic block (63, 72), accent border removed and two colours held to 4.5:1 on white (12, 76, 52), street address only when the sheet says store (43); card page: 20 px side inset (2), no tracking on the Arabic title line (58), bare web address (51), street address only for a store (43), near-black #0A0A0C end point instead of #000000 (93).
+
+CARD RUN, Zaytoon Cafe (fixture), mark flourish
+
+== en front, ar back: QR 14 mm
+  gate layout: pass
+  gate text: pass
+  gate pair: pass
+
+== ar front, en back: QR 14 mm
+  gate layout: pass
+  gate text: pass
+  gate pair: pass
+
+faults in all: 0 + 0; no files written
+
+PLANTED faults in the real records of the same card
+  name set at 20 pt: ban-27 size, ban-60 arabic-smaller
+  a foot band drawn: ban-2 trim-margin, ban-12 no-band
+  QR 20 mm: ban-2 trim-margin, ban-92 qr-size
+  https:// on the web line: ban-51 long-url
+  a gmail address: ban-49 free-mail
+  Arabic details set smaller: ban-26 size
+  a third colour: ban-52 low-contrast, ban-76 colours, ban-98 no-cmyk, ban-87 colours-differ
+
+SURFACES, Zaytoon Cafe: every card page and signature, en and ar
+  gate digital: pass
+  gate signature: pass
+  address without a store: ban-43 postal-address
+faults in all: 0
+PLANTED faults in the real digital records: 30 of 30 fire
+PLANTED faults in the real signature records: 36 of 36 fire
