@@ -25,7 +25,7 @@ export default async function ClientHealth({ params }:
   const all = await healthView(seat);
   if (!r.ok || !all.ok) {
     const e = !r.ok ? r : all as Extract<typeof all, { ok: false }>;
-    return <Refusal code={e.code} message={e.message} />;
+    return <Refusal code={e.code} message={e.message} internal />;
   }
   const { slice, alerts } = r.value;
   return <div className="rise">

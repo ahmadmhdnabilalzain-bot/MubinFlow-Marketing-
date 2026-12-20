@@ -2,6 +2,7 @@
 // when every blocking point is closed by a reviewer, with an answer,
 // and its record names the order file version it read (LEDGER 4kh).
 import { designProblems } from './concept-breadth.mjs';
+import { internalOf, split } from './client-lines.mjs';
 export { conceptLoopProblems, WRITTEN_MIN } from './concept-loop.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 const list_ = list;
@@ -167,18 +168,27 @@ export function chosenProblems(body) {
 
 /** Why a picture may not be sent (LEDGER 4kv): to a client, only a
  * watermarked preview goes until the order is paid and the picture
- * approved. Our own site's pictures are exempt. */
-export function sendProblems({ to, marked, ownSite, paid, approved }) {
+ * approved. Our own site's pictures are exempt. Each problem comes in
+ * two voices: `internal` for the record, `client` for the client. */
+export function sendProblemLines({ to, marked, ownSite, paid, approved }) {
   if (ownSite || to !== 'client' || marked) return [];
   const out = [];
-  if (!paid) out.push('send: the order is not paid');
-  if (!approved) out.push('send: the picture is not approved');
+  if (!paid) {
+    out.push(split('send', 'not-paid', 'send: the order is not paid'));
+  }
+  if (!approved) {
+    out.push(split('send', 'not-approved',
+      'send: the picture is not approved'));
+  }
   if (out.length > 0) {
-    out.unshift('send: a clean original is not sent to a client; ' +
-      'only the watermarked preview');
+    out.unshift(split('send', 'clean-original', 'send: a clean original ' +
+      'is not sent to a client; only the watermarked preview'));
   }
   return out;
 }
+
+/** The same problems as the precise sentences. */
+export const sendProblems = (o) => internalOf(sendProblemLines(o));
 
 /** The fingerprint of the approved set, the same as the contract's
  * (cyrb53 over the five as shown): a changed concept changes it. */

@@ -19,7 +19,7 @@ export default async function FirstShot() {
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const r = await firstShotView(seat);
-  if (!r.ok) return <Refusal code={r.code} message={r.message} />;
+  if (!r.ok) return <Refusal code={r.code} message={r.message} internal />;
   const { report: p, aim, alarm, minimum } = r.value;
   const pc = (x: number) => `${num(locale, x * 100, 0)}%`;
   return <div className="rise">

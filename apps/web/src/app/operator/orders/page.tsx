@@ -46,6 +46,6 @@ export default async function Orders() {
         </form> : null}</Card>)}
     </div>
     {margins.ok ? <OrderMargins view={margins.value} />
-      : <Refusal code={margins.code} message={margins.message} />}
+      : <Refusal code={margins.code} message={margins.message} internal />}
   </div>;
 }

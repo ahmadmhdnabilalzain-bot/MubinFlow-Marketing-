@@ -26,7 +26,8 @@ function back(to: string, said: Said): never {
   if (said.ok) u.searchParams.set("r", "ok");
   else {
     u.searchParams.set("e", said.code ?? "other");
-    u.searchParams.set("m", String(said.message ?? "").slice(0, 200));
+    // the service's own reason stays out of the address: the client
+    // reads only the plain line of the code
   }
   redirect(withoutBase(u.pathname) + u.search);
 }

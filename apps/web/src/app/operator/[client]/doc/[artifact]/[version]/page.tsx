@@ -23,7 +23,7 @@ export default async function Doc({ params }: { params: Promise<
   const client = clientParam(p.client);
   const r = await documentPage(seat, client, artifactParam(p.artifact),
     versionParam(p.version));
-  if (!r.ok) return <Refusal code={r.code} message={r.message} />;
+  if (!r.ok) return <Refusal code={r.code} message={r.message} internal />;
   const d = r.value;
   const base = `/operator/${encodeURIComponent(client)}/doc/`
     + `${d.artifact}/`;
