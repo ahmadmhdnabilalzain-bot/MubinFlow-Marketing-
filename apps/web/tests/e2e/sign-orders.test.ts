@@ -44,7 +44,7 @@ async function signIn(p: Page, email: string) {
   const note = await p.locator("[data-testid=scripted-code]").innerText();
   await p.fill("#code", /\d{6}/.exec(note)![0]);
   await Promise.all([
-    p.waitForURL((u) => !u.pathname.startsWith("/sign-in")),
+    p.waitForURL((u: URL) => !u.pathname.startsWith("/sign-in")),
     p.click("form:has(#code) button"),
   ]);
 }
