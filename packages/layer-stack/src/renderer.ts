@@ -16,6 +16,7 @@ import type { Sizing, StackSpec } from "./types";
 export type Renderer = {
   /** Draws the stack at `timeS` seconds; returns the passes run. */
   draw: (timeS: number) => number;
+  /** Gives back every buffer, program and texture; safe to repeat. */
   dispose: () => void;
 };
 
@@ -48,37 +49,55 @@ function setUniform(gl: WebGL2RenderingContext, pg: Prog, k: string,
 class StackRenderer implements Renderer {
   private cv: Size;
   private plan;
-  private bufs: Record<Buf, Target>;
-  private layerP: Prog; private compP: Prog; private presentP: Prog;
+  private bufs: Partial<Record<Buf, Target>> = {};
+  private layerP?: Prog; private compP?: Prog; private presentP?: Prog;
   private fxP = new Map<string, Prog>();
-  private slots: Slot[];
+  private slots: Slot[] = [];
   private bg;
+  private gone = false;
 
+  /** Everything is built here, so a shader that does not compile
+   * throws now (and is cleaned up), not on the first frame. */
   constructor(private gl: WebGL2RenderingContext,
     private spec: StackSpec) {
     this.cv = { w: spec.width, h: spec.height };
     this.plan = buildPlan(spec);
-    const mk = () => target(gl, this.cv.w, this.cv.h);
-    this.bufs = { L0: mk(), L1: mk(), A0: mk(), A1: mk() };
-    this.layerP = program(gl, VERTEX, LAYER);
-    this.compP = program(gl, VERTEX, COMPOSITE);
-    this.presentP = program(gl, VERTEX, PRESENT);
-    this.slots = spec.layers.map((l) => ({
-      src: prepareSource(gl, l.source, this.cv),
-      mask: l.mask ? prepareSource(gl, l.mask.source, this.cv) : null }));
     this.bg = parseColour(spec.background ?? "#000000")!;
+    try {
+      for (const k of ["L0", "L1", "A0", "A1"] as const)
+        this.bufs[k] = target(gl, this.cv.w, this.cv.h);
+      this.layerP = program(gl, VERTEX, LAYER);
+      this.compP = program(gl, VERTEX, COMPOSITE);
+      this.presentP = program(gl, VERTEX, PRESENT);
+      spec.layers.forEach((l) => {
+        this.slots.push({ src: prepareSource(gl, l.source, this.cv),
+          mask: l.mask ? prepareSource(gl, l.mask.source, this.cv)
+            : null });
+        if (l.visible !== false)
+          for (const u of l.effects ?? []) this.effectProg(u.id);
+      });
+    } catch (e) { this.dispose(); throw e; }
   }
 
   draw(timeS: number): number {
+    if (this.gone) return 0;
     for (const st of this.plan.steps) this.run(st, timeS);
     return this.plan.passes;
   }
 
   dispose(): void {
+    if (this.gone) return;
+    this.gone = true;
+    const gl = this.gl;
     for (const b of Object.values(this.bufs)) {
-      this.gl.deleteTexture(b.tex);
-      this.gl.deleteFramebuffer(b.fbo);
+      gl.deleteTexture(b.tex);
+      gl.deleteFramebuffer(b.fbo);
     }
+    for (const p of [this.layerP, this.compP, this.presentP,
+      ...this.fxP.values()]) if (p) gl.deleteProgram(p.p);
+    for (const s of this.slots) { s.src.free(); s.mask?.free(); }
+    this.fxP.clear();
+    this.slots = [];
   }
 
   private res(pg: Prog): void {
@@ -86,14 +105,14 @@ class StackRenderer implements Renderer {
   }
 
   private out(buf: Buf | null): void {
-    drawFull(this.gl, buf ? this.bufs[buf].fbo : null, this.cv.w,
+    drawFull(this.gl, buf ? this.bufs[buf]!.fbo : null, this.cv.w,
       this.cv.h);
   }
 
   private run(st: Step, t: number): void {
     const gl = this.gl;
     if (st.op === "clear") {
-      gl.bindFramebuffer(gl.FRAMEBUFFER, this.bufs[st.write].fbo);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, this.bufs[st.write]!.fbo);
       gl.clearColor(...this.bg);
       gl.clear(gl.COLOR_BUFFER_BIT);
     } else if (st.op === "layer") this.layerPass(st);
@@ -103,7 +122,7 @@ class StackRenderer implements Renderer {
   }
 
   private layerPass(st: Op<"layer">): void {
-    const gl = this.gl, pg = this.layerP;
+    const gl = this.gl, pg = this.layerP!;
     const l = this.spec.layers[st.layer]!, sl = this.slots[st.layer]!;
     sl.src.refresh(); sl.mask?.refresh();
     gl.useProgram(pg.p);
@@ -142,12 +161,12 @@ class StackRenderer implements Renderer {
     for (const [k, v] of Object.entries(r.values))
       setUniform(gl, pg, k, v);
     gl.uniform1i(pg.loc("u_tex"), 0);
-    bindTex(gl, 0, this.bufs[st.read].tex);
+    bindTex(gl, 0, this.bufs[st.read]!.tex);
     this.out(st.write);
   }
 
   private compositePass(st: Op<"composite">): void {
-    const gl = this.gl, pg = this.compP;
+    const gl = this.gl, pg = this.compP!;
     const l = this.spec.layers[st.layer]!;
     gl.useProgram(pg.p);
     this.res(pg);
@@ -155,17 +174,17 @@ class StackRenderer implements Renderer {
     gl.uniform1f(pg.loc("u_opacity"), l.opacity ?? 1);
     gl.uniform1i(pg.loc("u_base"), 0);
     gl.uniform1i(pg.loc("u_top"), 1);
-    bindTex(gl, 0, this.bufs[st.read].tex);
-    bindTex(gl, 1, this.bufs[st.top].tex);
+    bindTex(gl, 0, this.bufs[st.read]!.tex);
+    bindTex(gl, 1, this.bufs[st.top]!.tex);
     this.out(st.write);
   }
 
   private present(st: Op<"present">): void {
-    const gl = this.gl, pg = this.presentP;
+    const gl = this.gl, pg = this.presentP!;
     gl.useProgram(pg.p);
     this.res(pg);
     gl.uniform1i(pg.loc("u_tex"), 0);
-    bindTex(gl, 0, this.bufs[st.read].tex);
+    bindTex(gl, 0, this.bufs[st.read]!.tex);
     this.out(null);
   }
 }

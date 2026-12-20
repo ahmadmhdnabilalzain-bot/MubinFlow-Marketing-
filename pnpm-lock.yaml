@@ -460,6 +460,25 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
 
+  packages/cloth-layer:
+    dependencies:
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../image-effects
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/clv:
     dependencies:
       zod:
@@ -972,6 +991,28 @@ importers:
         specifier: 4.11.0
         version: 4.11.0
 
+  packages/env-scenes:
+    dependencies:
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      '@types/three':
+        specifier: 0.187.0
+        version: 0.187.0
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/eval-run:
     dependencies:
       '@payroll/contract':
@@ -1069,6 +1110,44 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
+
+  packages/fx-blur-lens:
+    dependencies:
+      '@payroll/marketing-layer-stack':
+        specifier: workspace:*
+        version: link:../layer-stack
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/fx-distort:
+    dependencies:
+      '@payroll/marketing-layer-stack':
+        specifier: workspace:*
+        version: link:../layer-stack
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
 
   packages/host-file:
     dependencies:
@@ -1479,6 +1558,31 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
+
+  packages/mockup-screen:
+    dependencies:
+      '@payroll/marketing-mockup-studio':
+        specifier: workspace:*
+        version: link:../mockup-studio
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      '@types/three':
+        specifier: 0.187.0
+        version: 0.187.0
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
 
   packages/mockup-studio:
     dependencies:
@@ -2477,6 +2581,9 @@ importers:
       cannon-es:
         specifier: 0.20.0
         version: 0.20.0
+      harfbuzzjs:
+        specifier: 1.6.4
+        version: 1.6.4
       pngjs:
         specifier: 7.0.0
         version: 7.0.0

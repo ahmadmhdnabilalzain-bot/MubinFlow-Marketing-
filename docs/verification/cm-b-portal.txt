@@ -1,0 +1,69 @@
+cm-b-portal: a frame that shows a second scene and grows (closes I06)
+Run: 20 December 2026, headless Chromium (software GL), the real
+mountPortal through our own bundle, a local server. No model step, no
+fal call: spend USD 0.00 (no spend lines to file).
+
+Code: packages/site-runtime/src/web-b/portal/{index,mask,transition}.ts
+Tests: tests/web-b-portal.test.ts (21, node), tests/web-b-portal.
+browser.test.ts (9, Chromium; page script tests/web-b-portal-entry.ts).
+Proof script: packages/site-runtime/scripts/proof-web-b-portal.ts.
+Outputs: lab/cap-map/web-b/cm-b-portal/ (numbers.json and the stop,
+phone and right-to-left pictures: made files, not judged).
+
+Before: both test files fail on the base (module ../src/web-b/portal
+not found, 0 tests ran). After: 21 of 21 and 9 of 9 pass; whole package
+34 files pass (1 skipped file, as on the base), 391 tests pass, 2
+skipped; tsc --noEmit passes for both configs; check-lines and pool
+ingest-check pass.
+
+How it works. Full form: one WebGLRenderer made with a stencil buffer
+(the test reads it back: stencil true, 8 bits). Per frame: clear, draw
+the outer scene, draw one screen-space frame mesh (writes stencil 1 and
+the inner base colour; corners are cut by `discard`, so the stencil
+follows the rounded corner), clear depth, draw the inner scene with its
+materials set to test stencil equal 1. Once the frame covers the view
+the outer scene is no longer drawn. Phone form: no stencil buffer
+(read back: false); the inner scene is drawn to a render target half
+the canvas size and shown in the same rounded frame. Reduced motion
+draws one frame at rest, no loop (frames 0). No WebGL, data saver or low
+memory leaves the poster (no canvas). Right-to-left puts the resting
+frame on the left.
+
+Live run at 800 by 600, scroll through a 400vh section, flat colours so
+a pixel can be named (outer scene: knot; inner scene: spheres over a
+teal fill; page colour dark blue):
+  progress 0:   frame cx 0.5 hw 0.38 hh 0.62 radius 0.07; page 0.396
+                orange 0.368 teal 0.226 magenta 0.007.
+  progress 0.4: cx 0.272 hw 0.672 hh 0.802 radius 0.026; page 0.286
+                orange 0.172 teal 0.452 magenta 0.085.
+  progress 0.7: cx 0.041 hw 0.967 hh 0.987 radius 0; page 0.047
+                orange 0.003 teal 0.783 magenta 0.164.
+  progress 1:   cx 0 hw 1.02 hh 1.02; page 0, orange 0, teal 0.806,
+                magenta 0.191 (the view is the inner scene).
+  Pixels differing between stops (of 480000): 0-1 147500, 0-2 344264,
+  0-3 368424, 1-2 198240, 1-3 222400, 2-3 24160. Every pair above 5000
+  (the test's floor).
+  At rest, a point at the frame's square corner is not teal and a point
+  60 px in is teal; the middle of the view is outside the frame.
+  Covered view: over 300 ms the inner draws went 19 to 37, the outer
+  draws stayed at 4 (not drawn).
+  One canvas, one renderer; draws counted: outer 8, inner 8, mask 8 in
+  8 frames. Frame work 0.4 to 1.7 ms a frame (software GL).
+Phone (390 by 800, coarse pointer): form phone, stencil false, card
+195 px wide (half of 390), one canvas; inside the card teal, outside
+the page colour; three stops differ by over 2000 pixels each pair and
+the last stop is 97 per cent or more inner scene, orange 0.
+Right-to-left: the frame rests at the left (centre x below 0), the
+right is outside it.
+
+Not tested here: a real phone GPU, Safari, antialiasing of the frame
+edge (the stencil edge is not smoothed; the full form has MSAA on the
+colour only). The frame's edge is a hard cut by design.
+
+Decision for the lead: scenes/mount.ts creates its renderer without a
+stencil buffer and has no option to ask for one, so mountPortal runs its
+own small loop (same form, visibility, resize, context-loss and
+quality-step rules, same Block shape plus stats). A `stencil` flag on
+mountBlock would let it share the loop; I did not edit that file.
+
+Rows closed: I06.

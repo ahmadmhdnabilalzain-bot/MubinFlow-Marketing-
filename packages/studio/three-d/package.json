@@ -17,6 +17,7 @@
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",
     "cannon-es": "0.20.0",
+    "harfbuzzjs": "1.6.4",
     "pngjs": "7.0.0",
     "three": "0.187.0",
     "zod": "4.6.7"

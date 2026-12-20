@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Souq Roast, Dubai (sample page)</title>
+<style>
+  :root { --ink: #1b1410; --sand: #f3ece1; --clay: #b4532a;
+    --gold: #e0a93b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.5 system-ui, sans-serif;
+    color: var(--ink); background: var(--sand); }
+  section { padding: 56px 24px; }
+  h1 { font-size: 44px; line-height: 1.05; margin: 0 0 12px; }
+  h2 { font-size: 30px; margin: 0 0 16px; }
+  .hero { min-height: 640px; color: #fff; display: flex;
+    flex-direction: column; justify-content: end;
+    background: linear-gradient(160deg, #3a1d10, var(--clay)); }
+  .hero p { font-size: 20px; max-width: 28ch; }
+  a.btn { display: inline-block; margin-top: 12px; padding: 14px 24px;
+    border-radius: 999px; background: var(--gold); color: var(--ink);
+    font-weight: 700; text-decoration: none; }
+  .card { background: #fff; border-radius: 20px; padding: 20px;
+    margin: 0 0 16px; box-shadow: 0 6px 24px rgb(0 0 0 / 8%); }
+  .card b { display: block; font-size: 22px; }
+  .band { background: var(--ink); color: var(--sand); }
+  .band h2 { color: var(--gold); }
+  .tile { height: 220px; border-radius: 20px; margin: 0 0 16px;
+    background: linear-gradient(120deg, var(--clay), var(--gold)); }
+  .tile:nth-of-type(2) { background: linear-gradient(120deg, #2b3fff,
+    #8aa0ff); }
+  footer { padding: 40px 24px 80px; background: #2b1a10; color: #cdbba6; }
+</style>
+<section class="hero">
+  <h1>Slow coffee, fast city.</h1>
+  <p>Single-origin roasts, brewed in the heart of Dubai.</p>
+  <a class="btn" href="#visit">Book a tasting</a>
+</section>
+<section>
+  <h2>On the bar today</h2>
+  <div class="card"><b>Cardamom flat white</b>Espresso, steamed milk and
+    freshly ground cardamom.</div>
+  <div class="card"><b>Saffron cortado</b>A small, bright cup finished
+    with a thread of saffron.</div>
+  <div class="card"><b>Date and tahini cold brew</b>Twelve-hour cold brew
+    over ice with date syrup.</div>
+</section>
+<section class="band">
+  <h2>Roasted every Tuesday</h2>
+  <p>Small batches, roasted on site and bagged the same morning, so what
+    reaches your cup is days old, not weeks.</p>
+  <div class="tile"></div>
+  <div class="tile"></div>
+</section>
+<section id="visit">
+  <h2>Visit us</h2>
+  <div class="card"><b>Open daily</b>Seven in the morning until
+    midnight.</div>
+  <div class="card"><b>Find the bar</b>Downtown Dubai, a short walk from
+    the fountain.</div>
+  <a class="btn" href="#visit">Get directions</a>
+</section>
+<footer>Souq Roast. A sample page made for this demonstration.</footer>
+</html>

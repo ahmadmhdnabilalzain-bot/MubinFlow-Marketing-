@@ -1,0 +1,66 @@
+{
+  "colour": {
+    "source": [
+      [
+        200,
+        100,
+        60
+      ],
+      [
+        42,
+        127,
+        184
+      ]
+    ],
+    "glass": [
+      [
+        200,
+        100,
+        60
+      ],
+      [
+        42,
+        127,
+        184
+      ]
+    ],
+    "space": "srgb",
+    "tolerance": 4
+  },
+  "colour-broken": {
+    "source": [
+      200,
+      100,
+      60
+    ],
+    "glass": [
+      229,
+      168,
+      133
+    ]
+  },
+  "loop": {
+    "muted": true,
+    "loop": true,
+    "differingPixels": 2738,
+    "region": "120x120 at screen centre"
+  },
+  "pause": {
+    "pausedAtOffscreen": true,
+    "time": 0.1241,
+    "resumed": true
+  },
+  "poster": {
+    "why": "video error",
+    "glass": [
+      59,
+      179,
+      100
+    ],
+    "poster": [
+      60,
+      180,
+      100
+    ]
+  }
+}
