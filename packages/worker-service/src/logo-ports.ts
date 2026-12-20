@@ -5,11 +5,11 @@
 // are tools made over the real agents and files (tools/lib/logo-*.mjs);
 // tests stand in. A maker's refusal holds the step and says why.
 import {
-  logoState, setsMade, MAX_ROUNDS, type LogoEvent,
+  logoState, setsMade, revisionsPending, CLIENT_STEPS, PAID_STEPS,
+  MAX_ROUNDS, type LogoEvent,
 } from "./logo-order";
 import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
-import { CLIENT_STEPS, PAID_STEPS } from "./logo-order";
 import type { JobResult, WebsiteOrderPorts } from "./types";
 import { logoClientSteps } from "./logo-client";
 import { logoWords } from "./logo-words";
@@ -76,8 +76,13 @@ function eventsAfter(step: string, list: LogoEvent[], at: string,
     case "routes-more": return [{ kind: "routes", set: setsMade(list) + 1,
       routes: 5, at }];
     case "adjust": return [{ kind: "adjusted", at }];
-    case "revise": return [{ kind: "revision-made", at }];
-    case "fix": return [{ kind: "fixed", at }];
+    // one run makes every change asked so far, so each ask is closed
+    case "revise": return Array.from({ length: Math.max(1,
+      revisionsPending(list, "taste")) }, () => ({
+      kind: "revision-made" as const, at }));
+    case "fix": return Array.from({ length: Math.max(1,
+      revisionsPending(list, "fact")) }, () => ({
+      kind: "fixed" as const, at }));
     case "kit": return [{ kind: "kit", languages: r.languages
       ?? ["en", "ar"] }];
     case "kit-gates": return [{ kind: "kit-gates" }];

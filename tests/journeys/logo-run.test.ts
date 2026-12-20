@@ -4,6 +4,8 @@
 // stand-in makers of the pause (4tr, 4ts). Set LOGO_RUN_OUT to a file
 // to keep the transcript. No picture, no model call: USD 0.
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { expect, it } from "vitest";
 import { allOrderWatch } from "../../packages/host-prod/src";
 import { pgRecords } from "../../packages/host-prod/src/kv";
@@ -17,6 +19,8 @@ import { Trail } from "./kit";
 import { payAndStart, signUp, world } from "./world";
 
 it("runs one logo order from sign-up to the zip", async () => {
+  process.env["MARKETING_ZIPS_DIR"] = fs.mkdtempSync(path.join(
+    os.tmpdir(), "lr-zips-"));
   const out: string[] = [];
   const say = (s: string) => out.push(s);
   const w = await world();
