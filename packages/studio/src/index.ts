@@ -39,3 +39,4 @@ export {
 } from './families/geo';
 export { family as MARKETING_STUDIO_JOINS_FX } from './families/joins-fx';
 export * as marketingStudioBatch from './batch';
+export { puppet as marketingStudioPuppet } from './families/puppet';
