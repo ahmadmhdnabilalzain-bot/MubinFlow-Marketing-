@@ -1,0 +1,64 @@
+cm-vb-stylise: stylised video looks (video-b map, closes t15)
+Date: 2026-12-20. Branch claude/w-cm-vb-stylise (base merged:
+origin/claude/magical-wright-yhgtbn at 83d36e89).
+
+Built: packages/studio/src/families/stylise/ (index, halftone, dither,
+posterise, ink-edge, cases) and packages/studio/tests/families/stylise/.
+Four finish steps, each a pure function of the finished frame in linear
+light, with strength 0 to 1. One export line added at the end of
+packages/studio/src/index.ts. The folder is NOT listed in
+src/families/index.ts: the lead registers it.
+The steps are self-contained (technique read from the image-effects
+dither engine: Bayer ranks, Atkinson spread). No import of
+@payroll/marketing-image-effects: studio does not depend on it and the
+dependency line is the lead's. Cases are in cases.ts as LOOKS (eight
+named looks) plus FRAME_BUDGET_MS = 120 (540 x 960, one core).
+
+Tests (tests/families/stylise/stylise.test.ts, 42 tests)
+- before the change: the file cannot import the module, 1 file failed,
+  0 tests ran.
+- after: 42 passed. Per look (eight looks): same frame in gives the
+  same frame out; strength 0 is the identity (bit for bit); strength
+  0.5 lies between none and full; a blank frame (all 0, all 1, mid,
+  and one with a NaN) stays finite, in range, alpha kept. Also: a flat
+  frame has no ink line; only dither with boil moves with the frame
+  number; Bayer ranks each once; tone cuts; dot size; ink threshold;
+  a two-tone dither has two tones; ink on the disc rim and none on the
+  gradient; 30 frames of every look under the budget (540 x 960).
+
+Checks (run today on this branch)
+- tsc --noEmit (studio and tsconfig.node.json): pass.
+- node tools/check-lines.mjs: pass. node tools/pool.mjs ingest-check:
+  pass.
+- Studio package, all test files: 954 passed, 1 failed, 519 skipped
+  (68 files passed, 14 skipped). The one failure is tests/families.test.ts
+  "are the eight folders": it also fails on the base without this
+  folder (data-race and path-morph folders are not yet registered either).
+  Named, not fixed.
+
+Live proof (real code, the family's own steps)
+- Script: lab/cap-map/video-b/cm-vb-stylise/prove.ts, run with tsx in
+  packages/studio. The stand-in plate is a dusk skyline and road drawn
+  in the script (towers, lit windows, a sun that sinks, car lights that
+  travel), 540 x 960, 30 frames. No model step, no fal call, spend USD 0.
+- Each of the eight looks applied to all 30 frames, through
+  resolveFinishProps and the step's apply. Output under
+  lab/cap-map/video-b/cm-vb-stylise/: sheet.png (plate, then the eight
+  looks at frame 14, in the order below), plate.png, plate.mp4, one
+  mp4 a look (540 x 960, 30 frames, checked with ffprobe), timings.txt.
+- Timings (ms a frame in Node, one core; budget 120):
+    halftone-newsprint step=halftone frames=30 mean_ms=32.0 worst_ms=49.5 budget_ms=120 within
+    halftone-colour-dots step=halftone frames=30 mean_ms=31.7 worst_ms=44.6 budget_ms=120 within
+    dither-bayer-duotone step=dither frames=30 mean_ms=23.4 worst_ms=36.7 budget_ms=120 within
+    dither-atkinson-colour step=dither frames=30 mean_ms=33.7 worst_ms=46.5 budget_ms=120 within
+    posterise-five step=posterise frames=30 mean_ms=43.3 worst_ms=50.4 budget_ms=120 within
+    posterise-tone-soft step=posterise frames=30 mean_ms=41.5 worst_ms=47.5 budget_ms=120 within
+    ink-edge-line step=ink-edge frames=30 mean_ms=38.0 worst_ms=51.7 budget_ms=120 within
+    ink-edge-cel step=ink-edge frames=30 mean_ms=37.1 worst_ms=40.5 budget_ms=120 within
+- Nothing judged (4tr): the proof is the files made and the checks
+  passed.
+
+Rival-gap row ids closed: t15 of docs/plan/cap-map/video-b-units.md (the
+lead closes the row in org/rival-gaps).
+Open: lead registers the family in src/families/index.ts; the
+families test lists folders by name.
