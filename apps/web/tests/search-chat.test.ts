@@ -40,7 +40,8 @@ describe("the search chat becomes a search order", () => {
       { kind: "start", client: "c1", order: "o-1",
         service: "search-optimisation" });
     // the chat is signed: the state a hand-over leaves behind
-    const r = await ports.store.get("c1", "intake-chat", "c1");
+    const r = await ports.store.get("c1", "intake-chat",
+      "c1/search-optimisation");
     if (!r.ok) throw new Error("no chat");
     const w = await ports.store.replace("c1", "intake-chat",
       { ...r.record, status: "handed-over",
@@ -79,23 +80,37 @@ describe("from the chat to a started search order", () => {
           assets: { copy: true, photos: false, logo: false },
           deliverables: list,
           sector: { words: "A home bakery.", id: "food-drink" } });
-      const who = { agent: turn as never,
+      const who = { agent: turn as never, records,
         reviewer: async () => ({ enough: true, gaps: [] }) };
       const act = (a: Parameters<typeof chatAct>[2]) =>
         chatAct(ports, who, a);
       await act({ kind: "start", client: "c9", order: "o-9",
         service: "search-optimisation" });
       const said = await act({ kind: "reply", client: "c9",
+        service: "search-optimisation",
         text: "everything, in one go. I like example.com/cakes." });
       expect(said).toEqual({ ok: true });
       expect((await act({ kind: "confirm", client: "c9",
+        service: "search-optimisation",
         text: "Confirmed" })).ok).toBe(true);
-      expect((await startSearchFromChat(ports, records, "c9")).started)
-        .toBe(false);
-      expect((await act({ kind: "hand-over", client: "c9" })).ok)
-        .toBe(true);
-      expect(await startSearchFromChat(ports, records, "c9"))
-        .toEqual({ started: true, order: "o-9",
-          site: "https://example.ae/" });
+      const sent = await act({ kind: "hand-over", client: "c9",
+        service: "search-optimisation" });
+      // the hand-over itself files the order: nothing else calls it
+      expect(sent).toEqual({ ok: true, machine: "search-order" });
+      const all = await records.list<SearchOrder>("search-order");
+      expect(all).toHaveLength(1);
+      expect(all[0]!.value.site).toBe("https://example.ae/");
+      expect(all[0]!.value.done).toContain("brief");
+    });
+  it("a hand-over for another service files no search order",
+    async () => {
+      const ports = marketingMemoryHost({ start: at }).ports;
+      const records = memoryRecords();
+      const who = { agent: agent as never, records,
+        reviewer: noChatReviewer };
+      await chatAct(ports, who, { kind: "start", client: "c8",
+        order: "o-8", service: "website" });
+      await chatAct(ports, who, { kind: "hand-over", client: "c8" });
+      expect(await records.list("search-order")).toHaveLength(0);
     });
 });

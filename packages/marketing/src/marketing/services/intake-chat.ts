@@ -6,7 +6,8 @@
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
 import {
-  MARKETING_SECTORS, MarketingIntakeChatState, type MarketingIntakeReview,
+  MARKETING_SECTORS, MarketingIntakeChatState, marketingChatKey,
+  marketingChatRef, marketingChatSplit, type MarketingIntakeReview,
   type MarketingIntakeUpload, type MarketingSignedIntake,
   type MarketingIntakeService, type MarketingSiteFinding,
 } from "@payroll/contract";
@@ -118,11 +119,15 @@ MarketingIntakeReviewerInput {
 }
 
 export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
-  const load = (client: string) => d.ports.store.get(client,
-    "intake-chat", client);
+  /** `ref` is a client, or `client/service` for a service's own chat. */
+  const load = (ref: string) => {
+    const r = marketingChatSplit(ref);
+    return d.ports.store.get(r.client, "intake-chat",
+      marketingChatKey(r.client, r.service));
+  };
   const save = (st: MarketingIntakeChatState) => d.ports.store.transaction(
     st.client, (tx) => marketingKeepRecord(tx, st.client, "intake-chat",
-      st, st.client));
+      st, marketingChatKey(st.client, st.service)));
   async function keep(st: MarketingIntakeChatState) {
     const w = await save(st);
     const last = st.turns.at(-1);
@@ -228,8 +233,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       service: MarketingIntakeService }) {
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
-      if ((await load(i.client)).ok) {
-        return marketingRefuse("exists", "the chat of this client is open");
+      if ((await load(marketingChatRef(i.client, i.service))).ok) {
+        return marketingRefuse("exists", "the chat of this service is "
+          + "open");
       }
       const pre = await marketingPrefillAtStart(d.ports, i.client,
         i.service, at);
@@ -256,9 +262,10 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
     },
     /** The client hands over files, with words if it likes: kept,
      * read, and the agent answers once. */
-    async upload(client: string, files: { name: string;
+    async upload(ref: string, files: { name: string;
       bytes: Uint8Array }[], words = "") {
-      const held = await open(client);
+      const { client } = marketingChatSplit(ref);
+      const held = await open(ref);
       const at = await stamp(d.ports);
       if (!held.ok) return held;
       if (!at || files.length === 0) {
@@ -345,8 +352,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           text: `[the client reopened the confirmed intake: ${why}]` }] });
     },
     /** Signs the intake of a confirmed chat and keeps it as a file. */
-    async handOver(client: string) {
-      const held = await load(client);
+    async handOver(ref: string) {
+      const { client } = marketingChatSplit(ref);
+      const held = await load(ref);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
       const s = marketingSignIntake(held.record, at);

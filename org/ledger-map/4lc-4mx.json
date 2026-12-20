@@ -1853,8 +1853,11 @@
  {
   "id": "4td",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/seat-work.test.mjs",
+   "tools/judging-hold.test.mjs"
+  ],
   "why": "owner: hold scoped to judge calls; seats may draft"
  },
  {
