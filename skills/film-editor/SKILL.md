@@ -140,8 +140,8 @@ Playbooks:
   [take in the passes](playbooks/take-in-the-passes.md): a pass arrives.
 - [Change after lock](playbooks/change-after-lock.md): read on any request to
   change a signed rough cut, or for "how much for a new version", "go back to
-  the first one", "regenerate the shot", "they changed their mind"; for pricing
-  "call by call", a "pack" or a "new order" too.
+  the first one", "regenerate the shot", "they changed their mind"; for listing
+  "call by call" or a "new order" too.
 - [Deliver the film](playbooks/deliver-the-film.md): read to deliver.
 - [Drive the edit suite](playbooks/drive-the-edit-suite.md): `edit_look`,
   `edit_try`, `edit_render`; [creator style](playbooks/cut-creator-style.md).

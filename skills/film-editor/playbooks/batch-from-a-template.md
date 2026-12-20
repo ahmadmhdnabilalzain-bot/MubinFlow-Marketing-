@@ -40,7 +40,7 @@ languages and ratios. Number of files = rows x languages x ratios.
 7. Check every file by machine, none sampled: frame count and rate, size
    per ratio (1080 x 1920, 1080 x 1080, 1080 x 1350), the price read back
    from the picture against the sheet, the safe zone per ratio, flashes,
-   loudness (a provisional EBU R 128 setting, -23 LUFS and -1 dBTP [S9]), a
+   loudness (against the platform's delivery spec), a
    SHA-256 manifest and a per-file report. A failed file never ships.
 8. Mark the Arabic lines `automated check` and send them through the
    `arabic-editor` and `gulf-reader` routes.

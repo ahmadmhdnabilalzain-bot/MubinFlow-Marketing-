@@ -126,8 +126,8 @@ S10 and S11 were corrected. S13 to S19 are new.
   the checks.
 - Measured by: the loudness tests and the audio profile checker.
 - Pass line: every piece within 1 LU of target and under the true-peak
-  limit; a file off its profile is refused. Reference: EBU R 128 and
-  each platform's own published level.
+  limit; a file off its profile is refused. Reference: the
+  delivery spec of each platform or station.
 - State: built
 - Taught in: frameworks/levels-ducking-and-bands.md,
   playbooks/broadcaster-spec-intake.md, playbooks/mix-the-piece.md
@@ -337,7 +337,7 @@ audio check with no person, the cost of sound, and cinema formats.
   packages/delivery-profiles/tests/market-check.test.ts
 - Gap: none for the checks. Run on 2026-12-11: Spotify good file passed,
   a -7.3 LUFS file and a mono file were refused, the UAE radio file
-  passed. The UAE radio row is EBU R 128 and says "confirm with the
+  passed. The UAE radio row says "confirm with the
   platform"; no broadcaster page was read.
 
 ### S15. Sound that must not go under an advertisement
