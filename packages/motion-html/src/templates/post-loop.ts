@@ -11,6 +11,11 @@ export type PostLoopInput = {
   accentWords?: number[];
 } & Common;
 
+/** The picture's file name as a URL path piece: # ? % and a quote in a
+ * name must not act as URL or CSS syntax. */
+const urlName = (file: string): string => esc(encodeURIComponent(
+  file.split("/").pop()!).replace(/'/g, "%27"));
+
 const sizeOf = (chars: number): number =>
   chars <= 24 ? 9.5 : chars <= 40 ? 8 : 6.5;
 
@@ -58,7 +63,7 @@ export function postLoop(t: BrandTokens, i: PostLoopInput): Piece {
     `<span class="mask"><span class="w${hot.has(n) ? " hot" : ""}" ` +
     `id="w${n}">${esc(w)}</span></span>`).join(" ");
   const bg = i.image
-    ? `style="background-image:url('assets/${esc(i.image.split("/").pop()!)}')"`
+    ? `style="background-image:url('assets/${urlName(i.image)}')"`
     : "";
   const html = `<div class="slide" id="bg" ${bg}></div>` +
     `<div class="scrim" id="scrim"></div><div class="pulse" id="pulse">` +
