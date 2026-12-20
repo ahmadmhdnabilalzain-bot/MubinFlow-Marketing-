@@ -1347,5 +1347,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: email OTP only; phone kept in the client record"
+ },
+ {
+  "id": "4qx",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: paid only by verified Stripe event; no mark paid"
  }
 ]

@@ -7679,3 +7679,10 @@ The owner's words are in
   only". Rule: clients sign in with a one-time code by email only; no
   SMS or WhatsApp codes. The client's phone number is collected and
   kept in our client record only, never used to sign in.
+- **4qx** (2026-12-20) Owner: "There is no mark paid. If stripe
+  payment is done, it should be automatic. No one can mark something
+  paid, this is an automated function linked to stripe". Rule: an
+  order becomes paid only when Stripe confirms the payment, by the
+  verified Stripe event, automatically; no screen, action or command
+  lets anyone mark an order paid. (Prices themselves stay parked,
+  4qq.)
