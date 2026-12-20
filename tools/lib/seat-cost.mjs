@@ -1,11 +1,13 @@
 // What a seat's drafted reply may cost (LEDGER 4td): estimated from the
 // packed input before the call, refused above the cap. The estimate
 // is held high on purpose: a call that comes in under it is a call
-// that was safe to make. Default USD 0.25 for each reply; the host
-// sets another with MF_SEAT_REPLY_CAP_USD.
+// that was safe to make. Default USD 0.75 for each reply, held against
+// the cold estimate (the door's prefix written to the cache); a warm call
+// costs a fifth of that or less (LEDGER 4tz). The host sets another with
+// MF_SEAT_REPLY_CAP_USD.
 import { uncappedNow } from './claude-uncapped.mjs';
 
-export const DEFAULT_SEAT_CAP_USD = 0.25;
+export const DEFAULT_SEAT_CAP_USD = 0.75;
 /** USD per million input tokens written to the cache (measured on a
  * cold call of Sonnet: USD 0.0816 for 20,383 tokens = 4.0), and per
  * million output tokens, by model. A warm call reads the cache and

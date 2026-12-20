@@ -82,7 +82,7 @@ test('prompt coverage: every agent carries every standard and item', () => {
 });
 
 test('the judge criteria sit in review-bar, which judge seats open', () => {
-  const j = open('website', 'review-bar', { text: true }).files
+  const j = open('website', 'review-bar', { text: 'all' }).files
     .find((f) => f.path === 'docs/standards/ui-bans-judge.md');
   assert.match(j.text, /Judge criteria for the banned patterns/);
   assert.ok(j.text.includes(GENERATED_QUESTION));
