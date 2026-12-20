@@ -1,0 +1,42 @@
+{
+ "line": "These dates have been in my family for generations.",
+ "spend": [
+  {
+   "step": "speech",
+   "endpoint": "fal-ai/elevenlabs/tts/eleven-v3",
+   "voice": "Sarah",
+   "characters": 51,
+   "usdMillionths": 5100,
+   "id": "01a295a5-68d3-7513-a633-061e05ce683d"
+  },
+  {
+   "step": "video",
+   "fit": {
+    "seconds": 4,
+    "voiceSeconds": 2.925688
+   },
+   "usdMillionths": 640000,
+   "id": "01a295a5-7f83-7101-b1f4-c44f7d4dba37",
+   "uploads": [
+    "reference_image_urls",
+    "reference_audio_urls"
+   ]
+  }
+ ],
+ "voiceSeconds": 2.925688,
+ "readBack": {
+  "verdict": "passed",
+  "alignment": {
+   "diffs": [],
+   "matched": 9,
+   "expected": 9,
+   "wer": 0
+  },
+  "heardText": " These dates have been in my family for generations.",
+  "cutOff": false,
+  "lastWordEnds": 2.72,
+  "reason": "0 differences in 9 words (rate 0.000)",
+  "model": "Xenova/whisper-small"
+ },
+ "totalUsdMillionths": 645100
+}

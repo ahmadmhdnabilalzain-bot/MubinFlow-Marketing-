@@ -326,3 +326,12 @@ export { joinVoices } from "./film-voice-join";
 export type {
   JoinOptions, JoinOut, VoicedBoard, VoicedTake, VoiceSlice,
 } from "./film-voice-join";
+export {
+  dialogueLimits, dialoguePrompt, fitDialogue, planDialogueShot,
+  runDialogueShot,
+} from "./dialogue-shot";
+export type {
+  DialogueArgs, DialogueModel, DialoguePlan, Fit as DialogueFit, Speaker,
+} from "./dialogue-shot";
+export { checkDialogue } from "./dialogue-check";
+export type { DialogueCheckIn, DialogueReport } from "./dialogue-check";

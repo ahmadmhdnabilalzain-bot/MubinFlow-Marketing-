@@ -1513,6 +1513,9 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
+      '@payroll/marketing-audio-check':
+        specifier: workspace:*
+        version: link:../audio-check
       '@payroll/marketing-reader-panel':
         specifier: workspace:*
         version: link:../reader-panel
