@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T19:10Z
+Updated: 2026-12-20T19:15Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -137,6 +137,12 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   FIX-ROWS-3, RV-K-CHAIN (site-commerce, seo-fix, roi in one lane),
   W-LAUNCH-WEBSITE, -LOGO, -SEO, -ADS, W-REVIEW ads-wire, W-DOOR-AB,
   W-COST-TRUTH.
+  Merged 19:15: w-cost-truth, fix-rows-3 (workflow open 36 to 25,
+  rival 49 rows closed). Queued wiring unit once FIX-ADS-DECISIONS and
+  W-REVIEW ads-wire land: register preflightMaker, adsCommerceJobs,
+  ads-listen, ads-crisis; rv-site-wire (forms, shop, booking, blog on
+  a built site); search revise port and monthly; scene chat route;
+  update tests/journeys/front-walk-machines.test.ts 110-121.
   Next: W-REVIEW of signup/social billing after FIX-SOCIAL-LAUNCH;
   study cards (U5), card select (U7), loop v2 (U8) after W-DOOR-AB.
   16:20: the lead-edit guard (4bw) wrongly blocked claude/gu-* and
