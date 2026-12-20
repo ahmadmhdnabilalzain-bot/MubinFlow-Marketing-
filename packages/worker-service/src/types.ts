@@ -74,6 +74,8 @@ export interface JobPorts {
   Promise<JobResult | null>;
   /** The website orders of a client; absent: none are run. */
   websiteOrders?: WebsiteOrderPorts;
+  /** The logo orders of a client (logo-ports.ts); absent: none. */
+  logoOrders?: WebsiteOrderPorts;
   /** The social content orders of a client; absent: none are run. */
   socialOrders?: import("./social-order-types").SocialOrderPorts;
 }

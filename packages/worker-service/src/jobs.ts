@@ -3,6 +3,7 @@
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
 import { triage } from "./triage";
+import { logoJobs } from "./logo-ports";
 import { socialOrderJobs } from "./social-order";
 import { orderJobs } from "./website-order";
 import {
@@ -159,8 +160,9 @@ export async function runJobs(e: JobEnv, client: string, at: string):
   for (const row of JOBS) {
     if (row.every === "tick") continue;
     if (row.every === "order") {
-      out.push(...await (row.id === "social-order" ? socialOrderJobs
-        : orderJobs)(e, row, client, at, zone));
+      out.push(...await (row.id === "logo-order" ? logoJobs
+        : row.id === "social-order" ? socialOrderJobs : orderJobs)(
+        e, row, client, at, zone));
       continue;
     }
     if (row.every === "after-post") {

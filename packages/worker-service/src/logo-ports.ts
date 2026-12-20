@@ -1,0 +1,93 @@
+// The logo order as the order job's door (WebsiteOrderPorts): what an
+// order's events say is the state (logo-order.ts); each automatic step
+// is run by a maker the host gives (routes, adjust, revise, fix, kit,
+// gates, approval, delivery) and recorded as one event. The makers
+// are tools made over the real agents and files (tools/lib/logo-*.mjs);
+// tests stand in. A maker's refusal holds the step and says why.
+import {
+  logoState, setsMade, MAX_ROUNDS, type LogoEvent,
+} from "./logo-order";
+import type { JobEnv, JobRan } from "./jobs";
+import type { JobRow } from "./jobs-table";
+import { CLIENT_STEPS, PAID_STEPS } from "./logo-order";
+import type { JobResult, WebsiteOrderPorts } from "./types";
+import { ordersOf } from "./website-order";
+
+export interface LogoEvents {
+  orders(client: string): Promise<string[]>;
+  list(client: string, order: string): Promise<LogoEvent[]>;
+  add(client: string, order: string, e: LogoEvent): Promise<void>;
+}
+
+export type Made = JobResult;
+/** The makers: each does its work and answers ok or says why not. */
+export interface LogoMakers {
+  routes(c: string, o: string, set: number): Promise<Made>;
+  adjust(c: string, o: string): Promise<Made>;
+  revise(c: string, o: string): Promise<Made>;
+  fix(c: string, o: string): Promise<Made>;
+  kit(c: string, o: string): Promise<Made & { languages?: string[] }>;
+  gates(c: string, o: string): Promise<Made>;
+  approve(c: string, o: string): Promise<Made>;
+  deliver(c: string, o: string): Promise<Made>;
+  maySpend(c: string, o: string, step: string):
+  Promise<{ ok: true } | { ok: false; reason: string }>;
+}
+
+export function logoOrderPorts(ev: LogoEvents, m: LogoMakers,
+  now: () => string): WebsiteOrderPorts {
+  return {
+    orders: (c) => ev.orders(c),
+    state: async (c, o) => logoState(await ev.list(c, o), now()),
+    maySpend: (c, o, step) => m.maySpend(c, o, step),
+    async run(c, o, step, at) {
+      const list = await ev.list(c, o);
+      const r = await work(m, step, c, o, list);
+      if (!r.ok) return r;
+      for (const e of eventsAfter(step, list, at, r)) await ev.add(c, o, e);
+      return { ok: true };
+    },
+  };
+}
+
+function work(m: LogoMakers, step: string, c: string, o: string,
+  list: LogoEvent[]): Promise<Made & { languages?: string[] }> {
+  switch (step) {
+    case "routes": return m.routes(c, o, setsMade(list) + 1);
+    case "adjust": return m.adjust(c, o);
+    case "revise": return m.revise(c, o);
+    case "fix": return m.fix(c, o);
+    case "kit": return m.kit(c, o);
+    case "kit-gates": return m.gates(c, o);
+    case "approval": return m.approve(c, o);
+    case "delivery": return m.deliver(c, o);
+    default: return Promise.resolve({ ok: false, code: "failed",
+      message: `the logo order has no automatic step ${step}` });
+  }
+}
+
+function eventsAfter(step: string, list: LogoEvent[], at: string,
+  r: { languages?: string[] }): LogoEvent[] {
+  switch (step) {
+    case "routes": return [{ kind: "routes", set: setsMade(list) + 1,
+      routes: 5, at }];
+    case "adjust": return [{ kind: "adjusted", at }];
+    case "revise": return [{ kind: "revision-made", at }];
+    case "fix": return [{ kind: "fixed", at }];
+    case "kit": return [{ kind: "kit", languages: r.languages
+      ?? ["en", "ar"] }];
+    case "kit-gates": return [{ kind: "kit-gates" }];
+    case "approval": return [{ kind: "approved" }];
+    case "delivery": return [{ kind: "delivered" }];
+    default: return [];
+  }
+}
+
+/** Takes each logo order of a client forward as far as it goes. */
+export const logoJobs = (e: JobEnv, row: JobRow, client: string,
+  at: string, zone: string): Promise<JobRan[]> => ordersOf(e, row,
+  e.ports.logoOrders ? { record: "logo-order", ports: e.ports.logoOrders,
+    isClient: (s) => (CLIENT_STEPS as readonly string[]).includes(s),
+    paid: PAID_STEPS } : null, client, at, zone);
+
+export { MAX_ROUNDS };

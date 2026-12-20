@@ -1,0 +1,39 @@
+// A made-up UAE cafe for tests and the live run. It is not a real
+// business: the licence, phones and addresses are invented.
+export const cafeBrief = {
+  contact: 'Salma Al Mansoori, owner, salma@zaytoon.example',
+  offer: 'Specialty coffee and fresh Emirati breakfast for office workers '
+    + 'and families in Al Quoz, Dubai.',
+  goal: 'Look warm and premium, work small on a cup sleeve and on a phone.',
+  whyUs: 'Slow-roasted beans from a small roaster and a mother\'s '
+    + 'machboos recipe on the weekend menu.',
+  feel: 'Warm, olive green, hand-made, not corporate.',
+};
+
+export const cafeSheet = () => ({
+  sector: 'hospitality',
+  legalName: { en: 'Zaytoon Cafe LLC', ar: 'مقهى زيتون ذ.م.م' },
+  tradeName: { en: 'Zaytoon Cafe', ar: 'مقهى زيتون' },
+  licence: { number: { value: '000123', status: 'confirmed' },
+    authority: { en: 'Example Economic Authority',
+      ar: 'هيئة الاقتصاد التجريبية', status: 'confirmed' } },
+  address: { en: 'Unit 4, Example Street, Al Quoz, Dubai',
+    ar: 'وحدة 4، شارع المثال، القوز، دبي', status: 'confirmed' },
+  phones: ['+971 4 000 1234'],
+  whatsapp: '+971 50 000 1234',
+  email: 'hello@zaytoon.example', web: 'https://zaytoon.example',
+  social: [{ network: 'Instagram', handle: '@zaytooncafe.example' }],
+  hours: { en: 'Daily, 7 am to 10 pm', ar: 'يومياً، من ٧ صباحاً إلى ١٠ مساءً' },
+  about: { en: 'Slow-roasted coffee and a home-style Emirati breakfast, '
+    + 'made fresh every morning in Al Quoz.',
+  ar: 'قهوة محمصة ببطء وفطور إماراتي منزلي، يُحضَّر طازجاً كل صباح في القوز.' },
+  services: [{ en: 'Specialty coffee', ar: 'قهوة مختصة' },
+    { en: 'Emirati breakfast', ar: 'فطور إماراتي' },
+    { en: 'Catering for offices', ar: 'تقديم الطعام للمكاتب' }],
+  people: [{ name: { en: 'Salma Al Mansoori', ar: 'سلمى المنصوري' },
+    title: { en: 'Owner', ar: 'المالكة' }, phone: '+971 50 000 5678',
+    email: 'salma@zaytoon.example', status: 'confirmed' }],
+  stampWording: { en: 'Zaytoon Cafe LLC', ar: 'مقهى زيتون ذ.م.م' },
+  wordingCleared: true,
+  signed: { by: 'Salma Al Mansoori', role: 'Owner', on: '2026-12-20' },
+});
