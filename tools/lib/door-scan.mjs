@@ -47,6 +47,11 @@ export function fileProblems(name, text) {
     out.push(`${name}: runs a model session with sdkSession outside `
       + "doorSession");
   }
+  const RAWSDK = /from\s+["']@anthropic-ai\/claude-agent-sdk["']/;
+  if (RAWSDK.test(t) && /(?<![.\w])query\(/.test(t) && !door
+    && !/^packages\/runner\/src\//.test(name)) {
+    out.push(`${name}: runs the agent SDK's query outside the door`);
+  }
   if (CMD.test(t) && !CARRIES.test(t)) {
     out.push(`${name}: calls through gatedCommand but never puts the `
       + "door's knowledge into the call");

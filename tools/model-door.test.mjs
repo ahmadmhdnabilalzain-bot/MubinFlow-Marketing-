@@ -315,3 +315,28 @@ test("fal without NODE_USE_ENV_PROXY is refused with a clear message", () => {
   assert.equal(proxyProblem("google", { HTTPS_PROXY: "x" }, native), null);
   assert.equal(proxyProblem("fal", { HTTPS_PROXY: "x" }, () => 1), null);
 });
+
+test("planted: a chat agent that runs the SDK past the door is found",
+  () => {
+    const raw = 'import { query } from "@anthropic-ai/claude-agent-sdk";\n'
+      + "export const see = () => query({ prompt: 'x' });\n";
+    assert.match(fileProblems("apps/web/src/server/see.ts", raw).join(),
+      /outside the door/);
+    const ok = raw + "gatedCommand({}, async (k) => k.text);\n";
+    assert.deepEqual(fileProblems("apps/web/src/server/see.ts", ok), []);
+  });
+
+test("every chat agent and reader runs through the door", () => {
+  const read = (f) => fs.readFileSync(path.join(REPO, f), "utf8");
+  const people = read("apps/web/src/server/chat-people.ts");
+  // each agent's session is the door's, never the bare SDK session
+  const sessions = people.match(/session: [^,]*,/g) ?? [];
+  assert.ok(sessions.length >= 3);
+  for (const s of sessions) assert.match(s, /doorSession\(/);
+  assert.doesNotMatch(people.replace(/doorSession\(\s*sdkSession\(\)/g,
+    ""), /sdkSession\(/);
+  // the file reader's model call is gated too
+  const see = read("packages/intake-reader/src/sdk-see.ts");
+  assert.match(see, /gatedCommand\(/);
+  assert.match(see, /k\.text/);
+});
