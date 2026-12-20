@@ -410,6 +410,11 @@
  ],
  "exempt": [
   {
+   "path": "tools/social-briefing-ask.mjs",
+   "export": "doorAsk",
+   "why": "briefing chat is words; no visual piece made or judged"
+  },
+  {
    "path": "packages/marketing/src/marketing/services/queue-judge.ts",
    "export": "marketingJudge",
    "why": "judges release actions against engine rules; no piece, no picture"

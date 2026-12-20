@@ -69,6 +69,15 @@
  ],
  "exempt": [
   {
+   "dir": "tools",
+   "file": "pick-host.mjs",
+   "export": "pickHost",
+   "why": [
+    "a host pick for the lead's own use; no client or owner is",
+    "shown a set of options, so there is nothing to keep"
+   ]
+  },
+  {
    "dir": "packages/marketing/src/marketing/services",
    "file": "council-gates.ts",
    "export": "choose",
