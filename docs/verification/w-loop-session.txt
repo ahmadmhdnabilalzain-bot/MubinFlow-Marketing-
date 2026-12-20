@@ -21,3 +21,7 @@ open
   Opus reviews: claude-opus-5-5
   host tool calls (the filing tool is artefact_submit): artifact_submit:checklist v2
   answer said to the sink: ["answer v2"]
+----------------------------------------------------------------------
+Full node --test tools/*.test.mjs, same container, keen tip vs this
+branch: keen 4285 tests, 4279 pass, 5 fail; this branch 4327 tests,
+4321 pass, the same 5 fail (none new). 42 new tests.
