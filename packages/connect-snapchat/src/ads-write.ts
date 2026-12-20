@@ -78,6 +78,8 @@ Ans<{ made: Made }> {
     + "the total is above the limit the caller passed");
   if (c.audiences.length > MAX_SQUADS) return bad(
     `up to ${MAX_SQUADS} audiences`);
+  if (new Set(c.audiences).size !== c.audiences.length) return bad(
+    "an audience is listed twice");
   const a = await audiencesOf(ctx, client, c.audiences);
   return a.ok ? marketingOk({ made: { spec, acct: s.value.adAccount,
     auds: a.list, obj, bid } }) : a;
@@ -122,6 +124,8 @@ export function targetingOf(a: MarketingAudienceSpec):
 }
 
 const UNKNOWN = "outcome unknown: look at the account";
+const unsure = (m: string) => m.startsWith("Snapchat gave no answer")
+  || m.startsWith("Snapchat answered, try again");
 /** Notes the call before it goes; a repeat that finds the note with no
  * answer sends nothing. Any answer of Snapchat's clears it. */
 async function sendOnce(st: Steps, name: string,
@@ -130,9 +134,7 @@ async function sendOnce(st: Steps, name: string,
   if (st.get(k) === "1") return marketingRefuse("platform-error", UNKNOWN);
   await st.set(k, "1");
   const r = await f();
-  if (r.ok || !r.message.startsWith("Snapchat gave no answer")) {
-    await st.set(k, "0");
-  }
+  if (r.ok || !unsure(r.message)) await st.set(k, "0");
   return r;
 }
 
@@ -173,9 +175,12 @@ async function accountOf(ctx: SnapCtx, client: string, tok: string,
   if (!r.ok) return r;
   const a = r.json.adaccounts?.[0]?.adaccount;
   if (a?.status !== "ACTIVE") return bad("the ad account is not active");
-  return typeof a.currency === "string" && /^[A-Z]{3}$/.test(a.currency)
-    ? marketingOk({ currency: a.currency }) : marketingRefuse(
-      "platform-error", "Snapchat gave no currency for the ad account");
+  if (typeof a.currency !== "string" || !/^[A-Z]{3}$/.test(a.currency)) {
+    return marketingRefuse("platform-error",
+      "Snapchat gave no currency for the ad account");
+  }
+  return a.currency === "AED" ? marketingOk({ currency: a.currency })
+    : bad("the plan's money is in dirhams; the ad account is not");
 }
 
 function campaignBody(x: Made): Json {

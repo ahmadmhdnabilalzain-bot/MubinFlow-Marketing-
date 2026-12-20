@@ -1,0 +1,86 @@
+Review snap-linkedin (LEDGER 4vd): independent bug hunt, 2026-12-20
+==================================================================
+Scope: packages/connect-snapchat and packages/connect-linkedin, all of
+src/, focus ads-write.ts, index.ts and what they call (link, session,
+ledger, capability records). Read cold; scripted platform doors only.
+No live account, credential or person was touched.
+
+Bugs found, each with a failing test first, then the fix
+---------------------------------------------------------
+1. ledger.ts `once` (both packages): a call running with a key
+   answered ANY later call with that key from the running one, without
+   comparing what each asked for. Two plans at once under one key: the
+   second caller was told its (different) plan was made and given the
+   first plan's campaign. Test: review-ads-write "the same key with
+   another plan, at once, is a conflict". Fix: the running call's shape
+   is kept; a different shape gets `idempotency-conflict`.
+2. ads-write.ts accountOf (both): the plan's money is dirhams, but the
+   amounts were sent in whatever currency the ad account has. An
+   account in USD would spend 500.00 USD for a 500.00 AED limit (about
+   3.7 times the limit). Test: "an ad account in another currency is
+   refused before a write". Fix: refuse `invalid-input` unless AED,
+   before any write.
+3. ads-write.ts ready (both): an audience listed twice in a plan made
+   one squad/campaign (same step name) but split the budget over two,
+   and listed one id twice in the answer. Test: "an audience listed
+   twice is refused, not half-made". Fix: refused before any request.
+4. api.ts + ads-write.ts sendOnce (Snapchat only): a 5xx answer to a
+   write was reported as "Snapchat said: HTTP 5xx", a final word, and
+   the sending note was cleared, though the item may exist (LinkedIn
+   already treats 500/502/503/504 as unknown). Test: "a 503 on the
+   campaign is not reported as Snapchat's final word". Fix: 5xx is
+   "Snapchat answered, try again", repeatable, the note is kept, a
+   repeat sends nothing and says "outcome unknown".
+
+Test counts (vitest, all files in each package)
+-----------------------------------------------
+  connect-snapchat  before 69 passed, 2 skipped   after 73 passed, 2 skipped
+  connect-linkedin  before 98 passed, 2 skipped   after 101 passed, 2 skipped
+  tsc --noEmit clean in both; node tools/check-lines.mjs: ok (max 80).
+
+Scripted-door proof after the fixes: a UAE bakery plan, two audiences,
+50.00 a day, 300.00 total, AED account, run through the real connector,
+worker capability, store, secrets, clock and ledger.
+
+--- Snapchat ---
+first call: ok=true replayed=false state=paused total=300.00
+requests:
+GET /v1/adaccounts/ce4b680c-d60e-4bfb-9f18-e65489bec1e8 
+POST /v1/adaccounts/ce4b680c-d60e-4bfb-9f18-e65489bec1e8/campaigns {"campaigns
+POST /v1/campaigns/5321e49b-0a5b-4523-bb44-f461729362f4/adsquads {"adsquads":[
+POST /v1/campaigns/5321e49b-0a5b-4523-bb44-f461729362f4/adsquads {"adsquads":[
+repeat with the key: replayed=true new calls=0
+same key, other plan: idempotency-conflict
+at once, same key, two plans: first ok=true, second idempotency-conflict
+
+--- LinkedIn ---
+first call: ok=true replayed=false state=paused total=300.00
+requests:
+GET /rest/adAccounts/512352200 
+POST /rest/adAccounts/512352200/adCampaignGroups {"account":"urn:li:sponsoredA
+GET /rest/adAccounts/512352200/adCampaignGroups/635137195 
+POST /rest/adAccounts/512352200/adCampaigns {"account":"urn:li:sponsoredAccoun
+GET /rest/adAccounts/512352200/adCampaigns/700000002 
+POST /rest/adAccounts/512352200/adCampaigns {"account":"urn:li:sponsoredAccoun
+GET /rest/adAccounts/512352200/adCampaigns/700000003 
+repeat with the key: replayed=true new calls=0
+same key, other plan: idempotency-conflict
+at once, same key, two plans: first ok=true, second idempotency-conflict
+
+Not fixed, for the lead (not bugs in this scope, or a decision)
+---------------------------------------------------------------
+  a. The same `once` pattern (no shape check on a running call) is in
+     connect-crm, connect-email, connect-gbp, connect-pinterest,
+     connect-threads, connect-tiktok, connect-x (ledger or once.ts).
+  b. capability records of both packages still say createCampaign and
+     readSpend `offered: false`; the engine reads `totalEnforced` from
+     those records (worker-judge, worker-one), so the feature stays
+     shut at the engine until the records say otherwise.
+  c. Snapchat link scope is the Public Profile one; the Ads API needs
+     the marketing scope, so ads calls need a re-link.
+  d. Snapchat session `liveSession`: a caller that opened the session
+     just before another finished renewing may renew with the old
+     refresh token and version; the renewal then fails. Not shown by a
+     test here.
+  e. LinkedIn `uaeGeo` is any `urn:li:geo:<digits>` the caller passes;
+     the connector cannot tell it is the UAE.

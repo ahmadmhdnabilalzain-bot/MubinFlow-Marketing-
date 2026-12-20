@@ -74,6 +74,8 @@ Ans<{ made: Made }> {
     || cents(c.total) > cents(s.value.limit)) return bad("the budget or "
     + "the total is above the limit the caller passed");
   if (c.audiences.length > MAX_SETS) return bad(`up to ${MAX_SETS} audiences`);
+  if (new Set(c.audiences).size !== c.audiences.length) return bad(
+    "an audience is listed twice");
   const a = await audiencesOf(ctx, client, c.audiences);
   return a.ok ? marketingOk({ made: { spec, s: s.value, auds: a.list,
     obj } }) : a;
@@ -170,9 +172,12 @@ async function accountOf(ctx: LiCtx, client: string, tok: string,
   if (!r.ok) return r;
   if (r.json.status !== "ACTIVE") return bad("the ad account is not active");
   const c = r.json.currency;
-  return typeof c === "string" && /^[A-Z]{3}$/.test(c)
-    ? marketingOk({ currency: c }) : marketingRefuse("platform-error",
+  if (typeof c !== "string" || !/^[A-Z]{3}$/.test(c)) {
+    return marketingRefuse("platform-error",
       "LinkedIn gave no currency for the ad account");
+  }
+  return c === "AED" ? marketingOk({ currency: c })
+    : bad("the plan's money is in dirhams; the ad account is not");
 }
 
 const amount = (c: number, cur: string) => ({ amount: money(c),
