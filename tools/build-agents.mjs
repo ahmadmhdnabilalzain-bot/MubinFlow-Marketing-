@@ -56,6 +56,13 @@ export const MAKERS = ['graphic-designer', 'logo-designer', 'web-developer',
   'colourist', 'film-editor', 'film-producer', 'sound-designer',
   'copywriter', 'social-media-manager', 'cro-specialist'];
 export const MAKER_PACKS = ['design-foundations', CATALOGUE];
+// The director and the quality reviewer judge what the makers make, so
+// they hold the craft pack of every maker and of the tools they use.
+export const REVIEWERS = ['creative-director', 'quality-reviewer'];
+export const REVIEW_PACKS = ['logo-designer', 'graphic-designer',
+  'web-developer', 'web-library', 'business-kit-designer', 'copywriter',
+  'generation-specialist', 'compositor', 'colourist', 'film-editor',
+  'film-producer', 'sound-designer', 'gemini', 'higgsfield', 'elevenlabs'];
 // The packs that hold the homes of facts: every agent has all five.
 export const HOME_PACKS = ['compliance', 'uae-market', 'measurement',
   'platform-specs', 'ecommerce'];
@@ -171,7 +178,9 @@ function sharedPacks(id, data, root) {
     ...(WEBSITE_ROLES.includes(id) ? [WEBSITE_PACK] : []),
     ...(judgedRoles(root).includes(id) ? JUDGED_PACKS : []),
     ...(MAKERS.includes(id) || id === 'creative-director'
-      ? MAKER_PACKS : [])])];
+      ? MAKER_PACKS : []),
+    ...(REVIEWERS.includes(id)
+      ? REVIEW_PACKS.filter((p) => p !== id) : [])])];
   // An agent that holds the motion-design pack also gets the studio.
   if (id === 'motion-design' || shared.includes('motion-design')) {
     shared.push(CATALOGUE);

@@ -7154,18 +7154,31 @@
       "packs": [
         "creative-director",
         "blender",
+        "business-kit-designer",
+        "colourist",
         "compliance",
+        "compositor",
+        "copywriter",
         "design-foundations",
         "document-shapes",
         "ecommerce",
+        "elevenlabs",
         "ffmpeg",
+        "film-editor",
+        "film-producer",
+        "gemini",
+        "generation-specialist",
+        "graphic-designer",
+        "higgsfield",
         "industry-playbooks",
         "judge-standards",
+        "logo-designer",
         "measurement",
         "media-generation",
         "motion-design",
         "out-of-home",
         "platform-specs",
+        "sound-designer",
         "studio-catalogue",
         "studio-catalogue",
         "taste",
@@ -7173,6 +7186,8 @@
         "uae-media-buying",
         "video-editing",
         "video-production",
+        "web-developer",
+        "web-library",
         "website-guide",
         "external/_bridge",
         "external/explainer-default",
@@ -7362,22 +7377,35 @@
       "packs": [
         "quality-reviewer",
         "blender",
+        "business-kit-designer",
+        "colourist",
         "compliance",
+        "compositor",
+        "copywriter",
         "document-shapes",
         "ecommerce",
+        "elevenlabs",
         "ffmpeg",
+        "film-editor",
+        "film-producer",
         "gemini",
+        "generation-specialist",
+        "graphic-designer",
         "higgsfield",
         "industry-playbooks",
         "judge-standards",
+        "logo-designer",
         "measurement",
         "media-generation",
         "out-of-home",
         "platform-specs",
+        "sound-designer",
         "taste",
         "uae-market",
         "video-editing",
         "video-production",
+        "web-developer",
+        "web-library",
         "website-guide"
       ],
       "websiteGuide": true
@@ -7505,6 +7533,24 @@
         }
       }
     },
+    "business-kit-designer": {
+      "id": "business-kit-designer",
+      "path": "skills/business-kit-designer",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 2,
+        "frameworks": 27,
+        "playbooks": 24,
+        "named": {
+          "count": 2,
+          "files": [
+            "frameworks/what-we-never-state.md",
+            "library/j3/image-rules.md"
+          ]
+        }
+      }
+    },
     "client-onboarding": {
       "id": "client-onboarding",
       "path": "skills/client-onboarding",
@@ -7519,6 +7565,21 @@
           "files": [
             "frameworks/question-banks.md"
           ]
+        }
+      }
+    },
+    "colourist": {
+      "id": "colourist",
+      "path": "skills/colourist",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 2,
+        "frameworks": 16,
+        "playbooks": 20,
+        "named": {
+          "count": 0,
+          "files": []
         }
       }
     },
@@ -7539,6 +7600,23 @@
             "minors-capacity-and-age-rules.md",
             "stop-rules.md",
             "vat-core-rules.md"
+          ]
+        }
+      }
+    },
+    "compositor": {
+      "id": "compositor",
+      "path": "skills/compositor",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 2,
+        "frameworks": 20,
+        "playbooks": 23,
+        "named": {
+          "count": 1,
+          "files": [
+            "frameworks/safe-areas-and-bands.md"
           ]
         }
       }
@@ -7777,6 +7855,39 @@
         }
       }
     },
+    "film-editor": {
+      "id": "film-editor",
+      "path": "skills/film-editor",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 5,
+        "frameworks": 26,
+        "playbooks": 34,
+        "named": {
+          "count": 2,
+          "files": [
+            "frameworks/action-cut-rules.md",
+            "frameworks/cut-point-rule.md"
+          ]
+        }
+      }
+    },
+    "film-producer": {
+      "id": "film-producer",
+      "path": "skills/film-producer",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 1,
+        "frameworks": 10,
+        "playbooks": 14,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "gemini": {
       "id": "gemini",
       "path": "skills/gemini",
@@ -7901,6 +8012,24 @@
         "named": {
           "count": 0,
           "files": []
+        }
+      }
+    },
+    "logo-designer": {
+      "id": "logo-designer",
+      "path": "skills/logo-designer",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 2,
+        "frameworks": 27,
+        "playbooks": 14,
+        "named": {
+          "count": 2,
+          "files": [
+            "frameworks/revision-rules.md",
+            "library/m15/playbook-voice-and-image-rules.md"
+          ]
         }
       }
     },
@@ -8072,6 +8201,23 @@
         "named": {
           "count": 0,
           "files": []
+        }
+      }
+    },
+    "sound-designer": {
+      "id": "sound-designer",
+      "path": "skills/sound-designer",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 3,
+        "frameworks": 17,
+        "playbooks": 25,
+        "named": {
+          "count": 1,
+          "files": [
+            "frameworks/levels-ducking-and-bands.md"
+          ]
         }
       }
     },

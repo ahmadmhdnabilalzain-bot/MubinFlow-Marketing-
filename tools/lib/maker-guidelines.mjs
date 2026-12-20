@@ -3,7 +3,9 @@
 // foundations and the studio catalogue. This names what one lacks.
 import fs from 'node:fs';
 import path from 'node:path';
-import { MAKERS, MAKER_PACKS } from '../build-agents.mjs';
+import {
+  MAKERS, MAKER_PACKS, REVIEW_PACKS, REVIEWERS,
+} from '../build-agents.mjs';
 
 export const BAR_MODULE = 'review-bar';
 export const BAR_FILE = 'skills/creative-director/checklists/review-bar.md';
@@ -31,6 +33,23 @@ export function allGaps(root = '.') {
     const md = fs.readFileSync(path.join(root, 'agents', a, 'agent.md'),
       'utf8');
     const g = gapsOf(md, door.modules);
+    if (g.length) gaps[a] = g;
+  }
+  return gaps;
+}
+
+// The craft packs a reviewer (the director, the quality reviewer) lacks.
+export function reviewerGaps(agentMd, id) {
+  const have = new Set(skillsOf(agentMd));
+  return REVIEW_PACKS.filter((p) => p !== id && !have.has(p));
+}
+
+export function allReviewerGaps(root = '.') {
+  const gaps = {};
+  for (const a of REVIEWERS) {
+    const md = fs.readFileSync(path.join(root, 'agents', a, 'agent.md'),
+      'utf8');
+    const g = reviewerGaps(md, a);
     if (g.length) gaps[a] = g;
   }
   return gaps;

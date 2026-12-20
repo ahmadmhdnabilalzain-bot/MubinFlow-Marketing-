@@ -5,7 +5,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { assemble, REPO } from './lib/model-door.mjs';
-import { allGaps, BAR_FILE, gapsOf, WHO } from './lib/maker-guidelines.mjs';
+import {
+  allGaps, allReviewerGaps, BAR_FILE, gapsOf, reviewerGaps, WHO,
+} from './lib/maker-guidelines.mjs';
 import { build, OUT } from './lib/review-bar.mjs';
 
 const door = JSON.parse(fs.readFileSync(`${REPO}/org/model-door.json`,
@@ -50,4 +52,19 @@ test('planted: no review-bar module in the door is named', () => {
   const sliced = door.modules.map((m) => (m.id === 'review-bar'
     ? { ...m, roles: ['copywriter'] } : m));
   assert.deepEqual(gapsOf(mdOf('colourist'), sliced), ['review-bar']);
+});
+
+test('the director and the quality reviewer hold every craft pack', () => {
+  assert.deepEqual(allReviewerGaps(REPO), {});
+});
+
+test('planted: a reviewer without a maker pack is named', () => {
+  const drop = (id, pack) => mdOf(id).replace(
+    new RegExp(`^\\s+- "\\.\\./\\.\\./skills/${pack}"\\n`, 'm'), '');
+  assert.deepEqual(reviewerGaps(drop('creative-director', 'colourist'),
+    'creative-director'), ['colourist']);
+  assert.deepEqual(reviewerGaps(drop('quality-reviewer', 'elevenlabs'),
+    'quality-reviewer'), ['elevenlabs']);
+  assert.deepEqual(reviewerGaps(drop('quality-reviewer', 'web-library'),
+    'quality-reviewer'), ['web-library']);
 });
