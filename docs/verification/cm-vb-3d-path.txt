@@ -36,6 +36,6 @@ Checks
   not increasing, key after the shot ends, one key, unknown object, path
   with push, orbit or frame, camera on its own look-at point); same
   samples and same rendered frames each run.
-- All three-d tests: 13 files, 117 pass, 9 skipped (as on the base:
-  Blender-only tests). tsc --noEmit clean. check-lines ok.
+- All three-d tests: 13 files, 117 pass, 9 skipped (reason not checked; the base was not
+  run). tsc --noEmit clean. check-lines ok.
   pool ingest-check ok.
