@@ -198,7 +198,7 @@ Part of: paid.
 Documents: none.
 
 #### `search-optimisation`
-SEO, GEO, AEO, AIO and SXO: not available yet.
+SEO, GEO, AEO, AIO and SXO: available.
 Documents: assessment-search, seo-audit, seo-change-set, ranking-report.
 
 #### `search-keywords`
@@ -229,7 +229,7 @@ resource-confirmation, ops-review, agency-scorecard, account-plan,
 effectiveness-case.
 
 #### `logo-identity`
-Logo and identity: not available yet.
+Logo and identity: available.
 Documents: logo-brief, logo-routes, business-kit.
 
 #### `standalone`

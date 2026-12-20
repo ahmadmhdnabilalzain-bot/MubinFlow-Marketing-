@@ -57,7 +57,8 @@ export default async function Concepts({ params, searchParams }: {
               <span className={"block aspect-[4/3] overflow-hidden "
                 + "bg-app-sunken"}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={c.image} alt="" loading={i < 2 ? "eager" : "lazy"}
+                <img src={c.image} alt="" width={800} height={600}
+                  loading={i < 2 ? "eager" : "lazy"}
                   className="size-full object-cover object-top" />
               </span>
               <span className="flex items-start justify-between gap-3 p-4">

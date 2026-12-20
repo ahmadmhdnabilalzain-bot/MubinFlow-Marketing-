@@ -1,16 +1,67 @@
 filed: 2026-12-20
 command: node tools/check-ui-bans.mjs --list lab/app-directions apps
 Run 1: lab/app-directions is not on this branch, so the real folder
-is absent; the run covers apps/ only (one old breach, baselined).
+is absent; the run covers apps/ (old breaches, baselined).
 Run 2: a stand-in C2 folder (a sphere orb, black void, drawn SVG,
 neon glow) at lab/app-directions/c2 in a scratch copy is flagged.
-Run 3: the npm run check scope, lab/ and apps/, against the baseline.
+Run 3: lab/ and apps/ against the baseline, 39 gates; minified
+files are now scanned (10 files that were skipped before).
 
-== Run 1: lab/app-directions and apps/ ==
+== Run 1 ==
 apps/web/public/offline.html:8 banned-fonts unstyled font system-ui
-ui-bans: 314 files, 1 breaches, 0 new, 0 stale
+apps/web/public/offline.html:6 viewport-100vh 100vh without dvh
+apps/web/scripts/add-plan-chat.ts:48 console-log console.log left in
+apps/web/scripts/delivery-live-run-2.ts:30 console-log console.log left in
+apps/web/scripts/delivery-live-run.ts:26 console-log console.log left in
+apps/web/scripts/live-security.ts:17 console-log console.log left in
+apps/web/scripts/make-demo-run.ts:56 console-log console.log left in
+apps/web/scripts/notify-live-run.ts:25 console-log console.log left in
+apps/web/scripts/owner-demo.ts:15 console-log console.log left in
+apps/web/scripts/owner-live-run.ts:27 console-log console.log left in
+apps/web/scripts/route-sweep.ts:115 console-log console.log left in
+apps/web/scripts/route-sweep.ts:118 console-log console.log left in
+apps/web/scripts/seed-api-demo.ts:6 console-log console.log left in
+apps/web/scripts/seed-job-screens.ts:15 console-log console.log left in
+apps/web/scripts/seed-job-screens.ts:16 console-log console.log left in
+apps/web/scripts/shoot-client-job.ts:43 console-log console.log left in
+apps/web/scripts/shoot-client-job.ts:61 console-log console.log left in
+apps/web/scripts/shoot-client-job.ts:69 console-log console.log left in
+apps/web/scripts/shoot-client-job.ts:72 console-log console.log left in
+apps/web/scripts/shoot-messages.ts:19 console-log console.log left in
+apps/web/scripts/support-answer-run.ts:22 console-log console.log left in
+apps/web/scripts/support-answer-run.ts:23 console-log console.log left in
+apps/web/scripts/support-answer-run.ts:27 console-log console.log left in
+apps/web/scripts/support-answer-run.ts:32 console-log console.log left in
+apps/web/scripts/support-answer-run.ts:33 console-log console.log left in
+apps/web/scripts/support-answer-run.ts:34 console-log console.log left in
+apps/web/scripts/support-live-run.ts:16 console-log console.log left in
+apps/web/scripts/support-live-run2.ts:16 console-log console.log left in
+apps/web/scripts/support-read.ts:11 console-log console.log left in
+apps/web/scripts/support-read.ts:14 console-log console.log left in
+apps/web/scripts/support-read.ts:18 console-log console.log left in
+apps/web/scripts/u5-chat-run.ts:25 console-log console.log left in
+apps/web/scripts/u5-guard.ts:21 console-log console.log left in
+apps/web/scripts/u5-guard.ts:32 console-log console.log left in
+apps/web/scripts/u5-guard.ts:35 console-log console.log left in
+apps/web/scripts/u5-live-run.ts:17 console-log console.log left in
+apps/web/scripts/u5-lock-run.ts:28 console-log console.log left in
+apps/web/scripts/u5-read.ts:8 console-log console.log left in
+apps/web/scripts/u5-read.ts:11 console-log console.log left in
+apps/web/scripts/u5-read.ts:15 console-log console.log left in
+apps/web/src/app/client/job/[job]/concepts/page.tsx:60 img-dims <img> without
+    width and height
+apps/web/src/components/app/avatar.tsx:34 img-dims <img> without width and
+    height
+apps/web/src/components/client/piece-frame.tsx:33 img-dims <img> without width
+    and height
+apps/web/src/components/client/preview-viewer.tsx:4 img-dims <img> without
+    width and height
+apps/web/src/components/client/preview-viewer.tsx:4 img-alt <img> without alt
+apps/web/src/components/shell.tsx:68 outline-none focus indicator removed with
+    no replacement
+ui-bans: 315 files, 46 breaches, 0 new, 0 stale
 
-== Run 2: stand-in c2 folder ==
+== Run 2 ==
 lab/app-directions/c2/index.html:1 svg-art <svg> of 400 px (4sf)
 lab/app-directions/c2/index.html:1 pure-black pure black background (#000)
 lab/app-directions/c2/index.html:2 neon-glow neon glow (coloured, blur 30px)
@@ -34,8 +85,61 @@ NEW lab/app-directions/c2/scene.js [webgl-budget] 0 -> 3 2: WebGL not paused
     2: WebGL without a reduced-motion fallback
 ui-bans: 2 files, 7 breaches, 5 new, 0 stale
 
-== Run 3: lab/ and apps/ against the baseline ==
+== Run 3 ==
 apps/web/public/offline.html:8 banned-fonts unstyled font system-ui
+apps/web/public/offline.html:6 viewport-100vh 100vh without dvh
+apps/web/scripts/add-plan-chat.ts:48 console-log console.log left in
+apps/web/scripts/delivery-live-run-2.ts:30 console-log console.log left in
+apps/web/scripts/delivery-live-run.ts:26 console-log console.log left in
+apps/web/scripts/live-security.ts:17 console-log console.log left in
+apps/web/scripts/make-demo-run.ts:56 console-log console.log left in
+apps/web/scripts/notify-live-run.ts:25 console-log console.log left in
+apps/web/scripts/owner-demo.ts:15 console-log console.log left in
+apps/web/scripts/owner-live-run.ts:27 console-log console.log left in
+apps/web/scripts/route-sweep.ts:115 console-log console.log left in
+apps/web/scripts/route-sweep.ts:118 console-log console.log left in
+apps/web/scripts/seed-api-demo.ts:6 console-log console.log left in
+apps/web/scripts/seed-job-screens.ts:15 console-log console.log left in
+apps/web/scripts/seed-job-screens.ts:16 console-log console.log left in
+apps/web/scripts/shoot-client-job.ts:43 console-log console.log left in
+apps/web/scripts/shoot-client-job.ts:61 console-log console.log left in
+apps/web/scripts/shoot-client-job.ts:69 console-log console.log left in
+apps/web/scripts/shoot-client-job.ts:72 console-log console.log left in
+apps/web/scripts/shoot-messages.ts:19 console-log console.log left in
+apps/web/scripts/support-answer-run.ts:22 console-log console.log left in
+apps/web/scripts/support-answer-run.ts:23 console-log console.log left in
+apps/web/scripts/support-answer-run.ts:27 console-log console.log left in
+apps/web/scripts/support-answer-run.ts:32 console-log console.log left in
+apps/web/scripts/support-answer-run.ts:33 console-log console.log left in
+apps/web/scripts/support-answer-run.ts:34 console-log console.log left in
+apps/web/scripts/support-live-run.ts:16 console-log console.log left in
+apps/web/scripts/support-live-run2.ts:16 console-log console.log left in
+apps/web/scripts/support-read.ts:11 console-log console.log left in
+apps/web/scripts/support-read.ts:14 console-log console.log left in
+apps/web/scripts/support-read.ts:18 console-log console.log left in
+apps/web/scripts/u5-chat-run.ts:25 console-log console.log left in
+apps/web/scripts/u5-guard.ts:21 console-log console.log left in
+apps/web/scripts/u5-guard.ts:32 console-log console.log left in
+apps/web/scripts/u5-guard.ts:35 console-log console.log left in
+apps/web/scripts/u5-live-run.ts:17 console-log console.log left in
+apps/web/scripts/u5-lock-run.ts:28 console-log console.log left in
+apps/web/scripts/u5-read.ts:8 console-log console.log left in
+apps/web/scripts/u5-read.ts:11 console-log console.log left in
+apps/web/scripts/u5-read.ts:15 console-log console.log left in
+apps/web/src/app/client/job/[job]/concepts/page.tsx:60 img-dims <img> without
+    width and height
+apps/web/src/components/app/avatar.tsx:34 img-dims <img> without width and
+    height
+apps/web/src/components/client/piece-frame.tsx:33 img-dims <img> without width
+    and height
+apps/web/src/components/client/preview-viewer.tsx:4 img-dims <img> without
+    width and height
+apps/web/src/components/client/preview-viewer.tsx:4 img-alt <img> without alt
+apps/web/src/components/shell.tsx:68 outline-none focus indicator removed with
+    no replacement
+lab/cap-a11y/poster.html:9 viewport-100vh 100vh without dvh
+lab/cap-a11y/src/layout.css:54 no-reduced-motion motion without a
+    reduced-motion rule
 lab/cap-a11y/src/lib/hero-3d.js:9 decorative-3d code-drawn decorative 3D
     object (SphereGeometry) (4sz)
 lab/cap-a11y/src/lib/hero-3d.js:30 decorative-3d code-drawn decorative 3D
@@ -56,6 +160,7 @@ lab/cap-a11y/src/lib/prefs.js:29 webgl-budget WebGL without a device pixel
     ratio cap of 2
 lab/cap-aiux/public/grain.svg:1 svg-art <svg> of 160 px (4sf)
 lab/cap-aiux/src/style.css:71 arabic-body Arabic line-height 1.3, under 1.6
+lab/cap-blender/gallery.html:12 img-dims <img> without width and height
 lab/cap-blender/src/lib/stage.js:13 webgl-budget WebGL not paused off screen
     or when hidden
 lab/cap-blender/src/lib/stage.js:13 webgl-budget WebGL without a device pixel
@@ -66,6 +171,19 @@ lab/cap-blender/src/lib/tier.js:8 webgl-budget WebGL not paused off screen or
     when hidden
 lab/cap-blender/src/lib/tier.js:8 webgl-budget WebGL without a device pixel
     ratio cap of 2
+lab/cap-blender/src/viewer.css:3 physical-direction physical direction (use
+    logical properties)
+lab/cap-blender/viewer.html:12 img-dims <img> without width and height
+lab/cap-camera/01-path.html:32 img-dims <img> without width and height
+lab/cap-camera/01-path.html:40 img-dims <img> without width and height
+lab/cap-camera/01-path.html:48 img-dims <img> without width and height
+lab/cap-camera/01-path.html:56 img-dims <img> without width and height
+lab/cap-camera/02-reveal.html:27 img-dims <img> without width and height
+lab/cap-camera/02-reveal.html:31 img-dims <img> without width and height
+lab/cap-camera/03-portrait.html:32 img-dims <img> without width and height
+lab/cap-camera/03-portrait.html:40 img-dims <img> without width and height
+lab/cap-camera/03-portrait.html:48 img-dims <img> without width and height
+lab/cap-camera/03-portrait.html:56 img-dims <img> without width and height
 lab/cap-camera/src/lib/hero.js:4 decorative-3d code-drawn decorative 3D object
     (SphereGeometry) (4sz)
 lab/cap-camera/src/lib/hero.js:35 decorative-3d code-drawn decorative 3D
@@ -110,6 +228,17 @@ lab/cap-depth/src/components/Rig.tsx:3 webgl-budget WebGL without a device
     pixel ratio cap of 2
 lab/cap-depth/src/components/Rig.tsx:3 webgl-budget WebGL without a
     reduced-motion fallback
+lab/cap-depth/src/styles/depth.css:30 physical-direction physical direction
+    (use logical properties)
+lab/cap-depth/src/styles/depth.css:39 physical-direction physical direction
+    (use logical properties)
+lab/cap-depth/src/styles/depth.css:40 physical-direction physical direction
+    (use logical properties)
+lab/cap-depth/src/styles/r3f.css:31 physical-direction physical direction (use
+    logical properties)
+lab/cap-depth/src/styles/r3f.css:34 physical-direction physical direction (use
+    logical properties)
+lab/cap-domgl/index.html:100 img-dims <img> without width and height
 lab/cap-domgl/src/engines/three.js:10 webgl-budget WebGL not paused off screen
     or when hidden
 lab/cap-domgl/src/engines/three.js:10 webgl-budget WebGL without a device
@@ -120,6 +249,7 @@ lab/cap-domgl/src/lib/support.js:15 webgl-budget WebGL not paused off screen
     or when hidden
 lab/cap-domgl/src/lib/support.js:15 webgl-budget WebGL without a device pixel
     ratio cap of 2
+lab/cap-domgl/src/style.css:30 viewport-100vh 100vh without dvh
 lab/cap-gpgpu/src/assemble.css:19 off-band-void dark void outside
     #070709-#0D0D11; use #08080A
 lab/cap-gpgpu/src/lib/stage.js:7 webgl-budget WebGL not paused off screen or
@@ -143,8 +273,36 @@ lab/cap-kinetic/public/grain.svg:1 svg-art <svg> of 160 px (4sf)
 lab/cap-kinetic/src/css/arabic.css:24 arabic-body Arabic line-height 1.25,
     under 1.6
 lab/cap-kinetic/src/css/fonts.css:2 banned-fonts banned font Roboto
+lab/cap-kinetic/src/css/fonts.css:23 fonts-max-two 3 font families (at most
+    two)
+lab/cap-kinetic/src/css/path.css:44 gradient-text gradient text on a headline
+    word (4se C)
+lab/cap-kinetic/src/css/shop.css:17 no-reduced-motion motion without a
+    reduced-motion rule
 lab/cap-layoutsys/hero/src/hero.css:31 arabic-body Arabic line-height 1.12,
     under 1.6
+lab/cap-layoutsys/static/assets/index-BSHqxZpG.css:49 arabic-body Arabic
+    line-height 1.12, under 1.6
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:10719 decorative-3d
+    code-drawn decorative 3D object (CapsuleGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:10941 decorative-3d
+    code-drawn decorative 3D object (DodecahedronGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12110 decorative-3d
+    code-drawn decorative 3D object (IcosahedronGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12160 decorative-3d
+    code-drawn decorative 3D object (OctahedronGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12298 decorative-3d
+    code-drawn decorative 3D object (SphereGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12335 decorative-3d
+    code-drawn decorative 3D object (TetrahedronGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12343 decorative-3d
+    code-drawn decorative 3D object (TorusGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12374 decorative-3d
+    code-drawn decorative 3D object (TorusKnotGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12529 decorative-3d
+    code-drawn decorative 3D object (CapsuleGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:25355 decorative-3d
+    code-drawn decorative 3D object (CapsuleGeometry) (4sz)
 lab/cap-perf/src/lib/shapes.js:4 decorative-3d code-drawn decorative 3D object
     (CapsuleGeometry) (4sz)
 lab/cap-perf/src/lib/shapes.js:47 decorative-3d code-drawn decorative 3D
@@ -166,6 +324,11 @@ lab/cap-perf/tools/gpu-frames.mjs:32 webgl-budget WebGL without a device pixel
 lab/cap-perf/tools/gpu-frames.mjs:32 webgl-budget WebGL without a
     reduced-motion fallback
 lab/cap-physics/public/grain.svg:1 svg-art <svg> of 160 px (4sf)
+lab/cap-physics/src/cards.css:7 viewport-100vh 100vh without dvh
+lab/cap-physics/src/cards.css:47 physical-direction physical direction (use
+    logical properties)
+lab/cap-physics/src/inertia.css:39 physical-direction physical direction (use
+    logical properties)
 lab/cap-physics/src/lib/items.js:4 decorative-3d code-drawn decorative 3D
     object (CapsuleGeometry) (4sz)
 lab/cap-physics/src/lib/items.js:5 decorative-3d code-drawn decorative 3D
@@ -187,6 +350,8 @@ lab/cap-physics/src/lib/tier.js:8 webgl-budget WebGL not paused off screen or
 lab/cap-physics/src/lib/tier.js:8 webgl-budget WebGL without a device pixel
     ratio cap of 2
 lab/cap-physics/src/magnetic.css:29 neon-glow neon glow (coloured, blur 26px)
+lab/cap-physics/src/magnetic.css:16 no-reduced-motion motion without a
+    reduced-motion rule
 lab/cap-scrollseq/src/render/boot.js:52 webgl-budget WebGL not paused off
     screen or when hidden
 lab/cap-scrollseq/src/render/boot.js:52 webgl-budget WebGL without a device
@@ -215,7 +380,20 @@ lab/cap-shaders/src/lib/tier.js:8 webgl-budget WebGL not paused off screen or
     when hidden
 lab/cap-shaders/src/lib/tier.js:8 webgl-budget WebGL without a device pixel
     ratio cap of 2
+lab/cap-shaders/src/style.css:75 physical-direction physical direction (use
+    logical properties)
+lab/cap-shaders/src/style.css:102 physical-direction physical direction (use
+    logical properties)
 lab/cap-shaders/tools/screens/overview.html:63 svg-art <svg> of 150 px (4sf)
+lab/cap-shaders/tools/screens/overview.html:10 viewport-100vh 100vh without
+    dvh
+lab/cap-shaders/tools/screens/overview.html:21 physical-direction physical
+    direction (use logical properties)
+lab/cap-shaders/tools/screens/overview.html:37 physical-direction physical
+    direction (use logical properties)
+lab/cap-shaders/tools/screens/planner.html:10 viewport-100vh 100vh without dvh
+lab/cap-shaders/tools/screens/planner.html:16 physical-direction physical
+    direction (use logical properties)
 lab/cap-transitions/public/grain.svg:1 svg-art <svg> of 220 px (4sf)
 lab/cap-transitions/shared/scene.js:27 webgl-budget WebGL not paused off
     screen or when hidden
@@ -223,6 +401,8 @@ lab/cap-transitions/shared/scene.js:27 webgl-budget WebGL without a device
     pixel ratio cap of 2
 lab/cap-transitions/shared/scene.js:27 webgl-budget WebGL without a
     reduced-motion fallback
+lab/cap-transitions/shared/styles.css:83 physical-direction physical direction
+    (use logical properties)
 lab/cap-transitions/shared/tier.js:17 webgl-budget WebGL not paused off screen
     or when hidden
 lab/cap-transitions/shared/tier.js:17 webgl-budget WebGL without a device
@@ -234,8 +414,12 @@ lab/claude/w-kit-visual/make-pictures.mjs:14 image-gateway direct Google
     image-model call outside the gateway (4sg)
 lab/claude/w-meter-interactions/live.mjs:38 image-gateway direct Google
     image-model call outside the gateway (4sg)
+lab/craft-3d/09-poster.html:17 no-reduced-motion motion without a
+    reduced-motion rule
 lab/craft-3d/14-frost.html:9 off-band-void dark void outside #070709-#0D0D11;
     use #08080A
+lab/craft-3d/14-frost.html:18 black-shadow muddy black drop shadow
+lab/craft-3d/clay-render.html:8 viewport-100vh 100vh without dvh
 lab/craft-3d/src/demos/06-post.js:7 decorative-3d code-drawn decorative 3D
     object (SphereGeometry) (4sz)
 lab/craft-3d/src/demos/06-post.js:21 decorative-3d code-drawn decorative 3D
@@ -275,14 +459,62 @@ lab/craft-3d/src/lib/tier.js:8 webgl-budget WebGL not paused off screen or
 lab/craft-3d/src/lib/tier.js:8 webgl-budget WebGL without a device pixel ratio
     cap of 2
 lab/craft-3d/tools/screens/dashboard.html:63 svg-art <svg> of 150 px (4sf)
+lab/craft-3d/tools/screens/dashboard.html:10 viewport-100vh 100vh without dvh
+lab/craft-3d/tools/screens/dashboard.html:21 physical-direction physical
+    direction (use logical properties)
+lab/craft-3d/tools/screens/dashboard.html:37 physical-direction physical
+    direction (use logical properties)
 lab/craft-layout/1-type.html:52 svg-art <svg> of 200 px (4sf)
+lab/craft-layout/3-screens.html:58 img-dims <img> without width and height
+lab/craft-layout/3-screens.html:59 img-dims <img> without width and height
+lab/craft-layout/3-screens.html:60 img-dims <img> without width and height
+lab/craft-layout/3-screens.html:61 img-dims <img> without width and height
+lab/craft-layout/src/beats-a.css:23 black-shadow muddy black drop shadow
 lab/craft-layout/src/beats-b.css:53 arabic-body Arabic line-height 1.4, under
     1.6
 lab/craft-layout/src/beats-b.css:55 arabic-body Arabic body at 15 px, under 16
 lab/craft-layout/src/beats-b.css:71 arabic-body Arabic line-height 1.35, under
     1.6
+lab/craft-layout/src/choreo.css:112 black-shadow muddy black drop shadow
+lab/craft-layout/src/choreo.css:114 black-shadow muddy black drop shadow
+lab/craft-layout/src/screens.css:26 no-reduced-motion motion without a
+    reduced-motion rule
+lab/craft-layout/src/states.css:33 black-shadow muddy black drop shadow
+lab/craft-layout/src/states.css:39 black-shadow muddy black drop shadow
+lab/craft-layout/src/states.css:25 no-reduced-motion motion without a
+    reduced-motion rule
+lab/w-brand-beat/sample/1-ar.html:127 svg-art <svg> of 294.59 px (4sf)
+lab/w-brand-beat/sample/1-ar.html:185 svg-art <svg> of 109 px (4sf)
+lab/w-brand-beat/sample/1-ar.html:57 arabic-body Arabic line-height 1.4, under
+    1.6
+lab/w-brand-beat/sample/1-ar.html:85 arabic-body Arabic body at 15 px, under
+    16
+lab/w-brand-beat/sample/1-ar.html:97 arabic-body Arabic body at 13 px, under
+    16
+lab/w-brand-beat/sample/1-ar.html:117 arabic-body Arabic body at 14 px, under
+    16
+lab/w-brand-beat/sample/1-ar.html:20 viewport-100vh 100vh without dvh
+lab/w-brand-beat/sample/1-en.html:127 svg-art <svg> of 391.73 px (4sf)
+lab/w-brand-beat/sample/1-en.html:185 svg-art <svg> of 109 px (4sf)
+lab/w-brand-beat/sample/1-en.html:20 viewport-100vh 100vh without dvh
+lab/w-brand-beat/shots/card-ar.html:127 svg-art <svg> of 294.59 px (4sf)
+lab/w-brand-beat/shots/card-ar.html:185 svg-art <svg> of 109 px (4sf)
+lab/w-brand-beat/shots/card-ar.html:57 arabic-body Arabic line-height 1.4,
+    under 1.6
+lab/w-brand-beat/shots/card-ar.html:85 arabic-body Arabic body at 15 px, under
+    16
+lab/w-brand-beat/shots/card-ar.html:97 arabic-body Arabic body at 13 px, under
+    16
+lab/w-brand-beat/shots/card-ar.html:117 arabic-body Arabic body at 14 px,
+    under 16
+lab/w-brand-beat/shots/card-ar.html:20 viewport-100vh 100vh without dvh
+lab/w-brand-beat/shots/card-en.html:127 svg-art <svg> of 391.73 px (4sf)
+lab/w-brand-beat/shots/card-en.html:185 svg-art <svg> of 109 px (4sf)
+lab/w-brand-beat/shots/card-en.html:20 viewport-100vh 100vh without dvh
 lab/w-card-redesign/gen-images.mjs:13 image-gateway direct Google image-model
     call outside the gateway (4sg)
+lab/w-component-library/gallery.html:5804 machine-words machine-sounding word
+    "seamless" (4se C)
 lab/w-editor/beams-export.html:70 webgl-budget WebGL without a device pixel
     ratio cap of 2
 lab/w-editor/gallery-export.html:167 webgl-budget WebGL without a device pixel
@@ -290,11 +522,189 @@ lab/w-editor/gallery-export.html:167 webgl-budget WebGL without a device pixel
 lab/w-editor/orb-export.html:86 webgl-budget WebGL without a device pixel
     ratio cap of 2
 lab/w-effects-lift/sheets.mjs:80 pure-black pure black background (#000)
+lab/w-gap-mockups/laptop-embed.html:4450 decorative-3d code-drawn decorative
+    3D object (SphereGeometry) (4sz)
+lab/w-gap-mockups/laptop-embed.html:4484 decorative-3d code-drawn decorative
+    3D object (TorusGeometry) (4sz)
+lab/w-gap-mockups/laptop-embed.html:56 console-log console.log left in
+lab/w-gap-props/index.html:759 img-dims <img> without width and height
+lab/w-gap-props/index.html:788 img-dims <img> without width and height
+lab/w-gap-props/index.html:60 physical-direction physical direction (use
+    logical properties)
+lab/w-gap-props/scenes/index.html:45 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:50 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:55 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:60 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:65 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:70 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:75 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:80 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:85 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:90 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:95 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:100 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:105 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:110 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:115 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:120 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:125 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:130 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:135 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:140 img-dims <img> without width and height
 lab/w-gap-shaders/editor.html:16009 webgl-budget WebGL without a device pixel
     ratio cap of 2
+lab/w-gap-shaders/editor.html:7 viewport-100vh 100vh without dvh
+lab/w-gap-shaders/editor.html:26 physical-direction physical direction (use
+    logical properties)
+lab/w-gap-shaders/editor.html:14152 machine-words machine-sounding word
+    "tapestry" (4se C)
 lab/w-intake-stages/assets/pearl-logo.svg:1 svg-art <svg> of 120 px (4sf)
+lab/w-motion-email-visual/emails/campaign-ar.html:15 off-band-void dark void
+    outside #070709-#0D0D11; use #08080A
+lab/w-motion-email-visual/emails/campaign-ar.html:17 off-band-void dark void
+    outside #070709-#0D0D11; use #08080A
+lab/w-motion-email-visual/emails/campaign-ar.html:26 off-band-void dark void
+    outside #070709-#0D0D11; use #08080A
+lab/w-motion-email-visual/emails/campaign-ar.html:81 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:148 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:156 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:164 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:175 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:200 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:207 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:216 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:223 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:232 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:239 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:266 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:274 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:281 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:305 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:313 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:320 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:359 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:365 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:381 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:386 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:422 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:141 outline-none focus
+    indicator removed with no replacement
+lab/w-motion-email-visual/emails/campaign-ar.html:109 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-ar.html:114 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-ar.html:136 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-ar.html:255 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-ar.html:335 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-ar.html:55 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:56 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:106 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:119 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:146 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:263 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:302 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:351 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:379 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:15 off-band-void dark void
+    outside #070709-#0D0D11; use #08080A
+lab/w-motion-email-visual/emails/campaign-en.html:17 off-band-void dark void
+    outside #070709-#0D0D11; use #08080A
+lab/w-motion-email-visual/emails/campaign-en.html:26 off-band-void dark void
+    outside #070709-#0D0D11; use #08080A
+lab/w-motion-email-visual/emails/campaign-en.html:81 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:144 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:163 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:174 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:206 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:222 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:238 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:265 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:282 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:306 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:323 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:369 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:390 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:426 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:137 outline-none focus
+    indicator removed with no replacement
+lab/w-motion-email-visual/emails/campaign-en.html:105 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-en.html:110 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-en.html:132 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-en.html:254 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-en.html:338 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-en.html:55 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:56 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:102 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:115 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:142 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:262 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:303 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:354 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:383 physical-direction
+    physical direction (use logical properties)
 lab/w-motion-email-visual/make-images.mjs:14 image-gateway direct Google
     image-model call outside the gateway (4sg)
 lab/w-order-pay/run.mjs:102 image-gateway direct Google image-model call
     outside the gateway (4sg)
-ui-bans: 978 files, 139 breaches, 0 new, 0 stale
+ui-bans: 981 files, 371 breaches, 0 new, 0 stale

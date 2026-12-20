@@ -38,8 +38,15 @@ export function listTargets(paths) {
 
 const rel = (abs) => path.relative(ROOT, abs).split(path.sep).join('/');
 
+// A minified file is not a way past the scan: long lines are broken
+// after tags, braces and semicolons so every detector sees short lines.
+export function unminify(text) {
+  if (!text.split('\n').some((l) => l.length > 2000)) return text;
+  return text.replace(/([>;{}])(?=[^\n])/g, '$1\n');
+}
+
 export function scanText(relPath, text) {
-  if (text.split('\n').some((l) => l.length > 2000)) return [];
+  text = unminify(text);
   const ext = path.extname(relPath);
   const lines = text.split('\n');
   const out = [];
@@ -130,6 +137,19 @@ export function shrink(found, base) {
   return out;
 }
 
+// A new gate's existing breaches join the baseline (named rules only).
+export function adoptRules(found, base, names) {
+  const out = structuredClone(base);
+  for (const [file, rules] of Object.entries(found)) {
+    for (const [rule, n] of Object.entries(rules)) {
+      if (names.includes(rule) && !(out[file]?.[rule] > 0)) {
+        (out[file] ??= {})[rule] = n;
+      }
+    }
+  }
+  return out;
+}
+
 function main(argv) {
   const init = argv.includes('--init');
   const update = argv.includes('--update');
@@ -149,6 +169,12 @@ function main(argv) {
     return 0;
   }
   const base = readBaseline();
+  const adopt = argv.find((a) => a.startsWith('--adopt='));
+  if (adopt) {
+    writeBaseline(adoptRules(found, base, adopt.slice(8).split(',')));
+    console.log('baseline adopted for ' + adopt.slice(8));
+    return 0;
+  }
   if (given.length) {
     for (const k of Object.keys(base)) {
       if (!targets.some((t) => rel(t) === k)) delete base[k];

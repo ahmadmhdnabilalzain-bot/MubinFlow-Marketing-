@@ -2000,5 +2000,45 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: no judging now; bugs first"
+ },
+ {
+  "id": "4tt",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Pool index, search for every seat, rules by kind of work.",
+  "note": "Knowledge pool (W-POOL)."
+ },
+ {
+  "id": "4tu",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Sections and segments; seats open only what they need.",
+  "note": "Pool as a map (W-POOL)."
+ },
+ {
+  "id": "4tv",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "New knowledge lands in a segment; audit before confirmation.",
+  "note": "Pool is the one home; lead audit."
+ },
+ {
+  "id": "4tw",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Service sections, same segments each, shared section linked.",
+  "note": "Pool split by service (4rw)."
+ },
+ {
+  "id": "4tx",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Generated copies per service; copy-equals-source test.",
+  "note": "Duplicate into each service."
  }
 ]

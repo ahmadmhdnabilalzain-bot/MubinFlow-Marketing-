@@ -25,6 +25,11 @@ test('4qt: the scan finds a planted offer to host', () => {
   assert.ok(planted.found.some((x) => x.rule === 'we-host'));
   fs.writeFileSync(f, 'We never host a site: it comes as a zip.\n');
   assert.deepEqual(scanNoHosting(dir, ['skills']).found, []);
+  fs.writeFileSync(f, 'نحن نستضيف موقعك مجاناً.\n');
+  assert.ok(scanNoHosting(dir, ['skills']).found.some((x) =>
+    x.rule === 'arabic'), 'an Arabic offer is found');
+  fs.writeFileSync(f, 'لا نبيع النطاقات ولا نستضيف.\n');
+  assert.deepEqual(scanNoHosting(dir, ['skills']).found, []);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

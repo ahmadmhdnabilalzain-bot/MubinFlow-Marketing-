@@ -5,10 +5,17 @@ import { Spring, reduced } from './motion.js';
 
 const BG_FRAG = `
 uniform vec2 uRes; uniform vec2 uGlow; uniform float uWarm;
+uniform sampler2D uTex; uniform vec2 uTexSize; uniform vec2 uOff;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes; float asp = uRes.x / uRes.y;
   vec3 c = vec3(.031,.031,.039);
+  float ia = uTexSize.x / uTexSize.y;
+  vec2 tuv = (uv - .5) * vec2(min(1., asp / ia), min(1., ia / asp));
+  tuv = tuv * .94 + .5 + uOff;
+  vec3 plate = texture2D(uTex, tuv).rgb;
+  plate *= smoothstep(1.25, .35, length((uv - .5) * vec2(asp * .55, 1.)));
+  c = mix(c, plate * 1.05, uTexSize.x > 1. ? .92 : 0.);
   c += vec3(.03,.045,.062) *
     smoothstep(1.1,.0,length((uv-vec2(.35,1.1))*vec2(asp*.7,1.)));
   c += vec3(.02,.03,.04) *
@@ -83,7 +90,16 @@ export function createScene(canvas, ringCanvas) {
       fragmentShader: BG_FRAG, depthTest: false, depthWrite: false,
       uniforms: { uRes: { value: new THREE.Vector2(1, 1) },
         uGlow: { value: new THREE.Vector2(.5, .12) },
-        uWarm: { value: 1 } } }));
+        uWarm: { value: .35 }, uTex: { value: null },
+        uTexSize: { value: new THREE.Vector2(1, 1) },
+        uOff: { value: new THREE.Vector2(0, 0) } } }));
+  new THREE.TextureLoader().load('assets/art/plate.jpg', (tx) => {
+    tx.colorSpace = THREE.NoColorSpace;
+    tx.minFilter = THREE.LinearFilter; tx.generateMipmaps = false;
+    const u = bg.material.uniforms;
+    u.uTex.value = tx; u.uTexSize.value.set(tx.image.width, tx.image.height);
+    dirty = true; bgDirty = true;
+  });
   bg.frustumCulled = false; bg.renderOrder = -1;
   scene.add(bg);
   const group = new THREE.Group();
@@ -113,7 +129,7 @@ export function createScene(canvas, ringCanvas) {
   const grow = new Spring(1);
   const tilt = { x: new Spring(0), y: new Spring(0) };
   let W = 1, H = 1, z0 = 1, push = 0, pushAt = -1, t = 0;
-  let dirty = true, dir = 1, shown = true;
+  let dirty = true, dir = 1, shown = true, bgDirty = true;
   const state = { stage: 0, concepts: 0, rounds: 0, clock: 0 };
 
   function resize() {
@@ -124,7 +140,7 @@ export function createScene(canvas, ringCanvas) {
     cam.position.set(0, 0, z0);
     cam.updateProjectionMatrix();
     bg.material.uniforms.uRes.value.set(canvas.width, canvas.height);
-    dirty = true;
+    dirty = true; bgDirty = true;
   }
   addEventListener('resize', resize);
   resize();
@@ -145,13 +161,17 @@ export function createScene(canvas, ringCanvas) {
     pos.y.set(H / 2 - (rect.top + rect.height / 2));
     pos.s.set(Math.min(rect.width, rect.height) * scale);
     if (glow) bg.material.uniforms.uGlow.value.set(glow[0], glow[1]);
-    dirty = true;
+    dirty = true; bgDirty = true;
   };
   api.dir = (d) => { dir = d; rings.forEach((r) => {
     r.m.material.uniforms.uDir.value = d; }); };
   /** Camera push-in, 300 ms ease-out, on every screen change. */
   api.push = () => { if (!calm) { push = 1; pushAt = t; } };
-  api.look = (nx, ny) => { tilt.x.set(-ny * .06); tilt.y.set(nx * .08); };
+  api.look = (nx, ny) => {
+    tilt.x.set(-ny * .06); tilt.y.set(nx * .08);
+    bg.material.uniforms.uOff.value.set(-nx * .012, ny * .008);
+    dirty = true; bgDirty = true;
+  };
   api.edge = () => (t * .6) % (Math.PI * 2);
   api.snap = () => {
     [pos.x, pos.y, pos.s].forEach((s) => s.snap(s.t));
@@ -185,7 +205,9 @@ export function createScene(canvas, ringCanvas) {
       u.uAlpha.value = Math.max(0, Math.min(1, r.a.x)) * (shown ? 1 : 0);
     });
     if (moving || dirty) {
-      gl.render(scene, cam); gl2.render(scene2, cam); dirty = false;
+      // The backdrop only redraws when it changed; the rings every frame.
+      if (bgDirty) { gl.render(scene, cam); bgDirty = false; }
+      gl2.render(scene2, cam); dirty = false;
     }
   }
   api.update = update;

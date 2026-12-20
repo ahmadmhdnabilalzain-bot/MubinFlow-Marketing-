@@ -209,9 +209,31 @@ function capOf(c, dir) {
   return typeof n === "number" && n > 0 ? n : null;
 }
 
+/** A run's own budget: a caller that sets one (`budgetUsd` in
+ * `withUsage`, or MF_RUN_BUDGET_USD) asks the gateway to keep a live run
+ * inside it, for every provider, Claude too. It is the caller's choice
+ * for one run, not the owner's money cap (LEDGER 4nd, 4qb: none is set
+ * on Claude by default). The call is refused before it starts when what
+ * the job has spent, with this call's estimate, would cross it. */
+function budgetOf(c) {
+  const n = Number(c.budgetUsd ?? process.env.MF_RUN_BUDGET_USD);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+function budgetReason(c, dir, next) {
+  const budget = budgetOf(c);
+  if (budget === null) return null;
+  const spent = spentUsd(readUsage(dir));
+  return spent + next > budget + 1e-9
+    ? `job ${c.job}: this call may cost up to USD ${next.toFixed(4)}, `
+      + `USD ${spent.toFixed(4)} is spent and the run's budget is USD `
+      + `${budget.toFixed(4)}` : null;
+}
+
 /** The reason a paid call to `provider` of up to `next` USD is refused
  * by the cap, or null. Sends nothing, writes nothing. */
 function capReason(c, dir, provider, next) {
+  const run = budgetReason(c, dir, next);
+  if (run) return run;
   if (isUncapped(provider)) return null; // LEDGER 4nd: no cap for Claude
   const cap = readCap(dir);
   const rec = recordCap(dir);
@@ -432,7 +454,8 @@ export async function gatedHttp(r) {
 
 /** A paid call that is not an HTTP request of ours (the Claude command
  * line, which holds the credential itself): the same gateway as
- * `gatedFetch`. `spec` is { provider, model, estimateUsd }; `run` makes
+ * `gatedFetch`. `spec` is { provider, model, estimateUsd }, the
+ * estimate a number or a function of what the door packed; `run` makes
  * the call and returns { costUsd, units?, requestId? }. The cap is
  * checked on the estimate before `run`; a pending line is written
  * first (write-ahead, like `gatedFetch`), so a run that is stopped
@@ -443,8 +466,11 @@ export async function gatedCommand(spec, run) {
   if (spec.plan) assertPremake(spec.plan, { config: c.premake });
   const dir = folder(c);
   const k = doorOf(c, dir);
+  // the estimate may depend on what the door packed into the call
+  const est = typeof spec.estimateUsd === "function"
+    ? spec.estimateUsd(k) : spec.estimateUsd;
   const e = { model: spec.model, units: {}, rows: [], basis: "estimate",
-    micros: Math.round(spec.estimateUsd * 1e6) };
+    micros: Math.round(est * 1e6) };
   const r = { provider: spec.provider };
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
