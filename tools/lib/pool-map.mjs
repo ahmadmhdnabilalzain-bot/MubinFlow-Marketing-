@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { SERVICES, SEGMENTS, SOURCES } from "./pool-seed.mjs";
+import { namedServices } from "./pool-names.mjs";
 
 export { SERVICES, SEGMENTS };
 export const MAP_FILE = "org/knowledge-map.json";
@@ -109,11 +110,61 @@ export const servicesOf = (rule) => rule.services === "all"
 const joinMatch = (r) => Array.isArray(r.match)
   ? { ...r, match: r.match.join("") } : r;
 
-export function loadMap(root) {
+/** The craft files the map's `byName` seats by the work their path
+ * names (LEDGER 4tw, 4tx), as one explicit rule each. Of the services
+ * of its pack that seat a file in craft: the ones its name speaks for
+ * keep it, the others do not carry it. When the name speaks for none
+ * of them, or the owner's own rule names the file (4on, file level),
+ * the services keep it but as reference (`byName.crossing`, by folder:
+ * studies unless the map says otherwise), not as their own craft. A
+ * file whose name speaks for no service stays as its pack seats it. */
+export function byNameRules(root, map) {
+  const { folders = [], except = [], crossing = {} } = map.byName ?? {};
+  const out = [];
+  for (const rel of walkKnowledge(root)) {
+    if (!folders.some((f) => rel.startsWith(`${f}/`))
+      || except.includes(rel)) continue;
+    const rule = ruleFor(map.sources, rel), named = namedServices(rel);
+    if (!rule || !named.length) continue;
+    const crafts = servicesOf(rule).filter((s) => segmentOf(rel, rule, s)
+      === "craft");
+    const outside = crafts.filter((s) => !named.includes(s));
+    if (!outside.length) continue;
+    const own = rule.match === rel;
+    const drop = !own && outside.length < crafts.length ? outside : [];
+    const folder = Object.keys(crossing).find((f) => rel.startsWith(
+      `${f}/`));
+    const seat = { segment: crossing[folder] ?? "studies", inline: false };
+    const mine = crafts.filter((s) => !drop.includes(s)
+      && !named.includes(s));
+    const { pattern, ...rest } = rule;
+    out.push({ ...rest, match: rel, byName: true, services:
+      servicesOf(rule).filter((s) => !drop.includes(s)),
+    ...(mine.length ? { in: { ...rule.in, ...Object.fromEntries(mine.map(
+      (s) => [s, seat])) } } : {}) });
+  }
+  return out;
+}
+
+/** The map as written (`raw`), or as the pool reads it: with the rules
+ * `byName` makes of its craft files. */
+export function loadMap(root, raw = false) {
   const f = path.join(root, MAP_FILE);
   if (!fs.existsSync(f)) return null;
   const m = JSON.parse(fs.readFileSync(f, "utf8"));
-  return m.sources ? { ...m, sources: m.sources.map(joinMatch) } : m;
+  if (!m.sources) return m;
+  const out = { ...m, sources: m.sources.map(joinMatch) };
+  return raw ? out : expandMap(root, out);
+}
+
+/** The map as the pool reads it: its sources and the byName rules. */
+export function expandMap(root, map) {
+  if (!map.byName || !map.sources) return map;
+  const made = new Map(byNameRules(root, map).map((r) => [r.match, r]));
+  const sources = map.sources.map((r) => made.get(r.match) ?? r);
+  const have = new Set(map.sources.map((r) => r.match));
+  return { ...map, sources: [...sources, ...[...made.values()].filter(
+    (r) => !have.has(r.match))] };
 }
 
 /** The map as written: a match too long for a line goes in pieces. */
@@ -175,10 +226,14 @@ export function stripScoped(text, rel, scope, map) {
 
 /** The places of a source: one group per distinct (segment, inline)
  * among its services, so a rule may seat a file differently for one
- * service (`in: { service: { segment, inline } }`). */
+ * service (`in: { service: { segment, inline } }`). A rule with no
+ * service gives one place with none: the file is in the index and
+ * reached by `read`, carried by no service. */
 export function groupsOf(rule, rel, root) {
-  const by = new Map();
-  for (const s of servicesOf(rule)) {
+  const by = new Map(), all = servicesOf(rule);
+  if (!all.length) return [{ segment: segmentOf(rel, rule), inline: false,
+    services: [] }];
+  for (const s of all) {
     const segment = segmentOf(rel, rule, s);
     const inline = inlineOf(rule, segment, root, s);
     const k = `${segment}|${inline}`;
@@ -198,11 +253,18 @@ export function plan(root, map) {
     const rule = ruleFor(sources, rel);
     if (!rule) { orphans.push(rel); continue; }
     const text = fs.readFileSync(path.join(root, rel));
+    const cuts = (map.scoped ?? []).filter((c) => c.file === rel);
     for (const g of groupsOf(rule, rel, root)) {
-      entries.push({ source: rel, sha: sha16(text), size: text.length,
-        segment: g.segment, services: g.services, inline: g.inline,
-        copies: g.services.map((s) => copyPath(s, g.segment, rel)),
-        cuts: (map.scoped ?? []).filter((c) => c.file === rel) });
+      // a source with cut items has one entry a service: its size is
+      // what that service carries, not the source's
+      for (const services of cuts.length && !isJson(rel)
+        ? g.services.map((s) => [s]) : [g.services]) {
+        entries.push({ source: rel, sha: sha16(text), size: cuts.length
+          && !isJson(rel) ? Buffer.byteLength(stripScoped(text.toString(
+            "utf8"), rel, services, { scoped: cuts })) : text.length,
+        segment: g.segment, services, inline: g.inline, cuts,
+        copies: services.map((s) => copyPath(s, g.segment, rel)) });
+      }
     }
   }
   return { entries, orphans };

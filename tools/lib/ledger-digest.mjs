@@ -6,13 +6,19 @@ import path from "node:path";
 
 export const DIGEST_FILE = "docs/ledger/rules-in-force.md";
 export const LEDGER_MAX = 120 * 1024;
-const ENTRY = /^- \*\*([0-9][a-z0-9]{1,3})\*\*/;
-const HEAD = /^### ([0-9][a-z]{1,3})\.\s*(.*)$/;
+const ENTRY = /^- \*\*([0-9][a-z0-9]{1,3}(?:-[a-z])?)\*\*/;
+const HEAD = /^### ([0-9][a-z]{1,3}(?:-[a-z])?)\.\s*(.*)$/;
 
 const flat = (a) => a.join(" ").replace(/\s+/g, " ").trim();
-const cut = (t, n) => {
+const RULING_MAX = 360, BODY_MAX = 200;
+/** The text cut to `n` characters at a word (or, with `sentence`, at
+ * the last sentence end that leaves at least half of it). */
+const cut = (t, n, sentence = false) => {
   if (t.length <= n) return t;
   const c = t.slice(0, n - 3);
+  const end = sentence ? Math.max(c.lastIndexOf(". "),
+    c.lastIndexOf('." ')) : -1;
+  if (end > n / 2) return c.slice(0, end + 1);
   return `${c.slice(0, Math.max(c.lastIndexOf(" "), n / 2))}...`;
 };
 
@@ -35,7 +41,19 @@ export function ledgerIds(text) {
     .filter(Boolean);
 }
 
-/** [{id, title, rule}] in ledger order. */
+/** The owner's ruling of an entry (LEDGER 4ut, 4uq): the text after
+ * its "Rule:" clause, whole; an entry with none gives its body (the
+ * owner's words and the statement of them) with the date and the
+ * speaker's label taken off, cut at a sentence end at `max`. */
+export function rulingOf(body, max = RULING_MAX) {
+  const rule = /\bRule:\s*(.*)$/.exec(body)?.[1];
+  const text = (rule ?? body.replace(/^Owner[^:]{0,60}:\s*/, "")).trim();
+  return cut(text.split(/\s(?:Fact|Unit|Source):/)[0],
+    rule ? max : Math.min(max, BODY_MAX), true);
+}
+
+/** [{id, title, rule}] in ledger order; `rule` is the ruling (the
+ * title when the entry has no body). */
 export function ledgerRows(text) {
   const rows = [];
   let cur = null;
@@ -43,19 +61,25 @@ export function ledgerRows(text) {
   for (const line of text.split("\n")) {
     const e = ENTRY.exec(line), h = HEAD.exec(line);
     if (e || h || /^#{1,3} /.test(line)) close();
-    if (h) rows.push({ id: h[1], title: h[2], lines: [] });
+    if (h) cur = { id: h[1], title: h[2], lines: [] };
     else if (e) cur = { id: e[1], lines: [line.replace(ENTRY, "")] };
-    else if (cur && line.trim()) cur.lines.push(line);
+    else if (cur && line.trim()) cur.lines.push(line.replace(/^> ?/, ""));
   }
   close();
   return rows.map((r) => {
     const body = flat(r.lines).replace(/^\(\d{4}-\d{2}-\d{2}\)\s*/, "");
-    const rule = /\bRule:\s*(.*)$/.exec(body)?.[1] ?? "";
-    return { id: r.id, title: r.title || cut(body.replace(/\bRule:.*$/, "")
-      .trim() || body, 90), rule: cut(rule.split(/\s(?:Fact|Unit|Source):/)[0],
-      230) };
+    const title = r.title || cut(body.replace(/\bRule:.*$/, "").trim()
+      || body, 90);
+    return { id: r.id, title, derived: !r.title,
+      rule: body ? rulingOf(body) : title };
   });
 }
+
+/** What a digest line says after the id: the title and the ruling; the
+ * ruling alone when the title was cut from it, the title alone when
+ * the entry has nothing else. */
+export const lineText = (r) => r.derived || r.rule === r.title ? r.rule
+  : `${r.title} | ${r.rule}`;
 
 /** The generated text of docs/ledger/rules-in-force.md. */
 export function digestOf(text) {
@@ -64,7 +88,7 @@ export function digestOf(text) {
     "hand. Each line: id, title, then the rule. The whole entry is in",
     "LEDGER.md (`node tools/pool.mjs read LEDGER.md`).", ""];
   for (const r of ledgerRows(text)) {
-    out.push(...wrap(`- ${r.id}: ${r.title}${r.rule ? ` | ${r.rule}` : ""}`));
+    out.push(...wrap(`- ${r.id}: ${lineText(r)}`));
   }
   return `${out.join("\n")}\n`;
 }

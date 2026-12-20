@@ -9,7 +9,8 @@ const HOLDS = {
   taste: "What good looks like, what is slop; the taste library",
   studies: "Rival studies, worked examples, references, sources",
   "review-bar": "The bar the work is judged by: checklists, standards",
-  "order-steps": "The steps of an order, who does what, the hand-offs",
+  "order-steps": "The steps of an order, who does what, the hand-offs, "
+    + "and the owner rules in force that govern the service",
 };
 const WHEN = {
   rules: "Always: carried whole on every call of the service",
@@ -25,11 +26,13 @@ const SERVICE = {
     "seo-geo-rubric", "ambition-copy", "seo-geo-answer-blocks"]],
   "logo-and-identity": ["logos, business cards, signatures, stamps",
     [...UI, "logo-bans", "card-bans"]],
-  "social-content": ["social media content creation", [...UI,
+  "social-content": ["social media content creation and scheduling (4un)",
+    [...UI,
     "ambition-copy", "seo-geo-bans"]],
   "seo-geo": ["SEO, GEO and related services", ["seo-geo-bans",
     "seo-geo-rubric", "ambition-copy", "seo-geo-answer-blocks"]],
-  "social-campaigns": ["scheduling and campaign management", [...UI,
+  "social-campaigns": ["paid ads campaign management on every ad platform,"
+    + " with replies to comments and DMs (4uo)", [...UI,
     "ambition-copy"]],
   "ugc-photo-video": ["UGC, photography, videography (held)", UI],
 };
@@ -124,3 +127,9 @@ export const RETRIEVE = {
   plan: ["craft", "studies"],
   study: ["studies", "taste"],
 };
+
+/** Craft files named for one service's work go to that service's pack
+ * holders (LEDGER 4tw): `folders` apply it; `except` lists files kept
+ * whole in every service that holds their pack (4tx). */
+export const BY_NAME = { folders: ["skills", "docs/standards"],
+  except: [] };

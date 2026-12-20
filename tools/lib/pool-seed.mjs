@@ -21,12 +21,11 @@ const VIS = [W, L, S, C, U];
 
 /** The owner's rule files and the ledger, carried in every service. */
 const OWNER = [
-  // the ledger first, whole while it is small enough, else its digest
-  { match: "LEDGER.md", services: ALL, segment: "rules", first: true,
-    inline: "if-under", max: 120 * 1024 },
+  // the ledger is read through the map, not carried (4ut); its digest
+  // carries each rule's text, cut per service, in the order steps
+  { match: "LEDGER.md", services: [], segment: "rules" },
   { match: "docs/ledger/rules-in-force.md", services: ALL,
-    segment: "rules", first: true, inline: "if-over", of: "LEDGER.md",
-    max: 120 * 1024 },
+    segment: "order-steps", first: true, inline: true },
   { match: "org/mistakes-of-agents.json", services: ALL,
     segment: "rules", inline: false },
   { match: "org/product-names.json", services: ALL, segment: "rules" },
