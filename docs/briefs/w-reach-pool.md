@@ -29,7 +29,13 @@ Do:
    calls carry the identical segment (same sha), and the cache test
    (W-CACHE, docs/verification/w-cache-run.txt) still holds: the
    prefix of two orders of a service is byte-identical.
-4. Audit: `node tools/pool.mjs audit --full` stays at 0 on every
+4. cm-b-know (docs/references/website/cm-b-know.md) wrote recipes
+   2.16 (alpha) and 2.17 (hls) from the map before those blocks
+   merged: rewrite both against the merged code through the lane, and
+   check every recipe's mount name and props against
+   org/web-blocks.json (a test fails on a recipe naming a mount or
+   prop the catalogue does not hold).
+5. Audit: `node tools/pool.mjs audit --full` stays at 0 on every
    check.
 
 Out of scope: maker code, block or family code, org/rival-gaps,
