@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T15:18Z
+Updated: 2026-12-20T15:20Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -47,8 +47,9 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   audit; a branch with no push means re-run that brief.
 - Draft PR #66 (integration to main): package-tests green, quick
   running at 15:11.
-- fal: key saved on this account's Default environment; the fal
-  balance is empty (owner's to top up; not needed for the pool).
+- fal: key saved on this account's Default environment; the owner
+  upgraded the fal plan at 15:20 (balance restored). No fal call is
+  made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
 
