@@ -3,27 +3,27 @@
  "segments": {
   "website/rules": {
    "files": 27,
-   "bytes": 665648
+   "bytes": 408557
   },
   "logo-and-identity/rules": {
    "files": 26,
-   "bytes": 669804
+   "bytes": 412713
   },
   "social-content/rules": {
    "files": 25,
-   "bytes": 638344
+   "bytes": 381253
   },
   "seo-geo/rules": {
    "files": 23,
-   "bytes": 625901
+   "bytes": 368810
   },
   "social-campaigns/rules": {
    "files": 25,
-   "bytes": 638811
+   "bytes": 381720
   },
   "ugc-photo-video/rules": {
    "files": 25,
-   "bytes": 638344
+   "bytes": 381253
   },
   "website/studies": {
    "files": 2121,
@@ -149,10 +149,10 @@
  "tree": {
   "LEDGER.md": [
    "Project Ledger",
-   "The record of the owner's decisions, standing i...",
-   "65958fa0f757a592",
+   "The owner's decisions and standing instructions...",
+   "1870908cee162e2c",
    "rules",
-   427429
+   170338
   ],
   "docs": {
    "benchmarks": {
