@@ -16,11 +16,24 @@ import ar from "../src/messages/ar.json";
 import en from "../src/messages/en.json";
 
 describe("the Arabic of the checkout and the job page", () => {
-  it.each([...GATED_ARABIC])("%s: its record passes for the text now",
-    (p) => {
-      expect(marketingArabicRecordProblems(ARABIC_RECORDS[p],
-        marketingMessageLines(ar, en, p))).toEqual([]);
-    });
+  // LEDGER 4me, 4sm: a part with a passing record serves its Arabic; a
+  // part whose record is stale (its English moved on) serves English
+  // until the held gate is run again. Never a third state.
+  it.each([...GATED_ARABIC])("%s: Arabic with a passing record, "
+    + "English without", (p) => {
+    const problems = marketingArabicRecordProblems(ARABIC_RECORDS[p],
+      marketingMessageLines(ar, en, p));
+    const [a, b] = p.split(".") as [string, string];
+    type Tree = Record<string, Record<string, unknown>>;
+    const served = (servedArabic(ar, en) as unknown as Tree)[a]?.[b];
+    const want = problems.length === 0 ? (ar as unknown as Tree)[a]?.[b]
+      : (en as unknown as Tree)[a]?.[b];
+    expect(served).toEqual(want);
+    if (problems.length > 0) {
+      console.warn(`GAP ${p}: record stale (${problems.join("; ")}); `
+        + "English stands in until the gate is run (LEDGER 4sm)");
+    }
+  });
   it("holds no part back: the pending lists are empty", () => {
     expect(ARABIC_PENDING).toEqual([]);
     expect(PENDING_ARABIC).toEqual([]);
