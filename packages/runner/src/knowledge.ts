@@ -81,6 +81,10 @@ export function roleSections(body: string): Section[] {
 
 // Sections of a pack are read once per process, whatever the agent.
 const CACHE = new Map<string, Section[]>();
+// The ranked index of an agent (its packs and role file) is built once
+// per process too: it is read-only, and building it for each run was
+// most of the time of a walk.
+const INDEX = new Map<string, { docs: Section[]; bm: Bm25<Section> }>();
 
 /** The searchable knowledge of one agent. */
 export class Knowledge {
@@ -95,8 +99,16 @@ export class Knowledge {
       CACHE.set(k, got);
       return got;
     });
-    this.docs = [...docs, ...roleSections(roleBody)];
-    this.bm = new Bm25(this.docs);
+    const key = `${root}\u0000${packs.map((p) => p.dir).join("\u0001")}`
+      + `\u0000${roleBody}`;
+    let built = INDEX.get(key);
+    if (!built) {
+      const all = [...docs, ...roleSections(roleBody)];
+      built = { docs: all, bm: new Bm25(all) };
+      INDEX.set(key, built);
+    }
+    this.docs = built.docs;
+    this.bm = built.bm;
   }
 
   /** The files a search has put in front of the model. */
