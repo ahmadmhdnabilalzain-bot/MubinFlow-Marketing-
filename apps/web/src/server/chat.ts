@@ -36,10 +36,10 @@ async function people(): Promise<Partial<ChatPeople>> {
 
 /** The service's records: files when the host names a folder. */
 async function records() {
-  const w = await import("@payroll/marketing-worker-service");
-  const f = process.env.MARKETING_SERVICE_FOLDER;
-  return (slot.__mubinRecords ??= f ? w.fileRecords(f)
-    : w.memoryRecords());
+  const w = await loadServer<typeof import("./search-start")>(
+    "search-start.ts");
+  return (slot.__mubinRecords ??= w.serviceRecords(
+    process.env.MARKETING_SERVICE_FOLDER));
 }
 
 export async function runChat(a: ChatAct) {

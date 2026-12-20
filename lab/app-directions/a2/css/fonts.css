@@ -1,9 +1,5 @@
-@font-face{font-family:"Inter Display";font-weight:300;font-display:swap;
+@font-face{font-family:Inter;font-weight:300;font-display:swap;
   src:url(../fonts/InterDisplay-Light.otf)}
-@font-face{font-family:"Inter Display";font-weight:400;font-display:swap;
-  src:url(../fonts/InterDisplay-Regular.otf)}
-@font-face{font-family:"Inter Display";font-weight:500;font-display:swap;
-  src:url(../fonts/InterDisplay-Medium.otf)}
 @font-face{font-family:Inter;font-weight:400;font-display:swap;
   src:url(../fonts/Inter-Regular.otf)}
 @font-face{font-family:Inter;font-weight:500;font-display:swap;

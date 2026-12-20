@@ -1,0 +1,23 @@
+W-T7 pre-make gate: live dry run, 2026-12-20. No paid call is possible: every path refuses first.
+
+$ node lab/w-t7/dry-run.mjs
+pause switch org/pre-make.json: paused=true (rule 4tr)
+1 picture through the gateway: premake refused: 4tr: visual making is paused (pictures); the lead lifts it on the owner's word; checklist: the plan lists no answer for the guideline
+2 a 3D plan by code-drawn shapes: premake refused: 4tr: visual making is paused (models-3d); the lead lifts it on the owner's word; banned-path: the path "procedural-shapes" is not off
+3 website build maker: website-build: visual making is paused (website); the lead lifts it on the owner's word; the plan lists no answer for the guideline files: docs/standa
+4 visual-flow make step: REFUSED 4tr: visual making is paused (website-concept); the lead lifts it on the owner's word REFUSED checklist: the plan lists no answer for the guid
+5 asset-3d library build: premake refused models-3d: visual making is paused (models-3d); the lead lifts it on the owner's word; the path "procedural-shapes" is not offered: no
+network calls made: 0
+model or read calls made: 0
+usage lines filed: 0
+
+$ node --import tsx lab/w-t7/dry-run-fal.mts
+6 runFalOp: ok=false code=render-refused visual making is paused (pictures); the lead lifts it on the owner's word; the plan lists no answer for the gu
+provider requests seen: 0
+
+$ node --test tools/pre-make.test.mjs tools/model-door.test.mjs tools/usage*.test.mjs tools/asset-3d*.test.mjs tools/glb-check.test.mjs
+# tests 137
+# pass 137
+# fail 0
+$ media-gen vitest: 47 files passed, 511 tests passed, 1 skipped; tsc --noEmit clean
+$ node --test tools/*.test.mjs: # tests 4128 # pass 4108 # fail 19 

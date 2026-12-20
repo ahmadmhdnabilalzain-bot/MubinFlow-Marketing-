@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { seoPlanFaults } from "./seo-plan-rules.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)),
   "..", "..");
@@ -71,6 +72,20 @@ const RULES = [
       .test(i.source ?? "")).map((i) => ({ rule: "input", why: `input `
     + `"${i.source ?? i.kind}" is a rival, capture or stock input` })),
   (plan, cfg) => promptFaults(plan, cfg),
+  // no brief checklist, no making: the plan lists the guideline files it
+  // has read (LEDGER 4tn); in a test run only when a test gives a config
+  function checklist(plan, cfg, o) {
+    if (!cfg.visualKinds.includes(plan.kind)) return [];
+    if (o.config === undefined && inTests()) return [];
+    const have = new Set(plan.checklist ?? []);
+    const miss = (cfg.requiredGuidelines ?? []).filter((f) => !have.has(f));
+    return miss.length ? [{ rule: "checklist", why: `the plan lists no `
+      + `answer for the guideline files: ${miss.join(", ")}` }] : [];
+  },
+  // SEO and GEO plans: no invented fact, no price unless released, no
+  // off-site action unapproved (the one copy: seo-plan-rules.mjs)
+  (plan, cfg) => (cfg.seoKinds ?? []).includes(plan.kind)
+    ? seoPlanFaults(plan).map((why) => ({ rule: "seo-plan", why })) : [],
 ];
 
 const PICTURE = new Set(["pictures", "picture", "video", "film",

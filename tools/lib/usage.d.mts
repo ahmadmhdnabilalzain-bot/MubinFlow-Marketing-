@@ -6,6 +6,9 @@ export type UsageCaller = {
   dir?: string | undefined; order?: string | undefined;
   /** The call makes the brief, so it may go without one (4su). */
   preBrief?: boolean | undefined;
+  /** The guideline files the plan lists answers for (4tn, 4tp). */
+  checklist?: string[] | undefined;
+  premake?: unknown;
 };
 export type UsageLine = {
   at: string; job: string; order: string | null; kind: string;
