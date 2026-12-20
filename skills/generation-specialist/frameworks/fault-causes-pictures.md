@@ -12,7 +12,7 @@ notes name it, else "inferred"; no cause was tested by generation.
   digital; a hand with less texture than the face beside it.
 - Cause: a family's default rendering averages fine texture. Texture asked
   as a mood ("raw", "film grain") is weaker than texture named on a thing.
-  In P12 a heavy grain was asked and smoothing came back (stated).
+  A heavy grain asked as a mood word came back smoothed.
 - Layer: dialect; grammar when the texture was only a mood word.
 - Test: name one physical texture on one area ("pores on the cheek"). If it
   appears, grammar. If not, another family.
@@ -49,7 +49,7 @@ notes name it, else "inferred"; no cause was tested by generation.
   join, or an edit that changed more than was asked. The model draws a
   boundary where none was named.
 - Layer: grammar when the join was not described; spec when two scenes
-  share one frame; intent when an edit asked several changes (P44).
+  share one frame; intent when an edit asked several changes.
 - Repair: name the join ("the drawn sleeve ends at the fruit's skin, lit
   from the left"); one light for the whole frame; build in layers and
   composite for an approved still; for an edit, one change, a narrow scope,
@@ -59,7 +59,7 @@ notes name it, else "inferred"; no cause was tested by generation.
 ## S5 Scale, perspective, structure (10)
 
 - Cause: no scale cue in frame (a person at a door, a tree, a hand), so the
-  size is read from the angle (P12, stated; P30). Fine mechanisms and
+  size is read from the angle. Fine mechanisms and
   rooflines drift when many are asked. Layer: spec.
 - Repair: one human-size cue; one structural subject per frame; hardware
   from a reference image. Accept row: "scale agrees with the named cue."
@@ -70,9 +70,9 @@ notes name it, else "inferred"; no cause was tested by generation.
   forbidden and appears, empty space that was filled, a cable asked to be
   "nearly invisible" and drawn thick, small fish dropped from a long list.
 - Cause: a picture model weighs the words it is given. A forbidden thing
-  named in the prompt is named, so it is made (P32 and P40, stated). A
-  request for near-absence is a request for the thing (P60, stated). The
-  smallest item in a long list loses (P61).
+  named in the prompt is named, so it is made. A
+  request for near-absence is a request for the thing. The
+  smallest item in a long list loses.
 - Layer: grammar; dialect where a family weighs negatives less.
 - Test: remove the forbidden word and write the wanted state positively
   ("plain off-white paper, empty to the edges"). If the fault goes,
@@ -89,8 +89,7 @@ notes name it, else "inferred"; no cause was tested by generation.
   instead of along the edge, a scabbard with no fixing, a hard mechanism
   that is only plausible.
 - Cause: an unfamiliar noun, or a spatial relation in words ("along the
-  edge") that the model resolves as an overlap. Layer: grammar (P38, P54,
-  stated).
+  edge") that the model resolves as an overlap. Layer: grammar.
 - Repair: describe what it looks like and where, one relation per object
   ("overlapping rounded plates, silver, in rows"); a reference image for
   hardware; fewer parts.
@@ -98,9 +97,9 @@ notes name it, else "inferred"; no cause was tested by generation.
 
 ## S8 Text and logos (5)
 
-- Cause: words asked of a picture model: a label is unreadable (P44),
-  an embossed or embroidered logo warps (P16, P19); and any scrap that
-  implies print (newsprint, P58) brings pseudo-script of its own.
+- Cause: words asked of a picture model: a label is unreadable,
+  an embossed or embroidered logo warps; and any scrap that
+  implies print (newsprint) brings pseudo-script of its own.
   Layer: intent where the piece needs type a model should not draw; spec
   where the frame merely implies it.
 - Repair: no words in the picture; leave a clean area; set the type in the
@@ -128,8 +127,8 @@ notes name it, else "inferred"; no cause was tested by generation.
 
 ## S11 Several shots in one picture (1)
 
-- Looks like: three cuts in a prompt for one still merge into a collage
-  (P22, stated). Cause: a still has no time, so a sequence has nowhere to
+- Looks like: three cuts in a prompt for one still merge into a collage. Cause:
+  a still has no time, so a sequence has nowhere to
   go. Layer: beats, asked of the wrong medium.
 - Repair: one picture, one shot; a set of stills for a sequence, or a film.
 
@@ -142,8 +141,8 @@ notes name it, else "inferred"; no cause was tested by generation.
 
 ## S13 Two styles at once (2)
 
-- Looks like: a second style dropped (P42, stated, a 1,543-character
-  prompt); smooth skin against a raw ink style (P31).
+- Looks like: a second style dropped (stated, a 1,543-character
+  prompt); smooth skin against a raw ink style.
 - Cause: two styles of equal weight in one prompt; the stronger wins and
   the weaker decays. Layer: grammar.
 - Repair: one dominant style; the second as one named element; rank the

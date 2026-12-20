@@ -21,10 +21,11 @@ import { type Made, cardQr, cardRecs, cards, letterheads } from
   "./kit-print";
 import type { Rec } from "./print";
 import { profilePages, profilePdf } from "./profile-pdf";
-import { installGuide, signature } from "./signature";
+import { installGuide, sigRecs, signature } from "./signature";
+import type { SurfRec } from "./surface-rec";
 import { KitRefused, type DataSheet, type Lang, parseSheet } from "./types";
 import { vcard } from "./vcard";
-import { cardPage, nfcRecord } from "./card-page";
+import { cardPage, cardRecOf, nfcRecord } from "./card-page";
 import { cardPageCheck } from "./card-check";
 import { readZip, textOf } from "./zip";
 import { mm } from "./page";
@@ -151,6 +152,20 @@ export function cardRecords(id: Identity, sheet: DataSheet):
   const en = vs.find((v) => v.lang === "en")!;
   const ar = vs.find((v) => v.lang === "ar")!;
   return cardRecs(id, en, ar, cardQr(en));
+}
+
+/** The records of the digital card pages and the email signatures of a
+ * signed sheet, one entry per person: English then Arabic (LEDGER 4tb;
+ * the card gates read them). */
+export function surfaceRecords(id: Identity, sheet: DataSheet):
+  { digital: SurfRec[][]; signature: SurfRec[][] } {
+  const vs = views(sheet, ["en", "ar"], []);
+  const en = vs.find((v) => v.lang === "en")!;
+  const ar = vs.find((v) => v.lang === "ar")!;
+  return { digital: en.people.map((_, i) => [cardRecOf(id, en, i),
+    cardRecOf(id, ar, i)]),
+  signature: en.people.map((_, i) => sigRecs(id, en, ar, i,
+    sheet.logoUrl)) };
 }
 
 /** Every file of the kit, by the writer asked for. */

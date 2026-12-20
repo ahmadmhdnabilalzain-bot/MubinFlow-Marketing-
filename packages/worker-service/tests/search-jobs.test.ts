@@ -56,7 +56,7 @@ const pay = async (r: ReturnType<typeof rig>) => {
 /** The client reads the preview and approves it (the app's door). */
 const approve = async (r: ReturnType<typeof rig>,
   at = "2026-12-20T09:00:00Z") =>
-  recordClientAct(r.e, r.ports, "c1", "S1", at, { kind: "approve" });
+  recordClientAct(r.e, "c1", "S1", at, { kind: "approve" });
 
 describe("the search order job", () => {
   it("is in the job table, run for each order", () => {
@@ -103,7 +103,7 @@ describe("the search order job", () => {
       const r = rig();
       await startSearchOrder(r.records, "c1", "S1", "u", false);
       await r.tick(); await pay(r); await r.tick();
-      const c = (t: string) => recordClientAct(r.e, r.ports, "c1", "S1",
+      const c = (t: string) => recordClientAct(r.e, "c1", "S1",
         "2026-12-20T10:00:00Z", { kind: "comment", text: t });
       expect((await c("change the title wording")).ok).toBe(true);
       await r.tick("2026-12-20T11:00:00Z");

@@ -11,10 +11,7 @@ sound-designer's playbooks (`../../sound-designer/SKILL.md`), which own
 the mix and the final listen; it says how the generation plan sets the
 sound up so those playbooks have good material.
 
-Sources: the Higgsfield audio catalogue notes
-(`docs/benchmarks/higgsfield/audio-models.md`, read 2026-12-10), the
-sample study (`docs/benchmarks/higgsfield-samples.md`, 2026-12-10), the
-film prompt guide ([film prompts](film-prompt-anatomy.md), [S7][S8][S23])
+Sources: the film prompt guide ([film prompts](prompt-method.md), [judgment])
 and the ElevenLabs pack (`../../elevenlabs/SKILL.md`, 2026-12-10).
 Where a fact is ours it is marked [judgment]; where nobody states it,
 "not found".
@@ -25,7 +22,7 @@ Where a fact is ours it is marked [judgment]; where nobody states it,
   speech, 4 are silent or without a track. The rest name ambience and
   effects only. [counted 2026-12-11 from `samples-*.md`]
 - Clips whose prompt named the sound scored 5.6 on sound; clips whose
-  prompt did not scored 3.4 (65 clips against 18) [S89]. Clips with
+  prompt did not scored 3.4 (65 clips against 18) [judgment]. Clips with
   sound scored 5.7 overall against 5.3 without. Naming the sound is the
   one clear lever in the sample data.
 - The anchor film's prompt did not name sound; its track still scored 6
@@ -61,7 +58,7 @@ the first layer that is wrong; do not reword the layer below.
    a stranger could say what is heard at each second from the words.
 5. **Dialect.** Language, register and accent of any speech or song:
    Gulf or standard Arabic, English with a Gulf listener. Done when the
-   read-back and the reader panel have passed the line (Arabic voice
+   read-back and the Arabic gate (4me) have passed the line (Arabic voice
    file).
 
 Typical fault by layer: a pretty track that says nothing (intent); music
@@ -90,28 +87,25 @@ edit. The decision follows the job, not the model's menu.
   price, a name, a promise, an Arabic line. Native speech is fine for a
   throwaway social test and never for a claim [judgment].
 - When a separate bed will be laid, switch the model's audio off in the
-  field; do not write "no sound" in the prompt [S23]. Mixing a native
+  field; do not write "no sound" in the prompt [judgment]. Mixing a native
   bed under a laid one doubles the music and hides the voice.
 - Both is allowed for a throwaway test only: native effects and
   ambience kept, music and voice laid. For a film a client will hold
   us to, use the one rule below.
 - One rule for a film: the model's audio is off in the field. Each
   shot prompt still names its sound in one line (what is heard, and
-  when), because named sound scored higher (5.6 on sound against 3.4,
-  65 clips against 18, S89, read 2026-12-11), and ends with "no music,
+  when), because named sound reads better than unnamed sound, and ends with "no
+  music,
   no speech" as an exclusion. The model's track is not used. The bed,
   effects and voice are laid by the sound designer in finishing,
   from the sound beats. Native audio on is a test, marked as one.
-- Which Higgsfield models carry native sound, by the catalogue as read
-  2026-12-10: Seedance 2.5 on by default; Cinema Studio 4.0 on by
-  default (3.0 and 3.5 off by default); Kling 3.0 on or off; Happy Wan
-  on; Wan family speech and effects; Veo and Gemini Omni named for
-  ultra-real sound and speech in short clips. Re-read the model page the
-  day you plan: defaults move.
-- References: Seedance 2.5 takes up to 10 audio references, Cinema
-  Studio 4.0 up to 10, Happy Wan up to 10 (2 to 45 s each); Seedance 2.0
-  up to 3. Use an audio reference to pin a voice or a tempo, with its
-  role named in the prompt ([reference roles](reference-roles.md)).
+- Native sound: Muse Video 2.0 and Happy Wan both carry it, and it has no
+  field on Muse Video 2.0 [S31]. Re-read the model row the day you plan:
+  defaults move.
+- References: Muse Video 2.0 takes up to 5 audio references and Happy Wan
+  up to 10 (2 to 45 s each) [S31]. Use an audio reference to pin a voice
+  or a tempo, with its role named in the prompt ([reference
+  roles](reference-roles.md)).
 
 ## The method in eight steps
 
@@ -132,13 +126,9 @@ edit. The decision follows the job, not the model's menu.
 
 ## Two beds: the setting that stops it
 
-Read 2026-12-11 from `docs/benchmarks/makers/video-kling.md` and
-`docs/benchmarks/higgsfield/video-cinema-and-kling.md`.
-
-- Seedance: `generate_audio` false. Kling 3.0 and O3: `sound` "off" (a
-  string; it also lowers credits). Kling 4.0: the `audio` field takes
-  `native` or `original` (a source clip's own sound); an off value:
-  not found, so mute its track in the edit when a bed is laid.
+- Happy Wan: native sound can be switched off per shot when a bed and a
+  voice are laid in post; Muse Video 2.0 has no sound field, so mute its
+  track in the edit when a bed is laid [S31].
 - A prompt line such as "no dialogue, no music" is weaker than a
   field. Listen to the delivery clip with the bed muted; a second clip
   needs a named cause.

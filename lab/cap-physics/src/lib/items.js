@@ -1,8 +1,7 @@
 // Pile objects: five shapes, five materials, matching Rapier colliders.
 // Geometry and collider come from one size table so they cannot drift.
 import {
-  Box3, CapsuleGeometry, Group, LatheGeometry, Mesh, MeshPhysicalMaterial,
-  SphereGeometry, TorusGeometry, Vector2, Vector3,
+  Box3, Group, LatheGeometry, Mesh, MeshPhysicalMaterial, Vector2, Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from '@add/geometries/RoundedBoxGeometry.js';
 
@@ -36,26 +35,34 @@ function disc(r, h, bevel) {
   return new LatheGeometry(p, 40);
 }
 
+// A bangle: a lathe over a bevelled rectangle that stays off the axis.
+function bangle(u) {
+  const [ri, ro, h, b] = [u * 0.46, u * 1.14, u * 0.34, u * 0.1];
+  const p = [[ri, -h + b], [ri + b, -h], [ro - b, -h], [ro, -h + b],
+    [ro, h - b], [ro - b, h], [ri + b, h], [ri, h - b], [ri, -h + b]];
+  return new LatheGeometry(p.map(([x, y]) => new Vector2(x, y)), 48);
+}
+
 // u = unit size. Each kind returns the geometry and a collider builder.
 export const KINDS = {
   box: (u, R) => ({
     geo: new RoundedBoxGeometry(u * 1.5, u * 1.5, u * 1.5, 4, u * 0.28),
     col: R.ColliderDesc.roundCuboid(u * 0.47, u * 0.47, u * 0.47, u * 0.28),
   }),
-  ball: (u, R) => ({
-    geo: new SphereGeometry(u * 0.85, 48, 32),
-    col: R.ColliderDesc.ball(u * 0.85),
+  drum: (u, R) => ({
+    geo: disc(u * 0.85, u * 0.7, u * 0.3),
+    col: R.ColliderDesc.roundCylinder(u * 0.4, u * 0.55, u * 0.3),
   }),
-  pill: (u, R) => ({
-    geo: new CapsuleGeometry(u * 0.5, u * 1.3, 12, 28),
-    col: R.ColliderDesc.capsule(u * 0.65, u * 0.5),
+  bar: (u, R) => ({
+    geo: new RoundedBoxGeometry(u * 0.9, u * 2.6, u * 0.9, 4, u * 0.3),
+    col: R.ColliderDesc.roundCuboid(u * 0.15, u * 1.0, u * 0.15, u * 0.3),
   }),
   coin: (u, R) => ({
     geo: disc(u * 1.0, u * 0.42, u * 0.2),
     col: R.ColliderDesc.roundCylinder(u * 0.22, u * 0.8, u * 0.2),
   }),
-  ring: (u, R) => {
-    const geo = new TorusGeometry(u * 0.8, u * 0.34, 28, 48);
+  band: (u, R) => {
+    const geo = bangle(u);
     const pts = geo.attributes.position.array;
     const hull = [];
     for (let i = 0; i < pts.length; i += 3 * 5) {

@@ -49,6 +49,15 @@ function aim(camera, c, w, h) {
 
 export async function boot() {
   const canvas = document.getElementById('c');
+  // Frames are drawn on request, never in a loop. Wait for a visible tab
+  // so the browser does not throttle the draw; the pose for frame i never
+  // depends on time, so reduced motion changes nothing in the output.
+  if (document.hidden) {
+    await new Promise((go) => addEventListener('visibilitychange', go,
+      { once: true }));
+  }
+  canvas.dataset.reducedMotion = String(
+    matchMedia('(prefers-reduced-motion: reduce)').matches);
   const renderer = new WebGLRenderer({ canvas, antialias: true,
     preserveDrawingBuffer: true });
   renderer.outputColorSpace = SRGBColorSpace;
@@ -71,7 +80,7 @@ export async function boot() {
     const p = pose(i / (n - 1));
     applyPose(p, obj);
     renderer.setSize(w, h, false);
-    renderer.setPixelRatio(1);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1));
     aim(camera, p.cam, w, h);
     renderer.render(scene, camera);
     return canvas.toDataURL('image/png');

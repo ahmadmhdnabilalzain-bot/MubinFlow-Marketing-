@@ -6,7 +6,7 @@ import {
 } from 'three';
 import { RoomEnvironment } from '@add/environments/RoomEnvironment.js';
 import { HDRLoader } from '@add/loaders/HDRLoader.js';
-import { pickDpr } from './tier.js';
+import { pickDpr, watchVisible } from './tier.js';
 
 export const HDRI = '/hdr/studio_small_09_1k.hdr';
 
@@ -55,6 +55,34 @@ export function addLights(scene, tier) {
   return { key, rim, fill };
 }
 
+// Wraps setAnimationLoop so every demo pauses off screen and in a hidden
+// tab, and under reduced motion draws a few frames and stops.
+function budgetLoop(renderer, canvas, tier) {
+  const set = renderer.setAnimationLoop.bind(renderer);
+  const reducedMotion = tier.reduce;
+  let frame = null;
+  let on = !document.hidden;
+  let drawn = 0;
+  const apply = () => {
+    const done = reducedMotion && drawn >= 3;
+    set(on && frame && !done ? step : null);
+  };
+  const step = (t) => {
+    frame(t);
+    drawn += 1;
+    if (reducedMotion && drawn >= 3) apply();
+  };
+  renderer.setAnimationLoop = (fn) => {
+    frame = fn;
+    drawn = 0;
+    apply();
+  };
+  watchVisible(canvas, (visible) => {
+    on = visible;
+    apply();
+  });
+}
+
 // `stage.dpr` is the live pixel ratio. The budget loop moves it; resize
 // reuses it. `dispose` removes the listener so a route change leaks none.
 export function makeStage(canvas, tier, opts = {}) {
@@ -63,9 +91,11 @@ export function makeStage(canvas, tier, opts = {}) {
   scene.background = new Color(opts.bg || '#e9edf4');
   const camera = new PerspectiveCamera(30, 1, 0.1, 100);
   const stage = { renderer, scene, camera, dpr: 0 };
+  budgetLoop(renderer, canvas, tier);
   stage.fit = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    stage.dpr = Math.min(stage.dpr || 9, pickDpr(tier, w, h));
+    const fitted = pickDpr(tier, w, h);
+    stage.dpr = Math.min(stage.dpr || 9, fitted, 2);
     renderer.setPixelRatio(stage.dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -73,8 +103,8 @@ export function makeStage(canvas, tier, opts = {}) {
     return { w, h };
   };
   stage.setDpr = (v) => {
-    stage.dpr = v;
-    renderer.setPixelRatio(v);
+    stage.dpr = Math.min(v, 2);
+    renderer.setPixelRatio(stage.dpr);
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
   };
   stage.dispose = () => removeEventListener('resize', stage.fit);

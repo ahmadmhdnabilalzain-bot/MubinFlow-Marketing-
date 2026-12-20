@@ -12,7 +12,7 @@ import {
 import { GUIDE_PAGES, GUIDE_READ_ON } from
   "../../src/marketing/services/zip-guide-pages";
 import {
-  agent, C, client, ready, readZip, SITE, world,
+  agent, C, client, ready, readZip, reportsFor, RIGHTS, SITE, world,
 } from "./zip-kit";
 
 const LETTERS = /[\u0600-\u06FF]/;
@@ -54,6 +54,7 @@ describe("4rx: the guide is a fixed part of every website zip", () => {
       const kept = new Map<string, Buffer>();
       const d = await marketingDeliverZip(w.env, agent, { client: C,
         job: w.job, version: 1, name: "Rimal Cafe", files: SITE,
+        reports: reportsFor(), rights: RIGHTS,
         keep: (n, b) => { kept.set(n, b); return `d/${n}`; } });
       expect(d.ok ? "" : d.message).toBe("");
       const zip = readZip(kept.get(`${w.job}-v1.zip`) as Buffer);

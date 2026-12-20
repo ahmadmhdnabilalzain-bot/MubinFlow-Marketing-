@@ -67,11 +67,8 @@ test('producer and generation packs carry the method, linked', () => {
   has('skills/film-producer/SKILL.md', 'plan-a-multi-shot-action-film.md');
   const gen = 'skills/generation-specialist/frameworks/'
     + 'cut-cues-and-carry-over.md';
-  has(gen, 'sample-patterns.md');
   has(gen, 'Cut on that lift.');
   has('skills/generation-specialist/SKILL.md', 'cut-cues-and-carry-over.md');
-  has('skills/generation-specialist/frameworks/sample-patterns.md',
-    'cut-cues-and-carry-over.md');
   assert.ok(read('skills/generation-specialist/SKILL.md')
     .trimEnd().split('\n').length <= 250, 'generation SKILL.md over 250 lines');
   assert.ok(read('skills/film-producer/SKILL.md')

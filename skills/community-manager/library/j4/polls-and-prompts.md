@@ -30,7 +30,7 @@ Starting point (all [judgment]):
   month. A fixed day and time; avoid Friday midday and prayer times.
 - **Arabic and English**: post the prompt in both when the group is
   mixed; keep each version idiomatic, not literal. Check by the gulf
-  reader pack or the reader panel before a first post.
+  reader pack or the Arabic gate (4me) before a first post.
 
 When to depart: a space with brisk talk needs fewer prompts; a quiet
 one may need two a week for a month. A news channel runs a poll but

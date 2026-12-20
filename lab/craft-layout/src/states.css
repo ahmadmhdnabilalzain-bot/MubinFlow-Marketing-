@@ -30,13 +30,13 @@
 .btn .arr { display: inline-block; transition: transform var(--t) var(--ease);
   transform: translateX(calc(var(--arrow) * var(--dir))); }
 .btn.is-hover { --b-bg: var(--accent); --b-bd: var(--accent); --y: -2px;
-  --arrow: 4px; box-shadow: 0 8px 20px -10px rgb(0 0 0 / 0.5); }
+  --arrow: 4px; box-shadow: 0 8px 20px -10px rgb(10 21 18 / 0.5); }
 .btn.is-active { --b-bg: var(--green-d); --b-bd: var(--green-d); --y: 0px;
   --s: 0.97; --arrow: 1px; }
 .btn.is-focus { outline: 2px solid var(--ring); outline-offset: 3px; }
 @media (hover: hover) {
   .btn:hover { --b-bg: var(--accent); --b-bd: var(--accent); --y: -2px;
-    --arrow: 4px; box-shadow: 0 8px 20px -10px rgb(0 0 0 / 0.5); }
+    --arrow: 4px; box-shadow: 0 8px 20px -10px rgb(10 21 18 / 0.5); }
 }
 .btn:active { --b-bg: var(--green-d); --b-bd: var(--green-d); --y: 0px;
   --s: 0.97; --arrow: 1px; box-shadow: none; }
@@ -125,3 +125,7 @@
   font-weight: 600; }
 :lang(ar) .seg button, .seg button[lang='ar'] { font-family:
   'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn .arr, .link, .link .arr, .card, .card .arr, .seg button {
+    transition: none; }
+}

@@ -4,7 +4,7 @@ Verified: 2026-12-06
 
 ## When to use
 
-Use before publishing anything paid, AI-made, creator-made or sensitive,
+Use before publishing anything paid, generated, creator-made or sensitive,
 and when choosing where a brand's content and comments appear.
 
 ## Paid and creator content
@@ -21,19 +21,19 @@ and when choosing where a brand's content and comments appear.
 - UAE: see the [UAE file](../uae.md) for the permit, the legacy
   "Advertisement" wording and sector rules. [S108]
 
-## AI-generated and altered content
+## generated and altered content
 
 - Meta labels AI content ("AI info") from detected industry signals or
   self-disclosure, and can limit reach of undisclosed realistic AI
   content. [S77][S78]
-- TikTok requires labelling realistic AI content, reads C2PA content
+- TikTok requires labelling realistic generated content, reads C2PA content
   credentials, and the API has an `is_aigc` flag. [S82][S89][S90]
 - YouTube requires disclosure of realistic altered or synthetic
   content; not required for clearly unrealistic content or production
   help such as scripts and captions. [S43]
 - Pinterest labels AI content and has an AI-modified toggle. [S102][S107]
-- Rule: disclose any realistic AI image, voice or video of a person,
-  place or event; do not use AI-made patient, customer or doctor
+- Rule: disclose any realistic generated image, voice or video of a person,
+  place or event; do not use generated patient, customer or doctor
   images in a clinic or advisory client's posts; keep the source files
   and the tool name in the `publishing-log`.
 
@@ -139,7 +139,7 @@ post, not an appeal.
 
 ## Worked mini-example
 
-Rimal wants an AI-generated "barista" reel. Decision: label it on each
+Rimal wants an generated "barista" reel. Decision: label it on each
 platform (TikTok `is_aigc`, Instagram AI info via the self-disclosure
 setting, YouTube AI use), keep the prompt and tool in the log, and do
 not present the figure as a real employee. The Creative Director signs

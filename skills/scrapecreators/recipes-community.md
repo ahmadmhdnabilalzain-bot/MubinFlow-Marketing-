@@ -53,7 +53,7 @@ line of its own captions. The 148 is a sample, not the audience.
 
 1. Do not trust a score on short Arabic or mixed-language text from a
    generic classifier; test a sample of 30 first with
-   `packages/listening` (`testSentiment`) and the reader panel
+   `packages/listening` (`testSentiment`) and the Arabic gate (4me)
    [judgment].
 2. Report counts by class and the tested sample's agreement, not a
    single "sentiment 72 per cent".
@@ -110,7 +110,7 @@ detection (terms-and-privacy.md).
 - A rival or category: recipe 2, two pages on five posts, questions
   grouped; a ceiling in credits set first.
 - A suspected crisis: recipe 4, on a schedule the managing director
-  approved, with the reader panel on the first batch.
+  approved, with the Arabic gate (4me) on the first batch.
 - Sentiment for a report: recipe 3's honest version with n and the
   language mix; never a single percentage.
 - Not suited: following an individual commenter or building a profile

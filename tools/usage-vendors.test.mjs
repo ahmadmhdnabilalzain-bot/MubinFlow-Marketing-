@@ -20,18 +20,31 @@ test("a Mailgun send is paid and priced per email; a domain call is not",
       false);
   });
 
-test("X reads and writes are priced; ScrapeCreators is on the hold", () => {
+test("X reads and writes are priced", () => {
   assert.equal(estimateCall(rq("https://api.x.com/2/tweets/1")).micros,
     5000);
   assert.equal(estimateCall(rq("https://api.x.com/2/tweets", "POST", "{}"))
     .micros, 15_000);
-  // 4ic: no data purchase from ScrapeCreators; the price row is removed
-  // and a call to it has no price (the gateway refuses what it cannot
-  // price).
-  const sc = rq("https://api.scrapecreators.com/v1/instagram/profile");
-  assert.equal(isPaid(sc), true);
-  assert.equal(estimateCall(sc).micros, null);
 });
+
+test("4ic: a ScrapeCreators call is refused, sent nowhere, no price kept",
+  async () => {
+    const sent = [];
+    const real = globalThis.fetch;
+    globalThis.fetch = async (u) => {
+      sent.push(u);
+      return new Response("{}");
+    };
+    try {
+      for (const p of ["instagram/profile", "tiktok/profile"]) {
+        await assert.rejects(gatedFetch(
+          `https://api.scrapecreators.com/v1/${p}`), /on hold \(LEDGER 4ic\)/);
+      }
+    } finally { globalThis.fetch = real; }
+    assert.deepEqual(sent, []);
+    assert.equal(estimateCall(rq("https://api.scrapecreators.com/v1/x"))
+      .micros, null);
+  });
 
 test("the gateway files a vendor call under its order", async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "vend-"));

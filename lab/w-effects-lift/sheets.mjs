@@ -77,7 +77,7 @@ export function sheetHtml(pair, oursFiles, rivalFiles, w, h, dsf) {
 color:#eee;font:14px system-ui}h1{font-size:18px;margin:0 0 6px}
 h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;
 opacity:.7;margin:10px 0 6px}.c{display:flex;gap:16px}
-img{display:block;margin-bottom:8px;background:#000}</style>
+img{display:block;margin-bottom:8px;background:#08080A}</style>
 <h1>${pair}</h1><div class="c">${col(oursFiles, 'Ours')}${col(
   rivalFiles, 'Reference')}</div>`;
 }

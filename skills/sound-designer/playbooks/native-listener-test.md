@@ -7,8 +7,8 @@ an Emirati voice is chosen. No person listens (`LEDGER.md` 4er),
 and the agent cannot hear a voice; the read-back and the panel stand in. This
 sheet is step 5 of the gulf-reader's attested-usage check
 (`../../gulf-reader/frameworks/attested-usage.md`): Scribe transcribes
-the audio, no model rates the accent (Gemini never touches Arabic,
-`LEDGER.md` 4mn), and the sheet is the evidence. The
+the audio, no model rates the accent (the second check of Arabic is Claude
+Opus, `LEDGER.md` 4mn), and the sheet is the evidence. The
 file keeps its old name so links hold.
 
 **Trigger:** a voice speaks Arabic for a market, or a client doubts
@@ -22,14 +22,11 @@ the accent.
 
 - `packages/audio-check` reads the audio back and gives the word error
   rate and loudness; `packages/captions` read-back gives the words
-  with times; the reader panel (`packages/reader-panel`: editor, Gulf
-  reader, back-translation) reads the transcript and all three must
+  with times; the Arabic gate (4me) reads the transcript and all three must
   pass. A disagreement goes back for a rewrite at most twice, then the
   piece is refused. Risky Arabic is avoided, not escalated.
-- The reader panel is a run of model readers (editor, Gulf reader,
-  back-translation): never a recruited or paid panel and never a
-  person; its limit is that it can miss dialect nuance, so risky
-  wording is avoided and the risk is written down.
+- Arabic goes through the Arabic gate (4me): a Claude Opus second check, never a
+  person. Risky wording is avoided and the risk is written down.
 
 - ElevenLabs Scribe returns the transcript of the audio; it must match
   the script. No model rates the accent: the sheet says "accent not
@@ -54,15 +51,14 @@ the accent.
 |-----|-----------------|
 | Transcript | Scribe, word for word against the script; every difference |
 | Place | "Accent not verified": no model rates an accent (4mn) |
-| Register | The reader panel reads the script, not the sound |
+| Register | The Arabic gate (4me) reads the script, not the sound |
 | Numbers | The Scribe transcript: digits and units as the script says |
 | Names | The Scribe transcript: brand and place names spelt as given |
 | Foreign | Not verified; no model listens to Arabic speech |
-| Offence | The reader panel reads the script for any phrase that offends |
+| Offence | The Arabic gate (4me) reads the script for any phrase that offends |
 
 Free text: the second at which each fault sits, the word, and what
-would be said instead. Gemini is not asked any row (it never touches
-Arabic, `LEDGER.md` 4mn).
+would be said instead. No model other than Claude is asked any row (4nb).
 
 ## Decide
 
@@ -93,7 +89,7 @@ any cost above that. [judgment]
   test lines that changed (the price and the name) only.
 - A clean transcript alone: a screen, not a verdict. It fits a first
   cut of the shortlist; it does not fit a client cast, which also
-  needs the reader panel and the `arabic-editor`.
+  needs the Arabic gate (4me) and the `arabic-editor`.
 - A word error above the sheet's limit on a name: fix the dictionary
   and re-test; do not pass the take because the rest scores well.
 - A doubt about the accent from the client's reader: the reader's note

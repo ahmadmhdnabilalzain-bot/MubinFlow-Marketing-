@@ -1088,15 +1088,6 @@ practitioner or vendor.
 - tier: S
 - supports: Toluna: 84 per cent plan Eid gifts, down from 90; gift types
 
-## S193
-- title: Ramadan fuels double-digit FMCG growth across MENA
-- publisher: Communicate Online (NielsenIQ data)
-- url: https://communicateonline.me/news/ramadan-fuels-double-digit-fmcg-growth-boosts-tech-sales-across-mena/
-- published: 2026-02-23
-- retrieved: 2026-12-10
-- tier: S
-- supports: Ramadan about 19 per cent of annual FMCG sales; 2025 growth by
-  channel; category share
 
 ## S194
 - title: UAE FMCG grows during Ramadan amid conflict pressures

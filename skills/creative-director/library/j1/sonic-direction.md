@@ -15,12 +15,12 @@ overrides every level here.
 1. **Role of sound.** Carry the idea, set the mood, or stay out. Say it
    in a line: "music carries the film; voice only at the end".
 2. **Voice.** Pick by job: warm and close for care, level and clear for
-   information, energetic for retail. Say age band, accent band
-   (Gulf, Levantine, neutral Arabic, English with a Gulf listener in
-   mind), pace in words per minute, and what to avoid. Test the
+   information, energetic for retail. Say age band, accent band (formal Arabic
+   by default, a dialect only if the client asks, 4rh; English with a UAE
+   listener in mind), pace in words per minute, and what to avoid. Test the
    read on a phone speaker
-     ([Arabic](../../frameworks/typography-arabic-latin.md)
-   is a separate craft; the Arabic editor checks the script).
+   ([Arabic](../../frameworks/typography-arabic-latin.md) is a separate craft;
+   the Arabic editor checks the script).
 3. **Music.** Brief by feeling, tempo (beats per minute), instrument
    palette and what it must not sound like. Decide the rights route
    first: commissioned, library or generated; each has a different

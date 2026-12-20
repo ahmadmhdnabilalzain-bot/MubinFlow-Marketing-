@@ -2,7 +2,7 @@
 // Mounted with client:only (WebGL has no server render); the Astro page
 // draws a flat poster underneath, so there is never an empty frame.
 import { Suspense, useEffect, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { BudgetCanvas } from './r3f';
 import type { Texture } from 'three';
 import { FOV, LAYERS, REST_Z } from './layers';
 import { layerTexture } from './texture';
@@ -37,7 +37,7 @@ function Scene({ section }: { section: string }) {
   const [hud, setHud] = useState({ p: 0, z: REST_Z });
   return (
     <>
-      <Canvas
+      <BudgetCanvas
         className="r3f-canvas"
         dpr={tier.phone ? 1 : [1, 1.5]}
         camera={{ fov: FOV, near: 1, far: 70, position: [0, 0.2, REST_Z] }}
@@ -53,7 +53,7 @@ function Scene({ section }: { section: string }) {
           onProgress={(p, z) => setHud((h) =>
             Math.abs(h.p - p) > 0.01 ? { p, z } : h)} />
         {tier.dof && maps && <Focus />}
-      </Canvas>
+      </BudgetCanvas>
       <Hud p={hud.p} z={hud.z} dof={tier.dof} />
     </>
   );

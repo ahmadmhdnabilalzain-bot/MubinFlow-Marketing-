@@ -201,8 +201,7 @@ The client's switch sets the level (1 by default, 2 when off).
   script that totals Search Console files: "combine the exports", "append
   this month's file", "weekly pull", "numbers do not match the console".
 - [Scope under a cut](frameworks/scope-under-a-cut.md): read when the
-  budget falls: "half the budget", "cut the package", "same results for
-  less".
+  budget falls: "half the budget", "cut the package", "same for less".
 - [Forecasting and testing](frameworks/forecasting-testing.md): read to test.
 - [Test designs](frameworks/seo-test-designs.md): read for split tests.
 - [KPIs and share of search](frameworks/kpis-share-of-search.md): read for
@@ -239,8 +238,7 @@ The client's switch sets the level (1 by default, 2 when off).
   reviews, pagination, Arabic URLs, edge, crawl set-up.
 - [Research depth](library/s3/index.md): read for demand forecasts, Trends,
   question mining, scaled-content rules, Python, BigQuery, log tools.
-- [Depth additions](library/d21/index.md): read for the log-analysis run
-  and the Choosing part of the log playbook.
+- [Depth additions](library/d21/index.md): read for log-analysis runs.
 ### Reference
 - [UAE](uae.md): Arabic, local; dates: [uae-market](../uae-market/SKILL.md).
 - [Tools](tools.md): read to choose a tool; limits; how this agent gets results.

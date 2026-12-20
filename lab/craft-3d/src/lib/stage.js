@@ -5,7 +5,7 @@ import {
   NoToneMapping, NeutralToneMapping,
 } from 'three';
 import { HDRLoader } from '@add/loaders/HDRLoader.js';
-import { pickDpr } from './tier.js';
+import { pickDpr, watchVisible } from './tier.js';
 
 export const HDRI = '/hdr/studio_small_09_1k.hdr';
 
@@ -45,14 +45,44 @@ export function addLights(scene, tier) {
   return { key, rim, fill };
 }
 
+// Wraps setAnimationLoop so every demo pauses off screen and in a hidden
+// tab, and under reduced motion draws a few frames and stops.
+function budgetLoop(renderer, canvas, tier) {
+  const set = renderer.setAnimationLoop.bind(renderer);
+  const reducedMotion = tier.reduce;
+  let frame = null;
+  let on = !document.hidden;
+  let drawn = 0;
+  const apply = () => {
+    const done = reducedMotion && drawn >= 3;
+    set(on && frame && !done ? step : null);
+  };
+  const step = (t) => {
+    frame(t);
+    drawn += 1;
+    if (reducedMotion && drawn >= 3) apply();
+  };
+  renderer.setAnimationLoop = (fn) => {
+    frame = fn;
+    drawn = 0;
+    apply();
+  };
+  watchVisible(canvas, (visible) => {
+    on = visible;
+    apply();
+  });
+}
+
 export function makeStage(canvas, tier, opts = {}) {
   const renderer = makeRenderer(canvas, tier, opts);
   const scene = new Scene();
   scene.background = new Color(opts.bg || '#e9edf4');
   const camera = new PerspectiveCamera(30, 1, 0.1, 100);
+  budgetLoop(renderer, canvas, tier);
   const fit = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    renderer.setPixelRatio(pickDpr(tier, w, h));
+    const dpr = pickDpr(tier, w, h);
+    renderer.setPixelRatio(Math.min(dpr, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();

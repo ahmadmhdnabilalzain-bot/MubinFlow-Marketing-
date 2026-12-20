@@ -59,21 +59,6 @@ webinars and call recordings.
   higher `fps` or `high` resolution [S4].
 - Speech-only job (meeting, podcast, call): send audio, not video. The
   frames are wasted tokens [judgment].
-- Exact transcript with speakers or word times: use the transcription
-  model, not a chat call (`audio-models.md`) [S3].
-
-## Cost sums (Hydrogen USD 1.50 per million input; Neon 3.00) [S3]
-
-- 1 hour of film, static, low: 360,000 tokens: Hydrogen USD 0.54 (AED
-  1.98); Neon 1.08; Carbon (USD 4.00) 1.44.
-- 1 hour of film, high: 1,080,000 tokens, over the window: split it.
-- 1 hour of audio: 115,200 tokens: Hydrogen USD 0.17 (AED 0.63).
-- 10 minutes of event rush, agentic, 15,000 to 30,000 tokens: Hydrogen
-  USD 0.02 to 0.05, plus thinking [judgment, arithmetic].
-- Output and thinking are extra at USD 7.50 per million on Hydrogen
-  (`thinking-and-output.md`). Half price on flex, and cached repeats at
-  95 percent off a prefix of 4,096 tokens or more (`prices-and-quotas.md`)
-  [S3].
 
 ## Timestamps and long answers
 

@@ -3,7 +3,7 @@ import {
   Vector3, WebGLRenderer,
 } from 'three';
 import { ROUTES } from './routes.js';
-import { pickTier } from './tier.js';
+import { dprFor, pickTier, watchVisible } from './tier.js';
 import {
   STATIONS, lightRig, loadHdri, loadStations, makeFloor,
 } from './world.js';
@@ -25,7 +25,10 @@ export function createScene(canvas, opts = {}) {
   const tier = opts.tier ?? pickTier();
   if (tier === 'none') return stub(canvas);
   const r = new WebGLRenderer({ canvas, antialias: tier !== 'lite' });
-  r.setPixelRatio(Math.min(devicePixelRatio, tier === 'full' ? 2 : 1.5));
+  const dpr = dprFor(tier);
+  r.setPixelRatio(Math.min(dpr, 2));
+  // 'still' is the reduced-motion and weak-device tier: one frame per route.
+  const reducedMotion = tier === 'still';
   r.toneMapping = ACESFilmicToneMapping;
   const scene = new Scene();
   const cam = new PerspectiveCamera(32, 1, 0.1, 80);
@@ -48,12 +51,12 @@ export function createScene(canvas, opts = {}) {
     cam.updateProjectionMatrix();
   }
 
-  function setRoute(route, { instant = tier === 'still' } = {}) {
+  function setRoute(route, { instant = reducedMotion } = {}) {
     aim.u = route.station / (STATIONS.length - 1);
     aim.bg.set(route.bg);
     document.body.dataset.route = route.key;
     if (instant) { state.u = aim.u; ground.fogColor.copy(aim.bg); }
-    if (tier === 'still') frame(0);
+    if (reducedMotion) frame(0);
   }
 
   function frame(dt) {
@@ -100,7 +103,21 @@ export function createScene(canvas, opts = {}) {
     loadHdri(scene, r, '/hdr/studio_small_09_1k.hdr'),
     loadStations(scene, (g) => { g.scale.setScalar(0.001); models.push(g); }),
   ]).then(() => { state.ready = true; if (tier === 'still') frame(0); });
-  if (tier !== 'still') state.raf = requestAnimationFrame(loop);
+  if (!reducedMotion) {
+    // No frames while the canvas is off screen or the tab is hidden.
+    let on = !document.hidden;
+    if (on) state.raf = requestAnimationFrame(loop);
+    watchVisible(canvas, (visible) => {
+      if (visible === on) return;
+      on = visible;
+      cancelAnimationFrame(state.raf);
+      state.raf = 0;
+      if (on) {
+        last = performance.now();
+        state.raf = requestAnimationFrame(loop);
+      }
+    });
+  }
   return {
     tier, setRoute, canvas, ready, time: () => state.t,
     dispose() { cancelAnimationFrame(state.raf); r.dispose(); },

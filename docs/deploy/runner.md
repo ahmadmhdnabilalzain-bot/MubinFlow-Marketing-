@@ -62,7 +62,14 @@ sender takes; nothing is mailed from the runner.
   kept, and the address a live site must point at; without them no live
   check runs.
 - `MARKETING_ORDERS_DIR`: `<dir>/<client>/order.json`, the order files
-  the order rules read; without it the order rules do not run.
+  the order rules read; without it the order rules do not run, and the
+  host's report says so by this name.
+- `MAIL_PROVIDER_URL` (https), `MAIL_FROM`: where the client's e-mail
+  is posted from the outbox. The provider's key is put on the request
+  by the network proxy; none is held in code or files. Without both,
+  nothing is sent, the rows stay queued, and the report says "mail not
+  sent: no provider configured" with the number queued. Each message is
+  sent once, retried five times with backoff, then reported as failed.
 - `MARKETING_RUNNER`: `off` keeps the runner out of the `app` command.
 
 The app and the runner share the notification store (devices, the

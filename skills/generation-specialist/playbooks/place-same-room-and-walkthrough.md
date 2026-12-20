@@ -17,8 +17,8 @@ Gap G12; route file `docs/benchmarks/routes/g12-*.md`. Built on
 The client's photographs: 8 or more a room, wide and corner angles,
 taken at one hour, with the floor plan. For a plan with no
 photographs, a 3D model or the architect's renders. The continuity sheet
-place block, the signed `production-plan`. People in the tour are AI
-characters ([AI characters](ai-characters-across-shots.md)).
+place block, the signed `production-plan`. People in the tour are generated
+characters ([Generated characters](ai-characters-across-shots.md)).
 
 ## Choosing
 

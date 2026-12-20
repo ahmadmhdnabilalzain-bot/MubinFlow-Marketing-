@@ -5,13 +5,13 @@
 // every model call metered into a job folder under a cap. The client's
 // own moves are scripted below; nothing else is.
 //   node --import tsx tools/logo-live-run.mjs --out <dir> [--cap 3]
+import './lib/logo-tsx.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { claudeAsk as raw } from './lib/claude-ask.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { orderAsk } from './lib/order-context.mjs';
-import { seatWorkProblem } from './lib/seat-work.mjs';
 import { generateWith } from './lib/gen-loop-ports.mjs';
 import { withUsage, writeCap, writeOrderId } from './lib/usage.mjs';
 import { buildSystem } from './media-review.mjs';
@@ -42,12 +42,11 @@ export async function main() {
   const asked = [];
   // The owner's judging hold (4oj, 4ok) refuses a paid run here while
   // it stands: only a dry run, with stand-in agents, goes on.
-  // Making passes as seat work (org/seat-work.json); judging does not:
-  // the approval seats and the read-back stay "ready to judge".
+  // A paid run goes through ensureReferences, which refuses while the
+  // owner's holds stand (4oj, 4ok judging; 4tr visual making). Only a
+  // dry run, with stand-in agents, goes on.
   if (!process.argv.includes('--dry')) {
-    const why = seatWorkProblem('logo-making', 'logo-routes');
-    if (why) throw new Error(`logo making is held: ${why}`);
-    await ensureReferences({ pack: ['logo-designer'] }, { seatWork: true });
+    await ensureReferences({ pack: ['logo-designer'] });
   }
 
   // The order file every agent call is given first (LEDGER 4kh, 4px).

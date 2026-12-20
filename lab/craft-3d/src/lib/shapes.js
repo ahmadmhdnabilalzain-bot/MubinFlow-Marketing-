@@ -1,7 +1,7 @@
 // Procedural modelling without hand-boxed geometry: every edge carries a
 // bevel so highlights catch it. Radii are in scene units.
 import {
-  CapsuleGeometry, CatmullRomCurve3, ExtrudeGeometry, LatheGeometry, Shape,
+  CatmullRomCurve3, ExtrudeGeometry, LatheGeometry, Shape,
   ShapeGeometry, TubeGeometry, Vector2, Vector3,
 } from 'three';
 import { SVGLoader } from '@add/loaders/SVGLoader.js';
@@ -44,7 +44,8 @@ export function plate(w, h, depth, corner = 0.3, bevel = 0.05) {
   return g;
 }
 
-export const pill = (r, len) => new CapsuleGeometry(r, len, 12, 48);
+// Glass vial: a tall lathe body with bevelled ends, a bottle not an orb.
+export const pill = (r, len) => puck(r, len + 2 * r, r * 0.55);
 
 // Flat rounded rectangle with 0..1 UVs: a screen that fits a rounded body.
 export function roundedPlane(w, h, r) {

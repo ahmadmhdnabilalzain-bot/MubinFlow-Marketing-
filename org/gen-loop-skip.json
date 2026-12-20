@@ -173,6 +173,12 @@
    ]
   },
   {
+   "why": "proof script, delivers nothing; its call is the loop's",
+   "files": [
+    "tools/social-order-live.mjs"
+   ]
+  },
+  {
    "why": "proof script, delivers nothing",
    "files": [
     "packages/runner/scripts/proof.ts"

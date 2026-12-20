@@ -7,7 +7,10 @@ is not yet known write "Not known:" and how it will be found. A header
 line that cannot be filled yet (a sign-off, the client approval or the
 release) is left out, and the matter is a row of Open items. Playbook:
 [deliver the film](../playbooks/deliver-the-film.md). Examples follow
-this block heading for heading.
+this block heading for heading. The finished piece is described on the
+> video sheet that fits it, in
+> `docs/standards/video-sheets.md` (4oz); its fields
+> are not copied here. UGC is held (4so).
 
 ```
 # Video deliverable (`video-deliverable`)
@@ -67,8 +70,8 @@ the action. Result is one of pass, fail, not checked, viewer confirmed,
 held for machine check, automated check, not applicable. Evidence is a
 timecode, a measured value, a frame id or a file name; for not checked it
 names the missing input, for not applicable the reason.
-`viewer confirmed` means `viewer-frames` (automated) reported it with
-frame ids; no person is asked.
+`viewer confirmed` means the video note reported it with frame ids;
+no person is asked and no frames go to Claude.
 
 ## Maker's scores
 The scoring sheet of the video-editing pack, scored by the maker. The

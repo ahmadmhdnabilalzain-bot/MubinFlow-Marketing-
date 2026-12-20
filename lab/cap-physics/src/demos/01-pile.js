@@ -130,7 +130,7 @@ function addBounds(sim, R, view, u) {
 function pick(app, i, size, rand) {
   const { R, mats, cam } = app;
   if (i % 3 !== 0) return makeCameraItem(cam, size * 1.15, R);
-  const kind = ['coin', 'pill', 'ring'][(i / 3 | 0) % 3];
+  const kind = ['coin', 'bar', 'band'][(i / 3 | 0) % 3];
   return makeItem(kind, size * 0.8, R, mats[Math.floor(rand() * 5)]);
 }
 

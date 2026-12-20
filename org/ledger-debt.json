@@ -1441,5 +1441,38 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4uc",
+  "grade": "missing",
+  "unit": "pool fixes",
+  "plan": "Pass marks to 90 in cd-rubric, quality-bar, judge-standards; test.",
+  "files": [
+   "org/cd-rubric.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ud",
+  "grade": "missing",
+  "unit": "pool fixes",
+  "plan": "Strip other picture models; gate: fal Nano Banana 3 only.",
+  "files": [
+   "skills/generation-specialist"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ug",
+  "grade": "missing",
+  "unit": "W-MAIL",
+  "plan": "Microsoft mail transport; queued until the owner links it",
+  "files": [
+   "packages/host-prod/src/mail-transport.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

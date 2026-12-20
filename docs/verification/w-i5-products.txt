@@ -63,3 +63,6 @@ tools/owner-sign.test.mjs (5). e2e tests/e2e/sign-orders.test.ts (next
 dev + Chromium, 3 passed: stranger 404; v7 shown; wrong word refused;
 right word signs the COPY). Screenshots: docs/screens/order-confirm/.
 The live order is untouched: awaiting client-brief v7.
+
+# Round 3 (brief v8 = 4tm + 4to), 2026-12-20T07:31Z
+amendment 10 (4to, owner: 'about the AI its fine for that purpose'), make client-brief (Sonnet): v8, USD 0.89 + 0.34, awaiting the owner's word. Card now shows the whole brief text (English; the brief has no Arabic text), what changed, still open. Link: 'Sign' tab in the owner's navigation (/sign/orders). Read-back refuses the word AI outside a product's AI integration (planted tests). e2e 3 passed; screenshots docs/screens/order-confirm/.

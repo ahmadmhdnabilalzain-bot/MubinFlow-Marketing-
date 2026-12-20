@@ -48,7 +48,7 @@ exists; the platform's safe zone from
    SRT or ASS file for a render, wrap every mixed Arabic and Latin
    line in U+202B at the start and U+202C at the end; see the ffmpeg
    pack's `arabic-captions-libass.md` [S8808].
-8. The Arabic is confirmed by the machine Arabic check and the reader panel
+8. The Arabic is confirmed by the machine Arabic check and the Arabic gate (4me)
   before release: write `automated check` and list each Arabic line in the
    `video-deliverable`'s "Still to confirm".
 9. Send the timing to the `graphic-designer` (title sheet) or build
@@ -153,7 +153,7 @@ the check and the text box is not.
   rejected here only because the render tests above used the wrap pair.
   [judgment]
 - **The digit script** fits every caption file before hand-off; it does
-  not replace the render check or the Arabic reader panel.
+  not replace the render check or the Arabic gate.
 
 ## Decision points
 
