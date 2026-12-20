@@ -61,7 +61,7 @@ Checks before a reference becomes a brief line:
 - **Shot-for-shot**: never rebuild a reference frame by frame, in
   filming, editing or a generation prompt; and never put an
   artist's or a brand's name in a prompt as the style to imitate (see
-  [AI assets](ai-asset-direction.md)).
+  [smart assets](ai-asset-direction.md)).
 - **Permission**: a reference is not permission to reproduce protected
   work. Whether an element of it can be used at all goes to
   [rights clearance](../playbooks/rights-clearance.md) and

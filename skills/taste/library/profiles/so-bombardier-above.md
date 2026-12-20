@@ -3,7 +3,7 @@
 - Link:
   https://www.socreative.co.uk/portfolio/custom-coffee-table-book-luxury-brand/
 - Kind: 180-page brand book in a presentation box, given to
-  clients at aircraft handover. Studio: SO Creative, London.
+  clients at aircraft handover. Studio: SO Creative.
 - Business and audience: a business-jet maker; private owners,
   corporate clients and prospects.
 - Seen: 2026-12-11, studio portfolio page, desktop capture.

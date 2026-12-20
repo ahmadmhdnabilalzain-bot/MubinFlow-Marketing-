@@ -2,7 +2,7 @@
 
 Read when a file arrives with a claim about where it came from ("shot on
 site", "made with a licensed tool", "not AI") or when the label duty
-needs to know whether a file is AI-made. A file's own marks can support a
+needs to know whether a file is smart-made. A file's own marks can support a
 claim; they can almost never prove it. Verified: 2026-12-14.
 
 Tags: [S#] source; [judgment] pack rule; [run here] executed on this host
@@ -119,7 +119,7 @@ Finding, reading, action:
   negative.
 
 Disclosure duties and the wording are the compliance pack's
-([AI-generated content](../../../compliance/ai-generated-content.md)); this
+([smart-made content](../../../compliance/ai-generated-content.md)); this
 file says what the file can show.
 
 ## 5. Choosing

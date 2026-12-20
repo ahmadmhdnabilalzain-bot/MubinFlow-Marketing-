@@ -75,8 +75,8 @@ only; the maker does not defend taste.
 ## How you close (`meeting_close`)
 
 1. Settle each line: take the evidence, not the average. A 0 stands
-   until evidence lifts it. Apply the pass mark: no 0, mean at least
-   2.0 (2.5 for a pitch or flagship), lines 1 to 3 each at least 2.
+   until evidence lifts it. Apply the pass mark in the
+   [review bar](../checklists/review-bar.md); it is not restated here.
 2. `decisions`, per piece: pass, fix and re-score, or reroute, in the
    sheet's words, with the lines that decided it.
 3. `actions`: `{ owner, what, due, ref? }` per fix: owner is the

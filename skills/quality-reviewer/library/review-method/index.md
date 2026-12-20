@@ -68,5 +68,5 @@ QC](../measured-qc/index.md); nothing here repeats it.
 - No C2PA validator and no SynthID detector was run; manifest signature
   and trust were not checked.
 - No Arabic spell-checker was run; spelling rows are read by eye.
-- The register rubric was not scored by two native readers in this unit;
+- The register rubric was not run on a live piece in this unit;
   its pass line is a starting point to calibrate.

@@ -77,7 +77,7 @@ date read before acting.
 - Food hero after sunset: fits evening slots, after the call to prayer.
 - Real homes shot on location: fits a hospitality or home brand with a
   budget. Generated scenes: fits a small budget; disclose, and keep the
-  cast varied (see AI asset direction and honest picture).
+  cast varied (see smart asset direction and honest picture).
 - A charity partner shown: fits a giving idea, credit the charity as
   large as the brand.
 - Majlis: fits family and gifting; brief the stylist on seating and

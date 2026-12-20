@@ -3,7 +3,7 @@
 - Link: https://www.blacksun-global.com/our-work/rightmove
 - Kind: annual report, print and tablet. Studio: Black Sun
   Global.
-- Business and audience: a UK online property platform;
+- Business and audience: an online property platform;
   investors, employees and partners.
 - Seen: 2026-12-11, studio case-study page, desktop capture. A
   cookie notice covered part of the first screen.
