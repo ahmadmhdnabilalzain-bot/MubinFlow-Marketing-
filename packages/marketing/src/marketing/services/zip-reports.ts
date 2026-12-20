@@ -66,7 +66,7 @@ export function marketingReportProblems(files: readonly ZipEntry[],
   if (miss.length) out.push(`no licence line for: ${miss.join(", ")}`);
   for (const [what, text] of [["scan report", r.scan],
     ["audit, AI-visibility and schema report", r.audit]] as const) {
-    if (text.trim().length < MARKETING_REPORT_MIN) {
+    if ((text ?? "").trim().length < MARKETING_REPORT_MIN) {
       out.push(`the ${what} is missing or empty`);
     }
   }

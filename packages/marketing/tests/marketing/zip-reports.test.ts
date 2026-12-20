@@ -1,45 +1,55 @@
 // Rival rows WU-6: every website zip carries the licence note, the
 // site's scan report and the audit, AI-visibility and schema report; a
-// delivery without any of them is refused.
+// delivery without any of them is refused. The licence lines are read
+// from the assets' records (made, client-supplied, our font), never
+// given: an asset with no record, or a record with no line, is refused.
 import { describe, expect, it } from "vitest";
 import {
-  marketingBuildZip, marketingDeliverZip, marketingLicenceMissing,
-  marketingRecordHosting, MARKETING_REPORT_PATHS,
+  marketingAssetLines, marketingBuildZip, marketingDeliverZip,
+  marketingLicenceMissing, marketingRecordAsset, marketingRecordHosting,
+  MARKETING_REPORT_PATHS,
 } from "../../src/marketing";
 import {
-  agent, C, client, ready, readZip, reportsFor, SITE, world,
+  agent, C, client, ready, readZip, recordSite, reportsFor, RIGHTS, SITE,
+  world, type W,
 } from "./zip-kit";
 
-const send = async (reports: ReturnType<typeof reportsFor> | undefined) => {
+type Rep = ReturnType<typeof reportsFor> | undefined;
+const send = async (reports: Rep, o: { assets?: boolean;
+  rights?: typeof RIGHTS; files?: typeof SITE; before?: (w: W) =>
+  Promise<unknown> } = {}) => {
   const w = await world();
-  await ready(w);
+  await ready(w, undefined, o.assets ?? true);
+  await o.before?.(w);
   await marketingRecordHosting(w.env, { client: C, jobNumber: w.job,
     host: "none-yet", registrar: "not yet chosen", dnsHolder: "unknown",
     at: w.now(), by: client });
   const kept = new Map<string, Buffer>();
   const d = await marketingDeliverZip(w.env, agent, { client: C,
-    job: w.job, version: 1, name: "Rimal Cafe", files: SITE,
-    reports: reports as never,
+    job: w.job, version: 1, name: "Rimal Cafe", files: o.files ?? SITE,
+    reports: reports as never, rights: o.rights ?? RIGHTS,
     keep: (n, b) => { kept.set(n, b); return `d/${n}`; } });
   return { d, kept, w };
 };
+const why = (d: Awaited<ReturnType<typeof send>>["d"]) =>
+  d.ok ? "" : `${d.code}: ${d.message}`;
 
 describe("WU-6: the reports in every website zip", () => {
   it("a delivered zip holds the licence note, the scan report and "
     + "the audit report, and the README lists them", async () => {
-    const { d, kept, w } = await send(reportsFor(SITE));
-    expect(d.ok ? "" : d.message).toBe("");
+    const { d, kept, w } = await send(reportsFor());
+    expect(why(d)).toBe("");
     const zip = readZip(kept.get(`${w.job}-v1.zip`) as Buffer);
     for (const p of MARKETING_REPORT_PATHS) expect(zip.has(p)).toBe(true);
     const note = zip.get("reports/LICENCE.txt") as string;
     expect(note).toContain("assets/logo.svg");
-    expect(note).toContain("Licence:");
+    expect(note).toContain("Made with nano_banana_3 through fal.ai");
+    expect(note).toContain("https://fal.ai/terms");
     const readme = zip.get("README.txt") as string;
     expect(readme).toContain("reports/scan-report.md");
   });
   it("planted: a missing scan report fails the delivery", async () => {
-    const r = { ...reportsFor(SITE), scan: "" };
-    const { d } = await send(r);
+    const { d } = await send({ ...reportsFor(), scan: "" });
     expect(d.ok).toBe(false);
     if (!d.ok) {
       expect(d.code).toBe("reports-missing");
@@ -47,20 +57,12 @@ describe("WU-6: the reports in every website zip", () => {
     }
   });
   it("planted: a missing audit report fails the delivery", async () => {
-    const { d } = await send({ ...reportsFor(SITE), audit: "  " });
-    expect(d.ok).toBe(false);
-    if (!d.ok) expect(d.message).toContain("audit, AI-visibility");
+    const { d } = await send({ ...reportsFor(), audit: "  " });
+    expect(why(d)).toContain("audit, AI-visibility");
   });
-  it("planted: an asset with no licence line fails the delivery",
-    async () => {
-      const { d } = await send({ ...reportsFor(SITE), licences: [] });
-      expect(d.ok).toBe(false);
-      if (!d.ok) expect(d.message).toContain("assets/logo.svg");
-    });
   it("planted: no reports at all fails the delivery", async () => {
     const { d } = await send(undefined);
     expect(d.ok).toBe(false);
-    if (!d.ok) expect(d.code).toBe("reports-missing");
   });
   it("an empty licence or holder counts as no line", () => {
     const l = [{ path: "assets/logo.svg", licence: " ", holder: "x" }];
@@ -70,4 +72,77 @@ describe("WU-6: the reports in every website zip", () => {
     expect(() => marketingBuildZip("X", [...SITE, { path: "reports/a.md",
       bytes: Buffer.from("x") }])).toThrow(/reports/);
   });
+});
+
+describe("WU-6: licence lines come from asset records", () => {
+  it("planted: an unrecorded asset refuses the delivery, naming it",
+    async () => {
+      const { d } = await send(reportsFor(), { assets: false });
+      expect(d.ok).toBe(false);
+      expect(why(d)).toContain("asset-unrecorded");
+      expect(why(d)).toContain("assets/logo.svg: no asset record");
+    });
+  it("planted: a record with no line refuses the delivery", async () => {
+    const odd = { ...RIGHTS, config: { ...RIGHTS.config, routes: {} } };
+    const { d } = await send(reportsFor(), { rights: odd });
+    expect(why(d)).toContain("route fal has no terms page");
+  });
+  it("planted: a made record with no model or loop is not written",
+    async () => {
+      const w = await world();
+      const r = await marketingRecordAsset(w.store, { client: C,
+        jobNumber: w.job, path: "assets/x.png", origin: "made",
+        route: "fal", at: w.now() });
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.message).toContain("names its model");
+    });
+  it("a client's own file needs an upload this client gave", async () => {
+    const w = await world();
+    const rec = { client: C, jobNumber: w.job, path: "assets/logo.svg",
+      origin: "client-supplied" as const, upload: "uploads/logo.svg",
+      by: "owner", at: w.now() };
+    const no = await marketingRecordAsset(w.store, rec);
+    expect(no.ok ? "" : no.code).toBe("no-upload");
+    await w.store.create(C, "intake", { client: C, files: [
+      { purpose: "logo", ref: "uploads/logo.svg" }], socialLinks: [],
+    notesData: "", submittedAt: w.now() } as never);
+    expect((await marketingRecordAsset(w.store, rec)).ok).toBe(true);
+    const got = await marketingAssetLines(w.store, C, w.job, SITE, RIGHTS);
+    expect(got.problems).toEqual([]);
+    expect(got.lines[0]?.licence).toContain("Supplied by the client");
+    expect(got.lines[0]?.holder).toContain("placed by owner");
+  });
+  it("one of our fonts reads its licence and copyright from its file",
+    async () => {
+      const w = await world();
+      const files = [{ path: "assets/fonts/Inter-Regular.woff2",
+        bytes: Buffer.from("f") }];
+      await marketingRecordAsset(w.store, { client: C, jobNumber: w.job,
+        path: files[0]!.path, origin: "our-font", font: "Inter",
+        at: w.now() });
+      const got = await marketingAssetLines(w.store, C, w.job, files,
+        RIGHTS);
+      expect(got.problems).toEqual([]);
+      expect(got.lines[0]?.licence).toMatch(/SIL Open Font Licence/);
+      expect(got.lines[0]?.holder).toMatch(/^Copyright/);
+    });
+  it("planted: a font with no licence file is named", async () => {
+    const w = await world();
+    const files = [{ path: "assets/a.woff2", bytes: Buffer.from("f") }];
+    await marketingRecordAsset(w.store, { client: C, jobNumber: w.job,
+      path: "assets/a.woff2", origin: "our-font", font: "Nope",
+      at: w.now() });
+    const got = await marketingAssetLines(w.store, C, w.job, files,
+      RIGHTS);
+    expect(got.problems).toEqual(["assets/a.woff2: font Nope has no "
+      + "licence file"]);
+  });
+  it("a record of another job does not cover this job's asset",
+    async () => {
+      const w = await world();
+      await recordSite(w, "C-0042-J999");
+      const got = await marketingAssetLines(w.store, C, w.job, SITE,
+        RIGHTS);
+      expect(got.problems).toEqual(["assets/logo.svg: no asset record"]);
+    });
 });

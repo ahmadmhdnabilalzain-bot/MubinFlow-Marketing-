@@ -212,6 +212,7 @@ export * from "./marketing-product-service-order";
 export * from "./marketing-product-signup";
 export * from "./marketing-product-sitebar";
 export * from "./marketing-product-stored";
+export * from "./marketing-asset-record";
 export * from "./marketing-product-switch";
 export * from "./marketing-product-ugc";
 export * from "./marketing-promises";

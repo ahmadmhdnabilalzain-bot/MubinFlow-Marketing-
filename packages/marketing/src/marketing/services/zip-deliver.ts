@@ -18,6 +18,9 @@ import {
   marketingGuideFiles, marketingGuideMissing, type GuideOptions,
 } from "./zip-guide";
 import {
+  marketingAssetLines, type AssetRightsContext,
+} from "./asset-rights";
+import {
   marketingReportFiles, marketingReportProblems, marketingReportsMissing,
   type ZipReports,
 } from "./zip-reports";
@@ -31,9 +34,12 @@ type A<T extends object = object> = Promise<MarketingAnswer<T, string>>;
  * (`keep` writes it and answers the place it was kept at). */
 export type MarketingZipInput = { client: string; job: string;
   version: number; name: string; files: readonly ZipEntry[];
-  /** The licence lines and the two reports of the finished site: no
-   * zip goes without them (rival rows WU-6). */
-  reports: ZipReports;
+  /** The two reports of the finished site (rival rows WU-6); the
+   * licence lines are read from the asset records, never given. A zip
+   * goes without neither. */
+  reports: { scan: string; audit: string };
+  /** The config and font licence files the licence lines are read with. */
+  rights: AssetRightsContext;
   keep: (fileName: string, bytes: Buffer) => string };
 
 /** The zip of a built site: its files, the set-up guide every website
@@ -90,13 +96,20 @@ export async function marketingDeliverZip(env: MarketingJobEnv,
     MarketingJobDelivery; message: MarketingClientMessage }> {
   const ok = await mayDeliver(env, i);
   if (!ok.ok) return ok;
-  const bad = marketingReportProblems(i.files, i.reports);
+  const got = await marketingAssetLines(env.store, i.client, i.job,
+    i.files, i.rights);
+  if (got.problems.length) {
+    return marketingRefuse("asset-unrecorded", "an asset has no usable "
+      + `record, so no licence line: ${got.problems.join("; ")}`);
+  }
+  const reports: ZipReports = { licences: got.lines, ...i.reports };
+  const bad = marketingReportProblems(i.files, reports);
   if (bad.length) {
     return marketingRefuse("reports-missing", "the zip is not sent "
       + `without its reports: ${bad.join("; ")}`);
   }
   const { bytes, listing } = marketingBuildZip(i.name, i.files, {},
-    i.reports);
+    reports);
   const paths = listing.map((f) => f.path);
   const lacks = marketingGuideMissing(paths);
   if (lacks.length) {
