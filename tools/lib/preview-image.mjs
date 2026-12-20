@@ -170,8 +170,8 @@ export async function makeImage(i, d = {}) {
   const ctx = { ...await contextOf(d, seen), planId: i.planId };
   // the caller's context stays whole: its job, step and service (4tz)
   const u = await import('./usage.mjs');
-  const here = u.usageContext();
-  const got = await u.withUsage({ ...here, service: here.service,
+  const now = u.usageContext();
+  const got = await u.withUsage({ ...now, service: now.service,
     planId: i.planId }, () => (d.run ?? m.runFalOp)(ctx, op));
   if (got.ok === false && seen.refusal) throw new Error(`image call `
     + `failed: ${seen.refusal.message}; nothing was sent`);

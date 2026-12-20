@@ -27,7 +27,7 @@ export type MarketingFloorSeatsConfig = { root: string;
 export function marketingMeteredSeat(inner: MarketingCouncilMember,
   c: { job: string; step: string; role: string; estimateUsd: number;
     /** The service(s) of the job: the door (4tz) refuses a call with none. */
-    service?: string | readonly string[];
+    service?: string | readonly string[] | undefined;
     /** What an ask may cost at most, when it is not one figure. */
     estimateOf?: (a: Parameters<MarketingCouncilMember["ask"]>[0]) =>
       number }):

@@ -337,7 +337,8 @@ test('4qf: runFalOp runs from a tool with the gateway context: submit, '
       images: [{ url: FILE }] }));
     return { status: 200, headers: {}, body: new Uint8Array(PNG) };
   };
-  const got = await makeImage({ prompt: prompt(), refs: [{ label:
+  const got = await makeImage({ planId: 'plan-1',
+    prompt: prompt(), refs: [{ label:
     'wordmark', bytes: PNG }] }, { http, check: { notes: [], sections: [] } });
   assert.ok(got.png.equals(PNG));
   const post = seen.filter((x) => x.method === 'POST');
@@ -400,13 +401,15 @@ test('am-33: a call the gateway refused is held as "usage refused", '
   + 'never as a submit that went out', async () => {
   const http = async () => { throw new UsageRefusal('job INT-x: its order '
     + 'file holds no cap (order-file/cap.json)'); };
-  await assert.rejects(makeImage({ prompt: prompt(), refs: [{ label: 'w',
+  await assert.rejects(makeImage({ planId: 'plan-1',
+    prompt: prompt(), refs: [{ label: 'w',
     bytes: PNG }] }, { check: { notes: [], sections: [] }, http }),
   (e) => /usage refused: job INT-x: its order file holds no cap/
     .test(e.message) && /nothing was sent/.test(e.message)
     && !/submit went out/.test(e.message));
   const lost = async () => { throw new Error('socket hang up'); };
-  await assert.rejects(makeImage({ prompt: prompt(), refs: [{ label: 'w',
+  await assert.rejects(makeImage({ planId: 'plan-1',
+    prompt: prompt(), refs: [{ label: 'w',
     bytes: PNG }] }, { check: { notes: [], sections: [] }, http: lost }),
   /the submit went out and no answer came/);
 });
