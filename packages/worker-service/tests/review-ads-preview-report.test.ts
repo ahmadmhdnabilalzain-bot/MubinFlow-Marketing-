@@ -119,7 +119,7 @@ describe("the month's report", () => {
     r.ports.run = { ...r.ports.run, totals: async () => month };
     return r;
   }
-  const due = "2026-12-31T08:00:00.000Z";
+  const due = "2027-01-02T08:00:00.000Z";
 
   it("is told to the client even when the first telling failed",
     async () => {

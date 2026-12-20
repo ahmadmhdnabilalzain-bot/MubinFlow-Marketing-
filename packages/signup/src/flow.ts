@@ -38,6 +38,15 @@ export type FlowDeps = {
   /** LEDGER 4re: whether the client of a job order has finished the
    * intake and confirmed the brief. Absent: not confirmed. */
   briefConfirmed?: (client: string, order: Order) => Promise<boolean>;
+  /** WLA-06: a reason the order cannot be paid yet (a form that is
+   * not filled), in plain words for the client; absent or undefined:
+   * nothing stands in the way. */
+  readyToPay?: (client: string, order: Order) =>
+  Promise<string | undefined>;
+  /** WLA-05: called once an order is saved, so the host may carry
+   * forward what an earlier order of the client already holds (the
+   * ads form, as the content package is carried). */
+  opened?: (client: string, order: Order) => Promise<void>;
   /** MARKETING_PAYMENTS (LEDGER 4qq). Absent: on. */
   paymentsOn?: () => boolean;
   /** The owner's price table (4qs, 4qy). Absent: empty. */
@@ -92,6 +101,8 @@ export function createFlow(d: FlowDeps) {
    * the order is rewritten to that one line. Other orders: as is. */
   async function priceOfJob(o: Order): Promise<R<{ order: Order }>> {
     if (o.service === undefined) return { ok: true, order: o };
+    const wait = await d.readyToPay?.(o.client, o);
+    if (wait) return refuse("form-not-filled", wait);
     const ask = marketingPayAsk(o, {
       briefConfirmed: await (d.briefConfirmed?.(o.client, o) ?? false),
       paymentsOn: d.paymentsOn?.() ?? true,
@@ -233,6 +244,7 @@ export function createFlow(d: FlowDeps) {
         state: "awaiting-payment", notices: [],
         createdAt: d.now().toISOString() };
       await d.book.saveOrder(order);
+      await d.opened?.(client, order);
       if (creditFils > 0 && study && study.creditedTo !== id) {
         await d.book.saveOrder({ ...study, creditedTo: id });
       }

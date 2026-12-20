@@ -20,7 +20,9 @@ import { freshDb, host } from "./kit";
 const CLIENT = "demo-bakery", ORDER = "o1";
 const FIELDS = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 3000, tier: null };
+  monthlyAdBudgetAed: 3000, tier: null,
+  destination: { kind: "instant-form", pageId: "100200300",
+    formId: "400500600", link: "https://bakery.example/enquire" } };
 const INBOUND = { id: "m1", platform: "meta" as const, kind: "comment" as
   const, from: "Sam", text: "Thank you, lovely bread", at: "2026-12-20" };
 
@@ -81,7 +83,7 @@ describe("an order without its form record", () => {
     expect(await records.get("ads-order", `${CLIENT}/${ORDER}`))
       .toBeUndefined();
     expect((await queuedMessages(records, CLIENT)).map((x) => x.key))
-      .toEqual([`ads/${ORDER}/paid`]);
+      .toEqual([`ads/${ORDER}/no-form`, `ads/${ORDER}/paid`]);
   });
   it("nothing starts before payment: the order list is empty", async () => {
     const { ads } = await rig();
@@ -152,6 +154,11 @@ describe("the Meta build's inputs", () => {
     expect(none).toMatchObject({ ok: false });
     await records.put("ads-posts", `${CLIENT}/${ORDER}`,
       { "cr-meta": "1001_501" });
+    // an instant form's ad is made from a stored picture: none is a hold
+    expect(await inputs(CLIENT, ORDER, p, [cr])).toMatchObject({
+      ok: false, why: expect.stringContaining("stored picture") });
+    await records.put("ads-images", `${CLIENT}/${ORDER}`,
+      { "cr-meta": "a".repeat(32) });
     const ok = await inputs(CLIENT, ORDER, p, [cr]);
     expect(ok).toMatchObject({ ok: true, objective: "leads",
       placements: ["feed"], posts: { "cr-meta": "1001_501" } });

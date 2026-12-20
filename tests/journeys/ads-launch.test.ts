@@ -154,8 +154,13 @@ async function figures(c: C) {
   const n72 = (await queuedMessages(records, client)).length;
   await tick(D0 + 8 * DAY + 12 * 36e5);
   const week = (await queuedMessages(records, client)).length;
+  await tick(D0 + 10 * DAY + 12 * 36e5);
+  const next = (await queuedMessages(records, client)).length;
+  expect(n72 - before).toBe(1);
+  expect(week - n72).toBe(0);
+  expect(next - week).toBe(1);
   note(lang, "figures", `72 hours: ${n72 - before} new client message(s); `
-    + `day 8: ${week - n72} more (WLA-03)`);
+    + `day 8: ${week - n72} more; day 10: ${next - week} more (WLA-03)`);
 }
 
 /** The month's report, once, after the period; the pauses at its end. */
@@ -174,6 +179,7 @@ async function report(c: C) {
   expect(p.log.filter((x) => x.startsWith("pause")).length).toBe(3);
   note(lang, "period", `report ${rep!.from} to ${rep!.to}; the plan began `
     + "2026-12-22 for 30 days (WLA-04)");
+  expect([rep!.from, rep!.to]).toEqual(["2026-12-22", "2027-01-20"]);
   return end;
 }
 
@@ -193,14 +199,10 @@ async function renew(c: C, end: number) {
   await payAndStart(w, { did: () => undefined }, { client, order: o,
     job });
   await tick(end + 4 * 36e5);
-  const hold = await records.get<{ why: string }>("ads-hold",
-    `${client}/${o.id}`);
-  expect(hold?.why).toBe("no ads form on the order");
-  const told = (await queuedMessages(records, client)).filter((m) =>
-    m.key.includes(o.id));
-  note(lang, "renewal-no-form", `held: ${hold?.why}; client messages `
-    + `about it: ${told.length}, none asks for the form (WLA-06)`);
-  expect((await forms.save(client, o.id, formOf(lang))).ok).toBe(true);
+  // the form came with the renewal, so the order is not held (WLA-05)
+  expect(await forms.read(o.id)).toBeDefined();
+  expect(await records.get("ads-hold", `${client}/${o.id}`))
+    .toBeUndefined();
   p.linked.length = 0;
   await tick(end + 4 * 36e5 + MIN);
   reads(lang, "renewal-link", await said(env, client, lang,
@@ -211,6 +213,10 @@ async function renew(c: C, end: number) {
 async function languages(c: C) {
   for (const m of await queuedMessages(c.records, c.client)) {
     expect(ARABIC.test(m.en), `${m.key}: English holds Arabic`).toBe(false);
+    // the figures lines are in org/client-arabic (group `ads`): the
+    // client reads English there until the group's gate record passes
+    // (LEDGER 4me), so only the other messages must hold Arabic
+    if (m.key.includes("/figures/")) continue;
     expect(ARABIC.test(m.ar), `${m.key}: no Arabic text`).toBe(true);
   }
 }

@@ -11,8 +11,10 @@ import path from "node:path";
 export interface ServiceRecords {
   get<T>(collection: string, key: string): Promise<T | undefined>;
   put(collection: string, key: string, value: unknown): Promise<void>;
-  /** Every record of a collection, in key order. */
-  list<T>(collection: string): Promise<{ key: string; value: T }[]>;
+  /** Every record of a collection, in key order; with a prefix, only
+   * the keys that begin with it. */
+  list<T>(collection: string, prefix?: string):
+  Promise<{ key: string; value: T }[]>;
 }
 
 const safe = (s: string) => encodeURIComponent(s).replace(/%/g, "_");
@@ -27,8 +29,9 @@ export function memoryRecords(): ServiceRecords {
       return v === undefined ? undefined : JSON.parse(v) as T;
     },
     put: async (c, k, v) => { of(c).set(k, JSON.stringify(v)); },
-    list: async <T>(c: string) => [...of(c)].sort(([a], [b]) =>
-      a < b ? -1 : 1).map(([key, v]) => ({ key, value: JSON.parse(v) as T })),
+    list: async <T>(c: string, prefix = "") => [...of(c)].filter(([k]) =>
+      k.startsWith(prefix)).sort(([a], [b]) => a < b ? -1 : 1).map(
+      ([key, v]) => ({ key, value: JSON.parse(v) as T })),
   };
 }
 
@@ -51,7 +54,7 @@ export function fileRecords(folder: string): ServiceRecords {
       writeFileSync(tmp, JSON.stringify({ key: k, value: v }));
       renameSync(tmp, to);
     },
-    list: async <T>(c: string) => {
+    list: async <T>(c: string, prefix = "") => {
       let names: string[] = [];
       try { names = readdirSync(path.join(folder, safe(c))); } catch {
         return [];
@@ -59,8 +62,9 @@ export function fileRecords(folder: string): ServiceRecords {
       const out: { key: string; value: T }[] = [];
       for (const n of names.filter((x) => x.endsWith(".json")).sort()) {
         try {
-          out.push(JSON.parse(readFileSync(path.join(folder, safe(c), n),
-            "utf8")) as { key: string; value: T });
+          const row = JSON.parse(readFileSync(path.join(folder, safe(c),
+            n), "utf8")) as { key: string; value: T };
+          if (row.key.startsWith(prefix)) out.push(row);
         } catch { /* a record being replaced: next time */ }
       }
       return out;

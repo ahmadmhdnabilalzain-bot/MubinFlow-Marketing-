@@ -737,5 +737,19 @@
     "auto.delivery": [
       "the zip with your guides"
     ]
+  },
+  "ads": {
+    "figures.first": [
+      "Your ads have spent AED {spent} of the AED {total} you approved ",
+      "({pct}%), over {days} days. They pause by themselves at that ",
+      "amount; nothing goes beyond it. These are the figures the ",
+      "platforms report."
+    ],
+    "figures.week": [
+      "Your weekly ads figures: AED {week} spent in the last {span} ",
+      "days, AED {spent} of the AED {total} you approved in all ({pct}%). ",
+      "They pause by themselves at that amount; nothing goes beyond it. ",
+      "These are the figures the platforms report."
+    ]
   }
 }

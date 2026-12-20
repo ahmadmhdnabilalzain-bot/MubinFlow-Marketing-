@@ -12,7 +12,10 @@ const FIELDS = {
   goal: "enquiries", emirates: ["dubai", "sharjah"],
   languages: ["english", "emirati-arabic"],
   monthlyAdBudgetAed: 6000, tier: null,
-};
+  destination: { kind: "instant-form", pageId: "100200300",
+    formId: "400500600", link: "https://bakery.example/enquire" } };
+const PIXEL = { kind: "pixel", pixelId: "700800900",
+  event: "PURCHASE" };
 const OK = (r: { ok: boolean }) => expect(r.ok).toBe(true);
 
 async function store() {
@@ -50,7 +53,8 @@ describe("the ads form record", () => {
   it("keeps one record for each order, the latest save", async () => {
     const s = await store();
     await s.save(CLIENT, "o-1", FIELDS);
-    await s.save(CLIENT, "o-1", { ...FIELDS, goal: "sales" });
+    await s.save(CLIENT, "o-1", { ...FIELDS, goal: "sales",
+      destination: PIXEL });
     await s.save(CLIENT, "o-2", FIELDS);
     expect(await s.orders()).toEqual(["o-1", "o-2"]);
     expect((await s.read("o-1"))!.goal).toBe("sales");
@@ -58,7 +62,8 @@ describe("the ads form record", () => {
   it("refuses another client's order and keeps the first", async () => {
     const s = await store();
     await s.save(CLIENT, "o-1", FIELDS);
-    const r = await s.save(OTHER, "o-1", { ...FIELDS, goal: "sales" });
+    const r = await s.save(OTHER, "o-1", { ...FIELDS, goal: "sales",
+      destination: PIXEL });
     expect(r).toMatchObject({ ok: false, code: "not-yours" });
     expect((await s.read("o-1"))!.goal).toBe("enquiries");
   });

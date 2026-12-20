@@ -14,6 +14,7 @@ import {
   type Supplier,
 } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
+import { adsFormGate } from "./ads-checkout";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "../../..");
@@ -54,6 +55,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier, texts, now, studyFee, prices,
     briefConfirmed: storeBriefConfirmed(h.ports.store),
+    ...adsFormGate(h),
     paymentsOn: o.paymentsOn ?? paymentsOn,
     tiers: storeTiers(h.ports.store, now) });
   // LEDGER 4rp: the verified payment puts a unit that starts the order
