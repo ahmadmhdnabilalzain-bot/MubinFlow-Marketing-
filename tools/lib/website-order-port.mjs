@@ -58,7 +58,7 @@ export function websiteOrderPort(client, files, flow, dry = false,
       return waiting ? { step: 'pick-lock', until: waiting }
         : stateOf(readJson(files[id]));
     },
-    maySpend: async (c, id) => allowance(readJson(files[id])),
+    maySpend: async (c, id, step) => allowance(readJson(files[id]), step),
     run: async (c, id, step) => {
       if (dry) return { ok: true, note: `dry: ${step} not run` };
       const jobNumber = jobNumberOf(files[id], id);

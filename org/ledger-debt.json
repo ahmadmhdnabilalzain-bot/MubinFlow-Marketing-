@@ -1075,5 +1075,39 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4su",
+  "grade": "missing",
+  "unit": "W-T3",
+  "plan": "door attaches full rules and order brief to every call",
+  "files": [
+   "tools/lib/agent-door.mjs",
+   "org/agent-door.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sv",
+  "grade": "missing",
+  "unit": "W-I4",
+  "plan": "product-name check and rename in client-facing text",
+  "files": [
+   "tools/check-product-names.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sw",
+  "grade": "missing",
+  "unit": "W-I4",
+  "plan": "site CTAs: only Marketing self-serve, others Contact",
+  "files": [
+   "tools/check-product-names.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

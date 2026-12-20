@@ -6,6 +6,7 @@ import {
   marketingConceptChat, type MarketingConceptAgent,
   type MarketingConceptShown,
 } from "@payroll/marketing/marketing";
+import { withUsage } from "../../../../tools/lib/usage.mjs";
 import { loadServer } from "./load";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
@@ -53,7 +54,9 @@ export async function conceptSay(k: HostKit, seat: Seat, client: string,
   job: string, words: string, body: Body, lockedTo?: string) {
   const chat = marketingConceptChat({ ports: k.ports,
     agent: await agentOf() });
-  return chat.reply(client, job, words, { kind: "client",
-    id: seat.signer.userId }, { ...shownIn(body),
-    ...(lockedTo ? { lockedTo } : {}) });
+  // the call names its job, step and role: the door (4sk) needs them
+  return withUsage({ job, step: "concept-chat", role: "account-manager" },
+    () => chat.reply(client, job, words, { kind: "client",
+      id: seat.signer.userId }, { ...shownIn(body),
+      ...(lockedTo ? { lockedTo } : {}) }));
 }

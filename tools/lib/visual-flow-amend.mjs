@@ -7,6 +7,7 @@
 // history through the store, as `signoff` logs an approval. Everything
 // that reads the suite (`suiteRecordOf`) applies the amendments over
 // the signed brief. Refused input changes nothing.
+import { DEFAULT_LANGUAGES, inScope } from './scope-languages.mjs';
 import fs from 'node:fs';
 import {
   logEvent, openMakeHost, refuse, uae,
@@ -148,9 +149,12 @@ export function languagesOf(order, base = ['en', 'ar']) {
   const set = new Set(base);
   for (const c of changesOfKind(order, 'language')) {
     if (c.action === 'add') set.add(c.name);
-    if (c.action === 'remove') set.delete(c.name);
+    // LEDGER 4rs: English and Arabic are never taken out of scope
+    if (c.action === 'remove' && !DEFAULT_LANGUAGES.includes(c.name)) {
+      set.delete(c.name);
+    }
   }
-  return [...set];
+  return inScope([...set]);
 }
 
 /** The brand changes the amendments carry, oldest first. */
