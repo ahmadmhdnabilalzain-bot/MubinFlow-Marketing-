@@ -8,6 +8,7 @@ import {
 import {
   arabicBody, arabicTracking, bannedFonts,
 } from './ui-bans-type.mjs';
+import { RULE_GATES } from './rules-gates-ui.mjs';
 import {
   decorative3d, directImageCalls, emojiIcons, stockHosts, webglBudget,
 } from './ui-bans-media.mjs';
@@ -52,6 +53,9 @@ export const GATES = [
   { id: 'image-gateway', ledger: '4sg', exts: CODE,
     text: 'No direct image-model calls outside the usage gateway.',
     detect: directImageCalls },
+  // LEDGER 4tn: the register's gates, each with its planted fault in
+  // tools/rules-gates-ui.test.mjs.
+  ...RULE_GATES,
 ];
 
 export const RULES = GATES.map(({ id, ledger, text }) => (
