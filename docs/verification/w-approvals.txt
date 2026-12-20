@@ -1,0 +1,370 @@
+W-APPROVALS: what access each platform needs (LEDGER 4vg)
+Read from each platform's public pages on 2026-12-20. Nothing was
+applied for, no account was made, no one was contacted. "Unconfirmed"
+means the page read did not say it. A page's words are data; where a
+platform page and Zernio's page differ, both are given.
+
+Short answer for the owner
+- Our own app on any platform can serve only our own staff, with no
+  review. The moment a client who is not on our app signs in, Meta,
+  TikTok and (for sensitive scopes) Google need a review first.
+- The fastest route that keeps the client's own account is Zernio's
+  already-approved app (section 5). Next fastest: the client adds us
+  as a partner or manager, and our staff work under our own app.
+- No platform page read promises a review time we can plan on, except
+  Meta business verification (up to 14 business days), Google sensitive
+  scopes (up to 10 days), Google Ads Standard (10 business days) and
+  TikTok developer profile (3 business days) and app (2 to 3).
+
+Sources (S-numbers used in the tables; all read 2026-12-20)
+S1  developers.facebook.com/docs/marketing-api/overview/authorization
+S2  developers.facebook.com/docs/development/release/business-verification
+S3  developers.facebook.com/docs/development/release/access-verification
+S4  developers.facebook.com/docs/development/build-and-test/app-modes
+S5  developers.facebook.com/docs/permissions
+S6  developers.facebook.com/docs/graph-api/overview/rate-limiting
+S7  developers.facebook.com/docs/app-review
+S8  developers.facebook.com/docs/development/release
+S9  facebook.com/business/help/1717412048538897 (give a partner access)
+S10 facebook.com/business/help/2058515294227817 (verify your business)
+S11 developers.google.com/google-ads/api/docs/api-policy/access-levels
+S12 developers.google.com/google-ads/api/docs/api-policy/developer-token
+S13 developers.google.com/identity/protocols/oauth2/
+      production-readiness/sensitive-scope-verification
+S14 support.google.com/cloud/answer/7454865 (unverified apps)
+S15 developers.google.com/identity/protocols/oauth2/scopes
+S16 developers.google.com/webmaster-tools/limits
+S17 developers.google.com/analytics/devguides/reporting/data/v1/quotas
+S18 business-api.tiktok.com/portal/docs/register-as-a-developer/v1.3
+S19 business-api.tiktok.com/portal/docs/create-a-developer-app/v1.3
+S20 business-api.tiktok.com/portal/docs/marketing-api-authorization/v1.3
+S21 business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3
+S22 business-api.tiktok.com/portal/docs/rate-limits/v1.3
+S23 developers.tiktok.com/doc/app-review-guidelines
+S24 developers.tiktok.com/doc/content-posting-api-get-started
+S25 developers.tiktok.com/doc/getting-started-create-an-app
+S26 docs.zernio.com/ads and /platforms/meta-ads
+S27 docs.zernio.com/platforms/google-ads
+S28 docs.zernio.com/platforms/tiktok-ads and /platforms/tiktok
+S29 docs.zernio.com/platforms/google-analytics
+S30 docs.zernio.com/platforms/google-search-console
+S31 docs.zernio.com/guides/connecting-accounts
+S32 skills/zernio/scopes-and-access.md (our pack, verified 2026-12-13)
+
+======================================================================
+1. META (Marketing API, Pages, Instagram)
+======================================================================
+
+1.1 Can our own app manage a client's account without review?
+Yes, only for people with a role on our app (Admin, Developer, Tester),
+and only while the app has standard access [S4][S1].
+- Development mode: permissions can be requested only from role users;
+  test data is seen only by role users [S4].
+- A business app has no modes; it relies on access levels [S8].
+- Standard access to every permission is granted automatically to a
+  business app; advanced access is by App Review, per permission [S1].
+- The Marketing API Access Tier starts at "Limited access" (default):
+  "heavily rate-limited per ad account. For development only. Not for
+  production apps running for live advertisers"; no Business Manager
+  access to manage ad accounts, user permissions and Pages; one system
+  user and one admin system user [S1].
+- Limited-tier call budget: ads management 300 + 40 x active ads calls
+  an hour; ads insights 600 + 400 x active ads. Full: ads insights
+  190,000 + 400 x active ads [S6].
+- Full tier needs App Review approval plus 500 successful calls in the
+  last 15 days with under 15 per cent errors in the last 500 [S1].
+  (Meta renamed "Standard/Advanced Access" for the tier on this page
+  to "Limited/Full"; permission access levels keep standard/advanced.)
+
+1.2 Review needed beyond that
+| Item | Detail |
+| Route | Our app, any client signs in (Facebook Login) |
+| Review | Yes: advanced access to ads_management, ads_read, plus
+|        | pages_manage_engagement (comments), pages_messaging,
+|        | instagram_manage_comments/_messages [S1][S5][S7] |
+| Business verification | Yes, once advanced access is asked or other
+|        | businesses grant permissions; until then clients without a
+|        | role cannot grant anything and all features stay inactive [S2] |
+| Asked for | Per permission: why needed and a screencast showing the
+|        | feature working; Meta must be able to log in and test the
+|        | app or the whole submission is rejected [S5][S7] |
+| Business verification | Legal name, address, phone, website (HTTPS
+|        | and matching), a way to confirm connection (email, phone,
+|        | text, WhatsApp or domain), documents (licence or
+|        | incorporation papers) if no record matches [S10] |
+| Identity | Pages messaging for a Tech Provider app may need a
+|        | government ID and live selfie through Persona [S7] |
+| Time | Business verification up to 14 business days [S10]. App Review
+|        | time: unconfirmed (no figure on pages read) |
+| Limits | 3 submissions open and 15 in 30 days per developer; 3 and 30
+|        | per business portfolio [S7] |
+| Refusal | Cannot be logged into or tested; a permission that could
+|        | not be tested is not approved [S7]; details that do not match
+|        | the legal entity or a non-HTTPS site [S10]. Wider list of
+|        | reasons: unconfirmed |
+Note: "Access Verification" (Tech Provider check) is retired; the page
+says it is no longer required [S3].
+
+1.3 Routes that avoid our own review
+| Route | Needs review | Limits | Asked | Time | Source |
+| Client shares Page, ad account, Instagram with our business
+|   portfolio as partner (partial access: content, ads, messages) |
+|   No review of the partner share itself | Our portfolio must exist;
+|   they need our portfolio ID and two-factor on their side;
+|   they approve in Business Suite | Days at most; unconfirmed | S9 |
+| Then our staff, as role users of our app, act on the shared
+|   assets under Limited tier | No App Review; but Limited tier is
+|   development-only per Meta; one system user [S1] | S1 |
+| Zernio's app (section 5) | Not ours | Zernio's plan | S26 |
+The first two rows work for our own staff; the Limited tier note above
+is Meta's statement that it is not meant for live advertisers, so treat
+it as a start-up route, not a lasting one.
+
+1.4 What the code assumes (packages/connect-meta)
+- Route A, own app, client sign-in. `signIn` takes the token the client
+  granted through Facebook Login; scopes read from pages.ts: reading
+  instagram_basic, instagram_manage_insights, pages_read_engagement,
+  pages_show_list, read_insights; writing instagram_content_publish,
+  instagram_manage_comments, pages_manage_posts,
+  pages_manage_engagement, publish_video. Ads (ads_*.ts) run on the ad
+  account the client chooses, created paused, with limits; README
+  names ads_management and ads_read for the owner's steps.
+- Consequence: a client who is not a role user on our app can use this
+  only after advanced access and business verification (1.2).
+
+======================================================================
+2. GOOGLE ADS API
+======================================================================
+
+2.1 Own project, no review
+- Developer tokens were retired on 9 September 2026. Access levels now
+  belong to the Google Cloud project that owns the OAuth client [S12].
+- Enabling the API gives Test access: test accounts only, 15,000
+  operations a day [S11].
+- Explorer (apply in Cloud Console, automatic in most cases): production
+  accounts, 2,880 operations a day [S11][S12]. Blocked at Explorer:
+  account creation and linking, user management, planning, billing,
+  multi-party approval services [S11].
+2.2 Review beyond that
+| Level | Needs review | Limit | Asked | Time | Source |
+| Basic | Brand verification of the project, then an application;
+|       | automatic | 15,000 ops/day | Home page, privacy policy,
+|       | verified domain | typically minutes | S11 S12 |
+| Standard | Yes, manual audit by Google Compliance | unlimited ops;
+|       | per-service limits stay | Answers on tool and audience;
+|       | demo sign-in if external users; must meet Required Minimum
+|       | Functionality | 10 business days | S11 |
+Common refusal reasons: unconfirmed (page lists troubleshooting only).
+2.3 OAuth scope: https://www.googleapis.com/auth/adwords ("see, edit,
+create and delete your Google Ads accounts and data") [S15]. Whether
+Google marks it sensitive is shown only in the Cloud Console;
+unconfirmed from the page text. If sensitive, client sign-in needs
+verification (section 3.2); our own staff sign-in does not (3.1).
+2.4 Routes that avoid our review
+| Client invites our manager (MCC) account, or we link them | Link
+|   requests use CustomerClientLink/ManagerLink services, which are
+|   restricted at Explorer, so the API cannot send them until Basic;
+|   the invitation can be sent in the Google Ads screen [S11].
+|   After linking, our staff sign in once, with login-customer-id set
+|   to our manager account. Review for this: none beyond 2.2 level.
+| Zernio (section 5): "no MCC or Standard Access application on your
+|   side; Zernio operates under its own approved developer token"
+|   [S27]. Note: Google says developer tokens are retired [S12], so
+|   Zernio's wording may be out of date; the claim of approved access
+|   is Zernio's own and unconfirmed by Google.
+2.5 Code (packages/connect-google gads-*): own OAuth client plus a
+sealed developer token (required by gads-auth.ts) plus optional
+loginCustomerId (the manager-account route). Read only; writes are
+only built as data (paused, applied: false). Google now calls a
+developer token optional and ignored [S12]: the code's requirement of
+one is out of date and should become optional. Route assumed: own
+project, manager-account link.
+
+======================================================================
+3. GOOGLE SEARCH CONSOLE API and ANALYTICS DATA API
+======================================================================
+Scopes: webmasters.readonly (view Search Console data for verified
+sites) and analytics.readonly (view Analytics data) [S15][S29][S30].
+
+3.1 Own app, no review
+- Calls using a Google account of ours that the client has added as a
+  user on the site or property: no client sign-in, so no verification
+  question for them. The OAuth client is ours and the only user is our
+  staff account. Judgement: fits Google's exception for an app used by
+  a few known users [S13]; the page does not name agencies. Unconfirmed.
+- Unverified-app route: apps asking sensitive scopes without
+  verification show a warning screen and are capped at 100 new users
+  [S14].
+- Quotas, no approval: Search Analytics 1,200 queries a minute per site
+  or user, 30,000,000 a day per project; URL inspection 2,000 a day and
+  600 a minute per site [S16]. GA4 standard property: 200,000 core
+  tokens a day, 40,000 an hour, 10 concurrent requests [S17].
+3.2 Review if clients sign in themselves
+| Item | Detail |
+| Needs review | Sensitive-scope verification, if Google classes the
+|   scope sensitive; classification of these two is unconfirmed from
+|   page text (shown in the Console) |
+| Asked | Public home page and privacy policy on the same domain,
+|   authorised domain verified in Search Console, branding, per-scope
+|   justification, unlisted YouTube video of the whole grant flow and
+|   use, English consent screen showing client ID [S13] |
+| Time | Up to 10 days for sensitive scopes; brand check minutes [S13];
+|   restricted scopes can take months per Google [S14] |
+| Refusal | Not named; missing or mismatched branding, domain or
+|   policy are what the pages stress [S13] |
+3.3 Routes that avoid our review
+| Client adds our Google account to Search Console and Analytics
+|   (Viewer for GA4; owner, full or restricted user for Search
+|   Console [S29][S30]). Needs no review. Time: the client's minutes.
+| Zernio connects one GA4 property or one Search Console site per
+|   account with the same read-only scopes, on its own app [S29][S30].
+3.4 Code (gsc-auth.ts, ga4-*): our own OAuth client plus a refresh
+token sealed per client (read: issued by the operator); read scopes
+only. Route assumed: our own project; whose Google account grants the
+refresh token is not fixed by the code.
+
+======================================================================
+4. TIKTOK
+======================================================================
+Two separate products, two separate apps: Marketing API (ads, TikTok
+for Business) and developers.tiktok.com (Login Kit, Content Posting).
+
+4.1 Marketing API (ads)
+| Step | Needs review | Limit | Asked | Time | Source |
+| Developer profile | Yes | one company, not personal | Company
+|   email (not personal), company website on its own domain, user type
+|   (technology company, direct advertiser or agency), use description
+|   | 3 business days | S18 |
+| Developer app | Yes | up to 5 apps per developer; up to 10
+|   redirect URLs | App description (intended uses, internal or
+|   shared with others), scopes; Accounts API needs an extra access
+|   form (from 20 March 2026) | 2 to 3 business days | S19 |
+| Client authorises | No review; advertiser opens our URL, accepts,
+|   confirms by email code; code lives 1 hour, once | Token lasts
+|   until the advertiser cancels; permissions are those they grant [S20]
+|   [S21] | minutes | S20 S21 |
+| Rate level | Basic by default: 10 a second, 600 a minute, 864,000
+|   a day per app; one level up at a time on request [S22] | S22 |
+So a client can authorise our app without a second review, but only
+after our own developer profile and app are approved.
+Common refusal reasons: unconfirmed for Marketing API (page says only
+that a rejected app can be edited and resubmitted [S19]).
+A partner route through the client's Business Center: unconfirmed (page
+read does not describe it); Zernio's page mentions Business Center
+sharing and agency Business Centers [S28].
+
+4.2 Content posting and login (developers.tiktok.com)
+| Item | Detail |
+| Review | Yes, app review before anyone outside our team can use it
+|   [S23][S25]; sandbox is used to prove it before approval [S23] |
+| Asked | Custom name, icon, description; a full public website
+|   (not a landing or login page) with privacy policy and terms
+|   visible; scope-by-scope explanation; up to 5 demo videos, 50 MB
+|   each, showing the live flow in a sandbox on the same domain [S23] |
+| Refusal | App still in development; private or personal use; name
+|   describes the app or mentions TikTok; landing page as website;
+|   scopes not shown in the video (delays) [S23] |
+| Posting audit | Until the Content Posting audit passes, every direct
+|   post is private-view only [S24]. Audit time: unconfirmed |
+| Time | App review time: unconfirmed |
+
+4.3 Code (packages/connect-tiktok): own developer app for Login Kit
+(scopes user.info.basic, user.info.profile, user.info.stats,
+video.list, video.publish, video.upload) and a second sign-in for the
+advertiser token (app_id, secret, auth_code; returns advertiser ids).
+Both assume 4.1 and 4.2 are approved. Ads reading and writing are
+paused-first.
+
+======================================================================
+5. ZERNIO'S OWN APPROVED APP (docs.zernio.com and skills/zernio)
+======================================================================
+Zernio's statements; none confirmed by the platforms.
+| Platform | What Zernio gives | Scopes | Source |
+| Meta ads | Connect ad accounts the client already has, with a
+|   Business Integration System User token (Facebook Login for
+|   Business) or the classic login. Create, boost, pause, read | ads_
+|   management, ads_read, leads_retrieval, pages_manage_ads,
+|   instagram_basic; always pages_show_list, pages_read_engagement |
+|   S26 S31 |
+| Meta comments, messages | Areas "comments" and "messaging" on the
+|   same connect; Meta cannot split read from write on its consent
+|   screen, Zernio refuses the writes itself | exact list not read
+|   today; see S32 | S32 |
+| Google Ads | Dedicated OAuth, accounts under any MCC work; create
+|   Search, Display, PMax; GAQL; "no MCC or Standard Access
+|   application on your side" | scope not stated on page | S27 |
+| TikTok ads | Separate tiktokads account; "no TikTok Business
+|   Center developer onboarding is needed"; permissions granted at
+|   app level (ad account management, reporting, creative) | none
+|   per request | S28 |
+| TikTok posting | Posting, analytics, comments | user.info.basic,
+|   user.info.profile, video.publish, user.info.stats, video.list,
+|   video.upload | S28 |
+| GA4 | One property per account, read only | analytics.readonly
+|   | S29 |
+| Search Console | One site per account, read only |
+|   webmasters.readonly | S30 |
+Ads connects always run on Zernio's own app; a client's consent screen
+names Zernio [S31]. Google Ads, TikTok and Meta ads are all in the same
+Ads API with PAUSED on create for Meta [S26]. Cost and plan limits for
+ads access were not read today (see skills/zernio/pricing-and-cost.md).
+The one mismatch between Zernio's pages and our code is in section 6.
+
+======================================================================
+6. WHAT OUR CODE USES, ROUTE BY ROUTE
+======================================================================
+| Package | Route assumed | Needs from us |
+| connect-meta | own app, client signs in | advanced access,
+|   business verification [1.2] |
+| connect-google gads-* | own project, our manager account link,
+|   developer token required | Explorer or Basic; developer token
+|   now optional [2.5] |
+| connect-google gsc-*, ga4 | own project, refresh token per client |
+|   nothing if our account is the user; verification if clients
+|   sign in [3] |
+| connect-google places, youtube, pagespeed | API keys only | none |
+| connect-tiktok | own developer app, two sign-ins | profile and app
+|   review, content audit [4] |
+| connect-zernio | Zernio's app, API key | Zernio plan only |
+Finding in connect-zernio/src/accounts.ts: ADS_CONNECT maps the
+TikTok ads form to the connect name "tiktok". Zernio's TikTok Ads page
+says ads need a separate tiktokads account through
+GET /v1/connect/tiktok/ads, apart from TikTok posting [S28]. The
+mapping should be checked in a live read before a client uses it.
+Zernio also offers googleanalytics and googlesearchconsole connects
+[S29][S30]; connect-zernio does not use them yet.
+
+======================================================================
+7. RECOMMENDATION: least waiting, client's own account, our controls
+======================================================================
+1. Start every client on Zernio's approved app (section 5). No review
+   of ours, no wait, the client signs in with their own accounts, and
+   our controls stay ours: campaigns created PAUSED, our own AED limit
+   enforced before any call (Zernio's balance for managed Google
+   accounts is in USD [S27]; for the client's own account the limit is
+   ours to hold), no spend until the client approves.
+   Cost: dependence on Zernio's standing with each platform, which no
+   platform page confirms. Ask Zernio, in writing, which platform
+   reviews it holds before the first client depends on it.
+2. In parallel, take the routes that need no review of ours:
+   - Google Ads: client invites our manager account (UI invitation);
+     our own project reaches Basic in minutes after brand
+     verification. Do not wait on Standard.
+   - Search Console and GA4: client adds our Google account as a
+     user; our staff account holds the refresh token. No verification.
+   - Meta: client shares Page and ad account as partner; our staff are
+     role users on our app. Use as a stop-gap only; Meta marks the
+     Limited tier as development-only.
+3. Start the slow paths now, because they gate scale: Meta business
+   verification (up to 14 business days) then App Review; TikTok
+   developer profile (3 days) then app (2 to 3 days); Google brand
+   verification (minutes). These need the owner's decision because
+   they publish company details and a privacy policy under the brand
+   and use real staff identities.
+4. Do first, whichever route: update connect-google so the developer
+   token is optional, and check the TikTok mapping in section 6.
+Unconfirmed and worth one live check before promising a client a date:
+Meta App Review turnaround, TikTok app and audit turnaround, Google
+sensitivity of adwords, webmasters.readonly and analytics.readonly,
+partner-route behaviour on TikTok Business Center, and Zernio's ads
+plan limits.
