@@ -40,7 +40,7 @@ licence lines, the file matrix framework, `packages/brand-kit`.
 - A format in the matrix is not yet written by the kit: say so in the
   hand-over, give the nearest master, and log the gap; do not rename
   a file to fake a format.
-- The client asks for a change after signing: it is a change order.
+- The client asks for a change after signing: it is a new order.
 
 ## Quality gate
 

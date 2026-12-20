@@ -18,25 +18,15 @@ type Device = { id: string; name: string; owner: string;
   createdAt: string; lastUsedAt: string; refresh: string;
   refreshUntil: number; spent: Set<string> };
 type Slot = { devices: Map<string, Device>;
-  access: Map<string, { device: string; until: number }>;
-  hits: Map<string, number[]> };
+  access: Map<string, { device: string; until: number }> };
 const g = globalThis as unknown as { __mubinTokens?: Slot };
 const slot = (): Slot => (g.__mubinTokens ??= { devices: new Map(),
-  access: new Map(), hits: new Map() });
+  access: new Map() });
 
 const sha = (t: string) => createHash("sha256").update(t).digest("hex");
 const fresh = (p: string) => `${p}_${randomBytes(32).toString("base64url")}`;
 const ownerOf = (s: MarketingSigner, c: string | null) =>
   `${c ?? "-"}/${s.userId}`;
-
-/** True while `key` has made fewer than `max` tries in `ms`. */
-export function allow(key: string, max: number, ms: number,
-  now = Date.now()): boolean {
-  const h = (slot().hits.get(key) ?? []).filter((t) => t > now - ms);
-  if (h.length >= max) { slot().hits.set(key, h); return false; }
-  slot().hits.set(key, [...h, now]);
-  return true;
-}
 
 async function open(d: Device): Promise<boolean> {
   const k = await kit();
@@ -94,10 +84,15 @@ Promise<Tokens | null> {
   for (const d of slot().devices.values()) {
     if (d.spent.has(h)) { await end(d.id); return null; }
     if (d.refresh !== h) continue;
+    // taken at once: a second request with this token, made before
+    // the first one ends, finds it spent
+    d.spent.add(h);
+    d.refresh = "";
     if (d.refreshUntil < now || !(await open(d))) {
       await end(d.id);
       return null;
     }
+    if (!slot().devices.has(d.id)) return null;
     d.lastUsedAt = new Date(now).toISOString();
     return mint(d, now);
   }
@@ -142,5 +137,4 @@ export async function endDevice(seat: Seat, id: string) {
   return true;
 }
 
-/** Forgets the tries counted so far (tests only). */
-export const forgetTries = () => slot().hits.clear();
+export { allow, forgetTries } from "./rate-limit";

@@ -1,0 +1,92 @@
+day  1  paid-silent: paid-silent-o1: reminded
+day  1  unpaid-silent: unpaid-silent-o1: reminded
+day  2  paid-silent: paid-silent-o1: reminded
+day  2  unpaid-silent: unpaid-silent-o1: reminded
+day  3  paid-silent: paid-silent-o1: reminded
+day  3  unpaid-silent: unpaid-silent-o1: reminded
+day  4  paid-silent: paid-silent-o1: reminded
+day  4  unpaid-silent: unpaid-silent-o1: reminded
+day  5  paid-silent: paid-silent-o1: reminded
+day  5  unpaid-silent: unpaid-silent-o1: reminded
+day  6  paid-silent: paid-silent-o1: reminded
+day  6  unpaid-silent: unpaid-silent-o1: reminded
+day  7  paid-silent: paid-silent-o1: reminded
+day  7  unpaid-silent: unpaid-silent-o1: reminded
+day  8  paid-silent: paid-silent-o1: reminded
+day  8  rounds-no-approval: rounds-no-approval-o1: issue asked
+day  8  unpaid-silent: unpaid-silent-o1: reminded
+day  9  paid-silent: paid-silent-o1: reminded
+day  9  unpaid-silent: unpaid-silent-o1: reminded
+day 10  paid-silent: paid-silent-o1: reminded
+day 10  unpaid-silent: unpaid-silent-o1: reminded
+day 11  paid-silent: paid-silent-o1: reminded
+day 11  unpaid-silent: unpaid-silent-o1: reminded
+day 12  paid-silent: paid-silent-o1: reminded
+day 12  unpaid-silent: unpaid-silent-o1: reminded
+day 13  paid-silent: paid-silent-o1: reminded
+day 13  unpaid-silent: unpaid-silent-o1: reminded
+day 14  paid-silent: paid-silent-o1: reminded
+day 14  unpaid-silent: unpaid-silent-o1: reminded
+day 15  paid-silent: paid-silent-o1: reminded
+day 15  unpaid-silent: unpaid-silent-o1: reminded
+day 16  paid-silent: paid-silent-o1: reminded
+day 16  unpaid-silent: unpaid-silent-o1: reminded
+day 17  paid-silent: paid-silent-o1: reminded
+day 17  unpaid-silent: unpaid-silent-o1: reminded
+day 18  paid-silent: paid-silent-o1: reminded
+day 18  unpaid-silent: unpaid-silent-o1: reminded
+day 19  paid-silent: paid-silent-o1: reminded
+day 19  unpaid-silent: unpaid-silent-o1: reminded
+day 20  paid-silent: paid-silent-o1: reminded
+day 20  unpaid-silent: unpaid-silent-o1: reminded
+day 21  paid-silent: paid-silent-o1: reminded
+day 21  unpaid-silent: unpaid-silent-o1: reminded
+day 22  paid-silent: paid-silent-o1: reminded
+day 22  unpaid-silent: unpaid-silent-o1: reminded
+day 23  paid-silent: paid-silent-o1: reminded
+day 23  unpaid-silent: unpaid-silent-o1: reminded
+day 24  paid-silent: paid-silent-o1: reminded
+day 24  unpaid-silent: unpaid-silent-o1: reminded
+day 25  paid-silent: paid-silent-o1: reminded
+day 25  unpaid-silent: unpaid-silent-o1: reminded
+day 26  paid-silent: paid-silent-o1: reminded
+day 26  unpaid-silent: unpaid-silent-o1: reminded
+day 27  paid-silent: paid-silent-o1: reminded
+day 27  unpaid-silent: unpaid-silent-o1: reminded
+day 28  paid-silent: paid-silent-o1: reminded
+day 28  unpaid-silent: unpaid-silent-o1: reminded
+day 29  paid-silent: paid-silent-o1: reminded
+day 29  unpaid-silent: unpaid-silent-o1: reminded
+day 30  paid-silent: paid-silent-o1: closed
+day 30  unpaid-silent: unpaid-silent-o1: reminded
+day 31  unpaid-silent: unpaid-silent-o1: reminded
+
+=== OUTBOX TOTALS after 31 days ===
+unpaid-silent: 31 reminder(s), 0 closing note(s), 0 issue note(s)
+paid-silent: 29 reminder(s), 1 closing note(s), 0 issue note(s)
+rounds-no-approval: 0 reminder(s), 0 closing note(s), 1 issue note(s)
+close record filed: true; senior-seat queue filed: true
+
+--- paid-silent-o1/closed.txt
+To: owner@paid-silent.example
+Subject: A note from your marketing team
+
+Your order is now closed: we have not heard from you for 30 days since you paid. As the terms say, there is no refund. To go ahead, please place a new order.
+
+تم إغلاق طلبك: لم نتلقَّ ردًّا منك منذ 30 يومًا من تاريخ الدفع. وكما تنص الشروط، لا يوجد استرداد للمبلغ. للمتابعة، يرجى تقديم طلب جديد.
+
+
+--- rounds-no-approval-o1/issue.txt
+To: owner@rounds-no-approval.example
+Subject: A note from your marketing team
+
+You have used both rounds of changes and we have not received your approval. What exactly is the issue? Please reply and tell us. A senior member of our team will read your answer.
+
+لقد استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة بالتحديد؟ نرجو أن تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار العاملين في فريقنا.
+
+=== ACTORS FILED ===
+4 x adjustment by system:scenario
+124 x follow-up by system:scheduler
+3 x opened by system:scenario
+no person actor was filed
+delivery marked accepted: false

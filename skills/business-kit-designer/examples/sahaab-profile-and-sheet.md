@@ -17,7 +17,7 @@ standard band (14 pages) in two editions.
   on its sheet.
 - Client's own steps: printing, sending the profile, any approval from
   the health regulator for advertising wording.
-- Revision: one included round; more by change order.
+- Revision: two included rounds; more by new order.
 
 ## The data sheet (extract)
 

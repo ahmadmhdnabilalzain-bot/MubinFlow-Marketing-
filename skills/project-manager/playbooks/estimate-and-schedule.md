@@ -110,7 +110,7 @@ per cent.
 - Is every option priced at the owner's fixed price, or marked not priced?
 - Is the assumption behind each joint chance written, with what
   would change it?
-- Is the one free revision left off every price, carried by the agency?
+- Is the two rounds left off every price, carried by the agency?
 
 ## Output
 

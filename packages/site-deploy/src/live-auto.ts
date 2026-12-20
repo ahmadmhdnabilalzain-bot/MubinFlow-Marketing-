@@ -3,6 +3,7 @@
 // compares each built page with the delivered build, files the result
 // as the system's own, retries on a schedule while the site is not yet
 // live, and tells the client once, in English and Arabic, when it is.
+import { marketingClientLine } from "@payroll/contract";
 import type { Http } from "./http";
 import type { Resolver } from "./resolve-check";
 import { marketingCheckLiveAndFile, type FileLiveInput }
@@ -25,17 +26,12 @@ export function liveRetryIn(n: number): number | null {
 export type LiveNotice = { kind: "live" | "waiting"; en: string;
   ar: string };
 
-/** The plain message to the client, in both languages. */
+/** The plain message to the client, in both languages. The Arabic is
+ * read from the gated store (LEDGER 4me). */
 export function liveNotice(
   kind: LiveNotice["kind"], domain: string,
 ): LiveNotice {
-  return kind === "live"
-    ? { kind, en: `Your website is live at ${domain}.`,
-      ar: `موقعك الإلكتروني متاح الآن على ${domain}.` }
-    : { kind, en: `We are still waiting for ${domain} to point at your `
-      + "site. We keep checking and will tell you when it is live.",
-    ar: `ما زلنا ننتظر أن يشير ${domain} إلى موقعك. نواصل الفحص وسنخبرك `
-      + "عند ظهوره." };
+  return { kind, ...marketingClientLine(`live.${kind}`, { domain }) };
 }
 
 export type AutoLiveDeps = { http: Http; resolver: Resolver;

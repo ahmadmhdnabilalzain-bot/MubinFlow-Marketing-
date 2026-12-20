@@ -1,0 +1,183 @@
+// The client's message centre on the host: one thread read from the
+// records the flow keeps, the replies the client may make, and the
+// delivered zip. The seat's own client only; the Identity port decides.
+import { createHash } from "node:crypto";
+import type { MarketingClientMessage } from "@payroll/contract";
+import {
+  marketingAdjustmentRefusal, marketingKeyedId,
+} from "@payroll/marketing/marketing";
+import { runChat } from "../chat";
+import type { HostKit } from "../kit";
+import type { Seat } from "../seat";
+import { buildThread, unreadOf, type ThreadEntry, type ThreadInput }
+  from "../../lib/thread";
+import { no, seatFor, yes, type Result } from "./common";
+import { jobAct } from "./mine-job";
+
+const OWN = ["client-owner", "client-member"] as const;
+type To = { kind: "user"; userId: string;
+  role: "client-owner" | "client-member" };
+type Mark = { to: To; id: string };
+export type ReplyTarget = { chat: "intake"; job: null }
+  | { chat: "adjust"; job: string };
+export type Thread = { entries: ThreadEntry[]; unread: number;
+  reply: ReplyTarget | null; intake: { status: string; ready: boolean;
+    notice: string | null } | null };
+
+/** The person's own inbox address, and the owner's, where the live
+ * check puts its notices (the same person for an owner). */
+async function addresses(k: HostKit, seat: Seat, client: string):
+Promise<{ own: To; all: To[] }> {
+  const own: To = { kind: "user", userId: seat.signer.userId,
+    role: seat.signer.role === "client-member" ? "client-member"
+      : "client-owner" };
+  const sw = await k.ports.store.get(client, "switch", client);
+  const owner: To | null = sw.ok ? { kind: "user",
+    userId: sw.record.changedBy.userId, role: "client-owner" } : null;
+  return { own, all: owner && owner.userId !== own.userId
+    ? [own, owner] : [own] };
+}
+
+/** One inbox item for each message, made once (the key repeats), so a
+ * message is unread until the client opens the thread. */
+async function messagesOf(k: HostKit, client: string, to: To,
+  all: MarketingClientMessage[]) {
+  const out: ThreadInput["messages"] = [], marks: Mark[] = [];
+  for (const m of all) {
+    let read = m.direction === "in";
+    if (!read) {
+      const low = m.id.toLowerCase();
+      const it = await k.ports.notify.put(client, { to, kind: "to-read",
+        refersTo: ["client-message", low],
+        idempotencyKey: marketingKeyedId("thread", to.userId, low) });
+      // an inbox that cannot be written cannot be cleared: not unread
+      read = !it.ok || it.item.read;
+      if (it.ok && !read) marks.push({ to, id: it.item.id });
+    }
+    out.push({ id: m.id, job: m.jobNumber, reason: m.reason,
+      text: m.text, delivery: m.delivery, at: m.at,
+      direction: m.direction, read });
+  }
+  return { out, marks };
+}
+
+async function noticesOf(k: HostKit, client: string, tos: To[],
+  jobs: string[]) {
+  const out: ThreadInput["notices"] = [], marks: Mark[] = [];
+  for (const to of tos) {
+    const l = await k.ports.notify.list(client, to);
+    for (const it of l.ok ? l.items : []) {
+      const [what, lower] = it.refersTo;
+      if (it.kind !== "to-read" || !lower
+        || (what !== "site-live" && what !== "site-waiting")) continue;
+      const job = jobs.find((j) => j.toLowerCase() === lower);
+      if (!job) continue;
+      const h = await k.ports.store.get(client, "job-hosting", job);
+      out.push({ id: it.id, kind: what === "site-live" ? "live"
+        : "waiting", job, at: it.at, read: it.read,
+      domain: h.ok && h.record.domain ? h.record.domain : "your site" });
+      if (!it.read) marks.push({ to, id: it.id });
+    }
+  }
+  return { out, marks };
+}
+
+/** Whether the job's adjustment chat takes a reply now: a refused
+ * third round still gets its plain answer, so it counts as open. */
+async function adjustOpen(k: HostKit, client: string, job: string) {
+  const why = await marketingAdjustmentRefusal(k.ports.store, client, job);
+  return !why || why.code === "rounds-used";
+}
+
+async function gather(k: HostKit, seat: Seat, client: string) {
+  const s = k.ports.store, a = await addresses(k, seat, client);
+  const [chat, jobs, msgs, dels] = await Promise.all([
+    s.get(client, "intake-chat", client),
+    s.list(client, "job", (j) => j.kind === "website"),
+    s.list(client, "client-message"), s.list(client, "job-delivery")]);
+  const numbers = jobs.ok ? jobs.records.map((j) => j.record.number) : [];
+  const adjust: ThreadInput["adjust"] = [];
+  for (const job of numbers) {
+    const a = await s.get(client, "adjust-chat", job);
+    if (a.ok) adjust.push({ job, turns: a.record.turns,
+      open: await adjustOpen(k, client, job) });
+  }
+  const m = await messagesOf(k, client, a.own, msgs.ok
+    ? msgs.records.map((x) => x.record) : []);
+  const n = await noticesOf(k, client, a.all, numbers);
+  const input: ThreadInput = { intake: chat.ok ? { status:
+    chat.record.status, turns: chat.record.turns } : null, adjust,
+  messages: m.out, notices: n.out, deliveries: dels.ok
+    ? dels.records.map((d) => ({ ...d.record, job: d.record.jobNumber }))
+    : [] };
+  return { input, chat: chat.ok ? chat.record : null, numbers,
+    marks: [...m.marks, ...n.marks] };
+}
+
+/** The client's thread, newest last, with where a reply may go. */
+export async function threadOf(seat: Seat, client: string):
+Promise<Result<Thread>> {
+  const s = await seatFor(seat, client, OWN);
+  if (!s.ok) return s;
+  const g = await gather(s.value, seat, client);
+  const entries = buildThread(g.input);
+  const job = [...g.input.adjust].reverse().find((a) => a.open)?.job;
+  const reply: ReplyTarget | null = g.chat?.status === "open"
+    ? { chat: "intake", job: null }
+    : job ? { chat: "adjust", job } : null;
+  return yes({ entries, unread: unreadOf(entries), reply,
+    intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
+      notice: g.chat.notice ?? null } : null });
+}
+
+/** The client has opened the thread: its notices and messages are read. */
+export async function markThreadRead(seat: Seat, client: string):
+Promise<Result<{ marked: number }>> {
+  const s = await seatFor(seat, client, OWN);
+  if (!s.ok) return s;
+  const g = await gather(s.value, seat, client);
+  for (const m of g.marks) await s.value.ports.notify.markRead(client,
+    m.to, m.id);
+  return yes({ marked: g.marks.length });
+}
+
+const NOT_HERE = "that chat is not open to a reply now";
+
+/** The client answers in a chat where an answer is allowed. */
+export async function threadSay(seat: Seat, client: string,
+  to: { chat: "intake" | "adjust"; job?: string | undefined },
+  text: string): Promise<Result<true>> {
+  const t = await threadOf(seat, client);
+  if (!t.ok) return t;
+  const r = t.value.reply;
+  if (!r || r.chat !== to.chat || (r.chat === "adjust"
+    && r.job !== to.job)) return no("not-open", NOT_HERE);
+  if (r.chat === "intake") {
+    const d = await runChat({ kind: "reply", client, text });
+    return d.ok ? yes(true) : no(d.code ?? "refused",
+      d.message ?? "that was not accepted");
+  }
+  const f = new FormData();
+  f.set("words", text);
+  const d = await jobAct(seat, client, r.job, "adjustSay", f);
+  return d.ok ? yes(true) : no(d.code ?? "refused",
+    d.message ?? "that was not accepted");
+}
+
+/** The delivered zip, for the client it was delivered to and nobody
+ * else: the delivery is read under the seat's own client, and the
+ * bytes must match the hash the delivery record names. */
+export async function zipOf(seat: Seat, client: string, job: string,
+  version: number): Promise<Result<{ name: string; bytes: Uint8Array }>> {
+  const s = await seatFor(seat, client, OWN);
+  if (!s.ok) return s;
+  const d = await s.value.ports.store.get(client, "job-delivery",
+    `${job}/v${version}`);
+  if (!d.ok) return no("not-found", "there is no such download");
+  const f = await s.value.ports.files.read(client, d.record.stored);
+  if (!f.ok) return no("not-found", "the file is not kept any more");
+  const sha = createHash("sha256").update(f.bytes).digest("hex");
+  if (sha !== d.record.sha256) return no("damaged",
+    "the file does not match its record");
+  return yes({ name: d.record.name, bytes: f.bytes });
+}

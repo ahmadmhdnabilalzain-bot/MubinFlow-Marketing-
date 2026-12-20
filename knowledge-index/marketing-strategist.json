@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"648679f7cd",
+   "hash":"9e05bbf04f",
    "tags":[
    "read","frameworks","playbooks","examples","plan","test","strategy",
    "client"
@@ -15,7 +15,16 @@
    [79,2,"Escalate to the Account Manager"],
    [87,2,"Start here: client words, then the file and section"],
    [123,2,"Scope"],
-   [129,2,"Router"]
+   [128,2,"Router"]
+  ]},
+  {"file":
+   "ambition-index.md",
+   "hash":"613c257960",
+   "tags":[
+   "ambition","library","strategy","read","index","vision","every",
+   "first"
+  ],"sections":[
+   [1,1,"Ambition first: strategy that thinks big"]
   ]},
   {"file":
    "sources.md",
@@ -1437,6 +1446,79 @@
    [69,2,"More traps"],
    [74,2,"Failure modes"],
    [81,2,"Worked example: Tharwa Advisory"]
+  ]}
+ ]},
+ {"dir":"library/ambition","files":[
+  {"file":
+   "before-after-strategies.md",
+   "hash":"0577d32c6a",
+   "tags":[
+   "route","second","metric","pass","booked","month","first","openings"
+  ],"sections":[
+   [1,1,"Before and after: twelve strategy openings for UAE busi…"],
+   [25,2,"1. Dermatology clinic (Sahaab)"],
+   [37,2,"2. Roastery (Rimal)"],
+   [48,2,"3. Home care (Daleel)"],
+   [59,2,"4. One-van laundry, Sharjah"],
+   [71,2,"5. Multi-sector software company"],
+   [81,2,"6. Payments app"],
+   [92,2,"7. Furniture maker (Dar Leen)"],
+   [101,2,"8. EV charging network (Wadi Charge)"],
+   [110,2,"9. Restaurant group (Saffron Row)"],
+   [119,2,"10. Accounting firm"],
+   [128,2,"11. Property brokerage"],
+   [137,2,"12. Nursery and school"],
+   [145,2,"What the twelve share"]
+  ]},
+  {"file":
+   "biggest-picture.md",
+   "hash":"a7d31fd4f3",
+   "tags":[
+   "picture","constraints","strategy","client's","done","route","scope",
+   "size"
+  ],"sections":[
+   [1,1,"The biggest credible picture: method"],
+   [7,2,"Trigger"],
+   [14,2,"Rule (4rb)"],
+   [20,2,"Eight steps"],
+   [44,2,"Scope, not quality"],
+   [58,2,"Constraints come second"],
+   [67,2,"Failure modes"]
+  ]},
+  {"file":
+   "how-leaders-frame.md",
+   "hash":"0fb769b8b3",
+   "tags":[
+   "read","claim","first","page","route","size","category","leaders"
+  ],"sections":[
+   [1,1,"How the best frame a category"],
+   [7,2,"Why this file exists"],
+   [15,2,"What they claim"],
+   [34,2,"Six moves"],
+   [50,2,"Gulf leaders"],
+   [63,2,"Check before use"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"6b5323b17a",
+   "tags":[
+   "strategy","ambition-index","files","ambition",
+   "before-after-strategies","best","biggest","biggest-picture"
+  ],"sections":[
+   [1,1,"Ambition first (strategy): files"]
+  ]},
+  {"file":
+   "strategy-self-check.md",
+   "hash":"844c229fca",
+   "tags":[
+   "test","five","picture","strategy","line","open","paragraph","pass"
+  ],"sections":[
+   [1,1,"Strategy self-check: run it before you hand over"],
+   [6,2,"Trigger"],
+   [11,2,"The five questions"],
+   [31,2,"The second pass (after the five)"],
+   [39,2,"Hand-over note"],
+   [44,2,"Failure modes"]
   ]}
  ]},
  {"dir":"library/g9","files":[

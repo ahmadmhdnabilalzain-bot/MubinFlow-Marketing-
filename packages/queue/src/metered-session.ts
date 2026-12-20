@@ -26,6 +26,7 @@ import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest,
 } from "@payroll/marketing-runner";
 import { batchRun, type BatchHttp } from "./batch-session";
+import { gatedFetch } from "../../../tools/lib/usage.mjs";
 import { costOf, priceOf, type ModelPrice, type PriceTable } from
   "./vendor-data";
 
@@ -42,7 +43,7 @@ Promise<{ status: number; headers: Record<string, string>; body: string }>;
 
 /** The default seam: the platform's `fetch`. */
 export const fetchMetered: MeteredHttp = async (r) => {
-  const x = await fetch(r.url, { method: "POST", headers: r.headers,
+  const x = await gatedFetch(r.url, { method: "POST", headers: r.headers,
     body: r.body, signal: r.signal });
   return { status: x.status, headers: Object.fromEntries(x.headers),
     body: await x.text() };

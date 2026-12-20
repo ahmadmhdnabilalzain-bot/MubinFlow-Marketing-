@@ -1,7 +1,7 @@
 # Logo routes (`logo-routes`)
 
 Fictional client, made-up marks: Rimal Roastery. A logo sold alone, paid
-in advance, one revision. Arabic below is a draft until its
+in advance, two revision rounds. Arabic below is a draft until its
 attested-usage sheet is attached. Rival marks named here are invented.
 
 - Client: Rimal Roastery (fictional)
@@ -120,7 +120,7 @@ Moves log: left "bean in a badge" by mining the Arabic name.
 
 ## Choice
 
-- Chosen: route A. The one revision round is used. Client note: "Make
+- Chosen: route A. The two revision rounds are used. Client note: "Make
   the grain a little larger and the Arabic a little bolder."
   Accepted, as specific and inside the brief: grain from 3 to 3.5
   units in both scripts; Arabic stem to 1.1 of the Latin stem. The

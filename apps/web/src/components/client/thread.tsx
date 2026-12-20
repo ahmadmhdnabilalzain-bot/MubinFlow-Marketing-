@@ -1,0 +1,90 @@
+// The message thread of the client's Messages tab: bubbles for the
+// chats, small cards for what the system sends (delivery with its
+// download, reminders, notices). Phone first; logical utilities only.
+import { Bot, Download, FileArchive, Globe, Bell } from "lucide-react";
+import { Badge, Button } from "../app";
+import { dateTime } from "../../lib/format";
+import { intlTag } from "../../i18n/config";
+import type { ThreadEntry } from "../../lib/thread";
+import type { Locale } from "../../i18n/config";
+
+export type ThreadLabels = { kind: Record<string, string>;
+  from: Record<string, string>; fresh: string; download: string;
+  meta: (name: string, size: string) => string;
+  job: (job: string) => string };
+
+const KIND: Record<ThreadEntry["kind"], string> = { intake: "intake",
+  adjust: "adjust", delivery: "delivery", reminder: "reminder",
+  "site-live": "siteLive", "site-waiting": "siteWaiting" };
+
+function Bubble({ e, lang, t }: { e: ThreadEntry; lang: Locale;
+  t: ThreadLabels }) {
+  const agent = e.from === "agent";
+  return <li data-testid="thread-entry" data-kind={e.kind}
+    className={"flex flex-col gap-1 " + (agent ? "me-8 items-start"
+      : "ms-8 items-end")}>
+    <span className="app-t-caption flex items-center gap-1.5">
+      {agent ? <Bot size={14} aria-hidden /> : null}
+      {t.from[e.from]} · {t.kind[KIND[e.kind]]}
+      {e.job ? <> · <bdi>{e.job}</bdi></> : null}
+      {e.unread ? <Badge tone="mark">{t.fresh}</Badge> : null}</span>
+    <p dir="auto" className={"max-w-full whitespace-pre-line px-4 py-3 "
+      + "app-t-body rounded-app-card "
+      + (agent ? "rounded-ss-md bg-app-sunken"
+        : "rounded-se-md bg-app-mark-wash")}>{e.text[lang]}</p>
+    <time dateTime={e.at} className="app-t-caption">
+      {dateTime(lang, e.at)}</time>
+  </li>;
+}
+
+function Notice({ e, lang, t }: { e: ThreadEntry; lang: Locale;
+  t: ThreadLabels }) {
+  const d = e.download;
+  const Icon = d ? FileArchive : e.kind.startsWith("site") ? Globe : Bell;
+  return <li data-testid="thread-entry" data-kind={e.kind}
+    className="rounded-app-card bg-app-surface p-4 shadow-app-ring">
+    <div className="flex items-start gap-3">
+      <span aria-hidden className={"grid size-9 shrink-0 place-items-center "
+        + "rounded-full bg-app-sunken text-app-text-2"}>
+        <Icon size={18} /></span>
+      <div className="min-w-0 flex-1">
+        <p className="app-t-label flex flex-wrap items-center gap-2">
+          {t.kind[KIND[e.kind]]}
+          {e.job ? <bdi className="app-t-caption">{t.job(e.job)}</bdi>
+            : null}
+          {e.unread ? <Badge tone="mark">{t.fresh}</Badge> : null}</p>
+        <p dir="auto" className="app-t-body mt-1">{e.text[lang]}</p>
+        {d ? <div className="mt-3 grid gap-1.5">
+          <Button asChild variant="secondary" block>
+            <a href={d.url} download data-testid="download">
+              <Download size={18} aria-hidden className="app-dir" />
+              {t.download}</a></Button>
+          <p className="app-t-caption" dir="auto">
+            <bdi>{t.meta(d.name, sizeOf(lang, d.bytes))}</bdi>
+          </p></div> : null}
+        <time dateTime={e.at} className="app-t-caption mt-2 block">
+          {dateTime(lang, e.at)}</time>
+      </div>
+    </div>
+  </li>;
+}
+
+/** The file's size in the reader's units: KB under a megabyte. */
+export function sizeOf(lang: Locale, bytes: number): string {
+  const mb = bytes >= 1_048_576;
+  return new Intl.NumberFormat(intlTag(lang), { style: "unit",
+    unit: mb ? "megabyte" : "kilobyte", unitDisplay: "short",
+    maximumFractionDigits: mb ? 1 : 0 })
+    .format(mb ? bytes / 1_048_576 : Math.max(1, bytes / 1024));
+}
+
+/** The thread, oldest first, each entry in the reader's language. */
+export function Thread({ entries, lang, t }: { entries: ThreadEntry[];
+  lang: Locale; t: ThreadLabels }) {
+  return <ol className="grid gap-3" data-testid="thread"
+    aria-label={t.kind["thread"] ?? ""}>
+    {entries.map((e) => e.kind === "intake" || e.kind === "adjust"
+      ? <Bubble key={e.id} e={e} lang={lang} t={t} />
+      : <Notice key={e.id} e={e} lang={lang} t={t} />)}
+  </ol>;
+}

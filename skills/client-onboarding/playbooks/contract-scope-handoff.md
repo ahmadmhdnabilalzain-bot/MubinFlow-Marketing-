@@ -88,8 +88,8 @@ send the grid to the account manager.
 - Scope in the plan differs from the terms: stop, send to the account
   manager. Never settle by agreeing in a message. A client request
   beyond the scope grid is a change: log it and route it as
-  [scope and rounds](../frameworks/scope-and-rounds.md) says; the
-  account manager's change-order method prices it.
+  [scope and rounds](../frameworks/scope-and-rounds.md) says; the account
+  manager treats it as a new order.
 - Client asks for a legal change or a discount: refer, do not answer;
   no discount exists.
 

@@ -11,9 +11,10 @@ import fs from 'node:fs';
 import {
   logEvent, openMakeHost, refuse, uae,
 } from './make-util.mjs';
+import { moreSetProblems, SET_KIND, SET_NAME } from './concept-more.mjs';
 
 export const KINDS = ['product', 'page', 'service', 'launch-date',
-  'language', 'brand'];
+  'language', 'brand', SET_KIND];
 export const LANGUAGES = ['en', 'ar', 'ur', 'hi', 'ru', 'zh'];
 export const BRAND_ITEMS = ['name', 'logo', 'colours', 'fonts', 'tone',
   'tagline', 'guidelines'];
@@ -71,7 +72,7 @@ export function changeProblems(c, n) {
   }
   const out = Object.keys(c).filter((k) => !KEYS.includes(k)).map((k) =>
     `${at} has an unknown field "${k}"`);
-  if (!word(c.name) && c.kind !== 'launch-date') {
+  if (!word(c.name) && c.kind !== 'launch-date' && c.kind !== SET_KIND) {
     out.push(`${at} names no item`);
   }
   out.push(...widerProblems(c, at));
@@ -89,7 +90,7 @@ export function changeProblems(c, n) {
 }
 
 /** Every reason an amendment is refused; [] when it stands. */
-export function amendProblems(said, by, changes) {
+export function amendProblems(said, by, changes, order) {
   const out = [];
   if (!word(said)) out.push('amend needs --said "<the client\'s words>"');
   if (!word(by)) out.push('amend needs --by "<who said it>"');
@@ -102,14 +103,17 @@ export function amendProblems(said, by, changes) {
     out.push('one amendment carries one launch date');
   }
   changes.forEach((c, i) => out.push(...changeProblems(c, i + 1)));
+  out.push(...moreSetProblems(order, changes));
   return out;
 }
 
 /** The change as it is kept: only its known fields, trimmed. */
 const kept = (c) => Object.fromEntries(KEYS.filter((k) => c[k] !== undefined
-  || (k === 'name' && c.kind === 'launch-date')).map((k) => [k,
-  k === 'kind' || k === 'action' || k === 'status' ? c[k]
-    : k === 'name' ? (c.name ?? LAUNCH).trim() : c[k].trim()]));
+  || (k === 'name' && (c.kind === 'launch-date' || c.kind === SET_KIND)))
+  .map((k) => [k,
+    k === 'kind' || k === 'action' || k === 'status' ? c[k]
+      : k === 'name' ? (c.name ?? (c.kind === SET_KIND ? SET_NAME : LAUNCH))
+        .trim() : c[k].trim()]));
 
 function changesFrom(file) {
   if (!word(file)) return { why: 'amend needs --changes <changes.json>' };
@@ -198,7 +202,7 @@ export async function amendCommand(file, opts, deps) {
   const order = deps.read(file);
   const got = changesFrom(opts.changes);
   const bad = got.why ? [got.why] : [];
-  bad.push(...amendProblems(opts.said, opts.by, got.list));
+  bad.push(...amendProblems(opts.said, opts.by, got.list, order));
   if (bad.length > 0) return refuse(bad);
   const entry = { date: uae(Date.now()).slice(0, 10),
     by: opts.by.trim().slice(0, 80), said: opts.said,

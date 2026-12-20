@@ -151,8 +151,12 @@ html:root {
   --font-arabic: var(--font-inter), var(--font-plex-ar),
     "Noto Sans Arabic", "Segoe UI", "Geeza Pro", Tahoma, sans-serif;
 }
-:where(.app-t-display, .app-t-h1, .app-t-h2, .app-t-h3, .app-t-lead,
-  .app-t-body, .app-t-small, .app-t-label, .app-t-caption) { margin: 0; }
+/* In the base layer: an unlayered reset would beat every Tailwind
+   margin utility (mt-4, ms-2) placed on a type class. */
+@layer base {
+  :where(.app-t-display, .app-t-h1, .app-t-h2, .app-t-h3, .app-t-lead,
+    .app-t-body, .app-t-small, .app-t-label, .app-t-caption) { margin: 0; }
+}
 .app-t-display, .app-t-h1, .app-t-h2, .app-t-h3, .app-t-lead,
 .app-t-body, .app-t-small, .app-t-label, .app-t-caption {
   color: var(--app-ink); font-feature-settings: "cv11", "ss03";

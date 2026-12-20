@@ -9,6 +9,6 @@ const PARTS = ["seo", "geo", "aeo", "aio", "sxo"] as const;
 export async function SeoGeoNote({ description }: { description: string }) {
   if (lineName(description).kind !== "seo-geo") return null;
   const t = await getTranslations("me.money");
-  return <p className="text-xs text-ink-3" data-testid="seo-geo-note">
+  return <p className="app-t-caption" data-testid="seo-geo-note">
     {PARTS.map((k) => `${t(`${k}Note`)} ${t(`${k}More`)}`).join(" ")}</p>;
 }

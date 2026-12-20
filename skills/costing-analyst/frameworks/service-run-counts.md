@@ -22,7 +22,7 @@ playbook changes size.
   none paid.
 - Sheet USD 6.93, AED 25.45. The price is the owner's fixed AED 1,500
   for the logo and full identity (4ho); the margin is AED 1,474.55.
-- Round (one revision, shown apart): Logo Designer revision run
+- Round (two revision rounds, shown apart): Logo Designer revision run
   0.338, Quality Reviewer 0.498, 3 stills 0.327 = USD 1.16, AED
   4.27. The round is on the agency, with no line in the price.
 - A logo with no Arabic drops the Arabic Editor and Reader runs

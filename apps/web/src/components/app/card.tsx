@@ -12,11 +12,13 @@ export function Card({ className, interactive, ...p }:
       + "motion-reduce:hover:translate-y-0", className)} {...p} />;
 }
 
-export function CardHeader({ title, hint, action }: { title: string;
-  hint?: string; action?: React.ReactNode }) {
+export function CardHeader({ title, hint, action, level = 3 }: {
+  title: string; hint?: string; action?: React.ReactNode;
+  level?: 2 | 3 }) {
+  const H = `h${level}` as "h2" | "h3";
   return <div className="mb-4 flex items-start justify-between gap-3">
     <div className="min-w-0">
-      <h3 className="app-t-h3">{title}</h3>
+      <H className="app-t-h3">{title}</H>
       {hint ? <p className="app-t-small mt-0.5">{hint}</p> : null}
     </div>
     {action}

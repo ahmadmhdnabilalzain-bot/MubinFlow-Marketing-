@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"c955a00afe",
+   "hash":"3d29cad0b9",
    "tags":[
    "read","client","playbooks","frameworks","checklist","work","review",
    "briefs"
@@ -134,7 +134,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"1ac4541b36",
+   "hash":"5eb8babe4a",
    "tags":[
    "client","record","notes","tickets","tools","approvals","decision",
    "send"
@@ -308,7 +308,7 @@
  {"dir":"examples","files":[
   {"file":
    "account-plan-daleel.md",
-   "hash":"ef9d275a24",
+   "hash":"478c3f9e3c",
    "tags":[
    "months","target","booked","track","contracts","offer","pages",
    "contact"
@@ -327,24 +327,24 @@
   ]},
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"cadf6bc9ba",
+   "hash":"4179502c65",
    "tags":[
-   "pages","period","posts","client","product","arabic","order","store"
+   "pages","period","client","posts","product","arabic","order","store"
   ],"sections":[
    [1,1,"What the agency recommends (agency-recommendation)"],
-   [15,2,"Summary"],
-   [23,2,"The three things that matter most"],
-   [33,2,"What we saw"],
-   [59,2,"Diagnosis"],
-   [65,2,"Programme, first 90 days"],
-   [104,2,"Tiers"],
-   [156,2,"What is measured"],
-   [163,2,"What we advise against"],
-   [172,2,"What we assumed"],
-   [175,2,"Questions for you"],
-   [187,2,"The choice"],
-   [191,2,"Open items"],
-   [195,2,"Hand-off"]
+   [20,2,"Summary"],
+   [28,2,"The three things that matter most"],
+   [38,2,"What we saw"],
+   [64,2,"Diagnosis"],
+   [70,2,"Programme, first 90 days"],
+   [109,2,"Tiers"],
+   [161,2,"What is measured"],
+   [168,2,"What we advise against"],
+   [177,2,"What we assumed"],
+   [180,2,"Questions for you"],
+   [192,2,"The choice"],
+   [196,2,"Open items"],
+   [200,2,"Hand-off"]
   ]},
   {"file":
    "change-order-tharwa.md",
@@ -397,9 +397,9 @@
   ]},
   {"file":
    "field-work-and-reshoot-mina-grill.md",
-   "hash":"b2747351b0",
+   "hash":"7675ce0e1e",
    "tags":[
-   "photos","change","price","reshoot","order","session","shoot","words"
+   "photos","price","reshoot","order","session","shoot","words","again"
   ],"sections":[
    [1,1,"Example: presenting field work and a reshoot (Mina Gril…"],
    [5,2,"The message to Mina Grill (plain words)"],
@@ -450,21 +450,21 @@
   ]},
   {"file":
    "roster-review-basma.md",
-   "hash":"fadd2171dd",
+   "hash":"7e56727975",
    "tags":[
-   "price","meeting","fixed","owner's","method","weeks","hours","cent"
+   "meeting","price","fixed","method","owner's","weeks","hours","cent"
   ],"sections":[
    [1,1,"Example: Basma Home, a new chief reviews the roster"],
    [13,2,"The reply today"],
    [21,2,"Dated plan"],
    [34,2,"Cost to serve (Managing Director only)"],
    [50,2,"Notice, ownership, reporting"],
-   [58,2,"Evidence page"],
-   [63,2,"The former sponsor's text"]
+   [57,2,"Evidence page"],
+   [62,2,"The former sponsor's text"]
   ]},
   {"file":
    "work-request-rimal.md",
-   "hash":"c8e9026aaf",
+   "hash":"0fe15ff7fa",
    "tags":[
    "date","layla","launch","orders","roasted","founder","influencers",
    "omar"
@@ -483,21 +483,21 @@
  {"dir":"frameworks","files":[
   {"file":
    "account-financials.md",
-   "hash":"383608c5ac",
+   "hash":"cf224818ef",
    "tags":[
    "hours","order","client","price","sheet","cost","invoice","media"
   ],"sections":[
    [1,1,"Framework: account financials"],
-   [5,2,"When to use, and when not"],
-   [15,2,"The monthly account sheet"],
-   [31,2,"Revenue forecast (next three months)"],
-   [41,2,"Billing schedule"],
-   [63,2,"Media pacing"],
-   [77,2,"An over-serviced account"],
-   [85,2,"Cost to serve arithmetic"],
-   [106,2,"Contract before booking, float and deposits"],
-   [138,2,"Worked example: Daleel Home Care, April"],
-   [148,2,"Failure modes"]
+   [10,2,"When to use, and when not"],
+   [20,2,"The monthly account sheet"],
+   [36,2,"Revenue forecast (next three months)"],
+   [46,2,"Billing schedule"],
+   [68,2,"Media pacing"],
+   [82,2,"An over-serviced account"],
+   [90,2,"Cost to serve arithmetic"],
+   [111,2,"Contract before booking, float and deposits"],
+   [143,2,"Worked example: Daleel Home Care, April"],
+   [153,2,"Failure modes"]
   ]},
   {"file":
    "account-health-metrics.md",
@@ -522,7 +522,7 @@
   ]},
   {"file":
    "approvals-trail.md",
-   "hash":"91e38eb528",
+   "hash":"4c27f306da",
    "tags":[
    "approvals","decision","working","approver","client","approved",
    "names","claims"
@@ -558,7 +558,7 @@
   ]},
   {"file":
    "bilingual-memo.md",
-   "hash":"b40f83a6e5",
+   "hash":"6b13c39825",
    "tags":[
    "line","date","arabic","check","decision","memo","read","client"
   ],"sections":[
@@ -625,7 +625,7 @@
   ]},
   {"file":
    "communication-cadence.md",
-   "hash":"45a47ab81d",
+   "hash":"a7072d4008",
    "tags":[
    "client","chat","hours","channel","decisions","meeting","work",
    "account"
@@ -642,7 +642,7 @@
   ]},
   {"file":
    "estimate-and-phase.md",
-   "hash":"980a34d720",
+   "hash":"62621ec0d7",
    "tags":[
    "phase","hours","estimate","price","costing","never","specialists",
    "time"
@@ -692,9 +692,9 @@
   ]},
   {"file":
    "negotiation-scope.md",
-   "hash":"06f4e53146",
+   "hash":"67302e036e",
    "tags":[
-   "price","scope","client","never","terms","fixed","hours","client's"
+   "price","scope","client","never","terms","hours","client's","cost"
   ],"sections":[
    [1,1,"Framework: negotiation and scope economics"],
    [3,2,"When to use, and when not"],
@@ -725,9 +725,9 @@
   ]},
   {"file":
    "senior-method.md",
-   "hash":"9df8d4a578",
+   "hash":"8a962dc1dd",
    "tags":[
-   "step","rules","contract","date","worked","reply","change","client"
+   "step","rules","contract","date","worked","reply","round","client"
   ],"sections":[
    [1,1,"Senior method: the closing moves"],
    [11,2,"1. End on the next step"],
@@ -771,7 +771,7 @@
   ]},
   {"file":
    "working-with-pm.md",
-   "hash":"599bb8c984",
+   "hash":"ce8273b94e",
    "tags":[
    "client","manager","date","project","plan","working","slip","days"
   ],"sections":[
@@ -882,7 +882,7 @@
   ]},
   {"file":
    "difficult-client.md",
-   "hash":"ed49f324b1",
+   "hash":"f3505e9de1",
    "tags":[
    "scope","payment","work","client","methods","abuse","call","escalate"
   ],"sections":[
@@ -1028,9 +1028,9 @@
   ]},
   {"file":
    "invoicing-queries.md",
-   "hash":"d5ca3ea0f5",
+   "hash":"de70111e47",
    "tags":[
-   "order","client","invoice","change","answer","date","scope","errors"
+   "order","client","invoice","answer","date","scope","errors","once"
   ],"sections":[
    [1,1,"Invoicing queries"],
    [10,2,"Method"],
@@ -1051,10 +1051,10 @@
   ]},
   {"file":
    "learning-loop.md",
-   "hash":"1d2c4911a7",
+   "hash":"d4381ad917",
    "tags":[
    "client","case","actions","meeting","project","account","causes",
-   "change"
+   "learning"
   ],"sections":[
    [1,1,"Year-end learning loop and case write-up"],
    [10,2,"Trigger"],
@@ -1246,9 +1246,9 @@
   ]},
   {"file":
    "choosing-scope-option.md",
-   "hash":"4e7c5fe6ad",
+   "hash":"ed1549de3b",
    "tags":[
-   "work","options","client","change","date","fits","record","scope"
+   "work","options","client","date","fits","record","scope","offer"
   ],"sections":[
    [1,1,"Choosing the scope option in a change request"],
    [14,2,"Options"],
@@ -1312,7 +1312,7 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"fd10ce34b6",
+   "hash":"3c4f910882",
    "tags":[
    "client","manager","posts","chooses","example","head","order",
    "account"
@@ -1329,7 +1329,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "account-health.md",
-   "hash":"d20b63129c",
+   "hash":"5dab8ef336",
    "tags":[
    "renewal","results","account","days","done","review","goal","health"
   ],"sections":[
@@ -1392,17 +1392,17 @@
   ]},
   {"file":
    "feedback-rounds.md",
-   "hash":"eeb9c4bf3f",
+   "hash":"087338dd00",
    "tags":[
-   "brief","feedback","revision","rounds","change","approval","client",
-   "items"
+   "rounds","brief","feedback","approval","client","counted","items",
+   "client's"
   ],"sections":[
    [1,1,"Playbook: handle feedback and revision rounds"],
    [3,2,"Trigger"],
    [8,2,"Inputs"],
    [17,2,"Steps"],
    [46,2,"Decision points"],
-   [64,2,"The free revision, and what comes after"],
+   [64,2,"A counted round, and what comes after"],
    [82,2,"Two ideas, one day"],
    [116,2,"Quality gate"],
    [121,2,"Output"],
@@ -1458,7 +1458,7 @@
   ]},
   {"file":
    "offboarding.md",
-   "hash":"f2b16872ef",
+   "hash":"cc7dd22ac2",
    "tags":[
    "client","date","data","list","close","access","done","account"
   ],"sections":[
@@ -1526,9 +1526,9 @@
   ]},
   {"file":
    "present-the-plan-and-field-work.md",
-   "hash":"3776cb1781",
+   "hash":"1b512dd09e",
    "tags":[
-   "lines","client","done","change","date","work","reshoot","shoot"
+   "lines","client","done","date","work","reshoot","shoot","words"
   ],"sections":[
    [1,1,"Playbook: present the plan and the field work to a clie…"],
    [3,2,"Trigger"],
@@ -1543,9 +1543,9 @@
   ]},
   {"file":
    "preview-clock.md",
-   "hash":"7da9907178",
+   "hash":"81de0da476",
    "tags":[
-   "piece","change","client","order","revision","window","final","first"
+   "piece","client","order","window","final","first","hour","preview"
   ],"sections":[
    [1,1,"Playbook: the preview clock"],
    [3,2,"Trigger"],
@@ -1573,19 +1573,19 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"757b936960",
+   "hash":"5e9b06f795",
    "tags":[
-   "client","tiers","assessments","line","month","never","done","holds"
+   "client","tiers","assessments","never","price","line","month","done"
   ],"sections":[
    [1,1,"Playbook: the agency recommends, after assessing a clie…"],
-   [29,2,"Social-media quote: two packages from one plan"],
-   [50,2,"Steps"],
-   [188,2,"Two tracks from day one"],
-   [212,2,"Decision points"],
-   [235,2,"Quality gate"],
-   [249,2,"Failure modes"],
-   [268,2,"Effort"],
-   [273,2,"Choosing"]
+   [34,2,"Social-media quote: two packages from one plan"],
+   [55,2,"Steps"],
+   [193,2,"Two tracks from day one"],
+   [217,2,"Decision points"],
+   [240,2,"Quality gate"],
+   [254,2,"Failure modes"],
+   [273,2,"Effort"],
+   [278,2,"Choosing"]
   ]},
   {"file":
    "regulated-launch.md",
@@ -1606,7 +1606,7 @@
   ]},
   {"file":
    "request-to-brief.md",
-   "hash":"4977f77a12",
+   "hash":"9347f60903",
    "tags":[
    "brief","scope","client","request","done","date","change","start"
   ],"sections":[
@@ -1639,26 +1639,28 @@
   ]},
   {"file":
    "scope-change.md",
-   "hash":"845d8d0f23",
+   "hash":"214d12889b",
    "tags":[
-   "scope","change","price","client","order","date","request","signed"
+   "scope","client","orders","request","signed","swap","date","price"
   ],"sections":[
    [1,1,"Playbook: control scope and change"],
    [3,2,"Trigger"],
-   [9,2,"Inputs"],
-   [19,2,"Steps"],
-   [57,2,"Decision points"],
-   [79,2,"Quality gate"],
-   [85,2,"Output"],
-   [91,2,"Failure modes"],
-   [105,2,"Effort"],
-   [109,2,"Choosing"]
+   [9,2,"The rules that bind this playbook"],
+   [23,2,"Inputs"],
+   [33,2,"Steps"],
+   [71,2,"Decision points"],
+   [92,2,"Quality gate"],
+   [98,2,"Output"],
+   [103,2,"Failure modes"],
+   [116,2,"Effort"],
+   [120,2,"Choosing"]
   ]},
   {"file":
    "standalone-service-orders.md",
-   "hash":"e7515b870e",
+   "hash":"09e3e0b50f",
    "tags":[
-   "client","orders","revision","round","change","asks","content","brief"
+   "client","rounds","orders","revision","asks","content","brief",
+   "costing"
   ],"sections":[
    [1,1,"Playbook: standalone service orders"],
    [3,2,"Trigger"],
@@ -1674,7 +1676,7 @@
   ]},
   {"file":
    "team-leadership.md",
-   "hash":"977b289fcb",
+   "hash":"24329a3378",
    "tags":[
    "client","first","weekly","account","date","days","decision","person"
   ],"sections":[
@@ -1710,7 +1712,7 @@
  {"dir":"templates","files":[
   {"file":
    "account-plan.md",
-   "hash":"0cde85bfc0",
+   "hash":"1c94ce52ed",
    "tags":[
    "yyyy-mm-dd","date","account","health","months","client","goals",
    "growth"
@@ -1727,12 +1729,13 @@
   ]},
   {"file":
    "change-order.md",
-   "hash":"738c8c737d",
+   "hash":"26f63f918e",
    "tags":[
-   "dates","client","change","yyyy-mm-dd","price","order","scope","line"
+   "client","dates","change","yyyy-mm-dd","scope","signed","outside",
+   "price"
   ],"sections":[
    [1,1,"Template: change-order"],
-   [59,2,"Client wording: a request for another country"]
+   [62,2,"Client wording: a request for another country"]
   ]},
   {"file":
    "client-update.md",
@@ -1773,7 +1776,7 @@
   ]},
   {"file":
    "work-request.md",
-   "hash":"c9e70054e4",
+   "hash":"9661d5c4cc",
    "tags":[
    "date","client","request","scope","name","role","yyyy-mm-dd","assets"
   ],"sections":[

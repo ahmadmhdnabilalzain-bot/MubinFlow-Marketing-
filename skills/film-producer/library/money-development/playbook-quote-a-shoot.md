@@ -49,7 +49,7 @@ fully generated film (attempt budget) or a phone tier job.
 - **Two options (full and lean)** fits a client with a range. It
   does not fit a client with a fixed number; give that number and
   the scope it buys.
-- **Fixed price with change orders** fits a closed scope. It does not
+- **Fixed price with new orders** fits a closed scope. It does not
   fit an open number of versions.
 - **Estimate with a range** fits an early stage. It does not fit a
   signed order.

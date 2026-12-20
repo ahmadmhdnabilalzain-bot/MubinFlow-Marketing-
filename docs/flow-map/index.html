@@ -82,10 +82,10 @@ summary.bad{color:var(--bad)}
 <body>
 <main>
 <h1>Website job flow</h1>
-<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 16 of 16 steps proven by code and
+<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 15 of 16 steps proven by code and
 tests. Generated from flow.json; nothing here is written by hand.</p>
 <p class="key">Red and dashed: no proof (missing). Dotted back-arrows are
-loops; pills are approvals. 0 elements are red.</p>
+loops; pills are approvals. 1 elements are red.</p>
 <svg class="chart" viewBox="0 0 1330 5664" role="img" aria-label="Flowchart of
 the website job">
 <defs>
@@ -353,14 +353,14 @@ the</text>
 proven</text>
 </g>
 <g id="n-pay">
-<rect class="shape ok" x="250" y="1558" width="250" height="74" rx="8"/>
+<rect class="shape bad" x="250" y="1558" width="250" height="74" rx="8"/>
 <text x="375" y="1577" class="t" text-anchor="middle">Brief confirmed, then
 the</text>
 <text x="375" y="1593" class="t" text-anchor="middle">client pays in full</text>
 <text x="375" y="1607" class="s" text-anchor="middle">account-manager
 (opus-5-5), client</text>
-<text x="375" y="1624" class="p ok" text-anchor="middle">proof: 6 requirements
-proven</text>
+<text x="375" y="1624" class="p bad" text-anchor="middle">missing:
+pay-first</text>
 </g>
 <g id="n-council">
 <rect class="shape ok" x="250" y="1692" width="250" height="136" rx="8"/>
@@ -1079,12 +1079,15 @@ none uses the whole set<br>
 </ul>
 </details>
 <details>
-<summary class="">step: Brief confirmed, then the client pays in full &mdash;
-proven</summary>
+<summary class="bad">step: Brief confirmed, then the client pays in full &mdash;
+partial</summary>
 <ul>
-<li class="ok">4re, 4qs: no concept work starts on an unpaid order: every
+<li class="no">4re, 4qs: no concept work starts on an unpaid order: every
 concept entry point refuses it with unpaid-order, and the full amount is asked,
-no deposit<br>
+no deposit &mdash; no concept work starts on an unpaid order: every concept
+entry point refuses it with unpaid-order, and the full amount is asked, no
+deposit: tools/lib/pay-first.mjs paymentOwed: test file tools/pay-first.test.mjs
+does not import and call paymentOwed<br>
 <code>tools/lib/pay-first.mjs</code>
 <br>
 <code>export: payHolds</code>
@@ -2524,10 +2527,10 @@ aria-hidden="true">
 <path d="M10 0v16M4 10l6 8 6-8" fill="none" stroke="currentColor"
 stroke-width="2"/>
 </svg>
-<section class="lane proven">
+<section class="lane partial">
 <h2>
 <span class="n">4</span>The brief is confirmed, then the client pays in full,
-before any concept<span class="badge proven">proven</span>
+before any concept<span class="badge partial">partial</span>
 </h2>
 <div class="client">client: the brief read back; then the payment page and
 invoice</div>
@@ -2535,12 +2538,12 @@ invoice</div>
 <div>
 <h3>Requirements</h3>
 <ul>
-<li class="ok">4re, 4qs: no concept work starts on an unpaid order: every
+<li class="no">4re, 4qs: no concept work starts on an unpaid order: every
 concept entry point refuses it with unpaid-order, and the full amount is asked,
-no deposit<br>
-<code>tools/lib/pay-first.mjs payHolds</code> <code>tools/lib/pay-first.mjs
-paymentOwed</code>
-</li>
+no deposit &mdash; no concept work starts on an unpaid order: every concept
+entry point refuses it with unpaid-order, and the full amount is asked, no
+deposit: tools/lib/pay-first.mjs paymentOwed: test file tools/pay-first.test.mjs
+does not import and call paymentOwed</li>
 <li class="ok">4re, 4qq, 4qx: payment is asked only after the intake is complete
 and the brief confirmed; with payments off or no price the order waits at
 payment; only the signed Stripe event pays<br>
@@ -3177,12 +3180,16 @@ marketingFileLiveCheck</code>
 </details>
 </div>
 <section class="gaps">
-<h2>Gaps the code reports (17)</h2>
+<h2>Gaps the code reports (18)</h2>
 <ul>
 <li class="no">intake: tools/visual-flow.mjs does not run this step through the
 step loop; only static checks apply</li>
 <li class="no">strategy-chain: tools/visual-flow.mjs does not run this step
 through the step loop; only static checks apply</li>
+<li class="no">payment: no concept work starts on an unpaid order: every concept
+entry point refuses it with unpaid-order, and the full amount is asked, no
+deposit: tools/lib/pay-first.mjs paymentOwed: test file tools/pay-first.test.mjs
+does not import and call paymentOwed</li>
 <li class="no">previews: tools/visual-flow.mjs does not run this step through
 the step loop; only static checks apply</li>
 <li class="no">previews: promptFaults is run by no tool</li>

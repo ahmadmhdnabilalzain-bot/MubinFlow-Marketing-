@@ -94,8 +94,8 @@ test('every playbook with a new method ends with a hand-in check', () => {
 
 test('stale lines are corrected', () => {
   has('SKILL.md', 'authorised user or the managing director', 'acting');
-  has('owner-terms.md', 'on the agency', 'term 2');
-  has('owner-terms.md', 'works to avoid', 'term 2');
+  has('owner-terms.md', 'two revision rounds', 'term 2');
+  has('owner-terms.md', 'refused plainly', 'term 3');
   has('playbooks/client-feedback-repair.md', '48 hours', 'preview window');
   has('playbooks/client-feedback-repair.md', 'silence is approval',
     '4ft');

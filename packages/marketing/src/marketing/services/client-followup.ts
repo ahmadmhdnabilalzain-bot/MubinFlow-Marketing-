@@ -8,7 +8,7 @@ import {
 } from "@payroll/contract";
 import { marketingOk, type MarketingAnswer } from "../ports/common";
 import type { MarketingStoreOps } from "../ports/store";
-import type { MarketingJobEnv } from "./job";
+import { marketingLogIn, type MarketingJobEnv } from "./job";
 import { marketingReminderText } from "./zip-delivery-text";
 
 const DAY = 86_400_000;
@@ -54,10 +54,10 @@ export async function marketingFollowUpTick(env: MarketingJobEnv,
   return env.store.transaction(client, async (tx) => {
     const all = await tx.list(client, "client-followup");
     if (!all.ok) return all;
-    const now = env.now(), queued: string[] = [];
+    const queued: string[] = [];
     for (const f of all.records) {
       if (f.record.state !== "open") continue;
-      const r = await queueDue(tx, f.record, f.version, now);
+      const r = await queueDue(tx, f.record, f.version, env.now);
       if (!r.ok) return r;
       queued.push(...r.queued);
     }
@@ -65,9 +65,11 @@ export async function marketingFollowUpTick(env: MarketingJobEnv,
   });
 }
 
+const SYSTEM = { kind: "system", id: "follow-up-tick" } as const;
+
 async function queueDue(tx: MarketingStoreOps, f: MarketingFollowUp,
-  version: number, now: string): A<{ queued: string[] }> {
-  const queued: string[] = [];
+  version: number, clock: () => string): A<{ queued: string[] }> {
+  const queued: string[] = [], now = clock();
   const reminders = [...f.reminders];
   for (const [i, r] of reminders.entries()) {
     if (r.queuedAt || r.dueAt > now) continue;
@@ -80,6 +82,10 @@ async function queueDue(tx: MarketingStoreOps, f: MarketingFollowUp,
     if (!made.ok) return made;
     reminders[i] = { ...r, queuedAt: now, message: id };
     queued.push(id);
+    const ev = await marketingLogIn(tx, clock, { client: f.client,
+      job: f.jobNumber, by: SYSTEM, kind: "follow-up", ref: id,
+      what: `Reminder after ${r.afterDays} days queued for the client` });
+    if (!ev.ok) return ev;
   }
   if (queued.length === 0) return marketingOk({ queued });
   const put = await tx.replace(f.client, "client-followup",

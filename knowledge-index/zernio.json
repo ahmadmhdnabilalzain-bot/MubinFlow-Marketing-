@@ -306,17 +306,17 @@
   ]},
   {"file":
    "pricing-and-cost.md",
-   "hash":"90ec20a6db",
+   "hash":"b998f40cf1",
    "tags":[
-   "accounts","cost","client","counts","price","bills","client's","band"
+   "accounts","cost","client","price","counts","bills","client's","band"
   ],"sections":[
    [1,1,"Pricing and the cost of a client's month"],
-   [5,2,"When to read"],
-   [12,2,"Map"],
-   [17,2,"What Zernio charges"],
-   [41,2,"The cost of one client"],
-   [66,2,"The cost check"],
-   [82,2,"Failure modes"]
+   [10,2,"When to read"],
+   [17,2,"Map"],
+   [22,2,"What Zernio charges"],
+   [46,2,"The cost of one client"],
+   [71,2,"The cost check"],
+   [87,2,"Failure modes"]
   ]},
   {"file":
    "rate-limits-and-caps.md",

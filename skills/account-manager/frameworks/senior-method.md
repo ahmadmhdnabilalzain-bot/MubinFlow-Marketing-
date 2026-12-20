@@ -37,24 +37,24 @@ by Thursday.
 A contract rule that stays in the contract protects no one. Put each rule
 that governs the message into the message, in the client's language.
 
-1. List the rules the reply touches: the free revision, the price of a
+1. List the rules the reply touches: a counted round, the price of a
    further round, the delivery clock, deemed approval, who may approve.
-2. For each, write one sentence with its number: "one revision is
-   included; a further round is a change order at the owner's price".
+2. For each, write one sentence with its number: "two revision rounds are
+   included; a third round is refused plainly".
 3. State the clock for what you send back: "the revised cut is deemed
    approved if we hear nothing within 3 working days" (only where the
    contract says so).
 4. Name the default if there is no answer, and who the answer must come
    from. Never promise a time the contract does not give you.
 5. Ask for one written yes, in a form you can file (an email reply to the
-   change order), and say that work starts on it.
+   new order), and say that work starts on it.
 
 Worked case (fictional): Sahara Optics asks at 21:00 for another round
-"only the music". Reply: the free revision is used; a further round is a
-change order at the owner's price, AED 1,150 on the sheet, paid first, and
+"only the music". Reply: the two rounds are used; a third round is refused
+plainly, AED 1,150 on the sheet, paid first, and
 takes 2 working days from your yes; the revised cut is deemed approved
-after 3 working days of silence; reply "approved" to the change order to
-start. Next step: change order sent by 09:00; due date computed from the
+after 3 working days of silence; reply "approved" to the new order to
+start. Next step: new order sent by 09:00; due date computed from the
 yes.
 
 ## 4. When two senior instructions pull apart

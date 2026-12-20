@@ -76,8 +76,8 @@ a task list shows what is open, not how work moves. One line per metric:
 - **First-pass yield:** items through review with no return, over items
   entering review. Guard: rework rate by cause, and review time (a
   reviewer who passes everything lifts yield).
-- **Release queue age:** days a finished item waits for the person or
-  client who releases it. Guard: cycle time (finishing late to hide
+- **Release queue age:** days a finished item waits for the client's own user
+  who releases it. Guard: cycle time (finishing late to hide
   the wait).
 - **Cycle time:** median and 85th percentile. Guard: rework rate (a
   shorter cycle bought by sending half-finished work back).

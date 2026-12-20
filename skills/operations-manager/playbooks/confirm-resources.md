@@ -66,7 +66,7 @@ done before the meeting. Done when each has an owner and a tick.
    [client service levels](client-service-levels.md)); the escalation
    path has names and backups.
 5. The change log and the scope line are open for the client (see
-   [scope and change orders](scope-and-change-orders.md)); the hours sold
+   [scope and new orders](scope-and-change-orders.md)); the hours sold
    are entered as the burn baseline.
 6. Backups named for each workflow; SOPs for the client's recurring tasks
    exist or are scheduled.
@@ -144,7 +144,7 @@ Verified: 2026-12-14. Load is capped to keep flow predictable
   start; name the fix and the approver.
 - A residual red nothing removes: the Managing Director accepts it in
   writing with the person, weeks and load; otherwise do not confirm.
-- Scope grew by change order: re-run steps 1 to 3 before the new date.
+- Scope grew by new order: re-run steps 1 to 3 before the new date.
 - A tool seat missing: request it through tool governance; the start
   date waits for it.
 - Client brings personal data: check the tool's data terms first.

@@ -96,7 +96,30 @@ export const Accounts = z.strictObject({
 });
 export type Accounts = z.infer<typeof Accounts>;
 
+const Both = z.strictObject({ en: z.string(), ar: z.string() });
+export const ThreadEntry = z.strictObject({
+  id: z.string(), at: Stamp,
+  kind: z.enum(["intake", "adjust", "delivery", "reminder", "site-live",
+    "site-waiting"]),
+  /** Who speaks: the agent, the client, or a notice of the system. */
+  from: z.enum(["agent", "you", "system"]),
+  /** Both languages; a chat turn holds the same words in each. */
+  text: Both, job: z.string().nullable(),
+  /** A notice or message not opened, or an agent turn that waits for
+   * the client's answer. */
+  unread: z.boolean(),
+  download: z.nullable(z.strictObject({ job: z.string(),
+    version: z.number().int(), name: z.string(),
+    bytes: z.number().int(), sha256: z.string(), url: z.string() })),
+});
+export type ThreadEntry = z.infer<typeof ThreadEntry>;
+export const ReplyTo = z.strictObject({
+  chat: z.enum(["intake", "adjust"]), job: z.string().nullable() });
 export const Messages = z.strictObject({
+  /** The one thread, oldest first. */
+  entries: z.array(ThreadEntry), unread: z.number().int(),
+  /** Where a reply may go now; null when no chat takes one. */
+  reply: z.nullable(ReplyTo),
   /** Null until the client's chat is opened. */
   chat: z.nullable(z.strictObject({ status: z.string(),
     ready: z.boolean(), notice: z.string().nullable(),
@@ -106,6 +129,13 @@ export const Messages = z.strictObject({
 export type Messages = z.infer<typeof Messages>;
 export const MessageBody = z.strictObject({
   text: z.string().trim().min(1).max(4000) });
+/** A reply: `chat` and `job` name the chat; when absent, the chat
+ * that takes a reply now. */
+export const ReplyBody = MessageBody.extend({
+  chat: z.enum(["intake", "adjust"]).optional(),
+  job: z.string().max(40).optional() });
+export const Marked = z.strictObject({ ok: z.literal(true),
+  marked: z.number().int() });
 /** `devCode` only where sign-in is scripted (never in production). */
 export const CodeSent = z.strictObject({ ok: z.literal(true),
   devCode: z.string().optional() });
@@ -130,3 +160,74 @@ export const Devices = z.strictObject({ devices: z.array(
   z.strictObject({ id: z.string(), name: z.string(),
     createdAt: Stamp, lastUsedAt: Stamp, current: z.boolean() })) });
 export type Devices = z.infer<typeof Devices>;
+
+/** A device that said yes to being told things: a browser's web push
+ * subscription, or a phone's token kept for the mobile app. */
+export const PushBody = z.strictObject({
+  kind: z.enum(["web", "mobile"]),
+  lang: z.enum(["en", "ar"]).default("en"),
+  /** web: the browser's subscription. */
+  endpoint: z.string().startsWith("https://").max(1000).optional(),
+  keys: z.strictObject({ p256dh: z.string().min(10).max(200),
+    auth: z.string().min(10).max(100) }).optional(),
+  /** mobile: the phone's token. */
+  platform: z.enum(["ios", "android"]).optional(),
+  token: z.string().min(10).max(4096).optional(),
+}).superRefine((b, ctx) => {
+  const ok = b.kind === "web"
+    ? b.endpoint && b.keys && !b.token && !b.platform
+    : b.token && b.platform && !b.endpoint && !b.keys;
+  if (!ok) ctx.addIssue({ code: "custom",
+    message: `a ${b.kind} device needs its own fields, and no others` });
+});
+export type PushBody = z.infer<typeof PushBody>;
+export const PushSaved = z.strictObject({ ok: z.literal(true),
+  id: z.string() });
+/** The public key a browser subscribes with. */
+export const PushKey = z.strictObject({ key: z.string() });
+export const Notifications = z.strictObject({ unread: z.number().int(),
+  items: z.array(z.strictObject({ id: z.string(), kind: z.string(),
+    title: z.string(), body: z.string(), url: z.string(), at: Stamp,
+    read: z.boolean() })) });
+export type Notifications = z.infer<typeof Notifications>;
+
+/** The concept previews of an order, for the client to look at and
+ * pick from (LEDGER 4qp: the client picks, nobody on our side). The
+ * pictures carry no words; each concept's headline is text, in both
+ * languages. `image` is a path served with the same sign-in. */
+export const Concept = z.strictObject({
+  id: z.string(), headline: z.strictObject({ en: z.string(),
+    ar: z.string() }), image: z.string() });
+export const ConceptState = z.enum(["none", "ready", "picked",
+  "more-asked"]);
+/** Whether "none of these: five new ones" is open (once for an order). */
+export const ConceptMore = z.enum(["available", "asked", "used",
+  "unavailable"]);
+export const Concepts = z.strictObject({
+  order: z.string(), job: z.string().nullable(), state: ConceptState,
+  more: ConceptMore,
+  concepts: z.array(Concept),
+  pick: z.nullable(z.strictObject({ concept: z.string(),
+    comments: z.string(), at: Stamp, by: z.string(),
+    /** The client may change the pick until then (LEDGER 4rn). */
+    changeUntil: Stamp,
+    /** Seconds left to change it, by the store's clock; 0 = locked. */
+    secondsLeft: z.number().int() })),
+});
+export type Concepts = z.infer<typeof Concepts>;
+export const PickBody = z.strictObject({
+  concept: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/),
+  comments: z.string().trim().max(600).optional(),
+});
+
+/** The confirmed brief, read back in plain words (LEDGER 4qp). */
+export const Brief = z.strictObject({
+  state: z.enum(["none", "drafting", "ready", "approved"]),
+  /** What we make, one plain line each. */
+  make: z.array(z.string()), pages: z.array(z.string()),
+  languages: z.array(z.string()), vision: z.string(),
+  approvedAt: Stamp.nullable(),
+});
+export type Brief = z.infer<typeof Brief>;
+export const MoreBody = z.strictObject({
+  why: z.string().trim().max(600).optional() });

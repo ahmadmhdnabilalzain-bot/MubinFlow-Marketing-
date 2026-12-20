@@ -27,7 +27,11 @@ export type Server = { url: string; stop(): void };
 /** Starts the application on a folder; waits until it answers. */
 export async function startApp(folder: string, port: number,
   env: Record<string, string> = {}): Promise<Server> {
-  const child: ChildProcess = spawn("npx", ["next", "dev", "-p",
+  // WEB_DEV_FLAGS="--webpack" where Turbopack cannot follow a linked
+  // node_modules out of the checkout
+  const flags = (process.env.WEB_DEV_FLAGS ?? "").split(" ")
+    .filter((f) => f !== "");
+  const child: ChildProcess = spawn("npx", ["next", "dev", ...flags, "-p",
     String(port)], { cwd: WEB, stdio: "ignore", detached: true,
     env: { ...process.env, NODE_OPTIONS: "--import tsx",
       MARKETING_RUN_FOLDER: folder, MARKETING_DEV_SIGNIN: "1",

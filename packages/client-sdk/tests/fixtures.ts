@@ -1,0 +1,27 @@
+// One valid answer for each route, kept honest by a test that parses
+// each against the route table's own response schema.
+export const FIXTURES: Record<string, unknown> = {
+  me: { client: "olive-cafe", name: "Sara Khan", role: "owner",
+    business: "Olive Cafe", email: "owner@olive.example", phone: null },
+  home: { firstName: "Sara", waiting: 1, openQuestions: 2,
+    setup: { done: 3, of: 5 }, targets: [] },
+  orders: { orders: [{ id: "ord-1", tier: "growth",
+    period: { start: "2026-12-01", end: "2026-12-31" },
+    state: "paid", stage: "in-progress", job: "job-1" }] },
+  order: { id: "ord-1", tier: "growth",
+    period: { start: "2026-12-01", end: "2026-12-31" }, state: "paid",
+    stage: "in-progress", job: "job-1", title: "December",
+    openedAt: "2026-12-01T08:00:00Z", timeline: [] },
+  questions: { brief: null },
+  answer: { ok: true },
+  reports: { today: "2026-12-20", span: 30, targets: [], posts: [],
+    alarms: [], learning: null },
+  accounts: { accounts: [], links: [] },
+  messages: { chat: null },
+  say: { ok: true },
+  confirm: { ok: true },
+  notes: { where: "Dubai", notes: "" },
+  code: { ok: true, devCode: "123456" },
+  revoke: { ok: true },
+  "device-end": { ok: true },
+};

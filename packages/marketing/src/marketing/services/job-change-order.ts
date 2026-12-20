@@ -3,8 +3,8 @@
 // recorded for the client's file, the client is told it is outside the
 // order and can be added as a new order, and no round opens. There is
 // no quote, no price and no payment here.
-import type { MarketingJobBy, MarketingJobChangeOrder }
-  from "@payroll/contract";
+import { marketingClientLine, type MarketingJobBy,
+  type MarketingJobChangeOrder } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingJobEnv } from "./job";
@@ -13,9 +13,8 @@ import { marketingLogIn } from "./job";
 type A<T extends object = object> = Promise<MarketingAnswer<T, string>>;
 
 /** What the client is told, in both languages. */
-export const MARKETING_OUTSIDE_ORDER = {
-  en: "This is outside your order; it can be added as a new order.",
-  ar: "هذا خارج نطاق طلبك؛ ويمكن إضافته كطلب جديد." } as const;
+export const MARKETING_OUTSIDE_ORDER =
+  marketingClientLine("outside.line");
 
 /** Records the request as outside the order (state kept as it was
  * written; nothing waits for a price). */

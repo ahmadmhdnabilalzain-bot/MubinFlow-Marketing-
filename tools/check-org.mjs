@@ -13,6 +13,7 @@ import { checkServices } from './lib/services.mjs';
 import { checkRoutes } from './lib/check-routes.mjs';
 import { checkProduct } from './lib/product.mjs';
 import { checkReleasedBy } from './lib/released-by.mjs';
+import { checkApprovals } from './lib/approvals.mjs';
 import { checkReleaseFlag } from './lib/release-flag.mjs';
 import { loadLifecycle, loadRelease } from './lib/split.mjs';
 import {
@@ -79,6 +80,7 @@ export function problems(root, opts = {}) {
     ...checkProduct(product, arts, rel.data.standingReleases,
       rel.data.classes, services, life.data),
     ...checkReleasedBy(life.data, arts, rel.data.classes),
+    ...checkApprovals(readJson(root, 'approvals.json'), arts, org),
     ...checkWaivedBy(life.data, arts, rel.data.standingReleases,
       rel.data.classes),
     ...checkArtifactFiles(root, arts, packs),

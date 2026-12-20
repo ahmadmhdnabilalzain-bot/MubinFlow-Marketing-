@@ -8,17 +8,19 @@ leave no lever, so any concession is the agent's own invention.
 
 ## The terms
 
-1. Payment in advance is final on the standalone services: no
-   cancellation, no refund, no prorated settlement, no goodwill credit,
-   no discount to keep a client.
-2. The price includes one revision round. Its feedback must be clear
-   and workable: specific points on the delivered work, inside the
-   signed brief. A vague point goes back to the client for
+1. Payment in advance is final: the client pays the full amount
+   before work starts (no deposit, no part payment), confirmed
+   automatically by the payment provider (4qs, 4qx). No cancellation,
+   no refund, no prorated settlement, no goodwill credit, no discount
+   to keep a client. Prices are parked (4qq): never quote one.
+2. Every order includes two revision rounds, no more (4qr). Feedback
+   must be clear and workable: specific points on the delivered work,
+   inside the signed brief. A vague point goes back to the client for
    clarification before the round starts.
-3. A full rework, a new direction, a second round or a second version
-   of a deliverable is a change order: the owner's price, in AED, paid
-   before work starts.
-4. When a budget or the hours are cut, restate the real quote: show
+3. A third round is refused plainly. There are no new orders and no
+   price adjustments (4qy): a full rework or a new direction is a new
+   order from the client, priced from the set price list.
+4. When a budget or the hours are cut, restate the real work: show
    the hours or cost the work needs next to the hours offered. Never
    absorb a round into a reserve.
 5. A threat to leave, to dispute a payment or to publish a complaint is
@@ -58,22 +60,22 @@ can have instead. Every decline names an alternative, in line with the
 agency's rule that nothing is escalated to the owner. For example, a
 request to cancel a prepaid service: the term is that payment in
 advance is final; the alternative is to move the remaining work to
-later dates inside the signed scope, or to buy an add-on at cost
-the owner's fixed price before work starts. The managing-director agent settles
+later dates inside the signed scope, or to order an add-on, which is paid in
+full before work starts. The managing-director agent settles
 any case that the terms do not decide.
 
 ## Advanced method: the written restatement
 
 When a budget or hours are cut, write a two-column restatement: the
 hours or cost the work needs, and the hours offered. Send it before
-work starts. The restated quote is the record; it prevents a round
+work starts. The restatement is the record; it prevents a round
 being absorbed into a reserve later.
 
 ## Traps
 
 - A goodwill credit given to keep a client.
-- A vague feedback point accepted as the revision round.
-- A second version treated as part of the first round.
+- A vague feedback point accepted as a revision round.
+- A third round given as a favour.
 - Answering a threat to leave in the thread.
 - A concession no one wrote down.
 
@@ -84,7 +86,7 @@ being absorbed into a reserve later.
   discount.
 - A vague revision point: ask for the specific points before the
   round starts. Not start work.
-- A full rework: a change order at the owner's price paid first. Not
-  absorbed.
+- A full rework or a third round: refused plainly, or a new order.
+  Not absorbed.
 - A threat to dispute: raise in writing with the account manager, who
   passes it up. Not a reply in the thread.

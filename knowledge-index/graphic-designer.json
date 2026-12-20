@@ -420,9 +420,9 @@
   ]},
   {"file":
    "mazaya-sale-conflicts.md",
-   "hash":"e733c0356a",
+   "hash":"d29c88f02d",
    "tags":[
-   "slide","arabic","step","claim","conflicts","sale","asks","change"
+   "slide","arabic","step","claim","conflicts","sale","asks","client's"
   ],"sections":[
    [1,1,"Worked example: a sale set with conflicts (Mazaya Home,…"],
    [7,2,"Step 1 and 3: the conflict register"],
@@ -2538,7 +2538,7 @@
   ]},
   {"file":
    "present-and-defend-design.md",
-   "hash":"38cdf1dd52",
+   "hash":"fc527797ce",
    "tags":[
    "brief","test","client's","change","decision","evidence","feedback",
    "first"
@@ -2582,7 +2582,7 @@
   ]},
   {"file":
    "release-unsigned-work.md",
-   "hash":"c5c51e8edb",
+   "hash":"d89ec68619",
    "tags":[
    "drafts","done","files","named","final","signed","claims","name"
   ],"sections":[
@@ -2602,25 +2602,25 @@
   ]},
   {"file":
    "scope-and-estimate-design.md",
-   "hash":"62c46d9e1b",
+   "hash":"336ab589c2",
    "tags":[
-   "hours","check","tasks","work","arabic","days","review","phase"
+   "hours","check","tasks","work","arabic","rounds","days","review"
   ],"sections":[
    [1,1,"Playbook: scope, estimate and phase design work"],
-   [5,2,"Trigger"],
-   [14,2,"Inputs"],
-   [20,2,"Method"],
-   [73,2,"Decisions and rules"],
-   [86,2,"Effort levels for the agent"],
-   [91,2,"Reconcile with the table"],
-   [101,2,"Scope floor"],
-   [121,2,"Output"],
-   [127,2,"Worked example (Rimal Roastery Ramadan set)"],
-   [161,2,"Worked example: a hard cap (Sidr Honey, invented)"],
-   [204,2,"Failure modes"],
-   [213,2,"If results are bad, check first"],
-   [218,2,"Choosing"],
-   [229,2,"Traps"]
+   [10,2,"Trigger"],
+   [19,2,"Inputs"],
+   [25,2,"Method"],
+   [78,2,"Decisions and rules"],
+   [91,2,"Effort levels for the agent"],
+   [96,2,"Reconcile with the table"],
+   [106,2,"Scope floor"],
+   [126,2,"Output"],
+   [132,2,"Worked example (Rimal Roastery Ramadan set)"],
+   [166,2,"Worked example: a hard cap (Sidr Honey, invented)"],
+   [209,2,"Failure modes"],
+   [218,2,"If results are bad, check first"],
+   [223,2,"Choosing"],
+   [234,2,"Traps"]
   ]},
   {"file":
    "self-check.md",

@@ -37,8 +37,11 @@ export const COUNCIL_SYSTEM = [
   "claim of compliance, certification, results or rankings; the word",
   "AI is not in any headline or message (say smart software).",
   MARKETING_SUITE_DISPLAY_RULES,
-  "Ideas come first: be bold and different. Answer with one JSON",
-  "object and nothing else.",
+  "Ideas come first: be bold and different. The concepts of a set",
+  "differ in big idea, story, page structure and visual world",
+  "(photography, illustration, type-led, 3D, motion-led), never one",
+  "page in another layout, font or colour; name each by its idea.",
+  "Answer with one JSON object and nothing else.",
 ].join(" ");
 
 /** Said with the family (LEDGER 4ih): the page is the family's. */

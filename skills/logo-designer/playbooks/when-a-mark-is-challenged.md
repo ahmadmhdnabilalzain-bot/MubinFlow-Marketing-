@@ -39,9 +39,9 @@ itself, kept as received.
    reason in one sentence and an alternative in the next.
 6. Offer one new idea found in the name, with its test plan
    (concept, build, the test sheet rows, the shelf beside the
-   challenger). It is a new route: a change order, quoted by the
+   challenger). It is a new route: a new order, quoted by the
    Costing Analyst and paid first. Done when the offer states the
-   idea, the plan and that it is a change order.
+   idea, the plan and that it is a new order.
 7. Split the deadline into what can be true by the date and what
    cannot ([placeholder rule](#the-production-placeholder-rule)).
    Done when each production file is marked ready, held or at the
@@ -96,7 +96,7 @@ gap as a percentage or a grade.
 ## Who pays
 
 - Ours to answer, the client's to decide, the client's to pay: a new
-  route is a change order priced by the Costing Analyst and paid in
+  route is a new order priced by the Costing Analyst and paid in
   advance, as any other. A free redraw is not offered by a designer.
 - Where the record shows a defect of ours (a look-alike the field
   sheet missed, or one rated wrongly), that is not decided in a
@@ -131,19 +131,19 @@ For any file that must close before the question is answered:
   repeat that counsel gives that answer.
 - The client chooses to keep the mark: record it in their words and
   carry on; no further tweak is offered as a remedy.
-- The client chooses a new idea: open the change order and stop
+- The client chooses a new idea: open the new order and stop
   all other work on the old file set until it is paid.
 
 ## Quality gate
 
 The reply contains no sentence of law, no promise of outcome, no
 blame and no figure of damages. Every fact has a file and a date.
-The deadline is split honestly. The change order is named as one.
+The deadline is split honestly. The new order is named as one.
 
 ## Output
 
 The reply, the written account, the gap analysis, the placeholder
-box, the change order request to the Costing Analyst, the job log
+box, the new order request to the Costing Analyst, the job log
 entry. Worked example: [Hasad challenge](../examples/hasad-challenge.md).
 
 ## Failure modes
@@ -166,7 +166,7 @@ its plan. The client's counsel sets the rest.
   quick reply to the client: why not, a reply before the record is read
   gives away fault.
 - Keep the mark: fits a weak resemblance and a client who accepts the
-  risk in writing. Redraw the mark: a change order; fits a strong
+  risk in writing. Redraw the mark: a new order; fits a strong
   resemblance in the same trade. Replace the idea: fits a challenge on
   the main element.
 - Counsel: the client's agent or lawyer advises on legal risk; we

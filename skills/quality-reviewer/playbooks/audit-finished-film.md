@@ -156,8 +156,8 @@ A finished-film review; a fix list with timecodes and owners.
 Before sending, ask yourself:
 - Is each size cap converted, with the unit stated, and each platform
   flash result from its own processed file or `not checked`?
-- Is the one free revision on the agency, with no revision line, and
-  the second round a change order paid first (4gg)?
+- Is the two rounds on the agency, with no revision line, and
+  a third round refused plainly (4qr)?
 
 ## Effort
 A 30-second film: 30 to 40 minutes plus the viewer's run.

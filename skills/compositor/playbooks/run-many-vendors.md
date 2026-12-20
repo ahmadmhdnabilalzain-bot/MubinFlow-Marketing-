@@ -22,8 +22,8 @@ checks every return and reports to the Creative Director. Read after
    quote. Count them.
 3. Tier by what the work demands, not by the brief's label: a removal
    of something that rotates or reflects is hard. Scale hours by
-   duration. Review rounds: one free revision on clear, workable
-   feedback (4ea); later rounds are change orders priced from the
+   duration. Review rounds: two rounds on clear, workable
+   feedback (4qr); later rounds are new orders priced from the
    the owner's fixed price (4ml), paid first; hours are never the price (see
    [estimating a list of shots](brief-the-desk.md)).
 4. Check each quote for sense: price per shot is quote / shots. If

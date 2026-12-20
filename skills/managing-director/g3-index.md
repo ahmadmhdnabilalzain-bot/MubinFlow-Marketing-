@@ -6,8 +6,8 @@ Read for: the way in to everything added by unit G3 (4gs, 4gt, 4gx).
 Each method has a rule, a starting point, when to depart and the trap,
 and each file ends with a "Choosing" part: which brief the option fits,
 which it does not, and why. The agency's standing rules bind them all:
-price is the owner's fixed price, no discount, payment in advance is final, one
-revision round, nothing goes to the owner. Law is described as practice
+price is the owner's fixed price, no discount, payment in advance is final, two
+revision rounds, nothing goes to the owner. Law is described as practice
 and checked against the official source of the day; the agency's
 adviser confirms; no claim of compliance is made.
 
@@ -22,7 +22,7 @@ adviser confirms; no claim of compliance is made.
 ## Methods
 
 - [Contract terms](frameworks/contract-terms.md): MSA structure, the
-  2026 civil law, change orders, termination and handover.
+  2026 civil law, new orders, termination and handover.
 - [IP and AI output](frameworks/ip-and-ai-output-rights.md): assign or
   licence, moral rights, machine output, third-party material.
 - [Data and confidentiality](frameworks/data-and-confidentiality.md):
