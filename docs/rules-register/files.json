@@ -24542,8 +24542,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-social-host.test.ts",
-    "packages/host-prod/tests/social-wire.test.ts"
+    "packages/host-prod/tests/live-study-after-pay.test.ts",
+    "packages/host-prod/tests/order-machines.test.ts"
    ]
   },
   {
