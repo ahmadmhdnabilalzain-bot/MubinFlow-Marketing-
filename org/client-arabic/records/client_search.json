@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:search",
  "textHash": [
-  "09102f4b9baa06b4729a65efa8d79c67f14566ad430ba1c78f71",
-  "43ada8ca037c"
+  "5291bbdaa58c84b0b6d19a0a4634b9b11499a9e8a61076683621",
+  "5c498566453a"
  ],
  "lines": [
   {
@@ -124,7 +124,7 @@
   },
   {
    "id": "client.search.title.orphan-page",
-   "ar": "صفحات في خريطة الموقع لا تربط بها صفحة",
+   "ar": "صفحات في خريطة الموقع لا تشير إليها أي صفحة",
    "en": "Pages in the sitemap no page links to"
   },
   {
@@ -453,7 +453,7 @@
   },
   {
    "id": "client.search.title.hreflang-no-return",
-   "ar": "hreflang بلا رابط عودة",
+   "ar": "‏hreflang بلا رابط عودة",
    "en": "hreflang with no link back"
   },
   {
@@ -492,7 +492,7 @@
   },
   {
    "id": "client.search.title.hreflang-lang-mismatch",
-   "ar": "hreflang يذكر لغة والصفحة بلغة أخرى",
+   "ar": "‏hreflang يذكر لغة والصفحة بلغة أخرى",
    "en": "hreflang says one language, the page another"
   },
   {
@@ -685,7 +685,7 @@
   },
   {
    "id": "client.search.title.phone-overflow",
-   "ar": "صفحة الهاتف تتمرر أفقيًا",
+   "ar": "يمكن تمرير صفحة الهاتف أفقيًا",
    "en": "The phone page scrolls sideways"
   },
   {
@@ -1601,7 +1601,7 @@
   {
    "id": "client.search.report.gsc.empty",
    "ar": [
-    "Google Search Console، من {from} إلى {to}: لم يظهر ",
+    "‏Google Search Console، من {from} إلى {to}: لم يظهر ",
     "موقعك في أي بحث بعد."
    ],
    "en": [
@@ -1612,7 +1612,7 @@
   {
    "id": "client.search.report.gsc.none",
    "ar": [
-    "Google Search Console غير مربوط بحسابك، لذلك لا ",
+    "‏Google Search Console غير مربوط بحسابك، لذلك لا ",
     "توجد نقرات أو ظهور أو ترتيب لعرضها. اربطه من حسابك ",
     "وسيتضمنها تقرير الشهر القادم."
    ],
@@ -1626,7 +1626,7 @@
   {
    "id": "client.search.report.gsc.failed",
    "ar": [
-    "Google Search Console مربوط لكن تعذّرت قراءته هذا ",
+    "‏Google Search Console مربوط لكن تعذّرت قراءته هذا ",
     "الشهر، لذلك لا نعرض أي أرقام. سنحاول مرة أخرى الشهر ",
     "القادم."
    ],
@@ -1664,9 +1664,9 @@
    ]
   }
  ],
- "date": "2026-12-20T22:09:20.702Z",
+ "date": "2026-12-20T22:38:52.962Z",
  "verdict": "held",
- "heldBecause": "the languagetool checker did not run",
+ "heldBecause": "84 fault(s) stand after 2 rewrites",
  "rounds": [
   {
    "n": 0,
@@ -1781,9 +1781,545 @@
    "tools": [
     {
      "tool": "languagetool",
-     "ran": false,
-     "why": "fetch failed",
-     "findings": []
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.search.title.home-unreachable",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F12"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.home-unreachable",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F13"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.redirect-chain",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F14"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.orphan-page",
+       "excerpt": "صفحات في",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"في صفحات\"\n\n      "
+       ],
+       "fix": "في صفحات",
+       "ref": "F15"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.sitemap-problems",
+       "excerpt": "أخطاء في",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"في أخطاء\"\n\n      "
+       ],
+       "fix": "في أخطاء",
+       "ref": "F16"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.sitemap-problems",
+       "excerpt": "البروتوكول",
+       "message": "AR_DARJA_REPLACE: لأن البروتوكول كلمة إغريقية",
+       "fix": "العرف",
+       "ref": "F17"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.sitemap-bad-urls",
+       "excerpt": "صفحات في الخريطة",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"في الخريطة صفحات\"\n\n ",
+        "     "
+       ],
+       "fix": "في الخريطة صفحات",
+       "ref": "F18"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.h1-missing",
+       "excerpt": "رئيسي",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"رئيس\"\n      "
+       ],
+       "fix": "رئيس",
+       "ref": "F19"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.h1-multiple",
+       "excerpt": "صفحات فيها",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"فيها صفحات\"\n\n      "
+       ],
+       "fix": "فيها صفحات",
+       "ref": "F20"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.noindex-home",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F21"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.noindex-home",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F22"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.no-structured-data",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F23"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.no-structured-data",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F24"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.mixed-content-active",
+       "excerpt": "سكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "سكر بتات",
+       "ref": "F25"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.mixed-content-active",
+       "excerpt": "كل سكربت",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "كلس كربت",
+       "ref": "F26"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.image-no-size",
+       "excerpt": "أثناء",
+       "message": [
+        "collo_0086_fi_athnaa: \n        ويفضل أن يقال:\n      ",
+        "  \"في أثناء\"\n        \"خلال\"\n        لأن \"أثناء\" ",
+        "ليست ظرفًا ولا مضافة إلى ما تكسب منه الظرفية، ولهذا ",
+        "يجب أن تقترن بحرف الجر، أما خلال فهي ظرفية. جاء في ",
+        "القرآن ﴿فجاسوا خلال الديار﴾[17:5].\n      "
+       ],
+       "fix": "في أثناء",
+       "ref": "F27"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.image-heavy",
+       "excerpt": "كيلوبايت",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "يتكايلوا",
+       "ref": "F28"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.no-contact-route",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F29"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.no-contact-route",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F30"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.no-contact-route",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F31"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.cls-high",
+       "excerpt": "اهتزاز في التخطيط",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"في التخطيط ",
+        "اهتزاز\"\n\n      "
+       ],
+       "fix": "في التخطيط اهتزاز",
+       "ref": "F32"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.cls-high",
+       "excerpt": "أثناء",
+       "message": [
+        "collo_0086_fi_athnaa: \n        ويفضل أن يقال:\n      ",
+        "  \"في أثناء\"\n        \"خلال\"\n        لأن \"أثناء\" ",
+        "ليست ظرفًا ولا مضافة إلى ما تكسب منه الظرفية، ولهذا ",
+        "يجب أن تقترن بحرف الجر، أما خلال فهي ظرفية. جاء في ",
+        "القرآن ﴿فجاسوا خلال الديار﴾[17:5].\n      "
+       ],
+       "fix": "في أثناء",
+       "ref": "F33"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.inp-slow",
+       "excerpt": "السكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "السكر بتات",
+       "ref": "F34"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.page-heavy",
+       "excerpt": "والسكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "والسكر بتات",
+       "ref": "F35"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.console-errors",
+       "excerpt": "سكربت",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ستربك",
+       "ref": "F36"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.console-errors",
+       "excerpt": "أصلح",
+       "message": [
+        "verb_256_SlH_AkhTA2: يفضل أن يقال:\n        \"أصحّح\"\n ",
+        "     "
+       ],
+       "fix": "أصحّح",
+       "ref": "F37"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.phone-overflow",
+       "excerpt": "تتمرر",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "تتكرر",
+       "ref": "F38"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.phone-overflow",
+       "excerpt": "الأعرض",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ألأغرض",
+       "ref": "F39"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.browser-failed",
+       "excerpt": "السكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "السكر بتات",
+       "ref": "F40"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.ai-thin-html",
+       "excerpt": "صفحات فيها",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"فيها صفحات\"\n\n      "
+       ],
+       "fix": "فيها صفحات",
+       "ref": "F41"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.ai-thin-html",
+       "excerpt": "السكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "السكر بتات",
+       "ref": "F42"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.ai-answer-first",
+       "excerpt": "الفقرة",
+       "message": [
+        "AR_HOMOPHONES_REPLACE:  لأن \"الفِقْر ة\" جزء من ",
+        "موضوع، أما \"الفَقَرة\" فواحدة من عظام سلسلة الظهر، ",
+        "وتجمع \"فِقْرة\" على فِقْرات وتجمع فَقَرة على فَقَرات"
+       ],
+       "fix": "الفَقَرة",
+       "ref": "F43"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.ai-answer-first",
+       "excerpt": "أقل من 70 كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"أقل من 70 كلمة\", \"أقل من ",
+        "70 كلمتة\", \"أقل من 70 لمة\", \"أقل من 70 لمتة\"\n       ",
+        " \"أقل من 70 بصفة لمة\"\n\n      "
+       ],
+       "fix": "أقل من 70 كلمة",
+       "ref": "F44"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.owner.seo-specialist",
+       "excerpt": "أخصائي",
+       "message": [
+        "worduse_0065_akhiSaI: \n        ويفضل أن يقال ",
+        "اختصاصي.\n        \"اختصاصي\"\n      "
+       ],
+       "fix": "اختصاصي",
+       "ref": "F45"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.owner.cro-specialist",
+       "excerpt": "أخصائي",
+       "message": [
+        "worduse_0065_akhiSaI: \n        ويفضل أن يقال ",
+        "اختصاصي.\n        \"اختصاصي\"\n      "
+       ],
+       "fix": "اختصاصي",
+       "ref": "F46"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.guide.intro",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F47"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pack.readme",
+       "excerpt": "كل ما",
+       "message": [
+        "AR_SIMPLE_REPLACE: تُوصل \"ما\" المصدرية ب \"كل\" ",
+        "المنصوبة على الظرفية"
+       ],
+       "fix": "كلّما",
+       "ref": "F48"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.err.no-area",
+       "excerpt": "على الأقل",
+       "message": "AR_SIMPLE_REPLACE: الأنسب حرف الجر \"في\"",
+       "fix": "في الأقل",
+       "ref": "F49"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.err.no-goal",
+       "excerpt": "على الأقل",
+       "message": "AR_SIMPLE_REPLACE: الأنسب حرف الجر \"في\"",
+       "fix": "في الأقل",
+       "ref": "F50"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.area.umm-al-quwain",
+       "excerpt": "القيوين",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "القويين",
+       "ref": "F51"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.area.downtown-dubai",
+       "excerpt": "وسط",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن \"وَسْطَ\" ظرف بمعنى \"بين\" ",
+        "والوَسَط هو المعتدل من كل شيء، وما بين طرفي الشيء"
+       ],
+       "fix": "وَسَط",
+       "ref": "F52"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.area.jumeirah",
+       "excerpt": "جميرا",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "خميرا",
+       "ref": "F53"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.area.yas-island",
+       "excerpt": "ياس",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "يأس",
+       "ref": "F54"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.goal.bookings",
+       "excerpt": "حجوزات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "كجوزات",
+       "ref": "F55"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.title",
+       "excerpt": "صفحات للكتابة",
+       "message": [
+        "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  بالبيت\" ",
+        "تصبح \"بالبيت كتاب\"\n\n: \"للكتابة صفحات\"\n\n      "
+       ],
+       "fix": "للكتابة صفحات",
+       "ref": "F56"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.lead",
+       "excerpt": "يحتاجها",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "يجتاحها",
+       "ref": "F57"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.lead",
+       "excerpt": "بحسب",
+       "message": [
+        "worduse_0067_bihasabi: \n        ويفضل أن يقال:\n     ",
+        "   \"حَسَبَ\"\n        \"تَبَعاً لـِ\"\n        \"طِبْقاً ",
+        "لـِ\"\n        \"وَفْقاً لـِ\"\n        \"بمقتضى\"\n        ",
+        "\"بمُوْجب\"\n        \"بناءً على\"\n        \"استناداً ",
+        "إلى\"\n        \"عملاً بـ\"\n        \"انطلاقاً من\"\n      ",
+        "  (ترجمة غير صحيحة لـ According to)\n        حَسَبُ ",
+        "الشيءِ: قَدْرُه وعددُه، فيقال على الصواب:حَسَبَ ما ",
+        "ذُكر. وليكن عملك بحَسَبِ ذلك: أي على وفاقه وعدده.\n  ",
+        "    "
+       ],
+       "fix": "حَسَبَ",
+       "ref": "F58"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.goal.calls.fix",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F59"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.goal.bookings.title",
+       "excerpt": "الحجوزات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "الحجزات",
+       "ref": "F60"
+      }
+     ]
     },
     {
      "tool": "camel",
@@ -1794,168 +2330,168 @@
        "line": "client.search.title.no-structured-data",
        "excerpt": "مهيكلة",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F12"
+       "ref": "F61"
       },
       {
        "source": "camel",
        "line": "client.search.title.jsonld-invalid",
        "excerpt": "مهيكلة",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F13"
+       "ref": "F62"
       },
       {
        "source": "camel",
        "line": "client.search.title.jsonld-issues",
        "excerpt": "مهيكلة",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F14"
+       "ref": "F63"
       },
       {
        "source": "camel",
        "line": "client.search.title.mixed-content-active",
        "excerpt": "سكربتات",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F15"
+       "ref": "F64"
       },
       {
        "source": "camel",
        "line": "client.search.fix.mixed-content-active",
        "excerpt": "سكربت",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F16"
+       "ref": "F65"
       },
       {
        "source": "camel",
        "line": "client.search.title.image-heavy",
        "excerpt": "كيلوبايت",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F17"
+       "ref": "F66"
       },
       {
        "source": "camel",
        "line": "client.search.fix.no-contact-route",
        "excerpt": "ضع",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F18"
+       "ref": "F67"
       },
       {
        "source": "camel",
        "line": "client.search.fix.inp-slow",
        "excerpt": "السكربتات",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F19"
+       "ref": "F68"
       },
       {
        "source": "camel",
        "line": "client.search.fix.page-heavy",
        "excerpt": "والسكربتات",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F20"
+       "ref": "F69"
       },
       {
        "source": "camel",
        "line": "client.search.title.console-errors",
        "excerpt": "سكربت",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F21"
+       "ref": "F70"
       },
       {
        "source": "camel",
        "line": "client.search.title.phone-overflow",
        "excerpt": "تتمرر",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F22"
+       "ref": "F71"
       },
       {
        "source": "camel",
        "line": "client.search.fix.phone-overflow",
        "excerpt": "الأعرض",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F23"
+       "ref": "F72"
       },
       {
        "source": "camel",
        "line": "client.search.fix.browser-failed",
        "excerpt": "السكربتات",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F24"
+       "ref": "F73"
       },
       {
        "source": "camel",
        "line": "client.search.fix.arabic-unread",
        "excerpt": "هذه الصفحات",
        "message": "agreement: number does not agree",
-       "ref": "F25"
+       "ref": "F74"
       },
       {
        "source": "camel",
        "line": "client.search.title.ai-robots-unreachable",
        "excerpt": "البحث الذكية",
        "message": "agreement: gender does not agree",
-       "ref": "F26"
+       "ref": "F75"
       },
       {
        "source": "camel",
        "line": "client.search.fix.ai-thin-html",
        "excerpt": "ضع",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F27"
+       "ref": "F76"
       },
       {
        "source": "camel",
        "line": "client.search.fix.ai-thin-html",
        "excerpt": "السكربتات",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F28"
+       "ref": "F77"
       },
       {
        "source": "camel",
        "line": "client.search.title.ai-answer-first",
        "excerpt": "الفقرة الأولى",
        "message": "agreement: gender does not agree",
-       "ref": "F29"
+       "ref": "F78"
       },
       {
        "source": "camel",
        "line": "client.search.title.ai-no-jsonld",
        "excerpt": "مهيكلة",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F30"
+       "ref": "F79"
       },
       {
        "source": "camel",
        "line": "client.search.fix.ai-no-date",
        "excerpt": "مهيكل",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F31"
+       "ref": "F80"
       },
       {
        "source": "camel",
        "line": "client.search.sec.technical",
        "excerpt": "الموقع التقنية",
        "message": "agreement: gender does not agree",
-       "ref": "F32"
+       "ref": "F81"
       },
       {
        "source": "camel",
        "line": "client.search.guide.intro",
        "excerpt": "النطاقات",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F33"
+       "ref": "F82"
       },
       {
        "source": "camel",
        "line": "client.search.msg.revision-used",
        "excerpt": "التعديل المشمولتان",
        "message": "agreement: number does not agree",
-       "ref": "F34"
+       "ref": "F83"
       },
       {
        "source": "camel",
        "line": "client.search.form.area.jumeirah",
        "excerpt": "جميرا",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F35"
+       "ref": "F84"
       },
       {
        "source": "camel",
@@ -1963,28 +2499,28 @@
        "excerpt": "ياس",
        "message": "spelling: the lexicon writes this word as يأس",
        "fix": "يأس",
-       "ref": "F36"
+       "ref": "F85"
       },
       {
        "source": "camel",
        "line": "client.search.form.goal.bookings",
        "excerpt": "حجوزات",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F37"
+       "ref": "F86"
       },
       {
        "source": "camel",
        "line": "client.search.pages.goal.calls.fix",
        "excerpt": "ضع",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F38"
+       "ref": "F87"
       },
       {
        "source": "camel",
        "line": "client.search.pages.goal.bookings.title",
        "excerpt": "الحجوزات",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F39"
+       "ref": "F88"
       },
       {
        "source": "camel",
@@ -1994,7 +2530,1637 @@
         "agreement: plural noun with a masculine singular ",
         "adjective"
        ],
+       "ref": "F89"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "32509c644d940af56157cb72f4c44440d180668d9c4ccfa42ede",
+    "dac908a77785"
+   ],
+   "engineFaults": [
+    {
+     "source": "bilingual",
+     "line": "client.search.title.image-heavy",
+     "excerpt": "KB",
+     "message": "\"KB\" is in the English source and not in the Arabic",
+     "ref": "F1"
+    },
+    {
+     "source": "bilingual",
+     "line": "client.search.form.goal.ai-answers",
+     "excerpt": "AI",
+     "message": "\"AI\" is in the English source and not in the Arabic",
+     "ref": "F2"
+    },
+    {
+     "source": "bilingual",
+     "line": "client.search.pages.goal.ai-answers.fix",
+     "excerpt": "AI",
+     "message": "\"AI\" is in the English source and not in the Arabic",
+     "ref": "F3"
+    },
+    {
+     "source": "bilingual",
+     "line": "client.search.report.ai.line",
+     "excerpt": "AI",
+     "message": "\"AI\" is in the English source and not in the Arabic",
+     "ref": "F4"
+    },
+    {
+     "source": "bilingual",
+     "line": "client.search.report.ai.none",
+     "excerpt": "AI",
+     "message": "\"AI\" is in the English source and not in the Arabic",
+     "ref": "F5"
+    },
+    {
+     "source": "bilingual",
+     "line": "client.search.report.ai.failed",
+     "excerpt": "AI",
+     "message": "\"AI\" is in the English source and not in the Arabic",
+     "ref": "F6"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.search.title.home-unreachable",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F7"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.home-unreachable",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F8"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.redirect-chain",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F9"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.orphan-page",
+       "excerpt": "صفحات في",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"في صفحات\"\n\n      "
+       ],
+       "fix": "في صفحات",
+       "ref": "F10"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.sitemap-problems",
+       "excerpt": "أخطاء في",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"في أخطاء\"\n\n      "
+       ],
+       "fix": "في أخطاء",
+       "ref": "F11"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.sitemap-problems",
+       "excerpt": "البروتوكول",
+       "message": "AR_DARJA_REPLACE: لأن البروتوكول كلمة إغريقية",
+       "fix": "العرف",
+       "ref": "F12"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.sitemap-bad-urls",
+       "excerpt": "صفحات في الخريطة",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"في الخريطة صفحات\"\n\n ",
+        "     "
+       ],
+       "fix": "في الخريطة صفحات",
+       "ref": "F13"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.h1-missing",
+       "excerpt": "رئيسي",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"رئيس\"\n      "
+       ],
+       "fix": "رئيس",
+       "ref": "F14"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.h1-multiple",
+       "excerpt": "صفحات فيها",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"فيها صفحات\"\n\n      "
+       ],
+       "fix": "فيها صفحات",
+       "ref": "F15"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.noindex-home",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F16"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.noindex-home",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F17"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.no-structured-data",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F18"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.no-structured-data",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F19"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.mixed-content-active",
+       "excerpt": "سكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "سكر بتات",
+       "ref": "F20"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.mixed-content-active",
+       "excerpt": "كل سكربت",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "كلس كربت",
+       "ref": "F21"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.image-no-size",
+       "excerpt": "أثناء",
+       "message": [
+        "collo_0086_fi_athnaa: \n        ويفضل أن يقال:\n      ",
+        "  \"في أثناء\"\n        \"خلال\"\n        لأن \"أثناء\" ",
+        "ليست ظرفًا ولا مضافة إلى ما تكسب منه الظرفية، ولهذا ",
+        "يجب أن تقترن بحرف الجر، أما خلال فهي ظرفية. جاء في ",
+        "القرآن ﴿فجاسوا خلال الديار﴾[17:5].\n      "
+       ],
+       "fix": "في أثناء",
+       "ref": "F22"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.image-heavy",
+       "excerpt": "كيلوبايت",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "يتكايلوا",
+       "ref": "F23"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.no-contact-route",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F24"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.no-contact-route",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F25"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.no-contact-route",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F26"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.cls-high",
+       "excerpt": "اهتزاز في التخطيط",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"في التخطيط ",
+        "اهتزاز\"\n\n      "
+       ],
+       "fix": "في التخطيط اهتزاز",
+       "ref": "F27"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.cls-high",
+       "excerpt": "أثناء",
+       "message": [
+        "collo_0086_fi_athnaa: \n        ويفضل أن يقال:\n      ",
+        "  \"في أثناء\"\n        \"خلال\"\n        لأن \"أثناء\" ",
+        "ليست ظرفًا ولا مضافة إلى ما تكسب منه الظرفية، ولهذا ",
+        "يجب أن تقترن بحرف الجر، أما خلال فهي ظرفية. جاء في ",
+        "القرآن ﴿فجاسوا خلال الديار﴾[17:5].\n      "
+       ],
+       "fix": "في أثناء",
+       "ref": "F28"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.inp-slow",
+       "excerpt": "السكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "السكر بتات",
+       "ref": "F29"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.page-heavy",
+       "excerpt": "والسكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "والسكر بتات",
+       "ref": "F30"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.console-errors",
+       "excerpt": "سكربت",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ستربك",
+       "ref": "F31"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.console-errors",
+       "excerpt": "أصلح",
+       "message": [
+        "verb_256_SlH_AkhTA2: يفضل أن يقال:\n        \"أصحّح\"\n ",
+        "     "
+       ],
+       "fix": "أصحّح",
+       "ref": "F32"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.phone-overflow",
+       "excerpt": "تتمرر",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "تتكرر",
+       "ref": "F33"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.phone-overflow",
+       "excerpt": "الأعرض",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ألأغرض",
+       "ref": "F34"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.browser-failed",
+       "excerpt": "السكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "السكر بتات",
+       "ref": "F35"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.ai-thin-html",
+       "excerpt": "صفحات فيها",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"فيها صفحات\"\n\n      "
+       ],
+       "fix": "فيها صفحات",
+       "ref": "F36"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.ai-thin-html",
+       "excerpt": "السكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "السكر بتات",
+       "ref": "F37"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.ai-answer-first",
+       "excerpt": "الفقرة",
+       "message": [
+        "AR_HOMOPHONES_REPLACE:  لأن \"الفِقْر ة\" جزء من ",
+        "موضوع، أما \"الفَقَرة\" فواحدة من عظام سلسلة الظهر، ",
+        "وتجمع \"فِقْرة\" على فِقْرات وتجمع فَقَرة على فَقَرات"
+       ],
+       "fix": "الفَقَرة",
+       "ref": "F38"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.ai-answer-first",
+       "excerpt": "أقل من 70 كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"أقل من 70 كلمة\", \"أقل من ",
+        "70 كلمتة\", \"أقل من 70 لمة\", \"أقل من 70 لمتة\"\n       ",
+        " \"أقل من 70 بصفة لمة\"\n\n      "
+       ],
+       "fix": "أقل من 70 كلمة",
+       "ref": "F39"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.owner.seo-specialist",
+       "excerpt": "أخصائي",
+       "message": [
+        "worduse_0065_akhiSaI: \n        ويفضل أن يقال ",
+        "اختصاصي.\n        \"اختصاصي\"\n      "
+       ],
+       "fix": "اختصاصي",
        "ref": "F40"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.owner.cro-specialist",
+       "excerpt": "أخصائي",
+       "message": [
+        "worduse_0065_akhiSaI: \n        ويفضل أن يقال ",
+        "اختصاصي.\n        \"اختصاصي\"\n      "
+       ],
+       "fix": "اختصاصي",
+       "ref": "F41"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.guide.intro",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F42"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pack.readme",
+       "excerpt": "كل ما",
+       "message": [
+        "AR_SIMPLE_REPLACE: تُوصل \"ما\" المصدرية ب \"كل\" ",
+        "المنصوبة على الظرفية"
+       ],
+       "fix": "كلّما",
+       "ref": "F43"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.err.no-area",
+       "excerpt": "على الأقل",
+       "message": "AR_SIMPLE_REPLACE: الأنسب حرف الجر \"في\"",
+       "fix": "في الأقل",
+       "ref": "F44"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.err.no-goal",
+       "excerpt": "على الأقل",
+       "message": "AR_SIMPLE_REPLACE: الأنسب حرف الجر \"في\"",
+       "fix": "في الأقل",
+       "ref": "F45"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.area.umm-al-quwain",
+       "excerpt": "القيوين",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "القويين",
+       "ref": "F46"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.area.downtown-dubai",
+       "excerpt": "وسط",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن \"وَسْطَ\" ظرف بمعنى \"بين\" ",
+        "والوَسَط هو المعتدل من كل شيء، وما بين طرفي الشيء"
+       ],
+       "fix": "وَسَط",
+       "ref": "F47"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.area.jumeirah",
+       "excerpt": "جميرا",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "خميرا",
+       "ref": "F48"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.area.yas-island",
+       "excerpt": "ياس",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "يأس",
+       "ref": "F49"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.goal.bookings",
+       "excerpt": "حجوزات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "كجوزات",
+       "ref": "F50"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.title",
+       "excerpt": "صفحات للكتابة",
+       "message": [
+        "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  بالبيت\" ",
+        "تصبح \"بالبيت كتاب\"\n\n: \"للكتابة صفحات\"\n\n      "
+       ],
+       "fix": "للكتابة صفحات",
+       "ref": "F51"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.lead",
+       "excerpt": "يحتاجها",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "يجتاحها",
+       "ref": "F52"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.lead",
+       "excerpt": "بحسب",
+       "message": [
+        "worduse_0067_bihasabi: \n        ويفضل أن يقال:\n     ",
+        "   \"حَسَبَ\"\n        \"تَبَعاً لـِ\"\n        \"طِبْقاً ",
+        "لـِ\"\n        \"وَفْقاً لـِ\"\n        \"بمقتضى\"\n        ",
+        "\"بمُوْجب\"\n        \"بناءً على\"\n        \"استناداً ",
+        "إلى\"\n        \"عملاً بـ\"\n        \"انطلاقاً من\"\n      ",
+        "  (ترجمة غير صحيحة لـ According to)\n        حَسَبُ ",
+        "الشيءِ: قَدْرُه وعددُه، فيقال على الصواب:حَسَبَ ما ",
+        "ذُكر. وليكن عملك بحَسَبِ ذلك: أي على وفاقه وعدده.\n  ",
+        "    "
+       ],
+       "fix": "حَسَبَ",
+       "ref": "F53"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.goal.calls.fix",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F54"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.goal.bookings.title",
+       "excerpt": "الحجوزات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "الحجزات",
+       "ref": "F55"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.search.title.no-structured-data",
+       "excerpt": "مهيكلة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F56"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.jsonld-invalid",
+       "excerpt": "مهيكلة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F57"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.jsonld-issues",
+       "excerpt": "مهيكلة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F58"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.mixed-content-active",
+       "excerpt": "سكربتات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F59"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.mixed-content-active",
+       "excerpt": "سكربت",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F60"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.image-heavy",
+       "excerpt": "كيلوبايت",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F61"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.no-contact-route",
+       "excerpt": "ضع",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F62"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.inp-slow",
+       "excerpt": "السكربتات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F63"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.page-heavy",
+       "excerpt": "والسكربتات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F64"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.console-errors",
+       "excerpt": "سكربت",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F65"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.phone-overflow",
+       "excerpt": "تتمرر",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F66"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.phone-overflow",
+       "excerpt": "الأعرض",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F67"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.browser-failed",
+       "excerpt": "السكربتات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F68"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.arabic-unread",
+       "excerpt": "هذه الصفحات",
+       "message": "agreement: number does not agree",
+       "ref": "F69"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.ai-robots-unreachable",
+       "excerpt": "البحث الذكية",
+       "message": "agreement: gender does not agree",
+       "ref": "F70"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.ai-thin-html",
+       "excerpt": "ضع",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F71"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.ai-thin-html",
+       "excerpt": "السكربتات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F72"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.ai-answer-first",
+       "excerpt": "الفقرة الأولى",
+       "message": "agreement: gender does not agree",
+       "ref": "F73"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.ai-no-jsonld",
+       "excerpt": "مهيكلة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F74"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.ai-no-date",
+       "excerpt": "مهيكل",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F75"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.sec.technical",
+       "excerpt": "الموقع التقنية",
+       "message": "agreement: gender does not agree",
+       "ref": "F76"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.guide.intro",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F77"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.msg.revision-used",
+       "excerpt": "التعديل المشمولتان",
+       "message": "agreement: number does not agree",
+       "ref": "F78"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.form.area.jumeirah",
+       "excerpt": "جميرا",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F79"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.form.area.yas-island",
+       "excerpt": "ياس",
+       "message": "spelling: the lexicon writes this word as يأس",
+       "fix": "يأس",
+       "ref": "F80"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.form.goal.bookings",
+       "excerpt": "حجوزات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F81"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.pages.goal.calls.fix",
+       "excerpt": "ضع",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F82"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.pages.goal.bookings.title",
+       "excerpt": "الحجوزات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F83"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.pages.goal.ai-answers.fix",
+       "excerpt": "العملاء أكثر",
+       "message": [
+        "agreement: plural noun with a masculine singular ",
+        "adjective"
+       ],
+       "ref": "F84"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "5291bbdaa58c84b0b6d19a0a4634b9b11499a9e8a61076683621",
+    "5c498566453a"
+   ],
+   "engineFaults": [
+    {
+     "source": "bilingual",
+     "line": "client.search.title.image-heavy",
+     "excerpt": "KB",
+     "message": "\"KB\" is in the English source and not in the Arabic",
+     "ref": "F1"
+    },
+    {
+     "source": "bilingual",
+     "line": "client.search.form.goal.ai-answers",
+     "excerpt": "AI",
+     "message": "\"AI\" is in the English source and not in the Arabic",
+     "ref": "F2"
+    },
+    {
+     "source": "bilingual",
+     "line": "client.search.pages.goal.ai-answers.fix",
+     "excerpt": "AI",
+     "message": "\"AI\" is in the English source and not in the Arabic",
+     "ref": "F3"
+    },
+    {
+     "source": "bilingual",
+     "line": "client.search.report.ai.line",
+     "excerpt": "AI",
+     "message": "\"AI\" is in the English source and not in the Arabic",
+     "ref": "F4"
+    },
+    {
+     "source": "bilingual",
+     "line": "client.search.report.ai.none",
+     "excerpt": "AI",
+     "message": "\"AI\" is in the English source and not in the Arabic",
+     "ref": "F5"
+    },
+    {
+     "source": "bilingual",
+     "line": "client.search.report.ai.failed",
+     "excerpt": "AI",
+     "message": "\"AI\" is in the English source and not in the Arabic",
+     "ref": "F6"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.search.title.home-unreachable",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F7"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.home-unreachable",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F8"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.redirect-chain",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F9"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.orphan-page",
+       "excerpt": "صفحات في",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"في صفحات\"\n\n      "
+       ],
+       "fix": "في صفحات",
+       "ref": "F10"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.orphan-page",
+       "excerpt": "لا تشير",
+       "message": [
+        "grammar_0010_jazem_la_nahia: \nالفعل المضارع بعد \"لا ",
+        "الناهية\" يأتي مجزوما. أتقصد؟\n\n        \"لا تشر\"\n\n    ",
+        "  "
+       ],
+       "fix": "لا تشر",
+       "ref": "F11"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.sitemap-problems",
+       "excerpt": "أخطاء في",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"في أخطاء\"\n\n      "
+       ],
+       "fix": "في أخطاء",
+       "ref": "F12"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.sitemap-problems",
+       "excerpt": "البروتوكول",
+       "message": "AR_DARJA_REPLACE: لأن البروتوكول كلمة إغريقية",
+       "fix": "العرف",
+       "ref": "F13"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.sitemap-bad-urls",
+       "excerpt": "صفحات في الخريطة",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"في الخريطة صفحات\"\n\n ",
+        "     "
+       ],
+       "fix": "في الخريطة صفحات",
+       "ref": "F14"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.h1-missing",
+       "excerpt": "رئيسي",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"رئيس\"\n      "
+       ],
+       "fix": "رئيس",
+       "ref": "F15"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.h1-multiple",
+       "excerpt": "صفحات فيها",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"فيها صفحات\"\n\n      "
+       ],
+       "fix": "فيها صفحات",
+       "ref": "F16"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.noindex-home",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F17"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.noindex-home",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F18"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.no-structured-data",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F19"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.no-structured-data",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F20"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.mixed-content-active",
+       "excerpt": "سكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "سكر بتات",
+       "ref": "F21"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.mixed-content-active",
+       "excerpt": "كل سكربت",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "كلس كربت",
+       "ref": "F22"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.image-no-size",
+       "excerpt": "أثناء",
+       "message": [
+        "collo_0086_fi_athnaa: \n        ويفضل أن يقال:\n      ",
+        "  \"في أثناء\"\n        \"خلال\"\n        لأن \"أثناء\" ",
+        "ليست ظرفًا ولا مضافة إلى ما تكسب منه الظرفية، ولهذا ",
+        "يجب أن تقترن بحرف الجر، أما خلال فهي ظرفية. جاء في ",
+        "القرآن ﴿فجاسوا خلال الديار﴾[17:5].\n      "
+       ],
+       "fix": "في أثناء",
+       "ref": "F23"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.image-heavy",
+       "excerpt": "كيلوبايت",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "يتكايلوا",
+       "ref": "F24"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.no-contact-route",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F25"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.no-contact-route",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F26"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.no-contact-route",
+       "excerpt": "الرئيسية",
+       "message": [
+        "wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل ",
+        "قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" ",
+        "أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات ",
+        "فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو ",
+        "\"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      "
+       ],
+       "fix": "الرئيسة",
+       "ref": "F27"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.cls-high",
+       "excerpt": "اهتزاز في التخطيط",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"في التخطيط ",
+        "اهتزاز\"\n\n      "
+       ],
+       "fix": "في التخطيط اهتزاز",
+       "ref": "F28"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.cls-high",
+       "excerpt": "أثناء",
+       "message": [
+        "collo_0086_fi_athnaa: \n        ويفضل أن يقال:\n      ",
+        "  \"في أثناء\"\n        \"خلال\"\n        لأن \"أثناء\" ",
+        "ليست ظرفًا ولا مضافة إلى ما تكسب منه الظرفية، ولهذا ",
+        "يجب أن تقترن بحرف الجر، أما خلال فهي ظرفية. جاء في ",
+        "القرآن ﴿فجاسوا خلال الديار﴾[17:5].\n      "
+       ],
+       "fix": "في أثناء",
+       "ref": "F29"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.inp-slow",
+       "excerpt": "السكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "السكر بتات",
+       "ref": "F30"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.page-heavy",
+       "excerpt": "والسكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "والسكر بتات",
+       "ref": "F31"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.console-errors",
+       "excerpt": "سكربت",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ستربك",
+       "ref": "F32"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.console-errors",
+       "excerpt": "أصلح",
+       "message": [
+        "verb_256_SlH_AkhTA2: يفضل أن يقال:\n        \"أصحّح\"\n ",
+        "     "
+       ],
+       "fix": "أصحّح",
+       "ref": "F33"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.phone-overflow",
+       "excerpt": "الأعرض",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ألأغرض",
+       "ref": "F34"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.browser-failed",
+       "excerpt": "السكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "السكر بتات",
+       "ref": "F35"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.ai-thin-html",
+       "excerpt": "صفحات فيها",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"فيها صفحات\"\n\n      "
+       ],
+       "fix": "فيها صفحات",
+       "ref": "F36"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.ai-thin-html",
+       "excerpt": "السكربتات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "السكر بتات",
+       "ref": "F37"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.title.ai-answer-first",
+       "excerpt": "الفقرة",
+       "message": [
+        "AR_HOMOPHONES_REPLACE:  لأن \"الفِقْر ة\" جزء من ",
+        "موضوع، أما \"الفَقَرة\" فواحدة من عظام سلسلة الظهر، ",
+        "وتجمع \"فِقْرة\" على فِقْرات وتجمع فَقَرة على فَقَرات"
+       ],
+       "fix": "الفَقَرة",
+       "ref": "F38"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.fix.ai-answer-first",
+       "excerpt": "أقل من 70 كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"أقل من 70 كلمة\", \"أقل من ",
+        "70 كلمتة\", \"أقل من 70 لمة\", \"أقل من 70 لمتة\"\n       ",
+        " \"أقل من 70 بصفة لمة\"\n\n      "
+       ],
+       "fix": "أقل من 70 كلمة",
+       "ref": "F39"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.owner.seo-specialist",
+       "excerpt": "أخصائي",
+       "message": [
+        "worduse_0065_akhiSaI: \n        ويفضل أن يقال ",
+        "اختصاصي.\n        \"اختصاصي\"\n      "
+       ],
+       "fix": "اختصاصي",
+       "ref": "F40"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.owner.cro-specialist",
+       "excerpt": "أخصائي",
+       "message": [
+        "worduse_0065_akhiSaI: \n        ويفضل أن يقال ",
+        "اختصاصي.\n        \"اختصاصي\"\n      "
+       ],
+       "fix": "اختصاصي",
+       "ref": "F41"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.guide.intro",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F42"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pack.readme",
+       "excerpt": "كل ما",
+       "message": [
+        "AR_SIMPLE_REPLACE: تُوصل \"ما\" المصدرية ب \"كل\" ",
+        "المنصوبة على الظرفية"
+       ],
+       "fix": "كلّما",
+       "ref": "F43"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.err.no-area",
+       "excerpt": "على الأقل",
+       "message": "AR_SIMPLE_REPLACE: الأنسب حرف الجر \"في\"",
+       "fix": "في الأقل",
+       "ref": "F44"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.err.no-goal",
+       "excerpt": "على الأقل",
+       "message": "AR_SIMPLE_REPLACE: الأنسب حرف الجر \"في\"",
+       "fix": "في الأقل",
+       "ref": "F45"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.area.umm-al-quwain",
+       "excerpt": "القيوين",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "القويين",
+       "ref": "F46"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.area.downtown-dubai",
+       "excerpt": "وسط",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن \"وَسْطَ\" ظرف بمعنى \"بين\" ",
+        "والوَسَط هو المعتدل من كل شيء، وما بين طرفي الشيء"
+       ],
+       "fix": "وَسَط",
+       "ref": "F47"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.area.jumeirah",
+       "excerpt": "جميرا",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "خميرا",
+       "ref": "F48"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.area.yas-island",
+       "excerpt": "ياس",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "يأس",
+       "ref": "F49"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.form.goal.bookings",
+       "excerpt": "حجوزات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "كجوزات",
+       "ref": "F50"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.title",
+       "excerpt": "صفحات للكتابة",
+       "message": [
+        "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  بالبيت\" ",
+        "تصبح \"بالبيت كتاب\"\n\n: \"للكتابة صفحات\"\n\n      "
+       ],
+       "fix": "للكتابة صفحات",
+       "ref": "F51"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.lead",
+       "excerpt": "يحتاجها",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "يجتاحها",
+       "ref": "F52"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.lead",
+       "excerpt": "بحسب",
+       "message": [
+        "worduse_0067_bihasabi: \n        ويفضل أن يقال:\n     ",
+        "   \"حَسَبَ\"\n        \"تَبَعاً لـِ\"\n        \"طِبْقاً ",
+        "لـِ\"\n        \"وَفْقاً لـِ\"\n        \"بمقتضى\"\n        ",
+        "\"بمُوْجب\"\n        \"بناءً على\"\n        \"استناداً ",
+        "إلى\"\n        \"عملاً بـ\"\n        \"انطلاقاً من\"\n      ",
+        "  (ترجمة غير صحيحة لـ According to)\n        حَسَبُ ",
+        "الشيءِ: قَدْرُه وعددُه، فيقال على الصواب:حَسَبَ ما ",
+        "ذُكر. وليكن عملك بحَسَبِ ذلك: أي على وفاقه وعدده.\n  ",
+        "    "
+       ],
+       "fix": "حَسَبَ",
+       "ref": "F53"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.goal.calls.fix",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F54"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.search.pages.goal.bookings.title",
+       "excerpt": "الحجوزات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "الحجزات",
+       "ref": "F55"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.search.title.no-structured-data",
+       "excerpt": "مهيكلة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F56"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.jsonld-invalid",
+       "excerpt": "مهيكلة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F57"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.jsonld-issues",
+       "excerpt": "مهيكلة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F58"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.mixed-content-active",
+       "excerpt": "سكربتات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F59"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.mixed-content-active",
+       "excerpt": "سكربت",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F60"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.image-heavy",
+       "excerpt": "كيلوبايت",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F61"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.no-contact-route",
+       "excerpt": "ضع",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F62"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.inp-slow",
+       "excerpt": "السكربتات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F63"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.page-heavy",
+       "excerpt": "والسكربتات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F64"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.console-errors",
+       "excerpt": "سكربت",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F65"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.phone-overflow",
+       "excerpt": "الهاتف أفقيًا",
+       "message": "agreement: number does not agree",
+       "ref": "F66"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.phone-overflow",
+       "excerpt": "الأعرض",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F67"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.browser-failed",
+       "excerpt": "السكربتات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F68"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.arabic-unread",
+       "excerpt": "هذه الصفحات",
+       "message": "agreement: number does not agree",
+       "ref": "F69"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.ai-robots-unreachable",
+       "excerpt": "البحث الذكية",
+       "message": "agreement: gender does not agree",
+       "ref": "F70"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.ai-thin-html",
+       "excerpt": "ضع",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F71"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.ai-thin-html",
+       "excerpt": "السكربتات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F72"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.ai-answer-first",
+       "excerpt": "الفقرة الأولى",
+       "message": "agreement: gender does not agree",
+       "ref": "F73"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.title.ai-no-jsonld",
+       "excerpt": "مهيكلة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F74"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.fix.ai-no-date",
+       "excerpt": "مهيكل",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F75"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.sec.technical",
+       "excerpt": "الموقع التقنية",
+       "message": "agreement: gender does not agree",
+       "ref": "F76"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.guide.intro",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F77"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.msg.revision-used",
+       "excerpt": "التعديل المشمولتان",
+       "message": "agreement: number does not agree",
+       "ref": "F78"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.form.area.jumeirah",
+       "excerpt": "جميرا",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F79"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.form.area.yas-island",
+       "excerpt": "ياس",
+       "message": "spelling: the lexicon writes this word as يأس",
+       "fix": "يأس",
+       "ref": "F80"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.form.goal.bookings",
+       "excerpt": "حجوزات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F81"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.pages.goal.calls.fix",
+       "excerpt": "ضع",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F82"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.pages.goal.bookings.title",
+       "excerpt": "الحجوزات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F83"
+      },
+      {
+       "source": "camel",
+       "line": "client.search.pages.goal.ai-answers.fix",
+       "excerpt": "العملاء أكثر",
+       "message": [
+        "agreement: plural noun with a masculine singular ",
+        "adjective"
+       ],
+       "ref": "F84"
       }
      ]
     }
