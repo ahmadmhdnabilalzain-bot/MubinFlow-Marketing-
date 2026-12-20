@@ -553,8 +553,6 @@
     },
     "money": {
       "each": "{n} at {price} each",
-      "net": "Before VAT",
-      "vat": "VAT",
       "credit": "Study fee already paid",
       "total": "Total",
       "seoNote": "SEO: Ranking in",
@@ -892,8 +890,6 @@
       "paid": "Paid. Your work has opened.",
       "invoices": "Invoices",
       "total": "Total (AED)",
-      "vat": "VAT {rate}%",
-      "net": "Net (AED)",
       "held": "Work that spends is on hold until this package is paid.",
       "start": "The day your plan starts",
       "days": "How many days it runs",
@@ -1243,6 +1239,17 @@
       "home": "Back to my work"
     }
   },
+  "payFirst": {
+    "title": "Payment opens the design work",
+    "why": "You pay the full amount once, after you confirm the brief.",
+    "opens": "No concept is made for you before it is paid.",
+    "ready": "Your brief is confirmed. Pay in full to open the work.",
+    "action": "Pay the full amount",
+    "waits": "Nothing after payment starts until it is paid.",
+    "brief-not-confirmed": "Confirm your brief first. Then we ask for payment.",
+    "payments-off": "Payment is not open yet. Your order waits here.",
+    "no-price": "The price is not set yet. Your order waits here."
+  },
   "appConcepts": {
     "title": "Choose your direction",
     "lead": "Five ideas for your website, each drawn as a full page.",
@@ -1270,7 +1277,8 @@
     "locked": "Your concept is locked. Changes stay within it.",
     "changeLeft": "You can still change your pick: {time} left.",
     "change": "Change my pick",
-    "errLocked": "Your concept is locked. Changes stay within it."
+    "errLocked": "Your concept is locked. Changes stay within it.",
+    "errChat": "The chat is not available just now. Please try again soon."
   },
   "appBrief": {
     "title": "Your brief",
@@ -1363,5 +1371,14 @@
   "appServiceChat": {
     "soonTitle": "Not open to order yet",
     "soon": "{name} is not open to order yet. We will tell you when it is."
+  },
+  "appConceptChat": {
+    "title": "Talk to us about the ideas",
+    "lead": "Not sure yet? Tell us what you feel and we shape one idea.",
+    "agent": "Account manager",
+    "you": "You",
+    "pending": "We said back one change. Say yes if it is right.",
+    "say": "Your message",
+    "send": "Send"
   }
 }

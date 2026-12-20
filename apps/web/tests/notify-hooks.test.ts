@@ -130,3 +130,12 @@ describe("the flow watcher tells of what is new", () => {
     expect(out.released).toBe(0);
   });
 });
+
+describe("the runner's reading of an intake's answers", () => {
+  it("is the app's own (parseNotes)", async () => {
+    const { parseNotes } = await import("../src/server/data/mine-notes");
+    const { answersIn } = await import("../src/server/notify-hooks");
+    const text = "Where: Dubai\nAnswer a.b: yes\nfree\nAnswer c: \nmore";
+    expect(answersIn(text)).toEqual(parseNotes(text).answers);
+  });
+});

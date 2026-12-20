@@ -16,7 +16,7 @@ const back = (q: Record<string, string>) =>
 export async function sendCode(form: FormData) {
   const w = await signupWorld();
   const email = text(form, "email");
-  if (signupWait("start", email, clientIp(await headers()))) {
+  if (await signupWait("start", email, clientIp(await headers()))) {
     return back({ error: "too-many" });
   }
   const r = await w.flow.start(email);
@@ -28,7 +28,7 @@ export async function sendCode(form: FormData) {
 export async function checkCode(form: FormData) {
   const w = await signupWorld();
   const proof = text(form, "proof");
-  if (signupWait("check", proof, clientIp(await headers()))) {
+  if (await signupWait("check", proof, clientIp(await headers()))) {
     return back({ step: "code", proof, error: "too-many" });
   }
   const r = await w.flow.confirm(proof, text(form, "code"));

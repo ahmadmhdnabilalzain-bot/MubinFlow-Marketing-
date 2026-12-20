@@ -53,6 +53,7 @@
           "when": "the job upgrades an existing website",
           "whenId": "site-is-upgrade", "holdsWhen": "client" }
       ],
+      "needsPaid": true,
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
@@ -81,6 +82,7 @@
         { "artifact": "website-brief", "status": "signed-off" }
       ],
       "needsBrandSource": true,
+      "needsPaid": true,
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
@@ -89,6 +91,7 @@
     },
     "concept-preview": {
       "needs": [{ "artifact": "council-record", "status": "signed-off" }],
+      "needsPaid": true,
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
@@ -109,6 +112,7 @@
           "whenId": "brand-guidelines-ordered", "holdsWhen": "client" }
       ],
       "needsBrandSource": true,
+      "needsPaid": true,
       "cadence": "once",
       "clientApproval": "none",
       "release": false,

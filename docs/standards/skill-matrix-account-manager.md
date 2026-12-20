@@ -241,7 +241,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   paid, a pending, a failed and a provider-reversed charge (we issue no
   refund, 4no); age an invoice.
 - Measured by: engine money-views and billing-rules tests; signup
-  and pay-telr tests.
+  and pay-stripe tests.
 - Pass line: net plus tax equals gross to the fil; a paid charge never
   changes state; an invoice at day 15 opens an escalation.
 - State: partly built
@@ -249,12 +249,12 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   packages/engine/src/marketing/billing-rules.ts,
   packages/engine/tests/marketing/billing-rules.test.ts,
   packages/signup/src/invoice.ts,
-  packages/pay-telr/src/verify.ts
+  packages/pay-stripe/src/index.ts
 - Taught in: terms, invoices and late payment in `commercial-basics.md`; payment
   customs in `uae.md`; the day-15 escalation in `escalation-talks.md`. The chase
   wording itself is not taught.
-- Gap: arithmetic and states are proven (signup 21, pay-telr 28
-  tests pass, 1 skipped); no payment was taken on a live account; no
+- Gap: arithmetic and states are proven (signup
+  and pay-stripe tests pass); no payment was taken on a live account; no
   tool writes the chase wording; the day-15 link to AM07 is by hand.
 
 ### AM12. The UAE campaign calendar with the client

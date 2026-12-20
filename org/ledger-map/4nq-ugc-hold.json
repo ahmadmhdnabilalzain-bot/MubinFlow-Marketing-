@@ -8,7 +8,6 @@
       "packages/contract/tests/marketing-product-ugc.test.ts",
       "packages/engine/tests/marketing/ugc-rules.test.ts",
       "packages/pay-stripe/tests/hold.test.ts",
-      "packages/pay-telr/tests/hold.test.ts",
       "packages/signup/tests/hold.test.ts",
       "packages/marketing/src/marketing/services/billing-ugc.ts",
       "lab/w-pay-hold-monthly/live-run.txt",
