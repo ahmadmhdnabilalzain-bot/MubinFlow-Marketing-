@@ -57,8 +57,9 @@ export type ClientApiPorts = {
     ready: boolean; notice: string | null;
     turns: { from: string; text: string }[] } | null>;
   /** Sends one word of the chat: a reply, or the confirming word. */
-  say(seat: ApiSeat, client: string, kind: "reply" | "confirm",
-    text: string): Promise<{ ok: boolean; code?: string | undefined;
+  say(seat: ApiSeat, client: string,
+    kind: "reply" | "confirm" | "approve", text: string):
+    Promise<{ ok: boolean; code?: string | undefined;
     message?: string | undefined }>;
   notes(seat: ApiSeat, client: string): Rd<{ where: string;
     notes: string }>;
@@ -73,4 +74,27 @@ export type ClientApiPorts = {
     items: { id: string; kind: string; title: string; body: string;
       url: string; at: string; read: boolean }[] }>;
   markRead(seat: ApiSeat, client: string): Rd<true>;
+  /** The concept previews of an order and the client's pick. */
+  concepts(seat: ApiSeat, client: string, order: string):
+  Rd<ConceptsRead>;
+  /** Files the client's own pick; refused for anyone else. */
+  pickConcept(seat: ApiSeat, client: string, order: string,
+    pick: { concept: string; comments: string }): Rd<true>;
+  /** Asks for one more set of five (once for an order). */
+  moreConcepts(seat: ApiSeat, client: string, order: string,
+    why: string): Rd<true>;
+  /** The brief as the chat holds it, in plain words. */
+  brief(seat: ApiSeat, client: string): Rd<BriefRead>;
 };
+
+export type ConceptsRead = { order: string; job: string | null;
+  more: "available" | "asked" | "used" | "unavailable";
+  /** The previews seen; none while the order is unpaid or a new set
+   * is awaited. */
+  concepts: { id: string; headline: { en: string; ar: string };
+    image: string }[];
+  pick: { concept: string; comments: string; at: string;
+    by: string } | null };
+export type BriefRead = { state: "none" | "drafting" | "ready"
+  | "approved"; make: string[]; pages: string[]; languages: string[];
+  vision: string; approvedAt: string | null };

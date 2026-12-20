@@ -51,6 +51,84 @@ describe("every endpoint", () => {
   });
 });
 
+describe("concepts, pick and brief (LEDGER 4qp)", () => {
+  it("concepts: 200 with five, 404 for another client's order", async () => {
+    const o = await call("concepts", A, { id: "ord-a" });
+    expect(o.status).toBe(200);
+    const body = o.body as { state: string; concepts: unknown[] };
+    expect(body.state).toBe("ready");
+    expect(body.concepts).toHaveLength(5);
+    expect((await call("concepts", A, { id: "ord-b" })).status).toBe(404);
+    expect((await call("concepts", null, { id: "ord-a" })).status)
+      .toBe(401);
+  });
+  it("pick: 200 once, then 409; the actor is the client", async () => {
+    const ports = fakePorts();
+    const r = ROUTES.find((x) => x.id === "pick")!;
+    const body = { concept: "c3", comments: "the colours" };
+    const one = await r.run!(ports, A, { id: "ord-a", body });
+    expect(one.status).toBe(200);
+    expect(ports.picks).toEqual([{ client: "a", actor: "client",
+      concept: "c3" }]);
+    const two = await r.run!(ports, A, { id: "ord-a", body });
+    expect(two.status).toBe(409);
+  });
+  it("pick: operator, member and other clients cannot pick",
+    async () => {
+    const ports = fakePorts();
+    const r = ROUTES.find((x) => x.id === "pick")!;
+    const body = { concept: "c1" };
+    const op = await r.run!(ports, seatOf(null, "operator"),
+      { id: "ord-a", body });
+    expect(op.status).toBe(403);
+    // another client's seat finds no such order: it can see none of ours
+    const other = await r.run!(ports, B, { id: "ord-a", body });
+    expect(other.status).toBe(404);
+    const member = await r.run!(ports, seatOf("a", "client-member"),
+      { id: "ord-a", body });
+    expect(member.status).toBe(403);
+    expect(ports.picks).toEqual([]);
+  });
+  it("pick: 400 for a bad body or a concept not shown", async () => {
+    const r = ROUTES.find((x) => x.id === "pick")!;
+    const bad = await r.run!(fakePorts(), A, { id: "ord-a",
+      body: { concept: "C 1" } });
+    expect(bad.status).toBe(400);
+    const no = await r.run!(fakePorts(), A, { id: "ord-a",
+      body: { concept: "c9" } });
+    expect(no.status).toBe(400);
+  });
+  it("more: once for an order, never for others (LEDGER 4rf)",
+    async () => {
+      const ports = fakePorts();
+      const r = ROUTES.find((x) => x.id === "concepts-more")!;
+      const body = { why: "not our style" };
+      expect((await r.run!(ports, A, { id: "ord-a", body })).status)
+        .toBe(200);
+      expect((await r.run!(ports, A, { id: "ord-a", body })).status)
+        .toBe(409);
+      const op = seatOf(null, "operator");
+      expect((await r.run!(ports, op, { id: "ord-a", body })).status)
+        .toBe(403);
+      const member = seatOf("a", "client-member");
+      expect((await r.run!(ports, member, { id: "ord-a", body }))
+        .status).toBe(403);
+      const read = ROUTES.find((x) => x.id === "concepts")!;
+      const o = await read.run!(ports, A, { id: "ord-a" });
+      expect(o.body).toMatchObject({ state: "more-asked",
+        more: "asked" });
+    });
+  it("brief: read back and one click to approve", async () => {
+    const b = await call("brief", A);
+    expect(b.body).toMatchObject({ state: "ready",
+      languages: ["English", "Arabic"] });
+    const ports = fakePorts();
+    const r = ROUTES.find((x) => x.id === "brief-approve")!;
+    expect((await r.run!(ports, A, {})).status).toBe(200);
+    expect(ports.said).toEqual(["approve:"]);
+  });
+});
+
 describe("seat isolation", () => {
   it("a client never reads another's: ids come from the seat", async () => {
     const a = await call("questions", A);
