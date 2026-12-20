@@ -27,7 +27,8 @@ try {
   const args = ["tools/app-judge.mjs", "--base", app.url, "--routes",
     "/client/messages,/client/messages?piece=search/S1", "--out",
     mkdtempSync(path.join(tmpdir(), "judge-out-")),
-    ...jar.flatMap((c) => ["--cookie", `${c.name}=${c.value}`])];
+    ...jar.flatMap((c: { name: string; value: string }) =>
+      ["--cookie", `${c.name}=${c.value}`])];
   const r = spawnSync("node", args, { cwd: path.join(WEB, "../.."),
     encoding: "utf8", timeout: 900_000 });
   console.log(r.stdout + r.stderr);
