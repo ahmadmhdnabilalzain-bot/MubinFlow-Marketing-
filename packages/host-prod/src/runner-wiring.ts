@@ -8,6 +8,7 @@ import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { filesIn, loadTools } from "./runner-orders";
 import { searchWiring, type Ask } from "./search-doors";
+import { gscOf } from "./search-gsc";
 import type { RunnerWiring } from "./runner-steps";
 import { logoWiring } from "./logo-wiring";
 import { httpsMailTransport } from "./mail-transport";
@@ -154,7 +155,8 @@ Promise<RunnerWiring> {
   const ask = env.MARKETING_SEARCH_OUT ? await askOf(env)
     .catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
-    out: env.MARKETING_SEARCH_OUT! }), open: openSearch(h) } : undefined;
+    out: env.MARKETING_SEARCH_OUT!, now: h.time.iso, gsc: gscOf(h) }),
+  open: openSearch(h) } : undefined;
   const schedule = await registerSchedule(h).catch(() => undefined);
   const mail = httpsMailTransport(env);
   await sayWhat(h, env, tools, mail);

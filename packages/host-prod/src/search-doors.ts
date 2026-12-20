@@ -15,6 +15,7 @@ import type {
   SearchOrder, SearchPorts, SearchRules,
 } from "@payroll/marketing-worker-service";
 import type { SearchWiring } from "./order-machines";
+import { reportFacts, type FactsOpts, type GscDoor } from "./search-facts";
 import {
   memoryFixLog, type FixDoor, type FixLog, type FixPorts,
 } from "../../worker-service/src/search-fixes";
@@ -94,7 +95,10 @@ export function verdictOf(text: string): { verdict: "approved" | "returned";
 }
 
 export type DoorOpts = { ask: Ask; out: string; maxPages?: number;
-  gapMs?: number };
+  gapMs?: number;
+  /** The clock, and the doors the month report reads its figures from
+   * (SEO-L3): Search Console when connected, and the trade names. */
+  now?: () => string; gsc?: GscDoor; names?: FactsOpts["names"] };
 
 /** The ports of the search machine over the real audits and the door. */
 export function searchDoors(o: DoorOpts): SearchPorts {
@@ -125,13 +129,23 @@ export function searchDoors(o: DoorOpts): SearchPorts {
         writeFileSync(path.join(d, path.basename(n)), t);
       }
     },
+    facts: reportFacts({ ask: o.ask, now: o.now
+      ?? (() => new Date().toISOString()),
+    ...(o.gsc ? { gsc: o.gsc } : {}),
+    ...(o.names ? { names: o.names } : {}) }),
     report: async (order) => o.ask({ role: "marketing-analyst",
       system: "You write the monthly search and AI-visibility report for "
         + "a client in two short plain paragraphs, English then Arabic. "
-        + "Use only the facts given.",
+        + "Use only the facts given. A figure that is not in the facts "
+        + "was not read: never estimate or invent one, and say that it "
+        + "is not available.",
       task: JSON.stringify({ site: order.site, done: order.done,
         changes: order.set?.items.length ?? 0,
-        ...(order.brief ? { brief: order.brief } : {}) }) }),
+        pages: order.set?.pages?.length ?? 0,
+        ...(order.brief ? { brief: order.brief } : {}),
+        searchConsole: order.facts?.searchConsole
+          ?? { state: "not-connected" },
+        answers: order.facts?.answers ?? { state: "none" } }) }),
   };
 }
 

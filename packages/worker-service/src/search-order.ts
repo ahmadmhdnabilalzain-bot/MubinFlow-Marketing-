@@ -10,6 +10,10 @@ import {
   deliveryZip, searchLine, searchPreviewLink, show, watchSilence,
 } from "./search-client";
 import {
+  ANSWER_CHECKS_PER_MONTH, figuresOf, noFacts, type ReportFacts,
+  type SearchPlan,
+} from "./search-report";
+import {
   changeSetOf, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
 } from "./search-set";
@@ -48,6 +52,10 @@ export type SearchOrder = {
   done: string[]; paid: boolean; findings: FindingIn[];
   set?: ChangeSet; returns: number; pack?: Record<string, string>;
   stuck?: string;
+  /** What one month of this order includes (the AI-answer checks). */
+  plan?: SearchPlan;
+  /** What the month report was made from: read, never made up. */
+  facts?: ReportFacts;
   /** The client's steps (4ry): when the preview began to wait, whether
    * its one reminder went, which preview this is, the revision rounds used,
    * and who approved it. */
@@ -60,7 +68,8 @@ export type SearchOrder = {
 
 export const newOrder = (id: string, client: string, site: string,
   monthly: boolean, brief?: SearchBrief): SearchOrder => ({ id, client,
-  site, monthly, ...(brief ? { brief } : {}), done: [], paid: false,
+  site, monthly, ...(brief ? { brief } : {}),
+  plan: { answerChecks: ANSWER_CHECKS_PER_MONTH }, done: [], paid: false,
   findings: [], returns: 0, attempts: {}, log: [], reminded: false,
   stage: "first", revised: 0 });
 
@@ -86,6 +95,10 @@ export interface SearchPorts {
    * the set is made again from the findings. */
   revise?(set: ChangeSet, notes: string[]): Promise<ChangeSet>;
   report?(order: SearchOrder): Promise<string>;
+  /** Reads the month's figures for the report: Search Console when the
+   * client has connected it, and the AI-answer check, capped by the
+   * plan. Absent: the report shows no figure and says so. */
+  facts?(order: SearchOrder): Promise<ReportFacts>;
 }
 
 /** The step that runs next, or null when the order is whole. */
@@ -139,7 +152,7 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
     const asked = o.request && o.set ? o.set : null;
     o.set = asked && p.revise ? await p.revise(asked, [o.request!])
       : back && p.revise ? await p.revise(back, back.approval!.notes)
-        : changeSetOf(o.site, at, o.findings);
+        : changeSetOf(o.site, at, o.findings, o.brief);
     delete o.request;
     const bad = setProblems(o.set);
     if (bad.length > 0) throw new Error(bad.join("; "));
@@ -158,7 +171,11 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
       searchLine("delivery"), at, searchPreviewLink(o));
   } else if (s.id === "monthly-report") {
     if (!o.monthly || !p.report) throw new Error("no report sold");
+    // read once: a retried step never asks the model again (the cap)
+    o.facts ??= p.facts ? await p.facts(o) : noFacts();
     o.log.push(await p.report(o));
+    const fig = figuresOf(o.facts);
+    o.log.push(`${fig.en}\n\n${fig.ar}`);
   }
   return true;
 }

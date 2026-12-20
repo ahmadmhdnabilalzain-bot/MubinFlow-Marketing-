@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  changeSetOf, levelOfGeo, packFiles, setProblems, unwritten,
+  changeSetOf, levelOfGeo, packFiles, pagesOf, setProblems, unwritten,
   type ChangeSet, type FindingIn,
 } from "../src/search-set";
 import { RULES } from "../../site-audit/src/rules";
@@ -78,5 +78,54 @@ describe("planted faults are refused", () => {
   });
   it("a finding with no words is reported, not dropped silently", () => {
     expect(unwritten([f("brand-new-rule")])).toEqual(["brand-new-rule"]);
+  });
+});
+
+describe("pages to write (SEO-L2)", () => {
+  const brief = { sector: "food", areas: ["dubai", "sharjah"],
+    goals: ["enquiries", "ai-answers"] };
+  const site = "https://client.example/";
+  it("is one page per area and one per goal, from the brief", () => {
+    const pages = pagesOf(brief);
+    expect(pages.map((p) => p.id)).toEqual(["area-dubai", "area-sharjah",
+      "goal-enquiries", "goal-ai-answers"]);
+    expect(pages[0]!.title.en).toBe("Food and drink in Dubai");
+    expect(pages[1]!.title.en).toBe("Food and drink in Sharjah");
+    expect(pages[2]!.fix.en).toContain("enquiry form");
+  });
+  it("leaves out an area or goal the store has no words for", () => {
+    const odd = { ...brief, areas: ["dubai", "paris"], goals: ["fame"] };
+    expect(pagesOf(odd).map((p) => p.id)).toEqual(["area-dubai"]);
+  });
+  it("is in the change set beside the fixes, and alone on a clean "
+    + "site", () => {
+    const s = changeSetOf(site, "2026-12-20", [f("title-missing", "high")],
+      brief);
+    expect(s.pages).toHaveLength(4);
+    expect(setProblems(s)).toEqual([]);
+    const clean = changeSetOf(site, "2026-12-20", [], brief);
+    expect(clean.items).toEqual([]);
+    expect(setProblems(clean)).toEqual([]);
+  });
+  it("is absent with no brief (the chat path)", () => {
+    const s = changeSetOf(site, "2026-12-20", [f("title-missing", "high")]);
+    expect(s.pages ?? []).toEqual([]);
+  });
+  it("is written in the pack, English and Arabic", () => {
+    const files = packFiles(changeSetOf(site, "2026-12-20",
+      [f("title-missing", "high")], brief));
+    for (const lang of ["en", "ar"]) {
+      const md = files[`change-set.${lang}.md`]!;
+      expect(md).toContain("Pages to write");
+      expect(md).toContain("Food and drink in Dubai");
+      expect(md).toContain("A questions and answers page");
+    }
+    expect(files["guide.en.md"]).toContain("Food and drink in Sharjah");
+  });
+  it("is refused when a page has no Arabic words in the store", () => {
+    const s = changeSetOf(site, "2026-12-20", [f("title-missing", "high")],
+      brief);
+    s.pages![0]!.needs.push("pages.nowhere.title");
+    expect(setProblems(s).join()).toContain("area-dubai");
   });
 });

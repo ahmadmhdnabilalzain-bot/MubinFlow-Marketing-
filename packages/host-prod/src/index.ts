@@ -50,6 +50,9 @@ export { machinesOf, orderStarter, type OrderMachine,
 export { allOrderWatch, socialWatch, searchWatch } from "./order-watch";
 export { searchDoors, searchWiring, verdictOf,
   type Ask, type DoorOpts } from "./search-doors";
+export { gscDoor, gscOf, GOOGLE_APP_SECRETS } from "./search-gsc";
+export { agreedQuestions, namedIn, reportFacts, siteNames,
+  type FactsOpts, type GscDoor } from "./search-facts";
 export { askOf, searchRules } from "./runner-wiring";
 export {
   registerSchedule, scheduleWiringOf, type ScheduleWiring,

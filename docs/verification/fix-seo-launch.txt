@@ -1,0 +1,70 @@
+FIX-SEO-LAUNCH: the search service's launch gaps (live walk, 20 Dec 2026)
+
+What ran: tests/journeys/seo-launch.test.ts on the production door
+(host-prod machines, the real store, a signed Stripe event, the real
+site audit over HTTP to a small site on this machine, the real order
+watch and runOrderRules), English and Arabic. Stood in (recorded): the
+approving seat's judgement and the report writer's text, because the
+owner's judging hold is on (4oj, 4ok): the one real door call tried
+(see "Real door" below) stops at the draft (4ts). Nothing published,
+nobody contacted, no paid rank tool.
+
+Printed story of the walk (GU_PROOF_FILE):
+
+[en] sign-up by e-mail code ok; SEO and GEO chosen; order demo-bakery-7fda3a-2026-12-20-45d
+[en] form: site, sector food, areas dubai + sharjah, goals enquiries + ai-answers; bad entries and a second filing refused; the order holds the brief and waits for payment
+[en] signed payment verified; start unit: {"state":"done","result":{"started":"demo-bakery-7fda3a-2026-12-20-45d"}}
+[en] audit read: 3 findings, 3 changes in the plan; steps: brief > readback > payment > audit-technical > audit-onpage > audit-local > audit-geo > change-set > approval > preview
+[en] plan (en): No Arabic pages found; robots.txt could not be read; No sitemap found
+[en] pages to write (en): Food and drink in Dubai; Food and drink in Sharjah; A page that brings enquiries; A questions and answers page
+[en] preview mailed (en): "Your change set is ready to read. Sign in to see it, then approve it or send your comments. You have" link /client/messages?piece=search%2Fdemo-bakery-7fda3a-2026-12-20-45d
+[en] revision round used: 1; second preview mailed
+[en] approved by the client; pack of 6 files, zip search-pack.zip
+[en] month report: Search Console not connected, said plainly with no figure; AI-answer check 2 questions asked, named in 0
+[en] every one of 6 lines the client was sent reads in en
+[en] renewal notice for the next period: by the runner's step, 0 22 days before the end, 1 7 days before it (once)
+[en] order rules at the end: []
+[ar] sign-up by e-mail code ok; SEO and GEO chosen; order demo-bakery-964fc1-2026-12-20-45d
+[ar] form: site, sector food, areas dubai + sharjah, goals enquiries + ai-answers; bad entries and a second filing refused; the order holds the brief and waits for payment
+[ar] signed payment verified; start unit: {"state":"done","result":{"started":"demo-bakery-964fc1-2026-12-20-45d"}}
+[ar] audit read: 3 findings, 3 changes in the plan; steps: brief > readback > payment > audit-technical > audit-onpage > audit-local > audit-geo > change-set > approval > preview
+[ar] plan (ar): No Arabic pages found; robots.txt could not be read; No sitemap found
+[ar] pages to write (ar): Food and drink in Dubai; Food and drink in Sharjah; A page that brings enquiries; A questions and answers page
+[ar] preview mailed (ar): "Your change set is ready to read. Sign in to see it, then approve it or send your comments. You have" link /client/messages?piece=search%2Fdemo-bakery-964fc1-2026-12-20-45d
+[ar] revision round used: 1; second preview mailed
+[ar] approved by the client; pack of 6 files, zip search-pack.zip
+[ar] month report: Search Console not connected, said plainly with no figure; AI-answer check 2 questions asked, named in 0
+[ar] every one of 6 lines the client was sent reads in ar
+[ar] renewal notice for the next period: by the runner's step, 0 22 days before the end, 1 7 days before it (once)
+[ar] order rules at the end: []
+[ar] BREAK SEO-L1 21 client lines are served in English: the group has no Arabic gate record
+
+Items
+SEO-L2 FIXED  pages to write: packages/worker-service/src/search-set.ts
+              (pagesOf, changeSetOf, setProblems, packFiles); client
+              lines in org/client-arabic/{en,ar}.json group search.
+SEO-L3 FIXED  month report facts: worker-service/src/search-report.ts,
+              host-prod/src/search-facts.ts, search-gsc.ts,
+              search-doors.ts (report, facts). Not connected: said
+              plainly, no figure. AI-answer check: 2 questions in this
+              walk (one per area), cap 5 a month in the order's plan.
+SEO-L4 FIXED  host-prod/src/runner-renewal.ts: every service sold by
+              the period (SEO, social, paid social, paid search).
+SEO-L5 DONE   apps/web/src/app/start/seo/words.ts now reads group
+              search; no Arabic letters in the page's code.
+SEO-L1 OPEN   the gate cannot run (see below); the Arabic walk still
+              holds the break exactly while the record is missing.
+
+Arabic gate (done-when 4): NOT RUN. `node tools/arabic-gate.mjs run
+client:search --job INT-seo-launch` is refused by the owner's judging
+hold (org/judging-hold.json held: true, 4oj, 4ok): "seat exited 1:
+judging is held by the owner ... (no owner lift: liftedBy)". No
+override was used. The local checkers were set up on this machine
+(LanguageTool, CAMeL with its data) and ran; the held record was
+removed. `npm run arabic` is 0 findings (1961 lines).
+
+Real door: one Sonnet call through the knowledge door for the AI-answer
+question "best food and drink options in Dubai": refused at the draft,
+"review held (4ts): the draft is not final". The call was metered in
+internal/INT-seo-launch/usage.jsonl.
+Spend: USD 0.53 (one call), cap USD 5, job INT-seo-launch.
