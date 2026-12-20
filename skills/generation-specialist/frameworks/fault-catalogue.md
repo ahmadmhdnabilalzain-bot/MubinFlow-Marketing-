@@ -16,7 +16,7 @@ carry it.
    or holding one simple object; never a fine action (pouring, tying,
    typing). Repair: change the shot. Model limit.
 2. **Faces in motion.** Face changes between the first and last second;
-   symmetrical, waxy faces that degrade once animated [S23]. Prevent: an
+   symmetrical, waxy faces that degrade once animated [judgment]. Prevent: an
    anchor still as the first frame, a short clip, the face small or in
    profile, a slow turn. Repair: re-anchor from an accepted frame.
 3. **Crowds.** Repeating faces, merged bodies. Prevent: three figures or
@@ -25,13 +25,14 @@ carry it.
    Prevent: medium or long shot, slow walk, seated or standing figures,
    no running. Repair: change the shot; cut on the edit.
 5. **Eyes and gaze.** Eyes that look at nothing or two ways. Prevent: say
-   where the gaze goes (at the cup, at the camera, out of the window) [S7].
+   where the gaze goes (at the cup, at the camera, out of the window)
+   [judgment].
 
 ## Objects and products
 
 6. **Product drift.** Shape, proportion, colour or label changes across the
    clip or against the client's photo. Prevent: image to video from the real
-   photograph, a locked frame, name what is unchanged [S11][S7]. Repair:
+   photograph, a locked frame, name what is unchanged [judgment]. Repair:
    composite the real one. Hard gate (see product fidelity in
    `media-generation`).
 7. **Invented sides.** The model makes up the back of a pack that the picture
@@ -39,7 +40,7 @@ carry it.
    known face.
 8. **Words, logos, Arabic lettering.** Misspelled, mirrored or invented text
    on packs, signs, screens, shirts; unwanted subtitles that the model adds
-   to speech [S8]. Prevent: no words in the shot where avoidable; leave
+   to speech [judgment]. Prevent: no words in the shot where avoidable; leave
    clean areas; end the prompt "no subtitles, no text". Repair: composite
    or render. Model limit for our standard (never asked of a model).
 9. **Exact colour.** A brand colour is off by a shade. Prevent: do not judge
@@ -48,7 +49,7 @@ carry it.
     unfixed few.
 11. **Duplication.** A subject split or doubled (two lamps, two cups).
     Prevent: "the same continuous instance, do not duplicate or split";
-    one of each [S7].
+    one of each [judgment].
 12. **Physics.** Liquids, steam, splashes and cloth that behave oddly; a pour
     that defies gravity. Prevent: short, slow, close, one liquid action,
     steam rather than splash. Model limit beyond that.
@@ -57,42 +58,42 @@ carry it.
 
 13. **Wrong place.** A generic look-alike for a real landmark or a street.
     Prevent: use a photograph as a still or reference; Nano Banana's image
-    grounding helps for a real building or species, never a person [S4].
+    grounding helps for a real building or species, never a person [judgment].
 14. **Light that changes.** The key light moves between frames or comes from
     two sides. Prevent: one named light direction and time of day in every
     prompt of a piece.
 15. **Banding, smear and softness.** Gradients step, fast edges smear,
     detail is soft. Prevent: bitrate high where compression is the visible
-    problem, slower motion, a higher tier for the final only [S23][S24].
+    problem, slower motion, a higher tier for the final only [judgment].
 16. **Tiling and seams.** Repeating pattern or seams in very wide or tall
-    pictures. Prevent: stay within GPT Image 2.6's 1:3 to 3:1 [S1]; Nano Banana
-    2.1 fixed it at 2K and 4K for 1:4 to 1:8 [S5] but is not for photos
-    [S42]; check anyway.
+    pictures. Prevent: use the ratios Nano Banana 3 lists, 1:4 to 4:1 and 1:8
+    [S3]; check anyway.
 17. **Colour shift after an edit.** A picture edit drifts the whole frame
-    (magenta, sharper) [S23]. Prevent: edit with a narrow scope and, for an
-    approved still, composite the edited part onto the original [S1][S23].
+    (magenta, sharper) [judgment]. Prevent: edit with a narrow scope and, for an
+    approved still, composite the edited part onto the original [judgment].
 
 ## Film
 
 18. **Drift in a long clip or an extension.** Identity and layout wander
-    after several seconds or after an extension of an extension [S23].
+    after several seconds or after an extension of an extension [judgment].
     Prevent: short clips, stages with end states, re-anchor from a fresh
-    start frame [S7][S23].
-19. **Two arcs, one dropped.** The model compresses or omits a beat [S8].
+    start frame [judgment].
+19. **Two arcs, one dropped.** The model compresses or omits a beat [judgment].
     Prevent: one arc per clip.
 20. **Timing off.** An event lands before or after the second asked for.
-    Timestamps are budgets, not frames [S7]. Prevent: ask for beats, cut in
+    Timestamps are budgets, not frames [judgment]. Prevent: ask for beats, cut
+    in
     the edit.
-21. **Stretched last frame.** First and last stills differ in ratio [S7].
+21. **Stretched last frame.** First and last stills differ in ratio [judgment].
     Prevent: one ratio.
 22. **Sound faults.** Stray music, speech, or a second voice; the wrong
-    language; a hiss [S8]. Prevent: audio off when a bed or voice will be
-    laid; reinforce language and accent for dialogue [S7].
+    language; a hiss [judgment]. Prevent: audio off when a bed or voice will be
+    laid; reinforce language and accent for dialogue [judgment].
 23. **Lip sync.** Mouth moves with no word, or words do not match. Prevent:
     voice first, line fitted to the clip, clip short (see speech to camera).
 24. **Unwanted camera.** Shake, flares or cuts the prompt did not ask for,
     usually from "cinematic". Prevent: name the camera, not the genre.
-25. **Moderation.** `nsfw` status on input or output [S21]. Prevent: no
+25. **Moderation.** `nsfw` status on input or output [judgment]. Prevent: no
     revealing dress or contact, no real likeness; never reword to evade.
 
 ## The use of this file

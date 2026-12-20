@@ -56,30 +56,30 @@ then measure the tempo you got and plan on the measured number.
 
 The maker's guide: subject, action, scene, style, camera, then audio;
 audio is a real input, and a layer left out is decided by the model's
-default [S7][S8]. The sample study agrees: naming the sound lifted the
-sound mark from 3.4 to 5.6 [S89]. Write it so.
+default [judgment]. The sample study agrees: naming the sound lifted the
+sound mark from 3.4 to 5.6 [judgment]. Write it so.
 
 1. Put the sound after the picture clauses, in the shot it belongs to,
    not in a single block at the end of a long prompt.
 2. Say what is heard, one thing per clause: "wind over sand, a cup set
    on a brass tray, no music".
 3. Use the guide's marks only for sound: music in round brackets, an
-   effect in angle brackets, speech in braces [S7]. The mark for an
+   effect in angle brackets, speech in braces [judgment]. The mark for an
    on-screen caption is never used here (no words on screen).
 4. In a timed prompt put sound inside its range: "0 to 4 s: ...; a low
    hum builds; 4 to 5 s: the hum stops, one second of room tone; 5 to
    9 s: ..." Time ranges are budgets in one-second steps, not edit
    points; too little in a range frees the model, too much drops a beat
-   [S7][S8].
+   [judgment].
 5. Name who speaks and who is only heard: who is on screen, who is a
    voice from outside the frame. Speech goes in quotes or braces, the
    line in full.
 6. End with the exclusions: no subtitles, no on-screen text, and no
-   music if a bed will be laid [S8][S89].
+   music if a bed will be laid [judgment].
 7. Describe a sound by its source and its distance: "a kettle, close";
    "traffic, far, below" [judgment]. Adjectives like "epic" give the
    model the average.
-8. Frame-accurate sync cannot be asked by timestamp [S7]. Ask for the
+8. Frame-accurate sync cannot be asked by timestamp [judgment]. Ask for the
    beat; cut the match in the edit.
 
 Example, one 8 s shot, our words: "A single cup of coffee on a stone sill
@@ -117,7 +117,7 @@ its own ambience, level and music guess.
 - A join where ambience changes is a seam: crossfade 6 to 12 frames, or
   hide it under a hit or a swell [judgment].
 - Extension drifts: after one or two extensions of a clip, re-anchor
-  with a fresh start frame [S23]; the extended sound drifts too, so
+  with a fresh start frame [judgment]; the extended sound drifts too, so
   re-lay its music and speech from the separate files.
 - A model that makes one 45 s clip in one pass (Happy Wan to 45 s) gives
   one continuous track; check the seams between its nine shots on the
@@ -128,19 +128,18 @@ its own ambience, level and music guess.
 
 ## Music and effects: tool facts
 
-Read 2026-12-11 from `docs/benchmarks/higgsfield/audio-models.md` and
-`docs/benchmarks/makers/finish-eleven.md`.
+Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md`.
 
 - Music v2 and v2.5: length 3 to 600 s (lyrics up to 120 s);
   `force_instrumental` for a bed; the tool gives four variations
   (older notes say three). Plan to listen to four and pick one.
-- Licence and rights terms for Music through Higgsfield: not found.
+- Licence and rights terms for Music: not found.
   Mark them "not found" in the estimate and take the plan terms from
   the client's contract, never from memory.
 - Music cost per minute: not found on a page read; do not quote one.
 - Effects: search and download are in the connector
   (`search_sound_effects`, `download_sound_effect`), or generate with
-  `eleven_text_to_sound_v3` (USD 0.12 a minute). Place each hit within
+  `eleven_text_to_sound_v3` (cost: the code estimates it). Place each hit within
   one frame of the visible event.
 
 ## When the standard method is wrong

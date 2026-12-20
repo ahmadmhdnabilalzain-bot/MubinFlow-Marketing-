@@ -59,7 +59,7 @@ through the host is neither.
    anchor already carries it [judgment]. A third attempt is never planned:
    none exists (`LEDGER.md` 4k); the engine refuses it and no person
    decides it. Actual cost may not pass twice the estimate. The
-   reserve covers both attempts; the quote does not (step 8).
+   reserve covers both attempts.
 7. Write `risks`: for each asset with `attempts` 2, or a risk point, what
    may fail the first time and the fall-back (another
    model, a composite, a changed shot), with the fall-back's own
@@ -69,19 +69,17 @@ through the host is neither.
 8. Write "Alternatives rejected" for each asset: the model or route
    chosen with its fact, two nearest routes not taken each with a
    checkable fact and whether tested, and what would reopen the choice
-   ([alternatives in the plan](../library/m9/alternatives-in-the-plan.md));
+   ([alternatives in the plan](choose-the-model.md));
    "Not applicable:" for a client-fixed model.
 9. Compute `estimate` per asset and `total`. Done when total is at or
    under the money reserved. Never ask a model for words on screen: no
    `promptData` carries lettering, a logo or Arabic text; where words
    appear in the piece the renderer lays them on and the plan says where.
-   The quote is one line per kept shot ([settings and cost](
-   settings-and-cost.md), "Price from the plan"), not the estimate.
    Write each asset's `confirmed` setting and its `size` or `seconds`
    ([confirm before paid](confirm-before-paid.md)); the host refuses a
    paid call without them. Done when every asset has both.
 9a. Pre-flight each reference video against its model's length row
-   ([reference limits](../frameworks/runway-failures.md)) and write the
+   ([reference limits](../frameworks/model-facts.md)) and write the
    clip's length in the asset's `references`; a clip over its row is cut
    by us before the request. Read the tool's minimums and defaults too
    ([read the tool first](read-the-tool-first.md)). Done when no
@@ -91,7 +89,7 @@ through the host is neither.
    `trainedAlgorithmicMedia`) and does it survive each later step
    (composite, encode, resize)? Which platform label or paid-partnership
    toggle applies, and who sets it? The rules are in the compliance pack
-   ([AI-generated content, C2PA](../../compliance/ai-generated-content.md));
+   ([generated content, C2PA](../../compliance/ai-generated-content.md));
    this plan only names the asset, the credential check and the owner.
    Text placed in post is `c2pa.addedText`: [values to record](
    ../frameworks/provenance-text-in-post.md).
@@ -144,7 +142,7 @@ Worked case (fictional):
 
 - One attempt: a shot that is safe or already carried by an anchor.
 - Two attempts: a risk score of 1 or 2, or a new reference; the reserve
-  covers both, the quote does not.
+  covers both.
 - Not ready: measured p under 0.5 per attempt (1 over p above 2); change
   the shot first, then re-measure.
 - Near alternative: plan the whole film as one asset; never, since the

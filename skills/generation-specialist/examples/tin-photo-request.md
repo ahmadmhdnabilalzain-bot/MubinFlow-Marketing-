@@ -36,10 +36,10 @@ barcode) and the base were never photographed. Reserve USD 45.00 with a
 | 34 | composite and review done | compositor, `quality-reviewer` |
 | 36 | slot; hours 34 to 36 are the reserve | |
 
-## Money table (USD; method: made seconds x price x attempts)
+## Money table (method: made seconds x estimate x attempts)
 
-Prices are table figures, 2026-12-11, `[provisional]` until the host
-estimates each request. Plates are 1080p at 0.20 a second; gate stills
+Figures are invented placeholders until the code estimates each
+request. Plates are 1080p at 0.20 a second; gate stills
 0.40 each. Made seconds are the cut plus 1 s handles each end.
 
 | Row | Made s | Price | First pass | Attempts | Worst case |

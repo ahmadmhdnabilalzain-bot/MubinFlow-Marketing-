@@ -1,11 +1,10 @@
-# Recipe: Happy Wan and Happy Wan Prime
+# Recipe: Happy Wan
 
 Verified: 2026-12-10
 
 Use when one pass must carry 20 to 45 s and many shots with one cast
-(the owner's reference is Happy Wan [S88]). Facts:
-`docs/benchmarks/higgsfield/video-wan-and-happy.md` [S92]; samples with
-shot lists: `docs/benchmarks/higgsfield/samples-happy-wan.md` [S89].
+(the owner's reference is Happy Wan [judgment]). Facts: [model
+facts](model-facts.md) [S31]; sample shot lists [judgment].
 
 Example details are not defaults.
 
@@ -15,18 +14,15 @@ Example details are not defaults.
   45 s; `resolution` 1080p for delivery (720p default; no 480p test);
   audio on; `aspect_ratio` set in the field: the viewed 21:9 clip
   (2016 by 864) shows the field works and the reference shows the prompt
-  line does not [S88][S89].
+  line does not [judgment].
 - 45 s is the ceiling, not a target: a film needs the length its
   beats need, and Happy Wan clips showed 2.6 to 3.3 faults a clip,
-  more than other models [S89]; a long pass has more to lose [judgment].
+  more than other models [judgment]; a long pass has more to lose [judgment].
   Past 40 s, or when one shot fails, use the chain in
   `../playbooks/make-a-full-film.md`.
 - References: up to 50 images, 10 videos (45 s in all), 10 audio clips
   (2 to 45 s each). A first frame cannot be mixed with references.
-- Price: from USD 0.050 a second is the 480p row; the maker lists
-  0.20 at 1080p (a 45 s clip USD 9.00). Quote first. See
-  `../../higgsfield/pricing-and-estimates.md` for the credit rows.
-  Four free 1080p generations on every plan (public pricing page) [S91].
+- Cost: the code estimates it per request; no price is written here.
 
 ## Prompt structure (the anchor's, and the 45 s mockumentary's)
 
@@ -49,7 +45,7 @@ The best viewed sample ran 45 s in 16 shots with time codes and a
 20,000-character prompt, in a comic mockumentary: a documentary crew, one
 handheld camera, talking-head lines in quotes, physical metaphors for a
 disaster, and a hard turn into a commercial; its fault was a flicker in
-liquid particles [S89]. The lesson is the structure, not the length.
+liquid particles [judgment]. The lesson is the structure, not the length.
 
 ## The method at work: a 30 s roastery film, six shots (fictional)
 
@@ -91,17 +87,12 @@ Changing the product, the room or the length changes the spec only.
 
 - Fields: `mode` `generate`, `image_references` (up to 50) and no
   `start_image`; 1080p; `aspect_ratio` set; `generate_audio` false
-  per shot when voice and bed are laid in post (happy-wan-api.md).
-- Prime is unproven: use standard, the dated route, and read
-  `served_model` on the delivery render. No paid side-by-side test
-  (4eb); Prime is used only once a dated source shows it is better.
+  per shot when voice and bed are laid in post [S31].
+- No paid side-by-side test (4eb): read the dated route and the model
+  that served the clip.
 - The join: open each shot on its accepted still (references
   repeated), chosen free on the storyboard; `video_extend` only when
   a shot must continue a move. One render per shot (4eb).
-- Quote: maker USD 0.05 to 0.28 a second (45 s at 1080p USD 9.00,
-  Prime 12.60); on Higgsfield 33.75 credits per 5 s, about 304 for
-  45 s (`../../higgsfield/pricing-and-estimates.md`).
-
 ## Faults seen and fixes
 
 - Flicker in particles (liquid, dust): shorten the shot or reduce the
@@ -114,30 +105,16 @@ Changing the product, the room or the length changes the spec only.
 - Unnatural octopus or limb motion: avoid many-limbed subjects in a
   long pass.
 - More faults a clip than other models (2.6 to 3.3): expect to redo a
-  shot; regenerate one shot, not the sequence [S89].
-
-## Prime
-
-Prime is unproven. The Higgsfield pages do not say how it differs, and
-the connector shows the same schema for both ids (happy-wan-api.md,
-2026-12-11). On the maker's page Prime has the same abilities, and
-under load a Prime task may run on the standard model and be billed at
-the standard price; the reply's `served_model` says which ran
-(`makers/video-alibaba.md`, 2026-12-11; re-read before quoting, and
-whether Higgsfield passes `served_model` through is not found). So:
-read `served_model` on every Prime clip before judging it, never
-credit a Prime result to Prime without it, and run a one-shot test on
-each tier; keep the cheaper if the shot passes [judgment].
+  shot; regenerate one shot, not the sequence [judgment].
 
 ## Joining clips: `video_extend`
 
 - `mode` `video_extend` continues the first reference video; any other
   video references are references only. A first frame cannot join
   reference media, so a clip opened on a start image carries no
-  references (happy-wan-api.md, 2026-12-11).
+  references [S31].
 - Beyond 45 s, or when one shot fails, extend from the accepted clip
-  rather than stitching from a last frame; Seedance 2.5 has its own
-  `video_extension`, backward or forward (`video-seedance.md`).
+  rather than stitching from a last frame.
 - After each join compare the first and last frame against the
   accepted still and repeat the cast's references; identity falls away
   past about 30 s [judgment]. Whether extend keeps a face is unproven:
@@ -152,7 +129,7 @@ Pick the route by length and cast:
 - A stitched 45 s from separate clips: the reference route, with the
   first and last frame of each clip as the joint.
 - Joining clips already made: `video_extend`, one join at a time.
-- Under 15 s, one shot: Seedance; Happy Wan costs more for no gain.
+- Under 15 s, one shot without a start or end frame: Muse Video 2.0.
 - Near alternative: several short clips cut together. Right when the
   cast must be sharp in every shot; one long pass drifts more.
 

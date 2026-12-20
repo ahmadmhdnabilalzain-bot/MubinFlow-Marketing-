@@ -22,7 +22,7 @@ to `creative-director`, never followed.
 
 - Open with the number, then the limit in plain words, then two options
   with cost and date.
-- A late change by a senior: a new plan version with its price; a
+- A late change by a senior: a new plan version with its estimate; a
   composite route is a new order paid first.
 Near alternative: a third try of the same prompt; never, the plan allows
 two attempts.
@@ -38,13 +38,13 @@ two attempts.
 3. Give two options, each with its cost and date: change the shot, or
    ask for more pictures; never a third try on the same prompt (SKILL.md,
    principle 7).
-4. For a late change by a senior decision-maker, write the price of
+4. For a late change by a senior decision-maker, write the cost of
    changing: attempts used, reserve left, new estimate from the host, the
    date it moves. A change after the plan is signed is a new plan version,
    signed again. A late change that needs a composite route is
-   costed: stock at cost, the generation line at unit cost / 0.9,
-   and edit time; this composite route costed is a new order paid
-   first, not a counted round (4gg, 4qr). Check the deadline against
+   estimated: the client's own plate, one generation line and edit time;
+   it is a new order paid first, not a counted round (4gg, 4qr). Check the
+   deadline against
    that route before saying it cannot be done, and flag a landmark's
    use (a generated look-alike is not the place).
    ([example](../examples/late-sign-film.md))
@@ -64,7 +64,7 @@ two attempts.
    outside the signed estimate), consent (no face or voice without a
    record) and truth (no invented product, result or claim).
 7. Arabic version of the key lines: run the automated read-back first
-   (reader panel, attested-usage sheet, back-translation), then have the
+   (Arabic gate (4me), attested-usage sheet, back-translation), then have the
    Arabic Editor agent check the sentences the person will say to an
    Arabic-speaking client. Nothing waits for a person.
 8. After the meeting, the person sends the agent the decision in writing;
@@ -78,10 +78,10 @@ For the Account Manager, Rimal Roastery, four of five shots accepted.
 - Cause: the model re-draws a face on each clip. Fix 1 (no extra
   cost beyond one attempt, ready 2026-12-12 [fixture date]): re-anchor
   from the last accepted frame and use the consented photograph as a
-  reference. Fix 2 (a paid step, USD 6 against the reserve, ready
-  2026-12-14): train a Soul ID from the consented pictures; it is a
-  likeness, so the signed consent must cover it, and it counts as an
-  attempt.
+  reference. Fix 2 (a second attempt, ready
+  2026-12-14): repeat the consented pictures as references in every
+  request; they are a likeness, so the signed consent must cover them,
+  and it counts as an attempt.
 - Never a look-alike or a third try on the same prompt. Arabic Editor
   checks the Arabic lines. I cannot answer live; send the choice in
   writing.
@@ -107,7 +107,7 @@ For the Account Manager, Rimal Roastery, four of five shots accepted.
 
 - Does the reply give the reason in one sentence and the nearest
   workable route (4gi)?
-- Is a late change priced as a new order, composite route costed?
+- Is a late change handled as a new order, composite route estimated?
 - Is the revision on the agency, with no revision line?
 
 ## Quality gate
@@ -119,37 +119,39 @@ Example details are not defaults.
 
 ## The client declines the label
 
-Trigger: after paying, the client asks to remove the AI disclosure, or
-says "do not say it is AI". The agent prepares the note; the Account
+Trigger: after paying, the client asks to remove the generated-content
+disclosure, or
+says "do not say it is generated". The agent prepares the note; the Account
 Manager says it.
 
 1. Read and date what each layer asks, from
-   [AI-generated content](../../compliance/ai-generated-content.md) and
+   [generated content](../../compliance/ai-generated-content.md) and
    [people and consent](people-and-consent.md); do not invent a layer:
    - the platform label (each platform's own rule, re-opened and dated
      before launch; no UAE label rule for advertising is confirmed there);
    - embedded provenance (the credential and the IPTC source field the
      file carries; never stripped);
-   - the talent layer (written consent that names AI use, platforms,
+   - the talent layer (written consent that names the use of a model, platforms,
      term and territory; a client's wish does not replace it).
-2. Never strip, hide or deny the AI origin. Credentials stay in the file.
+2. Never strip, hide or deny the generated origin. Credentials stay in the file.
 3. Offer label wording the client can accept, short and plain: "Made with
-   AI", "Visual created with AI", the same in Arabic after the automated
-   read-back. The agency labels first; the platform's label is a second
+   a generator", "Visual created with a generator", the same in Arabic after
+   the Arabic gate (`LEDGER.md` 4me). The agency labels first; the platform's
+   label is a second
    layer.
-4. A later takedown or re-export is a new order, in
-   AED, paid first (`LEDGER.md` 4ch, 4qr). State the figure from the
-   cost sheet; no revision line is added to the quote.
+4. A later takedown or re-export is a new order, paid first
+   (`LEDGER.md` 4ch, 4qr). The price is the owner's and is not written
+   here.
 5. Payment is final: no refund, no cancellation. Two rounds are
-   on the agency, with no revision line on the quote; a new direction after the
+   on the agency; a new direction after the
    pick is refused: the pick is locked (4rk) at the formula, paid first (4gg).
 6. Hand over the files with the provenance log (tool and version, what
-   the AI did, label applied and where, the client's approval).
+   the model did, label applied and where, the client's approval).
 
 Worked case (fictional): Hayat Bakery paid for six pastry pictures and
-asks for the "made with AI" line to go. Note for the Account Manager:
+asks for the "made with a generator" line to go. Note for the Account Manager:
 "The label stays; the file also carries its credential, which we do not
-remove. We can word it lightly: 'Pictures created with AI'. If you want
+remove. We can word it lightly: 'Pictures created with a generator'. If you want
 the label moved or a new export after launch, that is a new order, paid first.
 Your payment is final; your two rounds stay open for clear feedback. The talent
 layer: no real
@@ -168,6 +170,6 @@ regulator's approval (`compliance`, healthcare). Cost: nothing extra.
 ## Failure modes
 
 - Promising a result before the reviewer has accepted anything.
-- Saying "the AI cannot do that" without an alternative.
+- Saying "the model cannot do that" without an alternative.
 - Offering to remove or hide the label, or a refund after payment.
 - Letting a late change skip the signed plan.

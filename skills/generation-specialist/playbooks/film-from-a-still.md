@@ -13,7 +13,7 @@ motion).
 The accepted still (its public address from the host), the shot's row in
 the `production-plan`, `video-brief`, the film editor's note on cut points
 where there is one. Prompt structure: [film prompt
-anatomy](../frameworks/film-prompt-anatomy.md); words:
+anatomy](../frameworks/prompt-method.md); words:
 [camera and motion words](../frameworks/camera-and-motion-words.md).
 
 ## Steps
@@ -28,14 +28,15 @@ anatomy](../frameworks/film-prompt-anatomy.md); words:
    hero, a match cut to the next shot), make a second still at the same
    aspect ratio and pass it as `end_image_url` on the API (on the host
    the field is `end_image`, in `omni_reference` only); both stills
-   share one ratio or the last frame stretches [S7][S11]. Done when
+   share one ratio or the last frame stretches [judgment]. Done when
    the ending is either fixed by a still or named as a state.
 4. Write the prompt: keep the framing and the product unchanged, the move,
    what moves, the audio, the exclusions (no subtitles, no text, no new
-   objects) [S7][S8]. The prompt is optional on this endpoint [S11], but an
+   objects) [judgment]. The prompt is optional on this endpoint [judgment], but
+   an
    empty prompt leaves the movement to the model; write one.
 5. Set the fields: duration for the beats (2 to 3 seconds each, at least 4),
-   resolution for the destination, bitrate mode, audio on or off [S11].
+   resolution for the destination, bitrate mode, audio on or off [judgment].
    Done when each costly field is set ([settings and
    cost](settings-and-cost.md)).
 6. No draft route and no Flash on client work (`LEDGER.md` 4db). Fix the
@@ -66,12 +67,12 @@ anatomy](../frameworks/film-prompt-anatomy.md); words:
   (a blink, a breath, a slow turn of the head); hands that need to act get
   their own shot, made small, or are cut in the edit [judgment].
 - The still has text in it (a label): the movement must not cross it;
-  prefer a locked frame, or composite the label after [S7].
+  prefer a locked frame, or composite the label after [judgment].
 - The subject must travel far (a car driving): this is film from words or
   reference, not a still with motion; the image may be one frame of it
   [judgment].
 - The still is not 9:16: do not crop in the prompt; remake the still at the
-  right ratio, since the film's framing follows the picture [S11].
+  right ratio, since the film's framing follows the picture [judgment].
 
 ## Quality gate
 
@@ -81,7 +82,7 @@ three accept rows; attempts 1 or 2 with the reason.
 ## Output
 
 The asset row: `kind: film-from-still`, `after: [still id]`, `model`
-Seedance 2.5 image to video, `promptData`, `references` (the stills),
+Happy Wan image to video, `promptData`, `references` (the stills),
 `settings`, `estimate`, `accept`, `attempts`.
 
 ## Failure modes
@@ -94,7 +95,7 @@ Seedance 2.5 image to video, `promptData`, `references` (the stills),
   what camera, not the genre.
 - A clip too long for its beats: a 15-second clip of one beat shows drift
   in the last seconds; cut the duration, never pad it [judgment].
-- Two stills of different ratio: the last frame stretches [S7].
+- Two stills of different ratio: the last frame stretches [judgment].
 
 ## Effort
 

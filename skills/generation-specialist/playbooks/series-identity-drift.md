@@ -10,7 +10,7 @@ changed or a colour has moved ("Sami's saddle changed colour"). The team
 proposes a longer prompt. A longer prompt is a repair of the tail; this
 file finds the cause. Holding identity in the first place is in
 [mascot across clips](mascot-held-across-clips.md) and
-[AI characters](ai-characters-across-shots.md); chaining rules are in
+[Generated characters](ai-characters-across-shots.md); chaining rules are in
 [references and consistency](references-and-consistency.md).
 
 ## Inputs
@@ -85,7 +85,7 @@ character sheet; the accepted still of each scene.
   moved and nobody knows why; the measure names the cause.
 - Does not fit: one clip that drifts inside itself (shorten the shot);
   a first-time character with no sheet (build the sheet first, see
-  [AI characters](ai-characters-across-shots.md)).
+  [Generated characters](ai-characters-across-shots.md)).
 - Near alternatives: re-prompt the tail (cheap, does not stop a chain,
   so not for a series); train an identity (right only for a mascot
   with many clips, see [mascot across clips](mascot-held-across-clips.md)).

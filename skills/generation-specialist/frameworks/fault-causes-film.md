@@ -16,7 +16,7 @@ separates it from its neighbours, the repair, and an accept row to write.
 - Cause: the model holds identity by pattern from frame to frame. A large
   change of appearance each second (a fast turn, a camera passing close, an
   extreme close-up, a deliberate transformation) is more than it can hold.
-- Layer: spec. A transformation asked on purpose (CI06, VI23) is beats.
+- Layer: spec. A transformation asked on purpose is beats.
 - Test: the same spec with a slower move or the camera further away. If the
   warp goes, it was the size of change per second.
 - Repair: slower move, camera at distance, face small or in profile, short
@@ -31,8 +31,7 @@ separates it from its neighbours, the repair, and an accept row to write.
   marble, a horn merged into a frame, a prop inside a body.
 - Cause: the model draws surfaces, not solids. Contact is where two things
   must agree, so every contact shown is a bet.
-- Layer: spec. Rarely beats, when a clearer end to the contact is missing
-  (VI14, HA04).
+- Layer: spec. Rarely beats, when a clearer end to the contact is missing.
 - Test: crop the contact out of frame, or cut away at the touch. If the
   fault goes, it was the contact.
 - Repair: do not show contact where it can be implied; cut on the action;
@@ -48,9 +47,9 @@ separates it from its neighbours, the repair, and an accept row to write.
 - Cause: when the prompt names an action but not its force and effect, the
   model interpolates smoothly. Cause and reaction are two events and only
   one was written.
-- Layer: grammar when the reaction was left out (VI08, OT04); dialect when
+- Layer: grammar when the reaction was left out; dialect when
   a cadence was asked (stepped, stop-motion) and the family returns fluid
-  motion (OT06, OT10, CI07).
+  motion.
 - Test: add the reaction as its own clause. If it appears, grammar.
   If a held-frame wording is still smooth, dialect.
 - Repair: write force and result in pairs ("the glass shatters; the dog
@@ -63,7 +62,7 @@ separates it from its neighbours, the repair, and an accept row to write.
 - Looks like: a stream that freezes, spray that turns to snow at once,
   flames that become a glow, sand that clips fingers, embers that jitter.
 - Cause: fine, continuous detail with no solid edge to follow. A change of
-  state with no duration (CI08) also lands as a snap.
+  state with no duration also lands as a snap.
 - Layer: spec (model limit); beats when a state change has no time.
 - Repair: one liquid action, slow, close; steam for splash; a flame as a
   steady light; few particles; give a change of state its own seconds; or
@@ -74,10 +73,10 @@ separates it from its neighbours, the repair, and an accept row to write.
 
 - Looks like: no orbit, no rise, a swap that did not happen, a zoom too
   small to see.
-- Cause, by case: the family does not make the move as worded (CI07,
-  dialect); two moves asked in one clip and the second dropped (CI23,
-  beats); words and references disagree (VI10, grammar); the move is too
-  small to register (OT15, spec).
+- Cause, by case: the family does not make the move as worded (dialect); two
+  moves asked in one clip and the second dropped (beats); words and references
+  disagree (grammar); the move is too
+  small to register (spec).
 - Test: ask for the missing move alone. If it appears, beats. If not, try
   another family.
 - Repair: one dominant move per shot; give the amount (degrees, metres,
@@ -92,7 +91,7 @@ separates it from its neighbours, the repair, and an accept row to write.
   dissolve, a flare that pops.
 - Cause: the beat list had no entrance, exit or end of contact, so the
   model made one in a frame.
-- Layer: beats. Morph joins planned on purpose (SE01) carry this risk.
+- Layer: beats. Morph joins planned on purpose carry this risk.
 - Repair: write every entrance and exit ("steps out of the fog from the
   left"); end each contact; cut on action; use hard cuts, not morphs, for
   the joins that must be clean; make the last beat fit the next clip.
@@ -133,13 +132,13 @@ separates it from its neighbours, the repair, and an accept row to write.
 - Looks like: a drone appears in a shot that was written as drone footage;
   flies on odd paths.
 - Cause: a device or style term in the prompt is read as a subject.
-- Layer: grammar (CI24, stated). Repair: name the move, not the device
+- Layer: grammar. Repair: name the move, not the device
   ("the camera glides low along the bar"); keep the device word out.
 - Accept row: "no camera, drone or rig is visible in frame."
 
 ## V11 Camera plainer than asked (1)
 
-- Looks like: a plain push-in where a rich move was wanted (SE09).
+- Looks like: a plain push-in where a rich move was wanted.
 - Cause: the prompt was a method for any image, with no camera named; the
   model took its default. Layer: intent, since no one decided the move.
 - Repair: the brief names one reason for the camera; the spec names move,
@@ -151,7 +150,7 @@ separates it from its neighbours, the repair, and an accept row to write.
   from overhead.
 - Cause: fast action with fine detail; glow pushed past the grade; a low
   resolution or a turbo tier. Layer: spec; dialect where the tier is the
-  limit (CI20, a turbo tier at 720p).
+  limit (a turbo tier at 720p).
 - Repair: slower; larger; hold glow below clipping; finals in the top tier
   only; grade in post.
 
@@ -161,15 +160,15 @@ separates it from its neighbours, the repair, and an accept row to write.
   embers and seeds at one speed, a reflection edge that jitters.
 - Cause: thin, repeated or high-contrast detail breaks between frames;
   motion with no named variety comes out uniform.
-- Layer: spec for the detail; grammar for the uniform speed (SE03).
+- Layer: spec for the detail; grammar for the uniform speed.
 - Repair: fewer, thicker lines; name a range of speeds; remove the detail
   from frame; de-flicker in finishing.
 
 ## Seen in the pack's first-check list, not in the fault lines
 
-The pack's earlier read of 355 clips named three more faults [S89]. They
+The pack's earlier read of 355 clips named three more faults [judgment]. They
 are traced here with the same method; the rates are in
-[sample patterns](sample-patterns.md).
+[sample patterns](prompt-method.md).
 
 - **V14 Mouth and teeth on speech** (about 1 in 4). Cause: the line is
   longer than the clip, or the face is large during speech. Layer: beats
@@ -188,7 +187,7 @@ are traced here with the same method; the rates are in
 
 Use when a prompt is checked before it is sent. Two lists, kept apart by
 status. Sources: [prompt method 2](prompt-method-2.md), "What never to
-write" (read 2026-12-11), and [film lessons](film-lessons.md) section 3.
+write" (read 2026-12-11), and [film lessons](prompt-method.md) section 3.
 
 **Rule words** (the pack says never write them). The film lint warns on
 each; it never refuses.
@@ -204,17 +203,17 @@ each; it never refuses.
 | "8k masterpiece", "stunning" | keyword crowds out facts | V12 | what is seen |
 
 The codes follow the pack's own link between a missing field and its
-fault. The word effect is **[to test]** on our samples (prompt method 2,
-RP4), so the lint says "warning" and no more. "natural" is on the pack's
+fault. The word effect is **[to test]** on our samples (prompt method 2), so
+the lint says "warning" and no more. "natural" is on the pack's
 filler list but is left out of code: it also names a real light source.
 
-**Seedance wording** (third party, **[to test]**; not in code). Lint
-status is the film lessons table, nothing more.
+**Wording that failed in third-party reports** (**[to test]**; not in
+code). Lint status is advice, nothing more.
 
 | Word | Fault reported | Code |
 |---|---|---|
 | "very still", "motionless", "frozen" | a statue | V5 |
-| "tripod" (Seedance) | a tripod is drawn | V10 |
+| "tripod" | a tripod is drawn | V10 |
 | gear named inside a ban line | the gear appears | V10 |
 | body words ("breath through nose") | filmed literally | V10 |
 | tear words | tears drawn | V10 |

@@ -40,7 +40,7 @@ missing row is a fault of the plan, not of the reviewer [judgment].
 ## Examples, by kind
 
 Picture (the tin on a stone counter):
-- Tin shape, lid and label equal the client's photograph [S11].
+- Tin shape, lid and label equal the client's photograph [judgment].
 - The top third is plain and empty, no text anywhere in the frame.
 - One cup only, handle to the right, no steam; light from the left.
 
