@@ -11,6 +11,8 @@ import type {
   MarketingIntakeSorter, MarketingSorterAnswer,
 } from "@payroll/marketing/marketing";
 import { cleanEnv } from "./env";
+import { randomUUID } from "node:crypto";
+import { gatedCommand } from "../../../tools/lib/usage.mjs";
 
 /** Asks a model one question; answers its text, or throws. */
 export type AskModel = (system: string, prompt: string) => Promise<string>;
@@ -75,9 +77,19 @@ export function modelSorter(ask: AskModel): MarketingIntakeSorter {
  * tools, no settings, no memory, a clean environment. */
 export function sdkAsk(model = "claude-haiku-5-5", exe?: string):
   AskModel {
-  return async (system, prompt) => {
+  // through the knowledge door (LEDGER 4sk): the call names its job, step
+  // and role with `withUsage`; its rules and brief go into the system
+  return async (system, prompt) => (await gatedCommand({
+    provider: "anthropic", model, estimateUsd: 0.03 }, async (k) => {
+    const got = await askOnce(`${system}\n\n${k.text}`, prompt);
+    return { costUsd: got.cost, units: {}, requestId: randomUUID(),
+      text: got.text };
+  })).text;
+
+  async function askOnce(system: string, prompt: string):
+  Promise<{ text: string; cost: number }> {
     const home = mkdtempSync(path.join(tmpdir(), "sorter-home-"));
-    let text = "";
+    let text = ""; let cost = 0;
     try {
       const q = query({ prompt, options: { model, systemPrompt: system,
         tools: [], maxTurns: 1, permissionMode: "dontAsk",
@@ -89,11 +101,12 @@ export function sdkAsk(model = "claude-haiku-5-5", exe?: string):
         const x = m as Record<string, any>;
         if (x["type"] === "result" && x["subtype"] === "success") {
           text = String(x["result"] ?? "");
+          cost = Number(x["total_cost_usd"] ?? 0);
         }
       }
     } finally {
       rmSync(home, { recursive: true, force: true });
     }
-    return text;
-  };
+    return { text, cost };
+  }
 }

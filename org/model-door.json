@@ -34,6 +34,22 @@
       "inline": "whole"
     },
     {
+      "id": "ui-bans-2",
+      "files": [
+        "docs/standards/ui-bans-2.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "ui-bans-3",
+      "files": [
+        "docs/standards/ui-bans-3.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
       "id": "ambition-copy",
       "files": [
         "tools/lib/ambition-gate.mjs"
