@@ -159,7 +159,8 @@ folder or files so branches do not meet.
 ## 7. Cost and time
 
 The gateway images and renders are paid calls: each unit estimates its
-cost with the cost tool before it runs and stays under the cap the lead sets. Judging stays held (4sm).
+cost with the cost tool before it runs and stays under the cap the
+lead sets. Judging stays held (4sm).
 
 ## 8. Decisions for the lead
 
