@@ -27,6 +27,8 @@ export const AD_LIMITS = { headlines: [3, 15], headlineChars: 30,
   sitelinkChars: 25, sitelinkLineChars: 35, keywordChars: 80 } as const;
 
 const ID = /^\d{1,15}$/;
+/** The Google geo target constant of the UAE (LEDGER 4fq). */
+const UAE_LOCATION = "2784";
 const URL_OK = /^https?:\/\/[^\s]+$/;
 const dup = (xs: string[]) => xs.length !== new Set(
   xs.map((x) => x.trim().toLowerCase())).size;
@@ -106,6 +108,8 @@ export function planWhy(p: Plan): string[] {
   if (c.locations.length === 0) out.push("no location is chosen");
   if (c.locations.some((l) => !ID.test(l))) out.push(
     "a location is a constant id of digits");
+  if (c.locations.some((l) => l !== UAE_LOCATION)) out.push(
+    "a location is outside the UAE; only the UAE (2784) is served");
   if (c.languages.some((l) => !ID.test(l))) out.push(
     "a language is a constant id of digits");
   if (p.adGroups.length === 0) out.push("the plan has no ad group");

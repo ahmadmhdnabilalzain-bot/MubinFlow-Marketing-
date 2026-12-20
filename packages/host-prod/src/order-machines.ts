@@ -17,6 +17,7 @@ import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
+import { readSocialForm } from "./social-form";
 import { socialBookPorts } from "./social-ports";
 import { jobsEnv } from "./runner-steps";
 
@@ -107,6 +108,13 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
       if (await socialOrderOpen(records, p.client, p.order)) {
         await markSocialPaid(records, p.client, p.order,
           paymentRecord(p.order, p.event, p.at));
+      }
+      // the page study spends page reads and model calls: it is
+      // queued only now the order is paid, and when its form is filed
+      // (a form filed later queues it itself, the order being paid)
+      if (await readSocialForm(records, p.client, p.order)) {
+        await h.queue.enqueue({ client: p.client, kind: "profile-study",
+          key: `study:${p.order}`, payload: { order: p.order } });
       }
       // the package includes scheduling (4ul): its record starts here
       await openScheduling(jobsEnv(h, w, owner), p,

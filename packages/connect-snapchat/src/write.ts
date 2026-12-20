@@ -12,7 +12,7 @@ import type { SnapCtx } from "./ctx";
 import { once } from "./ledger";
 import { planOf } from "./plan";
 import { snapPublish, snapRemove } from "./publish";
-import { nowMs, openSession } from "./session";
+import { clockMs, noClock, openSession } from "./session";
 
 type Writes = Pick<MarketingConnector, "publish" | "removePost">;
 const bad = (m: string) => marketingRefuse("invalid-input", m);
@@ -38,7 +38,9 @@ async function publish(ctx: SnapCtx, client: string,
   if (post.words !== undefined && !marketingIsPlainText(post.words)) {
     return bad("words that could hold a card number");
   }
-  const plan = planOf(post, await nowMs(ctx));
+  const nowAt = await clockMs(ctx);
+  if (nowAt === undefined) return noClock();
+  const plan = planOf(post, nowAt);
   if ("refuse" in plan) return marketingRefuse(plan.code ?? "invalid-input",
     `Snapchat: ${plan.refuse}`);
   const o = await openSession(ctx, client);

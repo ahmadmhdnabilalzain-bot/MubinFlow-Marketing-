@@ -6,19 +6,48 @@
 import { describe, expect, it, vi } from "vitest";
 import { freshDb, host } from "../../../packages/host-prod/tests/kit";
 
-const state = vi.hoisted(() => ({ prod: undefined as unknown }));
+const state = vi.hoisted(() => ({ prod: undefined as unknown,
+  paid: true }));
 vi.mock("../src/server/host", () => ({ kit: async () => ({
   prod: state.prod,
   ports: { identity: { require: async () => ({ ok: true }) } } }) }));
 vi.mock("../src/server/data/mine-money", () => ({
   moneyOf: async () => ({ ok: true, value: { orders: [
-    { id: "o1", service: "organic-social" }] } }) }));
+    { id: "o1", service: "organic-social",
+      state: state.paid ? "paid" : "awaiting-payment" }] } }) }));
 
 import { fileSocialForm } from "../src/server/data/social-form-write";
 
 const seat = { client: "kestrel-bakery", session: "s" } as never;
 const input = { platforms: [{ platform: "instagram",
   handle: "kestrel.bakes" }], goal: "orders", package: 1 };
+
+describe("the study waits for the payment", () => {
+  it("is not queued while the order is unpaid, and says so", async () => {
+    const h = await host(await freshDb());
+    const queued: unknown[] = [];
+    state.prod = { ...h, queue: { enqueue: async (w: unknown) => {
+      queued.push(w); } } };
+    state.paid = false;
+    const r = await fileSocialForm(seat, "o1", input);
+    state.paid = true;
+    expect(r).toMatchObject({ ok: true, studyWaits: true });
+    expect(queued).toEqual([]);
+    await h.close();
+  }, 60_000);
+  it("is queued at once for a paid order with its form filed",
+    async () => {
+      const h = await host(await freshDb());
+      const queued: { key: string }[] = [];
+      state.prod = { ...h, queue: { enqueue: async (w: { key: string }) => {
+        queued.push(w); } } };
+      const r = await fileSocialForm(seat, "o1", input);
+      expect(r).toMatchObject({ ok: true });
+      expect((r as { studyWaits?: boolean }).studyWaits).toBeUndefined();
+      expect(queued.map((x) => x.key)).toEqual(["study:o1"]);
+      await h.close();
+    }, 60_000);
+});
 
 describe("the study of a filed form", () => {
   it("is queued on a later submit when the queue refused the first",

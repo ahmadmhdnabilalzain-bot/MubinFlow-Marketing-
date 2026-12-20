@@ -199,6 +199,15 @@ describe("the page", () => {
     expect(h).toMatch(/[\u0600-\u06FF]/);
     expect(plain(h)).toContain("تم الحفظ");
   });
+  it("says the study starts once payment is received, in both "
+    + "languages, while the order is unpaid", async () => {
+    fresh();
+    const en = plain(await html({ r: "ok" }));
+    expect(en).toContain("Your page study starts once payment is received");
+    hoisted.lang.value = "ar";
+    const ar = plain(await html({ r: "ok" }));
+    expect(ar).toContain("تبدأ دراسة صفحتك فور استلام الدفعة");
+  });
   it("shows a refusal with the platform named and keeps the entries",
     async () => {
       fresh();

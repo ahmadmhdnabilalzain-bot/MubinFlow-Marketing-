@@ -75,6 +75,30 @@ async function main() {
       oneWeekOfIt: { days: s.perWeek.days, budget: s.perWeek.budget,
         pieces: s.perWeek.perKind.map((k) => `${k.count} x ${k.kind}`) } });
   }
+  await reChoice();
   console.log(out.join("\n"));
+}
+
+// A re-choice that changes the sum while a payment page is open is
+// refused; once that page has failed, the client may choose again.
+async function reChoice() {
+  const w = world();
+  const { client, order } = await signedUp(w);
+  await w.flow.pay(client, order.id, { success: "/ok", cancel: "/no" });
+  const open = (await w.book.order(client, order.id))!;
+  say("8 page open", { session: open.session, state: open.state });
+  const r = await w.flow.choose(client, "lean", PERIOD);
+  say("8 other tier while open", r.ok ? "ACCEPTED (wrong)"
+    : `${r.code}: ${r.message}`);
+  const kept = (await w.book.order(client, order.id))!;
+  say("8 session kept", kept.session === open.session);
+  const c = w.pay.call({ id: "evt-live-2", kind: "failed",
+    session: open.session!, client, period: order.id,
+    amount: open.grossFils, currency: "AED" });
+  await handleCallback({ book: w.book, pay: w.pay.port,
+    supplier: w.supplier, now: w.now }, c.body, c.signature);
+  const again = await w.flow.choose(client, "lean", PERIOD);
+  say("8 other tier after the page failed", again.ok
+    ? `ok, gross ${again.order.grossFils}` : again.code);
 }
 main().catch((e) => { console.error(e); process.exit(1); });
