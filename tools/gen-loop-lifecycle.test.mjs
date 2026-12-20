@@ -14,12 +14,11 @@ const spec = (kind) => ({ kind, artifact: "client-brief", agent: "x",
   jobNumber: "J-1", runsDir: os.tmpdir() });
 const SV = ["always", "website"];
 
-test("the maker's step carries the pool segments in its shared block", () => {
+test("the maker's step carries the pool segments before its first message", () => {
   const lc = lifecycleOf(spec("start"), { loop: config(true) }, SV);
   assert.equal(lc.held, false);
-  assert.match(lc.shared("client facts"), /client facts/);
-  assert.match(lc.shared("x"), /## segment website\//);
-  assert.match(lc.shared(undefined), /## segment always\//);
+  assert.match(lc.block, /## segment website\//);
+  assert.match(lc.block, /## segment always\//);
 });
 
 test("makers run on Sonnet, signers on Opus, a trial's model wins", () => {
