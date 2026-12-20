@@ -29,6 +29,9 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/client-flow-commands.mjs',
+    why: 'the read-back seat sees only the signed brief and its '
+      + 'amendments, never the order context, by design' },
   { file: 'tools/lib/floor-run.mjs',
     why: 'shared helpers of the floor tools; they ask nothing themselves' },
   { file: 'tools/lib/reference-consumers.mjs',
