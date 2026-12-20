@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T15:32Z
+Updated: 2026-12-20T15:41Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -37,7 +37,9 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   own branch; brief in `docs/briefs/`): FIX-MAP (`claude/fix-map`),
   FIX-GEN-PRICE (`claude/fix-gen-price`), W-SPEND-LOG
   (`claude/w-spend-log`), W-INGEST (`claude/w-ingest`), W-POOL-EXAM
-  (`claude/w-pool-exam`, builds exams; sitting waits for audit 0).
+  (`claude/w-pool-exam`, builds exams; sitting waits for audit 0),
+  W-CI-GREEN (`claude/w-ci-green`, cloud sub-session: 19 quick-check
+  failures on PR #66 plus missing acceptance records).
   W-FRESH merged: `npm run handover:fresh` (4uw, run before every
   push) and `npm run pick-host` (4ux, run before every launch).
   Merged today: W-PAUD, W-CONTRA, W-STUDY, W-PAUDIT, W-MERGE-SOC,
