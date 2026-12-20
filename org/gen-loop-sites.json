@@ -26,6 +26,13 @@
    ],
    "kind": "website",
    "why": "website build page"
+  },
+  {
+   "files": [
+    "tools/profile-pictures.mjs"
+   ],
+   "kind": "picture",
+   "why": "profile pictures"
   }
  ],
  "open": [
@@ -141,12 +148,6 @@
    "needs": "concept preview picture",
    "files": [
     "tools/lib/preview-image.mjs"
-   ]
-  },
-  {
-   "needs": "profile pictures",
-   "files": [
-    "tools/profile-pictures.mjs"
    ]
   },
   {

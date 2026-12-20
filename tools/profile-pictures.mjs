@@ -17,6 +17,7 @@ import { seatWorkProblem } from './lib/seat-work.mjs';
 import { buildSystem } from './media-review.mjs';
 import { withUsage, writeCap, writeOrderId, gatedHttp } from
   './lib/usage.mjs';
+import { generateWith } from './lib/gen-loop-ports.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`);
   return i < 0 ? d : process.argv[i + 1]; };
@@ -35,6 +36,7 @@ const BRIEF_RULES = 'Write the art direction for two photographs for the '
   + 'a close, textured moment that works cropped to a wide strip. Reply '
   + 'JSON only: {"hero":"...","detail":"..."} each 60 to 120 words.';
 
+/** The loop's render port (LEDGER 4ty): one Nano Banana 3 picture. */
 async function imageOf(prompt, step, d) {
   const m = await import(new URL('packages/media-gen/src/index.ts',
     here).href);
@@ -54,7 +56,24 @@ async function imageOf(prompt, step, d) {
     () => m.runFalOp(ctx, op));
   if (got.ok === false) throw new Error(`image call failed: ${got.message}`);
   if (!got.files?.[0]) throw new Error('no picture came back');
-  return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6 };
+  const bytes = Buffer.from(got.files[0]);
+  return { bytes, content: bytes, files: [{ name: 'picture.png', bytes }],
+    note: step, costUsd: got.cost / 1e6 };
+}
+
+/** One picture through the five-step loop: Sonnet writes the full
+ * prompt from the art direction, the picture is rendered, Opus reviews
+ * it, Sonnet adjusts the prompt, the final is rendered. */
+function pictureLoop(k, direction, ask, d) {
+  const step = (c) => `profile-picture-${k}-${c}`;
+  return generateWith({ id: `${JOB}:profile-${k}`, kind: 'picture',
+    service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
+    task: `Write the full prompt of the ${k} picture. Answer with the `
+      + `prompt only.\n\n${direction}` },
+  (c) => withUsage({ job: JOB, step: step(c.step), role:
+    'graphic-designer' }, () => ask(c)),
+  { config: d.config, render: ({ plan, stage }) => imageOf(plan,
+    step(`render-${stage}`), d) });
 }
 
 export async function main() {
@@ -87,8 +106,14 @@ export async function main() {
   const dir = JSON.parse(/\{[\s\S]*\}/.exec(asked.text)[0]);
   const made = {};
   for (const k of ['hero', 'detail']) {
-    const r = await imageOf(dir[k], `profile-picture-${k}`, {});
-    fs.writeFileSync(path.join(out, `${k}.png`), r.bytes);
+    const r = await pictureLoop(k, dir[k], ask, {});
+    fs.writeFileSync(path.join(out, `${k}.loop.json`),
+      JSON.stringify(r.record, null, 1));
+    if (r.held) {
+      console.log(`${k}: review held (4ts); not final`);
+      continue;
+    }
+    fs.writeFileSync(path.join(out, `${k}.png`), r.content);
     execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', path.join(out,
       `${k}.png`), '-q:v', '3', path.join(out, `${k}.jpg`)]);
     made[k] = r.costUsd;
