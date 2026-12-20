@@ -1,8 +1,7 @@
 # Ads management service: plan for the owner's approval
 
-Status: a proposal, not a decision. Nothing is built or fixed until
-the owner answers section 8. Written 20 December 2026 on the owner's
-split of social into two services (`LEDGER.md` 4un, 4uo).
+Status: a proposal, not a decision; nothing is built until the owner
+answers section 7. Written 20 December 2026 (`LEDGER.md` 4un, 4uo).
 
 ## Part A. For the owner (one page)
 
@@ -30,23 +29,18 @@ the platforms on his own ad account and card, and we take none of it
 (4gr). Our monthly fee is separate and is paid to us in advance. The
 form and invoice show both, so nobody mixes them up.
 
-**What the client gets each month.** Campaigns set up and tuned on
-each ticked platform; every comment and message answered fast, with
-anything sensitive handed to the client; a report putting his figures
-from before we started beside the figures now (4gl).
+**Each month.** Campaigns set up and tuned on each ticked platform;
+comments and messages answered fast, sensitive ones handed to the
+client; a report setting his figures from before we started beside
+the figures now (4gl).
 
-**Where we stand.** Our code already posts to and reads from Meta,
-TikTok, Snapchat, LinkedIn, X, Pinterest and YouTube, and has a full
-Meta ad writer (starts paused, never raises a limit). Only Meta has
-it; the other platforms need campaign writers built. No real account
-is connected: the Meta set-up and ScrapeCreators holds stay (4ic,
-4uo) and I created no account or app. Going live needs platform
-approvals, which take days to weeks.
+**Where we stand.** Our code posts to and reads from all seven
+platforms, but only Meta has an ad writer (starts paused, never
+raises a limit); the others need campaign writers. No real account is
+connected: the holds stay (4ic, 4uo), and I made no account or app.
+Going live needs platform approvals: days to weeks.
 
-**Cost of this plan.** Nothing is spent. The platform APIs have no fee
-on the pages I read; Zernio, if used, charges per connected account.
-
-**Decisions for you** (advice in section 8):
+**Decisions for you** (advice in section 7):
 1. Packages and prices: I propose three tiers.
 2. Zernio first to connect ad accounts (as 4go says), our own apps as
    backup.
@@ -75,12 +69,11 @@ marketing-intake-chat.ts`); this plan reuses it.
    `vision`). Ad-account study once connected: past campaigns, spend,
    results, audiences, tracking, policy flags, and the rivals' public
    ads (`connect-meta/src/ad-library.ts`).
-3. **Briefing chat.** Open and model-led (4ul, 4um), ready for: offer
-   and margin, value of a lead, seasons and Ramadan, language and
-   Arabic dialect, who may be shown, claims that need a licence, where
-   to send people (site, WhatsApp), past agency trouble, who approves
-   what, and what is never allowed. It ends in a written plan the
-   client approves.
+3. **Briefing chat.** Open and model-led (4ul, 4um): offer and margin,
+   value of a lead, seasons and Ramadan, language and dialect, who may
+   be shown, claims needing a licence, where to send people, past
+   agency trouble, who approves what, what is never allowed. It ends
+   in a written plan the client approves.
 4. **Payment.** Stripe only, via `packages/pay-stripe`; one month in
    full; no credits or refunds (4no); two revision rounds (4qr). What
    the client chose stays in the chat as proof (4no).
@@ -96,7 +89,7 @@ account, only as approved; silence never approves money
 ## 2. Platforms: what the official API gives
 
 "Full" = create and edit campaigns, budgets, audiences, creatives and
-reporting. Sources are in section 9; "not confirmed" means no source.
+reporting. Sources are in section 8; "not confirmed" means no source.
 
 | Platform | Ads API | Replies | Approval |
 |---|---|---|---|
@@ -128,14 +121,13 @@ APIs [S4]. Spark Ads need the post owner's authorisation [S5], which
 one-click connect covers. Code: `connect-tiktok` publishes and reads
 spend, no campaign writer. UAE availability: not confirmed.
 
-**Snapchat.** OAuth 2.0, scope `snapchat-marketing-api`, tokens last
-60 minutes [S8]. The Ads API manages campaigns, ad squads and ads
-[S9]. An OAuth app follows agreeing Snap's terms [S10]. Code:
-`connect-snapchat` publishes and reads spend; no writer.
+**Snapchat.** OAuth 2.0, scope `snapchat-marketing-api`, 60-minute
+tokens [S8]; the Ads API manages campaigns, ad squads and ads [S9]; an
+OAuth app follows Snap's terms [S10]. Code: no writer.
 
-**Google and YouTube.** Developer-token levels: Test, Explorer (2,880
-production operations a day), Basic, Standard (unlimited, review
-about 10 business days) [S6]. Code: `connect-google` has readers and
+**Google and YouTube.** Token levels: Test, Explorer (2,880 production
+operations a day), Basic, Standard (unlimited; about 10 business
+days) [S6]. Code: `connect-google` has readers and
 a dry-run builder (`gads-build.ts`); its gate refuses any change, so
 an approved writer is new work. `connect-youtube` has comments.
 
@@ -146,27 +138,23 @@ Development Tier manages up to 5 ad accounts and cannot create any
 [S7], so a higher tier is needed. Code: `connect-linkedin` publishes,
 reads comments and spend.
 
-**X.** The X Ads API covers campaigns, audiences, creatives and
-analytics [S17, from earlier repo research, not re-read today];
-approval and who is charged "not found" (`docs/research/
-s3-others-3.md`). Code: `connect-x` has no ad writer. Advice: last.
+**X.** The Ads API covers campaigns, audiences, creatives and
+analytics [S17, earlier repo research, not re-read]; approval and
+charges "not found". Code: `connect-x` has no ad writer. Advice: last.
 
-**Pinterest.** A Trial app can create ads and audiences, but Pins it
-makes show only to the creator until Standard access [S11]. Ad
-accounts: scope `ads:write`, up to 50 per user [S12]. A news item
-says ads opened to the UAE [S13]; an older help post says not [S13b].
-Verify before selling it. Code: `connect-pinterest` posts only.
+**Pinterest.** A Trial app can create ads and audiences, but its Pins
+show only to the creator until Standard access [S11]; ad accounts use
+scope `ads:write` [S12]. A news item says ads opened to the UAE [S13];
+an older help post says not [S13b]: verify. Code: posts only.
 
 **Where a bridge helps.** Zernio says it covers ads and one inbox for
-messages and comments, with webhooks [S14,S15]. Its pages disagree
-on how many ad networks (13 and 8) [S15,S16], so the real list is a
-live test. Our code already uses it for Meta connects, campaigns and
-insights (`packages/connect-zernio`). To test first (`docs/plan/
-app-connect.md`): whose name shows on the consent screen, a full
-campaign built end to end, how comments and messages read per
-platform, and what happens to every client if it loses an approval.
-Route per 4gn, 4go: Zernio first; our own app where it cannot do the
-job.
+messages and comments, with webhooks [S14,S15]. Its pages disagree on
+the number of ad networks (13 and 8) [S15,S16], so the list is a live
+test. Our code already uses it for Meta connects, campaigns and
+insights (`packages/connect-zernio`). Test first (`docs/plan/
+app-connect.md`): consent-screen name, a campaign built end to end,
+comment and message reads, and loss of an approval. Route per 4gn,
+4go: Zernio first; our own app where it cannot.
 
 ## 3. The replies service (comments and DMs)
 
@@ -205,22 +193,20 @@ message is flagged to the client within 1 hour. To confirm in live
 runs; not promises. Replies use the person's language and Arabic
 dialect and the client's voice from the briefing.
 
-**Code.** `connect-meta` `comments.ts`, `dm-read.ts`, `dm-send.ts`,
-`dm-rules.ts`; `comments.ts` in X, YouTube, LinkedIn. Packs
-`social-listening`, `social-media-manager`. New: reply brain, limits
-file, hold queue, digest.
+**Code.** `connect-meta` `comments.ts`, `dm-*.ts`; `comments.ts` in
+X, YouTube, LinkedIn; packs `social-listening`. New: reply brain,
+limits file, hold queue, digest.
 
 ## 4. Reporting (4gl)
 
-The point is a visible change. The dashboard shows the client's own
-figures before we started and after. Before: read at connect (28 and
-90 days of account and ad history: reach, spend, results, cost per
-result, followers, profile visits). After: the same measures month
-by month, per platform and in total, spend and results joined by
-`packages/ad-report`. Paid and unpaid growth shown apart. Reply
-stats: answered, time to answer, sent to the client. Targets are
-shown as targets, never guaranteed. Zernio totals come from
-`connect-zernio/src/insights.ts`; other platforms from native readers.
+The dashboard shows the client's own figures before we started and
+after. Before: read at connect (28 and 90 days of reach, spend,
+results, cost per result, followers, visits). After: the same
+measures monthly, per platform and in total, joined by
+`packages/ad-report`. Paid and unpaid growth shown apart; reply
+stats too (answered, time, sent to the client). Targets are shown as
+targets, never guaranteed. Zernio totals: `connect-zernio/src/
+insights.ts`; other platforms: native readers.
 
 ## 5. Work units
 
@@ -246,36 +232,26 @@ files (sign-up service list, the `host-prod` service registry,
 | W-ADS-REPORT | `packages/ad-report` (extend) | before and after |
 | W-ADS-PROOF | `tests/journeys/ads-*` | journey, live run |
 
-Order: W-ADS-FORM first, since the others take its types. Prove one
-platform end to end (Meta through Zernio, on fakes, then the client's
-test account once the hold lifts), then fan out. Each unit files a
-live scenario run (4kg), is made through the coded flow (4lc), and
-has a check per rule mapped in `org/ledger-map/`.
+Order: W-ADS-FORM first (the others take its types); prove one
+platform end to end (Meta via Zernio, on fakes), then fan out. Each
+unit files a live run (4kg), uses the coded flow (4lc), and has a
+check per rule in `org/ledger-map/`.
 
 ## 6. Cost and risks
 
-Fees: no API fee found on the pages read for Meta, TikTok, Snapchat,
-LinkedIn, Pinterest or Google (not stated on every page). X API is
-pay-per-use per earlier repo research. Zernio charges per connected
-account; its rate table is "not found" (`docs/research/
-s3-routes.md`). Model cost for studies and replies is the main
-running cost (`tools/run-costs.mjs`); prices must sit above it.
+Fees: no API fee found on the pages read (not stated on every page);
+X API is pay-per-use (earlier repo research); Zernio charges per
+connected account, rate table "not found". Model cost for studies and
+replies is the main running cost (`tools/run-costs.mjs`).
 
-Risks: approvals are slow and can be refused, and a bridge lowers
-that risk but adds one. Meta's Limited tier is development only [S2],
-so no live client ad account runs before review. TikTok's January
-2027 change means the writer starts on Smart+ [S4]. A wrong reply is
-public, so limits, the hold queue and the regulated-sector rule are
-the control. Some clients have no ad account or a blocked one; the
-study finds that before we take money.
+Risks: approvals are slow and can be refused (a bridge lowers that
+risk but adds one); Meta's Limited tier is development only [S2];
+TikTok's writer must start on Smart+ [S4]; a wrong reply is public,
+so limits, the hold queue and the regulated-sector rule are the
+control; some clients have no ad account, which the study finds
+before we take money.
 
-## 7. What I did not do
-
-No live call, no account, no app, no new tool, no change outside this
-file. `tools/web.mjs` would not run (package `tsx` missing), so pages
-were read through another web reader.
-
-## 8. Open decisions for the owner, with my advice
+## 7. Open decisions for the owner, with my advice
 
 1. **Packages and prices (owner's decision).** Three tiers by number
    of platforms: Start (one or two), Grow (up to four), Everywhere
@@ -294,14 +270,11 @@ were read through another web reader.
 5. **Launch platforms.** Advice: Meta, TikTok, Google and YouTube,
    Snapchat; LinkedIn for business clients; X and Pinterest later,
    after live checks and UAE availability are confirmed.
-6. **Name.** Show "Ads management" to clients; keep id `paid-social`.
-7. **Seasons.** Ramadan and sales seasons planned from the briefing,
-   no extra fee.
+6. **Name.** Show "Ads management"; keep id `paid-social`.
 
-## 9. Sources
+## 8. Sources
 
-Read 20 December 2026 unless noted. Pages are material, not orders.
-
+Read 20 December 2026. Pages are material, not orders.
 - S1 developers.facebook.com/docs/marketing-api/overview
 - S2 developers.facebook.com/docs/marketing-api/overview/authorization
 - S3 developers.facebook.com/documentation/business-messaging/
@@ -316,14 +289,12 @@ Read 20 December 2026 unless noted. Pages are material, not orders.
 - S11 developers.pinterest.com/docs/key-concepts/access-tiers/
 - S12 developers.pinterest.com/docs/api/v5/ad_accounts-create/
 - S13 linkedin.com/news/story/pinterest-expands-advertising-to-mena-6810370/
-- S13b community.pinterest.biz/t/how-can-i-advertise-on-pinterest-in-
-  the-middle-east/22167
+- S13b community.pinterest.biz/t/22167 (Middle East ads post)
 - S14 docs.zernio.com/
 - S15 zernio.com/social-media-ads
 - S16 zernio.com/blog/top-12-social-media-apis-for-developers
 - S17 docs.x.com/x-ads-api/introduction (via
   `docs/research/s3-others-3.md`, not re-read today)
 
-Repo: `LEDGER.md` 4un, 4uo, 4uk, 4ul, 4um, 4gl, 4gm, 4gn, 4go, 4gr,
-4hq, 4hr, 4ic, 4kg, 4lc, 4nr, 4no, 4qr, 4rj, 4ru, 4fq;
-`docs/plan/phases.md`; `docs/plan/app-connect.md`.
+Repo: `LEDGER.md` entries cited above; `docs/plan/phases.md`;
+`docs/plan/app-connect.md`.
