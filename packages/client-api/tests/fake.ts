@@ -44,6 +44,23 @@ export const fakePorts = (): ClientApiPorts & { said: string[] } => {
       turns: [{ from: "agent", text: "Hello" }] }),
     say: async (_s, _c, kind, text) => (said.push(`${kind}:${text}`),
       { ok: true }),
+    thread: guard((c) => ({ unread: 2, reply: { chat: "intake" as const,
+      job: null }, intake: { status: "open", ready: false, notice: null },
+    entries: [
+      { id: "intake:intake:0", at: "2026-12-01T09:00:00Z",
+        kind: "intake" as const, from: "agent" as const,
+        text: { en: `Hello ${c}`, ar: `Hello ${c}` }, job: null,
+        unread: false, download: null },
+      { id: "message:delivery", at: "2026-12-09T09:00:00Z",
+        kind: "delivery" as const, from: "system" as const,
+        text: { en: "Your site is ready", ar: "موقعك جاهز" },
+        job: `J-${c}`, unread: true, download: { job: `J-${c}`,
+          version: 1, name: `J-${c}-v1.zip`, bytes: 10,
+          sha256: "a".repeat(64),
+          url: `/client/messages/download/J-${c}/1` } }] })),
+    reply: async (s, c, to, text) => (said.push(`${to.chat}:${text}`),
+      mine(s, c) ? ok(true as const) : deny),
+    markRead: guard(() => ({ marked: 2 })),
     notes: guard(() => ({ where: "Dubai", notes: "hi" })),
   };
 };

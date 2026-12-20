@@ -848,6 +848,37 @@
       "signOut": "Sign out",
       "language": "Language",
       "who": "Signed in as {name}"
+    },
+    "thread": {
+      "title": "Messages",
+      "lead": "Everything we send you and everything you say, in one place.",
+      "newCount": "{n, plural, one {# new} other {# new}}",
+      "allRead": "You are up to date.",
+      "emptyTitle": "No messages yet",
+      "empty": "Your chat, delivery and reminders appear here.",
+      "kind": {
+        "intake": "Website chat",
+        "adjust": "Changes to your website",
+        "delivery": "Delivery",
+        "reminder": "Reminder",
+        "siteLive": "Your website",
+        "siteWaiting": "Your website"
+      },
+      "from": {
+        "agent": "Agent",
+        "you": "You",
+        "system": "MubinFlow"
+      },
+      "job": "Order {job}",
+      "new": "New",
+      "download": "Download your website",
+      "downloadMeta": "{name}, {size}",
+      "say": "Your message",
+      "send": "Send",
+      "sendIntake": "Reply in the website chat",
+      "sendAdjust": "Ask for a change to {job}",
+      "noReply": "Nothing takes a reply now. We write when you are needed.",
+      "thread": "Your messages"
     }
   },
   "services": {

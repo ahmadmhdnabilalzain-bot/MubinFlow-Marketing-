@@ -96,7 +96,30 @@ export const Accounts = z.strictObject({
 });
 export type Accounts = z.infer<typeof Accounts>;
 
+const Both = z.strictObject({ en: z.string(), ar: z.string() });
+export const ThreadEntry = z.strictObject({
+  id: z.string(), at: Stamp,
+  kind: z.enum(["intake", "adjust", "delivery", "reminder", "site-live",
+    "site-waiting"]),
+  /** Who speaks: the agent, the client, or a notice of the system. */
+  from: z.enum(["agent", "you", "system"]),
+  /** Both languages; a chat turn holds the same words in each. */
+  text: Both, job: z.string().nullable(),
+  /** A notice or message not opened, or an agent turn that waits for
+   * the client's answer. */
+  unread: z.boolean(),
+  download: z.nullable(z.strictObject({ job: z.string(),
+    version: z.number().int(), name: z.string(),
+    bytes: z.number().int(), sha256: z.string(), url: z.string() })),
+});
+export type ThreadEntry = z.infer<typeof ThreadEntry>;
+export const ReplyTo = z.strictObject({
+  chat: z.enum(["intake", "adjust"]), job: z.string().nullable() });
 export const Messages = z.strictObject({
+  /** The one thread, oldest first. */
+  entries: z.array(ThreadEntry), unread: z.number().int(),
+  /** Where a reply may go now; null when no chat takes one. */
+  reply: z.nullable(ReplyTo),
   /** Null until the client's chat is opened. */
   chat: z.nullable(z.strictObject({ status: z.string(),
     ready: z.boolean(), notice: z.string().nullable(),
@@ -106,6 +129,13 @@ export const Messages = z.strictObject({
 export type Messages = z.infer<typeof Messages>;
 export const MessageBody = z.strictObject({
   text: z.string().trim().min(1).max(4000) });
+/** A reply: `chat` and `job` name the chat; when absent, the chat
+ * that takes a reply now. */
+export const ReplyBody = MessageBody.extend({
+  chat: z.enum(["intake", "adjust"]).optional(),
+  job: z.string().max(40).optional() });
+export const Marked = z.strictObject({ ok: z.literal(true),
+  marked: z.number().int() });
 /** `devCode` only where sign-in is scripted (never in production). */
 export const CodeSent = z.strictObject({ ok: z.literal(true),
   devCode: z.string().optional() });

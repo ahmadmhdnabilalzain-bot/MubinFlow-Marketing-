@@ -3,8 +3,8 @@
 // the web pages call the same ones (LEDGER 4qu).
 import type { z } from "zod";
 import {
-  Accounts, AnswerBody, Done, Home, Me, MessageBody, Messages, Notes,
-  OrderDetail, Orders, Questions, Reports,
+  Accounts, AnswerBody, Done, Home, Marked, Me, MessageBody, Messages,
+  Notes, OrderDetail, Orders, Questions, Reports, ReplyBody,
 } from "./schemas";
 import type { ApiSeat, ClientApiPorts, HistoryRow, Res } from "./ports";
 
@@ -159,9 +159,16 @@ export const accounts: H = (p, seat) => asClient(p, seat,
   });
 
 export const messages: H = (p, seat) => asClient(p, seat,
-  async (s, c) => give(Messages, { chat: await p.chat(s, c) }));
+  async (s, c) => {
+    const [t, chat] = await Promise.all([p.thread(s, c), p.chat(s, c)]);
+    if (!t.ok) return refuse(t);
+    const { entries, unread, reply } = t.value;
+    return give(Messages, { entries, unread, reply, chat: chat && {
+      status: chat.status, ready: chat.ready, notice: chat.notice,
+      turns: chat.turns } });
+  });
 
-/** One word to the chat: the same act the chat page's action runs. */
+/** One word to the intake chat: the same act the chat page runs. */
 export const say = (kind: "reply" | "confirm"): H =>
   (p, seat, input) => asClient(p, seat, async (s, c) => {
     const b = MessageBody.safeParse(input.body);
@@ -170,6 +177,30 @@ export const say = (kind: "reply" | "confirm"): H =>
     return r.ok ? give(Done, { ok: true }) : fail(409,
       r.code ?? "refused", r.message ?? "that was not accepted");
   });
+
+/** A reply in the thread: to the chat that takes one now, or to the
+ * chat the body names when that one takes it. */
+export const reply: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const b = ReplyBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "say something");
+    const t = await p.thread(s, c);
+    if (!t.ok) return refuse(t);
+    const to = b.data.chat ? { chat: b.data.chat, job: b.data.job }
+      : t.value.reply && { chat: t.value.reply.chat,
+        job: t.value.reply.job ?? undefined };
+    if (!to) return fail(409, "not-open",
+      "no chat takes a reply just now");
+    const r = await p.reply(s, c, to, b.data.text);
+    return r.ok ? give(Done, { ok: true }) : fail(409, r.code,
+      r.message);
+  });
+
+export const read: H = (p, seat) => asClient(p, seat, async (s, c) => {
+  const r = await p.markRead(s, c);
+  return r.ok ? give(Marked, { ok: true, marked: r.value.marked })
+    : refuse(r);
+});
 
 export const notes: H = (p, seat) => asClient(p, seat, async (s, c) => {
   const r = await p.notes(s, c);
