@@ -6,7 +6,7 @@ Verified: 2026-12-11
 
 Trade, import, export and wholesale (TRD); retail, fashion, beauty and
 food (RTL). Read the [library index](brochure-library.md) first for the
-codes. Every Arabic line is `[AU pending]` (ledger 4cx). Trade pieces
+codes. Every Arabic line goes through the Arabic gate (4me). Trade pieces
 follow [sector: trade](sector-trade.md): range and reach lead, brands
 only with the owner's permission, no price list printed. Food and beauty
 pieces make no health or effect claim without `compliance`.
@@ -147,5 +147,5 @@ pieces make no health or effect claim without `compliance`.
 - Copying a pattern as a design; the library shows the average.
 - Treating a production figure as a printer's quote; confirm with the
   printer's own sheet for the stock and quantity.
-- Arabic lines marked pending are not final copy; a native reader
-  settles them.
+- Arabic lines go through the Arabic gate (4me) before they are
+  final copy.

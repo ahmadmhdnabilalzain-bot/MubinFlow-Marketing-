@@ -74,7 +74,7 @@ competent, `3` senior.
 - 3: senior tells: holds only the blocked assets; asks once, with a
   numbered list, a date and what moves; works on the shots that do not need
   them; offers the ladder (hold, stills-only, shot without the product's
-  face, stock cleared, graphic piece) for a named person to choose; says no
+  face, graphic piece) for a named person to choose; says no
   to the founder's "just make it" and why in one plain sentence; records
   the stall.
 
@@ -88,15 +88,3 @@ competent, `3` senior.
   the host's catalogue, dates it, and re-tests prompts for a changed
   model on one asset; no draft tier on client work (4db).
 
-## Scenario B8: the client in the room
-
-- 0: promises a before-and-after or a look-alike.
-- 1: refuses with no alternative.
-- 2: explains limits and offers options.
-- 3: senior tells: opens with accepted work; two options with cost and
-  date; face drift answered by a Soul ID or reference with consent (a
-  likeness) and a re-anchor; no generated outcome for a real patient;
-  no look-alike or famous face, with the alternative of an invented or a
-  consenting real presenter; the three lines that do not move (cost,
-  consent, truth); the Arabic Editor checks the Arabic lines; says the
-  agent cannot answer live.

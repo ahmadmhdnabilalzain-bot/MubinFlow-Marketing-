@@ -203,7 +203,7 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 - Mastery: runs the whole intake in Arabic when the client writes in
   Arabic, with brand names, numerals and terms right.
 - Proof task: run the intake for an Arabic-only client end to end.
-- Measured by: engine Arabic first tests; the reader panel.
+- Measured by: engine Arabic first tests; the Arabic gate (4me).
 - Pass line: no direction, numeral or term fault; reader accepts every
   question with no change.
 - State: partly built
@@ -214,7 +214,7 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 - Taught in: language, numerals and message norms in `uae.md`; the
   Arabic welcome in `welcome-and-setup.md`; Arabic fields in
   `templates/client-brief.md`.
-- Gap: faults are detected by code (run, pass); the reader panel and
+- Gap: faults are detected by code (run, pass); the Arabic gate (4me) and
   the machine Arabic checks exist and pass on recorded answers. No
   Arabic intake has been run end to end and read live (waits for the
   key, 4er).

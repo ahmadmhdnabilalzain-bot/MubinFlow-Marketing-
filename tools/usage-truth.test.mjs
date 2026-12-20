@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The meter tells the truth (w-gemini-cache): cached tokens are
 // priced and logged, a pending line is written before the call, a
 // lost call is held at its full likely cost, and the cap holds

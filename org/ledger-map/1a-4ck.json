@@ -74,7 +74,7 @@
    "title": "No pull requests",
    "class": "superseded",
    "grade": "n/a",
-   "why": "Replaced by 4bb",
+   "why": "replaced by 4bb",
    "evidence": [".github/workflows/check.yml"],
    "fix": [],
    "supersededBy": "4bb",
@@ -1324,10 +1324,10 @@
    "title": "Up to 15 sub-sessions, checked every 5 min",
    "class": "superseded",
    "grade": "n/a",
-   "why": "Replaced by 4fn",
+   "why": "replaced by 4sq",
    "evidence": ["CLAUDE.md"],
    "fix": [],
-   "supersededBy": "4fn",
+   "supersededBy": "4sq",
    "quote": ["Opus writes exams 2 and 3; up to 20 sessions"]
   },
   {
@@ -1425,7 +1425,7 @@
    "title": "Three content packages, by frequency",
    "class": "superseded",
    "grade": "n/a",
-   "why": "Replaced by 4hh and 4hi (two packages, 16 and 24 pieces)",
+   "why": "replaced by 4hi",
    "evidence": [
     "packages/package-plan/tests/plan.test.ts",
     "packages/social-chain/tests/make.test.ts",

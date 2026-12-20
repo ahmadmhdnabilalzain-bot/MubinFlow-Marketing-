@@ -4,32 +4,6 @@ Technical questions with keys (4gs). Half expert; a third selection (a brief,
 which approach, why not the others, 4gx). Files are in
 `skills/generation-specialist/`.
 
-### GD1 (core)
-Which GPT Image 2.6 field is raised first when small lettering is unclear, and
-which second?
-
-Expected answer: `quality` first, then `complexity`. Raising `complexity` adds
-latency and can change what was to be kept, with no separate fee. [S13100] File:
-`frameworks/makers-picture-gpt.md`.
-
-### GD2 (expert)
-A client wants a transparent cut-out from GPT Image 2.6 and a preview shows a
-clean edge. What two settings give alpha, and what do you check?
-
-Expected answer: `background: transparent` with `output_format` png or webp;
-decode the file and check the alpha channel, not the preview. [S13100] File:
-`frameworks/makers-picture-gpt.md`.
-
-### GD3 (selection)
-Brief: a circled vase on a kitchen photograph must change colour and nothing
-else may move. GPT Image 2.6 or Nano Banana 3? Why not the other?
-
-Expected answer: Either can serve; markup edit (a transparent PNG of circles,
-same size as the first image, never with `mask`) fits a circled area; Nano
-Banana 3 hard mask fits an exact shape, black kept. Plain GPT mask is guidance
-only, so not for exact shapes. For pixel-identical areas composite the approved
-edit back. File: `frameworks/makers-picture-gpt.md`.
-
 ### GD4 (core)
 Name two things Nano Banana 3 alone offers among the Nano Banana family on the
 page read 2026-12-14.
@@ -45,15 +19,6 @@ the route and the timeout?
 Expected answer: Go to 2K first, then upscale; the upscale to 8K needs a
 2K-class input. At 4K or 8K on high thinking allow a client timeout of 300
 seconds or more. [S13101] File: `frameworks/makers-picture-nano-banana.md`.
-
-### GD6 (selection)
-Brief: 60 clean pack shots at 2K, no mask, cheapest wins. Nano Banana 3 or
-Seedream 5.5? Why not the other?
-
-Expected answer: Seedream 5.5 at 2K (USD 0.035 plus 0.008 a reference, read
-2026-12-11) against Nano Banana 3 at 2K USD 0.0504. Nano Banana 3 only if a hard
-mask, alpha or more than 10 references is needed. File:
-`frameworks/makers-picture-nano-banana.md`.
 
 ### GD7 (core)
 Six episodes of a character: head width over height reads 1.00, 1.01, 1.03,
@@ -84,13 +49,6 @@ Which identity route fits a mascot in only two clips?
 
 Expected answer: Sheet references only; Element or LoRA cost more than two clips
 repay. File: `playbooks/mascot-held-across-clips.md`.
-
-### GD11 (expert)
-Soul ID is offered for a camel mascot. What do you do?
-
-Expected answer: Soul ID is built for people: test it on the mascot before
-relying on it, and use an Element or a LoRA if the test fails. File:
-`playbooks/mascot-held-across-clips.md`.
 
 ### GD12 (selection)
 Brief: a mascot with a flat logo shape that only slides across the frame. Train
@@ -144,13 +102,6 @@ pictures? Why not the other?
 Expected answer: Use the client's own pictures or a shoot; a generated plate of
 a named place is a substitution the file forbids. A generated plate is only for
 an invented setting. File: `playbooks/product-and-place-fidelity.md`.
-### GD19 (core)
-What is the Veo 3.1 status on the Gemini API read on 2026-12-11?
-
-Expected answer: Shut down on 22 October 2026; the Omni route is the Gemini API
-route, and a Veo 3.1 request on the Gemini key is refused. File:
-`frameworks/makers-video.md`.
-
 ### GD20 (expert)
 A client wants a 2.39:1 film straight from a video model. Answer?
 
@@ -159,10 +110,3 @@ with adaptive. Generate at the nearest listed ratio and crop in the edit; a
 ratio written in a prompt loses to the field. File: `frameworks/makers-
 video.md`.
 
-### GD21 (selection)
-Brief: a clip with two reference videos and three voices. Kling 4.0, MiniMax H3
-or Happy Wan? Why not the others?
-
-Expected answer: Kling 4.0 (5 reference videos and 3 voices stated). Happy Wan
-and MiniMax name no such counts on the pages read; MiniMax H3 fits an open-
-weight or self-hosted need instead. File: `frameworks/makers-video.md`.

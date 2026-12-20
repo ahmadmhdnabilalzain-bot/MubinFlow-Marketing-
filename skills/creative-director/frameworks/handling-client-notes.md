@@ -163,11 +163,12 @@ defends nothing. [judgment]
 ## Control the number of rounds
 
 - State at the start: a website and a logo have two rounds on clear, workable
-  notes (4qr); a social piece has one free change (4ry); a further round is
-  refused plainly; the picked concept is locked 5 minutes after the pick, so
-  no new direction follows it (4rn). New pages and extra languages are inside
-  the order; another service gets the link to its own chat (4rk); a fact
-  correction never uses a round (4rl).
+  notes (4qr; a logo shows five routes and a swap is a round); a social piece
+  has one free change (4ry); a further round is refused plainly; the picked
+  concept is locked 5 minutes after the pick, so no new direction follows it
+  (4rn). New pages and extra languages are inside the order; another service
+  gets the link to its own chat (4rk); a fact correction never uses a round
+  (4rl).
 - Each round has one consolidated note and a date; a note after the
   date waits for the next round.
 - A change of direction after the pick is refused: the pick is locked (4rk).

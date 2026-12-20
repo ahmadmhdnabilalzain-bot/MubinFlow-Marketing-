@@ -15,7 +15,7 @@ per field; fill each as a senior would.
 
 ## Names
 - Legal name EN: <value> | source: <file> | status: <status>
-- Legal name AR: <value> [AU pending] | source | status
+- Legal name AR: <value> | source | status
 - Trade name EN and AR: <values> | source | status
 
 ## Licence and tax
@@ -70,8 +70,8 @@ per field; fill each as a senior would.
 ## How a senior fills it
 
 - Copy values from documents, not memory. Each value has a named source.
-- Read the Arabic letter by letter against the licence; mark
-  `[AU pending]` until the attested-usage check passes.
+- Read the Arabic letter by letter against the licence; Arabic goes
+  through the Arabic gate (4me).
 - Nothing governed carries any status but the three above.
 - The sheet is signed before layout of the governed items; a change is a
   new version with the client's yes.

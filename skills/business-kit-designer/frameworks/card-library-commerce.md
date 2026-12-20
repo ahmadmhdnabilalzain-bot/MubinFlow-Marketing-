@@ -8,7 +8,7 @@ The client sells to the public: a boutique or online shop, a cafe or
 food business, a salon or spa, a gym or coach. Read the
 [index](card-library.md) first. Techniques in our own words; stock and
 finish are [judgment] until the printer's sheet confirms them. Arabic
-lines carry `[AU pending]` (ledger 4cx).
+lines go through the Arabic gate (4me).
 
 Source key, all read 2026-12-11, links in [sources](../sources.md):
 V1 = S13, V2 = S14, V3 = S15, V4 = S16. No category gallery was
@@ -58,19 +58,10 @@ readable (S12).
 - Stock and finish: 350 gsm matt.
 - Says: sleek. Not for: a name too long for the slim face.
 - Arabic: Arabic monogram is not a letter swap; design it separately.
-- Print: slim sizes are special orders; type 8 pt up.
+- Print: slim sizes are special orders; type within card-bans sizes.
 - Seen: V1 mini business card designs.
 
 ## Food and cafe
-
-### F1 Stamp grid with a prize line
-- Layout: ten-space grid, one reward line, mark on the front.
-- Type and colour: friendly sans; one bright colour.
-- Stock and finish: uncoated 300 gsm that takes a stamp.
-- Says: come back. Not for: a one-off event stall.
-- Arabic: reward line checked by the Arabic Editor.
-- Print: cells 8 mm up; no coating on the grid.
-- Seen: V1 loyalty tracker; V4 loyalty cards.
 
 ### F2 Order QR with a scan prompt
 - Layout: QR and "scan to order" on the back, brand on the front.
@@ -96,7 +87,8 @@ readable (S12).
 - Stock and finish: uncoated 350 gsm.
 - Says: a taste of the kitchen. Not for: a changing menu.
 - Arabic: dish name in the Arabic the kitchen uses; confirm it.
-- Print: text 8 pt up; cream stock lowers contrast, so darken ink.
+- Print: contact text at 6.5 to 8.5 pt; cream stock lowers
+  contrast, so darken ink.
 - Seen: V1 restaurants idea set.
 
 ### F5 Edible card for a launch
@@ -142,7 +134,7 @@ readable (S12).
 - Type and colour: thin serif; one metal.
 - Stock and finish: 400 gsm, foil or raised ink.
 - Says: indulgent. Not for: a budget salon.
-- Arabic: no metal under 8 pt Arabic.
+- Arabic: no metal on small Arabic.
 - Print: foil plate apart.
 - Seen: V1 expressive brand personality finishes.
 
@@ -184,24 +176,6 @@ readable (S12).
 - Print: contrast 4.5:1 for text.
 - Seen: V1 yoga note; V3 colour contrast.
 
-### G4 Class schedule back
-- Layout: back lists days and times in a small grid.
-- Type and colour: sans; one band colour.
-- Stock and finish: matt.
-- Says: useful. Not for: a changing timetable.
-- Arabic: day names in the Arabic form the client confirms.
-- Print: grid text 8 pt up.
-- Seen: V1 reverse-side service lists.
-
-### G5 Clear tagline front
-- Layout: name, one clear line, a phone.
-- Type and colour: one sans; two colours.
-- Stock and finish: matt.
-- Says: simple promise. Not for: results claims.
-- Arabic: Arabic line is written, not translated word for word.
-- Print: no claim of outcome on the card.
-- Seen: V1 focus on your tagline.
-
 ## Choosing
 
 - Shops, food, beauty or fitness: a pattern that suits handling and the
@@ -215,5 +189,5 @@ readable (S12).
 - Copying a pattern as a design; the library shows the average.
 - Treating a production figure as a printer's quote; confirm with the
   printer's own sheet for the stock and quantity.
-- Arabic lines marked pending are not final copy; a native reader
-  settles them.
+- Arabic lines go through the Arabic gate (4me) before they are
+  final copy.

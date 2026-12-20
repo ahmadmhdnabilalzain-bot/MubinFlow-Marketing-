@@ -326,16 +326,16 @@
   ]},
   {"file":
    "logo-sheet.md",
-   "hash":"d2c26eb5a6",
+   "hash":"a29f3227a4",
    "tags":[
-   "line","mark","fails","pass","scoring","sizes","colour","every"
+   "line","mark","sizes","fails","pass","scoring","arabic","every"
   ],"sections":[
    [1,1,"Logo sheet: 20 points, pass 16, with floors"],
    [20,2,"Header"],
    [28,2,"The sheet"],
-   [64,2,"Totals"],
-   [77,2,"Verdict"],
-   [85,2,"Failure modes"]
+   [65,2,"Totals"],
+   [78,2,"Verdict"],
+   [86,2,"Failure modes"]
   ]},
   {"file":
    "plan-review.md",
@@ -908,20 +908,20 @@
   ]},
   {"file":
    "judge-calibration.md",
-   "hash":"5f7e5e356f",
+   "hash":"f5630a031e",
    "tags":[
-   "judge","scores","line","agreement","pass","swap","calibration","cent"
+   "judge","scores","line","agreement","calibration","pass","swap","cent"
   ],"sections":[
    [1,1,"Judge calibration: before a score counts, and after it …"],
-   [11,2,"The known pieces"],
-   [31,2,"The calibration run"],
-   [42,2,"The pass line"],
-   [61,2,"Keeping it honest while live"],
-   [70,2,"Drift and what happens"],
-   [90,2,"Two judge families"],
-   [97,2,"Failure modes"],
-   [108,2,"Method depth (read 2026-12-14)"],
-   [147,2,"Choosing"]
+   [12,2,"The known pieces"],
+   [32,2,"The calibration run"],
+   [43,2,"The pass line"],
+   [62,2,"Keeping it honest while live"],
+   [71,2,"Drift and what happens"],
+   [91,2,"Two judge families"],
+   [100,2,"Failure modes"],
+   [111,2,"Method depth (read 2026-12-14)"],
+   [150,2,"Choosing"]
   ]},
   {"file":
    "marks-through-the-chain.md",
@@ -1163,18 +1163,18 @@
   ]},
   {"file":
    "design-print-qa.md",
-   "hash":"ea6a6d1042",
+   "hash":"656692e172",
    "tags":[
-   "judgment","size","print","text","read","test","arabic","line"
+   "judgment","size","text","print","read","test","arabic","line"
   ],"sections":[
    [1,1,"Design and print QA: type, layout, preflight and the gl…"],
    [11,2,"1. Typography rows"],
    [60,2,"2. Layout and spacing rows"],
    [81,2,"3. The squint test and the grey test"],
    [99,2,"4. Print preflight, run from a PDF"],
-   [157,2,"Choosing"],
-   [168,2,"Traps"],
-   [175,2,"5. The glance test as a reviewer's row"]
+   [159,2,"Choosing"],
+   [170,2,"Traps"],
+   [177,2,"5. The glance test as a reviewer's row"]
   ]},
   {"file":
    "index.md",

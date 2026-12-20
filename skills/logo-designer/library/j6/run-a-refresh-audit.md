@@ -18,8 +18,8 @@ list and a scope line for the fee.
 4. Test recognition with 5 to 10 real customers, unaided
    (a client step; the agent does not contact people).
 5. Score the five audit lines and decide.
-6. Write the scope and price notes ([fees](fees.md)); the price is
-   from the cost sheet.
+6. Write the scope note ([scope](fees.md)); pricing is parked
+   (4qq).
 7. For a mark that is a trade mark, add the line to ask the trade
    mark agent first ([hand-over](../../frameworks/trade-mark-hand-over.md)).
 
@@ -47,5 +47,5 @@ Brief: Al Burj Tyres wants "a new logo". Reason: the mark fails
 small (reason 1). Places: 6 fascia, 18 vehicles, uniforms, stamps.
 Size sheet: fails at 16 px. Recognition: 6 of 6 fleet buyers name it
 [invented]. Scores: use 0, fit 1, equity high. Decision: refresh.
-Roll-out: 6 fascia, 18 vehicles; the change is priced at the
-the owner's fixed price by the Costing Analyst. Sources S8213, S8214.
+Roll-out: 6 fascia, 18 vehicles; pricing is parked (4qq). Sources
+S8213, S8214.

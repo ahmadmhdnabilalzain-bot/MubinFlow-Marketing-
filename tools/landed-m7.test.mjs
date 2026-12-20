@@ -10,6 +10,15 @@ import { check } from
   '../skills/graphic-designer/scripts/store-shot-check.mjs';
 
 const read = (p) => fs.readFileSync(p, 'utf8');
+/** Retired ids must be neither listed nor cited. */
+export const retiredStillUsed = (gone, src, text) => Object.keys(gone)
+  .filter((i) => new RegExp(`^## S${i}$`, 'm').test(src)
+    || new RegExp(`S${i}\\b`).test(text));
+test('planted: a retired id that is still cited fails', () => {
+  assert.deepEqual(retiredStillUsed({ 1: 'x' }, '## S1\n', 'see S1'),
+    ['1']);
+  assert.deepEqual(retiredStillUsed({ 1: 'x' }, '', 'none'), []);
+});
 const PACKS = {
   gd: {
     pack: 'skills/graphic-designer',
@@ -19,6 +28,8 @@ const PACKS = {
       'adobe-affinity-and-image-tools'],
     playbook: 'brief-to-handin',
     ids: [10600, 10609],
+    // retired with the other generators (R3): the FLUX licence page
+    retired: { 10607: 'FLUX licence: other generators are not taught' },
     evals: 'evals/graphic-designer/m7-questions.md',
     map: 'docs/assessment/craft-map/graphic-designer.md',
   },
@@ -57,7 +68,10 @@ for (const [k, c] of Object.entries(PACKS)) {
   test(`${k}: sources are listed and cited`, () => {
     const src = read(`${c.pack}/sources.md`);
     const text = all.map((n) => read(`${lib}/${n}.md`)).join('\n');
+    const gone = c.retired ?? {};
+    assert.deepEqual(retiredStillUsed(gone, src, text), []);
     for (let i = c.ids[0]; i <= c.ids[1]; i++) {
+      if (gone[i]) continue;
       assert.match(src, new RegExp(`^## S${i}$`, 'm'), `S${i} listed`);
       assert.match(text, new RegExp(`S${i}\\b`), `S${i} cited`);
     }

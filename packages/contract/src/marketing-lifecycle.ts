@@ -132,7 +132,7 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "keyword-map", status: "signed-off" },
       { artifact: "usage-report", status: "signed-off" },
     ],
-    cadence: "monthly",
+    cadence: "once",
     clientApproval: "none",
     release: true,
     releasedBy: "agent",
@@ -1542,7 +1542,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "measurement-plan", status: "signed-off", version: "v1" },
     ],
-    cadence: "monthly",
+    cadence: "once",
     clientApproval: "none",
     release: true,
     releasedBy: "show",

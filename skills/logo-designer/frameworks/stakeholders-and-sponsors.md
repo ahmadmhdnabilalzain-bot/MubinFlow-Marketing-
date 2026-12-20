@@ -45,10 +45,10 @@ the vendor's own claim; do not repeat it to a client.
 
 ## A board of many
 
-- Do not show the board two routes in a room and take seven opinions.
+- Do not show the board five routes in a room and take seven opinions.
   The approver holds the room; the studio gives the approver a
   one-page decision sheet.
-- The sheet: the two routes, the recommendation first, the test
+- The sheet: the five routes, the recommendation first, the test
   sheets, the field reading, what the routes answer in the brief.
 - A wish from the board is heard as a revision note on a drawn route,
   worded by the approver, and counted against the two revision rounds.

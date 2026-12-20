@@ -193,7 +193,7 @@ Hold client media money
 Person: no-one (the product never does it, whoever asks).
 
 #### `take-or-store-a-password`
-Take or store a password or card
+Take, store or use a client password; take or store a card
 Person: no-one (the product never does it, whoever asks).
 
 #### `start-work-before-signed-scope`

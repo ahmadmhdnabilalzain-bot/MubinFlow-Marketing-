@@ -191,7 +191,7 @@
    "tools/runtime-models.test.mjs: no role runs a Gemini model (4na, 4nb)"
   ],
   "fix": "None; 4nb supersedes the Gemini seat",
-  "why": "Replaced by 4nb: the director runs Opus",
+  "why": "replaced by 4nb",
   "supersededBy": "4nb"
  },
  {
@@ -242,7 +242,7 @@
   "grade": "n/a",
   "evidence": [],
   "supersededBy": "4md",
-  "why": "One-off USD 2 raise; 4md lifted the caps"
+  "why": "replaced by 4md"
  },
  {
   "id": "4md",
@@ -2127,5 +2127,16 @@
   ],
   "why": "service mail from the owner's Microsoft mailbox, linked later",
   "note": "queued and reported until MICROSOFT_MAIL_LINKED; no address held"
+ },
+ {
+  "id": "4uh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-current.test.mjs: no replaced entry stands; map ids known;",
+   "docs/ledger/removed.md"
+  ],
+  "why": "ledger keeps only rules in force; replaced entries removed",
+  "fix": "None"
  }
 ]

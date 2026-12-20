@@ -13,6 +13,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { materialsText } from "./order-materials.mjs";
+import { open as openSegment, openPool, mapAt, PoolRefusal,
+  SERVICES } from "./knowledge-pool.mjs";
+import { loadMap } from "./pool-map.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.join(HERE, "..", "..");
@@ -110,6 +113,61 @@ function wholeSet(reg) {
   return mods;
 }
 
+/** The services a call names, as roster ids in the map's order; a
+ * call with none (or an unknown one) is refused (4tz). */
+export function servicesOf(raw, root = REPO) {
+  const map = loadMap(root);
+  if (!map) throw new DoorRefusal("org/knowledge-map.json is missing");
+  const list = [].concat(raw ?? []).filter((x) => x
+    && !map.ignore?.includes(x));
+  if (list.length === 0) throw new DoorRefusal("the call names no service"
+    + ": every call opens the pool of its service first");
+  const ids = list.map((x) => map.aliases?.[x] ?? x);
+  const bad = ids.find((x) => !map.services[x]);
+  if (bad) throw new DoorRefusal(`"${bad}" is not a service in the map`);
+  return SERVICES.filter((x) => ids.includes(x));
+}
+
+/** The map of the call's services, the same for every seat (a stable
+ * cache prefix): each segment's entry, and how to open one. */
+export function poolNotice(services, root = REPO) {
+  const lines = ["## The knowledge pool: a map, open what you need", "",
+    "Open the pool before you act. Rules are above, whole. Everything",
+    "else is one segment away: node tools/pool.mjs map [service],",
+    "open <service>/<segment>, read <file>, search <words>."];
+  for (const s of services) {
+    lines.push("", `### ${s}`);
+    for (const g of mapAt(s, root)) {
+      lines.push(`- ${g.id.split("/")[1]} (${g.files} files, `
+        + `${Math.round(g.bytes / 1024)} KB): ${g.holds}. ${g.when}.`);
+    }
+  }
+  return lines.join("\n");
+}
+
+/** The rules segments of the services, whole: unique files, in the
+ * services' order. */
+function ruleFiles(services, root) {
+  const seen = new Map();
+  for (const s of services) {
+    for (const f of openSegment(s, "rules", { root, text: true }).files) {
+      if (f.inline && !seen.has(f.path)) seen.set(f.path, f);
+    }
+  }
+  return [...seen.values()];
+}
+
+/** The modules the services map to, in registry order; a module the
+ * registry lacks, or one no service maps, is a refusal. */
+function serviceModules(mods, services, root) {
+  const map = loadMap(root);
+  const ids = new Set(services.flatMap((s) => map.services[s].rules));
+  const lacking = [...ids].filter((id) => !mods.some((m) => m.id === id));
+  if (lacking.length) throw new DoorRefusal(`service rule ${lacking
+    .join(", ")} is not a module of the door`);
+  return mods.filter((m) => ids.has(m.id));
+}
+
 /** The brief of the call's order. Only a call that makes the brief
  * (`preBrief`) may go without one: it records "pending". */
 function briefFor(opts, root) {
@@ -180,26 +238,38 @@ export function assemble(role, root = REPO, opts = {}) {
     + "no knowledge packs");
   const packs = ids.map((id) => ({ id,
     sha256: packHash(root, id).slice(0, 16) }));
-  const mods = wholeSet(reg).map((m) => ({ m, ...moduleText(root, m,
-    agent) }));
+  const services = servicesOf(opts.service ?? opts.services, root);
+  const set = serviceModules(wholeSet(reg), services, root);
+  let files;
+  try { files = ruleFiles(services, root); } catch (e) {
+    if (e instanceof PoolRefusal) throw new DoorRefusal(e.message);
+    throw e;
+  }
+  const inSeg = new Set(files.map((f) => f.path));
+  const mods = set.map((m) => ({ m, ...moduleText(root, m, agent),
+    ...(m.files.every((f) => inSeg.has(f)) ? { dup: true } : {}) }));
   const brief = opts.order ? briefFor(opts, root) : null;
   if (!mods.some((x) => x.m.id === "mistakes-of-agents")) {
     throw new DoorRefusal("no rule module is bound to " + agent);
   }
   const version = sha(`${reg.version}${mods.map((x) => x.hash)
-    .join("")}`).slice(0, 12);
-  const rules = { version, modules: mods.map((x) => ({ id: x.m.id,
-    sha256: x.hash.slice(0, 12) })) };
+    .join("")}${files.map((f) => f.sha).join("")}`).slice(0, 12);
+  const rules = { version, services,
+    modules: mods.map((x) => ({ id: x.m.id,
+      sha256: x.hash.slice(0, 12) })) };
+  const pool = openPool({ services }, { root });
   // The stable part first, so a call can cache it: the rules (the same
   // for every agent, in the registry's order), then the order's brief
   // (the same for every agent on the order); the agent's own pack list
   // comes last (LEDGER 4sk, W-T6).
   const prefix = ["## Rules that bind you on every call", "",
-    ...mods.filter((x) => x.text).flatMap((x) => [`### ${x.m.id}`,
-      x.text, ""]), ...(brief?.text ? [brief.text, ""] : [])].join("\n");
+    ...files.flatMap((f) => [`### ${f.path}`, f.text, ""]),
+    ...mods.filter((x) => x.text && !x.dup).flatMap((x) => [
+      `### ${x.m.id}`, x.text, ""]), poolNotice(services, root), "",
+    ...(brief?.text ? [brief.text, ""] : [])].join("\n");
   const tail = ["## Your knowledge packs", "", packs.map((p) =>
     `- ${p.id} (${p.sha256})`).join("\n")].join("\n");
-  return { agent, packs, rules, prefix, tail,
+  return { agent, packs, rules, pool, prefix, tail,
     text: `${prefix}\n${tail}`,
     ...(brief ? { brief: brief.pending ? { pending: true }
       : { sha256: brief.sha256, version: brief.version,
@@ -210,7 +280,7 @@ export function assemble(role, root = REPO, opts = {}) {
 
 /** What the usage line records of a call's knowledge. */
 export const recordOf = (k) => ({ agent: k.agent, packs: k.packs,
-  rules: k.rules, rulesVersion: k.rules.version,
+  rules: k.rules, rulesVersion: k.rules.version, pool: k.pool,
   briefHash: k.brief?.sha256 ?? null,
   ...(k.brief ? { brief: k.brief } : {}) });
 
@@ -259,4 +329,20 @@ export function inject(provider, body, k) {
     j[key] = { parts: [{ text: k.prefix }, ...own, { text: k.tail }] };
   } else return { body, delivered: false };
   return { body: JSON.stringify(j), delivered: true };
+}
+
+/** What a call of these services must carry whole that its system
+ * text does not: rule files and modules. [] when it has them all. */
+export function missingRules(services, text, root = REPO) {
+  const svc = servicesOf(services, root);
+  const miss = ruleFiles(svc, root).filter((f) => !text.includes(
+    `### ${f.path}`) || !text.includes(f.text)).map((f) => f.path);
+  const mods = serviceModules(wholeSet(registry(root)), svc, root);
+  for (const m of mods) {
+    const t = moduleText(root, m, "").text;
+    const have = m.files.every((f) => ruleFiles(svc, root)
+      .some((x) => x.path === f));
+    if (!have && t && !text.includes(t)) miss.push(m.id);
+  }
+  return miss;
 }

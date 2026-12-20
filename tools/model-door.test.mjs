@@ -5,13 +5,20 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { agentOf, assemble, checkOutput, DoorRefusal, packIds, registry,
+import { agentOf, assemble as assembleRaw, checkOutput, DoorRefusal,
+  packIds, registry,
   withKnowledge,
   REPO, RuleBreach } from "./lib/model-door.mjs";
+// every call names a service (4tz); the website carries every module
+const assemble = (r, root, o) => assembleRaw(r, root,
+  { service: 'website', ...o });
+import { open as openSegment, SERVICES } from "./lib/knowledge-pool.mjs";
+import { loadMap } from "./lib/pool-map.mjs";
 import { fileProblems, scan } from "./lib/door-scan.mjs";
 import { gatedCommand, readUsageRaw, withUsage, writeCap } from
   "./lib/usage.mjs";
 
+process.env.MF_USAGE_SERVICE ??= "website";
 const roster = fs.readdirSync(path.join(REPO, "agents"));
 
 /** A copy of the door's inputs, so a fault can be planted in it. */
@@ -25,7 +32,9 @@ function plant(fn) {
     "skills/seo-specialist/checklists/seo-geo-rubric.md",
     "docs/standards/ui-bans-judge.md",
     "skills/creative-director/checklists/review-bar.md",
-    "tools/lib/ambition-gate.mjs"]) {
+    "tools/lib/ambition-gate.mjs", "org/knowledge-map.json",
+    "org/knowledge-pool.json",
+    ...openSegment("website", "rules").files.map((x) => x.path)]) {
     fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true });
     fs.copyFileSync(path.join(REPO, f), path.join(d, f));
   }
@@ -113,13 +122,14 @@ test("planted: a door call that never carries its knowledge", () => {
     + "async (k) => ask(withKnowledge(sys, k)));"), []);
 });
 
-function job(role) {
+function job(role, service) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "doorjob-"));
   const dir = path.join(root, "internal", "INT-door");
   fs.mkdirSync(dir, { recursive: true });
   plantBrief(root, "o-door");
   writeCap(dir, 1);
-  const ctx = { job: "INT-door", step: "s", role, root, order: "o-door" };
+  const ctx = { job: "INT-door", step: "s", role, root, order: "o-door",
+    ...(service ? { service } : {}) };
   return { dir, run: (fn) => withUsage(ctx, fn) };
 }
 
@@ -370,9 +380,10 @@ test("every expected standard is a module the door attaches", () => {
   const reg = registry(REPO);
   const files = reg.modules.flatMap((m) => m.files);
   for (const f of reg.expectedStandards) assert.ok(files.includes(f), f);
-  const k = assemble("copywriter");
+  const ids = new Set(SERVICES.flatMap((svc) => assemble("copywriter",
+    REPO, { service: svc }).rules.modules.map((m) => m.id)));
   assert.deepEqual(reg.expectedStandards.map((f) => path.basename(f,
-    ".md")).filter((id) => !k.rules.modules.some((m) => m.id === id)), []);
+    ".md")).filter((id) => !ids.has(id)), []);
 });
 
 // ---- W-T6: the rules are a stable, cacheable prefix ----
@@ -385,7 +396,9 @@ test("the rules prefix is byte-identical for every agent and call", () => {
 });
 
 test("the rules come in the registry's order, every call", () => {
-  const ids = registry(REPO).modules.map((m) => m.id);
+  const mine = new Set(loadMap(REPO).services.website.rules);
+  const ids = registry(REPO).modules.map((m) => m.id)
+    .filter((id) => mine.has(id));
   const k = assemble("web-developer");
   assert.deepEqual(k.rules.modules.map((m) => m.id), ids);
   const at = ids.filter((i) => k.prefix.includes(`### ${i}`)).map((i) =>
@@ -420,4 +433,42 @@ test("the system text puts the prefix first and the packs last", () => {
   assert.ok(s.startsWith(k.prefix.trim()));
   assert.ok(s.endsWith(k.tail));
   assert.ok(s.indexOf("You write.") > k.prefix.length - 5);
+});
+
+// ---- LEDGER 4tz: the pool before every action ----
+
+const call = (j) => j.run(() => gatedCommand({ provider: "anthropic",
+  model: "claude-sonnet-5-5", estimateUsd: 0.01 }, async () => ({
+  costUsd: 0.001, units: {}, requestId: "r", text: "Big." })));
+
+test("a call with no service is refused before it runs", async () => {
+  const keep = process.env.MF_USAGE_SERVICE;
+  delete process.env.MF_USAGE_SERVICE;
+  try {
+    let ran = false;
+    const j = job("account-manager");
+    await assert.rejects(j.run(() => gatedCommand({ provider:
+      "anthropic", model: "claude-sonnet-5-5", estimateUsd: 0.01 },
+    async () => { ran = true; return { costUsd: 0, units: {} }; })),
+    /no service/);
+    assert.equal(ran, false);
+  } finally { process.env.MF_USAGE_SERVICE = keep; }
+});
+
+test("the usage line carries the pool record: services, shas", async () => {
+  const j = job("account-manager", ["website", "seo-geo"]);
+  await call(j);
+  for (const l of readUsageRaw(j.dir)) {
+    assert.deepEqual(l.pool.services, ["website", "seo-geo"]);
+    assert.deepEqual(l.pool.segments.map((x) => x.id),
+      ["website/rules", "seo-geo/rules"]);
+    assert.match(l.pool.segments[0].sha, /^[0-9a-f]{16}$/);
+  }
+});
+
+test("planted: a usage context with no service is named by the scan", () => {
+  const bad = "await withUsage({ job, step: 's', role: 'x' }, () => 1);";
+  assert.match(fileProblems("tools/z.mjs", bad)[0], /without a service/);
+  assert.deepEqual(fileProblems("tools/z.mjs", bad.replace("role",
+    "service: 'website', role")), []);
 });

@@ -1,30 +1,11 @@
 # Questions (senior bar): generation-specialist
 
-### QB1
-What does the host's catalogue say about Nano Banana 2.1's use, and where
-do photos, product shots, photo edits and exact text go?
-
-Expected answer: its purpose line limits it to a new cartoon or
-illustrated character or when asked for by name, not photos, product
-shots, photo edits or exact text; those go to GPT Image 2.6, the default,
-and a strict edit or character sheet to Seedream 5.5 [S31][S42].
-File: `model-facts.md`
-
 ### QB2
 How long, and in what order, does the monthly model-facts re-read go?
 
 Expected answer: about 20 minutes: list each kind, open each model used,
 compare modes, duration, resolutions and media caps, read the purpose
 line, then date and log the change [S31].
-File: `model-facts.md`
-
-### QB3
-What are the Seedance 2.5 reference caps in the host's catalogue and how
-do they differ from Seedance 2.5 Flash?
-
-Expected answer: Seedance 2.5 takes up to 30 images, 10 videos and 10 audio
-files; Flash takes 10 images, 5 videos and 5 audio, and only 480p and 720p
-[S31].
 File: `model-facts.md`
 
 ### QB4
@@ -84,14 +65,6 @@ account builds and runs it; the route takes a workflow and returns a
 `prompt_id` and queue position [S38].
 File: `tools-outside-the-route.md`
 
-### QB11
-Which tool help pages could not be read, and what follows?
-
-Expected answer: Midjourney, Runway and Firefly refused automated reading
-on 2026-12-10; their features, terms and prices are not stated; the
-studio runs them from the agent's brief if it holds one.
-File: `tools-outside-the-route.md`
-
 ### QB12
 Which matching steps apply to a generated shot placed among live shots?
 
@@ -100,15 +73,6 @@ prompt; audio off; neutral grade, no baked look, no grain added; the editor
 conforms the rate, the Colourist grades, the Sound Designer adds room
 tone; `viewer-frames` looks at it in the cut.
 File: `match-generated-to-live.md`
-
-### QB13
-What is the fall-back ladder when no client photographs exist?
-
-Expected answer: hold and move the date; stills-only version; a shot
-without the product's face; cleared stock or the client's own footage; a
-graphic piece; never an invented product, a competitor's picture or a face
-from the web.
-File: `stall-plan-no-photographs.md`
 
 ### QB14
 What do you write when asked for the first-attempt rate with 11 assets

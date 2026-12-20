@@ -35,7 +35,7 @@ export const staleOf = (text) => STALE.filter(([, re]) => re.test(text))
 const NEEDED = [
   ['4rl', /never a round or quote \(4rl\)/],
   ['4rm', /silence never approves/],
-  ['4ry', /48 hours of silence approves \(4ry\)/],
+  ['4ry', /48 hours of silence approves, never for a regulated client/],
   ['4rg', /30 days of silence after payment closes the order/],
   ['4lq', /\(4lq, 4rq, 4pj\)/],
   ['4qq', /Pricing is parked: never quote or hint at a\s+price,\s+fee/],
@@ -131,4 +131,26 @@ test('owner terms say what each service gets, and no price', () => {
     assert.ok(b.includes(id), id);
   }
   assert.ok(!/price list|set price|monthly/i.test(b));
+});
+
+// 4rz: never take or use a client password; 4nr: per order, not monthly
+const jsonOf = (p) => JSON.parse(fs.readFileSync(new URL(p, ROOT), 'utf8'));
+
+test('the password never-item says take, store or use (4rz)', () => {
+  const rows = jsonOf('org/release-policy/never.json').items
+    ?? jsonOf('org/release-policy/never.json');
+  const row = JSON.stringify(rows);
+  assert.match(row, /Take, store or use a client password/);
+  assert.ok(!/Take or store a password or card/.test(row), 'stale text');
+});
+
+test('the SEO artifacts are per order, not monthly (4nr)', () => {
+  const ex = jsonOf('org/lifecycle/execution.json');
+  const rp = jsonOf('org/lifecycle/reporting.json');
+  const find = (o, k) => JSON.stringify(o).match(
+    new RegExp(`"${k}":\\{[^{}]*?(?:\\{[^{}]*\\}[^{}]*?)*"cadence":"(\\w+)"`));
+  assert.equal(find(ex, 'seo-change-set')[1], 'once');
+  assert.equal(find(rp, 'ranking-report')[1], 'once');
+  assert.equal(find({ a: { 'ranking-report': { cadence: 'monthly' } } },
+    'ranking-report')[1], 'monthly', 'a planted monthly is read');
 });

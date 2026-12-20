@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // LEDGER 4nd: until the build is finished Claude runs with no money cap
 // and no cost ceiling; Google (Gemini) stays capped; spend is still
 // metered. These fail if a Claude call path takes a ceiling again.

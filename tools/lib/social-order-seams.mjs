@@ -11,6 +11,7 @@ import { approve } from './approval-run.mjs';
 import { loadApprovals } from './approvals.mjs';
 import { pictureOrStandIn, jobDir } from './social-pictures.mjs';
 import { withUsage, writeCap } from './usage.mjs';
+import { gateClientText } from './owner-terms-gate.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
 // The job calls deliver only once the order is paid (never before).
 const afterPayment = true;
@@ -48,6 +49,15 @@ export function writeBrief(jobsRoot, order, brief, date) {
 /** The social order's seams. Every model call goes through the door:
  * it is made under the order's job, step, role and order id, so the
  * usage line records the rules and the brief it carried. */
+/** The post copy leaves the writer only when it keeps the owner terms
+ * (the one gate of every client-facing text, `post-copy`); a refused
+ * post is thrown, never kept, shown or sent. English and Arabic. */
+export function gateCopy(w) {
+  gateClientText(w.caption.en, 'post-copy');
+  gateClientText(w.caption.ar, 'post-copy');
+  return w;
+}
+
 export function socialSeams({ agents, briefOf, base, platform, job,
   jobsRoot, capUsd = 3 }) {
   const jobOf = typeof job === 'function' ? job : () => job;
@@ -56,7 +66,7 @@ export function socialSeams({ agents, briefOf, base, platform, job,
     writeBrief(jobsRoot, o, await briefOf(c, o),
       new Date().toISOString().slice(0, 10));
     return withUsage({ job: jobOf(o), step, role, order: o,
-      root: jobsRoot }, fn);
+      service: 'social-content', root: jobsRoot }, fn);
   };
   const matrix = loadApprovals(root);
   const org = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'));
@@ -87,7 +97,7 @@ export function socialSeams({ agents, briefOf, base, platform, job,
         const pieces = [];
         for (const [i, w] of ws.entries()) {
           const id = `p${i + 1}`;
-          keep(c, o, id, w);
+          keep(c, o, id, gateCopy(w));
           pieces.push(asPiece(id, w, await picture(c, o, id, w)));
         }
         return { ok: true, pieces };
@@ -109,8 +119,12 @@ export function socialSeams({ agents, briefOf, base, platform, job,
       // a returned post goes back to the writer before the seat reads it
       // again: the matrix's own rework step, not the same text twice
       const rework = async (_artifact, why) => {
-        cur = await door('social-repair', 'copywriter', c, o,
+        const w = await door('social-repair', 'copywriter', c, o,
           () => agents.repair(b, cur, why));
+        try { cur = gateCopy(w); } catch (e) {
+          reasons = [String(e.message)];
+          return;
+        }
         keep(c, o, p.id, cur);
       };
       const r = await approve({ artifact: 'copy-deliverable', matrix,
@@ -122,7 +136,7 @@ export function socialSeams({ agents, briefOf, base, platform, job,
       const w = await door('social-repair', 'copywriter', c, o,
         async () => agents.repair(await briefOf(c, o), {
           ...written(c, o, p.id), caption: p.caption }, reasons));
-      keep(c, o, p.id, w);
+      keep(c, o, p.id, gateCopy(w));
       return { ...p, caption: w.caption };
     },
     async revise(c, o, p, request) {
@@ -130,7 +144,7 @@ export function socialSeams({ agents, briefOf, base, platform, job,
       const w = await door('social-revise', 'copywriter', c, o,
         async () => agents.revise(await briefOf(c, o),
           { ...old, caption: p.caption }, request));
-      keep(c, o, p.id, w);
+      keep(c, o, p.id, gateCopy(w));
       const again = w.picture !== old.picture
         ? await picture(c, o, p.id, w) : { standIn: p.standIn };
       return { ...asPiece(p.id, w, again), day: p.day };

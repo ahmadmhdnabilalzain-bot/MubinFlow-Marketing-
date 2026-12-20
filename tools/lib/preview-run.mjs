@@ -12,6 +12,7 @@
 // that crashes keeps the cost it already had. Every part that reaches a
 // model or the network is passed in (`d`), so a test runs the whole
 // loop with fakes.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -112,6 +113,30 @@ async function judge(c, i, d, k, png) {
 
 const rel = (i, p) => `docs/${path.relative(i.docs, p)}`;
 
+/** The loop record of one concept's preview (4ty): its rounds are the
+ * steps repeated, the writer is the draft, the creative director's
+ * judge the review (held under 4ts), the rewrite with the verdict's
+ * reasons the adjust, the passed picture the final. */
+function loopOf(c, i, k, s) {
+  const png = path.join(k.dir, 'preview.png');
+  const judged = k.calls.judge > 0;
+  const step = (name, status) => ({ name, status });
+  return { version: 1, job: `${i.job}:${c.id}`, kind: 'picture',
+    service: 'website', pool: { segments: i.pool ?? [] },
+    steps: [step('pool', 'done'), step('draft', k.calls.writer
+      ? 'done' : 'held'), step('review', judged ? 'done' : 'held'),
+    step('adjust', k.round > 1 ? 'done' : judged ? 'none-needed'
+      : 'held'), step('final', s.passed ? 'done' : 'held')],
+    draftModel: i.model, reviewModel: 'creative-director',
+    adjustments: k.verdicts.slice(0, -1).map((v) => ({ what: 'rewrite the '
+      + 'prompt', where: `round ${v.round}`, rule: 'the verdict',
+      outcome: 'applied' })),
+    status: s.passed ? 'final' : 'held',
+    ...(s.passed && fs.existsSync(png) ? { finalHash: crypto
+      .createHash('sha256').update(fs.readFileSync(png)).digest('hex') }
+      : {}) };
+}
+
 /** The record row of one concept: how it stands. */
 function rowOf(c, i, k, s) {
   const has = (f) => fs.existsSync(path.join(k.dir, f));
@@ -125,6 +150,8 @@ function rowOf(c, i, k, s) {
     rounds: Math.max(1, k.round), costUsd: Number(k.cost.toFixed(4)) };
   const best = k.best && !s.passed ? { image: rel(i, path.join(k.dir,
     k.best.file)), score: k.best.score, round: k.best.round } : undefined;
+  fs.writeFileSync(path.join(k.dir, 'loop.json'), JSON.stringify(
+    loopOf(c, i, k, s), null, 1));
   DETAIL.set(row, { calls: k.calls, best, stopped: k.stopped });
   return row;
 }
@@ -227,6 +254,7 @@ export async function previewOne(c, i0, d) {
   const dir = path.join(i.docs, 'concept-preview', c.id);
   fs.mkdirSync(dir, { recursive: true });
   for (const f of ['prompt.txt', 'verdict.json', 'preview.png', 'best.png',
+    'loop.json',
     'verdict.json.answers.txt']) fs.rmSync(path.join(dir, f), { force: true });
   const k = { dir, round: 0, cost: 0, fix: [], log: [], verdicts: [],
     labels: [], calls: { writer: 0, image: 0, judge: 0 } };

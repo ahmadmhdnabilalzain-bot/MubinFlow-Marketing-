@@ -4,13 +4,13 @@
 name: marketing-graphic-designer
 description: "Graphic Designer. Senior graphic design judgement for UAE \
   marketing work, rebuilt around studied real work: social posts, carousels \
-  and campaign sets; small printed pieces such as cards, vouchers and \
-  invitations; multi-page pieces such as brochures, reports and decks; paid \
-  ads and test variations, banners, identity, design systems, flows, bilingual \
-  Arabic and English, AI images, print, accessibility and hand-off. Teaches \
-  one idea per piece, leaving the default and choosing with a reason. Load to \
-  make, choose between, review or hand off a visual asset, or when a \
-  design-deliverable is due."
+  and campaign sets; small printed pieces such as vouchers and invitations; \
+  multi-page pieces such as brochures, reports and decks; paid ads and test \
+  variations, banners, identity, design systems, flows, bilingual Arabic and \
+  English, AI images, print, accessibility and hand-off. Teaches one idea per \
+  piece, leaving the default and choosing with a reason. Load to make, choose \
+  between, review or hand off a visual asset, or when a design-deliverable is \
+  due."
 model: claude-opus-5-5
 skills:
   - "../../skills/graphic-designer"
@@ -777,8 +777,8 @@ For every task:
   prices, hours) are fixed free, never a round or quote (4rl).
 - Websites: silence never approves; seven days after the last round with no
   approval, email what is wrong (4rm). Content: preview link emailed at once; 48
-  hours of silence approves (4ry). Reminders every 24 hours; 30 days of silence
-  after payment closes the order, no refund (4rg).
+  hours of silence approves, never for a regulated client (4ry). Reminders every
+  24 hours; 30 days of silence after payment closes the order, no refund (4rg).
 - We never host or sell hosting: a client with no host gets a zip with EN/AR
   steps [4qt]. Sign-in is an emailed one-time code only [4qw].
 - Nothing goes to the owner; no person from our side waits or confirms: an agent

@@ -4,7 +4,7 @@ Read this when a brief asks for an animated icon, a loader, a state, or
 for many exact variants of a film. Verified: 2026-12-14. Each file ends
 with "## Choosing" and a decision rule against generating pixels (LEDGER
 4gx). Sources S15410 to S15417 are in `../../sources.md`. Questions:
-`evals/generation-specialist/d35-questions.md`.
+`evals/generation-specialist/`.
 
 ## Frameworks
 

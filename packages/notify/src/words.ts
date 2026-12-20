@@ -2,6 +2,8 @@
 // (LEDGER 4qu). Plain words about the client's own work: no
 // technology words, never "AI". Read by the server (to build a push)
 // and by the bell and the opt-in (to say the same things on screen).
+import { marketingOwnerTermProblem } from "@payroll/marketing/marketing";
+
 export type NotifyLang = "en" | "ar";
 
 export const KINDS = ["concepts-ready", "question-waiting",
@@ -76,11 +78,24 @@ const TABLES: Record<NotifyLang, Table> = { en: EN, ar: AR };
 export type Notification = { kind: NotifyKind; title: string;
   body: string; url: string; urgent: boolean; tag: string };
 
+// Every notification keeps the owner terms (the gate, one place for
+// order mail and briefs too); a text that does not is never built.
+const CHECKED = new Set<string>();
+function keepsTerms(kind: NotifyKind, lang: NotifyLang,
+  w: { title: string; body: string }): void {
+  const id = `${kind}:${lang}`;
+  if (CHECKED.has(id)) return;
+  const why = marketingOwnerTermProblem(`${w.title}\n${w.body}`, "mail");
+  if (why !== null) throw new Error(`notification ${id}: ${why}`);
+  CHECKED.add(id);
+}
+
 /** The words of one notification. `base` is the app's base path;
  * `ref` (an order or job number) keeps two of a kind apart. */
 export function notificationFor(kind: NotifyKind, lang: NotifyLang,
   o: { base?: string; ref?: string } = {}): Notification {
   const w = TABLES[lang][kind];
+  keepsTerms(kind, lang, w);
   return { kind, title: w.title, body: w.body,
     url: `${o.base ?? ""}${o.ref && w.job ? w.job(o.ref) : w.path}`,
     urgent: URGENT.has(kind),

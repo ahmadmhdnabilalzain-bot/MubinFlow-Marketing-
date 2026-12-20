@@ -760,8 +760,8 @@ For every task:
   prices, hours) are fixed free, never a round or quote (4rl).
 - Websites: silence never approves; seven days after the last round with no
   approval, email what is wrong (4rm). Content: preview link emailed at once; 48
-  hours of silence approves (4ry). Reminders every 24 hours; 30 days of silence
-  after payment closes the order, no refund (4rg).
+  hours of silence approves, never for a regulated client (4ry). Reminders every
+  24 hours; 30 days of silence after payment closes the order, no refund (4rg).
 - We never host or sell hosting: a client with no host gets a zip with EN/AR
   steps [4qt]. Sign-in is an emailed one-time code only [4qw].
 - Nothing goes to the owner; no person from our side waits or confirms: an agent
@@ -849,7 +849,7 @@ For every task:
   - feeds: none
   - released: no, this kind of document is never released
 - `seo-change-set`: On-page and technical changes to implement
-  - stage execution; cadence monthly
+  - stage execution; cadence once
   - reviewed by: none
   - signed off by: `performance-lead`
   - client approval: none
@@ -862,7 +862,7 @@ For every task:
   - released: yes, by the `performance-lead` seat; no person of ours is waited
     for
 - `ranking-report`: Organic search ranking and traffic report
-  - stage reporting; cadence monthly
+  - stage reporting; cadence once
   - reviewed by: none
   - signed off by: `performance-lead`
   - client approval: none

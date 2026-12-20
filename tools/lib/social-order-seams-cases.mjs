@@ -41,4 +41,30 @@ for (const [name, failFirst] of [['clean', false], ['returned', true]]) {
     seats: [...new Set(calls.seat)], ok: a.ok,
     en: a.piece?.caption.en, arOk: AR.test(a.piece?.caption.ar ?? '') };
 }
+// planted: a caption that breaks the brand term never leaves the writer
+const bad = { ...post, caption: { en: 'Posts by MubinFlow today.',
+  ar: post.caption.ar } };
+const gated = {};
+for (const [name, agents] of [['write', { write: async () => [bad] }],
+  ['repair', { repair: async () => bad }],
+  ['revise', { revise: async () => bad }]]) {
+  const seams = socialSeams({ agents: { seat: async () => ({ ok: true }),
+    ...agents }, base, platform: 'instagram',
+  jobsRoot: path.join(base, 'jobs'), job: 'INT-social-g',
+  briefOf: async () => ({ business: 'K', sector: 'bakery',
+    goals: 'orders', tone: 'warm' }) });
+  const id = `o-g-${name}`;
+  const ok = await seams.makeSet('c', id, 1, '2026-12-21T08:00:00Z')
+    .catch(() => null);
+  if (name === 'write') { gated.write = ok.ok === false
+    && /4sv/.test(ok.message); continue; }
+  const base1 = (await (socialSeams({ agents: { write: async () => [post],
+    seat: async () => ({ ok: true }) }, base, platform: 'instagram',
+  jobsRoot: path.join(base, 'jobs'), job: 'INT-social-g',
+  briefOf: async () => ({ business: 'K', sector: 'bakery', goals: 'o',
+    tone: 'w' }) })).makeSet('c', id, 1, '2026-12-21T08:00:00Z')).pieces[0];
+  gated[name] = await seams[name]('c', id, base1, 'x').then(() => false,
+    (e) => /4sv/.test(e.message));
+}
+out.gated = gated;
 console.log(JSON.stringify(out));

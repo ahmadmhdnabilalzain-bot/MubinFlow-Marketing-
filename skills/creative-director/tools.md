@@ -34,7 +34,7 @@ tool before relying on a detail.
   status in the header, archive when superseded
   ([operations](frameworks/creative-operations.md)).
 
-## AI generators
+## smart generators
 
 - Use image and video generators for roughs, mood and supporting
   assets; read each tool's terms for commercial use. An IP indemnity,

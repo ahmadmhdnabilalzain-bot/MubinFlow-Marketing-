@@ -91,7 +91,7 @@ Arabic and Latin, N a mark that avoids the obvious picture.
     mark says what the organisation does or believes. See Chase,
     PBS, Conservation International, Tandem, Smithsonian, Gota.
 
-## What the Gulf and Arabic pieces do well
+## What the UAE and Arabic pieces do well
 
 - **Arabic is structural, never a caption.** In Nike FC Dubai,
   Mizna, Mir'a and Media Revolutions the Arabic has equal area
@@ -142,7 +142,7 @@ Not studied; no claims are made about them.
   Yahoo. Not a new-brand route, which has nothing to protect.
 - A new brand with a name that can be played with: Showtime, Ottimo,
   BLO*R, Teamtailor.
-- A bilingual Gulf or Arabic client: Mira, Dadu, Mizna, Isdar. Not the
+- A bilingual UAE or Arabic client: Mira, Dadu, Mizna, Isdar. Not the
   Latin-only studies, whose tricks do not carry into Arabic joins.
 - A group of units: Smithsonian, MIT Media Lab. A single brand needs
   neither.

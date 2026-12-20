@@ -166,6 +166,7 @@ test('every agent carries the whole card standard through the door', () => {
   const std = fs.readFileSync(path.join(REPO,
     'docs/standards/card-bans.md'), 'utf8');
   for (const a of fs.readdirSync(path.join(REPO, 'agents'))) {
-    assert.ok(assemble(a).text.includes(std), `${a} lacks the standard`);
+    const door = assemble(a, undefined, { service: 'logo-and-identity' });
+    assert.ok(door.text.includes(std), `${a} lacks the standard`);
   }
 });

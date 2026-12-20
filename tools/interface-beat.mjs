@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The interface beat (LEDGER 4oa, 4nh, 4kg): each pair in
 // org/interface-pairs.json is the rival's agent-facing piece beside
 // ours, made now by the real server over HTTP, judged in two rounds

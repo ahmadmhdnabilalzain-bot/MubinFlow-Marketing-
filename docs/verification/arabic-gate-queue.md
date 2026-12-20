@@ -751,7 +751,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Arabic editor
   AR: محرّر العربية
 - `search.set.title`
-  EN: Your search and AI visibility change set
+  EN: Your search and AI-answer visibility change set
   AR: حزمة تغييرات البحث والظهور في الذكاء الاصطناعي
 - `search.set.lead`
   EN: Each change below is written for your site, ranked by impact, with where
@@ -772,8 +772,8 @@ then add the group to `org/client-arabic/gated.json`.
   EN: When you are done, tell us in the chat and we read the site again.
   AR: عند الانتهاء أخبرنا في المحادثة ونقرأ الموقع من جديد.
 - `search.report.title`
-  EN: Monthly search and AI visibility report
-  AR: التقرير الشهري للبحث والظهور في الذكاء الاصطناعي
+  EN: Search and AI-answer visibility report
+  AR: تقرير البحث والظهور في الذكاء الاصطناعي
 - `search.pack.readme`
   EN: Everything in this pack, and how to use it.
   AR: كل ما في هذه الحزمة وكيف تستخدمها.
@@ -821,6 +821,109 @@ then add the group to `org/client-arabic/gated.json`.
   your domain and host, in English and Arabic.
   AR: حزمتك جاهزة: مجموعة التغييرات والدليل وخطوات الإعداد لنطاقك واستضافتك،
   بالإنجليزية والعربية.
+
+### logo (27 lines, waiting)
+
+- `logo.msg.concept`
+  EN: Logo concept {n} is ready to look at. Open it to pick it, or tell us
+  what you would change.
+  AR: مفهوم الشعار {n} جاهز للاطّلاع. افتحه لاختياره أو أخبرنا بما تودّ
+  تغييره.
+- `logo.msg.card`
+  EN: Business card draft {n} is ready to look at. Open it to approve it or
+  tell us what to change.
+  AR: مسوّدة بطاقة العمل {n} جاهزة للاطّلاع. افتحها لاعتمادها أو أخبرنا بما
+  نغيّره.
+- `logo.msg.reminder`
+  EN: Your logo kit is waiting for you. Open it to approve it or tell us what
+  to change. If we hear nothing, we will treat it as approved at the
+  {hours}-hour mark.
+  AR: حقيبة شعارك بانتظارك. افتحها لاعتمادها أو أخبرنا بما نغيّره. إن لم نسمع
+  منك شيئاً فسنعدّها معتمدة عند بلوغ {hours} ساعة.
+- `logo.msg.silence`
+  EN: We heard nothing for {hours} hours, so we have treated your logo kit as
+  approved and will deliver it now.
+  AR: لم نسمع منك شيئاً طوال {hours} ساعة، فاعتبرنا حقيبة شعارك معتمدة
+  وسنسلّمها الآن.
+- `logo.msg.revising`
+  EN: We are making the change you asked for. You will get the new version to
+  look at.
+  AR: نعمل الآن على التعديل الذي طلبته، وسنرسل لك النسخة الجديدة لتطّلع عليها.
+- `logo.msg.revision-used`
+  EN: Your free change for this piece is used. Another change would be a new
+  piece: tell us if you want one.
+  AR: استُخدم تعديلك المجاني لهذه القطعة. أي تعديل آخر يُعدّ قطعة جديدة:
+  أخبرنا إن رغبت بها.
+- `logo.msg.pick-locked`
+  EN: You can change your pick for {minutes} minutes. After that it is locked
+  and we start on your kit.
+  AR: يمكنك تغيير اختيارك خلال {minutes} دقائق. بعدها يُقفل الاختيار ونبدأ
+  العمل على حقيبتك.
+- `logo.msg.delivery`
+  EN: Your logo kit is ready to download. It holds your logo, business cards,
+  email signature, stamp artwork and guides for your domain registrar and
+  host.
+  AR: حقيبة شعارك جاهزة للتنزيل. تضمّ شعارك وبطاقات العمل وتوقيع البريد وملف
+  الختم ودليلين لمسجّل النطاق والاستضافة.
+- `logo.msg.working`
+  EN: We are now working on {what}. Expect it by {by}.
+  AR: نعمل الآن على {what}. توقّع وصوله بحلول {by}.
+- `logo.msg.needs-you`
+  EN: Your turn: please {step}. We carry on within a day of your reply, and
+  expect to finish by {by}.
+  AR: دورك الآن: يرجى {step}. نواصل العمل خلال يوم من ردّك ونتوقع الانتهاء
+  بحلول {by}.
+- `logo.msg.finished`
+  EN: Your logo kit is complete. Thank you for working with us.
+  AR: حقيبة شعارك مكتملة. شكراً لتعاملك معنا.
+- `logo.ask.default`
+  EN: take the next step
+  AR: اتخاذ الخطوة التالية
+- `logo.ask.intake`
+  EN: tell us about your business in the short chat
+  AR: إخبارنا عن نشاطك في المحادثة القصيرة
+- `logo.ask.brief-confirm`
+  EN: read your brief and confirm it
+  AR: قراءة ملخص طلبك وتأكيده
+- `logo.ask.payment`
+  EN: pay in full, so the design work can start
+  AR: الدفع كاملاً ليبدأ العمل على التصميم
+- `logo.ask.pick`
+  EN: choose the logo concept you like best
+  AR: اختيار مفهوم الشعار الذي يعجبك أكثر
+- `logo.ask.review`
+  EN: approve your logo kit, or tell us what to change
+  AR: اعتماد حقيبة شعارك أو إخبارنا بما نغيّره
+- `logo.auto.default`
+  EN: your logo kit
+  AR: حقيبة شعارك
+- `logo.auto.routes`
+  EN: your logo concepts
+  AR: مفاهيم شعارك
+- `logo.auto.routes-more`
+  EN: five more logo concepts
+  AR: خمسة مفاهيم إضافية للشعار
+- `logo.auto.adjust`
+  EN: the change to the concept you chose
+  AR: تعديل المفهوم الذي اخترته
+- `logo.auto.revise`
+  EN: the change you asked for
+  AR: التعديل الذي طلبته
+- `logo.auto.fix`
+  EN: the correction to your details
+  AR: تصحيح بياناتك
+- `logo.auto.kit`
+  EN: your logo, business cards, signature and stamp
+  AR: شعارك وبطاقات العمل والتوقيع والختم
+- `logo.auto.kit-gates`
+  EN: the checks on your kit
+  AR: فحوصات حقيبتك
+- `logo.auto.approval`
+  EN: the final check of your kit
+  AR: الفحص الأخير لحقيبتك
+- `logo.auto.delivery`
+  EN: the zip with your guides
+  AR: الملف المضغوط وأدلّتك
 
 ### guide-ae (10 lines, waiting)
 
@@ -1789,7 +1892,7 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-160 lines sit in gated parts; 1187 lines sit in parts with no gate record at
+160 lines sit in gated parts; 1219 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 53
@@ -1812,6 +1915,7 @@ all and are served as they are. Lines per part:
 - me.home: 12
 - me.jobProgress: 33
 - me.kept: 1
+- me.messages: 31
 - me.money: 24
 - me.orders: 16
 - me.piece: 30
@@ -1819,14 +1923,14 @@ all and are served as they are. Lines per part:
 - me.questions: 14
 - me.revise: 20
 - me.setup: 84
-- me.tabs: 8
+- me.tabs: 9
 - me.thread: 25
 - me.tier: 9
 - me.waiting: 11
 - operator: 84
-- orderConfirm: 34
+- orderConfirm: 32
 - payFirst: 9
-- refusal: 32
+- refusal: 33
 - services: 3
 - shell: 8
 - signIn: 26
@@ -1834,7 +1938,7 @@ all and are served as they are. Lines per part:
 - standing: 12
 - states: 8
 - support: 84
-- titles: 17
+- titles: 18
 - unsubscribe: 8
 
 ### B1. Named in apps/web/arabic-attest.md as awaiting the gate
@@ -2064,6 +2168,9 @@ all and are served as they are. Lines per part:
 - `titles.support`
   EN: Support
   AR: الدعم
+- `titles.clientMessages`
+  EN: Your messages
+  AR: رسائلك
 
 ### B2. A gated part whose record is stale
 

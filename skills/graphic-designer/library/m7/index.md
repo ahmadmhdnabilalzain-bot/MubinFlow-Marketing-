@@ -32,6 +32,6 @@ which brief the option fits, which it does not and why. The script
 ## What was run here
 
 The store size script and its four tests; ratio and contrast numbers
-in node. Not run: Adobe tools, Midjourney and the Affinity app (paid or
-needing an account; nothing is bought). Adobe help pages and
-Midjourney's terms returned an access error to the fetch tool.
+in node. Not run: Adobe tools and the Affinity app (paid or needing an
+account; nothing is bought). Adobe help pages returned an access error
+to the fetch tool.

@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // Judges one of our real-time scenes beside the HorizonX scene it is
 // meant to match (LEDGER 4oa, 4nh, 4nt): the floor's pair judge for live
 // effects (marketingEffectPairJudge), blind, in a random order, seat

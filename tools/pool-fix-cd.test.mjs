@@ -68,3 +68,20 @@ test("the rival bar line is in the creative-director SKILL.md", () => {
   assert.match(s, /Rival bar/);
   assert.match(s, /4mw/);
 });
+
+test("round 2: no AED figure, cost sheet or Arabic editor line", () => {
+  const files = ["frameworks/production-quotes.md",
+    "frameworks/production-budgets.md", "library/j9/studio-capacity.md",
+    "frameworks/small-budget-ideas.md", "library/m15/route-choice.md",
+    "library/m15/playbook-route-for-brief.md"];
+  const bad = [];
+  for (const f of files) {
+    const t = fs.readFileSync(`skills/creative-director/${f}`, "utf8");
+    if (/\bAED\b|\bVAT\b|cost sheet|day rate/i.test(t.replace(
+      /no day rate, fee or\nfigure in dirhams/, ""))) bad.push(f);
+  }
+  assert.deepEqual(bad, []);
+  assert.equal(/Arabic editor'?s dated line/.test(
+    fs.readFileSync("skills/creative-director/checklists/pre-handoff.md",
+      "utf8")), false);
+});

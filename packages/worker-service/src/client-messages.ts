@@ -2,7 +2,9 @@
 // plain sentence in English and in Arabic, kept in the service's
 // outbox with a notice for the client's owner to read. A sender that
 // exists (or stays a stub) reads the outbox; nothing leaves from here.
-import { marketingKeyedId } from "@payroll/marketing/marketing";
+import {
+  marketingKeyedId, marketingOwnerTermProblem,
+} from "@payroll/marketing/marketing";
 import type { ServiceRecords } from "./records";
 import type { ServicePorts } from "./types";
 import { ownerOf } from "./silence";
@@ -31,6 +33,12 @@ export function plainProblems(text: string): string[] {
   return out;
 }
 
+// Where a message is read by the owner-terms gate: the scheduling and
+// campaigns services post for the client, so their mail keeps 4gl aside.
+const mailPlace = (m: { key: string }): string =>
+  /^schedule\//.test(m.key) ? "mail:scheduling"
+    : /^campaign/.test(m.key) ? "mail:campaigns" : "mail";
+
 /** Queues a message once per key; false when it was queued already. */
 export async function queueClientMessage(
   e: { host: { ports: ServicePorts }; records: ServiceRecords }, m: Omit<
@@ -38,6 +46,12 @@ export async function queueClientMessage(
   const bad = [...plainProblems(m.en), ...plainProblems(m.ar)];
   if (bad.length > 0) {
     throw new Error(`client message not plain (${bad.join(", ")})`);
+  }
+  const terms = [m.en, m.ar]
+    .map((t) => marketingOwnerTermProblem(t, mailPlace(m)))
+    .filter((x) => x !== null);
+  if (terms.length > 0) {
+    throw new Error(`client message breaks an owner term: ${terms[0]}`);
   }
   const key = `${m.client}/${m.key}`;
   if (await e.records.get(COLLECTION, key) !== undefined) return false;

@@ -6,8 +6,8 @@ Verified: 2026-12-14
 
 Use it when a client wants the mark to move: an animated reveal for a
 film, a loop, a generative version that changes with data. The sale
-is a still mark. Motion is the motion designer's work and is quoted
-on its own. What we owe is a master that motion can start from.
+is a still mark. Motion is the motion designer's work and is a new
+order. What we owe is a master that motion can start from.
 
 ## What we send: the motion-ready master
 
@@ -44,10 +44,10 @@ unit.
 - Lottie or video exports.
 - Any change of the mark made to suit the motion.
 
-The Account Manager sends the request to the Costing Analyst with: the
-signed mark, the list of motions asked, the lengths, the formats, the
-deadline, who is the motion designer. We write in the reply that this
-is not part of the sale and is quoted separately.
+The Account Manager takes the request with: the signed mark, the
+list of motions asked, the lengths, the formats, the deadline, who is
+the motion designer. We write in the reply that this is not part of
+the order and is a new order.
 
 ## Rules for the master
 
@@ -79,10 +79,10 @@ Rules read on 14 Dec 2026, to hand over with the master:
 ## Choosing
 
 - Still master only: fits most logo sales; a mark that never moves
-  needs nothing more. Why not add motion: it is quoted apart.
+  needs nothing more. Why not add motion: it is a new order.
 - Motion-ready master (this file): fits a client who knows a reveal
   is coming. Near alternative, a finished reveal: it is the motion
-  designer's quote, not ours.
+  designer's work, not ours.
 - Generative rule set: fits a brand whose idea is the rule. Why not
   for a plain mark: the tests cost more than the logo.
 
@@ -90,7 +90,7 @@ Rules read on 14 Dec 2026, to hand over with the master:
 
 Sakan Homes (invented): the master has 9 named parts of one repeated
 cut, the pivot of each marked, the three-line rules, and a clear-space
-drawing. The reveal film and a per-district version are quoted apart;
+drawing. The reveal film and a per-district version are new orders;
 the founder's wish is recorded and routed.
 
 ## Failure modes

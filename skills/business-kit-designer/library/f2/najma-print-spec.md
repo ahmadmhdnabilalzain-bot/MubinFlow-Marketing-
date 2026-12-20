@@ -49,8 +49,8 @@ Wall boards (use: shop wall, ten-year life).
 
 ## Claims and gates
 
-No sustainability claim. Arabic lines `[AU pending]` until the read-back
-passes. Opening date in a leaflet line is "to confirm".
+No sustainability claim. Arabic lines go through the Arabic
+gate (4me). Opening date in a leaflet line is "to confirm".
 
 ## Comparison sheet and choice
 

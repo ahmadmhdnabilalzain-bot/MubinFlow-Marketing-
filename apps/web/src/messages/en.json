@@ -263,6 +263,7 @@
       "figures": "Figures",
       "setup": "Set-up",
       "orders": "Orders",
+      "chat": "Chat",
       "messages": "Messages",
       "account": "Account"
     },
@@ -979,7 +980,7 @@
         "technical": "Technical",
         "onpage": "On the page",
         "local": "Local search",
-        "geo": "Answers from AI assistants"
+        "geo": "Answers from smart assistants"
       },
       "kinds": {
         "preview": "Ready to read",

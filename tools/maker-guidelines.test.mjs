@@ -4,7 +4,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { assemble, REPO } from './lib/model-door.mjs';
+import { assemble as assembleRaw, REPO } from './lib/model-door.mjs';
+// every call names a service (4tz); the website carries every module
+const assemble = (r, root, o) => assembleRaw(r, root,
+  { service: 'website', ...o });
 import {
   allGaps, allReviewerGaps, BAR_FILE, gapsOf, reviewerGaps, WHO,
 } from './lib/maker-guidelines.mjs';

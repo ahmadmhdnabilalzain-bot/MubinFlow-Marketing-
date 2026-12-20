@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'logo-and-identity';
 // The logo beat check (LEDGER 4oa, 4nt): each placeholder logo of
 // packages/logo-library is shown beside the HorizonX page it answers
 // (the stage cut from the held capture) and judged blind by the floor

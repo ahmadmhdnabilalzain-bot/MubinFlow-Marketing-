@@ -118,6 +118,9 @@ let injected = {};
  * (no variable can open the hold, LEDGER 4ua): { config, ask }. */
 export const injectLoop = (o) => { injected = o ?? {}; };
 
+/** The loop config in force: a test kit's, else the shipped file. */
+export const activeConfig = () => injected.config ?? loopConfig();
+
 /** `inner`, run through the five-step loop. `o`: { services | service,
  * ask, config, pool } (tests replace the seams). */
 export function loopSession(inner, o = {}) {

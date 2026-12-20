@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // LEDGER 4td: a seat's reply has a spend cap held before the call, and
 // the call is lean: it carries no host skills, commands or tool
 // servers. A fake `claude` stands in for the model.
@@ -10,7 +11,10 @@ import { fileURLToPath } from 'node:url';
 import { main } from './claude-seat.mjs';
 import { writeCap } from './lib/usage.mjs';
 import { LEAN, spawnClaude } from './lib/claude-spawn.mjs';
-import { assemble } from './lib/model-door.mjs';
+import { assemble as assembleRaw } from './lib/model-door.mjs';
+// every call names a service (4tz); the website carries every module
+const assemble = (r, root, o) => assembleRaw(r, root,
+  { service: 'website', ...o });
 import {
   DEFAULT_SEAT_CAP_USD, estimateSeatTokens, estimateSeatUsd, seatCapUsd,
   seatCostProblem,

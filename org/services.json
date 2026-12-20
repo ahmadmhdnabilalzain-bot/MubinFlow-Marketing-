@@ -230,7 +230,7 @@
     },
     {
       "id": "standalone",
-      "name": "One service sold alone",
+      "name": "One service ordered on its own",
       "available": false,
       "artifacts": [
         "service-plan",

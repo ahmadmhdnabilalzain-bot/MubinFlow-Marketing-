@@ -120,9 +120,9 @@ fix that breaks the idea. Do not defend; diagnose.
   concept frame or animatic until it passes the review and the rights
   check ([smart assets](../frameworks/ai-asset-direction.md),
   [honest picture](../frameworks/honest-picture.md)).
-- Say what the final will cost if made for real, and what the AI
+- Say what the final will cost if made for real, and what the smart
   version cannot show (real product, real person, real result).
-- Name the risk: a client who loves an AI frame that cannot be
+- Name the risk: a client who loves an smart frame that cannot be
   produced to that quality is a worse problem than a rough sketch.
 - Disclosure rules for published work: `ai-generated-content.md` in
   [compliance](../../compliance/SKILL.md).
@@ -135,12 +135,12 @@ or rate card, and no discount is offered.
 1. **State the scope.** The steps (brief, routes, development, kit,
    review rounds) and what the client gets to keep. Done when the
    scope is in the proposal.
-2. **State the rounds included.** A website and a logo have two rounds
-   (4qr); a social piece has one free change (4ry). A further round is
-   refused plainly, and a new direction after the pick is refused
-   because the pick is locked after 5 minutes (4rk, 4rn)
-   (`request-routing`). A correction of the client's own facts is free
-   and never a round (4rl).
+2. **State the rounds included.** A website and a logo have two rounds (4qr);
+   a logo is shown as five routes and a swap to another route counts as a
+   round; a social piece has one free change (4ry). A further round is refused
+   plainly, and a new direction after the pick is refused because the pick is
+   locked after 5 minutes (4rk, 4rn) (`request-routing`). A correction of the
+   client's own facts is free and never a round (4rl).
 3. **State what is not in scope:** media, the client's own approvals
    delay, translation of a final script in a new language.
 4. **Give options, not a discount.** When the client says it is too

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { assertDeliverable, assetRecordOf, generate, HELD_NOTE } from
   "./lib/gen-loop.mjs";
-import { POOL_MODULE } from "./lib/gen-loop-pool.mjs";
+import { openPool, POOL_MODULE } from "./lib/gen-loop-pool.mjs";
 import { recordProblems, sha } from "./lib/gen-loop-record.mjs";
 import { config, fakeModel, fakeRender, job } from
   "./lib/gen-loop-testkit.mjs";
@@ -172,10 +172,13 @@ test("media: pre-make runs before any render, final renders the plan",
     assert.equal(log.length, 0);
   });
 
-test("the pool stub is retired when W-POOL's module lands", () => {
-  assert.equal(fs.existsSync(POOL_MODULE), false,
-    "knowledge-pool.mjs exists: call its opener in "
-    + "tools/lib/gen-loop-pool.mjs and delete the stub");
+test("the loop opens W-POOL's real pool when no stub is named", () => {
+  assert.equal(fs.existsSync(POOL_MODULE), true);
+  const p = openPool({ id: "j", service: "logo" });
+  assert.deepEqual(p.services, ["logo"]);
+  assert.equal(p.segments[0].id, "logo-and-identity/rules");
+  assert.match(p.segments[0].sha, /^[0-9a-f]{16}$/);
+  assert.match(p.segments[0].text, /docs\/standards\/logo-bans\.md/);
 });
 
 test("a made picture's asset record names model, route and loop id",

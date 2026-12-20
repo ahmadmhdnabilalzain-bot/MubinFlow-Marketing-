@@ -6,8 +6,8 @@ description: >-
   platform facts that job needs: models, the Interactions and Files APIs,
   quotas, errors, terms on training and ownership, long video and audio,
   SynthID, thinking levels and output limits. It makes no pictures and no
-  films, reads no Arabic and judges nothing. Load before planning or
-  calling anything that goes through Gemini.
+  films and judges nothing; it never touches Arabic. Load before
+  planning or calling anything that goes through Gemini.
 ---
 
 # Gemini
@@ -61,7 +61,7 @@ and anything a person must release is marked as waiting.
   carries a client's material, anything public.
 - Never: send material to the free tier; send a minor's or an
   identifiable person's image without the client's consent on record;
-  use Gemini for Arabic, for a picture, for a film or to judge; claim a
+  give Gemini Arabic, a picture, a film or a judgement; claim a
   result is compliant, certified or approved; put a key in a prompt, a
   note or a file.
 

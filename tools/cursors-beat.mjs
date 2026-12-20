@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The cursor beat check (LEDGER 4oa, 4nh): each of our cursors is run
 // beside the HorizonX cursor of the same name, both on the same pointer
 // route in a real browser, and judged blind by the floor judge's seat

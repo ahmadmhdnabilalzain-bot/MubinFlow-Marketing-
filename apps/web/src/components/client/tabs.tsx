@@ -1,6 +1,8 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { Home, MessageSquare, ReceiptText, UserRound } from "lucide-react";
+import {
+  Home, Mail, MessageSquare, ReceiptText, UserRound,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "../../lib/cn";
@@ -8,7 +10,8 @@ import { cn } from "../../lib/cn";
 const TABS = [
   { href: "/client", key: "home", Icon: Home, also: [] },
   { href: "/client/orders", key: "orders", Icon: ReceiptText, also: [] },
-  { href: "/client/chat", key: "messages", Icon: MessageSquare, also: [] },
+  { href: "/client/chat", key: "chat", Icon: MessageSquare, also: [] },
+  { href: "/client/messages", key: "messages", Icon: Mail, also: [] },
   { href: "/client/account", key: "account", Icon: UserRound,
     also: ["/client/waiting", "/client/figures", "/client/setup"] },
 ] as const;
@@ -21,7 +24,7 @@ export function tabOn(here: string, href: string,
     || here.startsWith(`${h}/`));
 }
 
-/** The same four places as links in the header, from tablet width. */
+/** The same five places as links in the header, from tablet width. */
 export function DesktopNav() {
   const t = useTranslations("me.tabs");
   const here = usePathname();
@@ -40,7 +43,7 @@ export function DesktopNav() {
     </ul></nav>;
 }
 
-/** The four places of the client's side, always one touch away. */
+/** The five places of the client's side, always one touch away. */
 export function TabBar() {
   const t = useTranslations("me.tabs");
   const here = usePathname();

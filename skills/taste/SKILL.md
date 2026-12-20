@@ -37,7 +37,8 @@ detectors or platform labels; labelling rules live in
 
 1. **Benchmark first.** Write what the category ships now, in one
    paragraph, before any idea. Work that cannot beat it is not sent.
-2. **Many routes, then kill.** Three routes minimum; kill the first
+2. **Many routes, then kill.** Three routes minimum; a logo order
+   delivers five (4hm) with two revision rounds (4qr); kill the first
    obvious one in writing. [judgment]
 3. **One ownable thing.** The work has one idea a rival could not
    run by swapping the logo. [S5]

@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // A client amends an open order (LEDGER 4py): the command records the
 // change with the client's words, and the suite the concepts are judged
 // against applies it over the signed brief, for every client.

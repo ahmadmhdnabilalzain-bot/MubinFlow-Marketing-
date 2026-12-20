@@ -69,7 +69,7 @@ illustrated character; see [smart assets](ai-asset-direction.md).
 in a quote as if neutral. Such an ad misleads when the link is not
 stated [judgment]. Replace with a clear label.
 
-**AI-drawn marks.** "Four hundred marks from a generator, we pick the
+**smart-drawn marks.** "Four hundred marks from a generator, we pick the
 best." A mark must be drawn by a named maker with rights assigned in
 writing; a generated mark has no clear author, may echo a real one,
 and breaks at small sizes. Replace with a commissioned drawing from
@@ -141,7 +141,7 @@ The "breach platform terms" lines above rested on judgment. Read today:
 ## Yardstick for the rest
 
 The ICC marketing code, updated in 2024, treats influencer marketing,
-AI use, environmental claims and marketing to children as core areas
+smart use, environmental claims and marketing to children as core areas
 [S84]. Where a UAE rule is silent, an ICC-based reading is a sensible
 floor; the UAE rule still wins where it is stricter.
 

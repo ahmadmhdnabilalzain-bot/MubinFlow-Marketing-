@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f7c61eed86",
+   "hash":"bda70a87b0",
    "tags":[
    "reads","film","gemini","note","record","calling","client's","limits"
   ],"sections":[
@@ -15,9 +15,9 @@
   ]},
   {"file":
    "boundaries.md",
-   "hash":"b6b4ac69f0",
+   "hash":"d80d78fc9a",
    "tags":[
-   "claude","arabic","films","gemini","checks","cropped","goes","note"
+   "arabic","claude","films","gemini","cropped","goes","note","pictures"
   ],"sections":[
    [1,1,"What Gemini is not used for"],
    [14,2,"Choosing"],

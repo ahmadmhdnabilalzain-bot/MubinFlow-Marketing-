@@ -14,6 +14,7 @@ import { withKnowledge } from './model-door.mjs';
 import { gatedCommand, withUsage } from './usage.mjs';
 import { intakeRecordOf } from './make-text.mjs';
 import { uaeToday } from './uae-today.mjs';
+import { lifecycleOf } from './gen-loop-lifecycle.mjs';
 import { DEFAULT_LIMITS, estimateUsdOf } from './spend-rule.mjs';
 
 register();
@@ -130,13 +131,14 @@ function sinkOf(dir, spec, events) {
  * the order, also for a job of our own (INT-). `deps.model`: a trial
  * runs every agent on one model (workers run Sonnet, LEDGER 4ge); only
  * Claude is ever named (LEDGER 4na). */
-function metered(inner, spec, deps) {
+function metered(inner, spec, deps, lc) {
   const limits = deps.limits ?? LIMITS;
   return { run: (r) => withUsage({ job: spec.jobNumber,
+    service: spec.service ?? 'website',
     step: spec.name ?? spec.artifact, role: spec.agent,
     root: deps.jobsRoot, preBrief: spec.artifact === 'client-brief' },
   async () => {
-    const model = deps.model ?? r.model;
+    const model = lc.modelFor(r.model);
     const got = await gatedCommand({ provider: 'anthropic', model,
       estimateUsd: estimateUsdOf(limits) }, async (k) => {
       const end = await inner.run({ ...r, model,
@@ -158,6 +160,10 @@ export async function runStep(w, spec, deps = {}) {
     pkg('runner/src/index.ts'));
   const step = { kind: spec.kind, artifact: spec.artifact,
     version: spec.version, by: spec.agent };
+  const lc = lifecycleOf(spec, deps, SERVICES);
+  if (lc.held) return { ok: false, held: true, events: [], text: '',
+    costUsd: 0, why: 'review held (4ua): the document waits for its '
+      + 'review, nothing is signed off' };
   const task = await taskOf(w, spec, step);
   const events = [];
   const sink = sinkOf(spec.runsDir, spec, events);
@@ -165,11 +171,11 @@ export async function runStep(w, spec, deps = {}) {
     ?? sdkSession(process.env.MARKETING_RUNNER_CLAUDE);
   // every paid call is metered under the order's job number (LEDGER
   // 4la), also a job of our own (INT-): a task names a store job only
-  const session = metered(inner, spec, deps);
+  const session = metered(inner, spec, deps, lc);
   const runner = createRunner({ root, clock: w.clock, ids: w.host.ids,
     session,
     limits: deps.limits ?? LIMITS, sink, services: SERVICES,
-    ...(spec.shared ? { shared: spec.shared } : {}),
+    shared: lc.shared(spec.shared),
     ...(deps.jobsRoot ? { jobsRoot: deps.jobsRoot } : {}) });
   const tools = w.tools.forRun({ client: w.client, agent: spec.agent,
     task, step });
@@ -184,7 +190,9 @@ export async function runStep(w, spec, deps = {}) {
   const costUsd = run.actualCost / 1e6;
   // the model that answered: a trial's own, else the agent file's
   out.model = deps.model ?? run.model;
-  return run.state === 'done' ? { ...out, ok: true, run, costUsd }
+  const done = run.state === 'done';
+  out.loop = lc.write(spec.runsDir, { ...out, ok: done });
+  return done ? { ...out, ok: true, run, costUsd }
     : { ...out, ok: false, run, costUsd,
       why: `the run ${run.state}: ${run.errorData ?? 'no reason given'}` };
 }

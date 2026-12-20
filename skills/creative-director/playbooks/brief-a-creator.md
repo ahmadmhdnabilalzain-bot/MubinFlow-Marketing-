@@ -36,7 +36,7 @@ Do not restate or paraphrase rules in the brief. Cite them.
   claims the creator may and may not say, signed by the client's
   approver.
 - A person other than the creator on screen: `people-consent-in-media.md`.
-- AI use anywhere in the piece: `ai-generated-content.md`.
+- smart use anywhere in the piece: `ai-generated-content.md`.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

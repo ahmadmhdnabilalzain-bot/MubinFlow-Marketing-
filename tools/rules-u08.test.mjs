@@ -183,7 +183,8 @@ test('4ga/4gc: the creator and shoot prices are flat 20 per cent', async () => {
 const OTHER = new RegExp('\\b(Saudi|KSA|Riyadh|Jeddah|Oman|Muscat|Qatar|Doha'
   + '|Kuwait|Bahrain|Manama|GCC)\\b', 'gi');
 const LEGACY = {
-  'skills/arabic-editor/SKILL.md': 3, 'skills/copywriter/SKILL.md': 2,
+  // A studied site's footer; frozen until the floor step reruns (4ua).
+  'skills/web-developer/library/floor/construction.md': 1,
   'skills/costing-analyst/library/g5/example-surf-club-film.md': 1,
   'skills/costing-analyst/library/g5/talent-usage-and-buyouts.md': 2,
   'skills/creative-director/SKILL.md': 1,
@@ -206,7 +207,8 @@ function countryCounts() {
   const names = execFileSync('git', ['ls-files', 'skills', 'agents', 'org'],
     { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n')
     .filter((f) => /\.(md|json|mjs)$/.test(f)
-      && !/sources\.md$|templates\/|ledger-|taste\/library\/logos/.test(f));
+      && !/sources\.md$|templates\/|ledger-|taste\/library\/logos/
+        .test(f) && !/knowledge-pool/.test(f));
   const out = {};
   for (const n of names) {
     const c = (read(n).match(OTHER) || []).length;

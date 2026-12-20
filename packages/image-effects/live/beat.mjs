@@ -73,8 +73,8 @@ export async function judge(slug, o) {
     .toISOString(),
   judge: checkedSeat(async ({ task, files }) => {
     const r = await withUsage({ job: JOB, step: 'image-fx-beat',
-      role: 'creative-director' }, () => claudeAsk({ model: seat, system,
-      task, files }));
+      service: 'website', role: 'creative-director' },
+    () => claudeAsk({ model: seat, system, task, files }));
     fs.appendFileSync(answers, `--- ${r.model}, USD ${r.costUsd}\n`
       + `${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };

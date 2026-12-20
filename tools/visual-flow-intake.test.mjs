@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The intake gate of the visual flow (LEDGER 4lm, 4lc): a client job
 // opens only with the signed intake of the chat; our own site may skip
 // the chat only with a recorded stand-in brief, a file; nothing else

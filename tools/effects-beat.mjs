@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The beat check (LEDGER 4nh, 4ng): each live effect of
 // packages/site-shaders is captured beside a rival's nearest piece
 // (org/design-rivals.json) and judged blind by the floor judge's seat

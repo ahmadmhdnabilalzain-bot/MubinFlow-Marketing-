@@ -1,0 +1,198 @@
+W-POOL live scenario, 2026-12-20 (LEDGER 4tt-4tz). Copies are built, not committed.
+
+$ node tools/pool.mjs map
+website: websites and web apps
+logo-and-identity: logos, business cards, signatures, stamps
+social-content: social media content creation
+seo-geo: SEO, GEO and related services
+social-campaigns: scheduling and campaign management
+ugc-photo-video (held): UGC, photography, videography (held)
+
+$ node tools/pool.mjs map logo-and-identity
+logo-and-identity/rules - 26 files, 692 KB
+  holds: Ban lists, standards and owner rules binding every output
+  open: Always: carried whole on every call of the service
+logo-and-identity/craft - 713 files, 4770 KB
+  holds: How the work is made: playbooks, frameworks, matrices
+  open: Before making: how the work is done and by whom
+logo-and-identity/taste - 140 files, 387 KB
+  holds: What good looks like, what is slop; the taste library
+  open: Before choosing a direction, and when judging taste
+logo-and-identity/studies - 1839 files, 9392 KB
+  holds: Rival studies, worked examples, references, sources
+  open: When you need an example or a rival's move to check
+logo-and-identity/review-bar - 160 files, 1052 KB
+  holds: The bar the work is judged by: checklists, standards
+  open: Before handing over, and when reviewing others
+logo-and-identity/order-steps - 618 files, 2845 KB
+  holds: The steps of an order, who does what, the hand-offs
+  open: When planning, moving or reporting on an order
+
+$ node tools/pool.mjs open logo-and-identity/rules | head -10
+LEDGER.md (455 KB)
+  Project Ledger - The record of the owner's decisions, standing i...
+docs/standards/card-bans.md (15 KB)
+  Card bans: 100 things top brands never do in bu... - The owner's flagship blacklist for business car...
+docs/standards/creative-director-matrix-part-2.md (9 KB)
+  Skill matrix: the creative director (rows CD10... - Second half of the matrix. Rows CD01 to CD09, t...
+docs/standards/logo-bans.md (19 KB)
+  Logo bans: 150 things top brands never do in lo... - The owner's flagship blacklist for logos (LEDGE...
+docs/standards/product-policy-2.md (9 KB)
+  The product policy map, part 2 - Change the strategy or the roadmap
+
+$ node tools/pool.mjs read docs/standards/logo-bans.md | head -4
+# Logo bans: 150 things top brands never do in logo design
+
+The owner's flagship blacklist for logos (LEDGER 4ta), then the lead's
+rulings. It binds every logo we make for a client and every agent in a
+
+$ head -4 pool/logo-and-identity/rules/docs/standards/logo-bans.md   (the built copy)
+<!-- pool-copy sha256:54d96d54cb8710a7 -->
+<!-- source[0]: docs/standards/logo-bans.md -->
+
+# Logo bans: 150 things top brands never do in logo design
+
+$ node tools/pool.mjs search gradient --service logo-and-identity --limit 3
+docs/benchmarks/advocatesabdullaalawadi-pieces-1.md  [website,logo-and-identity,social-content,social-campaigns] studies
+  advocatesabdullaalawadi: piece records 1 of 6 - Every piece pulled, opened one by one through t...
+docs/benchmarks/advocatesabdullaalawadi-pieces-2.md  [website,logo-and-identity,social-content,social-campaigns] studies
+  advocatesabdullaalawadi: piece records 2 of 6 - Every piece pulled, opened one by one through t...
+docs/benchmarks/albanna_advocates-pieces-3.md  [website,logo-and-identity,social-content,social-campaigns] studies
+  albanna_advocates: piece records 3 of 4 - Every piece pulled, opened one by one through t...
+
+$ node tools/build-pool.mjs --check
+knowledge pool is current
+
+Per service: rules segment (files, KB), inlined prefix (chars), version
+website: rules 27 files 686 KB, inlined files 209 KB, prefix 235126 chars
+logo-and-identity: rules 26 files 692 KB, inlined files 214 KB, prefix 234613 chars
+social-content: rules 25 files 661 KB, inlined files 184 KB, prefix 227036 chars
+seo-geo: rules 23 files 648 KB, inlined files 170 KB, prefix 195308 chars
+social-campaigns: rules 25 files 662 KB, inlined files 184 KB, prefix 203687 chars
+ugc-photo-video: rules 25 files 661 KB, inlined files 184 KB, prefix 203207 chars
+
+Live logo-and-identity call, five roles: prefix and pool record identical: true
+prefix chars: 234613 bytes: 235522
+pool record: {"services":["logo-and-identity"],"segments":[{"id":"logo-and-identity/rules","sha":"5fd5094cfe6ba2ed"}]}
+usage-line fields: pool.services, pool.segments[{id, sha}], rules.version a1833a160c56
+
+Seat estimate (Sonnet), cold = prefix written to the cache, warm = prefix read:
+support reply (website): cold USD 0.389, warm USD 0.063
+support reply (logo-and-identity): cold USD 0.388, warm USD 0.063
+logo make call (logo-and-identity): cold USD 0.400, warm USD 0.075
+logo make call, 2 pictures (logo-and-identity): cold USD 0.420, warm USD 0.095
+
+Files per service and segment (the copies):
+website: rules 27 files, 686 KB; studies 2121 files, 11682 KB; review-bar 177 
+files, 1099 KB; craft 1103 files, 7834 KB; order-steps 617 files, 2854 KB; 
+taste 93 files, 291 KB
+logo-and-identity: rules 26 files, 692 KB; studies 1839 files, 9392 KB; 
+review-bar 160 files, 1052 KB; craft 713 files, 4770 KB; order-steps 618 
+files, 2845 KB; taste 140 files, 387 KB
+social-content: rules 25 files, 661 KB; studies 2084 files, 10525 KB; 
+review-bar 182 files, 1109 KB; craft 1245 files, 8145 KB; order-steps 621 
+files, 2867 KB; taste 76 files, 224 KB
+seo-geo: rules 23 files, 648 KB; studies 376 files, 2571 KB; review-bar 163 
+files, 1070 KB; craft 583 files, 4434 KB; order-steps 612 files, 2824 KB; 
+taste 40 files, 124 KB
+social-campaigns: rules 25 files, 662 KB; studies 2185 files, 11108 KB; 
+review-bar 200 files, 1164 KB; craft 1216 files, 7854 KB; order-steps 620 
+files, 2863 KB; taste 76 files, 224 KB
+ugc-photo-video: rules 25 files, 661 KB; studies 449 files, 3158 KB; 
+review-bar 165 files, 1067 KB; craft 1077 files, 7241 KB; order-steps 616 
+files, 2846 KB; taste 40 files, 124 KB
+
+Seat call sites (files that open a usage context; door 4tz):
+apps/web/scripts/measure-picture-tokens.ts  service: "website"
+apps/web/scripts/w-c8-chat-run.ts  service: SERVICE
+apps/web/src/server/chat.ts  service: (a as { service?: string 
+apps/web/src/server/concept-say.ts  service: "website" 
+apps/web/src/server/job-change.ts  service: "website" 
+packages/connect-email/src/http.ts  (takes the caller context)
+packages/connect-x/src/http.ts  (takes the caller context)
+packages/host-prod/src/runner-wiring.ts  service: "website"
+packages/image-effects/live/beat.mjs  service: 'website'
+packages/image-effects/live/sources.mjs  service: 'website'
+packages/intake-reader/src/sdk-see.ts  (takes the caller context)
+packages/package-plan/src/live.ts  (takes the caller context)
+packages/public-provider/src/http.ts  (takes the caller context)
+packages/queue/src/metered-session.ts  (takes the caller context)
+packages/rival-find/src/live-search.ts  (takes the caller context)
+packages/runner/src/door-session.ts  (takes the caller context)
+packages/runner/src/floor-seats.ts  service: c.service 
+packages/runner/src/runner.ts  (takes the caller context)
+packages/runner/src/sorter.ts  (takes the caller context)
+packages/scene-kit/scripts/proof-textures.ts  (takes the caller context)
+tools/app-art.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/card-art.mjs  MF_USAGE_SERVICE ??= 'logo-and-identity'
+tools/cd-judge.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/claude-seat.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/concept-bench.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/cursors-beat.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/effects-beat.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/effects-imagery-judge.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/effects-imagery.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/fixtures/premake-env.mjs  service: "website"
+tools/floor-all.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/floor-gate.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/floor-social.mjs  MF_USAGE_SERVICE ??= 'social-content'
+tools/interface-beat.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/lib/bar-fresh.mjs  service: input.service ?? 'website'
+tools/lib/bar-judge.mjs  service: input.service ?? 'website'
+tools/lib/claude-ask.mjs  (takes the caller context)
+tools/lib/client-flow-commands.mjs  service: service ?? 'website' 
+tools/lib/concept-distinct-paid.mjs  service: 'website' 
+tools/lib/concept-testkit.mjs  (takes the caller context)
+tools/lib/gemini-door.mjs  (takes the caller context)
+tools/lib/gen-loop-session.mjs  (takes the caller context)
+tools/lib/make-concept-run.mjs  service: 'website'
+tools/lib/make-host.mjs  service: spec.service ?? 'website'
+tools/lib/make-preview.mjs  service: 'website'
+tools/lib/motion-gemini.mjs  (takes the caller context)
+tools/lib/motion-voice.mjs  (takes the caller context)
+tools/lib/preview-preflight.mjs  (takes the caller context)
+tools/lib/scheduler-wiring.mjs  (takes the caller context)
+tools/lib/social-order-seams.mjs  service: 'social-content'
+tools/lib/social-pictures.mjs  service: 'social-content' 
+tools/lib/usage.mjs  service: e.MF_USAGE_SERVICE
+tools/lib/website-build-maker.mjs  service: 'website'
+tools/lib/website-makers.mjs  service: 'website'
+tools/logo-beat.mjs  MF_USAGE_SERVICE ??= 'logo-and-identity'
+tools/logo-live-run.mjs  MF_USAGE_SERVICE ??= 'logo-and-identity'
+tools/media-review.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/mockup-beat.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/pack-beat.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/profile-pictures.mjs  MF_USAGE_SERVICE ??= 'social-content'
+tools/props-judge.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/scenes-judge.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/scheduler-scenario.mjs  MF_USAGE_SERVICE ??= 'social-campaigns'
+tools/shaders-beat.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/template-art.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/templates-beat.mjs  MF_USAGE_SERVICE ??= 'website'
+tools/usage-report.mjs  (takes the caller context)
+
+Scan: 0 problems
+
+Typecheck (tsc --noEmit): packages/runner, packages/host-prod clean; the
+touched apps/web files (chat, concept-say, job-change, measure-picture-
+tokens) clean; apps/web still shows its own old errors (decide-live-run,
+shoot-social, two tests). Vitest: packages/runner 255 pass; apps/web chat,
+concept-chat, job-change 34 pass; packages/host-prod 4 failures (order
+machines, order-watch, search-doors), the same 4 without this change.
+
+Full tools suite on the merged tree (node --test tools/*.test.mjs, deps
+installed): 4,404 tests, 5 fail. Before (keen 6de50bae, deps installed):
+4,337 tests, 13 fail. After-failures: 4me no client-facing Arabic bypasses
+the gate; 4px order call sites; generation-specialist matrix (a file the
+matrix names is missing); no pack says Gemini reads Arabic (skills/gemini);
+client pages clean in both languages (a new "AI" string). The last three
+come with the newer keen merged in, not with the pool.
+
+Tests of this unit: tools/knowledge-pool.test.mjs (25: map, index, copies,
+orphan, no entry, empty segment, file in two segments, drift, hand edit,
+missing copy, rebuild on open, JSON sidecar, no catch-all, door by service,
+no service refused, two services, same prefix across roles, rule dropped,
+module mapped, loop interface, search, map levels), tools/pool-audit.test.mjs
+(4), tools/prefix-warmth.test.mjs (2), tools/model-door.test.mjs (+3: no
+service refused, pool record on the usage line, scan names a context
+without a service), tools/gen-loop.test.mjs (the loop opens the real pool).

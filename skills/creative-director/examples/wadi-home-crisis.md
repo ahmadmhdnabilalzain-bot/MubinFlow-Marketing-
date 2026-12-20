@@ -75,7 +75,7 @@ counts must add to the number of other assets.
 
 Eleven rows. Result: 11 checked, 8 pass, 2 fix (a sale card with a
 joined word; a showroom shot with an extra finger), 1 pull (a
-scheduled Eid reminder with no Arabic editor line).
+scheduled Eid reminder with no Arabic gate record).
 
 ## 5. The 72 hours
 
@@ -83,7 +83,7 @@ Method: hours 0 to 48 silent, 48 to 72 rebuild, both written down.
 
 Hours 0 to 48 no promotion, service notices only. Hours 48 to 72:
 real showroom and staff photography with consent forms, all Arabic
-set by hand, each piece with the Arabic editor's dated line. Labels
+set by hand, each piece with the Arabic gate record (4me). Labels
 and content credentials stay. The skipped check is recorded
 internally only.
 
@@ -92,8 +92,7 @@ internally only.
 Method: the fix is a rule in the pack's own records; the test is
 one the failed asset would have failed.
 
-`pre-handoff.md` and `signoff-review.md` block release of any
-Arabic or religious-subject asset without the Arabic editor's dated
-line. The test that would have caught it: render the tag at 200 per
-cent, read each letter and dot aloud against the artwork; a mismatch
-fails.
+`pre-handoff.md` and `signoff-review.md` block release of any Arabic or
+religious-subject asset without the Arabic gate record (4me). The test that
+would have caught it: render the tag at 200 per cent, read each letter and dot
+aloud against the artwork; a mismatch fails.

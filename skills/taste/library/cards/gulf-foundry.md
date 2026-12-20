@@ -50,7 +50,7 @@ A photograph of the building on the card.
 
 - Suits: a studio with a solid mark that can be used three ways before a
   second idea is added
-- Does not suit: a Gulf brand that needs Arabic at once; the vertical Latin
+- Does not suit: a UAE brand that needs Arabic at once; the vertical Latin
   name leaves no place for it
 - Use it as an idea to adapt, not a standard to copy; the look came from one
   client, one budget and one market.

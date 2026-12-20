@@ -80,7 +80,7 @@ assignment.
 religious text and a logo is a mark of commerce; offer a gallery
 wall use, and send the point to the managing director. Architect, a
 6 m carved wordmark: yes, with the 1:10 mock-up and the mason's
-trial. Sponsor, 400 AI marks and auto-transliteration: no to both;
+trial. Sponsor, 400 smart marks and auto-transliteration: no to both;
 the mark is drawn by a named person and the Arabic is not a
 transliteration of the English.
 
