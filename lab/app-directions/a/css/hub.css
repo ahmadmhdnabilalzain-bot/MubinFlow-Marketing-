@@ -1,20 +1,31 @@
-.hub{max-width:880px;margin:0 auto;padding:12vh var(--gut) 8vh}
-.hub .display{margin:12px 0 16px}
-.hub .display i{color:var(--gold-300)}
-.lead{max-width:52ch}
-.flow{list-style:none;padding:0;display:grid;gap:10px;margin-top:40px}
-.flow li{display:grid;grid-template-columns:40px 1fr auto;gap:4px 16px;
-  align-items:center;padding:18px 20px;border-radius:var(--r-l);
-  border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.flow b{font-weight:500;font-size:17px}
-.flow small{grid-column:2;color:var(--tx-3)}
-.flow .k{grid-row:1/3}
+.hub{max-width:896px;margin:0 auto;padding:96px var(--gut) 64px}
+.hub.wide{max-width:1440px}
+.hub .page-h{margin:8px 0 16px}
+.hub code{font-family:ui-monospace,monospace;font-size:var(--t2)}
+.lead{max-width:56ch}
+.flow{display:grid;gap:8px;margin-top:48px}
+.flow li{display:grid;grid-template-columns:48px 1fr auto;gap:4px 16px;
+  align-items:center;padding:16px 24px;border-radius:var(--r3);
+  border:1px solid var(--ln);background:var(--s1)}
+.flow b{font-weight:500}
+.flow small{grid-column:2;color:var(--tx2);font-size:var(--t2);
+  line-height:var(--l2)}
+.flow .n{grid-row:1/3;color:var(--ac-tx);font-weight:600}
 .go{grid-row:1/3;grid-column:3;display:flex;gap:8px}
-.go a{padding:8px 16px;border-radius:99px;border:1px solid var(--line-2);
-  font-size:13.5px;transition:all var(--d-base)}
-.go a:hover{border-color:var(--gold-400);color:var(--gold-200);
-  box-shadow:var(--glow)}
+.go a{display:inline-flex;align-items:center;height:44px;padding:0 16px;
+  border-radius:var(--rp);border:1px solid var(--ln2);font-size:var(--t2);
+  transition:border-color var(--d1),color var(--d1)}
+.go a:hover{border-color:var(--ac);color:var(--ac-tx)}
+.tools2{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.sheet-s{margin-top:48px}
+.frames{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px}
+figure{margin:0;display:grid;gap:8px;justify-items:center}
+.fr{width:293px;height:570px;border-radius:var(--r2);overflow:hidden;
+  border:1px solid var(--ln2);background:var(--bg);box-shadow:var(--e2)}
+.fr iframe{width:390px;height:760px;border:0;transform:scale(.75);
+  transform-origin:0 0}
+[dir=rtl] .fr iframe{transform-origin:100% 0}
 @media (max-width:560px){
   .flow li{grid-template-columns:1fr}
-  .flow .k,.go{grid-row:auto;grid-column:auto}
+  .flow .n,.go{grid-row:auto;grid-column:auto}
 }

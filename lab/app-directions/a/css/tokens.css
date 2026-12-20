@@ -1,28 +1,43 @@
-/* Mirrors tokens.json. Change both together. */
+/* Mirrors tokens.json. 8pt grid, one radius scale, one elevation scale. */
 :root{
-  --ink-0:#050608;--ink-1:#0a0c10;--ink-2:#10131a;--ink-3:#171b24;
-  --ink-4:#212733;
-  --line:rgba(255,255,255,.07);--line-2:rgba(255,255,255,.14);
-  --tx:#f1eee6;--tx-2:#a6a7b0;--tx-3:#6f727e;
-  --gold-200:#f8e2a8;--gold-300:#f4d58a;--gold-400:#e9bc52;
-  --gold-500:#d9a233;--gold-700:#7a5a1c;
-  --gold-a:rgba(233,188,82,.14);--gold-b:rgba(233,188,82,.35);
-  --glow:0 0 28px rgba(233,188,82,.38);
-  --bad:#e5726a;
-  --r-s:8px;--r-m:14px;--r-l:22px;--r-xl:32px;--r-pill:999px;
-  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;
-  --sp-6:32px;--sp-7:48px;--sp-8:72px;
-  --ease:cubic-bezier(.2,.8,.2,1);--ease-io:cubic-bezier(.65,0,.35,1);
-  --d-fast:140ms;--d-base:280ms;--d-slow:620ms;--d-epic:1200ms;
-  --f-body:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;
-  --f-display:"Instrument Serif","IBM Plex Sans Arabic",Georgia,serif;
-  --f-mono:"JetBrains Mono","IBM Plex Sans Arabic",ui-monospace,monospace;
-  --e:right;--rail:236px;--gut:16px;
+  color-scheme:dark;
+  --bg:#0a0a0b;--s1:#111113;--s2:#18181b;--s3:#232327;
+  --ln:rgba(255,255,255,.08);--ln2:rgba(255,255,255,.16);
+  --tx:#f5f5f4;--tx2:#a1a1aa;--tx3:#8e8e98;
+  --ac:#e9bc52;--ac-tx:#f0c96a;--ac-on:#1a1204;
+  --ac-bg:rgba(233,188,82,.12);--ac-ln:rgba(233,188,82,.4);
+  --bad:#ff8a80;--bad-bg:rgba(255,138,128,.12);
+  --scrim:rgba(0,0,0,.6);
+  --e1:0 1px 2px rgba(0,0,0,.4);
+  --e2:0 8px 24px -8px rgba(0,0,0,.5);
+  --e3:0 24px 64px -16px rgba(0,0,0,.7);
+  --glow:0 0 24px rgba(233,188,82,.35);
+  --sp1:4px;--sp2:8px;--sp3:16px;--sp4:24px;--sp5:32px;--sp6:48px;--sp7:64px;
+  --r1:8px;--r2:16px;--r3:24px;--rp:999px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --d1:150ms;--d2:200ms;--d3:250ms;
+  --t1:12px;--l1:16px;--t2:14px;--l2:24px;--t3:16px;--l3:24px;
+  --t4:20px;--l4:28px;--t5:28px;--l5:32px;--t6:40px;--l6:48px;
+  --f:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --e:right;--rail:240px;--gut:16px;--bar:64px;
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#f6f6f4;--s1:#ffffff;--s2:#f1f1ee;--s3:#e6e6e2;
+  --ln:rgba(0,0,0,.1);--ln2:rgba(0,0,0,.2);
+  --tx:#111113;--tx2:#52525b;--tx3:#63636d;
+  --ac:#e0a935;--ac-tx:#7a5200;--ac-on:#1a1204;
+  --ac-bg:rgba(224,169,53,.16);--ac-ln:rgba(154,104,0,.45);
+  --bad:#b42318;--bad-bg:rgba(180,35,24,.08);
+  --scrim:rgba(0,0,0,.4);
+  --e1:0 1px 2px rgba(0,0,0,.08);
+  --e2:0 8px 24px -8px rgba(0,0,0,.16);
+  --e3:0 24px 64px -16px rgba(0,0,0,.28);
+  --glow:0 0 0 4px rgba(224,169,53,.25);
 }
 html[dir=rtl]{--e:left}
 html[lang=ar]{
-  --f-body:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif;
-  --f-display:"IBM Plex Sans Arabic",Inter,sans-serif;
-  --f-mono:"IBM Plex Sans Arabic",Inter,sans-serif;
+  --f:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+  --l1:20px;--l2:24px;--l3:28px;--l4:32px;--l5:40px;--l6:56px;
 }
 @media (min-width:900px){:root{--gut:40px}}

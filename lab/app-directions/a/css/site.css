@@ -3,11 +3,12 @@
 .site{position:absolute;top:0;inset-inline-start:0;width:1200px;
   transform:scale(var(--s,.5));
   transform-origin:top var(--ox,left);background:#0f3b3a;color:#f1eadb;
-  font:400 18px/1.6 Inter,"IBM Plex Sans Arabic",sans-serif}
-.site[dir=rtl]{--ox:right;font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
+  font:400 18px/1.6 "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif}
+.site[dir=rtl]{--ox:right;
+  font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
 .site.m{width:390px;font-size:15px}
 .site nav{display:flex;align-items:center;gap:36px;padding:26px 56px}
-.site .lg{font:400 28px "Instrument Serif",serif;flex:1;color:#f1eadb}
+.site .lg{font:600 28px "IBM Plex Sans",sans-serif;flex:1;color:#f1eadb}
 .site[dir=rtl] .lg{font:600 22px "IBM Plex Sans Arabic",sans-serif}
 .site .nv{display:flex;gap:32px;color:#cfc8b6;font-size:16px}
 .site .bt{display:inline-block;padding:12px 24px;border-radius:99px;
@@ -23,7 +24,7 @@
 .site .ey{color:#d9a233;letter-spacing:.2em;text-transform:uppercase;
   font-size:13px;margin-bottom:18px}
 .site[dir=rtl] .ey{letter-spacing:0;font-size:15px}
-.site h2{font:400 76px/1.02 "Instrument Serif",serif;margin-bottom:22px}
+.site h2{font:500 72px/1.04 "IBM Plex Sans",sans-serif;margin-bottom:22px}
 .site[dir=rtl] h2{font:500 56px/1.35 "IBM Plex Sans Arabic",sans-serif}
 .site h2 i{color:#f4d58a}
 .site[dir=rtl] h2 i{font-style:normal}
@@ -35,7 +36,7 @@
   box-shadow:0 0 90px rgba(217,162,51,.3)}
 .site .arch svg{width:130px}
 .site .col{padding:70px 56px;background:#0b2a2a}
-.site h3{font:400 40px "Instrument Serif",serif;margin-bottom:28px}
+.site h3{font:500 40px "IBM Plex Sans",sans-serif;margin-bottom:28px}
 .site[dir=rtl] h3{font:500 32px "IBM Plex Sans Arabic",sans-serif}
 .site .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .site .card{display:grid;gap:4px}

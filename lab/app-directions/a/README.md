@@ -1,98 +1,96 @@
 # Direction A: Mission control
 
-Prototype of the client app, dark and cinematic. Open `index.html` from
-disk (no build step). Every screen takes `?lang=en` or `?lang=ar`.
+Prototype of the client app. Open `index.html` from disk (no build step).
+Every screen takes `?lang=en|ar`, `?theme=dark|light`, `?state=...` and
+`?grid=1` (8 pt grid overlay).
 
 ## The idea in 3 lines
 
-1. The client is not filling in forms. They are standing in the control
-   room of a studio, watching senior specialists work on their order.
-2. Gold is the only signal colour: where the work is, who is on it and
-   what needs the client. Everything else is ink and light.
-3. One luminous progress spine, a live studio floor, and one precise
-   ceremony for the money moment (the concept pick).
+1. The client is not filling in forms. They stand in the control room of a
+   studio and watch senior specialists work on their order.
+2. One neutral base and one accent (gold). Gold marks where the work is,
+   who is on it and what needs the client. Nothing else carries colour.
+3. A strict system underneath: one type pair, six sizes, an 8 pt grid,
+   three elevations, one icon set, and motion only where it explains.
 
-## Screens
+## Journey (all in EN and AR, phone and desktop, dark and light)
 
-| File | Screen |
-| --- | --- |
-| `signin.html` (`?step=code`) | Sign in by email code |
-| `home.html` | Client home, live progress, studio floor |
-| `concepts.html` | Concept pick: five full pages, hold to choose |
-| `job.html` | Website preview, stage, rounds, final approval |
-| `messages.html` | One chat per service |
+- Sign in, `signin.html`: invalid email, code, wrong code, offline.
+- Home, `home.html`: loading, empty, error, offline.
+- Payment, `payment.html`: ready, processing, confirmed, bank check,
+  declined, cancelled, offline.
+- Concepts and pick, `concepts.html`: loading, error, offline, chosen.
+- Live progress, `progress.html`: loading, empty, error, offline.
+- Content approval, `approvals.html`: loading, empty, error, offline,
+  queued, all approved.
+- Website review, `job.html`: loading, error, offline, rounds used,
+  approved.
+- Delivery, `delivery.html`: preparing, downloading, done, error, offline,
+  empty.
+- Service chat, `messages.html`: loading, empty, error, offline, failed
+  send.
+- Support, `support.html`: invalid, sending, sent, send error, offline.
 
-Try: pick a concept (hold the gold button, or press Enter on it), send a
-change request, approve (`job.html?demo=approved` jumps to that state),
-send a message. Shots: `shots/<screen>-<device>-<lang>.png`; regenerate
-with `node shoot.mjs` (Playwright, deviceScaleFactor 2). `*-full.png` is a
-full-page capture with the sticky bars un-stuck.
+`states.html` lays out every state at 390 px. Payment shows no amounts: a
+labelled skeleton stands where the price from the price list will go.
 
-## References and what was taken
+## Proof
 
-These are working references from known work. They were not re-captured
-live for this prototype.
+- `shots/<screen>-<phone|desktop>-<en|ar>.png` (dark) and `shots/light/`,
+  all at deviceScaleFactor 2. State shots are named after their state.
+- `shots/states/` state sheets per screen, EN and AR.
+- `shots/sheet-home-chat.png` a same-size sheet of our own home and chat.
+- `audit.mjs` checks every screen, state, theme, language and device:
+  sideways scroll, 44 px targets, the six type sizes, the 4 px grid,
+  AA contrast, icon sizes and stroke. Result in `audit-report.txt`.
+- `CRITIQUE.md` the written benchmark and what was fixed.
 
-- Linear: the dark surface ladder, hairline borders, restraint with one
-  accent, and the quiet status chips.
-- Arc: the sense of a space that is yours; calm glass panes over a dark
-  field; motion that confirms rather than decorates.
-- Stripe: a single glowing gradient moment per page, and sober numerals.
-- Apple: large type, generous space, one primary action per view; the
-  hold-to-confirm pattern for costly actions.
-- Revolut: the card as the unit of the app, status always visible, a
-  live feed of what is happening to your money (here: your order).
-- Pentagram and Instrument: a high-contrast serif for display type against
-  a plain sans, so the product has an editorial voice.
-- Active Theory and Locomotive: the orbit of seats on sign-in, the slow
-  cinematic pacing, depth through light rather than shadow.
+## Fonts (SIL Open Font License 1.1, bundled in `fonts/`)
 
-## Fonts (all SIL Open Font License 1.1, bundled in `fonts/`)
+IBM Plex Sans (Latin) and IBM Plex Sans Arabic, weights 400, 500, 600.
+They were drawn as a family, so Latin digits, Arabic numerals and
+punctuation sit on the same baseline and weight. No system fallback is
+used for Arabic. Arabic has no letter-spacing, no uppercase, no italics.
 
-| Font | Use | Arabic |
-| --- | --- | --- |
-| Instrument Serif | English display type | no (falls to Plex) |
-| Inter | English UI | no (falls to Plex) |
-| IBM Plex Sans Arabic | All Arabic text, 400/500/600 | yes |
-| JetBrains Mono | English labels and times | no (Plex in Arabic) |
+## RTL is a mirror, not a right-align
 
-Arabic never uses letter-spacing, uppercase or italics. Arabic display
-type is Plex Arabic 500. Arabic text is formal Modern Standard Arabic
-(LEDGER 4rh) and the numerals are Eastern Arabic (`MF.n()`).
+- `dir` is set on `<html>` before first paint. CSS uses logical
+  properties only.
+- Arrows, back, send, chevrons flip (`.flip`). Progress fills, step bars,
+  carousels and the step nav start at the right and scroll from the right.
+- Numbers are Eastern Arabic (`MF.n`), counters read "step 3 of 7" in
+  Arabic word order, bubbles tail to the inline start, sheets and toasts
+  centre. The client's own website preview keeps its own `dir`.
 
-## RTL
+## Motion
 
-The page direction is set on `<html>` before first paint (`js/boot.js`).
-CSS uses logical properties only (`inline-start`, `margin-inline`), so the
-layout mirrors by direction, not by hand. Arrows use `.flip`. The spine
-and the hold button fill from the reading start. The preview site has
-its own `dir`, because a client can view the English site inside the
-Arabic app.
-
-## Motion (and what it means)
-
-See `tokens.json` under `motion.meaning`. All of it stops under
-`prefers-reduced-motion`; the live feed still updates, without sliding.
+150 to 250 ms, ease-out `cubic-bezier(.22,1,.36,1)`. Meaning only:
+content arriving, progress filling, a sheet rising, press feedback.
+Skeleton shimmer, the busy bar and typing dots loop while waiting. Under
+`prefers-reduced-motion` everything stops; the live feed still updates.
 
 ## How it maps to the Next.js app (`apps/web`, routes under `/client`)
 
-- `tokens.json` goes into the Tailwind theme (`theme.extend`), and
-  `css/tokens.css` becomes the `:root` block in `globals.css`.
-- Fonts: `next/font/local` for the same files; set `lang` and `dir` on
-  `<html>` from the locale segment.
-- Shell (`MF.shell`) becomes `app/client/layout.tsx`: rail on desktop,
-  tab bar on phone.
-- `MF.spine` becomes `<ProgressSpine stages current fraction/>`;
-  `MF.stream` becomes `<StudioFloor events/>`, fed by the one order API
-  (LEDGER 4qu) so a mobile app can use the same data.
-- Concept art (`js/art.js`) is placeholder only. Real concepts come from
-  the website flow as images or live previews.
-- Pick, rounds and approval call the existing order actions; the two
-  included rounds are a number from the order, never hard-coded.
-- Strings move to the existing EN and AR message files; the
-  `strings-*.js` files are the first draft of both.
+- `tokens.json` becomes the Tailwind theme; `css/tokens.css` becomes the
+  `:root` and `[data-theme=light]` blocks in `globals.css`.
+- Fonts via `next/font/local` from the same files; `lang` and `dir` on
+  `<html>` from the locale segment; theme in a cookie.
+- `MF.shell` becomes `app/client/layout.tsx` (rail, top bar, tab bar,
+  order step nav). `MF.spine`, `MF.stream`, `MF.sheet`, `MF.toast`,
+  `MF.block` and `MF.sk` become components: `ProgressSpine`,
+  `StudioFloor`, `ConfirmSheet`, `Toast`, `StateBlock`, `Skeleton`.
+- Every screen reads the one order API (LEDGER 4qu). The `?state=` flags
+  here become real query states: loading, empty, error, offline.
+- Payment uses Stripe Checkout (LEDGER 4rj). The results map to Stripe
+  statuses: `processing`, `succeeded`, `requires_action`, failed,
+  `canceled`. The price comes from the price list at checkout; it is never
+  typed into this app.
+- Concept art (`js/art.js`) and the website preview (`js/preview.js`) are
+  placeholders. Real ones come from the website flow.
+- Strings move into the existing EN and AR message files.
 
 ## Rules kept
 
-No machine-intelligence wording, no figures or compliance claims, fictional content only,
-no stock photos, no Arabic inside images, UAE only, no VAT line.
+No machine-intelligence wording, no figures or compliance claims, fictional
+demo content only, no stock photos, no Arabic inside images, UAE only, no
+VAT line, no price amounts, formal Arabic (LEDGER 4rh).

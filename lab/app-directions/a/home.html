@@ -8,53 +8,19 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ui.css">
 <link rel="stylesheet" href="css/shell.css">
 <link rel="stylesheet" href="css/spine.css">
 <link rel="stylesheet" href="css/stream.css">
 <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-<main>
-  <header class="hd rise">
-    <p class="k gold" data-i="hi"></p>
-    <h1 class="display" data-i="title"></h1>
+<main id="main">
+  <header class="hd in">
+    <p class="t2 mute" data-i="hi"></p>
+    <h1 class="page-h" data-i="title"></h1>
   </header>
-  <div class="grid">
-    <section class="col-a">
-      <article class="pane hot rise" style="--i:1">
-        <div class="pane-h">
-          <span class="k" data-i="ord"></span>
-          <span class="chip gold"><i class="live"></i>
-            <span data-i="eta"></span></span>
-        </div>
-        <ol id="spine" aria-label="Progress"></ol>
-      </article>
-      <article class="pane decide rise" style="--i:2">
-        <div class="dc-t">
-          <p class="k gold" data-i="dec_k"></p>
-          <h2 class="h2" data-i="dec_h"></h2>
-          <p class="mute" data-i="dec_p"></p>
-          <a class="btn btn-gold" id="cta">
-            <span data-i="dec_cta"></span></a>
-        </div>
-        <div class="thumbs" id="thumbs"></div>
-      </article>
-      <article class="pane rise" style="--i:3">
-        <div class="pane-h"><span class="k" data-i="team_k"></span></div>
-        <ul class="team" id="team"></ul>
-      </article>
-    </section>
-    <aside class="col-b">
-      <article class="pane studio rise" style="--i:2">
-        <div class="pane-h">
-          <h2 class="k" data-i="fl_k"></h2>
-          <span class="chip"><i class="live"></i><span data-i="fl_live">
-          </span></span>
-        </div>
-        <ul class="stream" id="stream" aria-live="polite"></ul>
-      </article>
-    </aside>
-  </div>
+  <div id="content" class="grid"></div>
 </main>
 <script src="js/icons.js"></script>
 <script src="js/core.js"></script>

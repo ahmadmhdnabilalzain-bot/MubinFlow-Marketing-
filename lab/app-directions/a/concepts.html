@@ -8,53 +8,25 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ui.css">
 <link rel="stylesheet" href="css/shell.css">
 <link rel="stylesheet" href="css/stream.css">
 <link rel="stylesheet" href="css/concepts.css">
 </head>
 <body>
-<main>
-  <header class="hd rise">
-    <a class="back dim" id="back"></a>
-    <p class="k gold" data-i="c_k"></p>
-    <h1 class="display" data-i="c_h"></h1>
+<main id="main">
+  <header class="hd in">
+    <p class="t2 ac" data-i="c_k"></p>
+    <h1 class="page-h" data-i="c_h"></h1>
+    <p class="mute" data-i="c_sub"></p>
   </header>
-  <div class="cx">
-    <section class="stage-w rise" style="--i:1">
-      <div class="note" id="note" aria-live="polite"></div>
-      <div class="frame">
-        <div class="chrome"><i></i><i></i><i></i><span class="url"></span>
-          <span class="k scroll" data-i="c_scroll"></span></div>
-        <div class="stage" id="stage" tabindex="0"
-          data-ia="c_stage"></div>
-      </div>
-    </section>
-    <aside class="side rise" style="--i:2">
-      <div class="list" id="list" role="radiogroup" data-ia="c_list"></div>
-      <div class="pick pane hot">
-        <p class="k" id="pk-k"></p>
-        <button class="btn btn-gold hold" id="hold" type="button">
-          <i class="fill"></i><span id="hold-t"></span></button>
-        <p class="fine dim" data-i="c_fine"></p>
-      </div>
-    </aside>
-  </div>
+  <div id="content" class="cx"></div>
 </main>
-<div class="lock" id="lock" hidden>
-  <svg class="burst" viewBox="0 0 200 200" aria-hidden="true">
-    <circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="60"/>
-  </svg>
-  <div class="lock-in">
-    <p class="k gold" data-i="l_k"></p>
-    <h2 class="display" id="l-h"></h2>
-    <p class="mute" data-i="l_p"></p>
-    <ul class="briefed" id="briefed"></ul>
-    <a class="btn btn-gold" id="go"><span data-i="l_go"></span></a>
-  </div>
-</div>
 <script src="js/icons.js"></script>
 <script src="js/core.js"></script>
 <script src="js/art.js"></script>
+<script src="js/stream.js"></script>
+<script src="js/strings-home.js"></script>
 <script src="js/strings-concepts.js"></script>
 <script src="js/concepts.js"></script>
 </body>

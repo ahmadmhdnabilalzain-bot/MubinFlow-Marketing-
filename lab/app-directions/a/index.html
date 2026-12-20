@@ -8,30 +8,43 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ui.css">
 <link rel="stylesheet" href="css/hub.css">
 </head>
 <body>
-<div class="bg"></div>
-<main class="hub">
-  <p class="k gold">Direction A · Prototype</p>
-  <h1 class="display">Mission <i>control</i></h1>
-  <p class="mute lead">The client watches their own studio work, live.
-    Fictional demo content. Open any screen in English or Arabic;
-    resize the window for phone or desktop.</p>
+<main class="hub" id="main">
+  <p class="t2 ac">Direction A · Prototype</p>
+  <h1 class="page-h">Mission control</h1>
+  <p class="mute t3 lead">The client watches their own studio work, live.
+    Fictional demo content. Each screen opens in English or Arabic, light
+    or dark. Resize the window for phone (390 px) or desktop.</p>
+  <div class="tools2">
+    <a class="btn btn-s btn-sm" href="states.html">Every state</a>
+    <a class="btn btn-s btn-sm" href="home.html?grid=1">Home with 8 pt grid</a>
+  </div>
   <ol class="flow" id="flow"></ol>
 </main>
+<script src="js/icons.js"></script>
 <script>
 (function () {
   var S = [['signin.html', 'Sign in', 'One-time code by email'],
-    ['home.html', 'Client home', 'Live progress and studio floor'],
-    ['concepts.html', 'Concept pick', 'Five full-page concepts'],
-    ['job.html', 'The job', 'Preview, rounds, final approval'],
-    ['messages.html', 'Messages', 'Your team, one chat per service']];
+    ['home.html', 'Home', 'What needs you, live progress, studio floor'],
+    ['payment.html', 'Payment', 'Pay through Stripe, every result state'],
+    ['concepts.html', 'Concepts and the pick',
+      'Five full pages, confirm to choose'],
+    ['progress.html', 'Live job progress', 'Stages, pages, what happens next'],
+    ['approvals.html', 'Content approval',
+      'Read both languages, approve or ask'],
+    ['job.html', 'Website review', 'Preview, two rounds, final approval'],
+    ['delivery.html', 'Delivery', 'Download files and the set-up guide'],
+    ['messages.html', 'Service chat', 'One chat per service'],
+    ['support.html', 'Support', 'Write to us, quick answers']];
+  var q = '&theme=' + (document.documentElement.dataset.theme || 'dark');
   document.getElementById('flow').innerHTML = S.map(function (s, i) {
-    return '<li class="rise" style="--i:' + i + '"><span class="k">0' +
-      (i + 1) + '</span><b>' + s[1] + '</b><small>' + s[2] + '</small>' +
-      '<span class="go"><a href="' + s[0] + '?lang=en">English</a>' +
-      '<a href="' + s[0] + '?lang=ar" lang="ar">العربية</a></span></li>';
+    return '<li><span class="n num">' + (i + 1) + '</span><b>' + s[1] +
+      '</b><small>' + s[2] + '</small><span class="go"><a href="' + s[0] +
+      '?lang=en' + q + '">English</a><a href="' + s[0] + '?lang=ar' + q +
+      '" lang="ar">العربية</a></span></li>';
   }).join('');
 })();
 </script>
