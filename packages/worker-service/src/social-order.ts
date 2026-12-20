@@ -25,8 +25,27 @@ export type { SocialRecord, SocialOrderPorts, SocialPiece, ClientAct };
 const COLLECTION = "social-order";
 const WINDOW = 48;
 
+/** The order's record, with the story beside each piece (4ul). A story
+ * is kept apart from the pieces the client approves: it is made from
+ * its piece, so it needs no approval of its own and follows its
+ * piece's words as the piece is revised. */
+type Kept = SocialRecord & { stories?: SocialPiece[] };
+
+/** Every piece is also shared as a story, made from the same piece:
+ * its words and pictures, never a second making. A piece the maker
+ * already made as a story has none beside it. */
+export const storyOf = (p: SocialPiece): SocialPiece => ({
+  id: `${p.id}-story`, kind: "story", platform: p.platform, day: p.day,
+  caption: { ...p.caption }, files: [...p.files], standIn: p.standIn });
+
+function keepStory(rec: Kept, p: SocialPiece) {
+  if (p.kind === "story") return;
+  const s = storyOf(p);
+  rec.stories = [...(rec.stories ?? []).filter((x) => x.id !== s.id), s];
+}
+
 type Ctx = { e: JobEnv; p: SocialOrderPorts; row: JobRow; client: string;
-  order: string; at: string; zone: string; rec: SocialRecord;
+  order: string; at: string; zone: string; rec: Kept;
   regulated: boolean; out: JobRan[] };
 
 const tell = (c: Ctx, key: string, kind: string, w: Words,
@@ -72,6 +91,7 @@ async function makeFirstSet(c: Ctx, count: number): Promise<JobResult> {
     const p: PieceState = { ...(v ?? m), status: "held", stage: "first",
       reminded: false, revised: 0 };
     c.rec.pieces.push(p);
+    if (v) keepStory(c.rec, p);
     if (v) await show(c, p, "preview");
     else await tell(c, `${p.id}/hold`, "stage", socialLine("hold",
       slots(p)));
@@ -108,6 +128,7 @@ async function reviseDue(c: Ctx) {
     const next = await c.p.revise(c.client, c.order, p, p.request ?? "");
     Object.assign(p, next, { status: "waiting", stage: "final",
       revised: roundsOf(p.revised) + 1 });
+    keepStory(c.rec, p);
     await show(c, p, "revised");
   }
 }
@@ -129,7 +150,8 @@ async function watchSilence(c: Ctx) {
 }
 
 async function deliverAll(c: Ctx): Promise<JobResult> {
-  const r = await c.p.deliver(c.client, c.order, c.rec.pieces, c.at);
+  const r = await c.p.deliver(c.client, c.order,
+    [...c.rec.pieces, ...c.rec.stories ?? []], c.at);
   if (!r.ok) return { ok: false, code: "failed", message: r.message };
   c.rec.delivered = true; c.rec.done = true; c.rec.step = "done";
   await c.e.records.put("social-delivery", `${c.client}/${c.order}`, {
@@ -187,7 +209,7 @@ export async function socialOrderJobs(e: JobEnv, row: JobRow,
   if (!p) return [];
   const out: JobRan[] = [];
   for (const order of await p.orders(client)) {
-    const rec = await e.records.get<SocialRecord>(COLLECTION,
+    const rec = await e.records.get<Kept>(COLLECTION,
       `${client}/${order}`) ?? { step: "start", since: at, pieces: [] };
     await one({ e, p, row, client, order, at, zone, rec, out,
       regulated: true });
