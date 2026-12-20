@@ -116,3 +116,6 @@ docs/screens/owner/live-run/*.pdf
 docs/screens/owner/reports/*.pdf
 # the knowledge pool copies are a build product (tools/build-pool.mjs)
 /pool/
+
+# pool audit item lists name weaknesses: never pushed (CLAUDE.md)
+lab/private/
