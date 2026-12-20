@@ -1861,5 +1861,26 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: products section and pages; upgraded copy"
+ },
+ {
+  "id": "4tf",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Insurance Brokers live; facts from the MubinFlow repo"
+ },
+ {
+  "id": "4tg",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Projects Management half built; facts from its repo"
+ },
+ {
+  "id": "4th",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Factories almost built; facts from its repo"
  }
 ]
