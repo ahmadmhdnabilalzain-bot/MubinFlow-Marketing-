@@ -6,5 +6,7 @@ import { defineConfig } from "vitest/config";
 // services", "4ft" and "never for the recommendation" failing in the
 // full run and passing alone). One file at a time is the cause fixed.
 export default defineConfig({
-  test: { fileParallelism: false },
+  test: { fileParallelism: false, globalSetup: ["./tests/fresh-setup.ts"],
+    // no test waits more than the longest walk (about a minute alone)
+    testTimeout: 150_000 },
 });

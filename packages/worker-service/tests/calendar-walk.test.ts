@@ -73,5 +73,5 @@ describe("one client, intake to an approved content calendar", () => {
         .slice(0, 3).join(" | ")}`).not.toBeNull();
     expect(counters.twice).toEqual([]);
     await h.close();
-  }, 15 * 60_000);
+  }, 180_000);
 });
