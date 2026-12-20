@@ -9,8 +9,7 @@ const HOLDS = {
   taste: "What good looks like, what is slop; the taste library",
   studies: "Rival studies, worked examples, references, sources",
   "review-bar": "The bar the work is judged by: checklists, standards",
-  "order-steps": "The steps of an order, who does what, the hand-offs, "
-    + "and the owner rules in force that govern the service",
+  "order-steps": "Order steps, hand-offs, and the owner rules in force",
 };
 const WHEN = {
   rules: "Always: carried whole on every call of the service",
@@ -31,8 +30,8 @@ const SERVICE = {
     "ambition-copy", "seo-geo-bans"]],
   "seo-geo": ["SEO, GEO and related services", ["seo-geo-bans",
     "seo-geo-rubric", "ambition-copy", "seo-geo-answer-blocks"]],
-  "social-campaigns": ["paid ads campaign management on every ad platform,"
-    + " with replies to comments and DMs (4uo)", [...UI,
+  "social-campaigns": ["paid ads on every platform,"
+    + " with comment and DM replies (4uo)", [...UI,
     "ambition-copy"]],
   "ugc-photo-video": ["UGC, photography, videography (held)", UI],
 };
@@ -72,6 +71,7 @@ export const SCOPED = [
     "the concept pick and its 5-minute window are the website's"),
   item("ui-bans-3", "- 131 and 4rk:", "the link to another service's chat"),
   item("ui-bans-3", "- 67 against", "WebGL scenes on a page"),
+  item("ui-bans-3", "67. ", "WebGL scenes on a page: the ban itself"),
   item("ui-bans-3", "- 102, 112, 117", "UI interactions and page reveals"),
   item("ui-bans-3", "- 106 against", "state rings in a screen"),
   item("ui-bans-3", "- 180 real devices", "browser engines and devices"),

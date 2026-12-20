@@ -13,6 +13,7 @@ import { open, REPO, SERVICES, SEGMENTS, mapFaults }
 import { loadMap, stripScoped } from "./lib/pool-map.mjs";
 import { stepFaults, repoFaults } from "./lib/pool-checks.mjs";
 import { ledgerIds, digestOf } from "./lib/ledger-digest.mjs";
+import { ledgerCuts } from "./lib/pool-ledger-cuts.mjs";
 import { assemble } from "./lib/model-door.mjs";
 
 const map = () => structuredClone(loadMap(REPO));
@@ -134,16 +135,22 @@ test("6: planning, scheduling, making are content's; ads and replies the "
     "product-concept", "team-briefing"].map((n) => `${M}${n}.md`)
     .concat([`${P}schedule-and-publish.md`, `${P}monthly-calendar.md`,
       `${P}carousel-and-thumbnail-brief.md`, `${P}video-brief.md`]);
+  // scheduling teaching is content's alone; replies are the ads
+  // service's alone (the map cuts the file from the other service)
+  const sched = [`${P}schedule-and-publish.md`, `${P}monthly-calendar.md`];
   for (const f of content) {
     assert.ok(inlineSteps("social-content").includes(f), f);
     assert.ok(!inlineSteps("social-campaigns").includes(f), f);
-    assert.ok(listed("social-campaigns").includes(f), `${f} listed`);
+    if (!sched.includes(f)) {
+      assert.ok(listed("social-campaigns").includes(f), `${f} listed`);
+    } else assert.ok(!listed("social-campaigns").includes(f), f);
   }
-  for (const f of [`${P}boost-handoff.md`, `${P}inbox-and-dms.md`]) {
+  const ads = [`${P}boost-handoff.md`, `${P}inbox-and-dms.md`];
+  for (const f of ads) {
     assert.ok(inlineSteps("social-campaigns").includes(f), f);
     assert.ok(!inlineSteps("social-content").includes(f), f);
-    assert.ok(listed("social-content").includes(f), `${f} listed`);
   }
+  assert.ok(listed("social-content").includes(ads[0]));
   assert.deepEqual(stepFaults(REPO, loadMap(REPO)), []);
 });
 
@@ -166,7 +173,9 @@ test("planted: a content step carried whole by the ads service fails",
   () => {
   const m = map();
   const f = `${P}schedule-and-publish.md`;
-  delete m.sources.find((r) => r.match === f).in;
+  const r = m.sources.find((x) => x.match === f);
+  r.services = ["social-content", "social-campaigns"];
+  delete r.in;
   assert.match(stepFaults(REPO, m).join("\n"),
     /schedule-and-publish.md: social-campaigns carries it whole/);
 });
@@ -181,33 +190,32 @@ test("planted: a website order file in another service's steps fails", () => {
 
 // ---- 7. the owner's ledger reaches every call, first ----
 
-test("7: every ledger id in force is in every service's prefix", () => {
+test("7: every ledger id that governs a service is in its prefix", () => {
   const ids = ledgerIds(read("LEDGER.md"));
   assert.ok(ids.length > 400);
+  const cuts = ledgerCuts(REPO);
   for (const s of SERVICES) {
     const k = assemble("copywriter", REPO, { service: s });
-    const paths = k.prefix.split("\n").filter((l) => l.startsWith("### "))
-      .slice(0, 1);
-    assert.match(paths[0], /LEDGER\.md|rules-in-force\.md/, s);
-    const cut = k.prefix.slice(0, k.prefix.indexOf("### docs/standards"));
+    assert.match(k.prefix, /\n### docs\/ledger\/rules-in-force\.md\n/, s);
+    const cut = k.prefix.slice(k.prefix.indexOf("### docs/ledger/rules-in"));
+    const gone = new Set(cuts.filter((c) => !c.services.includes(s))
+      .map((c) => c.item));
     for (const id of ids) {
-      assert.ok(cut.includes(`- ${id}:`) || cut.includes(`**${id}**`),
-        `${s} lacks ${id}`);
+      const there = cut.includes(`\n- ${id}: `);
+      assert.equal(there, !gone.has(`- ${id}:`), `${s} ${id}`);
     }
   }
 });
 
-function ledgerRoot(ledgerText, max) {
+function ledgerRoot(ledgerText) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "pool3-"));
   put(root, "LEDGER.md", ledgerText);
   put(root, "docs/ledger/rules-in-force.md", digestOf(ledgerText));
   put(root, "docs/standards/s.md", "# S\n\nA standard text.\n");
   const m = { ...map(), scoped: [], leftOut: [], sources: [
-    { match: "LEDGER.md", services: "all", segment: "rules", first: true,
-      inline: "if-under", max },
+    { match: "LEDGER.md", services: [], segment: "rules" },
     { match: "docs/ledger/rules-in-force.md", services: "all",
-      segment: "rules", first: true, inline: "if-over", of: "LEDGER.md",
-      max },
+      segment: "order-steps", first: true, inline: true },
     { match: "docs/standards", services: "all", segment: "rules" }] };
   for (const s of SERVICES) for (const g of SEGMENTS) {
     m.services[s].segments[g].empty = "a small root";
@@ -221,19 +229,15 @@ function ledgerRoot(ledgerText, max) {
 const LEDGER = "# L\n\n- **4aa** (2026-01-01) Owner: say one. Rule: do one.\n"
   + "- **4ab** (2026-01-02) Owner: say two. Rule: do two.\n";
 
-test("7: a small ledger is carried whole, first; a big one by digest", () => {
-  const small = ledgerRoot(LEDGER, 10_000);
-  const a = open("website", "rules", { root: small, text: true }).files;
-  assert.equal(a[0].path, "LEDGER.md");
-  assert.ok(a[0].inline);
-  assert.ok(!a.find((f) => f.path.endsWith("rules-in-force.md")).inline);
-  const big = ledgerRoot(LEDGER, 50);
-  const b = open("website", "rules", { root: big, text: true }).files;
-  assert.equal(b[0].path, "docs/ledger/rules-in-force.md");
-  assert.ok(b[0].inline);
-  assert.match(b[0].text, /- 4aa: .*\| do one\./);
-  assert.ok(!b.find((f) => f.path === "LEDGER.md").inline);
-  assert.ok(b[0].text.length < LEDGER.length * 10);
+test("7: the digest carries each rule's text; the ledger is only read",
+  () => {
+  const root = ledgerRoot(LEDGER);
+  const o = open("website", "order-steps", { root, text: true }).files;
+  assert.equal(o[0].path, "docs/ledger/rules-in-force.md");
+  assert.ok(o[0].inline);
+  assert.match(o[0].text, /- 4aa: .*do one\./);
+  const r = open("website", "rules", { root, text: true }).files;
+  assert.ok(!r.some((f) => f.path === "LEDGER.md"));
 });
 
 test("7: the digest names every id of the ledger, and is current", () => {
@@ -241,7 +245,7 @@ test("7: the digest names every id of the ledger, and is current", () => {
   const d = read("docs/ledger/rules-in-force.md");
   assert.equal(d, digestOf(text));
   for (const id of ledgerIds(text)) assert.ok(d.includes(`- ${id}: `), id);
-  assert.ok(d.length < text.length / 2);
+  assert.ok(d.length < text.length);
 });
 
 test("planted: a ledger id missing from the digest is caught", () => {

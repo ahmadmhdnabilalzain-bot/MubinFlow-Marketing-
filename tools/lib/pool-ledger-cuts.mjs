@@ -18,14 +18,14 @@ export const LEAD = "lead";
 export function cutOf(row, recs) {
   const text = `${row.title} ${row.rule}`;
   const rec = recs.get(row.id) ?? recs.get(`${row.id}-c`);
-  if (!rec) return { services: [LEAD], why: "not an owner rule: a fact "
-    + "or a record, kept for the lead (4ut)" };
-  if (isLeadRule(text)) return { services: [LEAD], why: "a rule of the "
-    + "lead's conduct, sessions or the repository (4ut)" };
+  if (!rec && recs.size) return { services: [LEAD],
+    why: "a fact or a record: for the lead (4ut)" };
+  if (isLeadRule(text)) return { services: [LEAD],
+    why: "the lead's conduct or the repository (4ut)" };
   const mine = SERVICES.filter((s) => governs(text, s));
   if (mine.length === SERVICES.length) return null;
-  return { services: mine, why: "names the work of other services only "
-    + "(4tw, 4ut)" };
+  return { services: mine, why: "names other services' work "
+    + "(4tw)" };
 }
 
 /** The scoped items of the digest copies, in ledger order. */

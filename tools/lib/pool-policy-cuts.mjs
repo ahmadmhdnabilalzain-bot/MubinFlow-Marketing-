@@ -28,8 +28,7 @@ export function policyCuts(root) {
       const services = by[agent];
       if (!services?.length || services.length === SERVICES.length) continue;
       out.push({ file: `${DIR}/${f}`, item: head, services,
-        why: `an action of the ${agent}, whose pack serves these `
-          + "services only (4on, 4ut)" });
+        why: `${agent}'s action: its pack serves these only (4on)` });
     }
   }
   return out;

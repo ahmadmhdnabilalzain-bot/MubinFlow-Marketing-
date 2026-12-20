@@ -634,28 +634,28 @@
    "bytes": 12821218
   },
   "social-campaigns/studies": {
-   "files": 2671,
-   "bytes": 13778400
+   "files": 2673,
+   "bytes": 13789392
   },
   "website/order-steps": {
    "files": 49,
    "bytes": 389204
   },
   "logo-and-identity/order-steps": {
-   "files": 35,
-   "bytes": 265648
+   "files": 34,
+   "bytes": 261722
   },
   "social-content/order-steps": {
-   "files": 49,
-   "bytes": 388602
+   "files": 48,
+   "bytes": 385084
   },
   "seo-geo/order-steps": {
    "files": 21,
    "bytes": 178925
   },
   "social-campaigns/order-steps": {
-   "files": 47,
-   "bytes": 342331
+   "files": 44,
+   "bytes": 320984
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
@@ -675,7 +675,7 @@
   },
   "social-content/rules": {
    "files": 28,
-   "bytes": 222315
+   "bytes": 222215
   },
   "seo-geo/rules": {
    "files": 25,
@@ -683,15 +683,15 @@
   },
   "social-campaigns/rules": {
    "files": 27,
-   "bytes": 202179
+   "bytes": 202079
   },
   "website/review-bar": {
    "files": 238,
    "bytes": 1273191
   },
   "logo-and-identity/review-bar": {
-   "files": 211,
-   "bytes": 1202289
+   "files": 207,
+   "bytes": 1174257
   },
   "social-content/review-bar": {
    "files": 233,
@@ -711,31 +711,31 @@
   },
   "logo-and-identity/rules": {
    "files": 28,
-   "bytes": 227388
+   "bytes": 227288
   },
   "ugc-photo-video/rules": {
    "files": 26,
-   "bytes": 191596
+   "bytes": 191496
   },
   "website/craft": {
    "files": 1681,
    "bytes": 11022211
   },
   "logo-and-identity/craft": {
-   "files": 900,
-   "bytes": 6208133
+   "files": 885,
+   "bytes": 6106138
   },
   "social-content/craft": {
-   "files": 1576,
-   "bytes": 10405253
+   "files": 1574,
+   "bytes": 10390284
   },
   "seo-geo/craft": {
    "files": 946,
    "bytes": 6592704
   },
   "social-campaigns/craft": {
-   "files": 1674,
-   "bytes": 11050259
+   "files": 1659,
+   "bytes": 10977019
   },
   "ugc-photo-video/craft": {
    "files": 1503,
