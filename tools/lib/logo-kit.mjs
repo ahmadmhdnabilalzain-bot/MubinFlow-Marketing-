@@ -4,6 +4,7 @@
 // email signatures, vcards and the rest from the client's signed data
 // sheet in both languages, with every one of its own checks; to these
 // the stamps are added. Nothing is paid for here.
+import './ts-load.mjs';
 import { shapesOf } from './logo-svg.mjs';
 import { LIB } from './logo-lib.mjs';
 import { stampFiles } from './logo-stamp.mjs';

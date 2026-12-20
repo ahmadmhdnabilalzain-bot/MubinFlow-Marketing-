@@ -5,6 +5,7 @@
 // renderer. It claims nothing about compliance or acceptance by any
 // authority: the client checks wording and licence rules with the
 // printer, the stamp maker and the authority that issued the licence.
+import './ts-load.mjs';
 const H = await import(new URL(
   '../../packages/marketing/src/marketing/services/zip-guide-html.ts',
   import.meta.url).href);
