@@ -22,10 +22,10 @@ gym A, restaurant A, salon A, and restaurant B (the deep one).
   its notes carry wrong or unsupported details (a wrong year, and 11
   items the frames did not show on 4 more reels). Sonnet on sampled frames is
   accurate but deaf.
-  Best split: Gemini watches, Sonnet checks Gemini against frames and
-  writes the report. Cost per profile is about 0.30 US dollars (Sonnet) plus
-  about 0.03
-  (Gemini, estimated).
+  Best split: Gemini watches (twice), a check that needs no frames
+  keeps only what both passes or the embed support, and Sonnet reads
+  the stills and the sheets and writes the report (see Revision: the
+  frame check of the first bake-off is withdrawn, 4ox).
 
 ## A. Access probe
 
@@ -156,7 +156,8 @@ it. Sonnet also hedged correct like counts as "cut off, confirm".
 Gemini gave a cut count (18, 23) and timings to the second, which
 Sonnet cannot, and it described sound, which Sonnet cannot.
 
-**Live corroboration.** The finished tool ran on salon A: 6 posts, 4
+**First live run (withdrawn, it used the frame check).** The first
+version of the tool ran on salon A: 6 posts, 4
 reels. Gemini's notes on all 4 reels carried details the frames did
 not support, 11 items in all (a motorbike brand, a "flamingo" artwork,
 shirt text, a licence plate, a shot count). The Sonnet frame check
@@ -190,9 +191,8 @@ stopped on a cap.
 **Decision.** By the numbers: pictures to Sonnet (more accurate, no
 invention; dearer by about 5 cents a run, still under the estimate);
 films to Gemini for what only it can do (sound, timing, cuts), with
-Sonnet reading frames of the same film to strike what the frames do
-not support, then Sonnet writing the report. Sonnet alone on frames
-is the fallback when fal is down: accurate, deaf. Gemini alone is not
+a check that needs no frames (see Revision), then Sonnet writing the
+report. The frame check measured here is withdrawn (4ox). Gemini alone is not
 accepted: it wrote wrong or unsupported details in 6 of 6 film runs
 and in its 1 picture run.
 
@@ -204,11 +204,16 @@ competitors the agent finds.
    newest posts, grid picture, post pictures, reel files, Facebook
    plugin text. Read-only; no login ever (4rz). One profile at a time,
    one browser, pause between profiles; stop on any wall.
-2. **Watch**: each reel file to Gemini Flash natively; keep its note.
-3. **Check**: Sonnet sees frames every 2 seconds (up to 16, enough for
-   32 s) and strikes what the note says that the frames do not.
-4. **Write** (`tools/social-study.mjs`): Sonnet reads the pictures and
-   the checked notes and writes the report in the house headings: facts,
+2. **Watch**: each reel file to Gemini Flash natively, twice,
+   independently; each pass writes the 4ou/4oy sheet
+   (`describeVideo`).
+3. **Check, no frames** (`tools/social-study-agree.mjs`): a quoted
+   text, name or year is kept as fact only if both passes make it or
+   the embed (caption, audio credit) holds it; the rest is listed
+   unverified and the report may only name it as unverified.
+4. **Write** (`tools/social-study.mjs`): Sonnet reads the still
+   pictures, the sheets, the embed facts and the kept/unverified lists and
+   writes the report in the house headings: facts,
    hooks, visual quality, cadence, what performs, weaknesses, the bar to
    beat. Output `study-report.md` and `run-log.json` with cost per step.
 5. **Fallbacks, in this order**: fewer than 6 posts or a changed embed:
@@ -224,7 +229,8 @@ competitors the agent finds.
 
 Run on a public profile: `node tools/social-study.mjs --ig <handle>
 [--fb <page>] --out <dir>` (needs Playwright, `claude`, ffmpeg and the
-fal credential). Filed: `social-study/live-run-salon-A/`.
+fal credential). Filed: `social-study/live-run-bakery-A/` and
+`live-run-clinic-A/` (see Revision).
 
 ## What is blocked
 
@@ -234,3 +240,78 @@ fal credential). Filed: `social-study/live-run-salon-A/`.
 - Facebook plugin: 3 of 6 pages; others need a correct page address.
 - One model run each, one profile for the bake-off; the live run adds
   4 reels. Sound claims by Gemini could not be checked by anyone here.
+
+## Revision after review (LEDGER 4ox, 4ot)
+
+The frame check above broke the owner's rule that no Claude call
+receives frames cut from a film. It is removed: the tool has no frame
+cutting, `sampleFrames` is gone, the 4ox test passes, and the first
+live run's files (salon A) are deleted from the repository. The
+Sonnet-on-frames numbers above stay as the record of the first
+bake-off only.
+
+**What replaced it.** Gemini watches each reel twice (two independent
+passes, each the 4ou/4oy sheet by `describeVideo`). A quoted text or a
+year is kept as fact only if both passes make it or the embed
+(caption, audio credit) holds it; the rest is passed to Claude as
+unverified (`tools/social-study-agree.mjs`). Claude reads the still
+pictures, the sheets, the embed facts and those two lists.
+
+**Gateway.** Claude: `claudeAsk` (`tools/lib/study-claude.mjs`, job
+INT-social-study, service social-content, role marketing-analyst).
+Gemini: `describeVideo` with the Google door where a key exists; here
+the seam `falAsk` (`STUDY_GEMINI=fal`, `NODE_USE_ENV_PROXY=1`) sends
+the same sheet prompt through `gatedFetch` to fal's
+`openrouter/router/video` with `google/gemini-3-flash-preview`. fal's
+own `video-understanding` was tried first and cannot do it: it is a
+fixed summary format, it ignores the sheet prompt, and caps a prompt at
+5,000 characters (the sheet prompt is about 6,000). The model of the
+first bake-off, gemini-2.5-flash, is no longer served there.
+
+**Gateway fixes in scope.** `usage-kind.mjs`: a short allow list
+(`WATCHERS`: `fal-ai/video-understanding`, `openrouter/router/video`)
+sorts a fal model that only watches as a model, so the pre-make
+checklist is not asked; a generation model with "video" in its name
+keeps the video kind. `render-plan.mjs`: the same two are not renders,
+so no plan id is demanded. Planted tests in
+`tools/usage-kind-watch.test.mjs`. Registered: `org/gen-loop-skip.json`,
+`tools/lib/order-call-sites.mjs`.
+
+**Tests.** The five repository tests that failed pass. Full tools suite
+after `pnpm install`: 4904 pass, 8 fail; of those, mine were 4 (call
+site lists, order call sites, reference consumers, my own planted test),
+now fixed; the rest are others' (a pool copies map, a gen-loop fixture,
+a timing test); the rules-register sweep was regenerated.
+
+**Re-measure of the check** (`remeasure/agreement-check.json`, 2 reels of
+restaurant B, 2 passes each, truth read by hand). Reel 1: 6 of 8 true
+texts kept, 2 true ones left unverified (the passes quoted them in
+different pieces), 0 false claims kept. Reel 2: 2 of 3 true texts kept,
+1 left unverified, 0 false kept. Honest limit: with the newer Gemini the
+fabrications of the first bake-off (a wrong year, shirt brands, lyrics)
+did not recur in these 4 passes, so the check kept no false claim
+because there was none to catch; it cost a few true claims as
+unverified. It is a net, not yet shown to catch a live invention. The
+planted tests show it does.
+
+**Live runs again** (no cap, 4ui). Reports and run summaries are in
+`live-run-bakery-A/` and `live-run-clinic-A/`.
+- Bakery A: 6 posts, 4 reels, all 8 passes valid (11 fal calls, 0.058
+  dollars as fal reports it). Sonnet report 0.144 dollars.
+- Clinic A: 6 posts, 3 reels, but the sheets of all 3 reels were
+  refused by the sheet rules after 4 tries each (a missing "baked or
+  overlay" word, a 423-word note against 600, chatty non-JSON): 27 fal
+  calls, 0.206 dollars, and the report went out with no sheet for them,
+  marking that. Sonnet 0.171 dollars.
+- Expected per profile: about 0.10 dollars Sonnet. Actual 0.14 and 0.17
+  (flag, +40 to +70 percent). The gateway's estimate said 0.72 for each
+  call (the door puts about 172,000 input tokens of pool in front of the
+  call) and the real bill was a fifth of that: the estimate, not the
+  spend, is what is out of line. Gemini: 0.06 and 0.21 against about
+  0.05 expected; the clinic case is the redo cost of refused sheets.
+- The embed route returned only 2 posts on one extra run (a third
+  attempt on bakery A), so it is not fully reliable.
+- The first full run (before a fix to the quote reader that finds
+  single-quoted texts) kept only 2 reel claims; after the fix the
+  measure above holds.
+

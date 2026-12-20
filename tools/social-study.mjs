@@ -1,22 +1,37 @@
 #!/usr/bin/env node
 // The profile study step (LEDGER 4uk, 4um): reads one public business
 // profile the way a person browsing would and files a study report.
-// Chosen path, from the measured bake-off (docs/verification/social-
-// study-bakeoff.md): collect logged out (no login, ever: 4rz); Sonnet
-// reads the grid and posts; Gemini Flash watches each reel natively;
-// Sonnet checks Gemini's on-screen text against sampled frames and
-// writes the report. Nothing is written to the profile.
+// Path (docs/verification/social-study-bakeoff.md): collect logged out
+// (never a login); Gemini Flash watches each reel twice and writes the
+// 4ou/4oy sheet; Claude reads the still pictures, the sheets and the
+// embed facts, and writes the report. No frames reach Claude (4ox):
+// what Gemini says is kept as fact only where two passes agree or the
+// embed holds it; the rest is marked unverified. Every call goes
+// through the usage gateway (job INT-social-study, service
+// social-content). Nothing is written to the profile.
 //   node tools/social-study.mjs --ig <handle> [--fb <page>] --out <dir>
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { collectInstagram, collectFacebook } from
   './social-study-collect.mjs';
-import { claudeRead, geminiVideo, sampleFrames } from
+import { askClaude, FAL_COSTS, falAsk, openJob, watchReel } from
   './social-study-read.mjs';
-import { STUDY, REEL } from './social-study-bakeoff.mjs';
+import { agree, sheetText } from './social-study-agree.mjs';
 
 const require = createRequire(import.meta.url);
+
+export const STUDY = 'You are the study analyst of a UAE social media '
+  + 'agency. The material is the public face of one business profile, '
+  + 'seen as a person browsing it would see it: still pictures, the '
+  + 'public facts of each post, and for each reel a written sheet by a '
+  + 'video reader. Write a study report with these headings: Facts '
+  + '(followers, post count, and per piece: format, hook, on-screen '
+  + 'text quoted exactly, language, likes); Hooks; Visual quality; '
+  + 'Cadence and formats; What performs; Weaknesses; The bar we must '
+  + 'beat. Never invent: say what you cannot see. State a claim about '
+  + 'a reel as fact only if it is listed as kept; anything listed as '
+  + 'unverified you may name only as unverified.';
 
 export function parseArgs(argv) {
   const o = {};
@@ -28,54 +43,51 @@ export function parseArgs(argv) {
   return o;
 }
 
-/** The cross-check task: Gemini's note against the frames. */
-export function checkTask(note) {
-  return 'Below is a note a video reader wrote about one reel, then '
-    + 'frames of that reel every two seconds. List every on-screen text '
-    + 'or number in the note that the frames contradict or cannot '
-    + 'support, and correct it from the frames. Reply "no conflicts" if '
-    + 'none.\n\nNOTE:\n' + note;
-}
-
 export function reportTask(parts) {
-  return STUDY + '\n\nFurther material, already read for you:\n'
+  return `${STUDY}\n\nMaterial already read for you:\n`
     + parts.map((p) => `--- ${p.title}\n${p.text}`).join('\n');
 }
 
-async function reels(dir, posts, log) {
+/** The embed facts of one post, as text. */
+export const factsOf = (p, i) => `Post ${i + 1}: likes ${p.likes ?? '?'}; `
+  + `${p.caption}; start of caption: ${p.alt}`;
+
+async function reels(dir, posts, ask, log) {
   const parts = [];
   for (const [i, p] of posts.entries()) {
     const film = path.join(dir, `reel${i}.mp4`);
     if (!p.videoBytes || !fs.existsSync(film)) continue;
-    const g = await geminiVideo({ task: REEL, film });
-    log.push({ step: `watch reel${i}`, model: 'gemini-flash',
-      seconds: g.seconds, error: g.error ?? null });
-    if (!g.text) continue;
-    const frames = sampleFrames(film, path.join(dir, `frames${i}`));
-    const c = claudeRead({ task: checkTask(g.text), images: frames });
-    log.push({ step: `check reel${i}`, model: 'sonnet',
-      costUsd: c.costUsd, seconds: c.seconds });
-    parts.push({ title: `Reel ${i + 1} (Gemini note)`, text: g.text },
-      { title: `Reel ${i + 1} (frame check)`, text: c.text });
+    const [a, b] = [await watchReel(film, { askFn: ask }),
+      await watchReel(film, { askFn: ask })];
+    log.push({ step: `watch reel${i}`, problems: [...a.problems,
+      ...b.problems] });
+    const v = agree(a.note, b.note, factsOf(p, i));
+    parts.push({ title: `Reel ${i + 1} sheet (Gemini)`,
+      text: sheetText(a.note) },
+    { title: `Reel ${i + 1} claims`, text: `KEPT: ${v.kept.join(' | ')}\n`
+      + `UNVERIFIED: ${v.unverified.join(' | ')}` });
   }
   return parts;
 }
 
-export async function main(argv) {
+export async function main(argv, ask) {
   const a = parseArgs(argv);
   fs.mkdirSync(a.out, { recursive: true });
+  openJob(path.join(a.out, 'jobs'));
   const b = await require('playwright').chromium.launch();
   const log = [];
   const ig = await collectInstagram(b, a.ig, a.out);
   const fb = a.fb ? await collectFacebook(b, a.fb, a.out) : null;
   await b.close();
-  const pics = ['grid.png', ...ig.posts.map((_, i) => `post${i}.png`)]
+  const stills = ['grid.png', ...ig.posts.map((_, i) => `post${i}.png`)]
     .map((f) => path.join(a.out, f)).filter(fs.existsSync);
-  const parts = await reels(a.out, ig.posts, log);
+  const parts = ig.posts.map((p, i) => ({ title: `Post ${i + 1} facts`,
+    text: factsOf(p, i) }));
+  parts.push(...await reels(a.out, ig.posts, ask, log));
   if (fb) parts.push({ title: 'Facebook page plugin', text: fb.text });
-  const r = claudeRead({ task: reportTask(parts), images: pics });
-  log.push({ step: 'report', model: 'sonnet', costUsd: r.costUsd,
-    seconds: r.seconds });
+  const r = await askClaude({ task: reportTask(parts), stills });
+  log.push({ step: 'report', model: r.model, costUsd: r.costUsd },
+    { step: 'gemini passes', costUsd: FAL_COSTS });
   fs.writeFileSync(path.join(a.out, 'study-report.md'), r.text);
   fs.writeFileSync(path.join(a.out, 'run-log.json'), JSON.stringify(
     { followers: ig.followers, posts: ig.posts.length, log }, null, 1));
@@ -85,5 +97,7 @@ export async function main(argv) {
 
 if (process.argv[1] && import.meta.url.endsWith(
   path.basename(process.argv[1]))) {
-  process.exitCode = await main(process.argv.slice(2));
+  // a session with no Google key reaches Gemini Flash through fal
+  const seam = process.env.STUDY_GEMINI === 'fal' ? falAsk : undefined;
+  process.exitCode = await main(process.argv.slice(2), seam);
 }

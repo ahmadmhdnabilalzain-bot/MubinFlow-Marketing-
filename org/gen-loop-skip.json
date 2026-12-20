@@ -161,6 +161,11 @@
  ],
  "notGeneration": [
   {
+   "why": "a profile study: reads a public page, writes a report",
+   "files": ["tools/social-study-read.mjs",
+    "tools/lib/study-claude.mjs"]
+  },
+  {
    "why": "a judge or beat check: it scores a made piece, makes none",
    "files": [
     "tools/cd-judge.mjs",

@@ -1,0 +1,89 @@
+# Study report: [handle] (Instagram)
+
+**Sources:** a profile grid, six post stills, public post facts, and written video-reader sheets for four reels. I have seen no dates, view counts, comment counts, save counts or share counts, and I have heard no audio.
+
+**Rule used for reels:** only two reel claims are listed as kept, the on-screen texts of reel 4 and reel 6. Nothing is listed as unverified. Everything else the sheets say is a reading that is neither kept nor unverified, so I do not state it as fact. Reel length and cut count are measured by code, so I give those as measured.
+
+## Facts
+
+**Profile:** [handle], "[Name] - European Restaurant, French Bakery & Coffee Shop". It has 1,239 posts. The grid screenshot shows 194K followers and the post pages show 195K, so I use "about 195K". All six pieces are in English. I saw no Arabic anywhere.
+
+| # | Format | Hook / on-screen text (quoted) | Language | Likes |
+|---|---|---|---|---|
+| 1 | Reel, 25.864 s, 1 cut (measured), "Original audio" | "Can you guess the final form?" (seen in the still). The caption says "final shape" and "brain rot". | EN | 136 |
+| 2 | Carousel (about 6 slides by the dot indicator) | Slide 1: "Dear Santa, We'll Take One of Everything..." with the [name] wordmark above. Caption: "Dear Santa, we've been good all year…" | EN | 31 |
+| 3 | Reel, 13 s, 9 cuts (measured), "Original audio" | No text seen in the still. Caption: "Your perfect Christmas Stollen has landed in Dubai!" | EN | 26 |
+| 4 | Reel, 8.635 s, 0 cuts (measured), "Original audio" | "WHAT'S ON YOUR MIND?" (kept) | EN | 27 |
+| 5 | Carousel (about 10 slides by the dots; the exact count is uncertain) | Slide 1: "[name] / NOYA PLAZA / ABU DHABI". Caption: "Hey, neighbour! Have you visited us yet?" | EN | 79 |
+| 6 | Reel, 17.366 s, 1 cut (measured), collab with lerikaweber54, audio credit "Brenda Lee · Noche Buena Y Navidad (Rockin' Around The Christmas Tree)" | "It's Christmas season in Dubai:" (kept) | EN | 201 |
+
+**Captions:**
+- Posts 1, 2 and 4 end with a location list: Dubai Hills Mall, Bluewaters, Noya Plaza (Abu Dhabi) and Al Hamra Mall (RAK).
+- Posts 1 and 4 add "Available in-store and for delivery".
+- Post 3 gives no location and sells wrapped stollen and hampers.
+- Post 6 has a short caption pushing "Giant Mr. Gingerbread and Giant Coffee".
+- The caption text for posts 2 to 6 is given only as a start, so there may be more I did not see. No hashtags appear in the text I have.
+
+## Hooks
+
+- **Post 1:** a guessing prompt over a glowing vessel that fills with Christmas cookies. The "final form" is a product reveal, and the caption names the Baby Giant Christmas Croissant. The still shows a faint centre watermark. The sheet says the reveal is at 21.57 s, which is not a kept claim.
+- **Post 2:** a joke line ("Dear Santa") over a styled product spread, with the wordmark above it.
+- **Post 4:** a question over a person in a Santa hat with floating treats, in the still. The question text is kept. The sheet's claim about how the items move is not kept.
+- **Post 6:** a scene-setter ("It's Christmas season in Dubai:") over oversized props. The still shows a giant gingerbread board and a large cup with a tree drawn in the foam.
+- **Posts 3 and 5:** no hook text in the stills. Post 3 leans on the product shot and post 5 on the location name.
+
+## Visual quality
+
+- **Post 2** is the most controlled image. It is a studio-lit still life with one green table, a tree in soft focus, and a clear product hierarchy.
+- **Post 1** is a branded motion-graphic reel with a dark brown ground and a glowing outline. The first frame is clean.
+- **Post 5, slide 1** has a rough torn-paper label style on a cluttered photo, and the plant in the foreground covers the left third.
+- **Post 6** is a handheld outdoor shot with a giant cup and a giant cookie board. The look is natural, not designed.
+- **Post 4** uses a cut-out cookie overlay on a live shot, and its quality varies. In the still, the floating items sit near a cafe background.
+- All four reel stills are vertical, with black bars around a narrower frame in the screenshots. I cannot say whether that matches the originals.
+
+## Cadence and formats
+
+- I have six posts out of 1,239 and no dates, so I cannot state posting frequency.
+- The six are four reels and two carousels, with no static singles. Five of the six are Christmas content and one (post 5) is a branch announcement.
+- Measured reel lengths are 8.6 s, 13 s, 17.4 s and 25.9 s, so they are short. I cannot say whether they match the other 1,233 posts.
+
+## What performs
+
+Likes at about 195K followers, as a share of followers:
+
+| Post | Likes | Share of followers |
+|---|---|---|
+| 6 | 201 | about 0.10% |
+| 1 | 136 | about 0.07% |
+| 5 | 79 | about 0.04% |
+| 2 | 31 | about 0.016% |
+| 4 | 27 | about 0.014% |
+| 3 | 26 | about 0.013% |
+
+- The median of the six is 55 likes.
+- Post 6 is the top piece. It is a creator collab with oversized props and a licensed track credit.
+- Post 1 comes second. It is the only designed motion-graphic reel and it has a guessing hook.
+- Post 5 is the strongest of the non-reels, and it is a location announcement.
+- The studio carousel (post 2) and the product-led stollen reel (post 3) did not draw likes, despite the strongest food photography.
+- Likes only. Comments, views and saves are not visible, so this says nothing about reach.
+
+## Weaknesses
+
+1. Even the best piece reaches about 0.1% of followers in likes, and four of six sit near or below 0.02%.
+2. No Arabic in the stills or caption text I have, for a UAE audience.
+3. Branding is inconsistent. In the stills, posts 3, 4 and 6 show no wordmark, so a viewer meets the brand only through the handle and caption.
+4. The call to action is a pin list of four malls, repeated, and post 3's caption has none.
+5. Post 5's slide 1 is the busiest layout in the set, with a torn-paper treatment and a plant blocking a third of the frame.
+6. Everything is seasonal. The six pieces tell us nothing about what the account does outside Christmas.
+7. Post 1's caption says "shape" while the on-screen text says "form", so the copy is inconsistent.
+
+## The bar we must beat
+
+- **Reach:** more than 201 likes (about 0.10% of followers) on a single piece, and a median above 55 across a comparable set of posts.
+- **Reel hook:** beat post 1, which is a question with a visible payoff. The hook must be in the first frame, in the first language the audience reads.
+- **Photography:** match or exceed post 2's controlled still-life quality and give it a stronger hook. Its 31 likes show the image alone does not carry the piece.
+- **Branding:** the logo or wordmark must be visible on every piece, which the stills show these posts do not do.
+- **Language and call to action:** add Arabic, and give each piece one clear action, with one location or a short list, not the same four-mall block every time.
+- **Formats:** use a mix beyond four reels and two carousels, and include non-seasonal posts.
+
+**Not seen, so not claimed:** posting dates and cadence, reach and view counts, comments, the audio itself, and the other 1,233 posts.
