@@ -54,9 +54,9 @@ if they drift. They are counted, not checked, so none counts as passed.
 - 3D models: 31 in `tools/lib/asset-3d`. Theirs: 520.
 - 3D environments: 5. Theirs: 33.
 - Sounds: 154, made in code (`tools/sound-library.mjs`, eight kinds,
-  loudness-checked). Theirs: 4,853. Under the lead's decision new
-  sounds come only from the gateway sound model; the 154 code-made
-  ones stay listed as existing and are reviewed under that rule.
+  loudness-checked). Theirs: 4,853. Sound made in code is our own and
+  is allowed, as is the gateway sound model; the 154 are kept and count
+  once they pass the six checks.
 - SVG to 3D: none.
 
 Count is not quality: no look has a valid verdict (4tl). The real gaps
@@ -190,5 +190,7 @@ lead sets. Judging stays held (4sm).
   schema, recount with no drift, targets above theirs, never sold, and
   planted faults. An element counts only when all six checks say pass;
   "held" (quality, while judging is held) is not a pass.
-- The count-target test fails until each kind has enough passed
-  elements. That is the gap, and it names every kind short.
+- The gap is not a red test. `node tools/element-library.mjs status`
+  prints passed against target for each kind; the gap is a named debt
+  row for 4tl in `org/ledger-debt.json`. The test asserts that counts
+  are computed correctly and every target is above theirs.

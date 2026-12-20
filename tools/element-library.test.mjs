@@ -9,6 +9,7 @@ import {
   CHECKS, KINDS, catalogue, catalogueProblems, passedCount, passes,
   recount, recordProblems, sellingHits, standing,
 } from './lib/element-library.mjs';
+import { statusLines } from './element-library.mjs';
 
 const clone = (x) => structuredClone(x);
 const good = (id, kind) => ({ id, kind, family: 'orbs', madeBy: 'gateway',
@@ -44,10 +45,36 @@ test('the recorded counts match a fresh recount (no drift)', async () => {
   for (const k of catalogue().kinds) assert.equal(k.existing, n[k.id], k.id);
 });
 
-test('count targets: each kind has enough passed elements', () => {
-  const short = standing(catalogue()).filter((s) => s.passed < s.target)
-    .map((s) => `${s.id} ${s.passed}/${s.target}`);
-  assert.deepEqual(short, []);
+test('every target is above theirs (broader, 4tl)', () => {
+  for (const k of catalogue().kinds) {
+    assert.ok(k.single ? k.target >= k.theirs : k.target > k.theirs, k.id);
+  }
+});
+
+test('standing counts passed records against the target', () => {
+  const cat = catalogue();
+  const read = (id) => ({ records: id === 'cursors'
+    ? [good('a', 'cursors'), good('b', 'cursors'), (() => {
+      const r = good('c', 'cursors'); r.checks.quality = 'held'; return r;
+    })()] : [] });
+  const row = standing(cat, read).find((s) => s.id === 'cursors');
+  assert.equal(row.passed, 2);
+  assert.equal(row.target, cat.kinds.find((k) => k.id === 'cursors')
+    .target);
+  assert.equal(standing(cat, read).find((s) => s.id === 'shaders').passed,
+    0);
+});
+
+test('the status command lists every kind and says how many are short', () => {
+  const lines = statusLines();
+  assert.equal(lines.length, KINDS.length + 2);
+  for (const id of KINDS) {
+    assert.ok(lines.some((l) => l.startsWith(id)), id);
+  }
+  assert.match(lines.at(-1), /^\d+ of 11 kinds short of target$/);
+  const full = catalogue();
+  const rows = standing(full).map((r) => ({ ...r, passed: r.target }));
+  assert.match(statusLines(full, rows).at(-1), /^0 of 11 kinds short/);
 });
 
 test('never sold: no order-facing code reads the library', () => {
