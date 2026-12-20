@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T22:56Z
+Updated: 2026-12-20T23:40Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,20 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Night state 2026-12-20T23:40Z. Merged since 22:56: review cap-social
+(15 bugs fixed), FIX-ARABIC-HELD (tools tier clean for search, social,
+ads-order, schedule-order; the lead re-runs their seat tier next),
+cm-vb-track (track-pin family; FIX-STUDIO-FAMILIES-N registers it),
+review cap-batch3 (fixes in scene-sequence, embed-targets, loop-check,
+geo-motion). Typecheck across the workspace: no errors. Suites:
+video-tools 56, scene-sequence 47, embed-targets 48, social-templates
+148, social-chain 51, worker-service 532. Known red in tools tests:
+arabic-bypass (FIX-INTEG-2 classifies the files). Running: R1
+web-catalogue, R3 social-video, FIX-STUDIO-FAMILIES-N,
+FIX-POOL-GENERATED, FIX-INTEG-2, FIX-EXAM-3, FIX-FOLLOWUPS-2, reviews
+batch4 and batch5, cap-web-c map. Queue: R2 after R1, R4 after R1-R3,
+R6 rows, follow-ups-3, judging (4vx), Fable pool, Fable code audit.
 
 Night state 2026-12-20T22:56Z. Merged since 22:41: cm-b-strands, ar,
 cap-shader-author, scene-events, scene-sequence, embed-targets,
