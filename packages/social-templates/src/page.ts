@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import { BASE_CSS } from "./base-css";
 import { mix, tokensOf, checkBrand } from "./colour";
+import { cellsOf } from "./cells";
 import { checkCopy, digitsFor, esc, fitPx } from "./fit";
 import { facesOf, stackOf } from "./fonts";
 import { ICONS } from "./icons";
@@ -68,6 +69,7 @@ function valuesOf(inp: SlideInput, t: Tokens): Record<string, string> {
     pair: `<bdi dir="ltr">${d(n)} / ${d(total)}</bdi>`, brand: mark,
     handle: inp.brand.handle
       ? `<bdi dir="ltr">${esc(inp.brand.handle)}</bdi>` : "",
+    ...cellsOf(c.body ?? "", (x) => digitsFor(inp.lang, x)),
     bg: backgroundOf(inp.photo, t, inp.business) };
 }
 
