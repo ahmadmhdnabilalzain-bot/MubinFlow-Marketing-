@@ -17,6 +17,9 @@ import { assembleLean, gatedOf, leftOutOf } from "./lib/lean-door.mjs";
 import { ask, JOB, judgeTask, readJudge, SYSTEM } from "./lib/door-ab-run.mjs";
 import { assertJudgingOpen, withScope } from "./lib/judging-hold.mjs";
 import { SERVICES } from "./lib/knowledge-pool.mjs";
+import { doorTokens, sizeRows, sizesText, splitSwap }
+  from "./lib/door-split.mjs";
+import { isActive, loadScope } from "./lib/ledger-scope.mjs";
 import { reportOf } from "./lib/door-ab-report.mjs";
 import { useSpawn } from "./lib/claude-spawn.mjs";
 import { fakeSeat } from "./lib/door-ab-fake.mjs";
@@ -76,11 +79,14 @@ export async function runBrief(b, o) {
   const base = { role: b.role, service: b.service, root: jobs,
     dir: dirOf(o.priv, b), order: b.order };
   const model = models()[b.role];
-  const lean = assembleLean(b.role, REPO, { service: b.service,
-    order: b.order, jobsRoot: jobs, playbook: b.playbook, query: b.task,
-    stepKind: "make" });
+  // split: both arms are today's door; only the owner-rules digest
+  // differs (A the whole one, B the service's own cards: LEDGER 4vn)
+  const lean = o.split ? undefined : assembleLean(b.role, REPO, {
+    service: b.service, order: b.order, jobsRoot: jobs,
+    playbook: b.playbook, query: b.task, stepKind: "make" });
   const a = await ask({ ...base, step: `A-${b.id}` }, { model,
-    system: SYSTEM(b.role), task: b.task, stepKind: "make" });
+    system: SYSTEM(b.role), task: b.task, stepKind: "make",
+    swap: o.split ? splitSwap(REPO, b.service) : undefined });
   o.spend(a.costUsd);
   const l = await ask({ ...base, step: `B-${b.id}` }, { model,
     system: SYSTEM(b.role), task: b.task, stepKind: "make", lean });
@@ -96,7 +102,7 @@ export async function runBrief(b, o) {
     model, judgeModel: j.model, A: slim(a), B: slim(l), verdict,
     judge: { costUsd: j.costUsd, seconds: j.seconds, meter: j.meter },
     prefixChars: { A: a.systemChars, B: l.systemChars },
-    carried: lean.carried, answers: { A: a.text, B: l.text } };
+    carried: lean?.carried, answers: { A: a.text, B: l.text } };
 }
 
 const slim = ({ text, ...r }) => r;
@@ -133,7 +139,7 @@ export async function run(o = {}) {
   const done = [];
   await withScope("door-ab", () => Promise.all(lanes.map(async (lane) => {
     for (const b of lane) {
-      const r = await runBrief(b, { priv, spend });
+      const r = await runBrief(b, { priv, spend, split: o.split });
       save(priv, r); done.push(r);
     }
   })));
@@ -145,11 +151,19 @@ export function parse(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const x = argv[i];
     if (x === "--dry-run") a.dry = true;
+    else if (x === "--split") a.split = true;
     else if (/^--(only|budget|out)$/.test(x)) a[x.slice(2)] = argv[(i += 1)];
     else if (x.startsWith("--")) throw new Error(`unknown ${x}`);
     else a._.push(x);
   }
   return a;
+}
+
+/** The sizes section of the split's verification file. */
+function splitSizes() {
+  const by = doorTokens(REPO);
+  return sizesText(sizeRows(REPO, by, Object.keys(by),
+    isActive(loadScope(REPO))));
 }
 
 const readResults = (priv) => fs.readFileSync(path.join(priv,
@@ -162,23 +176,26 @@ async function main(argv) {
   if (cmd === "gated") { writeGated(); return 0; }
   if (cmd === "prep") { prepOrders(loadBriefs(priv), jobsOf(priv)); return 0; }
   if (cmd === "report") {
-    const f = path.join(REPO, "docs", "verification", "w-door-ab.txt");
+    const f = path.join(REPO, "docs", "verification", a.split
+      ? "w-door-split.txt" : "w-door-ab.txt");
     fs.mkdirSync(path.dirname(f), { recursive: true });
-    fs.writeFileSync(f, reportOf(readResults(priv)));
+    fs.writeFileSync(f, `${a.split ? `${splitSizes()}\n` : ""}${reportOf(
+      readResults(priv), a.split)}`);
     console.log(`wrote ${path.relative(REPO, f)}`);
     return 0;
   }
   if (cmd !== "run") throw new Error("usage: door-ab.mjs "
     + "gated|prep|run|report");
   servicesOf(["website"]);
+  if (a.split) process.env.MF_DOOR_SPLIT = "1"; // arm B: the cards
   if (a.dry) {
     useSpawn(fakeSeat());
     process.env.MF_JUDGING_HOLD_FILE = openHoldFile();
     process.env.MF_SPEND_ROOT = fs.mkdtempSync(path.join(os.tmpdir(),
       "door-ab-spend-"));
   }
-  const r = await run({ priv, only: a.only, budget: a.budget
-    ? Number(a.budget) : 30 });
+  const r = await run({ priv, only: a.only, split: a.split,
+    budget: a.budget ? Number(a.budget) : 30 });
   console.log(`${r.done.length} briefs, spend USD ${r.spent.toFixed(2)}`);
   return 0;
 }

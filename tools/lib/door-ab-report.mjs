@@ -47,15 +47,19 @@ const NOTES = ["Prefix tokens are what the call read in all (input, cache "
 "Gate faults are checkOutput's; judge-seen faults are the blind judge's "
   + "own list, unchecked."];
 
-export function reportOf(list) {
+export function reportOf(list, split = false) {
   const rs = [...list].sort((a, b) => a.id.localeCompare(b.id));
   const t = totalsOf(rs);
   const arm = (k) => `arm ${k}: gate faults ${t[k].gate}, judge-seen `
     + `faults ${t[k].judge}, mean prefix tokens ${Math.round(t[k].tokens)}`
     + `, mean cost USD ${f2(t[k].cost)}, mean ${f2(t[k].seconds)} s`;
-  return `${["Door A/B (LEDGER 4vh): today's door (A) against the lean "
-    + "door (B), same Sonnet maker, blind Opus judge, seat calls only.",
-  "Businesses are site A to D; no brief text is quoted.", "",
+  const title = split ? "Door split A/B (LEDGER 4vn): today's door (A) "
+    + "against the same door with only the service's own owner-rule "
+    + "cards (B), same Sonnet maker, blind Opus judge, seat calls only."
+    : "Door A/B (LEDGER 4vh): today's door (A) against the lean "
+    + "door (B), same Sonnet maker, blind Opus judge, seat calls only.";
+  return `${[title,
+  "Businesses are a site letter only; no brief text is quoted.", "",
   ...rs.flatMap((r) => [...lines(r), ""]), "TOTALS",
   `briefs ${t.briefs}, B wins ${t.bWins} (${f2(t.bRate * 100)} %)`,
   arm("A"), arm("B"),
