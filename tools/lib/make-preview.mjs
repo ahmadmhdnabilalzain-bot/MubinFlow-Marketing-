@@ -45,7 +45,8 @@ export function seamsOf(order, opts, deps) {
   // The judge's seat, metered: its context names the order (am-35).
   const floor = deps.floor ?? ((a) => meter(JUDGE, () => gate({
     kind: 'pictures', job: a.job, subject: a.subject, sector: a.sector,
-    round: a.round, ours: a.ours, concept: a.concept, out: a.out })));
+    round: a.round, ours: a.ours, concept: a.concept, out: a.out,
+    context: orderContext(order) })));
   return { model, one: deps.previewOne ?? previewOne,
     d: { ask, image, floor } };
 }

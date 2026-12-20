@@ -18,12 +18,13 @@ import { ensureReferences } from './lib/ensure-references.mjs';
 import {
   judgeCd, pieceFromCapture, readBrief, readPiece,
 } from './lib/cd-judge.mjs';
+import { orderAsk } from './lib/order-context.mjs';
 import {
   captureFiles, checkedSeat, seatModel, stillFiles,
 } from './lib/floor-run.mjs';
 
 const FLAGS = ['--kind', '--job', '--subject', '--lang', '--brief',
-  '--out', '--piece', '--capture', '--runs'];
+  '--out', '--piece', '--capture', '--runs', '--order'];
 
 export function parseArgs(argv) {
   const a = { ours: [] };
@@ -57,7 +58,8 @@ export async function main(argv) {
     throw new Error(`the rubric does not cover a ${a.kind}`);
   }
   const { withUsage } = await import('./lib/usage.mjs');
-  const { claudeAsk } = await import('./lib/claude-ask.mjs');
+  const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
+  const claudeAsk = orderAsk(raw, a.order);
   const { buildSystem } = await import('./media-review.mjs');
   const seat = seatModel();
   const { text: system } = buildSystem('creative-director');

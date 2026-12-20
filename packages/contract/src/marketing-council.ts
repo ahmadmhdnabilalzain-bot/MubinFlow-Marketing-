@@ -100,6 +100,9 @@ export const MarketingCouncilInput = z.strictObject({
   job: z.string().regex(/^(C-\d{4}-J\d{3}|INT-[a-z0-9][a-z0-9-]*)$/),
   /** The signed client brief, as text. */
   brief: marketingData(60_000),
+  /** The order's shared context (LEDGER 4px): the same block every
+   * agent call on the order gets, transcript and change list in it. */
+  orderContext: marketingData(120_000).optional(),
   /** What the study of the client's current website found, if any. */
   websiteStudy: marketingData(30_000).optional(),
   /** The strategy statements a concept may carry: each of the five
