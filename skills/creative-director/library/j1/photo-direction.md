@@ -87,7 +87,7 @@ what is there, and your only calls are coverage and consent.
 - **Stock or licensed.** Fits a generic need under a tight date; does
   not fit a distinctive asset, because a competitor can buy it.
 - **Generated.** Fits impossible scenes and quick variants; never for
-  a real product claim ([AI assets](../../frameworks/ai-asset-direction.md)).
+  a real product claim ([smart assets](../../frameworks/ai-asset-direction.md)).
 
 Selection test: a clinic wanting trust in a week gets real staff in
 soft window light with a 50 to 85 mm lens, not a generated model.

@@ -52,7 +52,7 @@ route and the rest only trim it.
 Each row names the nearest alternative and why not: the misfit column.
 The creator brief is in [brief a creator](../../playbooks/brief-a-creator.md);
 the hybrid and the labels in
-[AI assets](../../frameworks/ai-asset-direction.md).
+[smart assets](../../frameworks/ai-asset-direction.md).
 
 ## Starting points
 

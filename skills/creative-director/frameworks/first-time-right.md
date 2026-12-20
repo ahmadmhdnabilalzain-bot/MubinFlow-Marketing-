@@ -25,13 +25,14 @@ this order, because each one is cheaper than the one after it.
    generation or edit. Practice: the concept approved before
    production (mood boards, style frames, a script or storyboard).
    Done when the approval is recorded against the brief version.
-3. **Show the preview as agreed (LEDGER 4ft).** The first preview
-   goes out at least five days before the piece is due. The client
-   has 48 hours; a revision comes back within 24 hours; the client
-   has 24 hours on the final preview. Silence on a preview is
-   approval, so the piece goes out as it stands: nothing may reach
-   a preview that the agency would not publish. Practice: a proof
-   stage before final release.
+3. **Show the preview as agreed (4ry, 4rm, 4qr).** A social piece:
+   the preview link is emailed at once, the client has one free
+   change, and 48 hours of silence approves it (4ry). A website:
+   two revision rounds (4qr); silence never approves it (4rm), and
+   seven days after the last round with no approval the client is
+   asked by email what exactly is wrong. A logo: two revision
+   rounds (4qr). Nothing may reach a preview that the agency would
+   not publish. Practice: a proof stage before final release.
 4. **Take feedback as one list from one decision-maker.** The
    client names who decides (the stakeholder map). Notes from
    others reach that person first; the account manager returns one
@@ -82,8 +83,9 @@ this order, because each one is cheaper than the one after it.
   alone leaves words and voice open.
 - Consolidated notes through the stakeholder map: fits any client with
   more than one voice; not a founder who decides alone.
-- Preview timing: five days before due, 48 hours for the client, 24
-  for a revision, 24 for the final (LEDGER 4ft); silence is approval.
+- Preview timing: a social piece's preview link is emailed at once and
+  48 hours of silence approves it (4ry); silence never approves a
+  website (4rm).
 
 ## More traps
 

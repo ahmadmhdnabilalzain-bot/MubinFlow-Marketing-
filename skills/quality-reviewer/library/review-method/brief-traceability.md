@@ -26,7 +26,7 @@ Rule: no matrix from a brief that cannot be cut into testable lines.
 2. Mark each line: must (the brief says must or a number), should, or
    context. A "must" has a test; context does not.
 3. Write the test for each must in one line: "the price AED 58 appears on
-   cards 1 to 12", "the line is in Gulf white dialect".
+   cards 1 to 12", "the line is in formal Arabic".
 4. Mark vague lines ("premium feel", "modern") and ask the account
    manager for the concrete signal, or keep them as taste with a named
    judge ([the critique](../../frameworks/the-critique.md)).
@@ -45,7 +45,7 @@ it serves.
 | Brief id | Test | Answered at | Result |
 |---|---|---|---|
 | B3 price AED 58 on every card | read all 12 | cards 1 to 12 | 6 fail |
-| B7 Arabic in Gulf white dialect | rubric, 3 readers | all lines | pass |
+| B7 Arabic in formal Arabic | rubric, Arabic gate | all lines | pass |
 | B9 no stock faces | look at faces | scenes 2, 5 | fail |
 | (none) | | scene 4, a dancing lantern | no brief id |
 

@@ -1,10 +1,11 @@
 # Picture and film slop
 
-Check every generated or heavily edited still and clip. These tells
-shift as models improve, so treat the list as a prompt to look, not
-a fixed rule. [S9] The aim is better work. Never teach or use a
-method that hides a required AI label from a platform or viewer;
-labelling rules are in [compliance](../compliance/SKILL.md).
+Check every generated or heavily edited still and clip. A yes on any item
+fails the piece (4se); the tells shift as models improve, so re-read the list
+each quarter. [S9] The owner's list is in `docs/standards/ui-bans-2.md`, part
+C; this file keeps the method. The aim is better work. Never teach or use a
+method that hides a required AI label from a platform or viewer; labelling
+rules are in [compliance](../compliance/SKILL.md).
 
 ## Stills
 

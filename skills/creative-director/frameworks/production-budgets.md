@@ -124,7 +124,7 @@ plan: [small budgets](small-budget-ideas.md).
   production budget into the hero and the rest into cutdowns
   [judgment].
 - AI replaces some cost but adds rework and rights risk
-  ([AI assets](ai-asset-direction.md)).
+  ([smart assets](ai-asset-direction.md)).
 
 ## Worked mini-example (Daleel Home Care)
 

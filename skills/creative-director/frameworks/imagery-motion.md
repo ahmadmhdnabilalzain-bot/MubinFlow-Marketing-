@@ -30,7 +30,7 @@ guidelines, with a sentence on why each is in or out.
 - Illustration: explains the invisible (process, finance, tax); also
   avoids casting and likeness issues.
 - 3D and AI: product concepts and impossible scenes; label and log
-  ([AI assets](ai-asset-direction.md)).
+  ([smart assets](ai-asset-direction.md)).
 - Choose one lead style per brand; the second is a supporting style.
 
 ## Image quality gates
@@ -110,7 +110,7 @@ seconds; subtitles in Arabic and English on every video.
 - Motion: fits a platform idea or a hero; a still with a strong crop
   fits a small budget.
 - Generated imagery: fits ideas and moodboards; as final art only with
-  disclosure and a record (see AI asset direction).
+  disclosure and a record (see smart asset direction).
 
 ## More traps
 

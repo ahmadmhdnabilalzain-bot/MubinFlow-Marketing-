@@ -39,7 +39,7 @@ board is rented space. Work is the use made of the rights.
 
 ## Method 4: contract points to brief
 
-- Exclusivity category, territory (UAE or GCC), term, approval rights
+- Exclusivity category, territory (the UAE), term, approval rights
   over each side's creative, make-good if the event is cancelled, and
   who owns content made. Get these in writing before ideas.
 - Rule: send the legal text to the client's counsel; creative never

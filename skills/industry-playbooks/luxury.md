@@ -6,20 +6,13 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
 
 ## Who buys, the trigger, the decision time
 
-- Buyers: Emirati and Gulf families (gifting, occasion dressing),
+- Buyers: Emirati families (gifting, occasion dressing),
   resident professionals, high-net-worth newcomers, and tourists.
-- Scale: the Bain-Altagamma study put global luxury spending at about
-  EUR 1.44 trillion in 2025, broadly flat, with the Middle East the
-  brightest region at 4 to 6 per cent expected growth, helped by Dubai
-  and Abu Dhabi tourism [S189]. The BCG-Altagamma
-  consumer study says Middle East shoppers show the strongest appetite
-  to spend among established markets, 6 points above the global average,
-  led by watches, jewellery and handbags [S190].
-- Experiences: Bain reports a shift from goods to experiences, with
-  fine dining booming in the Middle East [S189]; Savills says UAE
-  retail growth increasingly ties to hospitality, tourism and
-  high-net-worth inflows, with new global openings at their lowest
-  since 2020 [S191].
+- Scale: the UAE is the market this file serves; Dubai and Abu Dhabi
+  tourism and resident high-net-worth inflows lift luxury demand [S191].
+- Experiences: Savills says UAE retail growth increasingly ties to
+  hospitality, tourism and high-net-worth inflows, with new global openings at
+  their lowest since 2020 [S191].
 - Triggers: a gifting date, a collection or capsule, a milestone, a
   trip, an invitation from a sales associate. Decision time [judgment]:
   a gift or accessory, days; jewellery or a watch, weeks to months;
@@ -27,10 +20,8 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
 
 ## The journey
 
-- Discovery starts on screen: BCG data quoted by Meta says 93 per cent
-  of Middle East luxury consumers already use AI to research luxury,
-  against 79 per cent globally, and Reels and creators start the path
-  [S190]. A regional-director interview, so one source's view.
+- Discovery starts on screen: luxury buyers in the UAE research on
+  screen first, and Reels and creators start the path [judgment].
 - Then the boutique, a WhatsApp chat with a named advisor, a private
   appointment, and a purchase that is often in store or by advisor.
   Online matters most for research and replenishment [judgment].
@@ -91,10 +82,6 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
   client list member, repeat rate at 12 months, share of full-price
   sales, brand-search volume, share of voice, ad recall in a lift study
   [judgment]. See [measurement](../measurement/SKILL.md).
-- Reference: HUGO BOSS Middle East reported ad recall up 63 per cent
-  and add-to-cart events up fivefold for a Reels campaign using
-  partnership ads and AI-made creative; one brand's report, in a
-  platform interview [S190].
 - Benchmarks: no sourced UAE luxury CPC or CPL range was found
   [unverified]; global search ranges in
   [sector benchmarks](sector-benchmarks.md) are for sanity only.

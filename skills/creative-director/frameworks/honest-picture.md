@@ -66,7 +66,7 @@ as evidence** of:
 If the asset needs a person to be believed, use a real person with
 consent, or use an illustration. Never use a generated face in place of
 one. The rest of the rules for synthetic assets are in
-[AI assets](ai-asset-direction.md).
+[smart assets](ai-asset-direction.md).
 
 ## An edit never changes what a person meant
 

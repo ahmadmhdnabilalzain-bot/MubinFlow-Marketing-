@@ -98,9 +98,9 @@ platform page. They can disagree. The method [judgment]:
 2. Measure the file (integrated loudness and true peak, BS.1770 [S3]).
 3. A file inside every window passes. A file outside one is
    re-mastered to the centre of the overlap of the windows: a small
-   job, a small job; the two rounds are part of every order, and the agency
-   works to avoid a re-master
-   ([owner terms](../owner-terms.md)).
+   job; the agency works to avoid a re-master. Rounds follow the order:
+   two for a website or a logo (4qr), one free change per social piece
+   (4ry) ([owner terms](../owner-terms.md)).
 4. A contract figure is the client's own target. Record it; never
    defend it as a platform rule.
 5. Any exception is written with the spec owner, by role.
