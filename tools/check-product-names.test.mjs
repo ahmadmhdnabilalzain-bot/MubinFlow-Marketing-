@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  listOf, logoFaults, nameFaults, selfServeFaults,
+  arabicNameFaults, listOf, logoFaults, marketingFaults, nameFaults,
+  selfServeFaults,
 } from './lib/product-names.mjs';
 import { scan } from './check-product-names.mjs';
 
@@ -77,4 +78,23 @@ test('a planted file in a scanned folder fails the scan', () => {
 
 test('the repository itself has no product-name fault', () => {
   assert.deepEqual(scan().hits, []);
+});
+
+test('planted: Marketing not live, next, or its Start to Contact (4sx)', () => {
+  const f = (t) => marketingFaults(t, list).map((x) => x.rule);
+  assert.deepEqual(f('Next: MubinFlow - Marketing.'), ['marketing-not-live']);
+  assert.deepEqual(f('MubinFlow - Marketing is not live yet'),
+    ['marketing-not-live']);
+  assert.deepEqual(f('Start on MubinFlow - Marketing opens Contact'),
+    ['marketing-start-contact']);
+  assert.deepEqual(f('Live: MubinFlow - Insurance Brokers, MubinFlow - '
+    + 'Marketing. Coming soon: MubinFlow - Legal.'), []);
+  assert.deepEqual(f('Start MubinFlow - Marketing in the client app'), []);
+});
+
+test('planted: a product named in Arabic in a sentence about it', () => {
+  const f = (t) => arabicNameFaults(t, list).length;
+  assert.equal(f('زر ابدأ في التسويق يفتح التواصل'), 1);
+  assert.equal(f('ابدأ مع MubinFlow - Marketing'), 0);
+  assert.equal(f('الصفحات: الرئيسية، وسطاء التأمين، من نحن'), 0);
 });

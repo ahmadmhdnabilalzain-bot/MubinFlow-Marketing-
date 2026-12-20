@@ -92,3 +92,48 @@ export function logoFaults(paths, list) {
       && slugs.some((s) => f.includes(s));
   }).map((p) => fault(0, 'product-logo', p));
 }
+
+const NOT_LIVE = new RegExp('\\b(?:not (?:yet )?live|next|coming soon)\\b'
+  + '|غير متاح|التالي|قريباً', 'i');
+const TO_CONTACT = new RegExp('\\bStart\\b[^.;\\n]*\\bContact\\b|'
+  + 'ابدأ[^.;\\n]*التواصل|زر البدء[^.;\\n]*التواصل', 'i');
+
+/** LEDGER 4sx: MubinFlow - Marketing shows Live and its Start links to
+ * the client app, never to Contact. A sentence naming it that calls it
+ * not live, next or coming soon, or sends its Start to Contact. */
+export function marketingFaults(text, list) {
+  const name = `${list.cfg.brand}${list.cfg.separator}${list.cfg.selfServe}`;
+  const out = [];
+  text.split('\n').forEach((l, i) => {
+    for (const seg of l.split(/[.;]\s|[.;]$/)) {
+      if (!seg.includes(name)) continue;
+      if (NOT_LIVE.test(seg)) out.push(fault(i + 1, 'marketing-not-live',
+        seg.trim().slice(0, 60)));
+      if (TO_CONTACT.test(seg)) out.push(fault(i + 1,
+        'marketing-start-contact', seg.trim().slice(0, 60)));
+    }
+    if (/Marketing[^.;\n]*preselected/i.test(l) && /Start/.test(l)
+      && /Contact/.test(l)) out.push(fault(i + 1,
+      'marketing-start-contact', l.trim().slice(0, 60)));
+  });
+  return out;
+}
+
+const ACTION_AR = /ابدأ|زر |بطاقة|التطبيق|يفتح|متاح/;
+
+/** A product named by its Arabic word in a sentence about the product
+ * (an action, the brand or a status): the name stays in Latin letters
+ * there. Page names (a list of pages) are not touched. */
+export function arabicNameFaults(text, list) {
+  const out = [];
+  const forms = list.cfg.arabicForms;
+  text.split('\n').forEach((l, i) => {
+    if (/^\s*(?:الصفحات|Pages)/.test(l)) return;
+    const hit = forms.find((f) => l.includes(f));
+    if (hit && /[\u0600-\u06FF]/.test(l) && ACTION_AR.test(l)
+      && !/^\s*\S*(?:count|label):/.test(l)) {
+      out.push(fault(i + 1, 'arabic-bare-name', hit));
+    }
+  });
+  return out;
+}

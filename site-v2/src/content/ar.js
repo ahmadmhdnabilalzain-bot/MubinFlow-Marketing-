@@ -95,7 +95,7 @@ export const ar = {
   close: {
     h: "شاهده يعمل",
     line: "اذكر قطاعك، وسنردّ عليك بالبريد الإلكتروني لترتيب العرض.",
-    second: "ابدأ التسويق",
+    second: "ابدأ مع MubinFlow - Marketing",
   },
   footer: S.footer,
   social: SOURCE.social,

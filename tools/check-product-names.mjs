@@ -10,7 +10,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  listOf, logoFaults, nameFaults, selfServeFaults,
+  arabicNameFaults, listOf, logoFaults, marketingFaults, nameFaults,
+  selfServeFaults,
 } from './lib/product-names.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -32,7 +33,8 @@ export function scan(root = here, cfg) {
   for (const f of textFiles(root, conf.scan)) {
     if (pending.has(f)) continue;
     const t = fs.readFileSync(path.join(root, f), 'utf8');
-    for (const x of [...nameFaults(t, list), ...selfServeFaults(t, list)]) {
+    for (const x of [...nameFaults(t, list), ...selfServeFaults(t, list),
+      ...marketingFaults(t, list), ...arabicNameFaults(t, list)]) {
       hits.push({ file: f, ...x });
     }
   }
