@@ -1,0 +1,47 @@
+LIB-2a first batch: 10 form elements, 2026-12-20
+
+$ node --import tsx packages/ui-library/src/elements/forms/records.ts
+10 records written; 0 reasons
+
+$ vitest run src/elements (packages/ui-library)
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+
+$ vitest run (whole ui-library)
+ Test Files  8 passed (8)
+      Tests  1307 passed (1307)
+
+$ node tools/element-library.mjs status
+kind              theirs  exists  passed  target  short
+ui-elements          354      51       0     400    400
+shaders              251     251       0     300    300
+image-looks           84      84       0     100    100
+cursors               42      41       0      50     50
+logo-marks            75      75       0      90     90
+icons                 12       1       0      20     20
+mockups               46      46       0      60     60
+models-3d            520      31       0     600    600
+environments-3d       33       5       0      40     40
+sounds              4853     154       0    5000   5000
+svg-to-3d              1       0       0       1      1
+11 of 11 kinds short of target
+
+$ node tools/check-ui-bans.mjs
+ui-bans: 1107 files, 139 breaches, 0 new, 0 stale
+
+$ node tools/check-lines.mjs
+line length ok (max 80)
+
+Gateway spend: none. The elements are code (CSS, React); no picture, model or sound call was made. usage.jsonl unchanged.
+
+Records: org/element-library/ui-elements.json
+  forms.text-field inputs {'ui-bans': 'pass', 'record': 'pass', 'not-copied': 'pass', 'responsive': 'pass', 'arabic': 'pass', 'quality': 'held'}
+  forms.otp-input inputs {'ui-bans': 'pass', 'record': 'pass', 'not-copied': 'pass', 'responsive': 'pass', 'arabic': 'pass', 'quality': 'held'}
+  forms.phone-field inputs {'ui-bans': 'pass', 'record': 'pass', 'not-copied': 'pass', 'responsive': 'pass', 'arabic': 'pass', 'quality': 'held'}
+  forms.switch controls {'ui-bans': 'pass', 'record': 'pass', 'not-copied': 'pass', 'responsive': 'pass', 'arabic': 'pass', 'quality': 'held'}
+  forms.checkbox controls {'ui-bans': 'pass', 'record': 'pass', 'not-copied': 'pass', 'responsive': 'pass', 'arabic': 'pass', 'quality': 'held'}
+  forms.segmented controls {'ui-bans': 'pass', 'record': 'pass', 'not-copied': 'pass', 'responsive': 'pass', 'arabic': 'pass', 'quality': 'held'}
+  forms.range controls {'ui-bans': 'pass', 'record': 'pass', 'not-copied': 'pass', 'responsive': 'pass', 'arabic': 'pass', 'quality': 'held'}
+  forms.stepper controls {'ui-bans': 'pass', 'record': 'pass', 'not-copied': 'pass', 'responsive': 'pass', 'arabic': 'pass', 'quality': 'held'}
+  forms.ring-loader loaders {'ui-bans': 'pass', 'record': 'pass', 'not-copied': 'pass', 'responsive': 'pass', 'arabic': 'pass', 'quality': 'held'}
+  forms.thinking states {'ui-bans': 'pass', 'record': 'pass', 'not-copied': 'pass', 'responsive': 'pass', 'arabic': 'pass', 'quality': 'held'}
