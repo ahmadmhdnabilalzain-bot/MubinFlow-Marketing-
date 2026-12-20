@@ -24,7 +24,7 @@ import { kindOf } from "./usage-kind.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
-} from "./agent-door.mjs";
+} from "./model-door.mjs";
 import {
   capMicros, estimateCall, isPaid, PRICE_FILE, readAnswer, readRequest,
   usd,

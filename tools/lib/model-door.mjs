@@ -1,13 +1,13 @@
 // The knowledge door (LEDGER 4sk). Every model call an agent makes
 // names a role. The door resolves it to a roster agent, loads the
 // agent's knowledge packs and the rule modules bound to the role
-// (org/agent-door.json), and REFUSES the call when any is missing or
+// (org/model-door.json), and REFUSES the call when any is missing or
 // empty. It returns the text the call must carry and the record of
 // what it carried (pack ids with content hashes, the rules version),
 // which the usage gateway files with the call. A module with a
 // `check` also judges the agent's output (`checkOutput`) before it is
 // stored or shown. "The agent did not have or use the rule" is a
-// wiring fault, fixed here and proved by tools/agent-door.test.mjs.
+// wiring fault, fixed here and proved by tools/model-door.test.mjs.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -38,8 +38,8 @@ const read = (root, f) => {
 
 /** The registry, read fresh each time (a test plants faults in it). */
 export function registry(root = REPO) {
-  const t = read(root, "org/agent-door.json");
-  if (!t) throw new DoorRefusal("org/agent-door.json is missing");
+  const t = read(root, "org/model-door.json");
+  if (!t) throw new DoorRefusal("org/model-door.json is missing");
   return JSON.parse(t);
 }
 
@@ -91,7 +91,7 @@ export function agentOf(role, root = REPO) {
   const id = reg.aliases?.[role] ?? role;
   if (!id || !fs.existsSync(path.join(root, "agents", id, "agent.md"))) {
     throw new DoorRefusal(`role "${role ?? "none"}" is not a roster `
-      + "agent and has no alias in org/agent-door.json");
+      + "agent and has no alias in org/model-door.json");
   }
   return id;
 }

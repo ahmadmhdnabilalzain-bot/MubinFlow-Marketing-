@@ -12,7 +12,7 @@ import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
-import { withKnowledge } from "./agent-door.mjs";
+import { withKnowledge } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
 
 /** What one call is held at against the cap, by model (the first runs:

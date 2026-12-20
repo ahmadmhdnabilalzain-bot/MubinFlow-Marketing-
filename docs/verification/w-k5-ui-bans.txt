@@ -1,0 +1,300 @@
+filed: 2026-12-20
+command: node tools/check-ui-bans.mjs --list lab/app-directions apps
+Run 1: lab/app-directions is not on this branch, so the real folder
+is absent; the run covers apps/ only (one old breach, baselined).
+Run 2: a stand-in C2 folder (a sphere orb, black void, drawn SVG,
+neon glow) at lab/app-directions/c2 in a scratch copy is flagged.
+Run 3: the npm run check scope, lab/ and apps/, against the baseline.
+
+== Run 1: lab/app-directions and apps/ ==
+apps/web/public/offline.html:8 banned-fonts unstyled font system-ui
+ui-bans: 314 files, 1 breaches, 0 new, 0 stale
+
+== Run 2: stand-in c2 folder ==
+lab/app-directions/c2/index.html:1 svg-art <svg> of 400 px (4sf)
+lab/app-directions/c2/index.html:1 pure-black pure black background (#000)
+lab/app-directions/c2/index.html:2 neon-glow neon glow (coloured, blur 30px)
+lab/app-directions/c2/scene.js:3 decorative-3d code-drawn decorative 3D object
+    (SphereGeometry) (4sz)
+lab/app-directions/c2/scene.js:2 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/app-directions/c2/scene.js:2 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/app-directions/c2/scene.js:2 webgl-budget WebGL without a reduced-motion
+    fallback
+NEW lab/app-directions/c2/index.html [svg-art] 0 -> 1 1: <svg> of 400 px (4sf)
+NEW lab/app-directions/c2/index.html [pure-black] 0 -> 1 1: pure black
+    background (#000)
+NEW lab/app-directions/c2/index.html [neon-glow] 0 -> 1 2: neon glow
+    (coloured, blur 30px)
+NEW lab/app-directions/c2/scene.js [decorative-3d] 0 -> 1 3: code-drawn
+    decorative 3D object (SphereGeometry) (4sz)
+NEW lab/app-directions/c2/scene.js [webgl-budget] 0 -> 3 2: WebGL not paused
+    off screen or when hidden; 2: WebGL without a device pixel ratio cap of 2;
+    2: WebGL without a reduced-motion fallback
+ui-bans: 2 files, 7 breaches, 5 new, 0 stale
+
+== Run 3: lab/ and apps/ against the baseline ==
+apps/web/public/offline.html:8 banned-fonts unstyled font system-ui
+lab/cap-a11y/src/lib/hero-3d.js:9 decorative-3d code-drawn decorative 3D
+    object (SphereGeometry) (4sz)
+lab/cap-a11y/src/lib/hero-3d.js:30 decorative-3d code-drawn decorative 3D
+    object (SphereGeometry) (4sz)
+lab/cap-a11y/src/lib/hero-3d.js:52 decorative-3d code-drawn decorative 3D
+    object (TorusGeometry) (4sz)
+lab/cap-a11y/src/lib/hero-3d.js:56 decorative-3d code-drawn decorative 3D
+    object (SphereGeometry) (4sz)
+lab/cap-a11y/src/lib/hero-3d.js:90 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/cap-a11y/src/lib/hero-3d.js:90 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-a11y/src/lib/hero-3d.js:90 webgl-budget WebGL without a reduced-motion
+    fallback
+lab/cap-a11y/src/lib/prefs.js:29 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/cap-a11y/src/lib/prefs.js:29 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-aiux/public/grain.svg:1 svg-art <svg> of 160 px (4sf)
+lab/cap-aiux/src/style.css:71 arabic-body Arabic line-height 1.3, under 1.6
+lab/cap-blender/src/lib/stage.js:13 webgl-budget WebGL not paused off screen
+    or when hidden
+lab/cap-blender/src/lib/stage.js:13 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-blender/src/lib/stage.js:13 webgl-budget WebGL without a
+    reduced-motion fallback
+lab/cap-blender/src/lib/tier.js:8 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/cap-blender/src/lib/tier.js:8 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-camera/src/lib/hero.js:4 decorative-3d code-drawn decorative 3D object
+    (SphereGeometry) (4sz)
+lab/cap-camera/src/lib/hero.js:35 decorative-3d code-drawn decorative 3D
+    object (SphereGeometry) (4sz)
+lab/cap-camera/src/lib/shapes.js:4 decorative-3d code-drawn decorative 3D
+    object (CapsuleGeometry) (4sz)
+lab/cap-camera/src/lib/shapes.js:47 decorative-3d code-drawn decorative 3D
+    object (CapsuleGeometry) (4sz)
+lab/cap-camera/src/lib/stage.js:13 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/cap-camera/src/lib/stage.js:13 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-camera/src/lib/stage.js:13 webgl-budget WebGL without a reduced-motion
+    fallback
+lab/cap-camera/src/lib/tier.js:8 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/cap-camera/src/lib/tier.js:8 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-depth/src/components/DepthScene.tsx:5 webgl-budget WebGL not paused
+    off screen or when hidden
+lab/cap-depth/src/components/DepthScene.tsx:5 webgl-budget WebGL without a
+    device pixel ratio cap of 2
+lab/cap-depth/src/components/Focus.tsx:4 webgl-budget WebGL not paused off
+    screen or when hidden
+lab/cap-depth/src/components/Focus.tsx:4 webgl-budget WebGL without a device
+    pixel ratio cap of 2
+lab/cap-depth/src/components/Focus.tsx:4 webgl-budget WebGL without a
+    reduced-motion fallback
+lab/cap-depth/src/components/Plane.tsx:3 webgl-budget WebGL not paused off
+    screen or when hidden
+lab/cap-depth/src/components/Plane.tsx:3 webgl-budget WebGL without a device
+    pixel ratio cap of 2
+lab/cap-depth/src/components/Plane.tsx:3 webgl-budget WebGL without a
+    reduced-motion fallback
+lab/cap-depth/src/components/Relight.tsx:4 webgl-budget WebGL not paused off
+    screen or when hidden
+lab/cap-depth/src/components/Relight.tsx:4 webgl-budget WebGL without a device
+    pixel ratio cap of 2
+lab/cap-depth/src/components/Rig.tsx:3 webgl-budget WebGL not paused off
+    screen or when hidden
+lab/cap-depth/src/components/Rig.tsx:3 webgl-budget WebGL without a device
+    pixel ratio cap of 2
+lab/cap-depth/src/components/Rig.tsx:3 webgl-budget WebGL without a
+    reduced-motion fallback
+lab/cap-domgl/src/engines/three.js:10 webgl-budget WebGL not paused off screen
+    or when hidden
+lab/cap-domgl/src/engines/three.js:10 webgl-budget WebGL without a device
+    pixel ratio cap of 2
+lab/cap-domgl/src/engines/three.js:10 webgl-budget WebGL without a
+    reduced-motion fallback
+lab/cap-domgl/src/lib/support.js:15 webgl-budget WebGL not paused off screen
+    or when hidden
+lab/cap-domgl/src/lib/support.js:15 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-gpgpu/src/assemble.css:19 off-band-void dark void outside
+    #070709-#0D0D11; use #08080A
+lab/cap-gpgpu/src/lib/stage.js:7 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/cap-gpgpu/src/lib/stage.js:7 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-gpgpu/src/lib/stage.js:7 webgl-budget WebGL without a reduced-motion
+    fallback
+lab/cap-gpgpu/src/lib/tier.js:7 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/cap-gpgpu/src/lib/tier.js:7 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-gpgpu/tools/picture.js:60 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/cap-gpgpu/tools/picture.js:60 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-gpgpu/tools/picture.js:60 webgl-budget WebGL without a reduced-motion
+    fallback
+lab/cap-kinetic/03-path.html:18 svg-art <svg> of 1000 px (4sf)
+lab/cap-kinetic/public/grain.svg:1 svg-art <svg> of 160 px (4sf)
+lab/cap-kinetic/src/css/arabic.css:24 arabic-body Arabic line-height 1.25,
+    under 1.6
+lab/cap-kinetic/src/css/fonts.css:2 banned-fonts banned font Roboto
+lab/cap-layoutsys/hero/src/hero.css:31 arabic-body Arabic line-height 1.12,
+    under 1.6
+lab/cap-perf/src/lib/shapes.js:4 decorative-3d code-drawn decorative 3D object
+    (CapsuleGeometry) (4sz)
+lab/cap-perf/src/lib/shapes.js:47 decorative-3d code-drawn decorative 3D
+    object (CapsuleGeometry) (4sz)
+lab/cap-perf/src/lib/stage.js:14 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/cap-perf/src/lib/stage.js:14 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-perf/src/lib/stage.js:14 webgl-budget WebGL without a reduced-motion
+    fallback
+lab/cap-perf/src/lib/tier.js:8 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/cap-perf/src/lib/tier.js:8 webgl-budget WebGL without a device pixel ratio
+    cap of 2
+lab/cap-perf/tools/gpu-frames.mjs:32 webgl-budget WebGL not paused off screen
+    or when hidden
+lab/cap-perf/tools/gpu-frames.mjs:32 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-perf/tools/gpu-frames.mjs:32 webgl-budget WebGL without a
+    reduced-motion fallback
+lab/cap-physics/public/grain.svg:1 svg-art <svg> of 160 px (4sf)
+lab/cap-physics/src/lib/items.js:4 decorative-3d code-drawn decorative 3D
+    object (CapsuleGeometry) (4sz)
+lab/cap-physics/src/lib/items.js:5 decorative-3d code-drawn decorative 3D
+    object (SphereGeometry) (4sz)
+lab/cap-physics/src/lib/items.js:46 decorative-3d code-drawn decorative 3D
+    object (SphereGeometry) (4sz)
+lab/cap-physics/src/lib/items.js:50 decorative-3d code-drawn decorative 3D
+    object (CapsuleGeometry) (4sz)
+lab/cap-physics/src/lib/items.js:58 decorative-3d code-drawn decorative 3D
+    object (TorusGeometry) (4sz)
+lab/cap-physics/src/lib/stage.js:15 webgl-budget WebGL not paused off screen
+    or when hidden
+lab/cap-physics/src/lib/stage.js:15 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-physics/src/lib/stage.js:15 webgl-budget WebGL without a
+    reduced-motion fallback
+lab/cap-physics/src/lib/tier.js:8 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/cap-physics/src/lib/tier.js:8 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-physics/src/magnetic.css:29 neon-glow neon glow (coloured, blur 26px)
+lab/cap-scrollseq/src/render/boot.js:52 webgl-budget WebGL not paused off
+    screen or when hidden
+lab/cap-scrollseq/src/render/boot.js:52 webgl-budget WebGL without a device
+    pixel ratio cap of 2
+lab/cap-scrollseq/src/render/boot.js:52 webgl-budget WebGL without a
+    reduced-motion fallback
+lab/cap-scrollseq/src/render/product.js:3 decorative-3d code-drawn decorative
+    3D object (CapsuleGeometry) (4sz)
+lab/cap-scrollseq/src/render/product.js:4 decorative-3d code-drawn decorative
+    3D object (SphereGeometry) (4sz)
+lab/cap-scrollseq/src/render/product.js:5 decorative-3d code-drawn decorative
+    3D object (TorusGeometry) (4sz)
+lab/cap-scrollseq/src/render/product.js:31 decorative-3d code-drawn decorative
+    3D object (SphereGeometry) (4sz)
+lab/cap-scrollseq/src/render/product.js:33 decorative-3d code-drawn decorative
+    3D object (CapsuleGeometry) (4sz)
+lab/cap-scrollseq/src/render/product.js:49 decorative-3d code-drawn decorative
+    3D object (TorusGeometry) (4sz)
+lab/cap-scrollseq/src/render/product.js:62 decorative-3d code-drawn decorative
+    3D object (CapsuleGeometry) (4sz)
+lab/cap-shaders/src/lib/stage.js:29 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-shaders/src/lib/stage.js:29 webgl-budget WebGL without a
+    reduced-motion fallback
+lab/cap-shaders/src/lib/tier.js:8 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/cap-shaders/src/lib/tier.js:8 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/cap-shaders/tools/screens/overview.html:63 svg-art <svg> of 150 px (4sf)
+lab/cap-transitions/public/grain.svg:1 svg-art <svg> of 220 px (4sf)
+lab/cap-transitions/shared/scene.js:27 webgl-budget WebGL not paused off
+    screen or when hidden
+lab/cap-transitions/shared/scene.js:27 webgl-budget WebGL without a device
+    pixel ratio cap of 2
+lab/cap-transitions/shared/scene.js:27 webgl-budget WebGL without a
+    reduced-motion fallback
+lab/cap-transitions/shared/tier.js:17 webgl-budget WebGL not paused off screen
+    or when hidden
+lab/cap-transitions/shared/tier.js:17 webgl-budget WebGL without a device
+    pixel ratio cap of 2
+lab/cap-transitions/tools/sheet.mjs:20 pure-black pure black background (#000)
+lab/claude-w-social-templates/make-photos.mjs:15 image-gateway direct Google
+    image-model call outside the gateway (4sg)
+lab/claude/w-kit-visual/make-pictures.mjs:14 image-gateway direct Google
+    image-model call outside the gateway (4sg)
+lab/claude/w-meter-interactions/live.mjs:38 image-gateway direct Google
+    image-model call outside the gateway (4sg)
+lab/craft-3d/14-frost.html:9 off-band-void dark void outside #070709-#0D0D11;
+    use #08080A
+lab/craft-3d/src/demos/06-post.js:7 decorative-3d code-drawn decorative 3D
+    object (SphereGeometry) (4sz)
+lab/craft-3d/src/demos/06-post.js:21 decorative-3d code-drawn decorative 3D
+    object (SphereGeometry) (4sz)
+lab/craft-3d/src/demos/13-wire-sphere.js:13 webgl-budget WebGL not paused off
+    screen or when hidden
+lab/craft-3d/src/demos/13-wire-sphere.js:13 webgl-budget WebGL without a
+    device pixel ratio cap of 2
+lab/craft-3d/src/demos/13-wire-sphere.js:13 webgl-budget WebGL without a
+    reduced-motion fallback
+lab/craft-3d/src/demos/14-frost.js:11 webgl-budget WebGL not paused off screen
+    or when hidden
+lab/craft-3d/src/demos/14-frost.js:11 webgl-budget WebGL without a device
+    pixel ratio cap of 2
+lab/craft-3d/src/demos/14-frost.js:11 webgl-budget WebGL without a
+    reduced-motion fallback
+lab/craft-3d/src/demos/clay-render.js:4 decorative-3d code-drawn decorative 3D
+    object (SphereGeometry) (4sz)
+lab/craft-3d/src/demos/clay-render.js:15 decorative-3d code-drawn decorative
+    3D object (SphereGeometry) (4sz)
+lab/craft-3d/src/lib/hero.js:4 decorative-3d code-drawn decorative 3D object
+    (SphereGeometry) (4sz)
+lab/craft-3d/src/lib/hero.js:35 decorative-3d code-drawn decorative 3D object
+    (SphereGeometry) (4sz)
+lab/craft-3d/src/lib/shapes.js:4 decorative-3d code-drawn decorative 3D object
+    (CapsuleGeometry) (4sz)
+lab/craft-3d/src/lib/shapes.js:47 decorative-3d code-drawn decorative 3D
+    object (CapsuleGeometry) (4sz)
+lab/craft-3d/src/lib/stage.js:13 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/craft-3d/src/lib/stage.js:13 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/craft-3d/src/lib/stage.js:13 webgl-budget WebGL without a reduced-motion
+    fallback
+lab/craft-3d/src/lib/tier.js:8 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/craft-3d/src/lib/tier.js:8 webgl-budget WebGL without a device pixel ratio
+    cap of 2
+lab/craft-3d/tools/screens/dashboard.html:63 svg-art <svg> of 150 px (4sf)
+lab/craft-layout/1-type.html:52 svg-art <svg> of 200 px (4sf)
+lab/craft-layout/src/beats-b.css:53 arabic-body Arabic line-height 1.4, under
+    1.6
+lab/craft-layout/src/beats-b.css:55 arabic-body Arabic body at 15 px, under 16
+lab/craft-layout/src/beats-b.css:71 arabic-body Arabic line-height 1.35, under
+    1.6
+lab/w-card-redesign/gen-images.mjs:13 image-gateway direct Google image-model
+    call outside the gateway (4sg)
+lab/w-editor/beams-export.html:70 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/w-editor/gallery-export.html:167 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/w-editor/orb-export.html:86 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/w-effects-lift/sheets.mjs:80 pure-black pure black background (#000)
+lab/w-gap-shaders/editor.html:16009 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/w-intake-stages/assets/pearl-logo.svg:1 svg-art <svg> of 120 px (4sf)
+lab/w-motion-email-visual/make-images.mjs:14 image-gateway direct Google
+    image-model call outside the gateway (4sg)
+lab/w-order-pay/run.mjs:102 image-gateway direct Google image-model call
+    outside the gateway (4sg)
+ui-bans: 978 files, 139 breaches, 0 new, 0 stale

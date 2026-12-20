@@ -1,0 +1,16 @@
+# Engine run 5: build with the clip check, floor maker at cap USD 3, motion via fal?
+# 2026-12-20T06:35:19Z. Command:
+#   NODE_USE_ENV_PROXY=1 MF_JOBS_ROOT=<scratch>/jobs node --import tsx tools/w-makers-live.mjs <scratch> --live --only=build,floor
+
+read-back: the read-back is held: nothing to confirm
+scratch order SCRATCH/order.json, state website-concept-pictures, live true
+website-build (maker called directly): made ../../..SCRATCH/build/index.html, USD 0.12406800000000001
+floor-guidelines (preflight, cap USD 3): {"ok":false,"code":"not-connected","message":"floor-guidelines: its worst case USD 27.98 is above the cap USD 3; not run"}
+website-motion: {"ok":false,"code":"not-connected","message":"website-motion: dry, a named gap: motion needs Gemini, which has no key here"}
+usage lines 1, spent USD 0.1241 of cap 3
+exit 0
+
+# Clip: the run-4 headline was NOT clipped at rest. The screenshot of run 4 was taken 0.95 s into the slide-in animation; with every animation finished (as page-clip does) tools/lib/page-clip.mjs finds 0 faults on the run-4 page at 360, 390 and 1440 px, left to right and right to left. That claim in the run-4 report was a misreading, corrected here.
+# This run's page (index.html, USD 0.1241, one call, no repair round) passed the check in the maker; build-desktop.jpg and build-phone.jpg are taken after the animations finished.
+# Floor maker: free preflight, worst case USD 27.98 against cap USD 3: refused, nothing ran. It cannot run live under USD 3.
+# Motion: https://fal.ai/api/models?keywords=gemini%203.8 lists only google/gemini-3.8-flash-tts and ...-lite-tts (text to speech). No Gemini 3.8 Flash video-understanding model is on fal, and the usage prices file has no fal row for any text or vision model (any-llm, video-understanding), so the gateway would refuse it. Motion stays a named gap: no Gemini key, same model not on fal.
