@@ -1,0 +1,205 @@
+// The core of the intake chat: the store of its record and the loop
+// that runs the agent until a turn passes the gates (the facts of the
+// files, the owner terms, the brief's own checks, the survey of the
+// client's site, the social topics and the reviewer's yes), then keeps
+// the turn. Split out of `intake-chat.ts` with no change.
+import {
+  marketingChatKey, marketingChatSplit, type MarketingIntakeChatState,
+  type MarketingIntakeReview,
+} from "@payroll/contract";
+import { marketingOk, marketingRefuse } from "../ports";
+import { marketingChatApply } from "./intake-chat-apply";
+import {
+  marketingDistinctFiles, marketingFactsText, marketingTurnFiles,
+  marketingUploadFaults, type MarketingTurnFile,
+} from "./intake-chat-facts";
+import {
+  marketingChatClean, marketingChatProblems, marketingChatScenario,
+} from "./intake-chat-fields";
+import { marketingPrefillFromStudy } from "./intake-chat-prefill";
+import {
+  marketingSocialCheck, type MarketingSocialAnswers,
+} from "./intake-chat-social";
+import { marketingStudyOf } from "./intake-chat-study";
+import {
+  asError, inputOf, reviewInput, stamp, termsOf,
+} from "./intake-chat-turn";
+import type {
+  MarketingIntakeAgentInput, MarketingIntakeChatDeps,
+} from "./intake-chat-types";
+import { marketingKeepRecord } from "./survey-keep";
+
+type State = MarketingIntakeChatState;
+type Turn = Awaited<ReturnType<MarketingIntakeChatDeps["agent"]>>;
+/** What one try of the loop holds, and what the gates say to do next:
+ * try again, give up the loop, refuse for the facts, or go on. */
+type Run = { cur: State; notice: string | undefined;
+  sa: MarketingSocialAnswers | undefined; wrong: number; bad: string[] };
+type Go = "again" | "stop" | "refuse" | "on";
+
+export function marketingChatCore(d: MarketingIntakeChatDeps) {
+  /** `ref` is a client, or `client/service` for a service's own chat. */
+  const load = (ref: string) => {
+    const r = marketingChatSplit(ref);
+    return d.ports.store.get(r.client, "intake-chat",
+      marketingChatKey(r.client, r.service));
+  };
+  const save = (st: State) => d.ports.store.transaction(
+    st.client, (tx) => marketingKeepRecord(tx, st.client, "intake-chat",
+      st, marketingChatKey(st.client, st.service)));
+  async function keep(st: State) {
+    const w = await save(st);
+    const last = st.turns.at(-1);
+    return w.ok ? marketingOk({ state: st,
+      say: last?.from === "agent" ? last.text : "" })
+      : marketingRefuse("store-failed", w.message);
+  }
+
+  /** The reviewer's yes or no on the brief now, kept on the state. */
+  async function review(st: State, at: string) {
+    const v = await d.reviewer(reviewInput(st)).catch(asError);
+    if (v instanceof Error) return { error: v.message };
+    const r: MarketingIntakeReview = { enough: v.enough,
+      gaps: v.gaps.map((g) => marketingChatClean(g, 400)).filter(Boolean)
+        .slice(0, 3), later: (v.later ?? []).map((g) =>
+        marketingChatClean(g, 400)).filter(Boolean).slice(0, 20),
+      by: "account-manager",
+      briefVersion: st.briefVersion,
+      scenario: marketingChatScenario(st) ?? "new", at };
+    return { state: { ...st, review: r, ready: r.enough } };
+  }
+
+  /** The social answers kept so far; undefined for other services. */
+  const socialOf = async (st: State) =>
+    st.service === "organic-social" && d.social
+      ? (await d.social.read(st.client, st.order)) ?? {} : undefined;
+
+  /** The survey of the client's site, and what it tells us. */
+  async function surveyed(st: State, site: string, at: string) {
+    const study = await marketingStudyOf(d.ports, st.client, site,
+      d.survey);
+    return { ...st, study, ...marketingPrefillFromStudy(st, study, at) };
+  }
+
+  /** Twice wrong about the files: held with the facts, a coded
+   * refusal; what the agent said is never kept or shown. */
+  async function refuseFacts(cur: State, bad: string[]) {
+    const held = { ...cur, ready: false, notice: bad.join("; ")
+      .slice(0, 1200) };
+    const w = await save(held);
+    return marketingRefuse("reply-out-of-step", w.ok ? "the reply "
+      + "does not match the files of the record" : w.message);
+  }
+
+  /** The reply against the files' facts, then against the owner terms. */
+  function faults(r: Run, t: Turn, files: MarketingTurnFile[]): Go {
+    const bad = marketingUploadFaults(t.say, files, r.cur.uploads.length,
+      undefined, marketingDistinctFiles(r.cur.uploads).length);
+    if (bad.length > 0) {
+      if (++r.wrong > 1) { r.bad = bad; return "refuse"; }
+      r.notice = `${bad.join("; ")}. The facts: ${
+        marketingFactsText(files)}`.slice(0, 600);
+      return "again";
+    }
+    const owed = termsOf(t);
+    if (!owed) return "on";
+    r.notice = `owner terms refused this reply; say it again without `
+      + `what they refuse: ${owed}`.slice(0, 600);
+    return "again";
+  }
+
+  /** The turn applied to the record, the social topics, the survey. */
+  async function taken(r: Run, t: Turn, at: string):
+    Promise<Go | "review"> {
+    const a = marketingChatApply(r.cur, t, at);
+    if (!a.ok) { r.notice = a.problems.join("; ").slice(0, 400);
+      return "again"; }
+    const so = r.sa ? marketingSocialCheck(r.sa, t, a.wantsReview) : null;
+    if (so && !so.ok) { r.notice = so.notice; return "again"; }
+    r.cur = a.state; r.notice = undefined;
+    if (so?.ok) r.sa = so.answers;
+    if (a.site) { r.cur = await surveyed(r.cur, a.site, at);
+      return "again"; }
+    return a.wantsReview ? "review" : "on";
+  }
+
+  /** The brief's own checks, then the reviewer's yes. */
+  async function checked(r: Run, at: string): Promise<Go> {
+    const g = marketingChatProblems(r.cur, true);
+    if (g.length > 0) { r.notice = `not ready: ${g.join("; ")}`;
+      return "again"; }
+    const v = await review(r.cur, at);
+    if ("error" in v) { r.notice = `the reviewer failed: ${v.error}`;
+      return "stop"; }
+    r.cur = v.state;
+    if (!r.cur.ready) { r.notice = `the reviewer says not enough: ${
+      r.cur.review!.gaps.join("; ")}`.slice(0, 1200); return "again"; }
+    return "on";
+  }
+
+  /** The turn passed every gate: kept, with the social answers. */
+  async function close(r: Run, t: Turn, at: string,
+    before: MarketingSocialAnswers | undefined) {
+    const next = { ...r.cur, turns: [...r.cur.turns, {
+      from: "agent" as const, text: marketingChatClean(t.say, 4000), at }] };
+    delete (next as { notice?: string }).notice;
+    if (r.sa && r.sa !== before) {
+      const w = await d.social!.write(r.cur.client, r.cur.order, r.sa);
+      if (!w.ok) return marketingRefuse("store-failed", w.message);
+    }
+    return keep(next);
+  }
+
+  /** No turn passed: the record is held, not ready, with the notice. */
+  async function hold(r: Run) {
+    const held = { ...r.cur, ready: false, notice: (r.notice
+      ?? "the agent gave no turn").slice(0, 1200) };
+    const w = await save(held);
+    return marketingRefuse("agent-refused", w.ok ? held.notice : w.message);
+  }
+
+  /** Runs the agent until a turn passes the gates, then keeps it. */
+  async function advance(st0: State) {
+    const sw = await socialOf(st0);
+    const r: Run = { cur: st0, notice: st0.notice, sa: sw, wrong: 0,
+      bad: [] };
+    const files = marketingTurnFiles(st0);
+    for (let n = 0; n < (d.tries ?? 4); n++) {
+      const at = await stamp(d.ports);
+      if (!at) return marketingRefuse("no-clock", "no clock");
+      const input: MarketingIntakeAgentInput = inputOf(r.cur, r.notice,
+        r.sa);
+      const t = await d.agent(input).catch(asError);
+      if (t instanceof Error) {
+        r.notice = `the agent failed: ${t.message}`.slice(0, 400);
+        break;
+      }
+      const go = await gates(r, t, at, files);
+      if (go === "refuse") return refuseFacts(r.cur, r.bad);
+      if (go === "stop") break;
+      if (go === "on") return close(r, t, at, sw);
+    }
+    return hold(r);
+  }
+
+  /** Every gate in turn; the first that stops the turn says so. */
+  async function gates(r: Run, t: Turn, at: string,
+    files: MarketingTurnFile[]): Promise<Go> {
+    const f = faults(r, t, files);
+    if (f !== "on") return f;
+    const k = await taken(r, t, at);
+    return k === "review" ? checked(r, at) : k;
+  }
+
+  /** The chat of a client that is still open. */
+  async function open(client: string) {
+    const held = await load(client);
+    if (!held.ok) return marketingRefuse("no-chat", "no chat is open");
+    if (held.record.status !== "open") {
+      return marketingRefuse("closed", "the client has confirmed");
+    }
+    return held;
+  }
+
+  return { load, save, keep, advance, socialOf, surveyed, open };
+}

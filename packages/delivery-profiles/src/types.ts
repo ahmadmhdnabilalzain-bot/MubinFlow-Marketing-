@@ -11,7 +11,7 @@ export const ProfilePlatform = z.enum([
   "instagram", "facebook", "tiktok", "x", "youtube", "linkedin",
   "snapchat", "google-business-profile", "meta-ads", "tiktok-ads",
   "google-ads", "linkedin-ads", "snapchat-ads", "x-ads", "threads",
-  "pinterest",
+  "pinterest", "pinterest-ads",
 ]);
 export type ProfilePlatform = z.infer<typeof ProfilePlatform>;
 

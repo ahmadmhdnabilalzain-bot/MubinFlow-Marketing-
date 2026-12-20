@@ -4,15 +4,20 @@
 // reference and its OpenAPI file). Everything is made PAUSED (the API's
 // default is ACTIVE, so `status` is always sent), nothing is raised,
 // and a thing the platform says is not paused is paused and refused.
-// The contract's ad platform list has no `pinterest-ads` yet, so the
-// campaign record is kept here (in the ledger), not in the shared store.
+// The campaign record is the shared `platform-campaign` one, the same as
+// for the other platforms: the host keeps it, and `platformCampaignIdData`
+// names the ad account and the campaign. The ad groups and ads are read
+// from Pinterest when the campaign is switched.
 import { randomUUID } from "node:crypto";
-import { MarketingCampaignSpec, marketingIsId } from "@payroll/contract";
+import {
+  MarketingCampaignSpec, MarketingPlatformCampaign, marketingIsId,
+} from "@payroll/contract";
 import {
   marketingHolds, marketingIsKey, marketingOk,
   marketingParse, marketingRefuse, type MarketingStore,
 } from "@payroll/marketing/marketing";
-import { z } from "zod";
+import { cents, micro, type Opts, Settings, shape, target, type Spec }
+  from "./ads-shape";
 import { send, type Ans } from "./call";
 import type { PinCtx, PinOptions } from "./ctx";
 import { once, type Steps } from "./ledger";
@@ -27,84 +32,9 @@ export type PinAdsOptions = { ads?: {
 const SPEND_PHASE = 4;
 
 const bad = (m: string) => marketingRefuse("invalid-input", m);
-const money = z.string().regex(/^\d{1,9}\.\d{2}$/);
-/** `limit`: the most the caller allows for budget and total. */
-const Settings = z.strictObject({ limit: money,
-  adAccountId: z.string().regex(/^\d{1,18}$/),
-  /** Each creative id of the plan to the Pin it promotes. */
-  pins: z.record(z.string(), z.string().regex(/^\d{1,25}$/)) });
-type Spec = ReturnType<typeof MarketingCampaignSpec.parse>;
 type Keyed = { idempotencyKey: string };
 type Opened = { token: string; acct: string };
-type Rec = { id: string; client: string; platform: "pinterest-ads";
-  platformCampaignIdData: string; adAccount: string; spec: string;
-  total: string; totalEnforced: boolean; state: "paused" | "active";
-  createdAt: string; groups: string[]; ads: string[] };
-
-const micro = (m: string) => Number(m.replace(".", "")) * 10_000;
-const cents = (m: string) => Number(m.replace(".", ""));
-const OBJECTIVE: Record<string, [string, string]> = {
-  awareness: ["AWARENESS", "IMPRESSION"],
-  traffic: ["CONSIDERATION", "CLICKTHROUGH"],
-  engagement: ["CONSIDERATION", "CLICKTHROUGH"],
-  "video-views": ["VIDEO_COMPLETION", "VIDEO_V_50_MRC"] };
-const BID: Record<string, [string, boolean]> = {
-  "lowest-cost": ["AUTOMATIC_BID", false], "cost-cap": ["TARGET_AVG", true],
-  "bid-cap": ["MAX_BID", true] };
-const PLACE: Record<string, string> = { "abu dhabi": "AE-AZ",
-  ajman: "AE-AJ", fujairah: "AE-FU", sharjah: "AE-SH", dubai: "AE-DU",
-  "ras al khaimah": "AE-RK", "umm al quwain": "AE-UQ", ae: "AE",
-  uae: "AE", "united arab emirates": "AE" };
-const AGES: [string, number, number][] = [["18-24", 18, 24],
-  ["25-34", 25, 34], ["35-44", 35, 44], ["45-49", 45, 49],
-  ["50-54", 50, 54], ["55-64", 55, 64], ["65+", 65, 200]];
-
-/** The targeting of an audience, or why Pinterest cannot take it. */
-function target(a: { targeting: { locations: string[];
-  ageMin?: number | undefined; ageMax?: number | undefined;
-  interests: string[] } }): object | string {
-  const geo = a.targeting.locations.map((l) => PLACE[l.toLowerCase()]);
-  if (geo.some((g) => !g)) return "a place is not an emirate or the UAE";
-  const { ageMin = 18, ageMax = 200, interests } = a.targeting;
-  if (ageMin < 18) return "Pinterest's age groups start at 18";
-  if (interests.length) return "interests need Pinterest interest ids, "
-    + "which this release does not look up";
-  return { GEO: geo, AGE_BUCKET: AGES.filter(([, lo, hi]) =>
-    hi >= ageMin && lo <= ageMax).map(([b]) => b) };
-}
-
-type Made = { campaign: object; enforced: boolean;
-  groups: (cid: string) => object[]; ads: (gids: string[]) => object[] };
-/** The three requests of a plan, or why the plan cannot be made. */
-function shape(spec: Spec, s: z.infer<typeof Settings>,
-  sets: { name: string; spec: object }[], acct: string): Made | string {
-  const c = spec.common, obj = OBJECTIVE[c.objective];
-  const bid = BID[c.bidding.strategy];
-  if (!obj) return `the objective "${c.objective}" is not made here`;
-  if (!bid || (bid[1] && !c.bidding.cap)) return "this bidding has no "
-    + "match, or needs a cap";
-  if (cents(c.budget.amount) > cents(s.limit) || cents(c.total)
-    > cents(s.limit)) return "the budget or the total is above the limit"
-    + " the caller passed";
-  if (c.creative.some((x) => !s.pins[x])) return "each creative needs "
-    + "its Pin in `pins`";
-  if (sets.length * c.creative.length > 30) return "up to 30 ads";
-  const day = c.budget.per === "day";
-  return { enforced: !day, campaign: { ad_account_id: acct,
-    name: `Campaign ${spec.id.slice(0, 8)}`, objective_type: obj[0],
-    status: "PAUSED", is_campaign_budget_optimization: true,
-    [day ? "daily_spend_cap" : "lifetime_spend_cap"]:
-      micro(c.budget.amount),
-    start_time: Math.floor(Date.parse(c.schedule.start) / 1000),
-    end_time: Math.floor(Date.parse(c.schedule.end) / 1000) },
-  groups: (cid) => sets.map((x) => ({ campaign_id: cid, name: x.name,
-    status: "PAUSED", billable_event: obj[1], bid_strategy_type: bid[0],
-    ...(bid[1] ? { bid_in_micro_currency: micro(c.bidding.cap!) } : {}),
-    pacing_delivery_type: "STANDARD", targeting_spec: x.spec })),
-  ads: (gids) => gids.flatMap((g) => c.creative.map((x) => ({
-    ad_group_id: g, creative_type: "REGULAR", pin_id: s.pins[x]!,
-    name: `Ad ${x.slice(0, 8)}`, status: "PAUSED" }))) };
-}
+type Rec = MarketingPlatformCampaign;
 
 const ads = (ctx: PinCtx) =>
   (ctx.o as PinOptions & PinAdsOptions).ads;
@@ -119,16 +49,22 @@ const nowIso = async (ctx: PinCtx) => {
   const t = await ctx.o.clock.now();
   return t.ok ? t.instant : "1970-01-01T00:00:00.000Z";
 };
-const RK = (id: string) => `RECORD:${id}`;
-const keep = (ctx: PinCtx, client: string, r: Rec) =>
-  ctx.ledger.put(client, RK(r.id), { shape: "record", op: "record",
-    steps: { json: JSON.stringify(r) } });
+/** The record the caller names, and Pinterest's ids inside it. */
 async function recOf(ctx: PinCtx, client: string, id: unknown):
-  Ans<{ rec: Rec }> {
+  Ans<{ rec: Rec; acct: string; pid: string }> {
   if (!marketingIsId(id)) return bad("a campaign id is a lower-case id");
-  const e = await ctx.ledger.get(client, RK(id));
-  return e?.steps.json ? marketingOk({ rec: JSON.parse(e.steps.json) })
-    : marketingRefuse("not-found", "no such campaign");
+  const store = ads(ctx)?.store;
+  if (!store) return marketingRefuse("not-linked", "the host gave no "
+    + "store for the campaign records (`ads.store`)");
+  const g = await store.get(client, "platform-campaign", id);
+  if (!g.ok) return marketingRefuse("not-found", "no such campaign");
+  const r = g.record, m = /^(\d{1,18}):(\d{1,25})$/.exec(
+    r.platformCampaignIdData);
+  if (r.client !== client || r.platform !== "pinterest-ads" || !m) {
+    return marketingRefuse("operation-not-offered", "that is not a "
+      + "Pinterest campaign this connector made");
+  }
+  return marketingOk({ rec: r, acct: m[1]!, pid: m[2]! });
 }
 async function opened(ctx: PinCtx, client: string, acct: string):
   Ans<{ o: Opened }> {
@@ -188,7 +124,7 @@ async function audiences(ctx: PinCtx, client: string, spec: Spec) {
 }
 
 async function build(ctx: PinCtx, client: string, o: Opened, st: Steps,
-  spec: Spec, s: z.infer<typeof Settings>) {
+  spec: Spec, s: Opts) {
   const au = await audiences(ctx, client, spec);
   if (!au.ok) return au;
   const x = shape(spec, s, au.sets, o.acct);
@@ -209,9 +145,7 @@ async function createCampaign(ctx: PinCtx, client: string,
   const raw = i.spec as { platform?: { platform?: unknown } } | undefined;
   if (raw?.platform?.platform !== "pinterest-ads") return marketingRefuse(
     "operation-not-offered", "that plan is not for Pinterest ads");
-  // the contract's list has no `pinterest-ads`: checked as a listed id
-  const p = marketingParse(MarketingCampaignSpec, { ...raw, platform: {
-    ...raw.platform, platform: "x-ads" } }, "invalid-input");
+  const p = marketingParse(MarketingCampaignSpec, i.spec, "invalid-input");
   if (!p.ok) return p;
   const spec = p.value;
   if (spec.client !== client) return marketingRefuse("client-mismatch",
@@ -229,14 +163,15 @@ async function createCampaign(ctx: PinCtx, client: string,
         + `in ${String(a.json.currency)}; plans are in AED`);
       const b = await build(ctx, client, o.o, st, spec, s.value);
       if (!b.ok) return b;
-      const rec: Rec = { id: st.get("record") ?? randomUUID(), client,
-        platform: "pinterest-ads", platformCampaignIdData: b.campaign,
-        adAccount: o.o.acct, spec: spec.id, total: spec.common.total,
-        totalEnforced: b.enforced, state: "paused", groups: b.groups,
-        ads: b.ads, createdAt: await nowIso(ctx) };
+      const rec = MarketingPlatformCampaign.parse({
+        id: st.get("record") ?? randomUUID(), client,
+        platform: "pinterest-ads", platformCampaignIdData:
+          `${o.o.acct}:${b.campaign}`, spec: spec.id,
+        total: spec.common.total, totalEnforced: b.enforced,
+        state: "paused", createdAt: await nowIso(ctx) });
       await st.set("record", rec.id);
-      await keep(ctx, client, rec);
-      return marketingOk({ campaign: rec });
+      return marketingOk({ campaign: rec, pinterest: { account: o.o.acct,
+        campaign: b.campaign, adGroups: b.groups, ads: b.ads } });
     });
 }
 
@@ -245,23 +180,21 @@ async function updateCampaign(ctx: PinCtx, client: string,
   i: Keyed & { campaignId: unknown; spec: unknown }): Ans<object> {
   const r = await recOf(ctx, client, i.campaignId);
   if (!r.ok) return r;
-  const raw = i.spec as { platform?: unknown } | undefined;
-  const p = marketingParse(MarketingCampaignSpec, { ...raw, platform: {
-    platform: "x-ads", settings: {} } }, "invalid-input");
+  const p = marketingParse(MarketingCampaignSpec, i.spec, "invalid-input");
   if (!p.ok) return p;
   if (p.value.client !== client || p.value.id !== r.rec.spec) {
     return marketingRefuse("client-mismatch", "that plan is not the one "
       + "this campaign was made from");
   }
-  const o = await opened(ctx, client, r.rec.adAccount);
+  const o = await opened(ctx, client, r.acct);
   if (!o.ok) return o;
   return once(ctx, client, i.idempotencyKey, "updateCampaign", i,
-    () => lower(ctx, client, o.o, r.rec, p.value));
+    () => lower(ctx, client, o.o, r, p.value));
 }
 
-async function lower(ctx: PinCtx, client: string, o: Opened, rec: Rec,
-  spec: Spec) {
-  const id = rec.platformCampaignIdData;
+type Named = { rec: Rec; acct: string; pid: string };
+async function lower(ctx: PinCtx, client: string, o: Opened,
+  { rec, pid: id }: Named, spec: Spec) {
   const g = await call(ctx, client, o, "GET", "campaigns", undefined,
     { campaign_ids: id });
   const now = (g.ok ? g.json.items?.[0] : undefined) as
@@ -282,33 +215,49 @@ async function lower(ctx: PinCtx, client: string, o: Opened, rec: Rec,
       [{ id, [key]: want }]);
     if (!u.ok) return u;
   }
-  const next: Rec = { ...rec, total: spec.common.total };
-  await keep(ctx, client, next);
-  return marketingOk({ campaign: next });
+  return marketingOk({ campaign: { ...rec, total: spec.common.total } });
+}
+
+/** The ids of a campaign's ad groups or ads, from Pinterest. */
+async function idsOf(ctx: PinCtx, client: string, o: Opened,
+  edge: string, pid: string): Ans<{ ids: string[] }> {
+  const r = await call(ctx, client, o, "GET", edge, undefined,
+    { campaign_ids: pid, page_size: 250 });
+  if (!r.ok) return r;
+  if (r.json.bookmark) return marketingRefuse("platform-error",
+    `Pinterest holds more ${edge} than one page of this campaign`);
+  const it = (Array.isArray(r.json.items) ? r.json.items : []) as
+    { id?: unknown }[];
+  const ids = it.map((x) => String(x.id));
+  return ids.every((v) => /^\d{1,25}$/.test(v)) ? marketingOk({ ids })
+    : marketingRefuse("platform-error", `Pinterest's ${edge} answer did `
+      + "not name each item");
 }
 
 /** Sets the state of the ads, the ad groups, then the campaign (the
  * campaign first when pausing, so spend stops at once). */
-async function flip(ctx: PinCtx, client: string, rec: Rec,
-  status: "ACTIVE" | "PAUSED", st: Steps) {
-  const o = await opened(ctx, client, rec.adAccount);
+async function flip(ctx: PinCtx, client: string, { rec, acct, pid }:
+  Named, status: "ACTIVE" | "PAUSED", st: Steps) {
+  const o = await opened(ctx, client, acct);
   if (!o.ok) return o;
-  const cs: [string, string[]] = ["campaigns", [rec.platformCampaignIdData]];
+  const g = await idsOf(ctx, client, o.o, "ad_groups", pid);
+  if (!g.ok) return g;
+  const a = await idsOf(ctx, client, o.o, "ads", pid);
+  if (!a.ok) return a;
+  const cs: [string, string[]] = ["campaigns", [pid]];
   const order: [string, string[]][] = status === "PAUSED"
-    ? [cs, ["ad_groups", rec.groups], ["ads", rec.ads]]
-    : [["ads", rec.ads], ["ad_groups", rec.groups], cs];
+    ? [cs, ["ad_groups", g.ids], ["ads", a.ids]]
+    : [["ads", a.ids], ["ad_groups", g.ids], cs];
   for (const [edge, ids] of order) {
     if (st.get(`${status}:${edge}`)) continue;
     const r = await call(ctx, client, o.o, "PATCH", edge, ids.map((id) =>
-      ({ id, status, ...(edge === "ads" ? { ad_account_id: rec.adAccount }
+      ({ id, status, ...(edge === "ads" ? { ad_account_id: acct }
         : {}) })));
     if (!r.ok) return r;
     await st.set(`${status}:${edge}`, "done");
   }
-  const next: Rec = { ...rec, state: status === "ACTIVE" ? "active"
-    : "paused" };
-  await keep(ctx, client, next);
-  return marketingOk({ campaign: next });
+  return marketingOk({ campaign: { ...rec, state: status === "ACTIVE"
+    ? "active" as const : "paused" as const } });
 }
 
 const spendRefusal = (ctx: PinCtx) =>
@@ -325,7 +274,7 @@ const switchTo = (ctx: PinCtx, status: "ACTIVE" | "PAUSED") =>
     if (!r.ok) return r;
     return once(ctx, client, i.idempotencyKey,
       status === "ACTIVE" ? "activate" : "pause", i,
-      (st) => flip(ctx, client, r.rec, status, st));
+      (st) => flip(ctx, client, r, status, st));
   };
 
 const gone = (m: string) => async () => marketingRefuse(

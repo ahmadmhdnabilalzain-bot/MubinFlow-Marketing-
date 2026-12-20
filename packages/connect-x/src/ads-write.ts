@@ -7,123 +7,29 @@
 // with `entity_status=PAUSED`, nothing is raised, and a thing X says is
 // not paused is paused and refused. The campaign carries both the daily
 // budget and the total, so X itself enforces the total.
-import { createHmac, randomUUID } from "node:crypto";
 import { MarketingCampaignSpec, MarketingPlatformCampaign }
   from "@payroll/contract";
 import {
   marketingHolds, marketingIsKey, marketingOk, marketingParse,
   marketingRefuse,
 } from "@payroll/marketing/marketing";
+import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { scrub, type Ans, type Json } from "./call";
+import { call, type Open, type XAdsCreds } from "./ads-sign";
+import { bad, lowered, micro, places, plan, Settings, type Spec }
+  from "./ads-plan";
+import type { Ans, Json } from "./call";
 import type { XCtx, XOptions } from "./ctx";
-import { DEFAULT_MAX_BYTES } from "./http";
 import { once, type Steps } from "./ledger";
 
-/** The client's Ads credentials: OAuth 1.0a app and user tokens. */
-export type XAdsCreds = { consumerKey: string; consumerSecret: string;
-  token: string; tokenSecret: string };
 /** What the host adds for the paid side. */
 export type XAdsOptions = { ads?: {
   credentials(client: string): Promise<XAdsCreds | undefined>;
   /** The phase of the work (LEDGER 4lh): switching on waits for 4. */
   phase?: number } };
-const BASE = "https://ads-api.x.com/12";
 const SPEND_PHASE = 4;
 
-const bad = (m: string) => marketingRefuse("invalid-input", m);
-const money = z.string().regex(/^\d{1,9}\.\d{2}$/);
-const word = z.string().regex(/^[a-z0-9]{1,20}$/);
-/** `limit`: the most the caller allows for budget and total. */
-const Settings = z.strictObject({ limit: money, accountId: word,
-  fundingInstrumentId: word,
-  /** Each creative id of the plan to the Post it promotes. */
-  tweets: z.record(z.string(), z.string().regex(/^\d{1,19}$/)) });
-type Spec = ReturnType<typeof MarketingCampaignSpec.parse>;
 type Keyed = { idempotencyKey: string };
-type Open = { creds: XAdsCreds; acct: string };
-
-const micro = (m: string) => Number(m.replace(".", "")) * 10_000;
-const cents = (m: string) => Number(m.replace(".", ""));
-const OBJ: Record<string, string> = { awareness: "REACH", traffic:
-  "WEBSITE_CLICKS", engagement: "ENGAGEMENTS", "video-views":
-  "VIDEO_VIEWS" };
-const BID: Record<string, string> = { "lowest-cost": "AUTO",
-  "cost-cap": "TARGET", "bid-cap": "MAX" };
-const COUNTRY = ["ae", "uae", "united arab emirates"];
-
-const pct = (s: string) => encodeURIComponent(s).replace(/[!'()*]/g,
-  (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
-
-/** The OAuth 1.0a header for a request (HMAC-SHA1, RFC 5849). */
-export function oauth(method: string, url: string, params: Record<string,
-  string>, c: XAdsCreds, nonce: string, ts: string): string {
-  const o: Record<string, string> = { oauth_consumer_key: c.consumerKey,
-    oauth_nonce: nonce, oauth_signature_method: "HMAC-SHA1",
-    oauth_timestamp: ts, oauth_token: c.token, oauth_version: "1.0" };
-  const all = Object.entries({ ...params, ...o }).map(([k, v]) =>
-    [pct(k), pct(v)] as const).sort((a, b) => a[0] < b[0] ? -1
-    : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : 1);
-  const base = [method, pct(url), pct(all.map((p) => p.join("=")).join(
-    "&"))].join("&");
-  const sig = createHmac("sha1", `${pct(c.consumerSecret)}&${pct(
-    c.tokenSecret)}`).update(base).digest("base64");
-  return "OAuth " + Object.entries({ ...o, oauth_signature: sig }).map(
-    ([k, v]) => `${pct(k)}="${pct(v)}"`).join(", ");
-}
-
-/** One signed call; parameters go in the query (GET) or the form. */
-async function call(ctx: XCtx, client: string, o: Open, method:
-  "GET" | "POST" | "PUT", path: string, p: Record<string, string> = {}):
-  Ans<{ json: Json }> {
-  const t = await ctx.o.clock.now();
-  const ms = t.ok ? Date.parse(t.instant) : Number.NaN;
-  if (Number.isNaN(ms)) return marketingRefuse("platform-error",
-    "the clock gave no time, so no call was made");
-  const until = ctx.blocked.get(client);
-  if (until !== undefined && ms < until) return marketingRefuse(
-    "rate-limited", "X asked us to wait; come back after "
-    + `${new Date(until).toISOString()}.`);
-  const secrets = [o.creds.consumerSecret, o.creds.token,
-    o.creds.tokenSecret, o.creds.consumerKey];
-  secrets.forEach((s) => ctx.known.add(s));
-  const url = `${BASE}/${path}`, qs = new URLSearchParams(p).toString();
-  const auth = oauth(method, url, p, o.creds, randomUUID().replace(
-    /-/g, ""), String(Math.floor(ms / 1000)));
-  const get = method === "GET";
-  try {
-    const res = await ctx.http({ method, url: get && qs ? `${url}?${qs}`
-      : url, maxBytes: ctx.o.maxBytes ?? DEFAULT_MAX_BYTES,
-    ...(get ? {} : { body: new TextEncoder().encode(qs) }),
-    headers: { accept: "application/json", authorization: auth,
-      ...(get ? {} : { "content-type":
-        "application/x-www-form-urlencoded" }) } });
-    return answer(ctx, client, res, ms);
-  } catch (e) {
-    return marketingRefuse("platform-error", scrub(`X gave no answer: ${
-      (e as Error).message}`, [...ctx.known]));
-  }
-}
-
-function answer(ctx: XCtx, client: string, res: { status: number;
-  headers: Record<string, string>; body: Uint8Array }, ms: number) {
-  const text = new TextDecoder().decode(res.body);
-  if (res.status === 429) {
-    const reset = Number(res.headers["x-rate-limit-reset"]) * 1000;
-    const at = reset > ms ? reset : ms + 60_000;
-    ctx.blocked.set(client, at);
-    return marketingRefuse("rate-limited", "X said: HTTP 429. Come back "
-      + `after ${new Date(at).toISOString()}.`);
-  }
-  if (res.status === 401) return marketingRefuse("token-lapsed",
-    "X said: HTTP 401");
-  if (res.status >= 400) return marketingRefuse("platform-error", scrub(
-    `X said: HTTP ${res.status} ${text.slice(0, 200)}`, [...ctx.known]));
-  try { return marketingOk({ json: (text ? JSON.parse(text) : {}) as
-    Json }); } catch {
-    return marketingRefuse("platform-error", "X's answer was not JSON");
-  }
-}
 
 const gated = <A extends Keyed>(f: (c: string, i: A) => Ans<object>) =>
   async (cap: unknown, client: string, i: A) => {
@@ -164,78 +70,6 @@ async function make(ctx: XCtx, client: string, o: Open, st: Steps,
   return marketingOk({ id });
 }
 
-type Set1 = { name: string; places: string[] };
-/** The ids X gives the places of the plan, or why one has none. */
-async function places(ctx: XCtx, client: string, o: Open, spec: Spec) {
-  const sets: { name: string; ids: string[] }[] = [];
-  for (const id of spec.common.audiences) {
-    const g = await ctx.o.store.get(client, "audience-spec", id);
-    if (!g.ok || g.record.client !== client) return marketingRefuse(
-      "not-found", "an audience of the plan is not in the store");
-    const t = g.record.targeting;
-    if (t.ageMin !== undefined || t.ageMax !== undefined) return bad(
-      "X takes one age group for each ad group, and its values are not "
-      + "on the pages read; the audience carries an age range");
-    if (t.interests.length) return bad("interests need X interest ids, "
-      + "which this release does not look up");
-    const ids = await lookup(ctx, client, o, t.locations);
-    if (!ids.ok) return ids;
-    sets.push({ name: g.record.name, ids: ids.ids });
-  }
-  return marketingOk({ sets });
-}
-
-async function lookup(ctx: XCtx, client: string, o: Open, ps: string[]) {
-  const ids: string[] = [];
-  for (const p of ps) {
-    const c = COUNTRY.includes(p.toLowerCase());
-    const r = await call(ctx, client, o, "GET",
-      "targeting_criteria/locations", { country_code: "AE",
-        location_type: c ? "COUNTRIES" : "REGIONS",
-        q: c ? "United Arab Emirates" : p });
-    if (!r.ok) return r;
-    const hit = (r.json.data as { name?: string; targeting_value?:
-      string }[] | undefined)?.find((x) => String(x.name).toLowerCase()
-      === (c ? "united arab emirates" : p.toLowerCase()));
-    if (!hit?.targeting_value) return bad(`"${p}" is not a place X `
-      + "can target in the UAE");
-    ids.push(hit.targeting_value);
-  }
-  return marketingOk({ ids });
-}
-
-type Plan = { camp: Record<string, string>; items: Record<string,
-  string>[]; tweets: string[] };
-function plan(spec: Spec, s: z.infer<typeof Settings>,
-  sets: Set1[] | { name: string }[]): Plan | string {
-  const c = spec.common, obj = OBJ[c.objective], bid = BID[
-    c.bidding.strategy];
-  if (!obj) return `the objective "${c.objective}" is not made here`;
-  if (!bid || (bid !== "AUTO" && !c.bidding.cap)) return "this bidding "
-    + "has no match, or needs a cap";
-  if ((bid === "MAX" && ["REACH", "FOLLOWERS"].includes(obj))
-    || (bid === "TARGET" && !["REACH", "WEBSITE_CLICKS"].includes(obj))) {
-    return `${c.bidding.strategy} is not offered for ${obj} on X`;
-  }
-  if (cents(c.budget.amount) > cents(s.limit) || cents(c.total)
-    > cents(s.limit)) return "the budget or the total is above the limit"
-    + " the caller passed";
-  if (c.creative.some((x) => !s.tweets[x])) return "each creative "
-    + "needs its Post in `tweets`";
-  const day = c.budget.per === "day";
-  return { camp: { name: `Campaign ${spec.id.slice(0, 8)}`,
-    funding_instrument_id: s.fundingInstrumentId, entity_status:
-      "PAUSED", start_time: c.schedule.start, end_time: c.schedule.end,
-    total_budget_amount_local_micro: String(micro(c.total)),
-    ...(day ? { daily_budget_amount_local_micro:
-      String(micro(c.budget.amount)) } : {}) },
-  items: sets.map((x) => ({ name: x.name, objective: obj,
-    product_type: "PROMOTED_TWEETS", placements: "ALL_ON_TWITTER",
-    entity_status: "PAUSED", bid_strategy: bid,
-    ...(bid !== "AUTO" ? { bid_amount_local_micro:
-      String(micro(c.bidding.cap!)) } : {}) })),
-  tweets: c.creative.map((x) => s.tweets[x]!) };
-}
 
 async function build(ctx: XCtx, client: string, o: Open, st: Steps,
   spec: Spec, s: z.infer<typeof Settings>) {
@@ -362,21 +196,6 @@ async function updateCampaign(ctx: XCtx, client: string,
     });
 }
 
-/** The fields to change, or the reason none may be. */
-function lowered(now: Record<string, unknown>, spec: Spec, was: string):
-  Record<string, string> | string {
-  const day = spec.common.budget.per === "day";
-  const key = "daily_budget_amount_local_micro";
-  const tot = "total_budget_amount_local_micro";
-  if (day !== (Number(now[key]) > 0)) return "the kind of budget "
-    + "cannot change";
-  const b = micro(spec.common.budget.amount), t = micro(spec.common.total);
-  if (cents(spec.common.total) > cents(was) || t > Number(now[tot])
-    || (day && b > Number(now[key]))) return "raising is not done here: "
-    + "an update only lowers";
-  return { ...(day && b < Number(now[key]) ? { [key]: String(b) } : {}),
-    ...(t < Number(now[tot]) ? { [tot]: String(t) } : {}) };
-}
 
 /** The ids of a campaign's line items. */
 async function lines(ctx: XCtx, client: string, o: Open, pid: string) {
