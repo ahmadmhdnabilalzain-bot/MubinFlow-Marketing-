@@ -130,7 +130,8 @@ export function searchDoors(o: DoorOpts): SearchPorts {
         + "a client in two short plain paragraphs, English then Arabic. "
         + "Use only the facts given.",
       task: JSON.stringify({ site: order.site, done: order.done,
-        changes: order.set?.items.length ?? 0 }) }),
+        changes: order.set?.items.length ?? 0,
+        ...(order.brief ? { brief: order.brief } : {}) }) }),
   };
 }
 

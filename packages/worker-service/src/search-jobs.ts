@@ -11,8 +11,8 @@ import type { ServiceRecords } from "./records";
 import { clientApprove, clientComment, type CommentAnswer }
   from "./search-client";
 import {
-  clientStep, newOrder, nextStep, tick, type Rules, type SearchOrder,
-  type SearchPorts,
+  clientStep, newOrder, nextStep, tick, type Rules, type SearchBrief,
+  type SearchOrder, type SearchPorts,
 } from "./search-order";
 
 const COLLECTION = "search-order";
@@ -25,11 +25,11 @@ const keyOf = (client: string, id: string) => `${client}/${id}`;
 /** Starts an order (the chat calls this when the client chooses the
  * service); the same id is never started twice. */
 export async function startSearchOrder(records: ServiceRecords,
-  client: string, id: string, site: string, monthly: boolean):
-  Promise<SearchOrder> {
+  client: string, id: string, site: string, monthly: boolean,
+  brief?: SearchBrief): Promise<SearchOrder> {
   const had = await records.get<SearchOrder>(COLLECTION, keyOf(client, id));
   if (had) return had;
-  const o = newOrder(id, client, site, monthly);
+  const o = newOrder(id, client, site, monthly, brief);
   await records.put(COLLECTION, keyOf(client, id), o);
   return o;
 }
