@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T22:16Z
+Updated: 2026-12-20T22:29Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,21 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Night state 2026-12-20T22:29Z. Merged 20 units: review-combo-arabic (7 bugs
+fixed), cm-vb-path-morph, cm-vb-bar-race, cm-vb-writeon, cm-b-fluid,
+clip, ktx2, atmos, loader, msdf, cap-ui-motion, ui-micro, video-fx,
+effects-stylise, particle-form, text-presets, sdf-solids,
+depth-relight, va-speech-shot, fix-proof-paths. Lockfile re-resolved.
+Known red: media-gen test types (fix-va-speech-type), studio
+families test (fix-studio-families registers path-morph, data-race,
+write-on), arabic-bypass list (FIX-INTEG-1). Started 17: cap-cloth-
+layer, env-scenes, mockup-screen, scene-variables, scene-events,
+scene-sequence, shader-author, embed-targets; cm-b-explode, strands,
+portal, shatter, screen, audio, keys, alpha, hls. Still queued:
+cm-b-ar, cm-b-wire, cm-b-know; video-b fx-joins onward; web-c units.
+Open notes: toktx not in the runner image (cm-b-ktx2); hero3d does
+not pass basisPath; sdf-solids not in library-mcp.
 
 Night state 22:18Z. Merged: w-cap-intake (all six groups' rows are
 in the gap lists: social-content 45 capability rows, website 41),

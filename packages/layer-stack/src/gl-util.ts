@@ -10,8 +10,11 @@ function compile(gl: WebGL2RenderingContext, type: number,
   if (!sh) throw new Error("no shader object");
   gl.shaderSource(sh, src);
   gl.compileShader(sh);
-  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS))
-    throw new Error(`shader failed: ${gl.getShaderInfoLog(sh) ?? ""}`);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    const log = gl.getShaderInfoLog(sh) ?? "";
+    gl.deleteShader(sh);
+    throw new Error(`shader failed: ${log}`);
+  }
   return sh;
 }
 
@@ -19,11 +22,22 @@ export function program(gl: WebGL2RenderingContext, vs: string,
   fs: string): Prog {
   const p = gl.createProgram();
   if (!p) throw new Error("no program object");
-  gl.attachShader(p, compile(gl, gl.VERTEX_SHADER, vs));
-  gl.attachShader(p, compile(gl, gl.FRAGMENT_SHADER, fs));
-  gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS))
-    throw new Error(`link failed: ${gl.getProgramInfoLog(p) ?? ""}`);
+  const made: WebGLShader[] = [];
+  try {
+    for (const [type, src] of [[gl.VERTEX_SHADER, vs],
+      [gl.FRAGMENT_SHADER, fs]] as const) {
+      made.push(compile(gl, type, src));
+      gl.attachShader(p, made.at(-1)!);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS))
+      throw new Error(`link failed: ${gl.getProgramInfoLog(p) ?? ""}`);
+  } catch (e) {
+    gl.deleteProgram(p);
+    throw e;
+  } finally {
+    for (const sh of made) gl.deleteShader(sh);
+  }
   const cache = new Map<string, WebGLUniformLocation | null>();
   const loc = (n: string) => {
     if (!cache.has(n)) cache.set(n, gl.getUniformLocation(p, n));

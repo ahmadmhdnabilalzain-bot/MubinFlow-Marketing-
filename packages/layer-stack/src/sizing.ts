@@ -42,7 +42,8 @@ export function sizingProblem(s: Sizing | undefined): string | null {
     return `fit "${s.fit}" is not one of ${FITS.join(", ")}`;
   if (s.scale !== undefined && !(s.scale > 0 && s.scale <= 20))
     return `scale ${s.scale} is outside 0 (not included) to 20`;
-  if (s.offset !== undefined && !(s.offset.length === 2
+  if (s.offset !== undefined && !(Array.isArray(s.offset)
+    && s.offset.length === 2
     && s.offset.every((n) => Number.isFinite(n) && Math.abs(n) <= 5)))
     return "offset must be two numbers, each within 5 canvas sizes";
   if (s.rotation !== undefined && !Number.isFinite(s.rotation))

@@ -46,6 +46,50 @@ describe("the five extra families", () => {
   });
 });
 
+/** The top-level comma-separated arguments of each `name(...)` call. */
+function calls(src: string, name: string): string[][] {
+  const out: string[][] = [];
+  for (let i = src.indexOf(`${name}(`); i >= 0;
+    i = src.indexOf(`${name}(`, i + 1)) {
+    let depth = 0, cur = "";
+    const args: string[] = [];
+    for (let j = i + name.length; j < src.length; j++) {
+      const ch = src[j]!;
+      if (ch === "(" && depth++ === 0) continue;
+      if (ch === ")" && --depth === 0) { args.push(cur); break; }
+      if (ch === "," && depth === 1) { args.push(cur); cur = ""; }
+      else cur += ch;
+    }
+    out.push(args);
+  }
+  return out;
+}
+
+describe("GLSL that every GPU reads the same way", () => {
+  // GLSL ES 3.00 leaves smoothstep(e0, e1, x) undefined when e0 >= e1:
+  // some mobile GPUs return a hard edge or garbage. The software GL of
+  // the tests is kind about it, so read the source.
+  const vars: Record<string, number> = { r: 0.2, aa: 0.01, k: 1 };
+  const num = (e: string): number | null => {
+    const js = e.replace(/(^|[^\w.])\.(\d)/g, "$10.$2")
+      .replace(/(\d)\.(?!\d)/g, "$1")
+      .replace(/\b[a-z_]\w*\b/gi, (w) => (w in vars ? `(${vars[w]})` : "NaN"));
+    const v = Function(`return (${js})`)() as number;
+    return Number.isFinite(v) ? v : null;
+  };
+  it("never gives smoothstep an upside-down edge pair", () => {
+    let seen = 0;
+    for (const s of EXTRA_SHADERS)
+      for (const [e0, e1] of calls(s.body, "smoothstep")) {
+        const a = num(e0!), b = num(e1!);
+        if (a === null || b === null) continue;
+        seen++;
+        expect(a, `${s.id}: smoothstep(${e0},${e1},..)`).toBeLessThan(b);
+      }
+    expect(seen).toBeGreaterThan(8);
+  });
+});
+
 describe("settings schema", () => {
   it("has colours, speed, scale, intensity, own slider, budget", () => {
     for (const s of EXTRA_SHADERS) {

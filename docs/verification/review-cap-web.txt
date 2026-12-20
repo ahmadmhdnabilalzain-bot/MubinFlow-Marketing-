@@ -1,0 +1,61 @@
+review cap-web, 20 December 2026 (brief w-review-cap)
+Units: cap-layer-stack, cap-shader-extra, cm-b-post. Independent read of
+the code and tests; no paid call, no fal, no model step. Nothing judged
+(4tr).
+
+Each fix below has a test that failed first and passes now.
+
+cap-layer-stack (packages/layer-stack)
+  1. A plugged-in effect whose GLSL did not compile threw from the first
+     draw instead of giving the still the README promises. Effect
+     programs now build with the renderer, so a bad shader falls back.
+  2. A failed or finished renderer left GPU objects behind. Renderer
+     dispose now frees programs, shaders and source textures too, a
+     failed build cleans up after itself, and Mounted gained dispose()
+     (stop, free, release the context; safe to repeat).
+  3. The canvas that replaces a WebGL one lost its id, class, style and
+     aria attributes, and the old context stayed alive. It now keeps the
+     attributes and the old context is released.
+  4. A solid used as a mask was never checked for a hex colour (a bad
+     one hid or showed the layer differently on GPU and still). Text
+     size (1 to 1024), weight (1 to 1000) and length (2000) are checked.
+  5. A malformed offset (a string) threw a TypeError instead of a reason.
+  6. Very long text drew nothing (a texture past the GPU limit). Text
+     canvases are held to 4096 a side, drawn smaller when longer.
+  Also read and left alone: Arabic and right-to-left text (a test now
+  holds it centred and drawn), blend maths, ping-pong feedback guard.
+
+cap-shader-extra (packages/shader-extra)
+  1. grid-dot-orbit and facet-gem-smoke gave smoothstep upside-down edge
+     pairs, which GLSL ES 3.00 leaves undefined (some mobile GPUs draw
+     them wrong). Rewritten as 1 - smoothstep(low, high, x), the same
+     maths. A source test now reads every smoothstep in all five.
+
+cm-b-post (packages/site-runtime/src/web-b/post)
+  1. capLut reset a table's domain to 0..1, so a phone's smaller table
+     of a table over another domain graded wrongly. It keeps the domain.
+  2. parseCube accepted DOMAIN_MAX at or below DOMAIN_MIN (the shader
+     divides by the difference). It now refuses with a reason.
+  3. GradedPost.dispose freed the composer's targets but not the passes
+     added to it (bloom, depth of field, output, LUT, dither): textures
+     and shader programs stayed. A pass also clones the textures it is
+     given, so the uploaded copy of the LUT and dither tables was never
+     freed. All are freed now, once.
+  4. The mirror's render target stayed 64 x 64 until the page called
+     setSize. It is sized from the renderer when the post is built.
+
+Live proofs re-run (no paid step in any):
+  cap-layer-stack: stack.png and stack-still.png byte counts equal the
+    filed 495975 and 351238; mean difference 16.80 and 14.93, as filed;
+    11 passes, mode webgl. Time for two frames 440 ms (filed 563 ms).
+  cap-shader-extra: 288 frames at 12 s each, h264 800x450 for all five.
+    sha256 equal to the filed one for melt-metaballs,
+    slide-colour-panels and frame-pulsing-border. grid-dot-orbit and
+    facet-gem-smoke differ (the smoothstep rewrite, rounding only).
+  cm-b-post: numbers.json equal to the filed one, every figure.
+
+Counts (whole package, vitest, real Chromium)
+  layer-stack     5 files, 84 tests pass (was 75); tsc clean, both configs
+  shader-extra    2 files, 46 tests pass (was 45); tsc clean, both configs
+  site-runtime   22 files, 256 tests pass (was 251); tsc clean, both
+  node tools/check-lines.mjs: line length ok (max 80)

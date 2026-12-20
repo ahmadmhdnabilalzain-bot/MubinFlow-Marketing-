@@ -91,6 +91,30 @@ describe("limits refuse with a reason", () => {
     expect(bad(S([{ id: "s", source: { kind: "solid",
       colour: "red" } }]))).toMatch(/hex colour/);
   });
+  it("checks the colour of a solid used as a mask", () => {
+    expect(bad(S([L("a", { mask: { source: { kind: "solid",
+      colour: "red" } } })]))).toMatch(/mask.*hex colour/);
+    expect(bad(S([L("a", { mask: { source: { kind: "solid",
+      colour: "#fff" } } })]))).toBe("");
+  });
+  it("refuses text that cannot be drawn", () => {
+    const t = (size: unknown, weight?: unknown) => bad(S([{ id: "t",
+      source: { kind: "text", text: "دبي", size, weight } as never }]));
+    for (const size of [0, -4, Number.NaN, Infinity, 5000, "big"])
+      expect(t(size)).toMatch(/text size/);
+    expect(t(96, 0)).toMatch(/text weight/);
+    expect(t(96, 1200)).toMatch(/text weight/);
+    expect(t(96, 700)).toBe("");
+    expect(t(undefined)).toBe("");
+    expect(bad(S([{ id: "t", source: { kind: "text",
+      text: "x".repeat(2001) } }]))).toMatch(/2000/);
+  });
+  it("does not throw on a malformed sizing", () => {
+    expect(bad(S([L("a", { sizing: { offset: "ab" as never } })])))
+      .toMatch(/offset/);
+    expect(bad(S([L("a", { sizing: { offset: null as never } })])))
+      .toMatch(/offset/);
+  });
   it("refuses a pile of effects", () => {
     const nine = Array.from({ length: 9 }, () => ({ id: "invert" }));
     expect(bad(S([L("a", { effects: nine })]))).toMatch(/at most 8/);
