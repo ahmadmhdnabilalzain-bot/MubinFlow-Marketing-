@@ -2157,6 +2157,22 @@
   "grade": "missing",
   "evidence": [],
   "why": "every service runs as a chat conversation",
-  "note": "social workflow awaits owner approval of the proposal"
+  "note": "owner rejected chat-first social; 4uk sets the form flow"
+ },
+ {
+  "id": "4uk",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "social order form: packages, study, questions, pay",
+  "note": "open items await the owner: logins, posting, billing, holds"
+ },
+ {
+  "id": "4ul",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "social package schedules; open briefing chat; visual study",
+  "note": "test due: story per piece; music and voice asked; no passwords"
  }
 ]

@@ -1435,5 +1435,27 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4uk",
+  "grade": "missing",
+  "unit": "W-SOCPROD",
+  "plan": "build the 4uk social order flow once owner closes items",
+  "files": [
+   "packages/marketing/src/marketing/social-order.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ul",
+  "grade": "missing",
+  "unit": "W-SOCPROD",
+  "plan": "open briefing chat, visual profile study, story per piece",
+  "files": [
+   "packages/marketing/src/marketing/social-order.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

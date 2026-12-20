@@ -26052,6 +26052,67 @@
    "kinds": "all"
   },
   {
+   "id": "L-4uk",
+   "source": {
+    "ledger": "4uk",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"social media is different. So there should be ... a sort ",
+    "of a form with checkboxes ... they select the social media ",
+    "platforms ... a logo of every platform ... they write ",
+    "their name ... the next part would be the goal ... a ",
+    "preset for the goals ... 2 packages only ... package 1 ",
+    "would be for content generated ... per week ... package 2 ",
+    "... daily content ... the breakdown will be always 1 ",
+    "static post, 1 carousel, and 2 reels ... if we're posting ",
+    "... a reel, we will also make it a story ... when it"
+   ],
+   "applies": [
+    "logo",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "build the 4uk social order flow once owner closes items"
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-4ul",
+   "source": {
+    "ledger": "4ul",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"the package will include scheduling as well, and that's ",
+    "why we need to connect to the API ... If you are able to ",
+    "manage this connect button to be really smooth, then yeah ",
+    "... it's not only these questions ... Maybe this client, ",
+    "he has some actual pictures ... it has to be an open ",
+    "conversation ... it's not a code chat, it's LLM ... as if ",
+    "he is actually talking to a real person in a marketing ",
+    "agency ... he's not reading text. He's checking visually ",
+    "as if someone is browsing the Instagram page ..."
+   ],
+   "applies": [
+    "arabic",
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "open briefing chat, visual profile study, story per piece"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

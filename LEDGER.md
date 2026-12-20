@@ -3350,3 +3350,24 @@ The owner's words are in
   questions, prices shown last (AED 5,000 and 8,000, same for any number of
   platforms), payment on the same page, then account connection. Open with
   the owner: client passwords (4rz), posting (4gl), billing period.
+- **4ul** (2026-12-20) Owner, correcting 4uk: "the package will include
+  scheduling as well, and that's why we need to connect to the API ... If
+  you are able to manage this connect button to be really smooth, then
+  yeah ... it's not only these questions ... Maybe this client, he has some
+  actual pictures ... it has to be an open conversation ... it's not a code
+  chat, it's LLM ... as if he is actually talking to a real person in a
+  marketing agency ... he's not reading text. He's checking visually as if
+  someone is browsing the Instagram page ... Every content, so even if it
+  was a post, we will share it as a story as well ... maybe this client is
+  a bit religious, he doesn't want music ... maybe he doesn't want music
+  with words, maybe he wants very chilled music ... ask also about the
+  voiceovers ... male or female? And if they want it in Arabic ... which
+  dialect ... Is it Emirati? Is it Egyptian? ... All the questions that we
+  might need, the agent should be ready to ask them." Rule: the social
+  package schedules and publishes through the connected accounts (one-click
+  connect, no passwords); after the form, the question round is an open
+  model-led conversation like a real agency briefing, not a fixed list; the
+  profile study looks at the pages visually; every piece, post or reel, is
+  also shared as a story; the agent asks about the client's own photos and
+  material, music (none, no lyrics, calm, other) and voiceover (male or
+  female, language, and for Arabic the dialect the client picks).
