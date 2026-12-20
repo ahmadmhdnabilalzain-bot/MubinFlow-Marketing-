@@ -21,7 +21,9 @@ import {
   allOrderWatch, hostServices, machinesOf, orderStarter, searchWiring,
   type Ask,
 } from "../../packages/host-prod/src";
-import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
+import {
+  jobsEnv, runnerSteps,
+} from "../../packages/host-prod/src/runner-steps";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import {
   fileSearchOrder, readSearchForm,
@@ -127,6 +129,15 @@ const walk = (lang: Lang) => async () => {
     t.line(`title.${i.id}`, i.title);
   }
   say(`plan (${lang}): ${o.set!.items.map((i) => i.title[lang]).join("; ")}`);
+  // SEO-L2: the plan also lists the pages to write, from the form
+  expect(o.set!.pages!.map((p) => p.id)).toEqual(["area-dubai",
+    "area-sharjah", "goal-enquiries", "goal-ai-answers"]);
+  for (const p of o.set!.pages!) {
+    t.line(`pages.${p.id}.title`, p.title);
+    t.line(`pages.${p.id}.fix`, p.fix);
+  }
+  say(`pages to write (${lang}): ${o.set!.pages!.map((p) =>
+    p.title[lang]).join("; ")}`);
   t.did("plan");
   // 6. the fixes are shown to the client for approval
   let mail = await queuedMessages(rec, client);
@@ -163,32 +174,52 @@ const walk = (lang: Lang) => async () => {
   say(`approved by the client; pack of ${Object.keys(o.pack ?? {}).length}`
     + ` files, zip ${o.zip?.name}`);
   t.did("approved");
-  // 9. the month report. The writer is told the brief; no rank or AI
-  // answer check feeds it (BREAK SEO-L3)
-  const rep = asked.find((a) => a.role === "marketing-analyst")!;
+  // 9. the month report (SEO-L3): the writer is told the brief and the
+  // figures that were read. Search Console is not connected for this
+  // client, so the report says so and shows no figure; the AI-answer
+  // check put the agreed questions (one for each area) to the model.
+  const rep = asked.filter((a) => a.role === "marketing-analyst").at(-1)!;
   expect(JSON.parse(rep.task).brief).toMatchObject({ sector: "food" });
   expect(o.log).toContain(REPORT);
-  const checks = /rank|position|answer/i.test(Object.keys(
-    JSON.parse(rep.task)).join(" "));
-  say(`BREAK SEO-L3 month report: written from the brief and the steps; `
-    + `rank and AI-answer checks in its facts: ${checks}`);
+  expect(JSON.parse(rep.task).searchConsole).toEqual({
+    state: "not-connected" });
+  expect(o.facts?.answers).toMatchObject({ state: "checked", asked: 2,
+    cap: 5 });
+  const figures = o.log.at(-1)!;
+  expect(figures).toContain("not connected");
+  expect(figures.split("\n")[0]).not.toMatch(/\d/);
+  say("month report: Search Console not connected, said plainly with no "
+    + `figure; AI-answer check ${o.facts?.answers.state === "checked"
+      ? `${o.facts.answers.asked} questions asked, named in ${
+        o.facts.answers.named}` : "not made"}`);
   t.did("report");
   mail = await queuedMessages(rec, client);
   for (const m of mail) t.line(m.key, m);
   say(`every one of ${mail.length} lines the client was sent reads in ${
     lang}`);
-  // 10. the renewal notice for month 2
-  const renew = () => hostServices(w.h).billing.renewal({ client,
-    period: order.id.slice(client.length + 1), daysBefore: 7,
-    ownerUserId: "owner-1" } as never) as Promise<{ ok: boolean;
-    sent?: boolean; message?: string }>;
-  const early = await renew();
-  w.clock.set(Date.parse("2027-01-29T08:00:00Z"));
-  const ren = await renew();
-  say(`renewal notice for month 2: at the start ${JSON.stringify(early)}; `
-    + `four days before the period ends ${JSON.stringify(ren)}`);
-  expect(early.sent).toBe(false);
-  expect(ren.sent).toBe(true);
+  // 10. the renewal notice (SEO-L4): the runner's own step sends it
+  // seven days before the period ends (2 Feb), once, to the owner
+  const step = runnerSteps(w.h, w.wiring, "journey")
+    .find((x) => x.id === "renewal-notice")!;
+  const terms = await w.h.ports.store.list(client, "terms");
+  const ownerId = terms.ok ? terms.records[0]!.record.by.userId : "";
+  const owed = async () => {
+    const r = await w.h.ports.notify.list(client, { kind: "user",
+      userId: ownerId, role: "client-owner" });
+    return r.ok ? r.items.filter((x) => x.refersTo.some((k) =>
+      k.startsWith("renewal-"))).length : -1;
+  };
+  w.clock.set(Date.parse("2027-01-12T08:00:00Z"));
+  await step.run();
+  const early = await owed();
+  w.clock.set(Date.parse("2027-01-27T08:00:00Z"));
+  await step.run();
+  await step.run();
+  const ren = await owed();
+  say(`renewal notice for the next period: by the runner's step, `
+    + `${early} 22 days before the end, ${ren} 7 days before it (once)`);
+  expect(early).toBe(0);
+  expect(ren).toBe(1);
   const watch = allOrderWatch(w.h, w.wiring)!;
   const rules = await runOrderRules({ store: w.h.ports.store,
     now: w.h.time.iso } as never, client, watch, rec as never);

@@ -642,6 +642,135 @@
     "msg.delivery": [
       "Your pack is ready: the change set, the guide and the set-up ",
       "steps for your domain and host, in English and Arabic."
+    ],
+    "form.title": "Set up your search work",
+    "form.lead": [
+      "Tell us your site, your sector, where you serve and what you ",
+      "want. We check your site and write the fixes for your ",
+      "approval."
+    ],
+    "form.site": "Your site address",
+    "form.sector": "Your sector",
+    "form.areas": "Where you serve (up to five)",
+    "form.goals": "What you want (up to three)",
+    "form.send": "Save",
+    "form.done": "Saved",
+    "form.doneBody": [
+      "We have your choices. The site check starts once payment is ",
+      "received."
+    ],
+    "form.price": "Your price",
+    "form.month": "a month, paid in advance",
+    "form.pay": "Pay now",
+    "form.payWait": "You can pay once your brief is confirmed.",
+    "form.none": "There is no search order to set up yet.",
+    "form.err.bad-site": "Give the address of your public site.",
+    "form.err.bad-sector": "Choose your sector.",
+    "form.err.no-area": "Choose at least one area.",
+    "form.err.bad-area": "Choose up to five of the areas offered.",
+    "form.err.no-goal": "Choose at least one goal.",
+    "form.err.bad-goal": "Choose up to three of the goals offered.",
+    "form.err.already-filed": "This order is already set up.",
+    "form.err.too-many": "Too many tries. Please wait a little.",
+    "form.err.other": "This could not be saved. Please try again.",
+    "form.sector.food": "Food and drink",
+    "form.sector.retail": "Retail and online shops",
+    "form.sector.health": "Health and clinics",
+    "form.sector.beauty": "Beauty and wellness",
+    "form.sector.property": "Property",
+    "form.sector.education": "Education",
+    "form.sector.hospitality": "Hotels and tourism",
+    "form.sector.automotive": "Cars and workshops",
+    "form.sector.professional": "Professional services",
+    "form.sector.trades": "Home and trade services",
+    "form.sector.technology": "Technology",
+    "form.sector.other": "Something else",
+    "form.area.dubai": "Dubai",
+    "form.area.abu-dhabi": "Abu Dhabi",
+    "form.area.sharjah": "Sharjah",
+    "form.area.ajman": "Ajman",
+    "form.area.umm-al-quwain": "Umm Al Quwain",
+    "form.area.ras-al-khaimah": "Ras Al Khaimah",
+    "form.area.fujairah": "Fujairah",
+    "form.area.al-ain": "Al Ain",
+    "form.area.dubai-marina": "Dubai Marina",
+    "form.area.downtown-dubai": "Downtown Dubai",
+    "form.area.business-bay": "Business Bay",
+    "form.area.jumeirah": "Jumeirah",
+    "form.area.yas-island": "Yas Island",
+    "form.goal.calls": "More phone calls",
+    "form.goal.enquiries": "More enquiries",
+    "form.goal.bookings": "More bookings",
+    "form.goal.orders": "More online orders",
+    "form.goal.footfall": "More visitors to my shop",
+    "form.goal.ai-answers": "Be named in AI answers",
+    "pages.title": "Pages to write",
+    "pages.lead": [
+      "New pages your site needs for the sector, areas and goals you ",
+      "gave us."
+    ],
+    "pages.area.title": "{sector} in {area}",
+    "pages.area.fix": [
+      "Write one page for customers in {area}. Say what you offer, ",
+      "the districts you reach, your address or service area and your ",
+      "opening hours, in English and Arabic."
+    ],
+    "pages.goal.calls.title": "A page that gets the phone ringing",
+    "pages.goal.calls.fix": [
+      "Put your phone number, a call button and your opening hours at ",
+      "the top, with the three questions callers ask first."
+    ],
+    "pages.goal.enquiries.title": "A page that brings enquiries",
+    "pages.goal.enquiries.fix": [
+      "Add a short enquiry form that says when you reply, and answer ",
+      "the questions people ask before they write."
+    ],
+    "pages.goal.bookings.title": "A page that takes bookings",
+    "pages.goal.bookings.fix": [
+      "Show your services, their prices and the free times, with one ",
+      "clear button to book."
+    ],
+    "pages.goal.orders.title": "A page that takes orders",
+    "pages.goal.orders.fix": [
+      "Show what can be ordered, its price, your delivery areas and ",
+      "times, with one clear button to order."
+    ],
+    "pages.goal.footfall.title": "A page that brings people to your shop",
+    "pages.goal.footfall.fix": [
+      "Show your address, a map, your opening hours, where to park ",
+      "and the nearest landmark."
+    ],
+    "pages.goal.ai-answers.title": "A questions and answers page",
+    "pages.goal.ai-answers.fix": [
+      "Answer the ten questions customers ask most. Start each answer ",
+      "with a plain sentence that an AI assistant can quote, and name ",
+      "your business in it."
+    ],
+    "report.gsc.read": [
+      "Google Search Console, {from} to {to}: {clicks} clicks, ",
+      "{impressions} impressions, average position {position}."
+    ],
+    "report.gsc.empty": [
+      "Google Search Console, {from} to {to}: your site has not shown ",
+      "in any search yet."
+    ],
+    "report.gsc.none": [
+      "Google Search Console is not connected, so there are no ",
+      "clicks, impressions or positions to show. Connect it in your ",
+      "account and next month's report will include them."
+    ],
+    "report.gsc.failed": [
+      "Google Search Console is connected but could not be read this ",
+      "month, so no figures are shown. We will try again next month."
+    ],
+    "report.ai.line": [
+      "We put {asked} of your agreed questions to an AI assistant; it ",
+      "named your business in {named}."
+    ],
+    "report.ai.none": "No AI answer check was made this month.",
+    "report.ai.failed": [
+      "The AI answer check could not be made this month, so no result ",
+      "is shown."
     ]
   },
   "logo": {

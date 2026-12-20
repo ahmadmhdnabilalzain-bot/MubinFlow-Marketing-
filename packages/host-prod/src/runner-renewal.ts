@@ -1,7 +1,8 @@
 // The renewal notice's runner step (LEDGER 4ez, 4uo): seven days before
-// a paid social period ends, the client's owner is told the next period
-// awaits their approval. The notice itself charges nothing and sends
-// once for a period (the billing door keeps what it sent); this step
+// a paid period of a monthly service (SEO, social, ads) ends, the
+// client's owner is told the next period awaits their approval. The
+// notice itself charges nothing and sends once for a period (the
+// billing door keeps what it sent); this step
 // only asks, for each client's paid monthly order, with the owner named
 // from the plan approval of that period, else from the accepted terms.
 import { marketingPeriodKey } from "@payroll/contract";
@@ -10,6 +11,11 @@ import { hostServices } from "./services";
 import type { RunnerStep } from "./runner-steps";
 
 const DAYS_BEFORE = 7;
+
+/** The services that run period after period, each told its renewal
+ * the same way: search (SEO and GEO), social and ads. */
+export const RENEWING_SERVICES: readonly string[] = ["organic-social",
+  "paid-social", "search-optimisation", "paid-search", "paid"];
 
 async function ownerOf(h: ProdHost, client: string, period: string):
   Promise<string | undefined> {
@@ -29,7 +35,8 @@ export function renewalStep(h: ProdHost): RunnerStep {
     const ids = await h.ports.store.operatorViewClientIds();
     for (const client of ids.ok ? ids.clients : []) {
       const l = await h.ports.store.list(client, "signup-order",
-        (o) => o.state === "paid" && o.service === "organic-social");
+        (o) => o.state === "paid"
+          && RENEWING_SERVICES.includes(o.service ?? ""));
       for (const o of l.ok ? l.records.map((r) => r.record) : []) {
         const period = marketingPeriodKey(o.period);
         const ownerUserId = await ownerOf(h, client, period);

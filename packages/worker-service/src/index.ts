@@ -28,6 +28,10 @@ export {
 } from "./search-order";
 export type { SocialOrderPorts, SocialRecord } from "./social-order-types";
 export {
+  ANSWER_CHECKS_PER_MONTH, answerCap, figuresOf, noFacts,
+  type AnswerFacts, type ConsoleFacts, type ReportFacts, type SearchPlan,
+} from "./search-report";
+export {
   changeSetOf, packFiles as searchPackFiles, setProblems as searchSetProblems,
   type ChangeSet,
 } from "./search-set";
