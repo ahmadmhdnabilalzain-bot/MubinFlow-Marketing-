@@ -8,6 +8,7 @@ import { pgRecords } from "./kv";
 import { filesIn, loadTools } from "./runner-orders";
 import { searchWiring, type Ask } from "./search-doors";
 import type { RunnerWiring } from "./runner-steps";
+import { logoWiring } from "./logo-wiring";
 
 type Env = Record<string, string | undefined>;
 
@@ -157,7 +158,10 @@ Promise<RunnerWiring> {
     .catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
     out: env.MARKETING_SEARCH_OUT! }), open: openSearch(h) } : undefined;
-  return { env, ...(search ? { search } : {}),
+  const self: { w?: RunnerWiring } = {};
+  const logo = logoWiring(h, () => self.w!, "runner");
+  const wired: RunnerWiring = { env, ...(search ? { search } : {}),
+    logo: logo.machine, jobs: logo.jobs,
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
       tools } } : {}),
     ...(deliver ? { deliver } : {}),
@@ -168,4 +172,6 @@ Promise<RunnerWiring> {
     ...(env.MARKETING_BASE_PATH !== undefined ? { base:
       env.MARKETING_BASE_PATH.replace(/\/+$/, "") } : {}),
     ...(orders ? { orders: withSupportLink(orders, env) } : {}) };
+  self.w = wired;
+  return wired;
 }

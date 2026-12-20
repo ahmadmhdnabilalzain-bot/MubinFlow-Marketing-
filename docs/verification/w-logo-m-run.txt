@@ -1,0 +1,50 @@
+signed up: service logo-identity, order demo-bakery-cdf619-2026-12-20-45d
+unit after the verified payment: {"state":"done","result":{"started":"demo-bakery-cdf619-2026-12-20-45d"}}
+[+0 min] after payment: events: intake > brief-confirmed > paid > routes
+  concepts: c1-1, c1-2, c1-3, c1-4, c1-5 (each labelled: stand-in: no picture is made while visual making is paused (4tr); ready to judge (4ts))
+pick c1-1: {"ok":true}
+change pick to c1-2 at +3: {"ok":true}
+[+4 min] pick window still open: pick:waiting-client
+  events: intake > brief-confirmed > paid > routes > picked > picked
+pick c1-3 at +8 (locked): {"ok":false,"code":"pick-locked","message":"the pick is locked after 5 minutes (4rn)"}
+[+9 min] kit, gates, approval (stand-in seat: ready to judge): kit:done, kit-gates:done, approval:done, review:waiting-client
+  events: intake > brief-confirmed > paid > routes > picked > picked > kit > kit-gates > approved
+change asked on the logo: {"ok":true}
+second change on the logo: {"ok":false,"code":"revision-used","message":"This piece has had its one free revision. We would be glad to make you a new piece instead."}
+[+12 min] the change is made, the kit rebuilt: revise:done, kit:done, kit-gates:done, approval:done, review:waiting-client
+  events: intake > brief-confirmed > paid > routes > picked > picked > kit > kit-gates > approved > revision-asked > revision-made > kit > kit-gates > approved
+scheduler facts: [{"order":"demo-bakery-cdf619-2026-12-20-45d","paid":true,"waiting":true,"approved":false,"roundsUsed":1}]
+[+1512 min] reminder due after 24 hours: 2026-12-08:not-connected, 2026-Q4:not-connected, review:waiting-client
+  events: intake > brief-confirmed > paid > routes > picked > picked > kit > kit-gates > approved > revision-asked > revision-made > kit > kit-gates > approved
+accept: {"ok":true}
+[+1632 min] delivery: 2026-12-08:not-connected, 2026-Q4:not-connected, delivery:done
+  events: intake > brief-confirmed > paid > routes > picked > picked > kit > kit-gates > approved > revision-asked > revision-made > kit > kit-gates > approved > accepted > delivered
+zip logo-kit.zip, 49999 bytes, sha256 e27cdefb27bb275ac7eaa67046bd13098bde734897385fd9dcfa335161195de6
+  files: logo/logo.txt, business-cards/card-1.txt, business-cards/card-2.txt, business-cards/card-3.txt, signature/signature.txt, stamp/round-blue.svg, stamp/round-black.svg, stamp/rect-blue.svg, stamp/rect-black.svg, guide/index.html, guide/godaddy.html, guide/namecheap.html, guide/cloudflare.html, guide/squarespace.html, guide/hostinger.html, guide/porkbun.html, guide/ae.html, guide/netlify.html, guide/vercel.html, guide/cloudflare-pages.html, guide/github-pages.html, guide/cpanel.html, guide/dns.html, guide/https.html, guide/check.html, guide/ar/index.html, guide/ar/godaddy.html, guide/ar/namecheap.html, guide/ar/cloudflare.html, guide/ar/squarespace.html, guide/ar/hostinger.html, guide/ar/porkbun.html, guide/ar/ae.html, guide/ar/netlify.html, guide/ar/vercel.html, guide/ar/cloudflare-pages.html, guide/ar/github-pages.html, guide/ar/cpanel.html, guide/ar/dns.html, guide/ar/https.html, guide/ar/check.html
+mail [preview] logo/demo-bakery-cdf619-2026-12-20-45d/c1-1/preview -> /client/chat?piece=demo-bakery-cdf619-2026-12-20-45d/c1-1: Logo concept 1.1 is ready to look at. Open it to pick it, or tell us what you would change.
+mail [preview] logo/demo-bakery-cdf619-2026-12-20-45d/c1-2/preview -> /client/chat?piece=demo-bakery-cdf619-2026-12-20-45d/c1-2: Logo concept 1.2 is ready to look at. Open it to pick it, or tell us what you would change.
+mail [preview] logo/demo-bakery-cdf619-2026-12-20-45d/c1-3/preview -> /client/chat?piece=demo-bakery-cdf619-2026-12-20-45d/c1-3: Logo concept 1.3 is ready to look at. Open it to pick it, or tell us what you would change.
+mail [preview] logo/demo-bakery-cdf619-2026-12-20-45d/c1-4/preview -> /client/chat?piece=demo-bakery-cdf619-2026-12-20-45d/c1-4: Logo concept 1.4 is ready to look at. Open it to pick it, or tell us what you would change.
+mail [preview] logo/demo-bakery-cdf619-2026-12-20-45d/c1-5/preview -> /client/chat?piece=demo-bakery-cdf619-2026-12-20-45d/c1-5: Logo concept 1.5 is ready to look at. Open it to pick it, or tell us what you would change.
+mail [preview] logo/demo-bakery-cdf619-2026-12-20-45d/card-1/preview/final -> /client/chat?piece=demo-bakery-cdf619-2026-12-20-45d/card-1: Business card draft 1 is ready to look at. Open it to approve it or tell us what to change.
+mail [preview] logo/demo-bakery-cdf619-2026-12-20-45d/card-1/preview/first -> /client/chat?piece=demo-bakery-cdf619-2026-12-20-45d/card-1: Business card draft 1 is ready to look at. Open it to approve it or tell us what to change.
+mail [preview] logo/demo-bakery-cdf619-2026-12-20-45d/card-2/preview/final -> /client/chat?piece=demo-bakery-cdf619-2026-12-20-45d/card-2: Business card draft 2 is ready to look at. Open it to approve it or tell us what to change.
+mail [preview] logo/demo-bakery-cdf619-2026-12-20-45d/card-2/preview/first -> /client/chat?piece=demo-bakery-cdf619-2026-12-20-45d/card-2: Business card draft 2 is ready to look at. Open it to approve it or tell us what to change.
+mail [preview] logo/demo-bakery-cdf619-2026-12-20-45d/card-3/preview/final -> /client/chat?piece=demo-bakery-cdf619-2026-12-20-45d/card-3: Business card draft 3 is ready to look at. Open it to approve it or tell us what to change.
+mail [preview] logo/demo-bakery-cdf619-2026-12-20-45d/card-3/preview/first -> /client/chat?piece=demo-bakery-cdf619-2026-12-20-45d/card-3: Business card draft 3 is ready to look at. Open it to approve it or tell us what to change.
+mail [stage] logo/demo-bakery-cdf619-2026-12-20-45d/delivery -> /client/messages/download/demo-bakery-cdf619-2026-12-20-45d/1: Your logo kit is ready to download. It holds your logo, business cards, email signature, stamp artwork and guides for your domain registrar and host.
+mail [stage] logo/demo-bakery-cdf619-2026-12-20-45d/logo/revising: We are making the change you asked for. You will get the new version to look at.
+mail [stage] logo/demo-bakery-cdf619-2026-12-20-45d/logo/revision-used: Your free change for this piece is used. Another change would be a new piece: tell us if you want one.
+mail [stage] logo/demo-bakery-cdf619-2026-12-20-45d/pick-locked: You can change your pick for 5 minutes. After that it is locked and we start on your kit.
+mail [reminder] logo/demo-bakery-cdf619-2026-12-20-45d/reminder/final -> /client/chat?piece=demo-bakery-cdf619-2026-12-20-45d/kit: Your logo kit is waiting for you. Open it to approve it or tell us what to change. If we hear nothing, we will treat it as approved at the 48-hour mark.
+mail [stage] order/demo-bakery-cdf619-2026-12-20-45d/approval: We are now working on the final check of your kit. Expect it by 2026-12-10.
+mail [stage] order/demo-bakery-cdf619-2026-12-20-45d/delivery: We are now working on the zip with your guides. Expect it by 2026-12-09.
+mail [stage] order/demo-bakery-cdf619-2026-12-20-45d/done: Your logo kit is complete. Thank you for working with us.
+mail [stage] order/demo-bakery-cdf619-2026-12-20-45d/kit: We are now working on your logo, business cards, signature and stamp. Expect it by 2026-12-09.
+mail [stage] order/demo-bakery-cdf619-2026-12-20-45d/kit-gates: We are now working on the checks on your kit. Expect it by 2026-12-11.
+mail [stage] order/demo-bakery-cdf619-2026-12-20-45d/pick: Your turn: please choose the logo concept you like best. We carry on within a day of your reply, and expect to finish by 2026-12-10.
+mail [stage] order/demo-bakery-cdf619-2026-12-20-45d/review: Your turn: please approve your logo kit, or tell us what to change. We carry on within a day of your reply, and expect to finish by 2026-12-09.
+mail [stage] order/demo-bakery-cdf619-2026-12-20-45d/revise: We are now working on the change you asked for. Expect it by 2026-12-10.
+mail [stage] order/demo-bakery-cdf619-2026-12-20-45d/routes: We are now working on your logo concepts. Expect it by 2026-12-08.
+events: intake > brief-confirmed > paid > routes > picked > picked > kit > kit-gates > approved > revision-asked > revision-made > kit > kit-gates > approved > accepted > delivered
+cost: USD 0 (no model call, no picture)
