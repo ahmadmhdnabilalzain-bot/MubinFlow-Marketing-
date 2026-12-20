@@ -1082,8 +1082,8 @@
   "unit": "W-T3",
   "plan": "door attaches full rules and order brief to every call",
   "files": [
-   "tools/lib/agent-door.mjs",
-   "org/agent-door.json"
+   "tools/lib/model-door.mjs",
+   "org/model-door.json"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
