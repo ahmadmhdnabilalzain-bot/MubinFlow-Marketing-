@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T15:23Z
+Updated: 2026-12-20T15:32Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -45,8 +45,9 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
 - If this account stops: in a new session, fetch the five branches
   above, review each against its brief, merge what passes, re-run the
   audit; a branch with no push means re-run that brief.
-- Draft PR #66 (integration to main): package-tests green, quick
-  running at 15:11.
+- Draft PR #66 (integration to main): at 15:32 package-tests green,
+  quick running on da9f34045 (earlier reds were stale generated
+  files, fixed there). FIX-GEN-PRICE has pushed work in progress.
 - fal: key saved on this account's Default environment; the owner
   upgraded the fal plan at 15:20 (balance restored). No fal call is
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
