@@ -15,6 +15,7 @@ import type { Http } from "./http";
 import type { FileLiveInput } from "./live-file";
 import { runAutoLiveCheck, type LiveNotice } from "./live-auto";
 import type { Resolver } from "./resolve-check";
+import { runOrderRules, type OrderWatch } from "./scheduler-orders";
 
 /** The small store the scheduler keeps its own state in. */
 export interface SchedulerRecords {
@@ -41,12 +42,15 @@ export type SchedulerDeps = {
   liveInput(client: string, job: string, domain: string):
   Promise<FileLiveInput | null>;
   http: Http; resolver: Resolver;
+  /** The orders that wait on the client (4rg, 4rm); absent: none. */
+  orders?: OrderWatch;
 };
 
 /** What one run did, for a log line. */
 export type SchedulerReport = { at: string;
   clients: { client: string; reminders: string[];
     live: { job: string; ran: boolean; passed: boolean; why?: string }[];
+    orders: string[];
     sent: string[]; held: string[]; problems: string[] }[] };
 
 const COLLECTION = "live-state";
@@ -119,13 +123,15 @@ export async function runScheduler(d: SchedulerDeps):
   const report: SchedulerReport = { at: d.env.now(), clients: [] };
   for (const client of await d.clients()) {
     const c: SchedulerReport["clients"][number] = { client,
-      reminders: [], live: [], sent: [], held: [], problems: [] };
+      reminders: [], live: [], orders: [], sent: [], held: [], problems: [] };
     report.clients.push(c);
     try {
       const f = await marketingFollowUpTick(d.env, client);
       if (f.ok) c.reminders = f.queued; else c.problems.push(f.message);
       const l = await liveDue(d, client);
       if (l.ok) c.live = l.out;
+      if (d.orders) c.orders = await runOrderRules(d.env, client,
+        d.orders, d.records);
       const s = await marketingSendQueued(d.env, client, d.channel,
         d.emailOf);
       if (s.ok) { c.sent = s.sent; c.held = s.held; }
