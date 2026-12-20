@@ -81,7 +81,8 @@ export function sdkAsk(model = "claude-haiku-5-5", exe?: string):
   // through the knowledge door (LEDGER 4sk): the call names its job, step
   // and role with `withUsage`; its rules and brief go into the system
   return async (system, prompt) => (await gatedCommand({
-    provider: "anthropic", model, estimateUsd: 0.03 }, async (k) => {
+    provider: "anthropic", model, query: prompt, estimateUsd: 0.03 },
+  async (k) => {
     const got = await askOnce(knowledgeSystem(system, k), prompt);
     return { costUsd: got.cost, units: {}, requestId: randomUUID(),
       text: got.text };

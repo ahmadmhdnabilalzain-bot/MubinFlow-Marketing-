@@ -13,6 +13,7 @@
 import { loopConfig, reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
 import { parseReview, jsonOf, sha } from "./gen-loop-record.mjs";
+import { orderAsk } from "./order-context.mjs";
 import { usageContext, withUsage } from "./usage.mjs";
 
 const carried = (segs) => segs.map((s) => `## segment ${s.id}\n${s.text}`)
@@ -37,8 +38,10 @@ async function held(inner, r, first, model) {
 }
 
 async function review(o, pool, models, ctx, said, cost) {
-  const ask = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
-  const a = await withUsage({ ...ctx, step: `${ctx.step}-review` }, () =>
+  const raw = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
+  const ask = orderAsk(raw, o.orderFile);
+  const a = await withUsage({ ...ctx, step: `${ctx.step}-review`,
+    stepKind: "review" }, () =>
     ask({ model: models.review, system: FORM, step: "review",
       task: `${carried(pool.segments)}\n\n--- reply ---\n${said}` }));
   cost.usd += a.costUsd ?? 0;
@@ -97,6 +100,7 @@ async function chat(inner, r, o) {
 }
 
 /** `inner`, with each chat reply on the loop. `o`: { services, config,
+ * orderFile,
  * ask, gate, onRecord }. */
 export function chatSession(inner, o = {}) {
   return { run: (r) => chat(inner, r, o) };
