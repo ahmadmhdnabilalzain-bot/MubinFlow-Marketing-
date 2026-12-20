@@ -14,7 +14,8 @@ export function startLang(raw: string | null | undefined): Locale | null {
  * is signed in goes to their side; anyone else to sign-up, with the
  * place they wanted kept in `next` and the language kept. */
 export function startTarget(o: { signedIn: boolean; operator?: boolean;
-  lang?: string | null; next?: string | null }): string {
+  lang?: string | null | undefined;
+  next?: string | null | undefined }): string {
   const lang = startLang(o.lang);
   if (o.signedIn) {
     const home = o.operator ? "/operator" : safePath(o.next, CLIENT_HOME);

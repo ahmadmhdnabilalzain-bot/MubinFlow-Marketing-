@@ -61,7 +61,7 @@ function swRun(url: string, mode = "cors", method = "GET") {
     { ...ctx, ...ctx.self, self: ctx.self, caches,
       fetch: () => Promise.reject(new Error("off")) });
   let responded = false;
-  listeners.fetch({ request: { url, mode, method },
+  listeners.fetch!({ request: { url, mode, method },
     respondWith: () => { responded = true; } });
   return responded;
 }

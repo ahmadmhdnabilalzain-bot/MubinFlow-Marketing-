@@ -16,7 +16,8 @@ import {
 } from "@payroll/marketing-site-deploy";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
-import { jobAct, jobLiveCheck, jobOf } from "../src/server/data/mine-job";
+import { jobAct, jobOf } from "../src/server/data/mine-job";
+import { autoLiveCheck, buildName } from "../src/server/job-delivery";
 import { payByEvent } from "../tests/pay-by-event";
 import { CLIENT, jobWorld } from "../tests/job-world";
 
@@ -70,17 +71,19 @@ async function main() {
   log("10 launch before the live check", await marketingLaunchProblems(
     env.store, CLIENT, w.job));
   const folder = path.join(process.cwd(), ".live-run-builds");
-  mkdirSync(path.join(folder, "site"), { recursive: true });
+  mkdirSync(path.join(folder, buildName(w.job)), { recursive: true });
   process.env["MARKETING_BUILDS_DIR"] = folder;
   const http = withTimeout(fetchHttp, 20_000);
   const page = await http({ method: "GET",
     url: `https://${domain}/robots.txt`, headers: {} });
-  writeFileSync(path.join(folder, "site", "robots.txt"), page.body);
+  writeFileSync(path.join(folder, buildName(w.job), "robots.txt"),
+    page.body);
   const ips = await systemResolver.a(domain);
   log("11 stand-in site read (GET only)", { domain, status: page.status,
     bytes: page.body.length, a: ips });
-  const live = await jobLiveCheck(w.operator, CLIENT, w.job, form({
-    build: "site", domain, "points-at": ips[0] ?? "", version: "30" }));
+  process.env["MARKETING_SITE_HOST_IP"] = ips[0] ?? "";
+  // the live check runs by itself (4qz): it reads the hosted domain
+  const live = await autoLiveCheck(w.kit, CLIENT, w.job);
   log("12 live check run and filed", live);
   const k = { client: CLIENT, job: w.job, artifact: "website-launch",
     kind: "sign-off" as const, role: "operations-manager", round: 1 };
