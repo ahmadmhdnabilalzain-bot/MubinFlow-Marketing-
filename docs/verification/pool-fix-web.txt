@@ -1,0 +1,29 @@
+FIX-WEB verification, 2026-12-20
+
+Live run (4kg): one website first-screen and service-page copy draft for a
+UAE clinic through the copywriter seat, cap USD 0.50, review hold on.
+
+Command:
+  MF_JOBS_ROOT=<scratch>/jobs node --import tsx tools/claude-seat.mjs
+    --model claude-sonnet-5-5 --task task.md --out draft.md
+    --job INT-fix-web --step web-copy-draft --role copywriter
+Result: refused before any call, nothing spent:
+  judging is held by the owner (4oj, 4ok): ensureReferences not run (no
+  order named; only the owner lifts the hold); rules still unproven: (no
+  owner lift: liftedBy)
+The seat's own drafting goes through `--work`, and org/seat-work.json names
+no row for website copy (rows: reply, logo-making, picture-making). No draft
+exists; the run is not done.
+
+Checks run on the branch (same day):
+  node tools/check-lines.mjs                       ok
+  npm run org                                      ok
+  validate-pack: web-developer, web-library, website-guide, seo-specialist,
+    ai-search, design-foundations, industry-playbooks   all PASS
+  node tools/build-agents.mjs --check              up to date
+  node tools/gen-ui-bans-judge.mjs --check         up to date
+  npm run gen:chk                                  up to date
+  tools/pool-fix-web.test.mjs, seo-geo-standard, seo-geo-gates,
+    seo-geo-all                                    100 pass, 0 fail
+  all 425 tools/*.test.mjs files, before and after: no file fails that
+    passed on the integration branch.
