@@ -310,7 +310,7 @@ function doorOf(c, dir) {
   try {
     const k = assemble(c.role, undefined, { jobsRoot: c.root,
       service: c.services ?? c.service ?? readService(dir),
-      query: c.query, stepKind: c.stepKind,
+      query: c.query, stepKind: c.stepKind, gate: c.gate,
       order: c.order ?? readOrderId(dir) ?? undefined,
       preBrief: c.preBrief });
     if (!k.pool?.segments?.length) throw new DoorRefusal("the call has "

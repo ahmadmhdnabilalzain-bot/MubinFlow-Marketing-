@@ -727,7 +727,7 @@
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 333505
+   "bytes": 333687
   },
   "seo-geo/order-steps": {
    "files": 20,
@@ -38702,9 +38702,9 @@
     "SKILL.md": [
      "Social Media Manager and Content Creator",
      "You decide what a client's social channels show...",
-     "0d555b2bc31580da",
+     "aa50a23535e9bcd2",
      "order-steps",
-     15832
+     15857
     ],
     "checklists": {
      "calendar-review.md": [
@@ -39473,9 +39473,9 @@
      "briefing-conduct.md": [
       "Briefing: how you behave in the meeting",
       "Verified: 2026-12-20",
-      "c4818422b2aace89",
+      "84c1a0d126782a84",
       "order-steps",
-      14322
+      14479
      ],
      "briefing-first-meeting.md": [
       "Briefing: the first meeting, as a coverage map",

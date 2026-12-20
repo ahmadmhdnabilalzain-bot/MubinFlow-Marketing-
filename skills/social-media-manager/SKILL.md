@@ -131,9 +131,9 @@ Director. Paid amplification: PPC Specialist.
 - [Content calendar](playbooks/monthly-calendar.md): the order's calendar.
 - [Video brief](playbooks/video-brief.md): read to brief a reel or short.
 - [Schedule and publish](playbooks/schedule-and-publish.md): campaigns only.
-- [Content package hand-off](playbooks/content-package-handoff.md): the zip.
-- [Scheduling service](playbooks/scheduling-service.md): posting rights only.
-- [Zernio](../zernio/SKILL.md): held (4ic, 4lh); no posting.
+- [Hand-off](playbooks/content-package-handoff.md): zip, only if unconnected.
+- [Scheduling](playbooks/scheduling-service.md): posts via connected accounts.
+- [Zernio](../zernio/SKILL.md): connections; replies are the ads service (4uo).
 - [Sign-off workflow](playbooks/signoff-workflow.md): read before going live.
 - [Community management](playbooks/community-management.md): read to moderate.
 - [Inbox and DMs](playbooks/inbox-and-dms.md): read for messages.

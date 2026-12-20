@@ -86,9 +86,9 @@ function doorTry(ctx, system, task, query) {
  * 0.6 a turn, seen in the pilot). A reply the door's output rules refuse
  * is sent back with the faults, as the app does, up to twice; the
  * breaches ride on the answer. A transport failure is tried again. */
-export async function doorAsk(system, task, step, query) {
+export async function doorAsk(system, task, step, query, gate) {
   const ctx = { job: "INT-w-briefing", step, role: "social-media-manager",
-    service: "social-content" };
+    service: "social-content", gate };
   const breaches = []; let ask = task; let cost = 0;
   for (let i = 1; ; i += 1) {
     try {

@@ -24,6 +24,10 @@ export const SCENARIOS = path.join(ROOT, "evals", "social-briefing",
 export const loadScenarios = (f = SCENARIOS) =>
   JSON.parse(fs.readFileSync(f, "utf8")).scenarios;
 
+/** From this agent message the price step is open (the door's gate); the
+ * first five are never the place for a price. */
+export const PRICE_FROM = 6;
+
 const clean = (t) => t.replace(/^\s*(You|Agent|Client)\s*:\s*/i, "").trim();
 
 /** Plays one persona: the agent speaks first; the chat ends with the
@@ -32,7 +36,8 @@ export async function play(s, asks, { maxTurns = 20 } = {}) {
   const chat = []; const costs = []; const breaches = [];
   for (let n = 1; n <= maxTurns; n += 1) {
     const a = await asks.agent(AGENT_SYSTEM, agentTask(s, chat),
-      `${s.id}-a${n}`, agentTask(s, []));
+      `${s.id}-a${n}`, agentTask(s, []), n < PRICE_FROM ? "briefing"
+        : "briefing-price");
     costs.push(costLine("agent", a.costUsd, EXPECTED[n === 1
       ? "agentFirst" : "agent"]));
     chat.push({ who: "agent", text: clean(a.text) });

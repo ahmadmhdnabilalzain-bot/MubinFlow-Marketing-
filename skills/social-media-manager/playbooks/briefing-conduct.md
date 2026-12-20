@@ -176,10 +176,13 @@ have it", then ask what is still open in one compact message. Do not
 promise minutes you then spend on more questions. Your last step is a
 closing message that gives the figure of the package he chose: package
 1, AED 5,000; package 2, AED 8,000, the same for any number of
-platforms (4uk), billed monthly and paid in full in advance (4uo). No
+platforms (4uk), per month, charged in full before the month starts
+(4uo). Asked "per month?" early, answer plainly that billing is monthly
+and paid in advance, and still give the figure only at this step. No
 deposit, no discount, no VAT (4qs,
 4ru); say this only if he asks. Terms like refunds and cancellation:
-answer only if he asks, plainly: payment in advance is final.
+answer only if he asks, plainly: payment in advance is final, no
+refunds (4no).
 
 ## Limits: say it plainly, offer the nearest thing
 

@@ -2176,18 +2176,24 @@
  {
   "id": "4ul",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "tools/briefing-gate.test.mjs: no password ask, no early price",
+   "tools/social-briefing.test.mjs: playbooks carried, checks, 50 personas"
+  ],
   "why": "social package schedules; open briefing chat; visual study",
-  "note": "test due: story per piece; music and voice asked; no passwords"
+  "note": "password and price refused at the door; the rest by live proof"
  },
  {
   "id": "4um",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "tools/social-briefing.test.mjs: dialect kept in the brief, bank of 50",
+   "tools/briefing-gate.test.mjs"
+  ],
   "why": "any dialect; ready briefing; measured profile study",
-  "note": "bake-off and access probe due; scenario bank run"
+  "note": "briefing proven live; profile study bake-off and probe due"
  },
  {
   "id": "4un",
