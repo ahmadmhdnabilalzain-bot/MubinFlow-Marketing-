@@ -126,3 +126,19 @@ test('the command prints failures and exits 1; a pass exits 0', async () => {
   assert.match(formatReport({ ok: true, gates: 1, gaps: [],
     problems: [] }), /pass/);
 });
+
+test('crawl traps: one plain parameter is not a trap, a sort is', async () => {
+  const f = goodFiles();
+  f['en/about/index.html'] = f['en/about/index.html'].replace('</main>',
+    '<a href="/en/services/?lang=ar">Services in Arabic</a></main>');
+  const r = await run(f);
+  assert.ok(!r.problems.some((p) => p.gate === 'crawl-traps'));
+});
+
+test('anchors: vague link text fails in English and Arabic', async () => {
+  const f = goodFiles();
+  f['ar/about/index.html'] = f['ar/about/index.html'].replace('</main>',
+    '<a href="/ar/services/">اقرأ المزيد</a></main>');
+  const r = await run(f);
+  assert.ok(r.problems.some((p) => p.gate === 'anchors'));
+});

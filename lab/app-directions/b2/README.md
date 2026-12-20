@@ -49,7 +49,7 @@ States: `?state=loading|empty|error|offline` on home, chat and progress;
 
 ## The wordmark and the brand
 
-`mubinflow-wordmark-paper.svg` is copied as it is. Colours are the
+`mubinflow-wordmark-paper.png` is the supplied file drawn as it is. Colours are the
 brand's: space #10151C and #232B36, slates #434C59, #5B6471, #AEB7C4,
 text #F4F6F8, one accent #F7C948.
 
@@ -57,8 +57,9 @@ text #F4F6F8, one accent #F7C948.
 
 Six photographs by Nano Banana 3 on fal (five concept previews and one
 content post), in `art/`. Regenerate with
-`NODE_USE_ENV_PROXY=1 node --import tsx lab/app-directions/b2/make-art.mjs`
-(every call goes through the usage gateway; `share` becomes `art/share.jpg`,
+`NODE_USE_ENV_PROXY=1 node --import tsx lab/app-directions/b2/art.mjs <name> [--ref file]`
+(it calls `makeImage` of `tools/lib/preview-image.mjs`, the flow's picture
+path, and every call goes through the usage gateway; `share` becomes `art/share.jpg`,
 the social share image, cropped to 1200x630)
 (needs `pnpm install` at the repo root). The call goes through the usage
 gateway under job INT-b2-art, capped at USD 8; spend is in

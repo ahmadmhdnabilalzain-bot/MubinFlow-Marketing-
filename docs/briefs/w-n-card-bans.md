@@ -88,4 +88,4 @@ Per claim: command, filed output, live run path, every gap.
 
 ## Part 3: the owner's list, word for word
 
-It is filed with this brief at docs/briefs/w-n-card-bans-list.md.
+It is filed with this brief at docs/briefs/attachments/w-n-card-bans-list.md.

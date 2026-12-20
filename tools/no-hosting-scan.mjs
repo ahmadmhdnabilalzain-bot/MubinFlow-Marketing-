@@ -20,6 +20,9 @@ export const RULES = [
 ];
 /** A line that says we do not host is not an offer. */
 const DENIAL = /\b(?:never|not|no longer|do not|don't|cannot|without)\b/i;
+/** The same in Arabic: a negation word before the verb (no, will not). */
+const DENIAL_AR = /(?:^|[\s"،])(?:و?لا|لن|لم|دون|بدون)\s+\S*(?:نستضيف|استضاف)/;
+
 /** Open items kept in view until their owner clears them: path to the
  * reason. A listed file is still reported, under `pending`. */
 export const PENDING = {
@@ -48,7 +51,9 @@ export function scanNoHosting(root, dirs = DIRS) {
       .split('\n');
     lines.forEach((text, i) => {
       for (const [rule, re] of RULES) {
-        if (re.test(text) && !(rule !== 'arabic' && DENIAL.test(text))) {
+        const denied = rule === 'arabic' ? DENIAL_AR.test(text)
+          : DENIAL.test(text);
+        if (re.test(text) && !denied) {
           found.push({ file: rel, line: i + 1, rule, text: text.trim() });
         }
       }

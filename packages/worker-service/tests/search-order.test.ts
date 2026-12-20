@@ -4,6 +4,7 @@ import {
   clientStep, newOrder, nextStep, SEARCH_STEPS, tick,
   type SearchOrder, type SearchPorts,
 } from "../src/search-order";
+import { clientApprove } from "../src/search-client";
 import type { Approval, FindingIn } from "../src/search-set";
 
 const approvals = JSON.parse(readFileSync(new URL(
@@ -32,6 +33,13 @@ SearchPorts => ({
   store: async () => undefined,
   report: async () => "report made",
 });
+/** Runs to the client's preview, approves it, and runs on. */
+const approved = async (o: SearchOrder, p = ports()) => {
+  const r = await tick(o, p, "2026-12-20", rules);
+  expect(r.waitingFor).toBe("client-approval");
+  expect(clientApprove(o).ok).toBe(true);
+  return tick(o, p, "2026-12-20", rules);
+};
 const paidOrder = (monthly = false): SearchOrder => {
   const o = newOrder("S-1", "c1", "https://client.example/", monthly);
   expect(clientStep(o, "brief").ok).toBe(true);
@@ -49,7 +57,7 @@ describe("the search order", () => {
   });
   it("runs from payment to the hand-over with no one else", async () => {
     const o = paidOrder();
-    const r = await tick(o, ports(), "2026-12-20", rules);
+    const r = await approved(o);
     expect(r.waitingFor).toBeNull();
     expect(o.done).toContain("handover");
     expect(o.done).not.toContain("monthly-report");
@@ -64,7 +72,7 @@ describe("the search order", () => {
   });
   it("runs the monthly report only when it was sold", async () => {
     const o = paidOrder(true);
-    await tick(o, ports(), "2026-12-20", rules);
+    await approved(o);
     expect(o.done).toContain("monthly-report");
     expect(o.log).toContain("report made");
   });
@@ -98,7 +106,7 @@ describe("planted faults", () => {
   it("a return goes back to the change set; after two the escalation "
     + "seat decides", async () => {
     const o = paidOrder();
-    await tick(o, ports(["returned", "returned", "approved"]), "d", rules);
+    await approved(o, ports(["returned", "returned", "approved"]));
     expect(o.returns).toBe(2);
     expect(o.set?.approval?.seat).toBe(rules.escalateTo);
     expect(o.done).toContain("handover");
@@ -113,7 +121,7 @@ describe("planted faults", () => {
   it("no hand-over without an approved set", async () => {
     const o = paidOrder();
     o.done.push("audit-technical", "audit-onpage", "audit-local",
-      "audit-geo", "change-set", "approval");
+      "audit-geo", "change-set", "approval", "preview", "client-approval");
     await tick(o, ports(), "d", rules);
     expect(o.done).not.toContain("handover");
     expect(o.log.join()).toMatch(/before the change set is approved/);

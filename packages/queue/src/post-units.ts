@@ -13,7 +13,7 @@ export const POST_QUEUE_SETTINGS: QueueSettings = { ...QUEUE_DEFAULTS,
 
 export type PostPayload = { piece: string; platform: string;
   accountId: string; publishAt: string; fingerprint: string;
-  caption: string };
+  caption: string; order: string; attempt: number };
 
 /** The unit that sends one approved post; only built for a post the
  * gate cleared, and keyed so it exists once. */
@@ -22,8 +22,10 @@ export function postUnitOf(client: string, p: PostPayload, nowMs: number):
   if (!client || !p.piece || !p.accountId) {
     throw new Error("a post unit needs a client, a piece and an account");
   }
-  return { id: `post-${client}-${p.piece}-${p.accountId}`.slice(0, 120),
+  return { id: `post-${client}-${p.order}-${p.piece}-${p.attempt}`
+    .slice(0, 120),
     client, kind: POST_KIND, priority: PRIORITY.person,
-    uniqueKey: `post:${p.piece}:${p.accountId}`, payload: p,
+    uniqueKey: `post:${p.order}:${p.piece}:${p.accountId}:${p.attempt}`,
+    payload: p,
     notBeforeMs: nowMs };
 }

@@ -1,0 +1,24 @@
+W-G5 (LEDGER 4sy, 4rw, 4ry, 4rx): the SEO service's client steps.
+$ journey tests (SEO-10 to SEO-13)
+ Test Files  1 passed (1)
+      Tests  4 passed | 4 skipped (8)
+
+$ worker-service tests
+ Test Files  4 passed (4)
+      Tests  41 passed (41)
+
+$ node tools/workflow-gaps.mjs
+seo-geo            open   4  proven  14
+all                open  47  proven  59
+
+$ whole worker-service suite: 27 files passed, 177 tests passed, 1 skipped.
+$ contract marketing-client-arabic: 6 passed.
+$ tools: arabic-gate, workflow-gaps, arabic-seats, arabic-apply: 21 passed.
+Known, not mine: the first test of tests/journeys/seo-geo.test.ts
+("runs from sign-up on, or names the missing step", EN and AR) fails the
+same way before and after this change (checked with git stash).
+Gaps: the real doors of the client app (the page that shows the preview
+and the buttons that call recordClientAct) are not built; the machine,
+the job, the outbox and the zip are. Silence is applied here with the
+engine's own windows because seo-change-set is not a piece document in
+the engine (its lifecycle row says clientApproval none).
