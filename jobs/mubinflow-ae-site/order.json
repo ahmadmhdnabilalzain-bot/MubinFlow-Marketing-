@@ -198,9 +198,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-20T10:39:12.280+04:00",
-      "finished": "2026-12-20T10:42:02.318+04:00",
-      "costUsd": 0.786752,
+      "started": "2026-12-20T10:55:55.327+04:00",
+      "finished": "2026-12-20T10:58:07.696+04:00",
+      "costUsd": 0.667485,
       "orderFileVersion": 1
     },
     {
@@ -215,11 +215,11 @@
       "findings": 0,
       "points": [],
       "returns": 0,
-      "decidedBy": null,
+      "decidedBy": "account-manager",
       "done": true,
-      "started": "2026-12-20T10:42:02.451+04:00",
-      "finished": "2026-12-20T10:42:21.110+04:00",
-      "costUsd": 0.262475,
+      "started": "2026-12-20T10:58:07.852+04:00",
+      "finished": "2026-12-20T10:58:25.478+04:00",
+      "costUsd": 0.210144,
       "orderFileVersion": 1,
       "verdict": "approved"
     }
@@ -250,8 +250,8 @@
   "awaiting": [
     {
       "artifact": "client-brief",
-      "version": 5,
-      "since": "2026-12-20T10:42:21.128+04:00",
+      "version": 6,
+      "since": "2026-12-20T10:58:25.490+04:00",
       "doc": "jobs/mubinflow-ae-site/docs/client-brief.json"
     }
   ],
@@ -303,6 +303,13 @@
       "version": 1,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-42-21-120Z-client-brief.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-42-21-120Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-20T06:58:25.485Z",
+      "artifact": "client-brief",
+      "version": 5,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-58-25-485Z-client-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-58-25-485Z-client-brief.records.json"
     }
   ],
   "amendments": [
@@ -496,6 +503,28 @@
           "was": "Privacy and Terms carried over as they are"
         }
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "project management is half way built; factories almost built; \"its live of course\" (Insurance Brokers); \"for content written, the agents should upgrade.\"; \"for websites to me horizonx has the strongest library and kits and models\" (LEDGER 4te, 4tf, 4tg, 4th, 4tl)",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Product pages: our copy team writes every product page; facts come only from the filed order materials (the MubinFlow product repository, project.management and the factories repository), with names stripped. This closes the open item product-text (LEDGER 4te, 4tf, 4tg, 4th)"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Privacy and Terms: re-edited for language only, keeping their legal substance; the owner is the managing director; nothing is drafted beyond the existing substance. This closes the open item legal-text (LEDGER 4te)"
+        },
+        {
+          "kind": "service",
+          "action": "add",
+          "name": "Benchmark: horizonx.so is the website bar and the main aspirational benchmark, not only a taste reference (LEDGER 4tl)"
+        }
+      ]
     }
   ],
   "spend": {
@@ -684,6 +713,16 @@
       "ledger": "4tf",
       "commit": "58e0daba1c738371748c76dde2a15c126eb2f336",
       "sha256": "d6d01c9887eb8c46036413842882e243eedebbdf4436ca1c22c597183637a902"
+    }
+  ],
+  "approvals": [
+    {
+      "kind": "approval",
+      "artifact": "client-brief",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-20T10:58:25.490+04:00"
     }
   ]
 }

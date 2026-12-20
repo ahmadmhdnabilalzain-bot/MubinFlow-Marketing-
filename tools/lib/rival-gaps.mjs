@@ -93,6 +93,9 @@ export function rowProblems(row, known) {
   const a = row.aspect, c = row.capability;
   if (str(a) === str(c)) p.push(`${at}: give an aspect or a capability`);
   if (str(a) && !ASPECTS.includes(a)) p.push(`${at}: aspect ${a}`);
+  if (JSON.stringify(row).includes('effects-verdicts')) {
+    p.push(`${at}: cites org/effects-verdicts.json, which is void (4tl)`);
+  }
   const t = row.theirBest;
   if (!t || !str(t.url) || !str(t.what) || !str(t.evidence)) {
     p.push(`${at}: theirBest needs url, what and evidence`);

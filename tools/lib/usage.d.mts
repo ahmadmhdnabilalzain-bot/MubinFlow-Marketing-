@@ -49,6 +49,7 @@ export function gatedCommand<T extends { costUsd: number; units?: object;
 /** What the knowledge door hands a call (LEDGER 4sk): the text to put
  * into its system prompt, and the record of what it carries. */
 export type DoorKnowledge = { agent: string; text: string;
+  prefix: string; tail: string;
   packs: { id: string; sha256: string }[];
   rules: { version: string; modules: { id: string; sha256: string }[] } };
 export function proxyProblem(provider: string, env?: Record<string, string | undefined>, f?: unknown): string | null;

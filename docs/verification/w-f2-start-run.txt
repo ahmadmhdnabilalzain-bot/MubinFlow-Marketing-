@@ -1,12 +1,19 @@
  RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/host-prod
- ✓ tests/order-start.test.ts > 4rp: a verified payment starts the order at once > queues a start unit for a paid service order, once, and the worker runs it 1945ms
- ✓ tests/order-start.test.ts > 4rp: a verified payment starts the order at once > with no order runner joined the kind ends as not connected, never as a failure 69ms
- ✓ tests/order-start.test.ts > 4rp: a verified payment starts the order at once > the call-back of a paid service order puts the start unit, and a forged one does not 142ms
- ✓ tests/order-machines.test.ts > a signed paid event reaches each order machine > website: the payment reaches order.json and the build step runs 2380ms
- ✓ tests/order-machines.test.ts > a signed paid event reaches each order machine > social: the payment runs the first set 74ms
- ✓ tests/order-machines.test.ts > a signed paid event reaches each order machine > search: the payment is recorded and the first audit runs 55ms
- ✓ tests/order-machines.test.ts > a signed paid event reaches each order machine > logo: a hook is named; with none joined the unit ends as not connected, and a joined machine is called 123ms
- Test Files  2 passed (2)
-      Tests  7 passed (7)
-   Start at  06:30:01
-   Duration  6.33s (tests 40%, import 31%, transform 29%)
+ ✓ tests/order-start.test.ts > 4rp: a verified payment starts the order at once > queues a start unit for a paid service order, once, and the worker runs it 3134ms
+ ✓ tests/runner-orders.test.ts > a verified payment > is put on the order once, however often it is told 3145ms
+ ✓ tests/order-start.test.ts > 4rp: a verified payment starts the order at once > with no order runner joined the kind ends as not connected, never as a failure 78ms
+ ✓ tests/runner-orders.test.ts > a verified payment > another client's order is never touched 67ms
+ ✓ tests/runner-orders.test.ts > a real order id, which is never the client's id > is found by the order id its file carries 58ms
+ ✓ tests/runner-orders.test.ts > a real order id, which is never the client's id > is found in a file that names no order yet, if it is the only one 87ms
+ ✓ tests/order-start.test.ts > 4rp: a verified payment starts the order at once > the call-back of a paid service order puts the start unit, and a forged one does not 189ms
+ ✓ tests/runner-orders.test.ts > a real order id, which is never the client's id > never lands on another order's file 68ms
+ ✓ tests/runner-orders.test.ts > a page's place in the zip > maps an address to a file 0ms
+ ✓ tests/order-machines.test.ts > a signed paid event reaches each order machine > website: the payment reaches order.json and the build step runs 3466ms
+ ✓ tests/order-machines.test.ts > a signed paid event reaches each order machine > website: the concept step waits for payment and runs after it, with the order's real id (never the client's) 146ms
+ ✓ tests/order-machines.test.ts > a signed paid event reaches each order machine > social: the payment runs the first set 85ms
+ ✓ tests/order-machines.test.ts > a signed paid event reaches each order machine > search: the payment is recorded and the first audit runs 58ms
+ ✓ tests/order-machines.test.ts > a signed paid event reaches each order machine > logo: a hook is named; with none joined the unit ends as not connected, and a joined machine is called 164ms
+ Test Files  3 passed (3)
+      Tests  14 passed (14)
+   Start at  06:56:10
+   Duration  8.09s (tests 47%, import 27%, transform 26%)

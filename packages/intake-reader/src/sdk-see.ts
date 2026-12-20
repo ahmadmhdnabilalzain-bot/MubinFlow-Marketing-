@@ -8,9 +8,10 @@ import path from "node:path";
 import {
   query, type SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
-import { cleanEnv } from "@payroll/marketing-runner";
+import { randomUUID } from "node:crypto";
+import { cleanEnv, knowledgeSystem } from "@payroll/marketing-runner";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
-import type { See, SeeRequest } from "./types";
+import type { See, SeeReply, SeeRequest } from "./types";
 
 type Block = Record<string, unknown>;
 
@@ -42,23 +43,16 @@ function mainModel(use: unknown, fallback: string): string {
 
 /** The model that sees, over the signed-in client. */
 export function sdkSee(model = "claude-sonnet-5-5", exe?: string): See {
-  // through the knowledge door (LEDGER 4sk, 4su): packs, rules and the
-  // signed brief go into the call, and the usage gateway meters it
-  return async (r) => {
-    let end!: Awaited<ReturnType<See>>;
-    await gatedCommand({ provider: "anthropic", model,
-      estimateUsd: 0.08 }, async (k: { text: string }) => {
-      end = await seeOnce({ ...r, system: `${r.system}\n\n${k.text}` },
-        model, exe);
-      return { costUsd: end.costMicros / 1e6, units: {} };
-    });
-    return end;
-  };
-}
-
-async function seeOnce(r: SeeRequest, model: string, exe?: string):
-Promise<{ text: string; model: string; costMicros: number }> {
-  {
+  // through the knowledge door (LEDGER 4sk): the call names its job, step
+  // and role with `withUsage`; its rules and brief go into the system
+  return (r) => gatedCommand({ provider: "anthropic", model,
+    estimateUsd: 0.15 }, async (k) => {
+    const got = await seeOnce({ ...r,
+      system: knowledgeSystem(r.system, k) });
+    return { costUsd: got.costMicros / 1_000_000, units: {},
+      requestId: randomUUID(), ...got };
+  });
+  async function seeOnce(r: SeeRequest): Promise<SeeReply> {
     const home = mkdtempSync(path.join(tmpdir(), "reader-home-"));
     const abort = new AbortController();
     r.signal.addEventListener("abort", () => abort.abort());
