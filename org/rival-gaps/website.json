@@ -3388,7 +3388,12 @@
    "ours": "none",
    "gap": "Web apps are not a launch service; lead to confirm scope.",
    "unit": "W-EDIT client editing and AI edits",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4ue",
+    "kind": "owner-exception",
+    "why": "Owner (4ue): web apps are not a launch service (4rw)."
+   }
   },
   {
    "id": "website.lovable.cap24",
@@ -3588,7 +3593,12 @@
    "ours": "none",
    "gap": "Not needed; note the product is ending 1 Feb 2027.",
    "unit": "W-SHOW whole-site bar of the showcase studios",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4ue",
+    "kind": "owner-exception",
+    "why": "Owner (4ue): a tool for leaving a product that ends 1 Feb 2027."
+   }
   },
   {
    "id": "website.wix.cap32",
@@ -3877,7 +3887,12 @@
    "ours": "none",
    "gap": "Not in 4so; lead to recommend an owner exception.",
    "unit": "W-COMMERCE shop, booking, forms, blog on the site",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4ue",
+    "kind": "owner-exception",
+    "why": "Owner (4ue): no templates or sector packs (as 4tj)."
+   }
   },
   {
    "id": "website.wix.cap44",
@@ -3955,7 +3970,12 @@
    "ours": "none",
    "gap": "Not a client service; confirm not needed.",
    "unit": "lead: price list (4ro)",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4ue",
+    "kind": "owner-exception",
+    "why": "Owner (4ue): no reseller or enterprise plans; we sell direct."
+   }
   },
   {
    "id": "website.horizonx.cap47",

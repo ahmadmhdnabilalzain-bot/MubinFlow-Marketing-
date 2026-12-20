@@ -2097,9 +2097,10 @@
  {
   "id": "4ue",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "Four rival rows are owner exceptions (4ue ground).",
-  "note": "rival-gaps.mjs to accept 4ue for those four ids only."
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "Four rival rows are owner exceptions; 4ue is for those ids only."
  }
 ]

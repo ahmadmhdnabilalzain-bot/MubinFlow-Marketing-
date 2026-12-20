@@ -27,6 +27,10 @@ export const EXCEPTIONS_4TJ = ['templates'];
  * is not skipped: its row says `clientService: true`. */
 export const EXCEPTIONS_4TK = ['game-assets', 'courses', 'labs',
   'newsletter'];
+/** The owner's four exceptions (4ue): these ids only, nothing else. */
+export const EXCEPTIONS_4UE = ['owner-exception'];
+export const IDS_4UE = ['website.wix.cap43', 'website.lovable.cap23',
+  'website.wix.cap46', 'website.figma.cap31'];
 const SKIPPED = new RegExp('game assets?|weapons|sprites|courses?|\\blabs?\\b'
   + '|newsletters?', 'i');
 export function isSkippedRow(row) {
@@ -114,18 +118,24 @@ export function rowProblems(row, known) {
     p.push(`${at}: status exception and an exception go together`);
   }
   const kinds = { '4so': EXCEPTIONS, '4ti': EXCEPTIONS_4TI,
-    '4tj': EXCEPTIONS_4TJ, '4tk': EXCEPTIONS_4TK }[x?.ledger];
+    '4tj': EXCEPTIONS_4TJ, '4tk': EXCEPTIONS_4TK,
+    '4ue': EXCEPTIONS_4UE }[x?.ledger];
   if (x !== undefined && (!kinds || !kinds.includes(x.kind)
     || !str(x.why))) {
-    p.push(`${at}: an exception names 4so, 4ti, 4tj or 4tk, a kind and why`);
+    p.push(`${at}: an exception names 4so, 4ti, 4tj, 4tk or 4ue,`
+      + ' a kind and why');
   }
-  if (isSkippedRow(row) && x?.ledger !== '4tk') {
+  if (x?.ledger === '4ue' && !IDS_4UE.includes(row.id)) {
+    p.push(`${at}: 4ue covers only ${IDS_4UE.join(', ')}`);
+  }
+  const o = x?.ledger === '4ue' && IDS_4UE.includes(row.id);
+  if (isSkippedRow(row) && x?.ledger !== '4tk' && !o) {
     p.push(`${at}: game assets, courses, labs, newsletter: 4tk exception`);
   }
-  if (isTemplateRow(row) && x?.ledger !== '4tj') {
+  if (isTemplateRow(row) && x?.ledger !== '4tj' && !o) {
     p.push(`${at}: templates and ready-made sites are a 4tj exception`);
   }
-  if (isAssistantApp(row) && x?.ledger !== '4ti') {
+  if (isAssistantApp(row) && x?.ledger !== '4ti' && !o) {
     p.push(`${at}: an assistant or Figma app must be a 4ti exception`);
   }
   return p;
