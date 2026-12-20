@@ -8,6 +8,8 @@ export type UsageCaller = {
    * (LEDGER 4tz). */
   service?: string | readonly string[] | undefined;
   services?: readonly string[] | undefined;
+  /** Words of the task, for the pool's passages; the step kind. */
+  query?: string | undefined; stepKind?: string | undefined;
   /** The kind of step (the loop's record). */
   kind?: string | undefined;
   /** The call makes the brief, so it may go without one (4su). */

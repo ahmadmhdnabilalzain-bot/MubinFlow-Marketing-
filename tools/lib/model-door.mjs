@@ -16,6 +16,7 @@ import { materialsText } from "./order-materials.mjs";
 import { open as openSegment, openPool, mapAt, PoolRefusal,
   SERVICES } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
+import { retrieve, passageBlock } from "./pool-retrieve.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.join(HERE, "..", "..");
@@ -145,13 +146,23 @@ export function poolNotice(services, root = REPO) {
   return lines.join("\n");
 }
 
-/** The rules segments of the services, whole: unique files, in the
- * services' order. */
+/** The pool record of a service's carried order steps. */
+function stepSegment(service, root) {
+  return openPool({ services: [service] }, { root, segment: "order-steps" })
+    .segments[0];
+}
+
+/** What every call of these services carries whole: the rules, then
+ * the order steps (routes, rounds, sequences); unique files, in the
+ * services' order. An item that binds other services only is cut. */
 function ruleFiles(services, root) {
   const seen = new Map();
-  for (const s of services) {
-    for (const f of openSegment(s, "rules", { root, text: true }).files) {
-      if (f.inline && !seen.has(f.path)) seen.set(f.path, f);
+  for (const seg of ["rules", "order-steps"]) {
+    for (const s of services) {
+      for (const f of openSegment(s, seg, { root, text: true,
+        scope: services }).files) {
+        if (f.inline && !seen.has(f.path)) seen.set(f.path, f);
+      }
     }
   }
   return [...seen.values()];
@@ -258,6 +269,7 @@ export function assemble(role, root = REPO, opts = {}) {
     modules: mods.map((x) => ({ id: x.m.id,
       sha256: x.hash.slice(0, 12) })) };
   const pool = openPool({ services }, { root });
+  pool.segments.push(...services.map((s) => stepSegment(s, root)));
   // The stable part first, so a call can cache it: the rules (the same
   // for every agent, in the registry's order), then the order's brief
   // (the same for every agent on the order); the agent's own pack list
@@ -267,9 +279,16 @@ export function assemble(role, root = REPO, opts = {}) {
     ...mods.filter((x) => x.text && !x.dup).flatMap((x) => [
       `### ${x.m.id}`, x.text, ""]), poolNotice(services, root), "",
     ...(brief?.text ? [brief.text, ""] : [])].join("\n");
+  // the passages of this task come after the stable prefix, so the
+  // prefix stays one cacheable block (4tz); their ids go on the record
+  const passages = opts.query ? retrieve({ services, role: agent,
+    kind: opts.stepKind, query: opts.query, root }) : [];
+  if (passages.length) pool.passages = passages.map((p) => ({ id: p.id,
+    sha: p.sha }));
   const tail = ["## Your knowledge packs", "", packs.map((p) =>
-    `- ${p.id} (${p.sha256})`).join("\n")].join("\n");
-  return { agent, packs, rules, pool, prefix, tail,
+    `- ${p.id} (${p.sha256})`).join("\n"), "",
+  passageBlock(passages)].join("\n").trimEnd();
+  return { agent, packs, rules, pool, prefix, tail, passages,
     text: `${prefix}\n${tail}`,
     ...(brief ? { brief: brief.pending ? { pending: true }
       : { sha256: brief.sha256, version: brief.version,

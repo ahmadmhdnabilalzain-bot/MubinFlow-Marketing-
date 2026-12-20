@@ -81,7 +81,7 @@ const warmth = (k) => ({ prefix: k.prefix, warm: isWarm(k.prefix) });
 export async function claudeAsk({ model, system = "", task, files = [] }) {
   const alias = aliasOf(model);
   const content = contentOf(task, files);
-  return gatedCommand({ provider: "anthropic", model,
+  return gatedCommand({ provider: "anthropic", model, query: task,
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
       task, files.length, warmth(k)) }, async (k) => {
     const full = withKnowledge(system, k);

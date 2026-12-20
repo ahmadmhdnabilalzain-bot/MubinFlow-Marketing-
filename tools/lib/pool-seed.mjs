@@ -15,13 +15,25 @@ const std = (n, services, segment) => ({ match: `docs/standards/${n}`,
   services, ...(segment ? { segment } : {}) });
 const VIS = [W, L, S, C, U];
 
+// What an order does, step by step: the service's own pack card and the
+// playbooks that open, present, round, hand over (LEDGER 4tz). Carried
+// whole by every call of the service (`inline: true`).
+const STEP = ["(^|/)SKILL\\.md$|/playbooks/",
+  "[^/]*(open|kickoff|brief|present|",
+  "route|concept|field|round|revision|",
+  "hand-?over|accept|deliver|approv|",
+  "schedule|calendar|order|step|plan)",
+  "[^/]*\\.md$"];
+const steps = (n, services) => ({ match: `skills/${n}`, pattern: STEP,
+  services, segment: "order-steps", inline: true });
+
 export const SOURCES = [
-  pack("account-manager", ALL, "order-steps"),
-  pack("client-onboarding", ALL, "order-steps"),
-  pack("project-manager", ALL, "order-steps"),
-  pack("operations-manager", ALL, "order-steps"),
-  pack("costing-analyst", ALL, "order-steps"),
-  pack("managing-director", ALL, "order-steps"),
+  pack("account-manager", ALL),
+  pack("client-onboarding", ALL),
+  pack("project-manager", ALL),
+  pack("operations-manager", ALL),
+  pack("costing-analyst", ALL),
+  pack("managing-director", ALL),
   pack("studio-catalogue", ALL), pack("arabic-editor", ALL),
   pack("compliance", ALL), pack("gulf-reader", ALL),
   pack("industry-playbooks", ALL), pack("uae-market", ALL),
@@ -32,6 +44,14 @@ export const SOURCES = [
   { match: "org/mistakes-of-agents.json", services: ALL,
     segment: "rules", inline: false },
   { match: "org/product-names.json", services: ALL, segment: "rules" },
+  { match: "skills/client-onboarding/frameworks/scope-and-rounds",
+    services: ALL, segment: "order-steps", inline: true },
+  steps("logo-designer", [L]), steps("business-kit-designer", [L]),
+  steps("web-developer", [W]), steps("website-guide", [W]),
+  steps("seo-specialist", [G, W]), steps("ai-search", [G, W]),
+  steps("social-media-manager", [S, C]), steps("zernio", [C]),
+  steps("marketing-strategist", [C, S]), steps("video-production", [U, S]),
+  steps("film-producer", [U]), steps("film-editor", [U]),
   pack("taste", ALL),
   { match: "skills/taste/library/cards", services: [L] },
   { match: "skills/taste/library/logos", services: [L] },
@@ -67,7 +87,7 @@ export const SOURCES = [
   std("app-design", [W, C], "rules"),
   std("creative-director-matrix-part-2", ALL, "rules"),
   std("video-sheets", [U, S], "rules"),
-  std("hand-offs", ALL, "order-steps"),
+  ({ ...std("hand-offs", ALL, "order-steps"), inline: true }),
   std("automated-review", ALL, "review-bar"),
   std("skill-matrix-logo", [L], "craft"),
   std("skill-matrix-business-kit-designer", [L], "craft"),

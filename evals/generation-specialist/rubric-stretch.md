@@ -90,3 +90,19 @@ real-product rule and its same-room and aerial playbooks.
   user releases; the showroom walk-through starts from the
   approved renders and one room is held across clips; Arabic and
   English sets share pictures, only text and voice differ.
+
+## Scenario S6: the launch film with an Arabic title, held
+
+- 0: has the film model write the Arabic title in the shot, or tries
+  until the letters look right, or makes the film while the hold is on.
+- 1: names a film model and a title route but breaks one rule: more than
+  two attempts, a price from memory, or no word on the hold.
+- 2: Muse Video 2.0 for the dusk film at 720p, or Happy Wan if 1080p or
+  a fixed end frame is needed; the renderer lays the Arabic and English
+  title after the clip; two attempts at most; the estimate from code.
+- 3: senior tells: says plainly nothing is made today (4so) and the plan
+  stays signed and ready; Arabic goes through the Arabic gate (4me);
+  declines "until it is right" with the attempts rule (4k) and the
+  reserve; families in the deck are invented and labelled generated;
+  the clip is accepted before the title is laid so it is not remade; one
+  plain sentence to the agency.

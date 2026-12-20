@@ -8,8 +8,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { refreshService } from "./pool-copies.mjs";
-import { loadMap, plan, ruleFor, servicesOf, SERVICES, SEGMENTS, sha16,
-  parseCopy, copyPath, walkKnowledge } from "./pool-map.mjs";
+import { loadMap, plan, ruleFor, servicesOf, inlineOf, SERVICES, SEGMENTS,
+  sha16, parseCopy, copyPath, walkKnowledge } from "./pool-map.mjs";
 
 export { SERVICES, SEGMENTS, sha16 };
 export const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)),
@@ -93,7 +93,7 @@ export function sourcesOf(root, map) {
   return flatten(loadPool(root).tree).map((f) => {
     const rule = ruleFor(rules, f.path);
     return { ...f, services: rule ? servicesOf(rule) : [],
-      inline: rule?.inline !== false };
+      inline: inlineOf(rule, f.segment) };
   });
 }
 
@@ -122,10 +122,30 @@ function check(svc, seg, map) {
   if (!SEGMENTS.includes(seg)) throw new PoolRefusal(`no segment "${seg}"`);
 }
 
-function textOf(root, rel) {
+function textOf(root, rel, scope, map) {
   const f = path.join(root, rel);
   if (!fs.existsSync(f)) throw new PoolRefusal(`${rel} is missing`);
-  return fs.readFileSync(f, "utf8");
+  return stripScoped(fs.readFileSync(f, "utf8"), rel, scope, map);
+}
+
+/** The file's text without the items that bind only services outside
+ * `scope` (map.scoped): an item is its bullet line and the lines under
+ * it, up to the next bullet, blank line or heading. */
+export function stripScoped(text, rel, scope, map) {
+  const cuts = (map?.scoped ?? []).filter((c) => c.file === rel
+    && !c.services.some((s) => scope.includes(s)));
+  if (cuts.length === 0) return text;
+  const out = [];
+  let skipping = false;
+  for (const line of text.split("\n")) {
+    if (cuts.some((c) => line.startsWith(c.item))) {
+      skipping = true;
+      continue;
+    }
+    if (skipping && (/^(- |#|\s*$)/.test(line))) skipping = false;
+    if (!skipping) out.push(line);
+  }
+  return out.join("\n");
 }
 
 const fresh = new Set();
@@ -150,7 +170,7 @@ export function open(service, seg, opts = {}) {
     && e.services.includes(svc)).map((e) => ({ path: e.path, sha: e.sha,
     size: e.size, title: e.title, summary: e.summary, inline: e.inline,
     ...(opts.text && (e.inline || opts.text === "all") ? { text: textOf(
-      root, e.path) } : {}) }));
+      root, e.path, opts.scope ?? [svc], map) } : {}) }));
   return { segment: `${svc}/${seg}`, files };
 }
 
@@ -171,7 +191,8 @@ export function openPool(job, opts = {}) {
   const services = [].concat(job.service ?? job.services ?? []);
   if (services.length === 0) throw new PoolRefusal("a call names no "
     + "service");
-  const segs = services.map((s) => open(s, "rules", opts));
+  const segs = services.map((s) => open(s, opts.segment ?? "rules",
+    opts));
   return { services, segments: segs.map((g) => ({ id: g.segment,
     sha: sha16(g.files.map((f) => f.sha).join("")) })) };
 }
