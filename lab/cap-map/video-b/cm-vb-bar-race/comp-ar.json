@@ -1,0 +1,164 @@
+{
+  "title": "Bar race proof ar",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 150
+  },
+  "safe": {
+    "top": 269,
+    "bottom": 672,
+    "left": 65,
+    "right": 65
+  },
+  "fonts": [
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 400,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSans-Regular.woff2"
+    },
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 700,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSans-Bold.woff2"
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 400,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSansArabic-Regular.woff2",
+      "scale": 1.17
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 700,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSansArabic-Bold.woff2",
+      "scale": 1.17
+    }
+  ],
+  "sources": [
+    {
+      "id": "scene",
+      "kind": "photograph",
+      "path": "../../../../packages/studio/assets/media/skyline.jpg"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "under",
+      "clips": [
+        {
+          "id": "under",
+          "component": "picture",
+          "from": 0,
+          "to": 149,
+          "layer": 0,
+          "props": {
+            "source": "scene",
+            "push": 1.04
+          }
+        }
+      ]
+    },
+    {
+      "id": "race",
+      "clips": [
+        {
+          "id": "race",
+          "component": "data-bar-race",
+          "from": 0,
+          "to": 149,
+          "layer": 5,
+          "props": {
+            "values": "40, 60, 33, 63, 31, 52, 37, 20, 63, 31; 52, 54, 46, 62, 38, 51, 47, 35, 56, 42; 64, 55, 52, 54, 52, 57, 50, 50, 56, 46; 69, 49, 65, 53, 59, 63, 60, 58, 49, 57; 81, 50, 71, 52, 73, 62, 63, 73, 49, 61; 86, 51, 84, 44, 80, 68, 73, 81, 49, 72; 98, 45, 90, 43, 94, 67, 83, 96, 42, 76; 103, 46, 103, 35, 108, 73, 86, 104, 42, 87",
+            "labels": [
+              {
+                "text": "مقهى المرسى",
+                "lang": "ar"
+              },
+              {
+                "text": "أطعمة السوق",
+                "lang": "ar"
+              },
+              {
+                "text": "الخليج للياقة",
+                "lang": "ar"
+              },
+              {
+                "text": "مخبز النخلة",
+                "lang": "ar"
+              },
+              {
+                "text": "شاي الصحراء",
+                "lang": "ar"
+              },
+              {
+                "text": "كتب الخور",
+                "lang": "ar"
+              },
+              {
+                "text": "سبا الواحة",
+                "lang": "ar"
+              },
+              {
+                "text": "سيارات الصقر",
+                "lang": "ar"
+              },
+              {
+                "text": "حلويات اللؤلؤ",
+                "lang": "ar"
+              },
+              {
+                "text": "رحلات الكثيب",
+                "lang": "ar"
+              }
+            ],
+            "stepLabels": [
+              {
+                "text": "الأسبوع ١",
+                "lang": "ar"
+              },
+              {
+                "text": "الأسبوع ٢",
+                "lang": "ar"
+              },
+              {
+                "text": "الأسبوع ٣",
+                "lang": "ar"
+              },
+              {
+                "text": "الأسبوع ٤",
+                "lang": "ar"
+              },
+              {
+                "text": "الأسبوع ٥",
+                "lang": "ar"
+              },
+              {
+                "text": "الأسبوع ٦",
+                "lang": "ar"
+              },
+              {
+                "text": "الأسبوع ٧",
+                "lang": "ar"
+              },
+              {
+                "text": "الأسبوع ٨",
+                "lang": "ar"
+              }
+            ],
+            "highlight": 0,
+            "stepFrames": 14,
+            "delay": 8,
+            "digits": "eastern"
+          }
+        }
+      ]
+    }
+  ],
+  "cues": []
+}
