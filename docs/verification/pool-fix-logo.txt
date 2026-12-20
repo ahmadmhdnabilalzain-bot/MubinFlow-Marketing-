@@ -342,3 +342,96 @@ Stamp:
   before she sees it.
 - The number of revision rounds included in the paid package: asked, no answer.
   It is confirmed with the client before the first round starts.
+
+
+================ ROUND 2 RERUN (role logo-designer) ================
+
+Job INT-pool-fix-logo-2, step logo-brief-draft3, claude-sonnet-5-5, review
+held (4ts). Cost USD 0.2525 (cap USD 0.30). A compact route plan for the same
+order. Rules the draft states: Latin name kept Latin; card details one phone,
+domain email, address only for a shop, no tagline, photo or social row;
+free-mail rule; Pantone stated as a nearest match, confirmed on the physical
+swatch book; stamp text only from the licence; image models draw no logo;
+no mark delivered twice; signatures match the card.
+
+SUNDAY CRUMB: ROUTE PLAN (logo package, client-brief signed, approver Mariam K.)
+
+1. Routes this order delivers
+Route A (recommended): Custom wordmark. "Sunday Crumb" set in a licensed family
+and kerned by hand, with one bespoke optical cut. It suits a Latin-only name and
+holds up at 16 px, on a shop sign and on a bag.
+Route B: Ligature monogram. "S" and "C" joined into one letterform, with a
+signature cut and no circle or shield. It serves as the app icon, stamp and
+favicon, and sits beside the wordmark.
+Route C: Symbol with wordmark. A single bold geometric form drawn from the shape
+of a torn loaf or a crumb, at most three primitives and no leaf, wheat-crown or
+sparkle clichés. It is the most ownable route and the most distinctive on
+packaging.
+
+Every route is vector only. No picture model draws any logo or letters. Each
+route is also checked against the logo bans, and no mark, or near copy of one,
+goes to another client. Each route comes with:
+- horizontal, stacked and standalone-icon lockups
+- one-colour versions
+- tests on #FFFFFF and #08080A, in grayscale, at 16 and 32 px, and in an
+  app-icon mask
+- logo-dark, logo-light, mark-only and favicon files, plus a short do's and
+  don'ts sheet
+
+Arabic: the licence shows no Arabic name, so every route stays Latin. We do not
+invent an Arabic brand name or transliteration. If Mariam K. wants an Arabic
+lockup, she gives or approves the Arabic wording in writing. The Arabic editor
+then reviews it and a dated line is logged.
+
+2. Feedback and revision rounds
+- Only Mariam K. gives feedback or approves. It is written in the app, tied to a
+  route and a lockup, and a comment naming a fact, a colour or a letter is
+  easiest to act on.
+- The number of rounds is the one in the signed client-brief. We do not add or
+  promise rounds beyond it.
+- Each round answers every comment: changed, or not changed with the reason. A
+  change that breaks a logo ban is declined with the item named.
+- Nothing reaches the client until our internal review has passed it.
+- Picking a route needs a clear confirmation. A 5-minute change window follows,
+  then the choice locks. After the lock, further work is polish on the chosen
+  route (spacing, kerning, file fixes), not a new direction.
+- Business cards, signatures and stamp are made from the locked route.
+
+3. What the client must give
+Business cards (English face, Arabic face):
+- the cardholder's full name and one job title, as the client wants them printed
+- one direct phone number, which we format as +971 XX XXX XXXX
+- a business email on the bakery's own domain and the website domain. A
+  free-mail address is never printed. If the client has only one, the card
+  carries the phone and website and we explain why.
+- whether an Arabic back is wanted. If so, the Arabic spelling of the person's
+  name and title, which Mariam K. must approve. The Arabic face never shows an
+  invented brand name.
+- an address only if customers visit as a shop, and the exact line they want
+- optional: a QR target address
+
+Cards carry no tagline, photo, social row or award badge.
+
+Email signatures:
+- name, title, direct phone, domain email and website, matching the card exactly
+- the Arabic name and title, only if an Arabic signature is wanted
+- the client's mail program, so we deliver the right format
+
+Stamp:
+- the legal name exactly as on the trade licence, and the emirate
+- the licence number, only if they want it shown
+- the shape (round or rectangular) and the ink colour
+- a licence copy to check the text against
+
+Stamp text comes only from the licence. We add no certification or regulator
+claim.
+
+4. How Pantone references are stated
+For each brand colour we give HEX, RGB, CMYK and a nearest Pantone Matching
+System reference. The Pantone value is written as "nearest match", not an exact
+equivalent. The printer must confirm it against the current physical swatch
+book, and the client checks a printed proof before any run. Where a colour has
+no good Pantone match, we say so and name the closest option. Palettes use at
+most two colours in the mark and are identical across web, app icon, cards and
+stamp. Each colour also has a one-colour solid version for stamping and
+merchandise.
