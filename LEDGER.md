@@ -8221,3 +8221,6 @@ The owner's words are in
   design is made for its client from their brief. Rival rows for
   templates or ready-made sites are exceptions, not gaps; a sector's
   knowledge may inform a bespoke design but never ships as a layout.
+- **4tk** (2026-12-20) Owner: "skip game assets" and "skip
+  courses". We make no game assets and sell no courses; those rival
+  rows are exceptions, not gaps (as 4so).

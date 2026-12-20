@@ -1896,5 +1896,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: no templates or ready-made sites; all bespoke"
+ },
+ {
+  "id": "4tk",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no game assets, no courses"
  }
 ]
