@@ -1,0 +1,45 @@
+cm-ss-runs: headline emphasis runs (cap map social-static, T11)
+Run: 20 December 2026, real code, no model step, no picture spend.
+Spend: USD 0 (no fal call; pictures are the families' own brand art).
+
+What was built
+- packages/social-templates/src/runs.ts: `*italic*`, `**heavy**`,
+  `==marker==`, `~glow~` read into spans. Nested marks work; a mark that
+  is not closed, or hugs a space, stays plain text; `<` is escaped.
+  Arabic draws marker and weight only (italic and glow give the plain
+  words); digits follow the slide's language.
+- runs-css.ts: the four looks. page.ts: the headline goes through
+  runsHtml; the limit and the fit count what a reader sees
+  (visibleOf), and the fit leaves room for heavy letters and markers
+  (widthFactor).
+- render.ts (not named in the map, one edit): the audit counted each
+  run span as a text block of its own and reported touching spans as
+  overlaps (7 of 9 probe slides on hearth, poster and statement). A
+  headline with run spans is now measured as one block.
+
+Tests (packages/social-templates, all files)
+- tests/runs.test.ts: 26 tests. On the base page.ts and render.ts
+  (new modules kept): 2 fail (limit counting, spans in the page);
+  without the render.ts edit the picture tests report the false
+  overlaps; with all changes: 26 pass.
+- Whole package: 5 files, 66 tests pass (4 files, 40 tests before).
+- tsc --noEmit (both tsconfigs), node tools/check-lines.mjs and
+  node tools/pool.mjs ingest-check pass.
+
+Live proof
+- node --import tsx lab/cap-map/social-static/cm-ss-runs/prove.mjs
+- A post and a three-slide carousel (4:5), English and Arabic, with all
+  four runs in the cover or post headline, on hearth, poster and
+  statement, through marketingRenderSet (proof: true).
+- 24 slides at 1080x1350. Overflow report: empty on every slide
+  (lab/cap-map/social-static/cm-ss-runs/out/run.txt).
+- Opened to confirm the runs are drawn (not a quality judgement):
+  out/hearth-en-post/slide-1.png shows italic, heavy, marker and glow;
+  out/poster-ar-carousel/slide-1.png shows marker and weight.
+
+Seen, left open (a fact, not a fix)
+- Arabic marker box takes the font's full content height; on the poster
+  cover it touches the line above and the picture frame. The audit
+  exempts pictures, so it does not flag this.
+- Not checked: whether the italic is a drawn italic face or a slant
+  the browser makes from the embedded Fraunces file.
