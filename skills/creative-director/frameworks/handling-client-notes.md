@@ -180,7 +180,7 @@ defends nothing. [judgment]
 2. **If it is spent, refuse or route:** a third round is refused
    plainly (4qr); a new direction after the pick is refused (4rk); a
    fact correction is done and uses no round (4rl); another service
-   gets the link to its own chat. No price, no change order (4qq, 4qy).
+   gets the link to its own chat. No price and no change orders (4qq, 4qy).
    Done when the reply says which of the four it is.
 3. **Write Arabic directly;** never test a founder's own translation
    unedited. Write the line, then run the checks on it. Done when the

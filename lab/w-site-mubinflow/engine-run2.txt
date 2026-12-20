@@ -1,0 +1,22 @@
+# Engine run 2 (2026-12-20T05:23:13Z), worker W-H2. Fake clock, stand-in agents,
+# no paid call was made.
+#
+# 4ry, one piece (packages/worker-service/tests/silence.test.ts):
+#   4ry: one piece, fake clock
+#   t+0h: 3 preview mails, kinds preview
+#   t+25h: 3 reminders, no approval yet
+#   t+50h: 3 pieces approved by silence
+#
+# 4ry, one free revision then a polite refusal that offers a new piece
+# (packages/marketing/tests/marketing/services/pay-and-revisions.test.ts,
+# packages/engine/tests/marketing/revisions.test.ts): the first change is
+# taken; the second is answered code change-order, offer new-piece, and
+# kept as an order record with reason revision-used.
+#
+# 4qp, release goes to the seat (packages/worker-service/tests/
+# service.test.ts "two services"): every task ends done; the account
+# manager seat releases the access checklist through signoff_decide kind
+# release. Nothing is blocked on a person of ours.
+#
+# Makers (pictures, visuals, design, motion, build, floor-guidelines):
+# NOT connected; no maker call was made. See the report.

@@ -7986,3 +7986,50 @@ The owner's words are in
   once the price list is set (4ro). Each comparison is filed with its
   sources; a single loss on any aspect blocks that service's launch
   and is reported to the owner with the fix.
+- **4sm** (2026-12-20) Owner: "we will lift the judging once you
+  confirm that everything is built, tested, wiring is perfect, no
+  bugs, all test passed and merged". Rule: the judging hold (4oj,
+  4ok) stays until the lead reports all of that to the owner and the
+  owner lifts it. Until then every judge and comparison (machine-made
+  check, rival side-by-side 4sl, concept blind judge, Arabic gate) is
+  built and tested on fixtures to "ready to judge" and not run with a
+  paid model. The hold covers judging only: seats doing their work
+  (support replies, drafting, making) still run under 4kg caps.
+- **4sn** (2026-12-20) Owner, the most important part of 4sl: "there
+  isnt a thing that they can do and we cant". Rule: for each launch
+  service, every capability each filed rival offers (read from their
+  public pages, with the source) is listed and matched to ours; a
+  capability we lack blocks that service's launch until built and
+  proven, and is reported to the owner. Open with the owner: where a
+  rival's capability is one the owner has ruled out (selling domains
+  or hosting 4rz, UGC, photography and influencers later 4rw, markets
+  outside the UAE 4fq), the lead recommends those stay as owner
+  exceptions, listed by name.
+- **4so** (2026-12-20) Owner, on the exceptions to 4sn: "for domains
+  and market outside UAE i am fine as i have no plans for those. for
+  ugc and shoots, we will [need] time to register enough people thats
+  why i simply cant launch them at the same time". Rule: the only
+  exceptions to 4sn are selling domains or hosting (4rz), markets
+  outside the UAE (4fq), and UGC, influencer and photo or video
+  shoots until enough talent is registered (4rw). Everything else a
+  filed rival can do, each launch service must do too, and better.
+- **4sp** (2026-12-20) Owner, on the mubinflow.ae read-back: "we
+  serve all size. small, mid and big companies." Rule: MubinFlow's
+  audience is UAE businesses of every size, small, mid-sized and
+  large; no page, brief or pack for our own brand narrows it to small
+  or mid-sized. The site order takes this as amendment 3 through the
+  order's own amendment path, and the read-back is made again for the
+  owner's typed confirm.
+- **4sq** (2026-12-20) Owner, on 4sl and 4sn: "you see the quality
+  that horizonx.so can generate? we have to beat that. thats what i
+  meant. the same applies to everything else except what i confirmed
+  is excluded"; "for you not to miss a thing, you will need to
+  generate gaps list and start filling them otherwise you cant confirm
+  to me"; "you can raise the bar to 30 sub sessions". Rule: the bar
+  for each service is the best output of its strongest rival, studied
+  piece by piece (for websites, horizonx.so and the 4iq showcases).
+  A filed gap list (org/rival-gaps.json: rival, service, aspect or
+  capability, their best example with source, ours, gap, owner unit,
+  status) is kept and worked down; the lead cannot report "we beat
+  them" while any row is open. Up to 30 sub-sessions may run at once
+  (replaces 20 in 4fn).

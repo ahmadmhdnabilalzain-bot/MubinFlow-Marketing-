@@ -1297,16 +1297,7 @@
     "clientChat": "محادثة عن موقعك",
     "clientQuestions": "الأسئلة",
     "clientSetup": "الإعداد",
-    "clientAccount": "حسابك",
-    "operator": "العملاء",
-    "operatorOrders": "الطلبات",
-    "operatorCosts": "التكاليف",
-    "operatorStanding": "الوضع",
-    "operatorStandingClient": "أرقام العميل",
-    "operatorHealth": "السلامة",
-    "operatorHealthClient": "سلامة عميل",
-    "operatorFirstShot": "المحاولة الأولى",
-    "operatorChanges": "أوامر التغيير"
+    "clientAccount": "حسابك"
   },
   "firstShot": {
     "title": "المحاولة الأولى",

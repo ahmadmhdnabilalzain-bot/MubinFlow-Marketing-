@@ -232,59 +232,15 @@
       "kind": "make",
       "model": "claude-opus-5-5, claude-sonnet-5-5, claude-sonnet-5-5",
       "round": 1,
-      "started": "2026-12-18T18:09:03.268+04:00",
-      "finished": "2026-12-18T18:11:10.693+04:00",
+      "started": "2026-12-20T08:02:03.726+04:00",
+      "finished": "2026-12-20T08:03:46.622+04:00",
       "files": [],
       "findings": 0,
       "points": [],
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "costUsd": 1.7314235,
-      "orderFileVersion": 1
-    },
-    {
-      "artifact": "website-concept",
-      "role": "creative-director",
-      "kind": "make",
-      "model": "claude-opus-5-5",
-      "round": 2,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-concept.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 2,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-19T01:54:42.158+04:00",
-      "finished": "2026-12-19T02:22:37.017+04:00",
-      "costUsd": 10.823582000000002,
-      "orderFileVersion": 1,
-      "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-3.md",
-      "reviewFiles": [
-        "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
-        "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
-        "jobs/mubinflow-ae-site/docs/website-concept-review-3.md"
-      ]
-    },
-    {
-      "artifact": "concept-preview",
-      "role": "generation-specialist",
-      "kind": "make",
-      "model": "claude-opus-5-5",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/concept-preview.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-20T04:49:31.372+04:00",
-      "finished": "2026-12-20T06:14:45.232+04:00",
-      "costUsd": 2.4493,
+      "costUsd": 1.3507233,
       "orderFileVersion": 1
     }
   ],
@@ -305,9 +261,11 @@
   "businessRead": {
     "file": "jobs/mubinflow-ae-site/docs/business-read.md",
     "version": 1,
+    "briefVersion": 2,
+    "amendmentsSeen": 2,
     "writtenBy": "marketing-strategist",
     "signedBy": "account-manager",
-    "costUsd": 0.245827
+    "costUsd": 0.614975
   },
   "awaiting": [],
   "remakes": [
@@ -330,6 +288,27 @@
       "artifact": "business-read",
       "version": 1,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-18T11-33-12-873Z-business-read.md"
+    },
+    {
+      "at": "2026-12-20T03:53:30.103Z",
+      "artifact": "business-read",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T03-53-30-103Z-business-read.md"
+    },
+    {
+      "at": "2026-12-20T04:02:03.474Z",
+      "artifact": "council-record",
+      "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-20T04:02:03.474Z",
+      "artifact": "website-concept",
+      "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-20T04:02:03.474Z",
+      "artifact": "concept-preview",
+      "why": "the council is run again after an amendment (4py)"
     }
   ],
   "amendments": [
@@ -375,6 +354,26 @@
           "status": "coming"
         }
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "MubinFlow (mubinflow.ae) is a massive, multi-sector software and technology company, the most advanced in its field, building complete systems for every sector (insurance brokers live; marketing next; six more sectors coming). It must read as an international tech leader, never as a small-business tool. Owner, on the last five concepts: \"in terms of the text ... trash, absolute trash. ... we are a software solution company that is literally doing everything for different sectors. ... This is literally the strongest, most advanced tech company in the world ... if I open a new session that does not know anything about my repo ... it will come with better options than this.\" And: \"the vision should be always really big and ambition. every client would like to have the best thing.\"",
+      "changes": [
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "tone",
+          "was": "quiet, plain",
+          "to": "A big, ambitious, international technology company: the most advanced in its field. Never the voice of a small-business tool."
+        },
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "MubinFlow (mubinflow.ae) is a massive, multi-sector software and technology company, the most advanced in its field, building complete systems for every sector (insurance brokers live; marketing next; six more sectors coming). It must read as an international tech leader, never as a small-business tool."
+        }
+      ]
     }
   ],
   "spend": {
@@ -383,5 +382,81 @@
     "by": "MubinFlow owner",
     "said": "No cap. For anything till we finish.",
     "date": "2026-12-19"
-  }
+  },
+  "ownerGo": false,
+  "councilAmendments": 2,
+  "councilRun": {
+    "file": "lab/w-site-mubinflow/redo/council/council-run.json",
+    "coreHash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31"
+  },
+  "readBack": {
+    "status": "awaiting-client",
+    "seat": "quality-reviewer",
+    "at": "2026-12-20T05:26:17.610Z",
+    "factsHash": "2f87b9e45d2cbf6e",
+    "facts": {
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "colours": [
+        "10151C",
+        "232B36",
+        "434C59",
+        "5B6471",
+        "AEB7C4",
+        "F4F6F8",
+        "F7C948"
+      ],
+      "brandKind": "existing",
+      "deliverableCount": 9,
+      "launchDate": null,
+      "live": [
+        "MubinFlow for Insurance Brokers"
+      ],
+      "coming": [
+        "MubinFlow - Event Management",
+        "MubinFlow - F&B",
+        "MubinFlow - Facilities Management",
+        "MubinFlow - Factories",
+        "MubinFlow - Legal",
+        "MubinFlow - Projects Management"
+      ]
+    },
+    "diff": [],
+    "faults": [],
+    "summary": {
+      "en": "MubinFlow, made by QuotesDone Technologies, Dubai, is upgrading mubinflow.ae. Audience: owners and managers of small and mid-sized UAE businesses. The site is in English and Modern Standard Arabic, fully right-to-left.\nProducts (eight in all). Live: MubinFlow for Insurance Brokers. Not live yet: MubinFlow - Marketing. Coming soon: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.\nPages: Home, Insurance Brokers, About, Contact, Privacy, Terms. Contact is an email form only. Privacy and Terms are carried over as they are.\nGoals: the Marketing card's Start opens Contact with Marketing preselected, and links to the Marketing app once the client says it is live. Book a demo on Insurance Brokers opens Contact with that product preselected.\nLook: ultra-luxury, minimal, calm modern motion, studied from lusion.co, obys.agency and horizonx.so. The official logo files are confirmed. Colours: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948. Never pure white. We choose the fonts.\nContent: we write finished English and Arabic copy and make finished pictures, with no placeholders. The client supplies two product descriptions and real Insurance Brokers screenshots.\nFooter: company lines and DET Dubai Trader Licence No. 1633275; no TRN.\nLaunch: no fixed date. The client's team approves the final preview, then points the domain, and updates text after launch.\nAmendment 1 (2026-12-18): six coming-soon products were added, as listed above.\nAmendment 2 (2026-12-20): the tone changed to a big, ambitious, international technology company, never a small-business tool.\nStatus: the client typed Confirmed on the final changed list. Nothing is open.",
+      "ar": "موقع mubinflow.ae من إنتاج QuotesDone Technologies في دبي قيد التحديث. الجمهور: أصحاب ومديرو الشركات الصغيرة والمتوسطة في الإمارات. الموقع بالإنجليزية والعربية الفصحى مع اتجاه كامل من اليمين إلى اليسار.\nالمنتجات (ثمانية). متاح: MubinFlow for Insurance Brokers. غير متاح بعد: MubinFlow - Marketing. قريباً: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.\nالصفحات: الرئيسية، وسطاء التأمين، من نحن، التواصل، الخصوصية، الشروط. التواصل عبر نموذج بريد إلكتروني فقط. تُنقل الخصوصية والشروط كما هي.\nالأهداف: زر البدء في بطاقة Marketing يفتح صفحة التواصل مع اختيار Marketing مسبقاً، ثم يرتبط بتطبيق Marketing عندما يعلن العميل أنه متاح. زر حجز عرض توضيحي في صفحة وسطاء التأمين يفتح التواصل مع اختيار المنتج مسبقاً.\nالمظهر: فخامة فائقة وبساطة وحركة هادئة حديثة، بالاستلهام من lusion.co وobys.agency وhorizonx.so. ملفات الشعار الرسمية مؤكدة. الألوان: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4، واللون المميز #F7C948. لا أبيض خالصاً أبداً. نحن نختار الخطوط.\nالمحتوى: نكتب نصوصاً نهائية بالإنجليزية والعربية ونصنع صوراً نهائية بلا أي عناصر مؤقتة. يقدم العميل وصفين للمنتجات ولقطات شاشة حقيقية لتطبيق وسطاء التأمين.\nالتذييل: بيانات الشركة ورخصة DET Dubai Trader رقم 1633275، بلا رقم تسجيل ضريبي.\nالإطلاق: لا تاريخ محدد. يعتمد فريق العميل المعاينة النهائية ثم يوجّه النطاق، ويحدّث النصوص بعد الإطلاق.\nالتعديل الأول (2026-12-18): أُضيفت ستة منتجات قادمة، كما في القائمة أعلاه.\nالتعديل الثاني (2026-12-20): صار الأسلوب شركة تقنية دولية كبيرة وطموحة، لا أداة لشركات صغيرة أبداً.\nالحالة: كتب العميل Confirmed على القائمة النهائية المعدلة. لا شيء مفتوح."
+    },
+    "lang": "en",
+    "history": [
+      {
+        "at": "2026-12-20T05:23:35.443Z",
+        "status": "held"
+      },
+      {
+        "at": "2026-12-20T05:24:17.143Z",
+        "status": "held"
+      },
+      {
+        "at": "2026-12-20T05:24:43.927Z",
+        "status": "held"
+      }
+    ]
+  },
+  "clientQueue": [
+    {
+      "id": "m1",
+      "kind": "read-back",
+      "queuedAt": "2026-12-20T05:26:17.610Z",
+      "status": "queued",
+      "lang": "en",
+      "body": {
+        "en": "MubinFlow, made by QuotesDone Technologies, Dubai, is upgrading mubinflow.ae. Audience: owners and managers of small and mid-sized UAE businesses. The site is in English and Modern Standard Arabic, fully right-to-left.\nProducts (eight in all). Live: MubinFlow for Insurance Brokers. Not live yet: MubinFlow - Marketing. Coming soon: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.\nPages: Home, Insurance Brokers, About, Contact, Privacy, Terms. Contact is an email form only. Privacy and Terms are carried over as they are.\nGoals: the Marketing card's Start opens Contact with Marketing preselected, and links to the Marketing app once the client says it is live. Book a demo on Insurance Brokers opens Contact with that product preselected.\nLook: ultra-luxury, minimal, calm modern motion, studied from lusion.co, obys.agency and horizonx.so. The official logo files are confirmed. Colours: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948. Never pure white. We choose the fonts.\nContent: we write finished English and Arabic copy and make finished pictures, with no placeholders. The client supplies two product descriptions and real Insurance Brokers screenshots.\nFooter: company lines and DET Dubai Trader Licence No. 1633275; no TRN.\nLaunch: no fixed date. The client's team approves the final preview, then points the domain, and updates text after launch.\nAmendment 1 (2026-12-18): six coming-soon products were added, as listed above.\nAmendment 2 (2026-12-20): the tone changed to a big, ambitious, international technology company, never a small-business tool.\nStatus: the client typed Confirmed on the final changed list. Nothing is open.",
+        "ar": "موقع mubinflow.ae من إنتاج QuotesDone Technologies في دبي قيد التحديث. الجمهور: أصحاب ومديرو الشركات الصغيرة والمتوسطة في الإمارات. الموقع بالإنجليزية والعربية الفصحى مع اتجاه كامل من اليمين إلى اليسار.\nالمنتجات (ثمانية). متاح: MubinFlow for Insurance Brokers. غير متاح بعد: MubinFlow - Marketing. قريباً: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.\nالصفحات: الرئيسية، وسطاء التأمين، من نحن، التواصل، الخصوصية، الشروط. التواصل عبر نموذج بريد إلكتروني فقط. تُنقل الخصوصية والشروط كما هي.\nالأهداف: زر البدء في بطاقة Marketing يفتح صفحة التواصل مع اختيار Marketing مسبقاً، ثم يرتبط بتطبيق Marketing عندما يعلن العميل أنه متاح. زر حجز عرض توضيحي في صفحة وسطاء التأمين يفتح التواصل مع اختيار المنتج مسبقاً.\nالمظهر: فخامة فائقة وبساطة وحركة هادئة حديثة، بالاستلهام من lusion.co وobys.agency وhorizonx.so. ملفات الشعار الرسمية مؤكدة. الألوان: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4، واللون المميز #F7C948. لا أبيض خالصاً أبداً. نحن نختار الخطوط.\nالمحتوى: نكتب نصوصاً نهائية بالإنجليزية والعربية ونصنع صوراً نهائية بلا أي عناصر مؤقتة. يقدم العميل وصفين للمنتجات ولقطات شاشة حقيقية لتطبيق وسطاء التأمين.\nالتذييل: بيانات الشركة ورخصة DET Dubai Trader رقم 1633275، بلا رقم تسجيل ضريبي.\nالإطلاق: لا تاريخ محدد. يعتمد فريق العميل المعاينة النهائية ثم يوجّه النطاق، ويحدّث النصوص بعد الإطلاق.\nالتعديل الأول (2026-12-18): أُضيفت ستة منتجات قادمة، كما في القائمة أعلاه.\nالتعديل الثاني (2026-12-20): صار الأسلوب شركة تقنية دولية كبيرة وطموحة، لا أداة لشركات صغيرة أبداً.\nالحالة: كتب العميل Confirmed على القائمة النهائية المعدلة. لا شيء مفتوح."
+      },
+      "confirm": "the client confirms the page in en"
+    }
+  ]
 }

@@ -127,6 +127,7 @@ export async function makeRead(w, fileName, order, base, deps) {
   fs.renameSync(got.draft, target);
   order.businessRead = { file: rel(target), version: 1,
     briefVersion: signedBriefVersion(order),
+    amendmentsSeen: (order.amendments ?? []).length,
     writtenBy: READ_WRITER, signedBy: READ_SIGNER, costUsd };
   await logEvent(w, { kind: 'agent', id: READ_SIGNER }, 'sign-off',
     'business-read', 'business-read-v1', `${READ_SIGNER} signed the `

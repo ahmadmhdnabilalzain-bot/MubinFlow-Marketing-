@@ -1297,16 +1297,7 @@
     "clientChat": "Chat about your website",
     "clientQuestions": "Questions",
     "clientSetup": "Set-up",
-    "clientAccount": "Your account",
-    "operator": "Clients",
-    "operatorOrders": "Orders",
-    "operatorCosts": "Costs",
-    "operatorStanding": "Standing",
-    "operatorStandingClient": "Client figures",
-    "operatorHealth": "Health",
-    "operatorHealthClient": "Health of a client",
-    "operatorFirstShot": "First shot",
-    "operatorChanges": "Orders for change"
+    "clientAccount": "Your account"
   },
   "firstShot": {
     "title": "First shot",

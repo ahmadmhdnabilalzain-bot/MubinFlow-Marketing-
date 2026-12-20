@@ -180,10 +180,10 @@ describe("revisions of a period", () => {
       await keep(r, 1, 0, "minor");
       const a = await ask(r, 0, "use a female voice");
       expect(a).toMatchObject({ ok: false, code: "request-routing",
-        order: uid(400) });
+        order: uid(400), offer: "new-piece" });
       const o = await r.store.get(r.client, "revision-order", uid(400));
       expect(o.ok && o.record).toMatchObject({ piece: uid(700),
-        kind: "minor", reason: "minor-used", state: "open", period: period,
+        kind: "minor", reason: "revision-used", state: "open", period: period,
         wordsData: "use a female voice" });
       // asking again keeps the one order
       expect(await ask(r, 0, "use a female voice")).toMatchObject(
