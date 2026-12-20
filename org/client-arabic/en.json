@@ -703,7 +703,7 @@
     "form.goal.bookings": "More bookings",
     "form.goal.orders": "More online orders",
     "form.goal.footfall": "More visitors to my shop",
-    "form.goal.ai-answers": "Be named in AI answers",
+    "form.goal.ai-answers": "Be named in smart assistant answers",
     "pages.title": "Pages to write",
     "pages.lead": [
       "New pages your site needs for the sector, areas and goals you ",
@@ -743,7 +743,7 @@
     "pages.goal.ai-answers.title": "A questions and answers page",
     "pages.goal.ai-answers.fix": [
       "Answer the ten questions customers ask most. Start each answer ",
-      "with a plain sentence that an AI assistant can quote, and name ",
+      "with a plain sentence that a smart assistant can quote, and name ",
       "your business in it."
     ],
     "report.gsc.read": [
@@ -764,12 +764,12 @@
       "month, so no figures are shown. We will try again next month."
     ],
     "report.ai.line": [
-      "We put {asked} of your agreed questions to an AI assistant; it ",
+      "We put {asked} of your agreed questions to a smart assistant; it ",
       "named your business in {named}."
     ],
-    "report.ai.none": "No AI answer check was made this month.",
+    "report.ai.none": "No smart assistant check was made this month.",
     "report.ai.failed": [
-      "The AI answer check could not be made this month, so no result ",
+      "The smart assistant check could not be made this month, so no result ",
       "is shown."
     ]
   },

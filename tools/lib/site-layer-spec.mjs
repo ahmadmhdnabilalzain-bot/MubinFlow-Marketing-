@@ -25,10 +25,15 @@ export function specFromPage(order, html, deps = {}) {
   const title = textOf(/<title>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? '');
   const p = /<p\b[^>]*>([\s\S]*?)<\/p>/i.exec(html)?.[1] ?? '';
   const description = clip(decode(textOf(p)), 155);
+  // the page's own first picture is the page's social image
+  const img = /<img\b[^>]*>/i.exec(html)?.[0] ?? '';
+  const image = /\bsrc="([^"]+)"/i.exec(img)?.[1];
+  const imageAlt = decode(/\balt="([^"]*)"/i.exec(img)?.[1] ?? '');
   const name = deps.name ?? order.brand?.name ?? order.client ?? title;
   const now = deps.now ?? new Date().toISOString().slice(0, 10);
   return { spec: { origin, now, name, brand: name,
     summary: description, facts: [], org: { name },
     pages: [{ path: '/', lang, title, description, core: true,
+      ...(image ? { image, ...(imageAlt ? { imageAlt } : {}) } : {}),
       home: true, homeLabel: name }] } };
 }

@@ -273,6 +273,7 @@
       "waiting": "ما ينتظرني",
       "setup": "خطوات الإعداد المنجزة",
       "figures": "أرقامي",
+      "adsFigures": "أرقام الإعلانات",
       "questions": "أسئلة لي",
       "planFree": "خطتي",
       "ordersFree": "طلباتي",
@@ -466,13 +467,13 @@
       "paused": "أُوقفت عند حدها",
       "source": "هذه الأرقام كما تعلنها كل منصة. لا شيء هنا يمكن تغييره.",
       "platform": {
-        "meta": "فيسبوك وإنستغرام",
-        "tiktok": "تيك توك",
-        "google": "جوجل",
-        "snapchat": "سناب شات",
-        "linkedin": "لينكدإن",
-        "x": "إكس",
-        "pinterest": "بنترست"
+        "meta": "Facebook وInstagram",
+        "tiktok": "TikTok",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "linkedin": "LinkedIn",
+        "x": "X",
+        "pinterest": "Pinterest"
       }
     },
     "figures": {

@@ -107,6 +107,8 @@ vi.mock("../src/server/data/mine-setup", () => ({
     replies: "client", silence: null }),
 }));
 vi.mock("../src/server/host", () => ({ kit: async () => ({}) }));
+vi.mock("../src/server/ads-figures", () => ({
+  adsShownFor: async () => true }));
 
 
 import { timelineOf, stagingOf } from "../src/lib/job-stage";

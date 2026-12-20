@@ -36,6 +36,10 @@ describe("the Meta build's optimisation goal", () => {
         { ...FIELDS, goal });
       await pgRecords(h.db, h.time.iso).put("ads-posts",
         `${CLIENT}/${ORDER}`, { "cr-meta": "1001_501" });
+      // the order's stored start: the day its plan was approved to begin
+      await pgRecords(h.db, h.time.iso).put(ADS_ORDER_STATE,
+        `${CLIENT}/${ORDER}`, { step: "running",
+          plan: { startDate: "2026-12-02" } });
       const r = await metaInputsOf(h)(CLIENT, ORDER, PLAN, [CR]);
       if (!r.ok) throw new Error(r.why);
       expect(FITS[r.objective]).toContain(r.optimizationGoal);

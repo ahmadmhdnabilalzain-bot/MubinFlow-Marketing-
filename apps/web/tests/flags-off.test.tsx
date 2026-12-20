@@ -129,6 +129,8 @@ vi.mock("../src/server/data/mine-setup", () => ({
     replies: "client", silence: null }),
 }));
 vi.mock("../src/server/host", () => ({ kit: async () => ({}) }));
+vi.mock("../src/server/ads-figures", () => ({
+  adsShownFor: async () => false }));
 
 import { NextRequest } from "next/server";
 import en from "../src/messages/en.json";

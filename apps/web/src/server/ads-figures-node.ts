@@ -44,3 +44,15 @@ export async function adsFiguresOf(client: string,
   }
   return out.sort((a, b) => b.from.localeCompare(a.from));
 }
+
+/** Whether the ads service shows for this client: it has an ads order
+ * on record, or a month reported. The client home links the figures
+ * page only then. */
+export async function adsShownOf(client: string,
+  records: ServiceRecords | null = serviceRecords()): Promise<boolean> {
+  if (!records) return false;
+  for (const col of [ADS_ORDER_STATE, ADS_REPORT]) {
+    if ((await records.list(col, `${client}/`)).length > 0) return true;
+  }
+  return false;
+}

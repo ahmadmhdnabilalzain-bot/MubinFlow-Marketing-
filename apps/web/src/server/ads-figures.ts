@@ -18,3 +18,12 @@ Promise<Result<Node.MonthFigures[]>> {
   const node = await loadServer<typeof Node>("ads-figures-node.ts");
   return yes(await node.adsFiguresOf(client));
 }
+
+/** Whether the ads service shows for the seat's own client. */
+export async function adsShownFor(seat: Seat, client: string):
+Promise<boolean> {
+  const s = await seatFor(seat, client, OWN);
+  if (!s.ok) return false;
+  const node = await loadServer<typeof Node>("ads-figures-node.ts");
+  return node.adsShownOf(client);
+}
