@@ -385,3 +385,29 @@ steps, by family. Open the file of the family you need.
 - [recipe-bilingual-line](recipes-2.md#recipe-bilingual-line): Recipe A1: the
   same line in English and Arabic, the leader first and the second 6 frames
   later, one size.
+
+### Write-on
+
+- [write-on](write-on.md#write-on): One word or short line is written on: its
+  edge is drawn shape after shape from the side it is read from (left for
+  English, right for Arabic), then filled; the last frame is the plain word.
+
+### Path and shape morph
+
+- [path-morph](path-morph.md#path-morph): One closed outline turns into
+  another, such as a logo mark into a circle and back. Both are resampled to
+  the same number of points and matched at the start, so the in-between shapes
+  stay clean.
+
+### Data race
+
+- [data-bar-race](data-race.md#data-bar-race): A ranking that changes over
+  steps: up to 12 rows grow and overtake one another on a single fixed scale,
+  each row in its own slot (no two bars overlap), the step title above. Arabic
+  reads right to left, bars growing from the right.
+
+### Warped type
+
+- [text-warp](text-warp.md#text-warp): A hero line bent along an arc, a
+  travelling wave, a flag pinned where reading starts, or a bulge. The line is
+  drawn whole and then moved, so Arabic stays joined; it eases in from flat.

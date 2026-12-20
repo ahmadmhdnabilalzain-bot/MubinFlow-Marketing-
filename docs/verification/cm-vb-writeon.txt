@@ -76,3 +76,16 @@ Limits, named
   the render (the proof script shows how); there is no pen centre line,
   so the edge goes round each shape, it does not follow a hand.
 - Fonts are fetched by vector-kit into its cache at run time.
+
+Re-run with the family registered (2026-12-20, fix-studio-families)
+  packages/studio/src/families/index.ts now lists write-on. Command, from
+  packages/studio: npx tsx ../../lab/cap-map/video-b/cm-vb-writeon/run.mts
+  Through the real renderer (renderFile, Chromium frames, FFmpeg):
+  en: 72 frames, 1696211 bytes, 15.678 s; frame 54 = frame 71 byte for
+      byte; against the plain outline: mean difference 0.1013 of 255,
+      2256 of 2073600 pixels differ by more than 32.
+  ar: 72 frames, 1697129 bytes, 14.467 s; frame 54 = frame 71 byte for
+      byte; mean difference 0.1095 of 255, 2571 of 2073600 pixels
+      differ by more than 32.
+  Full output: lab/cap-map/video-b/cm-vb-writeon/out/run.log.
+  Spend: USD 0.00. No judgement of the look made.
