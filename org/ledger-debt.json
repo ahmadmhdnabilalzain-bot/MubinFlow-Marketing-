@@ -884,5 +884,32 @@
   "files": [],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4rw",
+  "grade": "missing",
+  "unit": "launch-services",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rx",
+  "grade": "missing",
+  "unit": "zip-guides",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ry",
+  "grade": "missing",
+  "unit": "content-preview",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

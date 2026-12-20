@@ -7844,3 +7844,13 @@ The owner's words are in
   the set up guide". Rule: the delivery zip holds the full delivery
   and a set-up guide that covers every common domain registrar and
   host, step by step.
+- **4ry** (2026-12-20) Owner: "for the silence on social posts, yes
+  after 48 hours its automatically approved. and whenever we have any
+  content created an email with the preview link should be shared with
+  the customer with 48 hours reminder. they have to log in and approve
+  or share comments for a one free revision". Rule: every content piece
+  made for a client (social and the other content services) is emailed
+  to the sign-up address with a preview link at once; the client signs
+  in to approve it or comment. One free revision per piece. A reminder
+  is sent, and 48 hours of silence approves the piece. Websites keep
+  4rm: silence never approves a website.

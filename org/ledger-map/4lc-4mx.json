@@ -1585,5 +1585,26 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: a unit is done only with every gap closed, all green"
+ },
+ {
+  "id": "4rw",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: five services launch together, UGC later"
+ },
+ {
+  "id": "4rx",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: the zip carries set-up guides for every domain"
+ },
+ {
+  "id": "4ry",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: content preview email, 48 h, one free revision"
  }
 ]
