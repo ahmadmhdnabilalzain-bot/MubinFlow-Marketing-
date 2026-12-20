@@ -11,6 +11,7 @@ import path from "node:path";
 import { newStats, runnerConceptAgent, sdkSession, type ModelSession }
   from "../../../packages/runner/src";
 import { gatedCommand, withUsage } from "../../../tools/lib/usage.mjs";
+import { withKnowledge } from "../../../tools/lib/agent-door.mjs";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
 import { jobWorld, CLIENT } from "../tests/job-world";
@@ -36,8 +37,8 @@ const session: ModelSession = { run: (r) => {
   return withUsage({ job: "INT-lab-4rq-web", step: "concept-chat",
     role: "account-manager", dir: path.join(os.tmpdir(), "u5-usage") },
   () => gatedCommand({ provider: "anthropic", model: MODEL,
-    estimateUsd: 0.12 }, async () => {
-    end = await inner.run(r);
+    estimateUsd: 0.12 }, async (k: { text: string }) => {
+    end = await inner.run({ ...r, system: withKnowledge(r.system, k) });
     return { costUsd: end.costMicros / 1e6, units: {
       tokensIn: end.usage.inputTokens + end.usage.cachedTokens,
       tokensOut: end.usage.outputTokens } };

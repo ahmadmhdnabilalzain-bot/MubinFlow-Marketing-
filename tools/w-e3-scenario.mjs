@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { receiveEvent } from './payment-event.fixture.mjs';
 import { openFileHost } from '../packages/host-file/src/index.ts';
 import {
   marketingAskAdjustment, marketingDoneAdjustment, marketingOpenJob,
@@ -48,9 +49,12 @@ for (const [i, c] of mk.entries()) {
   fs.mkdirSync(path.join(orderDir, c), { recursive: true });
   fs.writeFileSync(path.join(orderDir, c, 'order.json'), JSON.stringify({
     orderId: id, job: jobs[c], client: c,
-    payments: paid ? [{ order: id, paid: true }] : [],
+    payments: [],
     ...(c === 'rounds-no-approval' ? { signed: ['website-build'] }
       : {}) }));
+  // paid comes only from the provider's event (4qx): the fixture stands
+  // for that event in this scenario
+  if (paid) receiveEvent(path.join(orderDir, c, 'order.json'), id);
 }
 const c3 = 'rounds-no-approval';
 for (let r = 1; r <= 2; r++) {

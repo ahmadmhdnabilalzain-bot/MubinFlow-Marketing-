@@ -9,7 +9,6 @@ import { chromium, signInAs, startApp } from "../tests/e2e/kit";
 import { CLIENT, jobWorld } from "../tests/job-world";
 import { payByEvent } from "../tests/pay-by-event";
 import { seedBuild } from "../tests/job-stage-view";
-import { payByEvent } from "../tests/pay-by-event";
 
 const STAGING_PORT = 3199;
 const PAGE = (ar: boolean) => `<!doctype html><html lang="${ar ? "ar" : "en"

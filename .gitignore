@@ -113,3 +113,4 @@ docs/cost/report-*
 
 # a document of ours is never tracked (4dd)
 docs/screens/owner/live-run/*.pdf
+docs/screens/owner/reports/*.pdf

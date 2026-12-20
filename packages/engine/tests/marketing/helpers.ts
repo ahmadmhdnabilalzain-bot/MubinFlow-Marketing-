@@ -77,13 +77,6 @@ export const facts = (
   newerSignedOff: true, ...patch,
 });
 
-/** Who releases a document (4qp): the named seat of an agent row, else
- * a person of the client. */
-export const releaserOf = (e: Entry, person = "Layla"): string => {
-  const r = marketingLifecycleRow(e.id);
-  return r?.releasedBy === "agent" && r.releaseSeat ? r.releaseSeat : person;
-};
-
 export const agent = (id: string) => id as MarketingAgentId;
 export const signer = (e: Entry) => e.signOff as MarketingAgentId;
 export const approver = (e: Entry) => e.approval?.by as MarketingAgentId;
