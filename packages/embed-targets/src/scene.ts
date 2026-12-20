@@ -6,6 +6,7 @@ const RESERVED = new Set(["u_res", "u_t", "u_m"]);
 
 /** Checks a scene before it goes into code; throws on the first fault. */
 export function validateScene(s: EmbedScene): EmbedScene {
+  if (typeof s.name !== "string") throw new Error("name must be text");
   if (!s.fs.startsWith("#version 300 es")) {
     throw new Error("fs must start with #version 300 es");
   }

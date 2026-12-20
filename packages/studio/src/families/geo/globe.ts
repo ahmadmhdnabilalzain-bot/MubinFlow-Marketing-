@@ -11,7 +11,7 @@ import { safeHeight, safeWidth } from '../../textkit';
 import { lengthOf, parsePath } from '../graphics/pathkit';
 import { layer, strokeNodes } from '../graphics/strokekit';
 import {
-  arcPoints, CITY_IDS, cityOf, labelNode, ortho, polyline,
+  arcPoints, boxFault, CITY_IDS, cityOf, labelNode, ortho, polyline,
   type City, type Frame, type View, type Xy,
 } from './project';
 
@@ -26,8 +26,12 @@ export interface Props {
 /** The pairs of city ids an `arcs` text names ("a>b, c>d"). */
 export function pairsOf(text: string): [City, City][] {
   return text.split(',').map((s) => s.trim()).filter(Boolean).map((s) => {
-    const [a, b] = s.split('>').map((q) => q.trim());
-    return [cityOf(a ?? ''), cityOf(b ?? '')] as [City, City];
+    const ends = s.split('>').map((q) => q.trim());
+    if (ends.length !== 2) {
+      throw new Error(`"${s}" is not one arc; write "from>to"`);
+    }
+    return [cityOf(ends[0] as string), cityOf(ends[1] as string)] as
+      [City, City];
   });
 }
 
@@ -169,9 +173,13 @@ export const geoGlobe = defineComponent<Props>({
   check: (pr, env) => {
     const out: string[] = [];
     try {
-      if (pairsOf(pr.arcs).length === 0) out.push('property "arcs": '
+      const pairs = pairsOf(pr.arcs);
+      if (pairs.length === 0) out.push('property "arcs": '
         + 'name at least one pair, such as "dubai>abu-dhabi"');
+      if (pairs.some(([a, b]) => a.id === b.id)) out.push('property '
+        + '"arcs": each arc needs two different cities');
     } catch (e) { out.push(`property "arcs": ${(e as Error).message}`); }
+    out.push(...boxFault(pr));
     const n = out.length === 0 ? pairsOf(pr.arcs).length : 1;
     const end = pr.delay + pr.duration + (n - 1) * pr.stagger;
     if (end > env.clipFrames) {

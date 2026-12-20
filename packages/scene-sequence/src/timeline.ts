@@ -1,6 +1,7 @@
 // The shared timeline: frame counts per shot, where each shot starts in
 // the output, and which shot a given moment belongs to.
-import { checkBudget, checkJoin, checkShot, checkWidth, LIMITS, sizeOf }
+import { checkAspect, checkBudget, checkJoin, checkShot, checkWidth, LIMITS,
+  sizeOf }
   from "./limits";
 import type { Plan, SequenceSpec } from "./types";
 
@@ -32,6 +33,7 @@ export function checkSpec(o: SequenceSpec,
     out.push(`${o.shots.length} shots is over the ${LIMITS.maxShots} shots ` +
       "limit");
   checkWidth(o.width, out);
+  checkAspect(o.aspect, o.width, out);
   o.shots.forEach((s, i) => { checkShot(s, i, out, opt.hasLook);
     checkJoin(o.shots, i, out); });
   const frames = o.shots.length ? planSequence(o).totalFrames : 0;
