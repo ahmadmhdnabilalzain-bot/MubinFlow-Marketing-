@@ -24147,11 +24147,12 @@
   },
   {
    "id": "packages/host-prod/src/ads-doors.ts",
-   "rules": 6,
+   "rules": 9,
    "kinds": "all",
    "words": [
-    "* link clicks, never for conversions that no pixel is ",
-    "there to count. */ ⏎ * an order that was never opened. */"
+    "* is a named hold (WLA-01), never canned text. */ ⏎ * link ",
+    "clicks, never for conversions that no pixel is there to ",
+    "count. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -24172,6 +24173,20 @@
    "evidence": [
     "packages/host-prod/tests/ads-decisions.test.ts",
     "packages/host-prod/tests/ads-doors.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-maker.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// sees the preview. A paid order never receives canned ",
+    "text: with no ⏎ * cannot be read counts as failed, which ",
+    "is a no (never a pass). */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/wire-ads.test.ts"
    ]
   },
   {
@@ -24616,6 +24631,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/website-open.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// (LEDGER 4lc, 4lm). The flow's tools tick an order only ",
+    "when ⏎ // signed (kept as a file by `handOver`), never by ",
+    "hand. A verified"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/website-open.test.ts"
    ]
   },
   {
@@ -34737,6 +34766,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/ads-figures.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// and a day not yet read is never guessed. The words are ",
+    "the `ads`"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/wire-ads.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/ads-listen.ts",
    "rules": 4,
    "kinds": "all",
@@ -34768,7 +34810,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-order.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// approve wording (after a reminder), never money. Each ",
@@ -34811,10 +34853,11 @@
   },
   {
    "id": "packages/worker-service/src/ads-preview.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// the round it already is, never another."
+    "* row of its own under its id, so two processes writing at ",
+    "once never ⏎ // the round it already is, never another."
    ],
    "check": "code",
    "evidence": [
@@ -34854,12 +34897,12 @@
   },
   {
    "id": "packages/worker-service/src/ads-report.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// reports. A platform with no earlier figures shows none, ",
-    "never a guess. ⏎ * has its own key, so telling again never ",
-    "sends a second). */"
+    "never a guess. ⏎ * never the order's period, which begins ",
+    "earlier. */"
    ],
    "check": "code",
    "evidence": [

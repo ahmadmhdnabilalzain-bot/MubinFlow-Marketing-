@@ -26874,11 +26874,14 @@
    "applies": [
     "process"
    ],
-   "check": "n/a",
-   "reasonKey": "instruction",
+   "check": "review",
+   "reasonKey": "open",
    "reason": [
-    "instruction (ledger map): the invoice brief carries the ",
-    "HELD line until the pool is done"
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "lift the HELD line once the pool is declared done"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
    ],
    "kinds": "all"
   },
