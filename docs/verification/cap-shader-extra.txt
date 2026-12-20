@@ -1,0 +1,42 @@
+cap-shader-extra: live proof, 2026-12-20
+
+Unit: five new WebGL2 shader families (T32), in
+packages/shader-extra. Run: pnpm --filter
+@payroll/marketing-shader-extra live (tsx live/run.ts).
+Path: the real mount (extraMountShader, library rules) in
+headless Chromium with software WebGL2, then 288 frames at
+24 fps (800x450) through the library renderer to H.264 MP4,
+then ffprobe -count_frames on each file.
+
+melt-metaballs
+  mount: mode=shader frames=130 moved=26.3
+  mp4: melt-metaballs-loop.mp4 h264 800x450
+  frames=288 duration=12 s
+  sha256=df31b7571daa6e657d37924a67591eb1ff197c0be2599e67816a22599ab10412
+slide-colour-panels
+  mount: mode=shader frames=130 moved=56.3
+  mp4: slide-colour-panels-loop.mp4 h264 800x450
+  frames=288 duration=12 s
+  sha256=8707a2c8400cf617ba11a824626a2d17d336df59417a5bf9eede14cdd9d95989
+grid-dot-orbit
+  mount: mode=shader frames=130 moved=18.9
+  mp4: grid-dot-orbit-loop.mp4 h264 800x450
+  frames=288 duration=12 s
+  sha256=f70bb5266f2ed31696009e79a39a3a76f8bf494ceadf2e7c1a22e7496b2450d7
+frame-pulsing-border
+  mount: mode=shader frames=131 moved=13.0
+  mp4: frame-pulsing-border-loop.mp4 h264 800x450
+  frames=288 duration=12 s
+  sha256=46254e66f47ca8ee1d171261f96c326ad6d02a43c43afcffad73cc5eda615d25
+facet-gem-smoke
+  mount: mode=shader frames=123 moved=92.5
+  mp4: facet-gem-smoke-loop.mp4 h264 800x450
+  frames=288 duration=12 s
+  sha256=92a0e287335710b58b81b2dba42184781e692e81017a7b72a4eb42f969b7ab35
+
+Outputs: lab/cap-map/web-a/cap-shader-extra/ (run.json + 5 mp4).
+Spend: USD 0.00. No fal call, no model call; every step is
+local GLSL, so there are no spend lines to file.
+Tests: 45 passed (node 9, Chromium 36). A mutation (orbit
+shader returning black) made 3 of its tests fail, then undone.
+Closes row: T32 (Further generative shaders).
