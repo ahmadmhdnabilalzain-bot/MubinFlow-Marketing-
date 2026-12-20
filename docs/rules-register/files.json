@@ -18997,11 +18997,9 @@
     "refuse. */ ⏎ * platforms. Never added to our fee, never ",
     "taken by us. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/review-ads-form.test.ts"
    ]
   },
   {
@@ -24107,6 +24105,33 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-accounts.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-form.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// an id the record cannot hold is refused here, never ",
+    "thrown"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-form.test.ts",
+    "packages/host-prod/tests/review-ads-form.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-ports-meta.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the client's signed-in approval of the money. The door ",
+    "never raises a"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-ports-meta.test.ts"
    ]
   },
   {
@@ -34164,7 +34189,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-order.test.ts"
+    "packages/worker-service/tests/ads-order.test.ts",
+    "packages/worker-service/tests/ads-report.test.ts"
    ]
   },
   {
@@ -34208,7 +34234,61 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-kit.ts"
+    "packages/worker-service/tests/ads-kit.ts",
+    "packages/worker-service/tests/ads-preview.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-replies.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* seen is never answered twice. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-replies.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-reply-rules.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "/** Words or topics the client never wants answered. */ ⏎ ",
+    "/** True when words must not go out: a claim of approval ",
+    "or a result, a"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-replies.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-report.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// reports. A platform with no earlier figures shows none, ",
+    "never a guess."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-report.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-run.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "// change it ever makes is a pause: it raises no limit, ",
+    "and it never ⏎ /** The spend is read at most this often ",
+    "within one Gulf day. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-run.test.ts"
    ]
   },
   {
@@ -34221,8 +34301,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/client-message-terms.test.ts",
-    "packages/worker-service/tests/jobs.test.ts"
+    "packages/worker-service/tests/ads-preview.test.ts",
+    "packages/worker-service/tests/ads-report.test.ts"
    ]
   },
   {
@@ -34366,7 +34446,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-kit.ts",
-    "packages/worker-service/tests/calendar-walk.test.ts"
+    "packages/worker-service/tests/ads-preview.test.ts"
    ]
   },
   {
@@ -34581,6 +34661,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/review-orders-billing.test.ts",
     "packages/worker-service/tests/social-order-store.test.ts"
    ]
   },
