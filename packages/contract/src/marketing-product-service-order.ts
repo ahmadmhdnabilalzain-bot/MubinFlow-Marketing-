@@ -5,7 +5,8 @@
 import { z } from "zod";
 import { IsoDate, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
-import { MarketingJobNumber } from "./marketing-product-job";
+import { MARKETING_REVISION_ROUNDS, MarketingJobNumber }
+  from "./marketing-product-job";
 import {
   MarketingClientId, MarketingHash, MarketingPositiveMoney,
   MarketingSigner,
@@ -78,7 +79,8 @@ export const MarketingServiceOrder = z.strictObject({
   terms: MarketingServiceTerms.optional(),
   charge: MarketingId.optional(),
   paidAt: Timestamp.optional(),
-  roundsUsed: z.number().int().min(0).max(1).default(0),
+  roundsUsed: z.number().int().min(0).max(MARKETING_REVISION_ROUNDS)
+    .default(0),
   changes: z.array(MarketingServiceChange).max(20).default([]),
   openedAt: Timestamp,
 }).superRefine((o, ctx) => {

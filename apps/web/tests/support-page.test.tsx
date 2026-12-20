@@ -77,7 +77,7 @@ describe("the FAQ", () => {
       "within minutes", "no third set", "within five minutes", "locked",
       "Two rounds", "at any time", "its own chat", "English and Arabic",
       "zip", "set-up guides", "do not sell domains", "forty-eight hours",
-      "one free revision", "never approved by silence", "reminder",
+      "two revision rounds", "never approved by silence", "reminder",
       "thirty days", "no refund", "one-time code"]) {
       expect(all).toMatch(new RegExp(w, "i"));
     }

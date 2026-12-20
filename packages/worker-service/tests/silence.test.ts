@@ -154,7 +154,7 @@ describe("silence approves a piece", () => {
       expect(first.length).toBeGreaterThan(0);
       expect(first.every((m) => m.kind === "preview"
         && m.link?.startsWith("/preview/"))).toBe(true);
-      expect(first[0]!.en).toContain("one free revision");
+      expect(first[0]!.en).toContain("two revision rounds");
       c.hours(23);
       await s.tick();
       expect((await mails()).filter((m) => m.kind === "reminder"))
@@ -245,10 +245,13 @@ describe("4rm: silence never approves a website delivery", () => {
     });
 });
 
-describe("4ry: one free revision, then a paid change", () => {
-  it("the next change of a piece is refused as a new order", () => {
+describe("4qr: two revision rounds, then a paid change", () => {
+  it("the third change of a piece is refused as a new order", () => {
     const state = { pieces: 8, used: [] as { piece: string;
       kind: "minor" | "full" }[] };
+    expect(revisionsLeft(state, "p1").minor).toBe(2);
+    expect(decideRevision(state, "p1", "minor").ok).toBe(true);
+    state.used.push({ piece: "p1", kind: "minor" });
     expect(revisionsLeft(state, "p1").minor).toBe(1);
     expect(decideRevision(state, "p1", "minor").ok).toBe(true);
     state.used.push({ piece: "p1", kind: "minor" });

@@ -55,7 +55,7 @@ export const MarketingAdjustmentRound = z.strictObject({
   request: text(1, 600),
   askedAt: Timestamp,
   /** The paid new order this round was opened by (LEDGER 4ea); a
-   * round with none is the free revision. */
+   * round with none is an included round. */
   paidBy: text(1, 100).optional(),
   change: text(1, 600).optional(),
   done: z.boolean(),

@@ -782,9 +782,9 @@ For every task:
 - Full payment in advance; only the payment provider's confirmation marks an
   order paid [4qs, 4qx]. Ad spend is the client's, never in the fees [4gr, 4hn].
 - Websites and logos: two rounds, counted, a route swap is one; no third set:
-  ask what is wrong, adjust one concept (4qr, 4rq). Content, social too: one
-  free change per piece (4ry). The client's own facts (phone, address, staff,
-  prices, hours) are fixed free, never a round or quote (4rl).
+  ask what is wrong, adjust one concept (4qr, 4rq). Content, social too: two
+  revision rounds per piece (4qr). The client's own facts (phone, address,
+  staff, prices, hours) are fixed free, never a round or quote (4rl).
 - Websites: silence never approves; seven days after the last round with no
   approval, email what is wrong (4rm). Content: preview link emailed at once; 48
   hours of silence approves, never for a regulated client (4ry). Reminders every

@@ -114,8 +114,9 @@ describe("SEO-11: reminder and approval by silence", () => {
     });
 });
 
-describe("SEO-12: one free revision", () => {
-  it("goes back to the set, is judged and shown again, once", async () => {
+describe("SEO-12: two revision rounds", () => {
+  it("goes back to the set, is judged and shown again, twice",
+    async () => {
     const r = rig(); const o = paid();
     await tick(o, r.p, T0, rules);
     const a = await clientComment(o, r.p, "change the title wording", T0);
@@ -127,7 +128,12 @@ describe("SEO-12: one free revision", () => {
     expect(o.stage).toBe("final");
     expect(r.said.filter((m) => m.kind === "preview")).toHaveLength(2);
     const b = await clientComment(o, r.p, "and another change", after(2));
-    expect(b.ok).toBe(false);
+    expect(b.ok).toBe(true);
+    await tick(o, r.p, after(3), rules);
+    expect(r.revised).toHaveLength(2);
+    expect(r.said.filter((m) => m.kind === "preview")).toHaveLength(3);
+    const c = await clientComment(o, r.p, "a third change", after(4));
+    expect(c.ok).toBe(false);
     expect(r.said.at(-1)!.key).toMatch(/revision-used/);
     expect(o.done).toContain("preview");
   });

@@ -125,7 +125,7 @@ Starting point, six steps:
 
 1. Name the trigger in the client's words and quote it back: "A new
    direction for the hero film".
-2. Classify: revision inside the one free round (clear, workable,
+2. Classify: revision inside the two rounds (clear, workable,
    inside the brief), or change (rework, new direction, new deliverable,
    new language, new platform, a deadline cut).
 3. Re-cost: the costing analyst issues a new sheet for the change only.

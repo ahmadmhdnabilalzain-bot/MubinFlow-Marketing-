@@ -165,7 +165,7 @@ defends nothing. [judgment]
 
 - State at the start: a website and a logo have two rounds on clear, workable
   notes (4qr; a logo shows five routes and a swap is a round); a social piece
-  has one free change (4ry); a further round is refused plainly; the picked
+  has two rounds (4qr); a further round is refused plainly; the picked
   concept is locked 5 minutes after the pick, so no new direction follows it
   (4rn). New pages and extra languages are inside the order; another service
   gets the link to its own chat (4rk); a fact correction never uses a round

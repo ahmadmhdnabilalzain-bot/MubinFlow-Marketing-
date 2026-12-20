@@ -178,56 +178,36 @@
     },
     "releaseScorecard": {
       "passMark": 90,
-      "areas": [
+      "aspects": [
         {
-          "area": "objective-and-audience-fit",
-          "weight": 10,
-          "points": 9.0
+          "aspect": "hook",
+          "weight": 25,
+          "points": 23.0
         },
         {
-          "area": "concept-and-originality",
-          "weight": 10,
-          "points": 9.0
+          "aspect": "arc",
+          "weight": 20,
+          "points": 18.0
         },
         {
-          "area": "story-and-script",
-          "weight": 10,
-          "points": 9.0
+          "aspect": "brand",
+          "weight": 20,
+          "points": 18.0
         },
         {
-          "area": "visual-quality",
-          "weight": 10,
-          "points": 9.0
-        },
-        {
-          "area": "editing-and-pacing",
+          "aspect": "copy",
           "weight": 15,
           "points": 14.0
         },
         {
-          "area": "audio-and-sound",
+          "aspect": "proof",
           "weight": 10,
           "points": 9.0
         },
         {
-          "area": "brand-consistency",
+          "aspect": "restraint",
           "weight": 10,
           "points": 9.0
-        },
-        {
-          "area": "factual-and-product-accuracy",
-          "weight": 10,
-          "points": 9.0
-        },
-        {
-          "area": "technical-delivery",
-          "weight": 10,
-          "points": 9.0
-        },
-        {
-          "area": "rights-and-safety",
-          "weight": 5,
-          "points": 4.5
         }
       ],
       "references": [
@@ -253,7 +233,7 @@
         }
       ],
       "feedersNotScored": [],
-      "total": 90.5
+      "total": 91.0
     },
     "criticalFailuresChecked": {
       "checks": [

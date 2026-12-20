@@ -2,8 +2,9 @@
 // preview page shows of the change set, and the two acts the buttons
 // make. Over the service's records, as the clock keeps them; the acts go
 // through `recordSearchAct`, the one function that holds the rules
-// (the reminder, silence, the free revision). Loaded by file address
+// (the reminder, silence, the revision rounds). Loaded by file address
 // like search-start.ts.
+import { REVISION_ROUNDS, roundsOf } from "@payroll/engine/marketing";
 import {
   queuedMessages, recordSearchAct, searchPreviewLink,
   type SearchOrder, type ServiceRecords,
@@ -15,7 +16,7 @@ export type SearchView =
   | { found: true; id: string; site: string;
     state: "preparing" | "waiting" | "approved";
     approvedBy?: "client" | "silence"; canComment: boolean;
-    revised: boolean; arabicShown: boolean; hours: number;
+    revised: number; arabicShown: boolean; hours: number;
     items: { id: string; section: string; level: string; owner: string;
       title: string; fix: string; where: string[] }[] };
 
@@ -37,7 +38,9 @@ export async function searchViewOf(records: ServiceRecords,
   const state = approved ? "approved" : shown ? "waiting" : "preparing";
   return { found: true, id: o.id, site: o.site, state,
     ...(o.approvedBy ? { approvedBy: o.approvedBy } : {}),
-    canComment: state === "waiting" && !o.revised, revised: o.revised,
+    canComment: state === "waiting"
+      && roundsOf(o.revised) < REVISION_ROUNDS,
+    revised: roundsOf(o.revised),
     arabicShown: o.set?.arabicShown ?? false, hours: 48,
     items: state === "preparing" ? [] : (o.set?.items ?? []).map((i) => ({
       id: i.id, section: i.section, level: i.level, owner: i.owner,

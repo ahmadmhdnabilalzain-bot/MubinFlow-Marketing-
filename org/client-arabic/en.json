@@ -149,7 +149,7 @@
   "piece": {
     "preview": [
       "A new piece is ready. Sign in to see it, then approve it or ",
-      "send your comments. You have one free revision of each piece. If ",
+      "send your comments. You have two revision rounds on each piece. If ",
       "we hear nothing in {hours} hours, we approve it."
     ],
     "reminder": [
@@ -619,7 +619,7 @@
     ],
     "msg.preview": [
       "Your change set is ready to read. Sign in to see it, then ",
-      "approve it or send your comments. You have one free revision. ",
+      "approve it or send your comments. You have two revision rounds. ",
       "If we hear nothing in {hours} hours, we approve it."
     ],
     "msg.reminder": [
@@ -636,7 +636,7 @@
       "again to approve."
     ],
     "msg.revision-used": [
-      "Your free revision is used. We would be glad to make you a ",
+      "Your two revision rounds are used. We would be glad to make you a ",
       "new change set instead."
     ],
     "msg.delivery": [
@@ -667,7 +667,7 @@
       "new version to look at."
     ],
     "msg.revision-used": [
-      "Your free change for this piece is used. Another change ",
+      "Your two revision rounds for this piece are used. Another change ",
       "would be a new piece: tell us if you want one."
     ],
     "msg.pick-locked": [

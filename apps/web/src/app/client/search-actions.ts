@@ -1,6 +1,6 @@
 "use server";
 // The two buttons under a change set (LEDGER 4ry, 4sy): approve it, or
-// send comments for the one free revision. Each goes through the search
+// send comments for a revision round. Each goes through the search
 // order's own rule (`recordSearchAct`); the answer comes back as a note
 // in the address, in the person's language.
 import { redirect } from "next/navigation";
@@ -22,7 +22,7 @@ const CODES: Record<string, string> = {
     "not-asked", "no such order": "not-found" };
 
 const failure = (message: string) => message.startsWith(
-  "This piece") || /free revision|further change/i.test(message)
+  "This piece") || /revision rounds|further change/i.test(message)
   ? "revision-used" : (CODES[message] ?? "other");
 
 export async function approveSearch(f: FormData) {

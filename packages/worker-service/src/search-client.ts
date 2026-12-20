@@ -2,14 +2,14 @@
 // the same as every other service. The change set is shown to the
 // client as a preview they can read, mailed at once; one reminder goes
 // after 24 hours; 48 hours of silence approve it (a regulated client's
-// never); one free revision; then the delivery zip with the set-up
+// never); two revision rounds; then the delivery zip with the set-up
 // guide. The windows and the revision rule are the engine's own
 // (marketingSilenceVerdict's constants, decideRevision), not a second
 // reading. Pure over the order and the `tell` door.
 import { marketingClientLine } from "@payroll/contract";
 import {
   classifyByRules, decideRevision, marketingSilenceVerdict,
-  MARKETING_FIRST_WINDOW_HOURS, MARKETING_REMINDER_HOURS,
+  MARKETING_FIRST_WINDOW_HOURS, MARKETING_REMINDER_HOURS, roundsOf,
 } from "@payroll/engine/marketing";
 import { marketingGuideFiles, marketingZip }
   from "@payroll/marketing/marketing";
@@ -38,11 +38,15 @@ export async function say(o: SearchOrder, p: Outbox, key: string,
     { hours: WINDOW_HOURS }), at, link);
 }
 
+/** The key's mark for a later round, so each round's line is said. */
+const roundMark = (o: SearchOrder) => roundsOf(o.revised) > 1
+  ? `-${roundsOf(o.revised)}` : "";
+
 /** The change set goes in front of the client. */
 export async function show(o: SearchOrder, p: Outbox, at: string) {
   o.shownAt = at; o.reminded = false;
-  await say(o, p, `preview/${o.stage}`, "preview", "preview", at,
-    searchPreviewLink(o));
+  await say(o, p, `preview/${o.stage}${roundMark(o)}`, "preview", "preview",
+    at, searchPreviewLink(o));
 }
 
 const waiting = (o: SearchOrder) => o.done.includes("preview")
@@ -60,23 +64,25 @@ export function clientApprove(o: SearchOrder):
 export type CommentAnswer = { ok: true; kind: "minor" | "full" }
   | { ok: false; message: string };
 
-/** The client's comments: one free revision of the change set, of
- * either kind (4ry); a second is declined and a new set offered. The
+/** The client's comments: a revision round of the change set, of
+ * either kind; two rounds (4qr), a third is declined and a new set
+ * offered. The
  * set goes back to be written again, judged again and shown again. */
 export async function clientComment(o: SearchOrder, p: Outbox,
   request: string, at: string): Promise<CommentAnswer> {
   if (!waiting(o)) return { ok: false, message: "nothing waits for you" };
   const kind = classifyByRules(request) === "full" ? "full" : "minor";
-  const d = decideRevision({ pieces: 1, used: o.revised
-    ? [{ piece: "change-set", kind: "minor" }] : [] }, "change-set", kind);
+  const d = decideRevision({ pieces: 1, used: Array.from(
+    { length: roundsOf(o.revised) }, () => ({ piece: "change-set",
+      kind: "minor" as const })) }, "change-set", kind);
   if (!d.ok) {
     await say(o, p, "revision-used", "stage", "revision-used", at);
     return { ok: false, message: d.message };
   }
-  o.revised = true; o.request = request; o.stage = "final";
+  o.revised = roundsOf(o.revised) + 1; o.request = request; o.stage = "final";
   o.done = o.done.filter((x) => !["change-set", "approval", "preview"]
     .includes(x));
-  await say(o, p, "revising", "stage", "revising", at);
+  await say(o, p, `revising${roundMark(o)}`, "stage", "revising", at);
   return { ok: true, kind: d.kind };
 }
 

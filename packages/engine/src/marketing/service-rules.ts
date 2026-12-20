@@ -1,7 +1,7 @@
 // Rules of the standalone services sold in advance (LEDGER 4dw, 4ea,
 // 4eb, 4ml): the price of an inquiry (fixed table only), the free
 // checks before any estimate is made, the terms gate, when an order is
-// in force, and whether the feedback of the one free revision is
+// in force, and whether the feedback of a revision round is
 // specific and within the brief.
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
@@ -140,7 +140,7 @@ const NEW_DIRECTION = ["new direction", "different concept",
   "change the brief", "new idea", "another style", "full rework",
   "rebrand", "start over", "from scratch"];
 
-/** Whether feedback may start the one free revision: every point names
+/** Whether feedback may start a revision round: every point names
  * a delivered item and says what to change in words that can be done;
  * nothing is a new direction. Vague points are listed to be asked
  * again; new directions are listed for a new order. */

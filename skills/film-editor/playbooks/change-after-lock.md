@@ -48,10 +48,10 @@ The editor never sets or quotes a price (pricing is parked, 4qq; no new
 orders and no price adjustment, 4qy). State the class, name the lines the
 change touches and hand them to the Creative Director, who takes them to
 the `account-manager`; say "prepared, stopped". [judgment] A social piece
-has one free change (4ry): the preview link is emailed at once and 48
-hours of silence approves it (never for a regulated client). Vague feedback goes
-back for clarification
-first and does not use the change. A second change, a different
+has two revision rounds (4qr): the preview link is emailed at once and
+48 hours of silence approves it (never for a regulated client). Vague
+feedback goes back for clarification first and does not use a round. A
+third change, a different
 direction, or a reorder of locked shots is a new order from the client,
 paid in full in advance with no deposit (4qs), no cancellation. Correcting
 the client's own facts is free and never the change (4rl). Do this:
@@ -64,7 +64,7 @@ the client's own facts is free and never the change (4rl). Do this:
 2. A re-run of a failed check is the agency's own and is never listed as
    an attempt. Two attempts per shot, at most twice the estimate (4k).
 3. Say which of three the request is:
-   - The free change: clear feedback, inside the brief, the one change of
+   - A round: clear feedback, inside the brief, one of the two rounds of
      the piece; no line.
    - Reinstating an earlier version: no generation if its source files
      were kept ([keep generated sources](keep-generated-sources.md));

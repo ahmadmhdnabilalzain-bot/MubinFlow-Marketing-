@@ -30,10 +30,11 @@ describe("4ez step 11: pay, then previews", () => {
 });
 
 describe("4ez step 12: revisions", () => {
-  it("4ez: every piece has one minor revision, not two", () => {
-    const s = st(9, [{ piece: "p1", kind: "minor" }]);
-    expect(decideRevision(s, "p2", "minor").ok).toBe(true);
-    expect(decideRevision(s, "p1", "minor").ok).toBe(false);
+  it("4qr: every piece has two revision rounds, not three", () => {
+    const m = { piece: "p1", kind: "minor" as const };
+    expect(decideRevision(st(9, [m]), "p2", "minor").ok).toBe(true);
+    expect(decideRevision(st(9, [m]), "p1", "minor").ok).toBe(true);
+    expect(decideRevision(st(9, [m, m]), "p1", "minor").ok).toBe(false);
   });
   it("4ez: a full rework is for at most 25% of the pieces, once "
     + "each", () => {

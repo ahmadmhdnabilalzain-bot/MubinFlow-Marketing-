@@ -73,11 +73,11 @@
     "revising": {
       "en": [
         "Thank you. We are changing your post for {day} on {platform} as ",
-        "you asked. This is your one free change for it."
+        "you asked. This is one of your two revision rounds for it."
       ],
       "ar": [
         "شكرًا لك. نعدّل الآن منشورك ليوم {day} على {platform} كما طلبت. ",
-        "هذا تعديلك المجاني الوحيد عليه."
+        "هذه إحدى جولتَي التعديل المشمولتين لهذا المنشور."
       ]
     },
     "revised": {
@@ -93,11 +93,11 @@
     },
     "revision-used": {
       "en": [
-        "This post has had its one free change. We would be glad to make ",
+        "This post has had its two revision rounds. We would be glad to make ",
         "you a new post instead."
       ],
       "ar": [
-        "استُخدم التعديل المجاني الوحيد على هذا المنشور. يسعدنا أن نصنع ",
+        "استُخدمت جولتا التعديل المشمولتان على هذا المنشور. يسعدنا أن نصنع ",
         "لك منشورًا جديدًا بدلاً منه."
       ]
     },
@@ -225,8 +225,8 @@
       "ar": "اطلب تغييرًا"
     },
     "hint": {
-      "en": "Tell us what to change. Each post has one free change.",
-      "ar": "أخبرنا بما تريد تغييره. لكل منشور تعديل مجاني واحد."
+      "en": "Tell us what to change. Each post has two revision rounds.",
+      "ar": "أخبرنا بما تريد تغييره. لكل منشور جولتا تعديل."
     },
     "send": {
       "en": "Send the change",

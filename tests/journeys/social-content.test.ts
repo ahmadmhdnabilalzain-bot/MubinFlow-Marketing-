@@ -140,7 +140,7 @@ function ports(facts: SocialFacts, acts: ClientAct[], log: string[]) {
 
 describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
   it("pays on a signed event, makes at once, previews, remembers, "
-    + "approves by silence, one free change, delivers", async () => {
+    + "approves by silence, a revision round, delivers", async () => {
     // payment: only a signed Stripe event passes the real verify
     const pay = stripePay({ key: async () => "sk_test",
       webhookSecret: async () => "whsec_t",
@@ -183,7 +183,7 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
       expect(m[lang].length).toBeGreaterThan(0);
       if (lang === "ar") expect(AR.test(m.ar)).toBe(true);
     }
-    // the client approves p1 and asks one change to p2
+    // the client approves p1 and asks a change to p2
     acts.push({ id: "a1", piece: "p1", at: "", kind: "approve" },
       { id: "a2", piece: "p2", at: "", kind: "comment", text: "greener" });
     t += HOUR; await tick();

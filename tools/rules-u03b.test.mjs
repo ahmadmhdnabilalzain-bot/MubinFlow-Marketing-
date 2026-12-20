@@ -18,12 +18,13 @@ test('4t: the eval writes pack, date, grader and score for the gate', () => {
   assert.match(read('packages/eval-run/src/cli.ts'), /lab.*assessed/s);
 });
 
-test('4t: the scorecard of the quality bar has ten areas of 100', () => {
+test('4t, 4uc: the release scorecard is the six review-bar scores', () => {
   const src = read('packages/contract/src/'
     + 'marketing-art-review-decision-release.ts');
-  const block = /MARKETING_SCORECARD_AREAS = \{([^}]*)\}/s.exec(src)[1];
-  const w = [...block.matchAll(/:\s*(\d+)/g)].map((m) => Number(m[1]));
-  assert.equal(w.length, 10);
+  assert.match(src, /MARKETING_SCORECARD_ASPECTS = MARKETING_CD_WEIGHTS/);
+  assert.doesNotMatch(src, /MARKETING_SCORECARD_AREAS/);
+  const w = Object.values(JSON.parse(read('org/cd-rubric.json')).weights);
+  assert.equal(w.length, 6);
   assert.equal(w.reduce((a, b) => a + b, 0), 100);
 });
 
