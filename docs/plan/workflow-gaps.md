@@ -3,9 +3,9 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 25 open, 101 proven.
+All journeys: 22 open, 104 proven.
 
-## Website (website): 6 open, 13 proven
+## Website (website): 5 open, 14 proven
 
 - **WEB-01** sign-up: proven, unit w-order-pay
   - code: packages/signup/src/flow.ts:createFlow
@@ -117,14 +117,11 @@ All journeys: 25 open, 101 proven.
   - test: packages/host-prod/tests/runner-mail.test.ts:names a missing
     MARKETING_ORDERS_DIR in the report
   - live: docs/verification/w-mail-run.txt
-- **WEB-AR** client lines in Arabic: open, unit W-M2
+- **WEB-AR** client lines in Arabic: proven, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
-  - test: tools/arabic-gate.test.mjs:the strings of a messages key
-  - gap: held (4me): org/client-arabic/gated.json lists no group, so every
-    client line is served in English to an Arabic reader; the journey AR run
-    names each line it met. Needs the Arabic gate run (live model) for each
-    group
+  - test: tests/journeys/website-launch.test.ts:website launch journey
+  - live: docs/verification/w-arabic-gate.txt
 
 ## Logo, cards, signatures, stamps (logo): 2 open, 15 proven
 
@@ -215,12 +212,12 @@ All journeys: 25 open, 101 proven.
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
   - test: tools/arabic-gate.test.mjs:the strings of a messages key
-  - gap: held (4me): org/client-arabic/gated.json lists no group, so every
-    client line is served in English to an Arabic reader; the journey AR run
-    names each line it met. Needs the Arabic gate run (live model) for each
-    group
+  - gap: held (4me): org/client-arabic/gated.json lists 26 groups but not
+    `logo`, so the logo lines are served in English to an Arabic reader; the
+    logo-launch (ar) walk fails with its first missing step
+    client-lines-in-arabic. Needs the gate run for `logo`
 
-## Social media content and scheduling (social-content): 6 open, 19 proven
+## Social media content and scheduling (social-content): 5 open, 20 proven
 
 - **SOC-01** sign-up: proven, unit W-Z3
   - code:
@@ -310,14 +307,11 @@ All journeys: 25 open, 101 proven.
   - test: packages/site-deploy/tests/order-rules-all.test.ts:closes the paid
     social order, once, with no refund, and tells its own machine
   - live: docs/verification/w-z-journeys.txt
-- **SOC-AR** client lines in Arabic: open, unit W-M2
+- **SOC-AR** client lines in Arabic: proven, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
-  - test: tools/arabic-gate.test.mjs:the strings of a messages key
-  - gap: held (4me): org/client-arabic/gated.json lists no group, so every
-    client line is served in English to an Arabic reader; the journey AR run
-    names each line it met. Needs the Arabic gate run (live model) for each
-    group
+  - test: tests/journeys/social-launch.test.ts:social launch journey
+  - live: docs/verification/w-arabic-gate.txt
 - **SOC-17** order form: platform tick-boxes, goal preset, package: proven,
     unit gu-social-form
   - code: packages/host-prod/src/social-form.ts:writeSocialForm
@@ -458,12 +452,11 @@ All journeys: 25 open, 101 proven.
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
   - test: tools/arabic-gate.test.mjs:the strings of a messages key
-  - gap: held (4me): org/client-arabic/gated.json lists no group, so every
-    client line is served in English to an Arabic reader; the journey AR run
-    names each line it met. Needs the Arabic gate run (live model) for each
-    group
+  - gap: held (4me): org/client-arabic/gated.json lists 26 groups but not
+    `search`, so the search report and mail lines are served in English to an
+    Arabic reader. Needs the gate run for `search` (FIX-SEO-LAUNCH)
 
-## Paid ads campaign management (social-campaigns): 6 open, 22 proven
+## Paid ads campaign management (social-campaigns): 5 open, 23 proven
 
 - **CAM-01** sign-up (the ads service id is paid-social): proven, unit W-Z3
   - code:
@@ -556,14 +549,11 @@ All journeys: 25 open, 101 proven.
     report run live (gu-ads-wire). Not yet shown or coded: the renewal notice
     at the month end; the 24-hour reminder is the scheduler rule on the ads
     watch, not run in the ads proof
-- **CAM-AR** client lines in Arabic (ads): open, unit W-M2
+- **CAM-AR** client lines in Arabic (ads): proven, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
-  - test: tools/arabic-gate.test.mjs:the strings of a messages key
-  - gap: held (4me): org/client-arabic/gated.json lists no group, so every
-    client line is served in English to an Arabic reader; the journey AR run
-    names each line it met. Needs the Arabic gate run (live model) for each
-    group
+  - test: tests/journeys/ads-launch.test.ts:ads launch walk
+  - live: docs/verification/w-arabic-gate.txt
 - **CAM-17** ad accounts connected, one button per platform, no password:
     proven, unit gu-ads-accounts
   - code: packages/host-prod/src/ads-accounts.ts
@@ -673,10 +663,9 @@ All journeys: 25 open, 101 proven.
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
   - test: tools/arabic-gate.test.mjs:the strings of a messages key
-  - gap: held (4me): org/client-arabic/gated.json lists no group, so every
-    client line is served in English to an Arabic reader; the journey AR run
-    names each line it met. Needs the Arabic gate run (live model) for each
-    group
+  - gap: held (4me): gated.json lists 26 groups, but the support walk meets
+    no line of them, so no run shows Arabic served for a support answer; the
+    answer is a model call (held, 4sm)
 
 ## The owner's dashboard (dashboard): 0 open, 5 proven
 
@@ -754,9 +743,9 @@ All journeys: 25 open, 101 proven.
 
 ## Open rows by owning unit
 
-- W-M2: 6
 - w-senior-bar: 4
 - owner (4ro): 3
+- W-M2: 3
 - W-C6: 1
 - w-intake-chat: 1
 - w-website-flow: 1
