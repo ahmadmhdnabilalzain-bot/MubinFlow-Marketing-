@@ -1,11 +1,11 @@
-Checks run 2026-12-20T08:51:34Z on branch claude/w-j-campaigns
+Checks run 2026-12-20T09:22:57Z on branch claude/w-j-campaigns
 
 $ (cd packages/connect-zernio && npx vitest run)
 
  Test Files  2 passed (2)
       Tests  25 passed (25)
-   Start at  08:51:35
-   Duration  273ms (transform 71%, import 15%, tests 11%, worker 3%)
+   Start at  09:22:58
+   Duration  267ms (transform 64%, import 21%, tests 10%, worker 4%)
 
 exit: 0
 
@@ -16,63 +16,109 @@ $ (cd packages/queue && npx vitest run)
 
  Test Files  12 passed | 1 skipped (13)
       Tests  51 passed | 2 skipped (53)
-   Start at  08:51:36
-   Duration  41.64s (tests 61%, import 22%, transform 17%)
+   Start at  09:22:59
+   Duration  38.93s (tests 69%, import 25%, transform 5%)
 
 exit: 0
 
 $ (cd packages/queue && npx tsc --noEmit)
-exit: 0
+../runner/src/runner.ts(192,7): error TS2353: Object literal may only specify known properties, and 'services' does not exist in type 'UsageCaller'.
+exit: 1
 
 $ (cd packages/marketing && npx vitest run tests/marketing/services)
 
  Test Files  165 passed (165)
       Tests  1920 passed (1920)
-   Start at  08:52:24
-   Duration  137.64s (import 67%, tests 27%, transform 6%)
+   Start at  09:23:45
+   Duration  138.32s (import 70%, tests 28%, transform 2%)
 
 exit: 0
 
 $ (cd packages/marketing && npx tsc --noEmit)
-exit: 0
+../runner/src/runner.ts(192,7): error TS2353: Object literal may only specify known properties, and 'services' does not exist in type 'UsageCaller'.
+exit: 1
 
 $ (cd packages/worker-service && npx vitest run)
 
- Test Files  29 passed | 1 skipped (30)
-      Tests  200 passed | 1 skipped (201)
-   Start at  08:54:48
-   Duration  743.04s (tests 92%, import 7%, transform 2%)
+ Test Files  31 passed | 1 skipped (32)
+      Tests  207 passed | 1 skipped (208)
+   Start at  09:26:09
+   Duration  724.09s (tests 94%, import 6%, transform 1%)
 
 exit: 0
 
 $ (cd packages/host-prod && npx vitest run)
 
- Test Files  3 failed | 31 passed | 2 skipped (36)
-      Tests  4 failed | 142 passed | 2 skipped (148)
-   Start at  09:07:11
-   Duration  104.33s (tests 50%, import 39%, transform 11%)
+ Test Files  3 failed | 32 passed | 2 skipped (37)
+      Tests  4 failed | 162 passed | 2 skipped (168)
+   Start at  09:38:14
+   Duration  84.42s (tests 55%, import 41%, transform 4%)
 
 exit: 1
 
 $ (cd packages/host-prod && npx tsc --noEmit)
-exit: 0
+../runner/src/runner.ts(192,7): error TS2353: Object literal may only specify known properties, and 'services' does not exist in type 'UsageCaller'.
+exit: 1
 
 $ (cd packages/worker-service && npx tsc --noEmit)
-exit: 0
+../runner/src/runner.ts(192,7): error TS2353: Object literal may only specify known properties, and 'services' does not exist in type 'UsageCaller'.
+exit: 1
 
 $ (cd packages/worker-service && npx tsc --noEmit -p tsconfig.node.json)
-tests/silence.test.ts(115,13): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
-  Type 'undefined' is not assignable to type 'string'.
+../runner/src/runner.ts(192,7): error TS2353: Object literal may only specify known properties, and 'services' does not exist in type 'UsageCaller'.
 exit: 1
 
 $ (cd . && node tools/check-lines.mjs)
 line length ok (max 80)
 exit: 0
 
+$ (cd . && npx vitest run tests/journeys/social-campaigns.test.ts tests/journeys/order-steps.test.ts -t social-campaigns)
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:127:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (ar) > CAM-10: a preview is mailed at once, its link opens a page of the app
+MissingStep: journey social-campaigns: first missing step "previews-by-email" (open row CAM-10): no preview mail is queued for the client after payment (ar; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:96:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (ar) > CAM-08: the delivery is told to the client with a link that opens
+MissingStep: journey social-campaigns: first missing step "delivery" (open row CAM-08): no delivery message: nothing hands the finished work and its guides to the client (ar; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:127:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 6 passed | 15 skipped (25)
+   Start at  09:39:59
+   Duration  8.72s (tests 46%, import 29%, transform 26%)
+
+exit: 1
+
 $ (cd . && node --test tools/rival-gaps.test.mjs)
 # skipped 0
 # todo 0
-# duration_ms 122.64432
+# duration_ms 159.352318
 exit: 0
 
 $ (cd packages/worker-service && node --import tsx ../../lab/w-j-campaigns/live-run.ts)

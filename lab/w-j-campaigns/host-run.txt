@@ -1,17 +1,20 @@
 
  RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/host-prod
 
- ✓ tests/schedule-doors.test.ts > the scheduling doors on the host > is off until the configuration names it, and says why 1997ms
- ✓ tests/schedule-doors.test.ts > the scheduling doors on the host > planted: on, but the key's secret is not stored: not connected 113ms
- ✓ tests/schedule-doors.test.ts > the scheduling doors on the host > planted: on with no app origin has nowhere to send a client back 134ms
- ✓ tests/schedule-doors.test.ts > the scheduling doors on the host > on: the handler is on the queue, and live off refuses every send 118ms
- ✓ tests/schedule-doors.test.ts > the scheduling doors on the host > the order is on the clock's door, and the kind is the queue's 112ms
- ✓ tests/schedule-doors.test.ts > the scheduling doors on the host > the spend rule is the real one: an unpaid client is refused, and a piece with no profile is regulated (released by a person) 113ms
- ✓ tests/schedule-doors.test.ts > the order on the host, end to end on fakes > a approved piece is scheduled on the client's own account by the host's own queue and handler, once 227ms
- ✓ tests/schedule-doors.test.ts > with live off the order runs and only the send is refused > the unit ends refused, nothing is posted, the order holds it 170ms
+ ✓ tests/schedule-doors.test.ts > the scheduling doors on the host > is off until the configuration names it, and says why 1769ms
+ ✓ tests/schedule-doors.test.ts > the scheduling doors on the host > planted: on, but the key's secret is not stored: not connected 88ms
+ ✓ tests/schedule-doors.test.ts > the scheduling doors on the host > planted: on with no app origin has nowhere to send a client back 82ms
+ ✓ tests/schedule-doors.test.ts > the scheduling doors on the host > on: the handler is on the queue, and live off refuses every send 73ms
+ ✓ tests/schedule-doors.test.ts > the scheduling doors on the host > the order is on the clock's door, and the kind is the queue's 53ms
+ ✓ tests/schedule-doors.test.ts > the scheduling doors on the host > the spend rule is the real one: an unpaid client is refused, and a piece with no profile is regulated (released by a person) 60ms
+ ✓ tests/schedule-doors.test.ts > the order on the host, end to end on fakes > a approved piece is scheduled on the client's own account by the host's own queue and handler, once 108ms
+ ✓ tests/schedule-doors.test.ts > with live off the order runs and only the send is refused > the unit ends refused, nothing is posted, the order holds it 82ms
+ ✓ tests/schedule-doors.test.ts > the order's machine and its watch (CAM-06, CAM-15, CAM-16) > owns only the scheduling service; paid, it writes the record once and tells the client in both languages, waiting if no connector 62ms
+ ✓ tests/schedule-doors.test.ts > the order's machine and its watch (CAM-06, CAM-15, CAM-16) > joined, it runs the clock at once for the plan and the calendar 54ms
+ ✓ tests/schedule-doors.test.ts > the order's machine and its watch (CAM-06, CAM-15, CAM-16) > the watch sees the order, and its close stops it 69ms
 
  Test Files  1 passed (1)
-      Tests  8 passed (8)
-   Start at  09:09:25
-   Duration  8.58s (tests 35%, import 34%, transform 30%)
+      Tests  11 passed (11)
+   Start at  09:40:14
+   Duration  7.65s (import 35%, tests 33%, transform 32%)
 
