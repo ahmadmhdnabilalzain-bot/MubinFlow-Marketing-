@@ -17,6 +17,10 @@ export type VoiceSlice = { file: string; from: number; to: number };
 /** A take that carries the audio reference of its shot's voice. */
 export type VoicedTake = FilmTake & { voice?: VoiceSlice };
 
+/** A storyboard whose takes may carry a voice slice. */
+export type VoicedBoard = Omit<Storyboard, "film">
+  & { film: VoicedTake[] };
+
 export type JoinOptions = {
   /** Seconds of room after the voice inside its shot; default 1. */
   padding?: number;
@@ -28,7 +32,7 @@ export type JoinOptions = {
 };
 
 export type JoinOut =
-  | { ok: true; board: Storyboard; fits: Synced[]; receipt: Receipt }
+  | { ok: true; board: VoicedBoard; fits: Synced[]; receipt: Receipt }
   | { ok: false; message: string };
 
 const ofShot = (take: string, shot: string) => take === shot
@@ -88,6 +92,6 @@ export function joinVoices(b: Storyboard, jobs: VoiceJob[],
     const at = all.indexOf(mine[0]!);
     return [...all.slice(0, at), ...out,
       ...all.slice(at).filter((t) => !ofShot(t.id, j.shot))];
-  }, b.film as FilmTake[]);
+  }, b.film as VoicedTake[]);
   return { ok: true, board: { ...b, film }, fits, receipt: g.receipt };
 }
