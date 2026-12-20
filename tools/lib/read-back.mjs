@@ -151,6 +151,9 @@ export function taskOf(order) {
     + 'pages, the launch, a Products section naming each of the seven '
     + 'tailored products with its own detailed product page, the rule '
     + 'that all copy is rewritten and upgraded, never carried over, '
+    + 'one line per filed product source ("Insurance Brokers: Live; '
+    + 'facts from the MubinFlow product repository"; Coming soon for '
+    + 'Projects Management and Factories; never the source\'s own name), '
     + 'and one numbered line per amendment ("1.", '
     + '"2."). One language per page: the English page names the buttons '
     + 'Start and Book a demo, with no Arabic script at all; the Arabic '
@@ -197,7 +200,7 @@ export function signedOf(order) {
   const text = JSON.stringify({ brief: i.brief ?? {}, d: i.deliverables
     ?.list ?? [] });
   return { required: requiredFacts(text, JSON.stringify(
-    order.amendments ?? [])),
+    order.amendments ?? []), order.materials ?? []),
     amendments: amendmentCount(order) };
 }
 

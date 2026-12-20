@@ -1,0 +1,5 @@
+{
+ "ledger": ["4tf", "4tg", "4th"],
+ "why": "names that never appear in client text or in our public repo",
+ "strip": ["Manar-One", "Manar One", "Manar"]
+}

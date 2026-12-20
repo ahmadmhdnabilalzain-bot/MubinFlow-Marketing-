@@ -12,6 +12,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { materialsText } from "./order-materials.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.join(HERE, "..", "..");
@@ -134,19 +135,24 @@ export function briefOf(order, jobsRoot, root = REPO) {
     throw new DoorRefusal(`order ${order}: the client brief is not signed`);
   }
   const of = path.join(base, "order.json");
-  const amendments = fs.existsSync(of)
-    ? JSON.parse(fs.readFileSync(of, "utf8")).amendments ?? [] : [];
+  const ord = fs.existsSync(of) ? JSON.parse(fs.readFileSync(of, "utf8"))
+    : {};
+  const amendments = ord.amendments ?? [];
+  let sources = "";
+  try { sources = materialsText(ord); } catch (err) {
+    throw new DoorRefusal(`order ${order}: ${err.message}`);
+  }
   const latest = amendments.map((a) => String(a.date ?? "")).sort().at(-1);
   if (latest && String(env.date ?? "") < latest) {
     throw new DoorRefusal(`order ${order}: the client brief (${env.date}) `
       + `is older than its latest amendment (${latest})`);
   }
-  const body = `${raw}\n${JSON.stringify(amendments)}`;
+  const body = `${raw}\n${JSON.stringify(amendments)}${sources}`;
   return { sha256: sha(body), version: env.version ?? null,
     amendments: amendments.length, text: [`## The signed brief of order `
       + `${order} (version ${env.version}), with its amendments`, "",
     raw.trim(), "", "### Amendments", JSON.stringify(amendments, null, 1),
-    ""].join("\n") };
+    "", ...(sources ? [sources] : [])].join("\n") };
 }
 
 function moduleText(root, m, agent) {

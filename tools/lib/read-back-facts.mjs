@@ -56,13 +56,34 @@ export const ORDER_FACTS = [
     ar: ALL(/الخصوصية/, /الشروط/, /تحرير|تحرير|صياغة|جوهر/) },
 ];
 
+/** What a filed source adds (LEDGER 4tf, 4tg, 4th): the page says the
+ * product's status and that its facts come from its product repository
+ * (never the repository's own name). */
+const SOURCE = {
+  'insurance-brokers': ['Insurance Brokers', 'Live'],
+  'projects-management': ['Projects Management', 'Coming soon'],
+  factories: ['Factories', 'Coming soon'],
+};
+export function sourceFacts(materials) {
+  const scopes = [...new Set((materials ?? []).map((m) => m.scope))]
+    .filter((x) => SOURCE[x]);
+  return scopes.map((sc) => {
+    const [name, status] = SOURCE[sc];
+    return { id: `source-${sc}`,
+      en: (t) => new RegExp(`${name}[^\\n]*${status}[^\\n]*product `
+        + 'repositor', 'i').test(t),
+      ar: (t) => t.includes(name) && /مستودع/.test(t) };
+  });
+}
+
 /** The facts the brief (and its deliverables) carries. */
-export function requiredFacts(briefText, amendmentText = '') {
+export function requiredFacts(briefText, amendmentText = '',
+  materials = []) {
   const a = String(amendmentText ?? '');
   const reedit = /re-edited/.test(a);
   return [...FACTS.filter((f) => f.when.test(String(briefText ?? ''))
     && !(reedit && f.id === 'privacy-terms-carried')),
-  ...ORDER_FACTS.filter((f) => f.when.test(a))];
+  ...ORDER_FACTS.filter((f) => f.when.test(a)), ...sourceFacts(materials)];
 }
 
 /** Each amendment `n` must be on the page by its number. */

@@ -665,5 +665,25 @@
       },
       "confirm": "the client confirms the page in en"
     }
+  ],
+  "materials": [
+    {
+      "id": "ib-brochure",
+      "repo": "https://github.com/ahmadmhdnabilalzain-bot/MubinFlow",
+      "path": "docs/broker/brochure/brochure2.html",
+      "scope": "insurance-brokers",
+      "ledger": "4tf",
+      "commit": "58e0daba1c738371748c76dde2a15c126eb2f336",
+      "sha256": "76fb519c4816dde1a628f287a99d06ac5e670c3aa79a3bcda06fcf2e32ca88b1"
+    },
+    {
+      "id": "ib-vocabulary",
+      "repo": "https://github.com/ahmadmhdnabilalzain-bot/MubinFlow",
+      "path": "docs/broker/VOCABULARY.md",
+      "scope": "insurance-brokers",
+      "ledger": "4tf",
+      "commit": "58e0daba1c738371748c76dde2a15c126eb2f336",
+      "sha256": "d6d01c9887eb8c46036413842882e243eedebbdf4436ca1c22c597183637a902"
+    }
   ]
 }
