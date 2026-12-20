@@ -86,7 +86,7 @@ export function audit({ ids, records, debt, frozen, today, exists }) {
       e.push(`debt ${d.id}: due must be YYYY-MM-DD`);
     } else if (d.due < today) e.push(`debt ${d.id}: due ${d.due} passed`);
   }
-  e.push(...newDebtErrors(debt));
+  e.push(...newDebtErrors(debt, ids));
   const old = debt.filter((d) => !d.added).length;
   if (old > frozen) e.push(`debt has ${old} ids, frozen at ${frozen}`);
   return e;
@@ -94,10 +94,16 @@ export function audit({ ids, records, debt, frozen, today, exists }) {
 
 /** A rule the owner gives after the freeze may wait on the debt list
  * only while it is being built: `added` is its date and `due` at most
- * two days later (LEDGER 4mx). */
-export function newDebtErrors(debt) {
+ * two days later (LEDGER 4mx), unless an owner entry moved it
+ * (`redatedBy`, LEDGER 4ql). */
+export function newDebtErrors(debt, ids = null) {
   const e = [];
   for (const d of debt.filter((x) => x.added)) {
+    if (d.redatedBy) {
+      if (ids && !ids.has(d.redatedBy)) e.push(`debt ${d.id}: redated by `
+        + `${d.redatedBy}, not in the ledger`);
+      continue;
+    }
     const limit = new Date(`${d.added}T00:00:00Z`);
     limit.setUTCDate(limit.getUTCDate() + 2);
     if (!(d.due <= limit.toISOString().slice(0, 10))) {
@@ -205,3 +211,12 @@ test('4mx: a rule added after the freeze waits two days at most', () => {
   assert.match(errs({ debt: [{ ...d, due: '2026-12-20' }] }).join(),
     /due by then \+ 2/);
 });
+
+test('4ql: only an owner entry in the ledger may move a new rule\'s date',
+  () => {
+    const d = { id: '9aa', due: '2026-12-30', added: '2026-12-17' };
+    assert.match(errs({ debt: [d], frozen: 0 }).join(), /due by then \+ 2/);
+    assert.deepEqual(errs({ debt: [{ ...d, redatedBy: '9ab' }] }), []);
+    assert.match(errs({ debt: [{ ...d, redatedBy: '9zz' }] }).join(),
+      /redated by 9zz, not in the ledger/);
+  });

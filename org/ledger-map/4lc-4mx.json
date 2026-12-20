@@ -1260,5 +1260,15 @@
   "grade": "n/a",
   "evidence": [],
   "why": "owner: one-time go for the paid preview run after preflight"
+ },
+ {
+  "id": "4ql",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs",
+   "test: 4ql: only an owner entry in the ledger may move a new rule's date"
+  ],
+  "why": "owner: rerun previews, build eight rules, redate six"
  }
 ]

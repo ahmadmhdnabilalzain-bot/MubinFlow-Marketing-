@@ -7564,3 +7564,13 @@ The owner's words are in
   preview run (4qf, 4qj) as soon as the free checks and the free
   preflight pass, without asking again. Estimate: about USD 2.54 at most
   for five concepts.
+- **4ql** (2026-12-20) Owner: "Ya do them all", to the lead's three
+  asks after paid preview run 2 held all five concepts on code faults
+  (am-35..am-37).
+  - Run the paid concept-preview step once more (about USD 2.50, at
+    most 4.52).
+  - Build the eight small overdue rules now with parallel workers:
+    4ne, 4nf, 4ox, 4pk, 4pu, 4px with 4ol, 4py, 4nr.
+  - New dates for the six large ones (4nj, 4nk, 4nm, 4oa, 4nn to
+    2027-01-15; 4nz to 2027-01-31). A debt may pass its added + 2
+    limit only with `redatedBy` naming an owner entry in this ledger.

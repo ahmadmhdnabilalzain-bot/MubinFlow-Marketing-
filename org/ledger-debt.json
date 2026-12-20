@@ -700,8 +700,9 @@
    "org/seo-matrix.json",
    "tools/seo-rivals.test.mjs"
   ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
+  "due": "2027-01-15",
+  "added": "2026-12-17",
+  "redatedBy": "4ql"
  },
  {
   "id": "4nk",
@@ -718,8 +719,9 @@
    "org/brand-matrix.json",
    "tools/brand-rivals.test.mjs"
   ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
+  "due": "2027-01-15",
+  "added": "2026-12-17",
+  "redatedBy": "4ql"
  },
  {
   "id": "4nm",
@@ -738,8 +740,9 @@
    "org/social-measure.json",
    "tools/social-rivals.test.mjs"
   ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
+  "due": "2027-01-15",
+  "added": "2026-12-17",
+  "redatedBy": "4ql"
  },
  {
   "id": "4nn",
@@ -755,8 +758,9 @@
    "org/master-plan-map.json",
    "tools/master-plan-map.test.mjs"
   ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
+  "due": "2027-01-15",
+  "added": "2026-12-17",
+  "redatedBy": "4ql"
  },
  {
   "id": "4nr",
@@ -793,8 +797,9 @@
   "files": [
    "packages/marketing/src/marketing/services/lesson-concept.ts"
   ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
+  "due": "2027-01-31",
+  "added": "2026-12-17",
+  "redatedBy": "4ql"
  },
  {
   "id": "4oa",
@@ -810,8 +815,9 @@
   "files": [
    "docs/briefs/w-hx-study.md"
   ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
+  "due": "2027-01-15",
+  "added": "2026-12-17",
+  "redatedBy": "4ql"
  },
  {
   "id": "4ou",
