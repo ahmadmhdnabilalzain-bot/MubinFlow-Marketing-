@@ -118,8 +118,6 @@ async function link(r: Run): Promise<"next" | "wait"> {
 async function calendar(r: Run): Promise<"next" | "wait"> {
   const pieces = await r.p.content(r.client, r.order);
   if (pieces.length === 0) return "wait";
-  await r.p.zernio.setQueue({ profileId: r.cfg.profileId, name: "main",
-    slots: STARTING_SLOTS });
   const gone = (id: string) => !r.s.sent[id] && Date.parse(
     r.s.planned[id]!.publishAt) <= Date.parse(r.at);
   for (const x of pieces) if (r.s.planned[x.id] && gone(x.id)) {
@@ -392,7 +390,7 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   const got = await p.zernio.post({ content: x.caption, idempotencyKey:
     `${client}:${body.piece}:${body.accountId}`, platforms: [{ platform:
       zernioPlatform(body.platform), accountId: body.accountId }],
-  scheduledFor: s.planned[body.piece]!.publishAt });
+  scheduledFor: s.planned[body.piece]!.publishAt, aiGenerated: x.aiMade });
   if (got.outcome === "retry") throw new Error("busy: try again");
   if (got.outcome !== "posted") return refuse([`zernio-${got.outcome}`]);
   const id = (got.body as { id?: string } | null)?.id;

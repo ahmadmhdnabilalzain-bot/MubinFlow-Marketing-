@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   campaignFault, campaignRequest, change, createZernio, fakeZernio,
-  freeInstants, instantsAfter, monitorAction, periodBefore, periodRange,
-  readAccounts,
-  setSlotsRequest, STARTING_SLOTS, targetFault, totalOf,
+  freeInstants, instantsAfter, LABEL_FIELDS, monitorAction, periodBefore,
+  periodRange, postRequest, readAccounts, sendsAiLabel, setSlotsRequest,
+  STARTING_SLOTS, targetFault, totalOf,
   type CampaignApproval, type CampaignPlan, type LinkedAccount,
 } from "../src";
 
@@ -129,3 +129,38 @@ describe("the fake address and the figures", () => {
     expect(periodBefore("2026-12-01", 30)).toBe("2026-11-01");
   });
 });
+
+describe("the AI label is sent at creation, where the platform takes one",
+  () => {
+    const entry = (platform: string, ai?: boolean) => JSON.parse(
+      postRequest("k", { content: "x", idempotencyKey: "k1",
+        platforms: [{ platform, accountId: "a" }],
+        scheduledFor: "2026-12-22T15:30:00Z",
+        ...(ai === undefined ? {} : { aiGenerated: ai }) }).body!)
+      .platforms[0];
+    it("labels instagram, facebook, tiktok and youtube when AI-made", () => {
+      expect(entry("instagram", true).platformSpecificData)
+        .toEqual({ isAiGenerated: true });
+      expect(entry("facebook", true).platformSpecificData)
+        .toEqual({ isAiGenerated: true });
+      expect(entry("tiktok", true).platformSpecificData)
+        .toEqual({ is_aigc: true });
+      expect(entry("youtube", true).platformSpecificData)
+        .toEqual({ containsSyntheticMedia: true });
+    });
+    it("planted: no label when the post is not AI-made, none invented",
+      () => {
+        expect(entry("tiktok", false).platformSpecificData).toBeUndefined();
+        expect(entry("tiktok").platformSpecificData).toBeUndefined();
+        expect(entry("snapchat", true).platformSpecificData)
+          .toBeUndefined(); // no field: never claimed as labelled
+        expect(sendsAiLabel("snapchat")).toBe(false);
+        expect(sendsAiLabel("tiktok")).toBe(true);
+      });
+    it("says which field names are not yet read in the live reference",
+      () => {
+        expect(LABEL_FIELDS.instagram!.verified).toBe(true);
+        expect(LABEL_FIELDS.tiktok!.verified).toBe(false);
+        expect(LABEL_FIELDS.youtube!.verified).toBe(false);
+      });
+  });

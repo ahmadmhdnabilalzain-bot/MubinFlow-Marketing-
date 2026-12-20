@@ -1,4 +1,5 @@
 export * from "./rules";
+export * from "./label";
 export * from "./accounts";
 export * from "./calendar";
 export * from "./insights";

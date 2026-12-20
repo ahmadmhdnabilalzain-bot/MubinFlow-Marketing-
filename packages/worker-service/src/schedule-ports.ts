@@ -6,8 +6,8 @@
 // host hands in. Tests stand in for each door.
 import { createHash } from "node:crypto";
 import {
-  createZernio, fetchHttp, totalOf, zernioPlatform, type CampaignApproval,
-  type CampaignPlan, type Http, type Objective,
+  createZernio, fetchHttp, sendsAiLabel, totalOf, zernioPlatform,
+  type CampaignApproval, type CampaignPlan, type Http, type Objective,
 } from "@payroll/marketing-connect-zernio";
 import type { NewUnit } from "@payroll/marketing-queue";
 import type { ServiceRecords } from "./records";
@@ -124,7 +124,8 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
     return { id: p.id, platform: p.platform as ContentPiece["platform"],
       caption: `${p.caption.en}\n\n`
       + p.caption.ar, fingerprint, shownAt: p.shownAt!, regulated,
-    aiMade: true, aiLabelSet: false, approval: p.approvedBy === "client"
+    aiMade: true,
+      aiLabelSet: sendsAiLabel(p.platform), approval: p.approvedBy === "client"
       ? { how: "client-signed-in", at: p.shownAt!, fingerprint }
       : p.approvedBy === "silence" ? { how: "silence", at: d.now(),
         fingerprint } : undefined };

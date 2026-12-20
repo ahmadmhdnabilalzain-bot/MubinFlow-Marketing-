@@ -4,6 +4,8 @@
 // the requests and reads the answers; `client.ts` sends them. The
 // default is posting rights only (LEDGER 4gq). Pack: skills/zernio.
 
+import { withLabel } from "./label";
+
 export const ZERNIO_API = "https://api.zernio.com/v2";
 export const ZERNIO_AREAS =
   ["posting", "analytics", "comments", "messaging", "ads"] as const;
@@ -60,7 +62,10 @@ export const auth = (key: string): Record<string, string> =>
 
 export type PostIn = { content: string; idempotencyKey: string;
   platforms: { platform: string; accountId: string;
-    customContent?: string }[];
+    customContent?: string;
+    platformSpecificData?: Record<string, unknown> }[];
+  /** The post is AI-made: each platform that takes a label is sent it. */
+  aiGenerated?: boolean;
   scheduledFor?: string; publishNow?: boolean; isDraft?: boolean;
   queuedFromProfile?: string };
 
@@ -81,7 +86,11 @@ export function postFault(i: PostIn): string | null {
 export function postRequest(key: string, i: PostIn): Req {
   const bad = postFault(i);
   if (bad) throw new Error(`post refused: ${bad}`);
-  const { idempotencyKey, ...body } = i;
+  const { idempotencyKey, aiGenerated, ...rest } = i;
+  const body = { ...rest, platforms: i.platforms.map((p) => {
+    const d = withLabel(p.platform, aiGenerated, p.platformSpecificData);
+    return d ? { ...p, platformSpecificData: d } : p;
+  }) };
   return { method: "POST", url: `${ZERNIO_API}/posts`,
     headers: { ...auth(key), "content-type": "application/json",
       "idempotency-key": idempotencyKey },

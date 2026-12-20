@@ -8,6 +8,7 @@ import { pgRecords } from "./kv";
 import { filesIn, loadTools } from "./runner-orders";
 import { searchWiring, type Ask } from "./search-doors";
 import type { RunnerWiring } from "./runner-steps";
+import { registerSchedule } from "./schedule-doors";
 
 type Env = Record<string, string | undefined>;
 
@@ -136,7 +137,9 @@ Promise<RunnerWiring> {
     .catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
     out: env.MARKETING_SEARCH_OUT! }), open: openSearch(h) } : undefined;
+  const schedule = await registerSchedule(h).catch(() => undefined);
   return { env, ...(search ? { search } : {}),
+    ...(schedule ? { schedule } : {}),
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
       tools } } : {}),
     ...(deliver ? { deliver } : {}),

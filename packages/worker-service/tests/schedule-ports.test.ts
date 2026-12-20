@@ -230,19 +230,23 @@ describe("the chain: social order to clock to handler to the account",
           /file-changed/);
         expect(t.fake.posts.size).toBe(0);
       });
-    it("TikTok pieces are held until the AI label can be sent (a gap)",
-      async () => {
-        const t = setup({ platforms: ["instagram", "tiktok"], more: [{
-          accountId: "tt1", platform: "tiktok", username: "bakery",
-          profileId: "p1", ads: false }], pieces: [piece("a", { platform:
-          "tiktok", status: "approved", approvedBy: "client" })] });
-        await t.seed();
-        const p = await schedulePorts(t.d);
-        const ran = await scheduleOrderJobs(ENV(t), p, "demo-bakery", NOW);
-        expect(t.queue).toHaveLength(0);
-        const s = await t.records.get<{ held: Record<string, string[]> }>(
-          "schedule-order", "demo-bakery/o1");
-        expect(s!.held.a).toEqual(["label"]);
-        expect(ran[0]!.state).not.toBe("retrying");
-      });
+    it("an AI-made TikTok piece goes out with its label set", async () => {
+      const t = setup({ platforms: ["instagram", "tiktok"], more: [{
+        accountId: "tt1", platform: "tiktok", username: "bakery",
+        profileId: "p1", ads: false }], pieces: [piece("a", { platform:
+        "tiktok", status: "approved", approvedBy: "client" })] });
+      await t.seed();
+      const p = await schedulePorts(t.d);
+      const e = ENV(t);
+      await scheduleOrderJobs(e, p, "demo-bakery", NOW);
+      expect(t.queue).toHaveLength(1);
+      const unit = { client: "demo-bakery", payload: (t.queue[0] as
+        unknown as { payload: unknown }).payload } as never;
+      await postHandler(e, p, () => NOW).run(unit, {} as never);
+      const sent = t.fake.calls.find((c) => c.url.includes("/posts"))!
+        .body as { platforms: { platformSpecificData?: Record<string,
+        unknown> }[] };
+      expect(sent.platforms[0]!.platformSpecificData).toEqual({
+        is_aigc: true });
+    });
   });

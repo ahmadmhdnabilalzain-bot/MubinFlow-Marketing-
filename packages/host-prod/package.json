@@ -33,6 +33,7 @@
     "@payroll/marketing-connect-whatsapp": "workspace:*",
     "@payroll/marketing-connect-x": "workspace:*",
     "@payroll/marketing-connect-youtube": "workspace:*",
+    "@payroll/marketing-connect-zernio": "workspace:*",
     "@payroll/marketing-delivery-profiles": "workspace:*",
     "@payroll/marketing-edit": "workspace:*",
     "@payroll/marketing-field-library": "workspace:*",

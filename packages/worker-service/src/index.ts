@@ -41,3 +41,9 @@ export type { SearchJobPorts } from "./search-jobs";
 export {
   folderStore, gateApprover, searchJobPorts, searchRules, siteAuditPort,
 } from "./search-adapters";
+export {
+  approveCampaign, ORDERS as SCHEDULE_ORDERS, schedulePorts,
+  type ScheduleDoors, type ScheduleOrderRecord, type ScheduleSettings,
+} from "./schedule-ports";
+export { postHandler as schedulePostHandler } from "./schedule-post-handler";
+export type { SchedulePorts } from "./schedule-order";

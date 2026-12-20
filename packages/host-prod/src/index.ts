@@ -46,3 +46,6 @@ export { allOrderWatch, socialWatch, searchWatch } from "./order-watch";
 export { searchDoors, searchWiring, verdictOf,
   type Ask, type DoorOpts } from "./search-doors";
 export { askOf, searchRules } from "./runner-wiring";
+export {
+  registerSchedule, scheduleWiringOf, type ScheduleWiring,
+} from "./schedule-doors";
