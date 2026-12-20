@@ -1,0 +1,20 @@
+{
+ "ledger": ["4oj", "4ok", "4rm", "4td"],
+ "note": [
+  "The owner's judging hold (4oj) refuses paid JUDGE calls: floor,",
+  "scroll-set, pair, effects, logo, picture-fit and any judge, score or",
+  "rank call. Since 4td a seat may draft while the hold stands (a reply",
+  "to a client first). tools/claude-seat.mjs lets a call say --work",
+  "reply, and only a step named here passes the hold; every other call,",
+  "and any step not named, is refused while held. Add a row only for",
+  "work that judges, scores or ranks nothing."
+ ],
+ "allowed": [
+  {
+   "work": "reply",
+   "stepPrefix": "support-",
+   "ledger": "4rm",
+   "why": "a seat's reply to a client's support message"
+  }
+ ]
+}

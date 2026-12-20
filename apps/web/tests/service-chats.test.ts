@@ -46,14 +46,16 @@ describe("org/service-chats.json", () => {
     }
   });
   it("opens exactly the services a client can order at sign-up", () => {
-    expect(ids((s) => s.open).sort())
-      .toEqual([...MARKETING_SIGNUP_SERVICES].sort());
+    expect(SERVICE_CHATS.filter((s) => s.open).map((s) => s.intake)
+      .sort()).toEqual([...MARKETING_SIGNUP_SERVICES].sort());
+    expect(ids((s) => s.open)).toEqual(ids((s) => s.launch));
   });
   it("gives each route, and none for an unknown or later service", () => {
     expect(chatRouteOf("logo")).toBe("/client/chat?service=logo");
     expect(chatRouteOf("ugc")).toBeNull();
     expect(chatRouteOf("nope")).toBeNull();
-    expect(serviceChat("social-content")?.open).toBe(false);
+    expect(serviceChat("social-content")?.open).toBe(true);
+    expect(serviceChat("organic-social")?.id).toBe("social-content");
   });
   it("is where the guard sends a request for another service", () => {
     const c = classifyChange("I also want a logo");
@@ -76,7 +78,8 @@ describe("a chat for the service asked for", () => {
       { kind: "start", client: "demo-bakery", order: "o-1",
         service: "organic-social" });
     expect(r.ok).toBe(true);
-    expect((await chatView(ports, "demo-bakery"))?.service)
+    expect((await chatView(ports, "demo-bakery", "organic-social"))
+      ?.service)
       .toBe("organic-social");
   });
 });

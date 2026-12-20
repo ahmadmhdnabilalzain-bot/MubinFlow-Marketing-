@@ -1,0 +1,86 @@
+{
+ "north-star": {
+  "iconPx": 96,
+  "screenPx": 280
+ },
+ "wing-pair": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "quarter-split": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "pixel-plus": {
+  "iconPx": 96,
+  "screenPx": 280
+ },
+ "fold-corner": {
+  "iconPx": 32,
+  "screenPx": 128
+ },
+ "orange-loop": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "ink-dragon": {
+  "iconPx": 48,
+  "screenPx": 160
+ },
+ "flourish": {
+  "iconPx": 48,
+  "screenPx": 160
+ },
+ "swash": {
+  "iconPx": 128,
+  "screenPx": 400
+ },
+ "date-palm": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "arch-door": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "dune-bands": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "coffee-bean": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "dhow-sails": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "petal-six": {
+  "iconPx": 128,
+  "screenPx": 400
+ },
+ "sun-wedges": {
+  "iconPx": 64,
+  "screenPx": 200
+ },
+ "step-tower": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "block-grid": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "leaf-duo": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "bold-ring": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "arc-trio": {
+  "iconPx": 24,
+  "screenPx": 96
+ }
+}

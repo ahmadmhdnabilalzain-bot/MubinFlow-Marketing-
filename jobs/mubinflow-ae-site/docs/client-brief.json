@@ -2,14 +2,14 @@
   "envelope": {
     "artifact": "client-brief",
     "client": "mubinflow-ae-site",
-    "version": 5,
+    "version": 7,
     "date": "2026-12-20",
     "author": "client-onboarding",
     "status": "signed-off",
     "builtFrom": [
       {
         "artifact": "client-brief",
-        "version": 4
+        "version": 6
       }
     ],
     "reviews": [],
@@ -31,12 +31,6 @@
         "point": "marketing-app"
       },
       {
-        "item": "Client supplies the detailed descriptions of the seven tailored products, or confirms our team writes them.",
-        "owner": "client",
-        "due": "2026-12-23",
-        "point": "product-text"
-      },
-      {
         "item": "Client confirms the four linked social accounts are its own.",
         "owner": "client",
         "due": "2026-12-23",
@@ -47,12 +41,6 @@
         "owner": "client",
         "due": "2026-12-23",
         "point": "approver"
-      },
-      {
-        "item": "Privacy and Terms re-edit: prepared, stopped (sign-or-alter-legal-terms); managing director decides.",
-        "owner": "managing-director",
-        "due": "2026-12-22",
-        "point": "legal-text"
       },
       {
         "item": "Confirm with the owner whether Insurance Brokers needs an insurance-sector overlay.",
@@ -83,12 +71,24 @@
         "owner": "creative-director",
         "due": "2026-12-24",
         "point": "fonts"
+      },
+      {
+        "item": "Privacy and Terms: language-only re-edit; any change of legal substance is prepared, stopped; managing director decides.",
+        "owner": "managing-director",
+        "due": "2026-12-24",
+        "point": "legal-text"
+      },
+      {
+        "item": "Describe every product as an all-in-one system for its sector (Amendment 9), never only CRM or ERP, with no promised result, figure or staffing claim.",
+        "owner": "copywriter",
+        "due": "2026-12-24",
+        "point": "all-in-one"
       }
     ],
     "handOff": [
       {
         "to": "all",
-        "next": "Strategist: rival scan, no target promised. Analyst: one conversion, a Contact request by product. PM: no fixed date; client approves each step. Copy: 'smart', never 'AI'. Web: 8 products, Marketing Start opens client app.",
+        "next": "Strategist: rival scan, no target promised. Analyst: one conversion, a Contact request by product. PM: no fixed date; client approves each step. Copy: 'smart' never 'AI'; products are all-in-one, never only CRM/ERP. Web: 8 products; horizonx.so is the bar.",
         "by": "2026-12-21"
       }
     ]
@@ -116,11 +116,12 @@
       "forbiddenClaims": [
         "Any price",
         "Any compliance or certification claim",
-        "Any promise of a result",
+        "Any promise of a result, of higher efficiency or of fewer staff, and any figure for them (Amendment 9)",
+        "Describing any product as only a CRM or ERP (Amendment 9)",
         "Marketing Start leading to Contact (Amendment 5: it opens the client app)",
-        "Any small-business-only wording (Amendment 3: every size)",
+        "Any small-business-only wording (Amendment 3)",
         "The six coming-soon products shown as live",
-        "Drafted or altered legal text without the managing director"
+        "Legal substance drafted or changed without the managing director"
       ],
       "inventoryResultPerAsset": [
         {
@@ -154,29 +155,36 @@
           "result": "missing"
         },
         {
+          "asset": "Product page text",
+          "finding": "Amendment 8: our copy team writes every product page; facts only from the filed order materials (MubinFlow product repository, project.management and factories repositories), names stripped. Amendment 9: each product is an all-in-one system for its sector. No client descriptions awaited.",
+          "result": "missing"
+        },
+        {
           "asset": "Photos and pictures",
           "finding": "None; we make finished pictures including the Marketing card. No placeholders at launch.",
           "result": "missing"
         },
         {
           "asset": "Insurance Brokers app screenshots",
-          "finding": "Eight screenshot files, all read; fictional demo data. No screenshots for Marketing or the other six products.",
+          "finding": "Eight screenshot files, all read; fictional demo data. None for Marketing or the other six.",
           "result": "present"
         },
         {
           "asset": "Privacy and Terms text",
-          "finding": "On the current site in EN and AR. Amendment 7 asks for re-editing with legal substance kept; held for the managing director (see open items).",
+          "finding": "On the current site in EN and AR. Amendment 8: re-edited for language only, legal substance kept, nothing drafted beyond it; owner is the managing director.",
           "result": "present"
         }
       ],
       "reputation": "Not known: no reviews or press stated.",
       "strategicPriorities": [
         "Read as a large, international technology leader, never a small-business tool",
+        "Each product shown as an all-in-one system for its sector that smooths workflow and reporting and connects with smart tools (Amendment 9)",
         "Marketing app live and linked to the client app",
         "Insurance Brokers demo requests",
-        "Six further sectors shown as a visible roadmap, coming soon"
+        "Six further sectors shown as a visible roadmap, coming soon",
+        "Website quality at the level of horizonx.so (Amendment 8)"
       ],
-      "toneOfVoiceObserved": "Amendment 2: a big, ambitious, international technology company, the most advanced in its field; calm, ultra-luxury, minimal, never loud. Agency copy says 'smart', never 'AI'."
+      "toneOfVoiceObserved": "Amendment 2: a big, ambitious, international technology company; calm, ultra-luxury, minimal, never loud. Agency copy says 'smart', never 'AI'."
     },
     "budget": {
       "agencyFee": {
@@ -222,7 +230,7 @@
       }
     },
     "businessGoal": {
-      "quote": "Ambition (owner, 2026-12-20): \"we are a software solution company that is literally doing everything for different sectors\" and \"the vision should be always really big and ambition.\" Revenue event: a Contact request for a demo or inquiry, product preselected, for every product except MubinFlow - Marketing, whose Start opens the client app (sign-in and start).",
+      "quote": "Ambition (owner, 2026-12-20): \"we are a software solution company that is literally doing everything for different sectors\" and \"the vision should be always really big and ambition.\" Amendment 9 (owner): the apps \"go beyond that [CRM and ERP]\", smooth workflow and reporting, integrate with smart tools, and \"cover every aspect that a company would require\", an all-in-one solution. Revenue event: a Contact request for a demo or inquiry, product preselected, for every product except MubinFlow - Marketing, whose Start opens the client app.",
       "successAtDay90": "No day-90 measure stated. Working test, for the client to confirm: a visitor sees within seconds that this is a world-class technology company with a system for their sector, in either language, and can reach the team or start Marketing in one step; the team answers every request."
     },
     "channelsAndHistory": {
@@ -259,11 +267,11 @@
       {
         "evidence": "stated",
         "kind": "aspirational",
-        "name": "lusion.co, obys.agency, horizonx.so",
+        "name": "horizonx.so (main benchmark), lusion.co, obys.agency",
         "siteAddress": {
-          "notApplicable": "Taste references, not category rivals."
+          "notApplicable": "Taste and quality references, not category rivals."
         },
-        "whyListed": "Taste benchmarks given by the client: real 3D and smooth scroll; confident type and space; premium product presentation."
+        "whyListed": "Amendment 8: horizonx.so is the website bar and main aspirational benchmark; lusion.co for 3D and scroll, obys.agency for type and space."
       }
     ],
     "constraintsAndPermits": {
@@ -277,10 +285,11 @@
       },
       "claimsRestrictions": [
         "No prices; no compliance, certification or regulator claims; no result promises",
+        "Efficiency and leaner staffing are what the system makes possible, never a promised result or a figure (Amendment 9)",
         "Only Insurance Brokers and Marketing are live; the other six read Coming soon",
         "Marketing Start opens the client app; link address is not known yet",
         "Footer lines as given: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies'; no TRN",
-        "Legal text: no drafting or altering by us; decision with the managing director",
+        "Privacy and Terms: language-only re-edit, legal substance kept; any change of substance stops with the managing director",
         "Domain: client owns mubinflow.ae; its team points it after approving the final preview; no password is taken. After launch the client's team updates text; no prices",
         "Client approves each step and the final preview before the domain is pointed; no work starts before terms are accepted and the plan approved"
       ],
@@ -296,7 +305,7 @@
     "customers": {
       "buyerVersusUser": {
         "askedOf": "client",
-        "notKnown": "Not known: owners and managers pay and decide; their teams and clients use the screens (portal seen in demo); not separated by the client."
+        "notKnown": "Not known: owners and managers pay and decide; their teams and clients use the screens; not separated by the client."
       },
       "idealCustomerLanguage": [
         "en",
@@ -305,7 +314,7 @@
       "idealCustomerObjection": "Not stated. Stated reasons to choose: marketing and operations in one place, built for UAE businesses, Arabic and English; the client approves every piece of work and sees what was done and its cost.",
       "idealCustomerTrigger": "Not known: not stated; the strategist treats it as open.",
       "idealCustomerWhere": "United Arab Emirates",
-      "idealCustomerWho": "UAE businesses of every size: small, mid-sized and large (Amendment 3, replacing the intake's small and mid-sized). Owners and managers decide.",
+      "idealCustomerWho": "UAE businesses of every size: small, mid-sized and large (Amendment 3). Owners and managers decide.",
       "secondSegment": "Insurance brokers' staff and their clients use the demo screens.",
       "sourceOfClaims": "stated",
       "statedBy": [
@@ -363,7 +372,7 @@
     },
     "offerAndSalesProcess": {
       "categoryConventions": "Not known: depends on the rival scan.",
-      "competitivePosition": "Stated: marketing and operations in one place, built for UAE businesses, Arabic and English; client approves every piece of work and sees what was done and its cost; one platform standard across sectors.",
+      "competitivePosition": "Stated: an all-in-one system for each sector that covers every part of a company's work, smooths workflow and reporting and connects with smart tools (Amendment 9); built for UAE businesses, Arabic and English; client approves every piece of work and sees what was done and its cost; one platform standard across sectors.",
       "enquiryChannels": [
         "form"
       ],
@@ -382,7 +391,7 @@
           "date": "2026-12-20",
           "inStock": true,
           "product": "MubinFlow - Marketing",
-          "source": "Amendment 5: kept live, linked to the client app; app address and live date are open items for the client"
+          "source": "Amendment 5: live, linked to the client app; app address is an open item for the client"
         },
         {
           "date": "2026-12-20",
@@ -396,9 +405,9 @@
         "notKnown": "Not known: not stated."
       },
       "offerTerms": {
-        "commercialTerms": "No commercial terms stated; products are tailored systems sold to related companies; demo or inquiry through Contact.",
+        "commercialTerms": "No commercial terms stated; tailored systems sold to related companies; demo or inquiry through Contact.",
         "eligibility": "Not stated by the client.",
-        "limits": "No prices on the site; no compliance or certification claims."
+        "limits": "No prices on the site; no compliance or certification claims; no promised efficiency or staffing result."
       },
       "openingHours": {
         "askedOf": "client",
@@ -603,6 +612,18 @@
           "why": "No verdict without them."
         },
         {
+          "ask": "What results did earlier marketing give, if known?",
+          "field": "channelsAndHistory.claimedResults",
+          "group": "business",
+          "why": "Gives a reference point."
+        },
+        {
+          "ask": "Do you want to share a margin figure?",
+          "field": "offerAndSalesProcess.marginPercent",
+          "group": "money",
+          "why": "Optional context."
+        },
+        {
           "ask": "Is the person who buys the same person who uses the system?",
           "field": "customers.buyerVersusUser",
           "group": "customers",
@@ -619,12 +640,6 @@
           "field": "offerAndSalesProcess.pricePoints.0.amount",
           "group": "money",
           "why": "Frames the audience."
-        },
-        {
-          "ask": "Do you want to share a margin figure?",
-          "field": "offerAndSalesProcess.marginPercent",
-          "group": "money",
-          "why": "Optional context."
         },
         {
           "ask": "When does your team answer requests?",
@@ -657,12 +672,6 @@
           "why": "Avoids repeating what failed."
         },
         {
-          "ask": "What results did earlier marketing give, if known?",
-          "field": "channelsAndHistory.claimedResults",
-          "group": "business",
-          "why": "Gives a reference point."
-        },
-        {
           "ask": "Can you share monthly visits and requests for the current site?",
           "field": "baseline.numbers.0.value",
           "group": "access",
@@ -683,14 +692,14 @@
       ]
     },
     "sector": "software",
-    "sectorWords": "We build business systems for UAE companies, one for each sector: a CRM and ERP platform with eight products, including a marketing agency service and a product for insurance brokers",
+    "sectorWords": "We build all-in-one business systems for UAE companies, one for each sector, covering every part of a company's work: eight products, including a marketing service and a product for insurance brokers",
     "snapshot": {
       "address": {
         "askedOf": "client",
         "notKnown": "Not known: only 'Dubai, United Arab Emirates' is stated; no street address."
       },
-      "business": "MubinFlow is made by QuotesDone Technologies, Dubai. A multi-sector software and technology company building complete sector systems (CRM and ERP) for UAE businesses of every size, to read as an international technology leader. Eight products, all under one logo and named 'MubinFlow - [sector]': Insurance Brokers (live), Marketing (live, its Start opens the client app), and six coming soon: Projects Management, Legal, F&B, Event Management, Facilities Management, Factories. Only Marketing lives on the website; the other products are tailored systems sold to related companies and lead to Contact for a demo or inquiry. Order: upgrade of mubinflow.ae. Pages (Amendment 6): Home, Products, one detailed professionally written page for each of the seven tailored products, a Marketing page, About, Contact, Privacy, Terms; English and Arabic (MSA), full right-to-left. Site read 2026-12-18 at https://mubinflow.ae/: 6 of 6 pages read (2 home, 4 legal), ar and en, home about 4,030 words, 2 pages with a form, 4 social accounts linked, no prices. Sources: signed intake v2 and Amendments 1 to 7.",
-      "businessModel": "Tailored software systems sold by sector to UAE companies; demo or inquiry through a contact form; Marketing started in the client app (stated).",
+      "business": "MubinFlow is made by QuotesDone Technologies, Dubai. A multi-sector software and technology company building complete all-in-one systems for UAE businesses of every size, one for each sector, to read as an international technology leader. Each system goes beyond CRM and ERP: it covers every part of a company's work, smooths workflow and reporting, and connects with smart tools (Amendment 9). Eight products under one logo, named 'MubinFlow - [sector]': Insurance Brokers (live), Marketing (live, Start opens the client app), and six coming soon: Projects Management, Legal, F&B, Event Management, Facilities Management, Factories. Only Marketing lives on the site; the others are tailored systems sold to related companies and lead to Contact. Order: upgrade of mubinflow.ae. Pages: Home, Products, seven product pages written by our copy team from the filed order materials (Amendment 8), a Marketing page, About, Contact, Privacy, Terms; English and Arabic (MSA), full right-to-left. Site read 2026-12-18: 6 of 6 pages read, ar and en, 4 social accounts linked, no prices. Sources: signed intake v2, Amendments 1 to 9.",
+      "businessModel": "Tailored all-in-one software systems sold by sector to UAE companies; demo or inquiry through a contact form; Marketing started in the client app (stated).",
       "contractStart": {
         "askedOf": "client",
         "notKnown": "Not known: start waits for accepted terms and an approved plan; no date given."
@@ -699,15 +708,15 @@
         "askedOf": "client",
         "notKnown": "Not known: share of English against Arabic visitors."
       },
+      "customerLanguages": [
+        "en",
+        "ar"
+      ],
       "legalName": "QuotesDone Technologies",
       "licenceAuthority": "DET Dubai (Dubai Department of Economy and Tourism), as stated by the client in the footer line",
       "licenceNumber": "1633275 (stated); no TRN",
       "markets": [
         "United Arab Emirates"
-      ],
-      "customerLanguages": [
-        "en",
-        "ar"
       ],
       "phone": {
         "askedOf": "client",

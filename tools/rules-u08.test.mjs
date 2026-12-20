@@ -14,9 +14,9 @@ const flat = (t) => t.replace(/\*/g, '').replace(/\s+/g, ' ');
 const missing = (text, pats) => pats.filter((p) => !p.test(flat(text)));
 const runtime = () => JSON.parse(read('org/runtime.json'));
 
-// 4fn: Opus writes exams, up to 20 sessions, no fast mode, workers on
+// 4fn, 4sq: Opus writes exams, up to 30 sessions, no fast mode, workers on
 // Sonnet 5.5 (CLAUDE.md lead step 3 and the handover section F).
-const WORKERS = [/up to 20 \(4fn\)/, /No sub-session runs Opus/,
+const WORKERS = [/up to 30 \(4fn, 4sq\)/, /No sub-session runs Opus/,
   /Never the fast mode/, /Sonnet 5\.5/];
 const HANDOVER_WORKERS = [
   /Sonnet workers \(never Opus, never fast mode, up to 20\)/,
@@ -29,7 +29,8 @@ test('4fn: CLAUDE.md and HANDOVER.md hold the worker rules', () => {
 
 test('4fn: dropping "up to 20" or "never fast mode" is caught', () => {
   const c = read('CLAUDE.md');
-  assert.ok(missing(c.replace('up to 20 (4fn)', 'up to 5'), WORKERS).length);
+  assert.ok(missing(c.replace('up to 30 (4fn, 4sq)', 'up to 5'),
+    WORKERS).length);
   assert.ok(missing(c.replace('Never the fast mode.', ''), WORKERS).length);
   const h = read('HANDOVER.md');
   assert.ok(missing(h.replace('never fast mode', 'fast mode ok'),

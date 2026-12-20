@@ -12,6 +12,7 @@ import {
   marketingFloorSeatsRefusal, marketingTestClock,
 } from "@payroll/marketing/marketing";
 import { marketingClaudeCouncilMember } from "./council-member";
+import { knowledgeSystem } from "./door-session";
 
 export type MarketingFloorSeatsConfig = { root: string;
   /** What one call of the writer may spend, USD. */
@@ -36,7 +37,7 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
           ?? c.estimateUsd }, async (k) => {
         // the door's knowledge and rules go into the seat's system
         const answer = await inner.ask({ ...a,
-          system: `${a.system}\n\n${k.text}` });
+          system: knowledgeSystem(a.system, k) });
         return { costUsd: answer.costUsd, units: {},
           requestId: randomUUID(), answer };
       }));

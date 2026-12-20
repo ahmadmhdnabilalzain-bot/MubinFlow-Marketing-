@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_FONTS, MARKETING_FONT_FILES, MARKETING_LAYOUTS, MARKETING_LOGOS,
+  MARKETING_FONTS, MARKETING_FONT_FILES, MARKETING_KIT_LOGOS,
+  MARKETING_LAYOUTS, MARKETING_LOGOS,
   marketingLogo, marketingLogoCss, marketingLogoNormalise, marketingLogoRoles,
   marketingLogoSchema, marketingLogoSvg,
 } from "../src/index";
@@ -166,4 +167,26 @@ describe("the faces", () => {
       expect(readFileSync(lic, "utf8")).toContain("Open Font License");
     }
   });
+});
+
+describe("the marks drawn for the kit", () => {
+  it("holds 12 plain filled marks beside the catalogue's 75", () => {
+    expect(MARKETING_KIT_LOGOS.length).toBe(12);
+    const ids = new Set([...MARKETING_LOGOS, ...MARKETING_KIT_LOGOS]
+      .map((l) => l.id));
+    expect(ids.size).toBe(75 + 12);
+  });
+  for (const l of MARKETING_KIT_LOGOS) {
+    it(`${l.id} is found, draws, and carries no stroke or gradient`,
+      async () => {
+        expect(marketingLogo(l.id)).toBe(l);
+        const art = l.draw(l.colours.concat("#000000"), "Olive");
+        expect(art).not.toMatch(/stroke|gradient|filter|mask|clip/);
+        expect(l.colours.length).toBe(l.roles.length);
+        expect(l.tags.length).toBeGreaterThanOrEqual(4);
+        const svg = marketingLogoSvg(l.id, { animate: false });
+        expect(svg).not.toContain("NaN");
+        expect(await inkShare(svg)).toBeGreaterThan(0.04);
+      });
+  }
 });

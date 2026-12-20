@@ -1,0 +1,11 @@
+$ node --test tools/seat-work.test.mjs tools/judging-hold.test.mjs tools/reference-consumers.test.mjs tools/ledger-map.test.mjs tools/usage-command.test.mjs tools/arabic-seats.test.mjs tools/leftovers.test.mjs tools/rules-u11.test.mjs tools/claude-only.test.mjs
+not ok 67 - 4md: no tool sends a paid call except through the gateway
+# pass 86
+# fail 1
+
+$ node tools/check-lines.mjs
+line length ok (max 80)
+
+$ cd packages/worker-service && npx vitest run tests/support-answer.test.ts tests/support-hosts.test.ts
+      Tests  9 passed (9)
+4md fails at the merged keen tip too (it was in the earlier failing list, before any seat-work change).

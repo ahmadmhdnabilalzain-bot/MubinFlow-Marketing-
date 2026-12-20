@@ -4,6 +4,7 @@
 import {
   recordSearchStep, startSearchOrder, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
+import { marketingChatKey } from "@payroll/contract";
 import type { ChatPorts } from "./chat-run";
 
 export type SearchStart =
@@ -25,7 +26,8 @@ export function siteOf(said: string | undefined): string | null {
 /** Starts the search order of a client whose chat for it is signed. */
 export async function startSearchFromChat(ports: ChatPorts,
   records: ServiceRecords, client: string): Promise<SearchStart> {
-  const r = await ports.store.get(client, "intake-chat", client);
+  const r = await ports.store.get(client, "intake-chat",
+    marketingChatKey(client, "search-optimisation"));
   if (!r.ok) return { started: false, why: "no-chat" };
   const s = r.record;
   if (s.service !== "search-optimisation") {

@@ -14,3 +14,12 @@ exit 0
 # This run's page (index.html, USD 0.1241, one call, no repair round) passed the check in the maker; build-desktop.jpg and build-phone.jpg are taken after the animations finished.
 # Floor maker: free preflight, worst case USD 27.98 against cap USD 3: refused, nothing ran. It cannot run live under USD 3.
 # Motion: https://fal.ai/api/models?keywords=gemini%203.8 lists only google/gemini-3.8-flash-tts and ...-lite-tts (text to speech). No Gemini 3.8 Flash video-understanding model is on fal, and the usage prices file has no fal row for any text or vision model (any-llm, video-understanding), so the gateway would refuse it. Motion stays a named gap: no Gemini key, same model not on fal.
+
+# Rebuilt 2026-12-20T06:53:56Z (the ui-bans gates, LEDGER 4sd-4sh/4sf, now run in the build maker with one repair round; the first run-5 page held a 200 px svg and was replaced). Command: NODE_USE_ENV_PROXY=1 MF_JOBS_ROOT=<scratch>/jobs node --import tsx tools/w-makers-live.mjs <scratch> --live --only=build
+read-back: the read-back is held: nothing to confirm
+scratch order SCRATCH/order.json, state website-concept-pictures, live true
+website-build (maker called directly): made ../../..SCRATCH/build/index.html, USD 0.1497252
+website-motion: {"ok":false,"code":"not-connected","message":"website-motion: dry, a named gap: motion needs Gemini, which has no key here"}
+usage lines 1, spent USD 0.1497 of cap 3
+exit 0
+# index.html, usage.jsonl and the two screenshots in this folder are of this rebuild; the earlier page's cost line above is of the first build.
