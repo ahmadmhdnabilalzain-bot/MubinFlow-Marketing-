@@ -42,8 +42,15 @@ export type QrPlan = { qr: Qr; sideMm: number; svg: Made };
 /** The card QR: the site address, 10 to 14 mm, read back. */
 export function cardQr(v: View): QrPlan | null {
   if (!v.web) return null;
-  const q = encode(v.web, "M");
-  const sideMm = Math.max(10, Math.ceil(minSideMm(q)));
+  // the address with its scheme first; a longer one is encoded without
+  // https:// (phone cameras open a bare domain) so the code, at error
+  // correction M (the floor), still fits the owner's 14 mm
+  let q = encode(v.web, "M");
+  let sideMm = Math.max(10, Math.ceil(minSideMm(q)));
+  if (sideMm > MAX_CARD_QR_MM) {
+    q = encode(v.web.replace(/^https?:\/\//i, ""), "M");
+    sideMm = Math.max(10, Math.ceil(minSideMm(q)));
+  }
   if (sideMm > MAX_CARD_QR_MM) {
     throw new KitRefused([`the web address needs a ${sideMm} mm QR, over ` +
       `${MAX_CARD_QR_MM} mm: ask the client for a shorter address`]);
