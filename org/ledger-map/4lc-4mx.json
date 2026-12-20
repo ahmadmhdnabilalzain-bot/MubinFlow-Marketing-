@@ -1812,5 +1812,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: Marketing shows Live and links to our client app"
+ },
+ {
+  "id": "4sy",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no workflow gaps, zero bugs, full suites green"
  }
 ]
