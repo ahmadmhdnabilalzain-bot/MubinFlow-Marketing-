@@ -101,3 +101,5 @@ export * as webBExplode from "./web-b/explode";
 export * as webBPortal from "./web-b/portal";
 // web-b strands
 export * as webBStrands from "./web-b/strands";
+// web-b ar
+export * as webBAr from "./web-b/ar";
