@@ -26836,6 +26836,33 @@
    "kinds": "all"
   },
   {
+   "id": "L-4vs",
+   "source": {
+    "ledger": "4vs",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Let one of the agents from the logo and branding team ",
+    "design the invoice template\""
+   ],
+   "applies": [
+    "arabic",
+    "picture",
+    "logo",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "business-kit joined to the logo order; invoice from it"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

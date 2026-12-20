@@ -3794,3 +3794,9 @@ The owner's words are in
   messages, capped at USD 15?". The judging hold is lifted for scope
   `arabic-gate` (the gate's seats over org/client-arabic groups), cap
   USD 15 on job INT-arabic-gate; every other judging stays held.
+- **4vs** (2026-12-20) Owner: "Let one of the agents from the logo and
+  branding team design the invoice template". The invoice template is
+  made through the coded flow (4lc) as an internal logo-and-identity
+  order for our own brand, by the business-kit designer with its pool,
+  reviewed by the creative director; the client invoice then renders
+  from that template, EN and AR. Workers never call it good (4tr).

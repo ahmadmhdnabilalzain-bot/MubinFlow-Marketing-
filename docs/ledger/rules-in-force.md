@@ -1638,3 +1638,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   which only the owner lifts): an Arabic client...
 - 4vr: "Yea fine", to the lead's question "Do you want me to let the AI Arabic
   checker review our client messages, capped at USD 15?".
+- 4vs: "Let one of the agents from the logo and branding team design the invoice
+  template". The invoice template is made through the coded flow (4lc) as an
+  internal logo-and-identity order for our own...

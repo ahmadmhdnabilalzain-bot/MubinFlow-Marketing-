@@ -38846,36 +38846,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3240",
-   "file": "org/knowledge-map.json",
-   "line": 3240,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3244",
-   "file": "org/knowledge-map.json",
-   "line": 3244,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3248",
    "file": "org/knowledge-map.json",
    "line": 3248,
@@ -38909,6 +38879,36 @@
    "id": "org/knowledge-map.json:3256",
    "file": "org/knowledge-map.json",
    "line": 3256,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3260",
+   "file": "org/knowledge-map.json",
+   "line": 3260,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3264",
+   "file": "org/knowledge-map.json",
+   "line": 3264,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""

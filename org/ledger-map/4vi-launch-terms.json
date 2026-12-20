@@ -88,5 +88,14 @@
       "tools/judging-hold.test.mjs"
     ],
     "why": "scope arabic-gate lifted; code scope added by W-ARABIC-GATE"
+  },
+  {
+    "id": "4vs",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "invoice made by the business-kit designer, W-INVOICE-DESIGN"
   }
 ]
