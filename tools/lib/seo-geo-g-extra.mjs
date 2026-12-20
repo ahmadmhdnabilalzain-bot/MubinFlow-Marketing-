@@ -33,8 +33,8 @@ export const footprint = (site) => indexable(site)
     !UAE_WORDS[localeOf(pg)].test(pg.p.text)).map((pg) => msg(pg.url,
     'the home page does not name the UAE as the service footprint'));
 
-const CLAIM = rx(['\\bISO ?\\d{4,5}\\b', '\\bSOC ?2\\b', '\\bPCI[- ]?DSS\\b',
-  '\\bHIPAA\\b', 'GDPR[- ]compliant', '\\bcertified\\b',
+export const CLAIM = rx(['\\bISO ?\\d{4,5}\\b', '\\bSOC ?2\\b',
+  '\\bPCI[- ]?DSS\\b', '\\bHIPAA\\b', 'GDPR[- ]compliant', '\\bcertified\\b',
   '\\bcertification\\b', '\\baccredited\\b', 'regulator[- ]approved',
   '\\bfully compliant\\b', 'guaranteed (top )?(rank|result)']);
 export const noClaims = (site) => indexable(site)
