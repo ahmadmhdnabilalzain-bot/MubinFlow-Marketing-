@@ -3538,3 +3538,16 @@ The owner's words are in
   - Small mechanical units (merges, regeneration, line fixes) go to
     in-session subagents; full sessions only for real units of work.
   - The bar does not move: the same checks, live proofs and reviews.
+- **4ur** (2026-12-20) Owner: "I want the pool perfect / I want maximum
+  optimization possible / I want the agents to use the pool properly".
+  Rule, as the lead makes it measurable (plan in
+  `docs/briefs/pool-plan.md`):
+  - Perfect: every check of `node tools/pool.mjs audit --full` passes
+    at zero, on every service, and stays a gate in `npm run check`.
+  - Optimised: the bytes before the cache mark are identical for all
+    calls of a service, every call path hits the cache, a service
+    carries only what governs it, and the rest is retrieved by need;
+    each saving is kept only with a blind A/B that shows no drop.
+  - Used properly: every seat call opens its service's pool through
+    the door, carries a pool record, and retrieves the passages its
+    task needs; a pool exam per service passes at 90 (4uc).
