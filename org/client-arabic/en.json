@@ -17,9 +17,14 @@
     "index": "index.html and the pages: your website, ready to upload",
     "assets": "assets/: the pictures, fonts and scripts the pages use",
     "readme": "README.txt: this note",
+    "guide": [
+      "guide/index.html: how to put your website online, step by step, ",
+      "with any domain name provider and host"
+    ],
     "upload": [
-      "To put it online, upload every file to your host, keeping the ",
-      "folders as they are."
+      "To put it online, upload every file except the guide folder and ",
+      "this note to your host, keeping the folders as they are. Open ",
+      "guide/index.html first: it shows you how."
     ],
     "delivery": [
       "Your website {name} is finished. Download it from your order ",
@@ -99,7 +104,6 @@
   "order": {
     "step.intake": "tell us about your business in the short chat",
     "step.logo-job": "approve your logo",
-    "step.owner-go": "choose the website concept you like best",
     "step.pick": "choose the website concept you like best",
     "step.website-motion-choice": "choose how much movement the site has",
     "step.brief-confirm": "read your brief and confirm it",
@@ -134,5 +138,17 @@
       "where we left off."
     ],
     "finished": "Your website is complete. Thank you for working with us."
+  },
+  "piece": {
+    "preview": [
+      "A new piece is ready. Sign in to see it, then approve it or ",
+      "send your comments. You have one free revision of each piece. If ",
+      "we hear nothing in {hours} hours, we approve it."
+    ],
+    "reminder": [
+      "A reminder: a piece is waiting for you. Sign in to approve ",
+      "it or send your comments. After {hours} hours of silence we ",
+      "approve it."
+    ]
   }
 }

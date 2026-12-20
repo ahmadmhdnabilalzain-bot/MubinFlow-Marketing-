@@ -9,11 +9,10 @@ export type Words = { en: string; ar: string };
 // The words are read from the gated store (LEDGER 4me), group `order`.
 const say = (id: string): Words => marketingClientLine(`order.${id}`);
 
-/** Steps only the client (or the owner of our own site) can take. */
+/** Steps only the client can take. */
 export const CLIENT_STEPS: Readonly<Record<string, Words>> = {
   "intake": say("step.intake"),
   "logo-job": say("step.logo-job"),
-  "owner-go": say("step.owner-go"),
   "pick": say("step.pick"),
   "website-motion-choice": say("step.website-motion-choice"),
   "brief-confirm": say("step.brief-confirm"),

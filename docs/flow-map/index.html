@@ -1282,11 +1282,11 @@ concept only<br>
 <br>
 <code>test: tools/concept-preview.test.mjs</code>
 </li>
-<li class="ok">4qe: no owner-go without a standing preview, and only on a
-concept whose preview passed<br>
+<li class="ok">4qe, 4qp: no creative director sign-off without a standing
+preview, and one that passed<br>
 <code>tools/lib/preview-flow.mjs</code>
 <br>
-<code>export: goPreviewProblems</code>
+<code>export: signoffPreviewProblems</code>
 <br>
 <code>test: tools/concept-preview.test.mjs</code>
 </li>
@@ -2715,9 +2715,9 @@ reference list and its concept; a fail goes back once, a second holds that
 concept only<br>
 <code>tools/lib/preview-run.mjs previewOne</code>
 </li>
-<li class="ok">4qe: no owner-go without a standing preview, and only on a
-concept whose preview passed<br>
-<code>tools/lib/preview-flow.mjs goPreviewProblems</code>
+<li class="ok">4qe, 4qp: no creative director sign-off without a standing
+preview, and one that passed<br>
+<code>tools/lib/preview-flow.mjs signoffPreviewProblems</code>
 </li>
 </ul>
 </div>
@@ -2734,7 +2734,7 @@ concept whose preview passed<br>
 <b>concept-preview</b> &rarr; pictures</div>
 <h3>Gates in code</h3>
 <span class="chip">promptFaults</span>
-<span class="chip">goPreviewProblems</span>
+<span class="chip">signoffPreviewProblems</span>
 <span class="chip">startProblems</span>
 <span class="chip">checkLifecycle</span>
 </div>

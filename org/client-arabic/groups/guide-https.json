@@ -1,0 +1,89 @@
+{
+  "en": {
+    "title": "HTTPS: the padlock that keeps visitors safe",
+    "intro": [
+      "HTTPS encrypts what visitors send to your website, and the ",
+      "browser shows a padlock beside the address. Most hosts give you a ",
+      "free certificate by themselves once your DNS records are working."
+    ],
+    "s1": [
+      "Finish the DNS records first. A certificate can only be issued ",
+      "once your domain name points to your host."
+    ],
+    "s2": [
+      "Netlify: it creates and renews a free certificate for your domain ",
+      "name automatically. Check `Domain management` for the certificate ",
+      "status."
+    ],
+    "s3": [
+      "Vercel: it tries to create a certificate for every domain name ",
+      "added to a project. It works once the DNS records are added and ",
+      "have spread."
+    ],
+    "s4": [
+      "Cloudflare: free certificates are issued automatically for domain ",
+      "names added to and active on Cloudflare."
+    ],
+    "s5": [
+      "GitHub Pages: after the DNS records work, open the repository ",
+      "`Settings`, then `Pages`, and select `Enforce HTTPS`."
+    ],
+    "s6": [
+      "cPanel hosting: open `SSL/TLS Status` to see which domain names ",
+      "are secured, and run `AutoSSL` if your host offers it. If a ",
+      "domain name shows `Unsecured`, ask your host to help."
+    ],
+    "s7": "Open your website with `https://` and look for the padlock.",
+    "n1": [
+      "If the browser warns about the connection, wait a little and try ",
+      "again. A certificate can take a while after the DNS records start ",
+      "to work."
+    ],
+    "n2": [
+      "Do not buy a certificate unless your host asks you to. The hosts ",
+      "above issue free ones."
+    ]
+  },
+  "ar": {
+    "title": "HTTPS: القفل الذي يحمي زوّارك",
+    "intro": [
+      "يشفّر HTTPS ما يرسله الزوّار إلى موقعك، ويعرض المتصفح قفلاً بجانب ",
+      "العنوان. وتمنحك معظم جهات الاستضافة شهادة مجانية من تلقاء نفسها ",
+      "متى عملت سجلات DNS."
+    ],
+    "s1": [
+      "أنهِ سجلات DNS أولاً؛ فلا تُصدَر الشهادة إلا بعد أن يشير اسم ",
+      "نطاقك إلى جهة الاستضافة."
+    ],
+    "s2": [
+      "Netlify: تنشئ شهادة مجانية لاسم نطاقك وتجدّدها تلقائياً. راجع ",
+      "`Domain management` لمعرفة حالة الشهادة."
+    ],
+    "s3": [
+      "Vercel: تحاول إنشاء شهادة لكل اسم نطاق يُضاف إلى مشروع، وتنجح متى ",
+      "أُضيفت سجلات DNS وانتشرت."
+    ],
+    "s4": [
+      "Cloudflare: تُصدَر الشهادات المجانية تلقائياً لأسماء النطاقات ",
+      "المضافة إلى Cloudflare والمفعّلة فيها."
+    ],
+    "s5": [
+      "GitHub Pages: بعد أن تعمل سجلات DNS افتح `Settings` للمستودع ثم ",
+      "`Pages`، واختر `Enforce HTTPS`."
+    ],
+    "s6": [
+      "استضافة cPanel: افتح `SSL/TLS Status` لترى أسماء النطاقات ",
+      "المؤمَّنة، وشغّل `AutoSSL` إذا وفّرته جهة الاستضافة. وإذا ظهر اسم ",
+      "نطاق بحالة `Unsecured` فاطلب المساعدة من جهة الاستضافة."
+    ],
+    "s7": "افتح موقعك بالبادئة `https://` وابحث عن القفل.",
+    "n1": [
+      "إذا حذّر المتصفح من الاتصال فانتظر قليلاً ثم أعد المحاولة؛ فقد ",
+      "تستغرق الشهادة وقتاً بعد بدء عمل سجلات DNS."
+    ],
+    "n2": [
+      "لا تشترِ شهادة ما لم تطلب منك جهة الاستضافة ذلك؛ فالجهات المذكورة ",
+      "أعلاه تصدر شهادات مجانية."
+    ]
+  }
+}

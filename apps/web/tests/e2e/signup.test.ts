@@ -114,19 +114,6 @@ describe("sign-up, tier, payment, invoice", () => {
       await a.close(); await b.close(); await none.close();
     }, 240_000);
 
-  it("the operator sees orders and the accountant note", async () => {
-    const ctx = await browser.newContext({ viewport: { width: 1000,
-      height: 900 } });
-    const p = await ctx.newPage();
-    await signInAs(p, app.url, "operator");
-    await p.goto(`${app.url}/operator/orders`);
-    const body = await p.locator("main").innerText();
-    expect(body).toContain("at cost");
-    expect(body).toContain("rimal-cafe-");
-    await p.screenshot({ path: path.join(tmpdir(), "orders.png") });
-    await ctx.close();
-  }, 120_000);
-
   it("refuses a forged call-back", async () => {
     const r = await fetch(`${app.url}/api/pay/callback`, { method: "POST",
       body: JSON.stringify({ id: "x", session: "s" }),

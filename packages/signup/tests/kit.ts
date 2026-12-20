@@ -78,7 +78,7 @@ export async function signedUp(w: ReturnType<typeof world>,
   await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
   const c = await w.flow.complete({
     mobile: "0500000001",
-    email: "owner@example.test",
+    email: "owner@example.test", proof: s.proof,
     business: "Rimal Cafe", terms: w.texts.terms.version,
     privacy: w.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);

@@ -1,8 +1,9 @@
 // `make <order> website-concept` (LEDGER 4lc, 4ld, 4lk): the creative
 // director's team writes the document around the council's five; the
 // five are blind-judged against the owner's five first, then the creative
-// director reviews the document; the document is filed awaiting the
-// owner's go (our own site). A gate fault gets one revision and a
+// director reviews the document; the document is filed for the creative
+// director's sign-off (our own site, LEDGER 4qp). A gate fault gets one
+// revision and a
 // review's changes two (4mq, am-17, am-18), then refused. No picture.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -199,7 +200,7 @@ async function loop(w, order, life, base, deps, c) {
 const judgeCost = (file) => (fs.existsSync(file)
   ? JSON.parse(fs.readFileSync(file, 'utf8')).costUsd ?? 0 : 0);
 
-/** The record of the made concept, awaiting the owner's go. */
+/** The record of the made concept, awaiting the director's sign-off. */
 function recordOf(order, runs, c, cost) {
   const at = (k) => uae(Date.parse(runs.at(k)?.run?.[k === 0 ? 'startedAt'
     : 'endedAt'] ?? Date.now()));
@@ -251,8 +252,8 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   await logRuns(w, ART, [rec], made.runs.slice(-1));
   deps.write(fileName, order);
   console.log(`RECORDED ${ART} make by ${rec.role} (USD `
-    + `${cost.toFixed(4)})\nAWAITING the owner's go on the five: `
-    + 'show <order>, then go <order> --by <name> (LEDGER 4ld)');
+    + `${cost.toFixed(4)})\nAWAITING the creative director's sign-off: `
+    + 'signoff <order> website-concept (LEDGER 4ld, 4qp)');
 }
 
 /** The flow's own gates on the record (`step` applies the same). */

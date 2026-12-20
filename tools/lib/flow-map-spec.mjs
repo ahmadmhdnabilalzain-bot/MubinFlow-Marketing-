@@ -53,7 +53,7 @@ export const STEPS = [
     'floor-judged', artifacts: ['concept-preview'],
   clientSees: 'no preview on a client job (the director\'s seat judges)',
   gates: [{ file: 'tools/lib/preview-prompt.mjs', fn: 'promptFaults' },
-    { file: 'tools/lib/preview-flow.mjs', fn: 'goPreviewProblems' },
+    { file: 'tools/lib/preview-flow.mjs', fn: 'signoffPreviewProblems' },
     needs, life] },
   { id: 'pictures', title: 'Prompts, then the five pictures made',
     artifacts: ['website-concept-pictures'],

@@ -24,14 +24,12 @@ export function needsYou(step: string, by: string): Words {
     ar: marketingClientLine("order.needs-you", { step: a.ar, by }).ar };
 }
 
-export const remind = (step: string, n: 1 | 2): Words => {
-  const a = asked(step), k = n === 2 ? "remind-second" : "remind";
-  return {
-    en: marketingClientLine(`order.${k}`, { step: a.en }).en,
-    ar: marketingClientLine(`order.${k}`, { step: a.ar }).ar };
-};
-
-export const parked = (): Words => marketingClientLine("order.parked");
-
 export const finished = (): Words => marketingClientLine("order.finished");
 
+
+/** The client picked; the five minutes to change it run until then. */
+export const locking = (until: string): Words => ({
+  en: "You picked your concept. You can change it for five minutes "
+    + `(until ${until.slice(11, 16)} UTC); then we start building.`,
+  ar: "اخترت تصميمك. يمكنك تغييره خلال خمس دقائق "
+    + `(حتى ${until.slice(11, 16)} بالتوقيت العالمي)، ثم نبدأ البناء.` });

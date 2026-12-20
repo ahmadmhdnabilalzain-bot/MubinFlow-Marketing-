@@ -3,6 +3,7 @@
 export * from "./primitives";
 export * from "./marketing-ad-spend";
 export * from "./marketing-alternatives";
+export * from "./marketing-arabic-variety";
 export * from "./marketing-art-access-checklist";
 export * from "./marketing-art-account-plan";
 export * from "./marketing-art-agency-recommendation";
@@ -176,6 +177,7 @@ export * from "./marketing-product-campaign";
 export * from "./marketing-product-card";
 export * from "./marketing-product-class-payloads";
 export * from "./marketing-product-client";
+export * from "./marketing-product-concept-chat";
 export * from "./marketing-product-connection";
 export * from "./marketing-product-cost";
 export * from "./marketing-product-crm";

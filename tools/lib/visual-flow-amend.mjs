@@ -12,10 +12,12 @@ import fs from 'node:fs';
 import {
   logEvent, openMakeHost, refuse, uae,
 } from './make-util.mjs';
-import { moreSetProblems, SET_KIND, SET_NAME } from './concept-more.mjs';
+import {
+  ADJUST_KIND, adjustProblems, moreSetProblems, SET_KIND, SET_NAME,
+} from './concept-more.mjs';
 
 export const KINDS = ['product', 'page', 'service', 'launch-date',
-  'language', 'brand', SET_KIND];
+  'language', 'brand', SET_KIND, ADJUST_KIND];
 export const LANGUAGES = ['en', 'ar', 'ur', 'hi', 'ru', 'zh'];
 export const BRAND_ITEMS = ['name', 'logo', 'colours', 'fonts', 'tone',
   'tagline', 'guidelines'];
@@ -104,7 +106,7 @@ export function amendProblems(said, by, changes, order) {
     out.push('one amendment carries one launch date');
   }
   changes.forEach((c, i) => out.push(...changeProblems(c, i + 1)));
-  out.push(...moreSetProblems(order, changes));
+  out.push(...moreSetProblems(order, changes), ...adjustProblems(changes));
   return out;
 }
 

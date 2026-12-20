@@ -1,6 +1,7 @@
 // LEDGER 4me: the client-facing Arabic that code reads lives in
 // org/client-arabic/. A group shows its Arabic only once it is listed
 // as gated; until then the client reads the English in its place.
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import ar from "../../../org/client-arabic/ar.json";
 import en from "../../../org/client-arabic/en.json";
@@ -9,15 +10,30 @@ import {
   marketingClientBoth, marketingClientLine,
 } from "../src/marketing-client-arabic";
 
+const GROUPS = new URL("../../../org/client-arabic/groups",
+  import.meta.url).pathname;
 const LETTERS = /[\u0600-\u06FF]/;
 const slots = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
 
 describe("the client Arabic store", () => {
   it("has the same groups and keys in both languages", () => {
     expect(Object.keys(ar).sort()).toEqual(Object.keys(en).sort());
-    for (const g of marketingClientArabicGroups()) {
+    for (const g of Object.keys(ar)) {
       expect(Object.keys(ar[g as keyof typeof ar]).sort(), g).toEqual(
         Object.keys(en[g as keyof typeof en]).sort());
+    }
+  });
+  it("holds the group files (the set-up guide) in both languages", () => {
+    const files = readdirSync(GROUPS).filter((f) => f.endsWith(".json"));
+    expect(files.length).toBeGreaterThan(10);
+    for (const f of files) {
+      const g = JSON.parse(readFileSync(`${GROUPS}/${f}`, "utf8"));
+      const id = f.replace(/\.json$/, "");
+      expect(Object.keys(g.ar).sort(), id).toEqual(
+        Object.keys(g.en).sort());
+      expect(marketingClientArabicGroups(), id).toContain(id);
+      expect(marketingClientArabicLines(id).map((l) => l.id.split(".")
+        .pop()).sort(), id).toEqual(Object.keys(g.en).sort());
     }
   });
   it("holds Arabic in ar and none in en, with the same slots", () => {

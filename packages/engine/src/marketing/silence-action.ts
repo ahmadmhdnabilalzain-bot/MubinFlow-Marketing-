@@ -5,14 +5,16 @@
 // money, for a reply or for a message to customers: those wait for a
 // person. A piece whose latest time passes first still expires.
 import {
-  MARKETING_FINAL_WINDOW_HOURS, MARKETING_SILENCE_MAX_HOURS,
-  type MarketingSilenceWindow,
+  MARKETING_SILENCE_MAX_HOURS, type MarketingSilenceWindow,
 } from "./silence";
+
+/** An action's own floor stays 24 h (LEDGER 4ft); 4ry changes pieces. */
+const ACTION_WINDOW_HOURS = 24;
 
 /** The client's hours, never below the final window (LEDGER 4ft). */
 const hoursOf = (w: number | undefined) => w === undefined
-  ? MARKETING_FINAL_WINDOW_HOURS
-  : Math.max(w, MARKETING_FINAL_WINDOW_HOURS);
+  ? ACTION_WINDOW_HOURS
+  : Math.max(w, ACTION_WINDOW_HOURS);
 
 /** Why silence did not release the action. */
 export type MarketingSilenceActionNo =

@@ -175,12 +175,13 @@ function previewDue(order, conceptDoc, readDoc) {
 const previewStep = (own) => ({ step: 'concept-preview',
   command: PREVIEW_CMD, why: 'every concept gets a coded preview page, '
   + 'captured on desktop and phone and judged against the reference '
-  + `list (LEDGER 4qe) before ${own ? 'the owner\'s go' : 'the pictures'}` });
+  + 'list (LEDGER 4qe) before '
+  + `${own ? 'the creative director signs it off' : 'the pictures'}` });
 
 /** The concept step once the council is recorded: the concepts, their
- * previews, then waiting for the owner's go (our own site) or the
- * director's approval (a client job), then the picture steps.
- * `readDoc(file)`: a recorded document or null. */
+ * previews, then the creative director's approval (the senior seat of
+ * org/approvals.json, LEDGER 4rd and 4qp: no person of ours), then the
+ * picture steps. `readDoc(file)`: a recorded document or null. */
 function afterCouncil(order, readDoc) {
   const signed = list(order.signed);
   if (!made(order, 'website-concept')) {
@@ -193,16 +194,14 @@ function afterCouncil(order, readDoc) {
     r.artifact === 'website-concept');
   const doc = rec?.files?.[0] ? readDoc?.(rec.files[0]) : null;
   if (!signed.includes('website-concept')) {
-    const wait = doc?.body?.conceptReview?.awaitingGo === true;
-    if (order.job === 'agency-only' && wait && !order.ownerGo) {
-      if (previewDue(order, doc, readDoc)) return previewStep(true);
-      return { step: 'owner-go', command: 'node tools/visual-flow.mjs '
-        + 'show <order.json>, then go <order.json> --by <name> --concept '
-        + '<id>', why: 'the previews wait for the owner\'s pick '
-        + '(LEDGER 4ld, 4qe); no picture call before it' };
+    // our own site: the previews are made first, so the director signs
+    // off a concept that has been seen as a page (LEDGER 4qe)
+    if (order.job === 'agency-only' && previewDue(order, doc, readDoc)) {
+      return previewStep(true);
     }
     return { step: 'website-concept', why: 'the concept is recorded but '
-      + 'is not signed off: its loop is not finished' };
+      + 'is not signed off: the creative director approves it, no '
+      + 'person of ours (LEDGER 4rd)' };
   }
   if (previewDue(order, doc, readDoc)) return previewStep(false);
   const step = PICTURES.find((s) => !signed.includes(s));
@@ -211,8 +210,8 @@ function afterCouncil(order, readDoc) {
 
 /** What the website job does next: the intake and the brand first (the
  * logo job, a linked order, when there is no brand), then the floor
- * guidelines and the council, then the concepts and the owner's go, then
- * the picture steps. It reads what the order records. */
+ * guidelines and the council, then the concepts and the director's
+ * approval, then the picture steps. It reads what the order records. */
 export function nextStep(order, floorReady = true, readDoc) {
   const s = order?.brand;
   if (!s) return { step: 'intake', why: 'the brand source is not recorded' };

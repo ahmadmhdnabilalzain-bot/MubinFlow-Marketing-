@@ -1,0 +1,74 @@
+{
+  "en": {
+    "title": "Namecheap: point your domain name to your website",
+    "intro": [
+      "Use this page when your domain name is registered with Namecheap ",
+      "and uses its own name servers (`BasicDNS`, `PremiumDNS` or ",
+      "`FreeDNS`)."
+    ],
+    "s1": "Sign in to your Namecheap account.",
+    "s2": [
+      "Choose `Domain List` in the left menu, then select `Manage` next ",
+      "to your domain name."
+    ],
+    "s3": "Open the `Advanced DNS` tab and find the `Host records` section.",
+    "s4": [
+      "Remove any record for the same host that conflicts with the new ",
+      "one."
+    ],
+    "s5": [
+      "Select `Add New Record`. Choose `A Record`, enter `@` as the ",
+      "`Host` and the address from your host as the value."
+    ],
+    "s6": [
+      "Select `Add New Record` again. Choose `CNAME Record`, enter `www` ",
+      "as the `Host` and the name your host gave you as the value."
+    ],
+    "s7": "Select the green `Save changes` icon.",
+    "s8": "Wait. New records normally take about 30 minutes.",
+    "n1": [
+      "Namecheap advises against a `CNAME` record on the bare domain ",
+      "name, because it can disturb email. Use the `A` record for the ",
+      "bare name and the `CNAME` record for `www`."
+    ],
+    "n2": [
+      "If your domain name uses other name servers, edit the records at ",
+      "the company those name servers belong to."
+    ]
+  },
+  "ar": {
+    "title": "Namecheap: توجيه اسم النطاق إلى موقعك الإلكتروني",
+    "intro": [
+      "استخدم هذه الصفحة إذا كان اسم نطاقك مسجَّلاً لدى Namecheap ",
+      "ويستخدم خوادم الأسماء الخاصة بها (`BasicDNS` أو `PremiumDNS` أو ",
+      "`FreeDNS`)."
+    ],
+    "s1": "سجّل الدخول إلى حسابك لدى Namecheap.",
+    "s2": [
+      "اختر `Domain List` من القائمة اليسرى، ثم اختر `Manage` بجانب اسم ",
+      "النطاق."
+    ],
+    "s3": "افتح التبويب `Advanced DNS` وابحث عن القسم `Host records`.",
+    "s4": "احذف أي سجل للمضيف نفسه يتعارض مع السجل الجديد.",
+    "s5": [
+      "اختر `Add New Record`. اختر `A Record` وأدخل `@` في خانة `Host` ",
+      "والعنوان الذي زوّدتك به جهة الاستضافة في خانة القيمة."
+    ],
+    "s6": [
+      "اختر `Add New Record` مرة أخرى. اختر `CNAME Record` وأدخل `www` ",
+      "في خانة `Host` والاسم الذي زوّدتك به جهة الاستضافة في خانة ",
+      "القيمة."
+    ],
+    "s7": "اختر أيقونة `Save changes` الخضراء.",
+    "s8": "انتظر؛ تستغرق السجلات الجديدة عادةً نحو 30 دقيقة.",
+    "n1": [
+      "تنصح Namecheap بعدم إنشاء سجل `CNAME` للاسم الرئيس المجرد لأنه قد ",
+      "يعطّل البريد الإلكتروني. استخدم سجل `A` للاسم الرئيس وسجل `CNAME` ",
+      "للعنوان `www`."
+    ],
+    "n2": [
+      "إذا كان اسم نطاقك يستخدم خوادم أسماء أخرى فعدّل السجلات لدى ",
+      "الشركة التي تعود إليها خوادم الأسماء تلك."
+    ]
+  }
+}
