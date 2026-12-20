@@ -1,0 +1,61 @@
+/* The client's website preview. Fixed design width, scaled by JS. */
+.sw{position:relative;width:100%}
+.site{position:absolute;top:0;inset-inline-start:0;width:1200px;
+  transform:scale(var(--s,.5));
+  transform-origin:top var(--ox,left);background:#0f3b3a;color:#f1eadb;
+  font:400 18px/1.6 "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif}
+.site[dir=rtl]{--ox:right;
+  font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
+.site.m{width:390px;font-size:15px}
+.site nav{display:flex;align-items:center;gap:36px;padding:26px 56px}
+.site .lg{font:600 28px "IBM Plex Sans",sans-serif;flex:1;color:#f1eadb}
+.site[dir=rtl] .lg{font:600 22px "IBM Plex Sans Arabic",sans-serif}
+.site .nv{display:flex;gap:32px;color:#cfc8b6;font-size:16px}
+.site .bt{display:inline-block;padding:12px 24px;border-radius:99px;
+  background:#d9a233;color:#1a1204;font-weight:500;font-size:16px;
+  margin-inline-end:12px}
+.site .bt.o{background:none;border:1px solid #d9a233;color:#f1eadb}
+.site .hero{position:relative;display:grid;grid-template-columns:1.1fr 1fr;
+  align-items:center;gap:40px;padding:60px 56px 90px;overflow:hidden;
+  background:linear-gradient(90deg,transparent 52%,#14504d 52%)}
+.site .hero::before{content:"";position:absolute;inset:0;opacity:.5;
+  background:radial-gradient(circle at 78% 50%,rgba(217,162,51,.35),
+  transparent 55%);pointer-events:none}
+.site .ey{color:#d9a233;letter-spacing:.2em;text-transform:uppercase;
+  font-size:13px;margin-bottom:18px}
+.site[dir=rtl] .ey{letter-spacing:normal;font-size:16px}
+.site h2{font:500 72px/1.04 "IBM Plex Sans",sans-serif;margin-bottom:22px}
+.site[dir=rtl] h2{font:500 56px/1.35 "IBM Plex Sans Arabic",sans-serif}
+.site h2 i{color:#f4d58a}
+.site[dir=rtl] h2 i{font-style:normal}
+.site .lede{color:#cfc8b6;max-width:30ch;margin-bottom:30px;font-size:20px}
+.site .arch{position:relative;justify-self:center;width:300px;height:420px;
+  border-radius:150px 150px 0 0;border:3px solid #d9a233;
+  background:#14504d;display:grid;place-items:end center;
+  padding-bottom:30px;
+  box-shadow:0 0 40px rgba(244,246,248,.06)}
+.site .arch svg{width:130px}
+.site .col{padding:70px 56px;background:#0b2a2a}
+.site h3{font:500 40px "IBM Plex Sans",sans-serif;margin-bottom:28px}
+.site[dir=rtl] h3{font:500 32px "IBM Plex Sans Arabic",sans-serif}
+.site .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.site .card{display:grid;gap:4px}
+.site .im{height:200px;border-radius:200px 200px 14px 14px;
+  background:linear-gradient(160deg,#1c6360,#14504d);
+  border:1px solid rgba(217,162,51,.5);margin-bottom:12px}
+.site .c1 .im{background:linear-gradient(160deg,#c9803a,#7a5a1c)}
+.site .c2 .im{background:linear-gradient(160deg,#d9a233,#14504d)}
+.site .card b{font-weight:500;font-size:20px}
+.site .card small{color:#a9a393;font-size:15px}
+.site footer{padding:30px 56px;color:#a9a393;font-size:14px;
+  border-top:1px solid rgba(255,255,255,.1);background:#0b2a2a}
+.site.m nav{padding:18px 20px}
+.site.m .nv{display:none}
+.site.m .lg{font-size:22px}.site.m .bt{padding:9px 16px;font-size:13px}
+.site.m .hero{grid-template-columns:1fr;padding:30px 20px 50px;gap:30px;
+  background:none}
+.site.m h2{font-size:44px}.site[dir=rtl].m h2{font-size:34px}
+.site.m .lede{font-size:16px}
+.site.m .arch{width:220px;height:300px}.site.m .arch svg{width:90px}
+.site.m .col{padding:40px 20px}
+.site.m .cards{grid-template-columns:1fr}

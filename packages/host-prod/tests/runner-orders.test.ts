@@ -44,23 +44,42 @@ describe("a verified payment", () => {
   });
 });
 
-describe("a payment for an order whose id the file does not name", () => {
-  it("lands on the client's only file when it has no order id yet",
-    async () => {
-      const db = await dbOf(), { dir, f } = orderIn();
-      fs.writeFileSync(f, JSON.stringify({ client: "c1" }));
-      await recordVerifiedPayment(db, { client: "c1", order: "ord-9",
-        event: "evt_9", at });
-      expect(await applyPayments(db, filesIn(dir))).toEqual(["c1"]);
-      const o = JSON.parse(fs.readFileSync(f, "utf8"));
-      expect(o.orderId).toBe("ord-9");
-      expect(o.payments).toEqual([{ order: "ord-9", paid: true,
-        event: "evt_9", at }]);
-    });
-  it("never lands on a file that names another order", async () => {
-    const db = await dbOf(), { dir, f } = orderIn();
-    await recordVerifiedPayment(db, { client: "c1", order: "ord-9",
+describe("a real order id, which is never the client's id", () => {
+  const REAL = "ord_8f3a1c2e-5b7d-4e90-a1c4-0d2f6b9e7a31";
+  const put = (dir: string, client: string, name: string, o: object) => {
+    const f = path.join(dir, client, name);
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, JSON.stringify(o));
+    return f;
+  };
+  it("is found by the order id its file carries", async () => {
+    const db = await dbOf(), dir = fs.mkdtempSync(path.join(os.tmpdir(),
+      "ro2-"));
+    const f = put(dir, "c1", "order.json", { orderId: REAL });
+    await recordVerifiedPayment(db, { client: "c1", order: REAL,
       event: "evt_9", at });
+    expect(await applyPayments(db, filesIn(dir))).toEqual(["c1"]);
+    const o = JSON.parse(fs.readFileSync(f, "utf8"));
+    expect(o.payments[0]).toMatchObject({ order: REAL, paid: true });
+  });
+  it("is found in a file that names no order yet, if it is the only one",
+    async () => {
+      const db = await dbOf(), dir = fs.mkdtempSync(path.join(os.tmpdir(),
+        "ro3-"));
+      const f = put(dir, "c1", "order.json", { job: "client" });
+      await recordVerifiedPayment(db, { client: "c1", order: REAL,
+        event: "evt_10", at });
+      await applyPayments(db, filesIn(dir));
+      const o = JSON.parse(fs.readFileSync(f, "utf8"));
+      expect(o).toMatchObject({ orderId: REAL });
+      expect(o.payments).toHaveLength(1);
+    });
+  it("never lands on another order's file", async () => {
+    const db = await dbOf(), dir = fs.mkdtempSync(path.join(os.tmpdir(),
+      "ro4-"));
+    const f = put(dir, "c1", "order.json", { orderId: "ord_other" });
+    await recordVerifiedPayment(db, { client: "c1", order: REAL,
+      event: "evt_11", at });
     expect(await applyPayments(db, filesIn(dir))).toEqual([]);
     expect(JSON.parse(fs.readFileSync(f, "utf8")).payments).toBeUndefined();
   });

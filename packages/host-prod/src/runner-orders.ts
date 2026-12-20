@@ -73,6 +73,24 @@ Promise<boolean> {
   return r.rows.length > 0;
 }
 
+const idIn = (f: string): string | undefined => {
+  try { return JSON.parse(fs.readFileSync(f, "utf8")).orderId; }
+  catch { return undefined; }
+};
+
+/** The order's file among a client's: by its key, else by the order id
+ * the file carries (a real order id is never the client's id), else the
+ * client's one file that names no order yet. Never another's. */
+export function fileOfOrder(all: Record<string, string>, order: string):
+string | undefined {
+  if (all[order]) return all[order];
+  const files = Object.values(all);
+  const named = files.find((f) => idIn(f) === order);
+  if (named) return named;
+  const bare = files.filter((f) => idIn(f) === undefined);
+  return bare.length === 1 && files.length === 1 ? bare[0] : undefined;
+}
+
 /** Puts every recorded payment on its order file; the clients whose
  * order it moved. */
 export async function applyPayments(db: SqlRunner, files: Files):
@@ -84,17 +102,7 @@ Promise<string[]> {
     const e = JSON.parse(String(r.value)) as { client: string;
       order: string; event: string; at: string };
     const all = files(e.client);
-    const idOf = (f: string): string | undefined => {
-      try { return JSON.parse(fs.readFileSync(f, "utf8")).orderId; }
-      catch { return undefined; }
-    };
-    const mine = Object.values(all);
-    // the file named by the order, or the one whose order id it is, or
-    // the client's only file when that file has no order id yet (the
-    // folder is one per client): the payment then gives it its id
-    const file = all[e.order] ?? mine.find((f) => idOf(f) === e.order)
-      ?? (mine.length === 1 && idOf(mine[0]!) === undefined
-        ? mine[0] : undefined);
+    const file = fileOfOrder(all, e.order);
     if (file) {
       const o = JSON.parse(fs.readFileSync(file, "utf8")) as {
         orderId?: string; payments?: { order: string; event?: string }[] };

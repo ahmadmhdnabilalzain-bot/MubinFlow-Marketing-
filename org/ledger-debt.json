@@ -1259,10 +1259,19 @@
  },
  {
   "id": "4tl",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "W-LIB",
-  "plan": "element library plan and first set; verdicts marked void",
+  "plan": [
+   "Built: catalogue, recount, never-sold test, verdicts void.",
+   "Gap: no element has passed all six checks yet; see",
+   "node tools/element-library.mjs status. LIB-1 to LIB-12 fill it."
+  ],
   "files": [
+   "org/element-library.json",
+   "tools/lib/element-library.mjs",
+   "tools/element-library.mjs",
+   "tools/element-library.test.mjs",
+   "tools/effects-void.test.mjs",
    "org/effects-verdicts.json"
   ],
   "due": "2026-12-22",
