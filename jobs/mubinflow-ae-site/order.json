@@ -783,5 +783,6 @@
   "standIn": {
     "file": "jobs/mubinflow-ae-site/docs/client-brief.json",
     "by": "lead"
-  }
+  },
+  "judgeBy": "owner"
 }

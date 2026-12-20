@@ -51,6 +51,8 @@
 //     creative director's team writes the document around the council's
 //     five; blind bench and the director's review; filed for the
 //     creative director's sign-off, LEDGER 4ld, 4lk, 4qp)
+//   node tools/visual-flow.mjs owner-answer <order.json> <answers.json>
+//     --by <owner>  (judgeBy owner: the owner's pick, reject or change)
 //   node tools/visual-flow.mjs stand-in <order.json> --brief <file> --by <who>
 //     (LEDGER 4lm: own site only; the written brief stands in for the
 //     chat and payment; refused on a paid or read-back order)
@@ -114,6 +116,7 @@ import { holdProblems } from './lib/order-holds.mjs';
 import { payHolds } from './lib/pay-first.mjs';
 import { spendCommand } from './lib/spend-rule.mjs';
 import { standInCommand } from './lib/stand-in-command.mjs';
+import { ownerAnswerCommand } from './lib/owner-answer-command.mjs';
 import {
   logo, motion, pick,
 } from './lib/visual-flow-moves.mjs';
@@ -312,7 +315,7 @@ export async function main(argv) {
     && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
     'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve',
-    ...CLIENT_TALK]
+    'owner-answer', ...CLIENT_TALK]
     .includes(cmd)) {
     // a hold is a refusal with its reason, never a throw: a job that
     // met it waits, it is not killed (WL-8)
@@ -350,6 +353,9 @@ export async function main(argv) {
   else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
   else if (cmd === 'stand-in') {
     await standInCommand(file, opts, { read, write });
+  }
+  else if (cmd === 'owner-answer') {
+    await ownerAnswerCommand(file, { ...opts, answers: rec }, { read, write });
   }
   else if (cmd === 'approve') {
     await approveCommand(file, rec, opts, { read, write, needsOf });
