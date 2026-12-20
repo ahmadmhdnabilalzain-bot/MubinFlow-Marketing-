@@ -1,0 +1,77 @@
+cm-vb-dialogue-shot: a dialogue shot with the character's own voice
+(map: video-b, closes t36)
+
+Date: 2026-12-20
+
+BUILT
+  packages/media-gen/src/dialogue-shot.ts: fitDialogue fits one take to
+    one line (the voice, measured or the script's own time, plus one
+    second, rounded up; refused in words over the model's longest take,
+    lengthened with a trim under its least; limits read from the
+    model's schema). planDialogueShot refuses an unlocked speaker
+    (lockGate) before any spend, then plans one reference-to-video call
+    (muse_video_2_0 or happy_wan) whose body carries
+    reference_image_urls (the speaker's pictures) and
+    reference_audio_urls (the line's voice file) as uploads.
+    runDialogueShot plans, then sends that one call.
+  packages/media-gen/src/dialogue-check.ts: checkDialogue reads a clip
+    through a Transcriber and compares its spoken words with the
+    script by the audio-check alignment (align, normalise); a last
+    word ending after the take is named as cut off and fails.
+  packages/media-gen/src/index.ts: one export block at the end (the
+    lead resolves neighbouring export lines at merge).
+  packages/media-gen/package.json, pnpm-lock.yaml: media-gen now
+    depends on @payroll/marketing-audio-check (workspace link, as
+    piece-make already does).
+  No studio family folder added; nothing to register in
+  src/families/index.ts.
+
+TESTS (packages/media-gen/tests/dialogue-shot.test.ts, 13;
+       dialogue-check.test.ts, 6)
+  Before the change: both files fail to load (the modules are absent
+    on the base: "Cannot find module ../src/dialogue-check"), 0 of 19
+    run.
+  After: 19 of 19 pass. Whole package: 54 files passed, 1 skipped;
+    566 tests passed, 1 skipped (base: 547 passed).
+  Named tests: speech length fits the take limits (fit, lengthen and
+    trim, refuse over the longest, both models); the request carries
+    reference_audio_urls and reference_image_urls as uploads; an
+    unlocked speaker is refused before spend; one call is sent with
+    both references; the read-back passes the script's words, fails
+    other words, fails a cut-off line, names a missing word, is
+    unsure with no transcript, ignores pause marks.
+  tsc --noEmit (packages/media-gen), node tools/check-lines.mjs and
+    node tools/pool.mjs ingest-check pass.
+
+LIVE PROOF (run today, through our own planner and runner)
+  lab/cap-map/video-b/cm-vb-dialogue-shot/live-proof.mts, log in
+  live-proof.log.json (read-back re-run by readback.mts, no spend).
+  One line, one character, one video call:
+    "These dates have been in my family for generations."
+  1. The line spoken through fal (planFalSpeech/runFalSpeech,
+     fal-ai/elevenlabs/tts/eleven-v3, voice Sarah, English): 51
+     characters, USD 0.0051, line.mp3, measured 2.93 s. The brief's
+     eleven-speak needs an ElevenLabs key; this host has none, so the
+     voice ran through fal (the lead's voice-through-fal ruling).
+  2. runDialogueShot: ONE fal call, meta/muse-video-2/
+     reference-to-video, 720p 16:9, a 4 s take (2.93 s of voice plus
+     padding; the model's least take is 4 s, so no 5 s take: the
+     take is the model's minimum). The body carried the portrait of
+     lab/cap-map/video-a (reference_image_urls) and line.mp3
+     (reference_audio_urls). dialogue.mp4: 1280x720, 4.00 s, with an
+     audio stream. Cost by table USD 0.64.
+  3. checkDialogue on dialogue.mp4 with Whisper small (weights
+     fetched into /tmp, not the repo): heard "These dates have been
+     in my family for generations." 9 of 9 words matched, 0
+     differences, last word ends at 2.72 s inside the 4 s take:
+     verdict passed.
+  SPEND: speech 0.0051 + video 0.64 = USD 0.6451 (limit USD 4).
+  Every spend line is in live-proof.log.json.
+  Honest limits: this proves the words in the clip's sound match the
+  script and are not cut off. It does not judge the face, the mouth
+  or the likeness; no one has looked at the clip (4tr). The character
+  registry in the proof is a stand-in lock record (the lock stress
+  tries were not run here); the gate itself is the real lockGate and
+  its refusal of an unlocked speaker is a test.
+
+ROWS CLOSED (lead to close): t36
