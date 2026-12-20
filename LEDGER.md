@@ -3526,3 +3526,15 @@ The owner's words are in
     `docs/history/handover-archive.md`.
   - The owner turns off plugins and connectors the project does not
     use; that is the owner's step in claude.ai settings.
+- **4uq** (2026-12-20) Owner: "Try to find a way to optimize the
+  tokens usage without affecting the output". Lead's calls under 4up:
+  - Every brief carries `docs/briefs/lean-rules.md` (read only what
+    the work touches, grep before reading, long outputs to a file with
+    a summary, narrow tests while working and the full suite once,
+    generated files not read, the base merged once at the end).
+  - The lead monitors through session summaries and completion
+    notices, reads a worker's transcript only when it is stuck, and
+    reviews by `git diff --stat`, the checks and the live proof.
+  - Small mechanical units (merges, regeneration, line fixes) go to
+    in-session subagents; full sessions only for real units of work.
+  - The bar does not move: the same checks, live proofs and reviews.
