@@ -6,7 +6,11 @@
 import {
   marketingPlanInForce, maySpend, type PeriodPayment, type SpendVerdict,
 } from "@payroll/engine/marketing";
+import {
+  MarketingCharge, MarketingPlanApproval, marketingPeriodKey,
+} from "@payroll/contract";
 import type { MarketingStore } from "../ports";
+import { marketingKeyedId } from "./common";
 
 /** The state of one client's period (its key), read from the store. A
  * period with no approved plan is unpaid; an unreadable fact is unpaid,
@@ -53,4 +57,49 @@ export async function marketingResumePaid(store: MarketingStore,
   const w = await store.replace(client, "task",
     { ...rest, state: "queued" }, t.version);
   return w.ok;
+}
+
+/** A verified payment of a social package order (LEDGER 4ez, 4vf): what
+ * the client chose and paid is the plan they approved. Written once for
+ * the payment event, never for an order that is not paid, with the
+ * charge the event settled and the order's owner as the signer. The
+ * run budget's gate reads it. */
+export async function marketingRecordPlanPayment(store: MarketingStore,
+  p: { client: string; order: string; event: { id: string;
+    amountFils: number }; at: string }):
+  Promise<{ ok: true; id: string } | { ok: false; why: string }> {
+  const o = await store.get(p.client, "signup-order", p.order);
+  if (!o.ok) return { ok: false, why: "no such order" };
+  const pays = await store.list(p.client, "signup-payment",
+    (x) => x.order === p.order && x.kind === "paid" && x.id === p.event.id);
+  if (!pays.ok || pays.records.length === 0 || o.record.state !== "paid") {
+    return { ok: false, why: "the order is not paid by a verified event" };
+  }
+  const t = await store.list(p.client, "terms");
+  const by = t.ok ? t.records[0]?.record.by : undefined;
+  if (!by) return { ok: false, why: "the client has no owner on record" };
+  const id = marketingKeyedId("social-plan", p.client, p.order, p.event.id);
+  const had = await store.get(p.client, "plan-approval", id);
+  if (had.ok) return { ok: true, id };
+  const aed = `${Math.floor(p.event.amountFils / 100)}.${String(
+    p.event.amountFils % 100).padStart(2, "0")}`;
+  const charge = MarketingCharge.safeParse({ id, client: p.client,
+    providerRef: p.event.id, amount: aed, state: "succeeded",
+    for: { kind: "plan", planApproval: id, contentCreatingBudget: aed },
+    chargedAt: p.at });
+  const plan = MarketingPlanApproval.safeParse({ id, client: p.client,
+    period: marketingPeriodKey(o.record.period), approvedBy: by,
+    approvedAt: p.at, budgets: { contentCreating: aed,
+      boostingAndOthers: "0.00" },
+    documents: [{ artifact: "budget-allocation", version: 1 }],
+    standingReleases: [], charge: id,
+    });
+  if (!charge.success || !plan.success) {
+    return { ok: false, why: "the approval is not whole" };
+  }
+  const c = await store.create(p.client, "charge", charge.data);
+  if (!c.ok && c.code !== "exists") return { ok: false, why: c.message };
+  const w = await store.create(p.client, "plan-approval", plan.data);
+  return w.ok || w.code === "exists" ? { ok: true, id }
+    : { ok: false, why: w.message };
 }

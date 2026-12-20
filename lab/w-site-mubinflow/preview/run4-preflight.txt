@@ -1,0 +1,2 @@
+REFUSED 4tr: visual making is paused (concept-preview); the lead lifts it on the owner's word
+REFUSED checklist: the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md

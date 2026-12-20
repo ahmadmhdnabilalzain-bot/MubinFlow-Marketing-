@@ -3771,3 +3771,36 @@ The owner's words are in
   lead and process rules never enter a door. After the split is
   proven, one Fable sub-session audits the knowledge and writes an
   upgrade plan (owner's own call, beside 4ge).
+- **4vo** (2026-12-20) Owner: "Eventually i need a breakdown for every
+  section. What was upgraded, what does it include, what is duplicated
+  knowledge that is in every section, how does the agent use it, what
+  cant be used if any? How big is context in every section?" A
+  generated pool report per service (`pool.mjs report`, W-DOOR-SPLIT
+  item 8) answers each question and is sent to the owner as a page.
+- **4vp** (2026-12-20) Lead, on the owner's word in 4vi ("I didn't say
+  pictures are on hold. I said you can reuse Nano Banana"): the 4tr
+  pause in org/pre-make.json is lifted for making. 4tr's other half
+  stands: a worker never calls a visual good; the creative director
+  and the owner do.
+- **4vq** (2026-12-20) Lead, under 4vi ("find a solution with a tool
+  from GitHub ... There will never be an Arabic reviewer or reader")
+  and the judging hold (4oj, 4ok, 4sm, which only the owner lifts):
+  an Arabic client group may pass on a tools tier, the open-source
+  checkers (hunspell, LanguageTool, CAMeL Tools) all at 0 findings,
+  recorded with versions and a text hash. The model seat tier waits
+  for the owner's lift; asked once.
+- **4vr** (2026-12-20) Owner: "Yea fine", to the lead's question
+  "Do you want me to let the AI Arabic checker review our client
+  messages, capped at USD 15?". The judging hold is lifted for scope
+  `arabic-gate` (the gate's seats over org/client-arabic groups), cap
+  USD 15 on job INT-arabic-gate; every other judging stays held.
+- **4vs** (2026-12-20) Owner: "Let one of the agents from the logo and
+  branding team design the invoice template". The invoice template is
+  made through the coded flow (4lc) as an internal logo-and-identity
+  order for our own brand, by the business-kit designer with its pool,
+  reviewed by the creative director; the client invoice then renders
+  from that template, EN and AR. Workers never call it good (4tr).
+- **4vt** (2026-12-20) Owner: "But wait, is the pool done?" / "If not
+  then dont proceed with invoice template cause it will burn alot of
+  tokens". W-INVOICE-DESIGN (4vs) waits, not started, until the pool is
+  declared done: door split switched on after its A/B, audit green.

@@ -26624,15 +26624,10 @@
     "seo",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "an open-source Arabic checker as an automatic check, with ",
-    "a test"
-   ],
-   "also": [
-    "tools/launch-services.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/launch-services.test.mjs",
+    "tools/arabic-check.test.mjs"
    ],
    "kinds": "all-but:website"
   },
@@ -26669,14 +26664,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "issuer filled, no tax line, invoice-issuer test merged"
-   ],
-   "also": [
-    "tools/ledger-map.test.mjs"
+   "check": "code",
+   "evidence": [
+    "apps/web/tests/invoice-issuer.test.ts"
    ],
    "kinds": "all"
   },
@@ -26744,6 +26734,151 @@
    ],
    "also": [
     "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vo",
+   "source": {
+    "ledger": "4vo",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Eventually i need a breakdown for every section. What was ",
+    "upgraded, what does it include, what is duplicated ",
+    "knowledge that is in every section, how does the agent use ",
+    "it, what cant be used if any? How big is context in every ",
+    "section?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "pool.mjs report per service with a shape test"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vp",
+   "source": {
+    "ledger": "4vp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I didn't say pictures are on hold. I said you can reuse ",
+    "Nano Banana\""
+   ],
+   "applies": [
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/pre-make.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4vq",
+   "source": {
+    "ledger": "4vq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"find a solution with a tool from GitHub ... There will ",
+    "never be an Arabic reviewer or reader\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "tools tier records for every client group, a text-hash ",
+    "test"
+   ],
+   "also": [
+    "tools/arabic-check.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vr",
+   "source": {
+    "ledger": "4vr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Do you want me to let the AI Arabic checker review our ",
+    "client messages, capped at USD 15?\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "arabic-gate runs under withScope('arabic-gate'), capped ",
+    "USD 15"
+   ],
+   "also": [
+    "tools/judging-hold.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vs",
+   "source": {
+    "ledger": "4vs",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Let one of the agents from the logo and branding team ",
+    "design the invoice template\""
+   ],
+   "applies": [
+    "arabic",
+    "picture",
+    "logo",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "business-kit joined to the logo order; invoice from it"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4vt",
+   "source": {
+    "ledger": "4vt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"But wait, is the pool done?\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "instruction",
+   "reason": [
+    "instruction (ledger map): the invoice brief carries the ",
+    "HELD line until the pool is done"
    ],
    "kinds": "all"
   },

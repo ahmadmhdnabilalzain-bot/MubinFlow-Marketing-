@@ -15,6 +15,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
+import { postedOf } from "./schedule-posts";
 import { serviceHost } from "./service-host";
 
 export type ScheduleWiring = { ports: SchedulePorts; handler: Handler }
@@ -75,6 +76,7 @@ export async function scheduleWiringOf(h: ProdHost, o: ScheduleSeams = {}):
       secrets: { get: async (n) => (await h.vault.open(n)) ?? undefined },
       socialFacts: async (c) => ({ regulated: await regulated(h, c) }),
       maySpend: o.maySpend ?? spendGates(h.ports.store, h.time.ms).unit,
+      posted: postedOf(h),
       ...(o.http ? { http: o.http } : {}),
       ...(files ? { files } : {}),
       enqueue: (u) => h.queue.enqueue({ client: u.client, kind: u.kind,

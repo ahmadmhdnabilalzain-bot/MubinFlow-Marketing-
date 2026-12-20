@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T19:15Z
+Updated: 2026-12-20T19:56Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,19 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 19:56: merged W-LAUNCH-SEO, FIX-ISSUER, rv-k-chain, W-ARABIC-GATE's
+  dictionary commit (CI's red came from the system ar.aff, now
+  vendored). Making pause lifted (4vp); judging lifted for scope
+  arabic-gate (4vr, USD 15); Arabic tools tier (4vq). Running:
+  W-DOOR-SPLIT, FIX-LOGO-LAUNCH, W-WIRE-ADS, W-ARABIC-GATE,
+  FIX-SEO-LAUNCH, W-OWN-SITE-3, FIX-EXAM-2, FIX-GREEN,
+  W-LAUNCH-WEBSITE. Queued: W-WIRE-SITE after W-LAUNCH-WEBSITE.
+- 19:30: Supabase project mubinflow-marketing (ref ewzgdmdjphatidwnmdna,
+  eu-central-1, free; Pro at launch) is sign-in and database (4vn).
+  Trade licence in git-ignored lab/private/owner (4vl, 4vm). Running
+  now also: W-DOOR-SPLIT (per-service rule cards, A/B), FIX-LOGO-LAUNCH.
+  After W-DOOR-SPLIT is proven: one Fable session audits the knowledge
+  and writes an upgrade plan (4vn).
 - Why the limit went: product agent calls run on the session (no API
   key, 4us) and carried about 150k tokens of pool each with no cache
   hit; 6,753 such calls from 17 to 20 Dec logged 1.05 billion input

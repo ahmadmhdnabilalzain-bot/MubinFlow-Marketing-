@@ -105,6 +105,8 @@ const Party = z.strictObject({
   name: text(1, 200), address: text(1, 300).optional(),
   contact: text(1, 200).optional(),
   commercialRegistration: text(1, 60).optional(),
+  licence: text(1, 80).optional(),
+  nameAr: text(1, 200).optional(),
   taxNumber: text(1, 40).optional(),
 });
 

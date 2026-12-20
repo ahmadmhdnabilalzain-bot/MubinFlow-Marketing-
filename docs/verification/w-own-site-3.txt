@@ -1,0 +1,27 @@
+W-OWN-SITE-3: verification (stopped at the pause, no concept made)
+
+Capture fault
+- run3.txt: floor captures failed with "ReferenceError: __name22 is not
+  defined" (full text in the filed concept-preview.json of that run).
+- On this base the name shim (packages/site-look/src/name-shim.mjs) is
+  installed on every page the capture opens, and the floor captures of
+  granola.ai, sierra.ai, raycast.com and relevanceai.com all succeed
+  under `node --import tsx`, alone and four at once in one process.
+  The fault no longer reproduces: run3 predates the shim's merge.
+- Fix made: the capture probe (tools/lib/preview-capture-probe.mjs, used
+  by tools/browser-fn.test.mjs and by the preflight) now captures the
+  floor's own way (desktop and phone, not phone only) a local page with
+  a fixed header, a canvas and a cookie banner, and requires both
+  pictures. node --test tools/browser-fn.test.mjs: 3 pass, 0 fail.
+
+Preview step
+- Preflight, `node --import tsx tools/visual-flow.mjs make
+  jobs/mubinflow-ae-site/order.json concept-preview --job-number
+  INT-mubinflow-ae-site --preflight`, is refused (run4-preflight.txt):
+  1. 4tr: visual making is paused (org/pre-make.json visualMaking.paused
+     is true; the lead flips it on the owner's word; still true on
+     origin/claude/magical-wright-yhgtbn at 2b1489e5).
+  2. checklist: the plan lists no answer for docs/standards/ui-bans.md,
+     ui-bans-2.md, ui-bans-3.md (requiredGuidelines).
+- No model, image or judge call was made. Spend: USD 0.
+- No concept was made or judged; no mark, no picture path.

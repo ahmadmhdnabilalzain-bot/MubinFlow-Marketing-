@@ -13,6 +13,7 @@ import {
   tierLinesFrom, type Supplier, type Tiers,
 } from "@payroll/marketing-signup";
 import { choosePay } from "@payroll/marketing-pay-stripe";
+import { supplierOf } from "./issuer";
 import { briefConfirmed } from "./brief-confirmed";
 import { paymentsOn } from "./flags";
 import type { HostKit } from "./kit";
@@ -51,13 +52,6 @@ function tiersOf(k: HostKit, now: () => Date): Tiers {
   } };
 }
 
-/** The issuer of invoices: placeholders until the operator supplies. */
-const SUPPLIER: Supplier = { issuer: "operator-own",
-  tradeName: "Operator trade name (placeholder)",
-  address: "Operator address (placeholder)",
-  contact: "contact@operator.example (placeholder)",
-  taxNumber: "000000000000000", placeholder: true };
-
 /** Where the payment secrets are: the production host's vault by the
  * names its configuration gives (and only when Stripe is switched
  * on), otherwise the variables a development run names. */
@@ -80,6 +74,7 @@ async function open(k: HostKit) {
   const chosen = await choosePay({ secrets: k.ports.secrets,
     adapter: k.capabilities.adapter, ...payRefs(k, env) },
   scripted.port);
+  const SUPPLIER = supplierOf(env);
   const book = storeBook(k.ports.store, k.capabilities.billing);
   const studyFee = storeStudyFee(k.ports.store, SUPPLIER.issuer);
   const texts = loadTexts(path.join(process.cwd(), "..", "..",

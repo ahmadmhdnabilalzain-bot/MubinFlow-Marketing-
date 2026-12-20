@@ -17,8 +17,10 @@ import type { Words } from "./ads-order-texts";
 import type { JobEnv, JobRan } from "./jobs";
 
 export const RUN = "ads-run";
-/** Platforms that cannot hold a total themselves; we stop them early. */
-export const NO_TOTAL: readonly AdsPlatform[] = ["pinterest"];
+/** Platforms that cannot hold a total themselves; we stop them early.
+ * Google's daily budgets can overspend about twice a day, so the run
+ * watches its spend against the approved total itself. */
+export const NO_TOTAL: readonly AdsPlatform[] = ["pinterest", "google"];
 /** The spend is read at most this often within one Gulf day. */
 export const READ_EVERY_HOURS = 6;
 
@@ -172,6 +174,26 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     ...Object.values(rs.stuck ?? {}) as number[]);
   return { job, slot: today, state: !bad && !unpaused ? "done"
     : worst >= MAX_TRIES ? "gave-up" : "retrying" };
+}
+
+/** The last read of an order that closed: the days not yet settled of
+ * each platform asked, kept in the run's record. The platforms whose
+ * read worked are returned; one that failed is left for another try. */
+export async function readLast(e: JobEnv, p: AdsPorts, client: string,
+  order: string, at: string, s: AdsState, xs: AdsPlatform[]):
+Promise<AdsPlatform[]> {
+  const key = `${client}/${order}`;
+  if (!s.plan || !s.money) return xs;
+  const rs = await e.records.get<RunState>(RUN, key) ?? { days: {},
+    paused: {}, over: [], failures: {} };
+  const c: Ctx = { e, p, client, order, at, today: gulfDate(at), s,
+    plan: s.plan, rs, cap: Math.min(s.plan.totalAed, s.money.totalAed) };
+  const ok: AdsPlatform[] = [];
+  for (const x of xs) {
+    try { await read(c, x); ok.push(x); } catch { /* tried again */ }
+  }
+  await e.records.put(RUN, key, rs);
+  return ok;
 }
 
 /** The daily read of every started ads order of a client. `null` rows

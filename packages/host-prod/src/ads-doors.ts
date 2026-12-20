@@ -101,6 +101,14 @@ const GOAL = { enquiries: "LEAD_GENERATION", bookings: "LEAD_GENERATION",
 const LANG = { english: "en", "modern-standard-arabic": "ar",
   "emirati-arabic": "ar" } as const;
 
+/** The start day kept with the order (its period), or undefined for
+ * an order that was never opened. */
+async function storedStart(h: ProdHost, client: string, order: string):
+Promise<string | undefined> {
+  if (!await records(h).get(ADS_ORDERS, `${client}/${order}`)) return;
+  return (await adsOrderPort(h).config(client, order)).periodStart;
+}
+
 /** The Meta build's inputs from the order's form: the objective, the
  * start instant (08:00 in the Gulf of the plan's first day), the
  * audience, placements, optimisation goal and billing event, and the
@@ -119,7 +127,10 @@ export function metaInputsOf(h: ProdHost): MetaAdsDeps["inputs"] {
     if (none) return { ok: false, why: `the ad ${none.id} has no `
       + "Facebook post of the client's to be made from" };
     const s = await rec.get<AdsState>(ADS_ORDER_STATE, `${client}/${order}`);
-    const day = s?.plan?.startDate ?? h.time.iso().slice(0, 10);
+    // The order's stored start, never the clock: a retry of the build
+    // must carry the same key.
+    const day = s?.plan?.startDate ?? (await storedStart(h, client, order));
+    if (!day) return { ok: false, why: "the order has no stored start" };
     return { ok: true, objective: OBJECTIVE[f.goal],
       start: `${day}T04:00:00.000Z`, posts, placements: ["feed"],
       optimizationGoal: GOAL[f.goal], billingEvent: "IMPRESSIONS",

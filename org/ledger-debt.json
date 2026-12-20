@@ -1546,17 +1546,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4vi",
-  "grade": "partial",
-  "unit": "W-ARABIC-CHECK",
-  "plan": "an open-source Arabic checker as an automatic check, with a test",
-  "files": [
-   "tools/arabic-check.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4vj",
   "grade": "missing",
   "unit": "lead report",
@@ -1565,17 +1554,6 @@
    "apps/web/src/server/signup-world.ts"
   ],
   "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4vk",
-  "grade": "partial",
-  "unit": "FIX-ISSUER",
-  "plan": "issuer filled, no tax line, invoice-issuer test merged",
-  "files": [
-   "apps/web/tests/invoice-issuer.test.ts"
-  ],
-  "due": "2026-12-21",
   "added": "2026-12-20"
  },
  {
@@ -1596,6 +1574,61 @@
   "plan": "per-service rule cards, a check, live A/B; then Fable audit",
   "files": [
    "org/ledger-scope.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4vo",
+  "grade": "partial",
+  "unit": "W-DOOR-SPLIT",
+  "plan": "pool.mjs report per service with a shape test",
+  "files": [
+   "docs/verification/pool-report.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4vq",
+  "grade": "partial",
+  "unit": "W-ARABIC-GATE",
+  "plan": "tools tier records for every client group, a text-hash test",
+  "files": [
+   "tools/arabic-gate.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4vr",
+  "grade": "partial",
+  "unit": "W-ARABIC-GATE",
+  "plan": "arabic-gate runs under withScope('arabic-gate'), capped USD 15",
+  "files": [
+   "tools/lib/judging-hold.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4vs",
+  "grade": "partial",
+  "unit": "W-INVOICE-DESIGN",
+  "plan": "business-kit joined to the logo order; invoice from it",
+  "files": [
+   "packages/signup/src/pdf.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4vt",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": "lift the HELD line once the pool is declared done",
+  "files": [
+   "docs/briefs/w-invoice-design.md"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"

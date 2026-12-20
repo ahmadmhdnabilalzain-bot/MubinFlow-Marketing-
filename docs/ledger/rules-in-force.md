@@ -1627,3 +1627,19 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   client work, written as short rule cards; lead and process rules never enter a
   door. After the split is proven, one Fable sub-session audits the knowledge
   and writes an upgrade plan (owner's own call, beside 4ge).
+- 4vo: "Eventually i need a breakdown for every section. What was upgraded, what
+  does it include, what is duplicated knowledge that is in every section, how
+  does the agent use it, what cant be used if...
+- 4vp: Lead, on the owner's word in 4vi ("I didn't say pictures are on hold. I
+  said you can reuse Nano Banana"): the 4tr pause in org/pre-make.json is lifted
+  for making.
+- 4vq: Lead, under 4vi ("find a solution with a tool from GitHub ... There will
+  never be an Arabic reviewer or reader") and the judging hold (4oj, 4ok, 4sm,
+  which only the owner lifts): an Arabic client...
+- 4vr: "Yea fine", to the lead's question "Do you want me to let the AI Arabic
+  checker review our client messages, capped at USD 15?".
+- 4vs: "Let one of the agents from the logo and branding team design the invoice
+  template". The invoice template is made through the coded flow (4lc) as an
+  internal logo-and-identity order for our own...
+- 4vt: "But wait, is the pool done?" / "If not then dont proceed with invoice
+  template cause it will burn alot of tokens".
