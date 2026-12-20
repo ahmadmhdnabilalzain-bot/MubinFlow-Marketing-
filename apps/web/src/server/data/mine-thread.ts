@@ -11,6 +11,7 @@ import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
 import { buildThread, unreadOf, type ThreadEntry, type ThreadInput }
   from "../../lib/thread";
+import { readZip } from "../zip-store";
 import { no, seatFor, yes, type Result } from "./common";
 import { jobAct } from "./mine-job";
 
@@ -43,7 +44,7 @@ Promise<{ own: To; all: To[] }> {
 async function messagesOf(k: HostKit, client: string, to: To,
   all: MarketingClientMessage[]) {
   const out: ThreadInput["messages"] = [], marks: Mark[] = [];
-  for (const m of all) {
+  for (const m of all.filter((x) => !x.id.endsWith("/sent"))) {
     let read = m.direction === "in";
     if (!read) {
       const low = m.id.toLowerCase();
@@ -174,10 +175,10 @@ export async function zipOf(seat: Seat, client: string, job: string,
   const d = await s.value.ports.store.get(client, "job-delivery",
     `${job}/v${version}`);
   if (!d.ok) return no("not-found", "there is no such download");
-  const f = await s.value.ports.files.read(client, d.record.stored);
-  if (!f.ok) return no("not-found", "the file is not kept any more");
-  const sha = createHash("sha256").update(f.bytes).digest("hex");
+  const bytes = readZip(client, d.record.stored);
+  if (!bytes) return no("not-found", "the file is not kept any more");
+  const sha = createHash("sha256").update(bytes).digest("hex");
   if (sha !== d.record.sha256) return no("damaged",
     "the file does not match its record");
-  return yes({ name: d.record.name, bytes: f.bytes });
+  return yes({ name: d.record.name, bytes });
 }

@@ -943,5 +943,39 @@
   ],
   "due": "2026-12-21",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4se",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "file ui-bans-2, wire packs, checker items, machine-made judge",
+  "files": [
+   "docs/standards/ui-bans-2.md"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sf",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "svg size, decorative div, light-card checks; preview judges",
+  "files": [
+   "docs/standards/ui-bans-2.md",
+   "tools/check-ui-bans.mjs"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sg",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "rules in every agent prompt, test; picture maker pinned to NB3",
+  "files": [
+   "docs/standards/ui-bans-2.md"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
  }
 ]

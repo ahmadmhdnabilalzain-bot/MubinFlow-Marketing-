@@ -1,6 +1,8 @@
 import { randomUUID } from "node:crypto";
+import fs from "node:fs";
 import {
-  marketingIsPieceDocument, marketingSilenceVerdict,
+  decideRevision, marketingIsPieceDocument, marketingSilenceVerdict,
+  revisionsLeft,
 } from "@payroll/engine/marketing";
 import { marketingPieceIdOf } from "@payroll/marketing/marketing";
 import { drive } from "@payroll/marketing-pilot";
@@ -9,6 +11,7 @@ import { planned } from
   "../../marketing/tests/marketing/services/w1-kit";
 import { seedClient } from "../../pilot/src/seed";
 import { answerAll } from "../../pilot/tests/kit";
+import { queuedMessages } from "../src/client-messages";
 import { memoryRecords } from "../src/records";
 import { pilotHost } from "../src/pilot-host";
 import { createService } from "../src/service";
@@ -97,7 +100,7 @@ describe("silence approves a piece", () => {
       await p.close();
     }, 300_000);
 
-  it("4ft: after a revision the final preview has 24 h, not 48",
+  it("4ry (was 4ft's 24 h): after a revision the window is still 48 h",
     async () => {
       const { p, c } = await atThePieces(false);
       const { s } = service(p);
@@ -109,18 +112,56 @@ describe("silence approves a piece", () => {
           id: randomUUID(), client: CLIENT, by: { userId: "u-owner-1",
             name: "Owner", role: "client-owner" },
           about: { type: "piece", post: marketingPieceIdOf(CLIENT,
-              d.record.key, "slot"),
-            action: randomUUID() },
+            d.record.key, "slot"), action: randomUUID() },
           revision: "minor", wordsData: "colour", at: NOW } as never);
         expect(r.ok, JSON.stringify(r)).toBe(true);
       }
       await s.tick();
-      c.hours(23);
+      c.hours(25);
       expect((await s.tick()).silence).toEqual([]);
-      c.hours(2);
+      c.hours(24);
       const r = await s.tick();
       expect(r.silence.length).toBeGreaterThan(0);
-      expect(r.silence.every((x) => x.window === 24)).toBe(true);
+      expect(r.silence.every((x) => x.window === 48)).toBe(true);
+      await p.close();
+    }, 300_000);
+
+  it("4ry: one piece: mail at once, reminder at 24 h, approval after 48",
+    async () => {
+      const { p, c } = await atThePieces(false);
+      const { s, rec } = service(p);
+      const mails = async () => (await queuedMessages(rec, CLIENT))
+        .filter((m) => m.key.startsWith("piece/"));
+      const log: string[] = [];
+      await s.tick();
+      const first = await mails();
+      log.push(`t+0h: ${first.length} preview mails, kinds `
+        + [...new Set(first.map((m) => m.kind))].join());
+      expect(first.length).toBeGreaterThan(0);
+      expect(first.every((m) => m.kind === "preview"
+        && m.link?.startsWith("/preview/"))).toBe(true);
+      expect(first[0]!.en).toContain("one free revision");
+      c.hours(23);
+      await s.tick();
+      expect((await mails()).filter((m) => m.kind === "reminder"))
+        .toEqual([]);
+      c.hours(2);
+      await s.tick();
+      const rem = (await mails()).filter((m) => m.kind === "reminder");
+      log.push(`t+25h: ${rem.length} reminders, no approval yet`);
+      expect(rem.length).toBe(first.length);
+      c.hours(2);
+      await s.tick();
+      expect((await mails()).filter((m) => m.kind === "reminder").length)
+        .toBe(rem.length);
+      expect((await piece(p))?.clientApproval).toBeUndefined();
+      c.hours(23);
+      const r = await s.tick();
+      log.push(`t+50h: ${r.silence.length} pieces approved by silence`);
+      expect(r.silence.length).toBeGreaterThan(0);
+      expect((await piece(p))?.clientApproval?.name).toBe("Silence rule");
+      fs.writeFileSync(new URL("../../../lab/w-site-mubinflow/4ry-run.txt",
+        import.meta.url), `4ry: one piece, fake clock\n${log.join("\n")}\n`);
       await p.close();
     }, 300_000);
 
@@ -188,4 +229,17 @@ describe("4rm: silence never approves a website delivery", () => {
         }
       }
     });
+});
+
+describe("4ry: one free revision, then a paid change", () => {
+  it("the next change of a piece is refused as a change order", () => {
+    const state = { pieces: 8, used: [] as { piece: string;
+      kind: "minor" | "full" }[] };
+    expect(revisionsLeft(state, "p1").minor).toBe(1);
+    expect(decideRevision(state, "p1", "minor").ok).toBe(true);
+    state.used.push({ piece: "p1", kind: "minor" });
+    expect(revisionsLeft(state, "p1").minor).toBe(0);
+    const v = decideRevision(state, "p1", "minor");
+    expect(v.ok).toBe(false);
+  });
 });
