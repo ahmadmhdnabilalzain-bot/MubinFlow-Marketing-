@@ -20,7 +20,7 @@ import {
   heldUsd, jobDir, readCap, readUsage,
 } from './usage.mjs';
 import { isUncapped } from './claude-uncapped.mjs';
-import { councilStale, keepSuperseded, withoutCouncil } from
+import { councilAgain, keepSuperseded, withoutCouncil } from
   './council-redo.mjs';
 
 register();
@@ -252,7 +252,7 @@ export async function councilCommand(file, opts, deps) {
   };
   if (!order.intake) return fail(['no intake on the order: the council '
     + 'reads the signed intake or the recorded stand-in brief']);
-  const again = councilStale(order);
+  const again = councilAgain(order, opts);
   const old = again ? withoutCouncil(order) : undefined;
   if (again) order = old.order;
   else if (order.records.some((r) => r.artifact === 'council-record')) {

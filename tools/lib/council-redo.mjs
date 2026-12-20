@@ -53,3 +53,9 @@ export function keepSuperseded(dir, gone, at = new Date().toISOString()) {
   }
   return stem;
 }
+
+/** Whether the council runs again: an unseen amendment, or `--remake`
+ * (the five do not meet the owner's rule, 4rf) on an order that has one. */
+export const councilAgain = (order, opts = {}) => councilStale(order)
+  || (opts.remake !== undefined
+    && list(order.records).some((r) => r.artifact === 'council-record'));

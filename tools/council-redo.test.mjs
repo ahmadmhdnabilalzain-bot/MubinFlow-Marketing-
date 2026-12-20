@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  councilStale, keepSuperseded, withoutCouncil,
+  councilAgain, councilStale, keepSuperseded, withoutCouncil,
 } from './lib/council-redo.mjs';
 
 const order = (extra = {}) => ({ amendments: [{ said: 'a' }],
@@ -39,4 +39,11 @@ test('the removed records are kept in the superseded folder', () => {
     [{ artifact: 'website-concept', files: [f] }], 'T');
   assert.ok(fs.existsSync(`${stem}.records.json`));
   assert.ok(fs.existsSync(`${stem}.website-concept.json`));
+});
+
+test('--remake runs the council again with nothing unseen (4rf)', () => {
+  const o = order({ councilAmendments: 1 });
+  assert.equal(councilAgain(o, {}), false);
+  assert.equal(councilAgain(o, { remake: true }), true);
+  assert.equal(councilAgain({ records: [] }, { remake: true }), false);
 });
