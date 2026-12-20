@@ -1,0 +1,10 @@
+lab/cap-map/video-b/shader-look.mp4: 60 frames at 12 fps
+  seam step 0.1, usual step 0.003
+  seam: fail
+    jump at the seam: frame 59 to frame 0 steps 10.05%; usual step 0.32%, limit 1.00%
+  direction: pass; in (0.00, -0.06) out (0.01, -0.04)
+lab/cap-map/video-b/type-proof.mp4: 150 frames at 30 fps
+  seam step 0.073, usual step 0.004
+  seam: fail
+    jump at the seam: frame 149 to frame 0 steps 7.30%; usual step 0.38%, limit 1.00%
+  direction: pass; in (0.00, 0.00) out (-0.00, 0.00)
