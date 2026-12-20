@@ -140,3 +140,52 @@ export function scanRaw(root) {
     .flatMap((f) => rawHostProblems(path.relative(root, f),
       fs.readFileSync(f, "utf8")));
 }
+
+// ---- every service string passed to a model call resolves (W-DOOR) ----
+
+/** Files where a `service:` key means something else (and what). */
+export const NOT_POOL_SERVICE = {
+  "packages/host-pg/src/blobs-object.ts": "the S3 service of a request",
+  "packages/media-gen/src/stt-scribe.ts": "the speech vendor's name",
+  "packages/media-gen/src/stt-types.ts": "the speech vendor's name",
+  "packages/media-gen/src/stt-gemini.ts": "the speech vendor's name",
+  "tools/cost-report.mjs": "a report row label",
+  "packages/connect-google/src/ga4-report.ts": "a Google API name",
+  "packages/connect-google/src/gsc-inspect.ts": "a Google API name",
+  "packages/connect-google/src/gsc-query.ts": "a Google API name",
+  "packages/connect-google/src/gtm-read.ts": "a Google API name",
+  "packages/marketing/src/marketing/services/survey-map.ts":
+    "page words a survey looks for",
+  "apps/web/src/server/signup-world.ts": "a signup form field",
+  "packages/ui-library/src/samples.ts": "sample page text",
+  "packages/ui-library/src/samples-ar.ts": "sample page text",
+  "packages/contract/src/marketing-product.ts": "the product's own ids",
+  "packages/contract/src/marketing-product-platforms.ts": "platform rows",
+  "packages/contract/src/marketing-intake-chat.ts": "a default reference",
+};
+const SERVICE_LIT = /\bservices?\s*(?::|\?\?=|=)\s*(\[[^\]]*\]|["'`][\w-]+["'`])/g;
+
+/** The service strings a file passes to a call, as written. */
+export function serviceLiterals(name, text) {
+  if (NOT_POOL_SERVICE[name]) return [];
+  const out = [];
+  for (const m of code(text).matchAll(SERVICE_LIT)) {
+    for (const s of m[1].matchAll(/["'`]([\w-]+)["'`]/g)) out.push(s[1]);
+  }
+  return out;
+}
+
+/** Every service string in the product's source that the map does not
+ * resolve: `check(id)` throws for one it does not know. */
+export function unknownServices(root, check) {
+  const bad = [];
+  for (const d of ["tools", "packages", "engines", "apps"]) {
+    for (const f of walk(path.join(root, d))) {
+      const name = path.relative(root, f);
+      for (const s of serviceLiterals(name, fs.readFileSync(f, "utf8"))) {
+        try { check(s); } catch { bad.push(`${name}: "${s}"`); }
+      }
+    }
+  }
+  return bad;
+}

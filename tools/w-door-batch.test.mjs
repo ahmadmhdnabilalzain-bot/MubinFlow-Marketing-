@@ -141,3 +141,19 @@ test("a text call whose body cannot carry the pool is refused (item 5)",
       assert.equal(s.sent.length, 0, "the call was not sent");
     }
   });
+
+// ---- item 3: every service string resolves in the map ----
+import { serviceLiterals, unknownServices } from "./lib/door-scan.mjs";
+import { servicesOf } from "./lib/model-door.mjs";
+
+test("every service string passed in code resolves in the map", () => {
+  const REPO = path.join(path.dirname(new URL(import.meta.url).pathname),
+    "..");
+  assert.deepEqual(unknownServices(REPO, (s) => servicesOf(s)), []);
+});
+
+test("planted: a service the map does not know is named", () => {
+  assert.deepEqual(serviceLiterals("packages/x/y.ts",
+    'run({ service: "seo", task })'), ["seo"]);
+  assert.throws(() => servicesOf("seo"), /not a service/);
+});
