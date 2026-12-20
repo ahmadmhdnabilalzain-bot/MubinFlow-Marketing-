@@ -19,6 +19,16 @@ export const EXCEPTIONS = ['domains-hosting', 'outside-uae',
 /** The owner's later exception (4ti): no Figma, ChatGPT or similar
  * assistant app or plug-in, and no connection to them. */
 export const EXCEPTIONS_4TI = ['figma-chatgpt-apps'];
+/** The owner's rule (4tj): we sell no templates, theme packs or
+ * ready-made sector sites; every design is made for its client. */
+export const EXCEPTIONS_4TJ = ['templates'];
+const TEMPLATE = new RegExp('\\b(?:templates?|theme packs?|ready-?made'
+  + '|sector sites?|(?:ui |starter )?kits?)\\b', 'i');
+/** A capability that is stored templates or ready-made sites. */
+export function isTemplateRow(row) {
+  const t = flat(row.capability ?? '');
+  return typeof t === 'string' && TEMPLATE.test(t);
+}
 const APP = /\b(?:plug-?ins?|apps?|extensions?|mcp|gpts?)\b/i;
 const ASSISTANT = /\b(?:figma|chatgpt|gpts?|claude|copilot|gemini|openai)\b/i;
 /** A capability that is an assistant or Figma app or plug-in. */
@@ -88,10 +98,14 @@ export function rowProblems(row, known) {
   if ((row.status === 'exception') !== (x !== undefined)) {
     p.push(`${at}: status exception and an exception go together`);
   }
-  const kinds = { '4so': EXCEPTIONS, '4ti': EXCEPTIONS_4TI }[x?.ledger];
+  const kinds = { '4so': EXCEPTIONS, '4ti': EXCEPTIONS_4TI,
+    '4tj': EXCEPTIONS_4TJ }[x?.ledger];
   if (x !== undefined && (!kinds || !kinds.includes(x.kind)
     || !str(x.why))) {
-    p.push(`${at}: an exception names 4so or 4ti, a kind and why`);
+    p.push(`${at}: an exception names 4so, 4ti or 4tj, a kind and why`);
+  }
+  if (isTemplateRow(row) && x?.ledger !== '4tj') {
+    p.push(`${at}: templates and ready-made sites are a 4tj exception`);
   }
   if (isAssistantApp(row) && x?.ledger !== '4ti') {
     p.push(`${at}: an assistant or Figma app must be a 4ti exception`);

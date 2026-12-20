@@ -4,8 +4,8 @@
 // refused. Planted faults prove each check can fail.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ASPECTS, SERVICES, fileProblems, isAssistantApp, launchGate,
-  readGaps, rivalsOf } from './lib/rival-gaps.mjs';
+import { ASPECTS, SERVICES, fileProblems, isAssistantApp, isTemplateRow,
+  launchGate, readGaps, rivalsOf } from './lib/rival-gaps.mjs';
 import { indexText } from './rival-gaps-index.mjs';
 import fs from 'node:fs';
 
@@ -143,7 +143,33 @@ test('planted 4ti: an open app row fails; the exception passes', () => {
   const bad = clone(d);
   const b = bad.rows.find((r) => r.id === row.id);
   b.exception.kind = 'ugc-shoots';
-  assert.match(fileProblems('website', bad).join('\n'), /4so or 4ti/);
+  assert.match(fileProblems('website', bad).join('\n'), /4so, 4ti or 4tj/);
+});
+
+test('4tj: no template row is open or building', () => {
+  for (const s of SERVICES) {
+    const bad = readGaps(s).rows.filter((r) => isTemplateRow(r)
+      && (r.status === 'open' || r.status === 'building'));
+    assert.deepEqual(bad.map((r) => r.id), [], s);
+  }
+});
+
+test('planted 4tj: an open template row, or a wrong ledger, fails', () => {
+  const d = closed(readGaps('website'));
+  const row = d.rows.find((r) => r.capability && isTemplateRow(r));
+  assert.ok(row, 'website has a template row');
+  assert.equal(row.exception.ledger, '4tj');
+  const a = clone(d), x = a.rows.find((r) => r.id === row.id);
+  x.status = 'open'; delete x.exception;
+  assert.match(fileProblems('website', a).join('\n'), /4tj/);
+  x.status = 'exception';
+  x.exception = { ledger: '4so', kind: 'ugc-shoots', why: 'x' };
+  assert.match(fileProblems('website', a).join('\n'), /4tj exc/);
+  x.exception = { ledger: '4tj', kind: 'outside-uae', why: 'x' };
+  assert.match(fileProblems('website', a).join('\n'), /4so, 4ti or 4tj/);
+  assert.equal(isTemplateRow({ capability: 'ready-made sector sites' }),
+    true);
+  assert.equal(isTemplateRow({ capability: 'scene editor' }), false);
 });
 
 test('planted 4ti: other rows are not taken for apps', () => {

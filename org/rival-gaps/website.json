@@ -2411,16 +2411,18 @@
      "read 2026-12-20"
     ]
    },
-   "ours": [
-    "library/ and packages/page-templates, ui-library,",
-    "logo-library."
-   ],
+   "ours": "none sold: every design is made for its client (4tj).",
    "gap": [
-    "Catalogue size and download surface for clients not",
-    "matched; the Figma file route is excluded (4ti)."
+    "Excluded: no ready-made kits or templates are sold (4tj);",
+    "the Figma file route is excluded too (4ti)."
    ],
    "unit": "W-LIBRARY library, kits, exports, agent access",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4tj",
+    "kind": "templates",
+    "why": "4tj: no templates or ready-made sites are sold."
+   }
   },
   {
    "id": "website.horizonx.cap02",
@@ -2610,10 +2612,13 @@
   {
    "id": "website.unicorn-studio.cap11",
    "rival": "unicorn-studio",
-   "capability": "WebGL scene editor with templates",
+   "capability": "WebGL scene editor in the browser",
    "theirBest": {
     "url": "https://www.unicorn.studio",
-    "what": "Build and share scenes in the browser.",
+    "what": [
+     "Build and share scenes; its starter templates are excluded",
+     "(4tj)."
+    ],
     "evidence": [
      "private:mubinflow-references/rival-captures/website/unicorn-studio/",
      "refs branch w-w2-website-captures",
@@ -3088,10 +3093,15 @@
      "read 2026-12-20"
     ]
    },
-   "ours": "packages/page-templates, apps/web gallery.",
-   "gap": "Template breadth.",
+   "ours": "none sold: every design is made for its client (4tj).",
+   "gap": "Excluded: no templates are sold (4tj).",
    "unit": "W-LIBRARY library, kits, exports, agent access",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4tj",
+    "kind": "templates",
+    "why": "4tj: no templates or ready-made sites are sold."
+   }
   },
   {
    "id": "website.wix.cap36",
