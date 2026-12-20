@@ -17,7 +17,9 @@ import { callCapUsd, estimateSeatUsd, seatCapUsd, seatCostProblem } from
 import { withKnowledge } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 import { loopConfig } from "./lib/gen-loop-config.mjs";
-import { refusalOf } from "./lib/owner-terms-gate.mjs";
+import {
+  gateClientText, OwnerTermsRefusal,
+} from "./lib/owner-terms-gate.mjs";
 import { generateWith, HELD_NOTE } from "./lib/gen-loop-ports.mjs";
 
 /** What one call is held at against the cap, by model: about twice the
@@ -115,8 +117,13 @@ async function generated(a, system, task, d = {}) {
 
 /** Why a seat's draft may not be shown, or null. A reply is client-
  * facing: it must keep the owner terms (tools/lib/owner-terms-gate.mjs). */
-export const draftRefusal = (work, text) =>
-  work === "reply" ? refusalOf(text) : null;
+export function draftRefusal(work, text) {
+  if (work !== "reply") return null;
+  try { gateClientText(text, "reply"); return null; } catch (e) {
+    if (e instanceof OwnerTermsRefusal) return e.message;
+    throw e;
+  }
+}
 
 /** Writes a draft to `--out`; a refused draft is never written: the
  * out file is removed and only the refusal is kept beside it. */

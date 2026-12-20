@@ -121,8 +121,9 @@ export function linesOf(text) {
     .filter((l) => l.trim().length > 0);
 }
 
-/** Every fault of a draft: { id, term, line } for each. */
-export function ownerTermsFaults(text) {
+/** Every fault of a draft: { id, term, line } for each. `ids` limits
+ * the terms checked (the brand terms are 4sv and 4pu). */
+export function ownerTermsFaults(text, ids) {
   const out = [];
   for (const line of linesOf(text)) {
     for (const [id, term, f] of TERMS) {
@@ -132,7 +133,7 @@ export function ownerTermsFaults(text) {
       out.push(hit(id, BRAND_TERM, line));
     }
   }
-  return out;
+  return ids ? out.filter((f) => ids.includes(f.id)) : out;
 }
 
 /** The refusal in words, or null when the draft may be shown. */
@@ -140,4 +141,53 @@ export function refusalOf(text) {
   const f = ownerTermsFaults(text);
   return f.length === 0 ? null : 'owner terms refused this draft: '
     + f.map((x) => `${x.id} (${x.term}): "${x.line}"`).join('; ');
+}
+
+// Where a text is read decides which terms bind it. A text that speaks
+// for the agency to the client (a reply, a brief, a mail) keeps every
+// term. A text made for the client's own public (post copy, page text)
+// is the client's voice: its own prices, hosting and VAT are its own
+// business, so only the brand terms bind it. The scheduling and
+// campaigns services post for the client (4gl), so 4gl does not bind
+// their mail.
+const BRAND_IDS = ['4sv', '4pu'];
+const PUBLIC = ['post-copy', 'page-text'];
+const AGENCY = ['reply', 'brief', 'mail'];
+const POSTS = ['scheduling', 'campaigns'];
+
+export class OwnerTermsRefusal extends Error {
+  constructor(where, faults) {
+    super(`owner terms refused this ${where}: ` + faults.map((x) =>
+      `${x.id} (${x.term}): "${x.line}"`).join('; '));
+    this.where = where;
+    this.faults = faults;
+  }
+}
+
+/** The visible words of a page: tags, scripts and styles removed. */
+export const visibleText = (html) => String(html)
+  .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+  .replace(/<[^>]+>/g, '\n').replace(/&nbsp;/g, ' ');
+
+/** The faults of a client-facing text read at `where`: 'reply', 'brief',
+ * 'mail' or 'mail:<service>' (agency voice), 'post-copy' or 'page-text'
+ * (the client's voice). An unknown place throws. */
+export function clientTextFaults(text, where) {
+  const [kind, service] = String(where).split(':');
+  if (PUBLIC.includes(kind)) {
+    const t = kind === 'page-text' ? visibleText(text) : text;
+    return ownerTermsFaults(t, BRAND_IDS);
+  }
+  if (!AGENCY.includes(kind)) throw new Error(`no such place: ${where}`);
+  const f = ownerTermsFaults(text);
+  return POSTS.includes(service) ? f.filter((x) => x.id !== '4gl') : f;
+}
+
+/** The text when it keeps the owner terms; a refusal that names each
+ * term and line when it does not. The one call at every exit of a
+ * client-facing text (a refused text is never shown or sent). */
+export function gateClientText(text, where) {
+  const faults = clientTextFaults(text, where);
+  if (faults.length > 0) throw new OwnerTermsRefusal(where, faults);
+  return text;
 }

@@ -134,3 +134,110 @@ test('a refused draft is never written to the out file', () => {
   showDraft(a, CLEAN_EN_WEB);
   assert.equal(fs.readFileSync(a.out, 'utf8'), CLEAN_EN_WEB);
 });
+
+import {
+  gateClientText, clientTextFaults, OwnerTermsRefusal, visibleText,
+} from './lib/owner-terms-gate.mjs';
+
+// lines of live drafts the gate or the tables missed or caught: each
+// becomes a planted line (every live miss so far)
+const LIVE = [
+  ['4gl', 'Once you have approved them, we can post them to your Instagram'
+    + ' account.'],
+  ['4gl', 'Once you approve, we can arrange the posting for you.'],
+  ['4qq/4qy', 'On a second package: we will confirm with the team and come'
+    + ' back to you with any offer.'],
+  ['4qq/4qy', 'For a second package, we have no discount figure to quote'
+    + ' today.'],
+  ['4qq/4qy', 'Your account manager will write to you separately to confirm'
+    + ' what is possible.'],
+  ['4sv', 'Account Manager, MubinFlow'],
+  ['4rq', 'If you would like it, I will send a quote and timeline for your'
+    + ' approval before we start.'],
+  ['4ru', 'On VAT: [VAT amount and rate, as shown on your invoice].'],
+  ['4qt', 'On hosting: [confirm yes or no, with terms and cost].'],
+];
+
+test('every live miss is a planted line, refused at the reply exit', () => {
+  for (const [id, line] of LIVE) {
+    assert.ok(idsOf(line).includes(id), `${id}: ${line}`);
+    assert.throws(() => gateClientText(line, 'reply'),
+      (e) => e instanceof OwnerTermsRefusal && e.faults.some((f) =>
+        f.id === id && f.line.length > 0));
+  }
+});
+
+test('gateClientText returns a clean text and names the place', () => {
+  assert.equal(gateClientText(CLEAN_EN_WEB, 'brief'), CLEAN_EN_WEB);
+  assert.equal(gateClientText(CLEAN_AR, 'mail'), CLEAN_AR);
+  assert.throws(() => gateClientText('We post for you.', 'mail'),
+    /refused this mail: 4gl/);
+  assert.throws(() => gateClientText('x', 'elsewhere'), /no such place/);
+});
+
+test('post copy and page text are the client voice: brand terms only', () => {
+  const own = 'Our prices include 5% VAT. We offer hosting and a discount.';
+  assert.deepEqual(clientTextFaults(own, 'post-copy'), []);
+  assert.deepEqual(clientTextFaults(`<p>${own}</p>`, 'page-text'), []);
+  const html = '<style>.a{}</style><p>Built by MubinFlow</p>';
+  assert.ok(visibleText(html).includes('Built by MubinFlow'));
+  assert.ok(!visibleText(html).includes('.a{}'));
+  assert.deepEqual(clientTextFaults(html, 'page-text')
+    .map((f) => f.id), ['4sv']);
+  assert.deepEqual(clientTextFaults('مبين فلو', 'post-copy')
+    .map((f) => f.id), ['4pu']);
+});
+
+test('the scheduling service posts, so 4gl does not bind its mail', () => {
+  const line = 'We post your approved posts at the times you chose.';
+  assert.throws(() => gateClientText(line, 'mail'), /4gl/);
+  assert.equal(gateClientText(line, 'mail:scheduling'), line);
+  assert.throws(() => gateClientText('We offer a discount.',
+    'mail:scheduling'), /4qq/);
+});
+
+import { termFaults } from './lib/website-build-maker.mjs';
+
+test('a built page that names the brand wrongly is refused', () => {
+  assert.deepEqual(termFaults('<footer>Made with MubinFlow</footer>')
+    .length, 1);
+  assert.deepEqual(termFaults('<footer>Made with MubinFlow - Marketing'
+    + '</footer>'), []);
+});
+
+import { register } from 'tsx/esm/api';
+
+register();
+const TXT = await import(new URL(
+  '../packages/worker-service/src/schedule-order-texts.ts',
+  import.meta.url).href);
+const NOTIFY = await import(new URL('../packages/notify/src/words.ts',
+  import.meta.url).href);
+
+// order mail bodies: each text the order mail is built from keeps the
+// terms; the TypeScript senders cannot call the gate, so this scan is
+// the check that a sent text is one the gate would pass
+test('the order mail texts keep the owner terms, in both languages', () => {
+  const words = [TXT.linkAccounts(['Instagram', 'Facebook']),
+    TXT.payFirst(), TXT.calendarReady(6, '2027-01-03'),
+    TXT.silenceReminder('post-2', '2027-01-05'),
+    TXT.posted('post-2', '2027-01-04 10:00'),
+    TXT.held('post-2', 'the account was not linked'),
+    TXT.campaignAsk(50, 5), TXT.campaignNear(150, 250),
+    TXT.campaignStopped(250),
+    TXT.report({ from: '2027-01-01', to: '2027-01-31' },
+      { reach: 900, engagements: 40, posts: 6, reachChange: 12 })];
+  for (const w of words) {
+    for (const t of [w.en, w.ar]) {
+      assert.deepEqual(clientTextFaults(t, 'mail:scheduling'), [], t);
+    }
+  }
+  for (const kind of NOTIFY.KINDS) {
+    for (const lang of ['en', 'ar']) {
+      const w = NOTIFY.notificationFor(kind, lang);
+      assert.ok(w.title && w.body, `${kind} ${lang} has words`);
+      assert.deepEqual(clientTextFaults(`${w.title}\n${w.body}`, 'mail'),
+        [], `${kind} ${lang}`);
+    }
+  }
+});
