@@ -1875,9 +1875,13 @@
  {
   "id": "4tc",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner seo and geo bans; gates and standard pending"
+  "grade": "partial",
+  "evidence": [
+   "tools/seo-geo-gates.test.mjs",
+   "tools/site-layer.test.mjs",
+   "tools/seo-geo-standard.test.mjs"
+  ],
+  "why": "61 gates in build, deploy and check; live site run open."
  },
  {
   "id": "4td",
