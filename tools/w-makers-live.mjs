@@ -12,6 +12,7 @@ import { GAPS, makersFor, PICTURE_MAKERS } from './lib/website-makers.mjs';
 import { runBound } from './lib/website-steps.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { conceptFingerprint } from './lib/step-loop.mjs';
+import { confirmedReadBack } from './lib/readback-testkit.mjs';
 import { jobDir, readUsage, spentUsd, writeCap } from './lib/usage.mjs';
 
 const dir = path.resolve(process.argv[2] ?? 'scratch-makers');
@@ -41,25 +42,52 @@ o.records.push(rec('website-concept', 'make'),
     process.cwd(), pdoc)] });
 o.signed.push('website-concept', 'concept-preview');
 o.ownerGo = true;
+// scratch only: a recorded payment so the pay-first hold (4re) opens
+o.payments = [{ order: o.orderId, paid: true, scratch: true }];
 o.scratch = 'a scratch copy for the maker live run; never a client order';
 fs.writeFileSync(file, `${JSON.stringify(o, null, 2)}\n`);
-console.log(`scratch order ${file}, state ${stateOf(o).step}, live ${live}`);
-const makers = makersFor({ live, jobsRoot,
+// 4sr: a signed-intake order waits for the client's read-back
+try { confirmedReadBack(file); } catch (e) {
+  console.log(`read-back: ${e.message}`);
+}
+const o2 = JSON.parse(fs.readFileSync(file, 'utf8'));
+console.log(`scratch order ${file}, state ${stateOf(o2).step}, live ${live}`);
+const makers = makersFor({ live, jobsRoot, floorCapUsd: CAP,
   brandDir: 'site-v2/public/brand',
   model: 'claude-sonnet-5-5' });
+const only = process.argv.find((a) => a.startsWith('--only='))
+  ?.slice(7).split(',');
+const want = (k) => !only || only.includes(k);
 const flow = { main: (a) => flowMain(a) };
-const r = await runBound('website-concept-pictures', { file, flow,
-  makers, jobNumber: JOB });
-console.log('website-concept-pictures (engine path):', JSON.stringify(r));
-const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-console.log('state after:', stateOf(order).step);
-for (const s of PICTURE_MAKERS.slice(1)) {
-  // later steps need the earlier ones signed, which the held judging
-  // forbids: the maker is called directly, its record is not filed
-  const m = await makers[s]({ order, file, jobNumber: JOB });
-  console.log(`${s} (maker called directly):`, m.ok === false
+const order0 = JSON.parse(fs.readFileSync(file, 'utf8'));
+if (want('pictures')) {
+  const r = await runBound('website-concept-pictures', { file, flow,
+    makers, jobNumber: JOB });
+  console.log('website-concept-pictures (engine path):', JSON.stringify(r));
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  console.log('state after:', stateOf(order).step);
+  for (const s of PICTURE_MAKERS.slice(1)) {
+    // later steps need the earlier ones signed, which the held judging
+    // forbids: the maker is called directly, its record is not filed
+    const m = await makers[s]({ order, file, jobNumber: JOB });
+    console.log(`${s} (maker called directly):`, m.ok === false
+      ? JSON.stringify({ ...m, plan: undefined })
+      : `made ${m.records[0].files[0]}, USD ${m.cost}`);
+  }
+}
+if (want('build')) {
+  // the web-developer seat builds the chosen concept as one page; the
+  // record is not filed (the earlier steps are unjudged), the page is kept
+  const m = await makers['website-build']({ order: order0, file,
+    jobNumber: JOB });
+  console.log('website-build (maker called directly):', m.ok === false
     ? JSON.stringify({ ...m, plan: undefined })
     : `made ${m.records[0].files[0]}, USD ${m.cost}`);
+}
+if (want('floor')) {
+  const f = await makers['floor-guidelines']({ jobNumber: JOB });
+  console.log('floor-guidelines (preflight, cap USD 3):',
+    JSON.stringify(f));
 }
 for (const s of Object.keys(GAPS)) {
   console.log(`${s}:`, JSON.stringify(await makers[s]({})));

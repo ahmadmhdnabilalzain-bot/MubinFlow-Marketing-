@@ -9,7 +9,7 @@
   ],
   "checks": [
     {
-      "cmd": "tsx test tools/agent-door.test.mjs",
+      "cmd": "tsx test tools/model-door.test.mjs",
       "output": "org/acceptance/runs/door-tests.txt"
     }
   ],

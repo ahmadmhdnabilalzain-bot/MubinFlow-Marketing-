@@ -37,9 +37,53 @@ export const FACTS = [
     ar: ALL(/لا (?:تاريخ|موعد)/) },
 ];
 
+/** Facts an amendment adds (LEDGER 4te): found in the amendments' text. */
+const SEVEN = ['Insurance Brokers', 'Projects Management', 'Legal', 'F&B',
+  'Event Management', 'Facilities Management', 'Factories'];
+export const ORDER_FACTS = [
+  { id: 'products-list', when: /Products/,
+    en: (t) => /Products/.test(t) && SEVEN.every((n) => t.includes(n)),
+    ar: (t) => /المنتجات/.test(t) && SEVEN.every((n) => t.includes(n)) },
+  { id: 'product-pages', when: /\(product page\)/,
+    en: ALL(/(?:own|each)[^.\n]*page|product pages?/i,
+      /detailed|professional/i),
+    ar: ALL(/صفحة/, /مفصل|احترافي|مهني/) },
+  { id: 'copy-upgrade-rule', when: /rewritten and upgraded/,
+    en: ALL(/rewritten|upgraded/i, /never carried over|not carried over/i),
+    ar: ALL(/إعادة|ترقية|تحسين|يُكتب|تُكتب/, /لا (?:يُنقل|تُنقل|ننقل|نقل)/) },
+  { id: 'privacy-terms-reedited', when: /re-edited/,
+    en: ALL(/Privacy and Terms/, /re-?edited|legal substance/i),
+    ar: ALL(/الخصوصية/, /الشروط/, /تحرير|تحرير|صياغة|جوهر/) },
+];
+
+/** What a filed source adds (LEDGER 4tf, 4tg, 4th): the page says the
+ * product's status and that its facts come from its product repository
+ * (never the repository's own name). */
+const SOURCE = {
+  'insurance-brokers': ['Insurance Brokers', 'Live'],
+  'projects-management': ['Projects Management', 'Coming soon'],
+  factories: ['Factories', 'Coming soon'],
+};
+export function sourceFacts(materials) {
+  const scopes = [...new Set((materials ?? []).map((m) => m.scope))]
+    .filter((x) => SOURCE[x]);
+  return scopes.map((sc) => {
+    const [name, status] = SOURCE[sc];
+    return { id: `source-${sc}`,
+      en: (t) => new RegExp(`${name}[^\\n]*${status}[^\\n]*product `
+        + 'repositor', 'i').test(t),
+      ar: (t) => t.includes(name) && /مستودع/.test(t) };
+  });
+}
+
 /** The facts the brief (and its deliverables) carries. */
-export function requiredFacts(briefText) {
-  return FACTS.filter((f) => f.when.test(String(briefText ?? '')));
+export function requiredFacts(briefText, amendmentText = '',
+  materials = []) {
+  const a = String(amendmentText ?? '');
+  const reedit = /re-edited/.test(a);
+  return [...FACTS.filter((f) => f.when.test(String(briefText ?? ''))
+    && !(reedit && f.id === 'privacy-terms-carried')),
+  ...ORDER_FACTS.filter((f) => f.when.test(a)), ...sourceFacts(materials)];
 }
 
 /** Each amendment `n` must be on the page by its number. */
@@ -60,6 +104,14 @@ export function missingFacts(summary, required, amendments = 0) {
       if (!new RegExp(`(?:^|\\n|\\s)(?:Amendment ${n}|التعديل ${n}|${n}\\.)`)
         .test(t)) out.push(`the ${l} summary drops amendment ${n}`);
     }
+  }
+  // one language per page: no Arabic script on the English page, unless
+  // inside a quoted phrase of the owner
+  const plain = String(summary?.en ?? '').replace(/"[^"\n]*"|“[^”\n]*”/g,
+    '');
+  if (/[\u0600-\u06FF]/.test(plain)) {
+    out.push('the en summary has Arabic script outside a quoted phrase '
+      + '(one language per page)');
   }
   if (/\b(?:Start|Book a demo)\b/.test(String(summary?.ar ?? ''))) {
     out.push('the ar summary names a button in English (name it in Arabic)');

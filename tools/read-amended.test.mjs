@@ -63,3 +63,21 @@ test('a label or another thing\'s go-live is not an answered field', () => {
     '- Not known: the launch date.'];
   assert.equal(carriedFaults(o, t.join('\n')).length, 1);
 });
+
+import { briefAmended, existsProblems, filedVersion } from
+  './lib/make-rules.mjs';
+
+test('a signed brief older than an amendment is made again (4py)', () => {
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'bf-')), 'b.json');
+  fs.writeFileSync(f, JSON.stringify({ envelope: { date: '2026-12-18',
+    version: 4 } }));
+  const o = { signed: ['client-brief'], records: [{ artifact:
+    'client-brief', files: [f] }], amendments: [{ date: '2026-12-20' }] };
+  assert.equal(briefAmended(o), true);
+  assert.deepEqual(existsProblems(o, 'client-brief'), []);
+  // the new version starts after the signed one, so it is really made
+  assert.equal(filedVersion(o, 'client-brief'), 4);
+  const same = { ...o, amendments: [{ date: '2026-12-18' }] };
+  assert.match(existsProblems(same, 'client-brief')[0], /make-exists/);
+  assert.equal(filedVersion(same, 'client-brief'), 1);
+});

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assemble, registry } from './lib/agent-door.mjs';
+import { assemble, registry } from './lib/model-door.mjs';
 import { GATES } from './lib/seo-geo-gates.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -54,10 +54,13 @@ test('the agent door carries the standard to site and content agents',
       .some((m) => m.id === 'seo-geo-rubric'));
   });
 
-test('the registry names real roster agents only', () => {
-  const m = registry().modules.filter((x) => /^seo-geo/.test(x.id));
-  assert.equal(m.length, 2);
-  for (const x of m) for (const r of x.roles) {
-    assert.ok(fs.existsSync(path.join(root, 'agents', r, 'agent.md')), r);
+test('both modules go to every role, in the stable registry order', () => {
+  const m = registry().modules;
+  const ids = m.map((x) => x.id);
+  for (const id of ['seo-geo-bans', 'seo-geo-rubric']) {
+    assert.equal(m.find((x) => x.id === id).roles, '*', id);
   }
+  assert.ok(ids.indexOf('seo-geo-bans') < ids.indexOf('seo-geo-rubric'));
+  assert.equal(assemble('seo-specialist').prefix,
+    assemble('copywriter').prefix);
 });

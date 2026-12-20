@@ -1,0 +1,218 @@
+// LEDGER 4rp, 4sy: every order machine is reached from one door. A
+// signed paid event (the sign-up flow's real call-back, forged one
+// refused) puts the start unit; the unit's handler is the production
+// starter; it hands the verified payment to the machine of the order's
+// service, which marks the order paid and makes its first step.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { workRound } from "@payroll/marketing-queue";
+import {
+  hostServices, loadTools, filesIn, machinesOf, orderStarter,
+  type OrderMachine, type RunnerWiring,
+} from "../src";
+import { pgRecords } from "../src/kv";
+import { CLIENT, freshDb, host } from "./kit";
+
+const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pr-")),
+  "prices.json");
+fs.writeFileSync(PRICES, JSON.stringify({ website: "2500.00",
+  social: "900.00", search: "1200.00", logo: "600.00" }));
+
+async function world(service: string, wire: (dir: string,
+  tools: NonNullable<Awaited<ReturnType<typeof loadTools>>>) =>
+RunnerWiring) {
+  process.env["MARKETING_PRICES_FILE"] = PRICES;
+  process.env["MARKETING_PAYMENTS"] = "1";
+  const h = await host(await freshDb());
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "om-"));
+  const tools = (await loadTools())!;
+  const wiring = wire(dir, tools);
+  h.useStartOrder(orderStarter(h, await machinesOf(h, wiring, "w")));
+  const s = await hostServices(h).signup();
+  const store = h.ports.store, at = new Date().toISOString();
+  await store.create("operator-own", "client-number", { client:
+    "operator-own", n: 12, owner: CLIENT, at });
+  await store.create(CLIENT, "client-file", { client: CLIENT,
+    number: "C-0012", strict: false, createdAt: at });
+  await store.create(CLIENT, "signup-account", { client: CLIENT,
+    business: "Demo Bakery", email: "o@demo.example",
+    mobile: "+971500000000", createdAt: at });
+  const { giveRecommendation } = await import("../../signup/tests/kit");
+  await giveRecommendation({ host: { ports: { store } } } as never,
+    CLIENT);
+  const c = await s.flow.choose(CLIENT, "standard",
+    { start: "2026-12-20", days: 45 }, service);
+  if (!c.ok) throw new Error(c.message);
+  const { loadFixture } = await import(
+    "../../contract/tests/marketing-fixture");
+  const f = loadFixture("client-brief");
+  const { release: _r, ...base } = f["envelope"] as { release?: unknown };
+  await store.create(CLIENT, "document", { client: CLIENT,
+    jobNumber: c.job, envelope: { ...base, client: CLIENT, version: 1,
+      status: "signed-off", signOff: { by: "account-manager",
+        date: "2026-12-20" }, clientApproval: { name: "Noor",
+        role: "client-owner", date: "2026-12-20", proof: "chat" } },
+    body: f["body"] } as never);
+  const asked = await s.flow.pay(CLIENT, c.order.id,
+    { success: "/ok", cancel: "/no" });
+  expect(asked.ok).toBe(true);
+  const o = (await s.book.order(CLIENT, c.order.id))!;
+  const input = s.pending.get(o.session!)!;
+  const ev = s.callPending({ id: "evt-1", kind: "paid", session: o.session!,
+    client: CLIENT, period: input.period, amount: input.amount,
+    currency: "AED" });
+  const round = () => workRound({ db: h.db, now: h.time.ms, handlers:
+    h.queue.handlers, id: "w", slots: 1, settings: h.queue.settings });
+  return { h, s, ev, round, order: c.order.id, dir };
+}
+
+/** The orders that sign-up does not open yet (only the website is): the
+ * unit the verified call-back puts for an order is put here directly;
+ * each machine says by its own records whether the order is its. */
+async function paidOther(service: string, wiring: RunnerWiring) {
+  process.env["MARKETING_PAYMENTS"] = "1";
+  const h = await host(await freshDb());
+  h.useStartOrder(orderStarter(h, await machinesOf(h, wiring, "w")));
+  const at = new Date().toISOString();
+  await h.queue.enqueue({ client: CLIENT, kind: "website-order-start",
+    key: "order:o", payload: { order: "o" } });
+  const round = () => workRound({ db: h.db, now: h.time.ms, handlers:
+    h.queue.handlers, id: "w", slots: 1, settings: h.queue.settings });
+  return { h, round };
+}
+
+describe("a signed paid event reaches each order machine", () => {
+  it("website: the payment reaches order.json and the build step runs",
+    async () => {
+      const calls: string[] = [];
+      const w = await world("website", (dir, tools) => ({ env: {},
+        order: { files: filesIn(dir), tools,
+          flow: { main: async () => undefined },
+          makers: new Proxy({}, { get: (_t, step: string) =>
+            async () => { calls.push(step); return { records: [] }; } }) } }));
+      const file = path.join(w.dir, CLIENT, "order.json");
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, JSON.stringify({ client: CLIENT,
+        job: "client", jobNumber: "J-1", orderId: w.order, pictures: 5,
+        shortlist: ["idea-1", "idea-2", "idea-3", "idea-4", "idea-5"],
+        brand: { kind: "existing" }, orderVersion: 1, motion:
+        { motion: "static" }, picks: [{ pick: "idea-1" }], signed: [
+          "website-concept", "website-concept-pictures", "website-visuals",
+          "website-design", "website-motion"], records: [
+          { artifact: "council-record" }, { artifact: "website-concept" },
+          { artifact: "concept-preview" },
+          { artifact: "website-concept-pictures" }] }));
+      expect((await w.s.callback(w.ev.body, "0".repeat(64))).ok).toBe(false);
+      await w.round();
+      expect(calls).toEqual([]); // a forged event moves nothing
+      expect((await w.s.callback(w.ev.body, w.ev.signature)).ok).toBe(true);
+      await w.round();
+      const o = JSON.parse(fs.readFileSync(file, "utf8"));
+      expect(o.payments).toHaveLength(1);
+      expect(o.payments[0]).toMatchObject({ order: w.order, paid: true });
+      expect(calls).toEqual(["website-build"]);
+      await w.h.close();
+    }, 60_000);
+  it("website: the concept step waits for payment and runs after it, "
+    + "with the order's real id (never the client's)", async () => {
+    const flowCalls: string[][] = [];
+    const w = await world("website", (dir, tools) => ({ env: {},
+      order: { files: filesIn(dir), tools, makers: {},
+        flow: { main: async (a: string[]) => { flowCalls.push(a); } } } }));
+    expect(w.order).not.toBe(CLIENT);
+    const file = path.join(w.dir, CLIENT, "order.json");
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify({ client: CLIENT, job: "client",
+      jobNumber: "J-1", orderId: w.order, pictures: 5, shortlist: ["a",
+        "b", "c", "d", "e"], brand: { kind: "existing" }, orderVersion: 1,
+      signed: ["floor-guidelines", "council-record"],
+      records: [{ artifact: "council-record" }] }));
+    const { runJobs } = await import("@payroll/marketing-worker-service");
+    const { jobsEnv } = await import("../src/runner-steps");
+    const env = jobsEnv(w.h, { env: {}, order: { files: filesIn(w.dir),
+      tools: (await loadTools())!, makers: {},
+      flow: { main: async (a: string[]) => { flowCalls.push(a); } } } }, "w");
+    await runJobs(env, CLIENT, new Date().toISOString());
+    expect(flowCalls).toEqual([]); // unpaid: no concept is made
+    expect((await w.s.callback(w.ev.body, w.ev.signature)).ok).toBe(true);
+    await w.round();
+    expect(flowCalls.map((a) => a[2])).toEqual(["website-concept"]);
+    const o = JSON.parse(fs.readFileSync(file, "utf8"));
+    expect(o.payments[0]).toMatchObject({ order: w.order, paid: true });
+    const { queuedMessages } = await import(
+      "../../worker-service/src/client-messages");
+    const said = await queuedMessages(pgRecords(w.h.db, w.h.time.iso),
+      CLIENT);
+    expect(said.length).toBeGreaterThan(0);
+    // both languages for the client: the Arabic is shown once the
+    // group `order` has a passing record (the gate); until then the
+    // client is sent the English in both fields, by the store's rule
+    const { marketingClientArabicShown } = await import(
+      "@payroll/contract");
+    for (const m of said) {
+      expect(m.en.length).toBeGreaterThan(5);
+      if (marketingClientArabicShown("order")) {
+        expect(m.ar).toMatch(/[\u0600-\u06FF]/);
+      } else expect(m.ar).toBe(m.en);
+    }
+    await w.h.close();
+  }, 60_000);
+  it("social: the payment runs the first set", async () => {
+    const made: string[] = [];
+    const piece = { id: "p1", kind: "post" as const, platform: "instagram",
+      day: "2026-12-21", caption: { en: "Hello", ar: "مرحبا" }, files: [],
+      standIn: true };
+    const social = { orders: async () => ["o"], facts: async () => ({
+      briefConfirmed: true, paid: true, regulated: false, count: 1,
+      business: "Demo" }),
+    makeSet: async (_c: string, o: string) => { made.push(o);
+      return { ok: true as const, pieces: [piece] }; },
+    senior: async () => ({ ok: true as const }),
+    repair: async (_c: string, _o: string, p: never) => p,
+    revise: async (_c: string, _o: string, p: never) => p,
+    acts: async () => [], settle: async () => undefined,
+    deliver: async () => ({ ok: true as const, ref: "zips/x.zip",
+      sha256: "a".repeat(64) }) };
+    const w = await paidOther("social", { env: {}, social });
+    await w.round();
+    expect(made).toEqual(["o"]);
+    await w.h.close();
+  }, 60_000);
+  it("search: the payment is recorded and the first audit runs",
+    async () => {
+      const seen: string[] = [];
+      const search = { rules: { seat: "performance-lead", escalateTo:
+        "operations-manager", maxReturns: 2 },
+      facts: async () => ({ site: "https://demo.example/", monthly: false,
+        briefDone: true, readbackDone: true }),
+      ports: { audit: async (step: string) => { seen.push(step);
+        return []; }, approve: async (_s: unknown, seat: string) => ({
+        seat, verdict: "approved" as const, at: "", notes: [] }),
+      store: async () => undefined } };
+      const w = await paidOther("search", { env: {},
+        search: search as never });
+      await w.round();
+      expect(seen[0]).toBe("audit-technical");
+      await w.h.close();
+    }, 60_000);
+  it("logo: a hook is named; with none joined the unit ends as not "
+    + "connected, and a joined machine is called", async () => {
+    const got: string[] = [];
+    const logo: OrderMachine = { id: "logo", owns: (_c, o) => o === "o",
+      paid: async (p) => { got.push(p.order); return { ok: true,
+        first: "brief" }; } };
+    const none = await paidOther("logo", { env: {} });
+    await none.round();
+    expect(got).toEqual([]);
+    const rows = await none.h.db.query("select id, state, result from "
+      + "queue_units where kind = 'website-order-start'");
+    expect(String(rows.rows[0]!.state)).toBe("done");
+    expect(JSON.stringify(rows.rows[0]!.result)).toContain("no order machine");
+    const w = await paidOther("logo", { env: {}, logo });
+    await w.round();
+    expect(got).toEqual(["o"]);
+    await w.h.close();
+  }, 60_000);
+});

@@ -8,6 +8,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { gatedFetch } from './lib/usage.mjs';
 import { openFileHost } from '../packages/host-file/src/index.ts';
 import { marketingOpenJob, marketingRaiseNoHost } from
   '../packages/marketing/src/marketing/index.ts';
@@ -66,7 +67,7 @@ writeBuild({ root: builds, name: jobs['demo-florist'].toLowerCase() },
 const d = schedulerDeps({ host: o.host, folder: path.join(tmp, 'sched'),
   builds, now, hostIp: '198.51.100.7',
   http: async (r) => {
-    const res = await fetch(`http://127.0.0.1:${port}${new URL(r.url)
+    const res = await gatedFetch(`http://127.0.0.1:${port}${new URL(r.url)
       .pathname}`);
     return { status: res.status, headers: {},
       body: new Uint8Array(await res.arrayBuffer()) };

@@ -16,13 +16,26 @@ import { Timestamp } from "./primitives";
 import { MarketingSector } from "./marketing-reference-index";
 
 /** The services a client may pick at sign-up. */
-export const MARKETING_SIGNUP_SERVICES = ["website"] as const;
+export const MARKETING_SIGNUP_SERVICES = ["website", "logo-identity",
+  "organic-social", "search-optimisation", "paid-social"] as const;
 export const MarketingSignupService = z.enum(MARKETING_SIGNUP_SERVICES);
 export type MarketingSignupService = z.infer<typeof MarketingSignupService>;
 /** Services shown at sign-up as coming: not yet open to order (the
  * ones org/services.json marks as not available, sold to a client). */
-export const MARKETING_SIGNUP_COMING = ["search-optimisation",
-  "email-and-messaging", "conversion", "logo-identity"] as const;
+export const MARKETING_SIGNUP_COMING = ["email-and-messaging",
+  "conversion"] as const;
+
+/** One chat for each service of a client (LEDGER 4rw, 4rk): the
+ * website's keeps the client's own key, the others the client and the
+ * service. `ref` is a client, or `client/service`. */
+export const marketingChatKey = (client: string, service: string) =>
+  service === "website" ? client : `${client}/${service}`;
+export const marketingChatRef = (client: string, service?: string) =>
+  !service || service === "website" ? client : `${client}/${service}`;
+export const marketingChatSplit = (ref: string) => {
+  const [client = "", service = "website"] = ref.split("/");
+  return { client, service };
+};
 
 /** `upgrade`: the client has a site, which is surveyed. `new`: it has
  * none; no survey, and the conversation differs (LEDGER 4ls). */

@@ -1,0 +1,15 @@
+# Engine run 4: the web-developer seat builds a scratch order; floor-guidelines preflight
+# 2026-12-20T06:22:23Z. Command:
+#   NODE_USE_ENV_PROXY=1 MF_JOBS_ROOT=<scratch>/jobs node --import tsx tools/w-makers-live.mjs <scratch> --live --only=build,floor
+
+read-back: the read-back is held: nothing to confirm
+scratch order SCRATCH/order.json, state website-concept-pictures, live true
+website-build (maker called directly): made ../../..SCRATCH/build/index.html, USD 0.16660999999999998
+floor-guidelines (preflight, cap USD 3): {"ok":false,"code":"not-connected","message":"floor-guidelines: its worst case USD 27.98 is above the cap USD 3; not run"}
+website-motion: {"ok":false,"code":"not-connected","message":"website-motion: dry, a named gap: motion needs Gemini, which has no key here"}
+usage lines 1, spent USD 0.1666 of cap 3
+exit 0
+
+# Filed: index.html (the built page, 13.7 KB), usage.jsonl (the one metered call), build-desktop.jpg and build-phone.jpg (screenshots at 1440 and 390 px, no horizontal overflow).
+# Looking at the desktop shot, the hero headline is clipped at the left edge: the build is NOT good enough to ship and is unjudged (4sm). The record was not filed: the earlier steps are unsigned.
+# floor-guidelines: the free preflight said worst case USD 27.98 against the cap USD 3, so the maker refused and nothing was run.

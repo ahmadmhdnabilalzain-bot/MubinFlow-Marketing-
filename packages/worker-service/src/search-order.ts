@@ -52,6 +52,9 @@ export interface SearchPorts {
   audit(step: string, site: string): Promise<FindingIn[]>;
   approve(set: ChangeSet, seat: string): Promise<Approval>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
+  /** Writes the set again from the seat's notes after a return; absent:
+   * the set is made again from the findings. */
+  revise?(set: ChangeSet, notes: string[]): Promise<ChangeSet>;
   report?(order: SearchOrder): Promise<string>;
 }
 
@@ -97,7 +100,9 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   } else if (s.id === "change-set") {
     const lost = unwritten(o.findings);
     if (lost.length > 0) throw new Error(`no words for ${lost.join(", ")}`);
-    o.set = changeSetOf(o.site, at, o.findings);
+    const back = o.set?.approval?.verdict === "returned" ? o.set : null;
+    o.set = back && p.revise ? await p.revise(back, back.approval!.notes)
+      : changeSetOf(o.site, at, o.findings);
     const bad = setProblems(o.set);
     if (bad.length > 0) throw new Error(bad.join("; "));
   } else if (s.id === "approval") {

@@ -19,7 +19,8 @@ export const LAUNCH = [
   { name: 'social media content creation', ids: ['organic-social'] },
   { name: 'SEO, GEO and related', ids: ['search-optimisation'] },
   { name: 'social scheduling and campaigns',
-    ids: ['social-scheduling', 'scheduling', 'campaign-management'] },
+    ids: ['paid-social', 'social-scheduling', 'scheduling',
+      'campaign-management'] },
 ];
 
 const CHAT = 'packages/contract/src/marketing-intake-chat.ts';

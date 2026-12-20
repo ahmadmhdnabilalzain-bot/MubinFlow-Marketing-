@@ -1,0 +1,10 @@
+void                         primary 95%  16.61 AA
+void                         label 72%    9.57 AA
+void                         meta 58%     6.43 AA
+glass (ink 46% over void)    primary 95%  14.86 AA
+glass (ink 46% over void)    label 72%    8.92 AA
+glass (ink 46% over void)    meta 58%     6.20 AA
+glass, top light             primary 95%  12.98 AA
+glass, top light             label 72%    8.05 AA
+glass, top light             meta 58%     5.75 AA
+all text steps pass AA (4.5:1)

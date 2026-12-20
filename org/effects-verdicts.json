@@ -3,6 +3,14 @@
   "4ng",
   "4nh"
  ],
+ "void": {
+  "ledger": "4tl",
+  "note": [
+   "Void: the owner says these scores are not true.",
+   "No row or report may cite a win from this file.",
+   "Fresh side by sides only, after judging is lifted (4sm)."
+  ]
+ },
  "verdicts": [
   {
    "effect": "beams",
