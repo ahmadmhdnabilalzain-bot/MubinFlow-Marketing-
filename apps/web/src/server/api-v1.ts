@@ -7,8 +7,8 @@ import { apiPorts } from "./api-ports";
 import { authOf, scriptedCode } from "./auth";
 import { config, kit } from "./host";
 import { SESSION_COOKIE, type Seat } from "./seat";
-import { clientIp } from "./rate-limit";
-import { allow, devicesOf, endDevice, issue, refresh, revokeRefresh,
+import { clientIp, wait } from "./rate-limit";
+import { devicesOf, endDevice, issue, refresh, revokeRefresh,
   seatOfAccess } from "./api-tokens";
 import { cleanEmail, openSession, sendCode } from "./sign-in-core";
 
@@ -70,18 +70,17 @@ async function bodyOf(req: Request): Promise<unknown | Response> {
   }
 }
 
-const tooMany = () => fail(429, "too-many",
-  "too many tries, wait a few minutes");
+const tooMany = (secs = 600) => json(429, { error: { code: "too-many",
+  message: "too many tries, wait a few minutes" } },
+{ "retry-after": String(secs) });
 
 /** Sign-in routes: e-mailed code in, tokens out. */
 async function authRoute(r: Route, req: Request, body: any, ip: string):
 Promise<Response> {
   const email = cleanEmail(body.email);
-  const limited = (k: string, n: number) => !allow(`${r.id}:${k}`, n,
-    10 * MIN);
-  if (limited(`ip:${ip}`, 40) || (email && limited(email, 8))) {
-    return tooMany();
-  }
+  const w = (k: string, n: number) => wait(`${r.id}:${k}`, n, 10 * MIN);
+  const late = Math.max(w(`ip:${ip}`, 40), email ? w(email, 8) : 0);
+  if (late) return tooMany(late);
   if (r.id === "code") {
     const s = await sendCode(email, ip);
     if (s === "limited") return tooMany();
@@ -142,6 +141,8 @@ Promise<Response> {
     && !req.headers.get("x-requested-with")) {
     return fail(403, "csrf", "send this as JSON from the app");
   }
+  const slow = r.method === "GET" ? 0 : writeWait(who, ipOf(req));
+  if (slow) return tooMany(slow);
   const refused = bad();
   if (refused) return refused;
   if (r.id === "devices" || r.id === "device-end") {
@@ -152,6 +153,13 @@ Promise<Response> {
     { ...(id ? { id } : {}), body: raw, ...(span ? { span } : {}) });
   return json(out.status, out.body);
 }
+
+/** Writes are counted for the person and for the caller: 30 a
+ * minute for a person, 120 for an address. */
+const writeWait = (who: Who, ip: string) => Math.max(
+  wait(`write:p:${who.seat.client ?? "-"}/${who.seat.signer.userId}`,
+    30, MIN),
+  wait(`write:i:${ip}`, 120, MIN));
 
 async function devices(which: string, who: Who, id?: string) {
   if (who.seat.reader !== "client") {

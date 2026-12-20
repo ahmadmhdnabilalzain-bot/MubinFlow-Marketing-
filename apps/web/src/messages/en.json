@@ -1039,6 +1039,7 @@
       "wrong-code": "That code is not right.",
       "expired": "The code has expired. Ask for a new one.",
       "too-many-tries": "Too many tries. Ask for a new code.",
+      "too-many": "Too many tries. Please wait a few minutes.",
       "unknown-proof": "No such proof.",
       "bad-tier": "That tier cannot be ordered.",
       "already-paid": "This package is paid.",
