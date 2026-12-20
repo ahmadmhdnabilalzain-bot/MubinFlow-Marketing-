@@ -138,6 +138,7 @@ export * from "./zip-write";
 export * from "./zip-deliver";
 export * from "./zip-delivery-text";
 export * from "./client-followup";
+export * from "./client-send";
 export * from "./client-record";
 export * from "./step-agents";
 export * from "./job-adjust";
