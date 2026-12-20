@@ -50,6 +50,14 @@
       "inline": "whole"
     },
     {
+      "id": "logo-bans",
+      "files": [
+        "docs/standards/logo-bans.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
       "id": "ambition-copy",
       "files": [
         "tools/lib/ambition-gate.mjs"
@@ -70,6 +78,7 @@
   "expectedStandards": [
     "docs/standards/ui-bans.md",
     "docs/standards/ui-bans-2.md",
-    "docs/standards/ui-bans-3.md"
+    "docs/standards/ui-bans-3.md",
+    "docs/standards/logo-bans.md"
   ]
 }

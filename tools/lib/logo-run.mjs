@@ -10,7 +10,9 @@ import { approve } from './approval-run.mjs';
 import { loadApprovals } from './approvals.mjs';
 import { FONTS, LAYOUTS, makeRoutes, one as routeOne } from
   './logo-routes.mjs';
-import { makeKit } from './logo-kit.mjs';
+import { makeKit, slugOf } from './logo-kit.mjs';
+import { kitBanFaults, libraryOf } from './logo-ban-adapter.mjs';
+import { OFFERED } from './logo-routes.mjs';
 import { buildLogoZip } from './logo-zip.mjs';
 import { drawRoute } from './logo-routes.mjs';
 
@@ -83,8 +85,10 @@ export function makers({ st, ask, seatAsk, readBack }) {
     async routes(_c, _o, set) {
       const sets = st.get('sets.json', []);
       const earlier = sets.flatMap((s) => s.routes.map((r) => r.mark));
+      const sector = st.get('sheet.json').sector;
+      if (!sector) return fail('the sheet records no sector (4ta ruling 8)');
       const r = await makeRoutes({ brief: st.get('brief.json'),
-        name: st.get('sheet.json').tradeName.en, set, earlier, ask });
+        name: st.get('sheet.json').tradeName.en, set, earlier, ask, sector });
       if (!r.ok) {
         st.save(`routes/problems-set${set}.txt`, r.problems.join('\n'));
         return fail(r.problems.join('; '));
@@ -158,7 +162,7 @@ async function adjustRoute(st, ask, file) {
       : '';
     const r = parseJson(await ask(task + more));
     const next = { ...now, ...r.route, mark: now.mark };
-    notes = routeOne(next, 0);
+    notes = routeOne(next, 0, st.get('sheet.json').sector);
     if (notes.length === 0) {
       st.put('overrides.json', { ...o, [base.id]: strip(next) });
       return { ok: true };
@@ -179,6 +183,14 @@ export const READ_SIZES = [24, 32, 64, 256];
  * silhouette, confusion with generic marks and the name read back (the
  * reader is injected). The blind viewers need a model session that is
  * not wired: that check is recorded as not run. */
+/** The logo bans (4ta) over the built kit: every fault, none hidden. */
+async function bansOf(st) {
+  const sheet = st.get('sheet.json');
+  return kitBanFaults(listKit(st.dir), currentRoute(st), sheet,
+    slugOf(sheet.tradeName.en), { library: libraryOf(OFFERED
+      .map((l) => l.id)) });
+}
+
 async function gates(st, readBack) {
   const checks = st.get('kit-checks.json', []);
   const bad = checks.filter((c) => !c.ok);
@@ -190,8 +202,11 @@ async function gates(st, readBack) {
   const found = [await ST.silhouetteCheck(svg),
     await ST.confusionCheck(svg), await ST.readBackCheck(svg, brief,
       readBack, READ_SIZES)];
-  st.put('gates.json', { kitChecks: checks.length, stranger: found });
-  const failed = [...bad.map((c) => `kit: ${c.name}`), ...found
+  const bans = await bansOf(st);
+  st.put('gates.json', { kitChecks: checks.length, stranger: found,
+    logoBans: bans });
+  const failed = [...bad.map((c) => `kit: ${c.name}`), ...bans.map(
+    (f) => `logo bans (4ta): ${f}`), ...found
     .filter((c) => c.verdict === 'failed').map((c) => `${c.id}: ${c.summary}`)];
   return failed.length ? { ok: false, code: 'failed',
     message: failed.join('; ') } : { ok: true };

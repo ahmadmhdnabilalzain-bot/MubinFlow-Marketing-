@@ -163,7 +163,7 @@ export async function runJobs(e: JobEnv, client: string, at: string):
     if (row.every === "order") {
       const run = row.id === "logo-order" ? logoJobs
         : row.id === "search-order" ? searchJobs
-          : row.id === "social-order" ? socialOrderJobs : orderJobs;
+        : row.id === "social-order" ? socialOrderJobs : orderJobs;
       out.push(...await run(e, row, client, at, zone));
       continue;
     }
