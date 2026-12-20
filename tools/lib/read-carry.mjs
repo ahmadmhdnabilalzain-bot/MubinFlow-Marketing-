@@ -37,16 +37,29 @@ export function carriedText(order) {
     + `into the read as stated (never \`Not known:\`): ${rows.join(' | ')}`;
 }
 
+/** The answer itself leaves the address open ("address set ... at
+ * build time") and the unknown clause is only that address. */
+const addressOpen = (answer, clause) => /address/i.test(answer)
+  && /\b(?:set|given|chosen|named)\b[^.]*\b(?:later|build)/i.test(answer)
+  && /address/i.test(clause);
+
 /** The faults of a read that lists an answered field as not known. */
 export function carriedFaults(order, text) {
   const a = answersOf(order);
   const out = [];
   for (const line of String(text).split('\n')) {
-    if (!/not known/i.test(line)) continue;
+    const at = line.search(/not known/i);
+    if (at < 0) continue;
+    // only what follows "Not known" is said to be unknown
+    // (and a short label before it: "Contact: Not known")
+    const label = at <= 40 ? line.slice(0, at) : '';
+    const unknown = label + line.slice(at).split(/\.\s/)[0];
     for (const [k, re] of Object.entries(CARRIED)) {
-      if (a[k] && re.test(line)) out.push(`the read says "Not known" of `
+      if (a[k] && re.test(unknown) && !addressOpen(a[k], unknown)) {
+        out.push(`the read says "Not known" of `
         + `${k}, which the client answered: ${a[k].slice(0, 120)}; write `
         + 'that answer on the line');
+      }
     }
   }
   return [...new Set(out)];
