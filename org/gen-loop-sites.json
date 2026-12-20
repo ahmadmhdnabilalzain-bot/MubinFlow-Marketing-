@@ -47,21 +47,44 @@
    ],
    "kind": "picture",
    "why": "website picture makers"
+  },
+  {
+   "files": [
+    "apps/web/src/server/chat-people.ts"
+   ],
+   "kind": "text",
+   "why": "client chat: loop, not held; review off (4ua)"
+  },
+  {
+   "files": [
+    "tools/lib/social-order-wiring.mjs"
+   ],
+   "kind": "text",
+   "why": "social writer on the loop"
+  },
+  {
+   "files": [
+    "packages/host-prod/src/runner-wiring.ts"
+   ],
+   "kind": "text",
+   "why": "search seat text"
+  },
+  {
+   "files": [
+    "tools/lib/make-host.mjs"
+   ],
+   "kind": "text",
+   "why": "document lifecycle steps (order flows)"
+  },
+  {
+   "files": [
+    "tools/lib/make-preview.mjs"
+   ],
+   "kind": "picture",
+   "why": "concept previews: writer, render, CD judge as review"
   }
  ],
  "open": [
-  {
-   "needs": "client chat: lead rules the client Q&A must not stop",
-   "files": [
-    "apps/web/scripts/w-c8-chat-run.ts"
-   ]
-  },
-  {
-   "needs": "client chat: lead rules the client Q&A must not stop",
-   "files": [
-    "apps/web/src/server/chat-people.ts"
-   ]
-  },
   {
    "needs": "HTTP API call with retries: port its post to the loop",
    "files": [
@@ -105,34 +128,9 @@
    ]
   },
   {
-   "needs": "text asks of the council packet: route like claude-seat",
-   "files": [
-    "tools/lib/make-concept-run.mjs"
-   ]
-  },
-  {
-   "needs": "own judged rounds, 40 tests: lead decides",
-   "files": [
-    "tools/lib/make-preview.mjs"
-   ]
-  },
-  {
    "needs": "liveAsk: route like claude-seat --work",
    "files": [
     "tools/lib/client-flow-commands.mjs"
-   ]
-  },
-  {
-   "needs": "render of the preview rounds (see make-preview)",
-   "files": [
-    "tools/lib/preview-image.mjs"
-   ]
-  },
-  {
-   "needs": "writer and seat share one session: split first",
-   "files": [
-    "packages/host-prod/src/runner-wiring.ts",
-    "tools/lib/social-order-wiring.mjs"
    ]
   },
   {
@@ -142,10 +140,9 @@
    ]
   },
   {
-   "needs": "loopSession built, not wired: see report",
+   "needs": "queue runner: lifecycleOf in createRunner (vitest)",
    "files": [
-    "packages/host-prod/src/build.ts", "packages/pilot/src/host.ts",
-    "tools/lib/make-host.mjs"
+    "packages/host-prod/src/build.ts", "packages/pilot/src/host.ts"
    ]
   }
  ]

@@ -12,6 +12,13 @@ import path from 'node:path';
 import { buildSystem } from '../media-review.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderContext } from './order-context.mjs';
+import { poolBlock } from './gen-loop-pool.mjs';
+import { loopConfig } from './gen-loop-config.mjs';
+
+// the pool segments of the website service go to the writer and the
+// judge with the order's context (4ty, 4tz)
+const POOL = (c = loopConfig()) => poolBlock(['website'], c);
+const withPool = (ctx, p) => `${ctx}\n\n[pool segments]\n${p.text}`;
 import { sharedOf } from './make-text.mjs';
 import { dirOf, json, logEvent, refuse, rel, uae } from './make-util.mjs';
 import { limitsOf } from './spend-rule.mjs';
@@ -50,7 +57,7 @@ export function seamsOf(order, opts, deps) {
   const floor = deps.floor ?? ((a) => meter(JUDGE, () => gate({
     kind: 'pictures', job: a.job, subject: a.subject, sector: a.sector,
     round: a.round, ours: a.ours, concept: a.concept, out: a.out,
-    context: orderContext(order) })));
+    context: withPool(orderContext(order), POOL()) })));
   return { model, one: deps.previewOne ?? previewOne,
     d: { ask, image, floor } };
 }
@@ -79,7 +86,8 @@ async function factsOf(w, order, opts, deps, model) {
     job: opts['job-number'], jobsRoot: deps.jobsRoot, judge: judgeOf(),
     docs: path.join(dirOf(deps.file), 'docs'),
     system: buildSystem(WRITER).text, shared: sharedOf(order, text),
-    context: orderContext(order), suite: suiteRecordOf(order),
+    context: withPool(orderContext(order), POOL()), pool: POOL().segments,
+    suite: suiteRecordOf(order),
     pf: previewFactsOf(order, suiteRecordOf(order)),
     limits: deps.limits ?? limitsOf(order), tmp: tmpDir(),
     limit: deps.limit ?? limits.LIMITS['nano-banana'].hardChars,

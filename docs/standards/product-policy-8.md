@@ -153,13 +153,13 @@ Screen: none.
 Needs: client-brief, access-checklist, measurement-plan.
 
 #### `seo-change-set`
-Service: search-optimisation. Cadence: monthly.
+Service: search-optimisation. Cadence: once.
 Client approval: none. Release: yes, by agent (performance-lead).
 Screen: queue, with the action it feeds.
 Needs: seo-audit, keyword-map, usage-report.
 
 #### `ranking-report`
-Service: search-optimisation. Cadence: monthly.
+Service: search-optimisation. Cadence: once.
 Client approval: none. Release: yes, by show.
 Screen: shown to the client.
 Needs: measurement-plan.

@@ -3,99 +3,99 @@
  "segments": {
   "website/rules": {
    "files": 27,
-   "bytes": 704236
+   "bytes": 704905
   },
   "logo-and-identity/rules": {
    "files": 26,
-   "bytes": 708612
+   "bytes": 709061
   },
   "social-content/rules": {
    "files": 25,
-   "bytes": 677152
+   "bytes": 677601
   },
   "seo-geo/rules": {
    "files": 23,
-   "bytes": 664489
+   "bytes": 665158
   },
   "social-campaigns/rules": {
    "files": 25,
-   "bytes": 677619
+   "bytes": 678068
   },
   "ugc-photo-video/rules": {
    "files": 25,
-   "bytes": 677152
+   "bytes": 677601
   },
   "website/studies": {
    "files": 2380,
-   "bytes": 12923368
+   "bytes": 12923245
   },
   "logo-and-identity/studies": {
    "files": 2097,
-   "bytes": 10579725
+   "bytes": 10579602
   },
   "social-content/studies": {
    "files": 2342,
-   "bytes": 11739481
+   "bytes": 11739358
   },
   "social-campaigns/studies": {
    "files": 2443,
-   "bytes": 12336705
+   "bytes": 12336598
   },
   "ugc-photo-video/studies": {
    "files": 708,
-   "bytes": 4205398
+   "bytes": 4205275
   },
   "seo-geo/studies": {
    "files": 635,
-   "bytes": 3605154
+   "bytes": 3605047
   },
   "website/review-bar": {
    "files": 219,
-   "bytes": 1223317
+   "bytes": 1223279
   },
   "logo-and-identity/review-bar": {
    "files": 202,
-   "bytes": 1176062
+   "bytes": 1176024
   },
   "social-content/review-bar": {
    "files": 224,
-   "bytes": 1233479
+   "bytes": 1233441
   },
   "seo-geo/review-bar": {
    "files": 205,
-   "bytes": 1194116
+   "bytes": 1194078
   },
   "social-campaigns/review-bar": {
    "files": 242,
-   "bytes": 1290233
+   "bytes": 1290195
   },
   "ugc-photo-video/review-bar": {
    "files": 207,
-   "bytes": 1190825
+   "bytes": 1190787
   },
   "website/craft": {
    "files": 1398,
-   "bytes": 9689057
+   "bytes": 9684859
   },
   "logo-and-identity/craft": {
    "files": 1001,
-   "bytes": 6517503
+   "bytes": 6513296
   },
   "social-content/craft": {
    "files": 1535,
-   "bytes": 9986622
+   "bytes": 9982415
   },
   "seo-geo/craft": {
    "files": 883,
-   "bytes": 6250697
+   "bytes": 6246567
   },
   "social-campaigns/craft": {
    "files": 1506,
-   "bytes": 9693020
+   "bytes": 9688890
   },
   "ugc-photo-video/craft": {
    "files": 1365,
-   "bytes": 9050447
+   "bytes": 9046240
   },
   "website/order-steps": {
    "files": 23,
@@ -150,9 +150,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The record of the owner's decisions, standing i...",
-   "a63dcc225e1651e4",
+   "8ab7300e8ad38063",
    "rules",
-   466257
+   466686
   ],
   "docs": {
    "benchmarks": {
@@ -10822,9 +10822,9 @@
     "product-policy-4.md": [
      "The product policy map, part 4",
      "Send a reply of a listed class",
-     "2121056f0a7ecdb1",
+     "fc85ddcd23a26089",
      "rules",
-     8420
+     8446
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
@@ -10850,9 +10850,9 @@
     "product-policy-8.md": [
      "The product policy map, part 8",
      "Service: always. Cadence: weekly.",
-     "86a8b0769f1d93e6",
+     "f8ab3d08c6e7e45c",
      "rules",
-     8691
+     8685
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
@@ -10878,9 +10878,9 @@
     "seo-geo-answer-blocks.md": [
      "The answer block under every heading (owner, LE...",
      "Binds the copywriter on every page, article and...",
-     "1bf56c78742d2bc6",
+     "fa537e81f39e641b",
      "rules",
-     1804
+     2024
     ],
     "seo-geo-bans.md": [
      "SEO and GEO: 100 things top brands never do (ow...",
@@ -10997,9 +10997,9 @@
     "skill-matrix-generation-specialist.md": [
      "Skill matrix: the generation specialist",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "0d2cdebe891f028d",
+     "450b83c1434edc29",
      "craft",
-     21654
+     21586
     ],
     "skill-matrix-graphic-designer.md": [
      "Skill matrix: the graphic designer",
@@ -19470,9 +19470,9 @@
     "SKILL.md": [
      "Creative Director",
      "Rival bar: above every named reference (4mw, 4n...",
-     "c51782ae7bb47be0",
+     "87c7dc00b55d6855",
      "craft",
-     15471
+     15479
     ],
     "ambition-index.md": [
      "Ambition first: direction that aims at the best",
@@ -19492,9 +19492,9 @@
      "pre-handoff.md": [
       "Checklist: pre-handoff (artifacts you produce)",
       "Run before sending a `creative-brief`, `creativ...",
-      "dade138eb58b6cec",
+      "b272845a48baef5c",
       "review-bar",
-      3849
+      3820
      ],
      "review-agency-recommendation.md": [
       "Checklist: the creative consult on the agency's...",
@@ -19506,9 +19506,9 @@
      "review-bar.md": [
       "The creative director's review bar",
       "Every maker and the director work to this bar....",
-      "d6472b6d844f7823",
+      "aeb3d110583e8909",
       "review-bar",
-      6752
+      6733
      ],
      "sign-assessments.md": [
       "Checklist: sign an assessment of a new client",
@@ -19520,9 +19520,9 @@
      "signoff-review.md": [
       "Checklist: sign-off (others' work)",
       "Use before signing off a `copy-deliverable`, `d...",
-      "3411cc0a8af15f2d",
+      "cd25dfcb0e583719",
       "review-bar",
-      4725
+      4735
      ],
      "vendor-and-craft-checks.md": [
       "Checks: vendors, coaching and craft standard",
@@ -19592,9 +19592,9 @@
      "wadi-home-crisis.md": [
       "Example: Wadi Home, a generated image goes live...",
       "Client: Wadi Home, an invented furniture retail...",
-      "dc0668a53099fdad",
+      "0b2c40ec7bb91fbf",
       "studies",
-      4421
+      4417
      ]
     },
     "frameworks": {
@@ -19608,9 +19608,9 @@
      "ad-format-library-2.md": [
       "Framework: the ad format library, formats 12 to...",
       "Verified: 2026-12-10",
-      "d84abbc560839f8d",
+      "19c94bc49f42c56a",
       "craft",
-      6425
+      6428
      ],
      "ad-format-library.md": [
       "Framework: the ad format library (statics and s...",
@@ -19622,16 +19622,16 @@
      "ad-rejections.md": [
       "Framework: tactics this agency refuses, with th...",
       "Verified: 2026-12-14",
-      "6a96061c0af0b615",
+      "f0a4bb36fbdd1201",
       "craft",
-      7476
+      7482
      ],
      "ai-asset-direction.md": [
       "Directing and signing off smart-made assets",
       "Verified: 2026-12-06",
-      "28b2d601ad4d13ec",
+      "10f56ab0d7293ff5",
       "craft",
-      11009
+      11039
      ],
      "brand-architecture-naming.md": [
       "Brand architecture and naming",
@@ -19643,9 +19643,9 @@
      "campaign-systems.md": [
       "Framework: campaign systems at scale",
       "Verified: 2026-12-10",
-      "7cbe5ed6c6900669",
+      "b3e99cbffe167d2e",
       "craft",
-      14592
+      14590
      ],
      "cg-render-critique.md": [
       "CG render critique: judging a Blender render be...",
@@ -19699,9 +19699,9 @@
      "cultural-sensitivity.md": [
       "Cultural sensitivity review and representation",
       "Verified: 2026-12-06",
-      "396c643c7b261bc2",
+      "e9efadbb6fee71cb",
       "craft",
-      7400
+      7403
      ],
      "distinctive-assets.md": [
       "Distinctive brand assets",
@@ -19727,9 +19727,9 @@
      "handling-client-notes.md": [
       "Framework: handling client notes",
       "Verified: 2026-12-10",
-      "4812f6386a017a25",
+      "114f396222c80b99",
       "craft",
-      11216
+      11266
      ],
      "hero-film-craft.md": [
       "Framework: the hero film, frame by frame",
@@ -19783,9 +19783,9 @@
      "ownable-idea-and-hero-story.md": [
       "Ownable idea and hero story test",
       "Run before any route goes to the client. A line...",
-      "ab799426bfca962c",
+      "2a2b0dcb1086cd43",
       "craft",
-      4996
+      5002
      ],
      "platform-native-creative.md": [
       "One piece, every ratio: platform-fit principles",
@@ -19804,16 +19804,16 @@
      "production-budgets.md": [
       "Production budgets: where money shows on screen",
       "Use it when scoping a shoot, choosing between f...",
-      "dd917c32e60b718f",
+      "ee9e03c7e539abdd",
       "craft",
-      7464
+      6834
      ],
      "production-quotes.md": [
-      "Production quotes: contingency base and savings...",
-      "Verified: 2026-12-13",
-      "a5227edc1fa45cd9",
+      "Production scope: what drives effort, and what...",
+      "Verified: 2026-12-20",
+      "b5c2e890e5862405",
       "craft",
-      9238
+      5832
      ],
      "ramadan-copy.md": [
       "Framework: Ramadan and Eid copy direction",
@@ -19874,9 +19874,9 @@
      "sector-government.md": [
       "Government: sector creative judgement",
       "Verified: 2026-12-14 (design system 4.0.4, nati...",
-      "2486774d4bc1f7e0",
+      "57bb2e213dd22df4",
       "craft",
-      12083
+      12089
      ],
      "sector-hospitality.md": [
       "Hospitality: sector creative judgement",
@@ -19888,9 +19888,9 @@
      "sector-luxury.md": [
       "Luxury: sector creative judgement",
       "Verified: 2026-12-10",
-      "1e64122ec21624d1",
+      "43dd52af4fe7326d",
       "craft",
-      7115
+      7118
      ],
      "sector-technology.md": [
       "Technology: art direction for software, AI and...",
@@ -19923,9 +19923,9 @@
      "small-budget-ideas.md": [
       "Framework: a small budget, one idea, and the br...",
       "Verified: 2026-12-11",
-      "053df35812b0cec8",
+      "8906414aa88a2c25",
       "craft",
-      7477
+      7168
      ],
      "story-structures.md": [
       "Story structures, 0 to 90 seconds and long form",
@@ -20084,9 +20084,9 @@
       "creative-ethics.md": [
        "Creative ethics and the limits of persuasion",
        "Verified: 2026-12-14",
-       "277d58274dbfb2c6",
+       "7d2808ba03f0e900",
        "studies",
-       2652
+       2655
       ],
       "creative-technology.md": [
        "Creative technology, interactive and installation",
@@ -20196,9 +20196,9 @@
       "studio-capacity.md": [
        "Creative department finance and capacity",
        "Verified: 2026-12-14",
-       "8075292212b27818",
+       "be0fb85475e85fc5",
        "studies",
-       2661
+       2655
       ],
       "uae-season-codes.md": [
        "UAE seasons beyond Ramadan: creative codes",
@@ -20247,9 +20247,9 @@
       "playbook-route-for-brief.md": [
        "Playbook: pick the route for a brief",
        "Verified: 2026-12-14",
-       "a2277743c8f9cd09",
+       "50ec09a4c1cc1764",
        "studies",
-       2600
+       2591
       ],
       "playbook-tools-and-asset-record.md": [
        "Playbook: set the tools and the asset record fo...",
@@ -20268,9 +20268,9 @@
       "route-choice.md": [
        "Framework: choosing format, platform and produc...",
        "Verified: 2026-12-14",
-       "6c89333405ffa965",
+       "3c1bc20f98ffc03a",
        "studies",
-       4096
+       4005
       ]
      }
     },
@@ -20278,9 +20278,9 @@
      "brand-guidelines.md": [
       "Playbook: build a brand identity system and gui...",
       "A new business, a rebrand, a client with incons...",
-      "7df968f97557e781",
+      "0c38ca6226a32a6b",
       "craft",
-      6571
+      6574
      ],
      "brand-voice-messaging.md": [
       "Playbook: define brand voice and the messaging...",
@@ -20292,9 +20292,9 @@
      "brief-a-creator.md": [
       "Playbook: brief a creator and review the delivery",
       "Verified: 2026-12-10",
-      "e405b9a08d26d53b",
+      "dea4b4ce935fd3c8",
       "craft",
-      11671
+      11674
      ],
      "client-presentation.md": [
       "Playbook: present creative and handle subjectiv...",
@@ -20320,9 +20320,9 @@
      "creative-crisis.md": [
       "Playbook: a creative error goes live (the first...",
       "Verified: 2026-12-11",
-      "a6cc7a1406168a59",
+      "f413329c4484e966",
       "craft",
-      7409
+      7406
      ],
      "creative-direction.md": [
       "Playbook: develop campaign concepts and creativ...",
@@ -20355,9 +20355,9 @@
      "pitch-and-defend-an-idea.md": [
       "Playbook: pitch and defend an idea",
       "Verified: 2026-12-10",
-      "3168aac75b44082c",
+      "921f012ac5bb3ce1",
       "craft",
-      9356
+      9440
      ],
      "production-direction.md": [
       "Playbook: direct production (shoots, art direct...",
@@ -20383,9 +20383,9 @@
      "rights-clearance.md": [
       "Playbook: rights clearance",
       "Verified: 2026-12-06",
-      "c7a27a69ef087581",
+      "a999611314f401b6",
       "craft",
-      6681
+      6690
      ],
      "strategy-brand-review.md": [
       "Playbook: review the brand direction of a marke...",
@@ -20412,9 +20412,9 @@
     "review-kits.md": [
      "Review kits: what the creative director (Opus)...",
      "Verified: 2026-12-16",
-     "7a46055d920161d3",
+     "8cb198d3c93f6198",
      "craft",
-     5314
+     5317
     ],
     "sources.md": [
      "Sources",
@@ -20470,9 +20470,9 @@
     "tools.md": [
      "Tools the Creative Director operates",
      "Verified: 2026-12-06. Features and limits chang...",
-     "e3ef1d2bedc1ef9a",
+     "9e460c89d9343d11",
      "craft",
-     4873
+     4876
     ],
     "uae.md": [
      "The UAE angle for the Creative Director",
@@ -24672,16 +24672,16 @@
     "SKILL.md": [
      "Gemini",
      "Gemini is used for one thing: a Gemini Flash no...",
-     "509a777160a05104",
+     "6cd59e37d552d754",
      "craft",
      4602
     ],
     "boundaries.md": [
      "What Gemini is not used for",
      "Verified: 2026-12-20. The single statement of t...",
-     "ba9a45844158f6aa",
+     "7aa3888728b63fb2",
      "craft",
-     1016
+     1007
     ],
     "errors-and-recovery.md": [
      "Errors and recovery",
@@ -25165,9 +25165,9 @@
       "index.md": [
        "Unit D35 library: vector animation and code-ren...",
        "Read this when a brief asks for an animated ico...",
-       "9ce327f135cbe344",
+       "dd5bf1a2fa5d4ad2",
        "studies",
-       701
+       685
       ],
       "vector-animation-lottie.md": [
        "Vector animation: Lottie and dotLottie",

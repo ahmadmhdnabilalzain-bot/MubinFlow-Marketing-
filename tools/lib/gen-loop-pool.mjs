@@ -50,6 +50,15 @@ export function openPool(job, root = ROOT, cfg = {}) {
   return { services, segments };
 }
 
+/** The pool of `services` as one block of text and its segments (id and
+ * sha), for a site that puts it into a writer's and a judge's context. */
+export function poolBlock(services, cfg = {}, root = ROOT) {
+  const p = openPool({ id: "block", services }, root, cfg);
+  return { segments: p.segments.map((s) => ({ id: s.id, sha: s.sha })),
+    text: p.segments.map((s) => `## segment ${s.id}\n${s.text}`)
+      .join("\n\n") };
+}
+
 /** The real pool: the rules segment of each named service, whole. */
 function openReal(services, root) {
   const segments = services.flatMap((svc) => segmentsFor(svc, "all",

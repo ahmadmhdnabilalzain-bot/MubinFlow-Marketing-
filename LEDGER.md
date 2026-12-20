@@ -8432,3 +8432,10 @@ The owner's words are in
   of 4uf is sent from the owner's existing Microsoft mailbox, linked
   by the owner himself later; its address is never written in the
   repository. Until it is linked, mail stays queued in the outbox.
+- **4uh** (2026-12-20) Owner, on the ledger: "if there are
+  contradicting stuff that we updated them later, then you can remove
+  the old version of it." Rule: when a later entry replaces an earlier
+  one, the earlier one is removed from LEDGER.md (git history keeps
+  it), and the ledger holds only rules in force; the lead's technical
+  readings and history move out of it to docs/. The owner's own words
+  are never changed.

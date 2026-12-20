@@ -211,7 +211,7 @@ reads it.
   only after the licence check and with the paid-partnership label.
 - English-speaking residents: English copy written natively, a mixed
   cast.
-Each Arabic version carries the Arabic editor's dated line. The Gulf
+Each Arabic version carries the Arabic gate record (4me). The Gulf
 reader checks the Emirati version; the English version is read by the
 copywriter's own checks.
 

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3e402b5faf",
+   "hash":"2412623410",
    "tags":[
    "frameworks","reads","playbooks","briefs","review","client","creative",
    "signing"
@@ -25,7 +25,7 @@
   ]},
   {"file":
    "review-kits.md",
-   "hash":"5b2b34972d",
+   "hash":"3d1773d296",
    "tags":[
    "creative-director","frameworks","taste","skills","tokens",
    "critique-method","great-visual","gulf-cliches"
@@ -223,14 +223,14 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"c5cb42814d",
+   "hash":"ff5f5b2182",
    "tags":[
    "arabic","tools","fonts","review","asset","check","pitfall","text"
   ],"sections":[
    [1,1,"Tools the Creative Director operates"],
    [6,2,"Design and whiteboard"],
    [26,2,"Asset libraries"],
-   [37,2,"AI generators"],
+   [37,2,"smart generators"],
    [51,2,"Review and annotation"],
    [60,2,"Checkers"],
    [72,2,"What an API lets a program do"],
@@ -275,17 +275,17 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"8a9ee9f8f4",
+   "hash":"583a8ce7db",
    "tags":[
-   "arabic","name","claims","artifacts","date","every","frameworks",
-   "line"
+   "arabic","name","claims","artifacts","every","frameworks","asset",
+   "dates"
   ],"sections":[
    [1,1,"Checklist: pre-handoff (artifacts you produce)"],
    [7,2,"All artifacts"],
-   [37,2,"Creative brief"],
-   [61,2,"Creative direction"],
-   [72,2,"Brand guidelines"],
-   [79,2,"Review decision"]
+   [36,2,"Creative brief"],
+   [60,2,"Creative direction"],
+   [71,2,"Brand guidelines"],
+   [78,2,"Review decision"]
   ]},
   {"file":
    "review-agency-recommendation.md",
@@ -303,7 +303,7 @@
   ]},
   {"file":
    "review-bar.md",
-   "hash":"58ecd06099",
+   "hash":"9d8749c98e",
    "tags":[
    "brand","hook","arabic","copy","proof","restraint","every","piece"
   ],"sections":[
@@ -327,9 +327,9 @@
   ]},
   {"file":
    "signoff-review.md",
-   "hash":"d86855d96e",
+   "hash":"88178c1ab9",
    "tags":[
-   "file","arabic","every","check","failed","field","piece","reviewed"
+   "file","arabic","every","check","failed","field","piece","record"
   ],"sections":[
    [1,1,"Checklist: sign-off (others' work)"],
    [7,2,"Must pass"],
@@ -521,9 +521,9 @@
   ]},
   {"file":
    "wadi-home-crisis.md",
-   "hash":"4dd4d7f1d3",
+   "hash":"d56bcaa8cc",
    "tags":[
-   "arabic","word","assets","method","editor","other","check","comments"
+   "arabic","word","assets","method","other","record","check","comments"
   ],"sections":[
    [1,1,"Example: Wadi Home, a generated image goes live (fictio…"],
    [16,2,"1. The clock, from 08:45"],
@@ -552,7 +552,7 @@
   ]},
   {"file":
    "ad-format-library-2.md",
-   "hash":"28b89fe5d4",
+   "hash":"71e3960df0",
    "tags":[
    "format","real","review","offer","compliance","file","fits","judgment"
   ],"sections":[
@@ -583,7 +583,7 @@
   ]},
   {"file":
    "ad-rejections.md",
-   "hash":"fcfbe3ac23",
+   "hash":"87a3031a4a",
    "tags":[
    "replace","judgment","real","client","fake","read","rule","name"
   ],"sections":[
@@ -599,10 +599,10 @@
   ]},
   {"file":
    "ai-asset-direction.md",
-   "hash":"070f0bbb8e",
+   "hash":"2c89c52a21",
    "tags":[
-   "shots","real","attempts","content","tool","generated","arabic",
-   "checks"
+   "shots","real","smart","attempts","content","tool","generated",
+   "arabic"
   ],"sections":[
    [1,1,"Directing and signing off smart-made assets"],
    [5,2,"When to use it"],
@@ -615,7 +615,7 @@
    [111,2,"The generated-footage fault gate"],
    [147,2,"A rework policy"],
    [163,3,"Class a shot from the team's own data"],
-   [187,2,"Directing AI video"],
+   [187,2,"Directing smart video"],
    [194,2,"When the standard move is wrong"],
    [201,2,"Failure modes"],
    [211,2,"Choosing"],
@@ -642,7 +642,7 @@
   ]},
   {"file":
    "campaign-systems.md",
-   "hash":"2a9bd7a28c",
+   "hash":"a527b3976a",
    "tags":[
    "idea","assets","text","variants","arabic","fixed","versions","rules"
   ],"sections":[
@@ -793,7 +793,7 @@
   ]},
   {"file":
    "cultural-sensitivity.md",
-   "hash":"f55a82fd4c",
+   "hash":"7f246a5cc4",
    "tags":[
    "national","client","flag","ramadan","shows","symbols","avoid","rules"
   ],"sections":[
@@ -871,7 +871,7 @@
   ]},
   {"file":
    "handling-client-notes.md",
-   "hash":"e90e7487c0",
+   "hash":"140352168e",
    "tags":[
    "notes","brief","move","rounds","change","client","date","line"
   ],"sections":[
@@ -886,13 +886,13 @@
    [125,2,"Weak notes and what to do"],
    [154,2,"Protect the idea in three places"],
    [163,2,"Control the number of rounds"],
-   [177,3,"After the counted rounds"],
-   [191,2,"Worked example: Sahaab Skin Clinic (fictional)"],
-   [204,2,"What to check first when notes keep coming back"],
-   [213,2,"Failure modes"],
-   [220,2,"Choosing"],
-   [234,2,"What the sources add, read 14 Dec 2026"],
-   [241,2,"More traps"]
+   [178,3,"After the counted rounds"],
+   [192,2,"Worked example: Sahaab Skin Clinic (fictional)"],
+   [205,2,"What to check first when notes keep coming back"],
+   [214,2,"Failure modes"],
+   [221,2,"Choosing"],
+   [235,2,"What the sources add, read 14 Dec 2026"],
+   [242,2,"More traps"]
   ]},
   {"file":
    "hero-film-craft.md",
@@ -1035,7 +1035,7 @@
   ]},
   {"file":
    "ownable-idea-and-hero-story.md",
-   "hash":"b2c5ec5ec3",
+   "hash":"743d067ae8",
    "tags":[
    "test","work","device","hero","idea","story","turn","brand"
   ],"sections":[
@@ -1090,46 +1090,45 @@
   ]},
   {"file":
    "production-budgets.md",
-   "hash":"298d5202df",
+   "hash":"0dec00a9ab",
    "tags":[
-   "budgets","line","client","costly","location","real","refused",
-   "talent"
+   "plan","scope","budgets","client","location","real","refused","effort"
   ],"sections":[
    [1,1,"Production budgets: where money shows on screen"],
    [3,2,"When to use it"],
    [8,2,"Where money shows"],
-   [25,2,"Pricing"],
-   [42,2,"Quote review"],
-   [53,2,"Splitting a hero budget (worked)"],
-   [67,2,"Cutting a budget"],
-   [90,3,"A refused cut stays in the totals"],
-   [108,2,"The small budget"],
-   [114,2,"Where money does not show"],
-   [120,2,"When the standard move is wrong"],
-   [129,2,"Worked mini-example (Daleel Home Care)"],
-   [137,2,"Failure modes"],
-   [145,2,"Choosing"],
-   [161,2,"What the sources add, read 14 Dec 2026"],
-   [170,2,"More traps"]
+   [25,2,"Scope, not price"],
+   [40,2,"Scope review"],
+   [51,2,"Splitting a hero effort (worked)"],
+   [61,2,"Cutting a budget"],
+   [83,3,"A refused cut stays in the totals"],
+   [99,2,"The small budget"],
+   [104,2,"Where money does not show"],
+   [110,2,"When the standard move is wrong"],
+   [118,2,"Worked mini-example (Daleel Home Care)"],
+   [126,2,"Failure modes"],
+   [134,2,"Choosing"],
+   [149,2,"What the sources add, read 14 Dec 2026"],
+   [157,2,"More traps"]
   ]},
   {"file":
    "production-quotes.md",
-   "hash":"c2bf0c4261",
+   "hash":"aa7eb36794",
    "tags":[
-   "line","contingency","open","quote","total","cropped","film","reserve"
+   "reserve","parts","scope","cropped","open","plan","width","cut-down"
   ],"sections":[
-   [1,1,"Production quotes: contingency base and savings that de…"],
+   [1,1,"Production scope: what drives effort, and what a droppe…"],
    [5,2,"When to use it"],
    [13,2,"Map"],
-   [20,2,"Contingency: apply it to the cost that can still move"],
-   [61,2,"A saving that depends on scope"],
-   [88,2,"A fixed budget carries its reserve first"],
-   [114,2,"Cut-downs cropped from a wider master"],
-   [145,2,"What to take to the client"],
-   [159,2,"Failure modes"],
-   [169,2,"Choosing"],
-   [184,2,"What the sources add, read 14 Dec 2026"],
-   [192,2,"More traps"]
+   [21,2,"Reserve: keep it for the part that can still move"],
+   [42,2,"A bundle that depends on scope"],
+   [57,2,"A fixed scope carries its reserve first"],
+   [68,2,"Cut-downs cropped from a wider master"],
+   [95,2,"What to take to the client"],
+   [107,2,"Failure modes"],
+   [115,2,"Choosing"],
+   [126,2,"What the sources add, read 14 Dec 2026"],
+   [134,2,"More traps"]
   ]},
   {"file":
    "ramadan-copy.md",
@@ -1265,7 +1264,7 @@
   ]},
   {"file":
    "sector-government.md",
-   "hash":"0f19f69a04",
+   "hash":"fa05cb3ca1",
    "tags":[
    "national","entity","service","official","policy","campaigns","date",
    "identity"
@@ -1303,7 +1302,7 @@
   ]},
   {"file":
    "sector-luxury.md",
-   "hash":"b43a062944",
+   "hash":"efabfde219",
    "tags":[
    "luxury","house","arabic","branded","products","craft","discount",
    "gift"
@@ -1388,24 +1387,23 @@
   ]},
   {"file":
    "small-budget-ideas.md",
-   "hash":"0623032422",
+   "hash":"e63479305f",
    "tags":[
-   "trays","spend","margin","cent","target","break-even","budget",
-   "orders"
+   "trays","spend","target","cent","budget","break-even","first","orders"
   ],"sections":[
    [1,1,"Framework: a small budget, one idea, and the break-even"],
    [5,2,"When to use it"],
    [13,2,"The method"],
    [34,2,"Break-even from margin"],
-   [62,2,"The idea and six pieces (worked)"],
-   [82,2,"The half-day shoot"],
-   [94,2,"Budget (AED 6,000 spend of the 10,000 ceiling)"],
-   [110,2,"Four requests, four answers"],
-   [126,2,"Reading the result"],
-   [139,2,"Failure modes"],
-   [146,2,"Choosing"],
-   [161,2,"What the sources add, read 14 Dec 2026"],
-   [169,2,"More traps"]
+   [56,2,"The idea and six pieces (worked)"],
+   [76,2,"The half-day shoot"],
+   [88,2,"Spend shares"],
+   [104,2,"Four requests, four answers"],
+   [120,2,"Reading the result"],
+   [133,2,"Failure modes"],
+   [140,2,"Choosing"],
+   [155,2,"What the sources add, read 14 Dec 2026"],
+   [163,2,"More traps"]
   ]},
   {"file":
    "story-structures.md",
@@ -1757,7 +1755,7 @@
   ]},
   {"file":
    "creative-ethics.md",
-   "hash":"cc654d43ec",
+   "hash":"e26d282bf3",
    "tags":[
    "real","decline","date","offer","claim","method","rule","would"
   ],"sections":[
@@ -1765,7 +1763,7 @@
    [11,2,"What a top practitioner holds"],
    [16,2,"Method 1: the five-question screen"],
    [29,2,"Method 2: persuasion tools and their limits"],
-   [41,2,"Method 3: honest AI and picture"],
+   [41,2,"Method 3: honest smart and picture"],
    [47,2,"Method 4: the decline note"],
    [55,2,"Choosing"],
    [64,2,"Worked example"]
@@ -2012,16 +2010,16 @@
   ]},
   {"file":
    "studio-capacity.md",
-   "hash":"0bdb9e7805",
+   "hash":"80c5f05e45",
    "tags":[
-   "hours","weeks","lead","method","sellable","time","work","cent"
+   "hours","weeks","lead","method","time","work","cent","freelancer"
   ],"sections":[
    [1,1,"Creative department finance and capacity"],
    [10,2,"What a top practitioner holds"],
    [16,2,"Method 1: sellable hours"],
    [24,2,"Method 2: utilisation and the 85 line"],
    [31,2,"Method 3: Little's law for lead time"],
-   [39,2,"Method 4: price from cost"],
+   [39,2,"Method 4: size from effort"],
    [50,2,"Method 5: the say-no ladder"],
    [55,2,"Choosing"],
    [64,2,"Worked example"]
@@ -2126,9 +2124,9 @@
   ]},
   {"file":
    "playbook-route-for-brief.md",
-   "hash":"eaacab1d84",
+   "hash":"78d2cfdb52",
    "tags":[
-   "route","misfit","note","packs","brief","budget","chosen","first"
+   "route","budget","misfit","note","packs","brief","chosen","first"
   ],"sections":[
    [1,1,"Playbook: pick the route for a brief"],
    [5,2,"Trigger"],
@@ -2172,10 +2170,10 @@
   ]},
   {"file":
    "route-choice.md",
-   "hash":"f721bdf745",
+   "hash":"db831ddc6b",
    "tags":[
    "brief","route","framework","generation","production","choosing",
-   "read","exact"
+   "assets","exact"
   ],"sections":[
    [1,1,"Framework: choosing format, platform and production rou…"],
    [5,2,"When to use"],
@@ -2184,14 +2182,14 @@
    [57,2,"Starting points"],
    [65,2,"Depart"],
    [71,2,"Run here"],
-   [77,2,"Traps"],
-   [84,2,"Choosing"]
+   [76,2,"Traps"],
+   [83,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "brand-guidelines.md",
-   "hash":"c5c2c919e1",
+   "hash":"42528a0fba",
    "tags":[
    "arabic","assets","rule","guidelines","logo","frameworks","page",
    "weeks"
@@ -2232,7 +2230,7 @@
   ]},
   {"file":
    "brief-a-creator.md",
-   "hash":"afcf3735fd",
+   "hash":"3f562fe4fa",
    "tags":[
    "creator","brief","posting","claims","creator's","label","wording",
    "account"
@@ -2315,10 +2313,10 @@
   ]},
   {"file":
    "creative-crisis.md",
-   "hash":"9dbc8b227c",
+   "hash":"23d489fa64",
    "tags":[
-   "arabic","pass","statement","client","comments","check","client's",
-   "first"
+   "arabic","pass","statement","client","comments","record","check",
+   "client's"
   ],"sections":[
    [1,1,"Playbook: a creative error goes live (the first working…"],
    [5,2,"Trigger"],
@@ -2428,7 +2426,7 @@
   ]},
   {"file":
    "pitch-and-defend-an-idea.md",
-   "hash":"485242704a",
+   "hash":"4ab21ac1cd",
    "tags":[
    "client","idea","note","work","done","show","pitch","problem"
   ],"sections":[
@@ -2511,7 +2509,7 @@
   ]},
   {"file":
    "rights-clearance.md",
-   "hash":"87d26423ea",
+   "hash":"ee10214709",
    "tags":[
    "licence","consent","done","form","rights","signed","asset","music"
   ],"sections":[

@@ -2127,5 +2127,13 @@
   ],
   "why": "service mail from the owner's Microsoft mailbox, linked later",
   "note": "queued and reported until MICROSOFT_MAIL_LINKED; no address held"
+ },
+ {
+  "id": "4uh",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": "",
+  "why": "ledger keeps only rules in force; replaced entries removed",
+  "note": "test due: no entry stands that a later entry replaces"
  }
 ]

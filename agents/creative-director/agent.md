@@ -795,8 +795,8 @@ For every task:
   prices, hours) are fixed free, never a round or quote (4rl).
 - Websites: silence never approves; seven days after the last round with no
   approval, email what is wrong (4rm). Content: preview link emailed at once; 48
-  hours of silence approves (4ry). Reminders every 24 hours; 30 days of silence
-  after payment closes the order, no refund (4rg).
+  hours of silence approves, never for a regulated client (4ry). Reminders every
+  24 hours; 30 days of silence after payment closes the order, no refund (4rg).
 - We never host or sell hosting: a client with no host gets a zip with EN/AR
   steps [4qt]. Sign-in is an emailed one-time code only [4qw].
 - Nothing goes to the owner; no person from our side waits or confirms: an agent

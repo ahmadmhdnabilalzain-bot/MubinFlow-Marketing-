@@ -125,7 +125,7 @@ date read before acting.
 - Brand equity is a differential effect on response [S20500] and
   ISO 10668 fixes requirements, not one method [S20501]; a luxury
   client judges on desire and price protection, not on click lifts.
-- National symbols, leaders and AI likenesses need approval; keep them
+- National symbols, leaders and smart likenesses need approval; keep them
   out of luxury creative [S29][S30].
 
 ## Choosing

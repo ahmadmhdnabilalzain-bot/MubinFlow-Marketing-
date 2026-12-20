@@ -70,14 +70,24 @@ const NO_HOST = alt(['\\b(never|do not|don\'t|does not|cannot|no)\\b'
 
 const ROUND = '(extra|additional|further|third)\\s+(round|revision|change)s?';
 const QUOTE = alt([
-  '\\b(send|give|provide|prepare|share|issue|make)\\w*\\s+(you\\s+)?'
+  '\\b(send|give|provide|prepare|share|issue)\\w*\\s+you\\s+'
     + '(a\\s+|the\\s+|an\\s+)?(quote|quotation|estimate|price)\\b',
+  '\\b(we|i)\\s+(will\\s+|can\\s+|shall\\s+)?(send|give|provide|prepare'
+    + '|share|issue|make)\\w*\\s+(a\\s+|the\\s+|an\\s+)?(quote|quotation'
+    + '|estimate)\\b',
   `\\b${ROUND}\\b[^.\\n]*\\b(fee|cost|charge|quote|aed|paid|billed)\\b`,
   `\\b(quote|charge|fee)\\b[^.\\n]*\\b${ROUND}`,
   'عرض (سعر|أسعار)', 'رسوم إضافية', 'تكلفة إضافية', 'تسعير']);
 
 const TRANSLIT = /م[ُ]?[بو]?[يو]ن[\s\u200c\u200d-]*ف?لو|موبين|ميوبن/;
-const BRAND = /mubin\s*flow(?![\w.@/-])/gi;
+const BRAND = /mubin\s*flow(?![\w@/-]|\.[a-z])/gi;
+
+/** Every pattern of the gate, as source and flags: the one source of the
+ * TypeScript copy (tools/gen-owner-terms.mjs writes it). */
+export const PATTERNS = Object.fromEntries(Object.entries({
+  NEG_EN, NEG_AR, POST, TOPIC, COME_BACK, FIGURE, DISCOUNT, HEDGE, HINT,
+  MONEY, VAT, VAT_FACT, HOST, HOST_OFFER, NO_HOST, QUOTE, TRANSLIT, BRAND,
+}).map(([k, re]) => [k, { source: re.source, flags: re.flags }]));
 
 const hit = (id, term, line) => ({ id, term, line: line.trim() });
 const postFault = (l) => plain(l, POST);
@@ -111,7 +121,12 @@ const TERMS = [
   ['4qt', 'we never host: no hosting offer or cost', hostFault],
   ['4rq', 'no quote or charge for extra rounds or changes', quoteFault],
 ];
-const BRAND_TERM = 'the brand is written "MubinFlow - <Product>" in Latin';
+export const BRAND_TERM = 'the brand is written "MubinFlow - <Product>"'
+  + ' in Latin';
+
+/** The terms and the words each is refused with. */
+export const TERM_TEXTS = [...TERMS.map(([id, term]) => [id, term]),
+  ['4sv', BRAND_TERM], ['4pu', BRAND_TERM]];
 
 /** The lines of a draft: each line, split again at the end of a
  * sentence, so one sentence is the offending line. */

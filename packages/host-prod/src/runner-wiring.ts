@@ -122,9 +122,21 @@ export async function askOf(env: Env): Promise<Ask | null> {
   if (u.readCap(dir) === null) {
     u.writeCap(dir, Number(env.MARKETING_SEARCH_CAP_USD ?? "1"));
   }
-  return ({ role, system, task }) => u.withUsage({ job, step: role, role,
-    service: "website", root }, async () => (await c.claudeAsk({
-    model: "claude-sonnet-5-5", system, task })).text) as Promise<string>;
+  const g = await import(pathToFileURL(path.join(REPO,
+    "tools/lib/gen-loop-ports.mjs")).href) as { generateWith: (j: unknown,
+    a: (c: Record<string, unknown>) => Promise<unknown>) =>
+    Promise<{ held: boolean; content: string }> };
+  // a seat's text is a generation (LEDGER 4ty): the five-step loop; held
+  // (4ts) it stops at the draft and throws, so nothing is final
+  return async ({ role, system, task }) => {
+    const r = await g.generateWith({ id: `${job}:${role}`, kind: "text",
+      service: "seo", task: `${system}\n\n${task}` }, (q) =>
+      u.withUsage({ job, step: `${role}-${q.step}`, role, root }, () =>
+        c.claudeAsk({ ...q, model: q.model as string,
+          system: q.system as string, task: q.task as string })));
+    if (r.held) throw new Error("review held (4ts): the draft is not final");
+    return r.content;
+  };
 }
 
 /** The search orders of a client not yet whole, each with the moment

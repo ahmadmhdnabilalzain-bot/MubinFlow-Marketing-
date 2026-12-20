@@ -43,8 +43,10 @@ async function signIn(p: Page, email: string) {
   await p.waitForSelector("[data-testid=code-sent]");
   const note = await p.locator("[data-testid=scripted-code]").innerText();
   await p.fill("#code", /\d{6}/.exec(note)![0]);
-  await p.click("form:has(#code) button");
-  await p.waitForLoadState("networkidle");
+  await Promise.all([
+    p.waitForURL((u) => !u.pathname.startsWith("/sign-in")),
+    p.click("form:has(#code) button"),
+  ]);
 }
 
 describe("the owner's page for signing", () => {
@@ -65,7 +67,7 @@ describe("the owner's page for signing", () => {
       await signIn(p, OWNER);
       await p.goto(`${app.url}/sign/orders/${ID}`);
       await p.waitForSelector('[data-testid="order-confirm"]',
-        { timeout: 150_000 }).catch(async (e) => {
+        { timeout: 150_000 }).catch(async (e: unknown) => {
         await p.screenshot({ path: `${OUT}/failed-${name}.png` });
         throw new Error(`${e}\n${(await p.innerText("body")).slice(0, 400)}`);
       });

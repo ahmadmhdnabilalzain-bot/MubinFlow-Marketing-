@@ -4,7 +4,7 @@ Verified: 2026-12-06
 
 ## Trigger
 
-Any asset that contains stock, fonts, music, AI output, a recognisable
+Any asset that contains stock, fonts, music, smart output, a recognisable
 person, a third-party mark, an embedded work of art or a commissioned
 element. Run before client presentation of finished work, and again
 before it goes to the account manager for release.
@@ -17,7 +17,7 @@ asset's source log; client contracts.
 ## Steps
 
 1. **List every element.** Image, type, music, voice, icon, template,
-   footage, AI generation. Done when each has a source and a licence
+   footage, smart generation. Done when each has a source and a licence
    line in the asset's source log.
 2. **Stock.** Check the licence tier against the use. One major
    licence caps reproduction at 500,000 copies on the standard tier,
@@ -128,7 +128,7 @@ Thirty minutes for a standard social set; half a day for a shoot.
 
 ## Choosing
 
-- Licence by use: fits any asset with stock, fonts, music, AI output, a
+- Licence by use: fits any asset with stock, fonts, music, smart output, a
   person or a third-party mark. Near alternative, a general permission
   line: why not, stock and platform licences differ by use [S17][S45]
   [S19][S20][S46].
