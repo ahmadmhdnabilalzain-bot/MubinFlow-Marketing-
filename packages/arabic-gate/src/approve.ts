@@ -8,6 +8,7 @@
 import {
   marketingEngineFaults, marketingRewriteDrift,
 } from "./engine-checks";
+import type { MarketingKeptBrand } from "./brand-kept";
 import {
   parseReview, parseRewrite, reviewTask, rewriteTask,
   type RefFinding, type ReviewAnswer,
@@ -102,7 +103,7 @@ const hasArabic = (l: MarketingArabicLine) =>
 
 async function evaluate(n: number, all: readonly MarketingArabicLine[],
   drift: MarketingArabicFinding[], known0: readonly string[],
-  earlier: readonly string[],
+  kept: MarketingKeptBrand | undefined, earlier: readonly string[],
   d: MarketingApprovalDeps,
   now: () => string): Promise<{ round: Round; faults: Fault[];
   unreadable?: string }> {
@@ -114,7 +115,7 @@ async function evaluate(n: number, all: readonly MarketingArabicLine[],
       !known.has(norm(f.excerpt))) } : r);
   let k = 0;
   const ref = () => `F${++k}`;
-  const engine = [...marketingEngineFaults(lines), ...drift]
+  const engine = [...marketingEngineFaults(lines, kept), ...drift]
     .map((f) => tag(f, ref()));
   const tools = runs.map((r) => ({ tool: r.tool, ran: r.ran,
     ...(r.ran ? {} : { why: r.why }),
@@ -153,7 +154,9 @@ async function evaluate(n: number, all: readonly MarketingArabicLine[],
 export async function marketingArabicApproved(
   input: { subject: string; lines: readonly MarketingArabicLine[];
     /** Words the checkers may not judge, such as a brand's spelling. */
-    known?: readonly string[] },
+    known?: readonly string[];
+    /** A brand kept in Latin letters (LEDGER 4pu): no Arabic spelling. */
+    keptBrand?: MarketingKeptBrand },
   d: MarketingApprovalDeps,
 ): Promise<MarketingApprovalResult> {
   if (d.editor.model === d.second.model) {
@@ -168,7 +171,8 @@ export async function marketingArabicApproved(
   for (let n = 0; n <= MARKETING_ARABIC_MAX_REWRITES; n++) {
     let r;
     try {
-      r = await evaluate(n, lines, drift, input.known ?? [], earlier, d,
+      r = await evaluate(n, lines, drift, input.known ?? [], input.keptBrand,
+        earlier, d,
         now);
     } catch (e) {
       if (!(e instanceof SeatDown)) throw e;

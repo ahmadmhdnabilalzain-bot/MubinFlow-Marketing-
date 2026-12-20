@@ -11,6 +11,7 @@
 //   node tools/arabic-gate.mjs index    (write src/guide-records.ts)
 //   node tools/arabic-gate.mjs run <subject> --job INT-w-arabic
 //        --jobs-root <dir> [--out dir] [--log file] [--apply yes]
+//        [--brand name]   (the brand kept in Latin letters, LEDGER 4pu)
 // Subjects: a guide id, `common`, `plain`, or `messages:<file>:<prefix>`
 // (the strings of an apps/web messages file under a key prefix).
 import fs from "node:fs";
@@ -103,6 +104,9 @@ function applyAll(lines, changed) {
   }
 }
 
+/** The brand every platform text keeps in Latin letters (LEDGER 4pu). */
+export const PLATFORM_BRAND = "MubinFlow";
+
 async function run(subject, f) {
   const gate = await import(SRC("packages/arabic-gate/src/index.ts"));
   const lines = await linesOf(subject);
@@ -117,7 +121,9 @@ async function run(subject, f) {
     path.join(ROOT, "org/runtime.json"), "utf8")));
   const seat = (name, role, model) => gate.marketingClaudeSeat(name,
     { ...o, role }, model);
-  const r = await gate.marketingArabicApproved({ subject, lines, known }, {
+  const keptBrand = { name: f.brand ?? PLATFORM_BRAND };
+  const r = await gate.marketingArabicApproved({ subject, lines, known,
+    keptBrand }, {
     editor: seat("arabic-editor", "arabic-editor", rt.editor),
     second: seat("arabic-second", "arabic-editor", rt.second),
     writer: seat("writer", "copywriter", rt.editor),
@@ -150,6 +156,13 @@ const RECORDS = path.join(ROOT,
 const recordFile = (s) => path.join(RECORDS,
   `${s.replace(/[^a-z0-9.-]+/gi, "_")}.json`);
 
+/** A served line holding the brand in Arabic letters (LEDGER 4pu). */
+export async function keptProblems(gate, lines) {
+  return gate.marketingKeptBrandFaults(lines.map((l) => ({ id: l.id,
+    ar: l.ar })), { name: PLATFORM_BRAND }).map((x) => `${x.line}: ${
+    x.message}`);
+}
+
 /** Whether each filed record passes for the text now in the source. */
 async function verify() {
   const gate = await import(SRC("packages/arabic-gate/src/index.ts"));
@@ -161,7 +174,8 @@ async function verify() {
     const rec = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8"))
       : null;
     const why = rec === null ? ["no record"]
-      : gate.marketingArabicRecordProblems(rec, await linesOf(s));
+      : [...gate.marketingArabicRecordProblems(rec, await linesOf(s)),
+        ...await keptProblems(gate, await linesOf(s))];
     console.log(`${s}: ${why.length === 0 ? "PASS" : `NOT SERVED (${
       why.join("; ")})`}`);
     bad += why.length > 0;
