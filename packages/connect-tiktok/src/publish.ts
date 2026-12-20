@@ -172,6 +172,16 @@ async function settle(ctx: TtCtx, client: string, s: Session, p: Plan,
     + `publish id ${id}; repeat the call with the same key to look again`);
 }
 
+/** Where the AI label stands (the pages, read 2026-12-20): a direct
+ * film and either photo mode carry `is_aigc`; the draft-film page has
+ * no such field, so the holder must label that draft in TikTok. */
+export function aiLabelOf(p: Plan): "sent" | "holder-must-label"
+  | "not-asked" {
+  if (!p.aigc) return "not-asked";
+  return p.media === "video" && p.mode !== "direct"
+    ? "holder-must-label" : "sent";
+}
+
 /** Publishes one post. */
 export async function tiktokPublish(ctx: TtCtx, client: string,
   s: Session, _post: MarketingPost, p: Plan, steps: Steps):
@@ -185,5 +195,6 @@ export async function tiktokPublish(ctx: TtCtx, client: string,
   const st = await start(ctx, client, s, p, steps);
   if (!st.ok) return st;
   const out = await settle(ctx, client, s, p, st.publishId);
-  return out.ok ? marketingOk({ ...out, ...creatorNote }) : out;
+  return out.ok ? marketingOk({ ...out, ...creatorNote,
+    aiLabel: aiLabelOf(p) }) : out;
 }
