@@ -1,0 +1,7 @@
+order kestrel-bakery-2027-01-19-31d opened (organic-social, no package yet)
+[en] price step: AED 5,000.00 | AED 8,000.00
+[en] saved: Set up your content Tick where you want to post and give each handle. Every post is also shared as a story. Saved We have your choices. The next step is a short
+[en] pay button shown: true
+[en] checkout page: http://localhost:3144/checkout/hosted/scripted-session-1
+[en] checkout text: M English العربية Everything your business needs to be found and chosen. Payment page Scripted provider: no card is taken here. Amount: AED 8,000.00 Pay Fail the payment
+[ar] price step: AED 8,000.00

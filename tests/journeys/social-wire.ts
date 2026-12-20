@@ -3,8 +3,9 @@
 // chat run for real over the production store with the form record as
 // its social port (the agent's turns are recorded stand-ins, 4sm), and
 // the profile study run as the order's step over the ig-study package
-// (recorded pages stand in for Instagram). No price is kept (4ro); the
-// service replies to no one and runs no ad (4uo).
+// (recorded pages stand in for Instagram). The form keeps no price (4vf:
+// the order's package names it); the service replies to no one and runs
+// no ad (4uo).
 import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
 import { recordedSource } from "../../packages/ig-study/src";
 import { NOW, rig } from "../../packages/ig-study/tests/kit";

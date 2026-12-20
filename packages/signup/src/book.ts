@@ -13,6 +13,7 @@ import {
   marketingOk, marketingOpenJob, type MarketingBillingCapability,
   type MarketingStore,
 } from "@payroll/marketing/marketing";
+import { SOCIAL_CONTENT_SERVICE } from "./prices";
 
 export type Order = MarketingSignupOrder;
 export type Invoice = MarketingSignupInvoice;
@@ -55,6 +56,20 @@ export type TermsInput = {
   version: string; wording: string; by: { userId: string; name: string };
   at: string;
 };
+
+/** A new content order takes the package of the client's latest earlier
+ * content order, so a monthly renewal is priced as the first month was
+ * (LEDGER 4vf). Any other order is kept as it is. */
+async function withPackage(o: Order, orders: () => Promise<Order[]>):
+Promise<Order> {
+  if (o.service !== SOCIAL_CONTENT_SERVICE || o.package !== undefined) {
+    return o;
+  }
+  const last = (await orders())
+    .filter((x) => x.service === o.service && x.package !== undefined)
+    .sort((a, b) => a.createdAt < b.createdAt ? 1 : -1)[0];
+  return last?.package === undefined ? o : { ...o, package: last.package };
+}
 
 /** A lower-case UUID made from text, the same for the same text. */
 export function uuidOf(text: string): string {
@@ -105,9 +120,11 @@ export function storeBook(store: MarketingStore,
     orders: (c) => list(c, "signup-order"),
     async saveOrder(o) {
       const had = await get(o.client, "signup-order", o.id);
+      const to = had ? o : await withPackage(o, () => list(o.client,
+        "signup-order"));
       const r = had
-        ? await store.replace(o.client, "signup-order", o, had.version)
-        : await store.create(o.client, "signup-order", o);
+        ? await store.replace(o.client, "signup-order", to, had.version)
+        : await store.create(o.client, "signup-order", to);
       if (!r.ok) throw new Error(`order not kept: ${r.code}`);
     },
     async openJob(client, order, kind, title) {
