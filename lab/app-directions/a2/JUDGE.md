@@ -14,7 +14,7 @@ the recording. Score 1 to 5. Anything under 4 is fixed or named as a gap.
 | Iridescent light on metallic edges | 3 | Conic edge glide on the deck and a sheen on the rings. Metal reads weakly; needs a real environment reflection. |
 | 60 fps | 3 | Frame-stepped recording is exact 60. Live trace under throttle is in `perf/`. Software GL only. |
 | Ultra-clean big-tech reveal | 3 | Layout and type are clean. The picture content is the weak part. |
-| Octane-render finish | 3 | Real photographs now; glass reads well. Same bottle in all five, and the deck itself is not yet a lit object. |
+| Octane-render finish | 3 | Five different real-looking photographs and a plinth plate; the deck is now a lit object. Still centred, clean product shots. |
 
 ## Imagery
 
@@ -32,7 +32,9 @@ removed where there is no order to show (sign-in, help). Push-in is 300
 ms; the scene pauses when the tab is hidden; reduced motion and low-power
 devices get a still scene; pixel ratio is capped at 2; Arabic text is
 16 px or more at 1.7. `node tools/check-ui-bans.mjs lab/app-directions/a2`
-reports 0 breaches. Not done: the lit-object atmosphere around the deck.
+reports 0 breaches. The deck now floats above a real stone plinth with warm light behind it
+(photograph in the shader, with slight pointer parallax) and a warm
+lower rim on the glass edge, so it reads as a glass object in a room.
 
 ## Loop used
 

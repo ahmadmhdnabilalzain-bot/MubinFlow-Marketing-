@@ -1353,5 +1353,27 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4tt",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "pool index, search, rules by kind; tests green",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tu",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "segment map; orphan and entry tests",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

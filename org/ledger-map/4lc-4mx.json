@@ -2000,5 +2000,21 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: no judging now; bugs first"
+ },
+ {
+  "id": "4tt",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Pool index, search for every seat, rules by kind of work.",
+  "note": "Knowledge pool (W-POOL)."
+ },
+ {
+  "id": "4tu",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Sections and segments; seats open only what they need.",
+  "note": "Pool as a map (W-POOL)."
  }
 ]

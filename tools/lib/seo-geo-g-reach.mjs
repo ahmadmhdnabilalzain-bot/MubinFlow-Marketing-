@@ -83,8 +83,8 @@ export const slugs = (site) => indexable(site).flatMap((pg) => {
   return e;
 });
 
-const TRAP = rx(['^(sort|order|filter|orderby|month|year|date|day|view',
-  '|session|sid|calendar|cat|tag)']);
+const TRAP = rx(['^(sort|order|filter|orderby|month|year|date|day|view'
+  + '|session|sid|calendar|cat|tag)']);
 export const crawlTraps = (site) => site.pages.flatMap((pg) =>
   internalLinks(site, pg).flatMap((l) => {
     const q = new URL(l.url).searchParams;

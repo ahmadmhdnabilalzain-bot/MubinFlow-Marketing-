@@ -8306,3 +8306,24 @@ The owner's words are in
   included. The priority is bugs: every worker's unit is fixing
   failures and wiring, proved by tests and live runs, until the full
   check is green. Visual making stays paused (4tr).
+- **4tt** (2026-12-20) Owner, on agents missing knowledge others
+  hold: "what if you combine all the knowledge we have for everything
+  and kept it somewhere that its accesable by all agents. like a
+  knowledge pool" and "this we avoid the issue of missing knowledge
+  with some agents". Rule: one knowledge pool every agent can search
+  and read (all packs, standards and the taste library, indexed where
+  they live, never copied). Every rule that governs a kind of work is
+  given whole to every seat that makes or judges that kind, whatever
+  its role, so makers and the creative director share one set. A test
+  fails when any file is missing from the pool or any seat on a job
+  lacks a rule mapped to its kind (W-POOL).
+- **4tu** (2026-12-20) Owner, on the pool's shape: "that pool has to
+  be splitted into segments depending the sections it cover. it should
+  feel like an organized map where any agent can access what is needed
+  only instead of reading the whole pool". Rule: the pool (4tt) is a
+  map of sections and segments (for example design > logo > bans,
+  craft, taste, studies, references, review bar). Each segment has a
+  short entry saying what it holds and when to open it. A seat opens
+  the map, then only the segments its task needs; nothing loads the
+  whole pool. Every file sits in exactly one segment; a test fails on
+  an orphan file, an empty segment or a segment with no entry (W-POOL).

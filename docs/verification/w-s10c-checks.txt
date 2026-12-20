@@ -1,0 +1,7 @@
+$ node --test tools/seat-cost.test.mjs tools/run-budget.test.mjs tools/claude-uncapped.test.mjs tools/seat-work.test.mjs tools/usage-command.test.mjs tools/usage*.test.mjs tools/model-door.test.mjs tools/ledger-map.test.mjs tools/leftovers.test.mjs tools/reference-consumers.test.mjs
+# pass 165
+# fail 0
+$ node tools/check-lines.mjs
+line length ok (max 80)
+$ cd packages/worker-service && npx vitest run tests/support-answer.test.ts tests/support-hosts.test.ts
+      Tests  12 passed (12)

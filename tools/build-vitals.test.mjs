@@ -56,3 +56,29 @@ test('only an explicit off skips it', async () => {
   assert.deepEqual(await vitalsRefusals(rec, order,
     { SEO_GEO_VITALS: 'off' }), []);
 });
+
+test('the readiness check names a missing Lighthouse or Chromium', async () => {
+  const { missingTools } = await import('./lib/build-machine.mjs');
+  const { main } = await import('./build-machine-ready.mjs');
+  const none = missingTools({ PATH: '', CHROME_PATH: path.join(tmp, 'x') });
+  assert.deepEqual(none.map((m) => m.tool), ['LIGHTHOUSE_BIN',
+    'CHROME_PATH']);
+  const have = { LIGHTHOUSE_BIN: fakeLighthouse(1), CHROME_PATH:
+    process.execPath };
+  assert.deepEqual(missingTools(have), []);
+  const log = console.log;
+  const out = [];
+  console.log = (s) => out.push(s);
+  try {
+    assert.equal(main({ PATH: '', CHROME_PATH: path.join(tmp, 'x') }), 1);
+    assert.equal(main(have), 0);
+  } finally { console.log = log; }
+  assert.match(out.join('\n'), /MISSING LIGHTHOUSE_BIN/);
+});
+
+test('a build with no Lighthouse on the machine is refused by name',
+  async () => {
+    const r = await vitalsRefusals(rec, order, { PATH: '',
+      CHROME_PATH: process.execPath });
+    assert.match(r[0], /missing LIGHTHOUSE_BIN/);
+  });
