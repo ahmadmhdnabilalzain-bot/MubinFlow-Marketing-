@@ -116,3 +116,18 @@ fault: s/      .find((\[id, rx\]) => id !== current \&\& rx.test(words));/      
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
       Tests  2 failed | 4 passed (6)
 removed:       Tests  6 passed (6) 
+
+## F16 4rp: the host's call-back does not queue the start
+fault: s/    book, pay: chosen.port, supplier, now, onPaid }, body, sig);/    book, pay: chosen.port, supplier, now }, body, sig);/ in packages/host-prod/src/signup.ts
+     × the call-back of a paid service order puts the start unit, and a forged one does not 166ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 2 passed (3)
+removed:       Tests  3 passed (3) 
+
+## F17 4rp: the start unit does nothing
+fault: s/      const r = await w.startOrder(u.client, pay(u).order!);/      const r = { ok: true } as { ok: boolean; message?: string };/ in packages/host-prod/src/handlers.ts
+     × queues a start unit for a paid service order, once, and the worker runs it 1544ms
+     × with no order runner joined the kind ends as not connected, never as a failure 65ms
+     × the call-back of a paid service order puts the start unit, and a forged one does not 165ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+removed:       Tests  3 passed (3) 

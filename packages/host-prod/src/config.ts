@@ -174,6 +174,7 @@ export const DEFAULT_KINDS: readonly z.infer<typeof KindRow>[] = [
   { kind: "alert-pass", priority: 3, perClient: 1 },
   { kind: "grant-renewal", priority: 3, perClient: 2 },
   { kind: "payment-callback", priority: 6, perClient: 2 },
+  { kind: "website-order-start", priority: 6, perClient: 2 },
   { kind: "finish-act", priority: 3, perClient: 2 },
 ];
 

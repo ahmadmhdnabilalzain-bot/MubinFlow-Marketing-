@@ -12,6 +12,7 @@ export * from "./pdf";
 export * from "./gate";
 export * from "./prices";
 export * from "./pay-ask";
+export * from "./brief-confirmed";
 export * from "./callback";
 export * from "./flow";
 export * from "./tiers";

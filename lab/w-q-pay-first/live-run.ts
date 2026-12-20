@@ -5,6 +5,8 @@
 // and never stored), the real signed-event check, the real council
 // step of the host and the real flow tool. The price is set in a
 // temporary file for this run only: the product's own table is empty.
+// Stripe test mode only: made-up test keys (sk_test_, whsec_test_), no
+// live key anywhere.
 // Run: node --import tsx lab/w-q-pay-first/live-run.ts
 import { createHmac } from "node:crypto";
 import { spawnSync } from "node:child_process";
@@ -70,8 +72,9 @@ async function main() {
       : Promise.resolve(false) });
   const s = await flow.start("owner@example.test");
   if (!s.ok) throw new Error(s.message);
-  await flow.confirm(s.proof, proof.sent.at(-1)!.code);
-  const c = await flow.complete({ mobile: "0500000001",
+  const cf = await flow.confirm(s.proof, proof.sent.at(-1)!.code);
+  if (!cf.ok) throw new Error(`confirm: ${cf.code} ${cf.message}`);
+  const c = await flow.complete({ proof: s.proof, mobile: "0500000001",
     email: "owner@example.test", business: "Rimal Cafe",
     terms: texts.terms.version, privacy: texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
@@ -131,7 +134,9 @@ async function main() {
   const t = Math.floor(now().getTime() / 1000);
   const sig = (secret: string) => `t=${t},v1=${createHmac("sha256",
     secret).update(`${t}.${body}`).digest("hex")}`;
-  const deps = { book, pay: stripe, supplier, now };
+  const started: string[] = [];
+  const deps = { book, pay: stripe, supplier, now,
+    onPaid: async (o: { id: string }) => { started.push(o.id); } };
   say("wrong secret", await handleCallback(deps, body, sig("whsec_other")));
   say("order state", (await book.order(c.client, id))!.state);
 
@@ -141,6 +146,7 @@ async function main() {
   say("order", { state: paid.state, grossFils: paid.grossFils,
     invoice: paid.invoice });
   say("same event again", await handleCallback(deps, body, sig(HOOK)));
+  say("orders started by the verified payment (4rp, once)", started);
 
   console.log("\n--- 8. the concept step is now allowed");
   const ran = await council(job);

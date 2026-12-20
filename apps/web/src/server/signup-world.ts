@@ -93,6 +93,15 @@ async function open(k: HostKit) {
     supplier: SUPPLIER, texts, now, vatBp: AGENCY_VAT_BP,
     tiers: tiersOf(k, now), studyFee, prices,
     briefConfirmed: briefConfirmed(k), paymentsOn: () => paymentsOn() });
+  // LEDGER 4rp: a verified payment puts a unit that starts the order
+  // at once (the host's queue), so the concept run waits for no tick
+  const onPaid = async (order: { client: string; id: string;
+    service?: string | undefined }) => {
+    if (order.service === undefined || !k.prod) return;
+    await k.prod.queue.enqueue({ client: order.client,
+      kind: "website-order-start", key: `order:${order.id}`,
+      payload: { order: order.id } });
+  };
   return { flow, book, proof, texts, now, showAed, fromFils,
     /** Which provider takes the payment: said on the page. */
     provider: chosen.name, pending: scripted.pending,
@@ -109,7 +118,7 @@ async function open(k: HostKit) {
     progress: (client: string) => studyProgress(k.ports.store, client),
     /** The provider's call-back, verified and acted on once. */
     callback: (body: string, sig: string) => handleCallback({ book,
-      pay: chosen.port, supplier: SUPPLIER, now }, body, sig),
+      pay: chosen.port, supplier: SUPPLIER, now, onPaid }, body, sig),
     /** An invoice as a PDF: asked of the book, never from the URL. */
     async pdf(client: string, number: string) {
       const v = await book.invoice(client, number);
