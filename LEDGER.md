@@ -7574,3 +7574,41 @@ The owner's words are in
   - New dates for the six large ones (4nj, 4nk, 4nm, 4oa, 4nn to
     2027-01-15; 4nz to 2027-01-31). A debt may pass its added + 2
     limit only with `redatedBy` naming an owner entry in this ledger.
+- **4qm** (2026-12-20) Owner, on the five concept previews: "all
+  these concepts in terms of the text that is written are trash ...
+  What do you mean approved? ... imagine you go to Apple's website, or
+  ... any tech company that has a lot of solutions ... we are a
+  software solution companies that literally doing everything for
+  different sectors ... Quiet by Design, it's the best of them all,
+  but still it's shit ... Visuals are fine, but the text is horrible."
+  Rule: a landing headline, lead line and proof line read like a
+  leading software company's first screen: they say plainly what the
+  company offers and for whom (business software for UAE companies,
+  across sectors), never an inward slogan, a process word ("Approved."),
+  a language claim ("Arabic first") or a status line as the headline.
+  The visuals of the previews stand; the words are redone.
+- **4qn** (2026-12-20) Owner: "Not only redo only the [words] ... if I
+  am a client ... browsing this website ... I wouldn't understand this
+  is a tech company that has solutions for different sectors ... this
+  tech company ... is massive. This is literally the strongest, most
+  advanced tech company in the world ... with the solutions that I'm
+  going to finish ... a client ... doing another tech company ... will
+  be expecting something like really advanced, text-wise,
+  visuals-wise, everything ... I really need you to figure out why is
+  this happening ... if I open a new session that doesn't know
+  anything about my repo ... it will come with better options than
+  this. So what's going on here?" Rule: the mubinflow.ae concepts are
+  redone whole, not only their words: the site presents MubinFlow as
+  a major, advanced multi-sector software company; the positioning is
+  the owner's, registered in the order (4py); and for any client, the
+  concepts must beat what a fresh model with no repository knowledge
+  makes from the same site and brief.
+- **4qo** (2026-12-20) Owner: "I need a huge step up in the mentality
+  and how the agents are working ... This is nowhere near from being
+  the best marketing agency in the UAE ... I can name a lot of people,
+  a lot of agents, companies, even random chats that can do better
+  outputs than this ... I've injected so much ... and yet I'm getting
+  trash." Rule: the way agents make work changes, not one output:
+  quality of the idea and the craft comes first and is measured
+  against the best (leaders and a fresh model), and compliance rules
+  check the work after it is made instead of shaping it.

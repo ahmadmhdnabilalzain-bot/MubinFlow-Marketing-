@@ -1270,5 +1270,26 @@
    "test: 4ql: only an owner entry in the ledger may move a new rule's date"
   ],
   "why": "owner: rerun previews, build eight rules, redate six"
+ },
+ {
+  "id": "4qm",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: concept copy must read like a leading software company"
+ },
+ {
+  "id": "4qn",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: redo concepts whole; beat a fresh model"
+ },
+ {
+  "id": "4qo",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: quality first, measured against the best"
  }
 ]
