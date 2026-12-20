@@ -31,25 +31,32 @@ fs.writeFileSync(PRICES, JSON.stringify({ ...OWN, website: "2500.00",
   "paid-social": "1100.00" }));
 
 /** Stripe's session answer, the only outside call the journeys make. */
-const stripeHttp = async (r: { method: string; url: string }) => {
-  if (r.method === "POST" && r.url.endsWith("/v1/checkout/sessions")) {
-    return { status: 200, body: JSON.stringify({ id: "cs_test_1",
-      url: "https://checkout.stripe.test/cs_test_1" }) };
-  }
-  return { status: 404, body: "{}" };
+const stripeHttp = (fresh = false) => {
+  let n = 0;
+  return async (r: { method: string; url: string }) => {
+    if (r.method === "POST" && r.url.endsWith("/v1/checkout/sessions")) {
+      const id = fresh ? `cs_test_${++n}` : "cs_test_1";
+      return { status: 200, body: JSON.stringify({ id,
+        url: `https://checkout.stripe.test/${id}` }) };
+    }
+    return { status: 404, body: "{}" };
+  };
 };
 
 /** `social`: the production social machine joined, its seats scripted
  * at the seat boundary (no model call, no picture). */
 export async function world(o: { social?: boolean; ads?: AdsSeams;
   /** The scheduling door on, its network edge this stand-in. */
-  zernio?: Http } = {}) {
+  zernio?: Http;
+  /** A new Stripe session id for each checkout (a second order). */
+  freshSessions?: boolean } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const db = await freshDb();
   const clock = hand();
   const z = o.zernio;
-  const h = await host(db, { http: { stripe: stripeHttp }, now: clock,
+  const stripe = stripeHttp(o.freshSessions);
+  const h = await host(db, { http: { stripe }, now: clock,
     env: { ...ENV, ZERNIO_KEY: "zk_test_0001" } }, {
     secrets: { ...FULL.secrets, "stripe-hook": "HOOK",
       ...(z ? { "zernio-key": "ZERNIO_KEY" } : {}) },
