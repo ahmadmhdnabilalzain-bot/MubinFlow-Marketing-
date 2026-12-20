@@ -21,6 +21,8 @@ import * as say from "./schedule-order-texts";
 export type ContentPiece = Omit<SchedulePiece, "accountId" | "publishAt">
   & { caption: string; media?: MediaFile[] };
 export type ScheduleConfig = { profileId: string; platforms: string[];
+  /** The handle the client gave for each platform (lower case). */
+  handles: Record<string, string>;
   campaign: boolean; periodStart: string; periodDays: number;
   silenceHours: number | "never";
   agencyAccountIds: string[]; closed?: boolean };

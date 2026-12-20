@@ -15173,12 +15173,12 @@
   },
   {
    "id": "org/rival-gaps/social-campaigns.json",
-   "rules": 14,
+   "rules": 10,
    "kinds": "all",
    "words": [
-    "\"(never a regulated client's, never money). One reminder\", ",
-    "⏎ \"(never a regulated client's, never money). One ",
-    "reminder\","
+    "\"the client signed in to approve; silence never approves\", ",
+    "⏎ \"the client signed in to approve; silence never ",
+    "approves\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15189,7 +15189,7 @@
   },
   {
    "id": "org/rival-gaps/social-content.json",
-   "rules": 15,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "\"its sha256; we do not post (4gl).\" ⏎ \"its sha256; we do ",

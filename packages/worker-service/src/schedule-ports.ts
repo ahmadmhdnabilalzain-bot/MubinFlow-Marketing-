@@ -6,7 +6,8 @@
 // host hands in. Tests stand in for each door.
 import { createHash } from "node:crypto";
 import {
-  contentFingerprint, createZernio, fetchHttp, mediaFault, mediaNeedFault,
+  canonPlatform, contentFingerprint, createZernio, fetchHttp, mediaFault,
+  mediaNeedFault,
   sendsAiLabel, totalOf, zernioPlatform, type MediaFile,
   type CampaignApproval, type CampaignPlan, type Http, type Objective,
 } from "@payroll/marketing-connect-zernio";
@@ -20,6 +21,13 @@ import type { UnitGate } from "./spend-gate";
 import type { SocialRecord } from "./social-order-types";
 
 export const ORDERS = "schedule-order-config";
+
+/** The platforms the client ticked, with their handles, as the social
+ * content order's form keeps them (host-prod/src/social-form.ts). */
+export const FORM = "social-form";
+export type FormPlatforms = { platforms: { platform: string;
+  handle: string }[] };
+const bare = (h: string) => h.trim().replace(/^@/, "").toLowerCase();
 const PLANS = "schedule-campaign";
 const APPROVALS = "schedule-campaign-approval";
 
@@ -196,8 +204,14 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
       const sr = await d.records.get<SocialRecord>("social-order",
         keyOf(client, r.contentOrder));
       const shut = r.closed === true || sr?.closed === true;
+      const form = await d.records.get<FormPlatforms>(FORM,
+        keyOf(client, r.contentOrder));
+      const chosen = (form?.platforms ?? []).map((x) => ({
+        platform: canonPlatform(x.platform), handle: bare(x.handle) }));
       return { profileId: await profile(client, order),
-        platforms: r.platforms,
+        platforms: form ? chosen.map((x) => x.platform) : r.platforms,
+        handles: Object.fromEntries(chosen.map((x) => [x.platform,
+          x.handle])),
         campaign: r.campaign, periodStart: r.periodStart,
         periodDays: r.periodDays, silenceHours: rules.silenceHours,
         agencyAccountIds: d.settings.agencyAccountIds,
