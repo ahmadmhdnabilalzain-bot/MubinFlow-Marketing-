@@ -11691,6 +11691,52 @@
      "segment": "craft"
     }
    }
+  },
+  {
+   "match": "docs/references/website/rv-k-site-commerce.md",
+   "services": [
+    "logo-and-identity",
+    "website"
+   ],
+   "segment": "studies",
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "docs/references/seo-geo/rv-k-seo-fix.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "seo-geo"
+   ],
+   "segment": "studies",
+   "in": {
+    "seo-geo": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "docs/references/common/rv-k-roi-wording.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "docs/references/social-content/rv-k-roi.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "social-content"
+   ],
+   "segment": "studies",
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }

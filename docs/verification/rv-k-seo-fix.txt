@@ -1,0 +1,56 @@
+rv-k-seo-fix: live proof, 2026-12-20
+Unit: knowledge draft for seo-geo/craft, through ingest only (4uv).
+
+== 1. audit --full BEFORE ==
+check 1 coverage: PASS 0
+check 2 duplication: PASS 0
+check 3 scoping: PASS 0
+check 4 contradictions: PASS 0
+check 5 model call paths: PASS 0
+check 6 staleness: PASS 0
+check 7 owner rules: PASS 0
+check 8 door size: INFO website 105239 tokens; logo-and-identity 108496 tokens; social-content 115871 tokens; seo-geo 84325 tokens; social-campaigns 83260 tokens; ugc-photo-video 99680 tokens
+
+== 2. ingest dry run ==
+cache: website prefix changes at byte 406516 (406915 -> 406915 bytes)
+cache: logo-and-identity prefix changes at byte 419918 (420317 -> 420317 bytes)
+cache: seo-geo prefix changes at byte 322157 (322827 -> 322827 bytes)
+served: logo-and-identity, website, seo-geo
+cache kept for: social-content, social-campaigns, ugc-photo-video
+dry run: accepted: docs/references/seo-geo/rv-k-seo-fix.md -> seo-geo/craft
+audit before: {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+audit after:  {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+exit 0
+
+== 3. live ingest ==
+cache: website prefix changes at byte 406516 (406915 -> 406915 bytes)
+cache: logo-and-identity prefix changes at byte 419918 (420317 -> 420317 bytes)
+cache: seo-geo prefix changes at byte 322157 (322827 -> 322827 bytes)
+served: logo-and-identity, website, seo-geo
+cache kept for: social-content, social-campaigns, ugc-photo-video
+accepted: docs/references/seo-geo/rv-k-seo-fix.md -> seo-geo/craft
+audit before: {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+audit after:  {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+recorded in org/pool-ingests.json
+exit 0
+
+== 4. audit --full AFTER ==
+check 1 coverage: PASS 0
+check 2 duplication: PASS 0
+check 3 scoping: PASS 0
+check 4 contradictions: PASS 0
+check 5 model call paths: PASS 0
+check 6 staleness: PASS 0
+check 7 owner rules: PASS 0
+check 8 door size: INFO website 105239 tokens; logo-and-identity 108496 tokens; social-content 115871 tokens; seo-geo 84325 tokens; social-campaigns 83260 tokens; ugc-photo-video 99680 tokens
+
+== 5. ingest-check after ==
+pool ingests: every source is at the baseline or ingested
+
+== 6. maker call: open the new file through the door ==
+$ node tools/pool.mjs open seo-geo/craft | grep -A1 rv-k-seo-fix
+docs/references/seo-geo/rv-k-seo-fix.md (12 KB)
+  Playbook: applying search fixes through access... - Use when an audit has found faults and the clie...
+
+== 7. checks ==
+line length ok (max 80)

@@ -616,12 +616,12 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2743,
-   "bytes": 14569916
+   "files": 2745,
+   "bytes": 14591234
   },
   "logo-and-identity/studies": {
-   "files": 2240,
-   "bytes": 11139044
+   "files": 2243,
+   "bytes": 11172228
   },
   "social-content/studies": {
    "files": 2497,
@@ -656,8 +656,28 @@
    "bytes": 306478
   },
   "website/craft": {
-   "files": 1651,
-   "bytes": 10852284
+   "files": 1653,
+   "bytes": 10868750
+  },
+  "logo-and-identity/craft": {
+   "files": 886,
+   "bytes": 6084855
+  },
+  "social-content/craft": {
+   "files": 1545,
+   "bytes": 10224657
+  },
+  "seo-geo/craft": {
+   "files": 948,
+   "bytes": 6588655
+  },
+  "social-campaigns/craft": {
+   "files": 1628,
+   "bytes": 10800577
+  },
+  "ugc-photo-video/craft": {
+   "files": 1469,
+   "bytes": 9947992
   },
   "ugc-photo-video/studies": {
    "files": 981,
@@ -714,26 +734,6 @@
   "ugc-photo-video/rules": {
    "files": 26,
    "bytes": 191635
-  },
-  "logo-and-identity/craft": {
-   "files": 885,
-   "bytes": 6080255
-  },
-  "social-content/craft": {
-   "files": 1543,
-   "bytes": 10211158
-  },
-  "seo-geo/craft": {
-   "files": 946,
-   "bytes": 6571636
-  },
-  "social-campaigns/craft": {
-   "files": 1627,
-   "bytes": 10795977
-  },
-  "ugc-photo-video/craft": {
-   "files": 1468,
-   "bytes": 9943392
   },
   "website/taste": {
    "files": 93,
@@ -10790,6 +10790,15 @@
     ]
    },
    "references": {
+    "common": {
+     "rv-k-roi-wording.md": [
+      "Results wording for a small UAE client",
+      "Use whenever any agent writes a result, an esti...",
+      "edb3b8f8853e86c9",
+      "craft",
+      4600
+     ]
+    },
     "owner-concepts": {
      "gemini-five.md": [
       "The owner's benchmark: five concepts from a pla...",
@@ -10808,7 +10817,32 @@
       999
      ]
     },
+    "seo-geo": {
+     "rv-k-seo-fix.md": [
+      "Playbook: applying search fixes through access...",
+      "Use when an audit has found faults and the clie...",
+      "22541ef34ca81c54",
+      "studies",
+      12419
+     ]
+    },
+    "social-content": {
+     "rv-k-roi.md": [
+      "Playbook: what a small client can measure from...",
+      "Use when a small UAE client (a shop, a clinic,...",
+      "8b09d9fc691f4d0a",
+      "studies",
+      8899
+     ]
+    },
     "website": {
+     "rv-k-site-commerce.md": [
+      "Playbook: booking, enquiries, a blog and sellin...",
+      "Use when a small UAE business wants its own sit...",
+      "f47e787f8656f6ea",
+      "studies",
+      11866
+     ],
      "rv-k-site-story.md": [
       "Playbook: project story pages, a reel and index...",
       "Use when a client's own site must show their wo...",

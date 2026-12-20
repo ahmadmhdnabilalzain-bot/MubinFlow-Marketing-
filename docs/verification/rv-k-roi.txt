@@ -1,0 +1,93 @@
+rv-k-roi: live proof, 2026-12-20
+Unit: two knowledge drafts, through ingest only (4uv): the common
+results wording (--service common) and the social-content part.
+The brief names one draft; the common part is a second file in this
+unit's own namespace, because one ingest takes one file.
+
+== 1. audit --full BEFORE ==
+check 1 coverage: PASS 0
+check 2 duplication: PASS 0
+check 3 scoping: PASS 0
+check 4 contradictions: PASS 0
+check 5 model call paths: PASS 0
+check 6 staleness: PASS 0
+check 7 owner rules: PASS 0
+check 8 door size: INFO website 105239 tokens; logo-and-identity 108496 tokens; social-content 115871 tokens; seo-geo 84325 tokens; social-campaigns 83260 tokens; ugc-photo-video 99680 tokens
+
+== 2. dry run, common ==
+cache: website prefix changes at byte 406242 (406915 -> 406915 bytes)
+cache: logo-and-identity prefix changes at byte 419644 (420317 -> 420317 bytes)
+cache: social-content prefix changes at byte 446751 (447423 -> 447423 bytes)
+cache: seo-geo prefix changes at byte 322157 (322827 -> 322827 bytes)
+cache: social-campaigns prefix changes at byte 317960 (318633 -> 318633 bytes)
+cache: ugc-photo-video prefix changes at byte 384238 (384908 -> 384908 bytes)
+served: website, logo-and-identity, social-content, seo-geo, social-campaigns, ugc-photo-video
+cache kept for: none
+dry run: accepted: docs/references/common/rv-k-roi-wording.md -> common/craft
+audit before: {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+audit after:  {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+exit 0
+
+== 3. live ingest, common ==
+cache: website prefix changes at byte 406242 (406915 -> 406915 bytes)
+cache: logo-and-identity prefix changes at byte 419644 (420317 -> 420317 bytes)
+cache: social-content prefix changes at byte 446751 (447423 -> 447423 bytes)
+cache: seo-geo prefix changes at byte 322157 (322827 -> 322827 bytes)
+cache: social-campaigns prefix changes at byte 317960 (318633 -> 318633 bytes)
+cache: ugc-photo-video prefix changes at byte 384238 (384908 -> 384908 bytes)
+served: website, logo-and-identity, social-content, seo-geo, social-campaigns, ugc-photo-video
+cache kept for: none
+accepted: docs/references/common/rv-k-roi-wording.md -> common/craft
+audit before: {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+audit after:  {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+recorded in org/pool-ingests.json
+exit 0
+
+== 4. dry run, social-content ==
+cache: website prefix changes at byte 406516 (406915 -> 406915 bytes)
+cache: logo-and-identity prefix changes at byte 419918 (420317 -> 420317 bytes)
+cache: social-content prefix changes at byte 446751 (447423 -> 447423 bytes)
+served: logo-and-identity, website, social-content
+cache kept for: seo-geo, social-campaigns, ugc-photo-video
+dry run: accepted: docs/references/social-content/rv-k-roi.md -> social-content/craft
+audit before: {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+audit after:  {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+exit 0
+
+== 5. live ingest, social-content ==
+cache: website prefix changes at byte 406516 (406915 -> 406915 bytes)
+cache: logo-and-identity prefix changes at byte 419918 (420317 -> 420317 bytes)
+cache: social-content prefix changes at byte 446751 (447423 -> 447423 bytes)
+served: logo-and-identity, website, social-content
+cache kept for: seo-geo, social-campaigns, ugc-photo-video
+accepted: docs/references/social-content/rv-k-roi.md -> social-content/craft
+audit before: {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+audit after:  {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+recorded in org/pool-ingests.json
+exit 0
+
+== 6. audit --full AFTER ==
+check 1 coverage: PASS 0
+check 2 duplication: PASS 0
+check 3 scoping: PASS 0
+check 4 contradictions: PASS 0
+check 5 model call paths: PASS 0
+check 6 staleness: PASS 0
+check 7 owner rules: PASS 0
+check 8 door size: INFO website 105239 tokens; logo-and-identity 108496 tokens; social-content 115871 tokens; seo-geo 84325 tokens; social-campaigns 83260 tokens; ugc-photo-video 99680 tokens
+
+== 7. ingest-check after ==
+pool ingests: every source is at the baseline or ingested
+
+== 8. maker call: open the new files through the door ==
+$ node tools/pool.mjs open social-content/craft | grep -A1 rv-k-roi
+docs/references/common/rv-k-roi-wording.md (4 KB)
+  Results wording for a small UAE client - Use whenever any agent writes a result, an esti...
+docs/references/social-content/rv-k-roi.md (9 KB)
+  Playbook: what a small client can measure from... - Use when a small UAE client (a shop, a clinic,...
+$ node tools/pool.mjs open seo-geo/craft | grep -A1 rv-k-roi
+docs/references/common/rv-k-roi-wording.md (4 KB)
+  Results wording for a small UAE client - Use whenever any agent writes a result, an esti...
+
+== 9. checks ==
+line length ok (max 80)
