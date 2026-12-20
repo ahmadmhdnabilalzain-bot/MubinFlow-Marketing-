@@ -39,8 +39,17 @@ export function stateOf(order, floorReady = true) {
     step = order.approved ? (order.hosting ? 'launch' : 'hosting')
       : 'approve';
   }
+  // a maker's work is filed but not judged: the judging is held (4sm)
+  const made = list(order.records).some((r) => r.artifact === step
+    && r.kind === 'make') && !signed.includes(step);
+  if (made && PICTURES.includes(step)) {
+    return { step: 'ready-to-judge', of: step,
+      ahead: SEQUENCE.slice(SEQUENCE.indexOf(step) + 1) };
+  }
   const at = SEQUENCE.indexOf(step);
   return { step, ahead: at < 0 ? [] : SEQUENCE.slice(at + 1) };
 }
+const PICTURES = ['website-concept-pictures', 'website-visuals',
+  'website-design', 'website-motion'];
 const PICK_FOR = ['website-visuals', 'website-design', 'website-motion'];
 

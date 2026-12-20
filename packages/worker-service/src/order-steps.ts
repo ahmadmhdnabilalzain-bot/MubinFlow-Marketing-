@@ -40,6 +40,11 @@ export const AUTO_STEPS: Readonly<Record<string, Words & { days: number }>> =
 export const PAID_STEPS: readonly string[] = ["website-concept-pictures",
   "website-visuals", "website-design", "website-motion", "website-build"];
 
+/** Steps nobody takes yet (4sm): the maker's work is filed and waits
+ * for the judging the owner has held. No person, no client message. */
+export const HELD_STEPS: readonly string[] = ["ready-to-judge"];
+export const isHeldStep = (s: string) => HELD_STEPS.includes(s);
+
 export const isClientStep = (s: string) => s in CLIENT_STEPS;
 
 /** Days from now until the work in `steps` is done. */

@@ -1,0 +1,134 @@
+// The makers of the later steps (LEDGER 4lc, 4sm): stand-in seams, no
+// money. Dry by default, a MAKE record only, "ready to judge" after it.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { register } from 'tsx/esm/api';
+import {
+  GAPS, makersFor, PICTURE_MAKERS,
+} from './lib/website-makers.mjs';
+import { runBound } from './lib/website-steps.mjs';
+import { stateOf } from './lib/website-state.mjs';
+import { websiteOrderPort } from './lib/website-order-port.mjs';
+
+register();
+const { orderJobs } = await import(
+  '../packages/worker-service/src/website-order.ts');
+const { memoryRecords } = await import(
+  '../packages/worker-service/src/records.ts');
+const { queuedMessages } = await import(
+  '../packages/worker-service/src/client-messages.ts');
+const { SERVICE_DEFAULTS } = await import(
+  '../packages/worker-service/src/settings.ts');
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wm-'));
+const concept = { id: 'c1', centralIdea: 'one idea', palette: ['112233'],
+  layout: ['hero'], heroTreatment: 'glass', lookAndFeel: 'calm' };
+const docFile = path.join(dir, 'concept.json');
+fs.writeFileSync(docFile, JSON.stringify({ body: {
+  landingConcepts: [concept] } }));
+const base = (extra = {}) => ({ client: 'c', brand: { kind: 'existing' },
+  orderVersion: 1, signed: ['website-concept'], picks: [],
+  records: [{ artifact: 'council-record' }, { artifact: 'concept-preview' },
+    { artifact: 'website-concept', files: [docFile] }], ...extra });
+const put = (o) => {
+  const f = path.join(fs.mkdtempSync(path.join(dir, 'o-')), 'order.json');
+  fs.writeFileSync(f, JSON.stringify(o));
+  return f;
+};
+const png = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+const wm = path.join(dir, 'wm.png');
+fs.writeFileSync(wm, Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0]));
+const seams = (log, live = true) => ({ live, wordmark: wm,
+  ask: async (r) => { log.push(`ask:${r.model}`);
+    return { text: 'a prompt', costUsd: 0.1, model: 'm' }; },
+  image: async (r) => { log.push(`image:${r.prompt}`);
+    return { png, costUsd: 0.2 }; } });
+const flow = (file, log) => ({ main: async (argv) => {
+  log.push(argv[0]);
+  const o = JSON.parse(fs.readFileSync(file, 'utf8'));
+  o.records.push(JSON.parse(fs.readFileSync(argv[2], 'utf8')));
+  fs.writeFileSync(file, JSON.stringify(o));
+} });
+
+test('three picture makers, three named gaps', () => {
+  assert.deepEqual(PICTURE_MAKERS, ['website-concept-pictures',
+    'website-visuals', 'website-design']);
+  assert.deepEqual(Object.keys(GAPS), ['website-motion', 'website-build',
+    'floor-guidelines']);
+});
+
+test('dry by default: no model call, no image call', async () => {
+  const log = [];
+  const m = makersFor({ ...seams(log), live: false });
+  const f = put(base({ spend: { cap: 3 } }));
+  const r = await m['website-concept-pictures']({ order: JSON.parse(
+    fs.readFileSync(f, 'utf8')), file: f, jobNumber: 'j' });
+  assert.equal(r.ok, false);
+  assert.match(r.message, /dry/);
+  assert.deepEqual(log, []);
+});
+
+test('a named gap refuses and says why', async () => {
+  const m = makersFor({ live: true });
+  for (const s of Object.keys(GAPS)) {
+    const r = await m[s]({});
+    assert.equal(r.ok, false);
+    assert.match(r.message, /named gap/);
+  }
+});
+
+test('live (stand-ins): one make record, the png written, then held',
+  async () => {
+    const log = [];
+    const f = put(base({ spend: { cap: 3 } }));
+    const r = await runBound('website-concept-pictures', { file: f,
+      flow: flow(f, log), jobNumber: 'j', makers: makersFor(seams(log)) });
+    assert.equal(r.ok, true);
+    assert.deepEqual(log.map((x) => x.split(':')[0]),
+      ['ask', 'image', 'step']);
+    const o = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const rec = o.records.at(-1);
+    assert.equal(rec.kind, 'make');
+    assert.equal(rec.costUsd, 0.30000000000000004);
+    assert.ok(fs.existsSync(path.resolve(rec.files[0])));
+    assert.equal(stateOf(o).step, 'ready-to-judge');
+    assert.equal(stateOf(o).of, 'website-concept-pictures');
+  });
+
+test('the engine holds a made step: no message, no second run',
+  async () => {
+    const log = [];
+    const f = put(base({ spend: { cap: 3 } }));
+    const records = memoryRecords();
+    const e = { records, settings: SERVICE_DEFAULTS, owner: 't',
+      ports: { websiteOrders: websiteOrderPort('c', { c: f },
+        flow(f, log), false, makersFor(seams(log))) },
+      host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
+        store: { get: async () => ({ ok: false }),
+          acquireRunLease: async () => ({ ok: true }),
+          releaseRunLease: async () => ({ ok: true }) } } } };
+    const row = { id: 'website-order', every: 'order', hour: 0, what: '' };
+    const tick = (at) => orderJobs(e, row, 'c', at, 'Asia/Dubai');
+    const a = await tick('2026-12-07T04:00:00Z');
+    assert.equal(a.at(-1).state, 'held');
+    assert.equal(a.at(-1).slot, 'ready-to-judge');
+    const n = log.length;
+    const kinds = (await queuedMessages(records)).map((m) => m.kind);
+    await tick('2026-12-20T04:00:00Z');
+    assert.equal(log.length, n);
+    assert.equal((await queuedMessages(records)).map((m) => m.kind)
+      .filter((k) => k === 'reminder').length, kinds
+      .filter((k) => k === 'reminder').length);
+  });
+
+test('without a spend allowance the live maker never runs', async () => {
+  const log = [];
+  const f = put(base());
+  const r = await runBound('website-concept-pictures', { file: f,
+    flow: flow(f, log), makers: makersFor(seams(log)) });
+  assert.equal(r.code, 'not-connected');
+  assert.deepEqual(log, []);
+});

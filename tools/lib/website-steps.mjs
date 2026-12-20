@@ -61,6 +61,7 @@ export async function runBound(step, ctx) {
     `no maker is connected for ${step}`);
   const made = await make({ step, order, file, jobNumber,
     limits: limitsOf(order) });
+  if (made?.ok === false) return made;
   if (step === 'floor-guidelines') return made?.ok === false ? made
     : { ok: true };
   return fileMade(step, made, ctx);
