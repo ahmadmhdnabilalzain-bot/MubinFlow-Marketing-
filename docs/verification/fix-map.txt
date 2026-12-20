@@ -12,11 +12,26 @@ check 8 door size: INFO website 102654 tokens; logo-and-identity 109601 tokens; 
 
 AFTER (this branch, one build)
 check 2 duplication website: PASS 0
+check 2 duplication logo-and-identity: PASS 0
+check 2 duplication social-content: PASS 0
+check 2 duplication seo-geo: PASS 0
+check 2 duplication social-campaigns: PASS 0
+check 2 duplication ugc-photo-video: PASS 0
 check 2 duplication: PASS 0
 check 3 scoping website: FAIL 17
+check 3 scoping logo-and-identity: FAIL 40
+check 3 scoping social-content: FAIL 9
+check 3 scoping seo-geo: FAIL 17
+check 3 scoping social-campaigns: FAIL 12
+check 3 scoping ugc-photo-video: FAIL 17
 check 3 scoping: FAIL 112
 check 6 staleness: PASS 0
 check 7 owner rules website: PASS 0
+check 7 owner rules logo-and-identity: PASS 0
+check 7 owner rules social-content: PASS 0
+check 7 owner rules seo-geo: PASS 0
+check 7 owner rules social-campaigns: PASS 0
+check 7 owner rules ugc-photo-video: PASS 0
 check 7 owner rules: PASS 0
 check 8 door size: INFO website 101034 tokens; logo-and-identity 102127 tokens; social-content 110006 tokens; seo-geo 77431 tokens; social-campaigns 76575 tokens; ugc-photo-video 93422 tokens
 

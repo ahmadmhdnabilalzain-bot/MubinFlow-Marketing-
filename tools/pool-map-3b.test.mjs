@@ -68,11 +68,13 @@ test("5: the door strips them from a call of another service", () => {
 });
 
 test("5: app-design leaves the rules, video-sheets is a study", () => {
-  for (const v of ["website", "social-campaigns"]) {
-    assert.ok(!open(v, "rules").files.some((f) =>
-      f.path === "docs/standards/app-design.md"), v);
-    assert.ok(open(v, "studies").files.some((f) =>
-      f.path === "docs/standards/app-design.md"), v);
+  // our own app's look is the website's study alone (4qu, 4ui)
+  assert.ok(!open("website", "rules").files.some((f) =>
+    f.path === "docs/standards/app-design.md"));
+  assert.ok(open("website", "studies").files.some((f) =>
+    f.path === "docs/standards/app-design.md"));
+  for (const f of open("social-campaigns", "studies").files) {
+    assert.notEqual(f.path, "docs/standards/app-design.md");
   }
   for (const v of ["social-content", "ugc-photo-video"]) {
     assert.ok(!open(v, "rules").files.some((f) =>

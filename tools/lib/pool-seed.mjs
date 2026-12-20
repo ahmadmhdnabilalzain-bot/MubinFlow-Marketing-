@@ -53,7 +53,7 @@ const STANDARDS = [
   std("seo-geo-answer-blocks", [G, W], "rules"),
   std("product-policy", ALL, "rules"), std("quality-bar", ALL, "rules"),
   // our own app's look (4qu) leaves the website and campaigns rules
-  std("app-design", [W, C], "studies"),
+  std("app-design", [W], "studies"),
   std("creative-director-matrix-part-2", ALL, "rules"),
   // a sheet of how videos are studied, not a rule of the services
   std("video-sheets", [U, S], "studies"),
@@ -88,7 +88,7 @@ const STANDARDS = [
   std("judge-standards.md", ALL, "review-bar"),
   std("knowledge-pack", ALL, "craft"), std("external-skills", ALL, "craft"),
   std("fixture-clients", ALL, "studies"),
-  std("app-design-study", [W, C], "studies"),
+  std("app-design-study", [W], "studies"),
 ];
 
 const LIBRARY = [
