@@ -1576,7 +1576,8 @@
           "found": true,
           "calledBy": [
             "tools/lib/pre-make.mjs",
-            "tools/lib/preview-run.mjs"
+            "tools/lib/preview-run.mjs",
+            "tools/lib/rules-prompt-words.mjs"
           ],
           "runners": [
             "tools/asset-3d.mjs"

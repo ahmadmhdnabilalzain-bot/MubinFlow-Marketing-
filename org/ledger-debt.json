@@ -745,15 +745,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4rh",
-  "grade": "missing",
-  "unit": "formal-arabic",
-  "plan": "build the rule and a failing test; due on the lead's plan",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4rj",
   "grade": "missing",
   "unit": "stripe-only",
@@ -999,17 +990,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4sm",
-  "grade": "missing",
-  "unit": "acceptance",
-  "plan": "hold scoped to judge calls; test that judges refuse while held",
-  "files": [
-   "org/judging-hold.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4sn",
   "grade": "missing",
   "unit": "launch-gate",
@@ -1134,17 +1114,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4sz",
-  "grade": "missing",
-  "unit": "W-K3",
-  "plan": "check-ui-bans over lab/ and apps/ in npm run check",
-  "files": [
-   "tools/check-ui-bans.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4ta",
   "grade": "missing",
   "unit": "W-N3",
@@ -1229,17 +1198,6 @@
   "grade": "missing",
   "unit": "W-W3",
   "plan": "rival rows for Figma/ChatGPT apps marked exception; test",
-  "files": [
-   "org/rival-gaps/website.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4tj",
-  "grade": "missing",
-  "unit": "W-W3",
-  "plan": "template rival rows marked exception; no template output test",
   "files": [
    "org/rival-gaps/website.json"
   ],

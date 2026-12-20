@@ -1,3 +1,5 @@
+/* ui-bans-allow: mixed-greys -- the owner-approved look (LEDGER 4ei) mixes
+   warm paper with cool ink; changing it is the owner's call. */
 @import "tailwindcss";
 @import "../styles/app-tokens.css";
 @import "../styles/owner-theme.css";
@@ -138,3 +140,6 @@ html[lang="ar"] .tracking-tight, html[lang="ar"] .uppercase {
 .doc-body h2 { font-size: 1.15rem; font-weight: 600; margin-top: 1.6rem; }
 .doc-body h3 { font-size: 1rem; font-weight: 600; margin-top: 1.1rem; }
 .doc-body p, .doc-body li { max-width: 68ch; }
+
+/* A chosen text takes the brand mark, not the browser blue. */
+::selection { background: #0b6e63; color: #fff; }

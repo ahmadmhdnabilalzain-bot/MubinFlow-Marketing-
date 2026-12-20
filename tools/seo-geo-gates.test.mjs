@@ -12,9 +12,10 @@ import { NOW, ORIGIN, goodFiles, makeFetch, writeSite }
   from './lib/seo-geo-fixture.mjs';
 import { FAULTS_A } from './lib/seo-geo-faults.mjs';
 import { FAULTS_B, FAULTS_C } from './lib/seo-geo-faults-b.mjs';
+import { FAULTS_D } from './lib/seo-geo-faults-c.mjs';
 import { main } from './check-seo-geo.mjs';
 
-const FAULTS = { ...FAULTS_A, ...FAULTS_B, ...FAULTS_C };
+const FAULTS = { ...FAULTS_A, ...FAULTS_B, ...FAULTS_C, ...FAULTS_D };
 const run = (files, x = { config: {} }) => checkSeoGeo(writeSite(files),
   { origin: ORIGIN, lighthouse: x.lighthouse,
     config: { now: NOW, ...x.config } });
