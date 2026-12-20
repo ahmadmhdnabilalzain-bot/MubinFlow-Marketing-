@@ -63,7 +63,7 @@ test("F2 kappa: step, framework section, Router, example", () => {
 });
 
 test("F3 change price: step 6, example", () => {
-  has("playbooks/scope-and-change-orders.md", "Measure the change",
+  has("playbooks/scope-and-new-orders.md", "Measure the change",
     "the measure step (pricing is parked, 4qq)");
   has("examples/change-price-sharjah.md", "Parked under 4qq",
     "the example is marked parked");
@@ -72,13 +72,13 @@ test("F3 change price: step 6, example", () => {
 });
 
 test("F4 margin memo: steps 7 to 10, Router words, example", () => {
-  const f = "playbooks/scope-and-change-orders.md";
+  const f = "playbooks/scope-and-new-orders.md";
   has(f, "check row in the model", "memo step 7");
   has(f, "Dependency risk", "memo step 8");
   has(f, "One trigger", "memo step 9");
   has(f, "never split one piece of work into two orders", "memo step 10");
   routerLine(["margin memo", "order limit", "approval limit"],
-    "scope-and-change-orders");
+    "scope-and-new-orders");
   assert.ok(fs.existsSync(path.join(pack, "examples/margin-memo-ajman.md")),
     "examples/margin-memo-ajman.md (worked example) is missing");
 });

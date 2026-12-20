@@ -9,7 +9,7 @@ export const OK_RELEASERS = ['client', 'agent', 'show'];
 /** Steps parked by LEDGER 4qq (pricing and payment): not scanned. */
 export const PARKED_4QQ = [
   'apps/web/src/server/job-change.ts',
-  'packages/marketing/src/marketing/services/job-change-order.ts',
+  'packages/marketing/src/marketing/services/job-request-routing.ts',
   'packages/signup/',
   'packages/pay-stripe/',
   'apps/web/src/app/operator/orders/',

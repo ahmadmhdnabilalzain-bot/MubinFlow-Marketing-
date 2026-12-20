@@ -24,8 +24,8 @@ evidence; a fail blocks sending.
 ## Scope
 
 - [ ] Every deliverable has a count and frequency.
-- [ ] Two rounds with clear, workable feedback; a rework or new
-      direction is a new order, paid first (4qr).
+- [ ] Two rounds with clear, workable feedback; a new direction after the pick
+  is refused: the pick is locked (4rk) (4qr).
 - [ ] Assumptions and exclusions listed; media spend excluded.
 - [ ] Change control route (new order, the owner's price, paid first)
       attached.

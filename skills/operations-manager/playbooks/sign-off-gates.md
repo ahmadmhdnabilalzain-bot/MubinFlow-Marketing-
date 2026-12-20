@@ -5,7 +5,7 @@ developer submits a `landing-page-build` or `qa-report`; before the
 Operations Manager sends an `ops-review` or `sop` for sign-off.
 
 **Inputs:** the artifact; `landing-page-spec`, `measurement-plan`,
-`change-order` (scope, price or dates changed since the plan), capacity
+`request-routing` (scope, price or dates changed since the plan), capacity
 table, `task-log`, prior sign-off notes.
 
 **Output:** a sign-off note (own format): accepted or declined, failed

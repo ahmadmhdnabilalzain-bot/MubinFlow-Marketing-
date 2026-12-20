@@ -18,12 +18,12 @@ const DENIAL = new RegExp('\\b(?:no|never|not|nothing|refus\\w*|without|'
   + 'withdrawn|parked|history|was|were|once|old|earlier|replaced|'
   + 'cancell?ed|none|nobody|neither)\\b', 'i');
 /** Packs owned by another unit of work: reported, not failed. */
-export const OTHER_UNIT = [
-  'skills/copywriter/', 'skills/marketing-strategist/',
-  'skills/creative-director/', 'skills/brand-strategist/',
-];
+export const OTHER_UNIT = [];
 /** File or folder prefix -> reason a hit is kept (quoted history). */
 export const ALLOW = {
+  ['skills/marketing-strategist/examples/'
+    + 'creator-programme-rimal-roastery.md']:
+    'a creator\'s payment terms, a supplier cost, not our fee',
   'skills/community-manager/':
     'holding lines said in the client brand\'s voice by the client\'s own'
     + ' staff, never ours',
@@ -35,8 +35,6 @@ export const ALLOW = {
     'deleting live data stays the owner\'s decision (CLAUDE.md)',
   'skills/operations-manager/frameworks/flow-metrics.md':
     'release queue age: the client\'s own user releases',
-  'skills/document-shapes/service-update.json':
-    'a heading tied to the change-order artifact schema (engine unit)',
   'skills/web-developer/frameworks/gulf-commerce.md':
     'the client\'s own shop marks its orders paid, not us',
   ['skills/film-producer/library/money-development/'
@@ -74,6 +72,13 @@ export const RULESETS = {
     ['deposit-on-signing', /\bdeposit on (?:signature|signing)\b/i],
   ],
   '4qt': HOSTING.filter(([k]) => k !== 'arabic'),
+  '4rq': [
+    ['third-set', new RegExp('\\b(?:a )?(?:third|another three|further|'
+      + 'extra) (?:set|sets) of (?:concepts|five)\\b|\\bone more set\\b'
+      + '(?! of five is the last)', 'i')],
+    ['paid-round', new RegExp('\\b(?:pays? for|buys?|pay for|paid) '
+      + '(?:one |a )?(?:further|extra|third|more) rounds?\\b', 'i')],
+  ],
   '4qx': [
     ['mark-paid', new RegExp('\\bmark(?:s|ed|ing)? (?:it |the order |'
       + 'an order |as )?paid\\b', 'i')],
@@ -94,10 +99,7 @@ function walk(dir, out) {
 }
 const rel = (f) => f.split(path.sep).join('/');
 /** Rules skipped under a prefix: names that come from org data. */
-export const ALLOW_RULES = {
-  'agents/': { rules: ['change-order'],
-    why: 'artifact and action-class names come from org data (engine)' },
-};
+export const ALLOW_RULES = {};
 const ruleOk = (f, r) => Object.entries(ALLOW_RULES).some(
   ([k, v]) => rel(f).startsWith(k) && v.rules.includes(r));
 const allowed = (f) => Object.keys(ALLOW).some((k) => rel(f).startsWith(k));
@@ -149,6 +151,7 @@ for (const [id, label] of [
     + 'change order'],
   ['4qs', 'no pack or agent asks a deposit or part payment'],
   ['4qt', 'no pack or agent offers hosting by us'],
+  ['4rq', 'no pack or agent offers a third set or a paid further round'],
   ['4qx', 'no pack or agent has anyone mark paid or set a price by '
     + 'hand'],
 ]) {
@@ -170,6 +173,7 @@ test('4qp 4qr 4qt 4qx: planted violations are caught (the scan can fail)',
         + 'follows.',
       '4qs': 'The client pays a 50% deposit on signing.',
       '4qt': 'We host the site on our own hosting.',
+      '4rq': 'A third set of concepts follows the second set.',
       '4qx': 'The account manager can mark the order paid.',
     };
     for (const [id, text] of Object.entries(plant)) {
@@ -189,3 +193,50 @@ test('4qp: the allow list holds only files that exist, each with a reason',
       assert.ok(why.length > 10);
     }
   });
+
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8')
+  .replace(/\s+/g, ' ');
+export const TEACH = {
+  'skills/account-manager/frameworks/inside-an-order.md': [
+    /new pages and extra languages\*{0,2} are accepted inside the order/i,
+    /link to that service's own chat/i, /locked/i, /5 minutes/,
+    /No third set/i, /senior salesperson/i, /never use a round/i,
+    /EN and AR are always included/i, /No reply is drafted per case/i,
+  ],
+  'skills/copywriter/frameworks/site-text-we-write.md': [
+    /We write every word/i, /existing text is raw material/i,
+    /English and Arabic are always included/i,
+  ],
+};
+export const missing = (texts) => Object.entries(TEACH).flatMap(
+  ([f, res]) => res.filter((re) => !re.test(texts[f] ?? ''))
+    .map((re) => `${f}: ${re}`));
+
+test('4rk 4rn 4rq 4rr 4rs: the packs teach the order rules', () => {
+  const texts = Object.fromEntries(Object.keys(TEACH)
+    .map((f) => [f, read(f)]));
+  assert.deepEqual(missing(texts), []);
+  for (const pack of ['account-manager', 'copywriter']) {
+    assert.match(read(`skills/${pack}/SKILL.md`),
+      /inside-an-order|site-text-we-write/);
+  }
+  for (const pack of ['client-onboarding', 'web-developer',
+    'creative-director']) {
+    assert.match(read(`skills/${pack}/SKILL.md`), /inside-an-order/);
+  }
+});
+
+test('4rk 4rn 4rq 4rr 4rs: a framework missing a rule is caught', () => {
+  const texts = Object.fromEntries(Object.keys(TEACH)
+    .map((f) => [f, read(f).replace(/5 minutes/g, 'a while')]));
+  assert.ok(missing(texts).length);
+});
+
+test('4rk: no change-order artifact or id is left in org or shapes', () => {
+  for (const f of ['org/artifacts.json', 'org/lifecycle/planning.json',
+    'org/release-policy/account-manager.json']) {
+    assert.doesNotMatch(read(f), /change-order/);
+  }
+  assert.ok(!fs.existsSync(path.join(root,
+    'skills/document-shapes/change-order.json')));
+});

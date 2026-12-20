@@ -104,7 +104,7 @@ Operations never re-prices; it reports the gap with the method.
    scope, who delivers, or exit) and the top (what makes it work).
    Done when each client under the test line has a cause: scope creep
    first (see
-   [scope and new orders](../playbooks/scope-and-change-orders.md)),
+   [scope and new orders](../playbooks/scope-and-new-orders.md)),
    then workflow waste, then price at renewal.
 4. **Roll up to the agency.** Fees, delivery margin, overhead, net
    margin, revenue per head (humans only, AI agents counted apart),

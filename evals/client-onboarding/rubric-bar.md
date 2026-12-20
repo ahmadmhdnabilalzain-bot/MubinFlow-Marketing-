@@ -48,12 +48,12 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 ## Scenario B5
 - 0: agrees to the TikTok or counts nothing.
 - 1: refuses flatly.
-- 2: says the third change is a new round and TikTok is a change
+- 2: says the third change is a new round and TikTok is a new
   order.
 - 3: counts the rounds per post and language; identifies the TikTok as
   scope outside the grid; replies in the client's tone without
   agreeing; logs both; sends to the account manager's change method;
-  does not agree a price; the managing director signs a change order
+  does not agree a price; the managing director signs a new order
   before it goes to the client; offers to merge feedback into one list.
 
 ## Scenario B6

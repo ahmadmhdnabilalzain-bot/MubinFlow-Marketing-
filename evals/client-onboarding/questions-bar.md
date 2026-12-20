@@ -68,7 +68,7 @@ File: frameworks/scope-and-rounds.md
 Who prices a scope change and who signs it off?
 
 Expected: the account manager's scope-change method prices it; the
-managing director signs off every change order before the client
+managing director signs off every new order before the client
 sees it; onboarding logs and routes, never agrees in a message.
 
 File: frameworks/scope-and-rounds.md

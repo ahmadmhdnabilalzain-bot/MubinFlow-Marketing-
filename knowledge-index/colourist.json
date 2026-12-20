@@ -1073,10 +1073,9 @@
   ]},
   {"file":
    "client-review-session.md",
-   "hash":"d2b63eed93",
+   "hash":"beeb282a8a",
    "tags":[
-   "notes","look","client","record","version","account","client's",
-   "decision"
+   "notes","look","client","record","version","account","asks","client's"
   ],"sections":[
    [1,1,"Playbook: look review with the client"],
    [13,2,"Trigger"],
@@ -1084,12 +1083,12 @@
    [22,2,"Steps (prepare)"],
    [38,2,"Steps (after)"],
    [54,2,"After approval"],
-   [79,2,"Decision points"],
-   [87,2,"When two stakeholders give opposite colour notes"],
-   [111,2,"Quality gate"],
-   [116,2,"Failure modes"],
-   [122,2,"Worked example (fixture)"],
-   [130,2,"Choosing"]
+   [77,2,"Decision points"],
+   [85,2,"When two stakeholders give opposite colour notes"],
+   [109,2,"Quality gate"],
+   [114,2,"Failure modes"],
+   [120,2,"Worked example (fixture)"],
+   [128,2,"Choosing"]
   ]},
   {"file":
    "deliver-for-platforms.md",

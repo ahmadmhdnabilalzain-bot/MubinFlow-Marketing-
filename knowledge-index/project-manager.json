@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4177345f6a",
+   "hash":"6f6979f20c",
    "tags":[
    "read","playbooks","plan","frameworks","client","tasks","manager",
    "dates"
@@ -217,7 +217,7 @@
   ]},
   {"file":
    "daleel-project-plan.md",
-   "hash":"65407e7769",
+   "hash":"92729a75a0",
    "tags":[
    "account-manager","client","build","days","performance-lead","plan",
    "operations-manager","sign-off"
@@ -1032,7 +1032,7 @@
   ]},
   {"file":
    "change-control.md",
-   "hash":"3fb6e87517",
+   "hash":"44090e6292",
    "tags":[
    "change","date","costed","client","request","work","buffer","signed"
   ],"sections":[
@@ -1043,11 +1043,11 @@
    [64,2,"Decision points"],
    [81,2,"Who may instruct, which document wins, ambiguous reques…"],
    [112,2,"Approval matrix"],
-   [130,2,"Quality gate"],
-   [135,2,"Output"],
-   [141,2,"Failure modes"],
-   [149,2,"Effort"],
-   [154,2,"Choosing"]
+   [129,2,"Quality gate"],
+   [134,2,"Output"],
+   [140,2,"Failure modes"],
+   [148,2,"Effort"],
+   [153,2,"Choosing"]
   ]},
   {"file":
    "client-input-chasing.md",
@@ -1070,7 +1070,7 @@
   ]},
   {"file":
    "consolidate-feedback.md",
-   "hash":"cf1847a3f3",
+   "hash":"0d587f75dc",
    "tags":[
    "rounds","versions","brief","comments","account","batch","client",
    "date"
@@ -1351,7 +1351,7 @@
   ]},
   {"file":
    "scope-and-acceptance.md",
-   "hash":"52581061b7",
+   "hash":"c679d12813",
    "tags":[
    "acceptance","baseline","client","scope","reviewed","accepts",
    "against","assumptions"
@@ -1428,7 +1428,7 @@
   ]},
   {"file":
    "project-plan.md",
-   "hash":"7ba03a938a",
+   "hash":"585facc48f",
    "tags":[
    "yyyy-mm-dd","dates","agent","task","client","days","plan","start"
   ],"sections":[

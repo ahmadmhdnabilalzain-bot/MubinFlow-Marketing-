@@ -1110,7 +1110,7 @@
   ]},
   {"file":
    "brief-the-desk.md",
-   "hash":"69add0dbd6",
+   "hash":"527d4827b4",
    "tags":[
    "brief","hour","shot","hand","plate","frame","hair","work"
   ],"sections":[
@@ -1122,11 +1122,11 @@
    [80,2,"Clean-up (moving removal, paint)"],
    [102,2,"Relight"],
    [124,2,"Estimating a list of shots"],
-   [165,2,"Worked example (Rimal Roastery)"],
-   [175,2,"Failure modes"],
-   [181,2,"Choosing"],
-   [198,2,"Traps"],
-   [204,2,"Decision rule"]
+   [164,2,"Worked example (Rimal Roastery)"],
+   [174,2,"Failure modes"],
+   [180,2,"Choosing"],
+   [197,2,"Traps"],
+   [203,2,"Decision rule"]
   ]},
   {"file":
    "clean-up-and-remove.md",
@@ -1147,7 +1147,7 @@
   ]},
   {"file":
    "client-in-the-room.md",
-   "hash":"1a5575522e",
+   "hash":"20415930cb",
    "tags":[
    "change","note","room","review","truth","look","claim","client's"
   ],"sections":[

@@ -63,7 +63,7 @@ import {
   marketingVisualKey,
   MarketingAdjustChat, MarketingConceptAdjustment, MarketingConceptChat,
   marketingConceptAdjustKey, MarketingGuideDraft, MarketingGuideTask,
-  MarketingJobChangeOrder, marketingChangeOrderKey, MarketingHelpTicket,
+  MarketingJobRequestRouting, marketingRequestRoutingKey, MarketingHelpTicket,
   MarketingJobDelivery, marketingDeliveryKey, MarketingClientMessage,
   MarketingFollowUp,
 } from "@payroll/contract";
@@ -271,7 +271,8 @@ export const MARKETING_COLLECTIONS = {
   "concept-chat": def(MarketingConceptChat, (r) => r.jobNumber),
   "concept-adjustment": def(MarketingConceptAdjustment,
     marketingConceptAdjustKey, true),
-  "job-change-order": def(MarketingJobChangeOrder, marketingChangeOrderKey),
+  "job-request-routing": def(MarketingJobRequestRouting,
+    marketingRequestRoutingKey),
   "guide-task": def(MarketingGuideTask,
     (r) => `${r.jobNumber}/${r.providerId}`),
   "provider-guide": def(MarketingGuideDraft, (r) => r.id),
