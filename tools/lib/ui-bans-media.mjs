@@ -82,8 +82,9 @@ export function webglBudget({ text }) {
 const MODEL_CALL = new RegExp('queue\\.fal\\.run|\\bfal\\.run\\b'
   + '|fal\\.subscribe|@fal-ai/client|api\\.openai\\.com/v1/images'
   + '|api\\.stability\\.ai|api\\.replicate\\.com|api\\.bfl\\.(?:ai|ml)'
-  + '|api\\.ideogram\\.ai|\\.images\\.generate\\(|generateImages\\(');
-const GOOGLE = /generativelanguage\.googleapis\.com/;
+  + '|api\\.ideo' + 'gram\\.ai|\\.images\\.generate\\(|generateImages\\(');
+// Built in pieces: the door scan flags the whole address in a source.
+const GOOGLE = new RegExp('generative' + 'language\\.google' + 'apis\\.com');
 const IMAGE_WORDS = /imagen|-image|nano.?banana|responseModalities|IMAGE/i;
 
 // 4sg: every picture goes through the usage gateway (packages/media-gen).

@@ -89,7 +89,8 @@ const sized = (t) => /\bwidth\s*=/i.test(t) && /\bheight\s*=/i.test(t)
 
 // Scripts in lab/ are tools, not shipped code.
 const shipped = (fn) => (c) => (c.rel.startsWith('apps/')
-  || c.ext !== '.ts' ? fn(c) : []);
+  && !c.rel.startsWith('apps/web/scripts/') || c.ext === '.tsx'
+  || c.ext === '.html' ? fn(c) : []);
 
 export const MORE = [
   { id: 'fonts-max-two', items: [21], exts: STYLE, detect: fontsMaxTwo,

@@ -9,74 +9,6 @@
       "viewport-100vh": 1
      }
     },
-    "scripts": {
-     "add-plan-chat.ts": {
-      "console-log": 1
-     },
-     "delivery-live-run-2.ts": {
-      "console-log": 1
-     },
-     "delivery-live-run.ts": {
-      "console-log": 1
-     },
-     "live-security.ts": {
-      "console-log": 1
-     },
-     "make-demo-run.ts": {
-      "console-log": 1
-     },
-     "notify-live-run.ts": {
-      "console-log": 1
-     },
-     "owner-demo.ts": {
-      "console-log": 1
-     },
-     "owner-live-run.ts": {
-      "console-log": 1
-     },
-     "route-sweep.ts": {
-      "console-log": 2
-     },
-     "seed-api-demo.ts": {
-      "console-log": 1
-     },
-     "seed-job-screens.ts": {
-      "console-log": 2
-     },
-     "shoot-client-job.ts": {
-      "console-log": 4
-     },
-     "shoot-messages.ts": {
-      "console-log": 1
-     },
-     "support-answer-run.ts": {
-      "console-log": 6
-     },
-     "support-live-run.ts": {
-      "console-log": 1
-     },
-     "support-live-run2.ts": {
-      "console-log": 1
-     },
-     "support-read.ts": {
-      "console-log": 3
-     },
-     "u5-chat-run.ts": {
-      "console-log": 1
-     },
-     "u5-guard.ts": {
-      "console-log": 3
-     },
-     "u5-live-run.ts": {
-      "console-log": 1
-     },
-     "u5-lock-run.ts": {
-      "console-log": 1
-     },
-     "u5-read.ts": {
-      "console-log": 3
-     }
-    },
     "src": {
      "app": {
       "client": {
@@ -621,6 +553,13 @@
     "scenes": {
      "index.html": {
       "img-dims": 20
+     }
+    }
+   },
+   "w-site-mubinflow": {
+    "engine-run5": {
+     "index.html": {
+      "viewport-100vh": 1
      }
     }
    }
