@@ -34,6 +34,31 @@ test('html: the same rule on h1 and h2', () => {
   assert.deepEqual(answerBlockFaults('plain words, no headings'), []);
 });
 
+test('the first screen is exempt: 4 to 7 word headline, 20 to 35 lead', () => {
+  const head = 'Healthy smiles for the whole family';
+  const lead = w(27);
+  assert.deepEqual(answerBlockFaults(`# ${head}\n\n${lead}\n\n## Part\n\n`
+    + `${ok}`), []);
+  assert.deepEqual(answerBlockFaults(`<h1>${head}</h1><p>${lead}</p>`
+    + `<h2>Part</h2><p>${ok}</p>`), []);
+  // planted: a heading after the first screen still needs its block
+  assert.equal(answerBlockFaults(`# ${head}\n\n${lead}\n\n## Part\n\n`
+    + `${w(10)}`).length, 1);
+  assert.equal(answerBlockFaults(`# ${head}\n\n${lead}\n\n## Part`)
+    .length, 1);
+  // planted: a headline of 8 words, or a lead of 19 or 36, is not a
+  // first screen and fails as before
+  assert.equal(answerBlockFaults(`# ${w(8)}\n\n${lead}`).length, 1);
+  assert.equal(answerBlockFaults(`# ${head}\n\n${w(19)}`).length, 1);
+  assert.equal(answerBlockFaults(`# ${head}\n\n${w(36)}`).length, 1);
+  // a rule starts a new page: its first heading may be a first screen
+  assert.deepEqual(answerBlockFaults(`# ${head}\n\n${lead}\n\n---\n\n`
+    + `# ${head}\n\n${lead}\n\n## Part\n\n${ok}`), []);
+  // planted: only the first heading is exempt
+  assert.equal(answerBlockFaults(`# ${head}\n\n${lead}\n\n# ${head}\n\n`
+    + `${lead}`).length, 1);
+});
+
 test('Arabic is counted on spaces too', () => {
   const ar = Array.from({ length: 45 }, () => 'كلمة').join(' ');
   assert.deepEqual(answerBlockFaults(`# عنوان\n\n${ar}`), []);
