@@ -8283,3 +8283,10 @@ The owner's words are in
   Banned paths (code-drawn 3D shapes, raw model calls, stock, rival
   inputs) are not offered by the tools at all. A worker's plan for a
   new kind is checked the same way before its first batch.
+- **4tq** (2026-12-20) Owner: "the whole point of the quality review
+  part with the creative director who is on opus is to reach
+  "perfection" instead of "fine or good"". Rule: the creative
+  director's review (Opus seat) holds every piece to perfection; work
+  that is only fine or good is returned with what to change, and it
+  never counts as passed. Workers and makers aim at that bar from the
+  first batch; "ready to judge" is not "done".

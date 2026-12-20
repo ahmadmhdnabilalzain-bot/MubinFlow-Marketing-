@@ -1979,5 +1979,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: pre-make gate, refuse before spending"
+ },
+ {
+  "id": "4tq",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: CD review bar is perfection"
  }
 ]
