@@ -12,10 +12,23 @@ guide-vercel, hosting, live, order, outside, piece, refusal, rounds, zip.
 Tools tier passes, seat tier not yet passed (tools only): guide-godaddy,
 guide-cloudflare, guide-cloudflare-pages, guide-github-pages, guide-ae,
 guide-hostinger, guide-porkbun, guide-https, guide-cpanel, and `search`
-(its tools record is filed; no seat run). Text of the nine guides was
+(its tools record is filed; no seat run), `logo` (tools record filed:
+28 lines, 4 findings cleared), and the new groups `social` (42 lines,
+16 findings cleared; from org/social-client-lines.json), `ads-order` (9
+lines, 5) and `schedule-order` (12 lines, 5), extracted by
+tools/arabic-extract-groups.mjs from the Words functions of
+ads-order-texts.ts and schedule-order-texts.ts (the code is not moved; a
+test keeps the groups equal to it; their tanwin was fixed in the code).
+Text of the nine guides was
 fixed at source for the seat's findings (screen labels in « », a
 right-to-left mark before a line that starts in Latin letters, a few
-terms), so their seat run is the next step. `logo` is untouched.
+terms), so their seat run is the next step.
+
+arabic-bypass.test.mjs passes: rules were added for the files named
+(issuer.ts as a fixed legal name, the others queued or matching) and the
+queue document regenerated. origin/claude/w-m-arabic has no merge base
+with this branch (older parallel history); nothing was taken from it:
+its scope rules and queue are older than the ones here.
 
 
 1. Groups gated by the tools tier (26): rounds, zip, live, hosting,

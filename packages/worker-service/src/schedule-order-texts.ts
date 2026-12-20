@@ -38,18 +38,18 @@ export const held = (id: string, why: string): Words => ({
 export const campaignAsk = (aed: number, days: number): Words => ({
   en: `We suggest boosting one post for ${days} days at AED ${aed} a day, `
     + "from your own ad account. Nothing is spent until you approve it.",
-  ar: `نقترح الترويج لمنشور واحد لمدة ${days} أيام بمبلغ ${aed} درهماً `
-    + "يومياً من حسابكم الإعلاني. لن يُصرف شيء قبل موافقتكم." });
+  ar: `نقترح الترويج لمنشور واحد لمدة ${days} أيام بمبلغ ${aed} درهمًا `
+    + "يوميًا من حسابكم الإعلاني. لن يُصرف شيء قبل موافقتكم." });
 
 export const campaignNear = (spent: number, total: number): Words => ({
   en: `Your campaign has used AED ${spent} of the AED ${total} you `
     + "approved. It stops at the full amount.",
-  ar: `استهلكت حملتكم ${spent} درهماً من أصل ${total} درهماً وافقتم عليها. `
-    + "ستتوقف عند المبلغ كاملاً." });
+  ar: `استهلكت حملتكم ${spent} درهمًا من أصل ${total} درهمًا وافقتم عليها. `
+    + "ستتوقف عند المبلغ كاملًا." });
 
 export const campaignStopped = (total: number): Words => ({
   en: `Your campaign reached the AED ${total} you approved and was paused.`,
-  ar: `بلغت حملتكم ${total} درهماً التي وافقتم عليها وتم إيقافها.` });
+  ar: `بلغت حملتكم ${total} درهمًا التي وافقتم عليها وتم إيقافها.` });
 
 type Range = { from: string; to: string };
 type Figures = { reach: number; engagements: number; posts: number;
@@ -67,7 +67,7 @@ export const report = (g: Range, r: Figures): Words => {
     en: `Your report for ${g.from} to ${g.to}: ${r.posts} posts, `
       + `reach ${r.reach}, ${r.engagements} engagements; ${en}.`,
     ar: `تقريركم عن الفترة من ${g.from} إلى ${g.to}: ${r.posts} منشورات، `
-      + `الوصول ${r.reach}، ${r.engagements} تفاعلاً؛ ${ar}.` };
+      + `الوصول ${r.reach}، ${r.engagements} تفاعلًا؛ ${ar}.` };
 };
 
 export const paidAndStarting = (): Words => ({

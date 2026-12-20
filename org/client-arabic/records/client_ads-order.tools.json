@@ -1,0 +1,200 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:ads-order",
+ "textHash": [
+  "1342620f3cf13987f1b35586486a935bf96c2f8cb33710ac73d4",
+  "bd9e54070bc8"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-order.held",
+   "ar": [
+    "لم نتمكن من إتمام خطوة في إعداد إعلاناتكم ونعمل على ",
+    "إصلاحها. لن يُصرف شيء يتجاوز ما وافقتم عليه."
+   ],
+   "en": [
+    "We could not finish a step of your ads set-up and ",
+    "are fixing it. Nothing is spent beyond what you ",
+    "approved."
+   ]
+  },
+  {
+   "id": "client.ads-order.launched",
+   "ar": [
+    "بدأت حملاتكم ضمن {total} درهمًا التي وافقتم عليها. ",
+    "تتوقف تلقائيًا عند هذا المبلغ."
+   ],
+   "en": [
+    "Your campaigns have started within the AED {total} ",
+    "you approved. They pause by themselves at that ",
+    "amount."
+   ]
+  },
+  {
+   "id": "client.ads-order.linkAccounts",
+   "ar": [
+    "للبدء، اربطوا حساباتكم الإعلانية الخاصة بنقرة واحدة ",
+    "لكل حساب: {links}. لا نطلب كلمة مرور أبدًا."
+   ],
+   "en": [
+    "To start, link your own ad accounts with one tap ",
+    "each: {links}. We never ask for a password."
+   ]
+  },
+  {
+   "id": "client.ads-order.moneyAsk",
+   "ar": [
+    "حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا ووافقوا على ",
+    "{total} درهمًا إجمالًا، وبحد أقصى {daily} درهمًا ",
+    "يوميًا لكل منصة. هذه ميزانيتكم الخاصة وتُدفع ",
+    "للمنصات. لن يُصرف شيء قبل موافقتكم."
+   ],
+   "en": [
+    "Your campaigns are built and paused. To start them, ",
+    "sign in and approve AED {total} in all, up to AED ",
+    "{daily} a day at most per platform. It is your own ",
+    "budget, paid to the platforms. Nothing is spent ",
+    "until you approve."
+   ]
+  },
+  {
+   "id": "client.ads-order.needForm",
+   "ar": [
+    "وصلنا دفعكم، لكن نموذج إعلاناتكم لم يُملأ بعد. يرجى ",
+    "ملؤه حتى نتمكن من بدء خدمة إعلاناتكم."
+   ],
+   "en": [
+    "Your payment is received, but your ads form is not ",
+    "filled in yet. Please fill it in, so we can start ",
+    "your ads service."
+   ]
+  },
+  {
+   "id": "client.ads-order.notYours",
+   "ar": [
+    "حساب إعلانات {platform} الذي ربطتموه ليس حسابًا ",
+    "خاصًا بكم، لذلك لم نستخدمه ولم يبدأ أو يُصرف شيء. ",
+    "يرجى ربط حساب إعلانات يخصكم."
+   ],
+   "en": [
+    "The {platform} ad account you linked is not one of ",
+    "your own, so we have not used it and nothing is ",
+    "started or spent. Please link an ad account that ",
+    "belongs to you."
+   ]
+  },
+  {
+   "id": "client.ads-order.paidAndStarting",
+   "ar": [
+    "وصلنا دفعكم. نجهّز الآن خدمة إعلاناتكم وسنطلب منكم ",
+    "ربط حساباتكم الإعلانية الخاصة."
+   ],
+   "en": [
+    "Your payment is received. We are setting up your ",
+    "ads service now and will ask you to link your own ",
+    "ad accounts."
+   ]
+  },
+  {
+   "id": "client.ads-order.payFirst",
+   "ar": [
+    "تبدأ خدمة الإعلانات بعد إتمام الدفع. لن يبدأ شيء ",
+    "ولن يُصرف شيء قبل ذلك."
+   ],
+   "en": [
+    "Your ads service starts once the payment is made. ",
+    "Nothing is started or spent before then."
+   ]
+  },
+  {
+   "id": "client.ads-order.silenceReminder",
+   "ar": [
+    "إعلاناتكم بانتظاركم. إن لم نسمع منكم قبل {by} نعتمد ",
+    "الصياغة كما عُرضت. أما المبلغ فلا يُعتمد بهذه ",
+    "الطريقة أبدًا: أنتم من توافقون عليه."
+   ],
+   "en": [
+    "Your ads wait for you. If we hear nothing by {by} ",
+    "the wording goes ahead as shown. The money is never ",
+    "approved this way: you approve it yourself."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 4
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 1
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.ads-order.launched",
+   "excerpt": "درهمًا التي",
+   "message": "gender_0010_alladhi: هل تقصد \"درهمًا الذي\"?",
+   "fix": "درهمًا الذي",
+   "clearedBecause": "correct: التي follows a non-human plural"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.ads-order.linkAccounts",
+   "excerpt": "نطلب كلمة",
+   "message": [
+    "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+    "أجنبي أدخله المترجمون، إذ يستعملون \"as\" بمعنى ",
+    "الكاف، فالأَوْلَى النصب على الحالية مثل \" أعمل ",
+    "مديرًا \" أو على الاختصاص في: \"نحن المسلمين\". \"نطلب ",
+    "كلمة\", \"نطلب كلمتة\", \"نطلب لمة\", \"نطلب لمتة\" \"نطلب ",
+    "بصفة لمة\""
+   ],
+   "fix": "نطلب كلمة",
+   "clearedBecause": "misfire: no as-ka use in this phrase"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.ads-order.notYours",
+   "excerpt": "ربطتموه",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "ربطتماه",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.ads-order.silenceReminder",
+   "excerpt": "من توافقون",
+   "message": [
+    "grammar_0000_jar_plural: :انتبه لحرف الجر فالجمع ",
+    "المذكر السالم يُجَرّ بالياء \"من توافقين\""
+   ],
+   "fix": "من توافقين",
+   "clearedBecause": "misfire: من here is a pronoun (whom)"
+  },
+  {
+   "tool": "camel",
+   "line": "client.ads-order.linkAccounts",
+   "excerpt": "اربطوا",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  }
+ ]
+}
