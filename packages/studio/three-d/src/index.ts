@@ -19,3 +19,4 @@ export * from "./camera";
 export * from "./rigs";
 export * from "./backdrop";
 export * from "./panel";
+export * from "./model-glb";

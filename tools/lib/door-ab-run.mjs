@@ -52,11 +52,22 @@ export const meterOf = (j) => ({
   cacheRead: j.usage?.cache_read_input_tokens ?? 0,
   cacheWrite: j.usage?.cache_creation_input_tokens ?? 0 });
 
+/** The door text with `swap.from` replaced by `swap.to` (arm A of the
+ * split A/B: the split door made into today's door); refuses when the
+ * door does not carry `from`, so an arm is never silently the other. */
+export function swapped(text, swap) {
+  if (!swap) return text;
+  if (!text.includes(swap.from)) throw new Error(
+    "the door does not carry the digest copy to swap");
+  return text.replace(swap.from, () => swap.to);
+}
+
 /** One metered call. `lean` (arm B) is an assembleLean result: its
  * text is sent in place of today's door text. Returns the answer, the
  * gate faults, the cost, the time and the meter, whatever the gates
  * said. ctx: { step, role, service, root, dir, order }. */
-export async function ask(ctx, { model, system, task, stepKind, lean }) {
+export async function ask(ctx, { model, system, task, stepKind, lean,
+  swap }) {
   const alias = aliasOf(model);
   const got = {};
   const t0 = Date.now();
@@ -71,7 +82,7 @@ export async function ask(ctx, { model, system, task, stepKind, lean }) {
     await withUsage(who, () => gatedCommand(spec,
       async (k) => {
         const sys = lean ? `${lean.prefix}\n\n${system}\n\n${lean.tail}\n\n${
-          lean.order}` : withKnowledge(system, k);
+          lean.order}` : swapped(withKnowledge(system, k), swap);
         const msg = lean ? leanMessage(task, lean) : withPassages(task, k);
         got.system = sys;
         const j = await runSeat(alias, sys, msg);

@@ -6,7 +6,7 @@
 //   node tools/pool.mjs read <file>         one file, whole
 //   node tools/pool.mjs search <words> [--service s] [--limit n]
 //   node tools/pool.mjs audit [--limit n]   candidates for the lead
-//   node tools/pool.mjs audit --full        the 7 checks and door size
+//   node tools/pool.mjs audit --full        the 7 checks, door size, door scope
 //   node tools/pool.mjs ingest <file> --service <id|common> --segment <s>
 //     [--dry-run]                           new knowledge, cleanly (4uv)
 //   node tools/pool.mjs baseline            write the baseline once
