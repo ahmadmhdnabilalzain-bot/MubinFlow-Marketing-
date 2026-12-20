@@ -1340,5 +1340,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: app UX at leading international company level"
+ },
+ {
+  "id": "4qw",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: email OTP only; phone kept in the client record"
  }
 ]

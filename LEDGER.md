@@ -7675,3 +7675,7 @@ The owner's words are in
   their real product screens with the repo's own design packs and
   judges before it is shown, and the owner sees the screens before
   anything goes live.
+- **4qw** (2026-12-20) Owner: "Emails for otp. Phones for database
+  only". Rule: clients sign in with a one-time code by email only; no
+  SMS or WhatsApp codes. The client's phone number is collected and
+  kept in our client record only, never used to sign in.
