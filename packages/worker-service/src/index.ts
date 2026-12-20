@@ -28,6 +28,10 @@ export {
 } from "./search-order";
 export type { SocialOrderPorts, SocialRecord } from "./social-order-types";
 export {
+  ANSWER_CHECKS_PER_MONTH, answerCap, figuresOf, noFacts,
+  type AnswerFacts, type ConsoleFacts, type ReportFacts, type SearchPlan,
+} from "./search-report";
+export {
   changeSetOf, packFiles as searchPackFiles, setProblems as searchSetProblems,
   type ChangeSet,
 } from "./search-set";
@@ -60,6 +64,7 @@ export {
 export { logoOrderWatch } from "./logo-watch";
 export {
   logoEvents, logoFileOf, markLogoPaid, openLogoOrder, type LogoFile,
+  type LogoIntake,
 } from "./logo-store";
 export { standInMakers, workOf as logoWorkOf, STAND_IN } from "./logo-standin";
 export { logoAct, LOGO_PIECES, type ActAnswer, type LogoAct }

@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:delay",
+ "textHash": [
+  "2f65c9921e4119c5e709d784fe8fdaebc62a7cc9357712f215a3",
+  "a96c95540dda"
+ ],
+ "lines": [
+  {
+   "id": "client.delay.website",
+   "ar": "موقعك الإلكتروني",
+   "en": "your website"
+  },
+  {
+   "id": "client.delay.report",
+   "ar": "تقرير نتائجك",
+   "en": "your results report"
+  },
+  {
+   "id": "client.delay.work",
+   "ar": "أعمالك التسويقية",
+   "en": "your marketing work"
+  },
+  {
+   "id": "client.delay.message",
+   "ar": [
+    "هناك تأخير بسيط في {what}. نعمل على حله ونتوقع ",
+    "العودة إلى المسار الصحيح بحلول {by}."
+   ],
+   "en": [
+    "There is a short delay with {what}. We are on it ",
+    "and expect to be back on track by {by}."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

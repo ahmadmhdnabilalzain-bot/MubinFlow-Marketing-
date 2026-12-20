@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   marketingClientArabicGroups, marketingClientArabicLines,
+  marketingClientLine,
 } from "../../contract/src/marketing-client-arabic";
 import { marketingArabicRecordProblems } from "../src/record";
 
@@ -32,5 +33,36 @@ describe("the client Arabic groups and their records", () => {
       expect(marketingClientArabicGroups()).toContain(
         n.replace(/^client_/, "").replace(/\.json$/, ""));
     }
+  });
+  it("shows a gated group's Arabic, never the English in its place", () => {
+    for (const g of gated) {
+      for (const l of marketingClientArabicLines(g)) {
+        const line = marketingClientLine(l.id.replace(/^client\./, ""));
+        expect(line.ar, `${l.id} is shown in English`).not.toBe(line.en);
+        expect(line.ar, l.id).toBe(l.ar.replace(/\{(\w+)\}/g, "{$1}"));
+      }
+    }
+  });
+  it("shows the English where a group is not gated", () => {
+    for (const g of marketingClientArabicGroups()) {
+      if (gated.includes(g)) continue;
+      for (const l of marketingClientArabicLines(g)) {
+        const line = marketingClientLine(l.id.replace(/^client\./, ""));
+        expect(line.ar, l.id).toBe(line.en);
+      }
+    }
+  });
+  it("lists exactly the groups whose record passes (written by the gate)",
+    () => {
+      const passing = marketingClientArabicGroups().filter((g) =>
+        existsSync(recordOf(g)) && marketingArabicRecordProblems(JSON
+          .parse(readFileSync(recordOf(g), "utf8")),
+        marketingClientArabicLines(g)).length === 0).sort();
+      expect([...gated].sort()).toEqual(passing);
+    });
+  it("gates every group but the two that are being changed", () => {
+    const rest = marketingClientArabicGroups().filter((g) =>
+      !["search", "logo"].includes(g));
+    for (const g of rest) expect(gated, `${g} is not gated`).toContain(g);
   });
 });

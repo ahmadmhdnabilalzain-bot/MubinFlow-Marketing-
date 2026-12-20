@@ -22,3 +22,5 @@ export { marketingArabicRecordJson, marketingArabicRecordPasses,
   from "./record";
 export type { MarketingArabicLine, MarketingArabicFinding,
   MarketingToolRun, MarketingArabicTool } from "./types";
+export { marketingToolsRecordProblems, MarketingToolsRecord,
+  MARKETING_TOOLS_TIER } from "./tools-record";

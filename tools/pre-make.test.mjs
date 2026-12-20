@@ -25,6 +25,9 @@ test("the pause switch is one value in org/pre-make.json (4tr)", () => {
   const c = config();
   assert.equal(typeof c.visualMaking.paused, "boolean");
   assert.match(c.visualMaking.flippedBy, /lead/);
+  assert.equal(c.visualMaking.paused, false, "open since 4vp");
+  assert.deepEqual(rules({ kind: "pictures", madeBy: "gateway",
+    checklist: CL }, c), []);
 });
 
 test("a visual plan is refused while 4tr stands, a text plan is not", () => {

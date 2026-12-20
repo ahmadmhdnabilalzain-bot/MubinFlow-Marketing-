@@ -4,8 +4,8 @@
   "order": "sample-cafe-2026-12",
   "issuedOn": "2026-12-07",
   "supplier": { "issuer": "operator-own", "name": "Example Agency LLC",
-    "address": "Placeholder address", "contact": "placeholder@example.test",
-    "taxNumber": "100000000000003", "placeholder": true },
+    "address": "Dubai, United Arab Emirates",
+    "contact": "billing@example.test", "placeholder": true },
   "customer": { "name": "Sample Cafe" },
   "lines": [
     { "kind": "content", "description": "picture post on instagram",

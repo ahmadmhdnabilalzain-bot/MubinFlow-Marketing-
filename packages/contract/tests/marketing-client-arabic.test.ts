@@ -46,10 +46,15 @@ describe("the client Arabic store", () => {
     }
   });
   it("shows the English in the Arabic place while no record passes",
-    () => {
-      const l = marketingClientLine("rounds.round", { n: 1, total: 2 });
+    async () => {
+      vi.resetModules();
+      vi.doMock("../../../org/client-arabic/gated.json", () => ({
+        default: { gated: [] } }));
+      const m = await import("../src/marketing-client-arabic");
+      const l = m.marketingClientLine("rounds.round", { n: 1, total: 2 });
       expect(l).toEqual({ en: "Round 1 of 2", ar: "Round 1 of 2" });
-      expect(marketingClientBoth(l)).toBe("Round 1 of 2");
+      expect(m.marketingClientBoth(l)).toBe("Round 1 of 2");
+      vi.doUnmock("../../../org/client-arabic/gated.json");
     });
   it("refuses a key it does not hold", () => {
     expect(() => marketingClientLine("rounds.nope")).toThrow(/no client/);

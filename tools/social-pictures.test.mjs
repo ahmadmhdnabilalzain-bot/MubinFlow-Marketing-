@@ -25,8 +25,10 @@ test('planted: no env var lifts the pause', async () => {
   else process.env.MARKETING_PICTURES = was;
   assert.equal(r.rule, '4tr');
 });
-test('the real file holds the pause on', () => {
-  assert.equal(config().visualMaking.paused, true);
+test('the real file is open (4vp); the pause stays proven by a planted '
+  + 'file', () => {
+  assert.equal(config().visualMaking.paused, false);
+  assert.equal(on().visualMaking.paused, true);
 });
 test('the stand-in is a real PNG', () => {
   const b = standInPng();

@@ -26,6 +26,8 @@ export const serviceMessages = async (client: string) =>
   (await node()).serviceMessages(client);
 export const socialDelivery = async (client: string, order: string) =>
   (await node()).socialDelivery(client, order);
+export const logoDelivery = async (client: string, order: string) =>
+  (await node()).logoDelivery(client, order);
 export const socialDeliveries = async (client: string) =>
   (await node()).socialDeliveries(client);
 

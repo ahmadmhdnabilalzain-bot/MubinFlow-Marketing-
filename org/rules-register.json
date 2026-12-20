@@ -21466,7 +21466,8 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/order-wiring.test.mjs"
+    "tools/order-wiring.test.mjs",
+    "tools/stand-in.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -26798,15 +26799,9 @@
    "applies": [
     "arabic"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "tools tier records for every client group, a text-hash ",
-    "test"
-   ],
-   "also": [
-    "tools/arabic-check.test.mjs"
+   "check": "code",
+   "evidence": [
+    "packages/arabic-gate/tests/tools-record.test.ts"
    ],
    "kinds": "all"
   },
@@ -26884,6 +26879,145 @@
     "tools/ledger-map.test.mjs"
    ],
    "kinds": "all"
+  },
+  {
+   "id": "L-4vu",
+   "source": {
+    "ledger": "4vu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Instead of having the brief directly being designed as ",
+    "per just the knowledge, how about that the creative ",
+    "director actually gives the 5 concepts and the other agent ",
+    "will apply them, and then the creative director will ",
+    "review those 5 and ask him for comments based on that.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "director directions step, maker applies, A/B on own site"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vv",
+   "source": {
+    "ledger": "4vv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"you can hold the work on our website ... We finish all ",
+    "those first and then we go back to the website. It will be ",
+    "much more efficient as a proper test, because now what you ",
+    "test is not gonna be the actual final code.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "start the own-site unit once the work before it is done"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vw",
+   "source": {
+    "ledger": "4vw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"launch 20-30 sessions ... Finish all the gaps, and then ",
+    "let Fable finish the pool thing, and then once that is ",
+    "done fully, let Fable audit the whole code in general and ",
+    "check the report and the bugs it found, the audit, the ",
+    "upgrades that he will suggest and everything, and then you ",
+    "continue with that\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "run the gap units, then the two Fable sessions"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vx",
+   "source": {
+    "ledger": "4vx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner, asked whether the judging hold (4sm) may lift ",
+    "tonight once all builds are merged and every test passes: ",
+    "\"No cap\". Rule: the hold lifts for every judged live run ",
+    "once the lead has seen all builds merged and the checks ",
+    "green; no spend"
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "lift the judging hold when builds are green"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vy",
+   "source": {
+    "ledger": "4vy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"there is no single design of a website, for example, that ",
+    "Horizon X can do and we can't ... They use whatever ",
+    "elements, whatever tools, whatever 3D ... Still we can do ",
+    "that and even better ... The same applies to the social ",
+    "media content ... there isn't a single type of video that ",
+    "the biggest content creation agencies can do and we can't ",
+    "... AI, motion graphics, cinematic videos with AI ",
+    "characters, animated movies ... the code builds is always ",
+    "first. So you make a list and a map of the gaps and"
+   ],
+   "applies": [
+    "3D"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "technique maps per rival group, then build units per gap"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "am-1",

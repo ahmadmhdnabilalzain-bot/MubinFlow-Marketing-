@@ -1590,17 +1590,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4vq",
-  "grade": "partial",
-  "unit": "W-ARABIC-GATE",
-  "plan": "tools tier records for every client group, a text-hash test",
-  "files": [
-   "tools/arabic-gate.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4vr",
   "grade": "partial",
   "unit": "W-ARABIC-GATE",
@@ -1629,6 +1618,61 @@
   "plan": "lift the HELD line once the pool is declared done",
   "files": [
    "docs/briefs/w-invoice-design.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4vu",
+  "grade": "partial",
+  "unit": "W-DIRECTOR-LED",
+  "plan": "director directions step, maker applies, A/B on own site",
+  "files": [
+   "tools/lib/make-concept.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4vv",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": "start the own-site unit once the work before it is done",
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4vw",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": "run the gap units, then the two Fable sessions",
+  "files": [
+   "docs/plan/rival-units.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4vx",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": "lift the judging hold when builds are green",
+  "files": [
+   "org/judging-hold.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4vy",
+  "grade": "partial",
+  "unit": "W-CAP-MAP",
+  "plan": "technique maps per rival group, then build units per gap",
+  "files": [
+   "docs/plan/cap-map"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"

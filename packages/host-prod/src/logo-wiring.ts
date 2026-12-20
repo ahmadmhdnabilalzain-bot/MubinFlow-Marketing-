@@ -7,8 +7,9 @@
 // model call, USD 0. The order's records are the host's own.
 import {
   logoEvents, logoOrderPorts, markLogoPaid,
-  openLogoOrder, standInMakers, runJobs, type JobPorts,
+  openLogoOrder, standInMakers, runJobs, type JobPorts, type LogoIntake,
 } from "@payroll/marketing-worker-service";
+import { marketingChatKey } from "@payroll/contract";
 import { paymentRecord } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
@@ -18,6 +19,25 @@ import { jobsEnv } from "./runner-steps";
 import type { RunnerWiring } from "./runner-steps";
 
 export const LOGO_SERVICE = "logo-identity";
+
+type Said = { value: string };
+type Chat = { floor?: Record<string, Said>; sector?: string;
+  directionPicked?: string };
+
+/** The signed intake's answers: the name, sector, feelings and uses
+ * the client gave in the logo form, read from its chat. */
+async function intakeOf(h: ProdHost, client: string):
+Promise<LogoIntake | undefined> {
+  const c = await h.ports.store.get(client, "intake-chat",
+    marketingChatKey(client, LOGO_SERVICE));
+  if (!c.ok) return undefined;
+  const st = c.record as unknown as Chat;
+  const f = st.floor ?? {};
+  return { name: f["names"]?.value ?? "", feelings: f["feel"]?.value ?? "",
+    uses: f["usages"]?.value ?? "",
+    ...(st.sector ? { sector: st.sector } : {}),
+    ...(st.directionPicked ? { direction: st.directionPicked } : {}) };
+}
 
 export type LogoWiring = { machine: OrderMachine;
   jobs: Partial<JobPorts> };
@@ -40,9 +60,11 @@ export function logoWiring(h: ProdHost, w: () => RunnerWiring,
         .business : undefined;
       const rules = await records.get<{ regulated?: boolean }>(
         "client-regulated", p.client);
+      const intake = await intakeOf(h, p.client);
       await openLogoOrder(records, { client: p.client, order: p.order,
         at: p.at, regulated: rules?.regulated ?? true,
-        ...(business ? { business } : {}) });
+        ...(business ? { business } : {}),
+        ...(intake ? { intake } : {}) });
       await markLogoPaid(records, p.client, p.order,
         paymentRecord(p.order, p.event, p.at));
       const ran = await run(p.client, p.at);

@@ -3804,3 +3804,50 @@ The owner's words are in
   then dont proceed with invoice template cause it will burn alot of
   tokens". W-INVOICE-DESIGN (4vs) waits, not started, until the pool is
   declared done: door split switched on after its A/B, audit green.
+- **4vu** (2026-12-20) Owner: "Instead of having the brief directly
+  being designed as per just the knowledge, how about that the
+  creative director actually gives the 5 concepts and the other agent
+  will apply them, and then the creative director will review those 5
+  and ask him for comments based on that." Ruled by the lead: the
+  director writes the five concept directions from the council record
+  and the signed brief; the maker applies them; the director reviews
+  the five against its own directions. One independent check stays: a
+  seat that wrote no direction reads the five against the brief and
+  the rules (the director's own work is not its only judge). Proven by
+  one A/B on our own site before it replaces the current step.
+- **4vv** (2026-12-20) Owner: "you can hold the work on our website
+  ... We finish all those first and then we go back to the website. It
+  will be much more efficient as a proper test, because now what you
+  test is not gonna be the actual final code." Order of work: the
+  builds, the pool declared done, the Fable audit and its upgrades,
+  all the gaps; then our own site (order mubinflow-ae-site) and the
+  4vu A/B run on the final code. The brief's sign-off waits with it.
+- **4vw** (2026-12-20) Owner: "launch 20-30 sessions ... Finish all
+  the gaps, and then let Fable finish the pool thing, and then once
+  that is done fully, let Fable audit the whole code in general and
+  check the report and the bugs it found, the audit, the upgrades that
+  he will suggest and everything, and then you continue with that".
+  Order: gaps, then a Fable session on the pool, then a Fable audit of
+  the whole code; the lead applies its findings through workers. Owner
+  on the Fable spend: "No cap".
+- **4vx** (2026-12-20) Owner, asked whether the judging hold (4sm) may
+  lift tonight once all builds are merged and every test passes:
+  "No cap". Rule: the hold lifts for every judged live run once the
+  lead has seen all builds merged and the checks green; no spend cap
+  is set, and the lead reports the spend at each check.
+- **4vy** (2026-12-20) Owner, on what closing a gap means: "there is
+  no single design of a website, for example, that Horizon X can do
+  and we can't ... They use whatever elements, whatever tools,
+  whatever 3D ... Still we can do that and even better ... The same
+  applies to the social media content ... there isn't a single type of
+  video that the biggest content creation agencies can do and we
+  can't ... AI, motion graphics, cinematic videos with AI characters,
+  animated movies ... the code builds is always first. So you make a
+  list and a map of the gaps and their strengths ... reverse engineer
+  what they do, how they do it, what tools they have ... then you
+  start building those and test them. And then only once you're done
+  and everything is merged and green, that's when you actually start
+  doing judgment." Rule: a gap is closed by capability, per technique:
+  map each rival's techniques and tools, build each one we lack, prove
+  it with a built output and a test; judging comes only after all of
+  that is merged and green. "Reels exist on both sides" closes nothing.

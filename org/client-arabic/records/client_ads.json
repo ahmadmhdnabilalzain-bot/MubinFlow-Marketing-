@@ -1,0 +1,84 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:ads",
+ "textHash": [
+  "8f54363e63cc0d59021bf34488f5b9ad1045ad3979a926ed51df",
+  "ee465b4f34a2"
+ ],
+ "lines": [
+  {
+   "id": "client.ads.figures.first",
+   "ar": [
+    "صُرف حتى الآن {spent} درهمًا ({pct}%) من الميزانية ",
+    "التي وافقتم عليها، وقدرها {total} درهمًا، خلال ",
+    "{days} أيام. تتوقف الحملات تلقائيًا عند هذا المبلغ ",
+    "ولا يُصرف شيء فوقه. هذه الأرقام كما تعلنها المنصات."
+   ],
+   "en": [
+    "Your ads have spent AED {spent} of the AED {total} ",
+    "you approved ({pct}%), over {days} days. They pause ",
+    "by themselves at that amount; nothing goes beyond ",
+    "it. These are the figures the platforms report."
+   ]
+  },
+  {
+   "id": "client.ads.figures.week",
+   "ar": [
+    "أرقام إعلاناتكم الأسبوعية: صُرف {week} درهمًا في ",
+    "آخر {span} أيام، و{spent} درهمًا ({pct}%) من ",
+    "الميزانية التي وافقتم عليها، وقدرها {total} درهمًا ",
+    "إجمالًا. تتوقف الحملات تلقائيًا عند هذا المبلغ ولا ",
+    "يُصرف شيء فوقه. هذه الأرقام كما تعلنها المنصات."
+   ],
+   "en": [
+    "Your weekly ads figures: AED {week} spent in the ",
+    "last {span} days, AED {spent} of the AED {total} ",
+    "you approved in all ({pct}%). They pause by ",
+    "themselves at that amount; nothing goes beyond it. ",
+    "These are the figures the platforms report."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 2
+  }
+ ],
+ "findings": [
+  {
+   "tool": "camel",
+   "line": "client.ads.figures.first",
+   "excerpt": "هذه الأرقام",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "correct: a non-human plural takes هذه"
+  },
+  {
+   "tool": "camel",
+   "line": "client.ads.figures.week",
+   "excerpt": "هذه الأرقام",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "correct: a non-human plural takes هذه"
+  }
+ ]
+}
