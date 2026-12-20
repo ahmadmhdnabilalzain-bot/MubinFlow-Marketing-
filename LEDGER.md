@@ -3688,3 +3688,17 @@ The owner's words are in
   one sub-session may run Fable, for this deep review only; it is an
   exception to 4ge, which holds for every other sub-session. Its
   findings stay out of pushed files (the repository is public).
+- **4vf** (2026-12-20) Owner: "for the prices 5,000 and 8,000 are
+  fine." Rule: the social media content order's two packages carry
+  their prices (package 1 AED 5,000 a month, package 2 AED 8,000 a
+  month, as 4uk), shown last on the order page. This is the only lift
+  of 4ro: every other price stays held until each service's real cost
+  per order is measured and reported.
+- **4vg** (2026-12-20) Owner, on ad platform approvals: "do we really
+  need that? We can just let the client connect with us ... do you
+  think they will approve us directly? And what are the standards?"
+  Rule: nothing is applied for with any platform yet; the lead first
+  reports, from each platform's current public docs, what access the
+  ads and Search Console connections need, whether an intermediary
+  (Zernio) or the client's own partner grant avoids it, the criteria
+  and the time, and the owner decides.
