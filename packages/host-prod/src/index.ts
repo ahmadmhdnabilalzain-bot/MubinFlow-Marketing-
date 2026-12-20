@@ -30,3 +30,10 @@ export { signInWithRows, syncRows, resyncPlatform, withCapabilities, rowsFor,
   type LimitOf, type Quota } from "./capabilities";
 export { FINISH_KIND, queuedFinishJobs } from "./finish-jobs";
 export { finishHandler } from "./handlers";
+export { runnerTick, serveRunner, type TickReport as RunnerReport }
+  from "./runner";
+export { runnerSteps, notifyDepsOf, type RunnerStep, type RunnerWiring }
+  from "./runner-steps";
+export { outboxChannel } from "./runner-outbox";
+export { wiringOf } from "./runner-wiring";
+export { claim as claimRunnerSlot, slotOf } from "./runner-lease";

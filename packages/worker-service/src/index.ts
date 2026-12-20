@@ -19,3 +19,4 @@ export { writeLearningNote, hourToPost } from "./figures-learn";
 export type { FigureDeps } from "./figures-deps";
 export { gulfDay, spendGates, type SpendAnswer, type UnitGate,
   type WalkGate } from "./spend-gate";
+export { runJobs, type JobEnv, type JobRan } from "./jobs";

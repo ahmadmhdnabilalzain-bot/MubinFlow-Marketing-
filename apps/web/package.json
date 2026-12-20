@@ -22,6 +22,7 @@
     "@payroll/marketing-host-file": "workspace:*",
     "@payroll/marketing-host-prod": "workspace:*",
     "@payroll/marketing-intake-reader": "workspace:*",
+    "@payroll/marketing-notify": "workspace:*",
     "@payroll/marketing-pay-stripe": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",
     "@payroll/marketing-signup": "workspace:*",
