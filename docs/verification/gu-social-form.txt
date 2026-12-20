@@ -1,0 +1,10 @@
+gu-social-form live proof, 2026-12-20 (real writer, production records door on an in-process PostgreSQL, real social-ports; no price, no real account)
+scenario: paid content order of a demo client, 45-day period
+before the form: count=12
+door: production database records
+first write: ok=true
+read back by social-ports: {"platforms":[{"platform":"instagram","handle":"demo.bakery"},{"platform":"tiktok","handle":"demobakery"}],"goal":"orders","package":1,"answers":{}}
+first set sized: count=25 (package 1, four a week, 45-day period)
+second write: ok=false code=already-filed
+still package 1: count=25
+missing handle: ok=false code=missing-handle field=instagram

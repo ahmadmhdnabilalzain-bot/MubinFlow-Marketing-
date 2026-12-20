@@ -34,6 +34,11 @@ import {
   marketingIntakeSet, marketingIsConfirmWord,
 } from "./intake-chat-sets";
 import { marketingOwnerTermProblem } from "../owner-terms-gate";
+import {
+  marketingSocialCheck, marketingSocialGuide, marketingSocialOpen,
+  type MarketingSocialAnswers, type MarketingSocialGuide,
+  type MarketingSocialPort, type MarketingSocialTurn,
+} from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
 import { marketingStudyOf } from "./intake-chat-study";
 import type { MarketingIntakeReader } from "./intake-types";
@@ -71,11 +76,13 @@ export type MarketingIntakeAgentInput = {
   turnFiles: MarketingTurnFile[];
   /** Why the agent's last try was refused, or the reviewer's gaps. */
   notice?: string;
+  /** The social order's own topics (SOC-03); absent for others. */
+  social?: MarketingSocialGuide;
 };
 
 /** The agent that holds the chat: the talk so far in, a turn out. */
-export type MarketingIntakeAgent =
-  (i: MarketingIntakeAgentInput) => Promise<MarketingIntakeAgentTurn>;
+export type MarketingIntakeAgent = (i: MarketingIntakeAgentInput) =>
+  Promise<MarketingIntakeAgentTurn & { social?: MarketingSocialTurn }>;
 
 /** What the reviewer reads: the draft brief and nothing of the talk. */
 export type MarketingIntakeReviewerInput = {
@@ -100,6 +107,9 @@ export type MarketingIntakeChatDeps = { ports: Ports;
   agent: MarketingIntakeAgent; reviewer: MarketingIntakeReviewer;
   /** Reads an uploaded file to text (the intake reader). */
   reader?: MarketingIntakeReader; survey?: SurveyOptions;
+  /** The social form record's answers; organic-social is gated by the
+   * social topics only when it is given (the host wiring passes it). */
+  social?: MarketingSocialPort;
   /** Tries the agent gets for one reply before it is refused. */
   tries?: number };
 
@@ -108,8 +118,9 @@ const stamp = async (p: Ports) => {
   return n.ok ? n.instant : null;
 };
 
-const inputOf = (st: MarketingIntakeChatState, notice?: string):
-MarketingIntakeAgentInput => ({ state: st,
+const inputOf = (st: MarketingIntakeChatState, notice?: string,
+  social?: MarketingSocialAnswers): MarketingIntakeAgentInput => ({
+  state: st, ...(social ? { social: marketingSocialGuide(social) } : {}),
   floorMissing: marketingChatMissing(st),
   prefilled: Object.entries(st.prefilled ?? {}).map(([field, source]) =>
     ({ field, value: st.floor[field]?.value ?? "", source })),
@@ -167,10 +178,11 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   async function advance(st0: MarketingIntakeChatState) {
     let cur = st0; let notice = st0.notice;
     const files = marketingTurnFiles(st0); let wrongFacts = 0;
+    const sw = await socialOf(st0); let sa = sw;
     for (let n = 0; n < (d.tries ?? 4); n++) {
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
-      const t = await d.agent(inputOf(cur, notice)).catch((e: unknown) =>
+      const t = await d.agent(inputOf(cur, notice, sa)).catch((e: unknown) =>
         e instanceof Error ? e : new Error(String(e)));
       if (t instanceof Error) {
         notice = `the agent failed: ${t.message}`.slice(0, 400);
@@ -192,7 +204,10 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       const a = marketingChatApply(cur, t, at);
       if (!a.ok) { notice = a.problems.join("; ").slice(0, 400); continue; }
+      const so = sa ? marketingSocialCheck(sa, t, a.wantsReview) : null;
+      if (so && !so.ok) { notice = so.notice; continue; }
       cur = a.state; notice = undefined;
+      if (so?.ok) sa = so.answers;
       if (a.site) {
         cur = await surveyed(cur, a.site, at);
         continue;
@@ -210,6 +225,10 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const next = { ...cur, turns: [...cur.turns, { from: "agent" as const,
         text: marketingChatClean(t.say, 4000), at }] };
       delete (next as { notice?: string }).notice;
+      if (sa && sa !== sw) {
+        const w = await d.social!.write(cur.client, cur.order, sa);
+        if (!w.ok) return marketingRefuse("store-failed", w.message);
+      }
       return keep(next);
     }
     const held = { ...cur, ready: false, notice: (notice
@@ -217,6 +236,11 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
     const w = await save(held);
     return marketingRefuse("agent-refused", w.ok ? held.notice : w.message);
   }
+
+  /** The social answers kept so far; undefined for other services. */
+  const socialOf = async (st: MarketingIntakeChatState) =>
+    st.service === "organic-social" && d.social
+      ? (await d.social.read(st.client, st.order)) ?? {} : undefined;
 
   /** The survey of the client's site, and what it tells us. */
   async function surveyed(st: MarketingIntakeChatState, site: string,
@@ -322,6 +346,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const st = held.record;
       const set = marketingIntakeSet(st.service);
       const problems = marketingChatProblems(st, true);
+      const sa = await socialOf(st);
+      if (sa) problems.push(...marketingSocialOpen(sa));
       if (!marketingChatReviewed(st)) problems.push("no recorded yes of "
         + "the reviewer for this brief");
       const said = click ? "[the client pressed Approve]"

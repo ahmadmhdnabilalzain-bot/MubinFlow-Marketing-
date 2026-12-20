@@ -1,0 +1,10 @@
+filed: 2026-12-20
+cmd: node --test tools/seat-work.test.mjs tools/seat-cost.test.mjs tools/knowledge-pool.test.mjs
+exit: 0
+# tests 60
+# suites 0
+# pass 60
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

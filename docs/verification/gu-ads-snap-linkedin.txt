@@ -1,0 +1,163 @@
+Unit gu-ads-snap-linkedin (closes CAM-27): live proof, 2026-12-20
+===============================================================
+
+What was run: the real writers (`packages/connect-snapchat/src/
+ads-write.ts`, `packages/connect-linkedin/src/ads-write.ts`) through the
+real connector (`createSnapchatConnector`, `createLinkedInConnector`),
+the real worker capability, the real in-memory store, secrets, clock and
+idempotency ledger, against a scripted stand-in for each platform's HTTP
+door (the way `connect-meta/tests/ads.test.ts` runs). No real ad account
+was created or changed, no credential was asked for, no real person was
+contacted (LEDGER 4uo). Ad platform pages read 2026-12-20 with
+`node tools/web.mjs read` (Snap Ads API: campaigns, ad squads, targeting;
+LinkedIn Marketing API: campaigns, campaign groups, targeting criteria,
+objective and pricing combinations).
+
+1. The new tests
+----------------
+  connect-snapchat  tests/ads-write.test.ts   27 passed
+  connect-linkedin  tests/ads-write.test.ts   30 passed
+
+2. A realistic case: a UAE bakery plan, two audiences, 50.00 a day
+-----------------------------------------------------------------
+The request log is what each writer sent, in order; the token is in the
+header only; every item is made PAUSED (LinkedIn's group DRAFT).
+
+--- Snapchat ---
+GET adsapi.snapchat.com/v1/adaccounts/e4978a9b-91fd-4aed-a941-96f9a9eb41fb
+  auth: Bearer <token, header only>
+POST adsapi.snapchat.com/v1/adaccounts/e4978a9b-91fd-4aed-a941-96f9a9eb41fb/ca
+  mpaigns
+  auth: Bearer <token, header only>
+  body: {"campaigns":[{"name":"Campaign 7d0a0000","ad_account_id":"e4978a9b-91
+    fd-4aed-a941-96f9a9eb41fb","status":"PAUSED","buy_model":"AUCTION","creati
+    on_state":"PUBLISHED","start_time":"2026-12-10T08:00:00.000Z","end_time":"
+    2026-12-17T08:00:00.000Z","objective_v2_properties":{"objective_v2_type":"
+    AWARENESS_AND_ENGAGEMENT"},"lifetime_spend_cap_micro":300000000,"daily_bud
+    get_micro":50000000}]}
+POST
+  adsapi.snapchat.com/v1/campaigns/c0fd6b00-cd35-4126-91ce-0114c4fdf9a8/adsqua
+  ds
+  auth: Bearer <token, header only>
+  body: {"adsquads":[{"name":"UAE a1","campaign_id":"c0fd6b00-cd35-4126-91ce-0
+    114c4fdf9a8","type":"SNAP_ADS","status":"PAUSED","placement_v2":{"config":
+    "AUTOMATIC"},"optimization_goal":"IMPRESSIONS","billing_event":"IMPRESSION
+    ","bid_strategy":"AUTO_BID","targeting":{"geos":[{"country_code":"ae"}],"d
+    emographics":[{"min_age":"21","max_age":"55","languages":["en"]}]},"start_
+    time":"2026-12-10T08:00:00.000Z","end_time":"2026-12-17T08:00:00.000Z","de
+    livery_constraint":"DAILY_BUDGET","daily_budget_micro":25000000}]}
+POST
+  adsapi.snapchat.com/v1/campaigns/c0fd6b00-cd35-4126-91ce-0114c4fdf9a8/adsqua
+  ds
+  auth: Bearer <token, header only>
+  body: {"adsquads":[{"name":"UAE Arabic","campaign_id":"c0fd6b00-cd35-4126-91
+    ce-0114c4fdf9a8","type":"SNAP_ADS","status":"PAUSED","placement_v2":{"conf
+    ig":"AUTOMATIC"},"optimization_goal":"IMPRESSIONS","billing_event":"IMPRES
+    SION","bid_strategy":"AUTO_BID","targeting":{"geos":[{"country_code":"ae"}
+    ],"demographics":[{"min_age":"21","max_age":"55","languages":["en"]}]},"st
+    art_time":"2026-12-10T08:00:00.000Z","end_time":"2026-12-17T08:00:00.000Z"
+    ,"delivery_constraint":"DAILY_BUDGET","daily_budget_micro":25000000}]}
+RESULT: {"ok":true,"campaign":{"id":"d81b0750-e560-47d6-a786-fc388d7dd435","cl
+  ient":"demo-bakery","platform":"snapchat-ads","platformCampaignIdData":"c0fd
+  6b00-cd35-4126-91ce-0114c4fdf9a8","spec":"7d0a0000-0000-4000-8000-0000000000
+  e1","total":"300.00","totalEnforced":true,"state":"paused","createdAt":"<clo
+  ck>"},"snapchat":{"campaign":"c0fd6b00-cd35-4126-91ce-0114c4fdf9a8","adSquad
+  s":["36845275-a69c-4d6b-8597-5a3f14e8c945","b5804141-d212-4850-af01-c5c9cc84
+  a327"],"currency":"AED","adsNotMade":["7d0a0000-0000-4000-8000-0000000000c1"
+  ]},"replayed":false}
+
+--- LinkedIn ---
+GET api.linkedin.com/rest/adAccounts/512352200
+  auth: Bearer <token, header only>
+POST api.linkedin.com/rest/adAccounts/512352200/adCampaignGroups
+  auth: Bearer <token, header only>
+  body: {"account":"urn:li:sponsoredAccount:512352200","name":"Campaign 7d0a00
+    00","status":"DRAFT","runSchedule":{"start":1796889600000,"end":1797494400
+    000},"totalBudget":{"amount":"300.00","currencyCode":"AED"}}
+GET api.linkedin.com/rest/adAccounts/512352200/adCampaignGroups/635137195
+  auth: Bearer <token, header only>
+POST api.linkedin.com/rest/adAccounts/512352200/adCampaigns
+  auth: Bearer <token, header only>
+  body: {"account":"urn:li:sponsoredAccount:512352200","campaignGroup":"urn:li
+    :sponsoredCampaignGroup:635137195","name":"UAE a1","type":"SPONSORED_UPDAT
+    ES","objectiveType":"BRAND_AWARENESS","optimizationTargetType":"MAX_IMPRES
+    SION","costType":"CPM","unitCost":{"amount":"0.00","currencyCode":"AED"},"
+    creativeSelection":"OPTIMIZED","status":"PAUSED","audienceExpansionEnabled
+    ":false,"offsiteDeliveryEnabled":false,"locale":{"country":"AE","language"
+    :"en"},"runSchedule":{"start":1796889600000,"end":1797494400000},"dailyBud
+    get":{"amount":"25.00","currencyCode":"AED"},"targetingCriteria":{"include
+    ":{"and":[{"or":{"urn:li:adTargetingFacet:locations":["urn:li:geo:10430577
+    6"]}}]}}}
+GET api.linkedin.com/rest/adAccounts/512352200/adCampaigns/700000003
+  auth: Bearer <token, header only>
+POST api.linkedin.com/rest/adAccounts/512352200/adCampaigns
+  auth: Bearer <token, header only>
+  body: {"account":"urn:li:sponsoredAccount:512352200","campaignGroup":"urn:li
+    :sponsoredCampaignGroup:635137195","name":"UAE Arabic","type":"SPONSORED_U
+    PDATES","objectiveType":"BRAND_AWARENESS","optimizationTargetType":"MAX_IM
+    PRESSION","costType":"CPM","unitCost":{"amount":"0.00","currencyCode":"AED
+    "},"creativeSelection":"OPTIMIZED","status":"PAUSED","audienceExpansionEna
+    bled":false,"offsiteDeliveryEnabled":false,"locale":{"country":"AE","langu
+    age":"en"},"runSchedule":{"start":1796889600000,"end":1797494400000},"dail
+    yBudget":{"amount":"25.00","currencyCode":"AED"},"targetingCriteria":{"inc
+    lude":{"and":[{"or":{"urn:li:adTargetingFacet:locations":["urn:li:geo:1043
+    05776"]}}]}}}
+GET api.linkedin.com/rest/adAccounts/512352200/adCampaigns/700000004
+  auth: Bearer <token, header only>
+RESULT: {"ok":true,"campaign":{"id":"709d916d-4f0f-4f89-9c07-dd2f61fc0649","cl
+  ient":"demo-bakery","platform":"linkedin-ads","platformCampaignIdData":"6351
+  37195","spec":"7d0a0000-0000-4000-8000-0000000000e1","total":"300.00","total
+  Enforced":true,"state":"paused","createdAt":"<clock>"},"linkedin":{"campaign
+  Group":"635137195","campaigns":["700000003","700000004"],"currency":"AED","a
+  dsNotMade":["7d0a0000-0000-4000-8000-0000000000c1"]},"replayed":false}
+
+3. Planted breaks: each makes the tests fail, then was put back
+---------------------------------------------------------------
+One change at a time to `src/ads-write.ts`, the unit's tests run, the
+file restored (checked: the file is as written, every PAUSED present).
+
+Snapchat (27 tests):
+  campaign made ACTIVE ............ 1 failed: "is made paused"
+  ad squad made ACTIVE ............ 1 failed: "is made paused"
+  caller's limit check dropped .... 2 failed: budget and total above limit
+  lifetime spend cap dropped ...... 1 failed: "counts money in micro-
+                                    currency and never above the plan"
+  every squad gets the whole
+    budget ........................ 2 failed: micro-currency, rounding down
+  "paused" answer not checked ..... 1 failed: "comes back not paused"
+
+LinkedIn (30 tests):
+  campaign made ACTIVE ............ 1 failed: "is made paused"
+  group made ACTIVE ............... 1 failed: "is made paused"
+  caller's limit check dropped .... 2 failed: budget and total above limit
+  group total budget dropped ...... 1 failed: "counts the total as the
+                                    group's budget"
+  every campaign gets the whole
+    budget ........................ 1 failed: "rounding down"
+  read-back of status not checked . 2 failed: group and campaign "reads
+                                    back active"
+  write repeated after an unclear
+    answer ........................ 1 failed: "not repeated blindly"
+
+4. Existing tests of the two packages
+-------------------------------------
+Both packages' own test files, run with `npx vitest run`:
+  connect-snapchat  68 passed, 2 skipped, 1 failed
+  connect-linkedin  97 passed, 2 skipped, 1 failed
+The one failure in each is an old pin that says `createCampaign` is
+refused `operation-not-offered` for any input:
+  connect-snapchat/tests/read.test.ts  "comments, replies, campaigns and
+    the rest are refused"
+  connect-linkedin/tests/limits.test.ts "refuses campaigns, audiences and
+    call-backs"
+Those files are not in this unit's file list (the brief: stop and report),
+so they are left as they are; the report gives the one-line change each
+needs. Everything else in both packages passes.
+
+5. What this does not show
+--------------------------
+No real ad account, no platform approval, no LinkedIn account-creation
+tier (a platform approval, not code). Scopes: Snapchat's sign-in asks for
+`snapchat-profile-api` today; the Ads API needs the platform's marketing
+scope, so a live run needs a re-link. LinkedIn checks `rw_ads` when the
+sealed session lists its scopes.

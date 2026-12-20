@@ -15229,6 +15229,21 @@
    ]
   },
   {
+   "id": "org/pool-scope-allow/part-06.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"We do not reply to comments or DMs in this service ",
+    "(4uo).\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/rival-gaps/seo-geo.json",
    "rules": 6,
    "kinds": "seo-geo",
@@ -17025,6 +17040,22 @@
    ]
   },
   {
+   "id": "packages/connect-google/src/gads-write.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// What it never does: start a campaign (the campaign and ",
+    "every ad are ⏎ /** The caller's ceiling; the writer never ",
+    "goes past it. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/connect-google/src/gsc-auth.ts",
    "rules": 3,
    "kinds": "all",
@@ -17218,6 +17249,21 @@
    ]
   },
   {
+   "id": "packages/connect-linkedin/src/ads-write.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// named in the plan's settings and must already exist. ⏎ ",
+    "/** Reads a made item back; it must not be serving. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/connect-linkedin/src/api.ts",
    "rules": 3,
    "kinds": "all",
@@ -17265,8 +17311,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// boosts and limits, `readInvoices` and `handleCallback` ",
-    "refuse"
+    "// `readInvoices` and `handleCallback` refuse ",
+    "`operation-not-offered`."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17700,6 +17746,21 @@
    ]
   },
   {
+   "id": "packages/connect-pinterest/src/ads-write.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Lowers the budget or the total; never raises, never ",
+    "changes kind. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/connect-pinterest/src/call.ts",
    "rules": 2,
    "kinds": "all",
@@ -17838,6 +17899,22 @@
    "words": [
     "// (day boundaries, at most 31 days; an answer too large ",
     "is refused"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/connect-snapchat/src/ads-write.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// the squads never add up to more than the plan. Ads and ",
+    "creatives ⏎ /** The one thing made, from the answer's ",
+    "first row; it must be paused. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -18147,6 +18224,22 @@
    ]
   },
   {
+   "id": "packages/connect-tiktok/src/ads-write.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// schedule or audiences do not fit; then the account is ",
+    "read; then the ⏎ /** The account must be enabled; its ",
+    "currency is kept for the answer. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/connect-tiktok/src/api.ts",
    "rules": 2,
    "kinds": "all",
@@ -18431,6 +18524,21 @@
    "words": [
     "// REST only when the site has registered the keys (or a ",
     "plugin has),"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/connect-x/src/ads-write.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Lowers the budget or the total; never raises, never ",
+    "changes kind. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -24257,16 +24365,15 @@
   },
   {
    "id": "packages/host-prod/src/social-form.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "* days over seven, floored, and at least one. */"
+    "* days over seven, floored, and at least one. */ ⏎ /** The ",
+    "preset goals a client picks from (never typed free). */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/study-order.test.ts"
    ]
   },
   {
@@ -24281,7 +24388,21 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/social-live.test.ts",
-    "packages/host-prod/tests/social-ports.test.ts"
+    "packages/host-prod/tests/social-no-reply.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/study-order.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** The rivals to read: clean, once each, never the ",
+    "client's own page, ⏎ * and no more than `MAX_RIVALS`. A ",
+    "rival that is no handle is dropped"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/study-order.test.ts"
    ]
   },
   {
@@ -26109,6 +26230,24 @@
    ]
   },
   {
+   "id": [
+    "packages/marketing/src/marketing/services/intake-chat-so",
+    "cial.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* topic the client declines is said so, never left out. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-chat-",
+     "social.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-chat-study.ts",
    "rules": 2,
    "kinds": "all",
@@ -26126,7 +26265,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "* to one. Never shown to the client (LEDGER 4pi). */ ⏎ /** ",
@@ -34310,6 +34449,20 @@
    "evidence": [
     "packages/worker-service/tests/schedule-ports.test.ts",
     "packages/worker-service/tests/social-order-store.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-order.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* its words and pictures, never a second making. A piece ",
+    "the maker"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-order-store.test.ts",
+    "packages/worker-service/tests/social-order-stories.test.ts"
    ]
   },
   {

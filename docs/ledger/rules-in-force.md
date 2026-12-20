@@ -1583,3 +1583,11 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   a real unit whose files overlap no running unit, with a brief that names its
   files, so it reads little; no session is opened to fill a slot. 4ux still
   decides where a unit runs.
+- 4va: "Fine, activate it. I need, at least if you're asking me stuff to do it,
+  give me results. Give me a fixed, ready code.
+- 4vb: "and do more sub-sessions, and make sure that the prompt caching is
+  always running how it's supposed to be, because it will save us a lot of
+  tokens.
+- 4vc: "And make sure the judge review is having the same exact knowledge as the
+  agent who is doing the design and whoever is involved, because otherwise it
+  will be a review that is irrelevant.

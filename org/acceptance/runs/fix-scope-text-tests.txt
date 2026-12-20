@@ -1,0 +1,10 @@
+filed: 2026-12-20
+cmd: node --test tools/contra-pool.test.mjs tools/gen-loop-chat-pool.test.mjs tools/knowledge-pool.test.mjs tools/pool-audit-full.test.mjs tools/pool-audit.test.mjs tools/pool-fix-ar.test.mjs tools/pool-fix-cd.test.mjs tools/pool-fix-gen.test.mjs tools/pool-fix-logo.test.mjs tools/pool-fix-role.test.mjs tools/pool-fix-soc.test.mjs tools/pool-fix-web.test.mjs tools/pool-map-3.test.mjs tools/pool-retrieve.test.mjs tools/pool-scope-u4.test.mjs
+exit: 0
+# tests 179
+# suites 0
+# pass 179
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

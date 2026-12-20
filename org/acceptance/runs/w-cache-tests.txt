@@ -1,0 +1,10 @@
+filed: 2026-12-20
+cmd: node --test tools/door-cache.test.mjs
+exit: 0
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

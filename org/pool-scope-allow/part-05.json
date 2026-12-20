@@ -1,0 +1,54 @@
+{
+  "allow": [
+    {
+      "dir": "skills/quality-reviewer",
+      "file": "sources.md",
+      "text": [
+        "title: Lighthouse performance scoring",
+        "developer.chrome.com/docs/lighthouse/performance/performance-scoring",
+        "metric weights (Lighthouse 10",
+        "title: Lighthouse README",
+        "github.com/GoogleChrome/lighthouse/blob/main/readme.md",
+        "registry.npmjs.org/lighthouse/latest",
+        "latest versions and licences on 2026-12-14: lighthouse 13.8.0"
+      ],
+      "services": [
+        "logo-and-identity"
+      ],
+      "reason": "a source register entry; it cites, it teaches nothing"
+    },
+    {
+      "dir": "skills/quality-reviewer/frameworks",
+      "file": "critique-rubric.md",
+      "text": [
+        "breakpoint-club.md"
+      ],
+      "services": [
+        "logo-and-identity"
+      ],
+      "reason": "a studied site's file name (Break Point), not a CSS term"
+    },
+    {
+      "dir": "skills/quality-reviewer/frameworks",
+      "file": "named-moves.md",
+      "text": [
+        "breakpoint-club.md"
+      ],
+      "services": [
+        "logo-and-identity"
+      ],
+      "reason": "a studied site's file name (Break Point), not a CSS term"
+    },
+    {
+      "dir": "skills/taste",
+      "file": "defaults.md",
+      "text": [
+        "breakpoint-club.md"
+      ],
+      "services": [
+        "logo-and-identity"
+      ],
+      "reason": "a studied site's file name (Break Point), not a CSS term"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+# gu-profile-study: live proof (SOC-18)
+
+Run 2026-12-20. Our own reader (`tools/social-study-collect.mjs`:
+Playwright, logged out, no login, no follow, nothing written to the
+profile) on one public test profile, `nasa` as the client page and
+`emirates` as one competitor. Path: `studyOrder` (host-prod) reads the
+Instagram handle from a form record, reads each page through the
+reader, and `buildProfileReport` (ig-study) writes the report. The
+reading model steps are the recorded stand-ins (4sm); the file
+measures are real ffmpeg. ScrapeCreators is not called and not named
+in the code (4uo). The reading model for the full report is the one the
+bake-off chose (`social-study-bakeoff.md`: Gemini watches, Sonnet
+writes); this unit builds the order step and the report around it.
+
+Command (the harness is a scratch script; the code paths are the
+files of this unit):
+
+    node --import tsx run.mts <out> nasa
+
+The public page is walled from this datacentre address on most loads
+(the bake-off's access finding: the embed gives a few posts or none),
+so six runs were made. Four gave no posts, one gave 2 and one gave 5.
+Two are filed: the fullest, and a run where nothing could be read,
+which proves a page that cannot be read is said so, not guessed.
+
+Embed caption text is the page's own header lines (a limit of the
+reader, `collectInstagram`, not of this unit); likes are real.
+
+## Run 5: client page read (5 posts), competitor not readable
+
+    # Profile study
+    
+    ## What the client made
+    
+    @nasa: 5 pieces read (5 pictures), posting rate not read (too few dated posts).
+    
+    - nasa_DhGd-I6Dw11 (picture): no caption
+    - nasa_DhDfBOmjwUS (picture): nasa / Verified / 104M followers / View profile / nasa / Ver
+    - nasa_DhBKaFJpZRz (picture): nasa / Verified / 104M followers / View profile / nasa / Ver
+    - nasa_Dg-5VsMjdPp (picture): nasa / Verified / 104M followers / View profile / nasa / Ver
+    - nasa_Dg745GERLp5 (picture): no caption
+    
+    ## Posts and reels opened
+    
+    - @nasa (client): 5 posts and 0 reels opened
+    
+    ## The bar to beat
+    
+    - share of reels: client 0%, best competitor not read, bar 20%
+    - median likes: client 370399, best competitor not read, bar 444479
+    
+    ## Not readable
+    
+    - @emirates (rival): the public page gave no posts to a logged-out reader
+    
+    ## Limits
+    
+    - Only the newest posts of a page are read.
+    - No reach and no comment text are read.
+    - Sound is as heard by the reading model and is unverified.
+
+## Run 4: nothing could be read
+
+    # Profile study
+    
+    ## What the client made
+    
+    The client's page could not be read, so nothing is said about it.
+    
+    ## Posts and reels opened
+    
+    
+    ## The bar to beat
+    
+    No page could be read, so no bar is set.
+    
+    ## Not readable
+    
+    - @nasa (client): the public page gave no posts to a logged-out reader
+    - @emirates (rival): the public page gave no posts to a logged-out reader
+    
+    ## Limits
+    
+    - Only the newest posts of a page are read.
+    - No reach and no comment text are read.
+    - Sound is as heard by the reading model and is unverified.

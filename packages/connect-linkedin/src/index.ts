@@ -1,7 +1,7 @@
 // LinkedIn's connector for Company Pages: sign-in, publishing,
-// results, comments, ad spend (`readSpend`). Campaigns, audiences,
-// boosts and limits, `readInvoices` and `handleCallback` refuse
-// `operation-not-offered`.
+// results, comments, ad spend (`readSpend`) and a paused campaign
+// (`createCampaign`, `ads-write.ts`). Audiences, boosts and limits,
+// `readInvoices` and `handleCallback` refuse `operation-not-offered`.
 import {
   marketingGuard, marketingHolds, marketingRefuse,
   MARKETING_WRITING_METHODS, type MarketingConnector,
@@ -12,6 +12,7 @@ import { liLinks } from "./link";
 import { memoryLedger } from "./ledger";
 import { liReads } from "./read";
 import { createLinkedInAdSpend } from "./ads-read";
+import { liAds } from "./ads-write";
 import { linkedinReadSpend } from "./spend-join";
 import { liSignIn } from "./signin";
 import { liWrites } from "./write";
@@ -38,12 +39,12 @@ export function createLinkedInConnector(o: LiOptions): {
       : marketingRefuse("operation-not-offered", `${name}: ${NOT_OFFERED}`);
   };
   const offered = ["publish", "removePost", "reply", "moderate",
-    "listConversations"];
+    "listConversations", "createCampaign"];
   const others = ["readInvoices", "handleCallback",
     ...MARKETING_WRITING_METHODS].filter((n) => !offered.includes(n));
   const port = { ...Object.fromEntries(others.map((n) =>
     [n, refused(n)])), ...liLinks(ctx), ...liReads(ctx),
-  ...liWrites(ctx),
+  ...liWrites(ctx), ...liAds(ctx),
     readSpend: linkedinReadSpend(createLinkedInAdSpend(o)) };
   return { signIn: liSignIn(ctx), connector: marketingGuard(
     port as unknown as MarketingConnector, "invalid-input") };

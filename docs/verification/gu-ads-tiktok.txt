@@ -1,0 +1,293 @@
+gu-ads-tiktok: live proof, 2026-12-20 (LEDGER 4kg)
+
+What ran: the real writer (`packages/connect-tiktok/src/ads-write.ts`,
+through `createTikTokConnector(...).connector.createCampaign`), the real
+TikTok link and token path, the real ledger, the real marketing host, and
+a recorded HTTP door in place of TikTok's ad API. No real ad account was
+used or changed and no credential was asked for (4uo). Prices are not
+shown or stored (4ro).
+
+Built to (read 2026-12-20, business-api.tiktok.com/portal/docs, v1.3):
+  POST /open_api/v1.3/smart_plus/campaign/create/
+  POST /open_api/v1.3/smart_plus/adgroup/create/
+  POST /open_api/v1.3/smart_plus/ad/create/   (see risk 1)
+  GET  /open_api/v1.3/advertiser/info/
+Token in the `Access-Token` header; answers {code, message, data}.
+
+------------------------------------------------------------------
+1. A realistic case: an Eid sales campaign for a Dubai bakery
+   (command: node --import tsx <scratch>/run.mts, output below)
+------------------------------------------------------------------
+== 1. Eid sales plan: 60.00 a day for 7 days, total 420.00,
+   limit 500.00, two audiences, two TikTok posts
+GET /advertiser/info/  -> STATUS_ENABLE, AED
+POST /smart_plus/campaign/create/
+  access-token header: act-… (not in the URL)
+  
+    {
+     "operation_status": "DISABLE",
+     "request_id": "8955901103304960369",
+     "objective_type": "WEB_CONVERSIONS",
+     "sales_destination": "WEBSITE",
+     "campaign_name": "Campaign 7d0a0000",
+     "budget_optimize_on": true,
+     "budget_mode": "BUDGET_MODE_DAY",
+     "budget": 60
+    }
+POST /smart_plus/adgroup/create/
+  access-token header: act-… (not in the URL)
+  
+    {
+     "operation_status": "DISABLE",
+     "request_id": "7949029680317619154",
+     "campaign_id": "7043626160646946801",
+     "adgroup_name": "Group 7d0a0000-0",
+     "promotion_type": "WEBSITE",
+     "optimization_goal": "CONVERT",
+     "pixel_id": "CPIXEL001",
+     "optimization_event": "SHOPPING",
+     "bid_type": "BID_TYPE_NO_BID",
+     "billing_event": "OCPM",
+     "targeting_spec": {
+      "location_ids": [
+       "784"
+      ],
+      "languages": [
+       "ar"
+      ],
+      "targeting_optimization_mode": "MANUAL",
+      "age_groups": [
+       "AGE_25_34",
+       "AGE_35_44"
+      ]
+     },
+     "schedule_type": "SCHEDULE_START_END",
+     "schedule_start_time": "2026-12-10 08:00:00",
+     "schedule_end_time": "2026-12-17 08:00:00"
+    }
+POST /smart_plus/ad/create/
+  access-token header: act-… (not in the URL)
+  
+    {
+     "operation_status": "DISABLE",
+     "adgroup_id": "7043626160646946802",
+     "ad_name": "Ad 7d0a0000-0",
+     "creative_list": [
+      {
+       "creative_info": {
+        "ad_format": "SINGLE_VIDEO",
+        "tiktok_item_id": "7100000000000000001",
+        "identity_type": "TT_USER",
+        "identity_id": "id-demo-bakery"
+       }
+      },
+      {
+       "creative_info": {
+        "ad_format": "SINGLE_VIDEO",
+        "tiktok_item_id": "7100000000000000002",
+        "identity_type": "TT_USER",
+        "identity_id": "id-demo-bakery"
+       }
+      }
+     ],
+     "ad_text_list": [
+      {
+       "ad_text": "Fresh daily"
+      }
+     ],
+     "call_to_action_list": [
+      {
+       "call_to_action": "SHOP_NOW"
+      }
+     ],
+     "landing_page_url_list": [
+      {
+       "landing_page_url": "https://bakery.example.ae/eid"
+      }
+     ]
+    }
+POST /smart_plus/adgroup/create/
+  access-token header: act-… (not in the URL)
+  
+    {
+     "operation_status": "DISABLE",
+     "request_id": "619290382671560244",
+     "campaign_id": "7043626160646946801",
+     "adgroup_name": "Group 7d0a0000-1",
+     "promotion_type": "WEBSITE",
+     "optimization_goal": "CONVERT",
+     "pixel_id": "CPIXEL001",
+     "optimization_event": "SHOPPING",
+     "bid_type": "BID_TYPE_NO_BID",
+     "billing_event": "OCPM",
+     "targeting_spec": {
+      "location_ids": [
+       "784"
+      ],
+      "languages": [
+       "ar"
+      ],
+      "targeting_optimization_mode": "AUTOMATIC",
+      "suggestion_audience_enabled": false
+     },
+     "schedule_type": "SCHEDULE_START_END",
+     "schedule_start_time": "2026-12-10 08:00:00",
+     "schedule_end_time": "2026-12-17 08:00:00"
+    }
+POST /smart_plus/ad/create/
+  access-token header: act-… (not in the URL)
+  
+    {
+     "operation_status": "DISABLE",
+     "adgroup_id": "7043626160646946804",
+     "ad_name": "Ad 7d0a0000-1",
+     "creative_list": [
+      {
+       "creative_info": {
+        "ad_format": "SINGLE_VIDEO",
+        "tiktok_item_id": "7100000000000000001",
+        "identity_type": "TT_USER",
+        "identity_id": "id-demo-bakery"
+       }
+      },
+      {
+       "creative_info": {
+        "ad_format": "SINGLE_VIDEO",
+        "tiktok_item_id": "7100000000000000002",
+        "identity_type": "TT_USER",
+        "identity_id": "id-demo-bakery"
+       }
+      }
+     ],
+     "ad_text_list": [
+      {
+       "ad_text": "Fresh daily"
+      }
+     ],
+     "call_to_action_list": [
+      {
+       "call_to_action": "SHOP_NOW"
+      }
+     ],
+     "landing_page_url_list": [
+      {
+       "landing_page_url": "https://bakery.example.ae/eid"
+      }
+     ]
+    }
+
+ANSWER:
+{
+ "ok": true,
+ "replayed": false,
+ "state": "paused",
+ "platform": "tiktok-ads",
+ "totalEnforced": false,
+ "tiktok": {
+  "campaign": "7043626160646946801",
+  "adGroups": [
+   "7043626160646946802",
+   "7043626160646946804"
+  ],
+  "ads": [
+   "7043626160646946803",
+   "7043626160646946805"
+  ],
+  "currency": "AED",
+  "madeAt": "2026-12-07T09:00:00.000Z"
+ }
+}
+
+== 2. Same call, same key
+   replayed: true | new requests: 0 | same record id: true
+
+== 3. Plans that must be refused with no request
+   limit 400.00 under the total 420.00
+     -> ok=false code=invalid-input requests=0
+   a status in the settings
+     -> ok=false code=invalid-input requests=0
+   daily 80.00 x 7 days = 560.00 over the total 420.00
+     -> ok=false code=invalid-input requests=0
+   manual bidding
+     -> ok=false code=operation-not-offered requests=0
+
+------------------------------------------------------------------
+2. Planted breaks: the writer was changed on purpose, the unit's tests
+   run against it, and each break was caught (the file was restored
+   and compared byte for byte afterwards).
+------------------------------------------------------------------
+break                                  tests that failed
+started campaign (ENABLE sent)         is made disabled: campaign, one
+                                       group, one ad
+raised limit (limit check removed)     a budget above the caller's limit;
+                                       a total above the caller's limit
+daily budget over the total allowed    a daily budget that passes the
+                                       total over the schedule
+status accepted in the settings        a status in the settings
+audience refused only after the        an audience with interests, or a
+campaign request                       customer list
+
+------------------------------------------------------------------
+3. Test output
+------------------------------------------------------------------
+packages/connect-tiktok/tests/ads-write.test.ts (new):
+ ✓ a campaign from a plan > is made disabled: campaign, one group, one ad
+ ✓ a campaign from a plan > sends the money, schedule and targeting as planned
+ ✓ a campaign from a plan > a lifetime budget is enforced, a daily one is not
+ ✓ a campaign from a plan > leads use the instant form; a cost cap is a bid
+ ✓ a campaign from a plan > a request id is a 63-bit number, one for each step
+ ✓ a repeat and a part-way stop > a repeat with the key touches nothing
+ ✓ a repeat and a part-way stop > the same key for another plan is refused
+ ✓ a repeat and a part-way stop > a lapsed token on the group resumes, one campaign
+ ✓ a repeat and a part-way stop > no answer to a create: a repeat sends nothing
+ ✓ a repeat and a part-way stop > TikTok's own refusal is final, and repeated as it was
+ ✓ a repeat and a part-way stop > a limit TikTok names holds the next call back
+ ✓ refused with no request > a budget above the caller's limit
+ ✓ refused with no request > a total above the caller's limit
+ ✓ refused with no request > a daily budget that passes the total over the schedule
+ ✓ refused with no request > a status in the settings
+ ✓ refused with no request > a status the contract bans
+ ✓ refused with no request > a budget in the settings
+ ✓ refused with no request > a creative with no post
+ ✓ refused with no request > sales with no pixel
+ ✓ refused with no request > an objective Smart+ does not take here
+ ✓ refused with no request > manual bidding
+ ✓ refused with no request > an audience with interests, or a customer list
+ ✓ refused with no request > another client, another platform, no worker, bad key
+ ✓ refused with no request > an audience not in the store; an account not enabled
+ ✓ the writer's reach > never calls a status or an update path
+ ✓ the writer's reach > no client is linked: not-linked, and nothing is sent
+      Tests  26 passed (26)
+
+Whole package (pnpm --filter @payroll/marketing-connect-tiktok test):
+  Test Files  11 passed | 1 skipped (12)
+  Tests  129 passed | 1 skipped (130)
+Package typecheck (tsc, both configs): clean.
+packages/marketing (pnpm --filter @payroll/marketing test):
+  Test Files  239 passed (239)   Tests  2831 passed (2831)
+node tools/check-lines.mjs: line length ok (max 80)
+
+------------------------------------------------------------------
+4. Risks and limits, stated plainly
+------------------------------------------------------------------
+1. The ad create page, as read, showed its request fields but no
+   endpoint line and no answer fields. Its path
+   (/smart_plus/ad/create/) and its id field (`smart_plus_ad_id`, with
+   `ad_id` accepted) follow the campaign and ad group pages beside it
+   and the `/smart_plus/ad/get/` page. A first real call must confirm
+   both; a wrong id field fails closed (platform-error, nothing noted).
+2. A daily budget cannot be enforced as a total by TikTok. The writer
+   refuses a plan whose daily budget over its schedule passes the total,
+   and records `totalEnforced: false` for a daily plan, `true` for a
+   lifetime one (budget_mode BUDGET_MODE_TOTAL).
+3. Smart+ ad groups here take web conversions (sales) and lead
+   generation (leads). Other objectives, manual and bid-cap bidding,
+   customer-list audiences and interest targeting are refused as
+   `operation-not-offered` / `invalid-input`, with the reason.
+4. The account is read (enabled, currency) but TikTok shows no spend cap
+   there, so the account's own limit is not checked as Meta's is.
+5. UAE availability of the TikTok ad API is not confirmed (the proposal
+   says so); nothing here assumes it.
+6. `capabilityRecords()` in `pages.ts` still says `createCampaign` is not
+   offered (the existing test in `ads-read.test.ts` pins that). `pages.ts`
+   is outside this unit's files; the wiring unit should update both.

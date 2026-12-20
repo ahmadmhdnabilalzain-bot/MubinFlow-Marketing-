@@ -323,7 +323,7 @@
   ]},
   {"file":
    "average-agent-work.md",
-   "hash":"2638a9cae1",
+   "hash":"dfef1174f9",
    "tags":[
    "plans","piece","batch","carousels","costing","kind","one-off",
    "pieces"
@@ -643,32 +643,32 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"2ebf9d054d",
+   "hash":"67e8327ff4",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","estimate"
   ],"sections":[
    [1,1,"Service costs, part 2"],
    [6,2,"4. Paid ads management, about 20 live ads a month"],
-   [54,2,"5. Community management, comments and DMs daily"],
-   [90,2,"6a. Website, per site, full scope (LEDGER 4ho)"],
-   [143,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"],
-   [157,2,"6b. Email, monthly: reference only, not offered (LEDGER…"]
+   [53,2,"5. Community management, comments and DMs daily"],
+   [89,2,"6a. Website, per site, full scope (LEDGER 4ho)"],
+   [142,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"],
+   [156,2,"6b. Email, monthly: reference only, not offered (LEDGER…"]
   ]},
   {"file":
    "service-costs.md",
-   "hash":"d04e5bb284",
+   "hash":"e840817d8c",
    "tags":[
    "fable","month","logo","runs","card","one-off","count","estimate"
   ],"sections":[
    [1,1,"Service costs, full scope, dearest model"],
    [14,2,"Method"],
    [31,2,"Unit runs (Fable USD; tokens in / out)"],
-   [46,2,"New rates read 2026-12-14"],
-   [58,2,"1. Search, monthly and climbing"],
-   [113,2,"2. Scheduling, one subscription a client"],
-   [143,2,"3. Logo and identity, a project"],
-   [217,2,"Totals, USD; old (report 6) in brackets"],
-   [230,2,"Which service is costed, and what is not"]
+   [47,2,"New rates read 2026-12-14"],
+   [59,2,"1. Search, monthly and climbing"],
+   [114,2,"2. Scheduling, one subscription a client"],
+   [144,2,"3. Logo and identity, a project"],
+   [218,2,"Totals, USD; old (report 6) in brackets"],
+   [231,2,"Which service is costed, and what is not"]
   ]},
   {"file":
    "service-route-lines.md",

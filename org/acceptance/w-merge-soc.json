@@ -1,0 +1,24 @@
+{
+  "unit": "W-MERGE-SOC",
+  "branch": "claude/w-merge-soc",
+  "sha": "096acb5d",
+  "date": "2026-12-20",
+  "ledger": [
+    "4qr",
+    "4un",
+    "4uo",
+    "4up",
+    "4uq"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/w-merge-soc-tests.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/w-merge-soc-tests.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}

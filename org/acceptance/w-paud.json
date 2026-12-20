@@ -1,0 +1,21 @@
+{
+  "unit": "W-PAUD",
+  "branch": "claude/w-paud",
+  "sha": "95d4e083",
+  "date": "2026-12-20",
+  "ledger": [
+    "4tz",
+    "4uh"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/w-paud-tests.txt"
+    }
+  ],
+  "live": "docs/verification/pool-audit-numbers.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}
