@@ -19,6 +19,8 @@ import { no, seatFor, yes, type Result } from "./common";
 
 const OWN = ["client-owner", "client-member"] as const;
 const STEP = "website-concept-pictures";
+/** A picked concept is locked (LEDGER 4rk): no change of direction. */
+export const LOCKED = "your concept is locked: changes stay within it";
 
 type Preview = { concept: string; headline: string; image?: string;
   outcome: string };
@@ -150,7 +152,7 @@ Promise<Result<true>> {
   const bad = pickProblem(i.concept, shown);
   if (bad) return no(bad.code, bad.message);
   if (await readPick(s, client, job)) {
-    return no("already-picked", "a concept was already picked");
+    return no("already-picked", LOCKED);
   }
   const rec: MarketingConceptPick = { client, jobNumber: job,
     pick: i.concept, order: orderWithPick(i.concept, shown),
@@ -176,7 +178,7 @@ export async function moreConcepts(seat: Seat, client: string,
     return no("nothing-to-refuse", "there are no concepts shown to refuse");
   }
   if (await readPick(s, client, job)) {
-    return no("already-picked", "a concept was already picked");
+    return no("already-picked", LOCKED);
   }
   const words = why.trim().slice(0, 600);
   const w = await s.create(client, "concept-more", { client,
