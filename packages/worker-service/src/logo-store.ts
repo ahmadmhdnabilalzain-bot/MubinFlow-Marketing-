@@ -9,11 +9,18 @@ import type { ServiceRecords } from "./records";
 const EVENTS = "logo-events";
 const FILE = "logo-order-file";
 
+/** The logo form's answers: the name, the sector, the feelings, the
+ * uses and the style direction the client picked. */
+export type LogoIntake = { name: string; sector?: string;
+  feelings: string; uses: string; direction?: string };
+
 /** What the order file keeps: who, when opened, the verified payment's
  * proof, and whether the client is regulated (silence never approves
  * a regulated client's work). */
 export type LogoFile = { client: string; order: string; opened: string;
   business?: string; regulated: boolean;
+  /** The signed intake's answers, for the makers to read. */
+  intake?: LogoIntake;
   payment?: { event: string; amount: number; currency: string;
     at: string } };
 
@@ -49,12 +56,13 @@ export const logoFileOf = (r: ServiceRecords, client: string,
  * (the read-back); nothing is paid and nothing is made. Once. */
 export async function openLogoOrder(r: ServiceRecords, o: {
   client: string; order: string; at: string; business?: string;
-  regulated: boolean }): Promise<LogoFile> {
+  regulated: boolean; intake?: LogoIntake }): Promise<LogoFile> {
   const was = await logoFileOf(r, o.client, o.order);
   if (was) return was;
   const file: LogoFile = { client: o.client, order: o.order,
     opened: o.at, regulated: o.regulated,
-    ...(o.business ? { business: o.business } : {}) };
+    ...(o.business ? { business: o.business } : {}),
+    ...(o.intake ? { intake: o.intake } : {}) };
   await r.put(FILE, key(o.client, o.order), file);
   const ev = logoEvents(r);
   await ev.add(o.client, o.order, { kind: "intake" });

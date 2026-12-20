@@ -60,6 +60,7 @@ export {
 export { logoOrderWatch } from "./logo-watch";
 export {
   logoEvents, logoFileOf, markLogoPaid, openLogoOrder, type LogoFile,
+  type LogoIntake,
 } from "./logo-store";
 export { standInMakers, workOf as logoWorkOf, STAND_IN } from "./logo-standin";
 export { logoAct, LOGO_PIECES, type ActAnswer, type LogoAct }

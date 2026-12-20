@@ -658,6 +658,11 @@
       "or tell us what to change. If we hear nothing, we will treat it ",
       "as approved at the {hours}-hour mark."
     ],
+    "msg.reminder-regulated": [
+      "Your logo kit is waiting for you. Open it to approve it ",
+      "or tell us what to change. We will not treat silence as ",
+      "approval: your kit waits for your answer."
+    ],
     "msg.silence": [
       "We heard nothing for {hours} hours, so we have treated your ",
       "logo kit as approved and will deliver it now."
