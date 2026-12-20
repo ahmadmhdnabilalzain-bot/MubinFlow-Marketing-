@@ -1,0 +1,45 @@
+W-N4 live run, 2026-12-20 (LEDGER 4tb, 4kg)
+command: node --import tsx tools/card-bans-run.mjs docs/verification/w-n4-cards
+node v22.23.5; real generator (packages/business-kit cardFace), real kit identity fitted by the logo order (tools/lib/logo-kit.mjs), the fixture client Zaytoon Cafe, the card gates of tools/lib/card-bans.mjs. No model call (USD 0). All four faces (EN front/AR back and AR front/EN back) were looked at as PNG by the worker; PDFs are the generator's print PDFs (RGB, 3 mm bleed, marks).
+
+WHAT THE GATES MADE THE GENERATOR CHANGE (first run, before the fixes):
+  ban-9 no-common-axis: logo ink 1.7 mm off the text edge; ban-2 trim-margin: QR 5.0 mm from the trim; ban-51 long-url: the scheme was printed before the address.
+  Changed in packages/business-kit/src/print.ts, kit-print.ts, page.ts: foot band, accent rule and brand-device pattern removed (12, 13, 20, 22); name 12 pt on both faces, Arabic details 7.5 pt, Arabic title 8 pt (26, 27, 60); QR 10 to 14 mm at error correction M (it was 20 mm or more; an address too long for 14 mm is encoded without https://, one still too long is refused, as before), 7 mm from the trim, in the card's one ink (15, 91, 92, 80, 93); two colours on both faces, the ink being the brand primary only when it holds 7:1 on the paper (76, 87, 52); logo flush to the text edge (9); scheme and www. dropped from the printed address (51).
+
+CARD RUN, Zaytoon Cafe (fixture), mark flourish
+
+== en front, ar back: QR 14 mm
+  gate layout: pass
+  gate text: pass
+  gate pair: pass
+
+== ar front, en back: QR 14 mm
+  gate layout: pass
+  gate text: pass
+  gate pair: pass
+
+faults in all: 0 + 0; files in /home/user/MubinFlow-Marketing-/docs/verification/w-n4-cards
+
+PLANTED faults in the real records of the same card
+  name set at 20 pt: ban-27 size, ban-60 arabic-smaller
+  a foot band drawn: ban-2 trim-margin, ban-12 no-band
+  QR 20 mm: ban-2 trim-margin, ban-92 qr-size
+  https:// on the web line: ban-51 long-url
+  a gmail address: ban-49 free-mail
+  Arabic details set smaller: ban-26 size
+  a third colour: ban-52 low-contrast, ban-76 colours, ban-98 no-cmyk, ban-87 colours-differ
+
+TESTS
+command: node --test tools/card-bans.test.mjs
+# tests 19
+# pass 19
+# fail 0
+command: node --import tsx --test tools/model-door.test.mjs tools/option-keep.test.mjs tools/logo-kit.test.mjs tools/logo-live-run.test.mjs tools/card-bans.test.mjs
+# tests 75
+# pass 75
+# fail 0
+command: pnpm --filter @payroll/marketing-business-kit test
+ Test Files  21 passed (21)
+      Tests  245 passed | 2 skipped (247)
+command: node tools/check-lines.mjs
+line length ok (max 80)

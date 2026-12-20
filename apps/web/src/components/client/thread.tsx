@@ -3,19 +3,23 @@
 // download, reminders, notices). Phone first; logical utilities only.
 import { Bot, Download, FileArchive, Globe, Bell } from "lucide-react";
 import { Badge, Button } from "../app";
+import { withBase } from "../../lib/base-path";
 import { dateTime } from "../../lib/format";
 import { intlTag } from "../../i18n/config";
 import type { ThreadEntry } from "../../lib/thread";
 import type { Locale } from "../../i18n/config";
 
 export type ThreadLabels = { kind: Record<string, string>;
+  /** The words of the link that opens a post waiting for the client. */
+  open: string;
   from: Record<string, string>; fresh: string; download: string;
   meta: (name: string, size: string) => string;
   job: (job: string) => string };
 
 const KIND: Record<ThreadEntry["kind"], string> = { intake: "intake",
   adjust: "adjust", delivery: "delivery", reminder: "reminder",
-  "site-live": "siteLive", "site-waiting": "siteWaiting" };
+  "site-live": "siteLive", "site-waiting": "siteWaiting", piece: "piece",
+  notice: "notice" };
 
 function Bubble({ e, lang, t }: { e: ThreadEntry; lang: Locale;
   t: ThreadLabels }) {
@@ -54,9 +58,12 @@ function Notice({ e, lang, t }: { e: ThreadEntry; lang: Locale;
             : null}
           {e.unread ? <Badge tone="mark">{t.fresh}</Badge> : null}</p>
         <p dir="auto" className="app-t-body mt-1">{e.text[lang]}</p>
+        {e.link && !d ? <Button asChild variant="secondary" block
+          className="mt-3"><a href={withBase(e.link)} data-testid="open-piece">
+          {t.open}</a></Button> : null}
         {d ? <div className="mt-3 grid gap-1.5">
           <Button asChild variant="secondary" block>
-            <a href={d.url} download data-testid="download">
+            <a href={withBase(d.url)} download data-testid="download">
               <Download size={18} aria-hidden className="app-dir" />
               {t.download}</a></Button>
           <p className="app-t-caption" dir="auto">
