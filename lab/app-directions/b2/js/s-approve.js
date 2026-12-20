@@ -30,8 +30,8 @@
     root.innerHTML = '<header class="hd"><h1 class="display"><span class="t2">'
       + MF.t('ap.t1') + '</span> <span class="t1">' + MF.t('ap.t2')
       + '</span></h1></header><section class="glass sl2"><div class="shot">'
-      + MFArt(3) + '<div class="site"><b>' + MF.t('p.brand') + '</b><h3>'
-      + MF.t('p.h3') + '</h3></div></div></section><section class="glass pad '
+      + '<img src="art/post-1.jpg" alt="">'
+      + '</div></section><section class="glass pad '
       + 'ask" id="ask"><p class="eyebrow">' + MF.t('ap.ch') + '</p><h2 '
       + 'class="lead">' + MF.t('ap.cap') + '</h2><div class="clk"><span class'
       + '="eyebrow">' + MF.t('ap.clk') + '</span><b class="num title" '

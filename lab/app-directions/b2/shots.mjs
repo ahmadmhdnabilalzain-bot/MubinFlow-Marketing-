@@ -38,7 +38,7 @@ for (const [dev, o] of Object.entries(D)) {
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(1600);
     await p.screenshot({ path: path.join(here, 'shots',
-      `${n}-${dev}-${lang}.jpg`, type: 'jpeg', quality: 92 });
+      `${n}-${dev}-${lang}.jpg`), type: 'jpeg', quality: 92 });
     await p.close();
   }
   await ctx.close();

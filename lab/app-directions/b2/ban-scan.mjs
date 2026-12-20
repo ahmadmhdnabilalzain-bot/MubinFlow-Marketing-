@@ -18,6 +18,8 @@ const RULES = [
   ['generic font', /\b(Arial|Roboto|Helvetica)\b|[^-]sans-serif/],
   ['pure white', /#fff\b|#ffffff\b|\bwhite\b(?!-)/i],
   ['saturated neon', /cyan|purple|magenta/i],
+  ['inline svg over 28px', /<svg[^>]*(width|height)="(2[9]|[3-9]\d|\d{3})/],
+  ['svg illustration', /<(circle|ellipse|rect|path)[^>]*fill="#/],
   ['idle animation', /animation:[^;]*infinite/],
 ];
 let bad = 0;

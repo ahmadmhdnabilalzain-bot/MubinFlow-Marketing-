@@ -41,13 +41,13 @@ void main(){
 const BACK = HASH + `
 varying vec2 vUv;uniform vec2 uC;uniform float uGlow;
 void main(){
-  vec2 u=vUv;vec3 c=vec3(.0627,.0824,.1098);
+  vec2 u=vUv;vec3 c=vec3(.031,.031,.039);
   c+=vec3(.97,.79,.28)*exp(-length((u-vec2(uC.x,.04))*vec2(1.,2.1))*2.6)
     *.17*uGlow;
-  c+=vec3(.25,.29,.35)*exp(-length((u-vec2(.5,1.12))*vec2(.8,1.))*1.9)*.34;
-  c+=vec3(.14,.17,.21)*exp(-length((u-uC)*vec2(1.,1.4))*3.2)*.5;
+  c+=vec3(.0627,.0824,.1098)*exp(-length((u-vec2(.5,1.1))*vec2(.8,1.))*1.7)*1.6;
+  c+=vec3(.0627,.0824,.1098)*exp(-length((u-uC)*vec2(1.,1.4))*3.)*1.1;
   c*=1.-.45*smoothstep(.55,1.15,length((u-.5)*vec2(1.,1.1)));
-  c+=(h(gl_FragCoord.xy)-.5)/120.;
+  c+=(h(gl_FragCoord.xy)-.5)/70.;
   gl_FragColor=vec4(c,1.);
 }`;
 
@@ -114,7 +114,7 @@ function render(dt, t) {
 function init(canvas) {
   R = new WebGLRenderer({ canvas, antialias: true });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 600 ? 1.5 : 2));
-  R.setClearColor(new Color('#10151C'));
+  R.setClearColor(new Color('#08080A'));
   S = new Scene();
   cam = new PerspectiveCamera(40, 1.6, .1, 60);
   const bg = new Scene();

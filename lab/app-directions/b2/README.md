@@ -53,12 +53,20 @@ States: `?state=loading|empty|error|offline` on home, chat and progress;
 brand's: space #10151C and #232B36, slates #434C59, #5B6471, #AEB7C4,
 text #F4F6F8, one accent #F7C948.
 
+## Pictures
+
+Six photographs by Nano Banana 3 on fal (five concept previews and one
+content post), in `art/`. Regenerate with
+`NODE_USE_ENV_PROXY=1 node --import tsx lab/app-directions/b2/make-art.mjs`
+(needs `pnpm install` at the repo root). The call goes through the usage
+gateway under job INT-b2-art, capped at USD 8; spend is in
+`jobs/internal/INT-b2-art/usage.jsonl` (about USD 0.24, plus one
+unmetered USD 0.04 test image that was not kept). Prompts are English
+and no picture holds text or people.
+
 ## What is not here, and why
 
-- No Nano Banana backdrops or Veo animation. The relay host that the
-  Gemini door uses answers 403 from this session, so that part stopped
-  at the first call, as the brief says. The concept previews are drawn in
-  SVG, with no text or Arabic in them. Spend: none.
+- No Veo animation of the stills.
 - The performance trace is from software WebGL on a throttled desktop
   Chrome, not a phone. See `perf/summary.md`.
 

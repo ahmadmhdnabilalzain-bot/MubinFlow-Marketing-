@@ -33,6 +33,9 @@
   T('p.h4', 'The market, picked for you.', 'السوق، بانتقاء من أجلكم.');
   T('p.h5', 'Sweetness, refined.', 'حلاوة مصقولة.');
   T('p.brand', 'Al Waha', 'الواحة');
+  T('p.n1', 'Shop', 'المتجر'); T('p.n2', 'Gifting', 'الإهداء');
+  T('p.n3', 'Story', 'قصتنا');
+  T('p.cta', 'Shop the harvest', 'تسوّقوا الحصاد');
   var slabs = [], a, act = 1, pickd = 0, u, deck, remain = 300, timer;
   function pad(x) { return (x < 10 ? '0' : '') + x; }
   function sign() { return document.documentElement.dir === 'rtl' ? -1 : 1; }
@@ -67,6 +70,7 @@
     document.getElementById('num').textContent = pad(n);
     document.getElementById('nm').textContent = MF.t('c.n' + n);
     document.getElementById('wy').textContent = MF.t('c.w' + n);
+    document.getElementById('rec').hidden = n !== 3;
     document.getElementById('go').textContent = MF.t('c.choose') + ' '
       + MF.t('c.n' + n);
     document.querySelectorAll('.dots i').forEach(function (d, i) {
@@ -114,7 +118,8 @@
       + '<div class="deck" tabindex="0"></div><footer class="bar2 glass" '
       + 'id="bar"><div class="pk"><div class="pk-n"><span class="display num"'
       + ' id="num"></span><div><b class="lead t1" id="nm"></b><p '
-      + 'class="eyebrow" id="wy"></p></div></div><div class="pk-a"><div '
+      + 'class="eyebrow" id="wy"></p><p class="eyebrow rec" id="rec"><i '
+      + 'class="dot4"></i>' + MF.t('c.pick') + '</p></div></div><div class="pk-a"><div '
       + 'class="dots">' + '<i></i><i></i><i></i><i></i><i></i></div>'
       + '<button class="pill press on" id="go"></button></div></div>'
       + '<div class="wn"><div><h2 class="lead t1" id="wonT"></h2><p '
@@ -130,11 +135,12 @@
     }
     [1, 2, 3, 4, 5].forEach(function (i) {
       deck.insertAdjacentHTML('beforeend', '<article class="slab" data-i="' + i
-        + '"><div class="glass sl"><div class="shot">' + MFArt(i)
-        + '<div class="site"><b>' + MF.t('p.brand') + '</b><h3>'
-        + MF.t('p.h' + i) + '</h3></div></div>'
-        + (i === 3 ? '<span class="tag"><i class="dot4"></i>' + MF.t('c.pick')
-        + '</span>' : '') + '</div></article>');
+        + '"><div class="glass sl"><div class="shot c' + i + '"><img src='
+        + '"art/concept-' + i + '.jpg" alt=""><div class="site"><nav><b>'
+        + MF.t('p.brand') + '</b><span>' + MF.t('p.n1') + '</span><span>'
+        + MF.t('p.n2') + '</span><span>' + MF.t('p.n3') + '</span></nav>'
+        + '<h3>' + MF.t('p.h' + i) + '</h3><u>' + MF.t('p.cta') + '</u>'
+        + '</div></div></div></article>');
     });
     slabs = Array.prototype.slice.call(deck.children);
     u = MF.spring(0, lay);

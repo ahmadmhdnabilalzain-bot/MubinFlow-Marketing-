@@ -136,6 +136,7 @@
     root.className = 'wrap';
     view.appendChild(root);
     fn(root);
+    document.title = MF.t(cur === 'signin' ? 'si.send' : 'nav.' + (cur === 'progress' ? 'job' : cur)) + ' · MubinFlow';
     chrome();
     requestAnimationFrame(function () {
       if (cur === 'home' || true) chrome();
