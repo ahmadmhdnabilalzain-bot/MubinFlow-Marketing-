@@ -1,7 +1,6 @@
 // The shared still life: five objects, one material set, on a floor.
 import { Box3, Group, Mesh, Vector3 } from 'three';
 import { pill, plate, puck, slab } from './shapes.js';
-import { SphereGeometry } from 'three';
 
 // Drop an object so its lowest point touches y = 0.
 export function ground(obj) {
@@ -32,8 +31,9 @@ export function buildStillLife(m) {
   card.position.set(2.15, 0, 0.1);
   card.rotation.set(-0.1, -0.35, -0.06);
   ground(card);
-  const ball = mesh(new SphereGeometry(0.5, 64, 32), m.ink);
+  const ball = mesh(slab(0.9, 0.9, 0.9, 0.14), m.ink);
   ball.position.set(-0.35, 0, 1.55);
+  ball.rotation.y = 0.5;
   ground(ball);
   g.add(puckMesh, backdrop, glass, card, ball);
   g.userData.parts = { puckMesh, backdrop, glass, card, ball };

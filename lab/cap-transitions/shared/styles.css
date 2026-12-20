@@ -80,7 +80,7 @@ h1 {
   letter-spacing: -.045em; max-width: 8ch; font-style: italic;
 }
 .w { display: inline-block; overflow: hidden; vertical-align: top;
-  padding: 0 .06em .12em 0; margin-right: -.04em; }
+  padding: 0 .06em .12em 0; margin-inline-end: -.04em; }
 .wi { display: inline-block; will-change: transform; }
 .js:not(.ready) [data-split] { visibility: hidden; }
 .js:not(.ready) .fade { opacity: 0; }

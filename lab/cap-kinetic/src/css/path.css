@@ -37,11 +37,14 @@
   font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
 }
 #fill .in {
-  width: fit-content; color: transparent;
+  position: relative; width: fit-content; color: transparent;
   -webkit-text-stroke: 2px var(--cream);
-  background: linear-gradient(90deg, var(--cream) calc(var(--f, 0) * 100%),
-    transparent calc(var(--f, 0) * 100%));
-  -webkit-background-clip: text; background-clip: text;
+}
+/* The filled copy sits on the outline and is revealed left to right. */
+#fill .in::after {
+  content: attr(data-t); position: absolute; inset: 0; color: var(--cream);
+  -webkit-text-stroke: 0; white-space: nowrap;
+  clip-path: inset(0 calc((1 - var(--f, 0)) * 100%) 0 0);
 }
 @media (max-width: 600px) {
   #fill { font-size: 17.5vw; }

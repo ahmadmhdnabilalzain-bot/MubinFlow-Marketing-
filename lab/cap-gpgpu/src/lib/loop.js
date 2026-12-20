@@ -1,5 +1,7 @@
 // Frame loop that sleeps when the canvas is off screen or the tab is
 // hidden. ?still=1 skips the loop: tools drive `window.__api.step(n)`.
+import { watchVisible } from './tier.js';
+
 export const isStill = () => new URLSearchParams(location.search)
   .has('still');
 
@@ -21,9 +23,7 @@ export function startLoop(canvas, frame) {
     }
     if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
   };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); },
-    { threshold: 0 }).observe(canvas);
-  document.addEventListener('visibilitychange', sync);
+  watchVisible(canvas, (on) => { visible = on; sync(); });
   sync();
   return { get running() { return raf !== 0; } };
 }
