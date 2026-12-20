@@ -162,9 +162,10 @@
       "unit": "w-website-flow",
       "status": "open",
       "gap": [
-        "held (4sm): judging is held by the owner: the journey",
-        "stops at \"ready to judge\" and cannot file a live making",
-        "run until the hold lifts"
+        "held (4sm, 4tr): judging is held, and visual making is",
+        "paused by the pre-make gate (premake: 4tr) until the lead",
+        "lifts it on the owner's word; the website-concepts journey",
+        "shows the gate refusing the concept step and nothing made"
       ]
     },
     {

@@ -1,10 +1,16 @@
 {
- "note": "Client-supplied inputs a run uploads. Exempt from svg-art only.",
+ "note": "Exempt by kind: fixture svg-art, vendored bundle decorative-3d.",
  "fixtures": [
   {
+   "kind": "supplied-fixture",
    "path": "lab/w-intake-stages/assets/pearl-logo.svg",
    "reason": "The made-up client's own logo, uploaded in the intake run.",
    "usedBy": "lab/w-intake-stages/live-run.ts"
+  },
+  {
+   "kind": "vendored-bundle",
+   "path": "lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js",
+   "reason": "three.js code in a vite build; source has no sphere or orb"
   }
  ]
 }

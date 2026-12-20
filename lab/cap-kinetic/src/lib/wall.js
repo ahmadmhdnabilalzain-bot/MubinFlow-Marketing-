@@ -9,7 +9,7 @@ import { clamp, lerp, reduced } from './env.js';
  *   rows: [{ el: word element, units: [elements] }]
  */
 export function makeWall(rows, opts = {}) {
-  const { wght = [120, 1000], wdth = [112, 151], radius = 0.34 } = opts;
+  const { wght = [120, 900], wdth = [62.5, 100], radius = 0.34 } = opts;
   const apply = (units, centres, p) => units.forEach((u, i) => {
     const d = Math.hypot(p.x - centres[i].x, (p.y - centres[i].y) * 0.7);
     const k = reduced ? 0.35 : clamp(1 - d / (radius * innerWidth)) ** 1.5;
