@@ -69,13 +69,17 @@ function briefText(wait) {
   } catch { return ''; }
 }
 
-/** The Arabic draft of the waiting brief, if it is the one for this
- * English text; else null (the card says it is being made). */
+/** The Arabic of the waiting brief, if it is the one for this English
+ * text and the Arabic gate passed it; else null (the card shows no
+ * Arabic and no English stand-in). */
 function arabicOf(order, wait) {
   try {
     const d = read(path.resolve(wait.doc));
     const a = currentArabic(order, linesOfBody(d.body));
-    return a ? { status: a.status, text: a.ar } : null;
+    // ungated Arabic is never shown (LEDGER 4me): only a draft the
+    // Arabic gate has passed
+    return a && a.gate === 'passed' ? { status: a.status, text: a.ar }
+      : null;
   } catch { return null; }
 }
 

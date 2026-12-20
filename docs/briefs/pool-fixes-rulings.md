@@ -1,9 +1,12 @@
+ROLE: WORKER
+
 # Pool fixes: the rulings every fix unit applies
 
 Lead, 2026-12-20. Every pack, standard and agent file says what the
 owner's rules say. Where a file disagrees, change the file. These
 rulings settle how. Each unit owns a file set named in its brief and
-edits nothing outside it.
+edits nothing outside it. Each unit works on the branch its own brief
+names.
 
 ## R0 Order of authority
 

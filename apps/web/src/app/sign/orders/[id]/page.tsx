@@ -45,14 +45,12 @@ export default async function SignOrder({ params, searchParams }: {
           className="app-t-small">{c.n}. {c.said}</li>)}</ol>
       <h2 className="app-t-label mt-4">{t("fullBrief")}</h2>
       {arabicUi && v.brief.ar ? <>
-        <p className="app-t-small" data-testid="brief-ar-status">
-          {t("awaitingArabicCheck")}</p>
         <div dir="rtl" tabIndex={0} data-testid="brief-text" className={
           "app-t-small mt-1 max-h-96 overflow-auto whitespace-pre-wrap "
           + "rounded-app-control p-3 shadow-app-ring-strong"}>
           {v.brief.ar.text}</div></>
-        : arabicUi ? <p className="app-t-small mt-1"
-          data-testid="brief-ar-pending">{t("arabicPending")}</p>
+        : arabicUi ? <p className="mt-1"
+          data-testid="brief-ar-pending" />
         : <>
           <p className="app-t-small">{t("inEnglish")}</p>
           <div dir="ltr" tabIndex={0} data-testid="brief-text" className={

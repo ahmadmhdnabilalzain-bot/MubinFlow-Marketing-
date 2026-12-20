@@ -45,7 +45,6 @@ describe("the brief in Arabic on the owner's card", () => {
         + "{t(\"inEnglish\")}"));
     expect(arabicBranch.length).toBeGreaterThan(50);
     expect(arabicBranch).not.toContain("v.brief.text");
-    expect(arabicBranch).toContain("arabicPending");
-    expect(arabicBranch).toContain("awaitingArabicCheck");
+    expect(arabicBranch).toContain("brief-ar-pending");
   });
 });

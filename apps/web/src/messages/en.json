@@ -1648,9 +1648,7 @@
       "none": "Nothing to do"
     },
     "fullBrief": "The whole brief",
-    "inEnglish": "The brief is written in English.",
-    "awaitingArabicCheck": "Awaiting the Arabic check: not final yet.",
-    "arabicPending": "The Arabic brief is being made. It will show here."
+    "inEnglish": "The brief is written in English."
   },
   "decide": {
     "title": "Decisions for the owner",
