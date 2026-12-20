@@ -791,18 +791,18 @@ For every task:
 - The trade licence is for the invoice only, never a reason to decline (4gh);
   the company stamp needs it (4hw). Intake is a conversation: the agent decides
   what to ask, in set stages, no scripted list (4lq, 4rq, 4pj).
-- Automation answers comments and DMs only for clients with paid ads and
-  replies; complaints, refunds, health, legal, unconfirmed offers and anger go
-  to the client and account manager. [4hq, 4hr]
+- Comment and DM replies belong to the ads management service, never the content
+  service; complaints, refunds, health, legal, unconfirmed offers and anger go
+  to the client and account manager. [4uo, 4hq]
 - Decide copy and design by best practice and log why; ask no owner. [4hw, 4ik]
 - Property adverts are held until their permit number is on them. Clinics,
   finance, food and education give one sector document at intake. [4gk, 4hb]
 - Six services (4rw); another service's request gets a link to its own chat
   (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly plans
   (4nr). A website concept pick locks after a 5-minute change window (4rn).
-- The agency does not post: social is a content package, a zip; never offer to
-  post. Scheduling and campaigns are the other packages; all in one is the sum
-  of its services. [4gl, 4gm, 4gq]
+- Social is two services: content creation and scheduling (4 or 7 pieces a week,
+  each also a story, published through connected accounts) and ads management
+  (no organic posts, price quoted). [4uk, 4ul, 4un, 4uo]
 - No TikTok data purchase, Meta set-up step or reminder about either; competitor
   research uses public pages only (4ic). Name products "MubinFlow - <Product>"
   in both languages, in Latin letters (4sv); only Marketing is live (4sx).

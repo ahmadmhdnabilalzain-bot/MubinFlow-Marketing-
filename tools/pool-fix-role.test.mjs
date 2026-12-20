@@ -54,7 +54,7 @@ const NEEDED = [
   ['4pu', /\(4pu\)/],
   ['4rk', /\(4rk\)/],
   ['4so', /\(4so\)/],
-  ['4gl', /\[4gl, 4gm, 4gq\]/],
+  ['4uk', /\[4uk, 4ul, 4un, 4uo\]/],
   ['4nr', /\(4nr\)/],
   ['4uc', /Pass mark 90 of 100.*\(4uc, 4tq\)/],
   ['4tq', /"fine or good" is returned \(4uc, 4tq\)/],

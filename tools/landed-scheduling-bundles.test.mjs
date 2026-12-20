@@ -49,7 +49,7 @@ test('peak-time step and posting-only access are stated', () => {
   assert.match(play, /posted against planned/);
 });
 
-test('the costing example shows cost, the fixed price and the margin', () => {
+test('the costing example shows the cost inside the package price', () => {
   const t = read(SHEET);
   const rate = 3.6725;
   const claude = 0.847 + 16 * 0.453 + 0.618;
@@ -60,11 +60,11 @@ test('the costing example shows cost, the fixed price and the margin', () => {
   assert.match(t, /5 connected accounts x USD 6\.00: 30\.00/);
   assert.match(t, /schedule x16 pieces at 0\.453: 7\.248/);
   assert.match(t, /Total: USD 38\.71\. In AED: 142\.16\./);
-  assert.match(t, /fixed \*\*AED 800\*\* a period/);
-  assert.match(t, /Margin AED 657\.84/);
+  assert.match(t, /Price: none of its own/);
+  assert.match(t, /AED 5,000 for the period of 4 a week/);
   assert.match(t, /no VAT charged/i);
   assert.doesNotMatch(t, /gross AED 756|Times five/);
-  assert.ok(142.16 * 2 < 800, 'the cost is under half the fixed price');
+  assert.ok(142.16 * 2 < 5000, 'the cost is under half the package price');
 });
 
 test('each pack service list names all three new offers', () => {
@@ -102,7 +102,8 @@ test('the content service schedules and publishes (4ul, 4un)', () => {
 
 test('campaigns are the fixed ads service, not x 20 (4gr, 4hq)', () => {
   const skill = flat(read('skills/costing-analyst/SKILL.md'));
-  assert.match(skill, /paid ads management is one service at aed 3,000/);
+  assert.match(skill, /ads management is one service with its replies, price/);
+  assert.match(skill, /not set, quoted/);
   assert.doesNotMatch(skill, /campaign work is cost x 20/);
   const bundle = flat(read(
     'skills/costing-analyst/playbooks/estimate-a-package.md'));
@@ -113,9 +114,9 @@ test('no pack prices campaign work at x 20; the price is the sheet (4gr)',
   () => {
     const x20 = /campaign[^.\n]{0,80}(\bx|×|times) ?20\b/i;
     const prices = JSON.parse(read('org/prices.json'));
-    const ads = (prices.items ?? prices.prices ?? prices)
-      .find((p) => p.id === 'paid-ads');
-    assert.equal(ads.price, 3000);
+    // the ads service has no fixed price (4un, 4uo); scheduling none (4ul)
+    const ids = (prices.items ?? prices.prices ?? prices).map((p) => p.id);
+    assert.ok(!ids.includes('paid-ads') && !ids.includes('scheduling'));
     for (const pack of ['costing-analyst', 'ppc-specialist',
       'account-manager', 'performance-lead', 'client-onboarding']) {
       for (const p of walk(path.join(root, 'skills', pack))) {

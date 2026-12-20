@@ -120,8 +120,8 @@ Open the file the words point to, and read it to its end:
 - "the client did not choose formats", "you decide": cost the plan the
   agent chose, [estimate a package](playbooks/estimate-a-package.md);
   a clear client request wins and is what is costed
-- "campaign", "boost", "ad spend": paid ads management is one service
-  at AED 3,000 for the period, replies included (4hq); ad spend is never
+- "campaign", "boost", "ad spend": ads management is one service with
+  its replies, price not set, quoted (4un, 4uo); ad spend is never
   ours ([service costs](frameworks/service-costs-2.md), section 4)
 - "schedule", "post it for us", "all in one", "full rework": [service
   route lines](frameworks/service-route-lines.md), "Scheduling", and
@@ -166,7 +166,7 @@ Frameworks:
 - [Deliverable to services](frameworks/deliverable-to-service-map.md):
   a post type to agents and calls.
 - [Scheduling period, worked](examples/scheduling-four-times-a-week.md):
-  read for a scheduling sheet, the fixed price, no VAT and the margin.
+  read for the scheduling cost inside the 4-a-week package, no VAT.
 - [Service route lines](frameworks/service-route-lines.md): read for
   the lines of a logo, website, profile or scheduling order.
 - [Token counts](frameworks/token-budgets.md): Claude and Gemini tokens

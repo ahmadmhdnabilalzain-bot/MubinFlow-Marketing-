@@ -17,6 +17,13 @@ export const SCOPE = {
   ],
   files: [
     'skills/costing-analyst/frameworks/service-costs-2.md',
+    'skills/costing-analyst/SKILL.md',
+    'skills/costing-analyst/examples/scheduling-four-times-a-week.md',
+    'skills/costing-analyst/playbooks/estimate-a-package.md',
+    'skills/costing-analyst/frameworks/service-route-lines.md',
+    'skills/costing-analyst/frameworks/price-rule.md',
+    'skills/costing-analyst/frameworks/reverse-costing-and-vat.md',
+    'skills/costing-analyst/frameworks/method-and-formula.md',
     'skills/compliance/stop-rules.md',
     'skills/trend-analyst/playbooks/ride-a-trend.md',
     'skills/industry-playbooks/food-and-delivery.md',
@@ -25,6 +32,9 @@ export const SCOPE = {
     /^skills\/social-media-manager\/SKILL\.md$/,
     /^skills\/social-media-manager\/playbooks\/briefing-.*\.md$/,
   ],
+  // W-BRIEFING owns both; SKILL.md still has the old line 134 and the
+  // zip router entry. Remove the first pattern once that fix lands.
+  skipReason: 'W-BRIEFING files, left allowed until their fix lands',
 };
 
 /** Paragraphs of a text: [startLine, joined text]. */

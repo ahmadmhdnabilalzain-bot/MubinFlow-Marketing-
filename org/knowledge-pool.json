@@ -647,75 +647,75 @@
   },
   "website/studies": {
    "files": 2732,
-   "bytes": 14552780
+   "bytes": 14552844
   },
   "logo-and-identity/studies": {
    "files": 2233,
-   "bytes": 11105629
+   "bytes": 11105693
   },
   "social-content/studies": {
    "files": 2482,
-   "bytes": 12724598
+   "bytes": 12724662
   },
   "social-campaigns/studies": {
    "files": 2599,
-   "bytes": 13372372
+   "bytes": 13372436
   },
   "ugc-photo-video/studies": {
    "files": 974,
-   "bytes": 5490650
+   "bytes": 5490714
   },
   "seo-geo/studies": {
    "files": 823,
-   "bytes": 4521328
+   "bytes": 4521392
   },
   "website/review-bar": {
    "files": 238,
-   "bytes": 1273123
+   "bytes": 1273191
   },
   "logo-and-identity/review-bar": {
    "files": 211,
-   "bytes": 1202221
+   "bytes": 1202289
   },
   "social-content/review-bar": {
    "files": 233,
-   "bytes": 1260674
+   "bytes": 1260742
   },
   "seo-geo/review-bar": {
    "files": 214,
-   "bytes": 1219211
+   "bytes": 1219279
   },
   "social-campaigns/review-bar": {
    "files": 247,
-   "bytes": 1307348
+   "bytes": 1307416
   },
   "ugc-photo-video/review-bar": {
    "files": 222,
-   "bytes": 1234014
+   "bytes": 1234082
   },
   "website/craft": {
    "files": 2016,
-   "bytes": 13349338
+   "bytes": 13349719
   },
   "logo-and-identity/craft": {
    "files": 1030,
-   "bytes": 6912072
+   "bytes": 6912249
   },
   "social-content/craft": {
    "files": 1937,
-   "bytes": 12598663
+   "bytes": 12598976
   },
   "seo-geo/craft": {
    "files": 1166,
-   "bytes": 7813644
+   "bytes": 7813821
   },
   "social-campaigns/craft": {
    "files": 2064,
-   "bytes": 13400935
+   "bytes": 13401384
   },
   "ugc-photo-video/craft": {
    "files": 1678,
-   "bytes": 11145751
+   "bytes": 11145996
   },
   "website/order-steps": {
    "files": 48,
@@ -14951,9 +14951,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "785975648b920bf3",
+     "43b586e7342cc54c",
      "craft",
-     1789
+     1857
     ],
     "playbooks": {
      "build-the-data-sheet.md": [
@@ -17135,9 +17135,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "785975648b920bf3",
+     "43b586e7342cc54c",
      "craft",
-     1789
+     1857
     ],
     "playbooks": {
      "answer-questions.md": [
@@ -19193,9 +19193,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "785975648b920bf3",
+     "43b586e7342cc54c",
      "craft",
-     1789
+     1857
     ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [
@@ -19423,9 +19423,9 @@
     "SKILL.md": [
      "Costing Analyst",
      "You are the agency's costing desk. You report t...",
-     "c1d6a07be2736fd5",
+     "ebc8ab30b6c5bcad",
      "craft",
-     14267
+     14258
     ],
     "checklists": {
      "cost-sheet-checks.md": [
@@ -19487,11 +19487,11 @@
       3184
      ],
      "scheduling-four-times-a-week.md": [
-      "Cost sheet: scheduling, four posts a week, five...",
+      "Cost sheet: scheduling inside the 4-a-week pack...",
       "Client: Lulwa Bakery (fictional). Rate card rea...",
-      "8d7d2f1907772f2f",
+      "94c919604e01b21d",
       "studies",
-      1983
+      2047
      ],
      "tamar-cost-model.md": [
       "Cost model (`cost-model`)",
@@ -19610,9 +19610,9 @@
      "method-and-formula.md": [
       "Method and formula",
       "Use for every sheet. Rule (owner, LEDGER 4ml):...",
-      "e18b98138fc6c299",
+      "2b0840294ddc1880",
       "craft",
-      5750
+      5753
      ],
      "pass-through-lines.md": [
       "Lines kept apart",
@@ -19645,9 +19645,9 @@
      "price-rule.md": [
       "Price rule: the owner's fixed prices, no discou...",
       "Two different things share the word \"margin\"....",
-      "5346e757aaf33cf5",
+      "5db81ac8bf0b3de5",
       "craft",
-      4175
+      4210
      ],
      "rate-card.md": [
       "Rate card",
@@ -19673,9 +19673,9 @@
      "reverse-costing-and-vat.md": [
       "Reverse costing (no VAT to back out)",
       "Use when the client gives a budget, not a packa...",
-      "1954fbb0b1965089",
+      "b501511abb860c67",
       "craft",
-      4303
+      4267
      ],
      "service-costs-2.md": [
       "Service costs, part 2",
@@ -19687,16 +19687,16 @@
      "service-costs.md": [
       "Service costs, full scope, dearest model",
       "Use when a service other than the two social pa...",
-      "12baa4b5a4610103",
+      "e106e354e9802492",
       "craft",
-      14980
+      14973
      ],
      "service-route-lines.md": [
       "Service route lines",
       "Use when an inquiry for a standalone service is...",
-      "86aa3518257c8fdf",
+      "185ccce03bf5802e",
       "craft",
-      4720
+      4695
      ],
      "service-run-counts.md": [
       "Run counts for logo, website and kit work",
@@ -20080,9 +20080,9 @@
      "estimate-a-package.md": [
       "Playbook: estimate a package",
       "A package is offered to a client, or the Managi...",
-      "361d24c82d780ee2",
+      "a1af13ee3b2c1dd2",
       "craft",
-      5233
+      5245
      ],
      "estimate-from-an-inquiry.md": [
       "Playbook: estimate from an inquiry",
@@ -24626,9 +24626,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "785975648b920bf3",
+     "43b586e7342cc54c",
      "craft",
-     1789
+     1857
     ],
     "playbooks": {
      "ai-assisted-post.md": [
@@ -25889,9 +25889,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "785975648b920bf3",
+     "43b586e7342cc54c",
      "craft",
-     1789
+     1857
     ],
     "playbooks": {
      "aerial-drone-and-time-lapse.md": [
@@ -28938,9 +28938,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "785975648b920bf3",
+     "43b586e7342cc54c",
      "craft",
-     1789
+     1857
     ],
     "playbooks": {
      "accept-and-build.md": [
@@ -34346,9 +34346,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "785975648b920bf3",
+     "43b586e7342cc54c",
      "craft",
-     1789
+     1857
     ],
     "playbooks": {
      "accept-or-constrain-automation.md": [
@@ -35655,9 +35655,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "785975648b920bf3",
+     "43b586e7342cc54c",
      "craft",
-     1789
+     1857
     ],
     "playbooks": {
      "ai-max-and-search-automation.md": [
@@ -37277,9 +37277,9 @@
     "owner-terms.md": [
      "Owner terms for a reviewer facing a client push",
      "Verified: 2026-12-13",
-     "2898688fb9302c5b",
+     "a8566147fee980cc",
      "review-bar",
-     2688
+     2756
     ],
     "playbooks": {
      "accept-a-picture.md": [
@@ -38267,9 +38267,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "785975648b920bf3",
+     "43b586e7342cc54c",
      "craft",
-     1789
+     1857
     ],
     "playbooks": {
      "assess-from-outside.md": [
@@ -39444,9 +39444,9 @@
     "owner-terms.md": [
      "Owner terms: money, repeat orders and cancellation",
      "Verified: 2026-12-13",
-     "026ca4578f4a0fa9",
+     "478a51a9924661d7",
      "craft",
-     4510
+     4578
     ],
     "playbooks": {
      "assess-new-client.md": [
@@ -40218,9 +40218,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "cdb0af0d4e38ef51",
+     "569d0344d4ff58da",
      "craft",
-     3227
+     3295
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -45776,9 +45776,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "785975648b920bf3",
+     "43b586e7342cc54c",
      "craft",
-     1789
+     1857
     ],
     "playbooks": {
      "assess-client-site.md": [

@@ -169,7 +169,8 @@ describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
   it("says what the pack says: no VAT, five items in the table", () => {
     expect(MARKETING_FIXED_PRICES["social-package-1"]).toBe(5000);
     expect(MARKETING_FIXED_PRICES["social-package-2"]).toBe(8000);
-    expect(MARKETING_FIXED_PRICES["paid-ads"]).toBe(3000);
+    expect(MARKETING_FIXED_PRICES).not.toHaveProperty("paid-ads");
+    expect(MARKETING_FIXED_PRICES).not.toHaveProperty("scheduling");
     expect(MARKETING_FIXED_PRICES.hosting).toBe(500);
     expect(MARKETING_FIXED_PRICES["extra-card-name"]).toBe(10);
   });

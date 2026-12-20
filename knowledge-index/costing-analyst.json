@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"62a98b862b",
+   "hash":"1a54e665a6",
    "tags":[
-   "read","costing","frameworks","price","sheet","package","rate","line"
+   "read","costing","frameworks","price","package","sheet","rate","line"
   ],"sections":[
    [16,1,"Costing Analyst"],
    [18,2,"Role in brief"],
@@ -238,12 +238,11 @@
   ]},
   {"file":
    "scheduling-four-times-a-week.md",
-   "hash":"0f741b37f5",
+   "hash":"42674a615a",
    "tags":[
-   "accounts","cost","band","claude","posts","period","price",
-   "scheduling"
+   "accounts","cost","band","claude","none","period","pieces","posted"
   ],"sections":[
-   [1,1,"Cost sheet: scheduling, four posts a week, five platfor…"],
+   [1,1,"Cost sheet: scheduling inside the 4-a-week package, fiv…"],
    [7,2,"Assumed mix (change here only)"],
    [15,2,"Lines (USD, one period)"],
    [30,2,"Where the cost comes from"],
@@ -505,7 +504,7 @@
   ]},
   {"file":
    "method-and-formula.md",
-   "hash":"455ce03a6c",
+   "hash":"2b6d5ab48e",
    "tags":[
    "price","line","sheet","cost","package","total","rate","film"
   ],"sections":[
@@ -578,16 +577,16 @@
   ]},
   {"file":
    "price-rule.md",
-   "hash":"3dba16b06b",
+   "hash":"8a6c4f37fa",
    "tags":[
-   "price","cost","margin","package","prices","owner","discount","engine"
+   "price","cost","margin","package","prices","fixed","owner","discount"
   ],"sections":[
    [1,1,"Price rule: the owner's fixed prices, no discount (marg…"],
    [10,2,"1. The price rule (this pack)"],
-   [44,2,"2. No discount (owner, LEDGER 4bh, 4ml)"],
-   [55,2,"Reading the margin afterwards"],
-   [65,2,"Worked"],
-   [73,2,"Choosing"]
+   [47,2,"2. No discount (owner, LEDGER 4bh, 4ml)"],
+   [58,2,"Reading the margin afterwards"],
+   [68,2,"Worked"],
+   [76,2,"Choosing"]
   ]},
   {"file":
    "rate-card.md",
@@ -651,7 +650,7 @@
   ]},
   {"file":
    "reverse-costing-and-vat.md",
-   "hash":"964d3c4bc6",
+   "hash":"6fbbe3ca3b",
    "tags":[
    "price","client","costing","package","budget","ceiling","agency",
    "back"
@@ -679,7 +678,7 @@
   ]},
   {"file":
    "service-costs.md",
-   "hash":"ed1527e0b9",
+   "hash":"82664e73c1",
    "tags":[
    "fable","month","logo","runs","card","one-off","count","costs"
   ],"sections":[
@@ -695,7 +694,7 @@
   ]},
   {"file":
    "service-route-lines.md",
-   "hash":"6884741046",
+   "hash":"0f3631a3c8",
    "tags":[
    "lines","costed","route","month","round","counted","apart","arabic"
   ],"sections":[
@@ -704,7 +703,7 @@
    [28,2,"Website design and build"],
    [38,2,"Company profile and business kit"],
    [48,2,"Scheduling (posting a client's content, LEDGER 4gq)"],
-   [67,2,"Campaigns (LEDGER 4gr)"],
+   [68,2,"Campaigns (LEDGER 4gr)"],
    [75,2,"Never"],
    [79,2,"Choosing"],
    [87,2,"Traps and decisions"]
@@ -1443,9 +1442,9 @@
   ]},
   {"file":
    "estimate-a-package.md",
-   "hash":"cf925264b1",
+   "hash":"bc7373d0d7",
    "tags":[
-   "line","price","costs","done","client","counts","frameworks","plan"
+   "price","line","costs","done","client","counts","frameworks","plan"
   ],"sections":[
    [1,1,"Playbook: estimate a package"],
    [3,2,"Trigger"],

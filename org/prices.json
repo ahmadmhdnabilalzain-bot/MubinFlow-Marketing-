@@ -1,5 +1,9 @@
 {
-  "note": "Fixed selling prices, plain AED, no VAT (4io). Engine mirrors it.",
+  "note": [
+    "Fixed selling prices, plain AED, no VAT (4io). Engine mirrors it.",
+    "Scheduling is inside the content packages (4ul); the ads management",
+    "service has no price here: it is quoted (4un, 4uo)."
+  ],
   "currency": "AED",
   "vat": "none",
   "items": [
@@ -29,24 +33,6 @@
       "ledger": [
         "4ho",
         "4ip"
-      ]
-    },
-    {
-      "id": "scheduling",
-      "name": "Scheduling",
-      "price": 800,
-      "per": "package",
-      "ledger": [
-        "4ho"
-      ]
-    },
-    {
-      "id": "paid-ads",
-      "name": "Paid ads management with replies",
-      "price": 3000,
-      "per": "package",
-      "ledger": [
-        "4hq"
       ]
     },
     {

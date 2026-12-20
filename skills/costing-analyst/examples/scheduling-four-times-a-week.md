@@ -1,4 +1,4 @@
-# Cost sheet: scheduling, four posts a week, five platforms
+# Cost sheet: scheduling inside the 4-a-week package, five platforms
 
 Client: Lulwa Bakery (fictional). Rate card read 2026-12-13.
 USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7].
@@ -7,7 +7,7 @@ No VAT charged. One period: four weeks, 16 pieces.
 ## Assumed mix (change here only)
 - 16 pieces in the period, posted to five accounts (Instagram, TikTok,
   Facebook, LinkedIn, YouTube): 36 platform posts.
-- Content is the client's or the content package's; no generation.
+- The pieces are the content package's (4 a week); no generation here.
 - Posting rights only: no replies, no ad account, no settings.
 - The agency holds fewer than 11 accounts on the sheet date, so the
   accounts are priced at the 3 to 10 band.
@@ -22,10 +22,10 @@ No VAT charged. One period: four weeks, 16 pieces.
   report run)
 
 Total: USD 38.71. In AED: 142.16.
-Price: the owner's fixed **AED 800** a period for scheduling (LEDGER
-4ho), plain AED, no VAT charged
-([price](../frameworks/client-price-and-vat.md)). Margin AED 657.84;
-the cost is 18% of the price, under the flag line of AED 400.
+Price: none of its own. Scheduling is inside the content package (LEDGER
+4ul), AED 5,000 for the period of 4 a week, paid in full in advance, no VAT
+charged ([price](../frameworks/client-price-and-vat.md)). This cost is
+3% of the package price, far under the flag line of AED 2,500.
 
 ## Where the cost comes from
 - The band: at the agency's first ten accounts each costs USD 6.
