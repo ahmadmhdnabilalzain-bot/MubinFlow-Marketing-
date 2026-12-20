@@ -1,0 +1,231 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:guide-check",
+ "textHash": [
+  "5eb771f57a56d1a28b7d63fe0c4abb7ab89f52a161ba33135877",
+  "ba026f56a51b"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-check.title",
+   "ar": "تحقّق من أن موقعك يعمل",
+   "en": "Check that your website is live"
+  },
+  {
+   "id": "client.guide-check.intro",
+   "ar": [
+    "بعد أن تأخذ سجلات DNS وقتها في الانتشار، تحقّق من ",
+    "أن اسم نطاقك يفتح موقعك، وأنه آمن، وأن كل صفحة تعمل."
+   ],
+   "en": [
+    "When the DNS records have had time to spread, check ",
+    "that your domain name opens your website, that it ",
+    "is secure, and that every page works."
+   ]
+  },
+  {
+   "id": "client.guide-check.s1",
+   "ar": [
+    "انتظر المدة التي ذكرتها شركة التسجيل؛ فهي غالبًا ",
+    "أقل من ساعة وقد تصل إلى 48 ساعة."
+   ],
+   "en": [
+    "Wait for the time your registrar gave. It is often ",
+    "under an hour and can be up to 48 hours."
+   ]
+  },
+  {
+   "id": "client.guide-check.s2",
+   "ar": [
+    "افتح `https://yourdomain.ae` ",
+    "و`https://www.yourdomain.ae` في نافذة متصفح خاصة. ",
+    "ينبغي أن يفتح كلاهما موقعك."
+   ],
+   "en": [
+    "Open `https://yourdomain.ae` and ",
+    "`https://www.yourdomain.ae` in a private browser ",
+    "window. Both should open your website."
+   ]
+  },
+  {
+   "id": "client.guide-check.s3",
+   "ar": [
+    "ابحث عن القفل بجانب العنوان. وإذا حذّر المتصفح من ",
+    "الاتصال فاقرأ صفحة HTTPS."
+   ],
+   "en": [
+    "Look for the padlock beside the address. If the ",
+    "browser warns about the connection, read the HTTPS ",
+    "page."
+   ]
+  },
+  {
+   "id": "client.guide-check.s4",
+   "ar": [
+    "جرّب على هاتفك باستخدام بيانات الجوال بدلًا من شبكة ",
+    "الواي فاي؛ فقد تتذكر شبكتك الخاصة العنوان القديم."
+   ],
+   "en": [
+    "Test on your phone using mobile data instead of ",
+    "your Wi-Fi. Your own network may still remember the ",
+    "old address."
+   ]
+  },
+  {
+   "id": "client.guide-check.s5",
+   "ar": [
+    "اختياري: في نافذة أوامر شغّل `nslookup ",
+    "yourdomain.ae`. ينبغي أن تُظهر الإجابة العنوان الذي ",
+    "زوّدتك به جهة الاستضافة."
+   ],
+   "en": [
+    "Optional: in a command window run `nslookup ",
+    "yourdomain.ae`. The answer should show the address ",
+    "from your host."
+   ]
+  },
+  {
+   "id": "client.guide-check.s6",
+   "ar": [
+    "افتح كل صفحة. وتحقق من الصور وروابط القائمة وأي ",
+    "نماذج، ومن النسختين الإنجليزية والعربية."
+   ],
+   "en": [
+    "Open every page. Check the pictures, the menu ",
+    "links, any forms and both the English and Arabic ",
+    "versions."
+   ]
+  },
+  {
+   "id": "client.guide-check.s7",
+   "ar": "إذا وجدت خللًا فدوّن الصفحة وما تراه، وأخبرنا به.",
+   "en": [
+    "If something is wrong, note the page and what you ",
+    "see, and tell us."
+   ]
+  },
+  {
+   "id": "client.guide-check.n1",
+   "ar": [
+    "قد يحتفظ متصفحك بنسخة قديمة. اضغط `Ctrl+F5` في ",
+    "Windows أو `Cmd+Shift+R` في Mac لتحميل الصفحة من ",
+    "جديد."
+   ],
+   "en": [
+    "Your browser may keep an old copy. Press `Ctrl+F5` ",
+    "on Windows or `Cmd+Shift+R` on a Mac to load the ",
+    "page again."
+   ]
+  },
+  {
+   "id": "client.guide-check.n2",
+   "ar": [
+    "لا تقلق إن لم يعمل الموقع فورًا؛ فالانتظار أمر ",
+    "طبيعي بعد تغيير DNS."
+   ],
+   "en": [
+    "Do not worry if it does not work at once. Waiting ",
+    "is normal after a DNS change."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 3
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 6
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.guide-check.s4",
+   "excerpt": "جرّب على هاتفك",
+   "message": [
+    "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب في البيت\" ",
+    "تصبح \"في البيت كتاب\" : \"على هاتفك جرّب\""
+   ],
+   "fix": "على هاتفك جرّب",
+   "clearedBecause": "misfire: an imperative verb, not a subject"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-check.s4",
+   "excerpt": "الواي",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "ألواي",
+   "clearedBecause": "a Latin name or loan word, not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-check.s6",
+   "excerpt": "نماذج",
+   "message": "AR_SIMPLE_REPLACE: قل \"نموذجات\" أو \"أنموذجات\"",
+   "fix": "نموذجات",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-check.s2",
+   "excerpt": "متصفح",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-check.s3",
+   "excerpt": "المتصفح",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-check.s4",
+   "excerpt": "الواي",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "a Latin name or loan word, not in the dictionary"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-check.s4",
+   "excerpt": "فاي",
+   "message": "spelling: the lexicon writes this word as فأي",
+   "fix": "فأي",
+   "clearedBecause": "correct, standard spelling"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-check.s6",
+   "excerpt": "النسختين الإنجليزية",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "misread: the word belongs to another word"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-check.n1",
+   "excerpt": "متصفحك",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  }
+ ]
+}

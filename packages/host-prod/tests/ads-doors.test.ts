@@ -20,7 +20,9 @@ import { freshDb, host } from "./kit";
 const CLIENT = "demo-bakery", ORDER = "o1";
 const FIELDS = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 3000, tier: null };
+  monthlyAdBudgetAed: 3000, tier: null,
+  destination: { kind: "instant-form", pageId: "100200300",
+    formId: "400500600", link: "https://bakery.example/enquire" } };
 const INBOUND = { id: "m1", platform: "meta" as const, kind: "comment" as
   const, from: "Sam", text: "Thank you, lovely bread", at: "2026-12-20" };
 
@@ -81,7 +83,7 @@ describe("an order without its form record", () => {
     expect(await records.get("ads-order", `${CLIENT}/${ORDER}`))
       .toBeUndefined();
     expect((await queuedMessages(records, CLIENT)).map((x) => x.key))
-      .toEqual([`ads/${ORDER}/paid`]);
+      .toEqual([`ads/${ORDER}/no-form`, `ads/${ORDER}/paid`]);
   });
   it("nothing starts before payment: the order list is empty", async () => {
     const { ads } = await rig();
@@ -143,13 +145,20 @@ describe("the Meta build's inputs", () => {
   const cr = { id: "cr-meta", platform: "meta" as const,
     text: { en: "Fresh", ar: "طازج" } };
   it("a creative with no Facebook post is a named hold", async () => {
-    const { h, records } = await rig();
+    const { h, records, ads } = await rig();
+    await openAdsOrder(ads.env(), { client: CLIENT, order: ORDER,
+      at: h.time.iso(), event: { id: "evt-1" } }, false);
     await adsFormStore(h.db, h.time.iso).save(CLIENT, ORDER, FIELDS);
     const inputs = metaInputsOf(h);
     const none = await inputs(CLIENT, ORDER, p, [cr]);
     expect(none).toMatchObject({ ok: false });
     await records.put("ads-posts", `${CLIENT}/${ORDER}`,
       { "cr-meta": "1001_501" });
+    // an instant form's ad is made from a stored picture: none is a hold
+    expect(await inputs(CLIENT, ORDER, p, [cr])).toMatchObject({
+      ok: false, why: expect.stringContaining("stored picture") });
+    await records.put("ads-images", `${CLIENT}/${ORDER}`,
+      { "cr-meta": "a".repeat(32) });
     const ok = await inputs(CLIENT, ORDER, p, [cr]);
     expect(ok).toMatchObject({ ok: true, objective: "leads",
       placements: ["feed"], posts: { "cr-meta": "1001_501" } });
@@ -159,11 +168,11 @@ describe("the Meta build's inputs", () => {
 });
 
 describe("the return from the ads connect marks the account", () => {
-  // An account whose ads connect keeps the platform's own name (TikTok's
-  // is a separate `tiktokads` account, so it needs no mark).
-  const FORM = { ...FIELDS, platforms: [{ platform: "snapchat",
+  const FORM = { ...FIELDS, platforms: [{ platform: "pinterest",
     adAccount: null }] } as never;
-  const rows = [{ accountId: "tt1", platform: "snapchat", username: "bake",
+  // a platform Zernio lists by its plain name: only the return's mark
+  // makes it an ads account (TikTok's ads connect is its own `tiktokads`)
+  const rows = [{ accountId: "tt1", platform: "pinterest", username: "bake",
     profileId: "prof-1", ads: false }];
   const port = () => {
     const marks = new Map<string, string[]>();
@@ -181,7 +190,7 @@ describe("the return from the ads connect marks the account", () => {
       expect(await a.linked(CLIENT, ORDER)).toEqual([]);
       expect(await a.returned(CLIENT, { profileId: "prof-1",
         accountId: "tt1" })).toBe(true);
-      expect(await a.linked(CLIENT, ORDER)).toEqual([{ platform: "snapchat",
+      expect(await a.linked(CLIENT, ORDER)).toEqual([{ platform: "pinterest",
         accountId: "tt1", username: "bake", owned: true }]);
     });
   it("is refused for a profile that is not the client's own", async () => {

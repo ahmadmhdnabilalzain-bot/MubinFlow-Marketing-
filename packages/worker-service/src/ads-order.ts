@@ -51,7 +51,7 @@ joined = true): Promise<AdsOrderRecord> {
 async function link(r: AdsRun): Promise<Go> {
   const all = await r.p.accounts.linked(r.client, r.order);
   const bad = all.find((a) => !a.owned);
-  if (bad) throw new Error(`an account is not the client's: ${bad.platform}`);
+  if (bad) throw new StrangerAccount(bad.platform);
   r.s.linked = all;
   const ticked = r.cfg.form.platforms.map((x) => x.platform);
   const missing = ticked.filter((x) => !all.some((a) => a.platform === x));
@@ -73,6 +73,7 @@ async function baseline(r: AdsRun, platforms: AdsPlatform[]) {
   const to = addDays(r.cfg.periodStart, -1);
   const from = addDays(r.cfg.periodStart, -30);
   const out: Partial<Record<AdsPlatform, AdsTotals>> = {};
+  r.s.baselineRange = { from, to };
   for (const x of platforms) {
     out[x] = await r.p.run.totals(r.client, r.order, x, from, to);
   }
@@ -238,6 +239,9 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     const was = await e.records.get<{ since: string }>(HOLDS, key);
     await e.records.put(HOLDS, key, { why: NO_FORM,
       since: was?.since ?? at });
+    // asked once, never silently held (WLA-06)
+    await queueClientMessage(e, { client, key: `ads/${order}/no-form`,
+      kind: "stage", at, ...say.needForm() });
     return { job, slot: NO_FORM, state: "held" };
   }
   const s = await e.records.get<AdsState>(COLL, key) ?? fresh(rec.paidAt);
@@ -260,8 +264,19 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
       : Object.keys(s.held).length > 0 ? "held" : "waiting-time" };
 }
 
+/** An ad account that is not the client's own (WLA-07). */
+class StrangerAccount extends Error {
+  constructor(readonly platform: AdsPlatform) {
+    super(`an account is not the client's: ${platform}`);
+  }
+}
+
 async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
   const { s } = r, n = (s.failures[s.step] ?? 0) + 1;
+  // a stranger's account is told at the first refusal: waiting for the
+  // third would leave the client without the one thing they can do
+  if (x instanceof StrangerAccount) await tell(r,
+    `not-yours/${x.platform}`, say.notYours(x.platform));
   s.failures[s.step] = n;
   s.held[s.step] = [String((x as Error).message).slice(0, 200)];
   if (n === MAX_TRIES) await tell(r, `gave-up/${s.step}`, say.held());

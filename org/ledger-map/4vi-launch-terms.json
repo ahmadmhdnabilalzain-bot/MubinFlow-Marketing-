@@ -2,11 +2,154 @@
   {
     "id": "4vi",
     "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/launch-services.test.mjs",
+      "tools/arabic-check.test.mjs"
+    ],
+    "fix": "None needed",
+    "why": "owner: launch all but ugc-photo-video; Arabic by a tool"
+  },
+  {
+    "id": "4vj",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "accounts set up by the lead; no code can test it (debt)"
+  },
+  {
+    "id": "4vk",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "apps/web/tests/invoice-issuer.test.ts"
+    ],
+    "why": "issuer from the published footer; no VAT number"
+  },
+  {
+    "id": "4vl",
+    "class": "rule",
     "grade": "partial",
     "evidence": [
-      "tools/launch-services.test.mjs"
+      "tools/ledger-map.test.mjs"
     ],
-    "fix": "W-ARABIC-CHECK adds the tool check and its test; W-LAUNCH-*",
-    "why": "owner: launch all but ugc-photo-video; Arabic by a tool"
+    "why": "licence kept private; contact set on the host"
+  },
+  {
+    "id": "4vm",
+    "class": "fact",
+    "grade": "enforced",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "owner settled licence scope and VAT; nothing to build"
+  },
+  {
+    "id": "4vn",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "door split per service by W-DOOR-SPLIT"
+  },
+  {
+    "id": "4vo",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "pool report built by W-DOOR-SPLIT item 8"
+  },
+  {
+    "id": "4vp",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/pre-make.test.mjs"
+    ],
+    "why": "the real pre-make file holds making open; workers never judge"
+  },
+  {
+    "id": "4vq",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/arabic-gate/tests/tools-record.test.ts"
+    ],
+    "why": "a tools-tier record passes only with all three tools run"
+  },
+  {
+    "id": "4vr",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/judging-hold.test.mjs"
+    ],
+    "why": "scope arabic-gate lifted; code scope added by W-ARABIC-GATE"
+  },
+  {
+    "id": "4vs",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "invoice made by the business-kit designer, W-INVOICE-DESIGN"
+  },
+  {
+    "id": "4vt",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "the invoice brief carries the HELD line until the pool is done"
+  },
+  {
+    "id": "4vu",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "director-led concepts, unit W-DIRECTOR-LED"
+  },
+  {
+    "id": "4vv",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "own site held until builds, pool, audit and gaps are done"
+  },
+  {
+    "id": "4vw",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "gaps, then Fable on the pool, then a Fable code audit"
+  },
+  {
+    "id": "4vx",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "judging lifts once builds are merged and checks green"
+  },
+  {
+    "id": "4vy",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "capability maps per technique, then builds, then judging"
   }
 ]

@@ -10,7 +10,11 @@ import { fromFils } from "./money";
 /** Who issues invoices; the operator supplies it. A placeholder is
  * marked so and shown so. */
 export type Supplier = {
-  issuer: string; tradeName: string; address: string; contact: string;
+  issuer: string; tradeName: string; address: string; contact?: string;
+  /** The trade licence, shown as "Licence number". */
+  licence?: string;
+  /** The trade name in Arabic, as licensed. */
+  nameAr?: string;
   commercialRegistration?: string; taxNumber?: string;
   placeholder: boolean;
 };
@@ -33,7 +37,10 @@ export async function ensureInvoice(i: {
   const inv: Invoice = { number, client: o.client, order: o.id,
     issuedOn: i.at.slice(0, 10),
     supplier: { issuer: s.issuer, name: s.tradeName, address: s.address,
-      contact: s.contact, placeholder: s.placeholder,
+      placeholder: s.placeholder,
+      ...(s.contact ? { contact: s.contact } : {}),
+      ...(s.licence ? { licence: s.licence } : {}),
+      ...(s.nameAr ? { nameAr: s.nameAr } : {}),
       ...(s.commercialRegistration
         ? { commercialRegistration: s.commercialRegistration } : {}),
       ...(s.taxNumber ? { taxNumber: s.taxNumber } : {}) },
@@ -62,10 +69,14 @@ export function invoiceRows(v: Invoice): Row[] {
     { en: "Number", ar: "الرقم", value: v.number },
     { en: "Date", ar: "التاريخ", value: v.issuedOn },
     { en: "From", ar: "من", value: s.name },
+    ...(s.nameAr ? [{ en: "Trade name (Arabic)", ar: "الاسم التجاري",
+      value: s.nameAr }] : []),
     ...(s.address ? [{ en: "Address", ar: "العنوان",
       value: s.address }] : []),
     ...(s.contact ? [{ en: "Contact", ar: "التواصل",
       value: s.contact }] : []),
+    ...(s.licence ? [{ en: "Licence number", ar: "رقم الرخصة",
+      value: s.licence }] : []),
     ...(s.commercialRegistration ? [{ en: "Registration number",
       ar: "رقم السجل", value: s.commercialRegistration }] : []),
     { en: "To", ar: "إلى", value: v.customer.name }];
@@ -84,8 +95,7 @@ export function invoiceRows(v: Invoice): Row[] {
     { en: "Amount due (AED)", ar: "المبلغ المستحق بالدرهم",
       value: fromFils(v.grossFils - v.creditFils) });
   }
-  if (s.placeholder) rows.push({ en: "Supplier details are placeholders.",
-    ar: "بيانات المورّد نصوص بديلة." });
+  // the placeholder flag is a record; it prints no line (LEDGER 4vk)
   return rows;
 }
 

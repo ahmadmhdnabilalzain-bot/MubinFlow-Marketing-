@@ -182,6 +182,26 @@ describe("the download route serves the social order's own zip", () => {
     // the other client cannot reach either one by the order's name
     expect((await call("o2", "olive")).status).toBe(404);
   });
+  it("a logo order's zip is read from the logo-delivery area, and "
+    + "an old social-delivery row of a logo order still reads", async () => {
+    const kit = Buffer.from("PK-logo-kit");
+    const old = Buffer.from("PK-old-logo-kit");
+    const rec = fileRecords(path.join(folder, "service"));
+    const row = (b: Buffer, name: string) => ({ client: CLIENT,
+      name, ref: keepZip(CLIENT, b), bytes: b.length,
+      sha256: createHash("sha256").update(b).digest("hex"),
+      at: new Date().toISOString() });
+    await rec.put("logo-delivery", `${CLIENT}/L1`,
+      { order: "L1", ...row(kit, "logo-kit.zip") });
+    await rec.put("social-delivery", `${CLIENT}/L0`,
+      { order: "L0", ...row(old, "logo-kit.zip") });
+    const a = await call("L1", "owner"), b = await call("L0", "owner");
+    expect(Buffer.from(await a.arrayBuffer()).toString())
+      .toBe("PK-logo-kit");
+    expect(Buffer.from(await b.arrayBuffer()).toString())
+      .toBe("PK-old-logo-kit");
+    expect((await call("L1", "olive")).status).toBe(404);
+  });
   it("planted: a zip that no longer matches its record is refused",
     async () => {
       const d = await socialDelivery(CLIENT, ORDER);

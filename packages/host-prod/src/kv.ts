@@ -41,8 +41,8 @@ ServiceRecords & { putIfAbsent(c: string, k: string, v: unknown):
       + "host_kv values ($1, $2, $3, $4) on conflict (area, key) do "
       + "nothing returning key", [`svc/${c}`, k, JSON.stringify(v),
       now()])).rows.length > 0,
-    list: async <T>(c: string) => {
-      const keys = await kv(c).keys("");
+    list: async <T>(c: string, prefix = "") => {
+      const keys = await kv(c).keys(prefix);
       return Promise.all(keys.map(async (key) => ({ key,
         value: JSON.parse((await kv(c).get(key))!) as T })));
     },

@@ -72,7 +72,10 @@ async function watchReview(e: JobEnv, ev: LogoEvents, say: Say,
   } else if (!r.reminded
     && hoursSince(r.shownAt, at) >= MARKETING_REMINDER_HOURS) {
     r = { ...r, reminded: true };
-    await say(`reminder/${stage}`, "reminder", "reminder",
+    // a regulated client's silence never approves: its line says so
+    const regulated = file?.regulated ?? true;
+    await say(`reminder/${stage}`, "reminder",
+      regulated ? "reminder-regulated" : "reminder",
       logoPieceLink(order, "kit"), { hours: MARKETING_FIRST_WINDOW_HOURS });
   }
   await e.records.put("logo-review", key, r);

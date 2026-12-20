@@ -1,0 +1,238 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:guide-cpanel",
+ "textHash": [
+  "dd800206c4875727d61311f14df2cfa6ddc04bb1b68e99942625",
+  "7608caa39418"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-cpanel.title",
+   "ar": "استضافة cPanel المشتركة: رفع موقعك",
+   "en": "cPanel shared hosting: upload your website"
+  },
+  {
+   "id": "client.guide-cpanel.intro",
+   "ar": [
+    "تستخدم كثير من خطط الاستضافة المشتركة لوحة cPanel. ",
+    "وتزوّدك جهة الاستضافة بعنوان cPanel واسم المستخدم ",
+    "وكلمة المرور. ويمكنك الرفع بأداة File Manager أو ",
+    "ببروتوكول FTP."
+   ],
+   "en": [
+    "Many shared hosting plans use cPanel. Your host ",
+    "gives you the address of cPanel and your user name ",
+    "and password. You can upload with File Manager or ",
+    "with FTP."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s1",
+   "ar": [
+    "أنشئ ملف ضغط (zip) يضم ملفات موقعك ومجلداته فقط، ",
+    "واستثنِ المجلد `guide` والملف `README.txt`."
+   ],
+   "en": [
+    "Make a zip file of your website files and folders ",
+    "only. Leave out the `guide` folder and `README.txt`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s2",
+   "ar": [
+    "سجّل الدخول إلى cPanel وافتح `File Manager` ضمن ",
+    "`Files`."
+   ],
+   "en": [
+    "Sign in to cPanel and open `File Manager` under ",
+    "`Files`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s3",
+   "ar": [
+    "افتح المجلد الجذري لاسم نطاقك (document root)، وهو ",
+    "عادةً `public_html`."
+   ],
+   "en": [
+    "Open the document root of your domain name, ",
+    "normally `public_html`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s4",
+   "ar": [
+    "اختر `Upload` من شريط الأدوات وارفع ملف الضغط بسحبه ",
+    "وإفلاته أو باستخدام `Select File`."
+   ],
+   "en": [
+    "Select `Upload` in the toolbar and upload your zip ",
+    "file by dragging it in or with `Select File`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s5",
+   "ar": [
+    "اختر ملف الضغط المرفوع وانقر `Extract` في شريط ",
+    "الأدوات. ويجب أن تستقر الملفات مباشرة داخل المجلد ",
+    "الجذري."
+   ],
+   "en": [
+    "Select the uploaded zip file and click `Extract` in ",
+    "the toolbar. The files must sit directly in the ",
+    "document root."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s6",
+   "ar": [
+    "للرفع عبر FTP بدلًا من ذلك افتح `FTP Accounts` في ",
+    "cPanel، واكتب اسم مستخدم، واختر اسم النطاق، وعيّن ",
+    "كلمة مرور، ثم اختر `Create FTP Account`."
+   ],
+   "en": [
+    "To use FTP instead, open `FTP Accounts` in cPanel, ",
+    "type a user name, choose the domain name, set a ",
+    "password and select `Create FTP Account`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s7",
+   "ar": [
+    "في برنامج FTP مثل FileZilla اتصل باسم المستخدم ",
+    "وكلمة المرور تلك واسم المضيف الذي تزوّدك به جهة ",
+    "الاستضافة، وارفع ملفاتك إلى المجلد الجذري."
+   ],
+   "en": [
+    "In an FTP program such as FileZilla, connect with ",
+    "that user name and password and the host name your ",
+    "host gives you, and upload your files into the ",
+    "document root."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s8",
+   "ar": "افتح اسم نطاقك في المتصفح وتحقق من الصفحات.",
+   "en": [
+    "Open your domain name in a browser and check the ",
+    "pages."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.n1",
+   "ar": [
+    "لا تستطيع File Manager رفع مجلد، بل ملفات فقط؛ لذلك ",
+    "ارفع ملف الضغط ثم استخرجه."
+   ],
+   "en": [
+    "File Manager cannot upload a folder, only files, so ",
+    "upload the zip file and extract it."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.n2",
+   "ar": [
+    "إذا لم تفعّل جهة الاستضافة FTP لحسابك فاستخدم File ",
+    "Manager."
+   ],
+   "en": [
+    "If your host has not turned FTP on for your ",
+    "account, use File Manager."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.n3",
+   "ar": [
+    "إذا كانت خوادم أسمائك تشير إلى جهة الاستضافة ",
+    "فتُعدَّل سجلات DNS في `Zone Editor` داخل cPanel، ",
+    "وإلا فعدّلها لدى شركة التسجيل."
+   ],
+   "en": [
+    "If your name servers point to your host, DNS ",
+    "records are edited in `Zone Editor` in cPanel. ",
+    "Otherwise edit them at your registrar."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 3
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 2
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.guide-cpanel.s5",
+   "excerpt": "مباشرة",
+   "message": [
+    "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+    "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+    "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+    "تهاونًا بها"
+   ],
+   "fix": "قاصدًا",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-cpanel.s6",
+   "excerpt": "وعيّن كلمة",
+   "message": [
+    "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+    "أجنبي أدخله المترجمون، إذ يستعملون \"as\" بمعنى ",
+    "الكاف، فالأَوْلَى النصب على الحالية مثل \" أعمل ",
+    "مديرًا \" أو على الاختصاص في: \"نحن المسلمين\". \"وعيّن ",
+    "كلمة\", \"وعيّن كلمتة\", \"وعيّن لمة\", \"وعيّن لمتة\" ",
+    "\"وعيّن بصفة لمة\""
+   ],
+   "fix": "وعيّن كلمة",
+   "clearedBecause": "misfire: كلمة begins with kaf; no as-ka use"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-cpanel.n1",
+   "excerpt": "لا تستطيع",
+   "message": [
+    "grammar_0010_jazem_la_nahia: الفعل المضارع بعد \"لا ",
+    "الناهية\" يأتي مجزوما. أتقصد؟ \"لا تستطع\""
+   ],
+   "fix": "لا تستطع",
+   "clearedBecause": "misfire: a negation (you cannot), not a ban"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-cpanel.s8",
+   "excerpt": "المتصفح",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-cpanel.n3",
+   "excerpt": "خوادم",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  }
+ ]
+}

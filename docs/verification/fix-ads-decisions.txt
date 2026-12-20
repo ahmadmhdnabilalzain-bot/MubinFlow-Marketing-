@@ -1,0 +1,63 @@
+FIX-ADS-DECISIONS proof, 2026-12-20. Recorded platform doors only (4uo): no real account was called.
+
+== ruling a: live scenario (worker-service/tests/proof-fix-ads-decisions.test.ts) ==
+approved total AED 3000; meta and tiktok started
+day 2 run: [{"job":"ads-run:o1","slot":"2026-12-02","state":"done"}]
+the order is closed on 3 December (spend of that day: 65 each)
+close job: [{"job":"ads-close:o1","slot":"closed","state":"done"}]
+calls made: pause:meta:meta-c1, pause:tiktok:tiktok-c1, spend:meta:meta-c1:2026-12-02, spend:meta:meta-c1:2026-12-03, spend:tiktok:tiktok-c1:2026-12-02, spend:tiktok:tiktok-c1:2026-12-03
+days kept for meta: {"2026-12-01":40,"2026-12-02":40,"2026-12-03":65}
+client told (1): Your ads order is closed, so we paused every ad that was running. Nothing more is spent. Nothing starts again unless you ask us for a new one.
+second pass: []
+
+== ruling c: live scenario (host-prod/tests/proof-fix-ads-decisions.test.ts) ==
+Recorded Meta answers a campaign whose state is not paused:
+POST act_555000111/campaigns status=PAUSED
+POST act_555000111/adsets status=PAUSED
+POST act_555000111/adcreatives 
+POST act_555000111/ads status=PAUSED
+POST 9001 status=PAUSED
+build answer: {"ok":false,"why":"Meta did not leave the campaign paused; we paused it"}
+
+== rulings and their failing-first tests ==
+a  closing reads a last time, pauses what is live, tells the client
+   (ads-close.ts, ads-run.ts readLast): worker-service/tests/
+   ads-decisions-run.test.ts (3 tests); not paused twice if the run did.
+b  Google joins NO_TOTAL (ads-run.ts): same file, "ruling b".
+c  Meta create() not paused: paused at once, refused with the reason
+   (host-prod ads-ports-meta.ts; the campaign record is kept first, as
+   the pause door finds it by that record): host-prod/tests/
+   ads-decisions.test.ts (3 tests).
+d  Meta build start from the order's stored start, never the clock
+   (host-prod ads-doors.ts metaInputsOf): same file, "ruling d". An
+   order never opened is refused; ads-doors.test.ts now opens its order.
+e  runReplies: a refused send tried 3 times, backoff 1s then 3s, then
+   held; a throw is not retried (it may have written); "sending" over
+   15 minutes -> "stuck", shown in the run's `stuck`, never sent
+   (ads-replies.ts): worker-service/tests/ads-decisions-replies.test.ts.
+f  number words (English and Arabic) are figures (ads-number-words.ts,
+   ads-reply-rules.ts unsafeReply): same file, "ruling f".
+g  plainProblems checks our own lines; creative text is quoted in curly
+   quotes in the preview mail and skipped (client-messages.ts `quoted`,
+   ads-preview.ts): same file, "ruling g"; the outside-quote line is
+   still refused (planted test).
+h  Zernio connect paths: googleads/ads, facebook/ads, instagram/ads
+   (connect-zernio rules.ts CONNECT_PATH, doc read 2026-12-20 in the
+   comment): connect-zernio/tests/ads-connect-paths.test.ts. Base
+   https://api.zernio.com/v2 is the v2 base the docs give (open since
+   2026-12-07, v1 to 2027-03-07), so it is kept. Finding for the lead:
+   the v2 docs list connections under POST /v2/connections; no page
+   shows GET /v2/connect/{platform}/ads. Paths follow the TikTok fix
+   (the doc's v1 names under the v2 base); a live connect should
+   confirm (4uo).
+
+== checks ==
+worker-service vitest: 459 passed, 2 skipped, 1 failed (ads-preflight
+  "runs through the order step", fails the same without my changes;
+  FIX-GREEN's file, out of scope).
+host-prod vitest: 262 passed, 3 skipped, 1 failed (ads-doors "is not an
+  ads account until the client comes back", fails without my changes).
+connect-zernio vitest: 47 passed.
+tsc --noEmit: worker-service, host-prod, connect-zernio (both configs)
+  clean.
+node tools/check-lines.mjs: line length ok (max 80).

@@ -96,34 +96,75 @@ export function adsReplies(deps: RepliesDeps): AdsRepliesPort {
   };
 }
 
-/** What one pass did, for the client's digest. */
+/** What one pass did, for the client's digest. `stuck` lists messages
+ * left "sending" over 15 minutes (a crash between the mark and the
+ * answer): shown to the operator, never sent again. */
 export type RepliesRun = { sent: number;
-  held: { id: string; why: string }[]; skipped: number };
+  held: { id: string; why: string }[]; skipped: number;
+  stuck?: { id: string; since: string }[];
+  /** The platforms whose inbox could not be read: their window stays
+   * open. Absent when every inbox was read. */
+  unread?: AdsPlatform[] };
+
+/** A refused send is tried this many times in all, with a backoff. */
+export const SEND_TRIES = 3;
+const BACKOFF_MS = [1_000, 3_000];
+/** A message "sending" longer than this after a crash is stuck. */
+export const STUCK_MS = 15 * 60_000;
+
+export type RunOpts = { now?: () => string;
+  wait?: (ms: number) => Promise<void> };
+type Seen = { from: AdsInbound; text: string; state: string; at?: string;
+  why?: string };
+
+/** Sends once, and again only when the platform itself refused: a
+ * door that threw may have written, so it is never tried again. */
+async function sendWithRetry(port: AdsRepliesPort, client: string,
+  order: string, m: AdsInbound, text: string,
+  wait: (ms: number) => Promise<void>): Promise<AdsSent> {
+  let sent: AdsSent = { ok: false, why: "refused" };
+  for (let n = 0; n < SEND_TRIES; n++) {
+    if (n > 0) await wait(BACKOFF_MS[n - 1] ?? 3_000);
+    try { sent = await port.send(client, order, m, text); } catch {
+      return { ok: false, why: "refused" };
+    }
+    if (sent.ok || sent.why !== "refused") return sent;
+  }
+  return sent;
+}
 
 /** The step: reads each platform's inbox, answers what may be answered
  * once, and records what is held for the client. A message already
- * seen is never answered twice: it is marked `sending` before the
- * write, so a failure after the write never brings a second one. A
- * door that throws holds that message; it never stops the others. */
+ * seen is never answered twice: it is marked `sending` (with the time)
+ * before the write, so a failure after the write never brings a second
+ * one; one left `sending` over 15 minutes is marked `stuck` and shown
+ * to the operator. A door that throws holds that message; it never
+ * stops the others. */
 export async function runReplies(port: AdsRepliesPort,
   rec: ServiceRecords, client: string, order: string,
-  platforms: AdsPlatform[], since: string): Promise<RepliesRun> {
+  platforms: AdsPlatform[], since: string, opts: RunOpts = {}):
+  Promise<RepliesRun> {
+  const now = opts.now ?? (() => new Date().toISOString());
+  const wait = opts.wait ?? ((ms: number) =>
+    new Promise<void>((r) => setTimeout(r, ms)));
   const run: RepliesRun = { sent: 0, held: [], skipped: 0 };
   for (const platform of platforms) {
     const inbox = await port.inbox(client, order, platform, since)
-      .catch(() => [] as AdsInbound[]);
+      .catch(() => { (run.unread ??= []).push(platform);
+        return [] as AdsInbound[]; });
     for (const m of inbox) {
       const key = `${client}/${order}/${platform}/${m.id}`;
-      if (await rec.get("ads-reply", key)) { run.skipped++; continue; }
+      const seen = await rec.get<Seen>("ads-reply", key);
+      if (seen) { await settle(rec, key, seen, now(), run); continue; }
       const d = await port.draft(client, order, m)
         .catch(() => undefined);
       if (!d) continue;
       let why: string | undefined = d.hold;
       if (!why) {
         await rec.put("ads-reply", key, { from: m, text: d.text,
-          state: "sending" });
-        const sent = await port.send(client, order, m, d.text)
-          .catch((): AdsSent => ({ ok: false, why: "refused" }));
+          state: "sending", at: now() });
+        const sent = await sendWithRetry(port, client, order, m, d.text,
+          wait);
         why = sent.ok ? undefined : sent.why;
       }
       await rec.put("ads-reply", key, { from: m, text: d.text,
@@ -132,4 +173,16 @@ export async function runReplies(port: AdsRepliesPort,
     }
   }
   return run;
+}
+
+/** A message seen before: left alone, or marked stuck once. */
+async function settle(rec: ServiceRecords, key: string, seen: Seen,
+  now: string, run: RepliesRun): Promise<void> {
+  run.skipped++;
+  if (seen.state !== "sending") return;
+  const age = seen.at ? Date.parse(now) - Date.parse(seen.at)
+    : Number.POSITIVE_INFINITY;
+  if (!(age > STUCK_MS)) return;
+  await rec.put("ads-reply", key, { ...seen, state: "stuck" });
+  (run.stuck ??= []).push({ id: seen.from.id, since: seen.at ?? "" });
 }

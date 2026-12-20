@@ -12,7 +12,9 @@ import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
 import { buildThread, unreadOf, type ThreadEntry, type ThreadInput }
   from "../../lib/thread";
-import { socialDeliveries, serviceMessages, socialDelivery }
+import {
+  logoDelivery, socialDeliveries, serviceMessages, socialDelivery,
+}
   from "../social-view";
 import { readZip } from "../zip-store";
 import { no, seatFor, yes, type Result } from "./common";
@@ -182,9 +184,11 @@ export async function threadSay(seat: Seat, client: string,
     d.message ?? "that was not accepted");
 }
 
-/** A social content order's package, from the job's own record. */
+/** An order's package, from the job's own record: a logo order's own
+ * area first, then the older `social-delivery` rows. */
 async function socialRow(client: string, order: string) {
-  const d = await socialDelivery(client, order);
+  const d = await logoDelivery(client, order)
+    ?? await socialDelivery(client, order);
   return d && { name: d.name, ref: d.ref, sha: d.sha256 };
 }
 

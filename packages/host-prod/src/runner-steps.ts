@@ -27,6 +27,7 @@ import { outboxChannel } from "./runner-outbox";
 import { serviceHost, serviceJobs } from "./service-host";
 import { drainOutbox, reportMail } from "./runner-mail";
 import type { MailTransport } from "./mail-transport";
+import { renewalStep } from "./runner-renewal";
 
 const MIN = 60_000;
 
@@ -186,6 +187,7 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   const nd = notifyDepsOf(h, w);
   return [schedulerStep(h, w, nd), paidStep(h, w, owner),
     jobsStep(h, w, owner), deliveryStep(h, w), mailStep(h, w),
+    renewalStep(h),
     { id: "notify-watch", everyMs: 5 * MIN, run: () => runNotifyWatch({
       ...nd, ops: h.ports.store, clients: clientsOf(h) }) },
     ...(w.steps ?? [])];

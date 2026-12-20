@@ -126,7 +126,9 @@ export function repliesStep(h: ProdHost, ports: AdsPorts): RunnerStep {
           ?? Object.values(s.launched)[0]?.at ?? at;
         const r = await runReplies(ports.replies, rec, client, order, on,
           since);
-        await rec.put(SINCE, key, at);
+        // an inbox that could not be read keeps the window open: the
+        // next pass reads it again (a reply already made is skipped)
+        if (!r.unread) await rec.put(SINCE, key, at);
         out.push({ order, ...r, told: await digest(h, client, order, at) });
       }
     }

@@ -3728,3 +3728,126 @@ The owner's words are in
   owner's (5-10 minutes). (6) Go-live follows: the website upgrade
   done, the app built, the visuals made by the agents; then deploy to
   the existing domain.
+- **4vj** (2026-12-20) Owner: "And for render you are connected" / "So
+  you can create a project for that" / "Stripe you are already
+  connected as well" / "The repo should have my trade license". Done:
+  Render project `mubinflow-marketing` (production and staging
+  environments) created in the owner's Render workspace; no service,
+  database or paid plan in it yet. Stripe stays as 4mf. The invoice
+  issuer is QuotesDone Technologies, Dubai DET licence 1633275 (4mf);
+  the address, contact and TRN are not in the repo, so the owner is
+  asked for them. The licence document itself never goes in this
+  public repository.
+- **4vk** (2026-12-20) Owner: "i already mentioned we dont have vat
+  before". Correction to 4vj: no TRN is asked or shown (4io, 4ru). The
+  invoice issuer is filled from what the company already publishes on
+  mubinflow.ae: QuotesDone Technologies, Dubai, United Arab Emirates,
+  DET Dubai Trader Licence No. 1633275. Only a contact e-mail for the
+  invoice is still the owner's to give. No licence document is in the
+  repository or in the connected Dropbox.
+- **4vl** (2026-12-20) Owner sent the trade licence and: "Email is.
+  Management@quotesdone.com". Licence: DET Dubai Trader Licence
+  1633275, trade name QuotesDone Technologies / كوتس دن للتكنولوجيا,
+  expires 2027-06-24. The document holds personal data, so it stays in
+  git-ignored lab/private/owner, never in the public repo; the repo
+  keeps the facts invoices need. The invoice contact is that e-mail,
+  set as MARKETING_INVOICE_CONTACT on the host, not in pushed files.
+  Flagged to the owner, not decided: the licensed activities are
+  software design and portal, not advertising or marketing; renew
+  before 2027-06-24.
+- **4vm** (2026-12-20) Owner: "Portal covers it dont worry" / "Ya i
+  know about vat so dont worry". The licence activities are settled
+  and VAT watching is the owner's; neither is raised again.
+- **4vn** (2026-12-20) Owner: "Fine so supabase" / "For the knowledge
+  you gotta find a way. Maybe its pretty long but no in the write
+  format. Also i said it should be split by service so the agent
+  doesnt need to read social media related knowledge when the service
+  request from the client is website." / "Also once the split is
+  confirmed this way. Create a sub session with fable and ask him about
+  an upgrade plan to the knowledge and a proper audit". Supabase
+  project mubinflow-marketing created in Frankfurt on the free plan,
+  Pro at launch. Rule: a service's door carries only the owner rules
+  that bind that service's client work, written as short rule cards;
+  lead and process rules never enter a door. After the split is
+  proven, one Fable sub-session audits the knowledge and writes an
+  upgrade plan (owner's own call, beside 4ge).
+- **4vo** (2026-12-20) Owner: "Eventually i need a breakdown for every
+  section. What was upgraded, what does it include, what is duplicated
+  knowledge that is in every section, how does the agent use it, what
+  cant be used if any? How big is context in every section?" A
+  generated pool report per service (`pool.mjs report`, W-DOOR-SPLIT
+  item 8) answers each question and is sent to the owner as a page.
+- **4vp** (2026-12-20) Lead, on the owner's word in 4vi ("I didn't say
+  pictures are on hold. I said you can reuse Nano Banana"): the 4tr
+  pause in org/pre-make.json is lifted for making. 4tr's other half
+  stands: a worker never calls a visual good; the creative director
+  and the owner do.
+- **4vq** (2026-12-20) Lead, under 4vi ("find a solution with a tool
+  from GitHub ... There will never be an Arabic reviewer or reader")
+  and the judging hold (4oj, 4ok, 4sm, which only the owner lifts):
+  an Arabic client group may pass on a tools tier, the open-source
+  checkers (hunspell, LanguageTool, CAMeL Tools) all at 0 findings,
+  recorded with versions and a text hash. The model seat tier waits
+  for the owner's lift; asked once.
+- **4vr** (2026-12-20) Owner: "Yea fine", to the lead's question
+  "Do you want me to let the AI Arabic checker review our client
+  messages, capped at USD 15?". The judging hold is lifted for scope
+  `arabic-gate` (the gate's seats over org/client-arabic groups), cap
+  USD 15 on job INT-arabic-gate; every other judging stays held.
+- **4vs** (2026-12-20) Owner: "Let one of the agents from the logo and
+  branding team design the invoice template". The invoice template is
+  made through the coded flow (4lc) as an internal logo-and-identity
+  order for our own brand, by the business-kit designer with its pool,
+  reviewed by the creative director; the client invoice then renders
+  from that template, EN and AR. Workers never call it good (4tr).
+- **4vt** (2026-12-20) Owner: "But wait, is the pool done?" / "If not
+  then dont proceed with invoice template cause it will burn alot of
+  tokens". W-INVOICE-DESIGN (4vs) waits, not started, until the pool is
+  declared done: door split switched on after its A/B, audit green.
+- **4vu** (2026-12-20) Owner: "Instead of having the brief directly
+  being designed as per just the knowledge, how about that the
+  creative director actually gives the 5 concepts and the other agent
+  will apply them, and then the creative director will review those 5
+  and ask him for comments based on that." Ruled by the lead: the
+  director writes the five concept directions from the council record
+  and the signed brief; the maker applies them; the director reviews
+  the five against its own directions. One independent check stays: a
+  seat that wrote no direction reads the five against the brief and
+  the rules (the director's own work is not its only judge). Proven by
+  one A/B on our own site before it replaces the current step.
+- **4vv** (2026-12-20) Owner: "you can hold the work on our website
+  ... We finish all those first and then we go back to the website. It
+  will be much more efficient as a proper test, because now what you
+  test is not gonna be the actual final code." Order of work: the
+  builds, the pool declared done, the Fable audit and its upgrades,
+  all the gaps; then our own site (order mubinflow-ae-site) and the
+  4vu A/B run on the final code. The brief's sign-off waits with it.
+- **4vw** (2026-12-20) Owner: "launch 20-30 sessions ... Finish all
+  the gaps, and then let Fable finish the pool thing, and then once
+  that is done fully, let Fable audit the whole code in general and
+  check the report and the bugs it found, the audit, the upgrades that
+  he will suggest and everything, and then you continue with that".
+  Order: gaps, then a Fable session on the pool, then a Fable audit of
+  the whole code; the lead applies its findings through workers. Owner
+  on the Fable spend: "No cap".
+- **4vx** (2026-12-20) Owner, asked whether the judging hold (4sm) may
+  lift tonight once all builds are merged and every test passes:
+  "No cap". Rule: the hold lifts for every judged live run once the
+  lead has seen all builds merged and the checks green; no spend cap
+  is set, and the lead reports the spend at each check.
+- **4vy** (2026-12-20) Owner, on what closing a gap means: "there is
+  no single design of a website, for example, that Horizon X can do
+  and we can't ... They use whatever elements, whatever tools,
+  whatever 3D ... Still we can do that and even better ... The same
+  applies to the social media content ... there isn't a single type of
+  video that the biggest content creation agencies can do and we
+  can't ... AI, motion graphics, cinematic videos with AI characters,
+  animated movies ... the code builds is always first. So you make a
+  list and a map of the gaps and their strengths ... reverse engineer
+  what they do, how they do it, what tools they have ... then you
+  start building those and test them. And then only once you're done
+  and everything is merged and green, that's when you actually start
+  doing judgment." Rule: a gap is closed by capability, per technique:
+  map each rival's techniques and tools, build each one we lack, prove
+  it with a built output and a test; judging comes only after all of
+  that is merged and green. "Reels exist on both sides" closes nothing.

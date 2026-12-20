@@ -28,8 +28,17 @@ export type ChangeItem = { id: string; section: Section; level: Level;
 export type Approval = { seat: string; verdict: "approved" | "returned";
   at: string; notes: string[] };
 
+/** A page the client's site lacks and should have written (SEO-L2):
+ * one for each area of the UAE served and one for each goal. `needs`
+ * names the store lines it is written from (all must have Arabic). */
+export type PageToWrite = { id: string; kind: "area" | "goal";
+  key: string; title: Words; fix: Words; needs: string[] };
+
 export type ChangeSet = { site: string; at: string; items: ChangeItem[];
-  arabicShown: boolean; approval?: Approval };
+  pages?: PageToWrite[]; arabicShown: boolean; approval?: Approval };
+
+/** What the client's search form said: sector, UAE areas, goals. */
+export type BriefIn = { sector: string; areas: string[]; goals: string[] };
 
 const WEIGHT: Record<Level, number> = { high: 3, medium: 2, low: 1 };
 
@@ -52,10 +61,50 @@ const wordsId = (id: string) => id;
 const line = (id: string, vars = {}): Words =>
   marketingClientLine(`search.${id}`, vars);
 
+const hasLine = (id: string) =>
+  store().some((l) => l.id === `client.search.${id}`);
+
+/** One line with its own names in each language: the Arabic is the
+ * gated Arabic once the group passes, else the English (4me). */
+export function named(id: string,
+  vars: (l: "en" | "ar") => Record<string, string>): Words {
+  const en = marketingClientLine(`search.${id}`, vars("en")).en;
+  const shown = marketingClientArabicShown("search");
+  return { en, ar: shown ? marketingClientLine(`search.${id}`,
+    vars("ar")).ar : en };
+}
+
+/** The pages to write, from the form: for each area a page for the
+ * sector there, for each goal the page that serves it. A choice the
+ * store has no words for is left out, never guessed. */
+export function pagesOf(b: BriefIn): PageToWrite[] {
+  const out: PageToWrite[] = [];
+  const sec = `form.sector.${b.sector}`;
+  if (hasLine(sec) && hasLine("pages.area.title")) {
+    for (const a of b.areas) {
+      const area = `form.area.${a}`;
+      if (!hasLine(area)) continue;
+      const v = (l: "en" | "ar") => ({ sector: line(sec)[l],
+        area: line(area)[l] });
+      out.push({ id: `area-${a}`, kind: "area", key: a,
+        title: named("pages.area.title", v), fix: named("pages.area.fix",
+          v), needs: ["pages.area.title", "pages.area.fix", sec, area] });
+    }
+  }
+  for (const g of b.goals) {
+    const t = `pages.goal.${g}.title`;
+    if (!hasLine(t) || !hasLine(`pages.goal.${g}.fix`)) continue;
+    out.push({ id: `goal-${g}`, kind: "goal", key: g, title: line(t),
+      fix: line(`pages.goal.${g}.fix`), needs: [t, `pages.goal.${g}.fix`] });
+  }
+  return out;
+}
+
 /** The change set from the findings; one item per finding id, the most
- * impact first, then the most places, then the id (a stable order). */
+ * impact first, then the most places, then the id (a stable order).
+ * With the client's form it also lists the pages to write. */
 export function changeSetOf(site: string, at: string,
-  findings: FindingIn[]): ChangeSet {
+  findings: FindingIn[], brief?: BriefIn): ChangeSet {
   const seen = new Set<string>();
   const items: ChangeItem[] = [];
   for (const f of findings) {
@@ -68,8 +117,9 @@ export function changeSetOf(site: string, at: string,
   }
   items.sort((a, b) => WEIGHT[b.level] - WEIGHT[a.level]
     || b.count - a.count || a.id.localeCompare(b.id));
-  return { site, at, items, arabicShown: marketingClientArabicShown(
-    "search") };
+  const pages = brief ? pagesOf(brief) : [];
+  return { site, at, items, ...(pages.length ? { pages } : {}),
+    arabicShown: marketingClientArabicShown("search") };
 }
 
 /** The findings no words exist for: they would be silently dropped. */
@@ -84,7 +134,9 @@ const ARABIC = /[\u0600-\u06FF]/;
  * with evidence; none is empty. */
 export function setProblems(s: ChangeSet): string[] {
   const out: string[] = [];
-  if (s.items.length === 0) out.push("the change set has no change");
+  if (s.items.length === 0 && (s.pages ?? []).length === 0) {
+    out.push("the change set has no change");
+  }
   const arabic = new Map(store().map((l) => [l.id, l.ar]));
   for (const i of s.items) {
     const at = `change ${i.id}`;
@@ -100,6 +152,15 @@ export function setProblems(s: ChangeSet): string[] {
     if (i.evidence.length === 0 && i.section !== "geo") {
       out.push(`${at}: no place where it was seen`);
     }
+  }
+  for (const p of s.pages ?? []) {
+    const lost = p.needs.filter((n) => !ARABIC.test(arabic.get(
+      `client.search.${n}`) ?? ""));
+    if (p.title.en.trim() === "" || p.fix.en.trim() === "") {
+      out.push(`page ${p.id}: English is empty`);
+    }
+    if (lost.length > 0) out.push(`page ${p.id}: the Arabic of `
+      + `${lost.join(", ")} is missing in the store`);
   }
   return out;
 }
@@ -121,10 +182,15 @@ export function packFiles(s: ChangeSet): Record<string, string> {
         ...i.evidence.map((e) => `   - ${e.url}${e.value ? ` ${e.value}`
           : ""}`), ""])];
     });
-    files[`change-set.${lang}.md`] = [...head, ...body].join("\n");
+    const pages = s.pages ?? [];
+    const write = pages.length === 0 ? [] : [`## ${ws("pages.title")}`, "",
+      ws("pages.lead"), "", ...pages.flatMap((p, n) => [
+        `${n + 1}. **${p.title[lang]}**`, `   ${p.fix[lang]}`, ""])];
+    files[`change-set.${lang}.md`] = [...head, ...body, ...write]
+      .join("\n");
     const guide = [`# ${ws("guide.title")}`, "", ws("guide.intro"), "",
-      ...s.items.map((i, n) => `${n + 1}. ${i.title[lang]}: ${
-        ws("guide.step")}`), "", ws("guide.verify"), ""];
+      ...[...s.items, ...pages].map((i, n) => `${n + 1}. ${
+        i.title[lang]}: ${ws("guide.step")}`), "", ws("guide.verify"), ""];
     files[`guide.${lang}.md`] = guide.join("\n");
   }
   files["change-set.json"] = JSON.stringify(s, null, 2) + "\n";

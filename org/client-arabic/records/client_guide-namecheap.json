@@ -1,0 +1,183 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:guide-namecheap",
+ "textHash": [
+  "a1bdbfafd6ebfe82f2364dcbb10dcc07156485695ec5d280226f",
+  "34f634785656"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-namecheap.title",
+   "ar": "Namecheap: توجيه اسم النطاق إلى موقعك الإلكتروني",
+   "en": "Namecheap: point your domain name to your website"
+  },
+  {
+   "id": "client.guide-namecheap.intro",
+   "ar": [
+    "استخدم هذه الصفحة إذا كان اسم نطاقك مسجَّلًا لدى ",
+    "Namecheap ويستخدم خوادم الأسماء الخاصة بها ",
+    "(`BasicDNS` أو `PremiumDNS` أو `FreeDNS`)."
+   ],
+   "en": [
+    "Use this page when your domain name is registered ",
+    "with Namecheap and uses its own name servers ",
+    "(`BasicDNS`, `PremiumDNS` or `FreeDNS`)."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.s1",
+   "ar": "سجّل الدخول إلى حسابك لدى Namecheap.",
+   "en": "Sign in to your Namecheap account."
+  },
+  {
+   "id": "client.guide-namecheap.s2",
+   "ar": [
+    "اختر `Domain List` من القائمة اليسرى، ثم اختر ",
+    "`Manage` بجانب اسم النطاق."
+   ],
+   "en": [
+    "Choose `Domain List` in the left menu, then select ",
+    "`Manage` next to your domain name."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.s3",
+   "ar": [
+    "افتح التبويب `Advanced DNS` وابحث عن القسم `Host ",
+    "records`."
+   ],
+   "en": [
+    "Open the `Advanced DNS` tab and find the `Host ",
+    "records` section."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.s4",
+   "ar": "احذف أي سجل للمضيف نفسه يتعارض مع السجل الجديد.",
+   "en": [
+    "Remove any record for the same host that conflicts ",
+    "with the new one."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.s5",
+   "ar": [
+    "اختر `Add New Record`. اختر `A Record` وأدخل `@` في ",
+    "خانة `Host` والعنوان الذي زوّدتك به جهة الاستضافة ",
+    "في خانة القيمة."
+   ],
+   "en": [
+    "Select `Add New Record`. Choose `A Record`, enter ",
+    "`@` as the `Host` and the address from your host as ",
+    "the value."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.s6",
+   "ar": [
+    "اختر `Add New Record` مرة أخرى. اختر `CNAME Record` ",
+    "وأدخل `www` في خانة `Host` والاسم الذي زوّدتك به ",
+    "جهة الاستضافة في خانة القيمة."
+   ],
+   "en": [
+    "Select `Add New Record` again. Choose `CNAME ",
+    "Record`, enter `www` as the `Host` and the name ",
+    "your host gave you as the value."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.s7",
+   "ar": "اختر أيقونة `Save changes` الخضراء.",
+   "en": "Select the green `Save changes` icon."
+  },
+  {
+   "id": "client.guide-namecheap.s8",
+   "ar": "انتظر؛ تستغرق السجلات الجديدة عادةً نحو 30 دقيقة.",
+   "en": "Wait. New records normally take about 30 minutes."
+  },
+  {
+   "id": "client.guide-namecheap.n1",
+   "ar": [
+    "تنصح Namecheap بعدم إنشاء سجل `CNAME` للاسم الرئيس ",
+    "المجرد لأنه قد يعطّل البريد الإلكتروني. استخدم سجل ",
+    "`A` للاسم الرئيس وسجل `CNAME` للعنوان `www`."
+   ],
+   "en": [
+    "Namecheap advises against a `CNAME` record on the ",
+    "bare domain name, because it can disturb email. Use ",
+    "the `A` record for the bare name and the `CNAME` ",
+    "record for `www`."
+   ]
+  },
+  {
+   "id": "client.guide-namecheap.n2",
+   "ar": [
+    "إذا كان اسم نطاقك يستخدم خوادم أسماء أخرى فعدّل ",
+    "السجلات لدى الشركة التي تعود إليها خوادم الأسماء ",
+    "تلك."
+   ],
+   "en": [
+    "If your domain name uses other name servers, edit ",
+    "the records at the company those name servers ",
+    "belong to."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 4
+  }
+ ],
+ "findings": [
+  {
+   "tool": "camel",
+   "line": "client.guide-namecheap.intro",
+   "excerpt": "خوادم",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-namecheap.s7",
+   "excerpt": "أيقونة",
+   "message": "spelling: the lexicon writes this word as إيقونة",
+   "fix": "إيقونة",
+   "clearedBecause": "correct, standard spelling"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-namecheap.n2",
+   "excerpt": "خوادم",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-namecheap.n2",
+   "excerpt": "خوادم",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  }
+ ]
+}

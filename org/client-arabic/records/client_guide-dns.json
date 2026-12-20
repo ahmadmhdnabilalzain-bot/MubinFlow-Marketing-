@@ -1,0 +1,223 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:guide-dns",
+ "textHash": [
+  "8f1f4cf08324180252d5b46b0e0e28e0d8ab1476bc307243f545",
+  "e9e1e9d58e09"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-dns.title",
+   "ar": "سجلات DNS: كيف يجد اسم نطاقك موقعك الإلكتروني",
+   "en": "DNS records: how your domain name finds your website"
+  },
+  {
+   "id": "client.guide-dns.intro",
+   "ar": [
+    "سجلات DNS هي المدخلات التي تخبر الإنترنت بمكان ",
+    "موقعك. وتزوّدك جهة الاستضافة بالقيم، وتُدخلها في ",
+    "الموضع الذي تُحفظ فيه سجلات DNS لاسم نطاقك."
+   ],
+   "en": [
+    "DNS records are the entries that tell the internet ",
+    "where your website lives. Your host gives you the ",
+    "values. You enter them where your domain name's DNS ",
+    "records are kept."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s1",
+   "ar": [
+    "احصل على القيم من جهة الاستضافة. وتبيّن صفحة كل جهة ",
+    "أين تجدها. تحتاج إلى عنوان (سجل `A`) للاسم الرئيس ",
+    "واسم (سجل `CNAME`) للعنوان `www`."
+   ],
+   "en": [
+    "Get the values from your host. Each host page says ",
+    "where to find them. You need an address (an `A` ",
+    "record) for the main name and a name (a `CNAME` ",
+    "record) for `www`."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s2",
+   "ar": [
+    "حدّد الموضع الذي تُحفظ فيه سجلات DNS لديك. إنه ",
+    "الجهة التي تشير إليها خوادم الأسماء، وقد تكون شركة ",
+    "التسجيل أو جهة الاستضافة أو خدمة مثل Cloudflare. ",
+    "وإن لم تكن متأكدًا فاسأل شركة التسجيل."
+   ],
+   "en": [
+    "Find where your DNS records are kept. It is the ",
+    "company that your name servers point to. That may ",
+    "be your registrar, your host or a service such as ",
+    "Cloudflare. If you are unsure, ask your registrar."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s3",
+   "ar": [
+    "افتح إعدادات DNS هناك. وتبيّن لك صفحة شركة التسجيل ",
+    "في هذا الدليل الأزرار المطلوبة."
+   ],
+   "en": [
+    "Open the DNS settings there. Your registrar's page ",
+    "in this guide shows the buttons to use."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s4",
+   "ar": [
+    "احذف السجلات القديمة للأسماء نفسها إن كانت تشير إلى ",
+    "جهة أخرى، مثل صفحة مؤقتة؛ فوجود سجلين للاسم الواحد ",
+    "يسبب تعارضًا."
+   ],
+   "en": [
+    "Remove old records for the same names that point ",
+    "somewhere else, such as a temporary page. Two ",
+    "records for one name conflict."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s5",
+   "ar": [
+    "أضف سجل `A`: الاسم هو `@` (أو فارغ بحسب ما يعرضه ",
+    "مزوّدك) والقيمة هي العنوان الذي زوّدتك به جهة ",
+    "الاستضافة."
+   ],
+   "en": [
+    "Add the `A` record: the name is `@` (or blank, as ",
+    "your provider shows) and the value is the address ",
+    "from your host."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s6",
+   "ar": [
+    "أضف سجل `CNAME`: الاسم هو `www` والقيمة هي الاسم ",
+    "الذي زوّدتك به جهة الاستضافة."
+   ],
+   "en": [
+    "Add the `CNAME` record: the name is `www` and the ",
+    "value is the name your host gave you."
+   ]
+  },
+  {
+   "id": "client.guide-dns.s7",
+   "ar": [
+    "احفظ. ثم انتظر؛ فقد يستغرق وصول التغيير إلى الجميع ",
+    "من بضع دقائق إلى 24 ساعة، وأحيانًا حتى 48 ساعة."
+   ],
+   "en": [
+    "Save. Then wait: a change can take from a few ",
+    "minutes to 24 hours, and sometimes up to 48 hours, ",
+    "to reach everyone."
+   ]
+  },
+  {
+   "id": "client.guide-dns.n1",
+   "ar": [
+    "لا تغيّر سجلات البريد الإلكتروني (`MX` و`TXT`) ما ",
+    "لم يطلب منك مزوّد بريدك ذلك؛ فتغييرها قد يوقف بريدك."
+   ],
+   "en": [
+    "Leave email records (`MX` and `TXT`) alone unless ",
+    "your email provider asks you to change them. ",
+    "Changing them can stop your email."
+   ]
+  },
+  {
+   "id": "client.guide-dns.n2",
+   "ar": [
+    "لا يقبل معظم المزوّدين سجل `CNAME` على الاسم الرئيس ",
+    "المجرد. والجهات التي تدعم الاسم المجرد تعطيك بدلًا ",
+    "من ذلك سجل `A` أو سجل `ALIAS` أو `ANAME`."
+   ],
+   "en": [
+    "A `CNAME` record cannot sit on the bare name at ",
+    "most providers. Hosts that support the bare name ",
+    "give an `A` record, or an `ALIAS` or `ANAME` ",
+    "record, for it instead."
+   ]
+  },
+  {
+   "id": "client.guide-dns.n3",
+   "ar": [
+    "أبقِ مدة الصلاحية (`TTL`) على قيمتها الافتراضية ما ",
+    "لم تطلب جهة الاستضافة غير ذلك."
+   ],
+   "en": [
+    "Leave the lifetime (`TTL`) at its default unless ",
+    "your host says otherwise."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 2
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 2
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.guide-dns.s2",
+   "excerpt": "متأكدًا",
+   "message": [
+    "word_use_0005_muta2akid: يفضل أن يقال: \"متحقِّقا\" ",
+    "\"متيقِّنا\" متيقن أو متحقق بدلا من متأكد"
+   ],
+   "fix": "متحقِّقا",
+   "clearedBecause": "correct, current Arabic; a style choice"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-dns.s5",
+   "excerpt": "بحسب",
+   "message": [
+    "worduse_0067_bihasabi: ويفضل أن يقال: \"حَسَبَ\" ",
+    "\"تَبَعاً لـِ\" \"طِبْقاً لـِ\" \"وَفْقاً لـِ\" \"بمقتضى\" ",
+    "\"بمُوْجب\" \"بناءً على\" \"استناداً إلى\" \"عملاً بـ\" ",
+    "\"انطلاقاً من\" (ترجمة غير صحيحة لـ According to) ",
+    "حَسَبُ الشيءِ: قَدْرُه وعددُه، فيقال على ",
+    "الصواب:حَسَبَ ما ذُكر. وليكن عملك بحَسَبِ ذلك"
+   ],
+   "fix": "حَسَبَ",
+   "clearedBecause": "correct, current Arabic; a style choice"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-dns.intro",
+   "excerpt": "المدخلات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-dns.s2",
+   "excerpt": "خوادم",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  }
+ ]
+}

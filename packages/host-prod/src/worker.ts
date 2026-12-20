@@ -52,7 +52,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
     return undefined; });
   const service = createService({ host,
     jobs: { ...serviceJobs(h, social),
-      ...(ads ? { adsOrders: ads.ports } : {}) }, owner: id,
+      ...(ads ? ads.jobs : {}) }, owner: id,
     records: pgRecords(h.db, h.time.iso),
     support: supportHook(host, { root, jobs: process.env["MF_JOBS_ROOT"]
       ?? path.join(root, "jobs") }),

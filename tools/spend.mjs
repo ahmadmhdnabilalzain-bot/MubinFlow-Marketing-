@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // The spend ledger's tool: report, check, backfill, fal.
-//   node tools/spend.mjs report [--from d] [--to d] [--totals]
+//   node tools/spend.mjs report [--since d] [--from d] [--to d]
+//     [--totals]
 //   node tools/spend.mjs check
 //   node tools/spend.mjs backfill
 //   node tools/spend.mjs fal [--from d]
 import {
   committedUsage, importLines, missing, readSpend, render, summarise,
 } from "./lib/spend-report.mjs";
+import { costTruth, renderCost } from "./lib/spend-cost-report.mjs";
 import { reconcileFal } from "./lib/spend-fal.mjs";
 import { liveReport } from "./lib/cache-check-live.mjs";
 
@@ -16,8 +18,10 @@ const opt = (n) => { const i = rest.indexOf(`--${n}`);
 
 async function main() {
   if (cmd === "report") {
-    const t = summarise(readSpend(), { from: opt("from"), to: opt("to") });
+    const from = opt("since") ?? opt("from");
+    const t = summarise(readSpend(), { from, to: opt("to") });
     console.log(render(t, rest.includes("--totals")));
+    console.log(renderCost(costTruth(readSpend(), { since: from })));
     // print only: the prompt cache's day (LEDGER 4vb), never a failure
     console.log(liveReport({ day: opt("to") }).text);
   } else if (cmd === "check") {

@@ -54,7 +54,7 @@ describe("the ads accounts door", () => {
     const q = new URL(seen[0]!).searchParams;
     expect(q.get("scopes")).toBe("ads,comments,messaging");
     expect(q.get("profileId")).toBe("p1");
-    expect(seen[0]).toContain("/connect/metaads?");
+    expect(seen[0]).toContain("/connect/facebook/ads?");
   });
   it("asks for no password and sends none", async () => {
     const { port, seen } = make();

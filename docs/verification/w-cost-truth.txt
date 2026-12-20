@@ -1,0 +1,27 @@
+W-COST-TRUTH live proof (LEDGER 4kg), 2026-12-20
+
+1. One real seat call (CLI, no API) through the door: role copywriter, service seo-geo, job INT-cost-truth-proof, model claude-sonnet-5-5. Answer: ready. Cost USD 0.524108 (cold cache: 131016 tokens written).
+   Its closing spend line:
+{"at":"2026-12-20T22:32:48.346+04:00","callId":"d3732e96-f0fc-41f8-9e7f-e4388ef6ee12","job":"INT-cost-truth-proof","order":null,"step":"pool-read","role":"copywriter","service":"seo-geo","provider":"anthropic","model":"claude-sonnet-5-5","outcome":"ok","units":{"tokensIn":131018,"tokensOut":4,"cacheRead":0,"cacheWrite":131016,"cacheWrite1h":131016},"costUsd":0.524108,"estimateUsd":0.52204,"basis":"reported","status":200,"session":"ad5fe8e8-d9a7-58f0-9a0d-1e60e9b44b18","branch":"claude/w-cost-truth","cacheRead":0,"cacheWrite":131016}
+
+2. node tools/spend.mjs report --since 2026-12-20 (Claude part; the day/provider/job/model tables and the cache-check list are left out)
+Claude cost by service:
+  (no service)                         100 calls  USD    25.5627  cache hit 0.0%
+  logo-and-identity                      2 calls  USD     0.7108  cache hit 46.9%
+  seo-geo                                4 calls  USD     1.1811  cache hit 22.6%
+  social                                 1 calls  USD     0.7165  cache hit 0.0%
+  social-campaigns                      69 calls  USD     5.9905  cache hit 88.9%
+  social-content                        16 calls  USD     0.1995  cache hit 46.4%
+  ugc-photo-video                       20 calls  USD     0.0000  cache hit n/a
+  website                               23 calls  USD     0.0000  cache hit n/a
+Claude cost by order:
+  (no order)                           235 calls  USD    34.3611
+Claude cost by model:
+  claude-haiku-5-5                       8 calls  USD     2.3992
+  claude-opus-5-5                       92 calls  USD    13.9364
+  claude-sonnet-5-5                    135 calls  USD    18.0256
+Claude total: 235 calls, USD 34.3611
+lines with no service (old lines): 100
+
+3. node tools/pool.mjs audit --full, check 8
+check 8 door size: PASS 0 [website 105154 tokens; logo-and-identity 108411 tokens; social-content 115786 tokens; seo-geo 84240 tokens; social-campaigns 83175 tokens; ugc-photo-video 99595 tokens]

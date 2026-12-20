@@ -11,6 +11,7 @@ import { marketingGuideFiles, marketingZip }
   from "@payroll/marketing/marketing";
 import { SET_SIZE, type LogoEvent } from "./logo-order";
 import type { LogoMakers } from "./logo-ports";
+import { logoKitReadme } from "./logo-readme";
 import { logoFileOf, type LogoFile } from "./logo-store";
 import { stampFiles, type Licence } from "./logo-stamp";
 import type { ServiceRecords } from "./records";
@@ -33,7 +34,7 @@ const key = (c: string, o: string) => `${c}/${o}`;
 export const workOf = async (r: ServiceRecords, c: string, o: string):
   Promise<Work> => await r.get<Work>(WORK, key(c, o))
   ?? { sets: [], adjusted: 0 };
-const keep = (r: ServiceRecords, c: string, o: string, w: Work) =>
+const keepWork = (r: ServiceRecords, c: string, o: string, w: Work) =>
   r.put(WORK, key(c, o), w);
 
 /** The pieces of a made order: the concept's card drafts, by id. */
@@ -72,10 +73,12 @@ export async function kitFiles(r: ServiceRecords, c: string, o: string,
   return Object.fromEntries(files.map((x) => [x.path, x.text]));
 }
 
-/** The delivery zip: the kit and the registrar and host guides. */
+/** The delivery zip: the kit, what each part is for, and the
+ * registrar and host guides. */
 export function deliveryZip(files: Record<string, string>): Delivery {
-  const own = Object.entries(files).map(([path, t]) => ({ path,
-    bytes: Buffer.from(t, "utf8") }));
+  const own = [...Object.entries(files).map(([path, t]) => ({ path,
+    bytes: Buffer.from(t, "utf8") })),
+  { path: "README.txt", bytes: Buffer.from(logoKitReadme(), "utf8") }];
   const all = [...own, ...marketingGuideFiles()];
   const bytes = marketingZip(all);
   return { name: "logo-kit.zip", bytes: bytes.length,
@@ -91,7 +94,9 @@ const fail = (message: string) => ({ ok: false as const,
 /** The stand-in makers over the service's records. `events` says what
  * the client picked; the spend rule asks only for payment. */
 export function standInMakers(r: ServiceRecords,
-  events: (c: string, o: string) => Promise<LogoEvent[]>): LogoMakers {
+  events: (c: string, o: string) => Promise<LogoEvent[]>,
+  /** Where the host keeps a delivered zip: answers its reference. */
+  keepZipFile?: (client: string, bytes: Buffer) => string): LogoMakers {
   const picked = async (c: string, o: string) => (await events(c, o))
     .filter((e): e is Extract<LogoEvent, { kind: "picked" }> =>
       e.kind === "picked").at(-1)?.concept;
@@ -102,13 +107,13 @@ export function standInMakers(r: ServiceRecords,
     },
     async routes(c, o, set) {
       const w = await workOf(r, c, o);
-      await keep(r, c, o, { ...w, sets: [...w.sets,
+      await keepWork(r, c, o, { ...w, sets: [...w.sets,
         { set, concepts: conceptsOf(set) }] });
       return ok;
     },
     async adjust(c, o) {
       const w = await workOf(r, c, o);
-      await keep(r, c, o, { ...w, adjusted: w.adjusted + 1 });
+      await keepWork(r, c, o, { ...w, adjusted: w.adjusted + 1 });
       return ok;
     },
     revise: async () => ok,
@@ -117,7 +122,7 @@ export function standInMakers(r: ServiceRecords,
       const p = await picked(c, o);
       if (!p) return fail("no concept is picked");
       const w = await workOf(r, c, o);
-      await keep(r, c, o, { ...w, kit: await kitFiles(r, c, o, p) });
+      await keepWork(r, c, o, { ...w, kit: await kitFiles(r, c, o, p) });
       return { ok: true, languages: ["en", "ar"] };
     },
     async gates(c, o) {
@@ -136,8 +141,14 @@ export function standInMakers(r: ServiceRecords,
       const w = await workOf(r, c, o);
       if (!w.kit) return fail("no kit is made");
       const z = deliveryZip(w.kit);
-      await keep(r, c, o, { ...w, zip: z });
-      await r.put(DELIVERY, key(c, o), { client: c, order: o, ...z });
+      await keepWork(r, c, o, { ...w, zip: z });
+      // the client's download reads this row of the logo-delivery area
+      // (the zip kept as a file when the host keeps files, 4tr)
+      const at = (await events(c, o)).filter((e) =>
+        e.kind === "accepted").at(-1)?.at ?? "";
+      await r.put(DELIVERY, key(c, o), { client: c, order: o, ...z,
+        ...(keepZipFile ? { ref: keepZipFile(c, Buffer.from(z.base64,
+          "base64")), at } : {}) });
       return ok;
     },
   };

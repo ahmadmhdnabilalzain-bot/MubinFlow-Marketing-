@@ -43,6 +43,15 @@ export const JOBS: readonly JobRow[] = [
     what: "Pause every started ad of a closed ads order, once" },
   { id: "ads-report", every: "order", hour: 0,
     what: "Make each ads order's month report once the month is over" },
+  { id: "ads-figures", every: "order", hour: 0,
+    what: "Tell each started ads order's client its figures, at 72 hours "
+      + "and weekly" },
+  { id: "ads-listen", every: "order", hour: 0,
+    what: "Make each ads order's weekly listening digest, once a week" },
+  { id: "ads-commerce", every: "order", hour: 0,
+    what: "Take each ads order's catalogue ads to their next step" },
+  { id: "ads-crisis", every: "order", hour: 0,
+    what: "Watch each started ads order's comments for a crisis; hold" },
   { id: "actions-due", every: "tick", hour: 0,
     what: "Run what the action worker has due" },
 ];

@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
@@ -14919,7 +14919,7 @@
   },
   {
    "id": "org/client-arabic/en.json",
-   "rules": 4,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "\"Break the loop: each old address must end at \", ⏎ \"Each ",
@@ -15028,6 +15028,91 @@
     "\"d_h\": \"1. I do not have a domain name yet\", ⏎ \"do not ",
     "endorse any provider named here: they are listed only so ",
     "\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-check.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Do not worry if it does not work at once. Waiting \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-cloudflare-pages.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"For a main name, the domain must be a zone on your \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-cpanel.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"the toolbar. The files must sit directly in the \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-github-pages.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"a free account the repository must be public.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-https.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Do not buy a certificate unless your host asks you \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-start.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"en\": \"1. I do not have a domain name yet\" ⏎ \"help pages. ",
+    "We do not endorse any provider named \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15245,12 +15330,11 @@
   },
   {
    "id": "org/rival-gaps/seo-geo.json",
-   "rules": 6,
+   "rules": 2,
    "kinds": "seo-geo",
    "words": [
-    "\"We guide the fixes and do not implement them; ",
-    "brand-mention\", ⏎ \"README; we guide, we do not host ",
-    "(4rz).\""
+    "\"README; we guide, we do not host (4rz).\" ⏎ \"README; we ",
+    "guide, we do not host (4rz).\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15261,7 +15345,7 @@
   },
   {
    "id": "org/rival-gaps/social-campaigns.json",
-   "rules": 10,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "\"the client signed in to approve; silence never approves\", ",
@@ -15277,7 +15361,7 @@
   },
   {
    "id": "org/rival-gaps/social-content.json",
-   "rules": 19,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "\"its sha256; we do not post (4gl).\" ⏎ \"its sha256; we do ",
@@ -15290,7 +15374,7 @@
   },
   {
    "id": "org/rival-gaps/website.json",
-   "rules": 33,
+   "rules": 35,
    "kinds": "website",
    "words": [
     "\"First concepts must arrive in 2 to 3 minutes after\", ⏎ ",
@@ -18308,7 +18392,7 @@
   },
   {
    "id": "packages/connect-tiktok/src/publish.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// stopped part-way resumes and a repeat never starts a ",
@@ -24148,11 +24232,12 @@
   },
   {
    "id": "packages/host-prod/src/ads-doors.ts",
-   "rules": 2,
+   "rules": 9,
    "kinds": "all",
    "words": [
-    "* named hold, never a guess. */ ⏎ * sign-in's own client, ",
-    "never typed. Written under the signed-in"
+    "* is a named hold (WLA-01), never canned text. */ ⏎ * link ",
+    "clicks, never for conversions that no pixel is there to ",
+    "count. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -24171,8 +24256,22 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-doors.test.ts",
-    "packages/host-prod/tests/ads-form.test.ts"
+    "packages/host-prod/tests/ads-decisions.test.ts",
+    "packages/host-prod/tests/ads-doors.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-maker.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// sees the preview. A paid order never receives canned ",
+    "text: with no ⏎ * cannot be read counts as failed, which ",
+    "is a no (never a pass). */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/wire-ads.test.ts"
    ]
   },
   {
@@ -24185,8 +24284,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-ports-meta.test.ts",
-    "packages/host-prod/tests/review-ads-meta.test.ts"
+    "packages/host-prod/tests/ads-decisions.test.ts",
+    "packages/host-prod/tests/ads-ports-meta.test.ts"
    ]
   },
   {
@@ -24503,6 +24602,22 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/search-facts.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// that were read, never made up. Search Console's clicks, ",
+    "impressions ⏎ * UAE, the best of the sector there. At most ",
+    "`cap`. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/secrets.ts",
    "rules": 1,
    "kinds": "all",
@@ -24617,6 +24732,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/website-open.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// (LEDGER 4lc, 4lm). The flow's tools tick an order only ",
+    "when ⏎ // signed (kept as a file by `handOver`), never by ",
+    "hand. A verified"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/website-open.test.ts"
    ]
   },
   {
@@ -27158,6 +27287,21 @@
      "packages/marketing/tests/marketing/services/paid-request",
      ".test.ts"
     ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/pay-period.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* the payment event, never for an order that is not paid, ",
+    "with the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -30384,6 +30528,52 @@
    ]
   },
   {
+   "id": "packages/page-templates/src/needs.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// made template: a site gets one only when its client ",
+    "needs it (4tj)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/page-templates/src/site-data.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// passes the client's own data, or the block refuses to ",
+    "render (4tj). ⏎ /** What the client's brief says the site ",
+    "must do. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/page-templates/src/types.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The client's own data for the site blocks; never a ",
+    "sample. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/pay-stripe/src/hold.ts",
    "rules": 1,
    "kinds": "all",
@@ -31650,11 +31840,12 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
-    "finish must ⏎ // a payment on it must still find the order"
+    "finish must ⏎ // a job is for its own price at every step, ",
+    "never the tier's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34667,18 +34858,17 @@
   },
   {
    "id": "packages/worker-service/src/ads-close.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// A closed ads order never keeps spending (LEDGER 4un, ",
-    "4rw): when the ⏎ * open, never started a campaign, or has ",
-    "nothing left to pause. */"
+    "4rw): when the ⏎ * and tells the client; null when the ",
+    "order is open, never started a"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-decisions-run.test.ts",
+    "packages/worker-service/tests/proof-fix-ads-decisions.test.ts"
    ]
   },
   {
@@ -34724,6 +34914,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/ads-figures.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// and a day not yet read is never guessed. The words are ",
+    "the `ads`"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/wire-ads.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/ads-listen.ts",
    "rules": 4,
    "kinds": "all",
@@ -34755,7 +34958,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-order.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// approve wording (after a reminder), never money. Each ",
@@ -34798,30 +35001,31 @@
   },
   {
    "id": "packages/worker-service/src/ads-preview.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// the round it already is, never another."
+    "* row of its own under its id, so two processes writing at ",
+    "once never ⏎ // the round it already is, never another."
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-preflight.test.ts",
-    "packages/worker-service/tests/ads-preview.test.ts"
+    "packages/worker-service/tests/ads-decisions-replies.test.ts",
+    "packages/worker-service/tests/ads-preflight.test.ts"
    ]
   },
   {
    "id": "packages/worker-service/src/ads-replies.ts",
-   "rules": 3,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "* seen is never answered twice: it is marked `sending` ",
-    "before the ⏎ * write, so a failure after the write never ",
-    "brings a second one. A"
+    "* answer): shown to the operator, never sent again. */ ⏎ ",
+    "/** Sends once, and again only when the platform itself ",
+    "refused: a"
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-replies.test.ts",
-    "packages/worker-service/tests/review-ads-replies.test.ts"
+    "packages/worker-service/tests/ads-decisions-replies.test.ts",
+    "packages/worker-service/tests/ads-replies.test.ts"
    ]
   },
   {
@@ -34835,18 +35039,18 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-replies.test.ts",
-    "packages/worker-service/tests/review-ads-replies.test.ts"
+    "packages/worker-service/tests/ads-decisions-replies.test.ts",
+    "packages/worker-service/tests/ads-replies.test.ts"
    ]
   },
   {
    "id": "packages/worker-service/src/ads-report.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// reports. A platform with no earlier figures shows none, ",
-    "never a guess. ⏎ * has its own key, so telling again never ",
-    "sends a second). */"
+    "never a guess. ⏎ * never the order's period, which begins ",
+    "earlier. */"
    ],
    "check": "code",
    "evidence": [
@@ -34868,8 +35072,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-run.test.ts",
-    "packages/worker-service/tests/review-ads-run.test.ts"
+    "packages/worker-service/tests/ads-decisions-kit.ts",
+    "packages/worker-service/tests/ads-run.test.ts"
    ]
   },
   {
@@ -34882,8 +35086,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-listen.test.ts",
-    "packages/worker-service/tests/ads-preflight.test.ts"
+    "packages/worker-service/tests/ads-decisions-replies.test.ts",
+    "packages/worker-service/tests/ads-decisions-run.test.ts"
    ]
   },
   {
@@ -34933,17 +35137,16 @@
   },
   {
    "id": "packages/worker-service/src/logo-client.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "// approve it, never for a regulated client; the delivery ",
-    "is told with"
+    "is told with ⏎ // a regulated client's silence never ",
+    "approves: its line says so"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/logo-client.test.ts"
    ]
   },
   {
@@ -34956,8 +35159,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/logo-events.test.ts",
-    "packages/worker-service/tests/logo-order.test.ts"
+    "packages/worker-service/tests/logo-client.test.ts",
+    "packages/worker-service/tests/logo-events.test.ts"
    ]
   },
   {
@@ -35026,8 +35229,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-kit.ts",
-    "packages/worker-service/tests/ads-preview.test.ts"
+    "packages/worker-service/tests/ads-decisions-replies.test.ts",
+    "packages/worker-service/tests/ads-kit.ts"
    ]
   },
   {
@@ -35177,12 +35380,12 @@
   },
   {
    "id": "packages/worker-service/src/search-order.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// approval, a hand-over pack with a guide (we guide, we ",
-    "do not host: ⏎ /** A regulated client's change set is ",
-    "never approved by silence. */"
+    "do not host: ⏎ /** What the month report was made from: ",
+    "read, never made up. */"
    ],
    "check": "code",
    "evidence": [
@@ -35191,12 +35394,28 @@
    ]
   },
   {
-   "id": "packages/worker-service/src/search-set.ts",
+   "id": "packages/worker-service/src/search-report.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* the summary. We guide; we do not host or sell domains ",
-    "(LEDGER 4rz). */"
+    "// never made up. Search Console's clicks, impressions and ",
+    "position when"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/search-set.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "* names the store lines it is written from (all must have ",
+    "Arabic). */ ⏎ * store has no words for is left out, never ",
+    "guessed. */"
    ],
    "check": "code",
    "evidence": [

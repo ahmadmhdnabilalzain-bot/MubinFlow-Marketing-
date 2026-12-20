@@ -91,7 +91,9 @@
   "grade": "enforced",
   "evidence": [
    "tools/order-wiring.test.mjs",
-   "test: 4lm the whole order is walked"
+   "test: 4lm the whole order is walked",
+   "tools/stand-in.test.mjs",
+   "test: 4lm the stand-in is recorded"
   ],
   "fix": "None needed"
  },

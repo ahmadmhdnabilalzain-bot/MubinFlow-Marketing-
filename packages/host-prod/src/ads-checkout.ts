@@ -1,0 +1,54 @@
+// The ads order's form at the till (WLA-05, WLA-06, LEDGER 4un): an ads
+// order is not paid until its form is filled, and a renewal begins with
+// the form of the client's earlier ads order, as a content renewal
+// begins with its package. Both are the sign-up flow's own hooks; the
+// form itself is kept by `ads-form`. A form that no longer fits what the
+// form asks today (a Meta goal with no destination) is not carried: the
+// client is asked to fill it.
+import type { MarketingAdsForm } from "@payroll/contract";
+import type { ProdHost } from "./build";
+import { adsFormStore } from "./ads-form";
+
+export const ADS_SERVICE = "paid-social";
+
+/** What the client reads when the form is not filled. */
+export const FILL_THE_FORM = "Your ads order needs its form first: the "
+  + "platforms you want, your goal, where in the UAE, the languages and "
+  + "your own monthly ad budget. Fill it in, then pay.";
+
+/** A saved form as the fields that would save it again. */
+const fieldsOf = (f: MarketingAdsForm) => ({ platforms: f.platforms,
+  goal: f.goal, emirates: f.emirates, languages: f.languages,
+  monthlyAdBudgetAed: f.adBudget.monthlyAed, tier: f.package.tier,
+  destination: f.destination ?? null });
+
+type Opened = { id: string; service?: string | undefined;
+  createdAt: string };
+
+/** The sign-up flow's two hooks for the ads service. */
+export function adsFormGate(h: ProdHost) {
+  const forms = adsFormStore(h.db, h.time.iso);
+  return {
+    readyToPay: async (client: string, o: { id: string;
+      service?: string | undefined }): Promise<string | undefined> => {
+      if (o.service !== ADS_SERVICE) return undefined;
+      const f = await forms.read(o.id);
+      return f?.client === client ? undefined : FILL_THE_FORM;
+    },
+    opened: async (client: string, o: Opened): Promise<void> => {
+      if (o.service !== ADS_SERVICE || await forms.read(o.id)) return;
+      const all = await h.ports.store.list(client, "signup-order",
+        (x) => x.service === ADS_SERVICE && x.id !== o.id
+          && x.createdAt <= o.createdAt);
+      const before = (all.ok ? all.records.map((r) => r.record) : [])
+        .sort((a, b) => a.createdAt < b.createdAt ? 1 : -1);
+      for (const x of before) {
+        const f = await forms.read(x.id);
+        if (f?.client !== client) continue;
+        // an earlier form that no longer fits is left: the client fills
+        await forms.save(client, o.id, fieldsOf(f));
+        return;
+      }
+    },
+  };
+}

@@ -1612,3 +1612,49 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   comparison of today's door against a lean door...
 - 4vi: "we won't launch only one service. We will launch them all except UGC and
   the photo video", answering the Wednesday terms.
+- 4vj: "And for render you are connected" / "So you can create a project for
+  that" / "Stripe you are already connected as well" / "The repo should have my
+  trade license".
+- 4vk: "i already mentioned we dont have vat before". Correction to 4vj: no TRN
+  is asked or shown (4io, 4ru).
+- 4vl: "Email is. Management@quotesdone.com". Licence: DET Dubai Trader Licence
+  1633275, trade name QuotesDone Technologies / كوتس دن للتكنولوجيا, expires
+  2027-06-24.
+- 4vm: "Portal covers it dont worry" / "Ya i know about vat so dont worry". The
+  licence activities are settled and VAT watching is the owner's; neither is
+  raised again.
+- 4vn: a service's door carries only the owner rules that bind that service's
+  client work, written as short rule cards; lead and process rules never enter a
+  door. After the split is proven, one Fable sub-session audits the knowledge
+  and writes an upgrade plan (owner's own call, beside 4ge).
+- 4vo: "Eventually i need a breakdown for every section. What was upgraded, what
+  does it include, what is duplicated knowledge that is in every section, how
+  does the agent use it, what cant be used if...
+- 4vp: Lead, on the owner's word in 4vi ("I didn't say pictures are on hold. I
+  said you can reuse Nano Banana"): the 4tr pause in org/pre-make.json is lifted
+  for making.
+- 4vq: Lead, under 4vi ("find a solution with a tool from GitHub ... There will
+  never be an Arabic reviewer or reader") and the judging hold (4oj, 4ok, 4sm,
+  which only the owner lifts): an Arabic client...
+- 4vr: "Yea fine", to the lead's question "Do you want me to let the AI Arabic
+  checker review our client messages, capped at USD 15?".
+- 4vs: "Let one of the agents from the logo and branding team design the invoice
+  template". The invoice template is made through the coded flow (4lc) as an
+  internal logo-and-identity order for our own...
+- 4vt: "But wait, is the pool done?" / "If not then dont proceed with invoice
+  template cause it will burn alot of tokens".
+- 4vu: "Instead of having the brief directly being designed as per just the
+  knowledge, how about that the creative director actually gives the 5 concepts
+  and the other agent will apply them, and then the...
+- 4vv: "you can hold the work on our website ... We finish all those first and
+  then we go back to the website.
+- 4vw: "launch 20-30 sessions ... Finish all the gaps, and then let Fable finish
+  the pool thing, and then once that is done fully, let Fable audit the whole
+  code in general and check the report and the...
+- 4vx: the hold lifts for every judged live run once the lead has seen all
+  builds merged and the checks green; no spend cap is set, and the lead reports
+  the spend at each check.
+- 4vy: a gap is closed by capability, per technique: map each rival's techniques
+  and tools, build each one we lack, prove it with a built output and a test;
+  judging comes only after all of that is merged and green. "Reels exist on both
+  sides" closes nothing.

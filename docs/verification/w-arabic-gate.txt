@@ -1,0 +1,70 @@
+W-ARABIC-GATE: report and open items (tools tier, LEDGER 4vq)
+
+Spend on INT-arabic-gate: USD 0.00. No seat of Claude was called (the
+judging hold, 4oj, 4ok, 4sm, refused the one try, which spent nothing);
+the spend log holds no line. No Anthropic API key or batch route.
+
+1. Groups gated by the tools tier (26): rounds, zip, live, hosting,
+   outside, delay, refusal, order, piece, ads (arrived with the lead's
+   merge; two lines reworded: the budget sentence) and the 16 guide groups
+   (guide-start, -godaddy, -namecheap, -cloudflare, -squarespace,
+   -hostinger, -porkbun, -ae, -netlify, -vercel, -cloudflare-pages,
+   -github-pages, -cpanel, -dns, -https, -check). `search` and `logo`
+   are left as briefed (FIX-SEO-LAUNCH, FIX-LOGO-LAUNCH).
+   Each record is org/client-arabic/records/client_<group>.json (tier
+   "tools": the text hash, each tool's version, every finding and the
+   reason it was cleared). gated.json is written by
+   `node tools/arabic-gate.mjs gated` (and by each passing run).
+   Set-up: tools/arabic-tools-setup.sh (pinned versions).
+   Dialect check: CAMeL's region model; a line passes when it reads as
+   Modern Standard or Gulf Arabic (4fq, UAE only). The older --dialect
+   mode (anything but Modern Standard is a finding) is unchanged.
+
+2. Fixed at the source (text changed):
+   - tanwin written on the letter before the alif (أولًا, not أولاً)
+     in every gated group: about 100 words in 17 files.
+   - hosting.link-up: "ويرشدك الدليل خطوة بعد خطوة في ذلك."
+   - outside.line: "بوصفه طلبًا جديدًا" (was كطلب, a calque).
+   - order.parked: "راسلنا" (was ردّ علينا).
+   - order.step.approve and order.step.launch: "يُرجى مراجعة ... " and
+     "يُرجى تأكيد ..." (the model read the bare imperatives as Nile
+     and Levant Arabic).
+   - four guides: "ينتهي باللاحقة `x`" (was بـ with a tatweel, which
+     CAMeL does not know).
+   Findings cleared with a named reason: tools/arabic-tools-cleared.json
+   (51 entries; each names the tool, the exact words and the start of
+   the message; correct Arabic a dictionary lacks, such as نطاقات,
+   خوادم, المتصفح, أيقونة, or a rule that misfires, such as the
+   as-ka rule on كلمة). An entry never clears a new word.
+
+3. apps/web words outside org/client-arabic that a client reads in
+   Arabic (all are on the queued list, docs/verification/
+   arabic-gate-queue.md; none is under a gated group's sources, so
+   none is gated here). Plan: each goes into org/client-arabic/ as
+   its own group, then `arabic-gate run client:<group> --tier tools`.
+     apps/web/src/app/start/seo/words.ts      54 strings  -> `search`
+       (FIX-SEO-LAUNCH owns it; gate it with that group)
+     apps/web/src/app/start/ads/page.tsx      40 strings  -> `ads` group
+     apps/web/src/app/start/social/page.tsx   41 strings  -> `social`
+     apps/web/src/app/client/study/page.tsx   25 strings  -> `study`
+     apps/web/src/app/gallery/copy.ts         85 strings  -> `gallery`
+     apps/web/src/app/client/setup/page.tsx    4 strings  -> `setup`
+     apps/web/src/app/client/finish/[job]/page.tsx  3     -> `finish`
+     apps/web/src/app/client/orders/page.tsx   1 string   -> `order`
+     apps/web/src/app/owner/layout.tsx         1 string   -> owner
+     apps/web/src/app/owner/reports/page.tsx   1 string   -> owner
+     apps/web/src/components/lang-switch.tsx   1 string   -> `switch`
+     apps/web/src/components/app/language-switch.tsx 1    -> `switch`
+     apps/web/src/lib/pwa.ts                   2 strings  -> `pwa`
+   Not on the queued list (new since it was written; the bypass test
+   fails on it): apps/web/src/server/issuer.ts (the invoice issuer,
+   4vk). Plan: a group `invoice` in org/client-arabic/.
+   The seat-tier records of apps/web/src/messages/ stay as they are.
+
+4. Failing before this work, not caused by it, for the lead:
+   tools/arabic-bypass.test.mjs fails two of five tests on the
+   integration branch: files with Arabic that no rule covers
+   (apps/web/src/server/issuer.ts, packages/contract/src/
+   marketing-ads-form.ts, packages/finish-editor/src/controls.ts and
+   others) and a file not in the queue document
+   (apps/web/src/app/client/finish/[job]/page.tsx).

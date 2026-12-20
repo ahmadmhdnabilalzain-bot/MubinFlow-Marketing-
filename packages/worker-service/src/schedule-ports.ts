@@ -16,6 +16,7 @@ import type { ServiceRecords } from "./records";
 import type {
   ContentPiece, Money, ScheduleConfig, SchedulePorts,
 } from "./schedule-order";
+import type { SentPost } from "./schedule-core";
 import { rulesOf } from "./silence";
 import type { UnitGate } from "./spend-gate";
 import type { SocialRecord } from "./social-order-types";
@@ -53,6 +54,8 @@ export interface ScheduleDoors {
   /** The run budget's own gate: `spendGates(store, now).unit`. The
    * queue worker asks the same one before a unit that spends. */
   maySpend: UnitGate;
+  /** Told of each send that succeeded (the store's `post` record). */
+  posted?(x: SentPost): Promise<void>;
   enqueue(u: NewUnit): Promise<unknown>;
   /** The bytes of a file of the content order, by its name; null when
    * it cannot be read. Absent: no piece with files can be sent. */
@@ -238,5 +241,6 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
     },
     campaignApproval: (client, order, campaign) => d.records.get<
       CampaignApproval>(APPROVALS, `${keyOf(client, order)}/${campaign}`),
-    maySpend: async (client) => d.maySpend({ client }) };
+    maySpend: async (client) => d.maySpend({ client }),
+    ...(d.posted ? { posted: d.posted } : {}) };
 }

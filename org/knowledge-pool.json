@@ -616,12 +616,12 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2743,
-   "bytes": 14569916
+   "files": 2745,
+   "bytes": 14591234
   },
   "logo-and-identity/studies": {
-   "files": 2240,
-   "bytes": 11139044
+   "files": 2243,
+   "bytes": 11172228
   },
   "social-content/studies": {
    "files": 2497,
@@ -633,31 +633,51 @@
   },
   "website/order-steps": {
    "files": 49,
-   "bytes": 406017
+   "bytes": 407741
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 287201
+   "bytes": 288925
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 408540
+   "bytes": 410264
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 206503
+   "bytes": 208227
   },
   "social-campaigns/order-steps": {
    "files": 44,
-   "bytes": 347718
+   "bytes": 349442
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 305411
+   "bytes": 307135
   },
   "website/craft": {
-   "files": 1651,
-   "bytes": 10852284
+   "files": 1653,
+   "bytes": 10868750
+  },
+  "logo-and-identity/craft": {
+   "files": 886,
+   "bytes": 6084855
+  },
+  "social-content/craft": {
+   "files": 1545,
+   "bytes": 10224657
+  },
+  "seo-geo/craft": {
+   "files": 948,
+   "bytes": 6588655
+  },
+  "social-campaigns/craft": {
+   "files": 1628,
+   "bytes": 10800577
+  },
+  "ugc-photo-video/craft": {
+   "files": 1469,
+   "bytes": 9947992
   },
   "ugc-photo-video/studies": {
    "files": 981,
@@ -669,19 +689,19 @@
   },
   "website/rules": {
    "files": 29,
-   "bytes": 237752
+   "bytes": 237764
   },
   "social-content/rules": {
    "files": 28,
-   "bytes": 222342
+   "bytes": 222354
   },
   "seo-geo/rules": {
    "files": 25,
-   "bytes": 194053
+   "bytes": 194065
   },
   "social-campaigns/rules": {
    "files": 27,
-   "bytes": 202206
+   "bytes": 202218
   },
   "website/review-bar": {
    "files": 238,
@@ -709,31 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 28,
-   "bytes": 227415
+   "bytes": 227427
   },
   "ugc-photo-video/rules": {
    "files": 26,
-   "bytes": 191623
-  },
-  "logo-and-identity/craft": {
-   "files": 885,
-   "bytes": 6080255
-  },
-  "social-content/craft": {
-   "files": 1543,
-   "bytes": 10211158
-  },
-  "seo-geo/craft": {
-   "files": 946,
-   "bytes": 6571636
-  },
-  "social-campaigns/craft": {
-   "files": 1627,
-   "bytes": 10795977
-  },
-  "ugc-photo-video/craft": {
-   "files": 1468,
-   "bytes": 9943392
+   "bytes": 191635
   },
   "website/taste": {
    "files": 93,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "fc09fc93277e4473",
+   "348c37011ae6bf9b",
    "rules",
-   194188
+   202333
   ],
   "docs": {
    "benchmarks": {
@@ -10784,12 +10784,21 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "73671abc540fbecb",
+     "9672ce92e59f8841",
      "order-steps",
-     77927
+     79651
     ]
    },
    "references": {
+    "common": {
+     "rv-k-roi-wording.md": [
+      "Results wording for a small UAE client",
+      "Use whenever any agent writes a result, an esti...",
+      "edb3b8f8853e86c9",
+      "craft",
+      4600
+     ]
+    },
     "owner-concepts": {
      "gemini-five.md": [
       "The owner's benchmark: five concepts from a pla...",
@@ -10808,7 +10817,32 @@
       999
      ]
     },
+    "seo-geo": {
+     "rv-k-seo-fix.md": [
+      "Playbook: applying search fixes through access...",
+      "Use when an audit has found faults and the clie...",
+      "22541ef34ca81c54",
+      "studies",
+      12419
+     ]
+    },
+    "social-content": {
+     "rv-k-roi.md": [
+      "Playbook: what a small client can measure from...",
+      "Use when a small UAE client (a shop, a clinic,...",
+      "8b09d9fc691f4d0a",
+      "studies",
+      8899
+     ]
+    },
     "website": {
+     "rv-k-site-commerce.md": [
+      "Playbook: booking, enquiries, a blog and sellin...",
+      "Use when a small UAE business wants its own sit...",
+      "f47e787f8656f6ea",
+      "studies",
+      11866
+     ],
      "rv-k-site-story.md": [
       "Playbook: project story pages, a reel and index...",
       "Use when a client's own site must show their wo...",
@@ -11821,9 +11855,9 @@
    "pre-make.json": [
     "pre-make.json",
     "\"The pre-make gate (LEDGER 4tp, 4tr). Every ma...",
-    "ba8abc39b7a8c463",
+    "fa43cdb78cba79ec",
     "rules",
-    1933
+    1945
    ],
    "product-names.json": [
     "product-names.json",

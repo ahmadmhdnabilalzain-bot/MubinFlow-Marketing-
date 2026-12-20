@@ -21466,7 +21466,8 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/order-wiring.test.mjs"
+    "tools/order-wiring.test.mjs",
+    "tools/stand-in.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -26588,6 +26589,26 @@
    "kinds": "all"
   },
   {
+   "id": "L-4vh",
+   "source": {
+    "ledger": "4vh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Do for these websites if you wanna do some uae briefs\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/door-ab-scope.test.mjs",
+    "tools/door-ab.test.mjs",
+    "tools/lean-door.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "L-4vi",
    "source": {
     "ledger": "4vi",
@@ -26604,17 +26625,399 @@
     "seo",
     "flow"
    ],
+   "check": "code",
+   "evidence": [
+    "tools/launch-services.test.mjs",
+    "tools/arabic-check.test.mjs"
+   ],
+   "kinds": "all-but:website"
+  },
+  {
+   "id": "L-4vj",
+   "source": {
+    "ledger": "4vj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"And for render you are connected\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "issuer details from the owner, then signup-world.ts with a ",
+    "test"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4vk",
+   "source": {
+    "ledger": "4vk",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i already mentioned we dont have vat before\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "apps/web/tests/invoice-issuer.test.ts"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vl",
+   "source": {
+    "ledger": "4vl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Email is. Management@quotesdone.com\""
+   ],
+   "applies": [
+    "process"
+   ],
    "check": "review",
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "an open-source Arabic checker as an automatic check, with ",
-    "a test"
+    "Arabic trade name on invoices; contact env set on the host"
    ],
    "also": [
-    "tools/launch-services.test.mjs"
+    "tools/ledger-map.test.mjs"
    ],
-   "kinds": "all-but:website"
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vm",
+   "source": {
+    "ledger": "4vm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Portal covers it dont worry\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): owner settled licence scope and VAT; ",
+    "nothing to build"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vn",
+   "source": {
+    "ledger": "4vn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Fine so supabase\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "per-service rule cards, a check, live A/B; then Fable ",
+    "audit"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vo",
+   "source": {
+    "ledger": "4vo",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Eventually i need a breakdown for every section. What was ",
+    "upgraded, what does it include, what is duplicated ",
+    "knowledge that is in every section, how does the agent use ",
+    "it, what cant be used if any? How big is context in every ",
+    "section?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "pool.mjs report per service with a shape test"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vp",
+   "source": {
+    "ledger": "4vp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I didn't say pictures are on hold. I said you can reuse ",
+    "Nano Banana\""
+   ],
+   "applies": [
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/pre-make.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4vq",
+   "source": {
+    "ledger": "4vq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"find a solution with a tool from GitHub ... There will ",
+    "never be an Arabic reviewer or reader\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/arabic-gate/tests/tools-record.test.ts"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vr",
+   "source": {
+    "ledger": "4vr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Do you want me to let the AI Arabic checker review our ",
+    "client messages, capped at USD 15?\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "arabic-gate runs under withScope('arabic-gate'), capped ",
+    "USD 15"
+   ],
+   "also": [
+    "tools/judging-hold.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vs",
+   "source": {
+    "ledger": "4vs",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Let one of the agents from the logo and branding team ",
+    "design the invoice template\""
+   ],
+   "applies": [
+    "arabic",
+    "picture",
+    "logo",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "business-kit joined to the logo order; invoice from it"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4vt",
+   "source": {
+    "ledger": "4vt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"But wait, is the pool done?\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "lift the HELD line once the pool is declared done"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vu",
+   "source": {
+    "ledger": "4vu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Instead of having the brief directly being designed as ",
+    "per just the knowledge, how about that the creative ",
+    "director actually gives the 5 concepts and the other agent ",
+    "will apply them, and then the creative director will ",
+    "review those 5 and ask him for comments based on that.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "director directions step, maker applies, A/B on own site"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vv",
+   "source": {
+    "ledger": "4vv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"you can hold the work on our website ... We finish all ",
+    "those first and then we go back to the website. It will be ",
+    "much more efficient as a proper test, because now what you ",
+    "test is not gonna be the actual final code.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "start the own-site unit once the work before it is done"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vw",
+   "source": {
+    "ledger": "4vw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"launch 20-30 sessions ... Finish all the gaps, and then ",
+    "let Fable finish the pool thing, and then once that is ",
+    "done fully, let Fable audit the whole code in general and ",
+    "check the report and the bugs it found, the audit, the ",
+    "upgrades that he will suggest and everything, and then you ",
+    "continue with that\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "run the gap units, then the two Fable sessions"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vx",
+   "source": {
+    "ledger": "4vx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner, asked whether the judging hold (4sm) may lift ",
+    "tonight once all builds are merged and every test passes: ",
+    "\"No cap\". Rule: the hold lifts for every judged live run ",
+    "once the lead has seen all builds merged and the checks ",
+    "green; no spend"
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "lift the judging hold when builds are green"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vy",
+   "source": {
+    "ledger": "4vy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"there is no single design of a website, for example, that ",
+    "Horizon X can do and we can't ... They use whatever ",
+    "elements, whatever tools, whatever 3D ... Still we can do ",
+    "that and even better ... The same applies to the social ",
+    "media content ... there isn't a single type of video that ",
+    "the biggest content creation agencies can do and we can't ",
+    "... AI, motion graphics, cinematic videos with AI ",
+    "characters, animated movies ... the code builds is always ",
+    "first. So you make a list and a map of the gaps and"
+   ],
+   "applies": [
+    "3D"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "technique maps per rival group, then build units per gap"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "am-1",

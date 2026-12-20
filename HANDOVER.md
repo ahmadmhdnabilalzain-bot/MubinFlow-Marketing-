@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T18:25Z
+Updated: 2026-12-20T20:38Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,19 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 19:56: merged W-LAUNCH-SEO, FIX-ISSUER, rv-k-chain, W-ARABIC-GATE's
+  dictionary commit (CI's red came from the system ar.aff, now
+  vendored). Making pause lifted (4vp); judging lifted for scope
+  arabic-gate (4vr, USD 15); Arabic tools tier (4vq). Running:
+  W-DOOR-SPLIT, FIX-LOGO-LAUNCH, W-WIRE-ADS, W-ARABIC-GATE,
+  FIX-SEO-LAUNCH, W-OWN-SITE-3, FIX-EXAM-2, FIX-GREEN,
+  W-LAUNCH-WEBSITE. Queued: W-WIRE-SITE after W-LAUNCH-WEBSITE.
+- 19:30: Supabase project mubinflow-marketing (ref ewzgdmdjphatidwnmdna,
+  eu-central-1, free; Pro at launch) is sign-in and database (4vn).
+  Trade licence in git-ignored lab/private/owner (4vl, 4vm). Running
+  now also: W-DOOR-SPLIT (per-service rule cards, A/B), FIX-LOGO-LAUNCH.
+  After W-DOOR-SPLIT is proven: one Fable session audits the knowledge
+  and writes an upgrade plan (4vn).
 - Why the limit went: product agent calls run on the session (no API
   key, 4us) and carried about 150k tokens of pool each with no cache
   hit; 6,753 such calls from 17 to 20 Dec logged 1.05 billion input
@@ -114,17 +127,63 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   catalogue plus main campaign can reach 150 per cent of a row (use
   rowLeft); `why` query text shown raw on start/ads; transactional
   mail for site-forms; exports for scene-chat, extrude, index-views.
-- Running now (18:25), cloud: gu-ads-wire; FIX-EXAM; FIX-SOCIAL-
-  ORDER; W-REVIEW ads-units; W-APPROVALS; FIX-SOCIAL-PRICES;
-  FIX-FOLLOWUPS-1; FIX-LEDGER-GATE; FIX-SOCIAL-COUNT; W-COST-TRUTH;
-  rival units rv-k-site-story (ingest lane), rv-front-walk, rv-tuner,
-  rv-mockup-video, rv-roi-content, rv-seo-fixes, rv-ads-crisis,
-  rv-ads-listen.
-  Waiting: rv-k-site-commerce, rv-k-seo-fix, rv-k-roi (ingest lane);
-  rv-site-wire; rv-ads-roi, rv-ads-dashboard; rv-combo-order;
-  rv-timing; rv-sched-labels; rv-model-upload; connect-meta guard;
-  reviews of gu-ads-meta/preview/run/replies, live-harness, exam-lift.
-  After FIX-EXAM: sit all six services for real and report marks.
+- 19:10 owner terms (LEDGER 4vi): launch every service but
+  ugc-photo-video; prices and the Opus review set by the owner at
+  launch; pictures resume, first case study is our own website
+  (order mubinflow-ae-site); Arabic checked by a tool, never a person;
+  Zernio is the owner's; deploy to the existing domain once the site
+  upgrade, the app and the visuals are done.
+- Merged 19:00: fix-ads-access, fix-web-tests, w-deploy-ready,
+  w-review-ads-units, rv-k-site-story, fix-ledger-gate, fix-exam,
+  w-launch-social, fix-followups-1, fix-social-prices. Red now:
+  worker-service ads-preflight order-step test; pnpm -r typecheck
+  (connect-snapchat review-clock, host-prod ads-accounts test);
+  no-mark-paid; npm run check (spend lines) -> FIX-GREEN.
+- Deploy blockers (W-DEPLOY-READY, docs/plan/deploy-runbook.md):
+  sign-up mail provider, Supabase sign-in keys, Postgres, object store,
+  Stripe keys and webhook, the invoice issuer's real details, model
+  key at go-live (4us). Owner decisions.
+- 2026-12-20T20:08Z: merged W-LAUNCH-WEBSITE (walk passes; breaks WL-1..15
+  to W-WIRE-SITE, running) and W-WIRE-ADS (9 items; open: ads Arabic
+  gate, listen/commerce doors, instant-form picture hash). Invoice
+  design held until the pool is done (4vt). Upfluence read: ideas for
+  after launch (creator match, per-creator sales, result cards).
+- 2026-12-20T20:19Z: merged FIX-LOGO-LAUNCH (supplierOf in signup, no tax
+  number anywhere) and FIX-SEO-LAUNCH (pages to write, Search Console
+  report, renewals). Lead re-ran: signup 105, host-prod 306 (3 old
+  review-ads-wire), worker-service 483 (1 old ads-preflight; both
+  FIX-GREEN's), journeys logo/seo/website-launch/ads-launch 22 pass,
+  arabic 0 findings. Started W-SITE-BLOCKS. W-OWN-SITE-3 adds a flow
+  `stand-in` command for own-site orders (4lm).
+- 2026-12-20T20:32Z NIGHT PLAN (owner asleep; 4vv, 4vw, 4vx):
+  1. Running: W-DOOR-SPLIT, FIX-EXAM-2, FIX-GREEN, W-ARABIC-GATE,
+     W-WIRE-SITE, W-SITE-BLOCKS; units rv-ads-dashboard, rv-ads-roi,
+     rv-combo-order, rv-model-upload, rv-sched-labels, rv-timing
+     (brief w-rv-unit.md); ROWS website, social-content,
+     social-campaigns, logo, workflow-gaps (brief w-rows-close.md).
+  2. When all are merged and checks green: lift the judging hold
+     (4vx, no cap; report spend each check), then judged units for
+     the rows held by 4sm (senior-bar seats, live judged runs).
+  3. Then a Fable session on the pool (4vn) and a Fable audit of the
+     whole code (4vw), no cap; workers apply its findings.
+  4. Held: own site (4vv), invoice design (4vt); prices (4ro) and
+     live ad accounts (4uo) wait for the owner.
+  Stamp this file every 30 min (4uw).
+- Running now (19:10), cloud: FIX-GREEN, FIX-SOCIAL-LAUNCH (SOC-L2..L5,
+  L3 blocks every paid post), FIX-ADS-DECISIONS (review items a-h),
+  FIX-EXAM-2 (trap matcher, service ids, six real sits), W-OWN-SITE-3
+  (capture fix, concept previews judged, cap USD 30), W-ARABIC-CHECK,
+  FIX-ROWS-3, RV-K-CHAIN (site-commerce, seo-fix, roi in one lane),
+  W-LAUNCH-WEBSITE, -LOGO, -SEO, -ADS, W-REVIEW ads-wire, W-DOOR-AB,
+  W-COST-TRUTH.
+  Merged 19:15: w-cost-truth, fix-rows-3 (workflow open 36 to 25,
+  rival 49 rows closed). Queued wiring unit once FIX-ADS-DECISIONS and
+  W-REVIEW ads-wire land: register preflightMaker, adsCommerceJobs,
+  ads-listen, ads-crisis; rv-site-wire (forms, shop, booking, blog on
+  a built site); search revise port and monthly; scene chat route;
+  update tests/journeys/front-walk-machines.test.ts 110-121.
+  Next: W-REVIEW of signup/social billing after FIX-SOCIAL-LAUNCH;
+  study cards (U5), card select (U7), loop v2 (U8) after W-DOOR-AB.
   16:20: the lead-edit guard (4bw) wrongly blocked claude/gu-* and
   claude/fix-* workers; widened in 475bc1fa8, workers told to merge
   it. FIX-4FQ closed with no change (the flag was stale).
@@ -164,6 +223,14 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+### Capability maps (LEDGER 4vy), launched 20:37Z
+Six W-CAP-MAP sessions (brief docs/briefs/w-cap-map.md), branches
+claude/cap-{web-a,web-b,web-c,video-a,video-b,social-static}. Each
+maps rival techniques, marks ours or MISSING, and specs build units.
+Next: merge their pending rows, fan out the build units, and only
+when all are merged and green lift judging (4vx). ROWS website and
+ROWS logo are archived (no change; logo by-design rows go to owner).
 
 ## State (lead, 20 December 2026, 08:37 UTC)
 

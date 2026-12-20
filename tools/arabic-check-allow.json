@@ -1,0 +1,43 @@
+{
+  "note": [
+    "Words the Ayaspell dictionary lacks but are correct Arabic, found",
+    "by the first scan of every client string (see",
+    "docs/verification/w-arabic-check.txt). Each was read by the worker",
+    "in its line; a bare spelling (no diacritics, no leading و ف or",
+    "ال). Add a word only with its reason: a tool that is argued out of",
+    "a finding without a reason has stopped being a check."
+  ],
+  "words": {
+    "نطاقات": "plural of نطاق (domain); the dictionary lacks it",
+    "نطاقاتك": "نطاقات with a possessive",
+    "أذونات": "standard plural of إذن (permission)",
+    "أذوناته": "أذونات with a possessive",
+    "تحتاجه": "verb with an object suffix; dictionary gap",
+    "نحتاجه": "verb with an object suffix; dictionary gap",
+    "يحتاجه": "verb with an object suffix; dictionary gap",
+    "نقرؤها": "correct hamza on waw; dictionary has only the أ form",
+    "يقرؤه": "correct hamza on waw; dictionary has only the أ form",
+    "تبدؤها": "correct hamza on waw; dictionary has only the أ form",
+    "تذكيراتنا": "plural of تذكير (reminder) with a possessive",
+    "المخطر": "the notifier: a passive-participle noun, a real word",
+    "مقيس": "measured: passive participle of قاس, a real word",
+    "تتمرر": "scrolls (from تمرر); a real verb of screens",
+    "الأعرض": "the widest; a real superlative",
+    "فحوصات": "plural of فحص (check); dictionary gap",
+    "كاروسيل": "carousel: a loanword with no other spelling",
+    "إنفوغراف": "infographic: a loanword",
+    "إنفوغرافيك": "infographic: a loanword",
+    "مونتاج": "editing: a loanword in common use",
+    "كيلوبايت": "kilobyte: a loanword",
+    "سكربت": "script: a loanword",
+    "سكربتات": "plural of سكربت",
+    "الواي": "part of الواي فاي (Wi-Fi), spelt as written",
+    "ياس": "Yas (Yas Island), a place name in Abu Dhabi",
+    "جميرا": "Jumeirah, a place name in Dubai",
+    "القيوين": "the second word of Umm Al Quwain, an emirate",
+    "الفجيرة": "Fujairah, an emirate",
+    "حجوزات": "standard plural of حجز (booking)",
+    "الحجوزات": "حجوزات with the article",
+    "يحتاجها": "the verb يحتاج with the pronoun suffix ها"
+  }
+}

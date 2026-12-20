@@ -77,12 +77,12 @@ export function targetFault(targets: readonly Target[],
 export const ADS_AREAS: readonly ZernioArea[] =
   ["ads", "comments", "messaging"];
 
-/** Zernio's connect name for each platform of the ads form. `metaads`
- * and `tiktokads` are read in Zernio's docs; TikTok ads are a separate
- * `tiktokads` account made by `GET /v1/connect/tiktok/ads`, never the
- * `tiktok` posting account (docs.zernio.com/platforms/tiktok-ads, read
- * 2026-12-20). The others are the platform's own name there and wait
- * for a live read (4uo). */
+/** Zernio's connect name for each platform of the ads form, and the
+ * path each is called at (`CONNECT_PATH` in rules.ts, docs read
+ * 2026-12-20): `metaads` (path facebook/ads), `tiktokads` (tiktok/
+ * ads, never the `tiktok` posting account) and `googleads` (googleads/
+ * ads). The others are the platform's own name and wait for a live
+ * read (4uo). */
 const ADS_CONNECT: Record<string, string> = { meta: "metaads",
   tiktok: "tiktokads", google: "googleads", snapchat: "snapchat",
   linkedin: "linkedin", x: "twitter", pinterest: "pinterest" };

@@ -18,8 +18,16 @@ export type ClientMessage = {
 
 const COLLECTION = "client-message";
 
-/** Why a text is not plain: an id, a rule number, or jargon. */
-export function plainProblems(text: string): string[] {
+/** Creative text quoted in a mail sits inside curly quotes: it is the
+ * client's own ad wording, not our line, so it is not checked here. */
+const QUOTED = /“[^”]*”/g;
+export const quoted = (s: string): string => `“${s.replace(/[“”]/g,
+  '"')}”`;
+
+/** Why a text is not plain: an id, a rule number, or jargon. Only our
+ * own lines are checked: quoted creative text is left out. */
+export function plainProblems(whole: string): string[] {
+  const text = whole.replace(QUOTED, " ");
   const out: string[] = [];
   const bad: [RegExp, string][] = [
     [/\b[0-9a-f]{8}-[0-9a-f]{4}-/i, "an id"],

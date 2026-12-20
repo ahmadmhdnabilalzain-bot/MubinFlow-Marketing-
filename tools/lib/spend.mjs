@@ -9,6 +9,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { SERVICES } from "./rules-kinds.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 export const REPO = path.resolve(HERE, "..", "..");
@@ -52,6 +53,55 @@ export function utcDay(at) {
     .slice(0, 10);
 }
 
+/** A Claude line that cannot be filed, and why (plain words). */
+export class SpendRefusal extends Error {
+  constructor(message) { super(`spend refused: ${message}`); }
+}
+
+/** The service words a Claude spend line may carry: the six
+ * services, or "internal" for an INT- job that is not a service's. */
+export const SPEND_SERVICES = [...SERVICES, "internal"];
+
+const serviceOk = (s) => (Array.isArray(s) ? s : [s]).length > 0
+  && (Array.isArray(s) ? s : [s]).every((x) => SPEND_SERVICES
+    .includes(x));
+
+/** The service a Claude line is filed under: the one it names, else
+ * the one the caller gives, else "internal" for an INT- job. */
+export function claudeService(line, given) {
+  const s = line.service ?? given;
+  if (s !== undefined && s !== null) return s;
+  return /^INT-/.test(line.job ?? "") ? "internal" : null;
+}
+
+/** A Claude usage line with its service and its cache fields set
+ * (cache fields are zero when the answer had none). */
+export function withTruth(line, given) {
+  const u = line.units ?? {};
+  return { ...line, service: claudeService(line, given),
+    units: { ...u, cacheRead: u.cacheRead ?? 0,
+      cacheWrite: u.cacheWrite ?? 0 } };
+}
+
+/** Throws when a Claude line lacks a valid service or the cache
+ * fields; any other provider's line passes. */
+export function assertClaude(line) {
+  if (line.provider !== "anthropic") return;
+  const where = `job ${line.job ?? "none"}, step ${line.step ?? "none"}`;
+  if (!serviceOk(line.service)) {
+    throw new SpendRefusal(`${where}: a Claude call must name its `
+      + `service (one of ${SPEND_SERVICES.join(", ")}), got `
+      + `${JSON.stringify(line.service ?? null)}`);
+  }
+  const u = line.units ?? {};
+  for (const f of ["cacheRead", "cacheWrite"]) {
+    if (!Number.isFinite(u[f])) {
+      throw new SpendRefusal(`${where}: a Claude call must record ${f} `
+        + "(0 when the answer had none)");
+    }
+  }
+}
+
 /** The spend line of a usage line. `extra` may set service, session,
  * branch (backfill passes none: those are unknown then). */
 export function spendLine(line, extra = {}, source = "") {
@@ -60,11 +110,14 @@ export function spendLine(line, extra = {}, source = "") {
     ?? line.pool?.services ?? null;
   return {
     at: line.at, callId: callKey(line, source), job: line.job,
-    step: line.step, role: line.role, service,
+    order: line.order ?? null, step: line.step, role: line.role,
+    service,
     provider: line.provider, model: line.model, outcome: line.outcome,
     units: u, costUsd: line.costUsd, estimateUsd: line.estimateUsd ?? null,
     basis: line.basis ?? null, status: line.status ?? null,
     session: extra.session ?? null, branch: extra.branch ?? null,
+    ...(line.provider === "anthropic" && Number.isFinite(u.cacheRead)
+      ? { cacheRead: u.cacheRead, cacheWrite: u.cacheWrite ?? 0 } : {}),
     ...(extra.backfilled ? { backfilled: true } : {}),
   };
 }
@@ -85,12 +138,14 @@ export const keysOf = (rows) => new Set(rows
 
 /** Appends one spend line for a usage line the gateway wrote. */
 export function recordSpend(line, ctx = {}, env = process.env) {
+  const service = claudeService(line, ctx.service ?? ctx.services
+    ?? line.pool?.services) ?? undefined;
+  assertClaude({ ...line, service });
   const root = spendRoot(env);
   fs.mkdirSync(root, { recursive: true });
-  const out = spendLine(line, { service: ctx.service
-    ?? (Array.isArray(ctx.services) ? ctx.services : undefined),
-  session: env.CLAUDE_CODE_SESSION_ID ?? null,
-  branch: branchName(env) });
+  const out = spendLine(line, { service,
+    session: env.CLAUDE_CODE_SESSION_ID ?? null,
+    branch: branchName(env) });
   fs.appendFileSync(fileOf(root, utcDay(line.at)),
     `${JSON.stringify(out)}\n`);
   return out;

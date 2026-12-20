@@ -28,6 +28,10 @@ export {
 } from "./search-order";
 export type { SocialOrderPorts, SocialRecord } from "./social-order-types";
 export {
+  ANSWER_CHECKS_PER_MONTH, answerCap, figuresOf, noFacts,
+  type AnswerFacts, type ConsoleFacts, type ReportFacts, type SearchPlan,
+} from "./search-report";
+export {
   changeSetOf, packFiles as searchPackFiles, setProblems as searchSetProblems,
   type ChangeSet,
 } from "./search-set";
@@ -60,6 +64,7 @@ export {
 export { logoOrderWatch } from "./logo-watch";
 export {
   logoEvents, logoFileOf, markLogoPaid, openLogoOrder, type LogoFile,
+  type LogoIntake,
 } from "./logo-store";
 export { standInMakers, workOf as logoWorkOf, STAND_IN } from "./logo-standin";
 export { logoAct, LOGO_PIECES, type ActAnswer, type LogoAct }
@@ -83,6 +88,17 @@ export { adsReportJobs, REPORT as ADS_REPORT, type MonthReport as
 export { adsCloseJobs, pauseClosed, CLOSED as ADS_CLOSED }
   from "./ads-close";
 export { ADS_JOBS } from "./ads-jobs";
+export { adsFiguresJobs, FIGURES as ADS_FIGURES, figuresWords }
+  from "./ads-figures";
+export { adsListenJobs, type ListenDeps } from "./ads-listen";
+export { adsCommerceJobs, type CommerceDeps } from "./ads-commerce";
+export {
+  adsCrisisJobs, CRISIS as ADS_CRISIS, guardReplies, guardSpend,
+  type CrisisDeps, type CrisisLift,
+} from "./ads-crisis";
+export {
+  adviceFor, preflightMaker, type PanelRead, type PreflightAdvice,
+} from "./ads-preflight";
 export {
   ACTS as ADS_ACTS, adsPreviewLink, adsPreviewOver, recordAdsAct,
   SHOWN as ADS_SHOWN, standInCreatives, type CreativeMaker,

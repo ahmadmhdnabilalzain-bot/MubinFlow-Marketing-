@@ -14,7 +14,8 @@ import { authed } from "./session";
 import { upload } from "./upload";
 
 type Done = { platformPostId: string; status: "published";
-  privacyStatus: string; scheduledFor?: string; coverSet: boolean };
+  privacyStatus: string; scheduledFor?: string; coverSet: boolean;
+  aiLabel: "sent" | "not-asked" };
 const no = (m: string) => marketingRefuse("operation-not-offered", m);
 const PROFILE = { "short-video": "youtube.short",
   "long-video": "youtube.long-film" } as const;
@@ -95,6 +96,8 @@ export async function ytPublish(ctx: YtCtx, client: string,
     return marketingOk({ platformPostId: up.id,
       status: "published" as const, privacyStatus: x.privacy,
       ...(x.publishAt ? { scheduledFor: x.publishAt } : {}),
-      coverSet: Boolean(x.cover) });
+      coverSet: Boolean(x.cover),
+      aiLabel: x.synthetic === undefined ? "not-asked" as const
+        : "sent" as const });
   });
 }

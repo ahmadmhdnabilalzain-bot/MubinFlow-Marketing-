@@ -2622,6 +2622,54 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4vm:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact entry, not a rule: for the lead (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4vn:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4vr:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4vw:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4vx:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4vy:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -3394,6 +3442,10 @@
   {
    "match": "org/cursor-next.json",
    "why": "a verdict, baseline or gap list that may only shrink"
+  },
+  {
+   "match": "org/door-size.json",
+   "why": "the audit's ceiling of the door's size, a number to guard"
   },
   {
    "match": "org/cursor-verdicts.json",
@@ -11668,6 +11720,52 @@
    "segment": "studies",
    "in": {
     "website": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "docs/references/website/rv-k-site-commerce.md",
+   "services": [
+    "logo-and-identity",
+    "website"
+   ],
+   "segment": "studies",
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "docs/references/seo-geo/rv-k-seo-fix.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "seo-geo"
+   ],
+   "segment": "studies",
+   "in": {
+    "seo-geo": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "docs/references/common/rv-k-roi-wording.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "docs/references/social-content/rv-k-roi.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "social-content"
+   ],
+   "segment": "studies",
+   "in": {
+    "social-content": {
      "segment": "craft"
     }
    }

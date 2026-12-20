@@ -26,7 +26,9 @@ export type MetaInputs = { ok: true; objective: Objective;
   start: string; audience: MarketingAudienceSpec;
   /** Each creative's existing Facebook post (`page_post`). */
   posts: Record<string, string>; placements: string[];
-  optimizationGoal?: string; billingEvent?: string }
+  optimizationGoal?: string; billingEvent?: string;
+  /** Where Meta sends people, for leads, sales and installs. */
+  destination?: Record<string, unknown> }
   | { ok: false; why: string };
 /** The account as the connector's `ads.account` answers. */
 export type MetaAccount = { ok: true; account: { id: string; currency: string;
@@ -34,7 +36,7 @@ export type MetaAccount = { ok: true; account: { id: string; currency: string;
   message?: string };
 
 export type MetaAdsDeps = {
-  meta: Pick<MarketingConnector, "createCampaign" | "activate">;
+  meta: Pick<MarketingConnector, "createCampaign" | "activate" | "pause">;
   /** The `worker` capability, held by the order machine alone. */
   cap: MarketingWorkerCapability; store: MarketingStore;
   account: (client: string) => Promise<MetaAccount>;
@@ -97,6 +99,7 @@ MarketingCampaignSpec {
       specialAdCategories: ["NONE"], posts: i.posts,
       ...(i.optimizationGoal ? { optimizationGoal: i.optimizationGoal }
         : {}), ...(i.billingEvent ? { billingEvent: i.billingEvent }
+        : {}), ...(i.destination ? { destination: i.destination }
         : {}) } } } as MarketingCampaignSpec;
 }
 
@@ -137,7 +140,13 @@ async function buildMeta(d: MetaAdsDeps, client: string, order: string,
     [ids[n]!, i.posts[c.id] ?? ""]));
   if (!ids.length || Object.values(posts).some((x) => !x)) return no(
     "every creative needs its Facebook post");
-  const spec = specOf(client, order, p, { ...i, posts }, ids, key);
+  const copy = i.destination?.["copy"] as Record<string, unknown>
+    | undefined;
+  // the connector names a creative by its made id, not the order's own
+  const destination = copy ? { ...i.destination, copy: Object.fromEntries(
+    creatives.map((c, n) => [ids[n]!, copy[c.id]])) } : i.destination;
+  const spec = specOf(client, order, p, { ...i,
+    ...(destination ? { destination } : {}), posts }, ids, key);
   return create(d, client, spec, key, p);
 }
 
@@ -148,14 +157,27 @@ Promise<AdsBuildAnswer> {
     { idempotencyKey: uuidOf("build", key), spec });
   if (!r.ok) return no(r.message);
   const rec = r.campaign;
-  if (rec.state !== "paused") return no("Meta did not leave the "
-    + "campaign paused");
+  // Kept first: the pause door finds the campaign by this record.
   const kept = await d.store.create(client, "platform-campaign", rec);
-  if (!kept.ok && kept.code !== "exists") return no("the campaign "
-    + "record could not be kept");
+  if (!kept.ok && kept.code !== "exists") return no(rec.state === "paused"
+    ? "the campaign record could not be kept" : "Meta did not leave the "
+      + "campaign paused and its record could not be kept: pause it by hand");
+  if (rec.state !== "paused") return notPaused(d, client, key, rec.id);
   const built: AdsBuilt = { platform: "meta", campaignId: rec.id,
     status: "paused", dailyAed: p.dailyAed, totalAed: p.totalAed };
   return { ok: true, built };
+}
+
+/** Meta made a campaign that is not paused: it could spend. It is
+ * paused at once through the door, then refused with the reason. */
+async function notPaused(d: MetaAdsDeps, client: string, key: string,
+  campaignId: string): Promise<AdsBuildAnswer> {
+  const r = await d.meta.pause(d.cap, client, { idempotencyKey:
+    uuidOf("pause-built", key), campaignId }).catch(
+    (): { ok: false } => ({ ok: false }));
+  return no(r.ok ? "Meta did not leave the campaign paused; we paused it"
+    : "Meta did not leave the campaign paused, and it could not be "
+      + "paused: pause it by hand");
 }
 
 async function startMeta(d: MetaAdsDeps, client: string, order: string,
