@@ -6,7 +6,7 @@
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
 import {
-  MARKETING_ROUNDS_TEXT, marketingRoundLine,
+  MARKETING_ROUNDS_TEXT, marketingClientBoth, marketingRoundLine,
   type MarketingAdjustChat,
 } from "@payroll/contract";
 import { marketingRevisionCheck } from "@payroll/engine/marketing";
@@ -142,8 +142,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
    * is told so in a plain, polite line, with no price (LEDGER 4qq). */
   async function used(st: MarketingAdjustChat, version: number | null,
     at: string): Promise<Answer> {
-    const say = `${MARKETING_ROUNDS_TEXT.used.en} `
-      + MARKETING_ROUNDS_TEXT.used.ar;
+    const say = marketingClientBoth(MARKETING_ROUNDS_TEXT.used);
     const next: MarketingAdjustChat = { ...st,
       turns: [...st.turns, { from: "agent", text: say, at }] };
     delete (next as { pending?: unknown }).pending;
@@ -182,8 +181,8 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     by: { kind: "client"; id: string }, at: string): Promise<Answer> {
     let say = marketingChatClean(t.say, 4000);
     const first = !st.turns.some((x) => x.from === "agent");
-    if (first) say += ` ${MARKETING_ROUNDS_TEXT.included.en} `
-      + MARKETING_ROUNDS_TEXT.included.ar;
+    if (first) say += ` ${marketingClientBoth(
+      MARKETING_ROUNDS_TEXT.included)}`;
     let next: MarketingAdjustChat = { ...st,
       turns: [...st.turns, { from: "agent", text: say, at }] };
     delete (next as { notice?: string }).notice;
@@ -199,7 +198,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
         if (!r.ok) return r;
         changeOrder = r.n;
         next = { ...next, turns: [...next.turns, { from: "agent",
-          text: `${MARKETING_OUTSIDE_ORDER.en} ${MARKETING_OUTSIDE_ORDER.ar}`,
+          text: marketingClientBoth(MARKETING_OUTSIDE_ORDER),
           at }] };
       } else {
         const r = await marketingAdjustmentAsked(env, st.client,
@@ -207,7 +206,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
         if (!r.ok) return r;
         round = r.round;
         const l = marketingRoundLine(r.round);
-        say += ` ${l.en} / ${l.ar}.`;
+        say += ` ${l.ar === l.en ? l.en : `${l.en} / ${l.ar}`}.`;
         next = { ...next, turns: [...st.turns, { from: "agent",
           text: say, at }] };
       }

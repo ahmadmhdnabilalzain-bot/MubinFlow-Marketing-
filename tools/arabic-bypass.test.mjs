@@ -1,0 +1,75 @@
+// 4me: no client-facing Arabic in code bypasses the gate. Every file
+// that holds Arabic letters must be a gated source, a matcher, a
+// sample, or on the queued list (docs/verification/arabic-gate-queue.md)
+// that only shrinks. Tests, fixtures and skills are not scanned.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { arabicFiles } from './lib/arabic-scan.mjs';
+import { RULES, ruleOf } from './lib/arabic-scope.mjs';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const found = arabicFiles(ROOT);
+const uncovered = (files) => files.filter((f) => ruleOf(f) === undefined);
+
+test('4me: no client-facing Arabic in code bypasses the gate', () => {
+  assert.ok(found.length > 50, 'the scan found the repository');
+  assert.deepEqual(uncovered(found), [],
+    'Arabic in a file the gate does not know: move it into '
+    + 'org/client-arabic/ (gated) or give it a rule in '
+    + 'tools/lib/arabic-scope.mjs with its reason');
+});
+
+test('4me: a planted violation is caught', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bypass-'));
+  fs.mkdirSync(path.join(tmp, 'packages/x/src'), { recursive: true });
+  fs.mkdirSync(path.join(tmp, 'packages/x/tests'), { recursive: true });
+  const word = String.fromCharCode(0x645, 0x631, 0x62d, 0x628, 0x627);
+  fs.writeFileSync(path.join(tmp, 'packages/x/src/leak.ts'),
+    `export const hello = { ar: "${word}" };\n`);
+  fs.writeFileSync(path.join(tmp, 'packages/x/tests/ok.test.ts'),
+    `export const t = "${word}";\n`);
+  const got = arabicFiles(tmp);
+  assert.deepEqual(got, ['packages/x/src/leak.ts']);
+  assert.deepEqual(uncovered(got), ['packages/x/src/leak.ts']);
+  fs.rmSync(tmp, { recursive: true });
+});
+
+test('4me: the places moved into the gated store hold no Arabic', () => {
+  for (const f of [
+    'packages/contract/src/marketing-product-job.ts',
+    'packages/marketing/src/marketing/services/zip-delivery-text.ts',
+    'packages/marketing/src/marketing/services/client-followup.ts',
+    'packages/marketing/src/marketing/services/job-delivery.ts',
+    'packages/marketing/src/marketing/services/job-change-order.ts',
+    'packages/marketing/src/marketing/services/council-preflight.ts',
+    'packages/site-deploy/src/live-auto.ts',
+    'packages/site-deploy/src/request.ts',
+    'packages/worker-service/src/order-steps.ts',
+    'packages/worker-service/src/order-texts.ts',
+    'packages/worker-service/src/triage.ts',
+    'apps/web/src/lib/outside-order.ts',
+    'tools/lib/client-lines.mjs', 'tools/lib/preview-facts.mjs',
+    'org/client-lines.json',
+  ]) {
+    assert.ok(!found.includes(f), `${f} holds Arabic in code again`);
+  }
+});
+
+test('4me: every rule covers a file, so none is left stale', () => {
+  const dead = RULES.filter((r) => !found.some((f) => ruleOf(f) === r));
+  assert.deepEqual(dead.map((r) => [r.at].flat().join(' | ')), []);
+});
+
+test('4me: the queued list is the one the queue document names', () => {
+  const doc = fs.readFileSync(path.join(ROOT,
+    'docs/verification/arabic-gate-queue.md'), 'utf8');
+  const queued = found.filter((f) => ruleOf(f).kind === 'queued');
+  assert.ok(queued.length > 0);
+  for (const f of queued) {
+    assert.ok(doc.includes(`\`${f}\``), `${f} is not in the queue document`);
+  }
+});
