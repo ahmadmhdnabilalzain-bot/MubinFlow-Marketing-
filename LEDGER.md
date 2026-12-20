@@ -7764,3 +7764,12 @@ The owner's words are in
 - **4rj** (2026-12-20) Owner: "telr? who said telr? we use stripe
   only". Rule: Stripe is the only payment provider; any other provider
   code goes.
+- **4rk** (2026-12-20) Owner, on what is inside an order: a new page
+  and an extra language are fine inside the order; "a logo is a
+  different service so a different chat. every service has a different
+  chat, so we direct them with a link to the other service"; social
+  posts the same; "concepts cant be changed once approved". Rule: new
+  pages and extra languages are accepted within the order. A request
+  for another service (logo, social posts, any other) is answered with
+  a link to that service's own chat, never handled in this one. A
+  picked concept is locked: no change of direction after the pick.
