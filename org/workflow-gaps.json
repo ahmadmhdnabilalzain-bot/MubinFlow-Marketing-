@@ -805,77 +805,48 @@
       "id": "SEO-10",
       "journey": "seo-geo",
       "step": "previews by email",
-      "code": [
-        "packages/worker-service/src/client-messages.ts:",
-        "queueClientMessage"
-      ],
-      "test": [
-        "packages/signup/tests/parts.test.ts:finishes only ",
-        "with the proof that proved the address"
-      ],
-      "live": null,
-      "unit": "w-seo-beat",
-      "status": "open",
-      "gap": [
-        "no step mails the change set or the audit to the client",
-        "with a preview link; the pack is stored at hand-over only",
-        "(4ry asks for a preview mail of every content piece)"
-      ]
+      "code": "packages/worker-service/src/search-client.ts:show",
+      "test": "tests/journeys/seo-geo.test.ts:SEO-10: a preview link is mailed",
+      "live": "docs/verification/w-g5-seo-client-steps.txt",
+      "unit": "W-G5",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-11",
       "journey": "seo-geo",
       "step": "48 h reminder and auto-approval",
-      "code": "packages/worker-service/src/search-order.ts:approve",
-      "test": [
-        "packages/signup/tests/parts.test.ts:finishes only ",
-        "with the proof that proved the address"
-      ],
-      "live": null,
-      "unit": "w-seo-beat",
-      "status": "open",
-      "gap": [
-        "no client approval step exists: the senior seat approves,",
-        "the client is never asked, so no reminder or silence rule",
-        "applies; confirm with the owner if the client should",
-        "approve (4ry)"
-      ]
+      "code": "packages/worker-service/src/search-client.ts:watchSilence",
+      "test": "tests/journeys/seo-geo.test.ts:SEO-11: one reminder at 24 h",
+      "live": "docs/verification/w-g5-seo-client-steps.txt",
+      "unit": "W-G5",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-12",
       "journey": "seo-geo",
       "step": "one free revision",
-      "code": "packages/worker-service/src/search-order.ts:approve",
-      "test": [
-        "packages/signup/tests/parts.test.ts:finishes only ",
-        "with the proof that proved the address"
-      ],
-      "live": null,
-      "unit": "w-seo-beat",
-      "status": "open",
-      "gap": [
-        "no client revision step exists for a change set"
-      ]
+      "code": "packages/worker-service/src/search-client.ts:clientComment",
+      "test": "tests/journeys/seo-geo.test.ts:SEO-12: one free revision",
+      "live": "docs/verification/w-g5-seo-client-steps.txt",
+      "unit": "W-G5",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-13",
       "journey": "seo-geo",
       "step": "delivery and the zip with guides",
-      "code": "packages/worker-service/src/search-set.ts:packFiles",
+      "code": "packages/worker-service/src/search-client.ts:deliveryZip",
       "test": [
-        "packages/worker-service/tests/search-order.test.ts:",
-        "runs from payment to the hand-over with no one ",
-        "else"
+        "tests/journeys/seo-geo.test.ts:",
+        "SEO-13: delivery is a zip with the set-up guides"
       ],
-      "live": null,
-      "unit": "w-seo-beat",
-      "status": "open",
-      "gap": [
-        "the pack (change set, guide, summary) is made in EN and AR",
-        "but is stored by a port only; no step puts it in front of",
-        "the client or zips it with the registrar and host guides",
-        "(4rx)"
-      ]
+      "live": "docs/verification/w-g5-seo-client-steps.txt",
+      "unit": "W-G5",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-14",
