@@ -46,15 +46,16 @@ export function blindSet(ours, theirs, seed = 1) {
 }
 
 /** The judge's task: the ten under letters, and the form of the answer. */
-export function benchTask(items) {
+export function benchTask(items, context = '') {
   const body = items.map((x) => `${x.label}. ${x.title}\n${x.text}`)
     .join('\n\n');
+  const tail = context ? `\n${context}\n` : '';
   return `Ten landing-page concepts for a suite of software products, `
     + `unlabelled. Score each from 0 to 10 on: ${CRITERIA.join(', ')} `
     + `(idea strength, suite fit, distinctness from the other nine, `
     + `premium feel). Reply with one JSON object only: `
     + `{"A": {"idea": n, "suite": n, "distinct": n, "premium": n}, ...} `
-    + `for every letter.\n\n${body}\n`;
+    + `for every letter.\n\n${body}\n${tail}`;
 }
 
 /** The judge's scores from its answer; throws if one is missing. */

@@ -26,6 +26,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
+import { orderAsk } from "./lib/order-context.mjs";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { readHeld } from "./lib/references.mjs";
 import { lastRefusal, withUsage } from "./lib/usage.mjs";
@@ -45,7 +46,7 @@ export function parseArgs(argv) {
     } else if (k === "--frameworks") {
       a.frameworks = (argv[++i] ?? "").split(",").filter(Boolean);
     } else if (["--role", "--task", "--out", "--kit", "--business",
-      "--job", "--step"]
+      "--job", "--step", "--order"]
       .includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
@@ -262,7 +263,8 @@ export async function main() {
   let c;
   try {
     c = await withUsage({ job: a.job, step: a.step, role: a.role },
-      () => claudeAsk({ model: REVIEW_MODEL, system, task, files }));
+      () => orderAsk(claudeAsk, a.order)({ model: REVIEW_MODEL, system,
+        task, files }));
   } catch (e) {
     const why = lastRefusal();
     console.error(why ? `refused: usage refused: ${why} (not sent)`

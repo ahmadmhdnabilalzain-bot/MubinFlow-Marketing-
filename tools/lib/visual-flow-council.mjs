@@ -14,6 +14,7 @@ import {
 import { resumable } from './council-resume.mjs';
 import { amendedSuite, comingNamed } from './visual-flow-amend.mjs';
 import { isCountedGroup } from './counted-group.mjs';
+import { orderContext } from './order-context.mjs';
 import {
   heldUsd, jobDir, readCap, readUsage,
 } from './usage.mjs';
@@ -145,6 +146,7 @@ export async function councilInput(order, opts) {
     : statementsOf(signed.brief);
   return { job: opts['job-number'] ?? (own ? 'INT-council' : ''),
     brief: brief.slice(0, 60_000),
+    orderContext: orderContext(order, { rework: Boolean(scope.rework) }),
     ...(signed?.websiteStudy && !scope.rework ? { websiteStudy: text(
       signed.websiteStudy).slice(0, 30_000) } : {}),
     statements: own5, ...scope,

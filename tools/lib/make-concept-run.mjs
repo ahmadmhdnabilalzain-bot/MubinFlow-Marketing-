@@ -44,7 +44,7 @@ async function ask(deps, step, job, task, system) {
 
 /** The blind bench of the five against the owner's five, filed; the
  * record, or why the five are beaten. */
-async function bench(job, five, deps, file) {
+async function bench(job, five, deps, file, order) {
   const fp = conceptFingerprint(five);
   // a bench already paid for on these five is not paid for again
   if (fs.existsSync(file)) {
@@ -55,7 +55,8 @@ async function bench(job, five, deps, file) {
   const { items, mapping } = blindSet(ourFive({ body: {
     landingConcepts: five } }), theirs);
   const { text: system } = buildSystem('creative-director');
-  const r = await ask(deps, 'concept-bench', job, benchTask(items), system);
+  const task = benchTask(items, orderContext(order));
+  const r = await ask(deps, 'concept-bench', job, task, system);
   const rec = benchRecord({ mapping, scores: parseScores(r.text,
     Object.keys(mapping)), costUsd: r.costUsd, model: r.model ?? MODEL });
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -189,7 +190,8 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   const set = conceptsOf(w.m, council.run, brandHeader(order), rule);
   c.kept = [...set.five, ...set.spare];
   c.extra = set.extra;
-  const bn = await bench(base.job, set.five, deps, c.benchAbs);
+  const bn = await bench(base.job, set.five, deps, c.benchAbs,
+    order);
   if (bn.beaten) return refuse([`make-bench: the five are beaten by the `
     + `owner's five (${bn.totals.ours} to ${bn.totals.theirs}); nothing `
     + 'is written']);

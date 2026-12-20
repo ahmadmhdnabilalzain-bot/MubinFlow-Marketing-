@@ -6,6 +6,8 @@
 import { keptProblems, docProblems } from './make-concept.mjs';
 import { producedFaults } from './make-facts.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
+import { changeListFaults, changeListProblems } from './change-list.mjs';
+import { intakeOf } from './order-context.mjs';
 
 /** Every fault of the document `body` against the order: the kept five
  * (`kept`), the flow's design, signed-fact and review rules, then the
@@ -13,6 +15,9 @@ import { suiteRecordOf } from './visual-flow-council.mjs';
  * marketing package. [] when the document stands. */
 export function conceptGateFaults(m, order, body, kept) {
   return [...keptProblems(body, kept),
+    ...changeListProblems(order, intakeOf(order)),
+    ...changeListFaults(order, JSON.stringify(body ?? {}), {},
+      intakeOf(order)),
     ...docProblems(body, order, suiteRecordOf(order)),
     ...producedFaults(m, order, body)];
 }

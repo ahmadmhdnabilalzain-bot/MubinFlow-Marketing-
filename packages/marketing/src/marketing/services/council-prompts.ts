@@ -83,6 +83,9 @@ export function packet(i: MarketingCouncilInput, kept: MarketingBrandKept,
   data("the floor of this sector: no concept may be judged below these "
     + "sites", floorText(i)),
   data("signed client brief", i.brief),
+  ...(i.orderContext === undefined ? [] : [data("the order's shared "
+    + "context: the same for every agent on this order",
+  i.orderContext)]),
   ...(i.family === undefined ? [] : [data("the family of products: every "
     + "concept must fit all of it", i.family.products.map((p) => `${p.name}`
     + `: ${p.live ? "live" : "coming soon"}`).join("\n")

@@ -18,7 +18,7 @@ const KEYS = ['kind', 'action', 'name', 'was', 'status'];
 const word = (v) => typeof v === 'string' && v.trim().length > 0;
 
 /** Why one change is refused; [] when it stands. */
-function changeProblems(c, n) {
+export function changeProblems(c, n) {
   const at = `change ${n}`;
   if (!c || typeof c !== 'object' || Array.isArray(c)) {
     return [`${at} is not an object`];

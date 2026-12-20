@@ -42,7 +42,7 @@ export function seamsOf(order, opts, deps) {
   const floor = deps.floor ?? (async (a) => (await import(
     '../floor-gate.mjs')).floorVerdict({ kind: 'pictures', job: a.job,
     subject: a.subject, sector: a.sector, round: a.round, ours: a.ours,
-    concept: a.concept, out: a.out }));
+    concept: a.concept, out: a.out, context: orderContext(order) }));
   return { model, one: deps.previewOne ?? previewOne,
     d: { ask, image, floor } };
 }

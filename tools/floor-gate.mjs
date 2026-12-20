@@ -12,6 +12,7 @@
 //     --subject v<n> --sector "..." --round 1 --ours-url <http://...>
 //     (a page served on this machine; or --ours-dir <capture folder>)
 //     --out verdict.json [--seed n]
+//     [--order order.json]  (its shared context goes to the judge, 4px)
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the
 // cap. Exit code 3 when the work goes back or is held, 0 when it passes.
 import fs from 'node:fs';
@@ -26,6 +27,10 @@ import { ensureReferences } from './lib/ensure-references.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+/** The judge, given the order's shared context first (LEDGER 4px). */
+export const withContext = (judge, context) => (!context ? judge
+  : (r) => judge({ ...r, task: `${context}\n\n${r.task}` }));
+
 export function parseArgs(argv) {
   const a = { ours: [] };
   for (let i = 0; i < argv.length; i++) {
@@ -35,7 +40,7 @@ export function parseArgs(argv) {
         a.ours.push(argv[++i]);
       }
     } else if (['--kind', '--job', '--subject', '--sector', '--round',
-      '--ours-url', '--ours-dir', '--out', '--seed'].includes(k)) {
+      '--ours-url', '--ours-dir', '--out', '--seed', '--order'].includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
   }
@@ -130,7 +135,7 @@ export async function floorVerdict(a, d = {}) {
     const deps = { shuffle: shuffler(a.seed === undefined ? undefined
       : Number(a.seed)), now,
     capture: (url) => cap(url, path.join(tmp, `site-${n++}`)),
-    judge: checkedSeat(judge, seat) };
+    judge: checkedSeat(withContext(judge, a.context), seat) };
     return await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
       subject: a.subject, round, sector: a.sector, ours,
       ...(a.concept ? { concept: a.concept } : {}),
@@ -142,6 +147,11 @@ export async function floorVerdict(a, d = {}) {
 
 export async function main(argv) {
   const a = parseArgs(argv);
+  if (a.order) {
+    const { orderContext } = await import('./lib/order-context.mjs');
+    a.context = orderContext(JSON.parse(
+      fs.readFileSync(a.order, 'utf8')));
+  }
   finish(a, await floorVerdict(a));
 }
 

@@ -12,6 +12,7 @@ import path from 'node:path';
 import { countedGroupProblems } from './counted-group.mjs';
 import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeSectorProblems } from './reference-index.mjs';
+import { changeProblems } from './visual-flow-amend.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -115,6 +116,8 @@ export function signedIntakeProblems(s) {
   if (s.scenario === 'upgrade' && !s.websiteStudy) {
     out.push('an upgrade needs the website study');
   }
+  (Array.isArray(s.changeList) ? s.changeList : []).forEach((c, n) =>
+    out.push(...changeProblems(c, n + 1)));
   if (set?.needs.brandSource) out.push(...brandProblems(s));
   const r = s.review;
   if (!r || r.enough !== true || r.by !== FIELDS.reviewer) {

@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { benchRecord, benchTask, blindSet, MODEL, parseScores }
   from './lib/concept-bench.mjs';
+import { orderAsk } from './lib/order-context.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const THEIRS = path.join(ROOT, 'docs/references/owner-concepts/'
@@ -50,7 +51,8 @@ export async function main(argv) {
     theirFive(fs.readFileSync(THEIRS, 'utf8')), Number(a.seed ?? 1));
   // Loaded here so the pure parts above run without tsx (tests).
   const { withUsage } = await import('./lib/usage.mjs');
-  const { claudeAsk } = await import('./lib/claude-ask.mjs');
+  const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
+  const claudeAsk = orderAsk(raw, a.order);
   const { buildSystem } = await import('./media-review.mjs');
   const { text: system } = buildSystem('creative-director');
   const r = await withUsage({ job: a.job, step: 'concept-bench',
