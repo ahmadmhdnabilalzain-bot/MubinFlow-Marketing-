@@ -25,11 +25,10 @@ describe("the prompt and tools", () => {
         expect(r.system).toContain(`\`${id}\``);
       }
       expect(r.system).not.toMatch(/CLAUDE\.md|Claude Code|HANDOVER/);
-      // The model is the one the agent's file names (LEDGER 4hg).
-      const file = readFileSync(new URL(
-        "../../../agents/client-onboarding/agent.md", import.meta.url),
-      "utf8");
-      expect(r.model).toBe(/^model: (\S+)$/m.exec(file)![1]);
+      // A maker's step runs on Sonnet (LEDGER 4ty), whatever the agent's
+      // file names; the pool segments go before the first message.
+      expect(r.model).toBe("claude-sonnet-5-5");
+      expect(r.first).toContain("## segment ");
       expect(r.first).toContain(TASK.id);
       expect(r.first).toContain("to do: Take the start step");
     });

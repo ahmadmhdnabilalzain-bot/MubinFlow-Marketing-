@@ -143,6 +143,12 @@
    "files": [
     "tools/lib/preview-image.mjs"
    ]
+  },
+  {
+   "why": "builds the session; createRunner runs the loop",
+   "files": [
+    "packages/host-prod/src/build.ts", "packages/pilot/src/host.ts"
+   ]
   }
  ],
  "notGeneration": [

@@ -96,6 +96,7 @@ to the Account Manager. Contracts with other parties:
 
 ## Router
 Task words, then file (client words first; open every file named):
+- [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
 - "tests", "what would prove it", "did the spend cause it", "switch it off for a
   month", "the test was confounded", "sample size", "holdout": open all three
   before writing a test: [testing roadmap](frameworks/testing-roadmap.md), then

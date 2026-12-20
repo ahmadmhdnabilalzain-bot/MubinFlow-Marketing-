@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { main } from './claude-seat.mjs';
+import { fileDraft, main } from './claude-seat.mjs';
 import { writeCap } from './lib/usage.mjs';
 import { LEAN, spawnClaude } from './lib/claude-spawn.mjs';
 import { assemble as assembleRaw } from './lib/model-door.mjs';
@@ -211,4 +211,28 @@ test('4tz: a warm logo call, with its passages, stays under USD 0.15', () => {
     warm: true });
   assert.ok(warm < 0.15, `warm logo call ${warm}`);
   assert.ok(k.passages.length > 0);
+});
+
+test('4tz: a call with --job files the whole draft in the run', async () => {
+  const { dir } = world();
+  const task = path.join(dir, 't.md');
+  fs.writeFileSync(task, '{"message":"where is my zip?"}');
+  await call(dir, task);
+  const f = path.join(process.env.MF_JOBS_ROOT, 'internal', 'INT-seat-cost',
+    'drafts', 'support-managing-director-r1.md');
+  assert.equal(fs.readFileSync(f, 'utf8'), 'ok');
+  assert.equal(fs.readFileSync(path.join(dir, 'o.md'), 'utf8'), 'ok');
+});
+
+test('4tz: no --job, no filed draft; a record is filed beside it', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'filed-'));
+  const env = { MF_JOBS_ROOT: root };
+  assert.equal(fileDraft({ step: 's' }, 'text', undefined, env), null);
+  const f = fileDraft({ job: 'INT-x', step: 's1' }, 'whole draft',
+    { pool: 'done' }, env);
+  assert.equal(fs.readFileSync(f, 'utf8'), 'whole draft');
+  assert.deepEqual(JSON.parse(fs.readFileSync(`${f}.loop.json`, 'utf8')),
+    { pool: 'done' });
+  assert.equal(fileDraft({ job: 'INT-x', step: 's1' }, 't', undefined, {}),
+    null);
 });

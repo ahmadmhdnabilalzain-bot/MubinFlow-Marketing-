@@ -1207,7 +1207,7 @@
    "tools/lib/brand-source.mjs",
    "test: 4qf: a judge fail remakes once with the whole verdict, then holds"
   ],
-  "why": "coded preview page replaced by one image per concept (4qf)"
+  "why": "replaced by 4qf"
  },
  {
   "id": "4qf",
@@ -1691,10 +1691,10 @@
  },
  {
   "id": "4sb",
-  "class": "rule",
-  "grade": "missing",
+  "class": "superseded",
+  "grade": "n/a",
   "evidence": [],
-  "why": "owner: Nano Banana imagery, follow the brand"
+  "why": "replaced by 4ud"
  },
  {
   "id": "4sc",
@@ -2163,6 +2163,46 @@
   "grade": "missing",
   "evidence": [],
   "why": "every service runs as a chat conversation",
-  "note": "social workflow awaits owner approval of the proposal"
+  "note": "owner rejected chat-first social; 4uk sets the form flow"
+ },
+ {
+  "id": "4uk",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "social order form: packages, study, questions, pay",
+  "note": "open items await the owner: logins, posting, billing, holds"
+ },
+ {
+  "id": "4ul",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "social package schedules; open briefing chat; visual study",
+  "note": "test due: story per piece; music and voice asked; no passwords"
+ },
+ {
+  "id": "4um",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "any dialect; ready briefing; measured profile study",
+  "note": "bake-off and access probe due; scenario bank run"
+ },
+ {
+  "id": "4un",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "social: content+scheduling apart from ads management",
+  "note": "ads service on every platform; scheduling leaves campaigns"
+ },
+ {
+  "id": "4uo",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "replies with ads service; monthly, paid in advance",
+  "note": "ads order form due; content service never replies"
  }
 ]

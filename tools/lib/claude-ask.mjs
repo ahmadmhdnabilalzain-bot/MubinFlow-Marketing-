@@ -78,10 +78,12 @@ const warmth = (k) => ({ prefix: k.prefix, warm: isWarm(k.prefix) });
 
 /** One call: { text, costUsd, model }. Throws when the model that
  * answered is not the one asked for. Needs `withUsage` around it. */
-export async function claudeAsk({ model, system = "", task, files = [] }) {
+export async function claudeAsk({ model, system = "", task, files = [],
+  step }) {
   const alias = aliasOf(model);
   const content = contentOf(task, files);
   return gatedCommand({ provider: "anthropic", model, query: task,
+    stepKind: step === "review" ? "review" : "make",
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
       task, files.length, warmth(k)),
     expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),

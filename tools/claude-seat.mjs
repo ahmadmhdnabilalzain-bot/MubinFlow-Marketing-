@@ -10,6 +10,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 import { LEAN, spawnClaude } from "./lib/claude-spawn.mjs";
 export { LEAN };
 import fs from "node:fs";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { seatWorkProblem } from "./lib/seat-work.mjs";
@@ -17,7 +18,7 @@ import { isWarm, markWarm } from "./lib/prefix-warmth.mjs";
 import { estimateSeatTokens, estimateSeatUsd } from
   "./lib/seat-cost.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
-import { gatedCommand, withUsage } from "./lib/usage.mjs";
+import { gatedCommand, jobDir, withUsage } from "./lib/usage.mjs";
 import { loopConfig } from "./lib/gen-loop-config.mjs";
 import {
   gateClientText, OwnerTermsRefusal,
@@ -77,6 +78,7 @@ async function oneCall(a, { model, system, task, step }) {
   const r = await withUsage({ job: a.job, step: step ?? a.step,
     role: a.role ?? "arabic-seat", service: a.service }, () => gatedCommand({
     provider: "anthropic", model, query: task,
+    stepKind: step?.endsWith("-review") ? "review" : "make",
     // what the door packed decides it, so a run's budget is kept honest
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
       task, 0, warmth(k)),
@@ -107,7 +109,9 @@ async function oneCall(a, { model, system, task, step }) {
  * While the review is held (4ts) the draft is not final. */
 async function generated(a, system, task, d = {}) {
   const cfg = loopConfig(d.root);
-  const service = a.service ?? cfg.workServices?.[a.work];
+  // the work's own word ("support") is no service: the call names one
+  const service = a.service ?? process.env.MF_USAGE_SERVICE
+    ?? cfg.workServices?.[a.work];
   const r = await generateWith({ id: `${a.job}:${a.step}`, kind: "text",
     service, task }, (c) => oneCall(a, { ...c,
     step: `${a.step}-${c.step}` }),
@@ -136,6 +140,22 @@ export function showDraft(a, text) {
   throw new Error(why);
 }
 
+/** The whole draft belongs to the filed run: with `--job` set, the
+ * draft (and the loop record) is also written into the job's folder,
+ * `drafts/<step>.md`, next to the usage lines that priced it. */
+export function fileDraft(a, text, record, env = process.env) {
+  if (!a.job || !env.MF_JOBS_ROOT) return null;
+  const dir = jobDir(env.MF_JOBS_ROOT, a.job);
+  if (!dir) return null;
+  const to = path.join(dir, "drafts");
+  fs.mkdirSync(to, { recursive: true });
+  const f = path.join(to, `${a.step ?? "draft"}.md`);
+  fs.writeFileSync(f, text);
+  if (record) fs.writeFileSync(`${f}.loop.json`, JSON.stringify(record,
+    null, 1));
+  return f;
+}
+
 export async function main(argv, d = {}) {
   const a = parse(argv);
   // `--work reply` names a seat's own drafting (LEDGER 4td), not
@@ -151,12 +171,14 @@ export async function main(argv, d = {}) {
   if (a.work) {
     const r = await generated(a, system, task, d);
     showDraft(a, r.held ? r.draft : r.content);
+    fileDraft(a, r.held ? r.draft : r.content, r.record);
     console.log(`wrote ${a.out}; ${r.held ? HELD_NOTE : "final"}; cost `
       + `USD ${r.costUsd.toFixed(4)}`);
     return;
   }
   const r = await oneCall(a, { model: a.model, system, task });
   fs.writeFileSync(a.out, r.text);
+  fileDraft(a, r.text);
   console.log(`wrote ${a.out}; cost USD ${r.costUsd.toFixed(4)}`);
 }
 

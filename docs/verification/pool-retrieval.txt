@@ -1,0 +1,44 @@
+W-POOL-2 retrieval quality, 2026-12-20 (LEDGER 4tz). No model spend.
+
+Fixed eval: org/retrieval-eval.json, 12 tasks, two per service; precision@6
+= share of the returned passages (up to 6) on topic by the listed paths.
+Test floor: 0.8 (tools/pool-retrieve.test.mjs).
+
+BEFORE (shipped retrieval: no negation, no floor, role pack weight dead):
+  precision@6 mean 0.733
+  weakest: seo-specialist 0.17, marketing-strategist 0.33, web-developer 0.50
+
+AFTER:
+  website / web-developer: 5/6 = 0.83  off: skills/measurement/library/examples/tracking-build-clinic.md
+  website / cro-specialist: 6/6 = 1.00
+  logo-and-identity / logo-designer: 6/6 = 1.00
+  logo-and-identity / business-kit-designer: 6/6 = 1.00
+  social-content / social-media-manager: 6/6 = 1.00
+  social-content / copywriter: 6/6 = 1.00
+  seo-geo / seo-specialist: 6/6 = 1.00
+  seo-geo / ai-search: 3/3 = 1.00
+  social-campaigns / ppc-specialist: 6/6 = 1.00
+  social-campaigns / marketing-strategist: 3/6 = 0.50  off: skills/ppc-specialist/playbooks/tiktok-campaign-build.md
+  ugc-photo-video / film-producer: 6/6 = 1.00
+  ugc-photo-video / film-editor: 6/6 = 1.00
+  mean precision@6 0.944 (floor 0.8)
+
+What changed:
+  - the first content word after no/not/without/never is excluded; "Latin
+    only" rules out Arabic and is not searched for; passages that name an
+    excluded word are penalised and files named for one are dropped.
+  - the role's own pack +14, a pack of this service alone +5, of 2-3
+    services +3, common packs 0. The role's own pack is always read.
+  - a floor: a passage needs two of the task's words (one for a short
+    task) and a third of the best score; fewer than six come back.
+  - found by the eval: the index lost its pack owners when it was rebuilt
+    for the map (v2), so the role weight was dead. Restored.
+
+The bakery task, retrieved now (the task of the live call):
+  excluded: arabic
+  63  skills/logo-designer/templates/logo-routes.md#L1-46  (4607d03bf8351f64)
+  61  skills/logo-designer/examples/tamar-logo-routes.md#L1-56  (193671634f7b093e)
+  57  skills/logo-designer/library/j6/choose-and-sketch-routes.md#L1-40  (b1732d15589e4c6e)
+  51  skills/logo-designer/library/j6/choose-and-sketch-routes.md#L41-63  (521768ec025feb7c)
+  50  skills/logo-designer/examples/tharwa-logo-routes.md#L1-36  (d6b86ff3415afa02)
+  50  skills/logo-designer/frameworks/brief-and-routes-fields.md#L39-71  (95361e66d2e02f1e)

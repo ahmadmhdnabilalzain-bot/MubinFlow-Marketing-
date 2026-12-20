@@ -5,6 +5,7 @@ import {
   marketingOk, marketingRefuse, type MarketingClock,
   type MarketingToolHost,
 } from "@payroll/marketing/marketing";
+import "../../../tools/lib/gen-loop-open-testkit.mjs";
 import { createRunner } from "../src";
 import { serviceIds } from "../src/pack-scope";
 import type {

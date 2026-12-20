@@ -223,7 +223,7 @@ describe("the questions for the client", () => {
     await p.click("button:has-text('Save my answers')");
     await p.waitForSelector("main [role=alert]");
     expect(await p.locator("main [role=alert]").innerText())
-      .toContain("card-number-refused");
+      .toContain("No card number here.");
     await ctx.close();
   }, 120_000);
 });

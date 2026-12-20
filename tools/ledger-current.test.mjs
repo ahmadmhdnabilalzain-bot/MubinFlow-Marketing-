@@ -5,13 +5,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
-// The ledger as it stood when 4uh was ruled, before any entry was removed.
-export const BASE = 'a8c0511836a45dfd98c79f9ed996d81e9f5ef08f';
 const flat = (s) => s.replace(/\s+/g, ' ').trim();
 
 /** Entry id -> its text, for `### id.` sections and `- **id**` items. */
@@ -41,11 +38,30 @@ export function parseRemoved(text) {
   return rows;
 }
 
+/** The outermost quoted spans of a text. It throws, never skips, on a
+ * quote mark it cannot pair; `\"` is an escaped mark, not a quote. */
 export function quotes(body) {
-  return new Set([...flat(body).matchAll(/"([^"]{8,600})"/g)].map((m) => m[1]));
+  const t = flat(body);
+  const out = new Set();
+  let depth = 0;
+  let start = -1;
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] !== '"' || t[i - 1] === '\\') continue;
+    const open = /[\s(\[]/.test(t[i - 1] || ' ') && !/\s/.test(t[i + 1] || ' ');
+    if (open) {
+      if (depth === 0) start = i + 1;
+      depth++;
+    } else {
+      if (depth === 0) throw new Error(`closing quote with no opening at ${i}`);
+      depth--;
+      if (depth === 0) out.add(t.slice(start, i).trim());
+    }
+  }
+  if (depth !== 0) throw new Error('a quote is opened and never closed');
+  return out;
 }
 
-export function currentErrors({ ledger, removed, mapIds, base, readings }) {
+export function currentErrors({ ledger, removed, mapIds, frozen }) {
   const e = [];
   const texts = entryTexts(ledger);
   const gone = new Set(removed.map((r) => r.id));
@@ -64,35 +80,49 @@ export function currentErrors({ ledger, removed, mapIds, base, readings }) {
       e.push(`ledger map row ${id}: in neither the ledger nor removed.md`);
     }
   }
-  return e.concat(quoteErrors({ texts, base, gone, readings }));
+  return e.concat(quoteErrors({ texts, frozen, gone }));
 }
 
-function quoteErrors({ texts, base, gone, readings }) {
+/** The owner's quoted words, frozen per entry in owner-words.json (each
+ * quote a list of short chunks), must stand in the ledger unchanged. */
+export function thaw(frozen) {
+  const out = {};
+  for (const [id, qs] of Object.entries(frozen)) {
+    out[id] = qs.map((q) => q.join(' '));
+  }
+  return out;
+}
+
+function quoteErrors({ texts, frozen, gone }) {
   const e = [];
-  const moved = flat(readings || '');
-  for (const [id, body] of entryTexts(base)) {
-    if (!texts.has(id)) continue;
-    const now = quotes(texts.get(id));
-    const was = quotes(body);
-    for (const q of now) {
-      if (!was.has(q)) {
-        e.push(`${id}: quoted words changed: "${q.slice(0, 50)}"`);
-      }
+  const words = thaw(frozen);
+  for (const [id, body] of texts) {
+    try {
+      quotes(body);
+    } catch (err) {
+      e.push(`${id}: owner quote cannot be read: ${err.message}`);
     }
-    for (const q of was) {
-      if (!now.has(q) && !gone.has(id) && !moved.includes(q)) {
-        e.push(`${id}: quoted words lost: "${q.slice(0, 50)}"`);
+  }
+  for (const [id, qs] of Object.entries(words)) {
+    if (!texts.has(id)) {
+      if (!gone.has(id)) e.push(`${id}: entry with owner words is missing`);
+      continue;
+    }
+    let now;
+    try {
+      now = quotes(texts.get(id));
+    } catch { continue; }
+    for (const q of qs) {
+      if (!now.has(q)) e.push(`${id}: quoted words lost: "${q.slice(0, 50)}"`);
+    }
+    const known = new Set(qs);
+    for (const q of now) {
+      if (!known.has(q)) {
+        e.push(`${id}: quoted words changed: "${q.slice(0, 50)}"`);
       }
     }
   }
   return e;
-}
-
-function realBase() {
-  try {
-    return execFileSync('git', ['show', `${BASE}:LEDGER.md`],
-      { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 });
-  } catch { return null; }
 }
 
 function loadRecords(dir) {
@@ -112,27 +142,26 @@ function load() {
     ids.add(row.id);
     for (const c of row.covers || []) ids.add(c);
   }
-  return { ledger: r('LEDGER.md'), mapIds: ids, base: realBase(),
+  return { ledger: r('LEDGER.md'), mapIds: ids,
     removed: parseRemoved(r('docs/ledger/removed.md')),
-    readings: r('docs/ledger/readings.md') };
+    frozen: JSON.parse(r('docs/ledger/owner-words.json')) };
 }
 
-test('4uh: the real ledger holds only entries in force', (t) => {
+test('4uh: the real ledger holds only entries in force', () => {
   const real = load();
   assert.ok(real.removed.length > 20, 'removed.md has its rows');
-  if (!real.base) return t.skip(`git has no ${BASE}`);
+  assert.ok(Object.keys(real.frozen).length > 100, 'owner words frozen');
   assert.deepEqual(currentErrors(real), []);
 });
 
 const fixture = () => ({
   ledger: '### 9aa. Kept (owner, 2026-12-20)\n\n- Owner: "keep these words"\n',
-  base: '### 9aa. Kept (owner, 2026-12-20)\n\n- Owner: "keep these words"\n'
-    + '- **Card.** old part\n### 9ab. Gone (owner, 2026-12-20)\n- Owner: "x"\n',
   removed: [
     { id: '9ab', kind: 'whole', by: '9aa', why: 'r' },
     { id: '9aa', kind: 'part', by: '9aa', why: 'r', cut: '- **Card.** old' },
   ],
-  mapIds: new Set(['9aa', '9ab']), readings: '',
+  mapIds: new Set(['9aa', '9ab']),
+  frozen: { '9aa': [['keep these', 'words']] },
 });
 const errs = (p) => currentErrors({ ...fixture(), ...p });
 
@@ -155,10 +184,39 @@ test('4uh: a map row naming an unknown id fails', () => {
   assert.match(errs({ mapIds }).join(), /row 9zz: in neither/);
 });
 
-test('4uh: changed or lost owner words fail', () => {
+test('4uh: changed, lost or missing owner words fail', () => {
   const ledger = fixture().ledger.replace('keep these', 'keep those');
   assert.match(errs({ ledger }).join(), /quoted words changed/);
-  const lost = fixture().ledger.replace(/- Owner.*\n/, '- Owner: none\n');
-  assert.match(errs({ ledger: lost, removed: [] }).join(),
-    /quoted words lost/);
+  assert.match(errs({ ledger }).join(), /quoted words lost/);
+  const none = '### 9aa. Kept (owner, 2026-12-20)\n';
+  assert.match(errs({ ledger: none }).join(), /quoted words lost/);
+  assert.match(errs({ ledger: '', removed: [] }).join(),
+    /9aa: entry with owner words/);
+});
+
+test('4uh: an unreadable quote fails loudly, naming the entry', () => {
+  const ledger = '### 9aa. Kept (owner, 2026-12-20)\n\n- Owner: "open\n';
+  assert.match(errs({ ledger }).join(),
+    /9aa: owner quote cannot be read: a quote is opened/);
+  const stray = '### 9aa. Kept (owner, 2026-12-20)\n\n- Owner: stray" x\n';
+  assert.match(errs({ ledger: stray }).join(), /9aa: owner quote cannot/);
+});
+
+test('4uh: a very long quote is frozen and checked, not skipped', () => {
+  const words = Array.from({ length: 900 }, (_, i) => `w${i}`).join(' ');
+  assert.ok(words.length > 3000);
+  const chunks = words.match(/.{1,60}(\s|$)/g).map((c) => c.trim());
+  const ledger = `### 9aa. Long (owner, 2026-12-20)\n\n- Owner: "${words}"\n`;
+  const frozen = { '9aa': [chunks] };
+  const ok = { ledger, removed: [], mapIds: new Set(['9aa']), frozen };
+  assert.deepEqual(currentErrors(ok), []);
+  const bad = ledger.replace('w450', 'w450x');
+  assert.match(currentErrors({ ...ok, ledger: bad }).join(),
+    /9aa: quoted words (changed|lost)/);
+});
+
+test('4uh: the nested quotes of the real ledger are read', () => {
+  const q = quotes('- Owner: "a client like "nike" and "starbucks" fits"');
+  assert.deepEqual([...q],
+    ['a client like "nike" and "starbucks" fits']);
 });

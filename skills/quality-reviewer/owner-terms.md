@@ -9,7 +9,7 @@ offer a re-review. These are the owner's rules (`LEDGER.md` 4ch, 4qq, 4qr, 4qs,
 they leave no lever, so any concession is your own invention [judgment].
 
 <!-- generated owner terms. Source:
-OWNER_TERMS in tools/lib/build-role.mjs. Edit there. -->
+OWNER_TERMS in build-role.mjs. Edit there. -->
 
 ## The terms
 

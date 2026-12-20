@@ -55,7 +55,8 @@ async function flow(title, loop) {
 }
 
 say("PART A: the shipped hold (4ua)");
-await flow("held", loopConfig());
+await flow("held", { ...loopConfig(), stubPool: loopConfig()
+  .testStubPool });
 say();
 say("PART B: hold open in a test config only");
 await flow("open", config(false));
