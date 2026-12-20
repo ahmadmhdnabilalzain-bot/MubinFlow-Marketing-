@@ -12,6 +12,8 @@ import { loadApprovals } from './approvals.mjs';
 import { pictureOrStandIn, jobDir } from './social-pictures.mjs';
 import { withUsage, writeCap } from './usage.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
+// The job calls deliver only once the order is paid (never before).
+const afterPayment = true;
 import { keepZip } from '../../apps/web/src/server/zip-store.ts';
 
 const root = new URL('../../', import.meta.url).pathname;
@@ -134,7 +136,7 @@ export function socialSeams({ agents, briefOf, base, platform, job,
       return { ...asPiece(p.id, w, again), day: p.day };
     },
     async deliver(c, o, pieces) {
-      const z = contentZip({ paid: true, pieces: pieces.map((p) => ({
+      const z = contentZip({ paid: afterPayment, pieces: pieces.map((p) => ({
         date: p.day, platform: p.platform, caption: p.caption.en,
         captionAr: p.caption.ar, files: p.files.map((f) => ({ name: f,
           bytes: fs.readFileSync(path.join(dir(c, o), f)),

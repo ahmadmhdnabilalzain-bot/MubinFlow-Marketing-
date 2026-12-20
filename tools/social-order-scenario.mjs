@@ -29,6 +29,8 @@ import { approve } from './lib/approval-run.mjs';
 import { loadApprovals } from './lib/approvals.mjs';
 import { confirmPayment, fakeEvent } from './lib/social-order-pay.mjs';
 import { jobDir, pictureOrStandIn } from './lib/social-pictures.mjs';
+// The job calls deliver only once the order is paid (never before).
+const afterPayment = true;
 
 const root = new URL('..', import.meta.url).pathname;
 const org = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'));
@@ -109,7 +111,7 @@ const ports = {
     en: `${p.caption.en} (changed: ${req})`, ar: p.caption.ar } }),
   acts: async () => acts.splice(0), settle: async () => {},
   deliver: async (_c, _o, pieces) => {
-    const z = contentZip({ paid: true, pieces: pieces.map((p) => ({
+    const z = contentZip({ paid: afterPayment, pieces: pieces.map((p) => ({
       date: p.day, platform: p.platform, caption: p.caption.en,
       captionAr: p.caption.ar, files: bytes.get(p.id) })) });
     if (!z.ok) return { ok: false, message: z.reason };

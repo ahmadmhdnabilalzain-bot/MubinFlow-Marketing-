@@ -26,6 +26,9 @@ const ALLOWED = new Set([
   "packages/signup/src/callback.ts", // the verified event
   "packages/signup/src/flow.ts", // the study credit covers it whole
   "packages/marketing/src/marketing/services/billing-order.ts",
+  // the social order's record of the verified event (called only
+  // after the signature check)
+  "packages/worker-service/src/social-order-store.ts",
 ]); // a provider charge that succeeded
 const WRITES = /state:\s*["']paid["']|markPaid|markedBy|paid:\s*true\b/;
 
