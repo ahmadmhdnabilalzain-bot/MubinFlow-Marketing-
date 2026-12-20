@@ -7,7 +7,7 @@
 // `decideRevision`: two rounds for each creative, then a new piece is
 // offered. The creative maker is a model step, so it is a stand-in (4sm).
 import { classifyByRules, decideRevision } from "@payroll/engine/marketing";
-import { queueClientMessage } from "./client-messages";
+import { queueClientMessage, quoted } from "./client-messages";
 import type {
   AdsAct, AdsCreative, AdsPlan, AdsPlatform, AdsPreviewPort, AdsShown,
 } from "./ads-ports";
@@ -71,7 +71,7 @@ function planWords(plan: AdsPlan, cs: AdsCreative[]) {
     : `${NAMES[p.platform].ar} بحد أقصى ${p.dailyAed} درهماً يومياً لمدة `
       + `${p.days} يوماً (${p.totalAed} درهماً)`);
   const ads = (l: "en" | "ar") => cs.map((c) =>
-    `${NAMES[c.platform][l]}: ${c.text[l].replace(/[.!?؟]+$/, "")}`);
+    `${NAMES[c.platform][l]}: ${quoted(c.text[l].replace(/[.!?؟]+$/, ""))}`);
   return {
     en: `Your ads plan is ready to see. Budget: AED ${plan.totalAed} in `
       + `all, from ${plan.startDate}: ${line("en").join("; ")}. Your ads: `

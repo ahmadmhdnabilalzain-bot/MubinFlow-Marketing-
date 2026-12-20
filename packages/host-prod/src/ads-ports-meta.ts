@@ -34,7 +34,7 @@ export type MetaAccount = { ok: true; account: { id: string; currency: string;
   message?: string };
 
 export type MetaAdsDeps = {
-  meta: Pick<MarketingConnector, "createCampaign" | "activate">;
+  meta: Pick<MarketingConnector, "createCampaign" | "activate" | "pause">;
   /** The `worker` capability, held by the order machine alone. */
   cap: MarketingWorkerCapability; store: MarketingStore;
   account: (client: string) => Promise<MetaAccount>;
@@ -148,14 +148,27 @@ Promise<AdsBuildAnswer> {
     { idempotencyKey: uuidOf("build", key), spec });
   if (!r.ok) return no(r.message);
   const rec = r.campaign;
-  if (rec.state !== "paused") return no("Meta did not leave the "
-    + "campaign paused");
+  // Kept first: the pause door finds the campaign by this record.
   const kept = await d.store.create(client, "platform-campaign", rec);
-  if (!kept.ok && kept.code !== "exists") return no("the campaign "
-    + "record could not be kept");
+  if (!kept.ok && kept.code !== "exists") return no(rec.state === "paused"
+    ? "the campaign record could not be kept" : "Meta did not leave the "
+      + "campaign paused and its record could not be kept: pause it by hand");
+  if (rec.state !== "paused") return notPaused(d, client, key, rec.id);
   const built: AdsBuilt = { platform: "meta", campaignId: rec.id,
     status: "paused", dailyAed: p.dailyAed, totalAed: p.totalAed };
   return { ok: true, built };
+}
+
+/** Meta made a campaign that is not paused: it could spend. It is
+ * paused at once through the door, then refused with the reason. */
+async function notPaused(d: MetaAdsDeps, client: string, key: string,
+  campaignId: string): Promise<AdsBuildAnswer> {
+  const r = await d.meta.pause(d.cap, client, { idempotencyKey:
+    uuidOf("pause-built", key), campaignId }).catch(
+    (): { ok: false } => ({ ok: false }));
+  return no(r.ok ? "Meta did not leave the campaign paused; we paused it"
+    : "Meta did not leave the campaign paused, and it could not be "
+      + "paused: pause it by hand");
 }
 
 async function startMeta(d: MetaAdsDeps, client: string, order: string,

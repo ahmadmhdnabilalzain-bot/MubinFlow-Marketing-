@@ -13,12 +13,22 @@ export const POSTING_ONLY: readonly ZernioArea[] = ["posting"];
 /** Platforms whose consent screen `scopes` cannot reduce. */
 export const SCOPE_REFUSING =
   ["bluesky", "telegram", "discord", "snapchat", "whatsapp",
-    "tiktokads"] as const;
+    "tiktokads", "googleads"] as const;
 /** Where a connect name is called, when it is not `/connect/{name}`.
- * TikTok ads: docs.zernio.com/platforms/tiktok-ads, read 2026-12-20:
- * `GET /v1/connect/tiktok/ads`, and the account made is `tiktokads`;
- * ads ask no per-request scopes. */
-const CONNECT_PATH: Record<string, string> = { tiktokads: "tiktok/ads" };
+ * Read at docs.zernio.com/platforms/{tiktok,google,meta}-ads on
+ * 2026-12-20 (tools/render-text.mjs): TikTok ads `GET /connect/tiktok/
+ * ads` (the account made is `tiktokads`); Google ads `GET /connect/
+ * googleads/ads` (a standalone `googleads` account); Meta ads `GET
+ * /connect/facebook/ads` (a `metaads` account), and Instagram ads `GET
+ * /connect/instagram/ads`. Ads ask no per-request scopes on TikTok and
+ * Google. The docs' examples show `zernio.com/api/v1/...`; our base is
+ * the v2 base the same docs give (`api.zernio.com/v2`, open to all
+ * since 2026-12-07; v1 is supported to 2027-03-07). The v2 pages list
+ * connections under `POST /v2/connections`: not changed here, to be
+ * proved with a live connect (4uo). */
+const CONNECT_PATH: Record<string, string> = { tiktokads: "tiktok/ads",
+  googleads: "googleads/ads", metaads: "facebook/ads",
+  instagramads: "instagram/ads" };
 
 export type Req = { method: "GET" | "POST" | "PUT"; url: string;
   headers: Record<string, string>; body?: string; bytes?: Uint8Array };
