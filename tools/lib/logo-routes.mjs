@@ -5,15 +5,25 @@
 // share no mark with the first. Code holds no route of its own (4le):
 // it only checks what the agent wrote and draws it.
 import { LIB } from './logo-lib.mjs';
-import { kitMark } from './logo-svg.mjs';
+import { readFileSync } from 'node:fs';
 import { overlap } from './concept-breadth.mjs';
 
 const { marketingLogo, marketingLogoRoles, marketingLogoSvg } = LIB;
 
 /** The marks the kit can carry through cards, signatures and stamps:
- * plain filled shapes only (tools/lib/logo-svg.mjs). */
-export const OFFERED = LIB.MARKETING_LOGOS.filter((l) =>
-  kitMark(l.draw, [...l.colours, '#000000']));
+ * the ones that pass the brand kit's own gates, from some size
+ * (tools/logo-kit-marks.mjs keeps the list; a test keeps it true). */
+export const KIT_MARKS = JSON.parse(readFileSync(new URL(
+  './logo-kit-marks.json', import.meta.url), 'utf8'));
+export const OFFERED = LIB.MARKETING_LOGOS.filter((l) => l.id in KIT_MARKS);
+
+/** Whether a set of five can still be drawn from the marks left. */
+export function markPool(earlier = []) {
+  const left = OFFERED.filter((l) => !earlier.includes(l.id));
+  return { left: left.length, families: new Set(left.map((l) => l.family))
+    .size, enough: left.length >= SET_SIZE
+    && new Set(left.map((l) => l.family)).size >= MIN_FAMILIES };
+}
 
 export const SET_SIZE = 5;
 export const FONTS = ['inter', 'poppins', 'dm-serif', 'abril', 'bebas',
@@ -145,6 +155,10 @@ export function drawRoute(r, name) {
 /** Asks for a set until it passes the gate (three tries), then draws
  * it. `ask(task, system)` answers text; nothing here is paid itself. */
 export async function makeRoutes({ brief, name, set = 1, earlier = [], ask }) {
+  if (!markPool(earlier).enough) {
+    return { ok: false, set, code: 'no-marks', problems: [
+      'the library has no more kit-ready marks for another set'] };
+  }
   let notes = [];
   for (let n = 0; n < 3; n++) {
     const task = routesTask(brief, set, earlier)

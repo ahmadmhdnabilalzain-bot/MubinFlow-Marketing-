@@ -1,0 +1,97 @@
+// The kit of a chosen logo route (LEDGER 4rs): the route becomes the
+// brand kit's identity (its mark as filled shapes, its palette, the
+// trade name in English and Arabic), and the business kit builds cards,
+// email signatures, vcards and the rest from the client's signed data
+// sheet in both languages, with every one of its own checks; to these
+// the stamps are added. Nothing is paid for here.
+import { shapesOf } from './logo-svg.mjs';
+import { LIB } from './logo-lib.mjs';
+import { stampFiles } from './logo-stamp.mjs';
+
+const KIT = await import(new URL(
+  '../../packages/business-kit/src/index.ts', import.meta.url).href);
+const BKK = await import(new URL(
+  '../../packages/brand-kit/src/index.ts', import.meta.url).href);
+export const { KitRefused } = KIT;
+
+/** Smallest sizes a mark may be used at, tried in turn: a fine mark is
+ * declared for larger sizes only, as a designer would. */
+export const MIN_SIZES = [[24, 96], [32, 128], [48, 160], [64, 200],
+  [96, 280], [128, 400]];
+
+/** The identity with the smallest minimum size that passes the brand
+ * kit's own gates; null when no size does. */
+export function fitIdentity(route, sheet) {
+  for (const [iconPx, screenPx] of MIN_SIZES) {
+    const id = identityOf(route, sheet);
+    id.minSize = { printMm: 20 + (iconPx - 24) / 4, screenPx, iconPx };
+    try { BKK.buildKit(BKK.parseIdentity(id)); return id; } catch { /* next */ }
+  }
+  return null;
+}
+
+const norm = (h) => h.toLowerCase();
+
+/** The identity of a route and the sheet's names. */
+export function identityOf(route, sheet) {
+  const p = route.palette;
+  const roles = [['primary', p.primary, 'primary'],
+    ['secondary', p.secondary, 'secondary'], ['accent', p.accent, 'accent'],
+    ['ink', p.ink, 'neutral'], ['paper', p.ground, 'neutral']];
+  const palette = [], idOf = {};
+  for (const [id, hex, role] of roles) {
+    if (idOf[norm(hex)]) continue;
+    idOf[norm(hex)] = id;
+    palette.push({ id, name: id, hex: norm(hex), role });
+  }
+  const logo = LIB.marketingLogo(route.mark);
+  const roleCount = LIB.marketingLogoRoles(logo).length;
+  const set = [p.primary, p.secondary, p.accent];
+  const colours = Array.from({ length: roleCount }, (_, i) =>
+    i === roleCount - 1 ? p.ink : set[i % set.length]);
+  const drawn = shapesOf(logo.draw(colours, sheet.tradeName.en));
+  // a mark may shade its colours: every fill it uses is a palette colour
+  for (const s of drawn) {
+    if (idOf[norm(s.fill)]) continue;
+    const id = `tint-${palette.length}`;
+    idOf[norm(s.fill)] = id;
+    palette.push({ id, name: id, hex: norm(s.fill), role: 'accent' });
+  }
+  const shapes = drawn.map((s) => ({ d: s.d, fill: idOf[norm(s.fill)] }));
+  return {
+    name: sheet.tradeName.en, slug: slugOf(sheet.tradeName.en), palette,
+    ink: 'ink', paper: 'paper', mark: { grid: logo.size[0], shapes },
+    wordmark: {
+      latin: { text: sheet.tradeName.en, font: 'inter-bold',
+        colour: 'primary' },
+      arabic: { text: sheet.tradeName.ar ?? sheet.tradeName.en,
+        font: 'noto-sans-arabic-bold', colour: 'primary' } },
+    clearSpace: { unit: 0.25, multiple: 1 },
+    minSize: { printMm: 20, screenPx: 96, iconPx: 24 },
+    lockups: { gap: 0.8, wordmarkHeight: 0.42 },
+    contrast: [{ text: 'ink', background: 'paper', use: 'text' }],
+    type: { latin: { heading: 'inter-bold', body: 'inter-bold' },
+      arabic: { heading: 'noto-sans-arabic-bold',
+        body: 'noto-sans-arabic-bold' } },
+    pngWidths: [256] };
+}
+
+export const slugOf = (s) => String(s).toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'brand';
+
+/** Builds the kit: files (both languages, cards, signatures, stamps) and
+ * the checks it passed. Throws KitRefused, naming every gap, when the
+ * sheet is short or any check fails: nothing is then made. */
+export async function makeKit(route, sheet) {
+  const identity = fitIdentity(route, sheet);
+  if (!identity) throw new KitRefused([`the mark ${route.mark} is too `
+    + 'fine to pass the legibility gate at any size']);
+  const kit = await KIT.buildBusinessKit({ identity, sheet,
+    langs: ['en', 'ar'] });
+  const stamps = sheet.wordingCleared ? stampFiles(sheet) : [];
+  const files = [...kit.files.map((f) => ({ path: f.path, bytes: f.bytes })),
+    ...stamps,
+    { path: 'logo/logo.svg', bytes: Buffer.from(route.svg) }];
+  return { files, checks: kit.checks.map((c) => ({ name: c.name,
+    ok: c.ok })), manifest: kit.manifest };
+}

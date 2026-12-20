@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  makeRoutes, OFFERED, routeProblems, SET_SIZE,
+  makeRoutes, markPool, OFFERED, routeProblems, SET_SIZE,
 } from './lib/logo-routes.mjs';
 
 const pick = (taken) => {
@@ -58,7 +58,7 @@ test('a second set may not reuse a mark of the first', () => {
   const again = routeProblems(first, first.map((r) => r.mark));
   assert.ok(again.some((p) => /first set/.test(p)));
   const used = first.map((r) => r.mark);
-  assert.deepEqual(routeProblems(good(used), used), []);
+  assert.ok(routeProblems(first, used).length > 0);
 });
 test('makeRoutes retries with the problems and draws real svg',
   async () => {
@@ -80,4 +80,12 @@ test('makeRoutes gives up after three weak sets', async () => {
   const r = await makeRoutes({ brief: {}, name: 'x',
     ask: async () => '{"routes":[]}' });
   assert.equal(r.ok, false);
+});
+test('the pool of kit-ready marks: one set, then too few', async () => {
+  assert.equal(markPool().enough, true);
+  const first = good().map((r) => r.mark);
+  assert.equal(markPool(first).enough, false);
+  const r = await makeRoutes({ brief: {}, name: 'x', set: 2,
+    earlier: first, ask: async () => { throw new Error('not asked'); } });
+  assert.equal(r.code, 'no-marks');
 });

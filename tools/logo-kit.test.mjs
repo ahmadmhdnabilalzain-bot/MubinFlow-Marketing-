@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { cafeSheet } from './lib/logo-fixture.mjs';
+import { makeKit, KitRefused, identityOf } from './lib/logo-kit.mjs';
+import { drawRoute, OFFERED } from './lib/logo-routes.mjs';
+
+const mark = OFFERED[0];
+const route = () => ({ mark: mark.id, font: 'inter', layout: 'side',
+  palette: { ground: '#fbf8f1', ink: '#1f2a1c', primary: '#556b2f',
+    secondary: '#c8a24a', accent: '#8b3a2b' }, name: 'r', idea: 'i',
+  story: 's', headline: { en: 'a', ar: 'ب' } });
+const withSvg = () => { const r = route();
+  r.svg = drawRoute(r, 'Zaytoon Cafe'); return r; };
+
+test('a route becomes a kit identity with its mark as shapes', () => {
+  const id = identityOf(route(), cafeSheet());
+  assert.ok(id.mark.shapes.length > 0);
+  for (const s of id.mark.shapes) {
+    assert.ok(id.palette.some((c) => c.id === s.fill), s.fill);
+  }
+});
+
+test('the kit makes cards, signatures and stamps in both languages',
+  { timeout: 240_000 }, async () => {
+    const kit = await makeKit(withSvg(), cafeSheet());
+    const paths = kit.files.map((f) => f.path);
+    for (const p of ['print/card-1-front-en.pdf', 'print/card-1-back-ar.pdf',
+      'signature/email-signature-1.html', 'vcard/1.vcf',
+      'stamp/stamp-round-blue.svg', 'stamp/stamp-rect-black.svg',
+      'logo/logo.svg']) assert.ok(paths.includes(p), p);
+    assert.ok(kit.checks.length > 10);
+    assert.ok(kit.checks.every((c) => c.ok));
+  });
+
+test('a stamp is refused until the client clears the wording', async () => {
+  const s = cafeSheet(); s.wordingCleared = false;
+  const kit = await makeKit(withSvg(), s);
+  assert.ok(!kit.files.some((f) => f.path.startsWith('stamp/')));
+});
+
+test('a short sheet is refused with every gap named, nothing made',
+  async () => {
+    const s = cafeSheet(); delete s.signed;
+    await assert.rejects(makeKit(withSvg(), s), (e) => e instanceof KitRefused
+      || /signed|sheet/i.test(e.message));
+  });
