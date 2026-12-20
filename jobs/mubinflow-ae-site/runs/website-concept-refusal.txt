@@ -1,5 +1,23 @@
 make-out-of-step: website-concept still fails after its gate revision, so nothing is filed
 
-1. you wrote "eight screenshots" but the record has 14 file(s)
+1. concept council-1: the live products MubinFlow for Insurance Brokers carry no Live mark; say in `suite.how` that each live product shows a Live mark
 
-2. you wrote "eight supplied screenshots" but the record has 14 file(s)
+2. concept council-2: heroTreatment makes a claim ("approved by")
+
+3. concept council-2: the live products MubinFlow for Insurance Brokers carry no Live mark; say in `suite.how` that each live product shows a Live mark
+
+4. concept council-3: the live products MubinFlow for Insurance Brokers carry no Live mark; say in `suite.how` that each live product shows a Live mark
+
+5. concept council-4: the live products MubinFlow for Insurance Brokers carry no Live mark; say in `suite.how` that each live product shows a Live mark
+
+6. concept council-5: the live products MubinFlow for Insurance Brokers carry no Live mark; say in `suite.how` that each live product shows a Live mark
+
+7. concept council-1: layout names no language switch; the signed brief has english and arabic
+
+8. concept council-2: text #AEB7C4 on #F4F6F8 has contrast 1.87:1, below WCAG AA (4.5:1); name a text colour that meets it on that ground
+
+9. concept council-3: text #434C59 on #10151C has contrast 2.11:1, below WCAG AA (4.5:1); name a text colour that meets it on that ground
+
+10. concept council-5: text #434C59 on #10151C has contrast 2.11:1, below WCAG AA (4.5:1); name a text colour that meets it on that ground
+
+11. concept council-5: text #434C59 on #10151C has contrast 2.11:1, below WCAG AA (4.5:1); name a text colour that meets it on that ground
