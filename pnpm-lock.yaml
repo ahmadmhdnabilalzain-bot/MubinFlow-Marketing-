@@ -1540,6 +1540,31 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/mockup-screen:
+    dependencies:
+      '@payroll/marketing-mockup-studio':
+        specifier: workspace:*
+        version: link:../mockup-studio
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      '@types/three':
+        specifier: 0.187.0
+        version: 0.187.0
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/mockup-studio:
     dependencies:
       '@payroll/contract':
