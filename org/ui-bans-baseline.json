@@ -1,50 +1,6 @@
 {
  "note": "Existing breaches by file and rule. It may only shrink.",
  "files": {
-  "apps": {
-   "web": {
-    "public": {
-     "offline.html": {
-      "banned-fonts": 1,
-      "viewport-100vh": 1
-     }
-    },
-    "src": {
-     "app": {
-      "client": {
-       "job": {
-        "[job]": {
-         "concepts": {
-          "page.tsx": {
-           "img-dims": 1
-          }
-         }
-        }
-       }
-      }
-     },
-     "components": {
-      "app": {
-       "avatar.tsx": {
-        "img-dims": 1
-       }
-      },
-      "client": {
-       "piece-frame.tsx": {
-        "img-dims": 1
-       },
-       "preview-viewer.tsx": {
-        "img-dims": 1,
-        "img-alt": 1
-       }
-      },
-      "shell.tsx": {
-       "outline-none": 1
-      }
-     }
-    }
-   }
-  },
   "lab": {
    "cap-a11y": {
     "src": {

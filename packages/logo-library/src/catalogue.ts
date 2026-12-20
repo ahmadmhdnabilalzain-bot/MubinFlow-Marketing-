@@ -1,5 +1,6 @@
 // Every logo of the library, in one list, and the lookups over it.
 import { marketingLogoSvgOf } from "./build";
+import { BAN_TAGS } from "./ban-tags";
 import { KIT_LOGOS } from "./marks-kit";
 import { MARKETING_LOGO_META } from "./meta";
 import { BRUSH } from "./marks-brush";
@@ -19,15 +20,17 @@ const MARKS = [...RADIAL, ...STROKE, ...TILE_A, ...TILE_B, ...SOLID,
 export const MARKETING_LOGOS: MarketingLogo[] = MARKS.map((m) => {
   const meta = MARKETING_LOGO_META[m.id];
   if (!meta) throw new Error(`logo ${m.id} has no row in meta.ts`);
-  return { ...m, ...meta };
+  return { ...m, ...meta,
+    tags: [...meta.tags, ...(BAN_TAGS[m.id] ?? [])] };
 });
 
 /** Marks drawn for the kit: beside the catalogue's 75, not among them. */
-export const MARKETING_KIT_LOGOS: MarketingLogo[] = KIT_LOGOS;
+export const MARKETING_KIT_LOGOS: MarketingLogo[] = KIT_LOGOS.map((l) => ({
+  ...l, tags: [...l.tags, ...(BAN_TAGS[l.id] ?? [])] }));
 
 export const marketingLogo = (id: string): MarketingLogo => {
   const l = MARKETING_LOGOS.find((x) => x.id === id)
-    ?? KIT_LOGOS.find((x) => x.id === id);
+    ?? MARKETING_KIT_LOGOS.find((x) => x.id === id);
   if (!l) throw new Error(`no logo "${id}" in the library`);
   return l;
 };

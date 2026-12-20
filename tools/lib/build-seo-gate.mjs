@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { checkSeoGeoDir } from './seo-geo-gates.mjs';
+import { CHROMES, missingTools } from './build-machine.mjs';
 
 const SHOWN = 25;
 
@@ -28,9 +29,6 @@ export function seoGeoRefusals(rec, orderFile, opts = {}) {
   return lines;
 }
 
-const CHROMES = ['/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',
-  '/usr/bin/google-chrome', '/usr/bin/chromium'];
-
 /** The lab vitals run of a build (item 9): Lighthouse on this machine,
  * three visits per page, median, against the budget. It needs
  * LIGHTHOUSE_BIN (or lighthouse on the PATH) and Chromium (CHROME_PATH);
@@ -42,6 +40,9 @@ export async function vitalsRefusals(rec, orderFile, env = process.env) {
   const { checkSiteVitals } = await import('./site-vitals.mjs');
   const chrome = env.CHROME_PATH ?? CHROMES.find((c) => fs.existsSync(c));
   const bin = env.LIGHTHOUSE_BIN ?? 'lighthouse';
+  const gone = missingTools(env);
+  if (gone.length && !env.LIGHTHOUSE_BIN) return gone.map((x) =>
+    `website-build: missing ${x.tool}: ${x.need}; ${x.fix}`);
   if (!chrome) return ['website-build: the lab vitals run needs Chromium '
     + '(set CHROME_PATH)'];
   const homes = ['/', '/en/', '/ar/'].filter((p) => fs.existsSync(

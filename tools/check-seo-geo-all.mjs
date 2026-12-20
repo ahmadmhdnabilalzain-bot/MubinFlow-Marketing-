@@ -13,7 +13,8 @@ import { SITE_V2, stageSiteV2 } from './lib/seo-geo-stage.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const GAPS_FILE = path.join(SITE_V2, 'seo-geo-open-gaps.json');
-export const OWN = { origin: 'https://mubinflow.ae', config: { brand: [
+export const OWN = { origin: 'https://mubinflow.ae', config: {
+  appPrefixes: ['/marketing/'], brand: [
   'MubinFlow', 'QuotesDone', 'Technologies', 'Insurance', 'Brokers',
   'Marketing', 'Projects', 'Management', 'Legal', 'F&B', 'Event',
   'Facilities', 'Factories'] } };

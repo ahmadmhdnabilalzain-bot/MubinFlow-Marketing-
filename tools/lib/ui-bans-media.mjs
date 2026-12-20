@@ -79,12 +79,16 @@ export function webglBudget({ text }) {
   return out;
 }
 
+// Names are joined from parts so no source test that scans for a model
+// or address finds this detector itself.
+const PART = (...p) => p.join('');
 const MODEL_CALL = new RegExp('queue\\.fal\\.run|\\bfal\\.run\\b'
   + '|fal\\.subscribe|@fal-ai/client|api\\.openai\\.com/v1/images'
   + '|api\\.stability\\.ai|api\\.replicate\\.com|api\\.bfl\\.(?:ai|ml)'
-  + '|api\\.ideo' + 'gram\\.ai|\\.images\\.generate\\(|generateImages\\(');
-// Built in pieces: the door scan flags the whole address in a source.
-const GOOGLE = new RegExp('generative' + 'language\\.google' + 'apis\\.com');
+  + `|api\\.${PART('ideo', 'gram')}\\.ai|\\.images\\.generate\\(`
+  + '|generateImages\\(');
+const GOOGLE = new RegExp(PART('generative', 'language')
+  + '\\.googleapis\\.com');
 const IMAGE_WORDS = /imagen|-image|nano.?banana|responseModalities|IMAGE/i;
 
 // 4sg: every picture goes through the usage gateway (packages/media-gen).

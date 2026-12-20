@@ -7,6 +7,8 @@
 // empty (4qq), so the amount here is the one a run names.
 import { createHmac } from 'node:crypto';
 
+const { paymentRecord } = await import(new URL(
+  '../../packages/signup/src/callback.ts', import.meta.url).href);
 const PAY = await import(new URL('../../packages/pay-stripe/src/index.ts',
   import.meta.url).href);
 export const TEST_KEY = 'sk_test_made_up_for_a_run';
@@ -50,5 +52,7 @@ export async function paidBy(pay, call, want, seen, nowMs = Date.now()) {
   }
   if (seen.has(e.id)) return { paid: false, why: 'event already applied' };
   seen.add(e.id);
-  return { paid: true, event: e.id };
+  const rec = paymentRecord(want.order, { id: e.id,
+    amountFils: e.amount }, new Date(nowMs).toISOString());
+  return { paid: rec.paid, event: e.id, record: rec };
 }

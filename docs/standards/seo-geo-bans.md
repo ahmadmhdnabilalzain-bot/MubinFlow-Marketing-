@@ -423,8 +423,10 @@ node tools/check-seo-geo.mjs <site folder or https address>
 - `--brand`: Latin names the brand keeps inside Arabic text (4sv).
   `--preview`: the address is a preview or staging copy, so every page
   must carry noindex (item 10). Config keys: `origin`, `brand`,
-  `preview`, `lighthouse`, `allowNosnippet` and `allowCurrency` (only
-  where the client asked, ruling 7 and 4fq), `now` (a test's clock).
+  `preview`, `lighthouse`, `appPrefixes` (links into the client app, not
+  part of the static build, skipped by item 98), `allowNosnippet` and
+  `allowCurrency` (only where the client asked, ruling 7 and 4fq), `now`
+  (a test's clock).
 - Exit 1 on any failed gate. A named gap is printed and does not fail.
 - A built job site lives in `jobs/<job>/build`; a website-build record
   names it as `buildDir` (relative to the order file) and may name

@@ -26,19 +26,20 @@ const at = "2026-12-07T09:00:00.000Z";
 describe("a verified payment", () => {
   it("is put on the order once, however often it is told", async () => {
     const db = await dbOf(), { dir, f } = orderIn();
-    const e = { client: "c1", order: "c1", event: "evt_1", at };
+    const e = { client: "c1", order: "c1", at,
+      event: { id: "evt_1", amountFils: 100 } };
     expect(await recordVerifiedPayment(db, e)).toBe(true);
     expect(await recordVerifiedPayment(db, e)).toBe(false);
     expect(await applyPayments(db, filesIn(dir))).toEqual(["c1"]);
     expect(await applyPayments(db, filesIn(dir))).toEqual([]);
     const o = JSON.parse(fs.readFileSync(f, "utf8"));
     expect(o.payments).toEqual([{ order: "o1", paid: true,
-      event: "evt_1", at }]);
+      event: { id: "evt_1", amount: 100, currency: "AED", at } }]);
   });
   it("another client's order is never touched", async () => {
     const db = await dbOf(), { dir, f } = orderIn();
     await recordVerifiedPayment(db, { client: "c2", order: "c2",
-      event: "evt_2", at });
+      event: { id: "evt_2", amountFils: 100 }, at });
     expect(await applyPayments(db, filesIn(dir))).toEqual([]);
     expect(JSON.parse(fs.readFileSync(f, "utf8")).payments).toBeUndefined();
   });
@@ -57,7 +58,7 @@ describe("a real order id, which is never the client's id", () => {
       "ro2-"));
     const f = put(dir, "c1", "order.json", { orderId: REAL });
     await recordVerifiedPayment(db, { client: "c1", order: REAL,
-      event: "evt_9", at });
+      event: { id: "evt_9", amountFils: 100 }, at });
     expect(await applyPayments(db, filesIn(dir))).toEqual(["c1"]);
     const o = JSON.parse(fs.readFileSync(f, "utf8"));
     expect(o.payments[0]).toMatchObject({ order: REAL, paid: true });
@@ -68,7 +69,7 @@ describe("a real order id, which is never the client's id", () => {
         "ro3-"));
       const f = put(dir, "c1", "order.json", { job: "client" });
       await recordVerifiedPayment(db, { client: "c1", order: REAL,
-        event: "evt_10", at });
+        event: { id: "evt_10", amountFils: 100 }, at });
       await applyPayments(db, filesIn(dir));
       const o = JSON.parse(fs.readFileSync(f, "utf8"));
       expect(o).toMatchObject({ orderId: REAL });
@@ -79,7 +80,7 @@ describe("a real order id, which is never the client's id", () => {
       "ro4-"));
     const f = put(dir, "c1", "order.json", { orderId: "ord_other" });
     await recordVerifiedPayment(db, { client: "c1", order: REAL,
-      event: "evt_11", at });
+      event: { id: "evt_11", amountFils: 100 }, at });
     expect(await applyPayments(db, filesIn(dir))).toEqual([]);
     expect(JSON.parse(fs.readFileSync(f, "utf8")).payments).toBeUndefined();
   });
