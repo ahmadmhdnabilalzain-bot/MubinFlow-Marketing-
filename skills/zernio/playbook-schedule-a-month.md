@@ -4,10 +4,12 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A client bought scheduling (or all in one) and has signed-off
-content (LEDGER 4gq). The social media manager owns the plan and the
-grid; this playbook is the Zernio side of it. Everything the agency
-posts is released by the client first.
+A client on the content creation and scheduling service (4 or 7
+pieces a week, LEDGER 4uk) has signed-off pieces and has connected
+its accounts. The social media manager owns the plan and the grid;
+this playbook is the Zernio side of it. Everything the agency posts
+is released by the client first, or by 48 hours of silence (4ry).
+Each piece is also queued as a story.
 
 ## Inputs
 
@@ -75,10 +77,9 @@ analytics; the workspace's account count (for cost).
   missed.
 - The client's file fails the check: send back with reason and date;
   never post an unchecked file.
-- A comment, message or boost request: comments and messages are
-  answered only if the client said yes (4hr), within the client's
-  confirmed reply sheet ([comments](comments-api.md)); boosts belong to
-  campaigns.
+- A comment, message or boost request: not part of this service.
+  Replies and boosts belong to the ads management service (4uo); see
+  [comments](comments-api.md) for how that service reads them.
 
 ## Choosing
 

@@ -1,5 +1,7 @@
 # Playbook: answer questions
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 A comment or message that asks for a fact: hours, place, delivery,

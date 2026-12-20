@@ -1,5 +1,7 @@
 # Community craft, sixth wave: index (unit M11)
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Read this file to find the right method. Sources are tagged S11000 to
 S11003 in [sources](../../sources.md); paid tools are marked "needs the
 owner". Older files stay in [SKILL.md](../../SKILL.md).

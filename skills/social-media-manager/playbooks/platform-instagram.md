@@ -172,8 +172,8 @@ Each value below was read again on the Help page named; the figures in
 3. Test risky or new formats as trial reels first. [S66]
 4. Write alt text and a caption with the target keyword in the first
    sentence; put hashtags last, within the limit.
-5. Publish; check the first 30 minutes; reply to every comment in the
-   first hour on posts that carry a question [judgment].
+5. Publish; check the first 30 minutes; a reply to a comment is the ads
+   management service's work (4uo), not this service's [judgment].
 6. Log the post. After 24 hours read reach, saves and shares.
 
 ## Decision points

@@ -6,7 +6,7 @@ Verified: 2026-12-14
 
 When the service needs the account's own best hours after four weeks
 (the peak-time method), the monthly posted-against-planned check, or
-the campaigns package's before-and-after numbers.
+the ads management service's before-and-after numbers.
 
 ## Map
 

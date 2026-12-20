@@ -11,7 +11,9 @@ goal when the goal is bookings; read it as a signal that content lands.
 - Ask a question the audience can answer in one line; limit: generic
   questions ("thoughts?") draw empty replies.
 - Reply to every comment in the first hour on important posts; limit:
-  scales poorly; use it for pillar posts only [judgment].
+  scales poorly; use it for pillar posts only; the client does it or
+  the ads management service (4uo), never the content service
+  [judgment].
 - Pin the best comment; limit: only for good ones.
 - Ask for a save or share when the post is a checklist or a guide, in
   words that state the benefit ("save this for your next service");

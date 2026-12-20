@@ -1,5 +1,7 @@
 # Worked replies: Tharwa Advisory
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Tharwa Advisory (fictional) posts on LinkedIn and Instagram, in English
 with some Arabic. Voice: formal, exact, no emoji, no tax opinion in
 public. The client's managing partner approves anything that touches advice. The

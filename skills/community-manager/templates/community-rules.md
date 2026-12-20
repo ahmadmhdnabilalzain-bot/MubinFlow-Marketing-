@@ -1,5 +1,7 @@
 # Template: community-rules
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Produced by you for each client and revised each quarter. The Account
 Manager signs it off, the Arabic Editor reviews it, the client's named
 approver approves it and releases it. When the client has

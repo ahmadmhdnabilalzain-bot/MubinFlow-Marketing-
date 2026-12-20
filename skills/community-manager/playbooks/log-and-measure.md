@@ -1,5 +1,7 @@
 # Playbook: log and measure
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 Every item as it is handled (the log row), and the close of each week

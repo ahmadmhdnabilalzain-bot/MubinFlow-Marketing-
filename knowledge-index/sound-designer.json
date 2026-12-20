@@ -17,15 +17,14 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"208faa933f",
+   "hash":"4b1626f357",
    "tags":[
-   "rounds","hours","client","never","revisions","work","director",
-   "owner"
+   "rounds","hours","client","never","work","director","owner","refund"
   ],"sections":[
    [1,1,"Owner terms for sound work"],
    [13,2,"The terms"],
-   [39,2,"For sound"],
-   [57,2,"Worked case (invented)"]
+   [38,2,"For sound"],
+   [56,2,"Worked case (invented)"]
   ]},
   {"file":
    "sources.md",

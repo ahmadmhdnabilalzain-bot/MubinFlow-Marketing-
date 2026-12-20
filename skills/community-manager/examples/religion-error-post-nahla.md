@@ -1,5 +1,7 @@
 # Worked example: Sakan Mattresses, a call to prayer under a sale reel
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Sakan Mattresses (fictional) sells beds and pillows. The client chose
 that the agents reply inside released rules. Thursday, 23:10; the Arabic
 Editor is off until 09:00. A reel uses a recording of the call to prayer

@@ -1,5 +1,7 @@
 # Writing to families and the affected: the script
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when people who may have a loved one in an incident write to the

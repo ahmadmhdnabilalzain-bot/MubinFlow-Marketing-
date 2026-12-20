@@ -42,7 +42,8 @@ Calendar, reels and photos, community rules.
    community, ad vehicle. Done when it is written.
 2. Post three times a week [judgment]: one reel, one photo or text post
    with a local angle, one event or offer. Done when scheduled.
-3. Reply to comments within the window in `community-rules`.
+3. Replies to comments belong to the ads management service (4uo), in
+   the window in `community-rules`; the content service sends none.
 4. Use the Page inbox for service; see
    [inbox and DMs](inbox-and-dms.md).
 5. Log.

@@ -1,5 +1,7 @@
 # Playbook: triage the shift
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 The start of every duty period, and again at the evening peak. Output:

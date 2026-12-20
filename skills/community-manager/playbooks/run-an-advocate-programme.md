@@ -1,5 +1,7 @@
 # Playbook: run an advocate programme
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 The same people thank, answer other customers, tag the brand or write

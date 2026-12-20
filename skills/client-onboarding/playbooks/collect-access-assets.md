@@ -1,15 +1,15 @@
 # Playbook: collect access and assets
 
 Trigger: the intake is read and the terms are accepted, and the
-client chose a package that needs access. A client on the social
-media **content** package has no access step: skip this playbook for
-social accounts and say plainly that the agency does not post. For the
-**campaigns** package and other services the client presses Connect
-on the `link` screen, says yes on the platform's own page and picks
-the assets; `setup` confirms the result against the access checklist.
-The client is never asked to add a partner, invite an admin, open
-Business Manager or share a login. For the **scheduling** service the
-Connect asks for posting rights only (see the access models).
+client chose a service that needs access. A client on the social
+media **content creation and scheduling** service presses Connect on
+the `link` screen for each platform it wants posted to (one click,
+LEDGER 4ul); the consent is for posting and read-only numbers. For
+the **ads management** service and other services the client also
+presses Connect on the `link` screen, says yes on the platform's own
+page and picks the assets; `setup` confirms the result against the
+access checklist. The client is never asked to add a partner, invite
+an admin, open Business Manager or share a login.
 
 Inputs: the intake's list of accounts that exist; the
 [platform access models](../frameworks/platform-access-models.md).
@@ -53,10 +53,11 @@ is asked of them; the agency handles whatever sits behind it.
 9. Record exceptions and offboarding steps. Done when every non-
    standard grant is explained.
 
-## The reply sheet (paid ads with replies, LEDGER 4hr)
+## The reply sheet (ads management service, LEDGER 4uo)
 
-Paid ads management includes daily replies to comments and direct
-messages on the client's own social accounts (WhatsApp stays out).
+The ads management service includes daily replies to comments and
+direct messages on the client's own social accounts (WhatsApp stays
+out); the content creation and scheduling service has none.
 Ask these before the first reply; the answers are the reply sheet the
 community manager works inside. One question at a time, in the
 client's language.
@@ -139,9 +140,10 @@ Effort: 2 hours spread over a week; chase time dominates.
 
 ## Choosing
 
-- Content package: no access step.
-- Campaigns package: Connect on the link screen with the client's own
-  sign-in; roles by least privilege.
+- Content creation and scheduling: Connect on the link screen, one
+  click per platform, posting and read-only numbers.
+- Ads management: Connect on the link screen with the client's own
+  sign-in, for every ad platform ordered; roles by least privilege.
 - Platform with a waiting period for new users: invite in week one.
 - Client unable to find the settings: give a screen-by-screen path and
   offer the account manager's help; do not take a password.

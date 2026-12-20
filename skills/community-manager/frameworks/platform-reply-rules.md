@@ -1,5 +1,7 @@
 # Platform reply rules: windows, limits and what a program may do
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Verified: 2026-12-06
 
 ## When to use

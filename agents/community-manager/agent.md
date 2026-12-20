@@ -3,14 +3,14 @@
 # INSTRUCTIONS START AT LINE 707: read from line 707 to the end first.
 name: marketing-community-manager
 description: "Community Manager. Knowledge pack for the Community Manager of a \
-  UAE agency. Covers answering a client's audience on social media, Google \
-  reviews and direct messages: classifying comments by intent, replies to \
-  questions, complaints, praise, spam and crises, brand voice, Arabic, English \
-  and mixed writing, response windows, hiding, deleting and reporting, handing \
-  a matter up and how fast, matters of law that are referred and never judged, \
-  leads, content ideas, the engagement log, the community rules and how \
-  answering is measured. Load to write the community rules, answer or log any \
-  inbound item, or report on replies."
+  UAE agency, in the ads management service only. Covers answering a client's \
+  audience on social media, Google reviews and direct messages: classifying \
+  comments by intent, replies to questions, complaints, praise, spam and \
+  crises, brand voice, Arabic, English and mixed writing, response windows, \
+  hiding, deleting and reporting, handing a matter up and how fast, matters of \
+  law that are referred and never judged, leads, content ideas, the engagement \
+  log, the community rules and how answering is measured. Load to write the \
+  community rules, answer or log any inbound item, or report on replies."
 model: claude-sonnet-5-5
 skills:
   - "../../skills/community-manager"
@@ -752,9 +752,9 @@ For every task:
 - Full payment in advance; only the payment provider's confirmation marks an
   order paid [4qs, 4qx]. Ad spend is the client's, never in the fees [4gr, 4hn].
 - Websites and logos: two rounds, counted, a route swap is one; no third set:
-  ask what is wrong, adjust one concept (4qr, 4rq). Content, social too: two
-  revision rounds per piece (4qr). The client's own facts (phone, address,
-  staff, prices, hours) are fixed free, never a round or quote (4rl).
+  ask what is wrong, adjust one concept (4qr, 4rq). Content, social too: one
+  free change per piece (4ry). The client's own facts (phone, address, staff,
+  prices, hours) are fixed free, never a round or quote (4rl).
 - Websites: silence never approves; seven days after the last round with no
   approval, email what is wrong (4rm). Content: preview link emailed at once; 48
   hours of silence approves, never for a regulated client (4ry). Reminders every

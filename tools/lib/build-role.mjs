@@ -250,7 +250,7 @@ const OWNER_RULES = [
     + ' [4gr, 4hn].',
   'Websites and logos: two rounds, counted, a route swap is one; no third set:'
     + ' ask what is wrong, adjust one concept (4qr, 4rq). Content, social too:'
-    + ' two revision rounds per piece (4qr). The client\'s own facts (phone,'
+    + ' one free change per piece (4ry). The client\'s own facts (phone,'
     + ' address, staff, prices, hours) are fixed free, never a round or quote'
     + ' (4rl).',
   'Websites: silence never approves; seven days after the last round with no'
@@ -314,8 +314,7 @@ const OWNER_TERMS = [
    'Websites and logos get two revision rounds (4qr), told up front and'
      + ' counted; a swap to'
      + ' another logo route counts as one. Content pieces, social included,'
-     + ' get two revision rounds per piece (4qr), the preview mailed at once'
-     + ' (4ry). Feedback must be specific and'
+     + ' get one free change per piece (4ry). Feedback must be specific and'
      + ' workable, inside the signed brief; a vague point goes back for'
      + ' clarification before a round starts.'],
   ['No further round',

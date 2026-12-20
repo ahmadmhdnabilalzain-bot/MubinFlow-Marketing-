@@ -1,5 +1,7 @@
 # Worked case: Zahra Home, a surge after a product fault
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Invented client, a small-appliance brand in Sharjah. A batch of kettles
 with a loose lid is recalled at 10:00. By 11:00, 30 mentions arrive.
 Method: [intent classes](../frameworks/intent-classes.md), "A copied

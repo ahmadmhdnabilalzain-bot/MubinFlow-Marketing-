@@ -70,4 +70,5 @@ export {
 } from "./schedule-ports";
 export { postHandler as schedulePostHandler } from "./schedule-post-handler";
 export type { SchedulePorts } from "./schedule-order";
+export { scheduleOrderJobs } from "./schedule-order";
 export { openScheduling } from "./schedule-machine";

@@ -215,7 +215,8 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
         campaign: r.campaign, periodStart: r.periodStart,
         periodDays: r.periodDays, silenceHours: rules.silenceHours,
         agencyAccountIds: d.settings.agencyAccountIds,
-        ...(shut ? { closed: true } : {}) };
+        ...(shut ? { closed: true } : {}),
+        ...(form ? {} : { noForm: true }) };
     },
     content: async (client, order) => content(d, await need(client, order),
       client),

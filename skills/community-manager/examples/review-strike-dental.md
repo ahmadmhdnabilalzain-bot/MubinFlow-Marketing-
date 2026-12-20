@@ -1,5 +1,7 @@
 # Worked case: Lulu Smile Dental, a wait and a rude-reception review
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Invented client, a dental clinic in Ajman. Method:
 [clinic review replies](../frameworks/clinic-review-replies.md),
 section "Strike the reviewer's own account".

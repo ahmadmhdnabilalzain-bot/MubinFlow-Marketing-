@@ -75,7 +75,7 @@ TikTok leg in v2 [S26]. Prevents: duplicates.
 After four weeks, `GET /v1/analytics/best-time` plus the account's
 own metrics set the next month's slots; move a slot only on a 20 per
 cent gain over five posts [S34][judgment]. Needs the `analytics`
-scope; ask for it at intake with the client's yes.
+scope; ask for it at intake; it is read-only.
 
 ## Build order
 

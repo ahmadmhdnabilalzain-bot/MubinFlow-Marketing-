@@ -1,5 +1,7 @@
 # Playbook: pass a matter up
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 An item that is not yours to answer: law, health, money, safety, press, a

@@ -1,5 +1,7 @@
 # A small cover budget and the figure you can stand behind
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when a client funds a few hours of cover a week and asks for a

@@ -41,7 +41,7 @@
    "website"
   ],
   "community-manager": [
-   "organic-social"
+   "paid-social"
   ],
   "compliance": "all",
   "compositor": [
@@ -235,7 +235,8 @@
    "website"
   ],
   "zernio": [
-   "organic-social"
+   "organic-social",
+   "paid-social"
   ]
  }
 }

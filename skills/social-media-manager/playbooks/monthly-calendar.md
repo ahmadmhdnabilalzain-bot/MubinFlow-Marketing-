@@ -3,7 +3,7 @@
 ## Trigger
 
 Once per order for a social-media client: the calendar is planned
-for the package ordered (package sizes wait for prices; work is per
+for the package ordered (4 or 7 pieces a week, 4uk; work is per
 order, 4nr). It runs when the `marketing-strategy`,
 `content-pillars` and `brand-guidelines` are signed, and nothing is
 generated for it. A later order, or a campaign added, runs it again.
@@ -76,23 +76,24 @@ approved offers and events, `copy-deliverable` and
     video work from the calendar rows: each series is briefed once,
     as a recipe, then per episode.
 
-## The two packages: 16 and 24 pieces
+## The two packages: 4 and 7 pieces a week
 
-A package client buys a count, and the calendar fills it exactly.
-Choose from the account's sizing; never plan more than it gives. A
-period is four weeks. Plan the 24-piece period once; package 1 is a
-subset of its rows, never planned again.
+A package client buys a weekly count (LEDGER 4uk), and the calendar
+fills it exactly. Choose from the account's sizing; never plan more
+than it gives. A period is four weeks. Plan the 7-a-week period once;
+package 1 is a subset of its rows, never planned again.
 
-| Package | Each week | Pieces | Posts | Carousels | Motion | Cinematic |
-|---|---|---|---|---|---|---|
-| 1 | post, carousel, motion reel, cinematic reel | 16 | 4 | 4 | 4 | 4 |
-| 2 | post, carousel, 2 motion reels, 2 cinematic | 24 | 4 | 4 | 8 | 8 |
+| Package | Each week | Pieces a week | Static | Carousels | Reels |
+|---|---|---|---|---|---|
+| 1 (AED 5,000) | 1 static, 1 carousel, 2 reels | 4 | 1 | 1 | 2 |
+| 2 (AED 8,000) | 2 static, 2 carousels, 3 reels | 7 | 2 | 2 | 3 |
 
-A reel is motion graphics or cinematic generated footage, as the
-package says. Mark each row with the package that holds it (package 2
-only, or both), keeping package 1's weekly mix.
-Each row of the sum equals the package count. Stories and replies are
-extra and are not counted in the package.
+A reel is motion graphics, realistic footage or a mix, as the client
+chose in the briefing. Mark each row with the package that holds it
+(package 2 only, or both), keeping package 1's weekly mix. Each row of
+the sum equals the package count. Every piece, posts included, is also
+shared as a story; the story is not counted in the package. Replies to
+comments and DMs belong to the ads management service, not here.
 
 1. Start from the [social study](social-study.md) and the stored
    category list: fill the gaps they found; the bar for each type is

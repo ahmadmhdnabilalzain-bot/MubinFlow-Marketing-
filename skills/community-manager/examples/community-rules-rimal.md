@@ -1,5 +1,7 @@
 # Community rules (`community-rules`)
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2027-03-01
 - Author: `community-manager`

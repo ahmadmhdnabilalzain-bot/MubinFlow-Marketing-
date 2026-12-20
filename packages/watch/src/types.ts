@@ -50,6 +50,11 @@ export type ReadState = "done" | "pending" | "failed" | "not-connected";
 export type ReadRow = { client: string; day: string; state: ReadState;
   at: string | null };
 
+/** An order held by the service itself, with its reason (not a queue
+ * unit): one row for the owner's Health view. */
+export type HeldOrder = { client: string; unit: string; why: string;
+  since: string };
+
 export type HealthSnapshot = {
   at: string;
   queue: QueueRow[];
@@ -58,6 +63,8 @@ export type HealthSnapshot = {
   lastHour: { finished: number; failed: number };
   /** Every failure of the last day. */
   failures: Failure[];
+  /** Orders the service holds, counted in `runs.held` as well. */
+  heldOrders?: HeldOrder[];
   vendors: VendorRow[];
   costByClient: CostRow[];
   costByVendor: CostRow[];

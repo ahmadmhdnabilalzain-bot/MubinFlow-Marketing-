@@ -1,5 +1,7 @@
 # Measuring answers: what the log must show and what it means
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when closing the week and when a client asks "is the community

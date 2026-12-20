@@ -1,5 +1,7 @@
 # Playbook: reply to Google reviews
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 A new review on a Google Business Profile or another review site the

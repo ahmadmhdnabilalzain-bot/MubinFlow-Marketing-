@@ -1,5 +1,7 @@
 # Who is a patient? Third parties, partners and "is she your patient"
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when someone asks a clinic page, in public or private, to confirm

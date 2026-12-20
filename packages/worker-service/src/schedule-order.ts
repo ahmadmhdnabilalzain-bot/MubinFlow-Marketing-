@@ -26,6 +26,9 @@ import { syncPosts } from "./schedule-send";
 import * as say from "./schedule-order-texts";
 
 export * from "./schedule-core";
+
+export const HOLDS = "schedule-hold";
+export const NO_FORM = "no social form on the order";
 export { runPostUnit } from "./schedule-send";
 
 /** Posting accounts the client linked; one on a platform asked for. */
@@ -156,6 +159,16 @@ const STEPS: [Step, (r: Run) => Promise<"next" | "wait">][] = [
   ["link", link], ["calendar", calendar], ["approve", approve],
   ["post", post], ["campaign", campaign], ["monitor", monitor]];
 
+/** No social form on the order: no platform and no handle is known, so
+ * nothing is linked, planned or posted. The refusal is named and filed
+ * for the owner's list, as a held website order is (`held`). */
+async function noForm(e: JobEnv, job: string, key: string, at: string):
+  Promise<JobRan> {
+  const was = await e.records.get<{ since: string }>(HOLDS, key);
+  await e.records.put(HOLDS, key, { why: NO_FORM, since: was?.since ?? at });
+  return { job, slot: NO_FORM, state: "held" };
+}
+
 async function one(e: JobEnv, p: SchedulePorts, client: string,
   order: string, at: string): Promise<JobRan | null> {
   const job = `schedule-order:${order}`;
@@ -168,6 +181,11 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
   }
   if (cfg.closed) return null;
   const key = `${client}/${order}`;
+  if (cfg.noForm) return noForm(e, job, key, at);
+  const hold = await e.records.get<{ why: string; since: string;
+    cleared?: string }>(HOLDS, key);
+  if (hold && !hold.cleared) await e.records.put(HOLDS, key,
+    { ...hold, cleared: at });
   const s = await e.records.get<ScheduleState>(COLL, key) ?? fresh(at);
   s.shown ??= {};
   const r: Run = { e, p, client, order, at, cfg, s };

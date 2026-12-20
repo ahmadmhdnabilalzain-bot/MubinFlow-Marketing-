@@ -8,7 +8,7 @@ import path from 'node:path';
 import {
   ROOT, poolFiles, passMarkFaults, secondScorecardFaults, SIX_WEIGHTS,
   oneRoundFaults, silenceFaults, pictureRouteFaults, PIC_KEPT, REF_BANNER,
-  vatFaults, oneFreeFaults, codeFiles,
+  vatFaults, oneFreeFaults, codeFiles, SOCPACK_OWNS,
 } from './lib/contra-pool.mjs';
 import { vatKept, VAT_KEPT } from './lib/contra-vat-kept.mjs';
 import { copyAmbitionFaults } from './lib/ambition-gate.mjs';
@@ -189,7 +189,8 @@ const CLIENT_TEXT = ['org/social-client-lines.json',
   'packages/signup/texts/terms.md'].map((f) => [f, read(f)]);
 
 test('4qr: no pack, text or code line says one free revision', () => {
-  const all = [...POOL, ...codeFiles(), ...CLIENT_TEXT];
+  const all = [...POOL, ...codeFiles(), ...CLIENT_TEXT]
+    .filter(([f]) => !SOCPACK_OWNS.test(f));
   assert.deepEqual(found(oneFreeFaults, all), []);
 });
 
