@@ -85,7 +85,7 @@ describe("SOC-07: facts come from the sign-up book and the brief", () => {
     expect(k.calls.make).toBe(1);
     const rec = pgRecords(w.h.db, w.h.time.iso);
     expect((await rec.list<{ pieces: unknown[] }>("social-order"))[0]!
-      .value.pieces.length).toBe(12);
+      .value.pieces.length).toBe(8);
     await w.h.close();
   }, 60_000);
 });
@@ -116,7 +116,9 @@ describe("the order's form sets the size of the package", () => {
     + "the smallest package of the book", async () => {
     const w = await world({ pay: true });
     const p = socialBookPorts(w.h);
-    expect((await p.facts(CLIENT, w.order)).count).toBe(12);
+    // a social order is a month in full whatever days came with it
+    // (4uo): 2026-12-20 to 2027-01-19, 31 days; twice a week is 8 (4ci)
+    expect((await p.facts(CLIENT, w.order)).count).toBe(8);
     const rec = pgRecords(w.h.db, w.h.time.iso);
     const put = (pkg: number) => rec.put("social-form",
       `${CLIENT}/${w.order}`, { platforms: [{ platform: "instagram",
@@ -124,9 +126,9 @@ describe("the order's form sets the size of the package", () => {
         music: "calm", voiceover: { voice: "female", language: "ar",
           dialect: "Lebanese" } } });
     await put(1);
-    expect((await p.facts(CLIENT, w.order)).count).toBe(25);
+    expect((await p.facts(CLIENT, w.order)).count).toBe(17);
     await put(2);
-    expect((await p.facts(CLIENT, w.order)).count).toBe(45);
+    expect((await p.facts(CLIENT, w.order)).count).toBe(31);
     await w.h.close();
   }, 60_000);
 });
