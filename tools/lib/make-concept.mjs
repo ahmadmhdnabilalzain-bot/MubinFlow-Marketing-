@@ -94,13 +94,14 @@ export function conceptsOf(m, run, brand, rule) {
     - spare.length) };
 }
 
-/** The concept review of our own site, awaiting the owner's go. */
+/** The concept review of our own site: the creative director signs it
+ * off (LEDGER 4qp); no person of ours sees or approves it. */
 export const reviewOf = (bench, distinct) => ({ job: 'agency-only',
-  awaitingGo: true, bench, ...(distinct ? { distinct } : {}) });
+  bench, ...(distinct ? { distinct } : {}) });
 
 export { keptProblems };
 
-/** Every gate of the flow on a made document (awaiting the owner's go),
+/** Every gate of the flow on a made document (awaiting the sign-off),
  * as `step` would apply them. [] when it stands. */
 export function docProblems(body, order, suite) {
   const approved = list(body?.landingConcepts).filter((c) =>

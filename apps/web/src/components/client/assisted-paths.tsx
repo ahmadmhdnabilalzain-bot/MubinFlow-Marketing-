@@ -9,7 +9,6 @@ import {
   keepLogin, sendCode, startAssisted,
 } from "../../app/client/job/[job]/actions";
 import type { JobView } from "../../server/data/mine-job";
-import { operatorUi } from "../../server/flags";
 import { AutoRefresh } from "./auto-refresh";
 import { Button } from "../ui/button";
 import { Field, Input } from "./form";
@@ -40,7 +39,7 @@ export async function AssistedPaths({ v, job }: { v: JobView;
         </Field><Button>{t("codeSend")}</Button></form></> : null}
       {st?.report ? <p data-testid="assisted-report">{st.report.passed
         ? t("done", { n: st.report.recordsAdded })
-        : operatorUi() ? t("stopped") : agent("stopped")}{" "}
+        : agent("stopped")}{" "}
         {t("changePassword")}</p> : null}
       {!st || st.state === "stopped" ? <form action={keepLogin}
         data-testid="login-form" className="grid gap-3">{hidden}

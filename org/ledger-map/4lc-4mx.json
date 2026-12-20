@@ -1205,7 +1205,6 @@
    "tools/lib/preview-flow.mjs",
    "tools/lib/make-preview.mjs",
    "tools/lib/brand-source.mjs",
-   "tools/lib/concept-show.mjs",
    "test: 4qf: a judge fail remakes once with the whole verdict, then holds"
   ],
   "why": "coded preview page replaced by one image per concept (4qf)"
@@ -1309,11 +1308,14 @@
   "evidence": [
    "tools/no-person-waits.test.mjs",
    "tools/released-by.test.mjs",
-   "test: 4qp planted violations are caught (the check can fail)"
+   "test: 4qp planted violations are caught (the check can fail)",
+   "test: 4qp: no client order step is named for a person of ours",
+   "test: 4qp: the website flow holds no state for a person of ours",
+   "test: 4qp: planted owner steps and held states are caught"
   ],
   "why": "owner: no person from our side in any order step",
   "fix": [
-   "Open: timed runner and some operator notices."
+   "Open: timed runner; our own site pick still names the owner."
   ]
  },
  {

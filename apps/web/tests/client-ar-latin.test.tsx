@@ -184,7 +184,6 @@ describe("every client screen in Arabic holds no English sentence", () => {
   beforeEach(() => {
     hoisted.lang.value = "ar";
     vi.stubEnv("MARKETING_PAYMENTS", "0");
-    vi.stubEnv("MARKETING_OPERATOR_UI", "0");
   });
   afterEach(() => { vi.unstubAllEnvs(); });
   it.each(Object.keys(screens))("%s", async (name) => {

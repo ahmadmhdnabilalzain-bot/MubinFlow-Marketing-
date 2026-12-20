@@ -177,7 +177,7 @@ export function createService(o: ServiceOptions) {
     });
     if (r.work.agent.length === 0) {
       await keep.client(client, now.at, { state: "idle", why: r.work.waiting
-        .length > 0 ? "waiting for a person" : "nothing is open",
+        .length > 0 ? "waiting for the client" : "nothing is open",
       open: 0 });
       return undefined;
     }

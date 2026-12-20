@@ -4,8 +4,8 @@ import { policy } from "../src/proxy";
 
 describe("where the language switch returns to", () => {
   it("keeps a path inside the application", () => {
-    expect(safePath("/operator")).toBe("/operator");
-    expect(safePath("/operator/x?a=1")).toBe("/operator/x?a=1");
+    expect(safePath("/owner")).toBe("/owner");
+    expect(safePath("/owner/x?a=1")).toBe("/owner/x?a=1");
   });
   it("refuses anything that could leave it", () => {
     for (const bad of ["//evil.example", "///x", "/\\evil.example",
