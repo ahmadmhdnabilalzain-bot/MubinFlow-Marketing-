@@ -1270,7 +1270,8 @@
     "locked": "Your concept is locked. Changes stay within it.",
     "changeLeft": "You can still change your pick: {time} left.",
     "change": "Change my pick",
-    "errLocked": "Your concept is locked. Changes stay within it."
+    "errLocked": "Your concept is locked. Changes stay within it.",
+    "errChat": "The chat is not available just now. Please try again soon."
   },
   "appBrief": {
     "title": "Your brief",
@@ -1363,5 +1364,14 @@
   "appServiceChat": {
     "soonTitle": "Not open to order yet",
     "soon": "{name} is not open to order yet. We will tell you when it is."
+  },
+  "appConceptChat": {
+    "title": "Talk to us about the ideas",
+    "lead": "Not sure yet? Tell us what you feel and we shape one idea.",
+    "agent": "Account manager",
+    "you": "You",
+    "pending": "We said back one change. Say yes if it is right.",
+    "say": "Your message",
+    "send": "Send"
   }
 }

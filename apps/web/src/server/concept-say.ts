@@ -50,9 +50,10 @@ function shownIn(body: Body):
 
 /** The client says something in the concept chat. */
 export async function conceptSay(k: HostKit, seat: Seat, client: string,
-  job: string, words: string, body: Body) {
+  job: string, words: string, body: Body, lockedTo?: string) {
   const chat = marketingConceptChat({ ports: k.ports,
     agent: await agentOf() });
   return chat.reply(client, job, words, { kind: "client",
-    id: seat.signer.userId }, shownIn(body));
+    id: seat.signer.userId }, { ...shownIn(body),
+    ...(lockedTo ? { lockedTo } : {}) });
 }

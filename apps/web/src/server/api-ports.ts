@@ -7,6 +7,8 @@ import { accountOf, historyOf, jobsOf, notesOf } from "./data/mine-api";
 import { briefOf } from "./data/mine-brief";
 import { conceptsOf, moreConcepts, pickConcept } from
   "./data/mine-concepts";
+import { conceptChatOf, sayConcepts } from
+  "./data/mine-concept-chat";
 import { moneyOf } from "./data/mine-money";
 import { questionsOf } from "./data/mine-questions";
 import { setupOf } from "./data/mine-setup";
@@ -55,6 +57,7 @@ export const apiPorts: ClientApiPorts = {
   markThreadRead: w(markThreadRead),
   notes: w(notesOf), concepts: w(conceptsOf), pickConcept: w(pickConcept),
   moreConcepts: w(moreConcepts),
+  conceptChat: w(conceptChatOf), sayConcepts: w(sayConcepts),
   brief: w(briefOf),
   ...notifyApiPorts(),
 };

@@ -87,6 +87,24 @@ export const fakePorts = (): ClientApiPorts & { said: string[];
       asked.push(c);
       return ok(true as const);
     },
+    conceptChat: async (seat, c, order) => !mine(seat, c) ? deny
+      : order !== `ord-${c}` ? { ok: false as const, code: "not-found",
+        message: "no such order" }
+        : ok({ turns: said.filter((x) => x.startsWith("concept:")).map(
+          (x) => ({ from: "client", text: x.slice(8) })),
+        pending: null }),
+    sayConcepts: async (seat, c, order, text) => {
+      if (!mine(seat, c) || seat.signer.role !== "client-owner") {
+        return deny;
+      }
+      if (order !== `ord-${c}`) {
+        return { ok: false as const, code: "not-found",
+          message: "no such order" };
+      }
+      said.push(`concept:${text}`);
+      return ok(/yes/i.test(text) ? { say: "Done.", adjustment: 1 }
+        : { say: "What is missing for you?" });
+    },
     brief: guard(() => ({ state: "ready" as const,
       make: ["A website of five pages"], pages: ["Home", "About"],
       languages: ["English", "Arabic"], vision: "A leader in its city",

@@ -3,7 +3,8 @@
 // the web pages call the same ones (LEDGER 4qu).
 import type { z } from "zod";
 import {
-  Accounts, AnswerBody, Brief, Concepts, Done, Home, Marked, Me, MessageBody,
+  Accounts, AnswerBody, Brief, ConceptChat, ConceptSaid, Concepts,
+  Done, Home, Marked, Me, MessageBody,
   Messages, MoreBody, Notes, Notifications, OrderDetail, Orders, PickBody,
   PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports,
 } from "./schemas";
@@ -18,7 +19,8 @@ const STATUS: Record<string, number> = { "wrong-role": 403,
   "not-permitted": 403, "not-found": 404, "no-job": 404,
   "bad-input": 400, "already-picked": 409, "locked": 409,
   "not-shown": 400, "unpaid": 409,
-  "already-asked": 409, "nothing-to-refuse": 409 };
+  "already-asked": 409, "nothing-to-refuse": 409,
+  "no-concepts": 409, "unavailable": 503 };
 const refuse = (r: { code: string; message: string }): Out =>
   fail(STATUS[r.code] ?? 403, r.code, r.message);
 
@@ -288,4 +290,22 @@ export const moreConcepts: H = (p, seat, input) => asClient(p, seat,
     const r = await p.moreConcepts(s, c, String(input.id ?? ""),
       b.data.why ?? "");
     return r.ok ? give(Done, { ok: true }) : refuse(r);
+  });
+
+/** The concept chat so far. */
+export const conceptChat: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const r = await p.conceptChat(s, c, String(input.id ?? ""));
+    return r.ok ? give(ConceptChat, r.value) : refuse(r);
+  });
+
+/** One word to the account manager about the concepts. */
+export const sayConcepts: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const b = MessageBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "say something");
+    const r = await p.sayConcepts(s, c, String(input.id ?? ""),
+      b.data.text);
+    return r.ok ? give(ConceptSaid, { say: r.value.say,
+      adjusted: r.value.adjustment !== undefined }) : refuse(r);
   });

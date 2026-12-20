@@ -22,8 +22,10 @@ export function takeLockedPick(file: string, rec: PickRecord | null,
 
 /** The pick records of a store: `read` is by client and job number. */
 export type PickSource = { now: () => string;
-  read(client: string, jobNumber: string): Promise<PickRecord | null> };
+  read(client: string, jobNumber: string): Promise<PickRecord | null>;
+  adjustments?(client: string, jobNumber: string):
+  Promise<import("./concept-adjust-bridge.mjs").AdjustmentRecord[]> };
 export function storePicks(store: {
   get(client: string, collection: string, key: string):
   Promise<{ ok: boolean; record?: unknown }> | Promise<unknown>;
-}, now: () => string): PickSource;
+}, now: () => string): Required<PickSource>;

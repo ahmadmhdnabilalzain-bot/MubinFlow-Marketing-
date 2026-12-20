@@ -234,3 +234,16 @@ export const Brief = z.strictObject({
 export type Brief = z.infer<typeof Brief>;
 export const MoreBody = z.strictObject({
   why: z.string().trim().max(600).optional() });
+
+/** The chat about the concepts (LEDGER 4rq): what was said, and the one
+ * adjustment said back and waiting for the client's yes. */
+export const ConceptChat = z.strictObject({
+  turns: z.array(z.strictObject({ from: z.string(), text: z.string() })),
+  pending: z.nullable(z.strictObject({ concept: z.string(),
+    change: z.string() })),
+});
+export type ConceptChat = z.infer<typeof ConceptChat>;
+/** The account manager's answer; `adjusted` when one was filed. */
+export const ConceptSaid = z.strictObject({ say: z.string(),
+  adjusted: z.boolean() });
+export type ConceptSaid = z.infer<typeof ConceptSaid>;

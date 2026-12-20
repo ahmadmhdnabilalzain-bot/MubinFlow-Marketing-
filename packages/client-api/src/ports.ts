@@ -103,6 +103,13 @@ export type ClientApiPorts = {
   /** Asks for one more set of five (once for an order). */
   moreConcepts(seat: ApiSeat, client: string, order: string,
     why: string): Rd<true>;
+  /** The concept chat so far (LEDGER 4rq). */
+  conceptChat(seat: ApiSeat, client: string, order: string): Rd<{
+    turns: { from: string; text: string }[];
+    pending: { concept: string; change: string } | null }>;
+  /** Says one thing to the account manager about the concepts. */
+  sayConcepts(seat: ApiSeat, client: string, order: string,
+    text: string): Rd<{ say: string; adjustment?: number | undefined }>;
   /** The brief as the chat holds it, in plain words. */
   brief(seat: ApiSeat, client: string): Rd<BriefRead>;
 };
