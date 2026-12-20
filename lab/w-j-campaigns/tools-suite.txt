@@ -1,47 +1,39 @@
-Tools suite, same commit base fa0981f02, run 2026-12-20T06:37:32Z
-$ node --test tools/*.test.mjs   (with this branch)
-# tests 3732
-# pass 3697
-# fail 34
-$ node --test tools/*.test.mjs   (base fa0981f02, my changes stashed)
-# tests 3732
-# pass 3697
-# fail 34
+Tools suite, run 2026-12-20T07:19:42Z
+$ node --test tools/*.test.mjs (this branch, before regenerating docs/plan/rival-gaps.md)
+# tests 3896
+# pass 3867
+# fail 28
+$ node --test tools/*.test.mjs (keen tip, detached)
+# tests 3896
+# pass 3868
+# fail 27
+New against keen: docs/plan/rival-gaps.md is the generated index (fixed by node tools/rival-gaps-index.mjs; node --test tools/rival-gaps.test.mjs passes, in checks.txt)
 
-Failing tests that fail on the base too (not this unit's): 34
-New failures against the base: 0 (comm of the two name lists is empty)
-
+Failing on keen too:
 1a: every brief but the listed old ones carries the three
+4aw: no platform scraper tool, library or live use
 4dd: no course file, digest or long quotation is in the repo
-4eh: no code reaches a paid template or asset service
 4fn: CLAUDE.md and HANDOVER.md hold the worker rules
 4ic: no TikTok data purchase or Meta set-up step in the org
-4md: no tool sends a paid call except through the gateway
 4me: no client-facing Arabic in code bypasses the gate
 4me: the queued list is the one the queue document names
-4nr: every listed exception still hits and has a reason
+4pa, 4pc: no removed model is named in a generation path
 4px: every file that asks Claude is an order call site that builds its input from the order context,
 4px: the council packet gets the order context, the study hidden on a rework
 4qt: no client-facing path offers hosting by us
-6 index links every file; one router item at the end
+4re: payment is asked only after the brief is confirmed
 6 index links every file; one router item at the end
 SEO, GEO and related: chat entry in the service map
 SEO, GEO and related: not listed as coming only
-a re-tick files nothing twice and sends the reminders once
-am-7: bold statement labels are revised once, then accepted
-am-8: a read the reviewer returns is revised and signed
-every front matter parses to the object the generator builds
-every part of the table says each row and stays within 80
-every priced service has a full-scope cost list (4hm)
+every Google call site is a picture, film or speech route
+every source that reaches a Gemini address uses the door
 logo, cards, signatures, stamps: chat entry in the service map
 logo, cards, signatures, stamps: not listed as coming only
-planted: flow.json edited by hand is stale
+no source calls a Gemini text route outside the allowed list
 social media content creation: chat entry in the service map
 social media content creation: not listed as coming only
 social scheduling and campaigns: chat entry in the service map
 social scheduling and campaigns: intake path
 social scheduling and campaigns: not listed as coming only
 the chat page offers a start for every signup service
-the files in the repository are up to date with the data
-the flow map on disk is what the code gives, with no problem
-the scan finds no call site that bypasses the door
+tools/social-order-pay.test.mjs

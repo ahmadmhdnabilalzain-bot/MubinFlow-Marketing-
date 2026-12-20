@@ -1,27 +1,24 @@
-Checks run 2026-12-20T06:44:15Z on branch claude/w-j-campaigns
-(tsc -p tsconfig.node.json in worker-service fails on tests/silence.test.ts:115 on the base too)
+Checks run 2026-12-20T07:07:52Z on branch claude/w-j-campaigns (after merge of keen)
+(worker-service tsc -p tsconfig.node.json: see exit line)
 
 $ (cd packages/connect-zernio && npx vitest run)
 
  Test Files  2 passed (2)
       Tests  22 passed (22)
-   Start at  06:44:15
-   Duration  126ms (import 46%, tests 24%, transform 21%, worker 8%)
+   Start at  07:07:53
+   Duration  233ms (transform 73%, import 14%, tests 11%, worker 2%)
 
 exit: 0
 
 $ (cd packages/connect-zernio && npx tsc --noEmit)
 exit: 0
 
-$ (cd packages/connect-zernio && npx tsc --noEmit -p tsconfig.node.json)
-exit: 0
-
 $ (cd packages/queue && npx vitest run)
 
  Test Files  11 passed | 1 skipped (12)
       Tests  50 passed | 2 skipped (52)
-   Start at  06:44:16
-   Duration  30.50s (tests 71%, import 23%, transform 5%)
+   Start at  07:07:54
+   Duration  33.37s (tests 61%, import 21%, transform 17%)
 
 exit: 0
 
@@ -32,8 +29,8 @@ $ (cd packages/marketing && npx vitest run tests/marketing/services)
 
  Test Files  164 passed (164)
       Tests  1919 passed (1919)
-   Start at  06:44:52
-   Duration  109.85s (import 70%, tests 28%, transform 2%)
+   Start at  07:08:32
+   Duration  113.92s (import 69%, tests 27%, transform 4%)
 
 exit: 0
 
@@ -42,10 +39,10 @@ exit: 0
 
 $ (cd packages/worker-service && npx vitest run)
 
- Test Files  16 passed | 1 skipped (17)
-      Tests  82 passed | 1 skipped (83)
-   Start at  06:46:47
-   Duration  198.15s (tests 94%, import 5%, transform 1%)
+ Test Files  23 passed | 1 skipped (24)
+      Tests  136 passed | 1 skipped (137)
+   Start at  07:10:31
+   Duration  537.91s (tests 93%, import 6%, transform 1%)
 
 exit: 0
 
@@ -61,6 +58,12 @@ $ (cd . && node tools/check-lines.mjs)
 line length ok (max 80)
 exit: 0
 
+$ (cd . && node --test tools/rival-gaps.test.mjs)
+# skipped 0
+# todo 0
+# duration_ms 81.175406
+exit: 0
+
 $ (cd packages/worker-service && node --import tsx ../../lab/w-j-campaigns/live-run.ts)
    [schedule/o1/remind/post-2]
       EN: The post "post-2" waits for you. If we hear nothing by 2026-12-22 12:00 it goes out as approved. Sign in to approve it or ask for a change.
@@ -68,17 +71,5 @@ $ (cd packages/worker-service && node --import tsx ../../lab/w-j-campaigns/live-
    [schedule/o1/report/2026-12-01]
       EN: Your report for 2026-12-01 to 2026-12-30: 6 posts, reach 1200, 85 engagements; reach changed by 50 per cent against the period before we started.
       AR: تقريركم عن الفترة من 2026-12-01 إلى 2026-12-30: 6 منشورات، الوصول 1200، 85 تفاعلاً؛ تغيّر الوصول بنسبة 50 بالمئة مقارنة بالفترة التي سبقت بدايتنا.
-exit: 0
-
-$ (cd . && node --test tools/period-model.test.mjs)
-1..6
-# tests 6
-# suites 0
-# pass 6
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 158.273585
 exit: 0
 
