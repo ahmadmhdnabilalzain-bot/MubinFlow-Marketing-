@@ -1,7 +1,7 @@
 // FIX-CD live run (LEDGER 4kg): the creative-director seat drafts one
 // review note on a realistic UAE social post through the door. The
 // review hold stays on (4ts): the draft stops at "review held". Cap
-// USD 0.50. Scratch order copied from a lab fixture, never jobs/.
+// USD 0.30 (round 2). Scratch order copied from a lab fixture, never jobs/.
 //   node lab/pool-fix-cd/live.mjs
 import fs from "node:fs";
 import os from "node:os";
@@ -20,7 +20,7 @@ fs.copyFileSync(path.join(fixture, "order.json"),
   path.join(root, "order.json"));
 const dir = path.join(root, "internal", "INT-pool-fix-cd");
 fs.mkdirSync(dir, { recursive: true });
-writeCap(dir, 0.5);
+writeCap(dir, 0.3);
 
 const post = "Instagram post for Nakhla Bakery, Dubai: a photo of a "
   + "date-and-cardamom loaf on a marble counter in morning light. "
@@ -41,7 +41,7 @@ const cost = lines.reduce((a, l) => a + (l.costUsd || 0), 0);
 const text = ["FIX-CD live run, 2026-12-20: creative-director seat, one "
   + "review note draft on a UAE social post (scratch order, hold on).",
 "", "POST", post, "", "DRAFT", r.text.trim(), "",
-`USAGE: ${lines.length} call, USD ${cost.toFixed(4)} (cap 0.50)`,
+`USAGE: ${lines.length} call, USD ${cost.toFixed(4)} (cap 0.30)`,
 "STATUS: review held (4ts); no verdict was filed.", ""].join("\n");
 fs.writeFileSync(path.join(here, "..", "..", "docs", "verification",
   "pool-fix-cd.txt"), text);

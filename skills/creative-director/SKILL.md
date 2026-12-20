@@ -15,8 +15,8 @@ description: >-
 
 Rival bar: above every named reference (4mw, 4nt, 4nm, 4sl); never
 re-skin (4mt). Pass mark: [review bar](checklists/review-bar.md).
-Rounds: website, logo two (4qr); social one free change, 48 hours of
-silence approves (4ry); facts free (4rl). No price quoted (4qq).
+Rounds: website, logo two (4qr; logo: five routes, a swap is a round);
+social one free change, 48 h silence approves (4ry); facts free (4rl).
 
 ## Start here: the client's words, and the file to open
 - "Also for another country", "all GCC", "a cut for abroad",

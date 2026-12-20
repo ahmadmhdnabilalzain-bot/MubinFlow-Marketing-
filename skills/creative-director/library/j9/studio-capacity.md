@@ -2,8 +2,8 @@
 
 Verified: 2026-12-14
 
-Read when a studio, team or freelancer pool must take on work, price a
-package, or say no. Production money (shoots, quotes):
+Read when a studio, team or freelancer pool must take on work, size a
+package, or say no. Production scope (shoots, reserves):
 [production-budgets](../../frameworks/production-budgets.md).
 Script: `skills/creative-director/scripts/studio-capacity.mjs` (ran here).
 
@@ -36,15 +36,15 @@ cent is late by design.
 - Starting point: set a limit on open jobs per maker (2 to 3).
 - Trap: starting everything at once to look busy.
 
-## Method 4: price from cost
+## Method 4: size from effort
 
-- Rule: hourly cost = (salary and costs per year) / sellable hours per
-  year; the rate adds margin and a rework allowance.
-- Starting point: price a package from forecast hours at the real
-  rate, with a stated round limit (see
+- Rule: forecast the hours a package needs and the rework allowance; no
+  price is set here (pricing is parked, 4qq).
+- Starting point: size a package from forecast hours at the team's real
+  pace, with a stated round limit (see
   [handling-client-notes](../../frameworks/handling-client-notes.md)).
-- Depart when: a fixed-price job carries a known unknown; add a
-  contingency line (see
+- Depart when: a fixed scope carries a known unknown; add a reserve
+  line (see
   [production-quotes](../../frameworks/production-quotes.md)).
 
 ## Method 5: the say-no ladder

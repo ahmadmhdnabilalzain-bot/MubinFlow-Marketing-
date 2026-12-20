@@ -38,7 +38,7 @@ cheated if they saw how this was made?
 - Children: no pressure on a child to buy; no child shown with a
   product claim beyond the facts.
 
-## Method 3: honest AI and picture
+## Method 3: honest smart and picture
 
 - Label generated people and scenes per
   [honest-picture](../../frameworks/honest-picture.md);

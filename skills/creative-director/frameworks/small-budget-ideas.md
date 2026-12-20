@@ -4,8 +4,8 @@ Verified: 2026-12-11
 
 ## When to use it
 
-Use it when the whole budget is under about AED 25,000 (production,
-media and fees together), for a shop, kitchen or clinic with a few
+Use it when the client's whole budget is small (production and media
+together; pricing is parked, 4qq), for a shop, kitchen or clinic with a few
 staff and a real ledger. Skip it for a campaign with a hero film;
 use [campaign systems](campaign-systems.md) and
 [production budgets](production-budgets.md).
@@ -33,31 +33,25 @@ use [campaign systems](campaign-systems.md) and
 
 ## Break-even from margin
 
-Margin per unit = price x gross margin. Break-even units = spend /
-margin per unit. Count only extra units above the baseline; the
-baseline sales would have happened anyway.
+Break-even units = spend / margin per unit. Count only extra units
+above the baseline; the baseline sales would have happened anyway. The
+client's own figures are used as the client gives them; this pack
+states none.
 
 Worked case: Khubz Sara (fictional), a home bakery that sold 640 trays
-of date cake last Eid at AED 120, gross margin 45 per cent.
-Method: margin per unit, then the target in units, then its margin,
-then break-even, then capacity, then decide.
+of date cake last Eid. Method: margin per tray, then the target in
+units, then its margin, then break-even, then capacity, then decide.
 
-- Margin per tray: 120 x 0.45 = AED 54.
-- Target +25 per cent: 640 x 1.25 = 800 trays, 160 extra. Their
-  margin is 160 x 54 = AED 8,640.
-- At a spend of AED 10,000, that loses AED 1,360 (8,640 - 10,000).
-  Break-even is 10,000 / 54 = 185.2, so 186 extra trays, which is
-  186 / 640 = 29.1 per cent.
-- At AED 6,000: 6,000 / 54 = 111.1, so 112 trays (17.5 per cent).
-  The +25 per cent target of 160 trays then returns 8,640 - 6,000
-  = AED 2,640 above the spend.
+- The client states the margin per tray; call it m.
+- Target +25 per cent: 640 x 1.25 = 800 trays, 160 extra, worth 160 m.
+- Break-even is the spend divided by m. If it needs more extra trays
+  than the target, change the spend or the target first.
 - Capacity check: the oven can make 150 more, so 160 extra is not
-  possible; the target is capped at 150 (23.4 per cent), worth
-  8,100, and AED 6,000 still clears break-even.
+  possible; the target is capped at 150 (23.4 per cent), worth 150 m.
 
-Pick one: spend AED 6,000 and set the target at the capacity cap of
-150 trays, or lift capacity first. Recommend the first: the 4,000 left
-unspent is the client's cash, not a cost.
+Pick one: spend less and set the target at the capacity cap of 150
+trays, or lift capacity first. Recommend the first: money left unspent
+is the client's cash, not a cost.
 
 ## The idea and six pieces (worked)
 
@@ -91,21 +85,21 @@ shots ordered by the day's real work, so nothing is staged.
   counter, empty. 12:00 Sara's voice note, three takes. 12:30 stills
   of the finished tray. 13:00 wrap, back up, log.
 
-## Budget (AED 6,000 spend of the 10,000 ceiling)
+## Spend shares
 
-Method: production at most a fifth of the ceiling, a 10 per cent
-reserve, the rest where buyers are; add it and say the sum.
+Method: production at most a fifth, a 10 per cent reserve, the rest
+where buyers are; add the shares and say the sum.
 
-- Production, one half-day, one camera operator, editing: 1,800.
-- Paid media, Instagram and WhatsApp click-to-chat: 2,400.
+- Production, one half-day, one camera operator, editing: 30 per cent.
+- Paid media, Instagram and WhatsApp click-to-chat: 40 per cent.
 - One micro creator with the platform's paid-partnership label on and
-  the gift named: 600.
-- Printed tags and lid inserts: 600.
-- Reserve (10 per cent): 600. Sum: 1,800+2,400+600+600+600 = 6,000.
+  the gift named: 10 per cent.
+- Printed tags and lid inserts: 10 per cent.
+- Reserve: 10 per cent. Sum: 30+40+10+10+10 = 100.
 
 Refuse to spend on: a creator with 300,000 followers for the whole
 budget; a boosted post with no target; stock footage; smart faces.
-There is no agency fee. Produce no smart likeness of the founder.
+Produce no smart likeness of the founder.
 
 ## Four requests, four answers
 
@@ -145,8 +139,8 @@ only the break-even of 112 extra. Claim no more than the codes show.
 
 ## Choosing
 
-- One idea, six pieces from a half-day shoot: fits a client under about
-  AED 25,000 with one product and a real ledger. Near alternative, one
+- One idea, six pieces from a half-day shoot: fits a client with a
+  small budget, one product and a real ledger. Near alternative, one
   hero film: why not, a single piece cannot be tested or repeated.
 - Break-even before plan: fits any client; if the margin cannot repay
   the spend at the target, change the spend or the target first.
