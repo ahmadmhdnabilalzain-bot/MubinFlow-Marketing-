@@ -1,25 +1,25 @@
 # Depth questions, media-generation (unit D57)
 
-Keys come from the vendors' own pages re-read on 2026-12-14 (S17600 to
-S17633 in skills/media-generation/sources.md).
+Keys come from `generation-specialist`, `frameworks/model-facts.md`
+(2026-12-20) and the ElevenLabs pages in skills/media-generation/sources.md.
 
-### Q1. Cinema Studio 4.0 for a 1080 x 1920 master: usable?
-- answer: No: its page lists 480p and 720p only, so it cannot reach the
-  master; use it only for a draft the brief allows, never upscale to rescue
-  it.
+### Q1. Muse Video 2.0 for a 1080 x 1920 master: usable?
+- answer: No: it makes 720p only, so it cannot reach the master; use it only
+  for a draft the brief allows, never upscale to rescue it; Happy Wan reaches
+  1080p.
 - file: skills/media-generation/model-parameters.md
 - level: expert
 - kind: selection
 
-### Q2. Which fields must be set on Seedance 2.5 video edit?
-- answer: bitrate_mode (standard or high, default high), generate_audio
-  (default true) and resolution up to 1080p; it takes no duration.
+### Q2. Which fields are set explicitly on a film request?
+- answer: The ones with a costly default: resolution, sound, duration and the
+  model id; a seed is recorded where the host's list gives one.
 - file: skills/media-generation/model-parameters.md
 - level: expert
 
-### Q3. Soul 2 style_strength: set it to 0.8 for a stronger look?
-- answer: No: the request schema accepts it but it currently has no effect; do
-  not set it or report it as a lever.
+### Q3. A field exists in the schema: set it to suggest control?
+- answer: No: never set a field because it exists; setting a field that does
+  nothing only suggests control the model does not give.
 - file: skills/media-generation/model-parameters.md
 - level: expert
 
@@ -43,8 +43,9 @@ S17633 in skills/media-generation/sources.md).
 - level: expert
 
 ### Q7. A real pack must move, 1080p vertical master. Which model?
-- answer: Seedance 2.0 image to video from the client photograph at 1080p,
-  audio off; not Cinema Studio (720p ceiling) and not text to video.
+- answer: Happy Wan image to video from the client photograph at 1080p, audio
+  off; not Muse Video 2.0 (720p ceiling, no first frame) and not text to
+  video.
 - file: skills/media-generation/choosing-models.md
 - level: expert
 - kind: selection
@@ -91,15 +92,15 @@ S17633 in skills/media-generation/sources.md).
 - file: skills/media-generation/references-consistency.md
 - level: basic
 
-### Q15. Seedance 2.0 reference arrays: limits and one trap?
-- answer: Images 1 to 9, videos 1 to 3, audio 1 to 3; audio alone is refused
-  and the arrays must not be mixed with image_url or end_image_url.
+### Q15. Reference limits of the two film models?
+- answer: Muse Video 2.0: 20 pictures, 5 videos, 5 audio files and no first or
+  last frame; Happy Wan: 50, 10 and 10 with first and last frame.
 - file: skills/media-generation/references-consistency.md
 - level: expert
 
 ### Q16. A series needs the same face: model, seed, reference choices?
-- answer: Same model, seed where it exists (Soul 2), same reference set and
-  style sentence; never promise identical results.
+- answer: Same model, seed where the host's list gives one, same reference set
+  and style sentence; never promise identical results.
 - file: skills/media-generation/references-consistency.md
 - level: expert
 - kind: selection
@@ -151,15 +152,15 @@ S17633 in skills/media-generation/sources.md).
 - file: skills/media-generation/sound-finish.md
 - level: basic
 
-### Q25. Kling O3 video edit: source limits and default mode?
-- answer: One source video 3 to 15.5 s, at most 200 MB, up to four images and
-  four elements; mode default pro, so set it.
+### Q25. A clip needs one change after acceptance: which route?
+- answer: A video edit on the same model with the scope and the content to keep
+  named; it redraws what it touches, so it is a paid step declared in the
+  header.
 - file: skills/media-generation/transformations.md
 - level: expert
 
-### Q26. Genjutsu object swap input limit that fails small clips?
-- answer: Source at least 4 s and at least 409,600 pixels per frame, 1 to 8
-  images.
+### Q26. Restyle, motion transfer or object swap: separate routes?
+- answer: No: each is a video edit with a stated scope, or a new generation.
 - file: skills/media-generation/transformations.md
 - level: expert
 
@@ -169,8 +170,9 @@ S17633 in skills/media-generation/sources.md).
 - level: basic
 - kind: selection
 
-### Q28. Which Seedance field is never sent on video edit?
-- answer: duration; the output follows the source.
+### Q28. Does a video edit take a duration?
+- answer: No: the output follows the source; extend takes seconds inside the
+  model's own range.
 - file: skills/media-generation/transformations.md
 - level: basic
 
@@ -179,27 +181,27 @@ S17633 in skills/media-generation/sources.md).
 - file: skills/media-generation/video-from-image.md
 - level: expert
 
-### Q30. Extend duration range on Seedance 2.5?
-- answer: 4 to 30 seconds, default 5.
+### Q30. Is a video extend a paid step?
+- answer: Yes: it is declared in the header before the first call, with its
+  two attempts in the worst case.
 - file: skills/media-generation/video-from-image.md
 - level: basic
 
-### Q31. Five shots from one start image: one multi-shot call or five clips?
-- answer: One call when shots share scene and start image (a failed shot fails
-  the call); separate clips when scenes differ.
+### Q31. Five shots from one start image: one call or five clips?
+- answer: Five clips: one clip is one take, so each shot is its own step and a
+  bad shot costs one retry of that shot.
 - file: skills/media-generation/video-from-image.md
 - level: expert
 - kind: selection
 
-### Q32. Does the Veo guide want speech written in quotation marks?
-- answer: It advises against quotation marks, using a colon after the speaker,
-  to stop text being rendered.
+### Q32. Should speech be written in quotation marks in a video prompt?
+- answer: No: quotation marks can make the model draw the quoted words.
 - file: skills/media-generation/video-from-text.md
 - level: expert
 
-### Q33. Which model's guide starts subject, movement, scene?
-- answer: Kling; Seedance starts from subject, action, scene, lighting,
-  camera, style, quality, then constraints.
+### Q33. In what order is a film prompt written?
+- answer: Subject, action, scene, lighting, camera, style, quality, then
+  constraints.
 - file: skills/media-generation/video-from-text.md
 - level: basic
 

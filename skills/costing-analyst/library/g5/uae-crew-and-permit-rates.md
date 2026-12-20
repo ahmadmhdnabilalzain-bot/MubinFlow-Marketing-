@@ -10,16 +10,19 @@ was found, so a crew figure here would be invented.
 
 ## What is sourced
 
+Amounts are shown in US dollars, converted from the dirham at 3.6725
+to the dollar, rounded to the dollar.
+
 - **Dubai location fee.** The Dubai Film and TV Commission page
-  lists a location fee of AED 2,500 for scripted long-form, up to
-  30 days; fines of AED 25,000 for filming without permission,
-  15,000 without a location permit and 25,000 for filming for a
+  lists a location fee of USD 681 for scripted long-form, up to
+  30 days; fines of USD 6,807 for filming without permission,
+  USD 4,084 without a location permit and USD 6,807 for filming for a
   different activity than the permit states [S6000]. The page is
   script-rendered and only its search excerpt was read; a reseller
-  quotes AED 2,520 plus a 520 application fee [unverified]; the
+  quotes USD 686 plus a USD 142 application fee [unverified]; the
   two differ, so the figure on the quote governs.
 - **Stills and video for other production types** were shown at
-  AED 0 for up to 7 days in one reseller's copy of the table; this
+  USD 0 for up to 7 days in one reseller's copy of the table; this
   was not confirmed on the primary page. Treat it as `[unverified]`.
 - **Abu Dhabi.** A cash rebate on qualifying spend exists; one
   source says 30%, another a 35% baseline [S6004]. Never subtract
@@ -44,8 +47,8 @@ crew list and take the higher, as the field-work card does
    [S6000]. Start: the production house applies. Depart: never;
    the agency does not apply in its own name.
 3. **Location-by-location rule.** A private location carries the
-   owner's fee, quoted by the owner; the reseller range of AED 0
-   to 25,000 a day is too wide to plan on [unverified].
+   owner's fee, quoted by the owner; the reseller range of USD 0
+   to 6,807 a day is too wide to plan on [unverified].
 4. **Compliance rule.** Whether a shoot needs a permit is for the
    [compliance](../../../compliance/SKILL.md) pack; the costing
    analyst prices the line once Compliance names it.

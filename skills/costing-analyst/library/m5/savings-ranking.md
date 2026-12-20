@@ -21,16 +21,15 @@ is refused, not forgotten.
 3. Cut output, not input. Output costs 5x input (40 against 8). A
    template that returns 400 fewer tokens saves as much as 2,000
    input tokens. Risk: terse output; keep the quality gate's fields.
-4. Cut rejects. A film second costs USD 0.6518 at 1080p
+4. Cut rejects. A film second costs USD 0.20 at 1080p
    ([rate card](../../frameworks/rate-card.md)); every reject repeats
    it. A brief checked before generation costs a text run. Risk:
    none. This often saves more than any rate.
-5. Right-size the plan. Per credit, Ultra 3,000 annual is 0.0150 and
-   Plus monthly 0.0492 [S10402]; savings only when credits are used
+5. Right-size the plan: savings only when the allowance is used
    ([generation](generation-pricing-per-vendor.md)). Risk: cash
    locked in; the owner decides.
-6. Annual prepay on a stable service. 49% lower on Higgsfield Plus
-   [S10402]. Risk: refunds not shown; needs the owner.
+6. Annual prepay on a stable service, where the saving is shown on
+   the vendor's page. Risk: refunds not shown; needs the owner.
 7. Reuse and parametrise. One locked prompt pack for a format
    ([learning curves](learning-curves.md)). Risk: sameness.
 

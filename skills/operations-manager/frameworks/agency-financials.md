@@ -54,7 +54,7 @@ loss and an aged receivables list as CSV, which is all the agent needs.
 ## Actual spend against the cost sheet
 
 Monthly check, for every client on a package: actual spend on the
-paid services the sheet lists (model tokens, Gemini, Higgsfield,
+paid services the sheet lists (model tokens, Gemini, fal,
 ElevenLabs, ScrapeCreators, RunPod and the rest) against the Costing
 Analyst's estimate for that month.
 

@@ -5,9 +5,9 @@ Verified: 2026-12-10
 Use when a piece is animated (a cartoon, an illustration, paper or ink,
 2D, 3D) or is motion graphics (type, callouts, collage, product motion,
 logo build), whether it is made in code or asked of a film model, and you
-want the bar the owner set. Evidence and rows:
-`docs/benchmarks/higgsfield-samples-animation.md` and
-`higgsfield-samples-motion-graphics.md`. For real-camera film patterns see
+want the bar the owner set. Evidence and rows: the
+animation and motion-graphics sample benchmarks in `docs/benchmarks/`. For
+real-camera film patterns see
 `skills/generation-specialist/frameworks/sample-patterns.md`.
 
 ## The anchor and what carries over

@@ -1,11 +1,10 @@
 # Method and formula
 
-Use for every sheet. Rule (owner, LEDGER 4ml): the selling price is
-never cost times a number. It is the owner's fixed price (4hj, 4ho,
-4hq) or outside talent at their price plus 20% (4hp); an item in
-neither has no price: the owner sets it. The sheet works out the
-estimated total API cost of the exact package to show the margin and
-flag a cost over half the price. No minimum price (4cl).
+Use for every sheet. Pricing is parked (LEDGER 4qq, 4qy) and cost
+never sets a price (4ml): the sheet works out the estimated cost of
+making the exact package, in USD, line by line. The owner sets the
+amount later, once the actual cost is known. The sheet carries no
+price, no margin and no flag.
 
 ## The six steps
 1. Take the package as offered: deliverables, counts, languages,
@@ -20,10 +19,8 @@ flag a cost over half the price. No minimum price (4cl).
 4. Price every line at the published unit price on the
    [rate card](rate-card.md): provider, model, unit, price, currency,
    date, source. Done when no line lacks one.
-5. Total in USD, convert to AED at the stated rate and date
-   ([currency](currency-and-rounding.md)), then set beside it the
-   owner's fixed price, the margin and the half-price flag. Done when
-   the sheet shows each stage.
+5. Total in USD, dated ([currency](currency-and-rounding.md)). Done
+   when the sheet shows each line and the total.
 6. List the apart lines ([apart](pass-through-lines.md)). Done when
    each is at cost and outside the total.
 
@@ -52,26 +49,17 @@ The number of platforms never multiplies the generation lines.
   4, plates 2) x rate / 0.9, shown as a first-pass line and a
   coverage line ([coverage](coverage-and-film-seconds.md)).
 - GPU line (USD) = frames x seconds a frame / 3,600 x price an
-  hour, plus 20% [judgment], no 1 / 0.9
-  ([GPU lines](gpu-render-lines.md)).
+  hour, no 1 / 0.9 ([GPU lines](gpu-render-lines.md)).
 - Total (USD) = sum of lines, shared lines at their share.
-- Total (AED) = total (USD) x rate.
-- Price (AED) = the owner's fixed price of the item, never a function
-  of the total; no VAT is added. An item not in the table: no price.
-- Margin (AED) = price less total AED; flag when total AED x 2 > price.
 
-Worked: a 20-second film at 1080p = 20 x 0.6518 / 0.9 = USD 14.48.
-Total AED 439.89 for the month's mix; set against social package 1 at
-AED 5,000 the margin is AED 4,560.11 and the cost is under half the
-price, so there is no flag.
+Worked: a 20-second film at 1080p = 20 x 0.20 / 0.9 = USD 4.44 on Happy Wan.
 
 ## What the formula never does
 - Adds a margin, a risk buffer or a discount: uncertainty goes into
-  a stated assumption (the 90% pass rate), so the client's price
-  moves only when the package does.
-- Floors a small package: a small mix prices small.
-- Adds a line for the two rounds: it is on the agency and the
-  fixed price covers it (LEDGER 4gg); a third round is refused plainly.
+  a stated assumption (the 90% pass rate).
+- Floors a small package: a small mix costs small.
+- Adds a line for the two rounds: they are on the agency (LEDGER 4gg,
+  4qr); a third round is refused plainly.
 - Costs on a stated average post: a film costs several times a
   picture on the worked sheets; use the mix.
 
@@ -81,11 +69,11 @@ price, so there is no flag.
   and the Managing Director is told the package is not API-led.
 - A page you cannot read, for a line above 10% of the total: a row
   with an earlier reading keeps it, dated and tagged `[unverified]`,
-  and the Managing Director is told before the quote goes out; a row
-  never read stays empty and the sheet is not priced or issued
+  and the Managing Director is told before the sheet goes out; a row
+  never read stays empty and the sheet is not issued
   ([refresh](../playbooks/refresh-rate-card.md)).
-- A client asking "what is in the price": the answer is the package,
-  never the sheet (LEDGER 4bh).
+- A client asking "what is in it": the answer is the package, never
+  the sheet (LEDGER 4bh).
 
 ## Other ways in
 - A budget instead of a package: [reverse costing](
@@ -94,7 +82,8 @@ price, so there is no flag.
   ../playbooks/cost-a-multi-month-package.md).
 - A live shoot inside a package: [hybrid](hybrid-shoot-and-quotes.md);
   a shoot the agency arranges: [field-work card](
-  field-work-card.md), shooter's price + 20%, never cost times a number.
+  field-work-card.md), the shooter's quote at cost, never cost times a
+  number.
 
 ## Check first when a sheet looks wrong
 A free-revision line (remove it); mix typed wrongly (films counted
@@ -102,15 +91,13 @@ as pictures); Claude tokens at the
 wrong model's rate; a resolution tier below delivery size;
 a shared line charged in full to one client.
 
-Guidance for the agency's pricing, not legal or tax advice.
-
 ## Choosing
 - Fits: a package of the agency's own API work. Does not fit: a
   shoot or a licence (the apart lines); a campaign (paid ads
-  management, price quoted, its own sheet); a bundle (one sheet per
-  service, summed prices).
+  management, its own sheet); a bundle (one sheet per service,
+  summed).
 - Round once per sheet and sum sheets for months. Near alternative, a
   blended per-post price: quick; wrong for a mixed plan.
-- A line with no rate: price empty, tagged, the sheet incomplete. An
-  estimate from a stated ratio (4K at four times 1080p) is a tagged
+- A line with no rate: rate empty, tagged, the sheet incomplete. An
+  estimate from a stated ratio (video outpaint at the 1080p rate) is a tagged
   line, not an empty one, because the provider publishes no rate.

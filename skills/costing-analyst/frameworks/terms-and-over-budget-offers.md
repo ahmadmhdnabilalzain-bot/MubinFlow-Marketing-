@@ -2,22 +2,24 @@
 
 Use when a small client of a standalone service (logo, website,
 company profile and kit) writes an offer that the terms do not sell:
-a budget, more options, unlimited changes, a refund, a rush. The
-costing desk answers what it prices and hands the rest up in words
-the Account Manager can use.
+a budget, more options, unlimited changes, a refund, a rush. Pricing
+is parked (4qq, 4qy), so the desk quotes no amount; it answers what
+the terms say and hands the rest up in words the Account Manager can
+use.
 
 ## What the terms are
-- Payment in advance, in full, before any work starts.
+- Payment in advance, in full, before any work starts (4qs); the owner
+  sets the amount.
 - No cancellation and no refund of work in progress. The terms say
   so plainly and the client accepts them before paying. Where a law
   gives the client a right, the law prevails `[judgment]`; no claim of
   legal compliance is made.
-- Two revision rounds are in the price. Its feedback must be clear and
+- Two revision rounds are included (4qr). Feedback must be clear and
   workable: specific points on the delivered work, within the signed
   brief. The Account Manager checks it and asks the client to clarify
   a vague point before the round starts.
-- A full rework, a new direction or a change to the brief is not a revision:
-  after the pick it is refused (4rk).
+- A full rework, a new direction or a change to the brief is not a
+  revision: after the pick it is refused (4rk).
 - A route count is a scope: logo routes are three built and two shown
   ([route lines](service-route-lines.md)). More is a change of scope
   for the Managing Director, not a line the desk adds.
@@ -25,70 +27,53 @@ the Account Manager can use.
   closed undeliverable.
 
 ## Answer each ask
-- **"Budget AED 500, no more"**: the price is the owner's fixed price; there is
-  no minimum and no padding up to an offer. A price below the budget is
-  the price; a price above it is a fit problem
+- **A budget "and no more"**: the amount is the owner's; there is no
+  padding up to an offer. A budget is a ceiling for the package
   ([reverse costing](reverse-costing-and-vat.md)). The desk never
-  quotes the offer because it was offered: that would be a new
-  pricing rule, and only the owner makes one.
-- **"Five options"**: the route lines sell three built and two
-  shown. Five is a scope the lines do not sell. Send it to the
-  Managing Director with what each added route would cost on the
-  sheet; never add a fourth route line to the sheet.
-- **"Unlimited changes"**: two revision rounds on clear feedback; any
-  a third round is refused plainly.
+  accepts an offer because it was offered.
+- **"Five options"**: the route lines sell three built and two shown.
+  Send the ask to the Managing Director with what each added route
+  would cost to make; never add a fourth route line to the sheet.
+- **"Unlimited changes"**: two revision rounds on clear feedback; a
+  third round is refused plainly.
 - **"Money back if I do not like it"**: no cancellation and no refund
-  of work in progress, payment in advance. Say it kindly and plainly:
-  "the price is paid before work starts and is not refundable once
-  work has begun; you have two revision rounds on clear points".
+  of work in progress. Say it kindly and plainly: "the amount is paid
+  before work starts and is not refundable once work has begun; you
+  have two revision rounds on clear points".
 - **"Today"**: the sheet can be ready today; the work starts after the
   payment, and the delivery date is the Account Manager's to give.
-- **"She says AED 500 is firm"**: a client's firm figure is a data
-  point. If the sheet's price is lower, the price stands; if it is
-  higher, change the package (fewer uses, fewer options, one
-  language) and re-cost; do not move the price or round up to the
-  offer.
+- **A firm figure from the client**: a data point for the owner, who
+  sets the amount; change the package (fewer uses, fewer options, one
+  language) and re-cost if it must fit.
 
-## When the quantum is bigger than the cost
-A one-image job can have a sheet of a few fils, and the round-up to
-the owner's price is then larger than the whole cost.
-1. Compute the sheet and the round-up effect and show both. Do not
-   change the rounding rule (owner, 4ch).
-2. Say what drives cost on a tiny job: reviewer time and rounds, not
-   tokens. Unlimited rounds are the real cost.
-3. Propose, do not only ask: two revision rounds on clear feedback inside the
-   price; a third round refused plainly
-   (4qr); send it to the Operations Manager to set.
-4. The Managing Director hears the effect in one line.
-Worked: a one-image job, sheet USD 0.04 (AED 0.15). It is not in the
-owner's table, so it has no price: the owner sets it. A client asks for
-five rounds: one is in the price; rounds two to five are four new orders, each
-at the owner's price, paid first.
-Line to the Managing Director: "On a AED 0.15 sheet the cost is review
-time, not tokens, so rounds are limited by new order."
+## A tiny job
+
+A one-image job can have a sheet of a few cents, and what drives its
+cost is reviewer time and rounds, not tokens. Unlimited rounds are the
+real cost: two rounds on clear feedback are included; a third is a new
+order (4qr), sent to the Operations Manager. The Managing Director
+hears the effect in one line.
 
 ## Order of the reply
 1. What is missing: the usage list, the languages, the must-keeps.
    The inquiry is asked, never guessed.
-2. What the price will follow: the owner's fixed price, no minimum.
-3. What the terms are, in the words above.
-4. What goes to the Managing Director (route count, a budget set by
+2. What the terms are, in the words above.
+3. What goes to the Managing Director (route count, a budget set by
    the client) and to the owner (any new rule).
 
 ## What the client sees
-Counts and a price: "a logo with three explored routes and two
-shown, two revision rounds, AED [price], paid in advance". Never the cost,
-the price, the sheet or a provider's name.
+Counts only: "a logo with three explored routes and two shown, two
+revision rounds, paid in advance". Never the cost, the sheet or a
+provider's name.
 
 ## Failure modes
-- Pricing a thin inquiry from a guess.
-- Rounding up to a "sensible minimum" or quoting the client's offer.
+- Costing a thin inquiry from a guess.
 - Promising a refund, unlimited changes or extra routes.
-- Putting the revision round inside the price total.
+- Putting the revision round inside a total.
 
 ## Choosing
-- An offer the terms sell: price it. An offer they do not (a budget,
-  unlimited changes, a refund, a rush): answer what is priced and hand
-  the rest up in the Account Manager's words.
+- An offer the terms sell: cost it. An offer they do not (a budget,
+  unlimited changes, a refund, a rush): answer what the terms say and
+  hand the rest up in the Account Manager's words.
 - A budget: [reverse costing](reverse-costing-and-vat.md), a smaller
-  scope. A rush: not sold; no rush price is invented.
+  scope. A rush: not sold; no rush amount is invented.

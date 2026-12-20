@@ -100,18 +100,13 @@ test('4ry: the silence check sees the old and the bare rule', () => {
 test('4pc 4ud 4sg: no picture model but Nano Banana 3 is a route', () => {
   assert.deepEqual(found(pictureRouteFaults, SKILLS), []);
   for (const f of Object.keys(PIC_KEPT)) assert.ok(read(f).length > 0);
-  assert.match(read('skills/higgsfield/choosing-a-model.md'),
-    /Pictures are not routed here/);
+  assert.equal(fs.existsSync(path.join(ROOT, 'skills/higgsfield')), false);
 });
 
-test('4pc: reference-only picture pages carry the banner', () => {
-  const pages = ['catalogue-picture', 'other-picture-models',
-    'soul-models', 'marketing-and-ads-studio', 'prompting-picture'];
-  for (const p of pages) {
-    const head = read(`skills/higgsfield/${p}.md`).split('\n')
-      .slice(0, 12).join('\n');
-    assert.match(head, REF_BANNER, p);
-  }
+test('4pc: a reference-only banner is read by the picture check', () => {
+  const page = '# T\n\n> Reference only. Not a route: x.\n\nSoul 2.0\n';
+  assert.match(page, REF_BANNER);
+  assert.deepEqual(pictureRouteFaults(page, 'skills/x/y.md'), []);
 });
 
 test('4pc: the picture check sees a planted picture route', () => {

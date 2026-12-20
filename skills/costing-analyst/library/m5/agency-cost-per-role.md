@@ -39,9 +39,9 @@ Five clients; 40 picture posts, 10 carousels, 8 films of 8 seconds:
 
 - Text runs: 40 x 4.44 = 177.60; 10 x 4.38 = 43.80; 8 x 7.46 = 59.68;
   five month-level runs 5 x 4.55 = 22.75. Subtotal USD 303.83.
-- Generation: film seconds 8 x 8 x 0.6518 / 0.9 = USD 46.35 (stills
+- Generation: film seconds 8 x 8 x 0.20 / 0.9 = USD 14.22 (stills
   and voice not counted in this illustration).
-- Variable cost USD 350.18 over 58 posts: USD 6.04 a post.
+- Variable cost USD 318.05 over 58 posts: USD 5.48 a post.
 
 Agency fixed costs (plans, hosting, monitoring) come after, from the
 dated plan pages; hosting spend not already approved needs the

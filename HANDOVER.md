@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T16:09Z
+Updated: 2026-12-20T16:27Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -33,13 +33,29 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   Lead's call: the order brief stays after the boundary so all orders
   of a service share the cached pool; first call of a new role in an
   order reads 87.6 to 90.5 per cent.
-- Running now (16:10): FIX-GEN-PRICE (in-session, `claude/fix-gen-price`,
-  check 4); cloud sub-sessions W-CI-GREEN (`claude/w-ci-green`, 19
-  quick-check fails, acceptance records), W-GAPS-PLAN
-  (`claude/w-gaps-plan`, gaps list to 4uk-4uo, units), FIX-REACH
-  (`claude/fix-reach`, door misses 7 exam files), FIX-PACK-TEXT
-  (`claude/fix-pack-text`, check 3's ~112 mixed pack lines), FIX-4FQ
-  (`claude/fix-4fq`, briefing playbooks name other countries).
+- Running now (16:22), all cloud sub-sessions: W-CI-GREEN, FIX-REACH,
+  FIX-PACK-TEXT, and eleven gaps units from
+  `docs/plan/gaps-units.md` (brief `docs/briefs/gu-unit.md`), each on
+  `claude/<unit id>`: gu-ads-form, gu-brief-chat, gu-social-form,
+  gu-ads-tiktok, gu-profile-study,
+  gu-soc-guard, gu-ads-snap-linkedin,
+  gu-ads-x-pinterest. Next wave after gu-ads-form: gu-ads-machine.
+  16:20: the lead-edit guard (4bw) wrongly blocked claude/gu-* and
+  claude/fix-* workers; widened in 475bc1fa8, workers told to merge
+  it. FIX-4FQ closed with no change (the flag was stale).
+  16:25: gu-story-reuse and gu-monthly-billing on the integration
+  branch (lead re-ran their tests: 24, 89, 5 pass); their row edits
+  wait in `docs/briefs/attachments/gap-row-edits.md`. gu-ads-google
+  in too (110 tests pass).
+- 16:27 FIX-CUTS (cloud, `claude/fix-cuts`): the exam check found
+  FIX-MAP's digest cuts drop owner rules (4qq, 4un) from the website
+  copy; rules now default to every service, cuts only by a reviewed
+  `org/pool-rule-scope.json`. Lead's tests at 16:25: 216 pass, 2
+  fail (that exam check; gen-models, owned by W-CI-GREEN).
+- Audit at 16:18 on 2df5af34d: checks 1, 2, 4, 5, 6, 7 at 0; check 3
+  at 112 (FIX-PACK-TEXT). FIX-GEN-PRICE in (check 4 1982 to 0,
+  higgsfield pack deleted per its brief; stale `skills/higgsfield`
+  rows remain in `org/knowledge-map.json`, to clear).
   On the integration branch at 16:08: FIX-MAP (checks 2 and 7 to 0,
   check 3 2872 to 112; A/B inconclusive within noise, the exam is the
   quality gate), W-INGEST (`pool.mjs ingest`, `ingest-check`;

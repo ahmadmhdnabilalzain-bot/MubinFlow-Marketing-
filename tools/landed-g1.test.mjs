@@ -187,7 +187,8 @@ export function masteryProblems(files, claims) {
 }
 const ROOT0 = path.resolve(import.meta.dirname, '..');
 const rd0 = (p) => rd(path.join(ROOT0, p));
-const dir = (d, re) => fs.readdirSync(path.join(ROOT0, d))
+const dir = (d, re) => (fs.existsSync(path.join(ROOT0, d))
+  ? fs.readdirSync(path.join(ROOT0, d)) : [])
   .filter((f) => re.test(f)).map((f) => [f, rd0(`${d}/${f}`)]);
 const scoreFiles = () => Object.fromEntries(
   dir('docs/assessment/higgsfield', /^scores-.*\.md$/));

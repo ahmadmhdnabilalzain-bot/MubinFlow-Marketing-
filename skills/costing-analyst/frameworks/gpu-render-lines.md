@@ -62,7 +62,7 @@ fails and is re-made; a render is deterministic, and its failures
    mistake, so the sheet says the job is stopped at the end.
 
 ## Failure modes
-- Pricing the render at a per-post rate or as Seedance seconds.
+- Pricing the render at a per-post rate or as generated film seconds.
 - Applying 1 / 0.9 to GPU time.
 - Taking the average test frame, not the slowest.
 - Forgetting that the boot is billed, then finding a 20% miss.

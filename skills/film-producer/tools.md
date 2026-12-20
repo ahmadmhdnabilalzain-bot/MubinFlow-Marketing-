@@ -12,7 +12,7 @@ tool lets a program do. The producer orders no paid call: the
 `generation-specialist` and the host run them after sign-off. This file
 records what a plan must know of each tool so a shot row is possible.
 
-## The generation interface (Higgsfield)
+## The generation interface
 
 - Use: the main route for footage. The plan reads the model list for
   each shot's duration range, ratios and reference caps, then names a

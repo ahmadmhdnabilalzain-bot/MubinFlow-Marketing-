@@ -20,11 +20,10 @@ playbook changes size.
 - Claude total 6.277. Stills: 3 route stills and 3 mock-up stills,
   Nano Banana 3 at USD 0.133, / 0.9: 6 x 0.148 = 0.888. Files: exports
   none paid.
-- Sheet USD 7.17, AED 26.31. The price is the owner's fixed AED 1,500
-  for the logo and full identity (4ho); the margin is AED 1,473.69.
+- Sheet USD 7.17. Pricing is parked (4qq); the sheet shows cost only.
 - Round (two revision rounds, shown apart): Logo Designer revision run
-  0.338, Quality Reviewer 0.498, 3 stills 0.444 = USD 1.28, AED
-  4.70. The round is on the agency, with no line in the price.
+  0.338, Quality Reviewer 0.498, 3 stills 0.444 = USD 1.28.
+  The round is on the agency.
 - A logo with no Arabic drops the Arabic Editor and Reader runs
   (0.809). A mark with a second language edition adds them again.
 
@@ -38,7 +37,7 @@ Per page: Web Developer page build 2.060; page copy (Copywriter 0.863
 a language, Arabic Editor 0.361, Gulf Arabic Reader 0.448) 2.535;
 one hero still 0.148. Page USD 4.743.
 Worked: five pages in Arabic and English: 5.985 + 5 x 4.743 =
-USD 29.70, AED 109.07, price **AED 550**. A page type repeated (ten
+USD 29.70. A page type repeated (ten
 product pages from one template) is one page build plus a copy run
 and a still each; say the count on the sheet. The client's domain,
 host, gateway and shop are never a line.
@@ -56,7 +55,7 @@ still each, 0.148.
 Profile: write the profile 1.291, then per page a Graphic Designer
 plan 0.590, a still 0.148 and copy 0.863 = 1.601.
 Worked: five items and a four-page profile: 5.131 + 2.832 + 7.695
-+ 0.740 = USD 16.40, AED 60.22, price **AED 300**. Printing and paper
++ 0.740 = USD 16.40. Printing and paper
 are a line kept apart at cost.
 
 ## When a playbook has no counted run

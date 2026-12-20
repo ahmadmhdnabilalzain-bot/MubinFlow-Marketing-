@@ -82,12 +82,12 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"caac769f62",
+   "hash":"c124a19f2c",
    "tags":[
    "price","plans","line","shoot","cost","shot","length","model"
   ],"sections":[
    [1,1,"Tools"],
-   [15,2,"The generation interface (Higgsfield)"],
+   [15,2,"The generation interface"],
    [35,2,"Blender (previs and the finishing engine)"],
    [53,2,"FFmpeg and probes"],
    [64,2,"The edit suite and the cost sheet"],
@@ -371,7 +371,7 @@
   ]},
   {"file":
    "takes-and-attempt-budget.md",
-   "hash":"f7695807a8",
+   "hash":"e272d1565a",
    "tags":[
    "step","plan","attempt","shot","ceiling","class","second","takes"
   ],"sections":[
@@ -958,7 +958,7 @@
   ]},
   {"file":
    "plan-a-multi-shot-action-film.md",
-   "hash":"94dd197f91",
+   "hash":"222858af79",
    "tags":[
    "shots","plan","near","element","first","head","line","nine"
   ],"sections":[

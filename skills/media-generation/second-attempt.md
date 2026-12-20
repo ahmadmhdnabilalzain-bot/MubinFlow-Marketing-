@@ -45,8 +45,8 @@ Picture and video [judgment]:
   redrew it. Change: a shorter length or a slower, smaller camera
   move; if it drifted in more than the print area, change the model.
 - Words, logo or subtitles appeared. Cause: wording invited text,
-  or portrait framing [S23]. Change: remove the object that carries
-  text; on Seedance add its constraint wording [S23]. Never ask
+  or portrait framing. Change: remove the object that carries
+  text; add constraint wording to the prompt. Never ask
   for "correct" text.
 - A finger count wrong in a sample. Cause: model weakness. Change:
   reframe so hands are out of frame or small; if the hand is the

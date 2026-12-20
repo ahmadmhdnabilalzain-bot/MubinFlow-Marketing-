@@ -57,11 +57,10 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
 - No generation, no files, no content: the client's content is
   checked by the Quality Reviewer inside the content step, not here.
 - Month rule: the line repeats each month; the sheet is one month.
-- No price of its own: scheduling is inside the content package, AED
-  5,000 or 8,000 a month (LEDGER 4ul). The sheet shows the cost and
-  flags one over AED 2,500. A dear sheet
-  says why: the account band, the account count, the number of pieces.
-  The price does not move.
+- No price of its own: scheduling is inside the content package
+  (LEDGER 4ul). The sheet shows the cost and flags a dear one. A dear
+  sheet says why: the account band, the account count, the number of
+  pieces.
 - Worked month: [scheduling, four a week](
   ../examples/scheduling-four-times-a-week.md).
 

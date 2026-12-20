@@ -9,8 +9,9 @@ client does with the result (the use). The two are separate lines
 
 Use when a film or photo has a person in it who is not the
 client's own staff. Do not use for generated people: the licence
-of a generated face is the tool's terms ([Higgsfield](
-../../../higgsfield/SKILL.md)). Do not use for an employee who
+of a generated face is the tool's terms
+([media generation](../../../media-generation/SKILL.md)). Do not use for an
+employee who
 signed a release in their contract; check the release first.
 
 ## The four terms of a use fee

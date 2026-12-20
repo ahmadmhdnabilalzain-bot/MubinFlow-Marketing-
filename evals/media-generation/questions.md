@@ -21,22 +21,20 @@ Any paid call that produces or changes media counts.
 File: `attempt-budget.md`
 
 ### Q3
-What does not count as an attempt, and for which provider is it stated?
+What does not count as an attempt?
 
-Expected answer: At Higgsfield: a failed or nsfw call (not charged), a request
-cancelled while queued, a 429 from a full queue; also choosing a voice from
-free previews and the product's own transcription. For other providers ask the
-host. After two failed or refused calls on a step, stop and tell the operator.
+Expected answer: A call the host's meter shows as failed or nsfw (not
+charged), a request cancelled while queued, a full queue; also choosing a voice
+from free previews and the product's own transcription. For a provider's
+charge on a failed call, ask the host. After two failed or refused calls on a
+step, stop and tell the operator.
 File: `attempt-budget.md`
 
 ### Q4
-How long does Higgsfield keep finished request files, and what must the agent
-do?
+How long does a provider keep a finished file, and what must the agent do?
 
-Expected answer: Seven days from when the request finishes is the default, not
-a minimum: an account may be set from one hour to seven days, a call can
-shorten it, and the URL stops at expires_at. Read expires_at and save the
-accepted file at once.
+Expected answer: A limited time, and the URL stops at expires_at. Read
+expires_at and save the accepted file to the product's store at once.
 File: `attempt-budget.md`
 
 ### Q5
@@ -92,14 +90,12 @@ plate and composite so the print is the client's file.
 File: `second-attempt.md`
 
 ### Q11
-DECISION: A client wants a 15-second sequence of five shots in one scene. The
-obvious route is five clips from five stills. What is right?
+DECISION: A client wants a 15-second sequence of five shots in one scene. What
+is right?
 
-Expected answer: Count steps: five clips from five stills are ten steps, up to
-twenty calls; one multi-shot call from one start image is two steps, up to
-four calls. The ceiling stays twice the estimate; choose by the declared calls
-and by how a failure falls (one bad shot retries the whole call), or take a
-template route.
+Expected answer: Five clips from stills are ten steps, up to twenty calls; one
+clip is one take. The ceiling stays twice the estimate; one bad shot retries
+that shot only. Declare the count in the header, or take a template route.
 File: `video-from-image.md`
 
 ### Q12
