@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4538adb3e9",
+   "hash":"45b376ccff",
    "tags":[
    "read","playbooks","frameworks","page","site","indexing","links",
    "audits"
@@ -17,11 +17,11 @@
    [108,2,"Acting alone"],
    [131,2,"Router"],
    [132,3,"Playbooks"],
-   [179,3,"Frameworks"],
-   [223,3,"Templates"],
-   [229,3,"Examples"],
-   [235,3,"Checklists"],
-   [244,3,"Reference"]
+   [180,3,"Frameworks"],
+   [224,3,"Templates"],
+   [230,3,"Examples"],
+   [236,3,"Checklists"],
+   [245,3,"Reference"]
   ]},
   {"file":
    "sources.md",
@@ -435,6 +435,18 @@
    [28,2,"Fit to the client"],
    [36,2,"Executability"],
    [44,2,"Honesty"]
+  ]},
+  {"file":
+   "seo-geo-rubric.md",
+   "hash":"90b61343ae",
+   "tags":[
+   "page","client","plan","arabic","site","buyer","checks","gates"
+  ],"sections":[
+   [1,1,"SEO and GEO blacklist: what code cannot see (LEDGER 4tc)"],
+   [18,2,"On the page: taste and strategy"],
+   [66,2,"Arabic craft"],
+   [74,2,"Off the site: draft and plan only (ruling 4)"],
+   [110,2,"How a judge records it"]
   ]}
  ]},
  {"dir":"examples","files":[
