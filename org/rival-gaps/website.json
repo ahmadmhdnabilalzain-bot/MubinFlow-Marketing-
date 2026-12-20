@@ -27,17 +27,15 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. Latest rounds: we win 5 of 12",
-    "pieces, lose 7."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
-    "Lose: spiral flux, glow, glass, plasma orb, star, sculpt,",
-    "tunnel fold. Whole-site blind run is held (4sm)."
+    "No valid verdict. A fresh side by side on one brief is",
+    "needed (held, 4sm)."
    ],
    "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
-   "status": "building",
-   "proof": "org/effects-verdicts.json"
+   "status": "open"
   },
   {
    "id": "website.unicorn-studio.work",
@@ -59,14 +57,15 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. Latest rounds: 0 of 3 pieces",
-    "won (film, orb, star)."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
-   "gap": "Lose all three pieces on layout, colour and originality.",
+   "gap": [
+    "No valid verdict. A fresh side by side is needed (held,",
+    "4sm)."
+   ],
    "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
-   "status": "building",
-   "proof": "org/effects-verdicts.json"
+   "status": "open"
   },
   {
    "id": "website.lusion.work",
@@ -88,17 +87,15 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. Blob piece beat Lusion hero",
-    "objects (round 13)."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
-    "One piece won; a whole-site side by side against Lusion",
+    "No valid verdict; a whole-site side by side against Lusion",
     "work is not made. Bar is the 4iq showcase level."
    ],
    "unit": "W-SHOW whole-site bar of the showcase studios",
-   "status": "building",
-   "proof": "org/effects-verdicts.json"
+   "status": "open"
   },
   {
    "id": "website.igloo.work",
@@ -117,8 +114,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": "No pair filed against Igloo; one to make and judge.",
    "unit": "W-SHOW whole-site bar of the showcase studios",
@@ -141,17 +138,12 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. Glass piece beat the",
-    "image-filters pair (round 10)."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
-   "gap": [
-    "One win; paper texture, fluted glass and water filters not",
-    "all matched."
-   ],
+   "gap": "No valid verdict; a fresh side by side is needed.",
    "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
-   "status": "building",
-   "proof": "org/effects-verdicts.json"
+   "status": "open"
   },
   {
    "id": "website.react-bits.work",
@@ -173,9 +165,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. packages/cursor-library,",
-    "ui-library."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": "No pair filed against React Bits components.",
    "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
@@ -201,17 +192,15 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. Won 5 of 5 pieces (beams,",
-    "carousel, marquee, tilt, wobble) at their latest rounds."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
-    "Pieces won; site-level run is held (4sm). Not closed until",
-    "judging lifts."
+    "No valid verdict; a fresh side by side is needed (held,",
+    "4sm)."
    ],
    "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
-   "status": "building",
-   "proof": "org/effects-verdicts.json"
+   "status": "open"
   },
   {
    "id": "website.obys-agency.work",
@@ -233,8 +222,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
     "No whole-site comparison against Obys studio work; needs a",
@@ -260,8 +249,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. packages/scroll-kit pacing."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
     "No pair filed; needs a long-scroll story page of ours",
@@ -287,8 +276,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": "Not yet read in depth; capture exists, no pair filed.",
    "unit": "W-SHOW whole-site bar of the showcase studios",
@@ -314,8 +303,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
     "Blind side by side on one brief against a Lovable site is",
@@ -341,8 +330,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
     "Blind side by side not made; the product ends 1 Feb 2027",
@@ -371,8 +360,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": "Blind side by side on one brief not made.",
    "unit": "W-SHOW whole-site bar of the showcase studios",
@@ -2413,8 +2402,9 @@
    },
    "ours": "none sold: every design is made for its client (4tj).",
    "gap": [
-    "Excluded: no ready-made kits or templates are sold (4tj);",
-    "the Figma file route is excluded too (4ti)."
+    "Excluded as a thing sold: no ready-made kits or templates",
+    "(4tj); Figma file route too (4ti). Breadth for our makers:",
+    "cap47."
    ],
    "unit": "W-LIBRARY library, kits, exports, agent access",
    "status": "exception",
@@ -3333,6 +3323,78 @@
    "ours": "none",
    "gap": "Not a client service; confirm not needed.",
    "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap47",
+   "rival": "horizonx",
+   "capability": "element library for design breadth",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Over 1000 products: components, shaders, 3D models,",
+     "textures and icons, so a designer has many options for",
+     "each idea."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "About 15 UI components, 10 shaders and 18 looks, cursors,",
+    "scene kit textures and terrain, 34 logo-library files; no",
+    "one catalogue."
+   ],
+   "gap": [
+    "Breadth is far below theirs. Build the library for our",
+    "makers to draw on for every design; never sold as a pack",
+    "(4tj)."
+   ],
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap48",
+   "rival": "horizonx",
+   "capability": "3D models and props for hero scenes",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Many ready 3D models and three.js environments to start a",
+     "scene."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "tools/props-3d.mjs, scenes-3d.mjs, packages/scene-kit.",
+   "gap": "Far fewer models and scenes; grow the set our makers use.",
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap49",
+   "rival": "horizonx",
+   "capability": "icons and texture sets in many styles",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Icon sets and texture packs in many styles.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/ui-library icons.tsx, tools/texture-pack.mjs.",
+   "gap": "Few styles; add styles our makers can pick from per brief.",
+   "unit": "W-LIBRARY library, kits, exports, agent access",
    "status": "open"
   }
  ]

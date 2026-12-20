@@ -5,18 +5,14 @@ Read on 20 December 2026 with `tools/web.mjs read --render` and
 private references repo, branch `w-w2-website-captures`, under
 `rival-captures/website/<rival>/`; nothing of theirs is in this repo.
 The rows are in `org/rival-gaps/website.json`. Judging is held (4sm):
-no row is closed on a paid judge; the effect pairs in
-`org/effects-verdicts.json` come from earlier rounds.
+no row is closed on a paid judge.
 
 ## Where we stand on the work itself
 
-- HorizonX: 12 pieces judged, 5 won, 7 lost (spiral flux, glow, glass,
-  plasma orb, star, sculpt, tunnel fold).
-- Unicorn Studio: 3 of 3 lost (film, orb, star).
-- Aceternity 5 of 5, Lusion 1 of 1, Paper Shaders 1 of 1 won at piece
-  level. No whole-site side by side exists for any rival.
-- Igloo, React Bits, Obys, Apple, Overrrides, Lovable, Figma, Wix: no
-  pair filed yet.
+The earlier piece judgements (`org/effects-verdicts.json`) are
+withdrawn by the owner: none is cited and no row relies on them. No
+valid verdict exists for any rival; a fresh side by side on one brief
+is needed for each, and judging stays held (4sm).
 
 ## What each rival does, in our words
 
