@@ -1,0 +1,80 @@
+// The hand-over: the enquiry goes to each door the form names, once
+// per key. The keys come from the form and the submission, so a resend
+// of the same post replays at the connector and never doubles. The CRM
+// door screens first: a flagged lead is held for the client by the
+// connector (not dropped) and the visitor is thanked all the same, so
+// the screen teaches no one how to pass it.
+import { consentLine } from "./consent";
+import {
+  refuse, type Doors, type Door, type Handed, type SubmitAnswer,
+} from "./answer";
+import type { InboxNote } from "./ports";
+import type { FormSpec } from "./spec";
+import { splitName, type Submission } from "./submission";
+
+type Loose = { ok: boolean; code?: string; held?: boolean;
+  id?: unknown };
+type Step = { ok: true; handed: Handed } | { ok: false;
+  failed: { door: Door; reason: string } };
+const key = (door: string, s: Submission) =>
+  `form-${door}-${s.formId}-${s.submissionId}`.toLowerCase();
+
+async function toCrm(spec: FormSpec, d: Doors, s: Submission, at: number):
+  Promise<Step> {
+  if (!d.crm || !spec.crm) return { ok: false, failed: { door: "crm",
+    reason: "no-door" } };
+  const a = await d.crm.writeLead(d.cap, spec.client, {
+    idempotencyKey: key("crm", s), provider: spec.crm.provider,
+    person: { email: s.email, ...splitName(s.name),
+      ...(s.phone ? { phone: s.phone } : {}) },
+    source: "website-form", sourceDetail: s.formId,
+    consent: { basis: "consent", givenAt: new Date(at).toISOString(),
+      how: "form" } }) as Loose;
+  if (!a.ok) return { ok: false, failed: { door: "crm",
+    reason: a.code ?? "refused" } };
+  return { ok: true, handed: a.held
+    ? { door: "crm", state: "held-for-client" }
+    : { door: "crm", state: "written", ref: String(a.id ?? "") } };
+}
+
+function noteFor(spec: FormSpec, s: Submission, at: number,
+  now: string): InboxNote {
+  const line = (k: string, v?: string) => v ? [`${k}: ${v}`] : [];
+  return { idempotencyKey: key("inbox", s), to: spec.inbox?.to ?? "",
+    subject: `New enquiry from your website form ${spec.id}`,
+    text: ["A visitor sent this enquiry.", "", ...line("Name", s.name),
+      ...line("Email", s.email), ...line("Phone", s.phone),
+      ...line("Message", s.message), "",
+      `Consent ticked at ${new Date(at).toISOString()} (page clock); `
+      + `received ${now}.`, `The line they agreed to: `
+      + consentLine(spec, s.lang), "", "Stop these notices: "
+      + "{unsubscribe}"].join("\n") };
+}
+
+async function toInbox(spec: FormSpec, d: Doors, s: Submission,
+  at: number, now: string): Promise<Step> {
+  if (!d.inbox || !spec.inbox) return { ok: false, failed: {
+    door: "inbox", reason: "no-door" } };
+  const a = await d.inbox.deliver(d.cap, spec.client,
+    noteFor(spec, s, at, now));
+  return a.ok ? { ok: true, handed: { door: "inbox",
+    state: "delivered", ref: a.ref } }
+    : { ok: false, failed: { door: "inbox", reason: a.code } };
+}
+
+export async function handOver(spec: FormSpec, d: Doors, s: Submission,
+  at: number, now: string): Promise<SubmitAnswer> {
+  const steps: Step[] = [];
+  if (spec.destination !== "inbox") steps.push(await toCrm(spec, d, s, at));
+  if (spec.destination !== "crm") {
+    steps.push(await toInbox(spec, d, s, at, now));
+  }
+  const handed = steps.flatMap((x) => x.ok ? [x.handed] : []);
+  const failed = steps.flatMap((x) => x.ok ? [] : [x.failed]);
+  if (failed.length) return refuse("held", "held", s.lang, { message:
+    `held: ${failed.map((f) => `${f.door} (${f.reason})`).join(", ")}`,
+  hold: { failed, handed } });
+  return { ok: true, notice: refuse("held", "received", s.lang).notice,
+    receipt: { formId: s.formId, submissionId: s.submissionId, at: now,
+      doors: handed } };
+}

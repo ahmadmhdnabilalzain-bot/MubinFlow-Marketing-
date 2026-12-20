@@ -1,0 +1,88 @@
+rv-site-forms: form block and submit handler, live scenario
+Form: contact, client demo-bakery (made up), destination both
+Doors: HubSpot connector on a recorded door; Mailgun connector on a recorded
+door
+
+1. The block, Arabic (right to left), opening
+<form class="mf-form" id="contact-ar" method="post" action="/forms/contact"
+data-form="contact" lang="ar" dir="rtl"><p class="mf-notice" role="status"
+aria-live="polite" hidden></p><div class="mf-row"><label for="contact
+
+2. An English enquiry, consent ticked
+  {
+   "ok": true,
+   "notice": "Thank you. We have your message and will reply soon.",
+   "receipt": {
+    "formId": "contact",
+    "submissionId": "sub-7feb60d1-83d2-4309-8bfa-a5e15deb5eb5",
+    "at": "2026-12-07T07:00:00.000Z",
+    "doors": [
+     {
+      "door": "crm",
+      "state": "written",
+      "ref": "77"
+     },
+     {
+      "door": "inbox",
+      "state": "delivered",
+      "ref": "<497c2eab-b863-40b9-b5ef-60bfa68a36eb@mail.demobakery.example>"
+     }
+    ]
+   }
+  }
+  HubSpot received (upsert on email):
+  {
+   "email": "amal@customers.example",
+   "lastname": "Haddad",
+   "firstname": "Amal",
+   "phone": "+971501234567",
+   "mf_lead_source": "website-form",
+   "mf_consent_basis": "consent",
+   "mf_lead_source_detail": "contact",
+   "mf_consent_given_at": "2026-12-07T06:59:55.000Z",
+   "mf_consent_how": "form"
+  }
+  Mailgun received a note for orders@demobakery.example from
+  hello@mail.demobakery.example; body follows
+    | | A visitor sent this enquiry.
+    | |
+    | | Name: Amal Haddad
+    | | Email: amal@customers.example
+    | | Phone: +971501234567
+    | | Message: Do you deliver an Eid box to Sharjah?
+    | |
+    | | Consent ticked at 2026-12-07T06:59:55.000Z (page clock); received
+    | 2026-12-07T07:00:00.000Z.
+    | | The line they agreed to: I agree that Demo Bakery may use my name,
+    | email address and phone number to reply to this enquiry and follow it
+    | up. I can ask them to stop at any time.
+    | |
+    | | Stop these notices: https://demobakery.example/u/form-inbox
+
+3. An Arabic enquiry, a different person
+  visitor is told: شكرًا لك. وصلتنا رسالتك وسنرد عليك قريبًا.
+
+4. No tick, then a bot (trap filled), then a resend
+  no tick -> no-consent: Please tick the box to agree before sending.
+  bot -> spam: trap field filled
+  second send of one email+phone -> held-for-client
+
+5. The CRM door is down: a named hold
+  {
+   "failed": [
+    {
+     "door": "crm",
+     "reason": "platform-error"
+    }
+   ],
+   "handed": [
+    {
+     "door": "inbox",
+     "state": "delivered",
+     "ref": "<ae22f13c-0dab-47ba-bc82-1c2ed1647c86@mail.demobakery.example>"
+    }
+   ]
+  }
+
+Doors touched: HubSpot 2 write(s) for 3 accepted sends; Mailgun 3 note(s).
+Nothing is stored by the handler.

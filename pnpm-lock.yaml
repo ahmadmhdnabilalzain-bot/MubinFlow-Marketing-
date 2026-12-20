@@ -2105,6 +2105,25 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/site-forms:
+    dependencies:
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-connect-crm':
+        specifier: workspace:*
+        version: link:../connect-crm
+      '@payroll/marketing-connect-email':
+        specifier: workspace:*
+        version: link:../connect-email
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/site-judge:
     dependencies:
       playwright-core:
