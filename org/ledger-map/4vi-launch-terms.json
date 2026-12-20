@@ -15,5 +15,14 @@
     "grade": "missing",
     "evidence": [],
     "why": "accounts set up by the lead; no code can test it (debt)"
+  },
+  {
+    "id": "4vk",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "apps/web/tests/invoice-issuer.test.ts"
+    ],
+    "why": "issuer from the published footer; no VAT number"
   }
 ]

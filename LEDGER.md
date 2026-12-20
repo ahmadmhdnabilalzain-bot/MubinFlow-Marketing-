@@ -3738,3 +3738,10 @@ The owner's words are in
   the address, contact and TRN are not in the repo, so the owner is
   asked for them. The licence document itself never goes in this
   public repository.
+- **4vk** (2026-12-20) Owner: "i already mentioned we dont have vat
+  before". Correction to 4vj: no TRN is asked or shown (4io, 4ru). The
+  invoice issuer is filled from what the company already publishes on
+  mubinflow.ae: QuotesDone Technologies, Dubai, United Arab Emirates,
+  DET Dubai Trader Licence No. 1633275. Only a contact e-mail for the
+  invoice is still the owner's to give. No licence document is in the
+  repository or in the connected Dropbox.
