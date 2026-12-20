@@ -7,8 +7,7 @@ Map: buttons from "Buttons"; inputs from "Inputs"; choice controls from
 "Choice"; states from "States"; upload, copy, filter, tabs, compare
 slider and tooltip from "Components and feedback"; code from "Build".
 
-Verified: 2026-12-14. Read today: GOV.UK button names ("Confirm and send",
-"Accept and send") [S52] and text input [S54]; NN/g response limits 0.1, 1 and
+Verified: 2026-12-14. Read today: NN/g response limits 0.1, 1 and
 10 s [S44]; WCAG non-text contrast 3:1 [S8];
 file accept [S45304]; status and alert roles [S45305][S45306]; ARIA tabs
 [S45307] and slider [S45308] patterns; Clipboard writeText [S45310].
@@ -16,9 +15,8 @@ file accept [S45304]; status and alert roles [S45305][S45306]; ARIA tabs
 ## Buttons
 
 - One primary button per view; one clear action, in verb plus object
-  ("Book a visit", "Confirm and send"). GOV.UK names buttons by the
-  action, for example "Confirm and send" and "Accept and send" where
-  legal content must be agreed [S52].
+  ("Book a visit", "Confirm and send"); where legal content must be
+  agreed, the button names that act ("Accept and send").
 - Sizes: 44 px high minimum, 48 px default on phones, 40 px compact on a
   fine pointer; inline padding 16 to 24 px; radius 8 to 12 px (see
   [radii](icons-shadows-radii-borders.md)).

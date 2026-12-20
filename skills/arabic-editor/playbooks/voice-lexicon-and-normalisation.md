@@ -43,7 +43,7 @@ playbook turns the list into a lexicon and checks the text.
    [S32200].
 5. Run the normalisation checks below on the whole script, then on the
    lexicon file.
-6. Test: generate one short take per lexeme and have the reader panel
+6. Test: generate one short take per lexeme and have the Arabic gate (4me)
    and the client's confirmer check them. Record as "automated check"
    until the client confirms.
 

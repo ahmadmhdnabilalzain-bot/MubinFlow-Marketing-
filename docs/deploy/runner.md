@@ -70,6 +70,11 @@ sender takes; nothing is mailed from the runner.
   nothing is sent, the rows stay queued, and the report says "mail not
   sent: no provider configured" with the number queued. Each message is
   sent once, retried five times with backoff, then reported as failed.
+- `MAIL_PROVIDER=microsoft`, `MAIL_FROM` (the owner's mailbox address,
+  set on the host, never committed), `MICROSOFT_MAIL_LINKED=yes`: the
+  order service mail goes by Microsoft Graph `sendMail`; the proxy adds
+  the token. Until the owner links the mailbox and the last variable is
+  set, mail stays queued and the report says so.
 - `MARKETING_RUNNER`: `off` keeps the runner out of the `app` command.
 
 The app and the runner share the notification store (devices, the

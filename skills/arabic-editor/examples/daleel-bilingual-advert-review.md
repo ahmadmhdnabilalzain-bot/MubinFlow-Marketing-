@@ -3,7 +3,7 @@
 Client: Daleel Home Care (fictional). Reviewer: `arabic-editor`.
 Piece: search and social advert, Arabic beside English, from the
 `copy-deliverable` v1 of 2026-12-08. Sheet: `arabic-brand-sheet` v1
-(register white-dialect on social, address masculine, Western digits).
+(register msa on social, address masculine, Western digits).
 
 ## The piece as submitted
 
@@ -32,7 +32,7 @@ levels 2 and 3 return the piece. Verdict for the Reviews line: object.
    reads "creation of God"; the phrase is three words, "إن شاء الله". Fix: "نكون
    عندك اليوم إن شاء الله" (we will be with you today, God willing). Evidence:
    spelling framework and the English closing line. Whether the blessing fits
-   beside a same-day promise: attested-usage check.
+   beside a same-day promise: Arabic gate (4me).
 2. **Level 2, wrong meaning.** Body, "وصيانة وتركيب" (and maintenance
    and installation). The English offers repair only. Fix: "إصلاح
    مكيفات الهواء في اليوم نفسه". Evidence: the English body and the
@@ -70,4 +70,4 @@ levels 2 and 3 return the piece. Verdict for the Reviews line: object.
 ## Open items
 
 | Item | Owner | Due |
-| Blessing beside the promise: attested-usage | `account-manager` | 2026-12-10 |
+| Blessing beside the promise: Arabic gate | `account-manager` | 2026-12-10 |

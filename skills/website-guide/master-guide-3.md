@@ -23,7 +23,7 @@ item binds. Copy items hold in English and Arabic alike.
 - Check: search the copy for these phrases and their kin; any hit fails.
 
 ### G45. Bespoke microcopy
-- Do: every button, scroll indicator, preloader label and nav link is
+- Do: every button, scroll indicator and nav link is
   written for this page, as in "Scroll to explore", "Selected Works
   [04]", "Initiate Project". Never "Learn more", "Click here", "Read
   more", or "اكتشف المزيد", "اضغط هنا", "اقرأ المزيد".

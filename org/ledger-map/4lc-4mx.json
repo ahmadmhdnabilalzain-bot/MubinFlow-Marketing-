@@ -2120,9 +2120,12 @@
  {
   "id": "4ug",
   "class": "rule",
-  "grade": "missing",
-  "evidence": "",
+  "grade": "enforced",
+  "evidence": [
+   "packages/host-prod/tests/runner-mail.test.ts",
+   "tools/no-email-marketing.test.mjs"
+  ],
   "why": "service mail from the owner's Microsoft mailbox, linked later",
-  "note": "no address in repo; outbox holds mail until linked"
+  "note": "queued and reported until MICROSOFT_MAIL_LINKED; no address held"
  }
 ]

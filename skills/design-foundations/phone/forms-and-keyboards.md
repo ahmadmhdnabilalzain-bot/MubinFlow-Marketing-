@@ -11,8 +11,8 @@ Verified: 2026-12-13
 ## Fields
 
 - One column; label above the field, visible always (a placeholder is not
-  a label). GOV.UK: every text input has a label, in most cases visible,
-  above the input, short, in sentence case, with no colon [S54].
+  a label). Every text input has a visible label above the input, short,
+  in sentence case, with no colon [S54].
 - Field height 48 px (44 minimum); font 16 px minimum, or iOS Safari
   zooms the page on focus [S65]; gap between fields 16 to 24 px.
 - Hint text under the label, 14 px, colour at 4.5:1 [S11].

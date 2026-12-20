@@ -3,10 +3,10 @@
 A Vite + React + TypeScript project for spatial WebGL pages. Start every
 web build that has a visual hero from here, never from a blank HTML
 page. The demo is an extruded crystal-glass glyph in a depth field of
-metal fragments, with Lenis scroll driving the camera along Z.
+metal fragments, with native scroll driving the camera along Z.
 
 Stack, exact pins: three 0.187.0, @react-three/fiber 9.8.2,
-@react-three/drei 10.7.9, @react-three/postprocessing 3.2.2, lenis
+@react-three/drei 10.7.9, @react-three/postprocessing 3.2.2
 1.3.30, motion 12.23.24, React 19.2.0, Vite 7.2.2.
 No GSAP (banned, LEDGER 4dx).
 
@@ -56,7 +56,7 @@ and `shots/375-0.jpg` to `public/stills/hero-desktop.jpg` and
 
 ## 2. ScrollRig
 
-`scrollStore` holds `progress` (0..1) and `velocity`; Lenis fills it.
+`scrollStore` holds `progress` (0..1) and `velocity`; native scroll fills it.
 Declare sections as depth stops in `STOPS` (`src/config.ts`): each has
 a scroll position `at`, a camera point and an aim point. `useCameraRail`
 builds CatmullRom curves through them and damps toward the sampled
@@ -126,7 +126,7 @@ Keep each font's licence file beside it in `public/fonts`.
 ## 9. Reduced motion
 
 `useReducedMotion()` (and `isReducedMotion()` inside frame loops). The
-camera stays at the first stop, the canvas renders on demand, Lenis is
+camera stays at the first stop, the canvas renders on demand, scroll is
 off, reveals are skipped, and the headlines stack as normal page flow
 over the fixed still.
 

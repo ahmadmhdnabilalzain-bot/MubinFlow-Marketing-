@@ -11,7 +11,7 @@ departs from it.
 ## Digit families
 
 - Three families exist: European (0 to 9), Arabic-Indic (٠ to ٩) and
-  Eastern Arabic-Indic (۰ to ۹, used in Iran and Afghanistan). [S2]
+  Eastern Arabic-Indic (۰ to ۹, not used in UAE copy). [S2]
 - Which family is the default for UAE work is set in one place:
   [digits and bidi](../../uae-market/digits-and-bidi.md). The sheet
   fixes one family for the client; this pack does not restate the default.
@@ -49,9 +49,7 @@ departs from it.
 
 - Gregorian by default, day then month in words then year:
   10 ديسمبر 2026. Gulf month names: يناير، فبراير، مارس، أبريل،
-  مايو، يونيو، يوليو، أغسطس، سبتمبر، أكتوبر، نوفمبر، ديسمبر. The
-  Levantine names (كانون الأول, تشرين الثاني) read as another
-  country's. [judgment]
+  مايو، يونيو، يوليو، أغسطس، سبتمبر، أكتوبر، نوفمبر، ديسمبر. [judgment]
 - In copy and headlines never "10/12/2026": day and month swap by
   locale. Name the month. A numeric date is allowed only in a data
   field or table, day first (28/09/2023 style), as the uae-market
@@ -118,7 +116,7 @@ The Unicode locale data for Arabic (UAE) gives these patterns. [S13705]
 | Month names | يناير ... ديسمبر, as listed under Dates above |
 
 Use these as the check for a piece with no sheet entry: a full date
-with a Levantine month, a Latin comma after the weekday, or a 24-hour
+with a non-Gulf month name, a Latin comma after the weekday, or a 24-hour
 time beside ص fails the data. The data is a reference, not the client's
 brand choice: the sheet still decides which pattern a piece uses.
 

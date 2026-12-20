@@ -35,7 +35,7 @@ the fold or one scroll away: [judgment]
 - Where: address with a map pin, emirate and area, opening hours.
 - How to reach: phone and WhatsApp in 44 px buttons, an email, response
   time ("we reply in under 10 minutes").
-- Price: from-prices in AED incl. VAT, stated; or a clear quote process.
+- Price: from-prices in AED, stated; or a clear quote process.
 - Proof: real reviews with source and date, ratings with the count,
   client logos only with permission, before and after only when real.
 - Policy: cancellation, refund, delivery in plain words near the action.
@@ -49,9 +49,9 @@ the fold or one scroll away: [judgment]
 - WhatsApp is the expected contact route for local services; a visible
   button with the number.
 - Opening hours with Friday and Ramadan variants; public holiday notice.
-- Trade licence and VAT registration number in the footer where the
-  business has them. [judgment]
-- Prices with VAT clarified; dirham written as "AED" until the glyph is
+- Trade licence number in the footer where the business has one, and a
+  tax registration number only if the client gave one. [judgment]
+- Prices shown as final; dirham written as "AED" until the glyph is
   widely available ([numerals](../type/hierarchy-and-numerals.md)).
 
 ## Proof

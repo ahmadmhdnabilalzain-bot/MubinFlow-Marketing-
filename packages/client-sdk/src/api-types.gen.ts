@@ -142,7 +142,9 @@ export interface Responses {
         | "delivery"
         | "reminder"
         | "site-live"
-        | "site-waiting";
+        | "site-waiting"
+        | "piece"
+        | "notice";
       from: "agent" | "you" | "system";
       text: {
         en: string;
@@ -150,6 +152,7 @@ export interface Responses {
       };
       job: string | null;
       unread: boolean;
+      link: string | null;
       download: 
         | {
         job: string;
@@ -220,6 +223,22 @@ export interface Responses {
   "concepts-more": {
     ok: true;
   };
+  "concepts-chat": {
+    turns: Array<{
+      from: string;
+      text: string;
+    }>;
+    pending: 
+      | {
+      concept: string;
+      change: string;
+    }
+      | null;
+  };
+  "concepts-say": {
+    say: string;
+    adjusted: boolean;
+  };
   "brief": {
     state: "none" | "drafting" | "ready" | "approved";
     make: Array<string>;
@@ -230,6 +249,15 @@ export interface Responses {
   };
   "brief-approve": {
     ok: true;
+  };
+  "support-form": {
+    email: string;
+    topics: Array<"complaint" | "payment" | "delivery" | "account" | "other">;
+    orders: Array<string>;
+  };
+  "support": {
+    ok: true;
+    ref: string;
   };
   "notes": {
     where: string;
@@ -315,6 +343,15 @@ export interface Bodies {
   };
   "concepts-more": {
     why?: string;
+  };
+  "concepts-say": {
+    text: string;
+  };
+  "support": {
+    topic: "complaint" | "payment" | "delivery" | "account" | "other";
+    order?: string;
+    message: string;
+    lang?: "en" | "ar";
   };
   "push-save": {
     kind: "web" | "mobile";

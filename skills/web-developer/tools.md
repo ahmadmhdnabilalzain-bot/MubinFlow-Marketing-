@@ -253,7 +253,7 @@ walk and blind task visitors (`docs/standards/automated-review.md`).
 - Does not: type, log in, send a form, buy, or read a page behind a
   sign-in. A site that bars it in `robots.txt` is not read.
 - Arabic is never scored here. It reports machine signs only; the
-  Arabic pages go to `packages/arabic-check` and the three-reader panel
+  Arabic pages go to `packages/arabic-check` and the Arabic gate (4me)
   (checked by automated readers).
 - Your share: findings with owner `web-developer` (errors, speed, mixed
   content, `lang`, `dir`, phone layout).

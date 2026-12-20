@@ -59,7 +59,8 @@ async function imageOf(prompt, step, d) {
   if (!got.files?.[0]) throw new Error('no picture came back');
   const bytes = Buffer.from(got.files[0]);
   return { bytes, content: bytes, files: [{ name: 'picture.png', bytes }],
-    note: step, costUsd: got.cost / 1e6 };
+    note: step, costUsd: got.cost / 1e6, model: 'nano_banana_3',
+    route: 'fal' };
 }
 
 /** One picture through the five-step loop: Sonnet writes the full

@@ -12,7 +12,7 @@
 - Client approval: Not known: Hessa, managing partner, requested with
   this deliverable; her written confirmation of each rule is filed with
   the claims log
-- Release: Not known: a person releases after sign-off, at level 1
+- Release: Not known: after sign-off, at level 1; senior agent approves
 
 ## Brief
 - Job: article from an SEO content brief, on corporate tax

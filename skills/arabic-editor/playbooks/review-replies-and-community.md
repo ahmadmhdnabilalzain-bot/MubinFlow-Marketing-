@@ -24,7 +24,7 @@ drafts Arabic replies to comments, messages or reviews.
 2. **Check the match**: the reply answers in the customer's language and in the
    register the brand sheet gives for that channel, and mirrors the customer's
    meaning and warmth, not their dialect words (no Gulf line that has not passed
-   the attested-usage check, see the registers framework). It offers the other
+   the Arabic gate (4me), see the registers framework). It offers the other
    language in one line. Done when language and register match the sheet and the
    warmth matches the customer.
 3. **Check the reply** as written copy (names, numbers, spelling,
