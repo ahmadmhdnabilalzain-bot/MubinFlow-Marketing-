@@ -662,25 +662,17 @@
    "journey": "social-content",
    "step": "open briefing chat (any scenario, any dialect)",
    "code": [
-    "packages/marketing/src/marketing/services/",
-    "intake-chat.ts:marketingIntakeChat"
+    "packages/marketing/src/marketing/services/intake-chat-so",
+    "cial.ts:marketingSocialCheck"
    ],
    "test": [
-    "tools/w-briefs.test.mjs:",
-    "brief passes the owner-terms gate"
+    "packages/marketing/tests/marketing/services/intake-chat-",
+    "social.test.ts"
    ],
-   "live": "docs/verification/w-briefs-organic-social.txt",
+   "live": "docs/verification/gu-brief-chat.txt",
    "unit": "gu-brief-chat",
-   "status": "open",
-   "blocker": "build",
-   "gap": [
-    "4uk-4um: after the form, the briefing is an open model-led",
-    "conversation (own photos, music, voiceover and the Arabic",
-    "dialect the client names, any scenario beyond the owner's",
-    "examples). The fixed intake-chat run does not do this; the",
-    "model-backed run itself is held (4sm) and uses recorded",
-    "answers"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "SOC-04",
@@ -920,39 +912,31 @@
    "id": "SOC-17",
    "journey": "social-content",
    "step": "order form: platform tick-boxes, goal preset, package",
-   "code": "packages/host-prod/src/social-form.ts:readSocialForm",
-   "test": [
-    "packages/host-prod/tests/social-ports.test.ts:package 1 is fou",
-    "r pieces a week"
-   ],
-   "live": null,
+   "code": "packages/host-prod/src/social-form.ts:writeSocialForm",
+   "test": "apps/web/tests/social-form.test.ts",
+   "live": "docs/verification/gu-social-form.txt",
    "unit": "gu-social-form",
-   "status": "open",
-   "blocker": "build",
-   "gap": [
-    "4uk: the order opens with a form. The record is read",
-    "(readSocialForm) but nothing writes it: no form page, no",
-    "logos, no handles, no goal presets. The price stays hidden",
-    "until the end"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "SOC-18",
    "journey": "social-content",
    "step": "public-profile study, rotating loading screen, report",
-   "code": "packages/ig-study/src/study.ts",
-   "test": "packages/ig-study/tests/dossier.test.ts",
-   "live": null,
+   "code": [
+    "packages/ig-study/src/profile-report.ts:buildProfileRepo",
+    "rt"
+   ],
+   "test": "packages/ig-study/tests/profile-report.test.ts",
+   "live": "docs/verification/gu-profile-study.txt",
    "unit": "gu-profile-study",
    "status": "open",
    "blocker": "build",
    "gap": [
-    "4um: the study opens posts and reels with the best-reading",
-    "model by a measured comparison (filed: social-study-",
-    "bakeoff.md) and files a report setting the bar above the",
-    "client's page and every competitor. The reader and dossier",
-    "exist; the order step, the loading screen and the report do",
-    "not. ScrapeCreators waits (4uo)"
+    "report builder (buildProfileReport) and order step",
+    "(studyOrder, host-prod/src/study-order.ts) are built and",
+    "run live; host wiring and the loading screen follow in",
+    "gu-soc-wire. ScrapeCreators waits (4uo)"
    ]
   },
   {
@@ -993,52 +977,37 @@
    "id": "SOC-21",
    "journey": "social-content",
    "step": "every piece, post or reel, is also shared as a story (4ul)",
-   "code": "packages/package-plan/src/plan.ts:planPackage",
+   "code": "packages/worker-service/src/social-order.ts:storyOf",
    "test": [
-    "packages/package-plan/tests/plan.test.ts:stories sold beside t",
-    "he package"
+    "packages/worker-service/tests/social-order-stories.test.",
+    "ts"
    ],
-   "live": null,
+   "live": "docs/verification/gu-story-reuse.txt",
    "unit": "gu-story-reuse",
-   "status": "open",
-   "blocker": "build",
-   "gap": [
-    "planPackage can add stories, but the order never asks for one",
-    "per piece: the count is left at zero. No test shows each piece",
-    "with its story in the first set"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "SOC-22",
    "journey": "social-content",
    "step": "the content service never replies to comments or messages (4uo)",
    "code": "packages/host-prod/src/social-form.ts:readSocialForm",
-   "test": null,
-   "live": null,
+   "test": "packages/host-prod/tests/social-no-reply.test.ts",
+   "live": "docs/verification/gu-soc-guard.txt",
    "unit": "gu-soc-guard",
-   "status": "open",
-   "blocker": "build",
-   "gap": [
-    "4uo moved replies to the ads service. No test fails if a reply",
-    "step is ever added to the content order"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "SOC-23",
    "journey": "social-content",
    "step": "monthly fee in full in advance (4uo)",
-   "code": [
-    "packages/marketing/src/marketing/services/billing-renewal.ts:m",
-    "arketingRenewalNotice"
-   ],
-   "test": null,
-   "live": null,
+   "code": "packages/signup/src/period.ts:monthPeriod",
+   "test": "packages/signup/tests/monthly.test.ts",
+   "live": "docs/verification/gu-monthly-billing.txt",
    "unit": "gu-monthly-billing",
-   "status": "open",
-   "blocker": "build",
-   "gap": [
-    "same gap as CAM-23: the period has days and no month"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "SOC-24",
@@ -1648,16 +1617,12 @@
    "id": "CAM-18",
    "journey": "social-campaigns",
    "step": "campaign writer: TikTok",
-   "code": "packages/connect-tiktok/src/ads-read.ts:createTikTokAdSpend",
-   "test": null,
-   "live": null,
+   "code": "packages/connect-tiktok/src/ads-write.ts",
+   "test": "packages/connect-tiktok/tests/ads-write.test.ts",
+   "live": "docs/verification/gu-ads-tiktok.txt",
    "unit": "gu-ads-tiktok",
-   "status": "open",
-   "blocker": "build",
-   "gap": [
-    "TikTok code reads ad spend and publishes organic posts; it has",
-    "no campaign writer (4un: full access on every platform)"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "CAM-19",
@@ -1733,20 +1698,12 @@
    "id": "CAM-23",
    "journey": "social-campaigns",
    "step": "monthly fee in full in advance; renewal opens a new order (4uo)",
-   "code": [
-    "packages/marketing/src/marketing/services/billing-renewal.ts:m",
-    "arketingRenewalNotice"
-   ],
-   "test": null,
-   "live": null,
+   "code": "packages/signup/src/period.ts:monthPeriod",
+   "test": "packages/signup/tests/monthly.test.ts",
+   "live": "docs/verification/gu-monthly-billing.txt",
    "unit": "gu-monthly-billing",
-   "status": "open",
-   "blocker": "build",
-   "gap": [
-    "4uo: bills monthly, paid in full in advance. The period is a",
-    "start day and a number of days with no month (period.ts); the",
-    "renewal notice exists but follows that period"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "CAM-24",
@@ -1787,51 +1744,37 @@
    "id": "CAM-26",
    "journey": "social-campaigns",
    "step": "campaign writer: Google Ads and YouTube",
-   "code": "packages/connect-google/src/gads-build.ts:keywordOp",
-   "test": "packages/connect-google/tests/gads-build.test.ts",
-   "live": null,
+   "code": [
+    "packages/connect-google/src/gads-write.ts:createAdsWrite",
+    "r"
+   ],
+   "test": "packages/connect-google/tests/gads-write.test.ts",
+   "live": "docs/verification/gu-ads-google.txt",
    "unit": "gu-ads-google",
-   "status": "open",
-   "blocker": "build",
-   "gap": [
-    "Google code reads and builds a dry run only; its tests pin it",
-    "read-only. An approved writer that starts paused is missing"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "CAM-27",
    "journey": "social-campaigns",
    "step": "campaign writer: Snapchat and LinkedIn",
-   "code": [
-    "packages/connect-snapchat/src/ads-read.ts:createSnapchatAdSpen",
-    "d"
-   ],
-   "test": null,
-   "live": null,
+   "code": "packages/connect-snapchat/src/ads-write.ts",
+   "test": "packages/connect-snapchat/tests/ads-write.test.ts",
+   "live": "docs/verification/gu-ads-snap-linkedin.txt",
    "unit": "gu-ads-snap-linkedin",
-   "status": "open",
-   "blocker": "build",
-   "gap": [
-    "both read ad spend; neither has a campaign writer (LinkedIn",
-    "also needs a tier that can create ad accounts: a platform",
-    "approval, not code)"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "CAM-28",
    "journey": "social-campaigns",
    "step": "campaign writer: X and Pinterest",
-   "code": "packages/connect-x/src/comments.ts:waiting",
-   "test": null,
-   "live": null,
+   "code": "packages/connect-x/src/ads-write.ts:xAds",
+   "test": "packages/connect-x/tests/ads-write.test.ts",
+   "live": "docs/verification/gu-ads-x-pinterest.txt",
    "unit": "gu-ads-x-pinterest",
-   "status": "open",
-   "blocker": "build",
-   "gap": [
-    "X has comments but no ad code; Pinterest posts only. Which",
-    "platforms open first is the lead's call (the proposal in",
-    "docs/plan/ads-management-service.md says X last)"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "SUP-01",
