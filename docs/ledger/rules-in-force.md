@@ -912,3 +912,19 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   sooner only...
 - 4uq: Owner: "Try to find a way to optimize the tokens usage without affecting
   the output"....
+- 4ur: Owner: "I want the pool perfect / I want maximum optimization possible /
+  I want the...
+- 4us: Owner: "For now i dont wanna use the api. Only once we go live i will use
+  it". | until launch, every Claude call runs on the session (no Anthropic API
+  key, no batch route); the API key, and the batch route for non-urgent work,
+  come at go-live. Cost work before launch is caching and carrying less (4ur).
+- 4ut: Owner, defining 4ur's "perfect": "The knowledge is split correctly, stuff
+  that are... | - Split: each service holds what its work needs; common
+  knowledge is copied into every service that needs it (4tx), never left out. -
+  Audit per service: each service's own pool is checked whole for conflicts,
+  gaps and...
+- 4uv: Owner: "once we finish with the pool, we will go back to the gaps ... I
+  asked for the... | - Order: the pool first (4ur, 4ut); then every open gap of
+  the rival comparison (4sq, `org/workflow-gaps.json`) is closed. - Clean
+  injection: once the pool passes, new knowledge enters only through one ingest
+  command that...
