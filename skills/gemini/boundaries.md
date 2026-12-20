@@ -4,7 +4,7 @@ Verified: 2026-12-20. The single statement of these limits for this pack.
 
 - No pictures: pictures are Nano Banana 3 through fal (`LEDGER.md` 4ud).
 - No films: film is Muse Video 2.0 or Happy Wan (4pa).
-- No Arabic: Gemini reads, writes and checks none; the second check of
+- No Arabic: Gemini never touches Arabic; the second check of
   Arabic is Claude Opus (4mn, 4me). A cropped still of an on-screen
   Arabic caption goes to Claude, who reads the words (4ox).
 - No judging, reasoning or deciding: every such seat is Claude (4nb).
