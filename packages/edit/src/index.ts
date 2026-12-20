@@ -81,3 +81,6 @@ export { packHls as marketingEditPackHls, ladderFor as
   marketingEditHlsLadder } from "./hls-pack";
 export type { HlsManifest as MarketingEditHlsManifest, PackResult as
   MarketingEditHlsPacked } from "./hls-pack";
+export { packWebAlpha as marketingEditWebAlpha } from "./web-alpha";
+export type { WebAlphaOptions as MarketingEditWebAlphaOptions,
+  WebAlphaResult as MarketingEditWebAlphaMade } from "./web-alpha";
