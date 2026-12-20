@@ -21466,7 +21466,8 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/order-wiring.test.mjs"
+    "tools/order-wiring.test.mjs",
+    "tools/stand-in.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },

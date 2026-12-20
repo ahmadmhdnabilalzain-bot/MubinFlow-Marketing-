@@ -15037,6 +15037,91 @@
    ]
   },
   {
+   "id": "org/client-arabic/records/client_guide-check.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Do not worry if it does not work at once. Waiting \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-cloudflare-pages.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"For a main name, the domain must be a zone on your \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-cpanel.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"the toolbar. The files must sit directly in the \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-github-pages.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"a free account the repository must be public.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-https.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Do not buy a certificate unless your host asks you \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-start.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"en\": \"1. I do not have a domain name yet\" ⏎ \"help pages. ",
+    "We do not endorse any provider named \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/intake/conversion.json",
    "rules": 2,
    "kinds": "all",
