@@ -32,3 +32,8 @@ export {
   walkthroughText as marketingWalkthroughText,
   type NoteCheck as MarketingNoteCheck,
 } from "./walkthrough/notes";
+export { postLoop, type PostLoopInput } from "./templates/post-loop";
+export {
+  makeGif, makeLoopMp4, LOOP_CAP_BYTES,
+  type GifOptions, type GifResult, type LoopMp4Options, type LoopMp4Result,
+} from "./gif";

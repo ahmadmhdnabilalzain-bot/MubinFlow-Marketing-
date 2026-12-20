@@ -1,0 +1,7 @@
+en-poster: 1080x1080 120 frames 4.00s; first-vs-last diff 0.214, first-vs-mid 54.667
+  gif: 12480137 bytes (cap 15000000) 1080px 20fps 256 colours, 1 attempt(s), 80 frames
+  mp4 x3: 2066538 bytes, 12.00s; loop mp4: 1437047 bytes
+ar-hearth: 1080x1080 120 frames 4.00s; first-vs-last diff 0.266, first-vs-mid 25.240
+  gif: 11726520 bytes (cap 15000000) 864px 15fps 128 colours, 3 attempt(s), 60 frames
+  mp4 x3: 3136510 bytes, 12.00s; loop mp4: 2356265 bytes
+spend: USD 0 (no fal call; slides from our own renderer)
