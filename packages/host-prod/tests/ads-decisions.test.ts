@@ -83,7 +83,7 @@ describe("ruling d: the build key does not move with the clock", () => {
       const rec = pgRecords(h.db, h.time.iso);
       const env = (await adsDoorsOf(h)).env();
       await openAdsOrder(env, { client: CLIENT, order: "o1",
-        at: h.time.iso() }, false);
+        at: h.time.iso(), event: { id: "evt-1" } }, false);
       await adsFormStore(h.db, h.time.iso).save(CLIENT, "o1", FIELDS);
       await rec.put("ads-posts", `${CLIENT}/o1`, { "cr-meta": "1001_501" });
       await rec.put("ads-images", `${CLIENT}/o1`,
