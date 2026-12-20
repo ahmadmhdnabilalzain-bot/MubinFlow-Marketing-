@@ -14,9 +14,9 @@ you signed up with, once every 24 hours until you reply.
 reminding you every 24 hours, and your order waits for you.
 
 **If you go quiet after you pay.** Once you have paid, if we hear
-nothing from you for 30 days in a row, your order is closed. The closed order is not
-refunded, and its request is no longer valid. We will tell you by
-e-mail, and you will need to place a new order.
+nothing from you for 30 days in a row, your order is closed. The
+closed order is not refunded, and its request is no longer valid. We
+will tell you by e-mail, and you will need to place a new order.
 
 **Approval.** Your order includes two rounds of changes. If 7 days pass
 after the last round and you have not approved the website, we will not

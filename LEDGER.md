@@ -7791,3 +7791,33 @@ The owner's words are in
   mins of approving one". Rule: for 5 minutes after the pick the client
   may change it to another concept of the same set; after 5 minutes the
   pick is locked (4rk) and no work starts on it before then.
+- **4ro** (2026-12-20) Owner on prices: "will do it once all services
+  pass and i get the exact cost of each (all API's used)". Rule: the
+  price list waits; each service's real cost per order (every paid API
+  call) is measured and reported to the owner first.
+- **4rp** (2026-12-20) Owner: "we will share concepts directly after
+  payment (i dont think it would take more than 2-3 minutes to generate
+  the concepts". Rule: the concepts are made and shown straight after
+  payment, within minutes; there is no wait between paying and seeing
+  them, so no cancel-before-concepts case exists.
+- **4rq** (2026-12-20) Owner: "no third set. we ask for feedback to
+  adjust one of the concepts (its a live smart chat so the agent should
+  act like a proper sales guy and understand what is going on, i cant
+  draft a reply for every case". Rule: after the second set, no third;
+  the chat agent reasons like a senior salesperson, asks for feedback
+  and adjusts one concept. No scripted replies per case.
+- **4rr** (2026-12-20) Owner: "we have to fill in many text and even
+  upgrade their existing text from previous websites if they exist ...
+  all skills needed has to be injected in code for the agents to act
+  like seniors". Rule: we write all text, and rework any existing site
+  text, as part of the order; the skills for that live in the agents'
+  code and packs.
+- **4rs** (2026-12-20) Owner: "all websites come in english and arabic
+  by default". Rule: EN and AR are always included; a third language is
+  the "extra language" of 4rk.
+- **4rt** (2026-12-20) Owner: complaints "they fill the form and i will
+  check the email". Rule: every support-form entry is also emailed to
+  the owner's management address. The address lives in configuration,
+  never in this public repository.
+- **4ru** (2026-12-20) Owner: "we are not vat registered so ignore vat
+  totally". Rule: no VAT anywhere: no VAT line, rate or wording.
