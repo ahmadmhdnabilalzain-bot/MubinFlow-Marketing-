@@ -1,0 +1,27 @@
+{
+  "allow": [
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "briefing-conduct.md",
+      "text": [
+        "We do not reply to comments or DMs in this service (4uo).",
+        "Replies to comments or DMs: \"Not in this service."
+      ],
+      "services": [
+        "social-content"
+      ],
+      "reason": "states the 4uo boundary (refusal), not a scope leak"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "briefing-hard-cases.md",
+      "text": [
+        "comments or DMs, a website, a logo, email, a domain, a legal ruling,"
+      ],
+      "services": [
+        "social-content"
+      ],
+      "reason": "states the 4uo boundary (refusal), not a scope leak"
+    }
+  ]
+}

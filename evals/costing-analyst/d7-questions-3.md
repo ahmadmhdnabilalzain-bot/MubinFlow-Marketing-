@@ -76,7 +76,7 @@ File: frameworks/uae-benchmarks.md
 ### D7-Q71 (expert)
 How is a placement written?
 
-Expected: "Inside AED X to Y" with figures and units.
+Expected: "Inside X to Y" as an index with figures and units.
 
 File: frameworks/uae-benchmarks.md
 

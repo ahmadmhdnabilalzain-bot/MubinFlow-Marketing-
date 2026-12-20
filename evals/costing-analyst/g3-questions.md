@@ -43,10 +43,10 @@ File: `frameworks/price-research.md`
 
 ### Q5
 Level: basic
-Can price research change the agency's price?
+Can price research change a package?
 
-Expected answer: Not the price: price stays the owner's fixed price, rounded up
-to AED 10, no discount. Research changes the package: variants, tiers, features.
+Expected answer: It sets no price (pricing is parked, 4qq), and no discount is
+offered. Research changes the package: variants, tiers, features.
 File: `frameworks/price-research.md`
 
 ### Q6
@@ -91,12 +91,11 @@ File: `frameworks/discount-ladder.md`
 
 ### Q11
 Level: expert
-A package has one-off set-up AED 1,200 and a monthly run of AED 2,400. What is
-the price a month on a 6-month term, and what is the cause of the fall?
+A package has one-off set-up USD 330 and a monthly run of USD 650. What is
+the cost a month on a 6-month term, and what is the cause of the fall?
 
-Expected answer: Sheet 1,200 + 6 x 2,400 = 15,600; price 78,000; 13,000 a
-month. The fall from 18,000 for one month is the set-up spread, not a
-discount; the monthly run stays AED 12,000.
+Expected answer: Sheet 330 + 6 x 650 = 4,230; 705 a month. The fall from 980
+for one month is the set-up spread, not a discount; the monthly run stays 650.
 File: `frameworks/discount-ladder.md`
 
 ### Q12
@@ -111,20 +110,19 @@ File: `frameworks/cost-to-serve.md`
 
 ### Q13
 Level: expert
-With sheet AED 2,000, price AED 10,000 and actual cost AED 2,600, what is the
-margin and how does it relate to the overrun?
+With sheet USD 545 and actual cost USD 709, what is the overrun and when is
+it flagged?
 
-Expected answer: Margin 74%. Margin = 0.8 - o / 5, o the overrun over the
-sheet (30%): each 10% overrun costs 2 points.
+Expected answer: 164 over, 30% of the sheet; flagged to the Managing Director
+above 20%.
 File: `frameworks/cost-to-serve.md`
 
 ### Q14
 Level: basic
-How many packages break even against fixed lines of AED 42,000 a month at an
-average price of AED 11,000?
+How is a fixed monthly line of USD 11,400 spread over packages?
 
-Expected answer: Contribution 80% of 11,000 = 8,800; 42,000 / 8,800 = 4.8, so
-five.
+Expected answer: Over the packages actually run, each sheet showing its share;
+no price or contribution is worked here.
 File: `frameworks/cost-to-serve.md`
 
 ### Q15

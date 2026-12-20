@@ -3645,3 +3645,26 @@ The owner's words are in
   running unit, with a brief that names its files, so it reads little;
   no session is opened to fill a slot. 4ux still decides where a unit
   runs.
+- **4va** (2026-12-20) Owner: "Fine, activate it. I need, at least if
+  you're asking me stuff to do it, give me results. Give me a fixed,
+  ready code." Asked: may the Opus review and the quality judge run for
+  the pool exams only, with the hold kept on for everything else. The
+  owner lifts 4ua and the judging hold (4oj) for pool exam runs
+  (tools/pool-exam.mjs) only; every other review and judge stays held.
+  The lift is coded and tested: an exam-scoped lift that opens nothing
+  else. Then the exams run and the results are reported, not options.
+- **4vb** (2026-12-20) Owner: "and do more sub-sessions, and make sure
+  that the prompt caching is always running how it's supposed to be,
+  because it will save us a lot of tokens." and "if there is anything
+  that is not clear to you still about anything in the app, ask me,
+  and let's build in parallel as much stuff as possible so we finish
+  faster." Caching is guarded by a check that fails when any model call
+  path sends no cache boundary or a warm repeat call reads nothing from
+  the cache; the lead asks the owner the open business questions at
+  once and runs every independent unit in parallel (up to 20, 4uz).
+- **4vc** (2026-12-20) Owner: "And make sure the judge review is
+  having the same exact knowledge as the agent who is doing the design
+  and whoever is involved, because otherwise it will be a review that
+  is irrelevant." Every reviewer and judge of a piece carries the same
+  service pool prefix as its maker, proven by the same prefix hash on
+  their usage lines; a call that differs, or carries none, fails.

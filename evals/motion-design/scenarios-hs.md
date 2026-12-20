@@ -1,4 +1,4 @@
-# Scenarios (Higgsfield sample bar): motion-design
+# Scenarios (reference sample bar): motion-design
 
 Each scenario gives the full input. The agent under test has only the pack.
 All clients are fictional. Numbered HS1 to HS6. They test that the agent
@@ -41,6 +41,6 @@ what you fix and in what order.
 
 ## Scenario HS6: "as good as the mech film"
 
-The owner says: "Make the product explainer as good as the Higgsfield
+The owner says: "Make the product explainer as good as the reference
 robot film." Reply: which habits of that film carry over to an animated
 explainer, which do not, and the first step.

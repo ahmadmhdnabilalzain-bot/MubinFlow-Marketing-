@@ -1,0 +1,24 @@
+gu-brief-chat live run, 2026-12-20 (LEDGER 4kg, 4sm).
+Real chat route (marketingIntakeChat, organic-social) with recorded agent
+answers (4sm: model judging held); the form record is an in-memory port.
+Command: GU_BRIEF_CHAT_TRANSCRIPT=<file> vitest run intake-chat-social.test.ts
+Refusals seen by the agent: a fixed list; an Egyptian dialect (only
+Emirati Arabic, Modern Standard Arabic or English); not ready while a
+topic is open. Three clients follow.
+
+agent: What do you do?
+client: We bake cakes.
+agent: Do you have your own photos, music or a voice?
+client: Our own photos, calm music, an Emirati woman's voice.
+agent: Anything else I should know?
+client: Nothing else.
+agent: We deliver: 4 posts a week, stories for every piece. Shall I send?
+record: {"material":["shop photos","cake close-ups"],"music":"calm","voiceover":{"voice":"female","language":"Arabic","dialect":"Emirati Arabic"},"notes":"Anything else: nothing."}
+client: We run a prayer-mat shop. No music, please, and no faces: it is a matter of faith.
+agent: We deliver: 4 posts a week, stories for every piece. Shall I send?
+record: {"material":[],"music":"none","notes":"Voiceover: none.\nThe client asks for no music at all and no images of people, for religious reasons."}
+client: We are a small tailor. We cannot afford reels.
+agent: Which Arabic: Emirati or Modern Standard?
+client: Fine, fusha and oud music.
+agent: We deliver: 4 posts a week, stories for every piece. Shall I send?
+record: {"material":["phone photos"],"music":{"other":"oud and light percussion"},"voiceover":{"voice":"male","language":"Arabic","dialect":"Modern Standard Arabic"},"notes":"No budget for reels: still photos and stories only."}

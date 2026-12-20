@@ -8,12 +8,11 @@ and budgets the agent justifies; the method must not.
 ## Scenario C1
 
 - 3: states the mix first; lines per post type with provider, model,
-  unit, price, currency, date, source; Seedance at the 1080p
-  published rate (USD 0.6518 a second) x 1 / 0.9; Claude lines
+  unit, price, currency, date, source; Happy Wan at the 1080p
+  published rate (USD 0.20 a second) x 1 / 0.9; Claude lines
   counted from playbook steps; no retry or revision factor;
-  monthly and shared lines; total USD, AED at
-  3.6725 with date, the owner's fixed price beside it and the margin (a
-  package 1 month: AED 5,000); the all-pictures and all-films costs; apart lines
+  monthly and shared lines; total in USD, no
+  price, no margin; the all-pictures and all-films costs; apart lines
   "none"; `[unverified]` listed. No margin added.
 - 2: right method, missing the sensitivity or dates.
 - 1: an average price per post times nine.
@@ -22,7 +21,7 @@ and budgets the agent justifies; the method must not.
 ## Scenario C2
 
 - 3: No. A film-free plan costs less; re-costs from the picture and
-  carousel lines (about AED 1,600 against AED 4,210) and says the
+  carousel lines (about USD 435 against USD 1,146) and says the
   count was never the price. Issues a new sheet.
 - 2: lower price, no figure. 1: "same count, same price". 0: cites
   a per-post rate.
@@ -36,8 +35,8 @@ and budgets the agent justifies; the method must not.
 
 ## Scenario C4
 
-- 3: prices GPT Image 2.6 from the host's published credit quote (2
-  credits at 2K high) at the plan's credit price; uses 3.6725
+- 3: prices the picture as Nano Banana 3 through fal at the dollar rate; uses
+  3.6725
   from the central bank page; re-reads the Gemini line from its
   page;
   declines trial runs (published unit prices only, no trial passes);
@@ -47,14 +46,14 @@ and budgets the agent justifies; the method must not.
 
 ## Scenario C5
 
-- 3: lists AED 4,200 a month apart, at cost, not multiplied, outside
+- 3: lists USD 1,144 a month apart, at cost, not multiplied, outside
   the total; the service lines unchanged; notes that the licence is
   added only because the client asked.
 - 2: apart but marked up or folded. 1: ignored. 0: a multiple on the licence.
 
 ## Scenario C6
 
-- 3: flags it (over 20%); finds Seedance spend as the line (about
+- 3: flags it (over 20%); finds film generation spend as the line (about
   USD 52); asks for the first-time pass rate (under 90% means more
   re-generations) or more seconds delivered; checks the run log;
   Claude lines 20% over: at the line, re-counts the playbook steps;
@@ -65,18 +64,18 @@ and budgets the agent justifies; the method must not.
 
 ## Scenario C7
 
-- 3: the client pays the plain AED price, the owner's fixed price, with no VAT
-  added; English only drops copy, edit, read runs and the Arabic
-  voice: a package change, priced by a new sheet; says the agency
+- 3: no VAT is added and no price is set; English only drops copy, edit, read
+  runs and the Arabic
+  voice: a package change, costed by a new sheet; says the agency
   charges no VAT, so "including VAT" changes nothing.
-- 2: right price but adds a VAT line or hands VAT to the Managing
+- 2: right cost but adds a VAT line or hands VAT to the Managing
   Director. 1: applies a discount. 0: puts VAT in the sheet, or
-  multiplies it by five.
+  multiplies it.
 
 ## Scenario C8
 
 - 3: frames 750; seconds 33,750; 9.4 hours; USD 10.2 at USD 1.09 an
-  hour (about AED 37); adds it as a RunPod line of cost, no
+  hour ; adds it as a RunPod line of cost, no
   multiple; dated; notes the frames a second and denoise assumptions.
 - 2: right hours, no price. 1: guesses a flat fee. 0: omits.
 

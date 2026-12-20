@@ -2,8 +2,8 @@
 
 Verified: 2026-12-06
 
-Speech comes from ElevenLabs. Higgsfield's pages read list picture
-and video models only, so a voice-over is never requested from it.
+Speech comes from ElevenLabs. The picture and film models make no
+voice-over, so a voice-over is never requested from them.
 Arabic, names, numbers and dates: voice-arabic.md. Consent for a
 real voice: `video-production/permits-and-consent.md` and
 [compliance](../compliance/SKILL.md). Parameters:

@@ -11,7 +11,7 @@ it like the owner's reference [S88] when the brief is like it; the
 reference shows how good a cut can be, it is not a template (4gx).
 The editor's side is the
 `film-editor` playbook `cut-an-action-sequence`, and the numbers are in
-`docs/benchmarks/higgsfield/reference-the-fall-edit.md`.
+the reference-edit benchmark in `docs/benchmarks/`.
 
 ## Inputs
 

@@ -1038,6 +1038,398 @@
    "why": "our app and previews"
   },
   {
+   "file": "skills/costing-analyst/SKILL.md",
+   "item": "- \"schedule\", \"post it for us\"",
+   "services": [
+    "social-content"
+   ],
+   "why": "scheduling requests: the content service's (4un)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/deliverable-to-service-map.md",
+   "item": "## Every post, any type",
+   "services": [
+    "social-content"
+   ],
+   "why": "scheduling posts is the content service's (4un)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/deliverable-to-service-map.md",
+   "item": "Claude runs by the post's agen",
+   "services": [
+    "social-content"
+   ],
+   "why": "the post's agents include scheduling (4un)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- **Service (LEDGER 4un, 4uo)**:",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "the ads service's price, with its replies (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "## 5. Community management, co",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "Monthly, community (task: agen",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Shift triage, daily, 30 days",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- English reply drafts, daily*",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Gulf Arabic reply drafts, da",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Gulf read of sensitive items",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Escalation: creative directo",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Escalation: account manager:",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Complaint and review handlin",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Log and measure, weekly: ana",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Monthly report: analyst S, 1",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Monthly base: Fable 49.98; m",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Monthly rework, x1.5 runs on the * tasks [estimate]: Fable 1",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Zernio inbox meter: 10,000 o",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Monthly Claude with rework: Fable 6",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "One-off, community (task: agen",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Community rules and reply se",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Arabic edit of reply sets*: ",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Filter test and set-up*: qua",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- One-off base: Fable 3.81; mi",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- One-off rework, x1.5 runs on the * tasks [estimate]: Fable 1",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- One-off Claude with rework: Fable 5",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- **Monthly total**: Fable worst case USD 6",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- **One-off**: Fable USD 5.71;",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Sold only inside the ads man",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Not in either content packag",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "item": "- Zernio Inbox: 10,000 outboun",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "community costs: replies are the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs.md",
+   "item": "- Social manager, schedule 0.4",
+   "services": [
+    "social-content"
+   ],
+   "why": "scheduling runs: the content service's (4un)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/service-costs.md",
+   "item": "- Ads with replies (4hq) is se",
+   "services": [
+    "social-campaigns"
+   ],
+   "why": "ads with its replies: the ads service's (4uo)"
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/token-budgets.md",
+   "item": "- Social Media Manager, schedu",
+   "services": [
+    "social-content"
+   ],
+   "why": "scheduling run: the content service's (4un)"
+  },
+  {
+   "file": "skills/graphic-designer/frameworks/formats.md",
+   "item": "- Web hero image: the page wei",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "why": "website-only budget; the logo service has no pages"
+  },
+  {
+   "file": "skills/graphic-designer/frameworks/wcag-22-design.md",
+   "item": "- Sticky header or cookie bar:",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "why": "page-only layout rule; the logo service has no pages"
+  },
+  {
+   "file": "skills/graphic-designer/playbooks/ai-images.md",
+   "item": "- A hero image that looks \"AI ",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "why": "page-only hero image; the logo service has no pages"
+  },
+  {
+   "file": "skills/quality-reviewer/frameworks/arabic-edition-rows.md",
+   "item": "7. **Video and weight.** A her",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "why": "page weight row; the logo service has no pages"
+  },
+  {
+   "file": "skills/quality-reviewer/frameworks/field-data-after-launch.md",
+   "item": "## The line to hold",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "why": "Core Web Vitals are a page matter"
+  },
+  {
+   "file": "skills/quality-reviewer/frameworks/field-data-after-launch.md",
+   "item": "The three Core Web Vitals and ",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "why": "Core Web Vitals are a page matter"
+  },
+  {
+   "file": "skills/quality-reviewer/library/measured-qc/index.md",
+   "item": "- [Web QA](web-qa.md): Core We",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "why": "page checks; the logo service has no pages"
+  },
+  {
+   "file": "skills/quality-reviewer/library/measured-qc/qc-tools-register.md",
+   "item": "- \"Does the page work\": Lighth",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "why": "page check routing; no pages in the logo service"
+  },
+  {
+   "file": "skills/quality-reviewer/library/measured-qc/qc-tools-register.md",
+   "item": "- **Lighthouse 13.8.0.** Use. ",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "why": "page audit tool; no pages in the logo service"
+  },
+  {
+   "file": "skills/quality-reviewer/playbooks/review-a-page-film.md",
+   "item": "- Also take stills with WebGL ",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "why": "WebGL fallback is a page matter"
+  },
+  {
    "file": "docs/ledger/rules-in-force.md",
    "item": "- 1a:",
    "services": [
@@ -3311,6 +3703,30 @@
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4va:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact or a record: for the lead (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4vb:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact or a record: for the lead (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4vc:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact or a record: for the lead (4ut)"
   },
   {
    "file": "docs/standards/product-policy-2.md",

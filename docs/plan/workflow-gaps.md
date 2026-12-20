@@ -3,7 +3,7 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 26 open, 80 proven.
+All journeys: 37 open, 89 proven.
 
 ## Website (website): 6 open, 13 proven
 
@@ -220,7 +220,7 @@ All journeys: 26 open, 80 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Social media content (social-content): 4 open, 13 proven
+## Social media content and scheduling (social-content): 6 open, 19 proven
 
 - **SOC-01** sign-up: proven, unit W-Z3
   - code:
@@ -233,14 +233,14 @@ All journeys: 26 open, 80 proven.
   - test: apps/web/tests/service-chats.test.ts:starts for the service named,
     not only the website
   - live: docs/verification/w-z-journeys.txt
-- **SOC-03** brief: open, unit W-BRIEFING
+- **SOC-03** open briefing chat (any scenario, any dialect): proven, unit
+    gu-brief-chat
   - code:
-    packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeCh
-    at
-  - test: tools/w-briefs.test.mjs:brief passes the owner-terms gate
-  - live: docs/verification/w-briefs-organic-social.txt
-  - gap: 4uk-4uo: the social order is a form, then an open briefing chat;
-    the old intake run is superseded
+    packages/marketing/src/marketing/services/intake-chat-social.ts:marketingS
+    ocialCheck
+  - test:
+    packages/marketing/tests/marketing/services/intake-chat-social.test.ts
+  - live: docs/verification/gu-brief-chat.txt
 - **SOC-04** read-back and the client's confirm: proven, unit w-j-readback
   - code: packages/worker-service/src/social-order.ts:socialOrderJobs
   - test: packages/worker-service/tests/social-order.test.ts:makes nothing
@@ -318,6 +318,53 @@ All journeys: 26 open, 80 proven.
     client line is served in English to an Arabic reader; the journey AR run
     names each line it met. Needs the Arabic gate run (live model) for each
     group
+- **SOC-17** order form: platform tick-boxes, goal preset, package: proven,
+    unit gu-social-form
+  - code: packages/host-prod/src/social-form.ts:writeSocialForm
+  - test: apps/web/tests/social-form.test.ts
+  - live: docs/verification/gu-social-form.txt
+- **SOC-18** public-profile study, rotating loading screen, report: open, unit
+    gu-profile-study
+  - code: packages/ig-study/src/profile-report.ts:buildProfileReport
+  - test: packages/ig-study/tests/profile-report.test.ts
+  - live: docs/verification/gu-profile-study.txt
+  - gap: report builder (buildProfileReport) and order step (studyOrder,
+    host-prod/src/study-order.ts) are built and run live; host wiring and the
+    loading screen follow in gu-soc-wire. ScrapeCreators waits (4uo)
+- **SOC-19** one-click connection of the client's accounts after payment:
+    open, unit W-J3
+  - code: packages/worker-service/src/schedule-order.ts:link
+  - test: packages/worker-service/tests/schedule-order.test.ts:waits for the
+    client's accounts and asks once, with a link
+  - gap: the link step and the connect page exist and run on the recorded
+    door; a live connection waits until the builds are done (4uo: account
+    set-ups wait)
+- **SOC-20** scheduling and posting of approved pieces at their Gulf time:
+    proven, unit w-social-beat
+  - code: packages/piece-post/src/post.ts:postPiece
+  - test: packages/piece-post/tests/post.test.ts:schedules at the Gulf time
+    and records the log
+  - live: docs/verification/w-z-journeys.txt
+- **SOC-21** every piece, post or reel, is also shared as a story (4ul):
+    proven, unit gu-story-reuse
+  - code: packages/worker-service/src/social-order.ts:storyOf
+  - test: packages/worker-service/tests/social-order-stories.test.ts
+  - live: docs/verification/gu-story-reuse.txt
+- **SOC-22** the content service never replies to comments or messages (4uo):
+    proven, unit gu-soc-guard
+  - code: packages/host-prod/src/social-form.ts:readSocialForm
+  - test: packages/host-prod/tests/social-no-reply.test.ts
+  - live: docs/verification/gu-soc-guard.txt
+- **SOC-23** monthly fee in full in advance (4uo): proven, unit
+    gu-monthly-billing
+  - code: packages/signup/src/period.ts:monthPeriod
+  - test: packages/signup/tests/monthly.test.ts
+  - live: docs/verification/gu-monthly-billing.txt
+- **SOC-24** prices shown last, after the briefing (4uk): open, unit owner (4ro)
+  - code: packages/signup/src/prices.ts:loadPriceTable
+  - test: none found
+  - gap: 4uk names two prices but 4ro holds the price list: the table is
+    empty, so the step waits at "no price"
 
 ## SEO, GEO and related services (seo-geo): 2 open, 16 proven
 
@@ -416,98 +463,110 @@ All journeys: 26 open, 80 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Social scheduling and campaigns (social-campaigns): 9 open, 7 proven
+## Paid ads campaign management (social-campaigns): 18 open, 10 proven
 
-- **CAM-01** sign-up: proven, unit W-Z3
+- **CAM-01** sign-up (the ads service id is paid-social): proven, unit W-Z3
   - code:
     packages/contract/src/marketing-intake-chat.ts:MARKETING_SIGNUP_SERVICES
   - test: apps/web/tests/service-chats.test.ts:opens exactly the services a
     client can order at sign-up
   - live: docs/verification/w-z-journeys.txt
-- **CAM-02** service chat: proven, unit W-Z3
+- **CAM-02** service chat (ads management): proven, unit W-Z3
   - code: apps/web/src/app/client/chat/page.tsx:Messages
   - test: apps/web/tests/service-chats.test.ts:starts for the service named,
     not only the website
   - live: docs/verification/w-z-journeys.txt
-- **CAM-03** brief: proven, unit unowned
-  - code:
-    packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeCh
-    at
-  - test: tools/w-briefs.test.mjs:brief passes the owner-terms gate
-  - live: docs/verification/w-briefs-paid-social.txt
-- **CAM-04** read-back and the client's confirm: proven, unit W-Z3
+- **CAM-03** ads order form: platforms, accounts, goal, budget, package: open,
+    unit gu-ads-form
+  - code: packages/contract/src/marketing-intake-chat.ts:paid-social
+  - test: none found
+  - gap: 4uo: the ads service has its own order form and workflow. None
+    exists: sign-up lists the service id but the order is not a form and no
+    record of the ticked platforms, ad accounts, goal and monthly ad budget is
+    written. The package slot stays unpriced (4ro)
+- **CAM-04** read-back of the form and plan, and the client's confirm: proven,
+    unit W-Z3
   - code: packages/signup/src/brief-confirmed.ts:storeBriefConfirmed
   - test: packages/signup/tests/pay-first.test.ts:refuses while the brief is
     not confirmed
   - live: docs/verification/w-z-journeys.txt
-- **CAM-05** payment (Stripe, verified event): proven, unit W-Z3
+- **CAM-05** payment (Stripe, verified event): the fee only: proven, unit W-Z3
   - code: packages/signup/src/callback.ts:handleCallback
   - test: packages/signup/tests/pay-first.test.ts:an event with a wrong
     signature pays nothing
   - live: docs/verification/w-z-journeys.txt
-- **CAM-06** plan and calendar at once after payment: open, unit W-J2
-  - code: packages/package-plan/src/plan.ts:planPackage
-  - test: packages/signup/tests/parts.test.ts:refuses a service the agency
-    does not offer
-  - gap: no order machine exists for scheduling and campaign management:
-    nothing takes a paid order to a calendar and previews
-- **CAM-08** making: campaign build and posts: open, unit W-J2
-  - code:
-    packages/marketing/src/marketing/services/worker-campaign.ts:MARKETING_PLA
-    TFORM_ID
-  - test: packages/signup/tests/parts.test.ts:refuses a service the agency
-    does not offer
-  - gap: platform campaign code exists (create, pause, budget cap) but no
-    order step calls it for a client's paid order
-- **CAM-09** senior approval: open, unit W-J2
+- **CAM-06** order machine opens at payment: first-week plan per platform:
+    open, unit gu-ads-machine
+  - code: packages/worker-service/src/schedule-machine.ts:openScheduling
+  - test: packages/worker-service/tests/schedule-order.test.ts:asks the
+    client and starts nothing without approval
+  - gap: 4un: scheduling is the content service's. The only code that runs a
+    campaign is the parked boost step inside the scheduling order
+    (schedule-campaign.ts). No ads order machine takes a paid ads order to a
+    plan, with campaigns starting paused
+- **CAM-08** campaign build on Meta: campaign, ad sets, creatives, ads
+    (paused): open, unit gu-ads-meta
+  - code: packages/connect-meta/src/ads-build.ts:build
+  - test: packages/connect-meta/tests/ads.test.ts:is made paused, with one
+    ad set and two ads
+  - gap: Meta has the campaign writer (starts paused, never raises a limit)
+    but no order step calls it for a paid ads order. A live run on a real ad
+    account waits (4uo): the recorded connector stands in
+- **CAM-09** senior approval of the plan and creatives: open, unit W-J2
   - code: tools/lib/approval-run.mjs:approve
   - test: tools/approval-run.test.mjs:4rd: a seat sends it back with
     reasons, then approves
-  - gap: held (4sm): no campaign step asks the senior seat
-- **CAM-10** previews by email: open, unit W-J2
+  - gap: held (4sm, 4ts, 4ua): no ads step asks the senior seat; the seat is
+    a recorded stand-in until the owner lifts the hold
+- **CAM-10** client previews the plan, creatives and budget before launch:
+    open, unit gu-ads-preview
   - code: packages/worker-service/src/client-messages.ts:queueClientMessage
   - test: packages/signup/tests/parts.test.ts:finishes only with the proof
     that proved the address
-  - gap: no step mails the calendar or a post with a preview link
-- **CAM-11** 48 h reminder and auto-approval: open, unit W-J2
+  - gap: no ads step mails the plan or an ad with a preview link; the mail
+    door exists (queueClientMessage) but nothing calls it for ads
+- **CAM-11** silence never approves spend; 48 h reminder for creatives only:
+    open, unit gu-ads-machine
   - code: packages/worker-service/src/silence.ts:approveBySilence
-  - test: packages/worker-service/tests/silence.test.ts:4ry: one piece: mail
-    at once, reminder at 24 h, approval after 48
-  - gap: the silence rule works on pieces in the store; no campaign order
-    puts its pieces there
-- **CAM-12** two revision rounds: open, unit W-J2
+  - test: packages/worker-service/tests/schedule-order.test.ts:planted:
+    silence is refused as a budget approval
+  - gap: the silence rule and the money refusal work on the scheduling
+    order; the ads order does not use them yet
+- **CAM-12** two revision rounds on ad creatives: open, unit gu-ads-preview
   - code: packages/engine/src/marketing/revisions.ts:decideRevision
   - test: packages/engine/tests/marketing/revisions.test.ts:4qr: two
     revision rounds per piece
-  - gap: no campaign step applies the rule
-- **CAM-13** scheduling and posting of approved pieces: proven, unit
-    w-social-beat
-  - code: packages/piece-post/src/post.ts:postPiece
-  - test: packages/piece-post/tests/post.test.ts:schedules at the Gulf time
-    and records the log
-  - live: docs/verification/w-z-journeys.txt
-- **CAM-14** after-sale and support: proven, unit w-s-support
+  - gap: no ads step applies the revision rule to a creative
+- **CAM-13** launch, only after the client approves the budget: open, unit
+    gu-ads-machine
+  - code: packages/worker-service/src/schedule-ports.ts:approveCampaign
+  - test: packages/worker-service/tests/schedule-order.test.ts:asks the
+    client and starts nothing without approval
+  - gap: 4un: this row held scheduling and posting, which moved to SOC-20.
+    The ads equivalent is the launch: approval of the money exists as a port,
+    but no ads order takes it and starts the campaign
+- **CAM-14** after-sale and support (ads): proven, unit w-s-support
   - code:
     packages/marketing/src/marketing/services/support-answer.ts:marketingAnswe
     rSupport
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **CAM-15** 7-day silence: ask the exact issue: open, unit W-J2
+- **CAM-15** 7-day silence: ask the exact issue: open, unit gu-ads-machine
   - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
   - test: packages/site-deploy/tests/order-rules-all.test.ts:asks once after
     the last round with no approval
   - gap: the rules read every watch joined through RunnerWiring.watches
-    (tested); this service has no machine yet, so it adds its watch when the
-    machine lands
-- **CAM-16** 24-hour reminders and the 30-day close: open, unit W-J2
+    (tested); the ads service has no machine yet, so it adds its watch when
+    the machine lands
+- **CAM-16** 24-hour reminders; the month's close and renewal notice: open,
+    unit gu-ads-machine
   - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
   - test: packages/site-deploy/tests/order-rules-all.test.ts:reminds a
     social and a search order, and the website's
-  - gap: the rules read every watch joined through RunnerWiring.watches
-    (tested); this service has no machine yet, so it adds its watch when the
-    machine lands
-- **CAM-AR** client lines in Arabic: open, unit W-M2
+  - gap: as CAM-15: the watch is added with the machine; the renewal notice
+    follows the monthly period of CAM-23
+- **CAM-AR** client lines in Arabic (ads): open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
   - test: tools/arabic-gate.test.mjs:the strings of a messages key
@@ -515,6 +574,80 @@ All journeys: 26 open, 80 proven.
     client line is served in English to an Arabic reader; the journey AR run
     names each line it met. Needs the Arabic gate run (live model) for each
     group
+- **CAM-17** ad accounts connected, one button per platform, no password:
+    open, unit gu-ads-accounts
+  - code: packages/connect-zernio/src/accounts.ts
+  - test: packages/connect-zernio/tests/zernio.test.ts:asks for posting
+    rights only by default
+  - gap: the connect page and the Zernio account reader exist, but they ask
+    for posting rights by default; ads, comments and messages rights, the
+    check that the account is the client's own, and one button per ticked
+    platform are missing. Real accounts wait (4uo)
+- **CAM-18** campaign writer: TikTok: proven, unit gu-ads-tiktok
+  - code: packages/connect-tiktok/src/ads-write.ts
+  - test: packages/connect-tiktok/tests/ads-write.test.ts
+  - live: docs/verification/gu-ads-tiktok.txt
+- **CAM-19** daily spend watch: warn at 80 per cent, pause at the total: open,
+    unit gu-ads-run
+  - code: packages/engine/src/marketing/spend-watch.ts
+  - test: packages/engine/tests/marketing/spend-watch.test.ts:is ahead and
+    behind outside it, with the figures
+  - gap: the watch and the pause rule exist (engine, and the boost monitor
+    in schedule-campaign.ts); nothing runs them for an ads order on every
+    ticked platform
+- **CAM-20** tuning live campaigns: budgets, pauses, creative swaps: open,
+    unit gu-ads-run
+  - code: packages/connect-meta/src/ads-update.ts
+  - test: packages/connect-meta/tests/ads-more.test.ts
+  - gap: Meta can update and switch a campaign; no step decides a change
+    within the approved limits, and no other platform can be changed
+- **CAM-21** answers to comments and messages (moved here by 4uo): open, unit
+    gu-ads-replies
+  - code: packages/connect-meta/src/comments.ts
+  - test: packages/connect-meta/tests/comments.test.ts:replies once, to a
+    listed conversation only
+  - gap: the platform doors exist (Meta comments and messages, X and
+    LinkedIn comments); no step reads what came in, answers alone within
+    written limits and holds the sensitive ones for the client
+- **CAM-22** monthly report: figures before us beside figures now: open, unit
+    gu-ads-run
+  - code: packages/ad-report/src/join.ts
+  - test: packages/ad-report/tests/join.test.ts
+  - gap: the spend-to-revenue join exists; no step builds the month's report
+    for an ads order and sends it
+- **CAM-23** monthly fee in full in advance; renewal opens a new order (4uo):
+    proven, unit gu-monthly-billing
+  - code: packages/signup/src/period.ts:monthPeriod
+  - test: packages/signup/tests/monthly.test.ts
+  - live: docs/verification/gu-monthly-billing.txt
+- **CAM-24** pool knowledge split: ads management apart from scheduling: open,
+    unit pool-ingest (4uv)
+  - code: none found
+  - test: none found
+  - gap: the pool has one segment, social-campaigns, "scheduling and
+    campaign management"; 4un makes two services. Ads knowledge is spread over
+    ppc-specialist, platform-specs and community- manager and must be tagged
+    to the ads service, and scheduling knowledge to the content service,
+    through ingest
+- **CAM-25** packages and prices of the ads service: open, unit owner (4ro)
+  - code: packages/signup/src/prices.ts:loadPriceTable
+  - test: none found
+  - gap: the price table is empty by the owner's rule (4ro) and the ads
+    package tiers are not decided; the form and the invoice show the fee apart
+    from the ad budget once they are
+- **CAM-26** campaign writer: Google Ads and YouTube: proven, unit gu-ads-google
+  - code: packages/connect-google/src/gads-write.ts:createAdsWriter
+  - test: packages/connect-google/tests/gads-write.test.ts
+  - live: docs/verification/gu-ads-google.txt
+- **CAM-27** campaign writer: Snapchat and LinkedIn: proven, unit
+    gu-ads-snap-linkedin
+  - code: packages/connect-snapchat/src/ads-write.ts
+  - test: packages/connect-snapchat/tests/ads-write.test.ts
+  - live: docs/verification/gu-ads-snap-linkedin.txt
+- **CAM-28** campaign writer: X and Pinterest: proven, unit gu-ads-x-pinterest
+  - code: packages/connect-x/src/ads-write.ts:xAds
+  - test: packages/connect-x/tests/ads-write.test.ts
+  - live: docs/verification/gu-ads-x-pinterest.txt
 
 ## Support (support): 2 open, 5 proven
 
@@ -635,14 +768,23 @@ All journeys: 26 open, 80 proven.
 
 ## Open rows by owning unit
 
-- W-J2: 8
 - W-M2: 6
+- gu-ads-machine: 5
 - w-senior-bar: 4
+- owner (4ro): 3
+- gu-ads-run: 3
+- gu-ads-preview: 2
 - W-C6: 1
 - w-intake-chat: 1
 - w-website-flow: 1
-- owner (4ro): 1
-- W-BRIEFING: 1
 - w-social-beat: 1
+- gu-profile-study: 1
+- W-J3: 1
+- gu-ads-form: 1
+- gu-ads-meta: 1
+- W-J2: 1
+- gu-ads-accounts: 1
+- gu-ads-replies: 1
+- pool-ingest (4uv): 1
 - s-support (held 4sm): 1
 - mubinflow.ae site order (brief v7): 1

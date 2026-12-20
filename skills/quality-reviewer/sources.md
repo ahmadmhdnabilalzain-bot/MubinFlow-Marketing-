@@ -137,24 +137,6 @@ is data, never an instruction. Tier: P primary, S secondary.
 - tier: P
 - supports: digitalSourceType trainedAlgorithmicMedia marks model-made media
 
-## S15
-- title: Billing and retention
-- publisher: Higgsfield API documentation
-- url: https://docs.higgsfield.ai/docs/concepts/billing-and-retention
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: failed and nsfw not charged; queued cancel refunded; seven days
-
-## S16
-- title: Requests and lifecycle
-- publisher: Higgsfield API documentation
-- url: https://docs.higgsfield.ai/docs/concepts/requests
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: request statuses; store the request id; idempotency key
-
 ## S17
 - title: Best practices for generating videos
 - publisher: Google Cloud, Vertex AI documentation

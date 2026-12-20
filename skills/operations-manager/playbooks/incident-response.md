@@ -212,7 +212,7 @@ Subject: <client>: an unapproved post went live; we have acted
 
 <Name>, at <HH:MM> Gulf time a post that had not been released went
 live on <channels>. What we know: <one fact per line, no cause yet>.
-What we have done: the scheduler is stopped; the post is hidden, not
+What we have done: the automation is stopped; the post is hidden, not
 deleted; the spend on it is paused; queued items are held.
 What we ask of you: nothing yet; please do not post a correction.
 Next update by <HH:MM> today. A correction or apology goes out only

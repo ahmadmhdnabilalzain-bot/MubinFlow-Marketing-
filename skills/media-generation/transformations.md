@@ -31,33 +31,20 @@ thing about it must change: the look, an object, the performer, or
 the motion applied to a different subject. Cheaper routes: grade or
 crop in the edit; a template move; a re-shoot by the client.
 
-What the providers offer today:
-- Genjutsu restyle: changes the style of a source video, keeping its
-  motion, composition and source audio; a preset id is required and
-  must come from the current preset list; source 4 seconds or more,
-  at most 200 MiB, only the first 30 seconds used; up to 5 character
-  images [S43][S17613].
-- Genjutsu motion transfer: source video of at least 4 seconds
-  (trimmed to 30) with 1 to 8 image references [S41][S17614]. Kling 3.0
-  Motion Control applies motion from a source video to an image
-  [S49][S17620].
-- Genjutsu object swap: source video of at least 4 seconds with 1 to
-  8 images; the source must have at least 409,600 pixels per frame
-  [S42][S17615].
-- Kling O3 video edit: exactly one source video, 3 to 15.5 seconds,
-  at most 200 MB, up to four images and four elements; `mode` std,
-  pro or 4k; the duration comes from the source [S44][S17612]; the default
-  `mode` is pro, so set it.
-- Seedance 2.5 video edit: source video plus up to 9 more videos,
-  30 images and 10 audio files, at most 50 media items; output follows
-  the source; do not send `duration`; set `bitrate_mode` (default high) and
-  `generate_audio` (default true) [S45][S17610].
-- Seedance 2.5 video extend: `duration` 4 to 30 seconds, default 5
-  [S46][S17611].
+What the two film models offer (`generation-specialist`,
+`frameworks/model-facts.md`):
+- Video edit on Muse Video 2.0 or Happy Wan: a source video and the
+  scope of the change, with the content to keep named. It redraws
+  what it touches; the duration and the other limits come from the
+  host's list.
+- Video extend on either model: more seconds on one continuous scene,
+  inside the model's own range.
+- Restyle, motion transfer and object swap are not separate routes:
+  each is a video edit with a stated scope, or a new generation.
 
 Sheet fields: `source_file` (accepted file id), `unchanged`,
-`changed`, `reference_images`, `preset_id` where required, `mode` or
-`resolution`, `generate_audio` or the note "source audio kept".
+`changed`, `reference_images`, `preset_id` where required, resolution,
+audio flag or the note "source audio kept".
 Usual failures: the subject drifts from the references; identity or
 product changes in untouched areas; audio replaced or lost; edges
 and hands break around the changed object; the source's own flaws
@@ -72,7 +59,7 @@ cut-out of it; that is the first route for a pack with print
 the client's own photo, or the asset pipe masks it (`packages/asset-pipe`).
 
 Providers: no background-removal endpoint was found on the
-Higgsfield or ElevenLabs pages read. An image-edit model can be
+ElevenLabs pages read. An image-edit model can be
 asked to replace a background, but it redraws the product, so for a
 real product it is the wrong tool. [judgment] Where a real photograph
 exists, write "route: real photograph; background removal: not a
@@ -94,7 +81,7 @@ Nano Banana 3 through fal takes reference images and a prompt; no mask
 field is documented here, so the region is described in
 words and the model may change more than asked. [judgment] Outpainting
 has no named endpoint: a new aspect ratio on an edit is a re-draw.
-For video, object replacement is Genjutsu object swap [S42]. For
+For video, object replacement is a video edit with a stated scope. For
 music, inpainting of one section exists in the product [S4].
 
 Sheet fields: `source_file`, `region` (described in words), `unchanged`
@@ -114,12 +101,11 @@ the destination's ceiling; a bigger file adds weight, not detail
 pass the ceiling is not made.
 
 Providers: ElevenCreative's guide names Topaz as an app tool [S48];
-it is dropped (LEDGER 4do). Use ByteDance Upscale on
-Higgsfield or the fal.ai upscale routes (read 2026-12-11, see
-`docs/benchmarks/makers/finish-upscale.md`). Connector tools
-`upscale_image` and `upscale_video` exist. Seedance and Kling offer
-resolution tiers up to 4k at generation [S15][S18]; unused unless
-the client's brief asks for 4K in writing.
+it is dropped (LEDGER 4do). Use the fal upscale routes (read
+2026-12-11, see `docs/benchmarks/makers/finish-upscale.md`). Happy
+Wan reaches 1080p at generation and Nano Banana 3 reaches 8K;
+unused beyond the master unless the client's brief asks for 4K in
+writing.
 
 Sheet fields: `source_file` and its measured size, `target_size` from
 the ceilings file, `factor`, `reason_no_tier_reaches_it`. Usual

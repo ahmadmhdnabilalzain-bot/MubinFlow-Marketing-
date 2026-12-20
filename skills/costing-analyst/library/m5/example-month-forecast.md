@@ -2,16 +2,16 @@
 
 Verified: 2026-12-14. Fictional business; invented figures that add up.
 
-A gym in Sharjah, one package: price AED 2,200, no VAT, sheet
-cost AED 439.89 (USD 119.78).
+A gym in Sharjah, one package: no VAT line, sheet cost USD 119.78
+(pricing is parked, so no price is shown).
 
 ## Day 10 forecast
 
-Month-to-date actual AED 190. Naive: 190 / 10 x 30 = AED 570, ratio
-1.30: red. But the plan is front-loaded: the films run in days 1 to
-8, and the sheet cost of the elapsed plan is AED 250. Phased:
-190 + (439.89 - 250) x (190 / 250) = 190 + 144.32 = AED 334.32,
-ratio 0.76: green. Report the phased figure and say why the naive
+Month-to-date actual USD 51.70. Naive: 51.70 / 10 x 30 = USD 155.10,
+ratio 1.29: red. But the plan is front-loaded: the films run in days
+1 to 8, and the sheet cost of the elapsed plan is USD 68.10. Phased:
+51.70 + (119.78 - 68.10) x (51.70 / 68.10) = 51.70 + 39.23 = USD
+90.93, ratio 0.76: green. Report the phased figure and say why the naive
 one misleads ([forecast](forecast-and-anomalies.md)).
 
 ## A flag
@@ -24,10 +24,10 @@ into the month as a one-off.
 
 ## Close and bridge
 
-Actual cost AED 520.00: 80.11 over the sheet. Parts: volume 30.00 (two
-posts the client added without a new order), yield 25.00, rate
-15.11 (a vendor price rose), usage 10.00, one-offs 0. Margin 76.4%
-against 80.0% planned ([bridge](margin-bridge-and-dashboards.md)).
+Actual cost USD 141.60: 21.82 over the sheet (18.2%). Parts: volume
+8.17 (two posts the client added without a new order), yield 6.81,
+rate 4.11 (a vendor price rose), usage 2.73, one-offs 0
+([bridge](margin-bridge-and-dashboards.md)).
 Next: a new order for added posts; the rate move logged; nothing
 else.
 

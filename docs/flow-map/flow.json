@@ -7173,7 +7173,6 @@
         "gemini",
         "generation-specialist",
         "graphic-designer",
-        "higgsfield",
         "industry-playbooks",
         "judge-standards",
         "logo-designer",
@@ -7270,7 +7269,6 @@
         "document-shapes",
         "ecommerce",
         "ffmpeg",
-        "higgsfield",
         "industry-playbooks",
         "judge-standards",
         "measurement",
@@ -7394,7 +7392,6 @@
         "gemini",
         "generation-specialist",
         "graphic-designer",
-        "higgsfield",
         "industry-playbooks",
         "judge-standards",
         "logo-designer",
@@ -7965,21 +7962,6 @@
         "checklists": 2,
         "frameworks": 14,
         "playbooks": 6,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "higgsfield": {
-      "id": "higgsfield",
-      "path": "skills/higgsfield",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
         "named": {
           "count": 0,
           "files": []

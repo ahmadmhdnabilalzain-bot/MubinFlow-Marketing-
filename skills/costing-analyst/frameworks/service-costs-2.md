@@ -33,29 +33,25 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - One-off base: Fable 9.20; mix 2.30.
 - One-off rework, x1.5 runs on the * tasks [estimate]: Fable 2.35; mix 0.59.
 - One-off Claude with rework: Fable 11.55; mix 2.89; fees 0.00.
-- **Monthly total**: Fable worst case USD 178.88 (AED 657); 4hg mix USD 72.49
-  (AED 266).
-- **One-off**: Fable USD 11.55 (AED 42); mix USD 2.89 (AED 11).
+- **Monthly total**: Fable worst case USD 178.88; 4hg mix USD 72.49.
+- **One-off**: Fable USD 11.55; mix USD 2.89.
 - Ad spend is the client's own budget, paid by the client to the platform
   (LEDGER 4hn): never in the cost or the price. The reporting APIs of Meta,
   TikTok and Google carry no fee [unverified, not read]. The per-ad and daily
   runs are shorter than a counted run: USD 0.50 and 0.30 Fable [estimate].
-- **Price (LEDGER 4un, 4uo)**: the ads management service (every ad
+- **Service (LEDGER 4un, 4uo)**: the ads management service (every ad
   platform: Meta, TikTok, Snapchat, LinkedIn, Google or YouTube, X) with
-  the comment and DM replies of section 5 is one service whose price is
-  not set: it is quoted. It is billed monthly, paid in full in advance,
-  no VAT, ad spend apart. Cost = sections 4 + 5: Fable AED 892
-  (USD 242.93), mix AED 325. No margin or half-price flag is worked
-  until the owner sets a price. Set-up once (4 + 5): Fable AED 63, mix
-  AED 16; no set-up fee is named, so it is the agency's [judgment]. It
-  makes no organic posts: those are the content creation and scheduling
-  service.
+  the comment and DM replies of section 5 is one service with no
+  price set here. Ad spend is apart. Cost = sections 4 + 5: Fable USD
+  242.93 a month at worst case, mix USD 88.58. Set-up once (4 + 5):
+  Fable USD 17.26, mix USD 4.32, the agency's [judgment]. It
+  makes no organic posts: those are the content service's (4un).
 - Files: ppc-specialist playbooks `optimisation`, `testing`, `tracking-check`,
   `meta-campaign-build`, `tiktok-campaign-build`, `google-ads-build`,
   `paid-media-plan`. All run counts [estimate].
 
 ## 5. Community management, comments and DMs daily
-Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
+Monthly, community (task: agent, model, runs x Fable unit; * is quality-gated):
 - Shift triage, daily, 30 days: community S, 30 x 0.453 = 13.59
 - English reply drafts, daily*: community S, 30 x 0.300 = 9.00
 - Gulf Arabic reply drafts, daily*: arabic editor S, 30 x 0.361 = 10.83
@@ -71,16 +67,15 @@ Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
   then USD 1 per 10,000 [S14624]; worst case 1,000 replies for this
   client, all billed: USD 0.10
 - Monthly Claude with rework: Fable 63.95; mix 15.99; fees 0.10.
-One-off (task: agent, model, runs x Fable unit; * is quality-gated):
+One-off, community (task: agent, model, runs x Fable unit; * is quality-gated):
 - Community rules and reply sets*: community S, 3 x 0.863 = 2.59
 - Arabic edit of reply sets*: arabic editor S, 2 x 0.361 = 0.72
 - Filter test and set-up*: quality rev. S, 1 x 0.498 = 0.50
 - One-off base: Fable 3.81; mix 0.95.
 - One-off rework, x1.5 runs on the * tasks [estimate]: Fable 1.90; mix 0.48.
 - One-off Claude with rework: Fable 5.71; mix 1.43; fees 0.00.
-- **Monthly total**: Fable worst case USD 64.05 (AED 235); 4hg mix USD 16.09
-  (AED 59).
-- **One-off**: Fable USD 5.71 (AED 21); mix USD 1.43 (AED 5).
+- **Monthly total**: Fable worst case USD 64.05; 4hg mix USD 16.09.
+- **One-off**: Fable USD 5.71; mix USD 1.43.
 - Sold only inside the ads management service (4hq, 4uo), with no price
   of its own; its cost is added to section 4 above.
 - Not in either content package (4uk: 4 or 7 pieces a week; the content
@@ -135,11 +130,9 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - One-off rework, x1.5 runs on the * tasks [estimate]: Fable 44.38; mix 11.09.
 - 5 hero stills x 4 tries, Nano Banana 3 4K: USD 2.26
 - One-off Claude with rework: Fable 138.74; mix 34.69; fees 2.26.
-- **One-off**: Fable USD 141.00 (AED 518); mix USD 36.95 (AED 136). Before
-  4ho: Fable 39.23 (AED 144), mix 11.50 (AED 42), five pages.
-- **Price (LEDGER 4ho)**: AED 2,000 once, no VAT. Margin AED 1,482
-  (74.1%) worst case, AED 1,864 (93.2%) on the mix. Half the price is
-  AED 1,000: cost is under it, **no flag**.
+- **One-off**: Fable USD 141.00; mix USD 36.95. Before
+  4ho: Fable 39.23, mix 11.50, five pages.
+- **Price**: none here (pricing is parked, 4qq).
 - Run units from [run counts](service-run-counts.md) (Fable, counted
   2026-12-11); the legal pages use the article-draft unit 1.067; the extra
   tasks (rounds, configuration, security, logins, phones, launch) take the
@@ -151,18 +144,14 @@ We never host a client's site (4qt): no hosting is sold or costed as
 ours, and a client with no host gets a zip. The lines below are kept
 only as the record of what 4hs once assumed.
 - Cloudflare Workers Paid, USD 5 a month for the account [S9], taken whole
-  per site as the worst case: USD 5 = AED 18 a month, AED 220 a year.
+  per site as the worst case: USD 5 a month, USD 60 a year.
 - Cloudflare Pro plan for the site's zone (web application firewall and bot
   controls), if a site needs it: USD 25 a month billed monthly, USD 20
-  billed annually [S35500, read 2026-12-14] = AED 92 a month at worst.
-  Pro plus Workers: AED 92 a month, AED 1,102 a year.
+  billed annually [S35500, read 2026-12-14] = USD 25 a month at worst.
+  Pro plus Workers: USD 30 a month, USD 360 a year.
 - Domain: Cloudflare Registrar sells at cost [S35500]; its per-name prices
   were not readable on the page: `[unverified]`. A domain the agency
   buys is a pass-through; the client's own domain is never a line.
-- Margin, per year at AED 500 (4hs): AED 280 (56%) lean, no flag (cost
-  AED 220 is under half, 250). With Pro the cost AED 1,102 passes the
-  price: Pro is quoted on its own line and never sold at AED 500. The
-  AED 500 holds only on the lean plan.
 
 ## 6b. Email, monthly: reference only, not offered (LEDGER 4hq)
 Not sold for now (4hq). WhatsApp marketing was removed first (4ho): Meta's
@@ -186,9 +175,9 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - One-off base: Fable 7.25; mix 2.70.
 - One-off rework, x1.5 runs on the * tasks [estimate]: Fable 3.62; mix 1.35.
 - One-off Claude with rework: Fable 10.87; mix 4.05; fees 0.00.
-- **Monthly total**: Fable worst case USD 43.76 (AED 161); 4hg mix USD
-  25.95 (AED 95).
-- **One-off**: Fable USD 10.87 (AED 40); mix USD 4.05 (AED 15).
+- **Monthly total**: Fable worst case USD 43.76; 4hg mix USD
+  25.95.
+- **One-off**: Fable USD 10.87; mix USD 4.05.
 - Email: Resend Pro USD 20 a month for 50,000 emails [S35498, read
   2026-12-14]; Brevo Business USD 18 is the cheaper read. Files:
   crm-email-specialist `email-campaign`, `lead-nurture-renewal`.

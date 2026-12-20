@@ -1,0 +1,82 @@
+// The profile study of a content order (LEDGER 4um, 4uo): the client's
+// Instagram handle comes from the order's form record, each profile is
+// read through the reader the host is given, and the report is made by
+// the report port. The host's own reader is the only way a page is
+// read here; no paid scraping service is named or called (4uo). A
+// handle that is missing or cannot be read is said so, not guessed.
+// The ports are generic so this file needs no package beyond the
+// records; the host wires `ig-study` behind them.
+import type { ServiceRecords } from "@payroll/marketing-worker-service";
+import { readSocialForm } from "./social-form";
+
+export type Role = "client" | "rival";
+export interface Entry<A> {
+  handle: string; role: Role; account?: A; unreadable?: string;
+}
+/** The reader throws a plain message when a page cannot be read. */
+export interface StudyPorts<A, R> {
+  read(handle: string, role: Role): Promise<A>;
+  report(entries: Entry<A>[]): R;
+}
+export type StudyResult<R> =
+  | { ok: true; handles: string[]; report: R }
+  | { ok: false; code: "no-form" | "no-handle"; message: string };
+
+/** The most competitors one order's study reads. */
+export const MAX_RIVALS = 5;
+const HANDLE = /^[a-z0-9._]{1,30}$/;
+
+/** `@name`, `name` or a profile address, as the bare lower-case name;
+ * undefined when it is none of these. */
+export function cleanHandle(raw: string): string | undefined {
+  const s = raw.trim().replace(/^@/, "")
+    .replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, "")
+    .replace(/[/?#].*$/, "").toLowerCase();
+  return HANDLE.test(s) ? s : undefined;
+}
+
+const why = (e: unknown) => e instanceof Error ? e.message
+  : "the page could not be read";
+
+async function readOne<A>(ports: { read: StudyPorts<A, unknown>["read"] },
+  handle: string, role: Role): Promise<Entry<A>> {
+  try { return { handle, role, account: await ports.read(handle, role) }; }
+  catch (e) { return { handle, role, unreadable: why(e) }; }
+}
+
+/** The rivals to read: clean, once each, never the client's own page,
+ * and no more than `MAX_RIVALS`. A rival that is no handle is dropped
+ * from the read and listed unreadable in the report. */
+function rivalsOf(own: string, rivals: string[]) {
+  const seen = new Set([own]);
+  const ok: string[] = [];
+  const bad: Entry<never>[] = [];
+  for (const raw of rivals) {
+    const h = cleanHandle(raw);
+    if (!h) { bad.push({ handle: raw.trim(), role: "rival",
+      unreadable: "this is not an Instagram handle" }); continue; }
+    if (seen.has(h)) continue;
+    seen.add(h); ok.push(h);
+  }
+  return { ok: ok.slice(0, MAX_RIVALS), bad };
+}
+
+/** Study an order: the client's page from its form, then the rivals. */
+export async function studyOrder<A, R>(records: ServiceRecords,
+  client: string, order: string, ports: StudyPorts<A, R>,
+  rivals: string[] = []): Promise<StudyResult<R>> {
+  const form = await readSocialForm(records, client, order);
+  if (!form) return { ok: false, code: "no-form", message:
+    "the order has no form record yet" };
+  const raw = form.platforms.find((p) => p.platform.toLowerCase()
+    === "instagram")?.handle;
+  const own = raw === undefined ? undefined : cleanHandle(raw);
+  if (!own) return { ok: false, code: "no-handle", message: raw === undefined
+    ? "the form names no Instagram page" : "the form's Instagram handle is "
+      + "not a handle" };
+  const r = rivalsOf(own, rivals);
+  const entries = [await readOne(ports, own, "client")];
+  for (const h of r.ok) entries.push(await readOne(ports, h, "rival"));
+  const all = [...entries, ...r.bad] as Entry<A>[];
+  return { ok: true, handles: [own, ...r.ok], report: ports.report(all) };
+}

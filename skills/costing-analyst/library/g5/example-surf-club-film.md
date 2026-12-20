@@ -13,15 +13,18 @@ banner of 100 pieces. Flight three months.
 
 ## Lines
 
-- Production house quote: crew and kit, AED 18,000, dated 2027-02-26,
+Amounts are shown in US dollars, converted from the dirham at 3.6725
+to the dollar, rounded to the dollar.
+
+- Production house quote: crew and kit, USD 4,901 dated 2027-02-26,
   valid 14 days.
-- Location: commission fee AED 2,500 [S6000], applied for by the
+- Location: commission fee USD 681 [S6000], applied for by the
   production house; fines are never a line.
-- Talent: two instructors, session AED 1,200 each; use fee for UAE
-  and GCC, 12 months to 2028-03-01, AED 800 each.
-- Music: library tier, social licence, AED 250.
+- Talent: two instructors, session USD 327 each; use fee for UAE
+  and GCC, 12 months to 2028-03-01, USD 218 each.
+- Music: library tier, social licence, USD 68.
 - Stock aerial: standard licence, below 500,000 views [S6001],
-  AED 180, in the club's name.
+  USD 49 in the club's name.
 - Print: banner, three quantities quoted; the need chosen.
 - Contingency 10% (mixed scope).
 

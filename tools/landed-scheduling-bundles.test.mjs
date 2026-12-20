@@ -51,18 +51,14 @@ test('peak-time step and posting-only access are stated', () => {
 
 test('the costing example shows the cost inside the package price', () => {
   const t = read(SHEET);
-  const rate = 3.6725;
   const claude = 0.847 + 16 * 0.453 + 0.618;
-  for (const [band, aed] of [[6, 142.16], [3, 87.08]]) {
-    const usd = Math.round((5 * band + claude) * 100) / 100;
-    assert.ok(Math.abs(usd * rate - aed) <= 0.011, `${band}: ${usd * rate}`);
-  }
+  assert.equal(Math.round((5 * 6 + claude) * 100) / 100, 38.71);
   assert.match(t, /5 connected accounts x USD 6\.00: 30\.00/);
   assert.match(t, /schedule x16 pieces at 0\.453: 7\.248/);
-  assert.match(t, /Total: USD 38\.71\. In AED: 142\.16\./);
+  assert.match(t, /Total: USD 38\.71\./);
   assert.match(t, /Price: none of its own/);
-  assert.match(t, /AED 5,000 for the period of 4 a week/);
-  assert.match(t, /no VAT charged/i);
+  assert.doesNotMatch(t, /AED ?\d/);
+  assert.match(t, /no VAT line/i);
   assert.doesNotMatch(t, /gross AED 756|Times five/);
   assert.ok(142.16 * 2 < 5000, 'the cost is under half the package price');
 });

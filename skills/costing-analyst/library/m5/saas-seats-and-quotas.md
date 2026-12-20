@@ -9,9 +9,9 @@ much can be done; a breach costs retries or a higher rate.
 
 1. Monthly plan price / seats = cost per seat.
 2. Annual prepay: price paid / 12 per month, but the cash is paid
-   up front and cannot be refunded on exit [judgment]. Higgsfield
-   Plus: USD 59 x 12 = 708 monthly against 360 annual, a 49%
-   difference [S10402].
+   up front and cannot be refunded on exit [judgment]. A plan of USD 59
+   a month is 708 a year against, say, 360 annual: a 49% difference
+   if the page shows it.
 3. Break-even for prepay: annual price / monthly price in months.
    Plus: 360 / 59 = 6.1 months. The agency must expect to run the
    service for longer than 6.1 months to prepay.

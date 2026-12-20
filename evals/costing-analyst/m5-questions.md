@@ -49,10 +49,10 @@ Expected: 50% off input and output; fast mode is not available in batch.
 File: library/m5/ai-model-pricing-rules.md
 
 ### M5-Q7 (basic)
-Price per credit of Higgsfield Plus on monthly billing (USD 59, 1,200
-credits)?
+What does a plan credit cost in the sheet?
 
-Expected: About USD 0.0492 a credit.
+Expected: Nothing: generation is costed in dollars through fal, never a
+credit (4pc, 4ud).
 
 File: library/m5/generation-pricing-per-vendor.md
 
@@ -132,11 +132,12 @@ Expected: USD +60: (70 - 80) x 2 + (30 - 20) x 8 = -20 + 80.
 File: library/m5/standard-costing-and-mix.md
 
 ### M5-Q17 (expert)
-Day 10: actual AED 190; sheet AED 439.89; elapsed plan sheet AED 250. Naive
+Day 10: actual USD 51.70; sheet USD 119.78; elapsed plan sheet USD 68.10. Naive
 and phased projections?
 
-Expected: Naive 190 / 10 x 30 = 570 (ratio 1.30); phased 190 + 189.89 x 0.76 =
-334.32 (ratio 0.76), so the naive one misleads.
+Expected: Naive 51.70 / 10 x 30 = 155.10 (ratio 1.29); phased 51.70 + 51.68 x
+0.76 =
+90.93 (ratio 0.76), so the naive one misleads.
 
 File: library/m5/forecast-and-anomalies.md
 

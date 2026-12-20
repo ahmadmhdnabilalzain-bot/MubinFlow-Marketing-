@@ -21,7 +21,7 @@ export const IGNORE = ["always", "agency-only", "standalone"];
 // packs that make or finish pictures, films and sound.
 export const UGC_PACKS = ["blender", "colourist", "compositor",
   "design-foundations", "elevenlabs", "ffmpeg", "film-editor",
-  "film-producer", "gemini", "generation-specialist", "higgsfield",
+  "film-producer", "gemini", "generation-specialist",
   "media-generation", "motion-design", "platform-specs", "sound-designer",
   "video-editing", "video-production", "_bridge", "explainer-default",
   "explainer-engaging", "explainer-high-energy", "lottiefiles-motion-design",
