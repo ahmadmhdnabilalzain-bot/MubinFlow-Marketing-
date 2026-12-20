@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { briefOfBook } from "./social-ports";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { filesIn, loadTools } from "./runner-orders";
@@ -70,7 +71,7 @@ W & { supportLink?: string } {
  * over the host's records, the agents through the knowledge door. Only
  * when `MARKETING_SOCIAL_MODEL` and the folder for the pictures
  * (`MARKETING_SOCIAL_DIR`) are set, and the wiring is there. */
-async function socialOf(h: ProdHost, env: Env):
+export async function socialOf(h: ProdHost, env: Env):
 Promise<RunnerWiring["social"]> {
   const model = env.MARKETING_SOCIAL_MODEL;
   const base = env.MARKETING_SOCIAL_DIR;
@@ -80,10 +81,12 @@ Promise<RunnerWiring["social"]> {
   if (!fs.existsSync(file)) return undefined;
   const w = await import(pathToFileURL(file).href) as {
     socialOrderWiring(o: { records: unknown; model: string; base: string;
-      jobsRoot: string }): Promise<{ ports: RunnerWiring["social"] }> };
+      jobsRoot: string; briefOf?: unknown }):
+    Promise<{ ports: RunnerWiring["social"] }> };
   const jobsRoot = env.MF_JOBS_ROOT ?? path.join(base, "jobs");
   return (await w.socialOrderWiring({ records: pgRecords(h.db,
-    h.time.iso), model, base, jobsRoot })).ports;
+    h.time.iso), model, base, jobsRoot,
+    briefOf: briefOfBook(h) })).ports;
 }
 
 const REPO = path.resolve(import.meta.dirname, "../../..");

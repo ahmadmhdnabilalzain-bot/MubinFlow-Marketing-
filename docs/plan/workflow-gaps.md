@@ -3,7 +3,7 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 33 open, 73 proven.
+All journeys: 29 open, 77 proven.
 
 ## Website (website): 6 open, 13 proven
 
@@ -221,7 +221,7 @@ All journeys: 33 open, 73 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Social media content (social-content): 8 open, 9 proven
+## Social media content (social-content): 4 open, 13 proven
 
 - **SOC-01** sign-up: proven, unit W-Z3
   - code:
@@ -255,13 +255,12 @@ All journeys: 33 open, 73 proven.
   - code: packages/worker-service/src/social-order.ts:makeFirstSet
   - test: packages/worker-service/tests/social-order.test.ts:
   - live: docs/verification/w-z-journeys.txt
-- **SOC-07** order machine runs in production: open, unit W-F2
-  - code: packages/host-prod/src/service-host.ts:serviceJobs
-  - test: packages/worker-service/tests/social-order.test.ts:
-  - gap: serviceJobs gives the clock no socialOrders port: SocialOrderPorts
-    has no production implementation, so the machine runs only in tests
-    facts() (brief confirmed, paid) must read the sign-up book and the
-    client-brief document; nothing does
+- **SOC-07** order machine runs in production: proven, unit W-SOCPROD
+  - code: packages/host-prod/src/social-ports.ts:socialBookPorts
+  - test: packages/host-prod/tests/social-ports.test.ts:the clock's jobs
+    table runs it: nothing is made before the payment, the first set is made
+    after
+  - live: docs/verification/w-socprod-run.txt
 - **SOC-08** making: open, unit w-social-beat
   - code: packages/worker-service/src/social-order.ts:makeFirstSet
   - test: packages/worker-service/tests/social-order.test.ts:
@@ -278,26 +277,22 @@ All journeys: 33 open, 73 proven.
   - test: tests/journeys/social-content.test.ts:every link of a preview and
     of the delivery is a route of the app
   - live: docs/verification/w-z-journeys.txt
-- **SOC-11** 48 h reminder and auto-approval: open, unit W-F2
-  - code: packages/worker-service/src/social-order-rules.ts:silenceApproves
-  - test: packages/worker-service/tests/silence.test.ts:4ry: one piece: mail
-    at once, reminder at 24 h, approval after 48
-  - gap: the machine approves by silence at 48 h (tested), but no source of
-    client approve or comment acts exists in production: acts() has no
-    implementation, so a client cannot approve or ask the free change; see
-    SOC-07
-- **SOC-12** one free revision: open, unit W-F2
-  - code: packages/engine/src/marketing/revisions.ts:decideRevision
-  - test: packages/engine/tests/marketing/revisions.test.ts:4ry: one free
-    revision per piece
-  - gap: the free change is tested on the machine; no production source of
-    the client's comment reaches it; see SOC-07
-- **SOC-13** delivery and the zip with guides: open, unit W-F2
-  - code: apps/web/src/server/content-zip.ts:contentZip
-  - test: apps/web/tests/content-zip.test.ts:
-  - gap: the zip and its guide are made, and the delivery link now opens a
-    route of the app; nothing yet shows that the route serves the social
-    order's kept zip (it is the website job's download route)
+- **SOC-11** 48 h reminder and auto-approval: proven, unit W-SOCPROD
+  - code: packages/host-prod/src/social-ports.ts:socialActRecords
+  - test: packages/host-prod/tests/social-ports.test.ts:silence approves at
+    48 hours, not before, for a client that is not regulated
+  - live: docs/verification/w-socprod-run.txt
+- **SOC-12** one free revision: proven, unit W-SOCPROD
+  - code: packages/host-prod/src/social-ports.ts:socialBookPorts
+  - test: packages/host-prod/tests/social-ports.test.ts:approve and comment
+    come from the app's act source; one free change runs on a real comment, a
+    second is refused
+  - live: docs/verification/w-socprod-run.txt
+- **SOC-13** delivery and the zip with guides: proven, unit W-SOCPROD
+  - code: apps/web/src/server/data/mine-thread.ts:zipOf
+  - test: apps/web/tests/social-view.test.ts:SOC-13 planted: two orders of
+    one client each get their own zip, and an order with no delivery gets none
+  - live: docs/verification/w-socprod-run.txt
 - **SOC-14** after-sale and support: proven, unit w-s-support
   - code:
     packages/marketing/src/marketing/services/support-answer.ts:marketingAnswe
@@ -645,7 +640,6 @@ All journeys: 33 open, 73 proven.
 - W-J2: 8
 - W-M2: 6
 - w-senior-bar: 4
-- W-F2: 4
 - w-social-beat: 2
 - W-C6: 1
 - w-intake-chat: 1

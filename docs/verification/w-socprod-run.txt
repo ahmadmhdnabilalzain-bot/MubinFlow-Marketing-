@@ -1,0 +1,89 @@
+W-SOCPROD live run, 2026-12-20 (LEDGER 4kg, 4gl, 4re, 4ry)
+
+What it proves: the social content order runs on the production ports
+(packages/host-prod/src/social-ports.ts): facts read from the sign-up
+book and the client-brief document, the clock's jobs table making the
+first set after the verified payment, the client's acts taken in from
+the app's own act source (`social-acts`), the free change run on a real
+comment, and the package delivered as a kept zip with its hash.
+The content package never posts (4gl).
+
+Commands (packages/host-prod):
+  SOCPROD_LIVE=1   SOCPROD_OUT=a.txt npx vitest run tests/social-live.test.ts
+  SOCPROD_REPLAY=1 SOCPROD_OUT=b.txt npx vitest run tests/social-live.test.ts
+
+Case: a UAE order for the organic-social service, sign-up on a database
+(PGlite), a signed-off client brief (the contract fixture's made-up
+business), payment through the real call-back (a signed test-mode event,
+the real verify path). Model: claude-sonnet-5-5 through the real door
+(tools/lib/claude-ask.mjs: knowledge pool opened first, usage gateway,
+job cap USD 0.45). The senior seat is the existing stand-in (Opus review
+held 4ua, judging held 4sm). Pictures: the labelled stand-in (visual
+making is gated off, no picture call was made).
+
+Cost: USD 0.4442 of the USD 0.50 cap.
+  social-write   claude-sonnet-5-5  USD 0.4144 (the knowledge pool's prefix
+                 of about 94,000 tokens was written to the cache here)
+  social-revise  claude-sonnet-5-5  USD 0.0298 (the same prefix read)
+  total          USD 0.4442   cap USD 0.50
+
+LIMITS, plainly:
+- The live run (part A) made the first set (12 posts, both languages, the
+  45-day order's smallest package, twice a week) and took one client
+  comment through to a real revision. It was planned for 2 posts; a
+  line change meant to cut the order to 2 did not apply, so the writer
+  was asked for 12 and its one call used most of the cap. The cap then
+  left no room for a second live run, so the live run stops after the
+  comment was revised.
+- Part B finishes the path the same day at no model cost: it hands back
+  the copy part A's writer made (kept in
+  docs/verification/w-socprod-live-pieces.json) in place of a new model
+  call, and runs everything after it for real: payment, the clock's
+  first set, the client's approve acts through the app's act source,
+  the delivery zip, its hash and the closing messages. No model call was
+  made in part B (no usage line).
+- The delivery link route serving that zip is proved by
+  apps/web/tests/social-view.test.ts (SOC-13), not by this run.
+
+== Part A: live, model calls through the real door ==
+order demo-bakery-2026-12-20-45d (organic-social, 2 pieces), brief signed
++0h tick -> [{"job":"social-order:demo-bakery-2026-12-20-45d","slot":"payment","state":"waiting-client"}]
+before payment: nothing made (4re)
+verified payment event settled through the call-back
++1h tick -> [{"job":"social-order:demo-bakery-2026-12-20-45d","slot":"demo-bakery-2026-12-20-45d:make","state":"done"}]
+client messages:
+  stage: Payment received. We are writing and designing your first 12 posts now, in English and Arabic.
+  preview: Your post for 23 Dec 2026 on Instagram is ready. Sign in to approve it or tell us what to change. Posts with no answer in 48 hours are approved for you.
+  preview: Your post for 13 Jan 2027 on Instagram is ready. Sign in to approve it or tell us what to change. Posts with no answer in 48 hours are approved for you.
+  ... (10 more previews, one for each post)
+  stage: Your brief is confirmed. Pay for your content package to start: your first posts are ready minutes after payment.
+client acts filed by the app's source: p1 approve, p2 comment
++3h tick -> []
++5h tick -> []
++6h tick -> []
+  usage lines (job INT-socprod-...): social-write, social-revise
+  The comment "Please mention we open at 7am" reached the machine from the
+  act source; the free change ran (social-revise) and the revised post
+  of p2 ends "We open at 7am." in the kept copy.
+
+== Part B: the rest of the path, no model call ==
+order demo-bakery-2026-12-20-45d (organic-social), brief signed
++0h tick -> [{"job":"social-order:demo-bakery-2026-12-20-45d","slot":"payment","state":"waiting-client"}]
+before payment: nothing made (4re)
+verified payment event settled through the call-back
++1h tick -> [{"job":"social-order:demo-bakery-2026-12-20-45d","slot":"demo-bakery-2026-12-20-45d:make","state":"done"}]
+client messages:
+  stage: Payment received. We are writing and designing your first 12 posts now, in English and Arabic.
+  preview: Your post for 23 Dec 2026 on Instagram is ready. Sign in to approve it or tell us what to change. Posts with no answer in 48 hours are approved for you.
+  preview: Your post for 13 Jan 2027 on Instagram is ready. Sign in to approve it or tell us what to change. Posts with no answer in 48 hours are approved for you.
+  ... (10 more previews, one for each post)
+  stage: Your brief is confirmed. Pay for your content package to start: your first posts are ready minutes after payment.
+acts filed by the app's source: approve p1 to p12
++2h tick -> [{"job":"social-order:demo-bakery-2026-12-20-45d","slot":"demo-bakery-2026-12-20-45d:deliver","state":"done"}]
++3h tick -> []
+delivery: zip kept, 19176 bytes, sha256 37e1f60a68600dc711728c8f78f549ad4a548b3e5e0b2be7817e4aadfd979ecb
+final messages:
+  stage: All your posts are approved. Download your content package from your order page. It holds every post, its pictures, a schedule and a short guide on using them. We make your content; we do not post it.
+  stage: Your content order is complete. Thank you.
+  stage: Payment received. We are writing and designing your first 12 posts now, in English and Arabic.
+  stage: Your brief is confirmed. Pay for your content package to start: your first posts are ready minutes after payment.

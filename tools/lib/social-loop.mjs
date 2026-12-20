@@ -6,7 +6,7 @@
 import { generateWith } from './gen-loop-ports.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
 
-const RULES = 'You write social posts for a business in the United '
+export const RULES = 'You write social posts for a business in the United '
   + 'Arab Emirates, one for each day given. Each post has its own '
   + 'caption in English and its own caption in formal Modern Standard '
   + 'Arabic, written for each reader, never one translated from the '
