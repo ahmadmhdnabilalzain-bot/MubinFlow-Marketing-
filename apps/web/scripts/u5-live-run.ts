@@ -8,7 +8,7 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { chromium, signInAs, startApp } from "../tests/e2e/kit";
 import { jobWorld, CLIENT } from "../tests/job-world";
-import { seedPreviews } from "../tests/concept-seed";
+import { payOrder, seedPreviews } from "../tests/concept-seed";
 import { seedBrief } from "../tests/brief-seed";
 
 const ROOT = path.resolve(import.meta.dirname, "../../..");
@@ -19,9 +19,10 @@ const SIZES = { phone: [360, 800], desktop: [1280, 900] } as const;
 const w = await jobWorld();
 await seedPreviews(w.kit, w.job);
 await seedBrief(w.kit, w.orderId);
+await payOrder(w.kit, w.orderId);
 const folder = process.env["MARKETING_RUN_FOLDER"]!;
 say(`SEEDED client=${CLIENT} order=${w.orderId} job=${w.job}`);
-say("SEEDED five passed concept previews, one held, a ready brief");
+say("SEEDED five passed previews, one held, a ready brief, a paid order");
 await w.kit.close();
 mkdirSync(OUT, { recursive: true });
 
@@ -42,7 +43,7 @@ const shot = async (size: keyof typeof SIZES, lang: string, url: string,
   if (act) await act(p);
   await p.screenshot({ path: `${OUT}/${name}-${size}-${lang}.png`,
     fullPage: true });
-  const cookie = (await ctx.cookies()).find((c) => c.name === "mf_session");
+  const cookie = (await ctx.cookies()).find((c: { name: string }) => c.name === "mf_session");
   await ctx.close();
   return cookie?.value ?? "";
 };

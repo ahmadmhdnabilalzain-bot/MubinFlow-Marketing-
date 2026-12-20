@@ -52,6 +52,7 @@ import {
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
   MarketingClientNumberRow, MarketingClientFile, MarketingJob,
   MarketingJobEvent, MarketingConceptPick, marketingConceptPickKey,
+  MarketingConceptMore, marketingConceptMoreKey,
   MarketingStepRecord, MarketingJobReview,
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
@@ -232,6 +233,8 @@ export const MARKETING_COLLECTIONS = {
   "step-record": def(MarketingStepRecord, marketingStepRecordKey),
   // The client's own pick of a concept (LEDGER 4qp): one per job.
   "concept-pick": def(MarketingConceptPick, marketingConceptPickKey, true),
+  // One more set of five, once for each job (LEDGER 4rf).
+  "concept-more": def(MarketingConceptMore, marketingConceptMoreKey, true),
   "job-review": def(MarketingJobReview,
     (r) => `${r.jobNumber}/${r.artifact}/${r.id}`, true),
   "order-file": def(MarketingOrderFile,

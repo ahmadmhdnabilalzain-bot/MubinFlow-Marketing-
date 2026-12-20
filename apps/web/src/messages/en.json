@@ -1260,7 +1260,15 @@
     "noneTitle": "Your ideas are not ready yet",
     "none": "We are still drawing your ideas. They appear here soon.",
     "errAlready": "You already picked an idea for this order.",
-    "errOther": "That pick was not saved. Choose one idea and try again."
+    "errOther": "That pick was not saved. Choose one idea and try again.",
+    "more": "None of these: show me five new ones",
+    "moreTitle": "None of these feel right?",
+    "moreNote": "We draw one more set of five. It is not a change round.",
+    "moreWhy": "What was missing? (optional)",
+    "askedTitle": "Five new ideas are on the way",
+    "asked": "We are drawing them now. They appear here when ready.",
+    "errUnpaid": "Your ideas start once the order is paid.",
+    "errAsked": "You already asked for a new set on this order."
   },
   "appBrief": {
     "title": "Your brief",

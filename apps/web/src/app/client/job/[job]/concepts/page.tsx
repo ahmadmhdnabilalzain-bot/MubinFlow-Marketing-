@@ -5,7 +5,7 @@ import { Badge, Button, Card, EmptyState, Textarea, Status }
 import { requireClientPerson } from "../../../../../server/seat";
 import { conceptsOf, orderOfJob } from
   "../../../../../server/data/mine-concepts";
-import { pickAction } from "./actions";
+import { moreAction, pickAction } from "./actions";
 
 /** The five concept pictures, large; the client picks one (LEDGER 4qp). */
 export default async function Concepts({ params, searchParams }: {
@@ -25,10 +25,14 @@ export default async function Concepts({ params, searchParams }: {
     <p className="app-t-lead mt-1 max-w-[60ch]">{t("lead")}</p>
     {q["e"] ? <p role="alert" className="app-t-small mt-3 text-app-bad"
       data-testid="concepts-error">{t(q["e"] === "already-picked"
-        ? "errAlready" : "errOther")}</p> : null}
-    {!v || v.concepts.length === 0 ? <EmptyState className="mt-6"
-      icon={<Images size={20} />} title={t("noneTitle")}
-      body={t("none")} /> : v.pick ? <Picked t={t} ar={ar} v={v} />
+        ? "errAlready" : q["e"] === "unpaid" ? "errUnpaid"
+          : q["e"] === "already-asked" ? "errAsked" : "errOther")}</p> : null}
+    {v?.more === "asked" ? <EmptyState className="mt-6"
+      icon={<Images size={20} />} title={t("askedTitle")}
+      body={t("asked")} /> : !v || v.concepts.length === 0
+      ? <EmptyState className="mt-6"
+        icon={<Images size={20} />} title={t("noneTitle")}
+        body={t("none")} /> : v.pick ? <Picked t={t} ar={ar} v={v} />
       : <form action={pickAction} className="mt-6 grid gap-6"
         data-testid="concepts-form">
         <input type="hidden" name="job" value={job} />
@@ -70,6 +74,17 @@ export default async function Concepts({ params, searchParams }: {
           <p className="app-t-small">{t("rounds")}</p>
         </div>
       </form>}
+    {v?.more === "available" ? <form action={moreAction}
+      className="mt-10 grid max-w-xl gap-2 border-t border-app-line pt-6"
+      data-testid="more-form">
+      <input type="hidden" name="job" value={job} />
+      <h2 className="app-t-h3">{t("moreTitle")}</h2>
+      <p className="app-t-small">{t("moreNote")}</p>
+      <Textarea name="why" maxLength={600} dir="auto" rows={2}
+        aria-label={t("moreWhy")} placeholder={t("moreWhy")} />
+      <Button type="submit" variant="secondary" size="lg"
+        data-testid="more">{t("more")}</Button>
+    </form> : null}
   </div>;
 }
 

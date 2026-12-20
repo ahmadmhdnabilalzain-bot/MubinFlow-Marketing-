@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { conceptImage, conceptsOf, pickConcept } from
+import { conceptImage, conceptsOf, moreConcepts, pickConcept } from
   "../src/server/data/mine-concepts";
 import { briefOf } from "../src/server/data/mine-brief";
 import { CLIENT, jobWorld } from "./job-world";
-import { pictureOf, seedPreviews } from "./concept-seed";
+import { payOrder, pictureOf, seedPreviews } from "./concept-seed";
 import { seedBrief, people } from "./brief-seed";
 import { chatAct } from "../src/server/chat-run";
 import { splitHeadline } from "../src/lib/concept-rules";
@@ -19,6 +19,25 @@ beforeAll(async () => {
 afterAll(async () => { await w?.kit.close(); });
 
 const say = { concept: "idea-3", comments: "The light and the colours" };
+
+describe("no concept before payment (LEDGER 4re)", () => {
+  it("shows none, serves none and takes no pick while unpaid", async () => {
+    const r = await conceptsOf(w.owner, CLIENT, w.orderId);
+    expect(r).toMatchObject({ ok: true, value: { concepts: [],
+      more: "unavailable", pick: null } });
+    expect(await conceptImage(w.owner, CLIENT, w.job, "idea-2"))
+      .toBeNull();
+    expect(await pickConcept(w.owner, CLIENT, w.orderId, say))
+      .toMatchObject({ ok: false, code: "unpaid" });
+    expect(await moreConcepts(w.owner, CLIENT, w.orderId, ""))
+      .toMatchObject({ ok: false, code: "unpaid" });
+  });
+  it("opens when the payment is confirmed", async () => {
+    await payOrder(w.kit, w.orderId);
+    const r = await conceptsOf(w.owner, CLIENT, w.orderId);
+    expect(r.ok && r.value.concepts).toHaveLength(5);
+  });
+});
 
 describe("concept previews", () => {
   it("shows the five that passed, never the held one, EN and AR", async () => {
@@ -42,6 +61,46 @@ describe("concept previews", () => {
   it("splits a headline into its two languages", () => {
     expect(splitHeadline("Home | بيت")).toEqual({ en: "Home",
       ar: "بيت" });
+  });
+});
+
+describe("none of these: five new ones (LEDGER 4rf)", () => {
+  it("is open for the owner only, with the previews shown", async () => {
+    const r = await conceptsOf(w.owner, CLIENT, w.orderId);
+    expect(r.ok && r.value.more).toBe("available");
+    for (const s of [w.operator, w.member]) {
+      expect((await moreConcepts(s, CLIENT, w.orderId, "x")).ok)
+        .toBe(false);
+    }
+    const g = await w.kit.ports.store.get(CLIENT, "concept-more", w.job);
+    expect(g.ok).toBe(false);
+  });
+  it("files the ask as the client's, not a revision round", async () => {
+    const r = await moreConcepts(w.owner, CLIENT, w.orderId,
+      "Too alike each other");
+    expect(r.ok).toBe(true);
+    const g = await w.kit.ports.store.get(CLIENT, "concept-more", w.job);
+    if (!g.ok) throw new Error("not filed");
+    expect(g.record).toMatchObject({ jobNumber: w.job, seenVersion: 40,
+      countsAsRevision: false, by: { name: "Noor Owner",
+        role: "client" } });
+    const reqs = await w.kit.ports.store.list(CLIENT, "client-request");
+    expect(reqs.ok && reqs.records.map((x) => x.record.wordsData)
+      .some((x) => x.includes("not a revision round")
+        && x.includes("Too alike"))).toBe(true);
+  });
+  it("waits for the new set, and is asked once only", async () => {
+    const r = await conceptsOf(w.owner, CLIENT, w.orderId);
+    expect(r).toMatchObject({ ok: true, value: { more: "asked",
+      concepts: [] } });
+    expect(await moreConcepts(w.owner, CLIENT, w.orderId, ""))
+      .toMatchObject({ ok: false, code: "already-asked" });
+  });
+  it("shows the new set later, with the ask used up", async () => {
+    await seedPreviews(w.kit, w.job, 41);
+    const r = await conceptsOf(w.owner, CLIENT, w.orderId);
+    expect(r).toMatchObject({ ok: true, value: { more: "used" } });
+    expect(r.ok && r.value.concepts).toHaveLength(5);
   });
 });
 

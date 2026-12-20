@@ -5,7 +5,8 @@ import { saveAnswersOf } from "./data/mine-answers";
 import { figuresOf } from "./data/mine-figures";
 import { accountOf, historyOf, jobsOf, notesOf } from "./data/mine-api";
 import { briefOf } from "./data/mine-brief";
-import { conceptsOf, pickConcept } from "./data/mine-concepts";
+import { conceptsOf, moreConcepts, pickConcept } from
+  "./data/mine-concepts";
 import { moneyOf } from "./data/mine-money";
 import { questionsOf } from "./data/mine-questions";
 import { setupOf } from "./data/mine-setup";
@@ -48,5 +49,6 @@ export const apiPorts: ClientApiPorts = {
     }
   },
   notes: w(notesOf), concepts: w(conceptsOf), pickConcept: w(pickConcept),
+  moreConcepts: w(moreConcepts),
   brief: w(briefOf),
 };

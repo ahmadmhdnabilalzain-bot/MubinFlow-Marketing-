@@ -138,9 +138,14 @@ export type Devices = z.infer<typeof Devices>;
 export const Concept = z.strictObject({
   id: z.string(), headline: z.strictObject({ en: z.string(),
     ar: z.string() }), image: z.string() });
-export const ConceptState = z.enum(["none", "ready", "picked"]);
+export const ConceptState = z.enum(["none", "ready", "picked",
+  "more-asked"]);
+/** Whether "none of these: five new ones" is open (once for an order). */
+export const ConceptMore = z.enum(["available", "asked", "used",
+  "unavailable"]);
 export const Concepts = z.strictObject({
   order: z.string(), job: z.string().nullable(), state: ConceptState,
+  more: ConceptMore,
   concepts: z.array(Concept),
   pick: z.nullable(z.strictObject({ concept: z.string(),
     comments: z.string(), at: Stamp, by: z.string() })),
@@ -160,3 +165,5 @@ export const Brief = z.strictObject({
   approvedAt: Stamp.nullable(),
 });
 export type Brief = z.infer<typeof Brief>;
+export const MoreBody = z.strictObject({
+  why: z.string().trim().max(600).optional() });

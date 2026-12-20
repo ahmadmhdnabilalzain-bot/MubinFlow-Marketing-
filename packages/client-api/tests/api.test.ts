@@ -98,6 +98,26 @@ describe("concepts, pick and brief (LEDGER 4qp)", () => {
       body: { concept: "c9" } });
     expect(no.status).toBe(400);
   });
+  it("more: once for an order, never for others (LEDGER 4rf)",
+    async () => {
+      const ports = fakePorts();
+      const r = ROUTES.find((x) => x.id === "concepts-more")!;
+      const body = { why: "not our style" };
+      expect((await r.run!(ports, A, { id: "ord-a", body })).status)
+        .toBe(200);
+      expect((await r.run!(ports, A, { id: "ord-a", body })).status)
+        .toBe(409);
+      const op = seatOf(null, "operator");
+      expect((await r.run!(ports, op, { id: "ord-a", body })).status)
+        .toBe(403);
+      const member = seatOf("a", "client-member");
+      expect((await r.run!(ports, member, { id: "ord-a", body }))
+        .status).toBe(403);
+      const read = ROUTES.find((x) => x.id === "concepts")!;
+      const o = await read.run!(ports, A, { id: "ord-a" });
+      expect(o.body).toMatchObject({ state: "more-asked",
+        more: "asked" });
+    });
   it("brief: read back and one click to approve", async () => {
     const b = await call("brief", A);
     expect(b.body).toMatchObject({ state: "ready",

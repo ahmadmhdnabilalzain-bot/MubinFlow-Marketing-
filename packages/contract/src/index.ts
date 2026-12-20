@@ -144,6 +144,7 @@ export * from "./marketing-help-ticket";
 export * from "./marketing-hidden-names";
 export * from "./marketing-host-grant";
 export * from "./marketing-id";
+export * from "./marketing-concept-more";
 export * from "./marketing-concept-pick";
 export * from "./marketing-intake-chat";
 export * from "./marketing-intake-stages";

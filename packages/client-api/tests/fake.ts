@@ -22,16 +22,19 @@ const five = (c: string) => ["c1", "c2", "c3", "c4", "c5"].map((id) => ({
   image: `/client/job/J-${c}/concepts/image/${id}` }));
 
 export const fakePorts = (): ClientApiPorts & { said: string[];
-  picks: { client: string; actor: string; concept: string }[] } => {
+  picks: { client: string; actor: string; concept: string }[];
+  asked: string[] } => {
   const said: string[] = [];
   const picks: { client: string; actor: string; concept: string }[] = [];
+  const asked: string[] = [];
   const guard = <T>(f: (c: string) => T) =>
     async (seat: ApiSeat, c: string) => mine(seat, c) ? ok(f(c)) : deny;
-  return { said, picks,
+  return { said, picks, asked,
     concepts: async (seat, c, order) => !mine(seat, c) ? deny
       : order !== `ord-${c}` ? { ok: false as const, code: "not-found",
         message: "no such order" }
         : ok({ order, job: `J-${c}`, concepts: five(c),
+          more: asked.includes(c) ? "asked" as const : "available" as const,
           pick: picks.find((p) => p.client === c) ? { concept:
             picks.find((p) => p.client === c)!.concept, comments: "",
           at: "2026-12-20T08:00:00Z", by: "Noor" } : null }),
@@ -52,6 +55,21 @@ export const fakePorts = (): ClientApiPorts & { said: string[];
           message: "already" };
       }
       picks.push({ client: c, actor: "client", concept: i.concept });
+      return ok(true as const);
+    },
+    moreConcepts: async (seat, c, order) => {
+      if (!mine(seat, c) || seat.signer.role !== "client-owner") {
+        return deny;
+      }
+      if (order !== `ord-${c}`) {
+        return { ok: false as const, code: "not-found",
+          message: "no such order" };
+      }
+      if (asked.includes(c)) {
+        return { ok: false as const, code: "already-asked",
+          message: "once" };
+      }
+      asked.push(c);
       return ok(true as const);
     },
     brief: guard(() => ({ state: "ready" as const,

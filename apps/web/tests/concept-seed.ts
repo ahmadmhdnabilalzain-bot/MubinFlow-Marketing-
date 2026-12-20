@@ -58,3 +58,14 @@ export async function seedPreviews(kit: HostKit, job: string,
     doc as never);
   if (!r.ok) throw new Error(r.message);
 }
+
+/** Marks the order paid the way a test may: the record, as the
+ * verified payment event leaves it (no screen or act can do this). */
+export async function payOrder(kit: HostKit, order: string) {
+  const s = kit.ports.store;
+  const g = await s.get(CLIENT, "signup-order", order);
+  if (!g.ok) throw new Error(g.message);
+  const r = await s.replace(CLIENT, "signup-order", { ...g.record,
+    state: "paid", paidAt: new Date().toISOString() }, g.version);
+  if (!r.ok) throw new Error(r.message);
+}

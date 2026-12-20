@@ -67,11 +67,17 @@ export type ClientApiPorts = {
   /** Files the client's own pick; refused for anyone else. */
   pickConcept(seat: ApiSeat, client: string, order: string,
     pick: { concept: string; comments: string }): Rd<true>;
+  /** Asks for one more set of five (once for an order). */
+  moreConcepts(seat: ApiSeat, client: string, order: string,
+    why: string): Rd<true>;
   /** The brief as the chat holds it, in plain words. */
   brief(seat: ApiSeat, client: string): Rd<BriefRead>;
 };
 
 export type ConceptsRead = { order: string; job: string | null;
+  more: "available" | "asked" | "used" | "unavailable";
+  /** The previews seen; none while the order is unpaid or a new set
+   * is awaited. */
   concepts: { id: string; headline: { en: string; ar: string };
     image: string }[];
   pick: { concept: string; comments: string; at: string;

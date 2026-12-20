@@ -4,7 +4,7 @@ import type { z } from "zod";
 import * as h from "./handlers";
 import {
   Accounts, AnswerBody, Brief, CodeBody, CodeSent, Concepts, Devices,
-  Done, Home, Me, PickBody,
+  Done, Home, Me, MoreBody, PickBody,
   MessageBody, Messages, Notes, OrderDetail, Orders, Questions,
   RefreshBody, Reports, TokenBody, Tokens,
 } from "./schemas";
@@ -64,6 +64,11 @@ export const ROUTES: Route[] = [
     summary: "Pick one concept (the client's own choice)",
     body: PickBody, response: Done,
     statuses: [200, 400, 401, 403, 404, 409], run: h.pickConcept }),
+  seat({ id: "concepts-more", method: "POST",
+    path: "/orders/{id}/concepts/more",
+    summary: "None of these: ask for one more set of five (once)",
+    body: MoreBody, response: Done,
+    statuses: [200, 400, 401, 403, 404, 409], run: h.moreConcepts }),
   seat({ id: "brief", method: "GET", path: "/brief",
     summary: "My confirmed brief, read back", response: Brief,
     run: h.brief }),

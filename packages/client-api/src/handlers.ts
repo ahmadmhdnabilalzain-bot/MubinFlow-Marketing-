@@ -4,7 +4,7 @@
 import type { z } from "zod";
 import {
   Accounts, AnswerBody, Brief, Concepts, Done, Home, Me, MessageBody,
-  Messages, Notes, OrderDetail, Orders, PickBody, Questions, Reports,
+  Messages, Notes, MoreBody, OrderDetail, Orders, PickBody, Questions, Reports,
 } from "./schemas";
 import type { ApiSeat, ClientApiPorts, HistoryRow, Res } from "./ports";
 
@@ -15,7 +15,8 @@ const fail = (status: number, code: string, message: string): Out =>
 
 const STATUS: Record<string, number> = { "wrong-role": 403,
   "not-permitted": 403, "not-found": 404, "no-job": 404,
-  "bad-input": 400, "already-picked": 409, "not-shown": 400 };
+  "bad-input": 400, "already-picked": 409, "not-shown": 400, "unpaid": 409,
+  "already-asked": 409, "nothing-to-refuse": 409 };
 const refuse = (r: { code: string; message: string }): Out =>
   fail(STATUS[r.code] ?? 403, r.code, r.message);
 
@@ -183,7 +184,8 @@ export const concepts: H = (p, seat, input) => asClient(p, seat,
     if (!r.ok) return refuse(r);
     const v = r.value;
     const state = v.pick ? "picked" as const
-      : v.concepts.length > 0 ? "ready" as const : "none" as const;
+      : v.more === "asked" ? "more-asked" as const
+        : v.concepts.length > 0 ? "ready" as const : "none" as const;
     return give(Concepts, { ...v, state });
   });
 
@@ -209,4 +211,14 @@ export const approveBrief: H = (p, seat) => asClient(p, seat,
     const r = await p.say(s, c, "approve", "");
     return r.ok ? give(Done, { ok: true }) : fail(409,
       r.code ?? "refused", r.message ?? "that was not accepted");
+  });
+
+/** "None of these": one more set of five, once for an order. */
+export const moreConcepts: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const b = MoreBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "the words are wrong");
+    const r = await p.moreConcepts(s, c, String(input.id ?? ""),
+      b.data.why ?? "");
+    return r.ok ? give(Done, { ok: true }) : refuse(r);
   });
