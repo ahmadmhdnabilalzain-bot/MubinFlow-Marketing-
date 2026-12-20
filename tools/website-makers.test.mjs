@@ -300,8 +300,9 @@ test('4tm: a page that calls the products CRM or ERP is refused', async () => {
   const asks = [];
   const ask = async (r) => { asks.push(r.system.includes('Never describe'));
     return { text: bad, costUsd: 0.1 }; };
-  const r = await makersFor({ live: true, ask, clip: async () => [] })[
-    'website-build']({ order, file: f, jobNumber: 'j' });
+  const r = await makersFor({ live: true, ...loopy(ask),
+    clip: async () => [] })['website-build']({ order, file: f,
+    jobNumber: 'j' });
   assert.equal(r.ok, false);
   assert.match(r.message, /4tm/);
   assert.deepEqual(asks, [true, true]);

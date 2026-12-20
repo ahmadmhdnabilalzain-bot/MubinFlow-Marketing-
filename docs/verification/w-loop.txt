@@ -1,5 +1,5 @@
 W-LOOP live scenario (LEDGER 4ty, 4kg), 2026-12-20, USD 0 spent.
-Command: node tools/gen-loop-scenario.mjs
+Command: node tools/fixtures/gen-loop-scenario.mjs
 What runs for real: tools/claude-seat.mjs (--work reply), the usage
 gateway and the knowledge door, tools/lib/social-pictures.mjs, the five
 steps of tools/lib/gen-loop.mjs, the delivery check. What is faked: the
@@ -9,7 +9,7 @@ config only; org/gen-loop.json still says held (4ts).
 Temporary folder names change on every run.
 ----------------------------------------------------------------------
 PART A: the shipped hold (reviewHold.held true, 4ts)
-wrote /tmp/gen-loop-live-TFqTSZ/w-loop-text-held/o.md; review held (4ts); cost USD 0.0100
+wrote /tmp/gen-loop-live-VCP4vF/w-loop-text-held/o.md; review held (4ts); cost USD 0.0100
 TEXT job w-loop-text-held
   status: review-held (review held (4ts))
   pool: support / support/bar@9a71e66c
@@ -24,7 +24,7 @@ PICTURE job w-loop-pic-held
   result: not made, "review held (4ts)"; status review-held
 
 PART B: hold flipped in a test config only (org/gen-loop.json unchanged)
-wrote /tmp/gen-loop-live-TFqTSZ/w-loop-text-open/o.md; final; cost USD 0.0300
+wrote /tmp/gen-loop-live-VCP4vF/w-loop-text-open/o.md; final; cost USD 0.0300
 TEXT job w-loop-text-open
   status: final
   pool: support / support/bar@9a71e66c

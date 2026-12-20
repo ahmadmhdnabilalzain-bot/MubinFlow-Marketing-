@@ -6,18 +6,18 @@
 // shows: (A) one text job and one picture job under the shipped hold
 // stop at "review held (4ts)"; (B) with the hold flipped in a test
 // config only, all five steps run and the record is whole.
-//   node --import tsx tools/gen-loop-scenario.mjs
+//   node tools/fixtures/gen-loop-scenario.mjs
 import fs from "node:fs";
-import { openGate } from "./lib/pre-make.mjs";
+import { unpausedGate } from "../lib/gen-loop-gate-testkit.mjs";
 import os from "node:os";
 import path from "node:path";
-import { main } from "./claude-seat.mjs";
-import { useSpawn } from "./lib/claude-spawn.mjs";
-import { loopConfig } from "./lib/gen-loop-config.mjs";
-import { assertDeliverable } from "./lib/gen-loop.mjs";
-import { fakeClaude } from "./lib/gen-loop-fake.mjs";
-import { makePicture } from "./lib/social-pictures.mjs";
-import { writeCap } from "./lib/usage.mjs";
+import { main } from "../claude-seat.mjs";
+import { useSpawn } from "../lib/claude-spawn.mjs";
+import { loopConfig } from "../lib/gen-loop-config.mjs";
+import { assertDeliverable } from "../lib/gen-loop.mjs";
+import { fakeClaude } from "../lib/gen-loop-fake.mjs";
+import { makePicture } from "../lib/social-pictures.mjs";
+import { writeCap } from "../lib/usage.mjs";
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "gen-loop-live-"));
 process.env.MF_JOBS_ROOT = path.join(tmp, "jobs");
@@ -30,7 +30,7 @@ const say = (s = "") => console.log(s);
 const shipped = loopConfig();
 const flipped = { ...shipped, reviewHold: { held: false,
   rule: "4ts", note: "test config only" } };
-const unpaused = openGate();
+const unpaused = unpausedGate();
 const renders = [];
 const render = async ({ prompt, stage }) => {
   renders.push(stage);
