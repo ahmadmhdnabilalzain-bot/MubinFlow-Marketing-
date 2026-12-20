@@ -7,3 +7,4 @@ export * from "./motion-checks";
 export * from "./contact-sheet";
 export * from "./frames";
 export * from "./animatic";
+export * from "./face-hold";
