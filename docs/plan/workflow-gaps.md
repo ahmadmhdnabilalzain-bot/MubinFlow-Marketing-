@@ -54,8 +54,10 @@ All journeys: 43 open, 63 proven.
 - **WEB-08** making: open, unit w-website-flow
   - code: tools/lib/website-steps.mjs:runBound
   - test: tools/website-steps.test.mjs:a filed step is not run again
-  - gap: held (4sm): judging is held by the owner: the journey stops at
-    "ready to judge" and cannot file a live making run until the hold lifts
+  - gap: held (4sm, 4tr): judging is held, and visual making is paused by
+    the pre-make gate (premake: 4tr) until the lead lifts it on the owner's
+    word; the website-concepts journey shows the gate refusing the concept
+    step and nothing made
 - **WEB-09** senior approval: open, unit w-senior-bar
   - code: tools/lib/approval-run.mjs:approve
   - test: tools/approval-run.test.mjs:4rd: a seat sends it back with
