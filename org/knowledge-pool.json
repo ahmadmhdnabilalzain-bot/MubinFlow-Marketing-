@@ -623,27 +623,27 @@
  "segments": {
   "website/rules": {
    "files": 31,
-   "bytes": 490375
+   "bytes": 490399
   },
   "logo-and-identity/rules": {
    "files": 30,
-   "bytes": 494796
+   "bytes": 494820
   },
   "social-content/rules": {
    "files": 30,
-   "bytes": 488351
+   "bytes": 488375
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 449500
+   "bytes": 449524
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 463467
+   "bytes": 463491
   },
   "ugc-photo-video/rules": {
    "files": 28,
-   "bytes": 459773
+   "bytes": 459797
   },
   "website/studies": {
    "files": 2732,
@@ -727,7 +727,7 @@
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 334235
+   "bytes": 334136
   },
   "seo-geo/order-steps": {
    "files": 20,
@@ -770,9 +770,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "149dd75db917bf8a",
+   "5671e2df46854ee2",
    "rules",
-   185161
+   185185
   ],
   "docs": {
    "benchmarks": {
@@ -39480,16 +39480,16 @@
      "briefing-first-meeting.md": [
       "Briefing: the first meeting, as a coverage map",
       "Verified: 2026-12-20",
-      "86e81b7428429e7e",
+      "ba306344eb66b79d",
       "order-steps",
-      14104
+      14048
      ],
      "briefing-hard-cases.md": [
       "Briefing: the odd asks, and how to be ready for...",
       "Verified: 2026-12-20",
-      "f2fcb0d930568c44",
+      "6e3801d21402dc0e",
       "order-steps",
-      13050
+      13007
      ],
      "carousel-and-thumbnail-brief.md": [
       "Playbook: brief and judge carousels, statics an...",

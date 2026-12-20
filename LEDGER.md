@@ -3528,7 +3528,7 @@ The owner's words are in
     use; that is the owner's step in claude.ai settings.
 - **4uq** (2026-12-20) Owner: "Try to find a way to optimize the
   tokens usage without affecting the output". Lead's calls under 4up:
-  - Every brief carries `docs/briefs/lean-rules.md` (read only what
+  - Every brief carries `docs/briefs/attachments/lean-rules.md` (read only what
     the work touches, grep before reading, long outputs to a file with
     a summary, narrow tests while working and the full suite once,
     generated files not read, the base merged once at the end).
@@ -3541,7 +3541,7 @@ The owner's words are in
 - **4ur** (2026-12-20) Owner: "I want the pool perfect / I want maximum
   optimization possible / I want the agents to use the pool properly".
   Rule, as the lead makes it measurable (plan in
-  `docs/briefs/pool-plan.md`):
+  `docs/briefs/attachments/pool-plan.md`):
   - Perfect: every check of `node tools/pool.mjs audit --full` passes
     at zero, on every service, and stays a gate in `npm run check`.
   - Optimised: the bytes before the cache mark are identical for all

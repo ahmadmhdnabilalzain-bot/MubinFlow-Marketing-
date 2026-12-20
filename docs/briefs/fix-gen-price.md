@@ -50,7 +50,7 @@ a test you add, other packs, `owner-terms.md` files (generated).
 - Never hand-edit generated files (`skills/*/owner-terms.md`,
   `knowledge-index/`, `org/knowledge-pool.json`, the rules register,
   `docs/ledger/rules-in-force.md`): regenerate them.
-- Copy and follow `docs/briefs/lean-rules.md`. Lines at most 80
+- Copy and follow `docs/briefs/attachments/lean-rules.md`. Lines at most 80
   characters, files under about 300 lines, functions under about 30,
   British spelling, public repository, UAE only (4fq), no compliance
   or certification claim.
