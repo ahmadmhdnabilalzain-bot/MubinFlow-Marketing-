@@ -3,7 +3,8 @@
 // (42), no compliance claims (45, ruling 5), UAE currency only (70, UAE
 // only 4fq), 301 redirects (88), a PDF with an HTML page (89), and Key
 // Takeaways on articles (90).
-import { indexable, localeOf, msg, rx } from './seo-geo-util.mjs';
+import { indexable, isArticle, localeOf, msg, rx }
+  from './seo-geo-util.mjs';
 import { words } from './seo-geo-page.mjs';
 import { redirectRules } from './seo-geo-site.mjs';
 
@@ -63,7 +64,7 @@ export const pdfSummary = (site) => indexable(site).flatMap((pg) => {
 const TAKE = rx(['key takeaways', 'takeaways', 'الخلاصة', 'أبرز النقاط',
   'النقاط الرئيسية']);
 export const keyTakeaways = (site) => indexable(site)
-  .filter((pg) => pg.p.article).flatMap((pg) => {
+  .filter(isArticle).flatMap((pg) => {
     const first = pg.p.headings.find((h) => h.level === 2);
     const at = pg.html.search(/<h2\b/i);
     const near = at < 0 ? '' : pg.html.slice(at, at + 1400);

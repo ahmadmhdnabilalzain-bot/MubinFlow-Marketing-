@@ -2,7 +2,7 @@
 // block under every H1 and H2 (21), chunking (23), HTML tables (28),
 // FAQ length (34), dates and authors on articles (35), duplicate copy
 // (38). Words are counted on spaces, in English and in Arabic.
-import { indexable, msg } from './seo-geo-util.mjs';
+import { indexable, isArticle, msg } from './seo-geo-util.mjs';
 import { words } from './seo-geo-page.mjs';
 
 export const BLUF = [40, 60];
@@ -50,7 +50,7 @@ export const faqShort = (site) => indexable(site).flatMap((pg) =>
 
 const ISO = /^\d{4}-\d{2}-\d{2}/;
 export const articleDates = (site) => indexable(site)
-  .filter((pg) => pg.p.article).flatMap((pg) => {
+  .filter(isArticle).flatMap((pg) => {
     const e = [];
     const t = pg.p.times.filter((x) => ISO.test(x.datetime));
     if (t.length < 2) e.push(msg(pg.url, 'an article shows fewer than '

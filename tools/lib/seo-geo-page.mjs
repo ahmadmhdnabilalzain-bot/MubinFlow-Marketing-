@@ -137,8 +137,6 @@ export function readSeoPage(html) {
     icons: tags(html, 'link').filter((l) => /icon/.test(l.rel ?? '')),
     faq: faqOf(main), tables: (main.match(/<table\b/gi) ?? []).length,
     times: tags(html, 'time').filter((t) => t.datetime),
-    article: /<article\b/i.test(html)
-      || /article/.test(meta(html)['og:type'] ?? ''),
     rootEmpty: /<div[^>]*\bid=["'](root|app|__next|__nuxt)["'][^>]*>\s*<\/div>/i
       .test(html),
     emptyPanels: [...html.matchAll(

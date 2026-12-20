@@ -41,4 +41,12 @@ export function internalLinks(site, pg) {
   }
   return out;
 }
+const ARTICLE_LD = /Article|BlogPosting|NewsArticle/;
+const ARTICLE_PATH = /\/(blog|guides?|articles?|insights|news|resources)\//;
+/** An article page: typed so by OpenGraph or markup, or one <article>
+ * under a blog, guide or news path (a card list is not an article). */
+export const isArticle = (pg) => /article/.test(pg.p.meta['og:type'] ?? '')
+  || pg.p.ldAll.some((n) => ARTICLE_LD.test([].concat(n['@type'] ?? [])
+    .join())) || (ARTICLE_PATH.test(pg.path)
+    && (pg.html.match(/<article\b/gi) ?? []).length === 1);
 export const msg = (where, message) => ({ where, message });

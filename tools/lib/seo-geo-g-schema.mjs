@@ -2,7 +2,7 @@
 // items 46 to 50, 52 to 54: valid JSON-LD on every page, a complete
 // Organization, FAQPage and offers, @id links that resolve, the right
 // Article type and Person nodes with sameAs.
-import { indexable, msg } from './seo-geo-util.mjs';
+import { indexable, isArticle, msg } from './seo-geo-util.mjs';
 
 export const T = (n) => [].concat(n['@type'] ?? []);
 export const isType = (n, ...t) => T(n).some((x) => t.includes(x));
@@ -100,7 +100,7 @@ export const idLinks = (site) => {
 };
 
 export const articleType = (site) => indexable(site)
-  .filter((pg) => pg.p.article).filter((pg) => !pg.p.ldAll.some((n) =>
+  .filter(isArticle).filter((pg) => !pg.p.ldAll.some((n) =>
     isType(n, 'Article', 'BlogPosting', 'TechArticle', 'NewsArticle')))
   .map((pg) => msg(pg.url, 'an article page carries no Article, '
     + 'BlogPosting or TechArticle type'));
