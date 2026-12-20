@@ -2,48 +2,43 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { lineProblems, quotationProblems } from "./field-work-quote.mjs";
 
-const src = (aed, n = 1) => ({ name: `source ${n}`, date: "2026-12-20", aed });
-const shoot = { kind: "shoot", sanity: 2000, price: 2160,
-  sources: [src(1500, 1), src(1800, 2), src(1600, 3)] };
+const src = (usd, n = 1) => ({ name: `source ${n}`, date: "2026-12-20", usd });
+const shoot = { kind: "shoot", cost: 490,
+  sources: [src(410, 1), src(490, 2), src(440, 3)] };
 
-test("4fz: a shoot is the higher end of three dated sources + 20%", () => {
+test("4fz: a shoot is the higher end of three dated sources", () => {
   assert.deepEqual(lineProblems(shoot), []);
-  assert.ok(lineProblems({ ...shoot, price: 1800 }).length, "no 20%");
-  assert.ok(lineProblems({ ...shoot, price: 1500 * 1.2 }).length,
+  assert.ok(lineProblems({ ...shoot, cost: 410 }).length,
     "lower end taken");
+});
+
+test("4fz: no uplift on a source: the cost is the supplier's own", () => {
+  assert.ok(lineProblems({ ...shoot, cost: 490 * 1.2 }).length,
+    "uplift added");
 });
 
 test("4fz: fewer than three dated sources is refused", () => {
   assert.ok(lineProblems({ ...shoot, sources: shoot.sources.slice(0, 2) })
     .length);
-  const undated = [src(1500), src(1800), { name: "x", aed: 1600 }];
+  const undated = [src(410), src(490), { name: "x", usd: 440 }];
   assert.ok(lineProblems({ ...shoot, sources: undated }).length);
 });
 
 test("4fz: a service takes the higher end, nothing added", () => {
-  const v = { kind: "service", price: 900,
-    sources: [src(700, 1), src(900, 2), src(800, 3)] };
+  const v = { kind: "service", cost: 250,
+    sources: [src(190, 1), src(250, 2), src(220, 3)] };
   assert.deepEqual(lineProblems(v), []);
-  assert.ok(lineProblems({ ...v, price: 1080 }).length, "margin added");
-});
-
-test("4fz: never x 5 on cost", () => {
-  const v = { kind: "service", price: 900, cost: 180,
-    sources: [src(700, 1), src(900, 2), src(800, 3)] };
-  assert.ok(lineProblems(v).some((p) => /x 5/.test(p)));
+  assert.ok(lineProblems({ ...v, cost: 300 }).length, "margin added");
 });
 
 test("4fz: a statutory fee needs one dated issuer source", () => {
-  const p = { kind: "statutory", price: 1000,
-    sources: [{ name: "issuer page", date: "2026-12-20", aed: 1000 }] };
+  const p = { kind: "statutory", cost: 270,
+    sources: [{ name: "issuer page", date: "2026-12-20", usd: 270 }] };
   assert.deepEqual(lineProblems(p), []);
   assert.ok(lineProblems({ ...p, sources: [] }).length);
 });
 
-test("4fz: a far shoot price needs a note; reshoot is never free", () => {
-  const far = { ...shoot, sanity: 4000 };
-  assert.ok(lineProblems(far).length);
-  assert.deepEqual(lineProblems({ ...far, note: "studio, 20 items" }), []);
+test("4fz: a reshoot is never free; a shoot has a booking date", () => {
   assert.deepEqual(quotationProblems({ lines: [shoot],
     shoot: { bookedBy: "2026-12-30" } }), []);
   assert.ok(quotationProblems({ lines: [shoot],

@@ -25,46 +25,46 @@ Operations Manager.
 - Generated seconds = delivered seconds x ratio of its class.
 - Billed seconds = generated seconds / 0.9 (the first-pass rate,
   LEDGER 4de: one generation in ten fails before it is cut).
-- Seedance line (USD) = billed seconds x published rate a second.
+- Film line (USD) = billed seconds x published rate a second.
 
 Two lines on the sheet keep the allowance and the takes apart:
 1. First pass: delivered seconds x rate / 0.9.
 2. Coverage takes: delivered seconds x (ratio - 1) x rate / 0.9.
 Their sum is delivered x ratio x rate / 0.9.
 
-## Worked: a 30-second film, 1080p, USD 0.6518 a second
+## Worked: a 30-second film, Happy Wan at 1080p, USD 0.20 a second
 Storyboard: six shots of 5 s; two hero, two people, two plates.
 - Generated: 5 x (2 x 3 + 2 x 4 + 2 x 2) = 5 x 18 = 90 s.
-- Billed: 90 / 0.9 = 100 s. Seedance: 100 x 0.6518 = USD 65.18.
-- First-pass line: 30 x 0.6518 / 0.9 = 21.73. Coverage takes: 43.45.
-- The same film cut as six single clips would show 21.73 and
+- Billed: 90 / 0.9 = 100 s. Happy Wan: 100 x 0.20 = USD 20.00.
+- First-pass line: 30 x 0.20 / 0.9 = 6.67. Coverage takes: 13.33.
+- The same film cut as six single clips would show 6.67 and
   under-cost it by two thirds.
 
 Worked, a 20-second product film (four shots: two hero, two plates):
-5 x (2 x 3 + 2 x 2) = 50 s; 50 / 0.9 = 55.56 s; x 0.6518 = USD 36.21
-(first pass 14.48, coverage 21.73). The film as a whole is USD 44.25
+5 x (2 x 3 + 2 x 2) = 50 s; 50 / 0.9 = 55.56 s; x 0.20 = USD 11.11
+(first pass 4.44, coverage 6.67). The film as a whole is USD 19.16
 with its Claude run, four start stills, voice, music and the read.
 
-## Film cost by length, USD, 1080p, rate card read 2026-12-10
+## Film cost by length, USD, 1080p, rate card read 2026-12-18
 Default classes when there is no storyboard: shots of 5 s, hero half
 the shots rounded down, the rest plates. Generated seconds = 5 x (3 x
 hero + 2 x plates); billed = generated / 0.9. Columns: delivered
-seconds, hero+plates, generated seconds, Seedance, Claude film run,
+seconds, hero+plates, generated seconds, Happy Wan, Claude film run,
 stills, voice+music+read.
 
-| s | H+P | Gen s | Seedance | Claude | Stills | V,M,R | Film |
+| s | H+P | Gen s | Happy Wan | Claude | Stills | V,M,R | Film |
 |---|---|---|---|---|---|---|---|
-| 20 | 2+2 | 50 | 36.21 | 7.46 | 0.44 | 0.15 | 44.25 |
-| 25 | 2+3 | 60 | 43.45 | 7.46 | 0.54 | 0.18 | 51.64 |
-| 30 | 3+3 | 75 | 54.32 | 7.46 | 0.65 | 0.21 | 62.64 |
-| 40 | 4+4 | 100 | 72.42 | 7.81 | 0.87 | 0.27 | 81.37 |
-| 45 | 4+5 | 110 | 79.66 | 7.81 | 0.98 | 0.30 | 88.75 |
-| 60 | 6+6 | 150 | 108.63 | 7.81 | 1.31 | 0.39 | 118.14 |
+| 20 | 2+2 | 50 | 11.11 | 7.46 | 0.44 | 0.15 | 19.16 |
+| 25 | 2+3 | 60 | 13.33 | 7.46 | 0.54 | 0.18 | 21.51 |
+| 30 | 3+3 | 75 | 16.67 | 7.46 | 0.65 | 0.21 | 24.99 |
+| 40 | 4+4 | 100 | 22.22 | 7.81 | 0.87 | 0.27 | 31.17 |
+| 45 | 4+5 | 110 | 24.44 | 7.81 | 0.98 | 0.30 | 33.53 |
+| 60 | 6+6 | 150 | 33.33 | 7.81 | 1.31 | 0.39 | 42.84 |
 
 Method: a table is a check, not a price. A real film uses its own
 storyboard classes, and a month's month lines (5.43) are added once.
-Take only the first-pass part (delivered x 0.6518 / 0.9) when a sheet
-states one take a shot; the 20 s film is then 22.53, not 44.25.
+Take only the first-pass part (delivered x 0.20 / 0.9) when a sheet
+states one take a shot; the 20 s film is then 12.49, not 19.16.
 
 Where the Colourist run sits: one run, USD 0.345 (8 steps), on the
 film's Claude line, added once to a film over 30 seconds. The 40, 45

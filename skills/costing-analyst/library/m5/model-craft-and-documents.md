@@ -28,7 +28,7 @@ guess in a table.
 
 `rebuildSheet(lines, peg)` in `scripts/cost-simulate.mjs` rebuilds a
 sheet from lines (name, quantity, unit USD): sums in USD to the cent
-and converts once. USD 119.78 returns AED 439.89, a cost; it returns
+in USD, a cost; it returns
 no price, which is the owner's (4ml). A negative
 quantity is refused. Use it to check a spreadsheet, not replace it:
 run both; a difference is a bug in one.
@@ -58,7 +58,7 @@ Run the tests: `node --test skills/costing-analyst/scripts/*.test.mjs`.
 
 - Spreadsheet: fits a human review and a client's accountant.
   Script: fits repeated sheets and tests. Do both for a sheet over
-  AED 20,000 [judgment].
+  USD 5,400 [judgment].
 - A spreadsheet alone does not fit a repeated sheet with no tests.
 - Near alternative: a paid cost-estimating package. Needs the owner;
   not chosen for packages this size.

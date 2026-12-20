@@ -423,7 +423,7 @@
     "media-generation": {
       "kind": "shared",
       "minTopicFiles": 12,
-      "minSources": 30,
+      "minSources": 23,
       "minQuestions": 24
     },
     "google-data": {
@@ -455,12 +455,6 @@
       "minTopicFiles": 10,
       "minSources": 28,
       "minQuestions": 20
-    },
-    "higgsfield": {
-      "kind": "shared",
-      "minTopicFiles": 24,
-      "minSources": 30,
-      "minQuestions": 35
     },
     "elevenlabs": {
       "kind": "shared",

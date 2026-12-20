@@ -75,15 +75,15 @@ piece: P-014, clip, Reel b-roll (fictional client Rimal Roastery)
 brief_line: cup with rising steam, space for the real bag and price
 route: plate and composite (the bag has print)
 steps: S1 plate still (Nano Banana 3, fal),
-       S2 animation (Seedance 2.0 image to video)
+       S2 animation (Happy Wan image to video)
 worst_case_calls: 4
 estimate: <from the host>; ceiling twice that; spent_so_far: 0
-parameters_source: pack, 2026-12-14
+parameters_source: pack, 2026-12-20
 
 step: S2  attempt: 1  idempotency_key: P-014-S2-a1
-model: Seedance 2.0 image to video
-parameters: image_url = S1 plate (9:16, 2k); duration 5;
-  resolution 1080p; generate_audio false; seed none in its schema
+model: Happy Wan image to video
+parameters: first frame = S1 plate (9:16, 2k); duration 5;
+  resolution 1080p; audio off; seed none in its schema
 request_text: The steam above the cup rises slowly in a steady
   column and curls gently to the left. Fixed camera. The cup, the
   table, the wall and the clear space stay exactly as in the
