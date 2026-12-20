@@ -10,6 +10,8 @@ import { ownerOf } from "./silence";
 export type ClientMessage = {
   client: string; key: string; kind: string; at: string;
   en: string; ar: string; queued: true;
+  /** A page the client signs in to open (a piece's preview). */
+  link?: string;
 };
 
 const COLLECTION = "client-message";

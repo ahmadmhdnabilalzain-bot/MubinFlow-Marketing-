@@ -49,6 +49,10 @@ export function artifactProblems(artifact, row) {
  * read is then kept in the order's superseded folder. */
 export function readExistsProblems(order) {
   if (!order.businessRead?.file) return [];
+  // an amendment the read has not seen (4py): the owner or client
+  // changed the vision, so the read is written again to carry it
+  if (list(order.amendments).length > (order.businessRead.amendmentsSeen
+    ?? 0)) return [];
   const council = list(order.records).some((r) =>
     r.artifact === 'council-record') || list(order.signed)
     .includes('council-record');

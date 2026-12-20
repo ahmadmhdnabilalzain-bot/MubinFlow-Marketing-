@@ -84,9 +84,11 @@ then add the group to `org/client-arabic/gated.json`.
   and Arabic.
   AR: نسلّم موقعك الجاهز في ملف مضغوط (zip) مع ملاحظة بالعربية والإنجليزية.
 - `hosting.link-up`
-  EN: This is your website. When you get a host, tell us and we will connect
-  it for you.
-  AR: هذا هو موقعك. عندما تحصل على استضافة، أخبرنا وسنربطه لك.
+  EN: Your zip holds a guide folder: open guide/index.html. You buy your own
+  domain name and hosting from the provider you choose, and the guide takes
+  you through it step by step.
+  AR: يضم الملف المضغوط مجلد الدليل: افتح guide/index.html. تشتري أنت اسم
+  نطاقك واستضافتك من الجهة التي تختارها، ويرشدك الدليل إلى ذلك خطوة بعد خطوة.
 
 ### outside (1 line, waiting)
 
@@ -257,10 +259,15 @@ then add the group to `org/client-arabic/gated.json`.
   تستخدمها.
 - `guide-ae.s1`
   EN: Find your registrar. If you have none yet, the TDRA publishes a list of
-  accredited registrars on its `aeDA` pages.
+  accredited registrars on its `aeDA` pages. The UAE list we read (last
+  updated 20/08/2025) shows du, Etisalat, BUZINESSWARE, Gate Hills, Host
+  Arabia and AEserver, and it has further tabs for brand protectors and
+  international registrars. The list is not a recommendation.
   AR: حدّد شركة التسجيل لديك. وإن لم تكن لديك شركة بعد، فتنشر الهيئة العامة
   لتنظيم قطاع الاتصالات والحكومة الرقمية (TDRA) قائمة بالشركات المعتمدة في
-  صفحات `aeDA`.
+  صفحات `aeDA`. وتُظهر القائمة الإماراتية التي قرأناها (آخر تحديث 20/08/2025)
+  du وEtisalat وBUZINESSWARE وGate Hills وHost Arabia وAEserver، وفيها تبويبات
+  أخرى لحماة العلامات التجارية والشركات الدولية. والقائمة ليست توصية.
 - `guide-ae.s2`
   EN: Sign in to your registrar's client area and open the list of your domain
   names.
@@ -286,10 +293,10 @@ then add the group to `org/client-arabic/gated.json`.
   AR: أضف سجل `A` للاسم الرئيس وسجل `CNAME` للعنوان `www` بالقيم التي زوّدتك
   بها جهة الاستضافة، ثم احفظ.
 - `guide-ae.s6`
-  EN: Wait. At the accredited registrar we read, changes usually work within a
-  couple of hours.
-  AR: انتظر؛ ففي شركة التسجيل المعتمدة التي قرأنا صفحاتها تسري التغييرات عادةً
-  خلال ساعتين تقريباً.
+  EN: Wait. At one registrar whose help page we read, changes usually work
+  within a couple of hours.
+  AR: انتظر؛ ففي شركة تسجيل واحدة قرأنا صفحة المساعدة الخاصة بها تسري
+  التغييرات عادةً خلال ساعتين تقريباً.
 - `guide-ae.n1`
   EN: Editing or deleting the wrong `A` or `MX` record can take your website
   or email offline. If you are not sure, ask your registrar's support to add
@@ -1205,15 +1212,15 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-161 lines sit in gated parts; 954 lines sit in parts with no gate record at
+161 lines sit in gated parts; 1037 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
-- app: 42
+- app: 53
 - appBrief: 15
 - appConcepts: 27
 - client: 2
 - costs: 38
-- docKeys: 5
+- docKeys: 76
 - firstShot: 24
 - health: 73
 - me.account: 6
@@ -1241,7 +1248,7 @@ all and are served as they are. Lines per part:
 - services: 3
 - shell: 8
 - signIn: 26
-- signup: 58
+- signup: 59
 - standing: 12
 - states: 8
 - titles: 25

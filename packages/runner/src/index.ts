@@ -29,6 +29,7 @@ export {
   marketingFloorSeats, type MarketingFloorSeatsConfig,
 } from "./floor-seats";
 export { runnerAdjustAgent } from "./adjust-agent";
+export { runnerConceptAgent } from "./concept-agent";
 export {
   runnerGuideChecker, runnerGuideDrafter,
   type GuideDraftInput, type GuidePageText,

@@ -25,7 +25,8 @@ never {
 export async function startChat(f: FormData) {
   const seat = await requireClientPerson();
   back(await runChat({ kind: "start", client: seat.client,
-    order: text(f, "order") }));
+    order: text(f, "order"),
+    ...(text(f, "service") ? { service: text(f, "service") } : {}) }));
 }
 
 export async function sendChat(f: FormData) {

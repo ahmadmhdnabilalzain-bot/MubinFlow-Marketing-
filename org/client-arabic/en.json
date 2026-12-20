@@ -50,8 +50,9 @@
       "in English and Arabic."
     ],
     "link-up": [
-      "This is your website. When you get a host, tell us and we ",
-      "will connect it for you."
+      "Your zip holds a guide folder: open guide/index.html. You buy ",
+      "your own domain name and hosting from the provider you choose, ",
+      "and the guide takes you through it step by step."
     ]
   },
   "outside": {
@@ -104,7 +105,6 @@
   "order": {
     "step.intake": "tell us about your business in the short chat",
     "step.logo-job": "approve your logo",
-    "step.owner-go": "choose the website concept you like best",
     "step.pick": "choose the website concept you like best",
     "step.website-motion-choice": "choose how much movement the site has",
     "step.payment": "complete the payment so we can build your site",
@@ -138,5 +138,17 @@
       "where we left off."
     ],
     "finished": "Your website is complete. Thank you for working with us."
+  },
+  "piece": {
+    "preview": [
+      "A new piece is ready. Sign in to see it, then approve it or ",
+      "send your comments. You have one free revision of each piece. If ",
+      "we hear nothing in {hours} hours, we approve it."
+    ],
+    "reminder": [
+      "A reminder: a piece is waiting for you. Sign in to approve ",
+      "it or send your comments. After {hours} hours of silence we ",
+      "approve it."
+    ]
   }
 }

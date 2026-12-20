@@ -143,9 +143,10 @@ export const REQS = {
       'is judged by the floor gate against the reference list and its ' +
       'concept; a fail goes back once, a second holds that concept only',
     probes: [fn('tools/lib/preview-run.mjs', 'previewOne', PT)] },
-    { id: 'previews-go', ledger: '4qe', text: 'no owner-go without a ' +
-      'standing preview, and only on a concept whose preview passed',
-    probes: [fn('tools/lib/preview-flow.mjs', 'goPreviewProblems', PT)] },
+    { id: 'previews-signoff', ledger: '4qe, 4qp', text: 'no creative ' +
+      'director sign-off without a standing preview, and one that passed',
+    probes: [fn('tools/lib/preview-flow.mjs', 'signoffPreviewProblems',
+      PT)] },
   ],
   pictures: [
     { id: 'pictures-prompts', ledger: '4lm 5', text: 'the picture ' +

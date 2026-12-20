@@ -13,9 +13,12 @@ import { markThreadRead, threadOf, threadSay, zipOf }
   from "../src/server/data/mine-thread";
 import { setAdjustAgent } from "../src/server/job-change";
 import { noChatReviewer } from "../src/server/chat-run";
+import { keepZip, readZip } from "../src/server/zip-store";
+import { GET as download } from
+  "../src/app/client/messages/download/[job]/[version]/route";
 import type { Seat } from "../src/server/seat";
 import { CLIENT, jobWorld } from "./job-world";
-import { seedLiveNotice, seedThread } from "./thread-world";
+import { seedSiteLive, seedThread } from "./thread-world";
 
 process.env["MARKETING_AUTH"] = "scripted";
 process.env["MARKETING_OPERATOR_EMAILS"] = "ops@agency.example";
@@ -23,6 +26,7 @@ const OLIVE = "olive-cafe", OLIVE_MAIL = "boss@olive.example";
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W, seeded: Awaited<ReturnType<typeof seedThread>>;
 let olive: Seat;
+let siteReport: Awaited<ReturnType<typeof seedSiteLive>>;
 
 const call = async (method: string, path: string, token: string,
   body?: unknown) => {
@@ -51,7 +55,7 @@ beforeAll(async () => {
     reviewer: noChatReviewer });
   setAdjustAgent(async () => ({ say: "I will make it larger. Shall I?" }));
   seeded = await seedThread(w, { build: true });
-  await seedLiveNotice(w);
+  siteReport = await seedSiteLive(w, seeded.later);
   const s = w.kit.ports.store, at = new Date().toISOString();
   await s.create("operator-own", "client-number", { client:
     "operator-own", n: 13, owner: OLIVE, at });
@@ -78,6 +82,14 @@ describe("the thread over the flow's records", () => {
       const rem = t.entries.find((e) => e.kind === "reminder")!;
       expect(rem.text.en).toContain("30 days");
       expect(rem.text.ar).toMatch(/[\u0600-\u06FF]/);
+      // the scheduler's own note, once, though a /sent copy is filed
+      expect(siteReport.clients[0]?.live[0]).toMatchObject({
+        ran: true, passed: true });
+      const live = t.entries.filter((e) => e.kind === "site-live");
+      expect(live).toHaveLength(1);
+      expect(live[0]!.text.en).toContain("kestrelbakery.ae");
+      expect(live[0]!.text.ar).toMatch(/[\u0600-\u06FF]/);
+      expect(t.entries.filter((e) => e.kind === "delivery")).toHaveLength(1);
       expect(t.entries.find((e) => e.kind === "delivery")!.download)
         .toMatchObject({ version: 1, sha256: seeded.delivery.sha256 });
     });
@@ -169,6 +181,28 @@ describe("the API over the same data", () => {
   });
 });
 
+describe("the zip for the mobile app, by bearer token", () => {
+  const get = async (token: string | null, job = w?.job) => {
+    const r = await download(new Request("http://x/d", { headers: token
+      ? { authorization: `Bearer ${token}` } : {} }),
+    { params: Promise.resolve({ job: job!, version: "1" }) });
+    return { status: r.status, type: r.headers.get("content-type"),
+      bytes: Buffer.from(await r.arrayBuffer()) };
+  };
+  it("gives the owner the zip whole", async () => {
+    const r = await get(await tokenFor("owner@kestrel.example"));
+    expect(r.status).toBe(200);
+    expect(r.type).toBe("application/zip");
+    expect(createHash("sha256").update(r.bytes).digest("hex"))
+      .toBe(seeded.delivery.sha256);
+  });
+  it("refuses another client, no token and a made-up token", async () => {
+    expect((await get(await tokenFor(OLIVE_MAIL))).status).toBe(404);
+    expect((await get(null)).status).toBe(401);
+    expect((await get("mfa_nope")).status).toBe(401);
+  });
+});
+
 describe("the delivered zip", () => {
   it("is given to the client it was delivered to, whole", async () => {
     const r = await zipOf(w.owner, CLIENT, w.job, 1);
@@ -193,11 +227,9 @@ describe("the delivered zip", () => {
     });
   it("is refused when the kept bytes no longer match the record",
     async () => {
-      const put = await w.kit.ports.files.put(CLIENT, { purpose: "other",
-        bytes: Buffer.from("not the zip"), extension: "zip" });
-      if (!put.ok) throw new Error(put.message);
       await w.kit.ports.store.create(CLIENT, "job-delivery", {
-        ...seeded.delivery, version: 2, stored: put.ref });
+        ...seeded.delivery, version: 2, stored: keepZip(CLIENT,
+          Buffer.from("not the zip")) });
       const r = await zipOf(w.owner, CLIENT, w.job, 2);
       expect(r).toMatchObject({ ok: false, code: "damaged" });
     });

@@ -1,9 +1,10 @@
 // The concept preview in the flow (LEDGER 4qe): what the order holds
-// of it, what `show` and `go` read, and `make <order> concept-preview`.
+// of it, what the sign-off reads, and `make <order> concept-preview`.
 // Every concept the website-concept step files gets a coded page,
 // captured on desktop and phone and judged by the floor gate before
-// anyone sees it. No preview, no owner-go; the owner picks only from
-// previews that passed; a held concept is never listed with a capture.
+// anyone sees it. No preview, no sign-off; the creative director signs
+// off only with previews that passed; a held concept is never listed
+// with a capture.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -86,23 +87,17 @@ export function lastPrompt(text) {
   return (parts.at(-1) ?? '').trim();
 }
 
-/** Why `go` is refused on the previews: none stands, or a chosen
- * concept's preview did not pass. `chosen`: the ids named, if any. */
-export function goPreviewProblems(order, body, chosen, read = readText) {
+/** Why the creative director's sign-off of the concept is refused on
+ * the previews: none stands, or none of the five passed the floor gate
+ * (a concept whose preview was held is not carried forward). */
+export function signoffPreviewProblems(order, body, read = readText) {
   if (!previewStands(order, body, read)) {
-    return ['go: no concept preview stands for these five; run make '
-      + 'concept-preview (LEDGER 4qe: no preview, no go)'];
+    return ['sign-off: no concept preview stands for these five; run make '
+      + 'concept-preview (LEDGER 4qe: no preview, no sign-off)'];
   }
   const ok = passedIds(previewOf(order, read).doc);
-  const five = approved(body).map((c) => c.id);
-  const want = chosen.length > 0 ? chosen : five;
-  if (chosen.length === 0 && ok.length < five.length) {
-    return ['go: not every preview passed; name the concepts chosen '
-      + `from the passed ones (--concept ${ok.join(',') || 'none'})`];
-  }
-  return want.filter((id) => !ok.includes(id)).map((id) => `go: the `
-    + `preview of ${id} did not pass the floor gate (or there is none); `
-    + 'the owner picks only from previews that passed');
+  return ok.length > 0 ? [] : ['sign-off: no preview passed the floor '
+    + 'gate; the concepts go back before any picture call'];
 }
 
 /** The record of the made previews. */
