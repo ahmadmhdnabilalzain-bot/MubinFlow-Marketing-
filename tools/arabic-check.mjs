@@ -2,8 +2,9 @@
 // The Arabic check (LEDGER 4vi): every Arabic line a client sees is
 // checked by a tool, never by a person. Two layers, both on this
 // machine (no text leaves it):
-//   1. Hunspell with the Ayaspell Arabic dictionary (apt: hunspell,
-//      hunspell-ar; GPL/LGPL/MPL tri-licence, run as a program)
+//   1. Hunspell with the Ayaspell Arabic dictionary, vendored in
+//      tools/dict/ (GPL/LGPL/MPL tri-licence, run as a program; the
+//      hunspell program itself: apt-get install hunspell)
 //   2. our own rules (tools/arabic-check-rules.mjs)
 // Library:  checkLines([{ id, ar }], opts) -> { findings, spell }
 //           checkText(text, opts)
@@ -59,15 +60,17 @@ export function hunspellMisses(block) {
   return out;
 }
 
-const dictionary = () => ['ar_AE', 'ar'].find((d) => ['/usr/share/hunspell',
-  '/usr/share/myspell', '/usr/share/myspell/dicts'].some((p) =>
-  fs.existsSync(`${p}/${d}.dic`)));
+/** The vendored dictionary (tools/dict/), so local runs and CI judge
+ * with the same words whatever version of hunspell-ar is installed. */
+export const DICT_PATH = path.join(HERE, 'dict', 'ar_AE');
+const dictionary = () => ['.aff', '.dic'].every((e) =>
+  fs.existsSync(`${DICT_PATH}${e}`)) ? DICT_PATH : null;
 
 /** Hunspell on each line's words: { ran, why?, misses: [[{word,fix}]] }. */
 export function spell(lines) {
   const d = dictionary();
-  if (!d) return { ran: false, why: 'no Arabic Hunspell dictionary: '
-    + 'apt-get install -y hunspell hunspell-ar', misses: [] };
+  if (!d) return { ran: false, why: 'the vendored dictionary is missing: '
+    + 'tools/dict/ar_AE.aff and .dic', misses: [] };
   const input = lines.map((l) => spellWords(l.ar).join(' ')).join('\n')
     + '\n';
   const r = spawnSync('hunspell', ['-d', d, '-i', 'UTF-8', '-a'],
