@@ -16,6 +16,7 @@ import { buildSystem } from './media-review.mjs';
 import { cafeBrief, cafeSheet } from './lib/logo-fixture.mjs';
 import { makers, orderStore } from './lib/logo-run.mjs';
 import { markPool, OFFERED } from './lib/logo-routes.mjs';
+import { paidBy, payPort, signedEvent } from './lib/logo-pay.mjs';
 import { LIB } from './lib/logo-lib.mjs';
 
 export async function main() {
@@ -170,7 +171,23 @@ export async function main() {
   await add({ kind: 'brief-confirmed' });
   let s = await tick('before payment (nothing may run)');
   if (s.step !== 'payment') fail('the order should wait for payment');
-  // 2. Payment arrives (the verified Stripe event is simulated here).
+  // 2. Payment: a verified Stripe test event (made-up keys, recorded seam).
+  const { pay, asked: sessions } = payPort();
+  const want = { client: 'cafe', order: 'logo-cafe-1', amount: 150000 };
+  const made = await pay.create({ client: want.client, period: want.order,
+    email: 'salma@zaytoon.example', idempotencyKey: 'logo-cafe-1',
+    amount: want.amount, successUrl: 'https://example.test/ok',
+    cancelUrl: 'https://example.test/no', lines: [{ quantity: 1,
+      unit: want.amount, description: 'Logo and business kit' }] });
+  say(`payment asked: ${JSON.stringify(made)} (full amount, no deposit)`);
+  const seen = new Set();
+  const forged = await paidBy(pay, signedEvent({ ...want },
+    'whsec_forged'), want, seen);
+  say(`forged call-back: ${JSON.stringify(forged)}`);
+  if (forged.paid || sessions.length !== 1) fail('a forged call-back paid');
+  const verified = await paidBy(pay, signedEvent({ ...want }), want, seen);
+  say(`signed Stripe test event: ${JSON.stringify(verified)}`);
+  if (!verified.paid) fail('the verified event did not pay the order');
   await add({ kind: 'paid' });
   s = await tick('after payment: five routes');
   if (s.step !== 'pick') fail(`expected pick, got ${s.step}`);
