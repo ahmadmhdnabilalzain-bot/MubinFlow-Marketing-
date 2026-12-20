@@ -119,3 +119,18 @@ test('every row a journey test names is a row of the list', () => {
   }
   assert.ok(named >= 10, 'the journey tests name their open rows');
 });
+
+test('every open row says what blocks it; an owner row names a ruling',
+  () => {
+    const kinds = ['owner', 'build', 'knowledge'];
+    for (const r of data().rows) {
+      if (r.status !== 'open') {
+        assert.equal(r.blocker, undefined, `${r.id}: proven has none`);
+        continue;
+      }
+      assert.ok(kinds.includes(r.blocker), `${r.id}: blocker`);
+      if (r.blocker === 'owner') {
+        assert.match(r.ruling ?? '', /^4[a-z]{2}/, `${r.id}: ruling`);
+      }
+    }
+  });
