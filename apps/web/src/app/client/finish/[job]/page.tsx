@@ -59,11 +59,13 @@ export default async function Finish({ params, searchParams }: {
   }
   const values = finishValues(q);
   const pic = chosen?.ok ? chosen.pictures[0]! : null;
-  let preview = ""; let links: { size: string; href: string }[] = [];
+  let preview = ""; let dims = { width: 720, height: 720 };
+  let links: { size: string; href: string }[] = [];
   if (pic) {
     const src = await readPicture(await fileOf(seat.client, pic.ref), 2048);
-    preview = uri(marketingJpeg(marketingExportAt(
-      finishAdjust(src, values), 720), 88));
+    const shown = marketingExportAt(finishAdjust(src, values), 720);
+    dims = { width: shown.width, height: shown.height };
+    preview = uri(marketingJpeg(shown, 88));
     if (q.export === "1") {
       const out = fs.mkdtempSync(path.join(os.tmpdir(), "finish-out-"));
       const r = await finishExport({ picture: src, values, brand: [],
@@ -99,7 +101,8 @@ export default async function Finish({ params, searchParams }: {
     </form> : null}
     {/* eslint-disable-next-line @next/next/no-img-element */}
     {preview ? <img src={preview} alt={pic?.ref ?? ""}
-      className="w-full rounded" /> : null}
+      width={dims.width} height={dims.height}
+      className="h-auto w-full rounded" /> : null}
     {links.map((l) => <a key={l.size} href={l.href} download={
       `finished-${l.size}.jpg`} className="underline">{l.size}</a>)}
   </div>;
