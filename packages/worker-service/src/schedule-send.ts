@@ -61,6 +61,7 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
     `${client}:${body.piece}:${body.accountId}`, platforms: [{ platform:
       zernioPlatform(body.platform), accountId: body.accountId }],
   scheduledFor: s.planned[body.piece]!.publishAt, aiGenerated: x.aiMade,
+  alsoStory: true,
   mediaItems: m.items };
   let settings: Record<string, unknown> | undefined;
   if (body.platform === "tiktok") {

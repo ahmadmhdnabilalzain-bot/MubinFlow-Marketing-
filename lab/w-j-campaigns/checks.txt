@@ -1,11 +1,11 @@
-Checks run 2026-12-20T10:35:43Z on branch claude/w-j-campaigns
+Checks run 2026-12-20T11:21:10Z on branch claude/w-j-campaigns
 
 $ (cd packages/connect-zernio && npx vitest run)
 
  Test Files  3 passed (3)
-      Tests  36 passed (36)
-   Start at  10:35:43
-   Duration  193ms (import 40%, tests 28%, transform 26%, worker 7%)
+      Tests  40 passed (40)
+   Start at  11:21:11
+   Duration  239ms (import 40%, transform 36%, tests 19%, worker 5%)
 
 exit: 0
 
@@ -16,64 +16,52 @@ $ (cd packages/queue && npx vitest run)
 
  Test Files  12 passed | 1 skipped (13)
       Tests  51 passed | 2 skipped (53)
-   Start at  10:35:45
-   Duration  38.48s (tests 69%, import 25%, transform 6%)
+   Start at  11:21:12
+   Duration  50.41s (tests 63%, import 22%, transform 15%)
 
 exit: 0
 
 $ (cd packages/queue && npx tsc --noEmit)
-../runner/src/sorter.ts(84,35): error TS2353: Object literal may only specify known properties, and 'query' does not exist in type '{ provider: string; model: string; estimateUsd: number; }'.
-../runner/src/sorter.ts(89,7): error TS2339: Property 'text' does not exist on type '{ costUsd: number; units?: object; requestId?: string; }'.
-exit: 1
+exit: 0
 
 $ (cd packages/marketing && npx vitest run tests/marketing/services)
 
  Test Files  166 passed (166)
-      Tests  1926 passed (1926)
-   Start at  10:36:30
-   Duration  145.44s (import 69%, tests 29%, transform 2%)
+      Tests  1927 passed (1927)
+   Start at  11:22:09
+   Duration  144.67s (import 67%, tests 28%, transform 6%)
 
 exit: 0
 
 $ (cd packages/marketing && npx tsc --noEmit)
-../runner/src/sorter.ts(84,35): error TS2353: Object literal may only specify known properties, and 'query' does not exist in type '{ provider: string; model: string; estimateUsd: number; }'.
-../runner/src/sorter.ts(89,7): error TS2339: Property 'text' does not exist on type '{ costUsd: number; units?: object; requestId?: string; }'.
-exit: 1
+exit: 0
 
 $ (cd packages/worker-service && npx vitest run)
 
  Test Files  32 passed | 1 skipped (33)
-      Tests  218 passed | 1 skipped (219)
-   Start at  10:39:02
-   Duration  307.48s (tests 82%, import 16%, transform 2%)
+      Tests  221 passed | 1 skipped (222)
+   Start at  11:24:40
+   Duration  290.32s (tests 81%, import 17%, transform 2%)
 
 exit: 0
 
 $ (cd packages/host-prod && npx vitest run)
 
- Test Files  4 failed | 31 passed | 2 skipped (37)
-      Tests  5 failed | 163 passed | 2 skipped (170)
-   Start at  10:44:10
-   Duration  107.36s (tests 60%, import 37%, transform 3%)
+ Test Files  36 passed | 3 skipped (39)
+      Tests  176 passed | 3 skipped (179)
+   Start at  11:29:31
+   Duration  98.52s (tests 55%, import 42%, transform 3%)
 
-exit: 1
+exit: 0
 
 $ (cd packages/host-prod && npx tsc --noEmit)
-../runner/src/sorter.ts(84,35): error TS2353: Object literal may only specify known properties, and 'query' does not exist in type '{ provider: string; model: string; estimateUsd: number; }'.
-../runner/src/sorter.ts(89,7): error TS2339: Property 'text' does not exist on type '{ costUsd: number; units?: object; requestId?: string; }'.
-exit: 1
+exit: 0
 
 $ (cd packages/worker-service && npx tsc --noEmit)
-../runner/src/sorter.ts(84,35): error TS2353: Object literal may only specify known properties, and 'query' does not exist in type '{ provider: string; model: string; estimateUsd: number; }'.
-../runner/src/sorter.ts(89,7): error TS2339: Property 'text' does not exist on type '{ costUsd: number; units?: object; requestId?: string; }'.
-exit: 1
+exit: 0
 
 $ (cd packages/worker-service && npx tsc --noEmit -p tsconfig.node.json)
-../runner/src/floor-seats.ts(39,9): error TS2353: Object literal may only specify known properties, and 'query' does not exist in type '{ provider: string; model: string; estimateUsd: number; }'.
-../runner/src/floor-seats.ts(48,14): error TS2339: Property 'answer' does not exist on type '{ costUsd: number; units?: object; requestId?: string; }'.
-../runner/src/sorter.ts(84,35): error TS2353: Object literal may only specify known properties, and 'query' does not exist in type '{ provider: string; model: string; estimateUsd: number; }'.
-../runner/src/sorter.ts(89,7): error TS2339: Property 'text' does not exist on type '{ costUsd: number; units?: object; requestId?: string; }'.
-exit: 1
+exit: 0
 
 $ (cd . && node tools/check-lines.mjs)
 line length ok (max 80)
@@ -86,15 +74,15 @@ $ (cd . && npx vitest run tests/journeys/social-campaigns.test.ts tests/journeys
 
  Test Files  3 passed (3)
       Tests  21 passed | 4 skipped (25)
-   Start at  10:46:21
-   Duration  12.61s (import 38%, tests 36%, transform 27%)
+   Start at  11:31:34
+   Duration  19.23s (transform 56%, tests 23%, import 21%)
 
 exit: 0
 
 $ (cd . && node --test tools/rival-gaps.test.mjs tools/parked-journeys.test.mjs)
 # skipped 0
 # todo 0
-# duration_ms 132.618092
+# duration_ms 113.605677
 exit: 0
 
 $ (cd packages/worker-service && node --import tsx ../../lab/w-j-campaigns/live-run.ts)

@@ -3,7 +3,8 @@
   "Rival gaps of social-content (LEDGER 4sl, 4sn, 4so, 4sq).",
   "Studied 2026-12-20 from each rival's home page (and pricing where the home",
   "page holds it) with tools/web.mjs read. Nothing is closed: no blind",
-  "comparison may run before the judging hold lifts (4sm)."
+  "comparison may run before the judging hold lifts (4sm).",
+  "Scheduling capability rows moved here from social-campaigns (W-J2, 4un)."
  ],
  "service": "social-content",
  "rows": [
@@ -2951,6 +2952,438 @@
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner decision: price list (4ro)",
    "status": "open"
+  },
+  {
+   "id": "social-content.feedbird.cap-multi-platform-scheduling",
+   "rival": "feedbird",
+   "capability": "cap-multi-platform-scheduling",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "posts to: Instagram, TikTok, Facebook, LinkedIn,",
+     "YouTube, Pinterest"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field platforms",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "The platforms the client ticked in the form, each posted",
+    "to the client's own account (the handle chosen), with",
+    "the pictures or video uploaded once and attached, the AI",
+    "label, TikTok's required settings and a dry run, and",
+    "every piece also as a Story where the platform has them.",
+    "Proven on a fake address, not on real accounts."
+   ],
+   "gap": [
+    "Real platform acceptance is untried (owner's call);",
+    "TikTok and YouTube label field names are unverified."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
+  },
+  {
+   "id": "social-content.mixbloom.cap-multi-platform-scheduling",
+   "rival": "mixbloom",
+   "capability": "cap-multi-platform-scheduling",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": [
+     "posts to: Facebook, Instagram, X, LinkedIn, TikTok,",
+     "YouTube, Google Business"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field platforms",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "The platforms the client ticked in the form, each posted",
+    "to the client's own account (the handle chosen), with",
+    "the pictures or video uploaded once and attached, the AI",
+    "label, TikTok's required settings and a dry run, and",
+    "every piece also as a Story where the platform has them.",
+    "Proven on a fake address, not on real accounts."
+   ],
+   "gap": [
+    "Real platform acceptance is untried (owner's call);",
+    "TikTok and YouTube label field names are unverified."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
+  },
+  {
+   "id": "social-content.99dollarsocial.cap-multi-platform-scheduling",
+   "rival": "99dollarsocial",
+   "capability": "cap-multi-platform-scheduling",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": [
+     "posts to: Instagram, Facebook, LinkedIn, X, Pinterest,",
+     "TikTok, YouTube, Google Business"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field platforms",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "The platforms the client ticked in the form, each posted",
+    "to the client's own account (the handle chosen), with",
+    "the pictures or video uploaded once and attached, the AI",
+    "label, TikTok's required settings and a dry run, and",
+    "every piece also as a Story where the platform has them.",
+    "Proven on a fake address, not on real accounts."
+   ],
+   "gap": [
+    "Real platform acceptance is untried (owner's call);",
+    "TikTok and YouTube label field names are unverified."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
+  },
+  {
+   "id": "social-content.feedbird.cap-approval-before-publish",
+   "rival": "feedbird",
+   "capability": "cap-approval-before-publish",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "approval: dashboard review, two revision rounds, then",
+     "publish"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field approval",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "No post goes out unapproved: the client signs in to",
+    "approve, or 48 hours of silence approves it (the",
+    "engine's rule; never a regulated client's); one reminder",
+    "at 24 hours; the bytes sent are the bytes first seen.",
+    "Proven by planted-fault tests and a run on fakes."
+   ],
+   "gap": [
+    "The approval screen is the content front's, not walked",
+    "here."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
+  },
+  {
+   "id": "social-content.mixbloom.cap-approval-before-publish",
+   "rival": "mixbloom",
+   "capability": "cap-approval-before-publish",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": [
+     "approval: white-label approval dashboard, unlimited",
+     "revisions"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field approval",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "No post goes out unapproved: the client signs in to",
+    "approve, or 48 hours of silence approves it (the",
+    "engine's rule; never a regulated client's); one reminder",
+    "at 24 hours; the bytes sent are the bytes first seen.",
+    "Proven by planted-fault tests and a run on fakes."
+   ],
+   "gap": [
+    "The approval screen is the content front's, not walked",
+    "here."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
+  },
+  {
+   "id": "social-content.99dollarsocial.cap-approval-before-publish",
+   "rival": "99dollarsocial",
+   "capability": "cap-approval-before-publish",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "approval: approve, edit or comment in one place",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field approval",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
+   },
+   "ours": [
+    "No post goes out unapproved: the client signs in to",
+    "approve, or 48 hours of silence approves it (the",
+    "engine's rule; never a regulated client's); one reminder",
+    "at 24 hours; the bytes sent are the bytes first seen.",
+    "Proven by planted-fault tests and a run on fakes."
+   ],
+   "gap": [
+    "The approval screen is the content front's, not walked",
+    "here."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
+  },
+  {
+   "id": "social-content.superside.cap-approval-before-publish",
+   "rival": "superside",
+   "capability": "cap-approval-before-publish",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "approval: brief, create, review and measure in one app",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field approval",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "No post goes out unapproved: the client signs in to",
+    "approve, or 48 hours of silence approves it (the",
+    "engine's rule; never a regulated client's); one reminder",
+    "at 24 hours; the bytes sent are the bytes first seen.",
+    "Proven by planted-fault tests and a run on fakes."
+   ],
+   "gap": [
+    "The approval screen is the content front's, not walked",
+    "here."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
+  },
+  {
+   "id": "social-content.feedbird.cap-period-report",
+   "rival": "feedbird",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "reporting: monthly review call",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field reporting",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period:",
+    "posts, reach, engagements and the change against the",
+    "period before, in English and Arabic. Proven on fakes."
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
+  },
+  {
+   "id": "social-content.mixbloom.cap-period-report",
+   "rival": "mixbloom",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "reporting: white-label dashboard",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field reporting",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period:",
+    "posts, reach, engagements and the change against the",
+    "period before, in English and Arabic. Proven on fakes."
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
+  },
+  {
+   "id": "social-content.superside.cap-period-report",
+   "rival": "superside",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "reporting: performance analytics in the app",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field reporting",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period:",
+    "posts, reach, engagements and the change against the",
+    "period before, in English and Arabic. Proven on fakes."
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
+  },
+  {
+   "id": "social-content.ignitesocialmedia.cap-period-report",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "reporting: custom reports and ROI",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field reporting",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period:",
+    "posts, reach, engagements and the change against the",
+    "period before, in English and Arabic. Proven on fakes."
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
+  },
+  {
+   "id": "social-content.viralnation.cap-period-report",
+   "rival": "viralnation",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "reporting: measurement and attribution",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field reporting",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period:",
+    "posts, reach, engagements and the change against the",
+    "period before, in English and Arabic. Proven on fakes."
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
+  },
+  {
+   "id": "social-content.whalar.cap-period-report",
+   "rival": "whalar",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "reporting: measurement and analytics team",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field reporting",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period:",
+    "posts, reach, engagements and the change against the",
+    "period before, in English and Arabic. Proven on fakes."
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
+  },
+  {
+   "id": "social-content.vaynermedia.cap-period-report",
+   "rival": "vaynermedia",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "reporting: analytics beyond dashboards",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field reporting",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period:",
+    "posts, reach, engagements and the change against the",
+    "period before, in English and Arabic. Proven on fakes."
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet."
+   ],
+   "unit": "content service: scheduling (4ul, 4un)",
+   "status": "building"
   }
  ]
 }

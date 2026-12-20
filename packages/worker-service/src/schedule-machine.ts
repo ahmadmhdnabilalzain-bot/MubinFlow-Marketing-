@@ -6,11 +6,11 @@
 import { queueClientMessage } from "./client-messages";
 import type { JobEnv } from "./jobs";
 import type { ServiceRecords } from "./records";
-import { ORDERS, type ScheduleOrderRecord } from "./schedule-ports";
+import {
+  FORM, ORDERS, type FormPlatforms, type ScheduleOrderRecord,
+} from "./schedule-ports";
+import { canonPlatform } from "@payroll/marketing-connect-zernio";
 import * as say from "./schedule-order-texts";
-
-/** Platforms asked for until the content intake names the client's own. */
-export const DEFAULT_PLATFORMS = ["instagram", "facebook"];
 
 export type Paid = { client: string; order: string; at: string };
 
@@ -23,7 +23,11 @@ export async function openScheduling(e: JobEnv, p: Paid, joined: boolean):
   if (was) return was;
   const day = new Date(Date.parse(p.at) + 4 * 3_600_000).toISOString()
     .slice(0, 10);
-  const rec: ScheduleOrderRecord = { platforms: DEFAULT_PLATFORMS,
+  // the platforms are the ones the client ticked in the form (4uk); with
+  // no form filed there are none, and the order asks for no account
+  const form = await e.records.get<FormPlatforms>(FORM, key);
+  const rec: ScheduleOrderRecord = { platforms: (form?.platforms ?? [])
+    .map((x) => canonPlatform(x.platform)),
     campaign: false, periodStart: day, periodDays: 30,
     contentOrder: p.order };
   await e.records.put(ORDERS, key, rec);

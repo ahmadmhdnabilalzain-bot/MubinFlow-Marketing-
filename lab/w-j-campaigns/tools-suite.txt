@@ -1,16 +1,15 @@
-Tools suite 2026-12-20T11:11:58Z, W-J3 (split, files door, scheduling in the content service, ads journeys parked)
-$ node --test tools/*.test.mjs   (before merging keen 01e35ad6f and regenerating the rules register)
-# tests 4799
-# pass 4795
-# fail 3
-Failing there: 3.
-every file with a rule line has a row, and every row is true
-the real map, index and copies are current and sound
-the sweep files are current
+Tools suite 2026-12-20T11:52:40Z, W-J3 round 8 (platforms from the form, Stories, rival rows)
+$ node --test tools/*.test.mjs   (this branch, keen 1519ac179+ merged)
+# tests 4882
+# pass 4873
+# fail 8
+Failing: 8. Six of them are in the files gen-loop-scan, no-frames-to-claude, pool-map-3, seat-cost, usage-conflicts and video-paths; re-run on keen's own tip (detached) those files give the same 6 failures (48 pass, 6 fail), so they are not from this branch. The other two (the knowledge-pool copies; the fal or model host outside the gateway) are keen's too: no file of this unit names a model host.
 
-Then: merged keen 01e35ad6f; ran node tools/rules-register.mjs build (the register's two sweep files list this branch's new test file and files); re-ran:
-$ node --test tools/rules-register-sweep.test.mjs tools/rules-register.test.mjs tools/parked-journeys.test.mjs tools/rival-gaps.test.mjs
-# pass 46
-# fail 0
-The knowledge pool test (the real map, index and copies) fails on keen's own tip too: pool/ copies, no pool file changed here.
-host-prod walk test times out on keen's own tip too.
+4: the 29 scoped files are in their services only
+4ot: every place that cuts frames is listed
+4ox: no file feeds a model frames unless listed and marked
+a file that names a paid host reaches the network by the gateway
+every call site of the repository is in a list
+no file in the repository, lab and scripts included, calls a fal or model host outside the gateway
+planted: no source starts claude except through spawnClaude
+the real map, index and copies are current and sound
