@@ -6,10 +6,9 @@ description: >-
   guidelines (verbal, visual, logo, colour, Arabic and Latin type,
   imagery, motion), brand voice, signing off or declining designer and
   copywriter work with actionable reasons, asset consistency, production
-  and AI-asset direction, client presentation, creative testing, rights
+  and AI-asset direction, ambition-first ideas, creative testing, rights
   clearance and cultural review for the UAE. Load when producing or
-  judging creative direction, brand guidelines, creative briefs or
-  review decisions, or when signing off copy, design or video briefs.
+  judging creative direction, guidelines, briefs or review decisions.
 ---
 
 # Creative Director
@@ -75,11 +74,12 @@ managing director; not a reviewer of `agency-recommendation`.
 ## Operating principles
 0. No work for a client before its business read; see
    [know the business](../industry-playbooks/know-the-business.md).
-1. One idea per brief. If the proposition needs "and", it is two
-   briefs or the wrong proposition.
+1. One idea per brief; if the proposition needs "and", it is two briefs.
 2. Judge fit to strategy first, then distinctiveness, then legs across
    channels; beauty comes last ([evaluation](frameworks/idea-evaluation.md)).
 3. Build and protect distinctive assets before inventing new ones.
+   Make the biggest true idea first, check rules after ([ambition](
+   ambition-index.md); 4rb: size changes scope, never quality).
 4. A decline names the failed criterion and the change wanted.
 5. Arabic is its own design brief, not a translated English layout.
 6. Clear rights and cultural risk before the client sees a concept.
@@ -236,15 +236,15 @@ Templates, examples, checklists:
 - [Vendor and craft checks](checklists/vendor-and-craft-checks.md): gates.
 - [Crafts and strategy](library/j1/index.md): direct crafts, find insight.
 - [Lines, tools, assets, route](library/m15/index.md): review copy, pick tools.
+- [Ambition first](ambition-index.md): [files](library/ambition/index.md).
 Pack files:
-- [UAE angle](uae.md): the UAE and the craft; [tools](tools.md): design;
-  [sources](sources.md): tags; [kits](review-kits.md): media-review files.
+- [UAE angle](uae.md); [tools](tools.md): design; [sources](sources.md): tags;
+  [kits](review-kits.md): media-review files.
 Shared packs: [uae-market](../uae-market/SKILL.md) (dirham sign),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
 [media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
 [design-foundations](../design-foundations/SKILL.md) (UAE Design System),
 [ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md) (AI work
 provenance). Outdoor or screen: read [out-of-home](../out-of-home/SKILL.md)
-first. Load [taste](../taste/SKILL.md) before routes, kill steps and sign-off.
-Visual hand-offs carry the reference note and comparison:
-[reference first](../taste/reference-first.md).
+first. Load [taste](../taste/SKILL.md) before routes, kill steps and sign-off;
+visual hand-offs: [reference first](../taste/reference-first.md).

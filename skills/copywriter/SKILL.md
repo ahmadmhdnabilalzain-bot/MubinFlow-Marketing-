@@ -6,9 +6,9 @@ description: >-
   video), landing and website copy, SEO articles, email and WhatsApp
   sequences, video and reel scripts, Arabic copy and transcreation,
   product descriptions, and the edit, proof and self-check pass before
-  submission to the Creative Director. Covers voice-of-customer
-  research, awareness stages, structures, claims and proof, policy-safe
-  wording, testing, British house style and removing machine-written
+  submission to the Creative Director. Covers customer research,
+  structures, claims and proof, policy-safe wording, testing, British
+  house style, ambition-first headlines and removing machine-written
   marks. Load when writing or editing any client-facing words,
   English or Arabic, and when producing a copy-deliverable.
 ---
@@ -63,10 +63,10 @@ publishing, or any legal or medical sign-off.
 **First, name the situation.** Before any word, write which of three
 you are in and the evidence: a blank brief (build the argument), a
 real voice to keep (restore it, do not replace it), or a point edit
-(change only what was asked). It sets how much you may change; see
-[the opening situation](frameworks/opening-situation.md). On a blank
-brief, also write the default line and move off it for a reason from
-this client ([defaults](../taste/defaults.md)).
+(change only what was asked); see [the opening situation](
+frameworks/opening-situation.md). On a blank brief, write the biggest
+credible picture of the client first and the rule checks after ([ambition
+first](ambition-index.md); 4rb: size never lowers the bar).
 
 **Last, read against the AI tells.** The final edit of every piece,
 after all others, is a read against [ai-tells](../taste/ai-tells.md), English
@@ -234,9 +234,10 @@ Template, examples, checklists:
   [Calques](checklists/arabic-calques-and-surfaces.md): Arabic lines, greetings.
   [Text hygiene](checklists/arabic-text-hygiene.md): "NFC", "zero hits".
   [SMS test](checklists/sms-send-test.md): "test handset", "STOP".
+- [Ambition first](ambition-index.md): [files](library/ambition/index.md).
 - [Offer, proof, price, strategy](g2-index.md): [files](library/g2/index.md).
 - [Site, language, practice](l8-index.md): [files](library/l8/index.md);
-  [depth extensions](library/d22/index.md): second files of long playbooks.
+  [depth](library/d22/index.md): second files of long playbooks.
 Reference: [UAE](uae.md) (language, calendar, price wording),
 [Tools](tools.md) (checkers, copy fields), [Sources](sources.md) (trace a tag).
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
@@ -245,6 +246,5 @@ Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [industry](../industry-playbooks/SKILL.md), [video](../video-editing/SKILL.md),
 [media](../media-generation/SKILL.md), [out-of-home](../out-of-home/SKILL.md),
 [ElevenLabs](../elevenlabs/SKILL.md) for voice and audio.
-Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
-clichés, benchmark and score sheet; [defaults](../taste/defaults.md) before a
-direction, [ai-tells](../taste/ai-tells.md) for the final pass.
+Load [taste](../taste/SKILL.md) to make or check work (slop lists, score
+sheet): [defaults](../taste/defaults.md), [ai-tells](../taste/ai-tells.md).
