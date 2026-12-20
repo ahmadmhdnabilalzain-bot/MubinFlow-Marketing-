@@ -42,7 +42,6 @@
     "@payroll/marketing-media-studio": "workspace:*",
     "@payroll/marketing-notify": "workspace:*",
     "@payroll/marketing-pay-stripe": "workspace:*",
-    "@payroll/marketing-pay-telr": "workspace:*",
     "@payroll/marketing-public-provider": "workspace:*",
     "@payroll/marketing-queue": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",

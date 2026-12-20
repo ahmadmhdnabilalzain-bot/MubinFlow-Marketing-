@@ -28,7 +28,8 @@ const FIXES = re("\\b(?:is|are|now|new|wrong|correct|update|moved|"
   + "changed|from)\\b", "تغيّ?ر|الجديد|أصبح|خطأ|صحّ?حوا");
 
 const SEO = re("\\b(?:seo|geo|search engines?)\\b", "محركات البحث");
-const CAMPAIGN = re("\\b(?:campaigns?|schedul\\w*)\\b", "حملة|حملات|جدولة");
+const CAMPAIGN = re("\\b(?:campaigns?|schedul\\w*|ads?|advert\\w*)\\b",
+  "حملة|حملات|جدولة|إعلان");
 const LATER = re("\\b(?:ugc|photograph\\w*|videograph\\w*)\\b",
   "تصوير|فيديو");
 
