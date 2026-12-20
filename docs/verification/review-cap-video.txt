@@ -1,0 +1,142 @@
+review cap-video: independent review of the va-* units and cm-vb-3d-glb
+Run on 2026-12-20 on branch claude/w-review-cap-video (merged from
+origin/claude/magical-wright-yhgtbn first). Units read: va-lastframe,
+va-animatic, va-char-voice, va-dub-relip, va-face-hold, va-sync-check,
+va-cat-flags and cm-vb-3d-glb. Not touched: packages/media-gen/src/
+fal-speech.ts. No fal call, no ElevenLabs call, no spend. Visuals not
+judged (4tr).
+
+BUGS FOUND, EACH WITH A TEST THAT FAILED BEFORE THE FIX
+
+1. va-lastframe, frames.ts. frameAt at a time inside the clip but after
+   the last frame's start (4.08 s of a 4.083 s clip) was refused with
+   "no frame", though the time is in the clip. Fix: fall back to the
+   last frame. Test: "a time at the clip's own end gives the last
+   frame" (tests/frames.test.ts).
+
+2. va-animatic, animatic.ts. A width of 0 was taken as success and made
+   a wrong-sized film; an odd size, a zero, negative or NaN rate, a
+   folder as a frame and a picture as the audio all threw a raw Error
+   holding the whole FFmpeg command; one shot of 1e9 seconds ran until
+   killed. Fix: whole, even, positive sizes and rates; a shot over 600 s
+   or a film over 3600 s refused; a frame that is not a file and audio
+   with no sound refused; FFmpeg failure becomes an AnimaticError and
+   the partial file is removed. Tests: 3 new in tests/animatic.test.ts.
+
+3. va-face-hold and va-sync-check, the job runner. In face-hold.ts the
+   answer was read with JSON.parse inside the process "close" handler.
+   A usage error (argparse exits 2 with nothing on stdout, for example
+   no videos) threw there: the call never settled and the throw was
+   uncaught. In sync-check.ts the same case gave a raw SyntaxError. A
+   job past its time limit gave an empty "the job failed:". Fix: one
+   runner, src/job-result.ts, used by both: refusal with or without
+   JSON, rubbish on stdout, failure to start and a time limit each end
+   as a VideoToolsError in words, and the job is killed at the limit.
+   Tests: tests/job-result.test.ts, 8 (4 cases for each job, with a
+   stand-in "python" script; all 8 failed before).
+
+4. va-char-voice, storyboard-voice.ts. (a) findSpeaker compared names as
+   ASCII slugs, so every Arabic name slugged to "" and a line by one
+   Arabic-named character took the voice of the FIRST Arabic-named
+   character (the wrong voice, with no refusal); an unknown Arabic
+   speaker matched too. (b) Arabic presentation forms (U+FB50 to FDFF,
+   FE70 to FEFF, what text copied from a PDF arrives in) were read as
+   English. (c) A blank speaker name or a line with no words went on to
+   a job. Fix: names compared by Unicode letters and digits; the two
+   blocks added; blank name and blank words refused naming the shot.
+   Tests: 3 new in tests/storyboard-voice.test.ts.
+
+5. va-dub-relip, dub-relip.ts. dubThenRelip paid for the dub and only
+   then built the film upload, so a film that is not a video, or is over
+   the 100 MB upload cap, was refused after the money was spent. A
+   failed second call also dropped the paid dub audio, so a retry paid
+   again. Fix: the film upload is checked before the dub; the result
+   always carries { dub: { audio, estimate } }. Tests: 2 new in
+   tests/dub-relip.test.ts.
+
+6. cm-vb-3d-glb, model-glb.ts. The 20 MB limit was checked after the
+   whole file was read (a 3 GB file gave a raw "greater than 2 GiB"
+   error); a cut-short or corrupt GLB gave a raw RangeError or
+   SyntaxError; nodes that contain themselves recursed without end; an
+   accessor with no data and a count of 3e8 made the whole worker abort
+   (SIGABRT, out of memory) from a file of a few hundred bytes; a model
+   name such as ../x.glb or an absolute path left the asset folder.
+   Fix: size by stat before reading; chunk bounds; JSON errors; node
+   loops and missing nodes or meshes; accessor type, count (at most
+   20 Mi values) and byte range; any other failure becomes GlbRefused;
+   the file must lie inside the asset folder. Tests:
+   tests/glb-damaged.test.ts, 8 (the file killed the worker before).
+
+7. cm-vb-3d-glb, threejs.ts (WebGL and page leaks). chromium.launch ran
+   outside the try, so a failed launch left the HTTP server listening;
+   page.on("pageerror", (e) => { throw e }) threw inside an event
+   handler, which crashes the process and skips browser.close; a missing
+   static file threw ENOENT inside the request handler. Fix: launch
+   inside the try, a page error rejects the render (Promise.race), the
+   browser and server are always closed (connections too), a missing
+   file is a 404. render split into render and drive. Tests:
+   tests/three-lifecycle.test.ts, 2 (Playwright replaced; both failed).
+
+NOT CHANGED, FOR THE LEAD
+
+a. va-cat-flags. The proof file for multi-shot is the plan document
+   (docs/plan/cap-map/video-a.md) and for motion-transfer a plan output;
+   neither is a run of the model. The test only checks the file exists.
+   It is the unit's own design and is left as filed; a stronger rule
+   would be a proof file that holds a run, or one that names the flag.
+b. va-sync-check. Its own file says a correlation of 0.40 at the best of
+   29 offsets can happen by chance on 97 frames. The thresholds are left
+   as filed (not tuned on speakers); a limit set against the correlation
+   of shifted copies would be sounder.
+c. py/sync_check.py read_mouth and py/face_hold.py clip_info do not
+   release the OpenCV capture when they refuse; the process ends at
+   once, so no leak outlasts the job. A frame under 3 pixels high stops
+   sync_check.py with a traceback (reported as "the job failed").
+d. model-glb.ts does not scale normalised integer UVs (the glTF form
+   without the quantisation extension); only the mesh given to Blender
+   and physics uses them.
+e. storyboard-voice.ts takes any Arabic letter in a line as Arabic: an
+   English line with one Arabic word is refused for an English voice.
+f. va-char-voice live proof is still blocked (no ElevenLabs key).
+   va-dub-relip live proof was not re-run: it calls fal (spend) and
+   needs the key for the dub half. Only its plan was re-checked.
+
+LIVE PROOFS RE-RUN (no spend), COMPARED WITH THE FILED NUMBERS
+
+Python side: a venv of py/requirements.txt and requirements-sync.txt in
+the scratch folder; face_landmarker.task checked at sha256 64184e22...
+e0bc9ff; both face models fetched with their checksums; libegl1 and
+libgles2 installed in the container for MediaPipe (as the requirements
+note says). All outputs written outside the repository.
+
+va-lastframe: last.png md5 d7a3041fb94fa381b46133a93447ef06 and
+  first.png md5 af89324a7424ea562d5745d94ff6418a. Same as filed.
+va-animatic: six filed stills, 20 s, ffprobe 20, spans s1-1 0-3,
+  s1-2 3-7, s1-3 7-9, s1-4 9-12.5, s2-1 12.5-15.5, s2-2 15.5-20. Same.
+va-char-voice: plan-voices.mts output identical to plan-voices.out.txt
+  (checked after the fix).
+va-dub-relip: plan only: meta/muse-video-2/video-to-video, duration 5,
+  720p, uploads video 2487807 B and audio 673426 B. As filed (5 s).
+va-face-hold: shot1 median 0.1962 worst 0.2773, shot2 median 0.2339
+  worst 0.4099, 9/9 faces, pass; control (other face) 0.9548 and
+  0.9436, fail. Same as filed.
+va-sync-check: shot1 +507 ms r 0.05 r(0) -0.17 fail; shot2 +469 ms
+  r 0.40 r(0) -0.25 fail; control-aligned +1 ms r 0.98 pass;
+  control 400 ms late +401 ms r 0.97 r(0) 0.15 fail. Same as filed.
+cm-vb-3d-glb: bounds min [-3.69, 0, -3.69] max [3.69, 24, 3.69], 1248
+  triangles, clip "turn" 2 s; orbit.mp4 72 frames, clip.mp4 48 frames
+  at 360x640, 24 fps. The six filed frames (orbit 1, 36, 72; clip 1,
+  24, 48) match the rerun pixel for pixel (same md5), after the
+  threejs.ts change. Licence record identical. Render time 145 s and
+  113 s (filed: 178 s for the orbit).
+
+PACKAGE COUNTS (final run)
+
+packages/video-tools: vitest 9 files, 62 passed (live, with the venv and
+  models); without them 50 passed, 12 skipped. pytest py/tests 18
+  passed. tsc --noEmit clean for both tsconfigs.
+packages/media-gen: 50 files passed, 539 tests passed, 1 skipped (it was
+  skipped before). tsc --noEmit clean for both tsconfigs.
+packages/studio/three-d: 13 files, 94 passed, 8 skipped (84 and 8 before
+  the review; the 8 are the Blender tests, no bpy here). tsc clean.
+node tools/check-lines.mjs: ok.
