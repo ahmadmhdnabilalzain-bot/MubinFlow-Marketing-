@@ -76,8 +76,14 @@ function names(clause: string, f: MarketingTurnFile,
   all: MarketingTurnFile[]): boolean {
   const n = f.name.toLowerCase();
   const stem = n.replace(/\.[a-z0-9]{1,8}$/, "");
-  if (clause.includes(n) || (stem.length >= 3 && clause.includes(stem))) {
-    return true;
+  if (clause.includes(n)) return true;
+  if (stem.length >= 3 && clause.includes(stem)) {
+    // files that share a stem (favicon.png, favicon.svg) are told apart
+    // by their extension word: "the png favicon" names only the png
+    const ext = /\.([a-z0-9]{1,8})$/.exec(n)?.[1];
+    const twin = all.some((o) => o !== f
+      && o.name.toLowerCase().replace(/\.[a-z0-9]{1,8}$/, "") === stem);
+    return !twin || !ext || new RegExp(`\\b${ext}\\b`).test(clause);
   }
   const others = new Set(all.filter((o) => o !== f)
     .flatMap((o) => tokens(o.name)));

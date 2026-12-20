@@ -1,0 +1,66 @@
+{
+ "ours": [
+  {
+   "src": "ours",
+   "h": "Every sector, one engine",
+   "sub": "MubinFlow is a Dubai technology company building a complete system for each sector, starting with insurance brokers and marketing.",
+   "idea": "A lit 3D hall of eight bays in dark machined metal at night."
+  },
+  {
+   "src": "ours",
+   "h": "Native in both scripts",
+   "sub": "MubinFlow builds sector systems for UAE companies with Arabic and English as equals, from the first screen to the client portal.",
+   "idea": "The page is a hinge."
+  },
+  {
+   "src": "ours",
+   "h": "One standard. Eight sectors.",
+   "sub": "Eight sector systems built to one standard, with Insurance Brokers live today. Ask for yours in one step.",
+   "idea": "A long engineer's rule runs across the page, one graduation for each sector."
+  },
+  {
+   "src": "ours",
+   "h": "Built, not decorated.",
+   "sub": "Real screens from a live system, read closely. Insurance Brokers is live, and the same standard is coming to every sector.",
+   "idea": "A close reading of one real screen."
+  },
+  {
+   "src": "ours",
+   "h": "Start with your sector",
+   "sub": "Eight sector systems for UAE companies, one calm request away. Choose yours and the form already knows.",
+   "idea": "The whole page is one chooser: eight sectors set as giant type in a single index."
+  }
+ ],
+ "theirs": [
+  {
+   "src": "baseline",
+   "h": "The operating system for every industry.",
+   "sub": "MubinFlow builds complete, intelligent systems that run entire sectors, from insurance today to whatever comes next.",
+   "idea": "One luminous 3D core sits at the center (Lusion-style WebGL) and reshapes itself into each sector's form as you scroll, so the visitor sees a single engine behind everything."
+  },
+  {
+   "src": "baseline",
+   "h": "Eight sectors. One intelligence.",
+   "sub": "Insurance is live. Marketing is next. Six more are on the way.",
+   "idea": "A dark, HorizonX-style galaxy of eight nodes where insurance is fully lit, marketing is igniting, and the rest pulse as \"arriving,\" so scale and momentum show in the first screen."
+  },
+  {
+   "src": "baseline",
+   "h": "Every client deserves the best. We build it.",
+   "sub": "The most advanced system in your field, designed around your ambition.",
+   "idea": "An Obys-style editorial page with oversized typography and slow, cinematic transitions, where the cursor reveals each sector's \"best-in-class\" outcome. It speaks to the client's ambition rather than our feature list."
+  },
+  {
+   "src": "baseline",
+   "h": "Everything, in flow.",
+   "sub": "One continuous system connecting every process, team, and decision across an entire sector.",
+   "idea": "The brand name becomes the experience. A single ribbon of light threads through the whole page, passing through each section and morphing into sector scenes, so the scroll feels like one unbroken motion."
+  },
+  {
+   "src": "baseline",
+   "h": "Born in the UAE. Built for the world.",
+   "sub": "MubinFlow engineers the platforms that sectors run on, from the UAE to every market.",
+   "idea": "A rotating globe with the UAE as the origin point, sending out arcs of light to sectors and markets. It pairs regional pride with international scale."
+  }
+ ]
+}

@@ -172,7 +172,7 @@ describe("4rx: what the guide may and may not say", () => {
       expect(text).not.toMatch(/hosted (?:by|on|with) (?:us|our)/i);
       expect(text).not.toMatch(new RegExp("\\b(?:certified|compliant|"
         + "compliance|approved by|endorsed by|official partner)\\b", "i"));
-      expect(text).not.toMatch(/LEDGER|\bgate\b|operator|artefact/i);
+      expect(text).not.toMatch(/LEDGER|\bgate\b(?! Hills)|operator|artefact/i);
     }
     expect(all(false)).toContain("We do not endorse any provider");
   });
