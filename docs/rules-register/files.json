@@ -15345,7 +15345,7 @@
   },
   {
    "id": "org/rival-gaps/social-campaigns.json",
-   "rules": 12,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "\"the client signed in to approve; silence never approves\", ",
@@ -35055,10 +35055,20 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-report.test.ts",
-    [
-     "packages/worker-service/tests/review-ads-preview-report.",
-     "test.ts"
-    ]
+    "packages/worker-service/tests/ads-roi.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-roi.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// \"paid for\" are never written, and no return figure is ",
+    "ever given."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-roi.test.ts"
    ]
   },
   {

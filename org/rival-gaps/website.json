@@ -3193,7 +3193,8 @@
    "ours": "intake file upload (chat), brand fonts in brand-kit.",
    "gap": "Client 3D model upload into a built scene.",
    "unit": "rv-model-upload",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-model-upload.txt"
   },
   {
    "id": "website.unicorn-studio.cap14",
