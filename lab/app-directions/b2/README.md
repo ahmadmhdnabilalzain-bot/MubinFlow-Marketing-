@@ -40,8 +40,8 @@ States: `?state=loading|empty|error|offline` on home, chat and progress;
 - `css/` tokens, glass, shell and screens. `fonts/` Inter Display and
   IBM Plex Sans Arabic (both SIL OFL 1.1).
 - `tokens.json`, `JUDGE.md` (the vision, clause by clause), `BANS.md`
-  (each banned pattern and how it is met), `ban-scan.mjs` (a local check
-  until `tools/check-ui-bans.mjs` lands).
+  (each banned pattern and how it is met), `ui-bans-check.txt` (output of
+  `node tools/check-ui-bans.mjs lab/app-directions`).
 - `shots.mjs`, `record.mjs`, `perf.mjs` and their output: `shots/`
   (`<screen>-<phone|desktop>-<en|ar>.jpg`, 2x, 100 files including the
   empty, loading, error and offline states), `reveal-flow.mp4` (15 s,
@@ -58,6 +58,8 @@ text #F4F6F8, one accent #F7C948.
 Six photographs by Nano Banana 3 on fal (five concept previews and one
 content post), in `art/`. Regenerate with
 `NODE_USE_ENV_PROXY=1 node --import tsx lab/app-directions/b2/make-art.mjs`
+(every call goes through the usage gateway; `share` becomes `art/share.jpg`,
+the social share image, cropped to 1200x630)
 (needs `pnpm install` at the repo root). The call goes through the usage
 gateway under job INT-b2-art, capped at USD 8; spend is in
 `jobs/internal/INT-b2-art/usage.jsonl` (about USD 0.24, plus one

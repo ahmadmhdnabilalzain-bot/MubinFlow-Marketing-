@@ -28,4 +28,4 @@
 - Press feedback: `:active` scales to 0.985 and lifts brightness with no
   transition, so it lands in under 50 ms.
 
-Checked with `node ban-scan.mjs`.
+Checked with `node tools/check-ui-bans.mjs lab/app-directions`.

@@ -25,4 +25,8 @@ export const PROMPTS = {
   'post-1': { ratio: '1:1', prompt: 'Studio photograph of a black lacquer '
     + 'gift box of dates with a thin gold ribbon on dark slate, warm gold '
     + 'edge light, centred with space around. ' + LIGHT },
+  'share': { ratio: '16:9', prompt: 'Studio photograph of a black lacquer '
+    + 'gift box of glossy dates with a thin gold ribbon on a dark slate '
+    + 'surface, a warm gold edge of light, a very dark empty space on the '
+    + 'left. ' + LIGHT },
 };

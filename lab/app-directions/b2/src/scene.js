@@ -75,6 +75,7 @@ function layout() {
 }
 
 function place() {
+  dirty = true;
   const half = Math.tan(cam.fov * Math.PI / 360) * 7;
   const hw = half * aspect;
   const base = Math.max(Math.min(hw * .7, half * 1.5), hw * .85);
@@ -101,7 +102,16 @@ function adapt(dt) {
     R.setSize(innerWidth, innerHeight, false);
   }
 }
+// Budget: still when the page is hidden or off screen; a still frame only
+// on change under prefers-reduced-motion.
+const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let hidden = false, dirty = true;
+document.addEventListener('visibilitychange', () => {
+  hidden = document.visibilityState === 'hidden'; dirty = true;
+});
 function render(dt, t) {
+  if (hidden || (STILL && !dirty)) return;
+  dirty = false;
   adapt(dt);
   rings.forEach((r) => { r.material.uniforms.uT.value = MF.reduced ? 0 : t; });
   const px = pointer[0] * .25, py = pointer[1] * .15;
@@ -113,7 +123,8 @@ function render(dt, t) {
 
 function init(canvas) {
   R = new WebGLRenderer({ canvas, antialias: true });
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 600 ? 1.5 : 2));
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  R.setPixelRatio(innerWidth < 600 ? Math.min(dpr, 1.5) : dpr);
   R.setClearColor(new Color('#08080A'));
   S = new Scene();
   cam = new PerspectiveCamera(40, 1.6, .1, 60);
@@ -150,7 +161,9 @@ function init(canvas) {
   sp.on = state.on.map((_, i) => MF.spring(1, (v) => {
     rings[i].material.uniforms.uOn.value = Math.max(0, Math.min(1, v));
   }));
-  addEventListener('resize', layout);
+  addEventListener('resize', () => { dirty = true; layout(); });
+  new IntersectionObserver((e) => { hidden = !e[0].isIntersecting; },
+    {}).observe(canvas);
   addEventListener('pointermove', (e) => {
     if (innerWidth < 700) return;
     pointer = [(e.clientX / innerWidth - .5) * 2, -(e.clientY / innerHeight
@@ -163,6 +176,7 @@ function init(canvas) {
 
 // Set what the rings show. Values 0..1 except rounds (0..3).
 function set(s) {
+  dirty = true;
   const p = [s.stage / 5, s.concept / 5, s.rounds / 3, s.clock];
   p.forEach((v, i) => {
     if (v == null || isNaN(v)) return;

@@ -39,8 +39,8 @@ Vercel, cPanel, Pages, public_html) inside Arabic sentences, a file name,
 and the "English" switch.
 
 Not done
-- `tools/check-ui-bans.mjs`: not on keen yet, so not run. `ban-scan.mjs`
-  is my own stand-in and reports zero breaches; it is not the owner check.
+- Owner check: `node tools/check-ui-bans.mjs lab/app-directions` ran on
+  keen 08d1f51bd: zero breaches (`ui-bans-check.txt`).
 - 60 fps on a real phone (4sj): not measured. The only trace is software
   GL with a 4x CPU throttle: mean 20.5 ms (49 fps), see `perf/summary.md`.
 - Picture judge ("would a viewer guess it was generated?"): not run.
