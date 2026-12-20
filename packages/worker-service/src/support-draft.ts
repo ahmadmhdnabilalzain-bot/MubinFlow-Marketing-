@@ -76,7 +76,7 @@ export function claudeSeatDrafter(root: string, jobs: string,
       const r = await run(root, ["--model", MODEL, "--system",
         path.join(dir, "system.md"), "--task", path.join(dir, "task.md"),
         "--out", path.join(dir, "out.md"), "--job", job, "--step",
-        `support-${a.seat}-r${a.round}`, "--role", a.seat],
+        `support-${a.seat}-r${a.round}`, "--role", a.seat, "--work", "reply"],
       { ...process.env, MF_JOBS_ROOT: jobs });
       if (r.code !== 0) return { ok: false, message: r.text.slice(-200) };
       const d = readDraft(readFileSync(path.join(dir, "out.md"), "utf8"));

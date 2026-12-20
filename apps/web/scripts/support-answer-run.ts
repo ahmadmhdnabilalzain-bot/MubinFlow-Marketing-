@@ -1,6 +1,7 @@
 // One pass of the seats over the support entries of a run folder, with
 // the real drafter (Sonnet through the usage gateway), then what it
 // queued. The second half of scripts/support-live-run2.ts.
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { marketingAnswerSupport } from "@payroll/marketing/marketing";
 import { claudeSeatDrafter } from
@@ -34,6 +35,17 @@ for (const c of process.argv.slice(2)) {
       console.log(`   AR: ${x.text.ar}`);
     }
   }
+}
+const usage = path.join(jobs, "internal/INT-support/usage.jsonl");
+if (existsSync(usage)) {
+  const rows = readFileSync(usage, "utf8").trim().split("\n")
+    .map((l) => JSON.parse(l) as { costUsd: string | number;
+      model: string; outcome: string; step: string })
+    .filter((r) => r.outcome === "ok");
+  for (const r of rows) console.log(`usage: ${r.step} ${r.model} `
+    + `USD ${Number(r.costUsd).toFixed(4)}`);
+  const sum = rows.reduce((a, r) => a + Number(r.costUsd), 0);
+  console.log(`usage total: ${rows.length} calls, USD ${sum.toFixed(4)}`);
 }
 await k.close();
 process.exit(0);

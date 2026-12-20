@@ -10,6 +10,7 @@ import { spawnClaude } from "./lib/claude-spawn.mjs";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ensureReferences } from "./lib/ensure-references.mjs";
+import { seatWorkProblem } from "./lib/seat-work.mjs";
 import { withKnowledge } from "./lib/agent-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 
@@ -51,8 +52,14 @@ function claude(alias, system, task) {
 
 export async function main(argv) {
   const a = parse(argv);
+  // `--work reply` names a seat's own drafting (LEDGER 4td), not
+  // judging: only a step org/seat-work.json names passes the hold.
+  if (a.work) {
+    const why = seatWorkProblem(a.work, a.step);
+    if (why) throw new Error(`seat work refused: ${why}`);
+  }
   await ensureReferences({ files: [a.task, ...(a.system ? [a.system]
-    : [])] });
+    : [])] }, a.work ? { seatWork: true } : {});
   const alias = aliasOf(a.model);
   const system = a.system ? fs.readFileSync(a.system, "utf8") : "";
   const task = fs.readFileSync(a.task, "utf8");
