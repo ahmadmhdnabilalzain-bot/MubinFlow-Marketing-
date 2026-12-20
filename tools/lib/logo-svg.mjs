@@ -3,7 +3,7 @@
 // circles with a solid fill), put on one 100 x 100 grid as paths. A
 // mark with a stroke, gradient, mask or any other element is refused:
 // the kit draws filled shapes only, so such a mark is not offered.
-import './ts-load.mjs';
+import './logo-tsx.mjs';
 export const BK = await import(new URL(
   '../../packages/brand-kit/src/geometry.ts', import.meta.url).href);
 

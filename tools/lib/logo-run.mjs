@@ -4,7 +4,7 @@
 // run, the creative director's seat approves by matter (4rd) and the
 // zip is made. Every model call is metered through the usage gateway
 // (a job folder with a cap). An order's facts sit in one folder.
-import './ts-load.mjs';
+import './logo-tsx.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
