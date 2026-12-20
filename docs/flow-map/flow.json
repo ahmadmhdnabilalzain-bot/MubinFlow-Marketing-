@@ -735,7 +735,6 @@
           "runners": [
             "tools/approvals-scenario.mjs",
             "tools/check-org.mjs",
-            "tools/social-order-scenario.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1346,7 +1345,6 @@
           "runners": [
             "tools/approvals-scenario.mjs",
             "tools/check-org.mjs",
-            "tools/social-order-scenario.mjs",
             "tools/visual-flow.mjs"
           ]
         },

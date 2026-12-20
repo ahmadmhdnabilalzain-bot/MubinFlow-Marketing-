@@ -42,7 +42,7 @@
       },
       "route": "/client/chat?service=seo-geo",
       "launch": true,
-      "open": true,
+      "open": false,
       "intake": "search-optimisation"
     },
     {

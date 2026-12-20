@@ -16,13 +16,12 @@ import { Timestamp } from "./primitives";
 import { MarketingSector } from "./marketing-reference-index";
 
 /** The services a client may pick at sign-up. */
-export const MARKETING_SIGNUP_SERVICES = ["website",
-  "search-optimisation"] as const;
+export const MARKETING_SIGNUP_SERVICES = ["website"] as const;
 export const MarketingSignupService = z.enum(MARKETING_SIGNUP_SERVICES);
 export type MarketingSignupService = z.infer<typeof MarketingSignupService>;
 /** Services shown at sign-up as coming: not yet open to order (the
  * ones org/services.json marks as not available, sold to a client). */
-export const MARKETING_SIGNUP_COMING = [
+export const MARKETING_SIGNUP_COMING = ["search-optimisation",
   "email-and-messaging", "conversion", "logo-identity"] as const;
 
 /** `upgrade`: the client has a site, which is surveyed. `new`: it has

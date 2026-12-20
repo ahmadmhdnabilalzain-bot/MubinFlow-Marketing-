@@ -198,7 +198,7 @@ Part of: paid.
 Documents: none.
 
 #### `search-optimisation`
-SEO, GEO, AEO, AIO and SXO: available.
+SEO, GEO, AEO, AIO and SXO: not available yet.
 Documents: assessment-search, seo-audit, seo-change-set, ranking-report.
 
 #### `search-keywords`

@@ -160,9 +160,9 @@ tools:
     name: signoff_decide
     description: Pass or return a version you sign off or approve.
     input_schema: {type: object,properties:{client: *s1,ref: *s8,kind:{type:
-      string,enum:[sign-off,approval,release]},decision:{type: string,enum:
-      [pass,return]},openItems: *s23},required:[client,ref,kind,decision,
-      openItems],additionalProperties: false}
+      string,enum:[sign-off,approval]},decision:{type: string,enum:[pass,
+      return]},openItems: *s23},required:[client,ref,kind,decision,openItems],
+      additionalProperties: false}
   - type: custom
     name: release_request
     description: Ask to act outwardly, with what the action would do as its

@@ -139,7 +139,7 @@
           "سؤاله وتقوده إلى التواصل."
         ]
       ],
-      "available": true,
+      "available": false,
       "artifacts": [
         "assessment-search",
         "seo-audit",

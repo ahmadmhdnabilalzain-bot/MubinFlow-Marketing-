@@ -46,9 +46,8 @@ describe("org/service-chats.json", () => {
     }
   });
   it("opens exactly the services a client can order at sign-up", () => {
-    const open = SERVICE_CHATS.filter((s) => s.open)
-      .map((s) => s.intake);
-    expect(open.sort()).toEqual([...MARKETING_SIGNUP_SERVICES].sort());
+    expect(ids((s) => s.open).sort())
+      .toEqual([...MARKETING_SIGNUP_SERVICES].sort());
   });
   it("gives each route, and none for an unknown or later service", () => {
     expect(chatRouteOf("logo")).toBe("/client/chat?service=logo");
