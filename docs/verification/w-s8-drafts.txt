@@ -1,0 +1,17 @@
+== account-manager (complaint) ==
+settled=true
+EN: Thank you for letting us know. Correcting your own details, such as a phone number, is free at any time. We will update it to 050 123 4567 on both the English and Arabic versions of your site. To make sure we change the right site, please reply with your business name or order reference.
+AR: شكراً لتواصلكم معنا. تصحيح بياناتكم الخاصة، مثل رقم الهاتف، مجاني في أي وقت. سنقوم بتحديث الرقم إلى 050 123 4567 في النسختين الإنجليزية والعربية من موقعكم. ولكي نعدّل الموقع الصحيح، يُرجى تزويدنا باسم نشاطكم التجاري أو رقم الطلب.
+== operations-manager (delivery) ==
+settled=true
+EN: The set-up guides are inside the zip file we delivered, together with your site. To open it, right-click the file and choose Extract All on Windows, or double-click it on a Mac or phone. If it still will not open, please tell us what device you use and the exact message you see, and we will help you from there.
+AR: أدلة الإعداد موجودة داخل الملف المضغوط الذي سلّمناه لكم مع موقعكم. لفتحه، انقروا بزر الفأرة الأيمن على الملف واختاروا «استخراج الكل» على ويندوز، أو انقروا عليه نقرتين على جهاز ماك أو الهاتف. وإن لم يُفتح، فيُرجى إخبارنا بنوع جهازكم ونص الرسالة التي تظهر لكم كما هي، وسنساعدكم من هناك.
+== managing-director (payment) ==
+settled=false
+EN: I am sorry you have changed your mind. I cannot approve a refund myself, so I am passing your request to our team, who will look at it with you. Please add your order details if you can, so they have the full picture.
+AR: نأسف لتغيّر رأيك بشأن الموقع. لا يمكنني الموافقة على استرداد المبلغ بنفسي، لذلك سأحيل طلبك إلى فريقنا ليدرسه معك. يُرجى إرسال تفاصيل طلبك إن أمكن ليكتمل لديهم الأمر.
+== costs (the gateway's usage lines) ==
+support-account-manager-r1: USD 0.0435, 9539 tokens in
+support-operations-manager-r1: USD 0.0435, 9526 tokens in
+support-managing-director-r1: USD 0.0399, 9474 tokens in
+total: 3 calls, USD 0.1269 (cap USD 0.30 for each reply)
