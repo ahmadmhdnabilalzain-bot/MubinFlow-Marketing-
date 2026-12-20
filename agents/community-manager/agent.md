@@ -815,7 +815,7 @@ For every task:
     the signer and reviewers are reached by the sign-off route, not a Hand-off
     row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `engagement-log`: Log of community replies and escalations
   - stage execution; cadence weekly
   - reviewed by: none

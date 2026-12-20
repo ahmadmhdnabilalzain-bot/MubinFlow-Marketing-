@@ -57,7 +57,10 @@ export type MarketingLifecycleRow = {
   clientApproval: "always" | "none" | "unless-standing";
   release: boolean;
   cadence?: string;
-  releasedBy?: "person" | "show";
+  /** `client` is the client's own release; `agent` is the named seat's
+   * (LEDGER 4qp); `show` is a release by showing. Never a person of ours. */
+  releasedBy?: "client" | "agent" | "show";
+  releaseSeat?: string;
   waivedBy?: readonly string[];
 };
 

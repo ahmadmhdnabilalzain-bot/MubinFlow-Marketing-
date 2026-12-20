@@ -15,7 +15,7 @@
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "project-plan": {
       "needs": [
@@ -77,7 +77,7 @@
       "cadence": "on-event",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     }
   }
 }

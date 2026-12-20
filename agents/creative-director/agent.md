@@ -851,7 +851,7 @@ For every task:
     `business-kit-designer` (one Hand-off row for each, and no other; the signer
     and reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: `copy-deliverable`
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `creative-direction`: Campaign concepts and creative direction
   - stage production; cadence monthly
   - reviewed by: none
@@ -868,7 +868,7 @@ For every task:
     `film-producer` (one Hand-off row for each, and no other; the signer and
     reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `creative-brief`: Creative brief for one asset or campaign
   - stage production; cadence per-campaign
   - reviewed by: none
@@ -916,7 +916,7 @@ For every task:
     the signer and reviewers are reached by the sign-off route, not a Hand-off
     row)
   - feeds: `website-copy`, `website-concept-pictures`
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `council-record`: Concept council: members, notes, drafts, the five, timing
   - stage production; cadence once
   - reviewed by: `quality-reviewer`

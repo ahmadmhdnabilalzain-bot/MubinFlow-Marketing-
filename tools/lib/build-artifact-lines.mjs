@@ -52,8 +52,11 @@ function afterLines(a, e) {
   } else if (e.releasedBy === 'show') {
     out.push('released: yes, by being shown to the client; no person\'s'
       + ' gesture is needed');
+  } else if (e.releasedBy === 'agent') {
+    out.push(`released: yes, by the ${code(e.releaseSeat)} seat; no person`
+      + ' of ours is waited for');
   } else {
-    out.push('released: yes, a person releases this kind of document');
+    out.push('released: yes, by the client\'s own release');
   }
   return out;
 }

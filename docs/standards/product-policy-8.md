@@ -70,7 +70,7 @@ Needs: none.
 
 #### `content-calendar`
 Service: organic-social. Cadence: monthly.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: plan.
 Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
 (piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
@@ -90,7 +90,7 @@ Needs: research-dossier.
 
 #### `community-rules`
 Service: organic-social. Cadence: quarterly.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: plan.
 Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
 (piece-carries-arabic).
@@ -122,14 +122,14 @@ Needs: client-brief.
 
 #### `paid-media-plan`
 Service: paid. Cadence: quarterly.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: plan.
 Needs: budget-allocation, marketing-strategy, measurement-plan,
 research-dossier, keyword-map (campaign-is-search).
 
 #### `campaign-build`
 Service: paid. Cadence: per-campaign.
-Client approval: none. Release: yes, by person.
+Client approval: none. Release: yes, by agent (performance-lead).
 Screen: campaign.
 Needs: paid-media-plan, copy-deliverable, usage-report, design-deliverable
 (campaign-uses-media), keyword-map (campaign-is-search).
@@ -154,7 +154,7 @@ Needs: client-brief, access-checklist, measurement-plan.
 
 #### `seo-change-set`
 Service: search-optimisation. Cadence: monthly.
-Client approval: none. Release: yes, by person.
+Client approval: none. Release: yes, by agent (performance-lead).
 Screen: queue, with the action it feeds.
 Needs: seo-audit, keyword-map, usage-report.
 
@@ -178,14 +178,14 @@ Needs: client-brief.
 
 #### `lifecycle-map`
 Service: email-and-messaging. Cadence: quarterly.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: plan.
 Needs: marketing-strategy, measurement-plan, access-checklist.
 
 #### `email-campaign`
 Service: email-and-messaging. Cadence: per-campaign.
 Client approval: unless-standing, waived by approved-message-flow. Release: yes,
-by person.
+by client.
 Screen: queue, with the action it feeds.
 Needs: marketing-strategy, measurement-plan, lifecycle-map, usage-report,
 copy-deliverable (email-carries-copy), design-deliverable
@@ -217,7 +217,7 @@ Needs: cro-audit, optimisation-plan.
 
 #### `landing-page-spec`
 Service: conversion. Cadence: per-campaign.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: queue, with the action it feeds.
 Needs: marketing-strategy, measurement-plan, optimisation-plan
 (page-from-optimisation), cro-audit (page-changes-existing), arabic-brand-sheet
@@ -231,7 +231,7 @@ Needs: client-brief.
 
 #### `landing-page-build`
 Service: website. Cadence: per-campaign.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: queue, with the action it feeds.
 Needs: landing-page-spec, measurement-plan, usage-report, copy-deliverable
 (page-carries-copy), design-deliverable (page-carries-designs).
@@ -245,13 +245,13 @@ Needs: landing-page-build, measurement-plan, landing-page-spec
 
 #### `website-brief`
 Service: website. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: queue, with the action it feeds.
 Needs: assessment-website, client-brief, marketing-strategy.
 
 #### `website-concept`
 Service: website. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: queue, with the action it feeds.
 Needs: client-brief, council-record, assessment-website (site-is-upgrade),
 logo-routes (brand-is-none), brand-guidelines (brand-guidelines-ordered).
@@ -277,12 +277,12 @@ brand-guidelines (brand-guidelines-ordered).
 
 #### `website-motion-choice`
 Service: website. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: queue, with the action it feeds.
 Needs: website-concept-pictures.
 
 #### `website-copy`
 Service: website. Cadence: once.
-Client approval: always. Release: yes, by person.
+Client approval: always. Release: yes, by client.
 Screen: queue, with the action it feeds.
 Needs: website-concept, arabic-brand-sheet.

@@ -837,7 +837,7 @@ For every task:
     row)
   - feeds: `content-calendar`, `landing-page-spec`, `lifecycle-map`,
     `video-brief`, `paid-media-plan`
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `website-copy`: Website copy: every page, English and Modern Standard Arabic
   - stage production; cadence once
   - reviewed by: `arabic-editor`, `gulf-reader`
@@ -849,7 +849,7 @@ For every task:
     `graphic-designer` (one Hand-off row for each, and no other; the signer and
     reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: `website-build`
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 
 ### What else you handle
 

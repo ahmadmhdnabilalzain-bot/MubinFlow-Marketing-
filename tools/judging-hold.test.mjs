@@ -233,3 +233,21 @@ test('allow: open-hold-for-tests still opens judging', () => {
     encoding: 'utf8', env: { ...process.env, MF_USAGE_JOB: '' } });
   assert.equal(r.status, 0, r.stderr);
 });
+
+test('4qp: held:true opens for any order once every need is enforced',
+  () => withMap({ held: true, needs: ['4aa', '4bb'] },
+    [row('4aa', 'enforced'), row('4bb', 'enforced')], () => {
+      assert.equal(judgingHeld(), false);
+      assert.doesNotThrow(() => assertJudgingOpen('a judge', 'order-z'));
+      assert.doesNotThrow(() => assertJudgingOpen('a judge', null));
+    }));
+
+test('4qp: held:true stays held while a need is unproven or empty', () => {
+  withMap({ held: true, needs: ['4aa', '4bb'] },
+    [row('4aa', 'enforced'), row('4bb', 'partial')], () => {
+      assert.equal(judgingHeld(), true);
+    });
+  withMap({ held: true, needs: [] }, [], () => {
+    assert.equal(judgingHeld(), true);
+  });
+});

@@ -811,7 +811,7 @@ For every task:
   - needs first when the client came by a proposal: `proposal` (draft)
   - hands off to: every agent (one Hand-off row, `to` "all", and no other)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `access-checklist`: Account access and asset checklist
   - stage onboarding; cadence once
   - reviewed by: none
@@ -823,7 +823,8 @@ For every task:
     `operations-manager` (one Hand-off row for each, and no other; the signer
     and reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the `account-manager` seat; no person of ours is waited
+    for
 - `onboarding-pack`: Welcome message, set-up guide, project setup
   - stage onboarding; cadence once
   - reviewed by: none
@@ -834,7 +835,8 @@ For every task:
     (one Hand-off row for each, and no other; the signer and reviewers are
     reached by the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the `account-manager` seat; no person of ours is waited
+    for
 
 ### What else you handle
 

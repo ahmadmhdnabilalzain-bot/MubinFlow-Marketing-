@@ -852,7 +852,7 @@ For every task:
     other; the signer and reviewers are reached by the sign-off route, not a
     Hand-off row)
   - feeds: `social-report`
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 
 ### What else you handle
 

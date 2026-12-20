@@ -849,7 +849,7 @@ For every task:
     other; the signer and reviewers are reached by the sign-off route, not a
     Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `service-plan`: Plan for one standalone service: scope, rounds, price, dates
   - stage planning; cadence once
   - reviewed by: `operations-manager`
@@ -860,7 +860,7 @@ For every task:
     `logo-designer` (one Hand-off row for each, and no other; the signer and
     reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `service-update`: Update on one standalone service
   - stage reporting; cadence weekly
   - reviewed by: none

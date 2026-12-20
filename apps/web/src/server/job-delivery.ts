@@ -192,7 +192,7 @@ export async function runLiveCheck(k: HostKit, client: string, job: string,
   const pages = readBuildOf({ root, name });
   const type = text(f, "type") === "CNAME" ? "CNAME" as const : "A" as const;
   const r = await marketingCheckLiveAndFile(envOf(k), client,
-    { kind: "person", id: "operator" },
+    { kind: "system", id: "live-check" },
     deps, { jobNumber: job, domain: text(f, "domain"),
       pointsAt: { type, content: text(f, "points-at") },
       version: Number(text(f, "version")) || 1, pages });

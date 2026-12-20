@@ -854,7 +854,8 @@ For every task:
     no other; the signer and reviewers are reached by the sign-off route, not a
     Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the `performance-lead` seat; no person of ours is waited
+    for
 - `ranking-report`: Organic search ranking and traffic report
   - stage reporting; cadence monthly
   - reviewed by: none

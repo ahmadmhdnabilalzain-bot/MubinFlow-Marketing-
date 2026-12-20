@@ -817,7 +817,7 @@ For every task:
     each, and no other; the signer and reviewers are reached by the sign-off
     route, not a Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 
 ### What else you handle
 

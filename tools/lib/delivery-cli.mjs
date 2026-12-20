@@ -30,7 +30,7 @@ async function open(file, order) {
     const o = await m.marketingOpenJob(env, { client, kind: 'website',
       title: `${client} website`, ...(order.orderId
         ? { order: order.orderId } : {}),
-      by: { kind: 'person', id: 'lead' } });
+      by: { kind: 'system', id: 'order-open' } });
     if (!o.ok) throw new Error(o.message);
     job = o.job;
   }
@@ -134,7 +134,8 @@ async function liveCheck(w, o) {
   const d = await import(pkg('site-deploy/src/index.ts'));
   const pages = d.readBuild(path.resolve(o['pages-dir'] ?? '.'));
   const r = await d.marketingCheckLiveAndFile(w.env, w.client,
-    { kind: 'person', id: 'lead' }, { http: d.withTimeout(d.fetchHttp, 15000),
+    { kind: 'system', id: 'live-check' },
+    { http: d.withTimeout(d.fetchHttp, 15000),
       resolver: d.systemResolver }, { jobNumber: w.job, domain: o.domain,
       pointsAt: { type: o.type ?? 'A', content: o['points-at'] },
       version: Number(o.version ?? 1), pages });

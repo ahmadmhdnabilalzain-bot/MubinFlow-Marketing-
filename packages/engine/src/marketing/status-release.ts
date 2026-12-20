@@ -120,6 +120,25 @@ function standing(c: Ctx, m: Release): Out | null {
   return covers.ok ? null : bad(covers.message);
 }
 
+/** Who may release (LEDGER 4qp): the client's own release for `client`,
+ * the named seat for `agent`; a row of ours (`person`, `operator`) is
+ * refused, as no step of an order waits on a person of ours. */
+function releaser(c: Ctx, m: Release): Out | null {
+  const how: string | undefined = c.row.releasedBy;
+  if (how === "client") {
+    return marketingIsAgentName(m.by)
+      ? no("not-a-person", "The client releases this, not an agent.")
+      : null;
+  }
+  if (how === "agent") {
+    return m.by === c.row.releaseSeat ? null
+      : no("wrong-actor", `Only the ${c.row.releaseSeat} seat releases `
+        + "this document.");
+  }
+  return no("released-by-unknown", "This document names no releaser the "
+    + "product accepts (client, agent or show).");
+}
+
 function gate(c: Ctx, m: Release): Out | null {
   if (!c.row.release) {
     return no("not-releasable", "This kind of document is never released.");
@@ -132,9 +151,8 @@ function gate(c: Ctx, m: Release): Out | null {
     return no("released-by-show", "This document is released by being "
       + "shown, not by a person.");
   }
-  if (marketingIsAgentName(m.by)) {
-    return no("not-a-person", "A release is made by a person, not an agent.");
-  }
+  const by = releaser(c, m);
+  if (by) return by;
   if (m.level === 0 && m.standingRelease !== undefined) {
     return no("standing-at-level-0", "Level 0 has no standing release.");
   }

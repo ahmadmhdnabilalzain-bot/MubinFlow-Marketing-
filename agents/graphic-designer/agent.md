@@ -852,7 +852,7 @@ For every task:
     other; the signer and reviewers are reached by the sign-off route, not a
     Hand-off row)
   - feeds: `video-brief`
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `website-design`: Website page design, built around the approved pictures
   - stage production; cadence once
   - reviewed by: `quality-reviewer`, `cro-specialist`

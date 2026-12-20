@@ -837,7 +837,7 @@ For every task:
     other; the signer and reviewers are reached by the sign-off route, not a
     Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `qa-report`: Pre-launch QA: tracking, links, speed, access
   - stage execution; cadence per-campaign
   - reviewed by: `seo-specialist`, `cro-specialist`
