@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T16:23Z
+Updated: 2026-12-20T16:27Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -37,7 +37,7 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   FIX-PACK-TEXT, and eleven gaps units from
   `docs/plan/gaps-units.md` (brief `docs/briefs/gu-unit.md`), each on
   `claude/<unit id>`: gu-ads-form, gu-brief-chat, gu-social-form,
-  gu-ads-tiktok, gu-ads-google, gu-profile-study,
+  gu-ads-tiktok, gu-profile-study,
   gu-soc-guard, gu-ads-snap-linkedin,
   gu-ads-x-pinterest. Next wave after gu-ads-form: gu-ads-machine.
   16:20: the lead-edit guard (4bw) wrongly blocked claude/gu-* and
@@ -45,7 +45,13 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   it. FIX-4FQ closed with no change (the flag was stale).
   16:25: gu-story-reuse and gu-monthly-billing on the integration
   branch (lead re-ran their tests: 24, 89, 5 pass); their row edits
-  wait in `docs/briefs/attachments/gap-row-edits.md`.
+  wait in `docs/briefs/attachments/gap-row-edits.md`. gu-ads-google
+  in too (110 tests pass).
+- 16:27 FIX-CUTS (cloud, `claude/fix-cuts`): the exam check found
+  FIX-MAP's digest cuts drop owner rules (4qq, 4un) from the website
+  copy; rules now default to every service, cuts only by a reviewed
+  `org/pool-rule-scope.json`. Lead's tests at 16:25: 216 pass, 2
+  fail (that exam check; gen-models, owned by W-CI-GREEN).
 - Audit at 16:18 on 2df5af34d: checks 1, 2, 4, 5, 6, 7 at 0; check 3
   at 112 (FIX-PACK-TEXT). FIX-GEN-PRICE in (check 4 1982 to 0,
   higgsfield pack deleted per its brief; stale `skills/higgsfield`
