@@ -42,7 +42,7 @@ regularly, or that sits in a prohibited paid category (see below).
    own-brand promotional post: "Your brand" or "Branded content";
    branded content cannot be private. [S81][S87] TikTok may remove or
    restrict undisclosed posts. [S87]
-6. Label realistic AI content; TikTok auto-labels uploads that carry
+6. Label realistic generated content; TikTok auto-labels uploads that carry
    C2PA credentials. [S89][S90]
 7. Publish and log; check comments in the first hour.
 
@@ -168,9 +168,7 @@ Three to four videos a week is 10 to 14 hours including editing.
   language and is imperfect (third-party).
 - Dialect guidance from TikTok itself: not found. Looked at Business
   Help Centre via search, 2026-12-11; the pages were not returned.
-  Agency advice (Gulf for Gulf, two cuts for pan-MENA) is claimed,
-  not shown.
+  Agency advice on dialect is claimed, not shown.
 
-No platform gives dialect advice; the dialect choice is ours
-(`copywriter` dialect files). Search summaries only; re-read the
-official page before quoting. Arabic lines stay `[4cx pending]`.
+Arabic register and dialect: see
+[arabic register](../frameworks/arabic-register.md).

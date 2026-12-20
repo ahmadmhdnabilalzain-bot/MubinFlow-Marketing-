@@ -64,7 +64,7 @@ fails on evidence; items marked (M) must pass.
 
 - [ ] At least three angles; headline and description variety on
   search assets; Arabic written natively and
-  checked by automated means (reader panel, back-translation).
+  checked by automated means (the Arabic gate, 4me, and back-translation).
 - [!] Claims and imagery are within sector rules; approvals logged.
 
 ## Report quality (for `paid-report`)

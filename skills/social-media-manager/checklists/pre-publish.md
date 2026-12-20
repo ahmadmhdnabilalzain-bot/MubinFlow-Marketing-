@@ -38,7 +38,7 @@ Run before every post. Each item passes or fails on evidence.
 
 - [ ] Paid partnership or commercial content setting on when paid.
 - [ ] A clear "ad" word near the start of the caption when paid.
-- [ ] AI label set for realistic AI content.
+- [ ] AI label set for realistic generated content.
 
 ## Old or reused content
 

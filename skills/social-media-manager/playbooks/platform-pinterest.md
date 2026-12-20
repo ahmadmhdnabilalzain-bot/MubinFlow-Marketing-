@@ -51,7 +51,7 @@ services bought on urgency.
   to a claimed domain. Support gives general guidance and does not
   review or restore organic distribution for one account. [S105]
 - AI disclosure: the label says the Pin was modified with AI, contains
-  an AI-generated person, or may be modified when Pinterest's systems
+  an generated person, or may be modified when Pinterest's systems
   flag it; an owner can appeal a label. [S107]
 
 ## Advanced methods
@@ -114,6 +114,5 @@ Two hours a week.
   language. Business-specific Arabic or dialect advice: not found
   (searched 2026-12-11).
 
-No platform gives dialect advice; the dialect choice is ours
-(`copywriter` dialect files). Search summaries only; re-read the
-official page before quoting. Arabic lines stay `[4cx pending]`.
+Arabic register and dialect: see
+[arabic register](../frameworks/arabic-register.md).

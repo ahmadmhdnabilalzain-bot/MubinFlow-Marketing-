@@ -157,8 +157,8 @@ footage; say "near the circuit", not "at the race"; check slogans for
 a reference to the event; no ticket giveaways of tickets not owned
 for that use ([brand safety](../frameworks/brand-safety.md)).
 Generated filler clips are checked for lookalike drivers and sponsor
-logos ([AI production](../frameworks/ai-production.md)) and labelled
-as AI-made; they are never shown as the event.
+logos ([smart production](../frameworks/ai-production.md)) and labelled
+as generated; they are never shown as the event.
 
 ## An incident at the event
 

@@ -12,7 +12,7 @@ and the `arabic-editor`'s verdict.
 ## Steps
 
 1. Read the register in the brand sheet and quote it. Done when the
-   `sound-pass` states: standard, white dialect, or Gulf, and where.
+   `sound-pass` states: standard, formal Arabic (MSA), or Gulf, and where.
    ([registers](../frameworks/gulf-and-standard-arabic.md))
 2. Write the spoken text: written for the ear; numbers and prices in
    words; English names and brand names keyed; diacritics only where a
@@ -43,13 +43,13 @@ and the `arabic-editor`'s verdict.
   the edit with a 0.15 to 0.25 s gap. [judgment]
 - A religious phrase or greeting: only as the sheet allows.
 - Gulf wanted, no Gulf voice found: do not fake with a standard
-  voice; use the white dialect and tell the Director.
+  voice; use formal Arabic (MSA) and tell the Director.
 
 ## Choosing
 
 - Register: Gulf for a neighbour line, a shop, a clinic or a local
   offer; standard for a formal, corporate or government-facing
-  film; white dialect when the audience is mixed Arab residents.
+  film; formal Arabic (MSA) when the audience is mixed Arab residents.
   Standard fits every audience but sounds stiff in a Reel; Gulf
   fits a neighbour and can jar a reader from elsewhere.
 - Diacritics: only on a word with two readings (a name, a verb
@@ -61,7 +61,7 @@ and the `arabic-editor`'s verdict.
 - Bilingual line: split, make apart, join with 0.15 to 0.25 s. One
   request per language fits; a mixed request risks the wrong
   accent mid-line.
-- No Gulf voice passes: white dialect and tell the Director. A
+- No Gulf voice passes: formal Arabic (MSA) and tell the Director. A
   standard voice with the Gulf label fails the attested-usage check.
 
 ## Failure modes

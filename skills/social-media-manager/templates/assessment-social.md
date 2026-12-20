@@ -42,8 +42,7 @@ is observed.
 
 One row for each kind of page the site has (home, service, about,
 contact, guide, legal, other): how many were read of how many exist,
-the host's own numbers from `site_survey`. A service line that reads
-fewer than all is returned.
+the host's own numbers (see [site coverage](../frameworks/site-coverage.md)).
 
 - <kind>: read <N> of <M>
 

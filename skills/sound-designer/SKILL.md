@@ -89,10 +89,8 @@ client's authorised user or the managing director.
 - Compliance: read `skills/compliance`; write the risk; the client's
   legal adviser decides the claim (likeness, AI disclosure, music
   rights).
-- The reader panel is a run of model readers (editor, Gulf reader,
-  back-translation): never a recruited or paid panel and never a
-  person; its limit is that it can miss dialect nuance, so risky
-  wording is avoided and the risk is written down.
+- Arabic goes through the Arabic gate (4me): a Claude Opus second check, never a
+  person. Risky wording is avoided and the risk is written down.
 
 ## Router
 Playbooks (one per job):
@@ -170,8 +168,8 @@ Frameworks:
 - [Effects vocabulary](frameworks/effects-vocabulary.md):
   read for effect types and prompts.
   Meanings and brand packs (tap, success, swipe, logo in calm,
-  crisp, warm or bold) are there too; a person listens to tap,
-  success and logo before a pack reaches a client.
+  crisp, warm or bold) are there too; the pack is checked by
+  measured figures before it reaches a client.
 - [Music and licensing](frameworks/music-and-licensing.md):
   read for music routes and rights.
 - [Beat grid and sync](frameworks/beat-grid-and-sync.md): read for tempo

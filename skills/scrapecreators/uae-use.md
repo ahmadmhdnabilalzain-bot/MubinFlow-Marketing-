@@ -12,7 +12,7 @@ Verified: 2026-12-14
   unify alef forms) and keep the original.
 - Dialect: Khaleeji comments differ from Modern Standard Arabic;
   classifiers trained on MSA misread them [judgment]. Test a sample
-  with the reader panel (`packages/reader-panel`).
+  with the Arabic gate (4me).
 
 ## Regions and parameters
 
@@ -88,7 +88,7 @@ Verified: 2026-12-14
   by a person; the API libraries do not return UAE commercial ads and
   TikTok's library does not list the UAE.
 - Which language handling: store raw text, match on normalised text,
-  and have the reader panel check a Khaleeji sample before trusting
+  and have the Arabic gate (4me) check a Khaleeji sample before trusting
   any classifier.
 - Which window for a seasonal read: the same season in the earlier
   year, not the adjacent month; Ramadan moves about 11 days earlier
