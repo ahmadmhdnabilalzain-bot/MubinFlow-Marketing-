@@ -23,7 +23,8 @@ import {
   PREVIEW, recordOf, supersedePreview, tmpDir,
 } from './preview-flow.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
-import { preflightOne, seatFaults } from './preview-preflight.mjs';
+import { preflightAll, seatFaults } from './preview-preflight.mjs';
+import { captureFaults } from './preview-capture-probe.mjs';
 import { wordmarkFile } from './preview-image.mjs';
 import { costLine, estimate, readPrices } from './preview-cost.mjs';
 import { runPool, sizeOf } from './preview-pool.mjs';
@@ -94,19 +95,6 @@ async function safely(c, i, d, one) {
   }
 }
 
-/** The free preflight of every concept, printed: "ready" or each reason.
- * Returns how many are ready. */
-function preflight(five, i) {
-  let ready = 0;
-  for (const c of five) {
-    const r = preflightOne(c, i);
-    if (r.reasons.length === 0) ready += 1;
-    console.log(`  ${c.id}: ${r.reasons.length === 0 ? `ready (screens: ${
-      r.screens}, logo: ${r.logo || 'no'})` : r.reasons.join('; ')}`);
-  }
-  return ready;
-}
-
 /** The judge seat's model, as org/runtime.json gives it. */
 const judgeOf = () => JSON.parse(fs.readFileSync(path.join(root, 'org',
   'runtime.json'), 'utf8')).models['creative-director'];
@@ -144,8 +132,8 @@ export async function makePreview(w, fileName, order, life, deps) {
   const { model, d, one } = seamsOf(order, opts, deps);
   const i = await factsOf(w, order, opts, deps, model);
   if (opts.preflight !== undefined) {
-    const ready = preflight(five, { ...i, imageUsd: costOf(five, i)
-      .image });
+    const ready = await preflightAll(five, { ...i, imageUsd: costOf(five, i)
+      .image }, deps.captureProbe ?? captureFaults);
     return console.log(`PREFLIGHT ${PREVIEW}: ${ready} of ${five.length} `
       + 'ready; no model call, no image call, no judge call');
   }

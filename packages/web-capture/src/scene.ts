@@ -14,6 +14,7 @@ import { signInWall, WALL_WORDS } from "../../site-look/src/wall";
 import type { Gate } from "./gate";
 import { GPU_ARGS } from "./gpu";
 import { followLang } from "./lang";
+import { NAME_SHIM } from "../../site-look/src/name-shim.mjs";
 import { LCP_SCRIPT } from "./measures";
 import type { CaptureOptions } from "./types";
 
@@ -116,10 +117,8 @@ export async function openPage(l: Locked, o: CaptureOptions, url: string,
     permissions: [], locale: "en-GB",
     ...(video ? { recordVideo: { dir: video.dir,
       size: { width: s.w, height: s.h } } } : {}) });
-  // tsx and vitest wrap functions with __name or __name2; the page
-  // has neither.
-  await context.addInitScript("window.__name = window.__name2 = "
-    + "(f) => f;");
+  // tsx and vitest wrap functions in a __name helper the page lacks.
+  await context.addInitScript(NAME_SHIM);
   await context.addInitScript(LCP_SCRIPT);
   const page = await context.newPage();
   const net = await watch(context, page, makeGuard(hosts,

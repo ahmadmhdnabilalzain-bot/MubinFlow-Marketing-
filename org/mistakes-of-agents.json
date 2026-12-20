@@ -558,6 +558,8 @@
    ],
    "fix": [
     "tools/lib/preview-preflight.mjs",
+    "tools/lib/preview-preflight.mjs",
+    "tools/lib/browser-fn-probe.mjs",
     "tools/lib/make-preview.mjs"
    ],
    "test": {
@@ -616,6 +618,8 @@
    ],
    "fix": [
     "tools/lib/usage.mjs",
+    "tools/lib/preview-preflight.mjs",
+    "tools/lib/browser-fn-probe.mjs",
     "tools/lib/make-preview.mjs",
     "tools/usage-spend-rule.test.mjs"
    ],
@@ -675,6 +679,8 @@
     "the real writer task."
    ],
    "fix": [
+    "tools/lib/preview-preflight.mjs",
+    "tools/lib/browser-fn-probe.mjs",
     "tools/lib/make-preview.mjs",
     "tools/lib/preview-cost.mjs",
     "tools/concept-preview-flow.test.mjs",
@@ -696,6 +702,8 @@
     "runs in the creative director's seat, metered like the others."
    ],
    "fix": [
+    "tools/lib/preview-preflight.mjs",
+    "tools/lib/browser-fn-probe.mjs",
     "tools/lib/make-preview.mjs",
     "tools/lib/preview-prompt.mjs",
     "tools/concept-preview-flow.test.mjs"
@@ -741,6 +749,30 @@
    "test": {
     "file": "tools/concept-preview.test.mjs",
     "name": "am-37:"
+   }
+  },
+  {
+   "id": "am-38",
+   "seen": "2026-12-20",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "Browser functions broken by tsx name helper: every reference ",
+    "capture by the picture judge failed (ReferenceError __name22) ",
+    "and the preflight did not capture. The helper is now defined ",
+    "under every name, and the preflight captures one local page."
+   ],
+   "fix": [
+    "packages/site-look/src/name-shim.mjs",
+    "packages/web-capture/src/scene.ts",
+    "tools/lib/preview-capture-probe.mjs",
+    "tools/lib/preview-preflight.mjs",
+    "tools/lib/browser-fn-probe.mjs",
+    "tools/lib/make-preview.mjs"
+   ],
+   "test": {
+    "file": "tools/browser-fn.test.mjs",
+    "name": "am-38: a capture of a local page"
    }
   }
  ]

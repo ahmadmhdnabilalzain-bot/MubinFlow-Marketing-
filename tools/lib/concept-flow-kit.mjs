@@ -27,7 +27,7 @@ export async function run(cmd, file, artifact, opts, deps = {}) {
   process.exitCode = 0;
   try {
     await makeDispatch(cmd, file, artifact, opts, { read, write, needsOf,
-      agents, root, refusals, ...deps });
+      agents, root, refusals, captureProbe: async () => [], ...deps });
   } finally { console.log = log; }
   const code = process.exitCode;
   process.exitCode = 0;
