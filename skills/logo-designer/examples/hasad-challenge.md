@@ -65,8 +65,8 @@ Latin d, holding a single grain. One part, one grain, no ear.
 Plan: draw on the module, correct the overshoot, then the test sheet:
 16 px favicon, one colour, reversed on dark green, blur, the shelf
 beside Sunbula and the four nearest rivals, and a carton side at
-220 mm seen from 3 m. Quoted as a new route, a new order priced
-by the Costing Analyst and paid first.
+220 mm seen from 3 m. Offered as a new route, a new order paid
+first.
 
 ## Before 10:00
 

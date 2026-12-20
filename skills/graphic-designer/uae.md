@@ -123,7 +123,7 @@ date read before acting.
 - A seasonal brief (Ramadan, National Day): a token swap on the same
   system, with the Creative Director's check on motifs.
 - Near alternative to a custom Arabic voice: a matched Arabic face
-  with the Latin; it costs tone fit, so a native reader decides.
+  with the Latin; it costs tone fit, so the Arabic gate (4me) decides.
 
 ## Traps
 

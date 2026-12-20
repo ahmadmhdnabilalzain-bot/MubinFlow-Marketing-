@@ -84,7 +84,7 @@ Two hours for one piece with three destinations.
   the end card at phone size. Not only on a monitor.
 - A video with claims: read the claims log against what is on screen
   and said.
-- A video with Arabic captions: a native reader and a player test.
+- A video with Arabic captions: the Arabic gate (4me) and a player test.
 - A late fix: re-export and recheck the whole file, not only the
   frame changed.
 - Near alternative: a viewer-only report; it costs the checks that

@@ -1,14 +1,14 @@
-# Playbook: build three, show two
+# Playbook: build and show the five routes
 
 ## Trigger
 
-The concept list holds three picks with reasons
+The concept list holds five picks with reasons
 ([write the concepts](write-the-concepts.md)) and the Arabic name is
 a confirmed string.
 
 ## Inputs
 
-The three picks, the field sheet, the usage list of the
+The five picks, the field sheet, the usage list of the
 `logo-brief`, the licensed font list in the brand kit registry, and
 the vector kit (`packages/vector-kit`): `constructionGrid`,
 `modularGrid`, `outlineText`, `outlineLetter`, `matchWeights`,
@@ -16,9 +16,9 @@ the vector kit (`packages/vector-kit`): `constructionGrid`,
 
 ## What building is for
 
-A sentence promises; a drawing proves. You build three because one
-of them will be weaker than its sentence, and you cannot know which
-until it exists. Build all three to the same plain level (black on
+A sentence promises; a drawing proves. You build five routes (4hm)
+because some will be weaker than their sentence, and you cannot know
+which until they exist. Build all five to the same plain level (black on
 white, both scripts, no colour) before refining any, so the choice
 is between ideas and not between finishes.
 
@@ -61,31 +61,32 @@ is between ideas and not between finishes.
 5. Export each as an SVG of filled paths: curves only, holes wound
    the other way, no live text, no stroke, no gradient. Done when
    the file opens and holds paths alone.
-6. Run [the test sheet](size-test-sheet.md) on all three and look.
+6. Run [the test sheet](size-test-sheet.md) on all five and look.
    Repair what a small change can fix; draw a small form where
    only 16 px fails; drop a mark that is still not itself after one
    repair. Done when each mark is kept or dropped with a reason.
-7. Choose the two to show with
-   [judging between two marks](../frameworks/judging-a-mark.md).
-   Only now give each a colour: one owned hue first
+7. Rank the five with
+   [judging between marks](../frameworks/judging-a-mark.md); the
+   best leads. Only now give each a colour: one owned hue first
    (`state-farm.md`, `garde.md`), each pair measured with
    `contrastRatio` (text 4.5 to 1, the mark 3 to 1), a flat twin
-   for any gradient. Done when two marks have colour and ratios.
-8. Write `logo-routes` with both routes, the recommendation and
-   each route's weakest point. A route without a small form is not
+   for any gradient. Done when five marks have colour and ratios.
+8. Write `logo-routes` with all five routes, the recommendation
+   first and each route's weakest point. A route without a small form is not
    shown: state a small form for each route (the 16 and 24 px
    master, or the line that says why the one drawing holds). Done
-   when it carries the field sheet, the concept list and both test
-   sheets.
+   when it carries the field sheet, the concept list and the five
+   test sheets.
 
 ## Decision points
 
-- Two of the three collapse into the same drawing: they were one
-  idea. Keep the better and build the fourth pick.
+- Two of the five collapse into the same drawing: they were one
+  idea. Keep the better and build the next pick from the list.
 - A mark needs calligraphy beyond drawn letterforms: we have no
   calligrapher. It means letters you draw from a studied style,
-  plus the attested-usage check and the reader panel; say so on
-  the sheet, and say "checked by automated readers".
+  plus the attested-usage check; Arabic goes through the Arabic
+  gate (4me); say so on the sheet, and say "checked by automated
+  readers".
 - The Arabic name changes meaning when dots shift: flag it and
   stop; the wording goes to the `gulf-reader`.
 - The strongest mark is the default after all: show it, and say on
@@ -96,7 +97,7 @@ is between ideas and not between finishes.
 
 ## Quality gate
 
-Three marks built to the same level; two chosen for a written
+Five marks built to the same level; each ranked for a written
 reason, each with a stated small form; both scripts drawn together;
 paths only; no generated picture and no traced bitmap; fonts carry
 licence lines
@@ -104,14 +105,14 @@ licence lines
 
 ## Output
 
-`logo-routes` ([template](../templates/logo-routes.md)), test sheets
-attached; the third mark kept in the file, not shown.
+`logo-routes` ([template](../templates/logo-routes.md)), the five
+test sheets attached.
 
 ## Failure modes
 
 - Refining the first mark to a finish before the others exist.
 - Colour used to make a weak drawing look resolved.
-- Two shown routes that are one idea in two forms.
+- Five routes that are one idea in five forms.
 - A symbol that is fine at 512 px and a smudge at 16.
 - Arabic added at the end: it looks small and borrowed.
 
@@ -121,8 +122,9 @@ Most of a day of agent time.
 
 ## Choosing
 
-- Build three, show two: fits every logo sale. Near alternative, build
-  two: why not, no loser exists to test the recommendation against.
+- Build five, show five: fits every logo order (4hm). Near
+  alternative, build fewer: why not, the client has too little to
+  choose from and the recommendation cannot be tested.
 - Symbol-led build: fits a name over about 14 characters or two
   scripts, because the symbol carries the small form. Wordmark-led:
   fits a short name; the mark must still hold at 80 px wide.
@@ -142,6 +144,6 @@ Most of a day of agent time.
 
 ## More traps
 
-- Three built marks that are one idea in three finishes.
+- Five built marks that are one idea in five finishes.
 - Colour chosen before the one-colour version works.
 - A build that passes at 80 px wide and nobody opens it at 16.

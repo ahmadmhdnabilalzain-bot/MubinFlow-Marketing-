@@ -17,13 +17,13 @@ as a design.
 ## The groups
 
 - [UAE sectors](card-library-uae-sectors.md): contracting, health,
-  hospitality, professional services, trade (25 patterns).
+  hospitality, professional services, trade (20 patterns).
 - [Shops, food and personal care](card-library-commerce.md): retail and
   online shops, food and cafe, beauty and wellness, fitness and
-  coaching (20 patterns).
+  coaching (17 patterns).
 - [Studios, advisory, services, tech](card-library-studios-and-services.md):
   creative studios, advisory, home and field services,
-  technology, eco brands (25 patterns).
+  technology, eco brands (19 patterns).
 
 Ids: C contracting, H health, O hospitality, P professional services,
 T trade, R retail, F food, B beauty, G fitness, D studios, A advisory,
@@ -42,15 +42,18 @@ M field services, K technology, E eco.
 
 - Stock, finish, size and type minimums are [judgment]: the printer's
   own sheet wins ([spec table](kit-spec-table.md)).
-- Arabic: one language per face is the default; an Arabic face is
-  built right to left from its own grid, every Arabic line carries
-  `[AU pending]` until the attested-usage check passes (ledger 4cx);
-  foil, emboss and gloss stay off Arabic under 8 pt; white ink sits
+- Faces: two by default, English on one and Arabic on the other
+  (4tb, ruling 4); one face only when the client asks. An Arabic
+  face is built right to left from its own grid, and every Arabic
+  line goes through the Arabic gate (4me);
+  foil, emboss and gloss stay off small Arabic; white ink sits
   under Arabic on clear stock.
-- Print files: 3 mm bleed unless the sheet says otherwise; keep text
-  inside a safe area of at least 3 mm; CMYK or named spot colours,
+- Print files: 3 mm bleed unless the sheet says otherwise; keep text,
+  icons and logo 6 to 8 mm inside the trim (card-bans 2; 3 mm is only
+  the sheet floor for other kit items); CMYK or named spot colours,
   never RGB; finish layers (foil, spot UV, die line) as separate
-  one-colour vector plates; type 7 pt at the least, Arabic 8 pt.
+  one-colour vector plates; type sizes per
+  card bans (`docs/standards/card-bans.md`) (ruling 5).
 - Governed facts (licence, credentials, awards) enter a card only after
   the [confirm gate](../playbooks/run-the-confirm-gate.md).
 - A card claims no compliance, certification or authority approval.
@@ -79,5 +82,5 @@ another open gallery and listing it in sources.
 - Copying a pattern as a design; the library shows the average.
 - Treating a production figure as a printer's quote; confirm with the
   printer's own sheet for the stock and quantity.
-- Arabic lines marked pending are not final copy; a native reader
-  settles them.
+- Arabic lines go through the Arabic gate (4me) before they are
+  final copy.

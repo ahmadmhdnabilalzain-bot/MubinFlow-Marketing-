@@ -14,10 +14,9 @@ rights line.
    text. The kit's registry lists the faces cleared so far (Inter and
    Noto Sans Arabic, SIL Open Font Licence 1.1 at the last read
    [unverified]); another face needs its licence read first.
-2. A generated picture may inform a sketch. It is never the mark and
-   never traced. Its copyright status is uncertain, so it must not be
-   the delivered logo. A mock-up scene that uses one carries a
-   disclosure record.
+2. No image model touches a logo, not even as sketch input (4r, 4k,
+   4qg); the rule is in the [skill](../SKILL.md). A mock-up scene
+   composites the finished vector.
 3. No bitmap is traced. A logo supplied as a bitmap is redrawn as
    shapes on a grid.
 4. The client owns the mark on payment. The rights line says so, lists
@@ -50,7 +49,7 @@ decide a logo job:
 - Logos, signage and any graphic made with an OFL face need no extra
   licence, and the artwork stays the client's; no acknowledgement is
   required [S13400, 1.1 to 1.1.2].
-- The font itself cannot be sold alone, and a changed font must stay
+- The font itself cannot be sold on its own, and a changed font must stay
   under the OFL [S13400, 1.6, 3.3]. A logo drawn from its outlines is
   artwork, not a font; never ship the font file as "the logo".
 - A name the author reserved (a Reserved Font Name) cannot name a

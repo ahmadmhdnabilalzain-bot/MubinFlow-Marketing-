@@ -48,7 +48,7 @@ searches, not from every line.
 ### Concept
 **Ideation**
 - Concept writing and routes: held (playbooks/write-the-concepts.md,
-  build-two-routes.md)
+  build-the-routes.md)
 - Sketching, thumbnails and divergent exploration: held
   (library/j6/sketching-method.md)
 - Semiotics, symbolism and metaphor: held (library/j6/semiotics.md)
@@ -103,7 +103,7 @@ searches, not from every line.
 - Size test sheet: held (playbooks/size-test-sheet.md,
   templates/review-logo-test-sheet.md)
 - Revision rules and the one revision: held (frameworks/revision-rules.md,
-  playbooks/run-the-one-revision.md)
+  playbooks/run-the-revision-rounds.md)
 - Release before signature: held (playbooks/release-before-signature.md)
 - Accept and build: held (playbooks/accept-and-build.md)
 - When a mark is challenged: held (playbooks/when-a-mark-is-challenged.md)

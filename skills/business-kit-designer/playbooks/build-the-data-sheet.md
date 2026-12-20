@@ -47,7 +47,7 @@ text, a source document, and a status: `confirmed by client`,
 4. Check names against each other: legal name, trade name and the logo
    wordmark. A mismatch goes to the client as a question, not a fix.
 5. Read every Arabic value letter by letter against the document; mark
-   each `[AU pending]` until the attested-usage check passes. Names and
+   Arabic goes through the Arabic gate (4me). Names and
    transliterations are copied from the licence, never re-spelled.
 6. Send the sheet for signing. The signer is the client's owner or an
    authorised person they name; the agency does not decide who. Done

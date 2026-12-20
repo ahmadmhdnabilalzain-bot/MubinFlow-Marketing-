@@ -89,14 +89,16 @@ and write it with its order:
 A Diwani mark on an advisory firm reads as a restaurant. Check
 register against positioning before showing a route.
 
-## The check, as a stage (`LEDGER.md` 4cx)
+## The check, as a stage (`LEDGER.md` 4me, 4mn)
 
 The Arabic name spelling, any transliteration, any tagline and any
-wording inside the mark go through the `gulf-reader`'s attested-usage
-check: two blind reads by different model families, a back
-translation, and every dialect word or slogan found in two dated
-public UAE sources; the plainer Modern Standard form wins on a
-disagreement. Attach the sheet. Never say a native speaker checked it.
+wording inside the mark go through the Arabic gate (4me) and the
+`gulf-reader`'s attested-usage check: the second check is Claude Opus
+(4mn), then a back translation, and every dialect word or slogan
+found in two dated public UAE sources; the plainer Modern Standard
+form wins on a disagreement. Attach the sheet. For what may be said
+of the check, see
+automated review (`docs/standards/automated-review.md`).
 For a transliterated name, show the spellings in real use and let the
 client choose; flag a name that becomes another word when dots shift.
 

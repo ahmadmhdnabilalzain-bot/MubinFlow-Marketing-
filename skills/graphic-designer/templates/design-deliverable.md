@@ -92,7 +92,7 @@ One line for each kind below. Under a kind that was used, one row per
 item: source; licence type; holder; limits; date YYYY-MM-DD; proof. A
 kind not used says "Not applicable:" and why.
 - Photos, data and own material: rows, or "Not applicable:" and why.
-- Stock images: rows, or "Not applicable:" and why.
+- Generated pictures: rows, or "Not applicable:" and why.
 - Fonts: rows, or "Not applicable:" and why.
 - Icons and illustrations: rows, or "Not applicable:" and why.
 - Music and footage: rows, or "Not applicable:" and why.

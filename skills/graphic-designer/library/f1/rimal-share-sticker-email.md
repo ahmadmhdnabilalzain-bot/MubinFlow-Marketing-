@@ -34,7 +34,7 @@ Sticker pack ([stickers](stickers.md)):
   tested; more can follow after use is seen.
 - Religious phrases omitted from the first pack; a greeting such as
   "good morning" is in Gulf Arabic, written by the Copywriter and
-  checked by a native reader.
+  passed by the Arabic gate (4me).
 - Tray icon 96 x 96 px, the mascot's face.
 
 Email ([email](email-design.md)):
