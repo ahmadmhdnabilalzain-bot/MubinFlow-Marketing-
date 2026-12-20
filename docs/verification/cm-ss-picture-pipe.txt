@@ -34,3 +34,10 @@ the "calls each port once" test fails (1 failed, 12 passed), with
 social-look.ts absent the file does not load.
 Rows closed: none named in this repo's org/rival-gaps by this worker;
 the lead closes those for T10 and T15 (T15 only after A is re-run).
+
+FAL-PROOF UPDATE 2026-12-20 (fix-proof-paths): tools/fal-proof.mjs built;
+  live run NOT run. The tool makes the plan call through
+  tools/claude-seat.mjs, passes its id to the render and files both spend
+  lines (tools/fal-proof.test.mjs, recorded seat, 3 tests pass). The real
+  plan call is refused while the owner's judging hold stands (4oj): no
+  org/seat-work.json row covers it. No spend made.

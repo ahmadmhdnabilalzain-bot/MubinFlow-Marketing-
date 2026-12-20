@@ -65,3 +65,10 @@ Tests named in the map, and where they sit
 Open
   Rows closed (the lead closes them): social-static.ogilvy.cap-t16.
   Not checked: that the result looks right. No one has judged it (4tr).
+
+FAL-PROOF UPDATE 2026-12-20 (fix-proof-paths): tools/fal-proof.mjs built;
+  live run NOT run. The tool makes the plan call through
+  tools/claude-seat.mjs, passes its id to the render and files both spend
+  lines (tools/fal-proof.test.mjs, recorded seat, 3 tests pass). The real
+  plan call is refused while the owner's judging hold stands (4oj): no
+  org/seat-work.json row covers it. No spend made.

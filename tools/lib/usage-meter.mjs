@@ -249,6 +249,24 @@ function falScribeEstimate(r, row) {
     rows: [row], basis: "estimate" };
 }
 
+/** Speech and dubbing on fal (packages/media-gen fal-speech.ts): speech
+ * by the character of the body's text; a dub by the second of film. The
+ * body holds the film as a data address, so its seconds are not known
+ * here: the most a film the media path takes (30 s) is held and filed
+ * (a figure, never "unknown"). */
+function falVoiceEstimate(r, model) {
+  const row = `fal/${model}`;
+  const p = priceRow(row);
+  if (!p) return { micros: null, units: {}, rows: [], basis: "no-row" };
+  if (/dubbing/.test(model)) {
+    return { micros: p.micros * 30, units: { seconds: 30 },
+      rows: [row], basis: "estimate" };
+  }
+  const n = String(r.json?.text ?? "").length;
+  return { micros: p.micros * n, units: { characters: n },
+    rows: [row], basis: "estimate" };
+}
+
 /** A fal call: the endpoint names the model; film is by the second
  * (Happy Wan at the body's tier, 1080p if none), a picture by its 1K
  * image tokens and the number asked. */
@@ -256,6 +274,9 @@ function falEstimate(r, model) {
   const j = r.json ?? {};
   if (/speech-to-text/.test(model)) {
     return falScribeEstimate(r, `fal/${model}`);
+  }
+  if (/^fal-ai\/elevenlabs\/(tts|dubbing)/.test(model)) {
+    return falVoiceEstimate(r, model);
   }
   if (/^meta\/muse-video-2\//.test(model)) {
     return perUnitEstimate(r, "fal/muse-video-2:second", 5);

@@ -53,7 +53,14 @@ const posts = [
 
 const b = await marketingLaunch();
 const log = [];
-await standIn(b, `${out}stand-in.png`, 1080, 1350);
+// a real photograph (the hero picture pictures.mjs made, bought through
+// the plan-gated path) when it is there; else the drawn stand-in
+const real = new URL("../out/pictures/people.png", import.meta.url)
+  .pathname;
+const useReal = fs.existsSync(real);
+if (useReal) fs.copyFileSync(real, `${out}stand-in.png`);
+else await standIn(b, `${out}stand-in.png`, 1080, 1350);
+console.log(useReal ? "photo: real picture" : "photo: stand-in");
 for (const p of posts) {
   const inp = { role: "post", shape: p.shape, lang: p.lang, brand,
     family: p.family, proof: true, copy: p.copy, photo: `${out}stand-in.png`,
