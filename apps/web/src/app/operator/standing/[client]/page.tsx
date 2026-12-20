@@ -25,6 +25,6 @@ export default async function ClientStanding({ params, searchParams }: {
       {t("clientTitle", { client })}</h1>
     {r.ok ? <FiguresBody v={r.value} operator
       base={`/operator/standing/${encodeURIComponent(client)}`} />
-      : <Refusal code={r.code} message={r.message} />}
+      : <Refusal code={r.code} message={r.message} internal />}
   </div>;
 }

@@ -1,10 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { ShieldAlert } from "lucide-react";
 
-/** A refusal in the person's language, with the service's own reason
- * beside it (its words are data, shown as they came). */
-export async function Refusal({ code, message }:
-  { code: string; message: string }) {
+/** A refusal in the person's language. A client reads only the plain
+ * line of its code; the service's own reason and the code itself
+ * show only where `internal` is set (the operator's pages). */
+export async function Refusal({ code, message, internal = false }:
+  { code: string; message: string; internal?: boolean }) {
   const t = await getTranslations("refusal");
   const title = t.has(code as never) ? t(code as never) : t("other");
   return <div role="alert" className={
@@ -13,7 +14,9 @@ export async function Refusal({ code, message }:
   }>
     <ShieldAlert aria-hidden className="mt-0.5 shrink-0" size={20} />
     <div><p className="font-medium">{title}</p>
-      <p dir="auto" className="mt-1 text-sm opacity-90">{message}</p>
-      <p className="mt-1 text-xs opacity-70 ltr-island">{code}</p></div>
+      {internal ? <>
+        <p dir="auto" className="mt-1 text-sm opacity-90">{message}</p>
+        <p className="mt-1 text-xs opacity-70 ltr-island">{code}</p>
+      </> : null}</div>
   </div>;
 }

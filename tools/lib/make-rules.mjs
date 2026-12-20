@@ -7,6 +7,7 @@ import { businessReadProblems } from './business-read.mjs';
 import { staleReadProblems } from './read-brief.mjs';
 import { startProblems } from './step-loop.mjs';
 import { sectorReadyProblems } from './reference-index.mjs';
+import { internalOf, split } from './client-lines.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -172,30 +173,38 @@ const NOT_CLIENT = ['lead', 'operator', 'agent'];
 /** Why the client's sign-off is refused: the artifact waits for it,
  * and only the typed confirming word signs (the rule of the intake's
  * confirm, org/intake `confirmWords`). `ctx`: { isWord, agents,
- * ownSite }. */
-export function signoffProblems(order, artifact, typed, by, ctx) {
+ * ownSite }. Each problem is in two voices: `internal` for the record,
+ * `client` for the client. */
+export function signoffProblemLines(order, artifact, typed, by, ctx) {
   const out = [];
   const waits = list(order.awaiting).some((a) => a.artifact === artifact);
   if (list(order.signed).includes(artifact)) {
-    return [`signoff-signed: ${artifact} is already signed off`];
+    return [split('signoff', 'signed',
+      `signoff-signed: ${artifact} is already signed off`)];
   }
   if (!waits) {
-    out.push(`signoff-not-awaiting: ${artifact} is not waiting for the `
-      + 'client\'s sign-off');
+    out.push(split('signoff', 'not-awaiting', `signoff-not-awaiting: ` +
+      `${artifact} is not waiting for the client's sign-off`));
   }
   if (typeof typed !== 'string' || typed.trim() === '') {
-    out.push('signoff-no-word: the client signs by typing the confirming '
-      + 'word (--typed <word>); nothing else signs');
+    out.push(split('signoff', 'no-word', 'signoff-no-word: the client ' +
+      'signs by typing the confirming word (--typed <word>); nothing ' +
+      'else signs'));
   } else if (!ctx.isWord(typed)) {
-    out.push(`signoff-wrong-word: "${typed}" is not the confirming word `
-      + 'of the intake');
+    out.push(split('signoff', 'wrong-word', `signoff-wrong-word: ` +
+      `"${typed}" is not the confirming word of the intake`));
   }
   const who = String(by ?? 'client').toLowerCase();
   const own = who === 'owner' && ctx.ownSite;
   if (ctx.agents.includes(who) || NOT_CLIENT.includes(who)
     || (who === 'owner' && !own)) {
-    out.push(`signoff-self-signed: "${by}" is not the client; an agent, `
-      + 'the lead or the operator never signs for the client');
+    out.push(split('signoff', 'self-signed', `signoff-self-signed: ` +
+      `"${by}" is not the client; an agent, the lead or the operator ` +
+      'never signs for the client'));
   }
   return out;
 }
+
+/** The same problems as the precise sentences. */
+export const signoffProblems = (...a) =>
+  internalOf(signoffProblemLines(...a));

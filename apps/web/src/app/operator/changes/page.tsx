@@ -18,11 +18,11 @@ export default async function Changes({ searchParams }: {
   const q = await searchParams;
   const t = await getTranslations("operator.changeOrders");
   const r = await waitingChanges(seat);
-  if (!r.ok) return <Refusal code={r.code} message={r.message} />;
+  if (!r.ok) return <Refusal code={r.code} message={r.message} internal />;
   return <div className="rise grid gap-4">
     <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
     <p className="text-ink-2">{t("lead")}</p>
-    {q.e ? <Refusal code={q.e} message={q.m ?? ""} /> : null}
+    {q.e ? <Refusal code={q.e} message={q.m ?? ""} internal /> : null}
     {r.value.length === 0 ? <p data-testid="none">{t("none")}</p> : null}
     {r.value.map((c) => <Card key={`${c.jobNumber}/${c.n}`}
       data-testid="change">

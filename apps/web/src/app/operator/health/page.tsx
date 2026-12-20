@@ -27,7 +27,7 @@ export default async function Health() {
     ? <div className="rise"><H1 title={t.title} lead={t.lead} />
       <Card className="mt-6 text-ink-2">{t.notJoined}
         <p className="mt-1 text-sm">{r.message}</p></Card></div>
-    : <Refusal code={r.code} message={r.message} />;
+    : <Refusal code={r.code} message={r.message} internal />;
   const { snapshot: s, alerts, parts } = r.value;
   return <div className="rise">
     <H1 title={t.title} lead={t.lead} />
