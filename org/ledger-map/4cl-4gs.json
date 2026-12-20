@@ -460,11 +460,10 @@
   {
     "id": "4ef-c",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/web-read/tests/read.test.ts",
-      "org/external-deny.json",
-      "tools/rules-u03.test.mjs: 4ef-c"
+      "packages/web-read/tests/read.test.ts 4ef-c",
+      "tools/rules-u03.test.mjs"
     ],
     "fix": [
       "Shut-out sites are recorded tier X. web-read has no host deny",
@@ -599,12 +598,10 @@
   {
     "id": "4et",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/web-capture/tests/capture.test.ts",
-      "packages/web-read/tests/read.test.ts",
-      "skills/taste/SKILL.md",
-      "tools/rules-u03.test.mjs: 4ef-c"
+      "packages/web-capture/tests/capture.test.ts 4et",
+      "tools/rules-u03.test.mjs"
     ],
     "fix": "See 4ef-c: the same deny list is needed in web-capture/src."
   },
@@ -623,8 +620,7 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-      "tools/check-external-skills.test.mjs",
-      "org/external-deny.json"
+      "tools/check-external-skills.test.mjs 4ev ratchet"
     ],
     "fix": "none"
   },

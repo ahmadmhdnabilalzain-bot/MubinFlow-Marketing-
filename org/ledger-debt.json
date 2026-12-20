@@ -58,20 +58,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4cc",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "No new agent without a bar. Three bars (film-producer, logo-",
-   "designer, business-kit-designer) are missing and",
-   "docs/assessment/bars is not in U03."
-  ],
-  "files": [
-   "tools/skill-matrix.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4co",
   "grade": "text only",
   "unit": "U05",
@@ -80,33 +66,6 @@
   ],
   "files": [
    "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4ef-c",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "Shut-out sites are recorded tier X. web-read has no host",
-   "deny list; packages/web-read/src is not in U03."
-  ],
-  "files": [
-   "packages/web-read/tests/read.test.ts",
-   "org/external-deny.json"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4et",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "See 4ef-c: the same deny list is needed in web-capture/src."
-  ],
-  "files": [
-   "packages/web-capture/tests/capture.test.ts",
-   "packages/web-read/tests/read.test.ts"
   ],
   "due": "2026-12-20"
  },
