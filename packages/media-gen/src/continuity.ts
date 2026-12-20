@@ -21,6 +21,18 @@ const Subject = z.strictObject({
   references: Pictures, identity: Identity.optional(),
 });
 
+/** The voice of a character: the provider's id, the language it
+ * speaks (`en` or `ar`) and a note on its dialect. A dialect is by
+ * the choice of voice; no model setting asks for a Gulf form. */
+const CharacterVoice = z.strictObject({
+  id: z.string().regex(/^[A-Za-z0-9_-]{8,64}$/),
+  language: z.enum(["en", "ar"]),
+  note: z.string().min(1).max(300).optional(),
+});
+
+/** A character: a subject that may also hold one voice. */
+const Character = Subject.extend({ voice: CharacterVoice.optional() });
+
 /** Wardrobe, light, lens or grade: a fixed note and optional pictures. */
 const Look = z.strictObject({
   id: Id, note: z.string().min(1).max(600), references: Pictures.optional(),
@@ -29,7 +41,7 @@ const Look = z.strictObject({
 /** The continuity sheet, version 1. */
 export const ContinuitySheet = z.strictObject({
   continuity: z.literal(1),
-  characters: z.array(Subject).max(12),
+  characters: z.array(Character).max(12),
   products: z.array(Subject).max(12),
   places: z.array(Subject).max(12),
   wardrobe: z.array(Look).max(24),
@@ -39,6 +51,8 @@ export const ContinuitySheet = z.strictObject({
 });
 export type ContinuitySheet = z.infer<typeof ContinuitySheet>;
 export type Subject = z.infer<typeof Subject>;
+export type Character = z.infer<typeof Character>;
+export type CharacterVoice = z.infer<typeof CharacterVoice>;
 export type Look = z.infer<typeof Look>;
 export type Identity = z.infer<typeof Identity>;
 

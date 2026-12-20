@@ -1,0 +1,29 @@
+va-face-hold: drift of a face across shots (cap map video-a, T21)
+Run: 20 December 2026, through packages/video-tools (faceHold).
+Spend: none (no fal call; the two models were downloaded once, free).
+
+Licence check (done first, as the brief asks)
+- YuNet face detector: MIT. SFace face embedder: Apache-2.0 (the
+  OpenCV model zoo LICENSE in its folder). Both allow commercial use.
+- Open point, not settled here: the zoo does not say what SFace was
+  trained on; the paper names public face-recognition sets whose own
+  terms were not checked. Recorded in packages/video-tools/NOTICE.
+- Rejected: InsightFace buffalo models (non-commercial weights).
+
+Proof: portrait.png against both clips of the map (9 frames a shot)
+  shot1-speaks.mp4      median 0.1962  worst 0.2773  9/9 faces  pass
+  shot2-same-face.mp4   median 0.2339  worst 0.4099  9/9 faces  pass
+  overall: pass (threshold 0.637 = 1 - 0.363, the model's same-person
+  cosine). Output: lab/cap-map/video-a/va-face-hold/result.json
+Control, same clips, a different person as the reference
+  shot1 median 0.9548 fail, shot2 median 0.9436 fail -> overall fail.
+  Output: lab/cap-map/video-a/va-face-hold/control.json
+Re-run: node --import tsx lab/cap-map/video-a/va-face-hold/proof.mts
+  (OTHER_FACE=<png> adds the control).
+
+Tests
+- Before (src/face-hold.ts removed): 4 failed, "faceHold is not a
+  function". After: vitest 26 passed (5 files), pytest 11 passed, tsc
+  clean for both configs, check-lines ok, pool ingest-check ok.
+- The three named tests: same face in two lights passes; two
+  different faces fail; no face is held for machine check.

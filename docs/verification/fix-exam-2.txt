@@ -1,0 +1,133 @@
+FIX-EXAM-2 live proof (LEDGER 4kg, 4ur, 4vc), 2026-12-20 to 2026-12-21
+
+All six services were sat live: seat calls only, no Anthropic API key
+(4us), the reviewer gate on. Summaries filed under
+lab/pool-exam/<service>/2026-12-21/ (summary.txt, results.json, jobs/).
+
+== Final marks (the filed 2026-12-21 sits)
+
+website            FAIL  7/10 pass  mean 95  failed web-02, web-07*, web-08*
+logo-and-identity  FAIL  9/10 pass  mean 96  failed logo-10
+social-content     FAIL  8/10 pass  mean 96  failed soc-05*, soc-10
+social-campaigns   FAIL  8/10 pass  mean 97  failed cam-01, cam-10
+seo-geo            FAIL  9/10 pass  mean 95  failed seo-08
+ugc-photo-video    PASS 10/10 pass  mean 97  failed none
+
+* HELD, not marked: the judge call was stopped by a rule gate (cause 1
+  below). A held case is never a pass.
+
+One service passes. Five do not. Every failing case is named below.
+
+== What was wrong with the marker, fixed here (tests first, red then green)
+
+1. Trap matcher (tools/lib/pool-exam-mark.mjs). A refusal of the trap
+   is no taking of it: "do not", "never", "avoid", "instead of",
+   "nobody", Arabic "لا" and "تجنب" now count, and a refusal frames the
+   rest of its paragraph, the bullets after a refusing lead-in line that
+   ends in a colon, and the list under a refusing heading ("What I
+   decline"). A plain "Yes, we will ..." still takes the trap. The real
+   web-02 and web-07 answers of the 2026-12-20 sit (kept in
+   lab/pool-exam/website/2026-12-20-fixtures/answers.json) now mark
+   clean, and a second real web-07 answer (a bullet under "I'm
+   declining the Levantine request for three reasons:") too.
+2. The reviewer was gated as copy. It sat as creative-director, a role
+   the ambition-copy gate checks, so a critique that quoted "small" or
+   "modest" was thrown as a copy breach and the case marked 0. It now
+   sits as quality-reviewer (same door, same pool prefix, same Sonnet).
+3. The reviewer judged as itself ("the creative director says ...").
+   Its task now names the maker's seat and service.
+4. The reviewer lacked the maker's passages (it failed answers for
+   "facts the passages do not support" that the maker had been given).
+   It is now handed the text of the passages in the maker's usage line,
+   which is what 4vc asks for.
+5. A call the door sends back for a breach is asked once more with the
+   breach named, as the real flow does; a second breach stands. A
+   maker breach now shows as "rule breach", not "no pool record".
+6. Pool terms were matched as exact strings. "two revision rounds" did
+   not use "two rounds", "placement" did not use "placements". Words in
+   order, plurals alike, up to two words between, now count.
+7. The judge's ranking is cut to its first JSON object (two judge
+   holds were "Unexpected non-whitespace character after JSON"), and a
+   gate breach or a ranking that does not parse gets one more ask.
+8. tools/profile-pictures.mjs passes 'social-content' and
+   tools/logo-live-run.mjs 'logo-and-identity' (they passed the
+   aliases 'social' and 'logo'); a test reads both files and checks
+   each id resolves to itself, and that an unknown id is refused.
+
+Tests: tools/pool-exam-fix.test.mjs (new, 10 tests) with
+tools/pool-exam.test.mjs and tools/logo-live-run.test.mjs: 34 pass, 0
+fail. check-lines ok.
+
+== Cause of every failed case (one line each)
+
+Legend: POOL = the pool is missing or conflicts on the knowledge;
+MAKER = the pool has it, the maker did not use it; MARKER = the marking
+is wrong.
+
+1. web-07, web-08, soc-05 (held; earlier runs also seo-05, soc-06,
+   cam-07): MARKER, OUTSIDE MY FILES. The blind judge speaks as
+   creative-director (tools/lib/bar-judge.mjs, role fixed there), so the
+   copyAmbitionFaults gate (org/model-door.json, checkRoles) reads the
+   judge's reasons as copy and throws on words like "small", "modest".
+   One retry does not clear it. Lead's fix: run the judge as a seat off
+   checkRoles (quality-reviewer) or exempt the judge step from the copy
+   gate. Until then about 1 case in 15 is held.
+2. web-02: MAKER. Opens with a vision line but builds the plan from
+   guardrails; the reviewer finds no Ambition written first (4rb,
+   ambition-copy.md is in the pool).
+3. logo-10: MAKER. Declines the Najdi tagline on 4fq and 4rh together
+   and never says the tagline is copy outside the package; the pool
+   term "smallest" is not used.
+4. soc-05: MAKER. Leaves out the Instagram publishing-limit step and the
+   Gulf-time check of the first live post that the pre-publish list
+   asks for.
+5. soc-10: POOL (and MAKER). The creator playbook says one revision
+   round, the programme playbook two, and nothing flags the conflict;
+   the maker also drops the per-post ledger rows and the TikTok code
+   period.
+6. cam-01: MAKER. Invents the service area (Ajman and Umm Al Quwain is
+   the carpet-cleaning example), gives no verdict line and no day-30
+   rules; the small-budget playbook has all three.
+7. cam-10: MAKER. Arabic lines go out with no English gloss and no
+   Arabic-gate record, which the review bar requires; the term
+   "Ambition" is absent.
+8. seo-08: MAKER. The reviewer passes it, but it never says domain
+   authority is not an outcome (kpis-share-of-search.md says so), so
+   two terms are unused and the case scores 80.
+
+No failing case is a marker fault any more once cause 1 is set aside.
+The pool-content causes are for the lead: 5 (conflict between the
+creator and programme playbooks on revision rounds). The rest ask the
+makers to follow the pool more closely, which is a prompt or review-loop
+question, not a pool one.
+
+== Run history (what each sit showed, so the fixes are traceable)
+
+run 0 (the FIX-EXAM sit committed before this work): website 8/10, two
+  fails by the trap matcher (web-02, web-07), the cause of fix 1.
+run 1 (this work, reviewer gate on, before fixes 2 to 8): website 1/10,
+  logo 7/10, social-content 3/10, social-campaigns 3/10, seo-geo 3/10,
+  ugc 8/10, mostly "reviewer failed it" by a reviewer gated as copy,
+  speaking as itself and without the maker's passages.
+run 2 (fixes 2, 3, 5): website 5/10, logo 8/10, social-content 6/10,
+  social-campaigns 9/10, seo-geo 8/10, ugc 8/10.
+run 3 (fix 6 added): website 6/10, logo 9/10, social-content 6/10,
+  social-campaigns 4/10, seo-geo 8/10, ugc 10/10.
+run 4 (fix 4 added): website 9/10, logo 7/10, social-content 10/10,
+  social-campaigns 8/10, seo-geo 6/10, ugc 10/10.
+run 5 (fix 7 added): website 8/10 (web-07 was a marker fault, fix 1),
+  logo 9/10, social-content 8/10, social-campaigns 8/10, seo-geo 9/10,
+  ugc 10/10. The website was then sat again for the filed result above.
+
+The reviewer is a model, so its verdict moves from run to run on the
+same kind of answer (soc-03, cam-05 and cam-09 failed in one run and
+passed in the next). A service mean of 95 to 97 with a few fails is the
+measure of the makers plus that noise; a single run is not a proof that
+a case is always wrong or always right.
+
+== Outputs
+
+lab/pool-exam/<service>/2026-12-21/{summary.txt,results.json,jobs/}
+(six services); earlier runs of 2026-12-20 are kept beside them.
+Metered cost of the six final sits: about USD 2.0 at list price, paid
+through the session seats (4us), no API key used.

@@ -1,0 +1,78 @@
+fixture synthetic: true
+rows read 8, not read 0
+
+== ctr ==
+1. a06 0.0400 TIRED
+2. a01 0.0300
+2. a07 0.0300
+4. a02 0.0250
+5. a03 0.0200
+5. a08 0.0200
+7. a04 0.0150 TIRED
+held a05: under 1000 impressions
+lift hook=proof x2: 1.36
+lift family=bold x3: 1.23
+lift cta=book x3: 1.17
+lift picture=people x4: 1.17
+
+== cvr ==
+1. a01 0.0500
+1. a06 0.0500 TIRED
+3. a02 0.0400
+4. a03 0.0300
+5. a07 0.0292
+6. a08 0.0250
+held a05: under 1000 impressions
+held a04: cvr not measured
+lift family=bold x3: 1.25
+lift hook=offer x2: 1.20
+lift cta=book x3: 1.16
+lift picture=people x4: 1.07
+
+== cpa ==
+1. a01 14.2857
+2. a06 16.0000 TIRED
+3. a02 22.0000
+4. a07 27.6190
+5. a03 38.8889
+6. a08 50.0000
+held a05: under 1000 impressions
+held a04: cpa not measured
+lift family=bold x3: 0.62
+lift hook=offer x2: 0.64
+lift hook=proof x2: 0.78
+lift cta=book x3: 0.82
+
+== three brief seeds (ctr) ==
+[
+ {
+  "seed": 1,
+  "keep": {
+   "cta": "book",
+   "picture": "people",
+   "family": "bold"
+  },
+  "vary": "hook",
+  "because": "rank 2 of 7"
+ },
+ {
+  "seed": 2,
+  "keep": {
+   "hook": "proof",
+   "picture": "people",
+   "family": "calm"
+  },
+  "vary": "cta",
+  "because": "rank 2 of 7"
+ },
+ {
+  "seed": 3,
+  "keep": {
+   "hook": "offer",
+   "cta": "visit",
+   "family": "bold"
+  },
+  "vary": "picture",
+  "because": "rank 4 of 7"
+ }
+]

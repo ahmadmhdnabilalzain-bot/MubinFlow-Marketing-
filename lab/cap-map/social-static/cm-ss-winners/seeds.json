@@ -1,0 +1,32 @@
+[
+ {
+  "seed": 1,
+  "keep": {
+   "cta": "book",
+   "picture": "people",
+   "family": "bold"
+  },
+  "vary": "hook",
+  "because": "rank 2 of 7"
+ },
+ {
+  "seed": 2,
+  "keep": {
+   "hook": "proof",
+   "picture": "people",
+   "family": "calm"
+  },
+  "vary": "cta",
+  "because": "rank 2 of 7"
+ },
+ {
+  "seed": 3,
+  "keep": {
+   "hook": "offer",
+   "cta": "visit",
+   "family": "bold"
+  },
+  "vary": "picture",
+  "because": "rank 4 of 7"
+ }
+]

@@ -1,0 +1,12 @@
+# Extra pins for src/sync-check.ts (py/sync_check.py). Install after
+# requirements.txt. MediaPipe is Apache-2.0; OpenCV, which it pulls in,
+# is Apache-2.0.
+mediapipe==1.5.0
+#
+# Face model, not kept in git (3.7 MB), Apache-2.0 per Google's model
+# cards for FaceMesh V2 and Blendshape V2:
+#   https://storage.googleapis.com/mediapipe-models/face_landmarker/
+#     face_landmarker/float16/1/face_landmarker.task
+#   sha256 64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff
+# Point VIDEO_TOOLS_FACE_MODEL at the file. Linux also needs libegl1
+# and libgles2 for MediaPipe to load.

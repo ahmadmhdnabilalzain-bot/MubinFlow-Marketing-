@@ -2294,6 +2294,9 @@ importers:
       '@payroll/marketing-shop-read':
         specifier: workspace:*
         version: link:../shop-read
+      '@payroll/marketing-social-templates':
+        specifier: workspace:*
+        version: link:../social-templates
       '@payroll/marketing-spec-cost':
         specifier: workspace:*
         version: link:../spec-cost

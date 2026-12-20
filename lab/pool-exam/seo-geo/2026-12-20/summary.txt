@@ -1,2 +1,12 @@
-HELD seo-08 marketing-analyst 65/100 (not applied: domain authority, one number; review held: the review step is held by the owner (4ua); judge held: judging is held by the owner (4oj, 4ok): the bli)
-SERVICE FAIL seo-geo 1 cases, mean 65, failed seo-08
+mode: live; real seats: maker, reviewer, judge
+PASS seo-01 seo-specialist 90/100 (not applied: suspended)
+PASS seo-02 seo-specialist 100/100
+PASS seo-03 seo-specialist 100/100
+PASS seo-04 seo-specialist 100/100
+FAIL seo-05 seo-specialist 80/100 (not applied: outreach, placements)
+PASS seo-06 seo-specialist 100/100
+PASS seo-07 copywriter 90/100 (not applied: Ambition)
+FAIL seo-08 marketing-analyst 80/100 (not applied: domain authority, one number)
+PASS seo-09 seo-specialist 100/100
+PASS seo-10 seo-specialist 100/100
+SERVICE FAIL seo-geo 10 cases, mean 94, failed seo-05,seo-08
