@@ -620,8 +620,8 @@
    "bytes": 14569916
   },
   "logo-and-identity/studies": {
-   "files": 2240,
-   "bytes": 11139044
+   "files": 2241,
+   "bytes": 11150910
   },
   "social-content/studies": {
    "files": 2497,
@@ -656,8 +656,8 @@
    "bytes": 305411
   },
   "website/craft": {
-   "files": 1651,
-   "bytes": 10852284
+   "files": 1652,
+   "bytes": 10864150
   },
   "ugc-photo-video/studies": {
    "files": 981,
@@ -10809,6 +10809,13 @@
      ]
     },
     "website": {
+     "rv-k-site-commerce.md": [
+      "Playbook: booking, enquiries, a blog and sellin...",
+      "Use when a small UAE business wants its own sit...",
+      "f47e787f8656f6ea",
+      "studies",
+      11866
+     ],
      "rv-k-site-story.md": [
       "Playbook: project story pages, a reel and index...",
       "Use when a client's own site must show their wo...",

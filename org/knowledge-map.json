@@ -11671,6 +11671,19 @@
      "segment": "craft"
     }
    }
+  },
+  {
+   "match": "docs/references/website/rv-k-site-commerce.md",
+   "services": [
+    "logo-and-identity",
+    "website"
+   ],
+   "segment": "studies",
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }

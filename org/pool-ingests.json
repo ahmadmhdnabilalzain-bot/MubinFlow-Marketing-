@@ -33,6 +33,35 @@
     "website",
     "logo-and-identity"
    ]
+  },
+  {
+   "file": "docs/references/website/rv-k-site-commerce.md",
+   "sha": "f47e787f8656f6ea",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-20",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity"
+   ]
   }
  ]
 }

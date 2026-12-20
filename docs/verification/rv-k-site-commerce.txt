@@ -1,0 +1,64 @@
+rv-k-site-commerce: live proof, 2026-12-20
+Unit: knowledge draft for website/craft, through ingest only (4uv).
+
+Note: the pool directory was stale on this checkout, so the first
+audit read check 2 FAIL 22341; node tools/build-pool.mjs rebuilt it
+and check 2 then read PASS 0. The change is the rebuild's, not the
+new text's.
+
+== 1. audit --full BEFORE (after the pool rebuild) ==
+check 1 coverage: PASS 0
+check 2 duplication: PASS 0
+check 3 scoping: PASS 0
+check 4 contradictions: PASS 0
+check 5 model call paths: PASS 0
+check 6 staleness: PASS 0
+check 7 owner rules: PASS 0
+check 8 door size: INFO website 105239 tokens; logo-and-identity 108496 tokens; social-content 115871 tokens; seo-geo 84325 tokens; social-campaigns 83260 tokens; ugc-photo-video 99680 tokens
+
+== 2. first dry run: REFUSED (the rule did its work) ==
+check 3 scoping rose 0 -> 2 on two lines that used the word for
+timed posts (4un: scheduling belongs to the content service). The
+lines were reworded; nothing else changed.
+
+== 3. second dry run ==
+cache: website prefix changes at byte 406242 (406915 -> 406915 bytes)
+cache: logo-and-identity prefix changes at byte 419918 (420317 -> 420317 bytes)
+served: logo-and-identity, website
+cache kept for: social-content, seo-geo, social-campaigns, ugc-photo-video
+dry run: accepted: docs/references/website/rv-k-site-commerce.md -> website/craft
+audit before: {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+audit after:  {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+exit 0
+
+== 4. live ingest ==
+cache: website prefix changes at byte 406242 (406915 -> 406915 bytes)
+cache: logo-and-identity prefix changes at byte 419918 (420317 -> 420317 bytes)
+served: logo-and-identity, website
+cache kept for: social-content, seo-geo, social-campaigns, ugc-photo-video
+accepted: docs/references/website/rv-k-site-commerce.md -> website/craft
+audit before: {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+audit after:  {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+recorded in org/pool-ingests.json
+exit 0
+
+== 5. audit --full AFTER ==
+check 1 coverage: PASS 0
+check 2 duplication: PASS 0
+check 3 scoping: PASS 0
+check 4 contradictions: PASS 0
+check 5 model call paths: PASS 0
+check 6 staleness: PASS 0
+check 7 owner rules: PASS 0
+check 8 door size: INFO website 105239 tokens; logo-and-identity 108496 tokens; social-content 115871 tokens; seo-geo 84325 tokens; social-campaigns 83260 tokens; ugc-photo-video 99680 tokens
+
+== 6. ingest-check after ==
+pool ingests: every source is at the baseline or ingested
+
+== 7. maker call: open the new file through the door ==
+$ node tools/pool.mjs open website/craft | grep -A1 rv-k-site-commerce
+docs/references/website/rv-k-site-commerce.md (12 KB)
+  Playbook: booking, enquiries, a blog and sellin... - Use when a small UAE business wants its own sit...
+
+== 8. checks ==
+line length ok (max 80)
