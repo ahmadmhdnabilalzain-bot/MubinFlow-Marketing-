@@ -26,7 +26,11 @@ import {
   marketingChatReviewed, marketingChatScenario,
 } from "./intake-chat-fields";
 import {
-  marketingDeliverablesHash, marketingIntakeSet, marketingIsConfirmWord,
+  marketingPrefillAtStart, marketingPrefillFromStudy,
+} from "./intake-chat-prefill";
+import {
+  MARKETING_CONFIRM_HINT, MARKETING_NOT_YET, marketingDeliverablesHash,
+  marketingIntakeSet, marketingIsConfirmWord,
 } from "./intake-chat-sets";
 import { marketingSignIntake } from "./intake-chat-sign";
 import { marketingStudyOf } from "./intake-chat-study";
@@ -39,6 +43,9 @@ export type MarketingIntakeAgentInput = {
   state: MarketingIntakeChatState;
   /** Required answers still to be given. */
   floorMissing: string[];
+  /** Answers already known (sign-up, the site study): ask the client
+   * only to confirm or correct them, in one short line. */
+  prefilled: { field: string; value: string; source: string }[];
   /** Everything that still stops the hand-over, in words. */
   open: string[];
   /** The sectors we hold, for the agent to resolve the client's words
@@ -91,6 +98,8 @@ const stamp = async (p: Ports) => {
 const inputOf = (st: MarketingIntakeChatState, notice?: string):
 MarketingIntakeAgentInput => ({ state: st,
   floorMissing: marketingChatMissing(st),
+  prefilled: Object.entries(st.prefilled ?? {}).map(([field, source]) =>
+    ({ field, value: st.floor[field]?.value ?? "", source })),
   open: marketingChatProblems(st, true), sectors: MARKETING_SECTORS,
   siteFacts: st.study?.findings ?? [], turnFiles: marketingTurnFiles(st),
   ...(notice ? { notice } : {}) });
@@ -162,8 +171,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!a.ok) { notice = a.problems.join("; ").slice(0, 400); continue; }
       cur = a.state; notice = undefined;
       if (a.site) {
-        cur = { ...cur, study: await marketingStudyOf(d.ports, cur.client,
-          a.site, d.survey) };
+        cur = await surveyed(cur, a.site, at);
         continue;
       }
       if (a.wantsReview) {
@@ -185,6 +193,14 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       ?? "the agent gave no turn").slice(0, 1200) };
     const w = await save(held);
     return marketingRefuse("agent-refused", w.ok ? held.notice : w.message);
+  }
+
+  /** The survey of the client's site, and what it tells us. */
+  async function surveyed(st: MarketingIntakeChatState, site: string,
+    at: string) {
+    const study = await marketingStudyOf(d.ports, st.client, site,
+      d.survey);
+    return { ...st, study, ...marketingPrefillFromStudy(st, study, at) };
   }
 
   /** Twice wrong about the files: held with the facts, a coded
@@ -215,10 +231,18 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if ((await load(i.client)).ok) {
         return marketingRefuse("exists", "the chat of this client is open");
       }
-      return advance(MarketingIntakeChatState.parse({ client: i.client,
+      const pre = await marketingPrefillAtStart(d.ports, i.client,
+        i.service, at);
+      const st0 = MarketingIntakeChatState.parse({ client: i.client,
         order: i.order, service: i.service, status: "open",
-        scenario: null, ready: false, turns: [], floor: {}, brief: {},
-        briefVersion: 0, uploads: [], study: null, startedAt: at }));
+        scenario: null, ready: false, turns: [], floor: pre.floor,
+        ...(Object.keys(pre.prefilled).length > 0
+          ? { prefilled: pre.prefilled } : {}),
+        brief: {}, briefVersion: 0, uploads: [], study: null,
+        startedAt: at });
+      const first = pre.site === null ? st0
+        : await surveyed(st0, pre.site, at);
+      return advance({ ...first, scenario: marketingChatScenario(first) });
     },
     /** The client says something; the agent answers. */
     async reply(client: string, words: string) {
@@ -261,10 +285,12 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       return advance(held.record);
     },
     state: (client: string) => load(client),
-    /** The client confirms by typing the confirming word of the set
-     * ("Confirmed"); the reviewer's yes must stand for this brief and
-     * the word is taken on the deliverable list as it now is. */
-    async confirm(client: string, typed: string) {
+    /** The client confirms the list: one click on Approve (`click`),
+     * or a yes in the set's confirming word or a short synonym ("yes",
+     * "ok", "approve", "نعم", "موافق"). The reviewer's yes must stand
+     * for this brief and the word is taken on the deliverable list as
+     * it now is. The turn keeps the exact words and the time. */
+    async confirm(client: string, typed: string, click = false) {
       const held = await load(client);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
@@ -273,20 +299,25 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const problems = marketingChatProblems(st, true);
       if (!marketingChatReviewed(st)) problems.push("no recorded yes of "
         + "the reviewer for this brief");
-      if (!marketingIsConfirmWord(set, typed)) problems.push("the client "
-        + `has not typed ${set.guardrails.confirmWords.join(" or ")}`);
-      if (st.status !== "open" || !st.ready || problems.length > 0
-        || st.deliverables === undefined) {
-        return marketingRefuse("not-ready", ["the intake is not ready",
-          ...problems].join("; "));
+      const said = click ? "[the client pressed Approve]"
+        : marketingChatClean(typed, 200);
+      if (st.status !== "open" || st.deliverables === undefined) {
+        return marketingRefuse("not-ready", MARKETING_NOT_YET);
+      }
+      if (!click && !marketingIsConfirmWord(set, typed)) {
+        return marketingRefuse("not-a-yes", MARKETING_CONFIRM_HINT);
+      }
+      if (!st.ready || problems.length > 0) {
+        return marketingRefuse("not-ready", MARKETING_NOT_YET);
       }
       const list = st.deliverables;
       return keep({ ...st, status: "confirmed", confirmedAt: at,
         deliverables: { ...list, confirmedAt: at,
           confirmedSha256: marketingDeliverablesHash(list.list) },
-        turns: [...st.turns, { from: "client",
-          text: marketingChatClean(typed, 200), at }] });
+        turns: [...st.turns, { from: "client", text: said, at }] });
     },
+    /** One click on Approve: the same as typing yes. */
+    approve(client: string) { return this.confirm(client, "", true); },
     /** The client changes the list after confirming: the chat opens
      * again, the confirmation and the review are cleared, a signed
      * intake file is marked superseded (kept) and the reopening is

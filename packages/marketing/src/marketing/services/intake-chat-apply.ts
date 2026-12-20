@@ -191,7 +191,11 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const scenario = marketingChatScenario({ floor: f.floor,
     service: st.service });
   const none = scenario === "new";
+  const answered = new Set((t.floor ?? []).map((x) => x.field));
+  const left = Object.fromEntries(Object.entries(st.prefilled ?? {})
+    .filter(([k]) => !answered.has(k)));
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
+    prefilled: left,
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
       sectorWords: sec.sectorWords ?? "",

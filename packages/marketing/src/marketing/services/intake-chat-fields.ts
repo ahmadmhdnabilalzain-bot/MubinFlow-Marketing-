@@ -8,7 +8,9 @@ import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
   type MarketingIntakeScenario,
 } from "@payroll/contract";
-import { marketingDeliverablesHash } from "./intake-chat-sets";
+import {
+  marketingDeliverablesHash, marketingIntakeFieldsFor, marketingIntakeSet,
+} from "./intake-chat-sets";
 
 /** Text made safe for a record: no control or direction marks, one
  * line, at most `max` characters. */
@@ -50,8 +52,10 @@ export function marketingChatScenario(
 /** The required answers not yet given. */
 export function marketingChatMissing(st: MarketingIntakeChatState):
 string[] {
-  return MARKETING_INTAKE_FIELDS[st.service].required.filter((f) =>
-    st.floor[f] === undefined);
+  const need = [...MARKETING_INTAKE_FIELDS[st.service].required,
+    ...marketingIntakeFieldsFor(marketingIntakeSet(st.service),
+      st.sector)];
+  return need.filter((f) => st.floor[f] === undefined);
 }
 
 /** The deliverable list is confirmed: the client typed the word on
@@ -90,6 +94,10 @@ export function marketingChatProblems(st: MarketingIntakeChatState,
   if (missing.length > 0) out.push(`required answers not given: ${
     missing.join(", ")}`);
   const need = MARKETING_INTAKE_FIELDS[st.service];
+  const toConfirm = Object.keys(st.prefilled ?? {});
+  if (toConfirm.length > 0) out.push("already known, still to be "
+    + "confirmed or corrected by the client in one short line (then "
+    + `record it): ${toConfirm.join(", ")}`);
   if (need.site && marketingChatScenario(st) === "upgrade"
     && st.study === null) {
     out.push("an upgrade needs the survey of the client's site");

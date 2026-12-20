@@ -10,7 +10,7 @@ import { viewChat } from "../../../server/chat";
 import { requireClientPerson } from "../../../server/seat";
 import { signupWorld } from "../../../server/signup";
 import {
-  confirmChat, handOverChat, sendChat, startChat, uploadChat,
+  approveChat, confirmChat, handOverChat, sendChat, startChat, uploadChat,
 } from "./actions";
 
 export const generateMetadata = pageTitle("clientChat");
@@ -69,6 +69,9 @@ export default async function Chat({ searchParams }: {
             <Button type="submit">{t("upload")}</Button>
           </form>
         </details></Card> : null}
+      {view.status === "open" && view.ready ? <form action={approveChat}>
+        <Button type="submit" data-testid="approve">{t("approve")}
+        </Button></form> : null}
       {view.status === "open" && view.ready ? <form action={confirmChat}
         className="grid gap-2">
         <Input name="text" dir="auto" maxLength={40} required

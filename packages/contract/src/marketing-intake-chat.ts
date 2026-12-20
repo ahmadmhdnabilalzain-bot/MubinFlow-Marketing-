@@ -95,6 +95,11 @@ export const MarketingIntakeChatState = z.strictObject({
   scenario: MarketingIntakeScenario.nullable(),
   turns: z.array(Turn).max(500),
   floor: z.record(marketingData(40), At),
+  /** Answers already known, put in `floor` before the client spoke and
+   * still to be confirmed or corrected by the client: field -> where it
+   * came from. A field leaves this list when the client answers it. */
+  prefilled: z.record(marketingData(40), z.enum(["sign-up",
+    "site-study"])).optional(),
   /** Reference sites the client named, with what they like (4pj). */
   benchmarks: z.array(MarketingBenchmark).max(5).default([]),
   /** The style direction the client picked when it named no sites. */
