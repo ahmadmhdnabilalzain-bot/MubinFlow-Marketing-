@@ -1,5 +1,22 @@
 # Handover
 
+## Latest (20 December 2026, 00:50 UTC)
+
+- Paid preview run 2 (`lab/w-site-mubinflow/preview/run2.txt`, USD
+  2.53): 0 of 5 passed. Councils 1, 3, 4, 5 got images but the judge
+  was refused (am-35: the judge seam had no order context, so the
+  hold saw no order); council-2's prompt was 4031 of 4000 chars twice
+  (am-37). The preflight never checked the hold (am-36). All three
+  fixed and tested (local commit); preflight 5 of 5 on the real order.
+- The lead looked at the four unjudged images: right format, but they
+  are not shown to the owner as passed (4nt). Waiting on the owner's
+  yes for one more paid run.
+- Not pushed: tools/ledger-map.test.mjs (4mx) fails by date: 15 debts
+  (4ne 4nf 4nj 4nk 4nm 4nn 4nr 4nz 4oa 4ox 4pk 4pu 4px 4ol 4py) were
+  due 2026-12-19 and cannot be moved (added + 2). They must be
+  enforced before any push; asked the owner before starting.
+- fal key added as a network secret on this account's Default env.
+
 ## START HERE (19 December 2026, 15:20 UTC: move to another account)
 
 The owner is moving to another Claude account. Continue the mubinflow.ae

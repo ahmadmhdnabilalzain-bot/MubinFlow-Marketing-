@@ -2,6 +2,7 @@
 // concept-preview` through the real command, then `show` and `go`. The
 // writer, the image call and the judge are fakes; the order, the gates
 // of the flow, the sheet and the go are the real ones.
+import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -17,7 +18,10 @@ import {
 import { makerSession, scriptedAsk } from './lib/concept-testkit.mjs';
 import { previewed } from './lib/preview-flowkit.mjs';
 import { PNG, verdict } from './lib/preview-testkit.mjs';
-import { jobDir, nowUae } from './lib/usage.mjs';
+import {
+  jobDir, nowUae, usageContext, writeOrderId,
+} from './lib/usage.mjs';
+import { assertJudgingOpen } from './lib/judging-hold.mjs';
 
 const deps = { read, write, needsOf, refusals };
 const quiet = (fn) => {
@@ -273,4 +277,58 @@ test('am-34: RECORDED and the record count every usage line of the '
     === 'concept-preview');
   assert.equal(rec.costUsd, 2.2);
   assert.equal(read(rec.files[0]).body.costUsd, 2.2);
+});
+
+/** Runs `fn` with MF_JUDGING_HOLD_FILE a held file; `allow` the order. */
+async function withHold(order, allow, fn) {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'hold-')),
+    'hold.json');
+  const entry = { order, lifted_by: 'owner', date: '2026-12-18',
+    ledger: '4pq' };
+  fs.writeFileSync(file, JSON.stringify({ held: true, needs: [],
+    allow: allow ? [entry] : [] }));
+  const was = process.env.MF_JUDGING_HOLD_FILE;
+  process.env.MF_JUDGING_HOLD_FILE = file;
+  try { return await fn(); } finally {
+    if (was === undefined) delete process.env.MF_JUDGING_HOLD_FILE;
+    else process.env.MF_JUDGING_HOLD_FILE = was;
+  }
+}
+
+test('am-35: the judge seat runs inside the run\'s usage context, so '
+  + 'the judging hold finds the order', async () => {
+  const f = await filed('previews-judge-order');
+  const order = read(f.w.file);
+  order.spend = RULE;
+  write(f.w.file, order);
+  writeOrderId(jobDir(f.w.jobs, f.w.o['job-number']), order.orderId);
+  const k = fakes(f.ids);
+  const seen = [];
+  const floorGate = async () => {
+    seen.push(usageContext().step);
+    assertJudgingOpen('the picture judge');
+    return verdict('pass', 1);
+  };
+  const pv = await withHold(order.orderId, true, () => realMake(f, k,
+    { floor: undefined, floorGate }));
+  assert.equal(seen.length, 5, pv.out);
+  assert.deepEqual([...new Set(seen)], ['concept-preview']);
+  assert.doesNotMatch(pv.out, /judging is held/);
+});
+
+test('am-36: preflight holds every concept while judging is held for '
+  + 'the order, and passes once the owner lifted it', async () => {
+  const f = await filed('previews-hold');
+  const order = read(f.w.file);
+  order.spend = RULE;
+  write(f.w.file, order);
+  writeOrderId(jobDir(f.w.jobs, f.w.o['job-number']), order.orderId);
+  const pre = () => run('make', f.w.file, 'concept-preview', { ...f.w.o,
+    model: 'claude-sonnet-5-5', preflight: true, 'screens-dir': f.shots },
+  { wordmark: f.wordmark });
+  const held = await withHold(order.orderId, false, pre);
+  assert.match(held.out, /judging is held for this order \(4oj, 4ok\)/);
+  assert.match(held.out, /PREFLIGHT concept-preview: 0 of 5 ready/);
+  const ok = await withHold(order.orderId, true, pre);
+  assert.match(ok.out, /PREFLIGHT concept-preview: 5 of 5 ready/);
 });

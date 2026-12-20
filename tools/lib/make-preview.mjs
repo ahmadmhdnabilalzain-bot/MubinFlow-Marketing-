@@ -17,7 +17,7 @@ import { dirOf, json, logEvent, refuse, rel, uae } from './make-util.mjs';
 import { limitsOf } from './spend-rule.mjs';
 import { jobDir, readUsage, withUsage } from './usage.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
-import { WRITER, writerModel, writerTask } from './preview-prompt.mjs';
+import { JUDGE, WRITER, writerModel, writerTask } from './preview-prompt.mjs';
 import { imageSeam, previewOne } from './preview-run.mjs';
 import {
   PREVIEW, recordOf, supersedePreview, tmpDir,
@@ -39,10 +39,12 @@ export function seamsOf(order, opts, deps) {
   const ask = deps.ask ?? ((r) => meter(WRITER, () => claudeAsk(r)));
   const image = deps.image ?? ((a) => meter(WRITER, () => imageSeam({
     client: order.orderId })(a)));
-  const floor = deps.floor ?? (async (a) => (await import(
-    '../floor-gate.mjs')).floorVerdict({ kind: 'pictures', job: a.job,
-    subject: a.subject, sector: a.sector, round: a.round, ours: a.ours,
-    concept: a.concept, out: a.out }));
+  const gate = deps.floorGate ?? (async (a) => (await import(
+    '../floor-gate.mjs')).floorVerdict(a));
+  // The judge's seat, metered: its context names the order (am-35).
+  const floor = deps.floor ?? ((a) => meter(JUDGE, () => gate({
+    kind: 'pictures', job: a.job, subject: a.subject, sector: a.sector,
+    round: a.round, ours: a.ours, concept: a.concept, out: a.out })));
   return { model, one: deps.previewOne ?? previewOne,
     d: { ask, image, floor } };
 }

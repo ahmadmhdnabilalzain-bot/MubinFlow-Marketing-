@@ -9,8 +9,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { copyScreens, screenFaults, screensOf } from './preview-screens.mjs';
 import { noWordmarkReason, wordmarkFor } from './preview-image.mjs';
-import { capRefusal } from './usage.mjs';
-import { WRITER } from './preview-prompt.mjs';
+import { capRefusal, withUsage } from './usage.mjs';
+import { assertJudgingOpen } from './judging-hold.mjs';
+import { JUDGE, WRITER } from './preview-prompt.mjs';
 
 const SEATS = ['generation-specialist', 'creative-director'];
 
@@ -40,6 +41,20 @@ export function gatewayFaults(i) {
       why}`);
 }
 
+/** The reason the owner's judging hold would refuse the judge, asked
+ * inside the usage context the run's judge has (job, step, root), which
+ * names the order; [] when judging is open for it (am-36). */
+export function holdFaults(i) {
+  const ctx = { job: i.job, step: 'concept-preview', role: JUDGE,
+    root: i.jobsRoot, spend: i.order?.spend };
+  try { withUsage(ctx, () => assertJudgingOpen('the picture judge')); }
+  catch (e) {
+    return [`judging is held for this order (4oj, 4ok): ${String(e.message)
+      .slice(0, 240)}`];
+  }
+  return [];
+}
+
 /** One concept's free preflight: { reasons, screens, logo }; no reasons
  * means ready. `i`: { order, opts, root, wordmark }. */
 export function preflightOne(c, i) {
@@ -55,7 +70,8 @@ export function preflightOne(c, i) {
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   const wm = wordmarkFor(c, i);
   if (!wm) reasons.push(noWordmarkReason(c));
-  reasons.push(...seatFaults(i.root), ...gatewayFaults(i));
+  reasons.push(...seatFaults(i.root), ...gatewayFaults(i),
+    ...holdFaults(i));
   return { reasons, screens: sc.found.length,
     logo: wm ? path.basename(wm) : '' };
 }

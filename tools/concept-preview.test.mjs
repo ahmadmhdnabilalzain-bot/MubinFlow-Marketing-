@@ -13,6 +13,7 @@ import { register } from 'tsx/esm/api';
 import {
   conceptText, promptFaults, writerTask,
 } from './lib/preview-prompt.mjs';
+import { targetOf } from './lib/preview-prompt.mjs';
 import { previewOne } from './lib/preview-run.mjs';
 import { preflightOne } from './lib/preview-preflight.mjs';
 import { makeImage, wordmarkPng, wordmarkFile } from './lib/preview-image.mjs';
@@ -418,4 +419,19 @@ test('am-34: the estimate prices the writer on the real task, its '
     * 1000 + r['anthropic/claude-opus-5-5:out'].micros * 1500) / 1e6);
   assert.ok(big.writer > small.writer);
   assert.equal(big.worst, 5 * 2 * (2 * big.writer + big.image + big.judge));
+});
+
+test('am-37: the writer is asked for 90% of the limit, the gate keeps '
+  + 'the limit, and a length refusal says how much to cut', () => {
+  const t = writerTask({ concept: concept(), shared: 's', context: 'c',
+    refs: [], limit: 4000, fix: [] });
+  assert.equal(targetOf(4000), 3600);
+  assert.match(t, /within 3600 characters/);
+  assert.deepEqual(faults('x'.repeat(4000)).filter((f) => /limit is/
+    .test(f)), []);
+  const over = faults(prompt('y'.repeat(4100))).find((f) => /limit is/
+    .test(f));
+  assert.match(over, /the limit is 4000: cut at least \d+ characters/);
+  const n = Number(/cut at least (\d+)/.exec(over)[1]);
+  assert.equal(prompt('y'.repeat(4100)).length - n, 3600);
 });

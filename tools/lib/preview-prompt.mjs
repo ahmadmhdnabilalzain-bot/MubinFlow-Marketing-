@@ -15,6 +15,11 @@ import { producedFaults } from './make-facts.mjs';
 import { DESIGN_NOTE, NAMES_NOTE } from './make-concept.mjs';
 
 export const WRITER = 'generation-specialist';
+/** The judge's seat (LEDGER 4qf): it reads each image. */
+export const JUDGE = 'creative-director';
+/** The length the writer is asked for: 90% of the hard limit, so a
+ * small overshoot still stands (am-37); the gate keeps the hard limit. */
+export const targetOf = (limit) => Math.floor(limit * 0.9);
 /** Arabic, Supplement, Extended-A, Presentation Forms A and B. */
 export const ARABIC = new RegExp('[\\u0600-\\u06FF\\u0750-\\u077F'
   + '\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]');
@@ -77,14 +82,15 @@ const RULES = [
   + 'or invented.',
   'Our own words never use the word "AI". State no figure, claim, '
   + 'product, status or page that the signed facts do not give.',
-  'Keep the prompt within %LIMIT% characters.',
+  'Keep the prompt within %LIMIT% characters; shorter is better.',
 ];
 
 /** The task for one concept. `i`: { concept, shared, context, refs
  * (labels), limit, fix (reasons from the gates or the judge) }. */
 export function writerTask(i) {
   const draft = i.concept.pagePicture?.prompt;
-  const rules = RULES.join('\n- ').replace('%LIMIT%', String(i.limit));
+  const rules = RULES.join('\n- ').replace('%LIMIT%',
+    String(targetOf(i.limit)));
   const palette = (i.concept.palette ?? []).map((h) => `#${h}`).join(' ');
   const back = i.fix?.length ? `\n\nYour last prompt went back. Fix every `
     + `one of these and answer with the whole prompt again:\n${
@@ -158,6 +164,7 @@ export function promptFaults(i) {
     .map((x) => x.replace(/^concept [^:]+: /, '')));
   out.push(...producedFaults(i.m, i.order, p));
   if (p.length > i.limit) out.push(`the prompt is ${p.length} characters; `
-    + `the limit is ${i.limit}`);
+    + `the limit is ${i.limit}: cut at least ${p.length - targetOf(
+      i.limit)} characters`);
   return out;
 }

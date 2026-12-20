@@ -9,19 +9,20 @@
         "outcome": "held",
         "rounds": 1,
         "reasons": [
-          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+          "the call failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold)"
         ],
         "costUsd": 0
       },
       {
         "concept": "council-2",
         "headline": "Live means live",
+        "prompt": "docs/concept-preview/council-2/prompt.txt",
         "outcome": "held",
-        "rounds": 1,
         "reasons": [
-          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+          "the prompt is 4031 characters; the limit is 4000"
         ],
-        "costUsd": 0
+        "rounds": 1,
+        "costUsd": 0.7917
       },
       {
         "concept": "council-3",
@@ -29,7 +30,7 @@
         "outcome": "held",
         "rounds": 1,
         "reasons": [
-          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+          "the call failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold)"
         ],
         "costUsd": 0
       },
@@ -39,7 +40,7 @@
         "outcome": "held",
         "rounds": 1,
         "reasons": [
-          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+          "the call failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold)"
         ],
         "costUsd": 0
       },
@@ -49,11 +50,11 @@
         "outcome": "held",
         "rounds": 1,
         "reasons": [
-          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+          "the call failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold)"
         ],
         "costUsd": 0
       }
     ],
-    "costUsd": 0
+    "costUsd": 2.5268
   }
 }

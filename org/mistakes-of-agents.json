@@ -684,6 +684,64 @@
     "file": "tools/concept-preview-flow.test.mjs",
     "name": "am-34:"
    }
+  },
+  {
+   "id": "am-35",
+   "seen": "2026-12-20",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "The picture judge was refused (judging held, no order ",
+    "named): its seam ran outside the run's usage context. It now ",
+    "runs in the creative director's seat, metered like the others."
+   ],
+   "fix": [
+    "tools/lib/make-preview.mjs",
+    "tools/lib/preview-prompt.mjs",
+    "tools/concept-preview-flow.test.mjs"
+   ],
+   "test": {
+    "file": "tools/concept-preview-flow.test.mjs",
+    "name": "am-35:"
+   }
+  },
+  {
+   "id": "am-36",
+   "seen": "2026-12-20",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "The free preflight said 5 of 5 ready though the owner's ",
+    "judging hold would refuse the judge. It now asks the hold ",
+    "itself, in the run's context, and holds the concept."
+   ],
+   "fix": [
+    "tools/lib/preview-preflight.mjs",
+    "tools/concept-preview-flow.test.mjs"
+   ],
+   "test": {
+    "file": "tools/concept-preview-flow.test.mjs",
+    "name": "am-36:"
+   }
+  },
+  {
+   "id": "am-37",
+   "seen": "2026-12-20",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "The writer overshot the 4000-character limit twice (8248, ",
+    "then 4031). It is now asked for 90% of the limit, the gate ",
+    "keeps the hard limit, and a length refusal says how much to cut."
+   ],
+   "fix": [
+    "tools/lib/preview-prompt.mjs",
+    "tools/concept-preview.test.mjs"
+   ],
+   "test": {
+    "file": "tools/concept-preview.test.mjs",
+    "name": "am-37:"
+   }
   }
  ]
 }
