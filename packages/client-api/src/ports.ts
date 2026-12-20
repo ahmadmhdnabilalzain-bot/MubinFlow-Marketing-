@@ -94,7 +94,7 @@ export type ConceptsRead = { order: string; job: string | null;
   concepts: { id: string; headline: { en: string; ar: string };
     image: string }[];
   pick: { concept: string; comments: string; at: string;
-    by: string } | null };
+    by: string; changeUntil: string; secondsLeft: number } | null };
 export type BriefRead = { state: "none" | "drafting" | "ready"
   | "approved"; make: string[]; pages: string[]; languages: string[];
   vision: string; approvedAt: string | null };

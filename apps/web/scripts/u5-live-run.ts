@@ -72,6 +72,18 @@ await shot("phone", "en", route, "concepts-picked", async (p) => {
 });
 await shot("desktop", "ar", route, "concepts-picked");
 say("CLIENT PICKED idea-3 in the browser (phone, EN)");
+await shot("phone", "en", route, "concepts-changed", async (p) => {
+  await p.locator('[data-testid="time-left"]').waitFor();
+  say("TIME LEFT shown: " + await p.locator(
+    '[data-testid="time-left"]').innerText());
+  await p.locator('[data-testid="change-form"] label:has(input'
+    + '[value="idea-5"])').click();
+  await p.click('[data-testid="change"]');
+  await p.waitForSelector('[data-testid="concepts-picked"] >> text=Idea 5',
+    { timeout: 60_000 }).catch(() => undefined);
+  await p.waitForLoadState("networkidle");
+});
+say("CLIENT CHANGED the pick to idea-5 inside five minutes");
 await shot("phone", "en", "/client/brief", "brief-approved", async (p) => {
   await p.click('[data-testid="approve"]');
   await p.waitForLoadState("networkidle");

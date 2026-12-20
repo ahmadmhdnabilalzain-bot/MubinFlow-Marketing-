@@ -1269,8 +1269,11 @@
     "asked": "We are drawing them now. They appear here when ready.",
     "errUnpaid": "Your ideas start once the order is paid.",
     "errAsked": "You already asked for a new set on this order.",
-    "lock": "Your pick is final. Later changes stay within this idea.",
-    "locked": "This idea is locked. Changes from here stay within it."
+    "lock": "You can change your pick for 5 minutes. Then it is final.",
+    "locked": "Your concept is locked. Changes stay within it.",
+    "changeLeft": "You can still change your pick: {time} left.",
+    "change": "Change my pick",
+    "errLocked": "Your concept is locked. Changes stay within it."
   },
   "appBrief": {
     "title": "Your brief",
@@ -1287,7 +1290,8 @@
     "toChat": "Go to the chat",
     "noneTitle": "No brief yet",
     "none": "Start the chat and we will write your brief together.",
-    "err": "That could not be approved now. Open the chat and try again."  },
+    "err": "That could not be approved now. Open the chat and try again."
+  },
   "app": {
     "skip": "Skip to the content",
     "home": {

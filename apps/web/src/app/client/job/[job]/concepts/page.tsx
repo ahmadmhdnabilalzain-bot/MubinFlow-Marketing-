@@ -26,13 +26,15 @@ export default async function Concepts({ params, searchParams }: {
     {q["e"] ? <p role="alert" className="app-t-small mt-3 text-app-bad"
       data-testid="concepts-error">{t(q["e"] === "already-picked"
         ? "errAlready" : q["e"] === "unpaid" ? "errUnpaid"
-          : q["e"] === "already-asked" ? "errAsked" : "errOther")}</p> : null}
+          : q["e"] === "already-asked" ? "errAsked"
+            : q["e"] === "locked" ? "errLocked" : "errOther")}</p> : null}
     {v?.more === "asked" ? <EmptyState className="mt-6"
       icon={<Images size={20} />} title={t("askedTitle")}
       body={t("asked")} /> : !v || v.concepts.length === 0
       ? <EmptyState className="mt-6"
         icon={<Images size={20} />} title={t("noneTitle")}
-        body={t("none")} /> : v.pick ? <Picked t={t} ar={ar} v={v} />
+        body={t("none")} /> : v.pick ? <Picked t={t} ar={ar} v={v}
+          job={job} />
       : <form action={pickAction} className="mt-6 grid gap-6"
         data-testid="concepts-form">
         <input type="hidden" name="job" value={job} />
@@ -91,7 +93,7 @@ export default async function Concepts({ params, searchParams }: {
 }
 
 type T = Awaited<ReturnType<typeof getTranslations>>;
-function Picked({ t, ar, v }: { t: T; ar: boolean;
+function Picked({ t, ar, v, job }: { t: T; ar: boolean; job: string;
   v: NonNullable<Awaited<ReturnType<typeof conceptsOf>> extends
     infer R ? R extends { ok: true; value: infer V } ? V : never : never> }) {
   const c = v.concepts.find((x) => x.id === v.pick!.concept)!;
@@ -109,7 +111,35 @@ function Picked({ t, ar, v }: { t: T; ar: boolean;
       {v.pick!.comments ? <p dir="auto" className="app-t-body">
         <Badge>{t("yourWords")}</Badge> {v.pick!.comments}</p> : null}
       <p className="app-t-small">{t("next")}</p>
-      <p className="app-t-small" data-testid="locked">{t("locked")}</p>
+      {v.pick!.secondsLeft > 0 ? <ChangeForm t={t} v={v} job={job} />
+        : <p className="app-t-small" data-testid="locked">
+          {t("locked")}</p>}
     </div>
   </div>;
+}
+
+type V = Parameters<typeof Picked>[0]["v"];
+const clockOf = (s: number) => `${Math.floor(s / 60)}:${String(s % 60)
+  .padStart(2, "0")}`;
+
+/** For five minutes after the pick the client may take another idea of
+ * the same set (LEDGER 4rn); the time left is from our clock. */
+function ChangeForm({ t, v, job }: { t: T; v: V; job: string }) {
+  const left = v.pick!.secondsLeft;
+  return <form action={pickAction} className="mt-2 grid gap-3"
+    data-testid="change-form">
+    <input type="hidden" name="job" value={job} />
+    <p className="app-t-small" data-testid="time-left"><bdi>
+      {t("changeLeft", { time: clockOf(left) })}</bdi></p>
+    <div className="grid gap-2">
+      {v.concepts.filter((c) => c.id !== v.pick!.concept).map((c) =>
+        <label key={c.id} className={"app-t-body flex min-h-11 "
+          + "cursor-pointer items-center gap-2"}>
+          <input type="radio" name="concept" value={c.id} required />
+          {t("concept", { n: v.concepts.findIndex((x) => x.id === c.id)
+            + 1 })}</label>)}
+    </div>
+    <Button type="submit" variant="secondary" data-testid="change">
+      {t("change")}</Button>
+  </form>;
 }

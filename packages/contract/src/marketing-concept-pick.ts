@@ -24,6 +24,14 @@ export const MarketingConceptPick = z.strictObject({
   comments: z.string().max(600),
   by: z.strictObject({ name: text(1, 80),
     role: z.enum(["client", "owner"]) }),
+  /** When the pick was first made, and when it locks: five minutes on
+   * (LEDGER 4rn). The client may change it to another concept of the
+   * set until then; no work on the concept starts before `lockedAt`. */
+  firstAt: Timestamp,
+  lockedAt: Timestamp,
+  /** How many times it was changed inside the five minutes. */
+  changes: z.number().int().min(0),
+  /** When this pick was made (the first, or the last change). */
   at: Timestamp,
 }).superRefine((r, ctx) => {
   if (r.order[0] !== r.pick) {
