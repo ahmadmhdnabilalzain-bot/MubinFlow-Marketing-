@@ -25,6 +25,7 @@ import { briefFaults, producedFaults } from './make-facts.mjs';
 import { makeConcept } from './make-concept-run.mjs';
 import { councilOf } from './make-concept-council.mjs';
 import { makePreview } from './make-preview.mjs';
+import { guidelinesOf } from './website-steps.mjs';
 import { escalation, heldWhy } from './make-escalate.mjs';
 import { trailOf } from './approval-gate.mjs';
 
@@ -257,7 +258,8 @@ function baseOf(order, opts, deps, artifact) {
 export async function makeCommand(fileName, artifact, opts, deps) {
   // the pre-make gate (4tp, 4tr): before the order is read or a model asked
   const gate = premake({ kind: artifact, madeBy: 'agent-flow', inputs: [],
-    prompt: '' }, { config: deps.premake });
+    prompt: '', checklist: guidelinesOf(deps.premake).files },
+  { config: deps.premake });
   if (gate.length) return refuse(gate.map((r) => `${r.rule}: ${r.why}`));
   const order = deps.read(fileName);
   const life = lifeOf(artifact, order, deps);

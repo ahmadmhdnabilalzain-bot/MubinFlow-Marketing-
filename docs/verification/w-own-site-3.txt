@@ -25,3 +25,19 @@ Preview step
      ui-bans-2.md, ui-bans-3.md (requiredGuidelines).
 - No model, image or judge call was made. Spend: USD 0.
 - No concept was made or judged; no mark, no picture path.
+
+Update after the lead's reply (pause lifted in 4vp, merged)
+- Pause: org/pre-make.json open; pinning tests updated (pre-make,
+  social-pictures, website-steps): 37+ pass; the pause stays proven by
+  planted files.
+- Checklist: the concept-preview gate call now lists the guideline files
+  (visual-flow-make.mjs) and the writer is handed their text
+  (make-preview.mjs). That refusal is gone.
+- Preflight with MF_JOBS_ROOT=jobs is still REFUSED by the flow itself
+  (run4-preflight.txt): held-by-read-back (client has not confirmed),
+  unpaid-order (4re, no verified Stripe event on the order), and
+  make-needs (no filed website-concept record on the order file at
+  HEAD). These are order states, not tools; clearing them by hand would
+  be a side door (4lc). No paid call made. Spend: USD 0.
+- tools/concept-preview-flow.test.mjs "speed: concepts run
+  concurrently" fails with or without my change (took 8.8 s here).

@@ -262,6 +262,8 @@ const needed = (o) => o?.readBackRequired === true
  * removing the flag frees nothing); a stand-in order never does. */
 export function readBackHolds(order, step) {
   if (FREE_STEPS.includes(step)) return [];
+  // 4lm: our own site's recorded stand-in brief replaces the chat
+  if (order?.ownSite === true && order?.standIn?.file) return [];
   const r = order?.readBack;
   if (!r) {
     return needed(order) ? [`held-by-read-back: no `
