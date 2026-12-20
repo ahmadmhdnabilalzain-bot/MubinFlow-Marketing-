@@ -1,0 +1,251 @@
+{
+ "version": 1,
+ "subject": "client:logo",
+ "textHash": [
+  "9a450614fd4c660770534cd3d661baca43d38da020216e8b8219",
+  "d40e1acfa176"
+ ],
+ "lines": [
+  {
+   "id": "client.logo.msg.concept",
+   "ar": [
+    "مفهوم الشعار {n} جاهز للاطّلاع. افتحه لاختياره أو ",
+    "أخبرنا بما تودّ تغييره."
+   ],
+   "en": [
+    "Logo concept {n} is ready to look at. Open it to ",
+    "pick it, or tell us what you would change."
+   ]
+  },
+  {
+   "id": "client.logo.msg.card",
+   "ar": [
+    "مسوّدة بطاقة العمل {n} جاهزة للاطّلاع. افتحها ",
+    "لاعتمادها أو أخبرنا بما نغيّره."
+   ],
+   "en": [
+    "Business card draft {n} is ready to look at. Open ",
+    "it to approve it or tell us what to change."
+   ]
+  },
+  {
+   "id": "client.logo.msg.reminder",
+   "ar": [
+    "حقيبة شعارك بانتظارك. افتحها لاعتمادها أو أخبرنا ",
+    "بما نغيّره. إن لم نسمع منك شيئًا فسنعدّها معتمدة ",
+    "عند بلوغ {hours} ساعة."
+   ],
+   "en": [
+    "Your logo kit is waiting for you. Open it to ",
+    "approve it or tell us what to change. If we hear ",
+    "nothing, we will treat it as approved at the ",
+    "{hours}-hour mark."
+   ]
+  },
+  {
+   "id": "client.logo.msg.reminder-regulated",
+   "ar": [
+    "حقيبة شعارك بانتظارك. افتحها لاعتمادها أو أخبرنا ",
+    "بما نغيّره. لن نعدّ سكوتك موافقة: حقيبتك تنتظر ",
+    "جوابك."
+   ],
+   "en": [
+    "Your logo kit is waiting for you. Open it to ",
+    "approve it or tell us what to change. We will not ",
+    "treat silence as approval: your kit waits for your ",
+    "answer."
+   ]
+  },
+  {
+   "id": "client.logo.msg.silence",
+   "ar": [
+    "لم نسمع منك شيئًا طوال {hours} ساعة، فعددنا حقيبة ",
+    "شعارك معتمدة وسنسلّمها الآن."
+   ],
+   "en": [
+    "We heard nothing for {hours} hours, so we have ",
+    "treated your logo kit as approved and will deliver ",
+    "it now."
+   ]
+  },
+  {
+   "id": "client.logo.msg.revising",
+   "ar": [
+    "نعمل الآن على التعديل الذي طلبته، وسنرسل لك النسخة ",
+    "الجديدة لتطّلع عليها."
+   ],
+   "en": [
+    "We are making the change you asked for. You will ",
+    "get the new version to look at."
+   ]
+  },
+  {
+   "id": "client.logo.msg.revision-used",
+   "ar": [
+    "استُخدمت جولتا التعديل لهذه القطعة. أي تعديل آخر ",
+    "يُعدّ قطعة جديدة: أخبرنا إن رغبت بها."
+   ],
+   "en": [
+    "Your two revision rounds for this piece are used. ",
+    "Another change would be a new piece: tell us if you ",
+    "want one."
+   ]
+  },
+  {
+   "id": "client.logo.msg.pick-locked",
+   "ar": [
+    "يمكنك تغيير اختيارك خلال {minutes} دقائق. بعدها ",
+    "يُقفل الاختيار ونبدأ العمل على حقيبتك."
+   ],
+   "en": [
+    "You can change your pick for {minutes} minutes. ",
+    "After that it is locked and we start on your kit."
+   ]
+  },
+  {
+   "id": "client.logo.msg.delivery",
+   "ar": [
+    "حقيبة شعارك جاهزة للتنزيل. تضمّ شعارك وبطاقات العمل ",
+    "وتوقيع البريد وملف الختم ودليلين لمسجّل النطاق ",
+    "والاستضافة."
+   ],
+   "en": [
+    "Your logo kit is ready to download. It holds your ",
+    "logo, business cards, email signature, stamp ",
+    "artwork and guides for your domain registrar and ",
+    "host."
+   ]
+  },
+  {
+   "id": "client.logo.msg.working",
+   "ar": "نعمل الآن على {what}. توقّع وصوله بحلول {by}.",
+   "en": "We are now working on {what}. Expect it by {by}."
+  },
+  {
+   "id": "client.logo.msg.needs-you",
+   "ar": [
+    "دورك الآن: يرجى {step}. نواصل العمل خلال يوم من ",
+    "ردّك ونتوقع الانتهاء بحلول {by}."
+   ],
+   "en": [
+    "Your turn: please {step}. We carry on within a day ",
+    "of your reply, and expect to finish by {by}."
+   ]
+  },
+  {
+   "id": "client.logo.msg.finished",
+   "ar": "حقيبة شعارك مكتملة. شكرًا لتعاملك معنا.",
+   "en": [
+    "Your logo kit is complete. Thank you for working ",
+    "with us."
+   ]
+  },
+  {
+   "id": "client.logo.ask.default",
+   "ar": "اتخاذ الخطوة التالية",
+   "en": "take the next step"
+  },
+  {
+   "id": "client.logo.ask.intake",
+   "ar": "إخبارنا عن نشاطك في المحادثة القصيرة",
+   "en": "tell us about your business in the short chat"
+  },
+  {
+   "id": "client.logo.ask.brief-confirm",
+   "ar": "قراءة ملخص طلبك وتأكيده",
+   "en": "read your brief and confirm it"
+  },
+  {
+   "id": "client.logo.ask.payment",
+   "ar": "الدفع كاملًا ليبدأ العمل على التصميم",
+   "en": "pay in full, so the design work can start"
+  },
+  {
+   "id": "client.logo.ask.pick",
+   "ar": "اختيار مفهوم الشعار الذي يعجبك أكثر",
+   "en": "choose the logo concept you like best"
+  },
+  {
+   "id": "client.logo.ask.review",
+   "ar": "اعتماد حقيبة شعارك أو إخبارنا بما نغيّره",
+   "en": "approve your logo kit, or tell us what to change"
+  },
+  {
+   "id": "client.logo.auto.default",
+   "ar": "حقيبة شعارك",
+   "en": "your logo kit"
+  },
+  {
+   "id": "client.logo.auto.routes",
+   "ar": "مفاهيم شعارك",
+   "en": "your logo concepts"
+  },
+  {
+   "id": "client.logo.auto.routes-more",
+   "ar": "خمسة مفاهيم إضافية للشعار",
+   "en": "five more logo concepts"
+  },
+  {
+   "id": "client.logo.auto.adjust",
+   "ar": "تعديل المفهوم الذي اخترته",
+   "en": "the change to the concept you chose"
+  },
+  {
+   "id": "client.logo.auto.revise",
+   "ar": "التعديل الذي طلبته",
+   "en": "the change you asked for"
+  },
+  {
+   "id": "client.logo.auto.fix",
+   "ar": "تصحيح بياناتك",
+   "en": "the correction to your details"
+  },
+  {
+   "id": "client.logo.auto.kit",
+   "ar": "شعارك وبطاقات العمل والتوقيع والختم",
+   "en": "your logo, business cards, signature and stamp"
+  },
+  {
+   "id": "client.logo.auto.kit-gates",
+   "ar": "فحوصات حقيبتك",
+   "en": "the checks on your kit"
+  },
+  {
+   "id": "client.logo.auto.approval",
+   "ar": "الفحص الأخير لحقيبتك",
+   "en": "the final check of your kit"
+  },
+  {
+   "id": "client.logo.auto.delivery",
+   "ar": "الملف المضغوط الذي يضم أدلتك",
+   "en": "the zip with your guides"
+  }
+ ],
+ "date": "2026-12-20T22:09:40.111Z",
+ "verdict": "held",
+ "heldBecause": "the languagetool checker did not run",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "9a450614fd4c660770534cd3d661baca43d38da020216e8b8219",
+    "d40e1acfa176"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": false,
+     "why": "fetch failed",
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": []
+  }
+ ]
+}
