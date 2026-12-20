@@ -17,6 +17,7 @@
     "@payroll/engine": "workspace:*",
     "@payroll/marketing": "workspace:*",
     "@payroll/marketing-arabic-gate": "workspace:*",
+    "@payroll/marketing-client-api": "workspace:*",
     "@payroll/marketing-domain-connect": "workspace:*",
     "@payroll/marketing-host-file": "workspace:*",
     "@payroll/marketing-host-prod": "workspace:*",

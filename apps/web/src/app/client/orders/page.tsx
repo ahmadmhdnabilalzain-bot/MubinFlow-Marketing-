@@ -7,6 +7,9 @@ import { PricedLines } from "../../../components/client/priced";
 import { Badge } from "../../../components/ui/badge";
 import { Empty } from "../../../components/states/empty";
 import { Card } from "../../../components/ui/card";
+import { orders as ordersRoute, type Orders as ApiOrders }
+  from "@payroll/marketing-client-api";
+import { readApi } from "../../../server/api-call";
 import { moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
@@ -24,9 +27,19 @@ export default async function Orders() {
   const n = await getTranslations("me.tier.name");
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
+  const listed = await readApi<ApiOrders>(ordersRoute, seat);
+  if (!listed.ok) {
+    return <Refusal code={listed.code} message={listed.message} />;
+  }
+  // the list and the stage come through the API; the priced lines
+  // and invoices are the payment side, which the API does not carry
   const r = await moneyOf(seat, seat.client);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
-  const { orders, invoices } = r.value;
+  const { invoices } = r.value;
+  const orders = listed.value.orders.flatMap((l) => {
+    const priced = r.value.orders.find((o) => o.id === l.id);
+    return priced ? [{ ...priced, stage: l.stage }] : [];
+  });
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="rise">
     <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>

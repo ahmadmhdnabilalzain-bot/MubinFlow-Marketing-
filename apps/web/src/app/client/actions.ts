@@ -10,6 +10,7 @@ import { POSTING } from "../../lib/platforms";
 import { marketingRequestRevision } from
   "@payroll/marketing/marketing";
 import { composeNotes, parseNotes } from "../../server/data/mine-notes";
+import { saveAnswersOf } from "../../server/data/mine-answers";
 import { helpRaise } from "../../server/data/help";
 import { kit } from "../../server/host";
 import { requireClientPerson } from "../../server/seat";
@@ -91,18 +92,13 @@ async function readNotes(client: string) {
 
 /** The answers to the questions for the client, kept in the intake. */
 export async function saveAnswers(f: FormData) {
-  const { seat, s, base } = await seatOf();
-  const to = "/client/questions";
-  const held = await readNotes(seat.client);
-  const answers = { ...held.answers };
+  const { seat } = await seatOf();
+  const changes: Record<string, string> = {};
   for (const [k, v] of f.entries()) {
-    if (!k.startsWith("q:") || typeof v !== "string") continue;
-    const field = k.slice(2);
-    if (!/^[a-zA-Z0-9_.-]{1,120}$/.test(field)) continue;
-    if (v.trim() === "") delete answers[field]; else answers[field] = v;
+    if (k.startsWith("q:") && typeof v === "string") changes[k.slice(2)] = v;
   }
-  const notesData = composeNotes({ ...held, answers });
-  back(to, await s.intake.saveDetails({ ...base, notesData }));
+  back("/client/questions",
+    await saveAnswersOf(seat, seat.client, changes));
 }
 
 /** Step 3: the platforms ticked, each with the account's address. */
