@@ -14,7 +14,7 @@ const hosts = Object.entries(PAID_HOSTS).filter(([, p]) =>
 const MODEL_HOST = new RegExp(hosts.join("|"));
 const RAW_FETCH = /(?<![.\w])fetch\(/;
 const DOOR = /gated(Fetch|Http)\b/;
-const CARRIES = /withKnowledge\(|\bk\.text\b|\.\.\.k\b/;
+const CARRIES = /withKnowledge\(|knowledgeSystem\(|\bk\.text\b|\.\.\.k\b/;
 const CMD = /(?<![.\w])gatedCommand\(/;
 const SPAWN = /(?<![.\w])spawnClaude\(/;
 

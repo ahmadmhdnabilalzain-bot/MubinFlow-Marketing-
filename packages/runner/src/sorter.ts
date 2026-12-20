@@ -13,6 +13,7 @@ import type {
 import { cleanEnv } from "./env";
 import { randomUUID } from "node:crypto";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
+import { knowledgeSystem } from "./door-session";
 
 /** Asks a model one question; answers its text, or throws. */
 export type AskModel = (system: string, prompt: string) => Promise<string>;
@@ -81,7 +82,7 @@ export function sdkAsk(model = "claude-haiku-5-5", exe?: string):
   // and role with `withUsage`; its rules and brief go into the system
   return async (system, prompt) => (await gatedCommand({
     provider: "anthropic", model, estimateUsd: 0.03 }, async (k) => {
-    const got = await askOnce(`${system}\n\n${k.text}`, prompt);
+    const got = await askOnce(knowledgeSystem(system, k), prompt);
     return { costUsd: got.cost, units: {}, requestId: randomUUID(),
       text: got.text };
   })).text;
