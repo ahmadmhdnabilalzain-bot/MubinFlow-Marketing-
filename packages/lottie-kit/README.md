@@ -6,7 +6,8 @@ Closes capability T32 of the video-b map. Plain TypeScript, no runtime
 dependency.
 
 ```ts
-import { loader, successTick, validate, weight } from "@payroll/marketing-lottie-kit";
+import { loader, successTick, validate, weight }
+  from "@payroll/marketing-lottie-kit";
 
 const file = loader();           // 200 x 200, 30 fps, 60 frames, loops
 validate(file);                  // [] when the file is well formed
