@@ -111,11 +111,6 @@ from it goes in the `sound-pass` as an outside file with its
 settings. No ElevenLabs setting here applies to it. See
 `lab/voice-ab/MEASURES.md`. [S40305]
 
-## Gemini speech
-
-Gemini speech arrives as 24 kHz source, not a broadcast master. Measure
-its loudness and true peak before mastering (gemini speech-generation.md).
-
 ## Mini-example
 
 A 22-second roastery film in English, five lines, one voice. Model

@@ -26,10 +26,10 @@ kind of video.
 7. Audio: impact cues with timestamps; music bed tempo (BPM) and
    instruments, or foley only.
 
-## Sheet B: live-action, UGC and cinematic (4oz)
-1. Format and archetype, choose one: commercial or brand film; UGC or
-   social ad; live-action product commercial; narrative or character
-   scene.
+## Sheet B: live-action and cinematic (4oz)
+1. Format and archetype, choose one: commercial or brand film;
+   live-action product commercial; narrative or character scene. UGC
+   and social-ad creator films are held (4so).
 2. Continuity anchors: the start frame; talent reference (front and
    3/4 angle); product or prop reference; location or set reference.
 3. Subject, wardrobe and performance: subject profile (age, hair,
@@ -54,7 +54,7 @@ clip.
 
 ## How the two sheets are used
 - Notes: Gemini first names the archetype (motion graphics, or one of
-  the four in sheet B) and writes the matching sheet. A mixed film
+  the three in sheet B) and writes the matching sheet. A mixed film
   gets both, split by time range. In sheet B, part 7 is written as
   observed faults ("none seen" is allowed only where the part was
   checked); the pre-flight checklist is not written for notes.

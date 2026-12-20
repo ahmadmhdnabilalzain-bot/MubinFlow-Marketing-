@@ -159,7 +159,7 @@ release first, then R. C: the client decides.
    and a time, then the care route.
 4. A customer's own phone number or order detail posted publicly: hide
    by rule and ask for it in private.
-5. Arabic is checked by the automated check and the reader panel; the
+5. Arabic is checked by the automated check and the Arabic gate (4me); the
    residual risk is written in the rules and raised in writing. No
    comment waits for a named reader.
 

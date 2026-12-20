@@ -74,11 +74,11 @@ words:".
 7. A test: ask for the first five seconds before the rest when the person is
    new, and judge those with the steps above.
 
-## Judging AI-assisted or generated rough cuts
+## Judging smart-assisted or generated rough cuts
 
 An AI rough cut or an auto-assembled sequence is a junior's first pass:
 review it with the same list and the fault list in [generated faults](
-../frameworks/generated-faults.md); see [AI-assisted post](
+../frameworks/generated-faults.md); see [smart-assisted post](
 ai-assisted-post.md).
 
 ## Fixture example

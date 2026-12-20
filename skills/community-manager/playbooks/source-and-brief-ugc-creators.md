@@ -1,5 +1,8 @@
 # Playbook: source, brief and manage UGC and creators
 
+> Held (4so): UGC, photo and video are held. A creator brief is not
+> sent and no creator is contacted. Read this as reference only.
+
 ## Trigger
 
 The client wants customer-made content, a creator seeding or a paid
@@ -29,7 +32,7 @@ talks about the brand ([social-listening](../../social-listening/SKILL.md)).
    the category, past brand clashes, comment quality, any fake-engagement
    signs ([S31]), language fit. Done when each has a one-line verdict
    and the shortlist is checked by automated readers: the `listening`
-   package for mentions and comment quality, and a reader panel
+   package for mentions and comment quality, and the Arabic gate (4me)
    against this vetting list. The client's yes to any named creator
    stays the client's.
 3. Check permits before the first message: a UAE creator who promotes

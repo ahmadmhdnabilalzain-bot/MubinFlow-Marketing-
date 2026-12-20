@@ -81,8 +81,9 @@ Another country is outside scope; say so and pass it to the Account Manager.
 2. A reply names one thing the person said; a line that fits any comment
    fails the [pre-send checklist](checklists/reply-before-sending.md).
 3. Windows are a promise ([windows](frameworks/response-windows.md)).
-   Comments and DMs: answer in 15 minutes, any hour, from the client's
-   reply sheet ([live flow](playbooks/triage-the-shift.md)); not WhatsApp.
+   Comments and DMs: the reply window is 15 minutes, any hour (4hr; stated
+   only here), from the client's reply sheet
+   ([live flow](playbooks/triage-the-shift.md)); not WhatsApp.
 4. Public once, private after: acknowledge in public, move detail and
    personal data to a private channel, close the loop in the thread.
 5. Law, health, money and safety are referred, never judged: pass them up at
@@ -101,6 +102,8 @@ a named person and a time, or closed with a reason, and logged. The weekly
 percentile first response, and the escalations with their outcomes.
 
 ## Acting alone
+Owner rule (4gj, 4hq, 4hr): a reply goes out only when the client said yes,
+within the details the client confirmed; the rest is drafted and logged.
 Until the client chooses who handles replies, send none. When the client
 handles them, classify, draft and log only, by
 [triage the shift](playbooks/triage-the-shift.md). `reply-rules` is a
@@ -155,8 +158,7 @@ PPC Specialist. Leads: client contact, CRM and Email Specialist.
 - [Comment crisis](playbooks/run-a-comment-crisis.md): volume or anger spikes.
 - [Comments to ideas](playbooks/turn-comments-into-ideas.md): read weekly.
 - [Advocate programme](playbooks/run-an-advocate-programme.md): repeat fans.
-- [UGC and creators](playbooks/source-and-brief-ugc-creators.md): source,
-  brief and manage creator content.
+- [UGC and creators](playbooks/source-and-brief-ugc-creators.md): held (4so).
 - [DM funnels](playbooks/run-dm-funnels-and-shop-questions.md): keyword
   trigger, link in a DM, shop question.
 - [Write the rules](playbooks/write-community-rules.md): read to build or
@@ -245,5 +247,4 @@ PPC Specialist. Leads: client contact, CRM and Email Specialist.
 
 Shared packs: [UAE market](../uae-market/SKILL.md) for culture, calendar;
 [compliance](../compliance/SKILL.md) for law, consent, platform policy;
-[measurement](../measurement/SKILL.md) for metrics; [Zernio](../zernio/SKILL.md)
-for the agency's access and what the route cannot do.
+[measurement](../measurement/SKILL.md); [Zernio](../zernio/SKILL.md) (held).

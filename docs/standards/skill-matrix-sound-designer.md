@@ -30,7 +30,7 @@ Tools named here:
 - **delivery-profiles**: the platform loudness and audio checks.
 - **media-studio**: renders sound events into a composition.
 - **The audio read-back**: speech-to-text of the export against the
-  script, loudness measured, the reader panel for Arabic wording and
+  script, loudness measured, the Arabic gate (4me) for Arabic wording and
   dialect (`docs/standards/automated-review.md`). The agent reads
   numbers and transcripts and does not hear; the read-back is the
   gate and is not an ear.
@@ -79,7 +79,7 @@ S10 and S11 were corrected. S13 to S19 are new.
 - Mastery: the right register for the piece, Gulf or standard, with
   names, numbers and brand terms pronounced as a local would.
 - Proof task: voice twenty lines (prices, phone numbers, place names)
-  and read each back by speech-to-text and the reader panel.
+  and read each back by speech-to-text and the Arabic gate (4me).
 - Measured by: the voice test sheet and the pronunciation
   dictionary.
 - Pass line: 0 mispronounced names or numbers in 20 lines on the
@@ -92,10 +92,10 @@ S10 and S11 were corrected. S13 to S19 are new.
   skills/sound-designer/frameworks/gulf-and-standard-arabic.md,
   skills/sound-designer/playbooks/native-listener-test.md,
   packages/media-gen/src/eleven-pron.ts
-- Gap: a dictionary helper exists. Speech-to-text and a second reading
-  (`stt-scribe.ts`, `stt-gemini.ts`, `stt-compare.ts`) and the reader
-  panel pass on recorded answers (stt tests, 15 reader-panel tests);
-  a live read-back waits for the key (4eg). No 20-line trial was run.
+- Gap: a dictionary helper exists. Speech-to-text (`stt-scribe.ts`) and the
+  Arabic gate (4me) pass on
+  recorded answers; a live read-back waits for the key (4eg). No 20-line trial
+  was run.
 
 ### S03. Directing a take and pace
 
@@ -226,7 +226,7 @@ S10 and S11 were corrected. S13 to S19 are new.
 - Mastery: a film dubbed into Arabic with lip-fit, keeping music and
   effects, and the picture side agreed with the editor.
 - Proof task: dub a thirty-second film and compare timing and fit.
-- Measured by: the dubbing helper and the reader panel.
+- Measured by: the dubbing helper and the Arabic gate (4me).
 - Pass line: every line fits its shot; the panel finds 0 lines that
   drift over 3 frames. Reference: a published dubbing studio method.
 - State: partly built
@@ -277,7 +277,7 @@ S10 and S11 were corrected. S13 to S19 are new.
 - Mastery: no voice or sound is used without the right to use it, and
   a person's voice is cloned only with consent on record.
 - Proof task: review ten voices and sounds against the rights sheet.
-- Measured by: the rights framework and the reader panel.
+- Measured by: the rights framework and the Arabic gate (4me).
 - Pass line: every voice has a source and a consent line; a clone with
   no consent is refused in 5 of 5 trials. Reference: the voice
   provider's published terms and a published consent practice.
@@ -380,10 +380,10 @@ audio check with no person, the cost of sound, and cinema formats.
 
 - Mastery: every spot is read back by speech-to-text against its
   script, measured for loudness and held to its profile before it
-  leaves; Arabic wording goes to the reader panel; a failure blocks.
+  leaves; Arabic wording goes to the Arabic gate (4me); a failure blocks.
 - Proof task: run the read-back, the loudness check, the profile check
-  and the reader panel on five spots.
-- Measured by: the stt, audio-check and reader-panel tests.
+  and the Arabic gate (4me) on five spots.
+- Measured by: the stt, audio-check and Arabic gate (4me) tests.
 - Pass line: every check returns; a failed word, level or profile
   blocks delivery; the report says "checked by automated readers".
   Reference: `docs/standards/automated-review.md`.
@@ -392,7 +392,7 @@ audio check with no person, the cost of sound, and cinema formats.
   playbooks/native-listener-test.md
 - Backed by: skills/sound-designer/playbooks/final-listen.md,
   packages/media-gen/src/stt-compare.ts,
-  packages/reader-panel/src/panel.ts,
+  packages/arabic-check,
   packages/delivery-profiles/src/audio-check.ts
 - Gap: the parts pass on recorded answers; nothing joins them into one
   blocking gate; the live reads wait for the key (4eg).

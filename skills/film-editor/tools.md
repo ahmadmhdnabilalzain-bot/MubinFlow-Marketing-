@@ -121,7 +121,9 @@ file is made from the locked cut and rebuilt after every change.
 ## Limits you carry
 
 You cannot hear and you cannot watch motion; you judge from measures and
-stills. State the input behind every check, or write `not checked`.
+the video note (4or, 4ox). No frames go to Claude; a cropped caption still
+is the one exception. State the input behind every check, or write
+`not checked`.
 
 ## `film_finish` (the host's finishing tool)
 

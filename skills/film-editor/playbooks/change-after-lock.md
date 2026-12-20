@@ -42,67 +42,49 @@ reviewer, the client, a pass's maker, a claim change. Read
    changed.
 7. Record in the changelog: version, date, change, who asked.
 
-## Pricing a change
+## Costing a change
 
 The editor never sets or quotes a price (pricing is parked, 4qq; no new
-orders and no price adjustment, 4qy). State the class, name the cost lines and
-hand the numbers to the Creative Director, who takes them to the
-`account-manager` and any labour gap to the managing director; say "prepared,
-stopped". [judgment] Two rounds are included in every order, on clear feedback
-inside the signed brief (4qr); vague feedback goes back for clarification first
-and does not use a round. A third round is refused plainly. A different
-direction, or a reorder of locked shots, is a new order from the client, paid in
-full in advance with no deposit (4qs), no cancellation. Cost it call by call,
-for us only; the figure is never shown to the client:
+orders and no price adjustment, 4qy). State the class, name the lines the
+change touches and hand them to the Creative Director, who takes them to
+the `account-manager`; say "prepared, stopped". [judgment] A social piece
+has one free change (4ry): the preview link is emailed at once and 48
+hours of silence approves it. Vague feedback goes back for clarification
+first and does not use the change. A second change, a different
+direction, or a reorder of locked shots is a new order from the client,
+paid in full in advance with no deposit (4qs), no cancellation. Correcting
+the client's own facts is free and never the change (4rl). Do this:
 
-1. List every call the change makes: one generation line per kept shot
-   (unit cost / 0.9, 4de); voice and music lines; still and
-   animation lines for new cards; grade, sound and composite re-runs;
-   edit time. Name any line a shortcut would drop (an end card). Done
-   when each call is a row with its quantity.
-2. No attempt-by-attempt billing. A re-run of a failed check is the
-   agency's, inside the cost sheet (4de, 4gg). Check and render lines
-   carry the 20 per cent allowance of `costing-analyst`
-   (`cost-sheet-checks.md`), not a charge per extra run. Done when no
-   row says "attempt" or "retry".
-3. Pack or tier prices: price the quantity as singles and as the pack;
-   take the lower. A bigger pack than needed is not a saving. Done when
-   each such row shows both prices.
-4. Run `scripts/new-order-cost.mjs <lines.json>`: it sums the cost,
-   multiplies by 5, keeps pass-through lines at cost, and gives the
-   latest day the `account-manager` can show a first preview (five days
-   before due; the client has 48 hours; silence is approval, 4ft). If the
-   date cannot be met, say so and give the earliest. Done when the
-   script's output is in the note to the Creative Director.
-5. A labour gap goes to the Creative Director, who takes it to the
-   `managing-director`, not to the client or the owners (4gi). The new order is
-   paid in full first (4qs). Say which of three the request is:
-   - Counted rounds: clear feedback, inside the brief, one of the two rounds; no
-     line.
-   - Reinstating an earlier version: no generation cost if its source
-     files were kept ([keep generated sources](keep-generated-sources.md));
-     only the edit and the passes that re-run are costed.
-   - Regenerating a shot that was not kept: one line per kept shot, as
-     in step 1.
+1. List every call the change makes: one generation line per kept shot;
+   voice and music lines; still and animation lines for new cards;
+   grade, sound and composite re-runs; edit time. Name any line a
+   shortcut would drop (an end card). Done when each call is a row with
+   its quantity and no figure.
+2. A re-run of a failed check is the agency's own and is never listed as
+   an attempt. Two attempts per shot, at most twice the estimate (4k).
+3. Say which of three the request is:
+   - The free change: clear feedback, inside the brief, the one change of
+     the piece; no line.
+   - Reinstating an earlier version: no generation if its source files
+     were kept ([keep generated sources](keep-generated-sources.md));
+     only the edit and the passes that re-run are listed.
+   - Regenerating a shot that was not kept: one line per kept shot, as in
+     step 1.
+4. A gap in labour goes to the Creative Director, who takes it to the
+   `managing-director`, not to the client or the owners (4gi).
 
 ## Worked example: call by call
 
 Invented: Tannour Bakery, Dubai. After lock the client wants a new end
 card with a price line, in Arabic and English, and three kept shots
-re-made for the new offer. Lines (cost, AED): kept shots 3 x 1.20,
-generation, so each is 1.20 / 0.9; voice 4 lines (singles 1.00 each,
-pack of 5 at 3.50: the pack is lower, 3.50); end card stills 6 (singles
-0.40, pack of 10 at 3.60: singles are lower, 2.40; the bigger pack is
-no saving); end card animation 2 x 0.90, generation; grade, sound and
-composite re-runs 3.00, 2.50, 4.00; edit time 1.5 hours at 12.00; an
-Arabic typeface day, pass-through at 15.00. The end card rows are the
-ones a shortcut would drop. The script gives a cost to us of 54.40 (no price is
-quoted, 4qq); the client's new order is paid in full first. Due 23 December,
-today 14 December, two
-days of work: the latest first preview is 18 December and the earliest
-is 16 December, so the date holds; silence approves 48 hours after the
-preview. Had the earliest been 19 December, the note would say so and
-give 19 December.
+re-made for the new offer. Lines: three kept shots, generation; voice,
+4 lines; end card stills, 6; end card animation, 2, generation; grade,
+sound and composite re-runs; edit time, 1.5 hours; an Arabic typeface
+day, pass-through. The end card rows are the ones a shortcut would drop.
+The client's new order is paid in full first. Due 23 December, today 14
+December: the first preview is emailed at once and silence approves 48
+hours after it. The note to the Creative Director carries the class, the
+rows and the date, and no figure.
 
 ## Decision points
 
