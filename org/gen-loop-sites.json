@@ -82,21 +82,37 @@
    ],
    "kind": "picture",
    "why": "concept previews: writer, render, CD judge as review"
+  },
+  {
+   "files": [
+    "packages/runner/src/runner.ts"
+   ],
+   "kind": "text",
+   "why": "createRunner: the lifecycle loop of every runner step"
+  },
+  {
+   "files": [
+    "packages/package-plan/src/live.ts"
+   ],
+   "kind": "social",
+   "why": "plans of the package: the loop"
+  },
+  {
+   "files": [
+    "tools/lib/asset-3d/photo-model.mjs"
+   ],
+   "kind": "3d",
+   "why": "3D from a picture: the loop"
+  },
+  {
+   "files": [
+    "tools/lib/client-flow-commands.mjs"
+   ],
+   "kind": "text",
+   "why": "talks to the client: the loop, not held"
   }
  ],
  "open": [
-  {
-   "needs": "HTTP API call with retries: port its post to the loop",
-   "files": [
-    "packages/package-plan/src/live.ts"
-   ]
-  },
-  {
-   "needs": "council seats: loop for the pair, not a session",
-   "files": [
-    "packages/runner/src/floor-seats.ts"
-   ]
-  },
   {
    "needs": "one-off art script, paused by 4tr: route on resume",
    "files": [
@@ -125,24 +141,6 @@
    "needs": "one-off art script, paused by 4tr: route on resume",
    "files": [
     "tools/effects-imagery.mjs"
-   ]
-  },
-  {
-   "needs": "liveAsk: route like claude-seat --work",
-   "files": [
-    "tools/lib/client-flow-commands.mjs"
-   ]
-  },
-  {
-   "needs": "3D from a picture: picture loop then image-to-3D render",
-   "files": [
-    "tools/lib/asset-3d/photo-model.mjs"
-   ]
-  },
-  {
-   "needs": "queue runner: lifecycleOf in createRunner (vitest)",
-   "files": [
-    "packages/host-prod/src/build.ts", "packages/pilot/src/host.ts"
    ]
   }
  ]

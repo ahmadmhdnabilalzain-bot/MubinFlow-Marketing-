@@ -34,9 +34,7 @@ const empty = (): Seen => ({ seen: new Map(), failed: new Map(),
 
 function overLimit(pics: PagePlan[], lim: ReaderLimits, b: Budget):
 { send: PagePlan[]; why: string | null } {
-  if (b.cost >= lim.maxCostMicrosPerIntake) {
-    return { send: [], why: "cost limit for this intake" };
-  }
+  // no money limit on a Claude read (LEDGER 4ui): the cost is recorded
   const room = Math.max(0, lim.maxSeenPagesPerIntake - b.pages);
   return { send: pics.slice(0, room), why: pics.length > room
     ? "limit on pages seen in this intake" : null };
@@ -72,11 +70,10 @@ async function call(
   b: Budget, out: Seen,
 ): Promise<SeeReply | null> {
   b.pages += send.length;
-  const left = lim.maxCostMicrosPerIntake - b.cost;
   try {
     const r = await limited(lim.maxSeconds * 1000, (signal) => see({
       system: SYSTEM, prompt: questionOf(ask), signal,
-      maxCostMicros: Math.max(0, Math.min(lim.maxCostMicros, left)),
+      maxCostMicros: lim.maxCostMicros,
       parts: send.map((p) => ({ label: `page ${p.n}`,
         part: p.see ?? null })) }));
     b.cost += r.costMicros; out.costMicros = r.costMicros;

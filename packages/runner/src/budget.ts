@@ -1,9 +1,10 @@
-// The cost estimate checked before each turn (LEDGER 4kg): a turn is
-// priced from what it will carry (the whole context so far, mostly
-// from the cache after the first turn) and what it may write. A run
-// whose next turn would pass its limit is stopped before that turn is
-// paid for. The figure is an estimate in dollars per million tokens;
-// the vendor's own total, which the run ends with, is the record.
+// The cost estimate of a run (LEDGER 4kg, 4ui): a turn is priced from
+// what it will carry (the whole context so far, mostly from the cache
+// after the first turn) and what it may write. It is an expectation,
+// never a limit: no money cap stops or refuses a Claude run (4ui). A run
+// that costs over its expectation is flagged with the reason, in its end
+// record. The figure is an estimate in dollars per million tokens; the
+// vendor's own total, which the run ends with, is the record.
 import type { RunLimits, RunUsage } from "./types";
 
 type Price = { input: number; cacheRead: number; cacheWrite: number;
@@ -73,14 +74,31 @@ export class Budget {
       + OUT_TOKENS * this.p.output);
   }
 
-  /** Whether the next turn would take the run past its limit. */
-  wouldPass(): boolean {
-    return this.spentMicros() + this.nextMicros() > this.limits.maxCostMicros;
-  }
+  /** What the run was expected to cost, in micro-dollars: the figure
+   * its caller gave (`maxCostMicros`, an expectation only, LEDGER 4ui). */
+  expectedMicros(): number { return this.limits.maxCostMicros; }
+}
 
-  /** The words for the run's record. */
-  why(): string {
-    return `limit: cost estimate (spent ${this.spentMicros()}, next turn `
-      + `${this.nextMicros()}, limit ${this.limits.maxCostMicros} micro-USD)`;
-  }
+/** A run is flagged when it cost over this times what it was expected
+ * to (more than 50 percent over, LEDGER 4ui). */
+export const FLAG_RATIO = 1.5;
+
+/** Why a run cost more than expected, from its own usage, or undefined
+ * when it is within expectation. Nothing here stops a run. */
+export function costFlag(expected: number, actual: number, turns: number,
+  u: RunUsage, cacheWrite = 0): string | undefined {
+  if (!Number.isFinite(expected) || expected <= 0
+    || actual <= expected * FLAG_RATIO) return undefined;
+  const why: string[] = [];
+  const input = u.inputTokens + u.cachedTokens + cacheWrite;
+  if (cacheWrite > 0 && cacheWrite >= input / 2) why.push("cold cache "
+    + `write (${cacheWrite} of ${input} input tokens written to cache)`);
+  if (u.outputTokens > OUT_TOKENS * Math.max(1, turns)) why.push("output "
+    + `longer than expected (${u.outputTokens} tokens over ${turns} `
+    + "turns)");
+  if (turns > 1 && why.length === 0) why.push(`${turns} turns, each `
+    + "carrying the whole context again");
+  if (why.length === 0) why.push("no single cause in the usage");
+  return `cost ${actual} micro-USD over the expected ${expected}: `
+    + why.join("; ");
 }

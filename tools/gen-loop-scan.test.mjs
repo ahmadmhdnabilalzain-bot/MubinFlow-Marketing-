@@ -9,7 +9,7 @@ import { callSites, loopProblems, loopSites } from
 
 const REPO = path.resolve(import.meta.dirname, "..");
 // the open list may only shrink: lower this as sites are routed
-const OPEN_MAX = 11;
+const OPEN_MAX = 5;
 
 function repo(files, sites = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gen-loop-"));
@@ -78,7 +78,9 @@ test("planted: only test kits open the loop in code (4ua)", () => {
       const p = path.join(d, e.name);
       if (e.isDirectory()) { walk(p); continue; }
       if (!/\.(mjs|ts)$/.test(e.name)) continue;
-      if (/\.test\.|testkit|fixtures|gen-loop-session\./.test(p)) continue;
+      if (/\.test\.|testkit|fixtures|\/tests?\/|gen-loop-session\./.test(p)) {
+        continue;
+      }
       if (/injectLoop|gen-loop-open-testkit/.test(
         fs.readFileSync(p, "utf8"))) bad.push(p);
     }

@@ -2,7 +2,7 @@
 // its Opus review is wired but off until the owner's hold (4ua) lifts.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chatSession } from "./lib/gen-loop-chat.mjs";
+import { chatAsk, chatSession } from "./lib/gen-loop-chat.mjs";
 import { withUsage } from "./lib/usage.mjs";
 import { config } from "./lib/gen-loop-testkit.mjs";
 
@@ -84,3 +84,41 @@ test("a reply the gate refuses twice is not said", async () => {
   assert.equal(end.reason, "error");
   assert.deepEqual(log.said, []);
 });
+
+function asker(held, o = {}) {
+  const log = { asks: [], reviews: [], rec: [] };
+  const base = async (a) => { log.asks.push(a.model);
+    return { text: o.texts?.[log.asks.length - 1] ?? "answer", costUsd: 0 }; };
+  const review = async (a) => { log.reviews.push(a.model);
+    return { text: JSON.stringify(o.adj ?? { adjustments: [], checked: [
+      { segment: "support/bar", reason: "read" }] }), costUsd: 0.01 }; };
+  const ask = chatAsk(base, { services: ["support"], config: config(held),
+    ask: review, gate: o.gate, onRecord: (r) => log.rec.push(r) });
+  return { log, ask };
+}
+
+test("a talk to the client: Sonnet answers, not held, no review", async () => {
+  const { log, ask } = asker(true);
+  const r = await ask({ model: "x", system: "s", task: "t" });
+  assert.equal(r.text, "answer");
+  assert.deepEqual(log.asks, ["claude-sonnet-5-5"]);
+  assert.deepEqual(log.reviews, []);
+  assert.equal(log.rec[0].status, "chat-draft");
+});
+
+test("a talk, hold lifted: Opus reviews and an adjustment is applied",
+  async () => {
+    const adj = { adjustments: [{ what: "w", where: "a", rule: "r" }] };
+    const { log, ask } = asker(false, { adj, texts: ["first", "second"] });
+    const r = await ask({ model: "x", system: "s", task: "t" });
+    assert.equal(r.text, "second");
+    assert.deepEqual(log.reviews, ["claude-opus-5-5"]);
+    assert.equal(log.rec[0].status, "final");
+  });
+
+test("a talk the owner-terms gate refuses twice is not returned",
+  async () => {
+    const { ask } = asker(true, { gate: () => ["banned"] });
+    await assert.rejects(() => ask({ model: "x", system: "s",
+      task: "t" }), /refused the answer again/);
+  });

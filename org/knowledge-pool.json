@@ -1,29 +1,649 @@
 {
  "version": 2,
+ "owners": {
+  "account-manager": [
+   "account-manager"
+  ],
+  "compliance": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "document-shapes": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "ecommerce": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "industry-playbooks": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "judge-standards": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "web-developer"
+  ],
+  "measurement": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "out-of-home": [
+   "account-manager",
+   "colourist",
+   "copywriter",
+   "creative-director",
+   "film-editor",
+   "graphic-designer",
+   "marketing-strategist",
+   "project-manager",
+   "quality-reviewer"
+  ],
+  "platform-specs": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "taste": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "colourist",
+   "compositor",
+   "copywriter",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "web-developer"
+  ],
+  "uae-market": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "website-guide": [
+   "account-manager",
+   "arabic-editor",
+   "client-onboarding",
+   "copywriter",
+   "creative-director",
+   "cro-specialist",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "marketing-strategist",
+   "operations-manager",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "web-developer"
+  ],
+  "zernio": [
+   "account-manager",
+   "community-manager",
+   "costing-analyst",
+   "social-media-manager"
+  ],
+  "arabic-editor": [
+   "arabic-editor"
+  ],
+  "business-kit-designer": [
+   "business-kit-designer",
+   "creative-director",
+   "quality-reviewer"
+  ],
+  "design-foundations": [
+   "business-kit-designer",
+   "colourist",
+   "compositor",
+   "copywriter",
+   "creative-director",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "logo-designer",
+   "social-media-manager",
+   "sound-designer",
+   "web-developer"
+  ],
+  "media-generation": [
+   "business-kit-designer",
+   "colourist",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "quality-reviewer",
+   "social-media-manager",
+   "sound-designer"
+  ],
+  "studio-catalogue": [
+   "business-kit-designer",
+   "colourist",
+   "compositor",
+   "compositor",
+   "copywriter",
+   "creative-director",
+   "creative-director",
+   "cro-specialist",
+   "film-editor",
+   "film-editor",
+   "film-producer",
+   "film-producer",
+   "generation-specialist",
+   "generation-specialist",
+   "graphic-designer",
+   "graphic-designer",
+   "logo-designer",
+   "social-media-manager",
+   "social-media-manager",
+   "sound-designer",
+   "web-developer"
+  ],
+  "client-onboarding": [
+   "client-onboarding"
+  ],
+  "ai-search": [
+   "client-onboarding",
+   "copywriter",
+   "cro-specialist",
+   "marketing-analyst",
+   "marketing-strategist",
+   "ppc-specialist",
+   "seo-specialist",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "google-data": [
+   "client-onboarding",
+   "marketing-analyst",
+   "seo-specialist",
+   "trend-analyst"
+  ],
+  "colourist": [
+   "colourist",
+   "creative-director",
+   "quality-reviewer"
+  ],
+  "blender": [
+   "colourist",
+   "compositor",
+   "costing-analyst",
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "sound-designer",
+   "web-developer"
+  ],
+  "ffmpeg": [
+   "colourist",
+   "compositor",
+   "creative-director",
+   "film-editor",
+   "generation-specialist",
+   "graphic-designer",
+   "quality-reviewer",
+   "social-media-manager",
+   "sound-designer"
+  ],
+  "video-editing": [
+   "colourist",
+   "compositor",
+   "copywriter",
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "graphic-designer",
+   "quality-reviewer",
+   "social-media-manager",
+   "sound-designer"
+  ],
+  "video-production": [
+   "colourist",
+   "compositor",
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "marketing-strategist",
+   "quality-reviewer",
+   "social-media-manager",
+   "sound-designer"
+  ],
+  "community-manager": [
+   "community-manager"
+  ],
+  "scrapecreators": [
+   "community-manager",
+   "costing-analyst",
+   "marketing-analyst",
+   "trend-analyst"
+  ],
+  "social-listening": [
+   "community-manager",
+   "gulf-reader",
+   "marketing-analyst",
+   "marketing-strategist",
+   "social-media-manager",
+   "trend-analyst"
+  ],
+  "compositor": [
+   "compositor",
+   "creative-director",
+   "quality-reviewer"
+  ],
+  "motion-design": [
+   "compositor",
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "social-media-manager"
+  ],
+  "copywriter": [
+   "copywriter",
+   "creative-director",
+   "quality-reviewer"
+  ],
+  "elevenlabs": [
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "film-editor",
+   "generation-specialist",
+   "operations-manager",
+   "quality-reviewer",
+   "sound-designer"
+  ],
+  "costing-analyst": [
+   "costing-analyst"
+  ],
+  "gemini": [
+   "costing-analyst",
+   "creative-director",
+   "film-editor",
+   "generation-specialist",
+   "quality-reviewer"
+  ],
+  "higgsfield": [
+   "costing-analyst",
+   "creative-director",
+   "graphic-designer",
+   "quality-reviewer"
+  ],
+  "uae-media-buying": [
+   "costing-analyst",
+   "creative-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "performance-lead",
+   "ppc-specialist"
+  ],
+  "creative-director": [
+   "creative-director"
+  ],
+  "film-editor": [
+   "creative-director",
+   "film-editor",
+   "quality-reviewer"
+  ],
+  "film-producer": [
+   "creative-director",
+   "film-producer",
+   "quality-reviewer"
+  ],
+  "generation-specialist": [
+   "creative-director",
+   "generation-specialist",
+   "quality-reviewer"
+  ],
+  "graphic-designer": [
+   "creative-director",
+   "graphic-designer",
+   "quality-reviewer"
+  ],
+  "logo-designer": [
+   "creative-director",
+   "logo-designer",
+   "quality-reviewer"
+  ],
+  "sound-designer": [
+   "creative-director",
+   "quality-reviewer",
+   "sound-designer"
+  ],
+  "web-developer": [
+   "creative-director",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "web-library": [
+   "creative-director",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "crm-email-specialist": [
+   "crm-email-specialist"
+  ],
+  "app-marketing": [
+   "crm-email-specialist",
+   "cro-specialist",
+   "marketing-analyst",
+   "marketing-strategist",
+   "performance-lead",
+   "ppc-specialist",
+   "seo-specialist"
+  ],
+  "cro-specialist": [
+   "cro-specialist"
+  ],
+  "gulf-reader": [
+   "gulf-reader"
+  ],
+  "managing-director": [
+   "managing-director"
+  ],
+  "marketing-analyst": [
+   "marketing-analyst"
+  ],
+  "marketing-strategist": [
+   "marketing-strategist"
+  ],
+  "operations-manager": [
+   "operations-manager"
+  ],
+  "performance-lead": [
+   "performance-lead"
+  ],
+  "ppc-specialist": [
+   "ppc-specialist"
+  ],
+  "project-manager": [
+   "project-manager"
+  ],
+  "quality-reviewer": [
+   "quality-reviewer"
+  ],
+  "seo-specialist": [
+   "seo-specialist"
+  ],
+  "social-media-manager": [
+   "social-media-manager"
+  ],
+  "trend-analyst": [
+   "trend-analyst"
+  ]
+ },
  "segments": {
   "website/rules": {
    "files": 28,
-   "bytes": 671261
+   "bytes": 422469
   },
   "logo-and-identity/rules": {
    "files": 26,
-   "bytes": 671652
+   "bytes": 422860
   },
   "social-content/rules": {
    "files": 26,
-   "bytes": 643886
+   "bytes": 395094
   },
   "seo-geo/rules": {
    "files": 24,
-   "bytes": 631514
+   "bytes": 382722
   },
   "social-campaigns/rules": {
    "files": 26,
-   "bytes": 644353
+   "bytes": 395561
   },
   "ugc-photo-video/rules": {
    "files": 25,
-   "bytes": 640192
+   "bytes": 391400
   },
   "website/studies": {
    "files": 2380,
@@ -149,10 +769,10 @@
  "tree": {
   "LEDGER.md": [
    "Project Ledger",
-   "The record of the owner's decisions, standing i...",
-   "e9f290d64bf2697c",
+   "The owner's decisions and standing instructions...",
+   "1043a59d7d1e5027",
    "rules",
-   428763
+   179971
   ],
   "docs": {
    "benchmarks": {
@@ -14510,7 +15130,7 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "f26b0bec26faa92c",
+     "c3bac113d8a42723",
      "craft",
      13424
     ],
@@ -29991,7 +30611,7 @@
     "SKILL.md": [
      "Marketing Strategist",
      "You are the Strategy Agent and report to the Ac...",
-     "133c6c6809be99f2",
+     "275f9cbc6d837fcd",
      "order-steps",
      15745
     ],

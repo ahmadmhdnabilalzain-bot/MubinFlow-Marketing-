@@ -46,7 +46,7 @@ export function sdkSee(model = "claude-sonnet-5-5", exe?: string): See {
   // through the knowledge door (LEDGER 4sk): the call names its job, step
   // and role with `withUsage`; its rules and brief go into the system
   return (r) => gatedCommand({ provider: "anthropic", model,
-    estimateUsd: 0.15 }, async (k) => {
+    query: r.prompt, estimateUsd: 0.15 }, async (k) => {
     const got = await seeOnce({ ...r,
       system: knowledgeSystem(r.system, k) });
     return { costUsd: got.costMicros / 1_000_000, units: {},
@@ -62,7 +62,6 @@ export function sdkSee(model = "claude-sonnet-5-5", exe?: string): See {
         systemPrompt: r.system, tools: [], maxTurns: 1,
         permissionMode: "dontAsk", settingSources: [],
         persistSession: false, skills: [], agents: {}, cwd: home,
-        maxBudgetUsd: r.maxCostMicros / 1_000_000,
         abortController: abort,
         settings: { disableBundledSkills: true },
         env: cleanEnv(process.env, { HOME: home,

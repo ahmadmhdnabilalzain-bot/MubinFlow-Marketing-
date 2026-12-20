@@ -78,17 +78,39 @@ export function listRows(root) {
   return out;
 }
 
-/** Hand-split clauses of owner rules, copied out of LEDGER.md. */
+/** The text of each readings file (the lead's words, moved out of the
+ * ledger), squashed, by path. */
+function readings(root) {
+  const dir = 'docs/ledger/readings';
+  if (!fs.existsSync(path.join(root, dir))) return [];
+  return fs.readdirSync(path.join(root, dir)).sort().map((f) => [
+    `${dir}/${f}`, squash(read(root, `${dir}/${f}`))]);
+}
+
+/** Where a clause's words are: the ledger entry first, else the readings
+ * file that holds them. Returns { file, text }. */
+function homeOf(r, ents, reads) {
+  const own = ents.get(r.ledger) ?? '';
+  const has = (t) => t.includes(squash(r.from))
+    && (!r.to || t.includes(squash(r.to)));
+  if (has(own)) return { file: 'LEDGER.md', text: own };
+  const hit = reads.find(([, t]) => has(t));
+  if (!hit) throw new Error(`no words for ${r.id}`);
+  return { file: hit[0], text: hit[1] };
+}
+
+/** Hand-split clauses of owner rules, copied out of LEDGER.md or, for
+ * the lead's own wording, docs/ledger/readings. */
 export function ownerRows(root) {
   const ents = ledgerEntries(read(root, 'LEDGER.md'));
+  const reads = readings(root);
   return OWNER.map((r) => {
-    const text = ents.get(r.ledger);
+    const { file, text } = homeOf(r, ents, reads);
     const a = text.indexOf(squash(r.from));
     const b = r.to ? text.indexOf(squash(r.to), a) : a;
-    if (a < 0 || b < 0) throw new Error(`no words for ${r.id}`);
     const end = b + squash(r.to || r.from).length;
-    return row(r.id, { ledger: r.ledger, file: 'LEDGER.md' },
-      text.slice(a, end), r.applies, r.spec);
+    return row(r.id, { ledger: r.ledger, file }, text.slice(a, end),
+      r.applies, r.spec);
   });
 }
 
