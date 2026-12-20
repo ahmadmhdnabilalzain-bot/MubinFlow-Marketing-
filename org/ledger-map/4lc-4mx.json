@@ -2093,5 +2093,13 @@
   "evidence": [],
   "why": "Pictures: Nano Banana 3 via fal; video watching: Gemini Flash.",
   "note": "Generation pack still teaches other models; pool fix unit."
+ },
+ {
+  "id": "4ue",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Four rival rows are owner exceptions (4ue ground).",
+  "note": "rival-gaps.mjs to accept 4ue for those four ids only."
  }
 ]

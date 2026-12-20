@@ -1463,5 +1463,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4ue",
+  "grade": "missing",
+  "unit": "W-RIVAL",
+  "plan": "Accept 4ue for the four row ids; test.",
+  "files": [
+   "tools/lib/rival-gaps.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

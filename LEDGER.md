@@ -8406,3 +8406,13 @@ The owner's words are in
   (4pc, 4qi); videos are watched (described) by Gemini Flash (4or).
   "Our Google door" in 4sg means the model, not the route; packs
   teaching other picture models or routes are stale.
+- **4ue** (2026-12-20) Owner, on four rival rows the lead put to him
+  (Wix industry packages, Lovable web apps, Wix reseller and
+  enterprise plans, Figma's migration tool): "yea these are
+  exceptions". Rule: these four rival capabilities are owner
+  exceptions and are not built: website.wix.cap43 (no templates or
+  sector packs, as 4tj), website.lovable.cap23 (web apps are not a
+  launch service, 4rw), website.wix.cap46 (no reseller or
+  enterprise plans; we sell to UAE businesses directly) and
+  website.figma.cap31 (a tool for leaving a product that ends on
+  1 February 2027). The other Figma rows stay open as work.
