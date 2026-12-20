@@ -33,7 +33,7 @@ metrics and test cadence.
 - E-commerce: conversion rate, average order value, revenue per
   visitor, margin after discounts.
 - Pick revenue per visitor over conversion rate where discounts or
-  bundles change order value [judgment].
+  bundles new order value [judgment].
 
 ## Choosing the playbook
 

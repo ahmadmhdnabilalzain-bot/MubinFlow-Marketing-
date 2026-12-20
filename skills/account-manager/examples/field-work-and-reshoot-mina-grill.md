@@ -18,12 +18,12 @@ What the page leaves out: the shooter's price, the 20%, the sources.
 
 ## Zahra Jewels asks for a redo
 "This ring looks wrong, do it again." Check the photo: if the colour or
-crop is wrong, an edit inside the free revision. If the ring was
+crop is wrong, an edit inside a counted round. If the ring was
 missing from the set or must be shot again on another day, it is a
-reshoot: a change order.
+reshoot: a new order.
 - Request: quote the client's words and date.
 - Change: reshoot of one item on a new session.
 - Price: the costing desk's line (shooter's per-item price + 20%, or a
   session if a new day is needed).
 - Options: shoot it with the next batch, or a separate session.
-- Work starts when the change order is paid.
+- Work starts when the new order is paid.

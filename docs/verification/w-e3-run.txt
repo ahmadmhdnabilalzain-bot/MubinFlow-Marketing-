@@ -1,0 +1,29 @@
+day  8  rounds-no-approval: rounds-no-approval: issue asked
+day 31  paid-silent: paid-silent: closed
+day 31  rounds-no-approval: rounds-no-approval: closed
+
+=== OUTBOX after 31 days (reminders, closing and issue notes) ===
+unpaid-silent: 30 reminder(s), 0 closing note(s), 0 issue note(s)
+paid-silent: 29 reminder(s), 1 closing note(s), 0 issue note(s)
+rounds-no-approval: 29 reminder(s), 1 closing note(s), 1 issue note(s)
+worker stage notes handed on: 3
+messages in outbox: 94
+unpaid-silent: flow record closed = false
+paid-silent: flow record closed = true
+rounds-no-approval: flow record closed = true
+
+=== WHAT THE CLIENT APP READS (history of each job) ===
+unpaid-silent: stage = open (client app shows the new-order line when closed)
+paid-silent: stage = closed (client app shows the new-order line when closed)
+rounds-no-approval: stage = closed (client app shows the new-order line when closed)
+
+=== STEPS AFTER THE CLOSE ===
+order record unchanged by a later order-job pass: true
+
+=== ACTORS FILED ===
+4 x adjustment by system:scenario
+2 x closed by system:scheduler
+182 x follow-up by system:scheduler
+3 x opened by system:scenario
+no person actor was filed
+closed jobs: paid-silent=true, unpaid-silent=false

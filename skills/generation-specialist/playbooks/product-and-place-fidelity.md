@@ -49,7 +49,7 @@ The client's product photographs and pack files, the venue references
    generator does not mark its own work. Flag weak light or low
    resolution in the client's photographs before they become
    references. A re-make after a failed agency check is the agency's
-   cost, not a change order.
+   cost, not a new order.
 8. Record the route in the plan, one route per shot (shot, composite or
    generate), with the reference ids. Done when no row reads "shoot or
    generate".

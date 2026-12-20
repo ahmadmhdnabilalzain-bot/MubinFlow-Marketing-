@@ -8,7 +8,7 @@ import {
   marketingSilenceVerdict, type MarketingMove, type MarketingStep,
 } from "@payroll/engine/marketing";
 import {
-  marketingKeyedId, marketingOk, marketingRefuse,
+  marketingKeyedId, marketingOk, marketingPieceIdOf, marketingRefuse,
 } from "@payroll/marketing/marketing";
 import type { ServiceRecords } from "./records";
 import { CLIENT_RULES_DEFAULT, type ClientRules } from "./settings";
@@ -125,11 +125,18 @@ export type Revised = { posts: Set<string>;
 
 /** The preview a piece waits on is the final one when the client has
  * asked a revision of it (LEDGER 4ft: 24 h, then silence approves). */
-export function isFinalPreview(s: MarketingStep, r: Revised): boolean {
-  if (s.key !== undefined && r.posts.has(s.key)) return true;
+export function isFinalPreview(s: MarketingStep, r: Revised,
+  ids: readonly string[] = s.key === undefined ? [] : [s.key]): boolean {
+  if (ids.some((id) => r.posts.has(id))) return true;
   const was = r.built.get(s.artifact);
   return was !== undefined && s.version > was;
 }
+
+/** The ids a client change may name for a piece: its slot's, its
+ * campaign's, or its own key (a request's id is its key). */
+const pieceIds = (client: string, key: string) => [key,
+  marketingPieceIdOf(client, key, "slot"),
+  marketingPieceIdOf(client, key, "campaign")];
 
 async function revisedPieces(ports: ServicePorts, client: string):
   Promise<Revised> {
@@ -172,7 +179,8 @@ export async function approveBySilence(ports: ServicePorts,
       shownAt: since, now, window: rules.silenceHours,
       regulated: w.view.regulated,
       planScreen: s.screen === "plan",
-      stage: (isFinalPreview(s, revised) ? "final" : "first") as Stage });
+      stage: (isFinalPreview(s, revised, pieceIds(w.client, s.key!))
+        ? "final" : "first") as Stage });
     if (!v.approved) continue;
     const proof = marketingSilenceProof(v.window, v.hoursWaited);
     if (!await move(ports, w, s, proof, w.view.today)) continue;

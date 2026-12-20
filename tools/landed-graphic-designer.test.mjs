@@ -42,7 +42,7 @@ test("F1 conflicts, season, claims", () => {
   const pb = "playbooks/release-unsigned-work.md";
   for (const p of ["conflict register", "claim strength",
     "window-clash.mjs", "swipe direction",
-    "written confirmation that the client holds", "change order"]) {
+    "written confirmation that the client holds", "new order"]) {
     has(pb, p);
   }
   routes(["two prices", "offer window", "claim changed after approval"], pb);

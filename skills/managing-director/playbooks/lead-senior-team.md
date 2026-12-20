@@ -47,7 +47,7 @@ numbers. [judgment]
   engagements up to 90 days; beyond it, you.
 - Performance Lead: move up to 20% of a channel's monthly budget inside
   the approved plan; new channels or a higher total, you.
-- Creative Director: sign off assets; one free revision per asset, on the
+- Creative Director: sign off assets; two rounds per asset, on the
   agency; claims in regulated sectors pass the `compliance` checks.
 
 ## Worked cases: underperformance

@@ -14,6 +14,9 @@ import { marketingOk, marketingRefuse, type MarketingAnswer }
 import { marketingRaiseNoHost } from "./client-followup";
 import { marketingLogIn, type MarketingJobEnv } from "./job";
 import { marketingLaunchProblems } from "./job-launch-gate";
+import {
+  marketingGuideFiles, marketingGuideMissing, type GuideOptions,
+} from "./zip-guide";
 import { marketingZip, type ZipEntry } from "./zip-write";
 import { marketingDeliveryText, marketingZipReadme }
   from "./zip-delivery-text";
@@ -26,17 +29,26 @@ export type MarketingZipInput = { client: string; job: string;
   version: number; name: string; files: readonly ZipEntry[];
   keep: (fileName: string, bytes: Buffer) => string };
 
-/** The zip of a built site: its files and the README. A README of the
- * site's own is not overwritten: it is refused. */
+/** The zip of a built site: its files, the set-up guide every website
+ * zip carries (LEDGER 4rx) and the README. A README or a guide folder
+ * of the site's own is not overwritten: it is refused. `guide` is for
+ * tests that write the Arabic pages whatever the gate says. */
 export function marketingBuildZip(name: string,
-  files: readonly ZipEntry[]): { bytes: Buffer;
+  files: readonly ZipEntry[], guide: GuideOptions = {}): { bytes: Buffer;
     listing: { path: string; bytes: number }[] } {
   if (files.some((f) => f.path === "README.txt")) {
     throw new Error("the site holds a README.txt of its own");
   }
-  const list = files.map((f) => ({ path: f.path, bytes: f.bytes.length }));
-  const readme = Buffer.from(marketingZipReadme(name, list), "utf8");
-  const all = [...files, { path: "README.txt", bytes: readme }];
+  if (files.some((f) => f.path.split("/")[0] === "guide")) {
+    throw new Error("the site holds a guide folder of its own");
+  }
+  const size = (f: ZipEntry) => ({ path: f.path, bytes: f.bytes.length });
+  const guideFiles = marketingGuideFiles(guide);
+  const readme = Buffer.from(marketingZipReadme(name,
+    files.map(size)), "utf8");
+  const all = [...files, ...guideFiles, { path: "README.txt",
+    bytes: readme }];
+  const list = [...files, ...guideFiles].map(size);
   return { bytes: marketingZip(all), listing: [...list,
     { path: "README.txt", bytes: readme.length }] };
 }
@@ -65,6 +77,11 @@ export async function marketingDeliverZip(env: MarketingJobEnv,
   const ok = await mayDeliver(env, i);
   if (!ok.ok) return ok;
   const { bytes, listing } = marketingBuildZip(i.name, i.files);
+  const lacks = marketingGuideMissing(listing.map((f) => f.path));
+  if (lacks.length) {
+    return marketingRefuse("guide-missing", "the zip lacks the set-up "
+      + `guide pages: ${lacks.join(", ")}`);
+  }
   const fileName = `${i.job}-v${i.version}.zip`;
   const at = env.now();
   const delivery: MarketingJobDelivery = { client: i.client,

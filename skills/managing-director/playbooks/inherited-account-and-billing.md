@@ -68,7 +68,7 @@ pages on 2026-12-13 [S71][S72]; the choices below are house rules
 - Old agency owns an asset (page, pixel, account): ask for transfer
   with a date; if refused, the client opens its own and we rebuild.
 - Campaigns end at month end on the old card: client decides run,
-  pause or end in writing; running them for us is a change order.
+  pause or end in writing; running them for us is a new order.
 - Client wants us to pay media for convenience: decline; media stays
   with the client ([media money](
   ../frameworks/media-money-and-transparency.md)).

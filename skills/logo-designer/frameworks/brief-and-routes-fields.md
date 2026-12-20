@@ -72,7 +72,7 @@ test as the mark alone, and B needs the small form to survive.
 ## Numbers
 
 Twelve to fifteen marks read; 8 to 12 concepts; three built; two
-routes shown; one revision (`LEDGER.md` 4ea).
+routes shown; two revision rounds (`LEDGER.md` 4qr).
 
 ## Failure modes
 
@@ -93,7 +93,7 @@ routes shown; one revision (`LEDGER.md` 4ea).
   icon) quote the vendor pages of the day [S15200][S15206].
 - Arabic section: required for any Arabic name; the attested-usage
   sheet is attached.
-- `logo-routes` with two routes: every sale (4ea). Three: not offered.
+- `logo-routes` with two routes: every sale (4qr). Three: not offered.
 
 ## Traps
 

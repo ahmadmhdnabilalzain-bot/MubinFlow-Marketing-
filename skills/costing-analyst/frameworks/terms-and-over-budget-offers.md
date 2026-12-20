@@ -1,4 +1,4 @@
-# Terms and over-budget offers (LEDGER 4ea)
+# Terms and over-budget offers (LEDGER 4qr)
 
 Use when a small client of a standalone service (logo, website,
 company profile and kit) writes an offer that the terms do not sell:
@@ -12,12 +12,12 @@ the Account Manager can use.
   so plainly and the client accepts them before paying. Where a law
   gives the client a right, the law prevails `[judgment]`; no claim of
   legal compliance is made.
-- One revision round is in the price. Its feedback must be clear and
+- Two revision rounds are in the price. Its feedback must be clear and
   workable: specific points on the delivered work, within the signed
   brief. The Account Manager checks it and asks the client to clarify
   a vague point before the round starts.
 - A full rework, a new direction or a change to the brief is not a
-  revision. It is a change order at the owner's price (LEDGER 4ml), paid
+  revision. It is a new order (LEDGER 4ml), paid
   before work starts.
 - A route count is a scope: logo routes are three built and two shown
   ([route lines](service-route-lines.md)). More is a change of scope
@@ -36,12 +36,12 @@ the Account Manager can use.
   shown. Five is a scope the lines do not sell. Send it to the
   Managing Director with what each added route would cost on the
   sheet; never add a fourth route line to the sheet.
-- **"Unlimited changes"**: one revision round on clear feedback; any
-  further round is a change order, priced before the work starts.
+- **"Unlimited changes"**: two revision rounds on clear feedback; any
+  a third round is refused plainly.
 - **"Money back if I do not like it"**: no cancellation and no refund
   of work in progress, payment in advance. Say it kindly and plainly:
   "the price is paid before work starts and is not refundable once
-  work has begun; you have one revision on clear points".
+  work has begun; you have two revision rounds on clear points".
 - **"Today"**: the sheet can be ready today; the work starts after the
   payment, and the delivery date is the Account Manager's to give.
 - **"She says AED 500 is firm"**: a client's firm figure is a data
@@ -57,16 +57,16 @@ the owner's price is then larger than the whole cost.
    change the rounding rule (owner, 4ch).
 2. Say what drives cost on a tiny job: reviewer time and rounds, not
    tokens. Unlimited rounds are the real cost.
-3. Propose, do not only ask: one revision on clear feedback inside the
-   price; each further round a change order at the owner's price, paid first
-   (4ea); send it to the Operations Manager to set.
+3. Propose, do not only ask: two revision rounds on clear feedback inside the
+   price; a third round refused plainly
+   (4qr); send it to the Operations Manager to set.
 4. The Managing Director hears the effect in one line.
 Worked: a one-image job, sheet USD 0.04 (AED 0.15). It is not in the
 owner's table, so it has no price: the owner sets it. A client asks for
-five rounds: one is in the price; rounds two to five are four change
-orders, each at the owner's price, paid first.
+five rounds: one is in the price; rounds two to five are four new orders, each
+at the owner's price, paid first.
 Line to the Managing Director: "On a AED 0.15 sheet the cost is review
-time, not tokens, so rounds are limited by change order."
+time, not tokens, so rounds are limited by new order."
 
 ## Order of the reply
 1. What is missing: the usage list, the languages, the must-keeps.
@@ -78,7 +78,7 @@ time, not tokens, so rounds are limited by change order."
 
 ## What the client sees
 Counts and a price: "a logo with three explored routes and two
-shown, one revision, AED [price], paid in advance". Never the cost,
+shown, two revision rounds, AED [price], paid in advance". Never the cost,
 the price, the sheet or a provider's name.
 
 ## Failure modes

@@ -18,7 +18,7 @@ Take the sheet total (S) and the actual total (A).
 1. **Volume**: what the sheet would have been for the posts that were
    really delivered. Restate the sheet for delivered counts, at the
    sheet's rates and ratios: V = restated sheet - sheet. Posts the
-   client added without a change order land here.
+   client added without a new order land here.
 2. **Yield**: seconds billed beyond what the restated sheet needed.
    Y = (billed seconds - restated billed seconds) x sheet rate. The
    restated billed seconds are delivered seconds x coverage /
@@ -58,8 +58,8 @@ owner; the flag test still reads actual before one-offs against the
 old sheet.
 
 ## Reading each part
-- Volume over a few percent: the Account Manager raises a change
-  order for the extra posts; the new sheet prices them. Posts added by
+- Volume over a few percent: the Account Manager raises a new order for the
+  extra posts; the new sheet prices them. Posts added by
   message with no order are the cause, not a miss of the estimate.
 - Yield: ask the Generation Specialist for the month's accepted
   seconds over billed seconds. Under 90% on a hard subject (faces,
@@ -78,7 +78,7 @@ old sheet.
 ## Flag and who owns it
 Flag when actual before one-offs is more than 20% over the sheet.
 Each flag names a line, a cause and an owner:
-- volume: Account Manager (change order);
+- volume: Account Manager (new order);
 - yield: Generation Specialist (pass rate on the subject);
 - rate: Operations Manager (card refresh);
 - usage: the agent whose run grew;

@@ -2,51 +2,39 @@
 // how long an automatic one takes, and what the client is told in plain
 // words, in English and in Arabic. Step names are the flow's own
 // (tools/visual-flow.mjs `next`); no name or number reaches the client.
+import { marketingClientLine } from "@payroll/contract";
+
 export type Words = { en: string; ar: string };
+
+// The words are read from the gated store (LEDGER 4me), group `order`.
+const say = (id: string): Words => marketingClientLine(`order.${id}`);
 
 /** Steps only the client (or the owner of our own site) can take. */
 export const CLIENT_STEPS: Readonly<Record<string, Words>> = {
-  "intake": { en: "tell us about your business in the short chat",
-    ar: "أخبرنا عن عملك في المحادثة القصيرة" },
-  "logo-job": { en: "approve your logo",
-    ar: "اعتمد شعارك" },
-  "owner-go": { en: "choose the website concept you like best",
-    ar: "اختر تصميم الموقع الذي يعجبك أكثر" },
-  "pick": { en: "choose the website concept you like best",
-    ar: "اختر تصميم الموقع الذي يعجبك أكثر" },
-  "website-motion-choice": { en: "choose how much movement the site has",
-    ar: "اختر مقدار الحركة في الموقع" },
-  "payment": { en: "complete the payment so we can build your site",
-    ar: "أكمل الدفع لنبدأ ببناء موقعك" },
-  "approve": { en: "check the site and give your final approval",
-    ar: "راجع الموقع واعتمده نهائيًا" },
-  "hosting": { en: "share your hosting details so we can publish",
-    ar: "شاركنا تفاصيل الاستضافة لننشر الموقع" },
-  "launch": { en: "confirm the date you want the site to go live",
-    ar: "أكد موعد إطلاق الموقع" },
+  "intake": say("step.intake"),
+  "logo-job": say("step.logo-job"),
+  "owner-go": say("step.owner-go"),
+  "pick": say("step.pick"),
+  "website-motion-choice": say("step.website-motion-choice"),
+  "payment": say("step.payment"),
+  "approve": say("step.approve"),
+  "hosting": say("step.hosting"),
+  "launch": say("step.launch"),
 };
 
 /** Automatic steps: what they make, and days they take. */
 export const AUTO_STEPS: Readonly<Record<string, Words & { days: number }>> =
 {
-  "floor-guidelines": { days: 1, en: "the design groundwork",
-    ar: "أساس التصميم" },
-  "council-record": { days: 1, en: "the design direction",
-    ar: "اتجاه التصميم" },
-  "website-concept": { days: 2, en: "your website concepts",
-    ar: "تصاميم موقعك" },
-  "concept-preview": { days: 1, en: "the concept previews",
-    ar: "معاينات التصاميم" },
-  "website-concept-pictures": { days: 2, en: "the concept pictures",
-    ar: "صور التصاميم" },
-  "website-visuals": { days: 2, en: "your site visuals",
-    ar: "عناصر موقعك المرئية" },
-  "website-design": { days: 2, en: "your site design",
-    ar: "تصميم موقعك" },
-  "website-motion": { days: 1, en: "the movement on your site",
-    ar: "الحركة في موقعك" },
-  "website-build": { days: 3, en: "your website",
-    ar: "موقعك" },
+  "floor-guidelines": { days: 1, ...say("auto.floor-guidelines") },
+  "council-record": { days: 1, ...say("auto.council-record") },
+  "website-concept": { days: 2, ...say("auto.website-concept") },
+  "concept-preview": { days: 1, ...say("auto.concept-preview") },
+  "website-concept-pictures": { days: 2,
+    ...say("auto.website-concept-pictures") },
+  "website-visuals": { days: 2, ...say("auto.website-visuals") },
+  "website-design": { days: 2, ...say("auto.website-design") },
+  "website-motion": { days: 1, ...say("auto.website-motion") },
+  "website-build": { days: 3, ...say("auto.website-build") },
 };
 
 /** Steps that spend on a paid call, held by the spend rule. */

@@ -58,7 +58,7 @@ describe("sign-up refusals", () => {
     const w = world();
     expect(await w.flow.complete({
       mobile: "0500000001",
-      email: "x@y.test", business: "Co",
+      email: "x@y.test", proof: "proof-none", business: "Co",
       terms: "placeholder-0", privacy: "placeholder-0" }))
       .toMatchObject({ code: "email-not-proved" });
     const { client } = await signedUp(w);
@@ -68,9 +68,39 @@ describe("sign-up refusals", () => {
     await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
     expect(await w.flow.complete({
       mobile: "0500000001",
-      email: "n@y.test", business: "Co Two",
+      email: "n@y.test", proof: s.proof, business: "Co Two",
       terms: "old", privacy: "placeholder-0" }))
       .toMatchObject({ code: "terms-not-accepted" });
+  });
+  it("finishes only with the proof that proved the address", async () => {
+    const w = world();
+    const mine = await w.flow.start("victim@y.test");
+    if (!mine.ok) throw new Error();
+    await w.flow.confirm(mine.proof, w.proof.sent.at(-1)!.code);
+    const other = await w.flow.start("thief@y.test");
+    if (!other.ok) throw new Error();
+    await w.flow.confirm(other.proof, w.proof.sent.at(-1)!.code);
+    const ask = (proof: string) => w.flow.complete({ mobile: "0500000001",
+      email: "victim@y.test", proof, business: "Co",
+      terms: w.texts.terms.version, privacy: w.texts.privacy.version });
+    // another person's proof, a made-up one and none all fail
+    for (const p of [other.proof, "proof-1", ""]) {
+      expect(await ask(p)).toMatchObject({ code: "email-not-proved" });
+    }
+    expect(await w.book.clientIds()).toEqual([]);
+    expect((await ask(mine.proof)).ok).toBe(true);
+    // a proof is used once
+    expect(await ask(mine.proof)).toMatchObject({
+      code: "email-not-proved" });
+  });
+  it("makes proof ids and codes no one can guess", async () => {
+    const w = world();
+    const a = await w.flow.start("a@y.test");
+    const b = await w.flow.start("b@y.test");
+    if (!a.ok || !b.ok) throw new Error();
+    expect(a.proof).not.toBe("proof-1");
+    expect(a.proof.length).toBeGreaterThan(20);
+    expect(a.proof).not.toBe(b.proof);
   });
   it("one payment page for one order, however often asked",
     async () => {
@@ -108,7 +138,7 @@ describe("the tiers of a client", () => {
     await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
     const c = await w.flow.complete({
       mobile: "0500000001",
-      email: "z@example.test",
+      email: "z@example.test", proof: s.proof,
       business: "Zed Shop", terms: w.texts.terms.version,
       privacy: w.texts.privacy.version });
     if (!c.ok) throw new Error();

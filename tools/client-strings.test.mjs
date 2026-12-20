@@ -4,14 +4,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clientWordProblems, roleIds } from './lib/client-words.mjs';
-import { clientTable } from './lib/client-lines.mjs';
+import { clientTable, filedLines } from './lib/client-lines.mjs';
 import { sendProblemLines } from './lib/step-loop.mjs';
 import { signoffProblemLines } from './lib/make-rules.mjs';
 
 const json = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url),
   'utf8'));
 const MSG = '../apps/web/src/messages/';
-const LINES = json('../org/client-lines.json');
 
 function walk(o, path = '') {
   if (typeof o === 'string') return [[path, o]];
@@ -33,16 +32,17 @@ test('the checker catches each kind of leak', () => {
 });
 
 test('every client line is in both languages, short and clean', () => {
-  const rows = walk(Object.fromEntries(Object.entries(LINES)
-    .filter(([k]) => k !== 'note')));
-  assert.ok(rows.length >= 30);
+  const lines = filedLines();
+  assert.ok(lines.length >= 15);
+  const rows = lines.flatMap((l) => [[l.id, l.en], [l.id, l.ar]]);
   assert.deepEqual(bad(rows, { strict: true }), []);
+  for (const l of lines) {
+    assert.ok(l.en && l.ar, `${l.id} lacks a language`);
+    assert.ok(l.en.length <= 110 && l.ar.length <= 110, l.id);
+    assert.match(l.ar, /[\u0600-\u06ff]/, `${l.id} is not Arabic`);
+  }
   for (const t of ['council', 'send', 'signoff']) {
-    for (const [id, l] of Object.entries(LINES[t])) {
-      assert.ok(l.en && l.ar, `${t}.${id} lacks a language`);
-      assert.ok(l.en.length <= 110 && l.ar.length <= 110, `${t}.${id}`);
-      assert.match(l.ar, /[\u0600-\u06ff]/, `${t}.${id} is not Arabic`);
-    }
+    assert.ok(Object.keys(clientTable(t)).length > 0, t);
   }
 });
 
@@ -73,7 +73,7 @@ test('the send builder speaks to a client in plain lines only', () => {
     assert.ok(out.length >= 2);
     for (const p of out) {
       assert.match(p.internal, /^send: /);
-      assert.equal(p.client, clientTable('send')[p.id]);
+      assert.deepEqual(p.client, clientTable('send')[p.id]);
       assert.deepEqual(bad(walk(p.client).map(([k, t]) => [k, t]),
         { strict: true }), []);
       assert.notEqual(p.client.en, p.internal);
@@ -98,5 +98,5 @@ test('the sign-off builder speaks to a client in plain lines only', () => {
       assert.deepEqual(bad(walk(p.client), { strict: true }), []);
     }
   }
-  assert.deepEqual([...ids].sort(), Object.keys(LINES.signoff).sort());
+  assert.deepEqual([...ids].sort(), Object.keys(clientTable('signoff')).sort());
 });

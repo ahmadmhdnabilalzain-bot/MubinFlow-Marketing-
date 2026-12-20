@@ -97,7 +97,7 @@ frame: it passes. Shot 3 drifts at its end and will not loop: choice
 (b) fails because the shorter loop drops the product. Write the costed
 regeneration line: 1080 x 1920 at 25 fps, unit price AED 1.80 / 0.9
 = AED 2.00, ours because the shot failed our own check; a client who
-asks for new content pays it as a change order, paid first.
+asks for new content pays it as a new order, paid first.
 
 ## Decision points
 

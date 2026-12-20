@@ -11,7 +11,7 @@ async function main() {
   const w = await jobWorld();
   await payByEvent(w.w, CLIENT, w.orderId);
   await seedBuild(w.kit, w.job, { url:
-    `http://localhost:${port}/ (password, noindex)` });
+    `https://localhost:${port}/ (password, noindex)` });
   console.log(`FOLDER ${process.env["MARKETING_RUN_FOLDER"]}`);
   console.log(`JOB ${w.job}`);
   await w.kit.close();

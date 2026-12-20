@@ -245,8 +245,9 @@ function toLine(c, r, e, o) {
   return {
     at: nowUae(), job: c.job, order: o.order ?? null, step: c.step,
     role: c.role ?? "unknown",
-    provider: r.provider, model: e.model, units: o.units ?? e.units,
-    kind: kindOf({ provider: r.provider, model: e.model }),
+    provider: r.provider, model: o.model ?? e.model,
+    units: o.units ?? e.units,
+    kind: kindOf({ provider: r.provider, model: o.model ?? e.model }),
     priceTable: PRICE_FILE, priceRows: o.rows ?? e.rows,
     costUsd: o.micros == null ? "unknown" : usd(o.micros),
     estimateUsd: usd(capMicros(e, r.provider)), basis: o.basis ?? e.basis,

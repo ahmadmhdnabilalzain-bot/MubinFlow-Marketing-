@@ -6,10 +6,24 @@ import { cookiePath } from "./lib/base-path";
 import { switchedOff } from "./server/flags";
 import { langOf, withLocaleCookie } from "./lib/lang-param";
 
+const HOST = /^(\*\.)?[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/;
+
+/** The hosts a private link may live on: `MARKETING_STAGING_HOSTS`,
+ * comma-set (`preview.example.ae`, `*.stage.example.ae`). */
+export function stagingHosts(
+  env: Record<string, string | undefined> = process.env): string[] {
+  return (env.MARKETING_STAGING_HOSTS ?? "").split(",")
+    .map((h) => h.trim().toLowerCase()).filter((h) => HOST.test(h));
+}
+
 /** Only the client's job page may show a private-link frame, and only
- * of a secure address (a local one while developing). */
+ * of a named secure host (any secure address, and a local one, only
+ * while developing). Everywhere else no frame is allowed. */
 export function policy(nonce: string, dev: boolean,
-  frames = false): string {
+  frames = false, hosts: readonly string[] = []): string {
+  const src = !frames ? "'none'" : hosts.length > 0
+    ? hosts.map((h) => `https://${h}`).join(" ")
+    : dev ? "https: http://127.0.0.1:* http://localhost:*" : "'none'";
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
@@ -20,8 +34,7 @@ export function policy(nonce: string, dev: boolean,
     "media-src 'self'",
     "font-src 'self'",
     "connect-src 'self'" + (dev ? " ws: wss:" : ""),
-    ...(frames ? [`frame-src https:${dev ? " http://127.0.0.1:*"
-      + " http://localhost:*" : ""}`] : []),
+    `frame-src ${src}`,
     "worker-src 'self'",
     "manifest-src 'self'",
     "object-src 'none'",
@@ -37,7 +50,8 @@ export function proxy(req: NextRequest) {
   }
   const nonce = btoa(crypto.randomUUID());
   const csp = policy(nonce, process.env.NODE_ENV !== "production",
-    /^\/client\/job\/[^/]+\/?$/.test(req.nextUrl.pathname));
+    /^\/client\/job\/[^/]+\/?$/.test(req.nextUrl.pathname),
+    stagingHosts());
   const headers = new Headers(req.headers);
   headers.set("x-nonce", nonce);
   const lang = langOf(req.nextUrl);

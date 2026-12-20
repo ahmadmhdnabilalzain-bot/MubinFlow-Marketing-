@@ -1,0 +1,142 @@
+{
+  "rounds": {
+    "included": "Two rounds of changes are included.",
+    "used": [
+      "Both included rounds of changes are used, so we cannot take ",
+      "another change round on this order. Thank you for your ",
+      "understanding."
+    ],
+    "round": "Round {n} of {total}"
+  },
+  "zip": {
+    "line": [
+      "This is your website. When you get a host, tell us and we ",
+      "will connect it for you."
+    ],
+    "inside": "What is inside:",
+    "index": "index.html and the pages: your website, ready to upload",
+    "assets": "assets/: the pictures, fonts and scripts the pages use",
+    "readme": "README.txt: this note",
+    "guide": [
+      "guide/index.html: how to put your website online, step by step, ",
+      "with any domain name provider and host"
+    ],
+    "upload": [
+      "To put it online, upload every file except the guide folder and ",
+      "this note to your host, keeping the folders as they are. Open ",
+      "guide/index.html first: it shows you how."
+    ],
+    "delivery": [
+      "Your website {name} is finished. Download it from your order ",
+      "page. {line}"
+    ],
+    "reminder": [
+      "It has been {days} days since we delivered your website ",
+      "({name}). Whenever you have a host, tell us and we will help ",
+      "you connect it. There is nothing else to do until then."
+    ]
+  },
+  "live": {
+    "live": "Your website is live at {domain}.",
+    "waiting": [
+      "We are still waiting for {domain} to point at your site. We ",
+      "keep checking and will tell you when it is live."
+    ]
+  },
+  "hosting": {
+    "access-title": "Give us access to your hosting",
+    "zip": [
+      "We deliver your finished website as a zip file, with a note ",
+      "in English and Arabic."
+    ],
+    "link-up": [
+      "This is your website. When you get a host, tell us and we ",
+      "will connect it for you."
+    ]
+  },
+  "outside": {
+    "line": "This is outside your order; it can be added as a new order."
+  },
+  "delay": {
+    "website": "your website",
+    "report": "your results report",
+    "work": "your marketing work",
+    "message": [
+      "There is a short delay with {what}. We are on it and expect ",
+      "to be back on track by {by}."
+    ]
+  },
+  "refusal": {
+    "council.core-hash": [
+      "We are checking your brief once more before we begin."
+    ],
+    "council.statements-few": "We need a few more ideas before we start.",
+    "council.cheap-seat": [
+      "We are lining up our strongest team. It starts shortly."
+    ],
+    "council.scope": [
+      "One part of the brief needs a small fix. We will sort it."
+    ],
+    "council.members-few": [
+      "Your work is waiting for the full team. It starts shortly."
+    ],
+    "council.models-few": [
+      "We are lining up the right experts. It starts shortly."
+    ],
+    "council.brand": "We need to confirm your logo and colours first.",
+    "send.clean-original": [
+      "Until you pay and approve, you see a marked preview."
+    ],
+    "send.not-paid": "Your order is not paid yet. The final file follows.",
+    "send.not-approved": [
+      "Please approve the picture first. Then you get the file."
+    ],
+    "signoff.signed": "This is already approved. Thank you.",
+    "signoff.not-awaiting": [
+      "This is not waiting for your approval right now."
+    ],
+    "signoff.no-word": "To approve, please type the confirming word.",
+    "signoff.wrong-word": [
+      "That is not the confirming word. Please try again."
+    ],
+    "signoff.self-signed": "Only you can approve this."
+  },
+  "order": {
+    "step.intake": "tell us about your business in the short chat",
+    "step.logo-job": "approve your logo",
+    "step.owner-go": "choose the website concept you like best",
+    "step.pick": "choose the website concept you like best",
+    "step.website-motion-choice": "choose how much movement the site has",
+    "step.payment": "complete the payment so we can build your site",
+    "step.approve": "check the site and give your final approval",
+    "step.hosting": "share your hosting details so we can publish",
+    "step.launch": "confirm the date you want the site to go live",
+    "auto.floor-guidelines": "the design groundwork",
+    "auto.council-record": "the design direction",
+    "auto.website-concept": "your website concepts",
+    "auto.concept-preview": "the concept previews",
+    "auto.website-concept-pictures": "the concept pictures",
+    "auto.website-visuals": "your site visuals",
+    "auto.website-design": "your site design",
+    "auto.website-motion": "the movement on your site",
+    "auto.website-build": "your website",
+    "ask-default": "take the next step",
+    "what-default": "your website",
+    "working": "We are now working on {what}. Expect it by {by}.",
+    "needs-you": [
+      "Your turn: please {step}. We carry on within a day of your ",
+      "reply, and expect to finish by {by}."
+    ],
+    "remind": "A friendly reminder: we are waiting for you to {step}.",
+    "remind-second": [
+      "A friendly reminder (our second): we are waiting for you to ",
+      "{step}."
+    ],
+    "parked": [
+      "We have paused your website order because we have not heard ",
+      "from you. Reply whenever you are ready and we will pick up ",
+      "where we left off."
+    ],
+    "finished": "Your website is complete. Thank you for working with us."
+  }
+}

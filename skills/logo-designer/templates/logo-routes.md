@@ -35,8 +35,8 @@ to choose from.
   ([check plan](../frameworks/check-plan.md))
 
 ## Choice
-- The route the client chose (or none yet), and whether the one
-  revision round is used
+- The route the client chose (or none yet), and whether the two revision rounds
+  are used
 
 ## Open items
 | Item | Owner | Due |
