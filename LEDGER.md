@@ -3591,3 +3591,15 @@ The owner's words are in
     runs the per-service audit on the change and refuses it when it
     adds any finding (conflict, duplicate gap, wrong scope, cache
     break). A pool file added or changed any other way fails the check.
+- **4uw** (2026-12-20) Owner: "Update the handover in the repo every
+  30 minutes so that if anything happens, the repo is always updated
+  for any other claude account i have". Rule:
+  - While work runs, the lead commits and pushes `HANDOVER.md` at
+    least every 30 minutes: at every worker check (every 15 to 20
+    minutes, 4up) and at once after any merge or owner instruction.
+  - `HANDOVER.md` carries a line `Updated: <UTC time>` near its top;
+    a check fails when the integration branch's newest commit is more
+    than 30 minutes newer than that stamp.
+  - Each update says what runs, which branch holds what, the audit
+    counts and the next step, so another account can resume from the
+    repository alone.

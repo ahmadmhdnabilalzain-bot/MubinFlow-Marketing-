@@ -1,6 +1,11 @@
 # Handover
 
-## START HERE (lead, 20 December 2026, 15:10 UTC: new account)
+## START HERE (lead, 20 December 2026: new account)
+
+Updated: 2026-12-20T15:20Z
+
+Rule 4uw: the lead pushes this file at least every 30 minutes while
+work runs. Live state is in "Running now" below.
 
 The owner moved to this account after the old one hit its weekly limit.
 Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
@@ -27,10 +32,18 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   Lead's call: the order brief stays after the boundary so all orders
   of a service share the cached pool; first call of a new role in an
   order reads 87.6 to 90.5 per cent.
-- Running (in-session subagents, worktrees): FIX-MAP, FIX-GEN-PRICE,
-  W-TIDY. Next: W-INGEST (stage 7, after FIX-MAP), W-SPEND-LOG (every
-  paid call recorded in the repo; about USD 8.50 of fal spend has no
-  record), pool exams per service (stage 5).
+- Running now (in-session Sonnet subagents in worktrees, each on its
+  own branch; brief in `docs/briefs/`): FIX-MAP (`claude/fix-map`),
+  FIX-GEN-PRICE (`claude/fix-gen-price`), W-SPEND-LOG
+  (`claude/w-spend-log`), W-INGEST (`claude/w-ingest`), W-POOL-EXAM
+  (`claude/w-pool-exam`, builds exams; sitting waits for audit 0).
+  Merged today: W-PAUD, W-CONTRA, W-STUDY, W-PAUDIT, W-MERGE-SOC,
+  FIX-SCOPE-TEXT, W-CACHE, W-LEAN, W-TIDY. FIX-PATH closed, no change.
+- If this account stops: in a new session, fetch the five branches
+  above, review each against its brief, merge what passes, re-run the
+  audit; a branch with no push means re-run that brief.
+- Draft PR #66 (integration to main): package-tests green, quick
+  running at 15:11.
 - fal: key saved on this account's Default environment; the fal
   balance is empty (owner's to top up; not needed for the pool).
 - Not on GitHub from the old account: three pool-exam sessions
