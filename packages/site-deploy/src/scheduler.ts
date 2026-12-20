@@ -21,6 +21,9 @@ import { runOrderRules, type OrderWatch } from "./scheduler-orders";
 export interface SchedulerRecords {
   get<T>(collection: string, key: string): Promise<T | undefined>;
   put(collection: string, key: string, value: unknown): Promise<void>;
+  /** Every record of a collection; absent: no worker messages are
+   * handed on. */
+  list?<T>(collection: string): Promise<{ key: string; value: T }[]>;
 }
 
 /** Where one site's live check stands. */
@@ -117,6 +120,26 @@ async function liveDue(d: SchedulerDeps, client: string) {
   return marketingOk({ out });
 }
 
+type WorkerNote = { client: string; en: string; ar: string };
+
+/** The worker's own queued notes (stage changes, delays) go to the
+ * channel too, once each: a `<key>` in `client-message-sent` marks it. */
+async function handWorkerNotes(d: SchedulerDeps, client: string,
+  c: { sent: string[]; held: string[] }) {
+  const all = await d.records.list?.<WorkerNote>("client-message") ?? [];
+  const to = await d.emailOf(client);
+  for (const { key, value: m } of all) {
+    if (m.client !== client
+      || await d.records.get("client-message-sent", key)) continue;
+    if (to === null) { c.held.push(key); continue; }
+    const r = await d.channel.send({ id: `note/${key}`, client, to,
+      subject: "A note from your marketing team", en: m.en, ar: m.ar });
+    if (!r.ok) { c.held.push(key); continue; }
+    await d.records.put("client-message-sent", key, { at: d.env.now() });
+    c.sent.push(key);
+  }
+}
+
 /** One run over every client. */
 export async function runScheduler(d: SchedulerDeps):
   Promise<SchedulerReport> {
@@ -136,6 +159,7 @@ export async function runScheduler(d: SchedulerDeps):
         d.emailOf);
       if (s.ok) { c.sent = s.sent; c.held = s.held; }
       else c.problems.push(s.message);
+      await handWorkerNotes(d, client, c);
     } catch (x) {
       c.problems.push(String((x as Error)?.message ?? x));
     }

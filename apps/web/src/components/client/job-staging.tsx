@@ -12,7 +12,7 @@ import { cn } from "../../lib/cn";
 
 export type StagingLabels = { title: string; lead: string; open: string;
   phone: string; desktop: string; english: string; arabic: string;
-  frame: string; note: string };
+  frame: string; note: string; trouble: string };
 
 /** Two or three choices as one segmented control, 44 px on a phone. */
 function Seg({ label, children }: { label: string;
@@ -56,11 +56,15 @@ export function JobStaging({ staging, labels }:
     <div className={"mt-4 flex justify-center overflow-hidden "
       + "rounded-app-control bg-app-sunken p-3"} data-testid="staging-stage">
       <iframe key={`${view}-${lang}`} title={labels.frame} src={href}
-        data-view={view} loading="lazy" referrerPolicy="no-referrer"
-        className={cn("h-[28rem] max-w-full rounded-app-sm bg-app-surface "
+        data-view={view} referrerPolicy="no-referrer"
+        className={cn("h-[34rem] max-w-full rounded-app-sm md:h-[42rem] "
+          + "bg-app-surface "
           + "shadow-app-ring", view === "phone" ? "w-[390px]"
           : "w-[1100px]")} />
     </div>
     <p className="app-t-caption mt-3">{labels.note}</p>
+    <p data-testid="staging-trouble" className="app-t-caption mt-1">
+      <a href={href} target="_blank" rel="noopener noreferrer" className={
+        "app-focus underline underline-offset-4"}>{labels.trouble}</a></p>
   </Card>;
 }

@@ -12,6 +12,11 @@ describe("docs/api/client-v1.json", () => {
     expect(doc.openapi).toBe("3.1.0");
     expect(doc).toEqual(JSON.parse(JSON.stringify(openapi())));
   });
+  it("tells every 429 answer to wait (Retry-After)", () => {
+    const doc = JSON.stringify(openapi());
+    expect(doc).toContain('"429":{"description":"Too many tries",'
+      + '"headers":{"Retry-After"');
+  });
   it("describes every route once, with its statuses", () => {
     const doc = openapi();
     expect(Object.keys(doc.paths)).toContain("/orders/{id}");

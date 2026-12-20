@@ -1,19 +1,26 @@
-// LIVE RUN of the notifications (LEDGER 4kg, 4qu): the real app, the
-// real service worker, a local headless Chromium, a development VAPID
-// key, the double in place of any real push service. It adds a
-// throwaway page and trigger route to the app for the run, and takes
-// them away again. Output: docs/verification/u7-run.txt.
+// LIVE RUN of the notifications (LEDGER 4kg, 4qu, 4rv): the real app,
+// the real scheduler hand-over (marketingSendQueued over the pushed
+// channel), the real web-push sender signed with a throwaway VAPID
+// key, a local stand-in for the browser vendor's push service, the
+// real service worker in a headless Chromium. It adds a throwaway
+// page and trigger route to the app for the run and takes them away.
 //   npx tsx scripts/notify-live-run.ts
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { createECDH, createDecipheriv, hkdfSync, randomBytes }
+  from "node:crypto";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync }
+  from "node:fs";
+import { createServer } from "node:https";
+import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import path from "node:path";
-import { createECDH, randomBytes } from "node:crypto";
-import webpush from "web-push";
-import { chromium, makeRun, signInAs, startApp }
-  from "../tests/e2e/kit";
+import { chromium, makeRun, signInAs, startApp } from "../tests/e2e/kit";
+import { fresh } from "../src/server/vapid";
 
 const WEB = path.resolve(import.meta.dirname, "..");
 const DEMO = path.join(WEB, "src/app/notify-demo");
-const OUT = path.resolve(WEB, "../../docs/verification/u7-run.txt");
+const OUT = path.resolve(WEB, "../../docs/verification/u7-run-2.txt");
+const PUSH_PORT = 4499;
 const log: string[] = [];
 const say = (s: string) => { log.push(s); console.log(s); };
 
@@ -31,31 +38,78 @@ export function Demo() {
   return <div><Bell lang="en" /><NotifyOptIn lang="en" /></div>;
 }
 `;
-const ROUTE = `import { currentSeat } from "../../../server/seat";
-import { doublePort, notify, releaseHeld }
-  from "../../../server/notify-port";
-import { theNotifyStore } from "../../../server/notify-store";
-export async function POST(req: Request) {
+// One real flow event: a delivery message is queued in the client's
+// store, then the scheduler's own hand-over runs over the pushed
+// channel. Nothing here is a screen.
+const ROUTE = `import { marketingMemoryChannel, marketingSendQueued }
+  from "@payroll/marketing/marketing";
+import { kit } from "../../../server/host";
+import { currentSeat } from "../../../server/seat";
+import { pushedChannel } from "../../../server/notify-run";
+export async function POST() {
   const seat = await currentSeat();
   if (!seat?.client) return new Response("no", { status: 403 });
-  const b = await req.json() as { kind?: string; at: string;
-    release?: boolean };
-  const port = doublePort();
-  const d = { store: theNotifyStore(), port, base: "",
-    now: () => new Date(b.at) };
-  const out = b.release ? { released: await releaseHeld(d) }
-    : await notify(d, { client: seat.client, kind: b.kind as never });
-  return Response.json({ out, sent: port.sent.map((s) => s.payload) });
+  const k = await kit();
+  const id = "live-" + Date.now();
+  const made = await k.ports.store.create(seat.client, "client-message", {
+    id, client: seat.client, direction: "out", state: "queued",
+    reason: "delivery", at: new Date().toISOString(),
+    text: { en: "Your site is ready.", ar: "موقعك جاهز." } } as never);
+  const mail = marketingMemoryChannel();
+  const env = { store: k.ports.store, now: () => new Date().toISOString() };
+  const r = await marketingSendQueued(env as never, seat.client,
+    pushedChannel(mail), async () => "owner@example.test");
+  return Response.json({ queued: made.ok, handed: r.ok ? r : r.message,
+    mailed: mail.sent.length });
 }
 `;
 
-/** A browser's push subscription as a real one is made: a P-256 key
- * and a 16-byte secret, so the server's encryption can be checked. */
-function fakeSubscription() {
+/** A browser's push subscription as a real one is made. */
+function subscription(endpoint: string) {
   const e = createECDH("prime256v1"); e.generateKeys();
-  return { endpoint: "https://push.invalid/live-run/1",
-    keys: { p256dh: e.getPublicKey().toString("base64url"),
-      auth: randomBytes(16).toString("base64url") } };
+  const auth = randomBytes(16);
+  return { e, auth, json: { endpoint, keys: {
+    p256dh: e.getPublicKey().toString("base64url"),
+    auth: auth.toString("base64url") } } };
+}
+
+/** RFC 8291 (aes128gcm): what the browser does with a push. */
+function decrypt(body: Buffer, ua: ReturnType<typeof subscription>) {
+  const salt = body.subarray(0, 16), idlen = body[20]!;
+  const asPub = body.subarray(21, 21 + idlen);
+  const data = body.subarray(21 + idlen);
+  const secret = ua.e.computeSecret(asPub);
+  const uaPub = ua.e.getPublicKey();
+  const info = Buffer.concat([Buffer.from("WebPush: info\0"), uaPub,
+    asPub]);
+  const ikm = Buffer.from(hkdfSync("sha256", secret, ua.auth, info, 32));
+  const cek = Buffer.from(hkdfSync("sha256", ikm, salt,
+    "Content-Encoding: aes128gcm\0", 16));
+  const nonce = Buffer.from(hkdfSync("sha256", ikm, salt,
+    "Content-Encoding: nonce\0", 12));
+  const d = createDecipheriv("aes-128-gcm", cek, nonce);
+  d.setAuthTag(data.subarray(data.length - 16));
+  const plain = Buffer.concat([d.update(data.subarray(0,
+    data.length - 16)), d.final()]);
+  return plain.subarray(0, plain.lastIndexOf(2)).toString("utf8");
+}
+
+type Got = { headers: Record<string, string | string[] | undefined>;
+  body: Buffer };
+/** The local stand-in for the browser vendor's push service. */
+function pushService(dir: string, got: Got[]) {
+  const key = path.join(dir, "k.pem"), crt = path.join(dir, "c.pem");
+  spawnSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes",
+    "-keyout", key, "-out", crt, "-days", "1", "-subj", "/CN=localhost"]);
+  const s = createServer({ key: readFileSync(key), cert: readFileSync(crt) },
+    (req, res) => {
+      const parts: Buffer[] = [];
+      req.on("data", (c) => parts.push(c));
+      req.on("end", () => { got.push({ headers: req.headers,
+        body: Buffer.concat(parts) }); res.statusCode = 201; res.end(); });
+    });
+  return new Promise<{ close(): void }>((ok) =>
+    s.listen(PUSH_PORT, () => ok(s)));
 }
 
 async function main() {
@@ -63,21 +117,29 @@ async function main() {
   writeFileSync(path.join(DEMO, "page.tsx"), PAGE);
   writeFileSync(path.join(DEMO, "demo.tsx"), DEMO_CLIENT);
   writeFileSync(path.join(DEMO, "trigger/route.ts"), ROUTE);
-  const folder = makeRun();
-  const app = await startApp(folder, 3177);
+  const dir = mkdtempSync(path.join(tmpdir(), "push-"));
+  const got: Got[] = [];
+  const svc = await pushService(dir, got);
+  const keys = fresh();
+  const app = await startApp(makeRun(), 3177, {
+    VAPID_PUBLIC_KEY: keys.publicKey, VAPID_PRIVATE_KEY: keys.privateKey,
+    VAPID_SUBJECT: "https://example.invalid",
+    NODE_TLS_REJECT_UNAUTHORIZED: "0" });
   const browser = await chromium.launch();
-  try { await run(browser, app.url); } finally {
-    await browser.close(); app.stop();
+  try { await run(browser, app.url, got); } finally {
+    await browser.close(); app.stop(); svc.close();
     rmSync(DEMO, { recursive: true, force: true });
   }
 }
 
+type Page = import("playwright").Page;
+
 async function run(browser: Awaited<ReturnType<typeof chromium.launch>>,
-  base: string) {
-  const sub = fakeSubscription();
+  base: string, got: Got[]) {
+  const ua = subscription(`https://localhost:${PUSH_PORT}/push/1`);
   const ctx = await browser.newContext({ permissions: ["notifications"],
-    baseURL: base,
     viewport: { width: 390, height: 844 } });
+  await ctx.grantPermissions(["notifications"], { origin: base });
   // tsx adds a naming helper to functions it sends to the page
   await ctx.addInitScript("window.__name = (f) => f;");
   await ctx.addInitScript((s: unknown) => {
@@ -92,8 +154,7 @@ async function run(browser: Awaited<ReturnType<typeof chromium.launch>>,
         { get: () => "granted" });
       Notification.requestPermission = async () => "granted";
     }
-  }, sub);
-  await ctx.grantPermissions(["notifications"], { origin: base });
+  }, ua.json);
   const page = await ctx.newPage();
   const posts: string[] = [];
   page.on("response", (r: any) => {
@@ -102,101 +163,75 @@ async function run(browser: Awaited<ReturnType<typeof chromium.launch>>,
       posts.push(`POST /api/v1/devices/push -> ${r.status()}`);
     }
   });
-  page.on("pageerror", (e: Error) =>
-    say(`pageerror: ${e.message.slice(0, 300)}`));
   await signInAs(page, base, "owner");
   await page.goto(`${base}/notify-demo`);
-  const mf = await (await fetch(`${base}/manifest.webmanifest`)).json();
-  say(`manifest: ${mf.name} / start_url ${mf.start_url} / display `
-    + `${mf.display} / ${mf.icons.length} icons`);
   const cdp = await ctx.newCDPSession(page);
   let regId = "";
   cdp.on("ServiceWorker.workerRegistrationUpdated", (e: any) => {
     regId = e.registrations?.[0]?.registrationId ?? regId; });
   await cdp.send("ServiceWorker.enable");
-  const sw = await page.evaluate(async () => {
-    const r = await navigator.serviceWorker.register("/sw.js",
-      { scope: "/" });
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.register("/sw.js", { scope: "/" });
     await navigator.serviceWorker.ready;
-    return r.active?.state ?? "none";
   });
-  say(`service worker /sw.js: ${sw} (the PWA is installable: manifest `
-    + `plus worker; the install prompt itself is the browser's)`);
+  say("service worker /sw.js registered and ready (the PWA's own)");
   await page.reload();
   const btn = page.locator("[data-notify-optin] button");
-  await btn.waitFor({ timeout: 15000 }).catch(async (e: unknown) => {
-    const html = await page.locator("main").innerHTML();
-    say(`DEBUG ${page.url()} ${html.slice(0, 800)}`);
-    throw e;
-  });
-  say(`opt-in shown, nothing asked yet: "${await btn.innerText()}"`);
+  await btn.waitFor({ timeout: 20000 });
   await btn.click();
   await page.waitForSelector('[data-notify-optin="on"]');
-  say(`opted in: button now "${await btn.innerText()}"`);
-  say(posts.join("; "));
-  await check(page, base, cdp, () => regId, sub);
+  say(`opted in; ${posts.join("; ")}`);
+  await fire(page, base, cdp, () => regId, got, ua);
   await ctx.close();
 }
 
-type Page = import("playwright").Page;
-const trigger = (page: Page, base: string, body: object) =>
-  page.evaluate(async ([u, b]: any[]) => (await fetch(u as string, { method:
-    "POST", headers: { "content-type": "application/json" },
-  body: JSON.stringify(b) })).json(), [`${base}/notify-demo/trigger`, body]);
-
-async function check(page: Page, base: string, cdp: any,
-  regId: () => string, sub: ReturnType<typeof fakeSubscription>) {
-  const night = await trigger(page, base, { kind: "concepts-ready",
-    at: "2026-12-20T23:00:00Z" });
-  say(`03:00 Gulf: concepts ready -> ${JSON.stringify(night.out)} `
-    + `pushes sent ${night.sent.length} (held for the morning)`);
-  const day = await trigger(page, base, { release: true,
-    at: "2026-12-21T04:05:00Z" });
-  say(`08:05 Gulf: held ones released -> ${JSON.stringify(day.out)}`);
-  const payload = day.sent[0];
-  say(`payload: ${JSON.stringify(payload)}`);
-  const d = webpush.generateRequestDetails(sub, JSON.stringify(payload),
-    { vapidDetails: { subject: "https://example.invalid",
-      ...webpush.generateVAPIDKeys() } as never });
-  say(`encrypted for the made subscription: aes128gcm, `
-    + `${(d.body as Buffer).length} bytes, headers `
-    + `${Object.keys(d.headers).join(", ")}`);
-  const origin = new URL(base).origin;
+async function fire(page: Page, base: string, cdp: any,
+  regId: () => string, got: Got[], ua: ReturnType<typeof subscription>) {
+  const r = await page.evaluate(async (u: string) => (await fetch(u,
+    { method: "POST" })).json(), `${base}/notify-demo/trigger`);
+  say(`event: a delivery message queued; the scheduler's hand-over `
+    + `ran -> ${JSON.stringify(r)}`);
+  for (let i = 0; i < 50 && got.length === 0; i++) {
+    await new Promise((ok) => setTimeout(ok, 100));
+  }
+  if (got.length === 0) throw new Error("no push reached the service");
+  const g = got[0]!;
+  say(`push service received a POST: content-encoding `
+    + `${g.headers["content-encoding"]}, ttl ${g.headers["ttl"]}, `
+    + `authorization ${String(g.headers["authorization"]).slice(0, 12)}`
+    + `..., ${g.body.length} encrypted bytes`);
+  const payload = decrypt(g.body, ua);
+  say(`browser decrypts it: ${payload}`);
   const worker = page.context().serviceWorkers()[0]!;
-  // watch the worker's own call, without changing the worker
   await worker.evaluate(() => {
     const s = self as any;
     s.__shown = [];
     const o = s.registration.showNotification.bind(s.registration);
     s.registration.showNotification = (t: string, x: any) => {
       s.__shown.push({ title: t, body: x.body, tag: x.tag, lang: x.lang,
-        dir: x.dir, url: x.data.url, icon: x.icon });
+        dir: x.dir, url: x.data.url });
       return o(t, x).catch(() => undefined);
     };
   });
-  await cdp.send("ServiceWorker.deliverPushMessage", { origin,
-    registrationId: regId(), data: JSON.stringify(payload) });
+  await cdp.send("ServiceWorker.deliverPushMessage", {
+    origin: new URL(base).origin, registrationId: regId(),
+    data: payload });
   await page.waitForTimeout(800);
-  const seen = await worker.evaluate(() => (self as any).__shown);
   say(`sw.js push event reached the worker; it called `
-    + `showNotification with: ${JSON.stringify(seen)}`);
+    + `showNotification with: ${JSON.stringify(
+      await worker.evaluate(() => (self as any).__shown))}`);
   const bell = page.locator("[data-bell]");
   await page.reload();
   await page.waitForFunction(() => document.querySelector("[data-bell]")
     ?.getAttribute("data-bell") !== "0");
   say(`bell unread count: ${await bell.getAttribute("data-bell")}`);
-  await bell.locator("button").click();
-  say(`bell list: ${(await bell.innerText()).replace(/\s+/g, " ")}`);
-  await page.waitForTimeout(300);
-  say(`after opening, unread: ${await bell.getAttribute("data-bell")}`);
   say("LIMITS: this sandbox cannot reach a browser vendor's push "
-    + "service, so pushManager.subscribe answered with a made "
-    + "subscription (a real P-256 key) and the push was delivered to "
-    + "the worker through the browser's own test hook; headless "
-    + "Chromium shows no desktop banner, so the worker's call to "
-    + "showNotification is what was observed. The tap (open the app at "
-    + "the link) is proved in tests/notify.test.tsx, in a vm.");
-  writeFileSync(OUT, `U7 live run, ${new Date().toISOString()}\n`
+    + "service, so a local https stand-in took its place and "
+    + "pushManager.subscribe answered with a made subscription (a real "
+    + "P-256 key). The decrypted payload was handed to the worker "
+    + "through the browser's own test hook; headless Chromium draws no "
+    + "banner, so the worker's showNotification call is what was seen.");
+  writeFileSync(OUT, `U7 live run 2, ${new Date().toISOString()}\n`
     + log.join("\n") + "\n");
 }
 

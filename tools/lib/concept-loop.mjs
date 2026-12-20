@@ -1,6 +1,6 @@
 // The concept loop (LEDGER 4kz, 4ll). Written, reviewed, fixed or
 // replaced until five are approved. A stored round may hold fewer than
-// five approved (E); a whole set (awaiting the owner's go, or signed off)
+// five approved (E); a whole set (made for sign-off, or signed off)
 // has eight written and exactly five approved. Each approved concept is
 // a whole page design, true to the fixed facts and the suite, and the
 // five differ. Build rules are not checked here: they belong to the

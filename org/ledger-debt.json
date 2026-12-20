@@ -799,21 +799,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4ol",
-  "grade": "partial",
-  "unit": "shared-order-context",
-  "plan": [
-   "Enforced by tests now; grading it lifts the paid judging hold",
-   "(org/judging-hold.json needs it last). Owner's call."
-  ],
-  "files": [
-   "tools/order-context.test.mjs",
-   "org/judging-hold.json"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
- },
- {
   "id": "4ro",
   "grade": "missing",
   "unit": "service-costs",
@@ -895,15 +880,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4rx",
-  "grade": "missing",
-  "unit": "zip-guides",
-  "plan": "build the rule and a failing test",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4ry",
   "grade": "missing",
   "unit": "content-preview",
@@ -913,11 +889,185 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4rz",
+  "id": "4sa",
   "grade": "missing",
-  "unit": "zip-guides",
-  "plan": "build the rule and a failing test",
+  "unit": "app-directions",
+  "plan": "design tokens and a judge test for the app look",
   "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sb",
+  "grade": "missing",
+  "unit": "app-directions",
+  "plan": "brand-token test: app colours and wordmark match the brand",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sc",
+  "grade": "missing",
+  "unit": "app-directions",
+  "plan": "judge shots against the owner's two mock-ups",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sd",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "pack rule for every visual agent, a code checker, judge criteria",
+  "files": [
+   "docs/standards/ui-bans.md"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4se",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "file ui-bans-2, wire packs, checker items, machine-made judge",
+  "files": [
+   "docs/standards/ui-bans-2.md"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sf",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "svg size, decorative div, light-card checks; preview judges",
+  "files": [
+   "docs/standards/ui-bans-2.md",
+   "tools/check-ui-bans.mjs"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sg",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "rules in every agent prompt, test; picture maker pinned to NB3",
+  "files": [
+   "docs/standards/ui-bans-2.md"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sh",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "200 items in the rules module, checker or judge each",
+  "files": [
+   "docs/standards/ui-bans-3.md"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4si",
+  "grade": "missing",
+  "unit": "acceptance",
+  "plan": "owner-path acceptance run per rule; done gate in ledger-map",
+  "files": [
+   "org/ledger-map"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sj",
+  "grade": "missing",
+  "unit": "acceptance",
+  "plan": "reports name the real-phone gap; WebKit and mobile Chromium runs",
+  "files": [
+   "org/ledger-map"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sk",
+  "grade": "missing",
+  "unit": "wiring",
+  "plan": "one call door, refusal on missing packs, call trace, bypass scan",
+  "files": [
+   "tools/lib",
+   "packages"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sl",
+  "grade": "missing",
+  "unit": "launch-gate",
+  "plan": "per-service rival gate in launch-readiness; blind side-by-side",
+  "files": [
+   "docs/plan/launch-readiness.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sm",
+  "grade": "missing",
+  "unit": "acceptance",
+  "plan": "hold scoped to judge calls; test that judges refuse while held",
+  "files": [
+   "org/judging-hold.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sn",
+  "grade": "missing",
+  "unit": "launch-gate",
+  "plan": "capability map per rival per service; launch gate on gaps",
+  "files": [
+   "org"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4so",
+  "grade": "missing",
+  "unit": "launch-gate",
+  "plan": "capability map marks only these exceptions; test refuses others",
+  "files": [
+   "org"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sp",
+  "grade": "missing",
+  "unit": "app-directions",
+  "plan": "amendment 3 on the site order; scan our brand text for SME-only",
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sq",
+  "grade": "missing",
+  "unit": "launch-gate",
+  "plan": "org/rival-gaps.json with a test; launch gate reads open rows",
+  "files": [
+   "org/rival-gaps.json"
+  ],
   "due": "2026-12-22",
   "added": "2026-12-20"
  }

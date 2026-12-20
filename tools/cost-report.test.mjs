@@ -4,7 +4,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { buildReport, toMarkdown, usageDirs } from "./cost-report.mjs";
-import { findGaps, seamGaps } from "./lib/cost-gaps.mjs";
+import { findGaps, PAID_SEAMS, priceText, seamGaps } from
+  "./lib/cost-gaps.mjs";
+import { priceSource, typeOf } from "./lib/cost-types.mjs";
 
 const line = (o) => JSON.stringify({ job: "INT-x", order: "ord-1",
   provider: "anthropic", model: "claude-sonnet-5-5", step: "a",
@@ -89,5 +91,55 @@ test("the three Claude API seams go through the gateway", () => {
   const gaps = findGaps(".").map((g) => g.file);
   for (const f of [...files, "packages/queue/src/batch-session.ts"]) {
     assert.ok(!gaps.includes(f), f);
+  }
+});
+
+test("orders are grouped by type, with a mean per order", () => {
+  const root = fixture([{ callId: "1", step: "website-concept" },
+    { callId: "2", order: "ord-2", step: "concept-preview",
+      costUsd: 1.5 }, { callId: "3", order: "ord-3", step: "billing",
+      costUsd: 0.25 }]);
+  const r = buildReport({ root, repo: root });
+  const web = r.orderTypes.find((t) => t.type === "website");
+  assert.equal(web.orders, 2);
+  assert.equal(web.costUsd, 2);
+  assert.equal(web.perOrderUsd, 1);
+  assert.equal(r.orderTypes.find((t) => t.type === "other").orders, 1);
+  assert.match(toMarkdown(r), /Cost per order type/);
+});
+
+test("a price row carries its dated page", () => {
+  const p = priceSource("anthropic/claude-sonnet-5-5:in");
+  assert.equal(p.micros, 2);
+  assert.match(p.source, /^https:\/\/platform\.claude\.com\//);
+  assert.match(p.readAt, /^2026-12-\d\d$/);
+  assert.equal(priceSource("nope/none").micros, null);
+  assert.equal(typeOf({ byStep: [{ name: "website-concept" }] }),
+    "website");
+});
+
+test("every priced vendor has rows with a page and a date", () => {
+  for (const s of PAID_SEAMS.filter((x) => x.priced)) {
+    assert.match(priceText(s), /^priced/, s.vendor);
+  }
+  const rows = JSON.parse(fs.readFileSync("tools/lib/usage-prices.json",
+    "utf8")).rows;
+  for (const [k, r] of Object.entries(rows)) {
+    assert.ok(r.source && r.readAt, `${k} has no source or date`);
+  }
+});
+
+test("Telr is not a gap (4rj) and the Batches seam is metered", () => {
+  const gaps = findGaps(".").map((g) => g.file);
+  assert.ok(!gaps.some((f) => /pay-telr/.test(f)));
+  assert.ok(!gaps.includes("packages/queue/src/metered-session.ts"));
+});
+
+test("the gateway import sits between statements, not inside one", () => {
+  for (const f of ["packages/queue/src/metered-session.ts",
+    "packages/package-plan/src/live.ts",
+    "packages/rival-find/src/live-search.ts"]) {
+    const t = fs.readFileSync(f, "utf8");
+    assert.doesNotMatch(t, /\bfrom\n\s*import /, f);
   }
 });

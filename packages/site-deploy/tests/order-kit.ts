@@ -61,6 +61,6 @@ export async function orderWorld(paid: boolean) {
     await marketingDoneAdjustment(env, sys, { client: C, jobNumber: job,
       round: a.round }, "done");
   };
-  return { store, env, job, run, jump, act, round, channel, said,
+  return { store, env, job, run, jump, act, round, channel, said, deps,
     records, logIn: marketingLogIn };
 }

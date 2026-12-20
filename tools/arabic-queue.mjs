@@ -34,9 +34,23 @@ const leaves = (o, p = '') => (typeof o === 'string' ? [[p, o]]
   : Object.entries(o ?? {}).flatMap(([k, v]) => leaves(v, p ? `${p}.${k}`
     : k)));
 
-function storeSection() {
+/** The store: ar.json and en.json, with the group files of
+ * org/client-arabic/groups/ (each holds `en` and `ar`) merged in. */
+function storeFiles() {
   const [ar, en] = [J('org/client-arabic/ar.json'),
     J('org/client-arabic/en.json')];
+  const dir = path.join(ROOT, 'org/client-arabic/groups');
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).sort() : [];
+  for (const f of files.filter((n) => n.endsWith('.json'))) {
+    const g = J(`org/client-arabic/groups/${f}`);
+    ar[f.replace(/\.json$/, '')] = g.ar;
+    en[f.replace(/\.json$/, '')] = g.en;
+  }
+  return [ar, en];
+}
+
+function storeSection() {
+  const [ar, en] = storeFiles();
   const gated = J('org/client-arabic/gated.json').gated;
   const out = ['## A. In the gated store (org/client-arabic/)', '',
     'Run: `node tools/arabic-gate.mjs run client:<group> --job <job>`',

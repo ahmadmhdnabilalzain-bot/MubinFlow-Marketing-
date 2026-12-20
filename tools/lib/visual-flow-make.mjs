@@ -74,7 +74,7 @@ export async function runOne(w, artifact, life, next, doc, base, deps) {
 
 const stood = (artifact, at, life, runs) => ({ runs, why: at
   === 'changes-requested' ? `make-returned: ${life.signer} returned `
-  + `${artifact} after ${runs.length} runs; a person decides now`
+  + `${artifact} after ${runs.length} runs; the senior seat decides now (4rd)`
   : `make-not-signed: ${artifact} stands at ${at} in the product store`
   + (at === 'draft' ? ' (kept as a draft, not put in review)' : '') });
 

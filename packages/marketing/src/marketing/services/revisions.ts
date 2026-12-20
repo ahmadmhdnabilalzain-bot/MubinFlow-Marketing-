@@ -60,7 +60,7 @@ export type RevisionAnswer =
   | { ok: false; code: "ask-client"; choices: ["minor", "full"];
     message: string }
   | { ok: false; code: "change-order"; message: string;
-    order: string }
+    order: string; offer?: "new-piece" }
   | { ok: false; code: "unreadable" | "refused"; message: string };
 
 /** Sorts, counts, and only then sends the piece back. */
@@ -96,6 +96,7 @@ async function orderFor(d: Deps, a: RevisionAsk,
     wordsData: a.words.slice(0, 2000), state: "open",
     at: (d.now ?? (() => new Date().toISOString()))() });
   return w.ok || w.code === "exists" ? { ok: false, code: "change-order",
-    message: v.message, order: a.id }
+    message: v.message, order: a.id,
+    ...(v.offer ? { offer: v.offer } : {}) }
     : { ok: false, code: "refused", message: w.message };
 }

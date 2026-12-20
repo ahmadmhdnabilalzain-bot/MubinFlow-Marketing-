@@ -4,17 +4,50 @@ import { describe, expect, it } from "vitest";
 import { ROUTES } from "@payroll/marketing-client-api";
 import { createClient, OPERATIONS, ROUTE_TABLE } from "../src";
 import { findDrift } from "../src/drift";
-import { tableSource } from "../src/table-source";
+import { routesSource, typesSource, type OpenApi } from
+  "../src/gen-source";
 import { FIXTURES } from "./fixtures";
 import { setup, signedIn } from "./helpers";
 
+const ID = "o 1";
 const FNS = Object.keys(createClient({ baseUrl: "http://x" }));
-const PLAIN = ["isSignedIn", "onAuthChange"];
-const gen = path.resolve(import.meta.dirname, "../src/routes.gen.ts");
+const PLAIN = ["isSignedIn", "onAuthChange", "setLanguage"];
+const here = (f: string) => path.resolve(import.meta.dirname, f);
+const doc = () => JSON.parse(readFileSync(
+  here("../../../docs/api/client-v1.json"), "utf8")) as OpenApi;
 
 describe("the SDK and the route table cannot drift", () => {
-  it("routes.gen.ts is exactly what the route table makes", () => {
-    expect(readFileSync(gen, "utf8")).toBe(tableSource(ROUTES));
+  it("routes.gen.ts is exactly what the OpenAPI file makes", () => {
+    expect(readFileSync(here("../src/routes.gen.ts"), "utf8"))
+      .toBe(routesSource(doc()));
+  });
+  it("api-types.gen.ts is exactly what the OpenAPI file makes", () => {
+    expect(readFileSync(here("../src/api-types.gen.ts"), "utf8"))
+      .toBe(typesSource(doc()));
+  });
+  it("sees a changed or added endpoint in the OpenAPI file", () => {
+    const d = doc();
+    d.paths["/invoices"] = { get: { ...d.paths["/me"]!["get"]!,
+      operationId: "invoices" } };
+    expect(routesSource(d)).not.toBe(readFileSync(
+      here("../src/routes.gen.ts"), "utf8"));
+    const e = doc();
+    const r = e.paths["/me"]!["get"]!.responses["200"]!;
+    (r as any).content["application/json"].schema.properties.extra =
+      { type: "string" };
+    expect(typesSource(e)).not.toBe(readFileSync(
+      here("../src/api-types.gen.ts"), "utf8"));
+  });
+  it("keeps every line within 80 characters", () => {
+    for (const f of ["routes.gen.ts", "api-types.gen.ts"]) {
+      for (const l of readFileSync(here(`../src/${f}`), "utf8")
+        .split("\n")) expect(l.length, l).toBeLessThanOrEqual(80);
+    }
+  });
+  it("types match the API's own schemas for the first answers", () => {
+    const sample = typesSource(doc());
+    expect(sample).toContain('"push-save"');
+    expect(sample).toContain("export interface Bodies");
   });
   it("finds no drift in the real table", () => {
     expect(findDrift(ROUTES, ROUTE_TABLE, OPERATIONS, FNS, PLAIN))
@@ -66,21 +99,32 @@ describe("the mock server is the route table", () => {
     const { client, api } = await signedIn();
     const calls: Record<string, () => Promise<unknown>> = {
       me: () => client.me(), home: () => client.home(),
-      orders: () => client.orders(), order: () => client.order("o 1"),
+      orders: () => client.orders(), order: () => client.order(ID),
       questions: () => client.questions(),
       answer: () => client.answer({ name: "x" }),
       reports: () => client.reports(90), accounts: () => client.accounts(),
-      messages: () => client.messages(), say: () => client.say("hi"),
+      messages: () => client.thread(), say: () => client.reply("hi"),
+      read: () => client.markThreadRead(),
       confirm: () => client.confirmBrief("yes"), notes: () => client.notes(),
+      concepts: () => client.concepts(ID),
+      pick: () => client.pick(ID, "c1", "this one"),
+      "concepts-more": () => client.more(ID, "none fit"),
+      brief: () => client.brief(),
+      "brief-approve": () => client.approveBrief(),
+      "push-key": () => client.pushKey(),
+      "push-save": () => client.pushSave({ kind: "mobile",
+        platform: "ios", token: "ExponentPushToken[abcdefghij]" }),
+      "push-remove": () => client.pushRemove(ID),
+      notifications: () => client.inbox(),
+      "notifications-read": () => client.inboxMarkRead(),
       devices: () => client.devices(),
-      "device-end": () => client.endDevice("dev_none"),
+      "device-end": () => client.endDevice(ID),
     };
     for (const r of ROUTES.filter((x) => x.auth === "seat")) {
       api.seen.length = 0;
       await calls[r.id]!();
       const hit = api.seen.at(-1)!;
-      const want = r.path.replace("{id}", encodeURIComponent(
-        r.id === "order" ? "o 1" : "dev_none")) +
+      const want = r.path.replace("{id}", encodeURIComponent(ID)) +
         (r.id === "reports" ? "?span=90" : "");
       expect([hit.method, hit.path], r.id).toEqual([r.method, want]);
     }

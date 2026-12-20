@@ -105,7 +105,9 @@ describe("the service takes every client forward", () => {
     for (const c of CLIENTS) {
       const h = await held(p, c);
       expect(h.runs).toBe(h.tasks.length);
-      expect(h.tasks.every((x) => x.endsWith(" done"))).toBe(true);
+      // 4qp: no step waits on a person of ours; a release goes to its
+      // seat, so every task ends done
+      expect(h.tasks.filter((x) => !x.endsWith(" done"))).toEqual([]);
     }
     const beats = await rec.list("heartbeat");
     expect(beats.length).toBe(2);

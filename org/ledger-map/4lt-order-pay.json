@@ -8,7 +8,6 @@
       "packages/engine/tests/marketing/order-margin.test.ts",
       "packages/signup/tests/order-id.test.ts",
       "packages/marketing/tests/marketing/services/meter.test.ts",
-      "apps/web/tests/order-margin.test.ts",
       "tools/order-wiring.test.mjs",
       "tools/usage-order.test.mjs",
       "tools/order-margin.test.mjs",

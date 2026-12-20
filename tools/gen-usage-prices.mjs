@@ -21,15 +21,22 @@ async function tables() {
     await get("prices-fal", "FAL_PRICES"),
     await get("matte-prices", "RUNPOD_PRICES"),
     await get("prices-runpod-studio", "RUNPOD_STUDIO_PRICES"),
+    ...(await get("prices-vendors", "VENDOR_PRICES")),
   ];
 }
+
+/** A long address is kept as pieces, so no line passes 80 characters
+ * (join the pieces to read it). */
+const chunk = (u) => u.length <= 60 ? u
+  : u.match(/.{1,60}/g);
 
 export async function build() {
   const rows = {};
   for (const t of await tables()) {
     for (const [k, r] of Object.entries(t.rows)) {
       rows[`${t.provider}/${k}`] = { micros: r.micros, unit: r.unit,
-        readAt: t.readAt, ...(r.floor ? { floor: true } : {}) };
+        readAt: t.readAt, source: chunk(r.source),
+        ...(r.floor ? { floor: true } : {}) };
     }
   }
   const sorted = Object.fromEntries(Object.entries(rows)
