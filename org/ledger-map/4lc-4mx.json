@@ -1726,5 +1726,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: nothing a rival can do that we cannot"
+ },
+ {
+  "id": "4so",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: the named exceptions to rival parity"
  }
 ]

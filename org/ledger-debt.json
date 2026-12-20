@@ -1037,5 +1037,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4so",
+  "grade": "missing",
+  "unit": "launch-gate",
+  "plan": "capability map marks only these exceptions; test refuses others",
+  "files": [
+   "org"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
