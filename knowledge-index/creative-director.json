@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3e402b5faf",
+   "hash":"2412623410",
    "tags":[
    "frameworks","reads","playbooks","briefs","review","client","creative",
    "signing"
@@ -871,7 +871,7 @@
   ]},
   {"file":
    "handling-client-notes.md",
-   "hash":"e90e7487c0",
+   "hash":"140352168e",
    "tags":[
    "notes","brief","move","rounds","change","client","date","line"
   ],"sections":[
@@ -886,13 +886,13 @@
    [125,2,"Weak notes and what to do"],
    [154,2,"Protect the idea in three places"],
    [163,2,"Control the number of rounds"],
-   [177,3,"After the counted rounds"],
-   [191,2,"Worked example: Sahaab Skin Clinic (fictional)"],
-   [204,2,"What to check first when notes keep coming back"],
-   [213,2,"Failure modes"],
-   [220,2,"Choosing"],
-   [234,2,"What the sources add, read 14 Dec 2026"],
-   [241,2,"More traps"]
+   [178,3,"After the counted rounds"],
+   [192,2,"Worked example: Sahaab Skin Clinic (fictional)"],
+   [205,2,"What to check first when notes keep coming back"],
+   [214,2,"Failure modes"],
+   [221,2,"Choosing"],
+   [235,2,"What the sources add, read 14 Dec 2026"],
+   [242,2,"More traps"]
   ]},
   {"file":
    "hero-film-craft.md",
@@ -2427,7 +2427,7 @@
   ]},
   {"file":
    "pitch-and-defend-an-idea.md",
-   "hash":"49171710ec",
+   "hash":"4ab21ac1cd",
    "tags":[
    "client","idea","note","work","done","show","pitch","problem"
   ],"sections":[
