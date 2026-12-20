@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T20:08Z
+Updated: 2026-12-20T20:19Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -148,6 +148,13 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   gate, listen/commerce doors, instant-form picture hash). Invoice
   design held until the pool is done (4vt). Upfluence read: ideas for
   after launch (creator match, per-creator sales, result cards).
+- 2026-12-20T20:19Z: merged FIX-LOGO-LAUNCH (supplierOf in signup, no tax
+  number anywhere) and FIX-SEO-LAUNCH (pages to write, Search Console
+  report, renewals). Lead re-ran: signup 105, host-prod 306 (3 old
+  review-ads-wire), worker-service 483 (1 old ads-preflight; both
+  FIX-GREEN's), journeys logo/seo/website-launch/ads-launch 22 pass,
+  arabic 0 findings. Started W-SITE-BLOCKS. W-OWN-SITE-3 adds a flow
+  `stand-in` command for own-site orders (4lm).
 - Running now (19:10), cloud: FIX-GREEN, FIX-SOCIAL-LAUNCH (SOC-L2..L5,
   L3 blocks every paid post), FIX-ADS-DECISIONS (review items a-h),
   FIX-EXAM-2 (trap matcher, service ids, six real sits), W-OWN-SITE-3
