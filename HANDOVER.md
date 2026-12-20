@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T16:55Z
+Updated: 2026-12-20T17:03Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -45,8 +45,8 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   guarded (4vb).
 - Merged 16:55: w-ci-green, gu-ads-form, fix-rows-1 (gaps 47 to 37
   open), fix-integ-1. check:a red only on 2 ui-bans in
-  start/social/page.tsx (gu-soc-wire fixes). pool-map-3b test 5 open
-  (FIX-CUTS).
+  start/social/page.tsx (gu-soc-wire fixes); PR #66 quick red on
+  the same. pool-map-3b passes.
 - Running now (16:55), cloud: FIX-REACH, FIX-CUTS, W-EXAM-LIFT,
   W-CACHE-GUARD, gu-soc-wire, FIX-SPLITS, gu-ads-machine.
   Next wave after gu-ads-form: gu-ads-machine.
