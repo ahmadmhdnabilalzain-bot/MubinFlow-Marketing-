@@ -14,7 +14,7 @@ const spec = (kind) => ({ kind, artifact: "client-brief", agent: "x",
   jobNumber: "J-1", runsDir: os.tmpdir() });
 const SV = ["always", "website"];
 
-test("the maker's step carries the pool segments before its first message", () => {
+test("the maker's step carries the pool before its first message", () => {
   const lc = lifecycleOf(spec("start"), { loop: config(true) }, SV);
   assert.equal(lc.held, false);
   assert.match(lc.block, /## segment website\//);

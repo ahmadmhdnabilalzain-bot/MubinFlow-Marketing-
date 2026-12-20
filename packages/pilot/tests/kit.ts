@@ -1,6 +1,7 @@
 // What the proofs share: a run folder outside the repository, a
 // made-up client's decisions file, and a scripted stand-in for the
 // model that goes through the real runner and the real tool host.
+import "../../../tools/lib/gen-loop-open-testkit.mjs";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
