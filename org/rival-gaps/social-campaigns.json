@@ -2970,12 +2970,20 @@
     ]
    },
    "ours": [
-    "Not built in this order: replies and comments are not",
-    "read."
+    "Comments and messages are read through the order and answered",
+    "inside the approved facts; money, price and never-list questions",
+    "are held and the client is told (ads-replies.ts, registered on the",
+    "host runner)."
    ],
-   "gap": "Needs the comments and messages area and a reply seat.",
+   "gap": [
+    "Closed 2026-12-20: recorded Meta inbox through the real step",
+    "(gu-ads-replies, gu-ads-wire); tests ads-replies,",
+    "ads-decisions-replies, wire-ads pass. Reply model is a recorded",
+    "stand-in (4sm)."
+   ],
    "unit": "gu-ads-replies",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-ads-replies.txt"
   },
   {
    "id": "social-campaigns.ignitesocialmedia.cap-community-management",
@@ -2994,12 +3002,20 @@
     ]
    },
    "ours": [
-    "Not built in this order: replies and comments are not",
-    "read."
+    "Comments and messages are read through the order and answered",
+    "inside the approved facts; money, price and never-list questions",
+    "are held and the client is told (ads-replies.ts, registered on the",
+    "host runner)."
    ],
-   "gap": "Needs the comments and messages area and a reply seat.",
+   "gap": [
+    "Closed 2026-12-20: recorded Meta inbox through the real step",
+    "(gu-ads-replies, gu-ads-wire); tests ads-replies,",
+    "ads-decisions-replies, wire-ads pass. Reply model is a recorded",
+    "stand-in (4sm)."
+   ],
    "unit": "gu-ads-replies",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-ads-replies.txt"
   },
   {
    "id": "social-campaigns.ignitesocialmedia.cap-social-listening",
@@ -3018,16 +3034,19 @@
     ]
    },
    "ours": [
-    "packages/listening exists but is not wired to this",
-    "order."
+    "A weekly listening digest of public mentions in English and",
+    "Arabic, with share of voice against named rivals, is made by the",
+    "order and queued to the client (ads-listen.ts, registered in",
+    "ads-jobs.ts and the jobs table)."
    ],
    "gap": [
-    "Built and run on a fixture week through the order step",
-    "(rv-ads-listen; src/ads-listen.ts). Registration is not in the",
-    "code yet (it waited for gu-ads-wire): wire it, then close."
+    "Closed 2026-12-20: fixture week through the order step",
+    "(rv-ads-listen); registered job; test ads-listen passes. Collector",
+    "door is recorded (4uo)."
    ],
    "unit": "rv-ads-listen",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-listen.txt"
   },
   {
    "id": "social-campaigns.vaynermedia.cap-social-listening",
@@ -3046,16 +3065,19 @@
     ]
    },
    "ours": [
-    "packages/listening exists but is not wired to this",
-    "order."
+    "A weekly listening digest of public mentions in English and",
+    "Arabic, with share of voice against named rivals, is made by the",
+    "order and queued to the client (ads-listen.ts, registered in",
+    "ads-jobs.ts and the jobs table)."
    ],
    "gap": [
-    "Built and run on a fixture week through the order step",
-    "(rv-ads-listen; src/ads-listen.ts). Registration is not in the",
-    "code yet (it waited for gu-ads-wire): wire it, then close."
+    "Closed 2026-12-20: fixture week through the order step",
+    "(rv-ads-listen); registered job; test ads-listen passes. Collector",
+    "door is recorded (4uo)."
    ],
    "unit": "rv-ads-listen",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-listen.txt"
   },
   {
    "id": "social-campaigns.whalar.cap-social-listening",
@@ -3074,16 +3096,19 @@
     ]
    },
    "ours": [
-    "packages/listening exists but is not wired to this",
-    "order."
+    "A weekly listening digest of public mentions in English and",
+    "Arabic, with share of voice against named rivals, is made by the",
+    "order and queued to the client (ads-listen.ts, registered in",
+    "ads-jobs.ts and the jobs table)."
    ],
    "gap": [
-    "Built and run on a fixture week through the order step",
-    "(rv-ads-listen; src/ads-listen.ts). Registration is not in the",
-    "code yet (it waited for gu-ads-wire): wire it, then close."
+    "Closed 2026-12-20: fixture week through the order step",
+    "(rv-ads-listen); registered job; test ads-listen passes. Collector",
+    "door is recorded (4uo)."
    ],
    "unit": "rv-ads-listen",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-listen.txt"
   },
   {
    "id": "social-campaigns.viralnation.cap-social-listening",
@@ -3102,16 +3127,19 @@
     ]
    },
    "ours": [
-    "packages/listening exists but is not wired to this",
-    "order."
+    "A weekly listening digest of public mentions in English and",
+    "Arabic, with share of voice against named rivals, is made by the",
+    "order and queued to the client (ads-listen.ts, registered in",
+    "ads-jobs.ts and the jobs table)."
    ],
    "gap": [
-    "Built and run on a fixture week through the order step",
-    "(rv-ads-listen; src/ads-listen.ts). Registration is not in the",
-    "code yet (it waited for gu-ads-wire): wire it, then close."
+    "Closed 2026-12-20: fixture week through the order step",
+    "(rv-ads-listen); registered job; test ads-listen passes. Collector",
+    "door is recorded (4uo)."
    ],
    "unit": "rv-ads-listen",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-listen.txt"
   },
   {
    "id": "social-campaigns.superside.cap-social-listening",
@@ -3130,16 +3158,19 @@
     ]
    },
    "ours": [
-    "packages/listening exists but is not wired to this",
-    "order."
+    "A weekly listening digest of public mentions in English and",
+    "Arabic, with share of voice against named rivals, is made by the",
+    "order and queued to the client (ads-listen.ts, registered in",
+    "ads-jobs.ts and the jobs table)."
    ],
    "gap": [
-    "Built and run on a fixture week through the order step",
-    "(rv-ads-listen; src/ads-listen.ts). Registration is not in the",
-    "code yet (it waited for gu-ads-wire): wire it, then close."
+    "Closed 2026-12-20: fixture week through the order step",
+    "(rv-ads-listen); registered job; test ads-listen passes. Collector",
+    "door is recorded (4uo)."
    ],
    "unit": "rv-ads-listen",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-listen.txt"
   },
   {
    "id": "social-campaigns.feedbird.cap-creators-influencers",
@@ -3332,14 +3363,19 @@
      "  page read."
     ]
    },
-   "ours": "Not in this service.",
+   "ours": [
+    "A watch on a started order's comments holds automatic replies and",
+    "ads on a spike, tells the client, and resumes only on the client's",
+    "own signed-in lift (ads-crisis.ts, registered in ads-jobs.ts and",
+    "the jobs table)."
+   ],
    "gap": [
-    "Built and run on a recorded spike through the order step",
-    "(rv-ads-crisis; src/ads-crisis.ts). Registration is not in the",
-    "code yet (it waited for gu-ads-wire): wire it, then close."
+    "Closed 2026-12-20: recorded spike through the order step",
+    "(rv-ads-crisis); registered job; test ads-crisis passes."
    ],
    "unit": "rv-ads-crisis",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-crisis.txt"
   },
   {
    "id": "social-campaigns.mixbloom.cap-white-label-dashboard",

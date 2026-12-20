@@ -15345,7 +15345,7 @@
   },
   {
    "id": "org/rival-gaps/social-campaigns.json",
-   "rules": 10,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "\"the client signed in to approve; silence never approves\", ",
@@ -18392,7 +18392,7 @@
   },
   {
    "id": "packages/connect-tiktok/src/publish.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// stopped part-way resumes and a repeat never starts a ",
@@ -30519,6 +30519,52 @@
    "words": [
     "// Section headings by industry and language, so a section ",
     "never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/page-templates/src/needs.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// made template: a site gets one only when its client ",
+    "needs it (4tj)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/page-templates/src/site-data.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// passes the client's own data, or the block refuses to ",
+    "render (4tj). ⏎ /** What the client's brief says the site ",
+    "must do. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/page-templates/src/types.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The client's own data for the site blocks; never a ",
+    "sample. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
