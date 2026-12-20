@@ -1627,5 +1627,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: Nano Banana imagery, follow the brand"
+ },
+ {
+  "id": "4sc",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: two mock-ups are the minimum app bar"
  }
 ]
