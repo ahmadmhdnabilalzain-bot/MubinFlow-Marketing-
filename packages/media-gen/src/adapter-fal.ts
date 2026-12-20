@@ -7,6 +7,7 @@
 // Store-IO: 0` keeps the payloads unstored. A failure is COMPLETED
 // with an error. The cost is by table: fal's answer carries none.
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
+import { noPlan } from "./answer";
 import { planFal } from "./fal-plan";
 import { FAL_PRICES } from "./prices-fal";
 import { runQueued, type QueueSpec } from "./queue-film";
@@ -52,6 +53,8 @@ export const falAdapter: MediaAdapter = {
     return "cost" in p ? { ok: true, estimate: p.cost } : p;
   },
   async generate(c, r, sheet) {
+    const unplanned = noPlan(c.planId);
+    if (unplanned) return unplanned;
     const p = planFal(r, sheet, c.references,
       c.references.map((x) => x.role));
     if (!("cost" in p)) return p;

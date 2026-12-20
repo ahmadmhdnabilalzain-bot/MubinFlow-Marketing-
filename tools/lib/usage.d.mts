@@ -17,6 +17,9 @@ export type UsageCaller = {
   /** The guideline files the plan lists answers for (4tn, 4tp). */
   checklist?: string[] | undefined;
   premake?: unknown;
+  /** A render's plan: the id of the pool-carrying call that wrote its
+   * prompt (LEDGER 4tz). */
+  planId?: string | undefined;
   /** The services the step serves, and its step kind: carried with
    * the caller (the runner sets both); the gateway does not price on them. */
   services?: string[] | undefined; kind?: string | undefined;

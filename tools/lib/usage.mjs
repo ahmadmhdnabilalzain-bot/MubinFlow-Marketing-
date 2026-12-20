@@ -22,6 +22,7 @@ import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
+import { isRender, planProblem } from "./render-plan.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { heldReason } from "./usage-vendors.mjs";
 import {
@@ -431,6 +432,12 @@ export async function gatedFetch(url, init = {}) {
   const noProxy = proxyProblem(r.provider);
   if (noProxy) fail(noProxy);
   const dir = folder(c);
+  // a render names the pool-carrying plan call that made its prompt
+  const render = isRender(r);
+  if (render) {
+    const why = planProblem(c.planId, readUsage(dir));
+    if (why) fail(`job ${c.job ?? "none"}: ${why} (4tz)`);
+  }
   // only a call that SENDS text can carry the pool: reading a batch's
   // results sends none, and its line files no pool (W-DOOR)
   const sends = r.method === "POST";
@@ -446,9 +453,9 @@ export async function gatedFetch(url, init = {}) {
   }
   // the cap is held on the request as made, before the door's text
   if (put.delivered) init = { ...init, body: put.body };
-  const door = !k ? undefined : put.delivered
-    ? { ...recordOf(k), delivered: true }
-    : { delivered: false, exempt: put.exempt };
+  const door = render ? { planId: c.planId } : !k ? undefined
+    : put.delivered ? { ...recordOf(k), delivered: true }
+      : { delivered: false, exempt: put.exempt };
   const e = estimateCall(r);
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
@@ -527,5 +534,7 @@ export async function gatedCommand(spec, run) {
   append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
     units: a.units, requestId: a.requestId, basis: "reported", order,
     callId, outcome: "ok", status: 200, door }));
-  return a;
+  // the call's id goes back to the caller: a render names it as its plan
+  return a && typeof a === "object" && !Array.isArray(a)
+    ? Object.assign(a, { callId }) : a;
 }

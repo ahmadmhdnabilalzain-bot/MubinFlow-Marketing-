@@ -182,6 +182,7 @@ async function make(o: GeneratingMediaOptions, client: string,
     pass.message);
   const timeoutMs = o.timeoutMs ?? 600_000;
   const out = await p.adapter.generate({ client, key: k.key, timeoutMs,
+    ...(r.planId ? { planId: r.planId } : {}),
     ...(o.jobGuard ? { join: o.jobGuard.join } : {}),
     http: withTimeout(o.http ?? fetchHttp, timeoutMs),
     ...(relay === undefined ? {} : { relay }),

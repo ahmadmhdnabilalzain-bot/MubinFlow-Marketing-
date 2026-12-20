@@ -11,7 +11,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { strategyStatements } from './lib/strategy-statements.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '..');
 
 async function seat(dir, service) {
   const { marketingClaudeCouncilMember } = await import(
@@ -25,6 +26,7 @@ async function seat(dir, service) {
     agent: 'marketing-strategist', model: 'claude-sonnet-5-5', root,
     client: 'mubinflow-strategy', clock: marketingTestClock().port,
     ids: () => randomUUID(), maxTurns: 40, maxCostUsd: 3, maxSeconds: 600,
+    service,
     ...(dir ? { onEvent: (m, e) => Promise.resolve().then(() =>
       fs.appendFileSync(path.join(dir, `${m}.jsonl`),
         `${JSON.stringify(e.kind === 'start' ? { ...e, system: '[agent]' }

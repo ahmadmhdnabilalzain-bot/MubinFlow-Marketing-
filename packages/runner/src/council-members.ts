@@ -15,8 +15,8 @@ import { marketingCheckCouncilSeats } from "./council-seats";
 import { marketingClaudeCouncilMember } from "./council-member";
 import { marketingMeteredSeat } from "./floor-seats";
 
-/** `service`: the council's service (LEDGER 4tz); none by default: a sitting with
- * no service is refused at the door. */
+/** `service`: the council's service (LEDGER 4tz); none by default: a
+ * sitting with no service is refused at the door. */
 export type MarketingCouncilSeatsConfig = { root: string; dir?: string;
   service?: string };
 
@@ -79,6 +79,7 @@ export function marketingCouncilMembers(job: string,
     client: "mubinflow-council", clock: marketingTestClock().port,
     ids: () => randomUUID(), maxTurns: 20, maxCostUsd: 0.35,
     maxSeconds: 150, perPhaseLimits: true,
+    ...(c.service ? { service: c.service } : {}),
     ...(dir === undefined ? {} : { onEvent: (m, e) => fs.appendFileSync(
       path.join(dir, "agent-events", `${m}.jsonl`), `${JSON.stringify(
         e.kind === "start" ? { ...e, system: `[${e.system.length} chars: `

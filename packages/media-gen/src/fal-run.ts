@@ -6,7 +6,7 @@
 // it through the queue and returns every file made. The caller supplies
 // the seconds of any input film, which fal bills (fal-cost.ts).
 import { premake, type Plan } from "../../../tools/lib/pre-make.mjs";
-import { refuse } from "./answer";
+import { noPlan, refuse } from "./answer";
 import { falSpec } from "./adapter-fal";
 import {
   applyUploads, uploadRecords, type Upload, type UploadRecord,
@@ -83,6 +83,8 @@ export async function runFalOp(c: CallContext, op: FalOp):
 Promise<{ ok: true; files: Uint8Array[]; id: string; cost: number;
   uploads: UploadRecord[] }
 | Failure> {
+  const unplanned = noPlan(c.planId);
+  if (unplanned) return unplanned;
   // the pre-make gate (LEDGER 4tp, 4tr): before any call, nothing spent
   const refused = premakeRefusals({ kind: noun(op.model) === "picture"
     ? "pictures" : "video", madeBy: "gateway", inputs: [],

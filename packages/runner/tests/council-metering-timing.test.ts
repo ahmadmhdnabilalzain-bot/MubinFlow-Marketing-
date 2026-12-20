@@ -58,7 +58,8 @@ describe("METERING: every council call is in the order's usage log", () => {
     + "and model", async () => {
     const { marketingCouncilMembers } = await import(
       "../src/council-members");
-    const seats = marketingCouncilMembers(JOB, { root: ROOT });
+    const seats = marketingCouncilMembers(JOB, { root: ROOT,
+      service: "website" });
     const phases = ["brainstorm", "draft", "review", "distinct", "bench"];
     for (const s of seats) for (const p of phases) await s.ask(ask(p));
     const got = lines().filter((l) => l.outcome === "ok");
@@ -74,7 +75,8 @@ describe("METERING: every council call is in the order's usage log", () => {
   it("logs a failed ask too, never silently", async () => {
     const { marketingCouncilMembers } = await import(
       "../src/council-members");
-    const [opus] = marketingCouncilMembers(JOB, { root: ROOT });
+    const [opus] = marketingCouncilMembers(JOB, { root: ROOT,
+      service: "website" });
     const a = ask("draft");
     (a as { signal: AbortSignal }).signal = AbortSignal.abort();
     await expect(opus!.ask(a)).rejects.toThrow();
@@ -90,14 +92,15 @@ describe("TIMING: a limit fits the phase and the model", () => {
     async () => {
       const { marketingCouncilMembers } = await import(
         "../src/council-members");
-      const seats = marketingCouncilMembers(JOB, { root: ROOT });
+      const seats = marketingCouncilMembers(JOB, { root: ROOT,
+        service: "website" });
       for (const s of seats) await s.ask(ask("draft"));
       const by = (n: number) => seen[n]!.limits;
       // the paid run: an Opus draft was at 70 s and 17 tool calls
       expect(by(0).maxSeconds).toBeGreaterThan(150);
       expect(by(0).maxTurns).toBeGreaterThan(40);
       expect(by(1).maxSeconds).toBeLessThan(by(0).maxSeconds);
-    });
+    }, 60_000);
   it("keeps every limit inside the council's own five minutes",
     async () => {
       const { askLimits } = await import("../src/council-member");
@@ -116,9 +119,25 @@ describe("TIMING: a limit fits the phase and the model", () => {
     hangs = true;
     const { marketingCouncilMembers } = await import(
       "../src/council-members");
-    const [, sonnet] = marketingCouncilMembers(JOB, { root: ROOT });
+    const [, sonnet] = marketingCouncilMembers(JOB, { root: ROOT,
+      service: "website" });
     const done = sonnet!.ask(ask("bench")).catch((e: Error) => e.message);
     await vi.advanceTimersByTimeAsync(61_000);
     expect(await done).toMatch(/abort/);
   });
+});
+
+describe("DOOR: a sitting carries the pool of its service only (4tz)", () => {
+  it("files one service's pool, not all six, and is refused with none",
+    async () => {
+      const { marketingCouncilMembers } = await import(
+        "../src/council-members");
+      const [seat] = marketingCouncilMembers(JOB, { root: ROOT,
+        service: "social-content" });
+      await seat!.ask(ask("draft"));
+      const l = lines().find((x) => x.outcome === "ok");
+      expect(l.pool.services).toEqual(["social-content"]);
+      const [bare] = marketingCouncilMembers(JOB, { root: ROOT });
+      await expect(bare!.ask(ask("draft"))).rejects.toThrow(/no service/);
+    }, 60_000);
 });

@@ -143,7 +143,8 @@ test("a text call whose body cannot carry the pool is refused (item 5)",
   });
 
 // ---- item 3: every service string resolves in the map ----
-import { serviceLiterals, unknownServices } from "./lib/door-scan.mjs";
+import { serviceLiterals, unknownServices } from
+  "./lib/door-scan-pool.mjs";
 import { servicesOf } from "./lib/model-door.mjs";
 
 test("every service string passed in code resolves in the map", () => {
@@ -160,7 +161,7 @@ test("planted: a service the map does not know is named", () => {
 
 // ---- item 4: no service is defaulted ----
 import { SERVICE_BY_PATH, scanServiceDefaults, serviceDefaultProblems }
-  from "./lib/door-scan.mjs";
+  from "./lib/door-scan-pool.mjs";
 
 test("no model call defaults its service; path-only ones are listed", () => {
   const root = path.join(path.dirname(new URL(import.meta.url).pathname),
@@ -229,4 +230,111 @@ test("the strategy statements script meters its seat and names a "
   { cwd: root, encoding: "utf8" });
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /--service is needed/);
+});
+
+// ---- item 6: a render carries the id of its pool-carrying plan call ----
+import { gatedCommand } from "./lib/usage.mjs";
+
+const VOICE = "https://api.elevenlabs.io/v1/text-to-speech/v1";
+const say = () => JSON.stringify({ text: "Fresh bread, daily.",
+  model_id: "eleven_v4" });
+
+async function plan(j) {
+  let id;
+  await j.run(async () => {
+    const a = await gatedCommand({ provider: "anthropic", model:
+      "claude-sonnet-5-5", estimateUsd: 0.01 }, async () => ({ costUsd:
+      0.001, units: {}, requestId: "r", text: "Fresh bread, daily." }));
+    id = a.callId;
+  });
+  return id;
+}
+
+function render(j, planId) {
+  const real = globalThis.fetch;
+  let sent = 0;
+  globalThis.fetch = async () => { sent += 1; return new Response(
+    new Uint8Array([73, 68, 51]), { status: 200, headers: {
+      "content-type": "audio/mpeg", "character-cost": "19" } }); };
+  const go = withUsage({ job: "INT-wdoor", step: "voice", role:
+    "copywriter", root: j.root, service: "social-content",
+  ...(planId ? { planId } : {}) }, () => gatedFetch(VOICE, { method:
+    "POST", body: say() }));
+  return go.finally(() => { globalThis.fetch = real; }).then(
+    () => ({ sent }), (e) => ({ sent, e }));
+}
+
+test("a render with no plan id is refused, nothing sent", async () => {
+  const j = job();
+  j.root = path.dirname(path.dirname(j.dir));
+  const r = await render(j, undefined);
+  assert.match(String(r.e), /none was given/);
+  assert.equal(r.sent, 0);
+});
+
+test("a render naming a call that is not a plan is refused", async () => {
+  const j = job();
+  j.root = path.dirname(path.dirname(j.dir));
+  const r = await render(j, "no-such-call");
+  assert.match(String(r.e), /not an answered call/);
+  assert.equal(r.sent, 0);
+});
+
+test("a render naming a pool-carrying plan call goes, and files "
+  + "the plan id", async () => {
+  const j = job();
+  j.root = path.dirname(path.dirname(j.dir));
+  const id = await plan(j);
+  assert.match(id, /^[0-9a-f-]{36}$/);
+  const r = await render(j, id);
+  assert.equal(r.e, undefined, String(r.e));
+  assert.equal(r.sent, 1);
+  assert.equal(readUsageRaw(j.dir).at(-1).planId, id);
+});
+
+test("a render naming a call that carried no pool is refused", async () => {
+  const j = job();
+  j.root = path.dirname(path.dirname(j.dir));
+  const id = await plan(j);
+  const f = path.join(j.dir, "usage.jsonl");
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").split("\n").map((l) =>
+    l.includes(id) ? l.replace(/"delivered":true/, '"delivered":false')
+      : l).join("\n"));
+  const r = await render(j, id);
+  assert.match(String(r.e), /did not carry the pool/);
+});
+
+import { renderPortProblems, scanRenderPorts, RENDER_PORTS } from
+  "./lib/door-scan-pool.mjs";
+
+test("the render ports are listed with a reason, and demand a plan id",
+  () => {
+    const root = path.join(path.dirname(new URL(import.meta.url).pathname),
+      "..");
+    assert.deepEqual(scanRenderPorts(root), []);
+    assert.equal(Object.keys(RENDER_PORTS).length, 3);
+  });
+
+test("planted: a render port that takes no plan id is named", () => {
+  const f = "packages/media-gen/src/fal-run.ts";
+  assert.equal(renderPortProblems(f, "export async function runFalOp()"
+    + " {}").length, 1);
+  assert.equal(renderPortProblems(f, "const x = noPlan(c.planId);")
+    .length, 0);
+});
+
+// ---- item 7: shared rules once, plus only the services in question ----
+test("a sitting of one service carries about half of all six, the "
+  + "shared rules once", () => {
+  const all = ["website", "logo-and-identity", "social-content",
+    "seo-geo", "social-campaigns", "ugc-photo-video"];
+  const six = assemble("creative-director", undefined, { services: all });
+  const one = assemble("creative-director", undefined,
+    { service: "social-content" });
+  console.log(`# sitting size: all six ${six.text.length}, one service `
+    + `${one.text.length} characters`);
+  assert.ok(one.text.length < six.text.length * 0.6);
+  // a shared rule file is in the text once, whatever the services
+  const heads = [...six.prefix.matchAll(/^### (\S+)$/gm)].map((m) => m[1]);
+  assert.equal(new Set(heads).size, heads.length, "a file twice");
 });

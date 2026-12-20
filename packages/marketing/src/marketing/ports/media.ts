@@ -29,6 +29,8 @@ export type MarketingMediaRequest = {
   task?: "upscale" | "svg_layering" | "layer_split";
   /** The pictures a layer split or a layered SVG is asked to hold. */
   layers?: number;
+  /** The id of the pool-carrying plan call that wrote the prompt (4tz). */
+  planId?: string;
 };
 
 /** One render by the studio: nothing is bought. `source` is the file

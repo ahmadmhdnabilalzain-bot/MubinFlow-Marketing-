@@ -185,7 +185,8 @@ describe("running an operation", () => {
     const s = falQueue("image", (i) => new Uint8Array([137, 80, i]), 3);
     const r = await rig({ http: s.http });
     const op: any = planFalOp("nano_banana_3", "layers", MIN.layers!, CK);
-    const out: any = await runFalOp({ client: CLIENT, key: "id:secret",
+    const out: any = await runFalOp({ client: CLIENT, planId: "plan-call-1",
+      key: "id:secret",
       http: s.http, timeoutMs: 60_000, filmDelivery: "inline",
       sleep: async () => {}, ceilings: {}, references: [] } as any, op);
     expect(out.ok).toBe(true);
