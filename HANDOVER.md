@@ -1,5 +1,32 @@
 # Handover
 
+## State (lead, 20 December 2026, 07:35 UTC)
+
+- Integration branch `claude/keen-hawking-l3f8cw`; draft PR to main.
+  Owner rules this session: 4tb to 4tt in `LEDGER.md`, each mapped
+  in `org/ledger-map/` with a debt row naming its unit.
+- Visual making is paused (4tr) and judging is held (4ts, 4sm):
+  every unit is bugs, wiring and enforcement. Workers who made
+  pictures during the pause were stopped; that work is not accepted.
+- Knowledge (4tt, W-POOL): one pool over every pack and standard,
+  rules given whole by kind of work so makers and the creative
+  director share one set. W-K5 widens the creative director's packs
+  and gives makers its review bar. W-R builds the rules register
+  over the whole repository (every never/must/ban line).
+- Merged this hour: seat caps follow `org/claude-uncapped.json` (4nd)
+  with an opt-in run budget; owner decision desk `/decide/support`;
+  only a verified payment event marks paid; SEO lab vitals and answer
+  blocks; campaign scheduling; element-library enforcement (made-by
+  path, ground contact, primitive check); app at 0 ui-ban breaches.
+- Waiting to merge (conflicts sent back): W-N3 logo bans, W-K5,
+  W-I5 brief v8. Owner signs v8 at `/sign/orders/mubinflow-ae-site`;
+  nobody types his word. Open owner decision: a private preview host
+  so he can sign; Stripe live, email, VAPID, phone tool, prices.
+- Tools suite: 27 failures, each assigned (1a card list W-N; 4aw 4dd
+  4ic W-P4; 4fq W-G; 4me W-M2; Gemini scans, 4qt, real data W-H10;
+  flow-map, router index W-Xc; logo files W-N). ui-bans: 22 new in
+  lab/app-directions, W-Xa.
+
 ## Approvals by seat (4rd; 20 December 2026, worker `claude/w-p-approvals`)
 
 - Matrix: `org/approvals.json`. 10 matters (creative, copy, arabic,
@@ -793,7 +820,8 @@ Reuse these; change only the round id, the pin and the agents.
   each cause as a generic topic, the source to read, the evals
   files, a time limit (120 minutes), the branch, the report.
 - One worker session per unit (Sonnet; never Opus, never fast mode;
-  up to 20 at once). Check every worker every 5 minutes with a
+  up to 30 at once, 4fn and 4sq). Check every worker every 5
+  minutes with a
   scheduled wake-up.
 - Accept a unit only after you read it and the checks below pass.
   Merge: `git fetch origin <branch>; git merge --no-edit FETCH_HEAD`.

@@ -65,6 +65,13 @@ describe("the seat's draft", () => {
     expect(readDraft('{"en":"","ar":"x","settled":true}')).toBeNull();
     expect(readDraft('{"en":"a","ar":"b"}')).toBeNull();
   });
+  it("tells the last seat the owner decides money and exceptions", () => {
+    const last = SUPPORT_SYSTEM("managing-director", "money-scope", true);
+    expect(last).toContain("You are the last seat");
+    expect(last).toContain("the owner's decision");
+    expect(SUPPORT_SYSTEM("account-manager", "client-comms"))
+      .not.toContain("last seat");
+  });
   it("tells the seat the agency's rules, with no VAT and no AI wording",
     () => {
       const s = SUPPORT_SYSTEM("account-manager", "client-comms");

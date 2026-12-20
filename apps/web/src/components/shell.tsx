@@ -65,7 +65,8 @@ async function KitShell({ seat, home, children, nav, account, wide,
       </div>
     </header>
     <main id="main" tabIndex={-1} className={
-      `${frame} pt-6 outline-none md:pb-20 md:pt-10 `
+      `${frame} pt-6 outline-none focus-visible:shadow-app-focus `
+      + "md:pb-20 md:pt-10 "
       + "pb-[calc(3.5rem+env(safe-area-inset-bottom)+2.5rem)]"}>
       {children}
     </main>

@@ -1,5 +1,13 @@
 // The seam: one function sends a request. A test scripts it; a live
 // run uses `fetch`. No other place sends anything out of the package.
+import { accountsRequest, readAccounts } from "./accounts";
+import { analyticsRequest, readTotals } from "./insights";
+import {
+  campaignRequest, pauseRequest, readSpend, spendRequest,
+  type CampaignApproval, type CampaignPlan,
+} from "./campaign";
+import { setSlotsRequest, type QueueSlot } from "./calendar";
+import type { LinkedAccount } from "./accounts";
 import {
   connectRequest, postOutcome, postRequest, type ConnectIn, type PostIn,
   type Req,
@@ -27,6 +35,41 @@ export function createZernio(o: { apiKey: string; http?: Http }) {
         throw new Error(`connect failed: ${r.status}`);
       }
       return url;
+    },
+    /** The accounts the client linked into the client's profile. */
+    async accounts(profileId: string): Promise<LinkedAccount[]> {
+      const r = await http(accountsRequest(o.apiKey, profileId));
+      if (r.status !== 200) throw new Error(`accounts failed: ${r.status}`);
+      return readAccounts(r.body);
+    },
+    async setQueue(i: { profileId: string; name: string;
+      slots: readonly QueueSlot[] }) {
+      const r = await http(setSlotsRequest(o.apiKey, i));
+      return r.status === 200 || r.status === 201;
+    },
+    async totals(i: { profileId: string; from: string; to: string }) {
+      const r = await http(analyticsRequest(o.apiKey, i));
+      if (r.status !== 200) throw new Error(`analytics failed: ${r.status}`);
+      return readTotals(r.body);
+    },
+    /** Refuses before sending unless the client approved this plan. */
+    async startCampaign(p: CampaignPlan, a: CampaignApproval | undefined,
+      linked: readonly LinkedAccount[], agency: readonly string[] = []) {
+      const r = await http(campaignRequest(o.apiKey, p, a, linked, agency));
+      const id = (r.body as { id?: unknown } | null)?.id;
+      if (r.status !== 201 && r.status !== 200 || typeof id !== "string") {
+        throw new Error(`campaign failed: ${r.status}`);
+      }
+      return id;
+    },
+    async pauseCampaign(id: string) {
+      const r = await http(pauseRequest(o.apiKey, id));
+      return r.status === 200;
+    },
+    async campaignSpend(id: string) {
+      const r = await http(spendRequest(o.apiKey, id));
+      if (r.status !== 200) throw new Error(`spend failed: ${r.status}`);
+      return readSpend(r.body);
     },
     async post(i: PostIn) {
       const r = await http(postRequest(o.apiKey, i));

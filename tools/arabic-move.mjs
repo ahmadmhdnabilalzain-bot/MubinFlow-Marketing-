@@ -330,9 +330,17 @@ export function convert(file, src, contractFile, twin = null, group = file) {
   let rel = path.relative(path.dirname(path.join(ROOT, file)),
     path.join(ROOT, 'org/client-arabic/groups', `${group}.json`));
   if (!rel.startsWith('.')) rel = `./${rel}`;
-  const head = `import { marketingArabicIn } from "${spec}";\n`
+  let head = `import { marketingArabicIn } from "${spec}";\n`
     + `import arGroup from\n  "${rel}";\n`
     + `const arIn = marketingArabicIn("${group}", arGroup);\n`;
+  if (file.endsWith('.mjs')) {
+    // a plain-node tool reads the store through tools/lib/client-arabic
+    let lib = path.relative(path.dirname(path.join(ROOT, file)),
+      path.join(ROOT, 'tools/lib/client-arabic.mjs'));
+    if (!lib.startsWith('.')) lib = `./${lib}`;
+    head = `import { arabicIn } from '${lib}';\n`
+      + `const arIn = arabicIn('${group}');\n`;
+  }
   const edits = [...r.edits];
   if (r.importAt !== null) {
     edits.push([r.importAt, r.importAt, `\n${head.trimEnd()}`]);
@@ -393,7 +401,7 @@ export const marketingClientGroupFiles = (lang: "en" | "ar"):
 function addDep(f) {
   const dir = f.startsWith('apps/') ? f.split('/').slice(0, 2).join('/')
     : f.split('/').slice(0, 2).join('/');
-  if (dir === 'packages/contract') return;
+  if (dir === 'packages/contract' || f.startsWith('tools/')) return;
   const pj = path.join(ROOT, dir, 'package.json');
   const j = JSON.parse(fs.readFileSync(pj, 'utf8'));
   if (j.dependencies?.['@payroll/contract']
@@ -432,6 +440,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const mi = args.indexOf('--manual');
   if (mi >= 0) MANUAL = JSON.parse(fs.readFileSync(args[mi + 1], 'utf8'));
-  main(args.filter((a, i) => !a.startsWith('--') && i !== mi + 1),
+  main(args.filter((a, i) => !a.startsWith('--')
+    && (mi < 0 || i !== mi + 1)),
     args.includes('--dry'));
 }

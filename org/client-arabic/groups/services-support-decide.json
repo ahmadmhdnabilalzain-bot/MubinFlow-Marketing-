@@ -1,0 +1,19 @@
+{
+  "en": {
+    "k001": [
+      "Management has approved your request. We will carry it out ",
+      "and write to you with the details."
+    ],
+    "k002": [
+      "Management has looked at your request and cannot approve it. ",
+      "Everything agreed in your order stays as it is."
+    ]
+  },
+  "ar": {
+    "k001": "وافقت الإدارة على طلبك. سنقوم بتنفيذه ونراسلك بالتفاصيل.",
+    "k002": [
+      "نظرت الإدارة في طلبك وتعذّرت الموافقة عليه. ويبقى كل ما ",
+      "اتُّفق عليه في طلبك كما هو."
+    ]
+  }
+}

@@ -26,12 +26,12 @@ the other states. Screens: `#/signin` `#/home` `#/chat` `#/concepts`
 
 ## Known gaps
 
-- Pictures: `assets/art/c1..c5.jpg` are Nano Banana 3 photographs (fal,
-  through `tools/lib/preview-image.mjs`, metered in
-  `internal/INT-a2-art/usage.jsonl`, about USD 0.2 of the 8 cap).
-  They used the earlier WebGL stills as composition references, so the
-  five bottles share one silhouette. Richer variety is the next step.
-  Run `NODE_USE_ENV_PROXY=1 node --import tsx make-art.mjs` to remake.
+- Pictures: `assets/art/c1..c5.jpg` are five different bottles and
+  `plate.jpg` is the stone plinth behind the deck, all Nano Banana 3
+  photographs (fal, through `tools/lib/preview-image.mjs` and the usage
+  gateway; record in `internal/INT-a2-art2/usage.jsonl`, USD 0.47 of the
+  0.5 cap). They were made from a plain dark reference so the shapes are
+  free. Remake with `NODE_USE_ENV_PROXY=1 node --import tsx make-art.mjs`.
 - Performance was measured on software GL, not a phone GPU.
 - `vendor/three.module.min.js` is a minified third-party bundle (MIT),
   exempt from the 80-column rule.

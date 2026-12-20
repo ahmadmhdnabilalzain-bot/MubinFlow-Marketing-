@@ -20,8 +20,10 @@ import type { ClientAct, SocialFacts, SocialOrderPorts, SocialPiece }
 import { contentZip } from "../../apps/web/src/server/content-zip";
 import { stripePay } from "../../packages/pay-stripe/src";
 import { serviceJobs } from "../../packages/host-prod/src";
-import { LANGS, signedPaid, Trail, wired, type Lang } from "./kit";
-import { signUp, world } from "./world";
+import {
+  appHasRoute, LANGS, signedPaid, Trail, wired, type Lang,
+} from "./kit";
+import { payAndStart, signUp, world } from "./world";
 
 const AR = /[\u0600-\u06FF]/;
 const HOUR = 3_600_000;
@@ -30,16 +32,19 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
   it("runs from sign-up on, or names the missing step", async () => {
     const t = new Trail("social-content", lang, "SOC-AR");
     const w = await world();
-    const up = await signUp(w, "social-content");
+    const up = await signUp(w, "organic-social");
     if (!up.order) {
       t.stop("sign-up", "SOC-01", `the order cannot be started: `
         + `${up.refused?.code} "${up.refused?.message}" (sign-up lists `
         + "only the website in MARKETING_SIGNUP_SERVICES)");
     }
     t.did("sign-up");
-    wired(t, serviceJobs(w.h), "socialOrders", "making", "SOC-07",
-      "the host's job ports give the clock no social order port, so the "
-      + "order machine runs in no production process");
+    const unit = await payAndStart(w, t, up as Required<typeof up>);
+    if (unit.includes("no order machine")) {
+      t.stop("making", "SOC-07", "the paid unit ended with no machine "
+        + `joined for the service (the social machine has no production doors for the writer, seats and pictures): ${unit.slice(0, 160)}`);
+    }
+    t.did("making");
     t.end();
   });
 });
@@ -142,4 +147,42 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
     expect(kinds.filter((k) => k === "reminder").length).toBeGreaterThan(0);
     expect(log.some((l) => l.startsWith("zip"))).toBe(true);
   });
+});
+
+describe.each(LANGS)("social content: the links it mails lead somewhere "
+  + "(%s)", (lang: Lang) => {
+  it("every link of a preview and of the delivery is a route of the app",
+    async () => {
+      const t = new Trail("social-content", lang, "SOC-AR");
+      const facts: SocialFacts = { briefConfirmed: true, paid: true,
+        regulated: false, count: 2, business: "Demo Bakery" };
+      const acts: ClientAct[] = [];
+      const records = memoryRecords();
+      const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
+        ports: { socialOrders: ports(facts, acts, []) },
+        host: { run: {}, ports: { notify: { put: async () => ({ ok:
+          true }) }, store: { get: async () => ({ ok: false }),
+          acquireRunLease: async () => ({ ok: true }),
+          releaseRunLease: async () => ({ ok: true }) } } } };
+      const row = JOBS.find((j) => j.id === "social-order")!;
+      let at = Date.parse("2026-12-21T08:00:00Z");
+      const tick = () => socialOrderJobs(e as never, row, "c",
+        new Date(at).toISOString(), "Asia/Dubai");
+      await tick();
+      acts.push({ id: "a1", piece: "p1", at: "", kind: "approve" },
+        { id: "a2", piece: "p2", at: "", kind: "approve" });
+      at += HOUR; await tick();
+      at += HOUR; await tick();
+      const links = (await queuedMessages(records, "c"))
+        .map((m) => m.link).filter((l): l is string => !!l);
+      expect(links.length).toBeGreaterThan(0);
+      const app = new URL("../../apps/web/src/app", import.meta.url)
+        .pathname;
+      const dead = [...new Set(links)].filter((l) =>
+        !appHasRoute(app, l));
+      if (dead.length > 0) {
+        t.stop("previews-by-email", "SOC-10", `the mail links lead to no `
+          + `page of the app: ${dead.join(", ")}`);
+      }
+    });
 });

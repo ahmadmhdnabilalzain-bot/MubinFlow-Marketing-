@@ -1,0 +1,50 @@
+W-E4 run (2026-12-20)
+
+ROOT CAUSE of the 7 marketing failures
+  Commit baab6cc6 (4qp) made the lifecycle name an agent seat as the
+  releaser of some documents (releasedBy "agent", releaseSeat), so the
+  engine now emits a `release` step whose `by` is a seat id, not
+  "person". The walk treated any step not by person/client as an agent
+  run. No tool of an agent run releases a document, so the task ran,
+  the step stayed open and the task was blocked "no-progress"; every
+  later walk listed it as stopped ("it waits"). Tests written for a
+  person's release then saw one stopped task too many. (The 5 s timeout
+  seen once was load: the full suite and other work ran together.)
+
+FIX (the cause, not the tests)
+  packages/marketing/src/marketing/services/orchestrator-seat-release.ts
+  The walk makes the seat's release itself, as that seat, once the
+  document is signed off: no agent run, no person waited for. A refusal
+  is told as a stopped step. Tests changed only where LEDGER 4qp (no
+  step waits on a person; the document's seat releases) makes the old
+  expectation wrong: m2a-orchestrator ("access-checklist@2 released")
+  and m2a-return (same). New test: seat-release.test.ts.
+  tools/website-engine.test.mjs: the re-tick test expected the order
+  job's old 3/7-day reminders; LEDGER 4rg moved reminders to the
+  scheduler, so it now expects none from the order job.
+
+RESULTS
+  packages/marketing vitest, three runs in a row:
+    run 1: 2725 passed (2725)
+    run 2: 2726 passed (2726)
+    run 3: 2726 passed (2726)
+  packages/marketing tsc --noEmit: clean
+  packages/worker-service vitest: 58 passed, 1 skipped; tsc clean
+  packages/site-deploy vitest: 113 passed (113); tsc clean
+  node tools/check-lines.mjs: line length ok (max 80)
+
+  node --test tools/*.test.mjs:
+    before (base, my work stashed): 27 failed of 3685
+    after:                          26 failed (website-engine fixed)
+    The 26 left fail identically on the base and are other units'
+    (4me Arabic gate, hosting steps, service map, 4qt no-hosting scan,
+    prices, product policy, 4md/4eh/4ic/4dd scans, am-7, am-8, index
+    links). No new failure.
+
+  apps/web e2e (orders page with the closed line): NOT run to a
+    result. The e2e journey "orders and invoices" times out at its
+    30 s page wait in this container, with and without --webpack, on
+    warm and cold caches; first compile of a page takes 20 s or more.
+    It fails the same way without my change. The closed-order line is
+    typechecked (no tsc error in the page) and its en and ar keys
+    exist; no shot is filed.

@@ -21,103 +21,113 @@ import g6 from
 import g7 from
   "../../../org/client-arabic/groups/email-build-footer.json";
 import g8 from
-  "../../../org/client-arabic/groups/guide-ae.json";
+  "../../../org/client-arabic/groups/forms-words.json";
 import g9 from
-  "../../../org/client-arabic/groups/guide-check.json";
+  "../../../org/client-arabic/groups/guide-ae.json";
 import g10 from
-  "../../../org/client-arabic/groups/guide-cloudflare-pages.json";
+  "../../../org/client-arabic/groups/guide-check.json";
 import g11 from
-  "../../../org/client-arabic/groups/guide-cloudflare.json";
+  "../../../org/client-arabic/groups/guide-cloudflare-pages.json";
 import g12 from
-  "../../../org/client-arabic/groups/guide-cpanel.json";
+  "../../../org/client-arabic/groups/guide-cloudflare.json";
 import g13 from
-  "../../../org/client-arabic/groups/guide-dns.json";
+  "../../../org/client-arabic/groups/guide-cpanel.json";
 import g14 from
-  "../../../org/client-arabic/groups/guide-github-pages.json";
+  "../../../org/client-arabic/groups/guide-dns.json";
 import g15 from
-  "../../../org/client-arabic/groups/guide-godaddy.json";
+  "../../../org/client-arabic/groups/guide-github-pages.json";
 import g16 from
-  "../../../org/client-arabic/groups/guide-hostinger.json";
+  "../../../org/client-arabic/groups/guide-godaddy.json";
 import g17 from
-  "../../../org/client-arabic/groups/guide-https.json";
+  "../../../org/client-arabic/groups/guide-hostinger.json";
 import g18 from
-  "../../../org/client-arabic/groups/guide-namecheap.json";
+  "../../../org/client-arabic/groups/guide-https.json";
 import g19 from
-  "../../../org/client-arabic/groups/guide-netlify.json";
+  "../../../org/client-arabic/groups/guide-namecheap.json";
 import g20 from
-  "../../../org/client-arabic/groups/guide-porkbun.json";
+  "../../../org/client-arabic/groups/guide-netlify.json";
 import g21 from
-  "../../../org/client-arabic/groups/guide-squarespace.json";
+  "../../../org/client-arabic/groups/guide-porkbun.json";
 import g22 from
-  "../../../org/client-arabic/groups/guide-start.json";
+  "../../../org/client-arabic/groups/guide-squarespace.json";
 import g23 from
-  "../../../org/client-arabic/groups/guide-vercel.json";
+  "../../../org/client-arabic/groups/guide-start.json";
 import g24 from
-  "../../../org/client-arabic/groups/marketing-expectation.json";
+  "../../../org/client-arabic/groups/guide-vercel.json";
 import g25 from
-  "../../../org/client-arabic/groups/marketing-gulf-calendar-data.json";
+  "../../../org/client-arabic/groups/lib-logo-guide.json";
 import g26 from
-  "../../../org/client-arabic/groups/notify-words.json";
+  "../../../org/client-arabic/groups/marketing-expectation.json";
 import g27 from
-  "../../../org/client-arabic/groups/page-templates-copy-ai.json";
+  "../../../org/client-arabic/groups/marketing-gulf-calendar-data.json";
 import g28 from
-  "../../../org/client-arabic/groups/page-templates-copy-clinic.json";
+  "../../../org/client-arabic/groups/notify-words.json";
 import g29 from
-  "../../../org/client-arabic/groups/page-templates-copy-heads.json";
+  "../../../org/client-arabic/groups/page-templates-copy-ai.json";
 import g30 from
-  "../../../org/client-arabic/groups/page-templates-copy-shop.json";
+  "../../../org/client-arabic/groups/page-templates-copy-clinic.json";
 import g31 from
-  "../../../org/client-arabic/groups/page-templates-copy-trade.json";
+  "../../../org/client-arabic/groups/page-templates-copy-heads.json";
 import g32 from
-  "../../../org/client-arabic/groups/proof-cafe-content.json";
+  "../../../org/client-arabic/groups/page-templates-copy-shop.json";
 import g33 from
-  "../../../org/client-arabic/groups/proof-clinic-content-core.json";
+  "../../../org/client-arabic/groups/page-templates-copy-trade.json";
 import g34 from
-  "../../../org/client-arabic/groups/proof-clinic-content-data.json";
+  "../../../org/client-arabic/groups/proof-cafe-content.json";
 import g35 from
-  "../../../org/client-arabic/groups/proof-clinic-content-form.json";
+  "../../../org/client-arabic/groups/proof-clinic-content-core.json";
 import g36 from
-  "../../../org/client-arabic/groups/proof-clinic-content-home.json";
+  "../../../org/client-arabic/groups/proof-clinic-content-data.json";
 import g37 from
-  "../../../org/client-arabic/groups/proof-clinic-content-pages.json";
+  "../../../org/client-arabic/groups/proof-clinic-content-form.json";
 import g38 from
-  "../../../org/client-arabic/groups/proof-clinic-layout.json";
+  "../../../org/client-arabic/groups/proof-clinic-content-home.json";
 import g39 from
-  "../../../org/client-arabic/groups/proof-gpu-content.json";
+  "../../../org/client-arabic/groups/proof-clinic-content-pages.json";
 import g40 from
-  "../../../org/client-arabic/groups/proof-gpu-page.json";
+  "../../../org/client-arabic/groups/proof-clinic-layout.json";
 import g41 from
-  "../../../org/client-arabic/groups/proof-law-content-article.json";
+  "../../../org/client-arabic/groups/proof-gpu-content.json";
 import g42 from
-  "../../../org/client-arabic/groups/proof-law-content-common.json";
+  "../../../org/client-arabic/groups/proof-gpu-page.json";
 import g43 from
-  "../../../org/client-arabic/groups/proof-law-content-expertise.json";
+  "../../../org/client-arabic/groups/proof-law-content-article.json";
 import g44 from
-  "../../../org/client-arabic/groups/proof-law-content-home.json";
+  "../../../org/client-arabic/groups/proof-law-content-common.json";
 import g45 from
-  "../../../org/client-arabic/groups/proof-law-content-redline.json";
+  "../../../org/client-arabic/groups/proof-law-content-expertise.json";
 import g46 from
-  "../../../org/client-arabic/groups/proof-scroll-copy.json";
+  "../../../org/client-arabic/groups/proof-law-content-home.json";
 import g47 from
-  "../../../org/client-arabic/groups/services-support-answer.json";
+  "../../../org/client-arabic/groups/proof-law-content-redline.json";
 import g48 from
-  "../../../org/client-arabic/groups/services-support-entry.json";
+  "../../../org/client-arabic/groups/proof-scroll-copy.json";
 import g49 from
-  "../../../org/client-arabic/groups/signup-invoice.json";
+  "../../../org/client-arabic/groups/services-support-answer.json";
 import g50 from
-  "../../../org/client-arabic/groups/signup-terms-plain.json";
+  "../../../org/client-arabic/groups/services-support-decide.json";
 import g51 from
-  "../../../org/client-arabic/groups/site-deploy-scheduler-words.json";
+  "../../../org/client-arabic/groups/services-support-entry.json";
 import g52 from
-  "../../../org/client-arabic/groups/site-editor-i18n.json";
+  "../../../org/client-arabic/groups/signup-invoice.json";
 import g53 from
-  "../../../org/client-arabic/groups/tools-client-questions.json";
+  "../../../org/client-arabic/groups/signup-terms-plain.json";
 import g54 from
-  "../../../org/client-arabic/groups/tools-watermark.json";
+  "../../../org/client-arabic/groups/site-deploy-scheduler-words.json";
 import g55 from
-  "../../../org/client-arabic/groups/ui-library-samples-ar.json";
+  "../../../org/client-arabic/groups/site-editor-i18n.json";
 import g56 from
+  "../../../org/client-arabic/groups/tools-client-questions.json";
+import g57 from
+  "../../../org/client-arabic/groups/tools-watermark.json";
+import g58 from
+  "../../../org/client-arabic/groups/ui-library-samples-ar.json";
+import g59 from
   "../../../org/client-arabic/groups/ui-library-strings.json";
+import g60 from
+  "../../../org/client-arabic/groups/worker-service-logo-watch.json";
+import g61 from
+  "../../../org/client-arabic/groups/worker-service-schedule-order-texts.json";
 
 type Group = Readonly<Record<string, string | readonly string[]>>;
 type File = { readonly en: Group; readonly ar: Group };
@@ -131,55 +141,60 @@ const FILES: Readonly<Record<string, File>> = {
   "consent-texts": g5,
   "contract-marketing-product-client": g6,
   "email-build-footer": g7,
-  "guide-ae": g8,
-  "guide-check": g9,
-  "guide-cloudflare-pages": g10,
-  "guide-cloudflare": g11,
-  "guide-cpanel": g12,
-  "guide-dns": g13,
-  "guide-github-pages": g14,
-  "guide-godaddy": g15,
-  "guide-hostinger": g16,
-  "guide-https": g17,
-  "guide-namecheap": g18,
-  "guide-netlify": g19,
-  "guide-porkbun": g20,
-  "guide-squarespace": g21,
-  "guide-start": g22,
-  "guide-vercel": g23,
-  "marketing-expectation": g24,
-  "marketing-gulf-calendar-data": g25,
-  "notify-words": g26,
-  "page-templates-copy-ai": g27,
-  "page-templates-copy-clinic": g28,
-  "page-templates-copy-heads": g29,
-  "page-templates-copy-shop": g30,
-  "page-templates-copy-trade": g31,
-  "proof-cafe-content": g32,
-  "proof-clinic-content-core": g33,
-  "proof-clinic-content-data": g34,
-  "proof-clinic-content-form": g35,
-  "proof-clinic-content-home": g36,
-  "proof-clinic-content-pages": g37,
-  "proof-clinic-layout": g38,
-  "proof-gpu-content": g39,
-  "proof-gpu-page": g40,
-  "proof-law-content-article": g41,
-  "proof-law-content-common": g42,
-  "proof-law-content-expertise": g43,
-  "proof-law-content-home": g44,
-  "proof-law-content-redline": g45,
-  "proof-scroll-copy": g46,
-  "services-support-answer": g47,
-  "services-support-entry": g48,
-  "signup-invoice": g49,
-  "signup-terms-plain": g50,
-  "site-deploy-scheduler-words": g51,
-  "site-editor-i18n": g52,
-  "tools-client-questions": g53,
-  "tools-watermark": g54,
-  "ui-library-samples-ar": g55,
-  "ui-library-strings": g56,
+  "forms-words": g8,
+  "guide-ae": g9,
+  "guide-check": g10,
+  "guide-cloudflare-pages": g11,
+  "guide-cloudflare": g12,
+  "guide-cpanel": g13,
+  "guide-dns": g14,
+  "guide-github-pages": g15,
+  "guide-godaddy": g16,
+  "guide-hostinger": g17,
+  "guide-https": g18,
+  "guide-namecheap": g19,
+  "guide-netlify": g20,
+  "guide-porkbun": g21,
+  "guide-squarespace": g22,
+  "guide-start": g23,
+  "guide-vercel": g24,
+  "lib-logo-guide": g25,
+  "marketing-expectation": g26,
+  "marketing-gulf-calendar-data": g27,
+  "notify-words": g28,
+  "page-templates-copy-ai": g29,
+  "page-templates-copy-clinic": g30,
+  "page-templates-copy-heads": g31,
+  "page-templates-copy-shop": g32,
+  "page-templates-copy-trade": g33,
+  "proof-cafe-content": g34,
+  "proof-clinic-content-core": g35,
+  "proof-clinic-content-data": g36,
+  "proof-clinic-content-form": g37,
+  "proof-clinic-content-home": g38,
+  "proof-clinic-content-pages": g39,
+  "proof-clinic-layout": g40,
+  "proof-gpu-content": g41,
+  "proof-gpu-page": g42,
+  "proof-law-content-article": g43,
+  "proof-law-content-common": g44,
+  "proof-law-content-expertise": g45,
+  "proof-law-content-home": g46,
+  "proof-law-content-redline": g47,
+  "proof-scroll-copy": g48,
+  "services-support-answer": g49,
+  "services-support-decide": g50,
+  "services-support-entry": g51,
+  "signup-invoice": g52,
+  "signup-terms-plain": g53,
+  "site-deploy-scheduler-words": g54,
+  "site-editor-i18n": g55,
+  "tools-client-questions": g56,
+  "tools-watermark": g57,
+  "ui-library-samples-ar": g58,
+  "ui-library-strings": g59,
+  "worker-service-logo-watch": g60,
+  "worker-service-schedule-order-texts": g61,
 };
 
 /** The groups held as files, in one language. */

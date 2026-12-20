@@ -42,8 +42,10 @@
     "gaps": "node tools/workflow-gaps.mjs",
     "journeys": "vitest run -c vitest.journeys.config.ts",
     "journeys:run": "node tools/journeys-run.mjs",
+    "seo": "node tools/check-seo-geo-all.mjs",
+    "ready": "node tools/build-machine-ready.mjs",
     "check:n": "npm run lines && npm run names && npm run ui-bans",
-    "check:a": "npm run check:n && npm run org && npm run ext",
+    "check:a": "npm run check:n && npm run org && npm run ext && npm run seo",
     "check:a2": "npm run check:a && npm run check:v",
     "check:v": "npm run visual && npm run gate && npm run gaps",
     "check:b": "npm test && npm run validate",
@@ -52,7 +54,8 @@
     "skips": "node tools/skip-line.mjs",
     "check:all": "npm run check:a2 && npm run check:b && npm run check:ts",
     "check": "npm run assets && npm run check:all && npm run skips",
-    "ui-bans": "node tools/check-ui-bans.mjs"
+    "ui-bans": "node tools/check-ui-bans.mjs && npm run ui-bans:judge",
+    "ui-bans:judge": "node tools/gen-ui-bans-judge.mjs --check"
   },
   "packageManager": "pnpm@10.28.0",
   "devDependencies": {

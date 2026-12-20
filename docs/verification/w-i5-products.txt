@@ -37,3 +37,29 @@ open items:
  - legal-text
 product-text: gone (answered). legal-text: kept as the standing rule item (language-only re-edit; substance change stops for the managing director). horizonx.so listed as the main benchmark.
 Awaiting the owner's typed word to sign v6; read-back after.
+
+# Owner sign path (LEDGER 4te, 4tm), moved to the owner-gated page
+
+Brief v7 (amendment 9, LEDGER 4tm: every product an all-in-one system,
+never only CRM or ERP) made through the flow: client-onboarding USD
+0.66, account-manager USD 0.28; awaiting the owner's word.
+Screen: /sign/orders (list) and /sign/orders/<order id>, here
+/sign/orders/mubinflow-ae-site. Only the owner's seat (MARKETING_OWNER_
+EMAILS) opens it; anyone else gets a 404. It lives outside the
+dashboard's folders because the dashboard changes nothing (4ra,
+owner-readonly test). Orders are read from MF_JOBS_ROOT (else the
+repository's jobs/), as the lead decided; server actions only, no new
+API routes.
+Step 1: card "Confirm what we will build": brief version, what changed
+(every amendment, the owner's words), what is still open, field "Your
+confirming word", button "Sign the brief". Step 2, after readback is
+made again: the page text (EN or AR) and "Confirm this page".
+Tests: apps/web/tests/sign-orders.test.ts (6: lists file orders; client
+owner, member and operator refused; brief v7 + changes shown; planted:
+no word, blank word, wrong word sign nothing and the action takes the
+word from the form and asks for the owner; page not before brief; word
+signs a COPY, logs "approved client-brief", the door opens) and
+tools/owner-sign.test.mjs (5). e2e tests/e2e/sign-orders.test.ts (next
+dev + Chromium, 3 passed: stranger 404; v7 shown; wrong word refused;
+right word signs the COPY). Screenshots: docs/screens/order-confirm/.
+The live order is untouched: awaiting client-brief v7.

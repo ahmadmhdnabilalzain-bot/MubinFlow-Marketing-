@@ -10,6 +10,7 @@ import { pathToFileURL } from "node:url";
 import { readBuildOf } from "@payroll/marketing-site-deploy";
 import type { WebsiteOrderPorts } from "@payroll/marketing-worker-service";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
+import { paymentRecord } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
 
 type Files = (client: string) => Record<string, string>;
@@ -61,18 +62,6 @@ WebsiteOrderPorts {
 
 const area = "paid-events";
 
-/** The hook the payment work calls once it has verified a paid event
- * from the payment provider (never before): the order is paid at its
- * next tick. A second call for the same event changes nothing. */
-export async function recordVerifiedPayment(db: SqlRunner, e: {
-  client: string; order: string; event: string; at: string }):
-Promise<boolean> {
-  const r = await db.query("insert into host_kv values ($1, $2, $3, $4) "
-    + "on conflict (area, key) do nothing returning key", [area,
-    `${e.client}/${e.order}/${e.event}`, JSON.stringify(e), e.at]);
-  return r.rows.length > 0;
-}
-
 const idIn = (f: string): string | undefined => {
   try { return JSON.parse(fs.readFileSync(f, "utf8")).orderId; }
   catch { return undefined; }
@@ -91,8 +80,26 @@ string | undefined {
   return bare.length === 1 && files.length === 1 ? bare[0] : undefined;
 }
 
-/** Puts every recorded payment on its order file; the clients whose
- * order it moved. */
+/** The verified event the payment work hands over (LEDGER 4qx): its id
+ * and the sum the provider took, as the call-back settled them. */
+export type VerifiedEvent = { id: string; amountFils: number };
+
+/** The hook the payment work calls once it has verified a paid event
+ * from the payment provider (never before): the order is paid at its
+ * next tick, by a record that `paymentRecord` (the call-back's own
+ * builder) makes from this event. A second call for the same event
+ * changes nothing. */
+export async function recordVerifiedPayment(db: SqlRunner, e: {
+  client: string; order: string; event: VerifiedEvent; at: string }):
+Promise<boolean> {
+  const r = await db.query("insert into host_kv values ($1, $2, $3, $4) "
+    + "on conflict (area, key) do nothing returning key", [area,
+    `${e.client}/${e.order}/${e.event.id}`, JSON.stringify(e), e.at]);
+  return r.rows.length > 0;
+}
+
+/** Puts every recorded payment on its order file, as the record the
+ * call-back's builder makes; the clients whose order it moved. */
 export async function applyPayments(db: SqlRunner, files: Files):
 Promise<string[]> {
   const rows = (await db.query("select key, value from host_kv where area "
@@ -100,18 +107,17 @@ Promise<string[]> {
   const touched = new Set<string>();
   for (const r of rows) {
     const e = JSON.parse(String(r.value)) as { client: string;
-      order: string; event: string; at: string };
-    const all = files(e.client);
-    const file = fileOfOrder(all, e.order);
+      order: string; event: VerifiedEvent; at: string };
+    const file = fileOfOrder(files(e.client), e.order);
     if (file) {
       const o = JSON.parse(fs.readFileSync(file, "utf8")) as {
-        orderId?: string; payments?: { order: string; event?: string }[] };
+        orderId?: string; payments?: { event?: { id?: string } }[] };
       const id = o.orderId ?? e.order;
       const list = o.payments ?? [];
-      if (!list.some((p) => p.event === e.event)) {
+      if (!list.some((p) => p.event?.id === e.event.id)) {
         fs.writeFileSync(file, JSON.stringify({ ...o, orderId: id,
-          payments: [...list, { order: id, paid: true, event: e.event,
-            at: e.at }] }, null, 2) + "\n");
+          payments: [...list, paymentRecord(id, e.event, e.at)] },
+        null, 2) + "\n");
       }
       touched.add(e.client);
     }

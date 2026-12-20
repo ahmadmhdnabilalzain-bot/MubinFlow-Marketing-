@@ -1,4 +1,4 @@
-# W-Z journeys: live run of 2026-12-20T06:37:44.609Z
+# W-Z journeys: live run of 2026-12-20T07:35:01.318Z
 # (LEDGER 4sy, 4kg). Each block: the command, its exit code, its output.
 # Stand-ins: the payment provider's HTTP, the mail port, the model's
 # answers. The journeys that fail do so by design, at their first
@@ -7,15 +7,15 @@
 ## the gap list: counts per journey
 $ (cd . && node tools/workflow-gaps.mjs)
 exit 0
-website            open   9  proven  10
-logo               open  15  proven   2
+website            open   8  proven  11
+logo               open  11  proven   6
 social-content     open   9  proven   8
-seo-geo            open  12  proven   6
-social-campaigns   open  14  proven   2
+seo-geo            open   8  proven  10
+social-campaigns   open  10  proven   6
 support            open   3  proven   4
-dashboard          open   2  proven   3
-site               open   3  proven   4
-all                open  67  proven  39
+dashboard          open   1  proven   4
+site               open   1  proven   6
+all                open  51  proven  55
 
 ## journeys, English and Arabic (a journey that cannot go on fails with its first missing step named)
 $ (cd . && npx vitest run -c vitest.journeys.config.ts --reporter verbose)
@@ -23,196 +23,228 @@ exit 1
 
  RUN  v5.1.2 /home/user/MubinFlow-Marketing-
 
- × tests/journeys/logo.test.ts > logo journey (en) > runs from sign-up on, or names the missing step 1735ms
-   → journey logo: first missing step "sign-up" (open row LOGO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
- × tests/journeys/logo.test.ts > logo journey (ar) > runs from sign-up on, or names the missing step 72ms
-   → journey logo: first missing step "sign-up" (open row LOGO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
- ✓ tests/journeys/logo.test.ts > logo deliverables that exist (en) > makes cards and an e-mail signature in the language, checked 7317ms
- ✓ tests/journeys/logo.test.ts > logo deliverables that exist (ar) > makes cards and an e-mail signature in the language, checked 7994ms
- × tests/journeys/social-content.test.ts > social content journey (en) > runs from sign-up on, or names the missing step 1728ms
-   → journey social-content: first missing step "sign-up" (open row SOC-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
- × tests/journeys/social-content.test.ts > social content journey (ar) > runs from sign-up on, or names the missing step 68ms
-   → journey social-content: first missing step "sign-up" (open row SOC-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
- ✓ tests/journeys/social-content.test.ts > social content after sign-up (en) > pays on a signed event, makes at once, previews, remembers, approves by silence, one free change, delivers 13ms
+ × tests/journeys/logo.test.ts > logo journey (en) > runs from sign-up on, or names the missing step 1821ms
+   → journey logo: first missing step "making" (open row LOGO-06): the paid unit ended with no machine joined for the service (the logo-order hook is pending with W-N): {"state":"done","result":{"notConnected":"logo-identity: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
+ × tests/journeys/logo.test.ts > logo journey (ar) > runs from sign-up on, or names the missing step 117ms
+   → journey logo: first missing step "making" (open row LOGO-06): the paid unit ended with no machine joined for the service (the logo-order hook is pending with W-N): {"state":"done","result":{"notConnected":"logo-identity: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
+ ✓ tests/journeys/logo.test.ts > logo deliverables that exist (en) > makes cards and an e-mail signature in the language, checked 7929ms
+ ✓ tests/journeys/logo.test.ts > logo deliverables that exist (ar) > makes cards and an e-mail signature in the language, checked 7847ms
+ × tests/journeys/social-content.test.ts > social content journey (en) > runs from sign-up on, or names the missing step 1792ms
+   → journey social-content: first missing step "making" (open row SOC-07): the paid unit ended with no machine joined for the service (the social machine has no production doors for the writer, seats and pictures): {"state":"done","result":{"notConnected":"organic-social: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
+ × tests/journeys/social-content.test.ts > social content journey (ar) > runs from sign-up on, or names the missing step 110ms
+   → journey social-content: first missing step "making" (open row SOC-07): the paid unit ended with no machine joined for the service (the social machine has no production doors for the writer, seats and pictures): {"state":"done","result":{"notConnected":"organic-social: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
+ ✓ tests/journeys/social-content.test.ts > social content after sign-up (en) > pays on a signed event, makes at once, previews, remembers, approves by silence, one free change, delivers 14ms
  ✓ tests/journeys/social-content.test.ts > social content after sign-up (ar) > pays on a signed event, makes at once, previews, remembers, approves by silence, one free change, delivers 3ms
- × tests/journeys/website.test.ts > website journey (en) > runs from sign-up to the concepts, or names the missing step 1656ms
-   → journey website: first missing step "concepts-after-payment" (open row WEB-06): the paid unit ran ([{"state":"done","result":{"started":"demo-bakery-1e4b99-2026-12-20-45d"}}]) but the payment is not on the order file (undefined): applyPayments looks up files(client)[order id] and filesIn keys the file by client (en; reached: sign-up > readback-confirm > payment-verified-event)
- × tests/journeys/website.test.ts > website journey (ar) > runs from sign-up to the concepts, or names the missing step 156ms
-   → journey website: first missing step "concepts-after-payment" (open row WEB-06): the paid unit ran ([{"state":"done","result":{"started":"demo-bakery-73179b-2026-12-20-45d"}}]) but the payment is not on the order file (undefined): applyPayments looks up files(client)[order id] and filesIn keys the file by client (ar; reached: sign-up > readback-confirm > payment-verified-event; also: payment: the Arabic line is served in English (row WEB-AR); pick: the Arabic line is served in English (row WEB-AR); approve: the Arabic line is served in English (row WEB-AR))
- ✓ tests/journeys/website.test.ts > website stretch after payment (en) > the first automatic step runs at once and the client is told 2ms
+ × tests/journeys/social-content.test.ts > social content: the links it mails lead somewhere (en) > every link of a preview and of the delivery is a route of the app 2ms
+   → journey social-content: first missing step "previews-by-email" (open row SOC-10): the mail links lead to no page of the app: /client/messages, /client/messages?piece=o1%2Fp1, /client/messages?piece=o1%2Fp2 (en; reached: nothing)
+ × tests/journeys/social-content.test.ts > social content: the links it mails lead somewhere (ar) > every link of a preview and of the delivery is a route of the app 4ms
+   → journey social-content: first missing step "previews-by-email" (open row SOC-10): the mail links lead to no page of the app: /client/messages, /client/messages?piece=o1%2Fp1, /client/messages?piece=o1%2Fp2 (ar; reached: nothing)
+ × tests/journeys/seo-geo.test.ts > seo-geo journey (en) > runs from sign-up on, or names the missing step 1809ms
+   → journey seo-geo: first missing step "making" (open row SEO-07): the paid unit ended with no machine joined for the service (the search machine has no production doors for the audits and the senior seat): {"state":"done","result":{"notConnected":"search-optimisation: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
+ × tests/journeys/seo-geo.test.ts > seo-geo journey (ar) > runs from sign-up on, or names the missing step 120ms
+   → journey seo-geo: first missing step "making" (open row SEO-07): the paid unit ended with no machine joined for the service (the search machine has no production doors for the audits and the senior seat): {"state":"done","result":{"notConnected":"search-optimisation: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo after sign-up (en) > pays on a signed event, audits, approves by the senior seat and hands over a pack with guides 5ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo after sign-up (ar) > pays on a signed event, audits, approves by the senior seat and hands over a pack with guides 1ms
+ × tests/journeys/social-campaigns.test.ts > social-campaigns journey (en) > runs from sign-up on, or names the missing step 1742ms
+   → journey social-campaigns: first missing step "making" (open row CAM-06): the paid unit ended with no machine joined for the service (the campaigns-order hook is pending with W-J): {"state":"done","result":{"notConnected":"paid-social: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
+ × tests/journeys/social-campaigns.test.ts > social-campaigns journey (ar) > runs from sign-up on, or names the missing step 125ms
+   → journey social-campaigns: first missing step "making" (open row CAM-06): the paid unit ended with no machine joined for the service (the campaigns-order hook is pending with W-J): {"state":"done","result":{"notConnected":"paid-social: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
+ ✓ tests/journeys/social-campaigns.test.ts > scheduling that exists > schedules a paid, approved piece at its Gulf time, and confirms 6ms
+ ✓ tests/journeys/social-campaigns.test.ts > scheduling that exists > refuses an unpaid period and an unapproved file 1ms
+ ✓ tests/journeys/website.test.ts > website journey (en) > runs from sign-up to the concepts, or names the missing step 1802ms
+ × tests/journeys/website.test.ts > website journey (ar) > runs from sign-up to the concepts, or names the missing step 151ms
+   → journey website: first missing step "client-lines-in-arabic" (open row WEB-AR): the walk is whole but its Arabic is not (ar; reached: sign-up > readback-confirm > payment-verified-event > concepts-after-payment; also: payment: the Arabic line is served in English (row WEB-AR); pick: the Arabic line is served in English (row WEB-AR); approve: the Arabic line is served in English (row WEB-AR))
+ ✓ tests/journeys/website.test.ts > website stretch after payment (en) > the first automatic step runs at once and the client is told 1ms
  ✓ tests/journeys/website.test.ts > website stretch after payment (en) > the pick holds for five minutes, then joins the order 1ms
  ✓ tests/journeys/website.test.ts > website stretch after payment (ar) > the first automatic step runs at once and the client is told 1ms
  ✓ tests/journeys/website.test.ts > website stretch after payment (ar) > the pick holds for five minutes, then joins the order 0ms
- × tests/journeys/social-campaigns.test.ts > social-campaigns journey (en) > runs from sign-up on, or names the missing step 1586ms
-   → journey social-campaigns: first missing step "sign-up" (open row CAM-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
- × tests/journeys/social-campaigns.test.ts > social-campaigns journey (ar) > runs from sign-up on, or names the missing step 72ms
-   → journey social-campaigns: first missing step "sign-up" (open row CAM-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
- ✓ tests/journeys/social-campaigns.test.ts > scheduling that exists > schedules a paid, approved piece at its Gulf time, and confirms 6ms
- ✓ tests/journeys/social-campaigns.test.ts > scheduling that exists > refuses an unpaid period and an unapproved file 1ms
- × tests/journeys/seo-geo.test.ts > seo-geo journey (en) > runs from sign-up on, or names the missing step 1699ms
-   → journey seo-geo: first missing step "sign-up" (open row SEO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
- × tests/journeys/seo-geo.test.ts > seo-geo journey (ar) > runs from sign-up on, or names the missing step 69ms
-   → journey seo-geo: first missing step "sign-up" (open row SEO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
- ✓ tests/journeys/seo-geo.test.ts > seo-geo after sign-up (en) > pays on a signed event, audits, approves by the senior seat and hands over a pack with guides 5ms
- ✓ tests/journeys/seo-geo.test.ts > seo-geo after sign-up (ar) > pays on a signed event, audits, approves by the senior seat and hands over a pack with guides 1ms
+ ✓ tests/journeys/website-concepts.test.ts > website concepts after payment (en) > a signed paid event puts the payment on the order's file and the concept step runs, never before 1884ms
+ ✓ tests/journeys/website-concepts.test.ts > website concepts after payment (ar) > a signed paid event puts the payment on the order's file and the concept step runs, never before 151ms
+ ✓ tests/journeys/site.test.ts > the site's Start for Marketing () > opens the app's own Start route, language named 1ms
+ ✓ tests/journeys/site.test.ts > the site's Start for Marketing () > a visitor lands on sign-up with the language kept 0ms
+ ✓ tests/journeys/site.test.ts > the site's Start for Marketing () > a signed-in client lands in the client area 0ms
+ ✓ tests/journeys/site.test.ts > the site's Start for Marketing (/ar) > opens the app's own Start route, language named 0ms
+ ✓ tests/journeys/site.test.ts > the site's Start for Marketing (/ar) > a visitor lands on sign-up with the language kept 0ms
+ ✓ tests/journeys/site.test.ts > the site's Start for Marketing (/ar) > a signed-in client lands in the client area 0ms
+ ✓ tests/journeys/site.test.ts > every other product offers Contact only (4sw) > none leads to the app, and a coming one has no link 0ms
 
- Test Files  5 failed (5)
-      Tests  10 failed | 12 passed (22)
-   Start at  06:37:45
-   Duration  37.54s (tests 65%, import 29%, transform 6%)
+ Test Files  5 failed | 2 passed (7)
+      Tests  11 failed | 22 passed (33)
+   Start at  07:35:01
+   Duration  41.90s (tests 66%, import 29%, transform 4%)
+
+     Import  2396 modules were evaluated 3103 times · 12.00s total, 29% of tracked time
+             ~2.74s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
 
 
-⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  tests/journeys/logo.test.ts > logo journey (en) > runs from sign-up on, or names the missing step
-MissingStep: journey logo: first missing step "sign-up" (open row LOGO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
- ❯ Trail.stop tests/journeys/kit.ts:53:11
-     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     52|       : "";
-     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey logo: first missing step "making" (open row LOGO-06): the paid unit ended with no machine joined for the service (the logo-order hook is pending with W-N): {"state":"done","result":{"notConnected":"logo-identity: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
        |           ^
-     54|       `${why} (${this.lang}; ${seen}${also})`);
-     55|   }
- ❯ tests/journeys/logo.test.ts:19:9
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/logo.test.ts:26:9
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'logo', step: 'sign-up', row: 'LOGO-01' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+Serialized Error: { journey: 'logo', step: 'making', row: 'LOGO-06' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
 
  FAIL  tests/journeys/logo.test.ts > logo journey (ar) > runs from sign-up on, or names the missing step
-MissingStep: journey logo: first missing step "sign-up" (open row LOGO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
- ❯ Trail.stop tests/journeys/kit.ts:53:11
-     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     52|       : "";
-     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey logo: first missing step "making" (open row LOGO-06): the paid unit ended with no machine joined for the service (the logo-order hook is pending with W-N): {"state":"done","result":{"notConnected":"logo-identity: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
        |           ^
-     54|       `${why} (${this.lang}; ${seen}${also})`);
-     55|   }
- ❯ tests/journeys/logo.test.ts:19:9
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/logo.test.ts:26:9
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'logo', step: 'sign-up', row: 'LOGO-01' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+Serialized Error: { journey: 'logo', step: 'making', row: 'LOGO-06' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
 
  FAIL  tests/journeys/seo-geo.test.ts > seo-geo journey (en) > runs from sign-up on, or names the missing step
-MissingStep: journey seo-geo: first missing step "sign-up" (open row SEO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
- ❯ Trail.stop tests/journeys/kit.ts:53:11
-     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     52|       : "";
-     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey seo-geo: first missing step "making" (open row SEO-07): the paid unit ended with no machine joined for the service (the search machine has no production doors for the audits and the senior seat): {"state":"done","result":{"notConnected":"search-optimisation: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
        |           ^
-     54|       `${why} (${this.lang}; ${seen}${also})`);
-     55|   }
- ❯ tests/journeys/seo-geo.test.ts:49:9
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/seo-geo.test.ts:56:9
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'seo-geo', step: 'sign-up', row: 'SEO-01' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+Serialized Error: { journey: 'seo-geo', step: 'making', row: 'SEO-07' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
 
  FAIL  tests/journeys/seo-geo.test.ts > seo-geo journey (ar) > runs from sign-up on, or names the missing step
-MissingStep: journey seo-geo: first missing step "sign-up" (open row SEO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
- ❯ Trail.stop tests/journeys/kit.ts:53:11
-     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     52|       : "";
-     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey seo-geo: first missing step "making" (open row SEO-07): the paid unit ended with no machine joined for the service (the search machine has no production doors for the audits and the senior seat): {"state":"done","result":{"notConnected":"search-optimisation: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
        |           ^
-     54|       `${why} (${this.lang}; ${seen}${also})`);
-     55|   }
- ❯ tests/journeys/seo-geo.test.ts:49:9
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/seo-geo.test.ts:56:9
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'seo-geo', step: 'sign-up', row: 'SEO-01' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+Serialized Error: { journey: 'seo-geo', step: 'making', row: 'SEO-07' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
 
  FAIL  tests/journeys/social-campaigns.test.ts > social-campaigns journey (en) > runs from sign-up on, or names the missing step
-MissingStep: journey social-campaigns: first missing step "sign-up" (open row CAM-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
- ❯ Trail.stop tests/journeys/kit.ts:53:11
-     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     52|       : "";
-     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-campaigns: first missing step "making" (open row CAM-06): the paid unit ended with no machine joined for the service (the campaigns-order hook is pending with W-J): {"state":"done","result":{"notConnected":"paid-social: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
        |           ^
-     54|       `${why} (${this.lang}; ${seen}${also})`);
-     55|   }
- ❯ tests/journeys/social-campaigns.test.ts:48:9
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/social-campaigns.test.ts:55:9
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'social-campaigns', step: 'sign-up', row: 'CAM-01' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+Serialized Error: { journey: 'social-campaigns', step: 'making', row: 'CAM-06' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
 
  FAIL  tests/journeys/social-campaigns.test.ts > social-campaigns journey (ar) > runs from sign-up on, or names the missing step
-MissingStep: journey social-campaigns: first missing step "sign-up" (open row CAM-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
- ❯ Trail.stop tests/journeys/kit.ts:53:11
-     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     52|       : "";
-     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-campaigns: first missing step "making" (open row CAM-06): the paid unit ended with no machine joined for the service (the campaigns-order hook is pending with W-J): {"state":"done","result":{"notConnected":"paid-social: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
        |           ^
-     54|       `${why} (${this.lang}; ${seen}${also})`);
-     55|   }
- ❯ tests/journeys/social-campaigns.test.ts:48:9
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/social-campaigns.test.ts:55:9
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'social-campaigns', step: 'sign-up', row: 'CAM-01' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+Serialized Error: { journey: 'social-campaigns', step: 'making', row: 'CAM-06' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
 
  FAIL  tests/journeys/social-content.test.ts > social content journey (en) > runs from sign-up on, or names the missing step
-MissingStep: journey social-content: first missing step "sign-up" (open row SOC-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
- ❯ Trail.stop tests/journeys/kit.ts:53:11
-     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     52|       : "";
-     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-content: first missing step "making" (open row SOC-07): the paid unit ended with no machine joined for the service (the social machine has no production doors for the writer, seats and pictures): {"state":"done","result":{"notConnected":"organic-social: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
        |           ^
-     54|       `${why} (${this.lang}; ${seen}${also})`);
-     55|   }
- ❯ tests/journeys/social-content.test.ts:35:9
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/social-content.test.ts:44:9
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'social-content', step: 'sign-up', row: 'SOC-01' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+Serialized Error: { journey: 'social-content', step: 'making', row: 'SOC-07' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
 
  FAIL  tests/journeys/social-content.test.ts > social content journey (ar) > runs from sign-up on, or names the missing step
-MissingStep: journey social-content: first missing step "sign-up" (open row SOC-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
- ❯ Trail.stop tests/journeys/kit.ts:53:11
-     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     52|       : "";
-     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-content: first missing step "making" (open row SOC-07): the paid unit ended with no machine joined for the service (the social machine has no production doors for the writer, seats and pictures): {"state":"done","result":{"notConnected":"organic-social: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
        |           ^
-     54|       `${why} (${this.lang}; ${seen}${also})`);
-     55|   }
- ❯ tests/journeys/social-content.test.ts:35:9
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/social-content.test.ts:44:9
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'social-content', step: 'sign-up', row: 'SOC-01' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+Serialized Error: { journey: 'social-content', step: 'making', row: 'SOC-07' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
 
- FAIL  tests/journeys/website.test.ts > website journey (en) > runs from sign-up to the concepts, or names the missing step
-MissingStep: journey website: first missing step "concepts-after-payment" (open row WEB-06): the paid unit ran ([{"state":"done","result":{"started":"demo-bakery-1e4b99-2026-12-20-45d"}}]) but the payment is not on the order file (undefined): applyPayments looks up files(client)[order id] and filesIn keys the file by client (en; reached: sign-up > readback-confirm > payment-verified-event)
- ❯ Trail.stop tests/journeys/kit.ts:53:11
-     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     52|       : "";
-     53|     throw new MissingStep(this.journey, step, row,
+ FAIL  tests/journeys/social-content.test.ts > social content: the links it mails lead somewhere (en) > every link of a preview and of the delivery is a route of the app
+MissingStep: journey social-content: first missing step "previews-by-email" (open row SOC-10): the mail links lead to no page of the app: /client/messages, /client/messages?piece=o1%2Fp1, /client/messages?piece=o1%2Fp2 (en; reached: nothing)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
        |           ^
-     54|       `${why} (${this.lang}; ${seen}${also})`);
-     55|   }
- ❯ tests/journeys/website.test.ts:64:11
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/social-content.test.ts:184:11
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'website', step: 'concepts-after-payment', row: 'WEB-06' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+Serialized Error: { journey: 'social-content', step: 'previews-by-email', row: 'SOC-10' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  tests/journeys/social-content.test.ts > social content: the links it mails lead somewhere (ar) > every link of a preview and of the delivery is a route of the app
+MissingStep: journey social-content: first missing step "previews-by-email" (open row SOC-10): the mail links lead to no page of the app: /client/messages, /client/messages?piece=o1%2Fp1, /client/messages?piece=o1%2Fp2 (ar; reached: nothing)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/social-content.test.ts:184:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'social-content', step: 'previews-by-email', row: 'SOC-10' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
 
  FAIL  tests/journeys/website.test.ts > website journey (ar) > runs from sign-up to the concepts, or names the missing step
-MissingStep: journey website: first missing step "concepts-after-payment" (open row WEB-06): the paid unit ran ([{"state":"done","result":{"started":"demo-bakery-73179b-2026-12-20-45d"}}]) but the payment is not on the order file (undefined): applyPayments looks up files(client)[order id] and filesIn keys the file by client (ar; reached: sign-up > readback-confirm > payment-verified-event; also: payment: the Arabic line is served in English (row WEB-AR); pick: the Arabic line is served in English (row WEB-AR); approve: the Arabic line is served in English (row WEB-AR))
- ❯ Trail.stop tests/journeys/kit.ts:53:11
-     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     52|       : "";
-     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey website: first missing step "client-lines-in-arabic" (open row WEB-AR): the walk is whole but its Arabic is not (ar; reached: sign-up > readback-confirm > payment-verified-event > concepts-after-payment; also: payment: the Arabic line is served in English (row WEB-AR); pick: the Arabic line is served in English (row WEB-AR); approve: the Arabic line is served in English (row WEB-AR))
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
        |           ^
-     54|       `${why} (${this.lang}; ${seen}${also})`);
-     55|   }
- ❯ tests/journeys/website.test.ts:64:11
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ Trail.end tests/journeys/kit.ts:61:12
+ ❯ tests/journeys/website.test.ts:71:9
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'website', step: 'concepts-after-payment', row: 'WEB-06' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+Serialized Error: { journey: 'website', step: 'client-lines-in-arabic', row: 'WEB-AR' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
 
 ## worker-service: social, search, website, silence, support
 $ (cd packages/worker-service && npx vitest run tests/social-order.test.ts tests/search-order.test.ts tests/search-set.test.ts tests/website-order.test.ts tests/silence.test.ts tests/support-answer.test.ts)
@@ -222,9 +254,9 @@ exit 0
 
 
  Test Files  6 passed (6)
-      Tests  56 passed (56)
-   Start at  06:38:23
-   Duration  216.83s (tests 96%, import 3%, transform 1%)
+      Tests  59 passed (59)
+   Start at  07:35:44
+   Duration  207.32s (tests 96%, import 3%, transform 1%)
 
 ## signup: sign-up, brief gate, signed payment
 $ (cd packages/signup && npx vitest run tests/parts.test.ts tests/pay-first.test.ts)
@@ -235,8 +267,8 @@ exit 0
 
  Test Files  2 passed (2)
       Tests  29 passed (29)
-   Start at  06:42:00
-   Duration  2.53s (import 55%, transform 42%, tests 3%)
+   Start at  07:39:11
+   Duration  2.67s (import 55%, transform 42%, tests 3%)
 
 ## host-prod: the paid start unit and the payment record
 $ (cd packages/host-prod && npx vitest run tests/order-start.test.ts tests/runner-orders.test.ts)
@@ -246,21 +278,33 @@ exit 0
 
 
  Test Files  2 passed (2)
-      Tests  6 passed (6)
-   Start at  06:42:03
-   Duration  6.29s (tests 38%, import 31%, transform 31%)
+      Tests  9 passed (9)
+   Start at  07:39:14
+   Duration  6.56s (tests 39%, import 33%, transform 29%)
 
 ## site-deploy: reminders, close, the 7-day question
-$ (cd packages/site-deploy && npx vitest run tests/order-rules.test.ts)
+$ (cd packages/site-deploy && npx vitest run tests/order-rules.test.ts tests/order-rules-all.test.ts)
 exit 0
 
  RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/site-deploy
 
 
+ Test Files  2 passed (2)
+      Tests  19 passed (19)
+   Start at  07:39:21
+   Duration  2.55s (import 54%, transform 42%, tests 4%)
+
+## host-prod: the order watches of every service
+$ (cd packages/host-prod && npx vitest run tests/order-watch.test.ts)
+exit 0
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/host-prod
+
+
  Test Files  1 passed (1)
-      Tests  12 passed (12)
-   Start at  06:42:09
-   Duration  2.29s (import 54%, transform 40%, tests 6%)
+      Tests  6 passed (6)
+   Start at  07:39:24
+   Duration  5.42s (import 36%, tests 35%, transform 29%)
 
 ## engine: revisions and silence
 $ (cd packages/engine && npx vitest run tests/marketing/revisions.test.ts tests/marketing/silence.test.ts)
@@ -271,8 +315,8 @@ exit 0
 
  Test Files  2 passed (2)
       Tests  26 passed (26)
-   Start at  06:42:12
-   Duration  1.03s (import 49%, transform 49%, tests 2%)
+   Start at  07:39:30
+   Duration  1.05s (transform 50%, import 48%, tests 2%)
 
 ## marketing: zip guides, support, intake chat
 $ (cd packages/marketing && npx vitest run tests/marketing/zip-guide-scenario.test.ts tests/marketing/support-answer.test.ts tests/marketing/support-entry.test.ts tests/marketing/services/intake-chat-scenario.test.ts)
@@ -282,7 +326,7 @@ exit 0
 
 === DELIVERY (coded flow: marketingDeliverZip) ===
 zip: C-0042-J001-v1.zip, 48126 bytes
-No errors detected in compressed data of /tmp/scenario-4rx-Si3LnT/delivered/C-0042-J001-v1.zip.
+No errors detected in compressed data of /tmp/scenario-4rx-WnoZpc/delivered/C-0042-J001-v1.zip.
 files in the zip: 36 (site 3, guide 32, README 1)
 === FILE LIST ===
 README.txt  (653 bytes)
@@ -326,12 +370,12 @@ as delivered: 32 guide pages opened, 102 internal links followed, 74 links to pr
 === THE SAME ZIP WITH THE ARABIC PAGES WRITTEN IN ARABIC ===
 arabic written: 32 guide pages opened, 118 internal links followed, 74 links to provider help pages (not followed offline), 0 broken
 right-to-left Arabic pages: 16 of 16
-READY_DIRS /tmp/scenario-4rx-Si3LnT/unzipped /tmp/scenario-4rx-Si3LnT/unzipped-ar
+READY_DIRS /tmp/scenario-4rx-WnoZpc/unzipped /tmp/scenario-4rx-WnoZpc/unzipped-ar
 
  Test Files  4 passed (4)
-      Tests  21 passed (21)
-   Start at  06:42:13
-   Duration  3.59s (import 59%, transform 38%, tests 2%)
+      Tests  28 passed (28)
+   Start at  07:39:31
+   Duration  3.84s (import 58%, transform 39%, tests 2%)
 
 ## business-kit and piece-post
 $ (cd packages/business-kit && npx vitest run tests/kit.test.ts)
@@ -342,8 +386,8 @@ exit 0
 
  Test Files  1 passed (1)
       Tests  14 passed (14)
-   Start at  06:42:17
-   Duration  21.45s (tests 91%, import 8%, transform 1%)
+   Start at  07:39:36
+   Duration  25.88s (tests 94%, import 6%, transform 1%)
 
 ## piece-post
 $ (cd packages/piece-post && npx vitest run tests/post.test.ts)
@@ -354,23 +398,23 @@ exit 0
 
  Test Files  1 passed (1)
       Tests  21 passed (21)
-   Start at  06:42:39
-   Duration  279ms (transform 48%, import 40%, tests 10%, worker 1%)
+   Start at  07:40:02
+   Duration  279ms (import 47%, transform 39%, tests 12%, worker 1%)
 
 ## web app: support, dashboard, content zip, service chats
-$ (cd apps/web && npx vitest run tests/support-page.test.tsx tests/support-file.test.ts tests/owner-readonly.test.ts tests/owner-export.test.ts tests/owner-access.test.ts tests/content-zip.test.ts tests/service-chats.test.ts)
+$ (cd apps/web && npx vitest run tests/support-page.test.tsx tests/support-file.test.ts tests/owner-readonly.test.ts tests/owner-export.test.ts tests/owner-access.test.ts tests/content-zip.test.ts tests/service-chats.test.ts tests/service-flow.test.ts)
 exit 0
 
  RUN  v5.1.2 /home/user/MubinFlow-Marketing-/apps/web
 
 
- Test Files  7 passed (7)
-      Tests  59 passed (59)
-   Start at  06:42:40
-   Duration  6.36s (import 68%, transform 23%, tests 10%)
+ Test Files  8 passed (8)
+      Tests  66 passed (66)
+   Start at  07:40:03
+   Duration  8.09s (import 72%, transform 18%, tests 9%)
 
-     Import  1287 modules were evaluated 2378 times · 3.94s total, 68% of tracked time
-             ~1.81s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+     Import  1402 modules were evaluated 2626 times · 5.38s total, 72% of tracked time
+             ~2.51s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
              learn more: https://vitest.dev/guide/improving-performance#test-isolation
 
 ## flow tools: pick lock, approvals, steps, rounds
@@ -380,163 +424,163 @@ TAP version 13
 # Subtest: 4rd: a seat sends it back with reasons, then approves
 ok 1 - 4rd: a seat sends it back with reasons, then approves
   ---
-  duration_ms: 1.647319
+  duration_ms: 1.567924
   type: 'test'
   ...
 # Subtest: 4rd: a consult is filed with the answer, then it decides
 ok 2 - 4rd: a consult is filed with the answer, then it decides
   ---
-  duration_ms: 0.259004
+  duration_ms: 0.260067
   type: 'test'
   ...
 # Subtest: 4rd: a consult of a seat outside the matter is refused
 ok 3 - 4rd: a consult of a seat outside the matter is refused
   ---
-  duration_ms: 0.392022
+  duration_ms: 0.448043
   type: 'test'
   ...
 # Subtest: 4rd: a disagreement escalates to the next senior seat
 ok 4 - 4rd: a disagreement escalates to the next senior seat
   ---
-  duration_ms: 0.296111
+  duration_ms: 0.293041
   type: 'test'
   ...
 # Subtest: 4rd: doubt escalates; two returns escalate
 ok 5 - 4rd: doubt escalates; two returns escalate
   ---
-  duration_ms: 0.257709
+  duration_ms: 0.352766
   type: 'test'
   ...
 # Subtest: 4rd: the final seat decides; two returns hold it
 ok 6 - 4rd: the final seat decides; two returns hold it
   ---
-  duration_ms: 0.1857
+  duration_ms: 0.188476
   type: 'test'
   ...
 # Subtest: 4rd: an unknown verdict or stance is refused
 ok 7 - 4rd: an unknown verdict or stance is refused
   ---
-  duration_ms: 0.114064
+  duration_ms: 0.10615
   type: 'test'
   ...
 # Subtest: 4rd: the seat call checks the model and parses the answer
 ok 8 - 4rd: the seat call checks the model and parses the answer
   ---
-  duration_ms: 0.448775
+  duration_ms: 0.466444
   type: 'test'
   ...
 # Subtest: a pick inside its five minutes is not on the order
 ok 9 - a pick inside its five minutes is not on the order
   ---
-  duration_ms: 0.607058
+  duration_ms: 0.529738
   type: 'test'
   ...
 # Subtest: the order waits for the lock; then the pick joins it
 ok 10 - the order waits for the lock; then the pick joins it
   ---
-  duration_ms: 1.899924
+  duration_ms: 1.862564
   type: 'test'
   ...
 # Subtest: no pick record: the order waits on the client as before
 ok 11 - no pick record: the order waits on the client as before
   ---
-  duration_ms: 0.303486
+  duration_ms: 0.237962
   type: 'test'
   ...
 # Subtest: a pick the flow refuses leaves the order waiting for a pick
 ok 12 - a pick the flow refuses leaves the order waiting for a pick
   ---
-  duration_ms: 0.315284
+  duration_ms: 0.252335
   type: 'test'
   ...
 # Subtest: the job ticks: waits and tells once, then builds on after lock
 ok 13 - the job ticks: waits and tells once, then builds on after lock
   ---
-  duration_ms: 2.746626
+  duration_ms: 2.646663
   type: 'test'
   ...
 # Subtest: 4iv/4iw: each lab/cap-* has a reference pair
 ok 14 - 4iv/4iw: each lab/cap-* has a reference pair
   ---
-  duration_ms: 1.174389
+  duration_ms: 1.239124
   type: 'test'
   ...
 # Subtest: 4iv: the shaders README points to the pair index
 ok 15 - 4iv: the shaders README points to the pair index
   ---
-  duration_ms: 0.110505
+  duration_ms: 0.129842
   type: 'test'
   ...
 # Subtest: 4jn: every manual rule maps to a pack heading
 ok 16 - 4jn: every manual rule maps to a pack heading
   ---
-  duration_ms: 6.070309
+  duration_ms: 1.503582
   type: 'test'
   ...
 # Subtest: 4jn: the web-developer entry links every guide file
 ok 17 - 4jn: the web-developer entry links every guide file
   ---
-  duration_ms: 0.158878
+  duration_ms: 0.202246
   type: 'test'
   ...
 # Subtest: every later step is bound, in the flow's order
 ok 18 - every later step is bound, in the flow's order
   ---
-  duration_ms: 1.129886
+  duration_ms: 0.967995
   type: 'test'
   ...
 # Subtest: ahead lists what follows, client moves included
 ok 19 - ahead lists what follows, client moves included
   ---
-  duration_ms: 0.435849
+  duration_ms: 1.032223
   type: 'test'
   ...
 # Subtest: no spend allowance: a bound step refuses, its maker never runs
 ok 20 - no spend allowance: a bound step refuses, its maker never runs
   ---
-  duration_ms: 0.444608
+  duration_ms: 0.603269
   type: 'test'
   ...
 # Subtest: with an allowance the maker runs and the flow files its records
 ok 21 - with an allowance the maker runs and the flow files its records
   ---
-  duration_ms: 1.193589
+  duration_ms: 1.236439
   type: 'test'
   ...
 # Subtest: a step out of sequence is refused before any call
 ok 22 - a step out of sequence is refused before any call
   ---
-  duration_ms: 0.419139
+  duration_ms: 0.373327
   type: 'test'
   ...
 # Subtest: the flow's refusal comes back as a failed step
 ok 23 - the flow's refusal comes back as a failed step
   ---
-  duration_ms: 0.730774
+  duration_ms: 0.648771
   type: 'test'
   ...
 # Subtest: no maker connected: refused, not faked
 ok 24 - no maker connected: refused, not faked
   ---
-  duration_ms: 0.450755
+  duration_ms: 0.279185
   type: 'test'
   ...
 # Subtest: a filed step is not run again (re-tick is idempotent)
 ok 25 - a filed step is not run again (re-tick is idempotent)
   ---
-  duration_ms: 0.234045
+  duration_ms: 0.182865
   type: 'test'
   ...
 # Subtest: the build waits for payment: the port holds it unpaid
 ok 26 - the build waits for payment: the port holds it unpaid
   ---
-  duration_ms: 0.567309
+  duration_ms: 0.50855
   type: 'test'
   ...
 # Subtest: dry mode runs nothing
 ok 27 - dry mode runs nothing
   ---
-  duration_ms: 0.376058
+  duration_ms: 0.39602
   type: 'test'
   ...
 1..27
@@ -547,7 +591,7 @@ ok 27 - dry mode runs nothing
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2049.78224
+# duration_ms 1852.178096
 
 ## mubinflow.ae
 $ (cd . && node --test site-v2/tests/site.test.mjs)
@@ -556,27 +600,27 @@ TAP version 13
 # Subtest: 4kl: copy has no AI, in either language
 ok 1 - 4kl: copy has no AI, in either language
   ---
-  duration_ms: 2.599511
+  duration_ms: 2.586595
   type: 'test'
   ...
 # Subtest: 4kl: footer links lead to built pages
 ok 2 - 4kl: footer links lead to built pages
   ---
-  duration_ms: 0.852565
+  duration_ms: 0.71162
   type: 'test'
   ...
 # Subtest: 4kl: after the build, every internal link has a built file
 ok 3 - 4kl: after the build, every internal link has a built file
   ---
-  duration_ms: 516.999585
+  duration_ms: 480.306129
   type: 'test'
   ...
 # Subtest: 4kl: contact, terms, privacy pages exist in both languages
 not ok 4 - 4kl: contact, terms, privacy pages exist in both languages # TODO LEDGER 4ky: these pages come through our own site job in the coded flow, not built here
   ---
-  duration_ms: 0.422567
+  duration_ms: 0.406294
   type: 'test'
-  location: '/home/user/MubinFlow-Marketing-/site-v2/tests/site.test.mjs:76:1'
+  location: '/home/user/MubinFlow-Marketing-/site-v2/tests/site.test.mjs:78:1'
   failureType: 'testCodeFailure'
   error: '/en/contact/'
   code: 'ERR_ASSERTION'
@@ -585,7 +629,7 @@ not ok 4 - 4kl: contact, terms, privacy pages exist in both languages # TODO LED
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/site-v2/tests/site.test.mjs:82:14)
+    TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/site-v2/tests/site.test.mjs:84:14)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -596,48 +640,54 @@ not ok 4 - 4kl: contact, terms, privacy pages exist in both languages # TODO LED
 # Subtest: 4ih/4ir: the eight products, live flags, no HR product
 ok 5 - 4ih/4ir: the eight products, live flags, no HR product
   ---
-  duration_ms: 0.882488
+  duration_ms: 0.75066
   type: 'test'
   ...
 # Subtest: 4is: a coming-soon card is name and mark only
 ok 6 - 4is: a coming-soon card is name and mark only
   ---
-  duration_ms: 0.848525
+  duration_ms: 0.39313
   type: 'test'
   ...
-# Subtest: 4il/4is: Marketing leads to its home, others to contact
-ok 7 - 4il/4is: Marketing leads to its home, others to contact
+# Subtest: 4il/4is/4sx: Marketing leads to the app, others to contact
+ok 7 - 4il/4is/4sx: Marketing leads to the app, others to contact
   ---
-  duration_ms: 0.165932
+  duration_ms: 0.114757
   type: 'test'
   ...
 # Subtest: 4ii: footer carries the licence line, both languages
 ok 8 - 4ii: footer carries the licence line, both languages
   ---
-  duration_ms: 0.151397
+  duration_ms: 0.224257
   type: 'test'
   ...
 # Subtest: 4io: no VAT line and no price on the page
 ok 9 - 4io: no VAT line and no price on the page
   ---
-  duration_ms: 0.402334
+  duration_ms: 0.347962
   type: 'test'
   ...
 # Subtest: 4lg: the built page names all five search parts, both languages
 ok 10 - 4lg: the built page names all five search parts, both languages
   ---
-  duration_ms: 510.304654
+  duration_ms: 472.093873
   type: 'test'
   ...
-1..10
-# tests 10
+# Subtest: 4sx: Marketing is Live and its Start opens the client app, in both languages, never the placeholder or Contact
+ok 11 - 4sx: Marketing is Live and its Start opens the client app, in both languages, never the placeholder or Contact
+  ---
+  duration_ms: 0.700237
+  type: 'test'
+  ...
+1..11
+# tests 11
 # suites 0
-# pass 9
+# pass 10
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 1
-# duration_ms 1087.095607
+# duration_ms 1009.891469
 
 ## the gap tool and the done gate
 $ (cd . && node --import tsx --test tools/workflow-gaps.test.mjs tools/done-gate.test.mjs)
@@ -646,169 +696,169 @@ TAP version 13
 # Subtest: a complete record has no problems
 ok 1 - a complete record has no problems
   ---
-  duration_ms: 2.214351
+  duration_ms: 1.578383
   type: 'test'
   ...
 # Subtest: every missing field is named
 ok 2 - every missing field is named
   ---
-  duration_ms: 0.353723
+  duration_ms: 0.328062
   type: 'test'
   ...
 # Subtest: a referenced file that does not exist is a problem
 ok 3 - a referenced file that does not exist is a problem
   ---
-  duration_ms: 0.123096
+  duration_ms: 0.122712
   type: 'test'
   ...
 # Subtest: check output from another day is a problem
 ok 4 - check output from another day is a problem
   ---
-  duration_ms: 0.081064
+  duration_ms: 0.765441
   type: 'test'
   ...
 # Subtest: done with open gaps is a problem; not done may have gaps
 ok 5 - done with open gaps is a problem; not done may have gaps
   ---
-  duration_ms: 0.079101
+  duration_ms: 0.120413
   type: 'test'
   ...
 # Subtest: a failing count in a done record is a problem
 ok 6 - a failing count in a done record is a problem
   ---
-  duration_ms: 0.11499
+  duration_ms: 0.112014
   type: 'test'
   ...
 # Subtest: visual needs uiBans and doorTrace with a rules version
 ok 7 - visual needs uiBans and doorTrace with a rules version
   ---
-  duration_ms: 0.228779
+  duration_ms: 0.203371
   type: 'test'
   ...
 # Subtest: a not-done visual record may lack the evidence
 ok 8 - a not-done visual record may lack the evidence
   ---
-  duration_ms: 0.070271
+  duration_ms: 0.06949
   type: 'test'
   ...
 # Subtest: a JSON door trace with a rules version is accepted
 ok 9 - a JSON door trace with a rules version is accepted
   ---
-  duration_ms: 0.184409
+  duration_ms: 0.176324
   type: 'test'
   ...
 # Subtest: visual cannot be done while the ui-bans tool is absent
 ok 10 - visual cannot be done while the ui-bans tool is absent
   ---
-  duration_ms: 0.266031
+  duration_ms: 0.198721
   type: 'test'
   ...
 # Subtest: gateProblems and the CLI exit 1 on a bad record
 ok 11 - gateProblems and the CLI exit 1 on a bad record
   ---
-  duration_ms: 29.746299
+  duration_ms: 26.520241
   type: 'test'
   ...
 # Subtest: the CLI exits 0 on an empty register
 ok 12 - the CLI exits 0 on an empty register
   ---
-  duration_ms: 24.264949
+  duration_ms: 24.553076
   type: 'test'
   ...
 # Subtest: HANDOVER guard: planted claim without a record fails
 ok 13 - HANDOVER guard: planted claim without a record fails
   ---
-  duration_ms: 0.646919
+  duration_ms: 0.702623
   type: 'test'
   ...
 # Subtest: HANDOVER guard reads unit ids in any case
 ok 14 - HANDOVER guard reads unit ids in any case
   ---
-  duration_ms: 0.338749
+  duration_ms: 0.213742
   type: 'test'
   ...
 # Subtest: HANDOVER.md names no unit as done without a record
 ok 15 - HANDOVER.md names no unit as done without a record
   ---
-  duration_ms: 1.357454
+  duration_ms: 1.408275
   type: 'test'
   ...
 # Subtest: the data is sound: paths, names, statuses, live runs
 ok 16 - the data is sound: paths, names, statuses, live runs
   ---
-  duration_ms: 7.309306
+  duration_ms: 8.818265
   type: 'test'
   ...
 # Subtest: the index is current (a stale index fails here)
 ok 17 - the index is current (a stale index fails here)
   ---
-  duration_ms: 1.300696
+  duration_ms: 1.42711
   type: 'test'
   ...
 # Subtest: every journey of the brief has rows, each step has an owner
 ok 18 - every journey of the brief has rows, each step has an owner
   ---
-  duration_ms: 0.312786
+  duration_ms: 0.319244
   type: 'test'
   ...
 # Subtest: counts add up to the rows
 ok 19 - counts add up to the rows
   ---
-  duration_ms: 0.183072
+  duration_ms: 0.174849
   type: 'test'
   ...
 # Subtest: the index fits the line limit
 ok 20 - the index fits the line limit
   ---
-  duration_ms: 1.54464
+  duration_ms: 1.406384
   type: 'test'
   ...
 # Subtest: planted: a code file that is not there
 ok 21 - planted: a code file that is not there
   ---
-  duration_ms: 0.321595
+  duration_ms: 0.294653
   type: 'test'
   ...
 # Subtest: planted: a test name that is not in the file
 ok 22 - planted: a test name that is not in the file
   ---
-  duration_ms: 0.386811
+  duration_ms: 0.246527
   type: 'test'
   ...
 # Subtest: planted: proven with no live run, or a live run not filed
 ok 23 - planted: proven with no live run, or a live run not filed
   ---
-  duration_ms: 0.163852
+  duration_ms: 0.121977
   type: 'test'
   ...
 # Subtest: planted: proven with no code or no test
 ok 24 - planted: proven with no code or no test
   ---
-  duration_ms: 0.298443
+  duration_ms: 0.39646
   type: 'test'
   ...
 # Subtest: planted: an open row that says nothing, a proven row with a gap
 ok 25 - planted: an open row that says nothing, a proven row with a gap
   ---
-  duration_ms: 0.387375
+  duration_ms: 0.304092
   type: 'test'
   ...
 # Subtest: planted: a duplicate id, an unknown journey, a journey with no row
 ok 26 - planted: a duplicate id, an unknown journey, a journey with no row
   ---
-  duration_ms: 0.387349
+  duration_ms: 0.423034
   type: 'test'
   ...
 # Subtest: a step with no code is an open row saying so
 ok 27 - a step with no code is an open row saying so
   ---
-  duration_ms: 0.114629
+  duration_ms: 0.087755
   type: 'test'
   ...
-# Subtest: every row a journey test names is an open row of the list
-ok 28 - every row a journey test names is an open row of the list
+# Subtest: every row a journey test names is a row of the list
+ok 28 - every row a journey test names is a row of the list
   ---
-  duration_ms: 1.072896
+  duration_ms: 0.94305
   type: 'test'
   ...
 1..28
@@ -819,7 +869,7 @@ ok 28 - every row a journey test names is an open row of the list
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 150.051062
+# duration_ms 144.947842
 
 ## line length
 $ (cd . && node tools/check-lines.mjs)
@@ -833,6 +883,7 @@ line length ok (max 80)
   0  signup: sign-up, brief gate, signed payment
   0  host-prod: the paid start unit and the payment record
   0  site-deploy: reminders, close, the 7-day question
+  0  host-prod: the order watches of every service
   0  engine: revisions and silence
   0  marketing: zip guides, support, intake chat
   0  business-kit and piece-post

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4538adb3e9",
+   "hash":"f8bbfc2989",
    "tags":[
    "read","playbooks","frameworks","page","site","indexing","links",
    "audits"
@@ -435,6 +435,18 @@
    [28,2,"Fit to the client"],
    [36,2,"Executability"],
    [44,2,"Honesty"]
+  ]},
+  {"file":
+   "seo-geo-rubric.md",
+   "hash":"486c167142",
+   "tags":[
+   "page","client","plan","arabic","site","buyer","checks","every"
+  ],"sections":[
+   [1,1,"SEO and GEO blacklist: what code cannot see (LEDGER 4tc)"],
+   [18,2,"On the page: taste and strategy"],
+   [66,2,"Arabic craft"],
+   [74,2,"Off the site: draft and plan only (ruling 4)"],
+   [110,2,"How a judge records it"]
   ]}
  ]},
  {"dir":"examples","files":[

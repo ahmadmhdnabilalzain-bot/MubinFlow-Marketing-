@@ -61,3 +61,16 @@ const failed = (o: Parameters<Book["saveOrder"]>[0], at: string) =>
     notices: [...o.notices, { kind: "payment-failed" as const, at,
       text: "Your payment did not go through. Work that spends is on "
         + "hold until it does." }] });
+
+/** What an order file holds for a payment (LEDGER 4qx): made here and
+ * nowhere else, from an event the provider signed and the call-back
+ * verified. Only this builder writes `paid: true`; the order file's
+ * own gate reads it as the payment of the order it names. */
+export type PaymentRecord = { order: string; paid: true; event: {
+  id: string; amount: number; currency: "AED"; at: string } };
+
+export function paymentRecord(order: string, event: { id: string;
+  amountFils: number }, at: string): PaymentRecord {
+  return { order, paid: true, event: { id: event.id,
+    amount: event.amountFils, currency: "AED", at } };
+}

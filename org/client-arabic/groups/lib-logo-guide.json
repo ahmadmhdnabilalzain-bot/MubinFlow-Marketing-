@@ -1,0 +1,212 @@
+{
+  "en": {
+    "k001": "Your {s0} logo and business kit: how to use it",
+    "k002": [
+      "Everything in this zip is yours to use. Here is how to print ",
+      "the cards, set up your e-mail signature and order your stamp."
+    ],
+    "k003": "Made for you by MubinFlow - Marketing.",
+    "k004": [
+      "logo/: your logo as svg, pdf and png, in English, Arabic, ",
+      "bilingual and stacked versions, in colour, one colour, ",
+      "reversed and black"
+    ],
+    "k005": [
+      "print/: business cards and letterheads as print-ready PDFs, ",
+      "with bleed and crop marks"
+    ],
+    "k006": "signature/: your e-mail signature",
+    "k007": [
+      "stamp/: your company stamp as vector files, round and ",
+      "rectangular, in blue and in black"
+    ],
+    "k008": "card/ and vcard/: your digital card",
+    "k009": "data-sheet.json: the details we used, as you confirmed them",
+    "k010": [
+      "Business card size: 85 x 55 mm, with 3 mm bleed on every side ",
+      "(the PDFs carry crop marks)."
+    ],
+    "k011": [
+      "Send the print/ PDFs to your printer as they are. Ask for 350 ",
+      "gsm uncoated or silk board for cards unless you prefer ",
+      "another stock."
+    ],
+    "k012": [
+      "Colours are set for screen (RGB). Ask your printer to proof ",
+      "the brand colours on the stock you choose before the full run."
+    ],
+    "k013": [
+      "Keep the logo clear of the trim edge and do not stretch it. ",
+      "The smallest size it reads at is stated in the kit."
+    ],
+    "k014": [
+      "Open signature/email-signature-1.html in a browser, select ",
+      "all and copy."
+    ],
+    "k015": [
+      "Gmail: Settings, See all settings, General, Signature. Create ",
+      "a new signature and paste."
+    ],
+    "k016": [
+      "Outlook: Settings, Mail, Compose and reply, Email signature. ",
+      "Paste, then save."
+    ],
+    "k017": [
+      "Apple Mail: Settings, Signatures. Add a signature, paste it ",
+      "into the right-hand box and untick \"Always match my default ",
+      "message font\"."
+    ],
+    "k018": [
+      "Send yourself a test and open it on a phone, in light and ",
+      "dark mode."
+    ],
+    "k019": [
+      "Give your stamp maker the SVG files in stamp/. They are ",
+      "outlined vectors: no font is needed."
+    ],
+    "k020": [
+      "Choose round or rectangular, and blue or black ink. Rubber ",
+      "and self-inking stamps both work from the same file."
+    ],
+    "k021": [
+      "Ask the stamp maker for the impression size they advise; the ",
+      "artwork scales without loss."
+    ],
+    "k022": [
+      "Some makers ask to see your trade licence. Check wording and ",
+      "any rules about stamps with the stamp maker and with the ",
+      "authority that issued your licence: we lay out what you gave ",
+      "us and do not confirm what a stamp may say."
+    ],
+    "k023": "Use the logo files exactly as supplied.",
+    "k024": [
+      "Keep clear space around the logo of at least a quarter of the ",
+      "mark's width."
+    ],
+    "k025": "Use the reversed version on dark grounds.",
+    "k026": [
+      "Use the one-colour or black version when only one ink is ",
+      "available."
+    ],
+    "k027": "Keep the Arabic and English lockups at equal visual weight.",
+    "k028": "Do not stretch, squeeze, rotate or recolour the logo.",
+    "k029": "Do not add shadows, glows, outlines or other effects.",
+    "k030": [
+      "Do not place it over a busy photograph without the white ",
+      "version."
+    ],
+    "k031": "Do not rebuild the logo or the name in another typeface.",
+    "k032": "Do not use it smaller than the minimum size stated in the kit.",
+    "k033": "What is inside",
+    "k034": "Printing your cards",
+    "k035": "Your e-mail signature",
+    "k036": "Ordering your stamp",
+    "k037": "Do",
+    "k038": "Don't",
+    "k039": "{s0}: your logo and business kit",
+    "k040": "Open guide/index.html first.",
+    "k041": "The Arabic guide is guide/ar/index.html.",
+    "k042": "Made for you by MubinFlow - Marketing."
+  },
+  "ar": {
+    "k001": "شعار {s0} وحقيبة الأعمال: كيف تستخدمها",
+    "k002": [
+      "كل ما في هذا الملف المضغوط لك. إليك طريقة طباعة البطاقات ",
+      "وإعداد توقيع البريد الإلكتروني وطلب الختم."
+    ],
+    "k003": "أُعدّ لك عبر MubinFlow - Marketing.",
+    "k004": [
+      "logo/: شعارك بصيغ svg وpdf وpng بنسخ إنجليزية وعربية وثنائية ",
+      "اللغة ومتراصة، بالألوان وبلون واحد ومعكوساً وبالأسود"
+    ],
+    "k005": [
+      "print/: بطاقات العمل والأوراق الرسمية بملفات PDF جاهزة ",
+      "للطباعة، مع حدود القص وعلامات القص"
+    ],
+    "k006": "signature/: توقيع بريدك الإلكتروني",
+    "k007": [
+      "stamp/: ختم الشركة بملفات متجهة، دائري ومستطيل، بالأزرق ",
+      "وبالأسود"
+    ],
+    "k008": "card/ و vcard/: بطاقتك الرقمية",
+    "k009": "data-sheet.json: البيانات التي استخدمناها كما أكدتها",
+    "k010": [
+      "مقاس بطاقة العمل: 85 × 55 مم، مع هامش قص 3 مم من كل جانب ",
+      "(ملفات PDF تحمل علامات القص)."
+    ],
+    "k011": [
+      "أرسل ملفات print/ إلى المطبعة كما هي. اطلب ورقاً بوزن 350 ",
+      "غراماً غير مصقول أو نصف لامع ما لم تفضّل غيره."
+    ],
+    "k012": [
+      "الألوان مضبوطة للشاشة (RGB). اطلب من المطبعة تجربة طباعة ",
+      "لألوان علامتك على الورق الذي تختاره قبل الطباعة الكاملة."
+    ],
+    "k013": [
+      "أبقِ الشعار بعيداً عن حافة القص ولا تمدّده. أصغر حجم يظهر به ",
+      "مذكور في الحقيبة."
+    ],
+    "k014": [
+      "افتح signature/email-signature-1.html في المتصفح، حدّد الكل ",
+      "ثم انسخ."
+    ],
+    "k015": [
+      "Gmail: الإعدادات، عرض كل الإعدادات، عام، التوقيع. أنشئ ",
+      "توقيعاً جديداً والصق."
+    ],
+    "k016": [
+      "Outlook: الإعدادات، البريد، إنشاء الرسائل والرد عليها، توقيع ",
+      "البريد. الصق ثم احفظ."
+    ],
+    "k017": [
+      "Apple Mail: الإعدادات، التوقيعات. أضف توقيعاً والصقه في ",
+      "المربع الأيمن وألغِ تحديد \"مطابقة خط الرسالة الافتراضي ",
+      "دائماً\"."
+    ],
+    "k018": [
+      "أرسل لنفسك رسالة تجريبية وافتحها على الهاتف في الوضعين الفاتح ",
+      "والداكن."
+    ],
+    "k019": [
+      "سلّم صانع الأختام ملفات SVG في stamp/. هي رسومات متجهة محوّلة ",
+      "إلى خطوط خارجية، فلا حاجة إلى أي خط."
+    ],
+    "k020": [
+      "اختر دائرياً أو مستطيلاً، وحبراً أزرق أو أسود. يصلح الملف ",
+      "للختم المطاطي وللختم ذاتي الحبر."
+    ],
+    "k021": [
+      "اسأل صانع الأختام عن المقاس الذي ينصح به؛ يتغير حجم الرسم دون ",
+      "فقدان الجودة."
+    ],
+    "k022": [
+      "قد يطلب بعض الصانعين الاطلاع على رخصتك التجارية. راجع صياغة ",
+      "الختم وأي قواعد تخصه مع صانع الأختام ومع الجهة التي أصدرت ",
+      "رخصتك: نحن نرتّب ما قدّمته لنا ولا نؤكد ما يجوز أن يحمله ",
+      "الختم."
+    ],
+    "k023": "استخدم ملفات الشعار كما سُلّمت دون تعديل.",
+    "k024": "اترك حول الشعار مساحة فارغة لا تقل عن ربع عرض العلامة.",
+    "k025": "استخدم النسخة المعكوسة على الخلفيات الداكنة.",
+    "k026": "استخدم نسخة اللون الواحد أو الأسود حين يتوفر حبر واحد فقط.",
+    "k027": "أبقِ النسختين العربية والإنجليزية متكافئتين في الحضور البصري.",
+    "k028": "لا تمدّد الشعار ولا تضغطه ولا تُدِره ولا تغيّر ألوانه.",
+    "k029": "لا تضف إليه ظلالاً أو توهجاً أو حدوداً أو أي مؤثرات.",
+    "k030": "لا تضعه فوق صورة مزدحمة دون النسخة البيضاء.",
+    "k031": "لا تُعد رسم الشعار أو الاسم بخط آخر.",
+    "k032": "لا تستخدمه بحجم أصغر من الحد الأدنى المذكور في الحقيبة.",
+    "k033": "ما في الملف",
+    "k034": "طباعة البطاقات",
+    "k035": "توقيع بريدك الإلكتروني",
+    "k036": "طلب الختم",
+    "k037": "افعل",
+    "k038": "لا تفعل",
+    "k039": "{s0}: شعارك وحقيبة أعمالك",
+    "k040": [
+      "افتح guide/index.html أولاً: يشرح الطباعة وتوقيع البريد ",
+      "والختم."
+    ],
+    "k041": "الدليل العربي في guide/ar/index.html.",
+    "k042": "أُعدّ لك عبر MubinFlow - Marketing."
+  }
+}

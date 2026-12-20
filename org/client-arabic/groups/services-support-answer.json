@@ -1,8 +1,22 @@
 {
   "en": {
-    "k001": "We are looking into this and will write to you again soon."
+    "k001": "1 working day",
+    "k002": "2 working days",
+    "k003": "{s0} working days",
+    "k004": "{s0} working days",
+    "k005": [
+      "This needs a decision from MubinFlow's management; you will ",
+      "hear back within {s0}."
+    ]
   },
   "ar": {
-    "k001": "ننظر في طلبك وسنراسلك مجددًا قريبًا."
+    "k001": "يوم عمل واحد",
+    "k002": "يومَي عمل",
+    "k003": "{s0} أيام عمل",
+    "k004": "{s0} يوم عمل",
+    "k005": [
+      "يحتاج هذا الأمر إلى قرار من إدارة MubinFlow، وسيصلك الرد خلال ",
+      "{s0}."
+    ]
   }
 }

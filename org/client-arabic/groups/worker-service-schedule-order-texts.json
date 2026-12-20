@@ -1,0 +1,83 @@
+{
+  "en": {
+    "k001": [
+      "To start, link your own accounts with one tap each: {s0}. We ",
+      "only ask for the right to post."
+    ],
+    "k002": [
+      "Your scheduling service starts once the payment is made. ",
+      "Nothing is posted before then."
+    ],
+    "k003": [
+      "Your posting calendar is ready: {s0} posts, the first on ",
+      "{s1}. Each one goes out only after you approve it."
+    ],
+    "k004": [
+      "The post \"{s0}\" waits for you. If we hear nothing by {s1} it ",
+      "goes out as approved. Sign in to approve it or ask for a ",
+      "change."
+    ],
+    "k005": [
+      "The post \"{s0}\" is scheduled for {s1} (Gulf time) on your own ",
+      "account."
+    ],
+    "k006": "The post \"{s0}\" was not sent: {s1}. We are fixing it.",
+    "k007": [
+      "We suggest boosting one post for {s0} days at AED {s1} a day, ",
+      "from your own ad account. Nothing is spent until you approve ",
+      "it."
+    ],
+    "k008": [
+      "Your campaign has used AED {s0} of the AED {s1} you approved. ",
+      "It stops at the full amount."
+    ],
+    "k009": [
+      "Your campaign reached the AED {s0} you approved and was ",
+      "paused."
+    ],
+    "k010": "there is no earlier period to compare with",
+    "k011": [
+      "reach changed by {s0} per cent against the period before we ",
+      "started"
+    ],
+    "k012": [
+      "Your report for {s0} to {s1}: {s2} posts, reach {s3}, {s4} ",
+      "engagements; {s5}."
+    ]
+  },
+  "ar": {
+    "k001": [
+      "للبدء، اربطوا حساباتكم الخاصة بنقرة واحدة لكل حساب: {s0}. ",
+      "نطلب فقط صلاحية النشر."
+    ],
+    "k002": "تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء قبل ذلك.",
+    "k003": [
+      "جدول النشر جاهز: {s0} منشورات، أولها بتاريخ {s1}. لا يُنشر أي ",
+      "منها إلا بعد موافقتكم."
+    ],
+    "k004": [
+      "المنشور \"{s0}\" بانتظاركم. إن لم نسمع منكم قبل {s1} سيُنشر كما ",
+      "هو. ادخلوا للموافقة أو لطلب تعديل."
+    ],
+    "k005": "المنشور \"{s0}\" مجدول في {s1} (بتوقيت الخليج) على حسابكم.",
+    "k006": "لم يُرسل المنشور \"{s0}\": {s1}. نعمل على إصلاحه.",
+    "k007": [
+      "نقترح الترويج لمنشور واحد لمدة {s0} أيام بمبلغ {s1} درهماً ",
+      "يومياً من حسابكم الإعلاني. لن يُصرف شيء قبل موافقتكم."
+    ],
+    "k008": [
+      "استهلكت حملتكم {s0} درهماً من أصل {s1} درهماً وافقتم عليها. ",
+      "ستتوقف عند المبلغ كاملاً."
+    ],
+    "k009": "بلغت حملتكم {s0} درهماً التي وافقتم عليها وتم إيقافها.",
+    "k010": "لا توجد فترة سابقة للمقارنة",
+    "k011": [
+      "تغيّر الوصول بنسبة {s0} بالمئة مقارنة بالفترة التي سبقت ",
+      "بدايتنا"
+    ],
+    "k012": [
+      "تقريركم عن الفترة من {s0} إلى {s1}: {s2} منشورات، الوصول ",
+      "{s3}، {s4} تفاعلاً؛ {s5}."
+    ]
+  }
+}

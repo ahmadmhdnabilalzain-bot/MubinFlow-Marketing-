@@ -1467,6 +1467,93 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Unsubscribe
   AR: إلغاء الاشتراك
 
+### forms-words (28 lines, waiting)
+
+- `forms-words.k001`
+  EN: Full name
+  AR: الاسم الكامل
+- `forms-words.k002`
+  EN: As it appears on your Emirates ID.
+  AR: كما يظهر في الهوية الإماراتية.
+- `forms-words.k003`
+  EN: Work email
+  AR: البريد الإلكتروني للعمل
+- `forms-words.k004`
+  EN: Enter an address like name@company.ae.
+  AR: أدخل عنواناً مثل ⁦name@company.ae⁩.
+- `forms-words.k005`
+  EN: Mobile number
+  AR: رقم الجوال
+- `forms-words.k006`
+  EN: UAE numbers only.
+  AR: أرقام الإمارات فقط.
+- `forms-words.k007`
+  EN: Verification code
+  AR: رمز التحقق
+- `forms-words.k008`
+  EN: Digit
+  AR: الرقم
+- `forms-words.k009`
+  EN: of
+  AR: من
+- `forms-words.k010`
+  EN: Email me about progress
+  AR: راسلوني بأخبار التقدم
+- `forms-words.k011`
+  EN: I accept the terms
+  AR: أوافق على الشروط
+- `forms-words.k012`
+  EN: Select all
+  AR: تحديد الكل
+- `forms-words.k013`
+  EN: Plan
+  AR: الباقة
+- `forms-words.k014`
+  EN: Monthly
+  AR: شهرياً
+- `forms-words.k015`
+  EN: Yearly
+  AR: سنوياً
+- `forms-words.k016`
+  EN: Monthly budget
+  AR: الميزانية الشهرية
+- `forms-words.k017`
+  EN: AED
+  AR: درهم
+- `forms-words.k018`
+  EN: Pieces
+  AR: عدد القطع
+- `forms-words.k019`
+  EN: Fewer
+  AR: أقل
+- `forms-words.k020`
+  EN: More
+  AR: أكثر
+- `forms-words.k021`
+  EN: Loading your brief
+  AR: جارٍ تحميل موجزك
+- `forms-words.k022`
+  EN: Thinking
+  AR: جارٍ التفكير
+- `forms-words.k023`
+  EN: Your brief
+  AR: موجزك
+- `forms-words.k024`
+  EN: Company
+  AR: اسم الشركة
+- `forms-words.k025`
+  EN: Majlis Tea House
+  AR: مجلس الشاي
+- `forms-words.k026`
+  EN: Saved just now.
+  AR: تم الحفظ قبل لحظات.
+- `forms-words.k027`
+  EN: Verification code (wrong)
+  AR: رمز التحقق (غير صحيح)
+- `forms-words.k028`
+  EN: Number verified.
+  AR: تم التحقق من الرقم.
+
 ### guide-ae (10 lines, waiting)
 
 - `guide-ae.title`
@@ -2431,6 +2518,168 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Vercel can only issue the certificate once the DNS records have been
   added and have spread.
   AR: لا تستطيع Vercel إصدار الشهادة إلا بعد إضافة سجلات DNS وانتشارها.
+
+### lib-logo-guide (42 lines, waiting)
+
+- `lib-logo-guide.k001`
+  EN: Your {s0} logo and business kit: how to use it
+  AR: شعار {s0} وحقيبة الأعمال: كيف تستخدمها
+- `lib-logo-guide.k002`
+  EN: Everything in this zip is yours to use. Here is how to print the cards,
+  set up your e-mail signature and order your stamp.
+  AR: كل ما في هذا الملف المضغوط لك. إليك طريقة طباعة البطاقات وإعداد توقيع
+  البريد الإلكتروني وطلب الختم.
+- `lib-logo-guide.k003`
+  EN: Made for you by MubinFlow - Marketing.
+  AR: أُعدّ لك عبر MubinFlow - Marketing.
+- `lib-logo-guide.k004`
+  EN: logo/: your logo as svg, pdf and png, in English, Arabic, bilingual and
+  stacked versions, in colour, one colour, reversed and black
+  AR: logo/: شعارك بصيغ svg وpdf وpng بنسخ إنجليزية وعربية وثنائية اللغة
+  ومتراصة، بالألوان وبلون واحد ومعكوساً وبالأسود
+- `lib-logo-guide.k005`
+  EN: print/: business cards and letterheads as print-ready PDFs, with bleed
+  and crop marks
+  AR: print/: بطاقات العمل والأوراق الرسمية بملفات PDF جاهزة للطباعة، مع حدود
+  القص وعلامات القص
+- `lib-logo-guide.k006`
+  EN: signature/: your e-mail signature
+  AR: signature/: توقيع بريدك الإلكتروني
+- `lib-logo-guide.k007`
+  EN: stamp/: your company stamp as vector files, round and rectangular, in
+  blue and in black
+  AR: stamp/: ختم الشركة بملفات متجهة، دائري ومستطيل، بالأزرق وبالأسود
+- `lib-logo-guide.k008`
+  EN: card/ and vcard/: your digital card
+  AR: card/ و vcard/: بطاقتك الرقمية
+- `lib-logo-guide.k009`
+  EN: data-sheet.json: the details we used, as you confirmed them
+  AR: data-sheet.json: البيانات التي استخدمناها كما أكدتها
+- `lib-logo-guide.k010`
+  EN: Business card size: 85 x 55 mm, with 3 mm bleed on every side (the PDFs
+  carry crop marks).
+  AR: مقاس بطاقة العمل: 85 × 55 مم، مع هامش قص 3 مم من كل جانب (ملفات PDF تحمل
+  علامات القص).
+- `lib-logo-guide.k011`
+  EN: Send the print/ PDFs to your printer as they are. Ask for 350 gsm
+  uncoated or silk board for cards unless you prefer another stock.
+  AR: أرسل ملفات print/ إلى المطبعة كما هي. اطلب ورقاً بوزن 350 غراماً غير
+  مصقول أو نصف لامع ما لم تفضّل غيره.
+- `lib-logo-guide.k012`
+  EN: Colours are set for screen (RGB). Ask your printer to proof the brand
+  colours on the stock you choose before the full run.
+  AR: الألوان مضبوطة للشاشة (RGB). اطلب من المطبعة تجربة طباعة لألوان علامتك
+  على الورق الذي تختاره قبل الطباعة الكاملة.
+- `lib-logo-guide.k013`
+  EN: Keep the logo clear of the trim edge and do not stretch it. The smallest
+  size it reads at is stated in the kit.
+  AR: أبقِ الشعار بعيداً عن حافة القص ولا تمدّده. أصغر حجم يظهر به مذكور في
+  الحقيبة.
+- `lib-logo-guide.k014`
+  EN: Open signature/email-signature-1.html in a browser, select all and copy.
+  AR: افتح signature/email-signature-1.html في المتصفح، حدّد الكل ثم انسخ.
+- `lib-logo-guide.k015`
+  EN: Gmail: Settings, See all settings, General, Signature. Create a new
+  signature and paste.
+  AR: Gmail: الإعدادات، عرض كل الإعدادات، عام، التوقيع. أنشئ توقيعاً جديداً
+  والصق.
+- `lib-logo-guide.k016`
+  EN: Outlook: Settings, Mail, Compose and reply, Email signature. Paste, then
+  save.
+  AR: Outlook: الإعدادات، البريد، إنشاء الرسائل والرد عليها، توقيع البريد.
+  الصق ثم احفظ.
+- `lib-logo-guide.k017`
+  EN: Apple Mail: Settings, Signatures. Add a signature, paste it into the
+  right-hand box and untick "Always match my default message font".
+  AR: Apple Mail: الإعدادات، التوقيعات. أضف توقيعاً والصقه في المربع الأيمن
+  وألغِ تحديد "مطابقة خط الرسالة الافتراضي دائماً".
+- `lib-logo-guide.k018`
+  EN: Send yourself a test and open it on a phone, in light and dark mode.
+  AR: أرسل لنفسك رسالة تجريبية وافتحها على الهاتف في الوضعين الفاتح والداكن.
+- `lib-logo-guide.k019`
+  EN: Give your stamp maker the SVG files in stamp/. They are outlined
+  vectors: no font is needed.
+  AR: سلّم صانع الأختام ملفات SVG في stamp/. هي رسومات متجهة محوّلة إلى خطوط
+  خارجية، فلا حاجة إلى أي خط.
+- `lib-logo-guide.k020`
+  EN: Choose round or rectangular, and blue or black ink. Rubber and
+  self-inking stamps both work from the same file.
+  AR: اختر دائرياً أو مستطيلاً، وحبراً أزرق أو أسود. يصلح الملف للختم المطاطي
+  وللختم ذاتي الحبر.
+- `lib-logo-guide.k021`
+  EN: Ask the stamp maker for the impression size they advise; the artwork
+  scales without loss.
+  AR: اسأل صانع الأختام عن المقاس الذي ينصح به؛ يتغير حجم الرسم دون فقدان
+  الجودة.
+- `lib-logo-guide.k022`
+  EN: Some makers ask to see your trade licence. Check wording and any rules
+  about stamps with the stamp maker and with the authority that issued your
+  licence: we lay out what you gave us and do not confirm what a stamp may
+  say.
+  AR: قد يطلب بعض الصانعين الاطلاع على رخصتك التجارية. راجع صياغة الختم وأي
+  قواعد تخصه مع صانع الأختام ومع الجهة التي أصدرت رخصتك: نحن نرتّب ما قدّمته
+  لنا ولا نؤكد ما يجوز أن يحمله الختم.
+- `lib-logo-guide.k023`
+  EN: Use the logo files exactly as supplied.
+  AR: استخدم ملفات الشعار كما سُلّمت دون تعديل.
+- `lib-logo-guide.k024`
+  EN: Keep clear space around the logo of at least a quarter of the mark's
+  width.
+  AR: اترك حول الشعار مساحة فارغة لا تقل عن ربع عرض العلامة.
+- `lib-logo-guide.k025`
+  EN: Use the reversed version on dark grounds.
+  AR: استخدم النسخة المعكوسة على الخلفيات الداكنة.
+- `lib-logo-guide.k026`
+  EN: Use the one-colour or black version when only one ink is available.
+  AR: استخدم نسخة اللون الواحد أو الأسود حين يتوفر حبر واحد فقط.
+- `lib-logo-guide.k027`
+  EN: Keep the Arabic and English lockups at equal visual weight.
+  AR: أبقِ النسختين العربية والإنجليزية متكافئتين في الحضور البصري.
+- `lib-logo-guide.k028`
+  EN: Do not stretch, squeeze, rotate or recolour the logo.
+  AR: لا تمدّد الشعار ولا تضغطه ولا تُدِره ولا تغيّر ألوانه.
+- `lib-logo-guide.k029`
+  EN: Do not add shadows, glows, outlines or other effects.
+  AR: لا تضف إليه ظلالاً أو توهجاً أو حدوداً أو أي مؤثرات.
+- `lib-logo-guide.k030`
+  EN: Do not place it over a busy photograph without the white version.
+  AR: لا تضعه فوق صورة مزدحمة دون النسخة البيضاء.
+- `lib-logo-guide.k031`
+  EN: Do not rebuild the logo or the name in another typeface.
+  AR: لا تُعد رسم الشعار أو الاسم بخط آخر.
+- `lib-logo-guide.k032`
+  EN: Do not use it smaller than the minimum size stated in the kit.
+  AR: لا تستخدمه بحجم أصغر من الحد الأدنى المذكور في الحقيبة.
+- `lib-logo-guide.k033`
+  EN: What is inside
+  AR: ما في الملف
+- `lib-logo-guide.k034`
+  EN: Printing your cards
+  AR: طباعة البطاقات
+- `lib-logo-guide.k035`
+  EN: Your e-mail signature
+  AR: توقيع بريدك الإلكتروني
+- `lib-logo-guide.k036`
+  EN: Ordering your stamp
+  AR: طلب الختم
+- `lib-logo-guide.k037`
+  EN: Do
+  AR: افعل
+- `lib-logo-guide.k038`
+  EN: Don't
+  AR: لا تفعل
+- `lib-logo-guide.k039`
+  EN: {s0}: your logo and business kit
+  AR: {s0}: شعارك وحقيبة أعمالك
+- `lib-logo-guide.k040`
+  EN: Open guide/index.html first.
+  AR: افتح guide/index.html أولاً: يشرح الطباعة وتوقيع البريد والختم.
+- `lib-logo-guide.k041`
+  EN: The Arabic guide is guide/ar/index.html.
+  AR: الدليل العربي في guide/ar/index.html.
+- `lib-logo-guide.k042`
+  EN: Made for you by MubinFlow - Marketing.
+  AR: أُعدّ لك عبر MubinFlow - Marketing.
 
 ### marketing-expectation (1 line, waiting)
 
@@ -5105,11 +5354,36 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Skip to content
   AR: انتقل إلى المحتوى
 
-### services-support-answer (1 line, waiting)
+### services-support-answer (5 lines, waiting)
 
 - `services-support-answer.k001`
-  EN: We are looking into this and will write to you again soon.
-  AR: ننظر في طلبك وسنراسلك مجددًا قريبًا.
+  EN: 1 working day
+  AR: يوم عمل واحد
+- `services-support-answer.k002`
+  EN: 2 working days
+  AR: يومَي عمل
+- `services-support-answer.k003`
+  EN: {s0} working days
+  AR: {s0} أيام عمل
+- `services-support-answer.k004`
+  EN: {s0} working days
+  AR: {s0} يوم عمل
+- `services-support-answer.k005`
+  EN: This needs a decision from MubinFlow's management; you will hear back
+  within {s0}.
+  AR: يحتاج هذا الأمر إلى قرار من إدارة MubinFlow، وسيصلك الرد خلال {s0}.
+
+### services-support-decide (2 lines, waiting)
+
+- `services-support-decide.k001`
+  EN: Management has approved your request. We will carry it out and write to
+  you with the details.
+  AR: وافقت الإدارة على طلبك. سنقوم بتنفيذه ونراسلك بالتفاصيل.
+- `services-support-decide.k002`
+  EN: Management has looked at your request and cannot approve it. Everything
+  agreed in your order stays as it is.
+  AR: نظرت الإدارة في طلبك وتعذّرت الموافقة عليه. ويبقى كل ما اتُّفق عليه في
+  طلبك كما هو.
 
 ### services-support-entry (2 lines, waiting)
 
@@ -6370,6 +6644,76 @@ then add the group to `org/client-arabic/gated.json`.
   EN: After
   AR: بعد
 
+### worker-service-logo-watch (5 lines, waiting)
+
+- `worker-service-logo-watch.k001`
+  EN: answer our questions about your business
+  AR: الإجابة عن أسئلتنا حول نشاطك
+- `worker-service-logo-watch.k002`
+  EN: confirm your brief
+  AR: تأكيد ملخص طلبك
+- `worker-service-logo-watch.k003`
+  EN: complete your payment
+  AR: إتمام الدفع
+- `worker-service-logo-watch.k004`
+  EN: pick your logo
+  AR: اختيار شعارك
+- `worker-service-logo-watch.k005`
+  EN: approve your logo kit or tell us what to change
+  AR: اعتماد حقيبة شعارك أو إخبارنا بما نغيّره
+
+### worker-service-schedule-order-texts (12 lines, waiting)
+
+- `worker-service-schedule-order-texts.k001`
+  EN: To start, link your own accounts with one tap each: {s0}. We only ask
+  for the right to post.
+  AR: للبدء، اربطوا حساباتكم الخاصة بنقرة واحدة لكل حساب: {s0}. نطلب فقط
+  صلاحية النشر.
+- `worker-service-schedule-order-texts.k002`
+  EN: Your scheduling service starts once the payment is made. Nothing is
+  posted before then.
+  AR: تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء قبل ذلك.
+- `worker-service-schedule-order-texts.k003`
+  EN: Your posting calendar is ready: {s0} posts, the first on {s1}. Each one
+  goes out only after you approve it.
+  AR: جدول النشر جاهز: {s0} منشورات، أولها بتاريخ {s1}. لا يُنشر أي منها إلا
+  بعد موافقتكم.
+- `worker-service-schedule-order-texts.k004`
+  EN: The post "{s0}" waits for you. If we hear nothing by {s1} it goes out as
+  approved. Sign in to approve it or ask for a change.
+  AR: المنشور "{s0}" بانتظاركم. إن لم نسمع منكم قبل {s1} سيُنشر كما هو. ادخلوا
+  للموافقة أو لطلب تعديل.
+- `worker-service-schedule-order-texts.k005`
+  EN: The post "{s0}" is scheduled for {s1} (Gulf time) on your own account.
+  AR: المنشور "{s0}" مجدول في {s1} (بتوقيت الخليج) على حسابكم.
+- `worker-service-schedule-order-texts.k006`
+  EN: The post "{s0}" was not sent: {s1}. We are fixing it.
+  AR: لم يُرسل المنشور "{s0}": {s1}. نعمل على إصلاحه.
+- `worker-service-schedule-order-texts.k007`
+  EN: We suggest boosting one post for {s0} days at AED {s1} a day, from your
+  own ad account. Nothing is spent until you approve it.
+  AR: نقترح الترويج لمنشور واحد لمدة {s0} أيام بمبلغ {s1} درهماً يومياً من
+  حسابكم الإعلاني. لن يُصرف شيء قبل موافقتكم.
+- `worker-service-schedule-order-texts.k008`
+  EN: Your campaign has used AED {s0} of the AED {s1} you approved. It stops
+  at the full amount.
+  AR: استهلكت حملتكم {s0} درهماً من أصل {s1} درهماً وافقتم عليها. ستتوقف عند
+  المبلغ كاملاً.
+- `worker-service-schedule-order-texts.k009`
+  EN: Your campaign reached the AED {s0} you approved and was paused.
+  AR: بلغت حملتكم {s0} درهماً التي وافقتم عليها وتم إيقافها.
+- `worker-service-schedule-order-texts.k010`
+  EN: there is no earlier period to compare with
+  AR: لا توجد فترة سابقة للمقارنة
+- `worker-service-schedule-order-texts.k011`
+  EN: reach changed by {s0} per cent against the period before we started
+  AR: تغيّر الوصول بنسبة {s0} بالمئة مقارنة بالفترة التي سبقت بدايتنا
+- `worker-service-schedule-order-texts.k012`
+  EN: Your report for {s0} to {s1}: {s2} posts, reach {s3}, {s4} engagements;
+  {s5}.
+  AR: تقريركم عن الفترة من {s0} إلى {s1}: {s2} منشورات، الوصول {s3}، {s4}
+  تفاعلاً؛ {s5}.
+
 ## A2. Data files read through marketingGatePairs
 
 Run: `node tools/arabic-gate.mjs run data:<name>`; the group is
@@ -7540,7 +7884,7 @@ Source: `org/intake/website.json`
 
 ## B. In the app messages (apps/web/src/messages/)
 
-160 lines sit in gated parts; 1126 lines sit in parts with no gate record at
+160 lines sit in gated parts; 1178 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 53
@@ -7550,6 +7894,7 @@ all and are served as they are. Lines per part:
 - appServiceChat: 3
 - client: 2
 - costs: 38
+- decide: 22
 - docKeys: 76
 - firstShot: 24
 - health: 73
@@ -7574,6 +7919,7 @@ all and are served as they are. Lines per part:
 - me.tier: 9
 - me.waiting: 11
 - operator: 84
+- orderConfirm: 30
 - payFirst: 9
 - refusal: 32
 - services: 3
@@ -7939,8 +8285,11 @@ Large site sets are gated per site, not per string.
     MubinFlow - Marketing | مبين فلو - التسويق
     MubinFlow - Marketing | مبين فلو
 
-### service names (generated) (26 strings in 2 files)
+### service names (generated) (27 strings in 3 files)
 
+- `org/packages.json`: 1 strings
+    Social media scheduling and campaigns | جدولة المحتوى وإدارة الحملات على
+    وسائل التواصل
 - `org/services.json`: 13 strings
     SEO, GEO, AEO, AIO and SXO | SEO وGEO وAEO وAIO وSXO
     leads them to get in touch. | SEO: الظهور في نتائج بحث Google.

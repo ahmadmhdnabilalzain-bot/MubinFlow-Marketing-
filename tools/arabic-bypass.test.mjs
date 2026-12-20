@@ -100,7 +100,7 @@ test('4me: the test-only switch that shows Arabic is set nowhere served',
     const ok = new RegExp('(vitest\\.config\\.ts'
       + '|scripts/build(-demo|-gallery)?\\.ts'
       + '|/tests?/|\\.test\\.|marketing-arabic-in\\.ts|arabic-bypass'
-      + '|client-arabic\\.mjs)');
+      + '|client-arabic\\.mjs|arabic-test-show\\.mjs)');
     const hits = [];
     const walk = (rel) => {
       for (const e of fs.readdirSync(path.join(ROOT, rel),

@@ -198,9 +198,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-20T10:55:55.327+04:00",
-      "finished": "2026-12-20T10:58:07.696+04:00",
-      "costUsd": 0.667485,
+      "started": "2026-12-20T11:11:34.499+04:00",
+      "finished": "2026-12-20T11:13:47.103+04:00",
+      "costUsd": 0.6643,
       "orderFileVersion": 1
     },
     {
@@ -217,9 +217,9 @@
       "returns": 0,
       "decidedBy": "account-manager",
       "done": true,
-      "started": "2026-12-20T10:58:07.852+04:00",
-      "finished": "2026-12-20T10:58:25.478+04:00",
-      "costUsd": 0.210144,
+      "started": "2026-12-20T11:13:47.269+04:00",
+      "finished": "2026-12-20T11:14:05.319+04:00",
+      "costUsd": 0.282441,
       "orderFileVersion": 1,
       "verdict": "approved"
     }
@@ -250,8 +250,8 @@
   "awaiting": [
     {
       "artifact": "client-brief",
-      "version": 6,
-      "since": "2026-12-20T10:58:25.490+04:00",
+      "version": 7,
+      "since": "2026-12-20T11:14:05.341+04:00",
       "doc": "jobs/mubinflow-ae-site/docs/client-brief.json"
     }
   ],
@@ -310,6 +310,13 @@
       "version": 5,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-58-25-485Z-client-brief.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-58-25-485Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-20T07:14:05.332Z",
+      "artifact": "client-brief",
+      "version": 6,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T07-14-05-332Z-client-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-20T07-14-05-332Z-client-brief.records.json"
     }
   ],
   "amendments": [
@@ -525,6 +532,19 @@
           "name": "Benchmark: horizonx.so is the website bar and the main aspirational benchmark, not only a taste reference (LEDGER 4tl)"
         }
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "but those apps are not just erp and crm. they go beyond that and they significantly smoothen companies' workflow and reporting and could lead into higher efficiency and possibility of less staff and they integrate with AI and relative tools. so my apps cover every aspect that a company would require. its like an all in one solution that will cover all their needs. (LEDGER 4tm; the word for the integration follows 4kl: smart)",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Every product is an all-in-one system for its sector, never described as only CRM or ERP: it covers every part of a company's work, smooths workflow and reporting, and connects with smart tools. Efficiency and leaner staffing are what the system makes possible, never a promised result or a figure (LEDGER 4tm)",
+          "was": "Sector-specific CRM and ERP business systems"
+        }
+      ]
     }
   ],
   "spend": {
@@ -723,6 +743,14 @@
       "decidedBy": "account-manager",
       "via": "make",
       "at": "2026-12-20T10:58:25.490+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "client-brief",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-20T11:14:05.341+04:00"
     }
   ]
 }
