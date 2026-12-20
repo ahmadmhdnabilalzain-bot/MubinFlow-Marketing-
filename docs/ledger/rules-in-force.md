@@ -1648,3 +1648,9 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   and the other agent will apply them, and then the...
 - 4vv: "you can hold the work on our website ... We finish all those first and
   then we go back to the website.
+- 4vw: "launch 20-30 sessions ... Finish all the gaps, and then let Fable finish
+  the pool thing, and then once that is done fully, let Fable audit the whole
+  code in general and check the report and the...
+- 4vx: the hold lifts for every judged live run once the lead has seen all
+  builds merged and the checks green; no spend cap is set, and the lead reports
+  the spend at each check.

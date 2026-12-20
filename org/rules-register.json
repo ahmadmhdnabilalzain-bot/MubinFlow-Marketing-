@@ -26934,6 +26934,61 @@
    "kinds": "all"
   },
   {
+   "id": "L-4vw",
+   "source": {
+    "ledger": "4vw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"launch 20-30 sessions ... Finish all the gaps, and then ",
+    "let Fable finish the pool thing, and then once that is ",
+    "done fully, let Fable audit the whole code in general and ",
+    "check the report and the bugs it found, the audit, the ",
+    "upgrades that he will suggest and everything, and then you ",
+    "continue with that\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "run the gap units, then the two Fable sessions"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vx",
+   "source": {
+    "ledger": "4vx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner, asked whether the judging hold (4sm) may lift ",
+    "tonight once all builds are merged and every test passes: ",
+    "\"No cap\". Rule: the hold lifts for every judged live run ",
+    "once the lead has seen all builds merged and the checks ",
+    "green; no spend"
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "lift the judging hold when builds are green"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

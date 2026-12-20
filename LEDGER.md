@@ -3822,3 +3822,16 @@ The owner's words are in
   builds, the pool declared done, the Fable audit and its upgrades,
   all the gaps; then our own site (order mubinflow-ae-site) and the
   4vu A/B run on the final code. The brief's sign-off waits with it.
+- **4vw** (2026-12-20) Owner: "launch 20-30 sessions ... Finish all
+  the gaps, and then let Fable finish the pool thing, and then once
+  that is done fully, let Fable audit the whole code in general and
+  check the report and the bugs it found, the audit, the upgrades that
+  he will suggest and everything, and then you continue with that".
+  Order: gaps, then a Fable session on the pool, then a Fable audit of
+  the whole code; the lead applies its findings through workers. Owner
+  on the Fable spend: "No cap".
+- **4vx** (2026-12-20) Owner, asked whether the judging hold (4sm) may
+  lift tonight once all builds are merged and every test passes:
+  "No cap". Rule: the hold lifts for every judged live run once the
+  lead has seen all builds merged and the checks green; no spend cap
+  is set, and the lead reports the spend at each check.
