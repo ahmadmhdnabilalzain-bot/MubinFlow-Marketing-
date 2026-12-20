@@ -3729,6 +3729,14 @@
    "why": "a fact or a record: for the lead (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4vd:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact or a record: for the lead (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [

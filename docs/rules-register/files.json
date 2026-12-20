@@ -18974,6 +18974,22 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-ads-form.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* have none yet: the study finds that, the form does not ",
+    "refuse. */ ⏎ * platforms. Never added to our fee, never ",
+    "taken by us. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-alternatives.ts",
    "rules": 1,
    "kinds": "all",
@@ -24365,7 +24381,7 @@
   },
   {
    "id": "packages/host-prod/src/social-form.ts",
-   "rules": 3,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* days over seven, floored, and at least one. */ ⏎ /** The ",
@@ -24373,6 +24389,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/social-wire.test.ts",
     "packages/host-prod/tests/study-order.test.ts"
    ]
   },
@@ -24403,6 +24420,18 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/study-order.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/study-record.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// and the handles read, never a price (4ro)."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/social-wire.test.ts"
    ]
   },
   {

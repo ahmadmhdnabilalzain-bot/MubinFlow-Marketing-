@@ -3668,3 +3668,13 @@ The owner's words are in
   is irrelevant." Every reviewer and judge of a piece carries the same
   service pool prefix as its maker, proven by the same prefix hash on
   their usage lines; a call that differs, or carries none, fails.
+- **4vd** (2026-12-20) Owner: "You want to open more subsessions? I'm
+  giving you full permission. Open 20, 30, I don't mind. What matters to
+  me, we don't compromise on the quality. We're aiming for 0 bugs.
+  Everything has to be tested. Nothing just get merged like that and
+  then we struggle in the troubleshooting. Everything has to be
+  organized." Rule: up to 30 workers at once (replaces 20 in 4uz), only
+  for real non-overlapping units. Every merged code unit also gets an
+  independent review worker that reads the diff for bugs and writes a
+  failing test for each bug it finds; a unit counts as done only when
+  its review findings are fixed and the lead has re-run its tests.

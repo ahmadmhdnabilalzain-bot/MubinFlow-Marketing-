@@ -1591,3 +1591,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4vc: "And make sure the judge review is having the same exact knowledge as the
   agent who is doing the design and whoever is involved, because otherwise it
   will be a review that is irrelevant.
+- 4vd: up to 30 workers at once (replaces 20 in 4uz), only for real
+  non-overlapping units. Every merged code unit also gets an independent review
+  worker that reads the diff for bugs and writes a failing test for each bug it
+  finds; a unit counts as done only when its review findings are fixed and the
+  lead has re-run its tests.

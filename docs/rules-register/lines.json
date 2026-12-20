@@ -38838,36 +38838,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:4327",
-   "file": "org/knowledge-map.json",
-   "line": 4327,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:4331",
-   "file": "org/knowledge-map.json",
-   "line": 4331,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:4335",
    "file": "org/knowledge-map.json",
    "line": 4335,
@@ -38901,6 +38871,36 @@
    "id": "org/knowledge-map.json:4343",
    "file": "org/knowledge-map.json",
    "line": 4343,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/knowledge-pool.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:4347",
+   "file": "org/knowledge-map.json",
+   "line": 4347,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/knowledge-pool.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:4351",
+   "file": "org/knowledge-map.json",
+   "line": 4351,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
