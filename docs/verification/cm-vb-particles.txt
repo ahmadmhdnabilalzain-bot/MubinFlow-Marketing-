@@ -51,3 +51,8 @@ Known limits, named
 - npm run gen was not run: the catalogue lists registered families
   only, so the lead regenerates it after registering.
 Closes: t18
+
+Registered run (fix-studio-families-n)
+- With all nineteen families listed, comp-dust.json rendered through
+  the real renderer: 90 frames, 2,189,890 bytes, 19.4 s. Stand-in
+  media (the fetch was blocked); no look judged. Spend: USD 0.

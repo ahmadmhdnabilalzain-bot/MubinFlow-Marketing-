@@ -37,7 +37,7 @@ export const FIGURE = {
 
 export const MOTIONS = ['wave', 'nod', 'wave-nod', 'still'];
 
-const RIG = JSON.stringify(FIGURE);
+export const RIG = JSON.stringify(FIGURE);
 
 export const CASES: Case[] = [
   { name: 'figure waves and nods', component: 'puppet', rest: 71,
