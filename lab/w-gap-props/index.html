@@ -18,7 +18,7 @@ border-color:var(--mark)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
 gap:12px}
 .card{border:1px solid var(--line);border-radius:12px;overflow:hidden;
-cursor:pointer;background:transparent;padding:0;text-align:left}
+cursor:pointer;background:transparent;padding:0;text-align:start}
 .card img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .card div{padding:8px 12px}.card small{opacity:.7}
 dialog{max-width:560px;width:calc(100% - 32px);border:1px solid var(--line);
@@ -53,7 +53,7 @@ list.sort((a,b)=>s==='size'?big(b)-big(a):s==='tris'?b.tris-a.tris
 :a.name.localeCompare(b.name));
 $('n').textContent=list.length;
 $('g').innerHTML=list.map(r=>'<button class="card" data-id="'+r.id+'">'
-+'<img loading="lazy" alt="'+r.name+'" src="'+r.cover+'"><div>'+r.name
++'<img width="384" height="384" loading="lazy" alt="'+r.name+'" src="'+r.cover+'"><div>'+r.name
 +'<br><small>'+r.kind+' · '+r.size.map(v=>v.toFixed(2)).join(' x ')
 +' m</small></div></button>').join('');}
 $('kinds').onclick=(e)=>{if(!e.target.dataset.k)return;kind=e.target.dataset.k;
@@ -62,7 +62,7 @@ b.dataset.k===kind);draw();};
 $('q').oninput=draw;$('s').onchange=draw;
 $('g').onclick=(e)=>{const c=e.target.closest('.card');if(!c)return;
 const r=ROWS.find(x=>x.id===c.dataset.id);
-$('d').innerHTML='<img alt="'+r.name+'" src="'+r.cover+'"><h2>'+r.name
+$('d').innerHTML='<img width="384" height="384" alt="'+r.name+'" src="'+r.cover+'"><h2>'+r.name
 +'</h2><dl><dt>Size</dt><dd>'+r.size.map(v=>v.toFixed(3)).join(' x ')
 +' m</dd><dt>Triangles</dt><dd>'+r.tris+'</dd><dt>Materials</dt><dd>'+r.mat
 +'</dd><dt>Files</dt><dd>'+r.id+'.glb, '+r.id+'.fbx, '+r.id+'.blend ('

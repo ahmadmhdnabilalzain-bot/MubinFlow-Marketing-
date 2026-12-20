@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import jsQR from "jsqr";
 import { PDFDocument } from "pdf-lib";
 import { viewOf } from "../src/gate";
-import { signature, esc } from "../src/signature";
+import { signature, sigColours, sigRecs, esc } from "../src/signature";
+import { tokensOf } from "../src/design";
+import { contrast } from "@payroll/marketing-brand-kit";
 import { docxCheck, pdfCheck, pptxCheck, printCheck, qrCheck,
   signatureCheck, vcardCheck } from "../src/file-checks";
 import { cardFace, letterhead, printPdf, BLEED } from "../src/print";
@@ -34,6 +36,36 @@ describe("email signature", () => {
     expect(img).toContain('src="https://kuthban.example/l.png"');
     expect(img).toContain('alt="Kuthban Contracting LLC"');
     expect(img).toContain('width="120"');
+  });
+  it("keeps the card bans: no prefix, islands, two colours, no rule", () => {
+    expect(html).not.toMatch(/Phone:|Email:|الهاتف:|البريد الإلكتروني:/);
+    expect(html).toContain('<bdi dir="ltr">+971 50 111 1111</bdi>');
+    expect(html).toContain('<bdi dir="ltr">kuthban.example</bdi>');
+    expect(html).not.toMatch(/border-(left|right):|>https:\/\//);
+    const colours = new Set(html.match(/#[0-9A-F]{6}/gi));
+    expect(colours.size).toBeLessThanOrEqual(2);
+    expect(html).not.toContain("Office 1");
+  });
+  it("shows the street address only for a shop or clinic", () => {
+    const shop = viewOf({ ...sheet, store: true }, "en");
+    expect(signature(identity, shop, undefined, 0)).toContain("Office 1");
+  });
+  it("holds its two colours to 4.5:1 on white, even for a pale brand", () => {
+    const t = { ...tokensOf(identity), primary: "#7D8040", ink: "#9aa" +
+      "08b" };
+    const c = sigColours(t);
+    expect(contrast(c.brand, "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c.ink, "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(tokensOf(identity).primary, "#FFFFFF"))
+      .toBeGreaterThanOrEqual(4.5);
+  });
+  it("makes records that say what the markup says", () => {
+    const logo = "https://kuthban.example/l.png";
+    for (const r of sigRecs(identity, en, ar, 0, logo)) {
+      for (const l of r.lines) expect(html).toContain(esc(l.text));
+      expect(r.boxes.map((b) => b.role)).toEqual(["logo"]);
+      for (const h of r.hexes) expect(html).toContain(h);
+    }
   });
   it("escapes markup in names", () => {
     expect(esc('<b>"x"&')).toBe("&lt;b&gt;&quot;x&quot;&amp;");

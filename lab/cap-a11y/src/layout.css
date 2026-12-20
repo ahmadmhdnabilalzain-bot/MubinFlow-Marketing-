@@ -53,6 +53,9 @@ textarea { width: 100%; }
   width: 100%; height: 100%; object-fit: cover; }
 .stage canvas { opacity: 0; transition: opacity .6s; }
 .stage[data-live] canvas { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .stage canvas { transition: none; }
+}
 .cta { display: flex; flex-wrap: wrap; align-items: center; }
 @media (min-width: 700px) {
   .hero { grid-template-columns: 1fr 1.1fr; gap: 48px;

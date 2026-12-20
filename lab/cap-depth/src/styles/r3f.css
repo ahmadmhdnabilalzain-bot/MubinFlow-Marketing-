@@ -28,10 +28,10 @@ html[data-webgl="ready"] .r3f-canvas { opacity: 1; }
   gap: 18px; color: var(--on-art); opacity: 0.85;
 }
 .hud span::before {
-  content: "["; color: var(--on-art-accent); margin-right: 6px;
+  content: "["; color: var(--on-art-accent); margin-inline-end: 6px;
 }
 .hud span::after {
-  content: "]"; color: var(--on-art-accent); margin-left: 6px;
+  content: "]"; color: var(--on-art-accent); margin-inline-start: 6px;
 }
 
 @supports (animation-timeline: scroll()) {

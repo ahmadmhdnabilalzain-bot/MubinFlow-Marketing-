@@ -11,6 +11,7 @@ import {
 import { FULL, freshDb, hand, host } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
+import { pgRecords } from "../../packages/host-prod/src/kv";
 import { signedPaid } from "./kit";
 
 export const SECRET = "whsec_0001";
@@ -29,7 +30,9 @@ const stripeHttp = async (r: { method: string; url: string }) => {
   return { status: 404, body: "{}" };
 };
 
-export async function world() {
+/** `social`: the production social machine joined, its seats scripted
+ * at the seat boundary (no model call, no picture). */
+export async function world(o: { social?: boolean } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const db = await freshDb();
@@ -42,6 +45,8 @@ export async function world() {
   // the production door of a verified payment (the cli's own wiring)
   const ordersDir = fs.mkdtempSync(path.join(os.tmpdir(), "wo-"));
   const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir });
+  const social = o.social ? await socialWiring(h, ordersDir) : undefined;
+  if (social) wiring.social = social;
   h.useStartOrder(orderStarter(h, await machinesOf(h, wiring, "journey")));
   const round = () => workRound({ db, now: h.time.ms,
     handlers: h.queue.handlers, id: "w", slots: 1,
@@ -119,4 +124,28 @@ export async function payAndStart(w: World, t: {
     + "where kind = $1 and payload->>$2 = $3", ["website-order-start", "order",
     order.id]);
   return JSON.stringify(u.rows[0] ?? null);
+}
+
+const AR_LINE = "خبز طازج كل صباح";
+const wrote = { kind: "post" as const, platform: "instagram",
+  day: "2026-12-28", picture: "Loaves on marble in morning light",
+  caption: { en: "Fresh bread, ready by 8 am.", ar: AR_LINE } };
+
+/** The production seams, records and matrix over the host's database;
+ * only the writer and the seats are scripted. */
+async function socialWiring(h: Awaited<ReturnType<typeof host>>,
+  dir: string) {
+  const { socialOrderWiring } = await import(
+    "../../tools/lib/social-order-wiring.mjs") as { socialOrderWiring:
+    (o: object) => Promise<{ ports: NonNullable<
+      Awaited<ReturnType<typeof wiringOf>>["social"]> }> };
+  const agents = { write: async (_b: unknown, days: string[]) =>
+    days.map((day) => ({ ...wrote, day })),
+    seat: async () => ({ ok: true }), repair: async (_b: unknown,
+      p: object) => p, revise: async (_b: unknown, p: { caption: {
+      en: string; ar: string } }, req: string) => ({ ...p, caption: {
+      en: `${p.caption.en} (${req})`, ar: p.caption.ar } }) };
+  return (await socialOrderWiring({ records: pgRecords(h.db, h.time.iso),
+    model: "sonnet", base: path.join(dir, "social"),
+    jobsRoot: path.join(dir, "jobs"), agents })).ports;
 }

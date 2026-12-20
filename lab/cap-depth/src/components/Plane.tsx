@@ -1,6 +1,6 @@
 // One artwork plane, sized so it exactly fills the frame at rest and
 // bottom-aligned (the same cover rule the CSS version uses).
-import { useThree } from '@react-three/fiber';
+import { useThree } from './r3f';
 import type { Texture } from 'three';
 import { ART_RATIO, REST_Z, PORTRAIT_SHIFT, type Layer } from './layers';
 

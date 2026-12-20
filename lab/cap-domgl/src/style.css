@@ -27,7 +27,7 @@ h3 { margin: 2px 0 0; font-size: clamp(24px, 3vw, 40px); font-weight: 400; }
 .foot { padding: 0 var(--gutter) 10vh; color: var(--muted); }
 /* GL layer: one fixed canvas under the captions; images hide only
    after GL owns them, so a failure leaves them visible. */
-#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 3;
+#gl { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 3;
   pointer-events: none; display: none; }
 [data-gl="on"] #gl { display: block; }
 [data-gl="on"] .tile { background: transparent; }

@@ -7,6 +7,11 @@ const GRAIN = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/" +
   "numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect " +
   "width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
+/** Side inset of the page, px: the owner's 6 mm at screen scale (ban 2). */
+export const INSET = 20;
+/** Tracking of the title line, em; none on Arabic (ban 58). */
+export const ROLE_TRACKING = 0.01;
+
 export const BASE = [
   "*{box-sizing:border-box}",
   "html{background:var(--bg)}body{margin:0;background:var(--bg);",
@@ -27,7 +32,7 @@ export const BASE = [
   ".hero{position:relative;overflow:hidden;background:var(--c2)}",
   ".bandw{position:relative;z-index:3}",
   ".band-art{display:block;width:100%;height:auto;aspect-ratio:430/168}",
-  ".bandw .logo{inset-inline-start:20px;top:15%;padding:11px 18px}",
+  `.bandw .logo{inset-inline-start:${INSET}px;top:15%;padding:11px 18px}`,
   ".bandw .logo svg{height:38px;max-width:210px}",
   ".bigw{margin-top:-15.8%;position:relative;z-index:1}",
   ".big{display:block;width:100%;height:auto;aspect-ratio:10/7;",
@@ -36,11 +41,13 @@ export const BASE = [
   ".cut.big-cut{height:84px}",
   ".cut{position:absolute;inset-inline:0;bottom:-1px;width:100%;",
   "height:46px;fill:var(--bg);z-index:1}",
-  ".logo{position:absolute;inset-inline-start:16px;top:16px;z-index:2;",
+  `.logo{position:absolute;inset-inline-start:${INSET}px;top:16px;`,
+  "z-index:2;",
   "background:#fff;border-radius:14px;padding:9px 14px;",
   "box-shadow:0 1px 0 #fff,0 10px 24px -6px #0006}",
   ".logo svg{display:block;width:auto;height:30px;max-width:180px}",
-  ".who{padding:0 22px;margin-top:-72px;position:relative;z-index:2;",
+  `.who{padding:0 ${INSET + 2}px;margin-top:-72px;position:relative;`,
+  "z-index:2;",
   "text-align:center}.pl .who{margin-top:10px}",
   ".sta .who{text-align:start}",
   ".ph{width:132px;height:132px;border-radius:50%;object-fit:cover;",
@@ -56,8 +63,9 @@ export const BASE = [
   ".dn svg{display:block;max-width:100%;height:auto;margin-block:-3px}",
   ".sta .dn svg{margin-inline:0}",
   ".cen .dn svg{margin-inline:auto}",
-  ".role{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--mu);",
-  "font-weight:500;letter-spacing:.01em}",
+  `.role{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--mu);`,
+  `font-weight:500;letter-spacing:${ROLE_TRACKING}em}[dir=rtl] .role{`,
+  "letter-spacing:0}",
   ".org{color:var(--br);font-weight:700}",
   ".tag{margin:12px 0 0;font-size:16px;line-height:1.55;color:var(--tx)}",
   ".pl .tag{display:-webkit-box;-webkit-line-clamp:2;",
@@ -96,7 +104,7 @@ export const BASE = [
   "var(--c1))}.w2{background:linear-gradient(90deg,var(--c1),var(--c2))}",
   ".wk span{position:absolute;inset-inline:10px;bottom:9px;color:#fff;",
   "font-size:13px;font-weight:700;text-shadow:0 1px 8px #000a}",
-  ".card{margin:24px 16px 0;background:var(--sf);border-radius:22px;",
+  `.card{margin:24px ${INSET}px 0;background:var(--sf);border-radius:22px;`,
   "border:1px solid var(--ln);padding:2px 16px;",
   "box-shadow:inset 0 1px 0 #fff8,0 1px 2px #0002,0 16px 32px -16px #0004}",
   "ul{list-style:none;margin:0;padding:0}",
@@ -110,13 +118,13 @@ export const BASE = [
   "li small{font-size:12px;color:var(--mu)}",
   "li b,li i{font-size:15px;font-style:normal;font-weight:600;",
   "color:var(--tx);overflow-wrap:anywhere}",
-  ".soc{display:flex;justify-content:center;gap:12px;margin:22px 16px 0}",
+  `.soc{display:flex;justify-content:center;gap:12px;margin:22px ${INSET}px 0}`,
   ".soc a{width:44px;height:44px;border-radius:50%;display:flex;",
   "align-items:center;justify-content:center;color:var(--br);",
   "border:1.5px solid var(--ln);background:var(--sf)}",
   ".soc svg{width:20px;height:20px}",
   ".bar{position:sticky;bottom:0;margin-top:auto;display:flex;gap:10px;",
-  "padding:30px 16px calc(14px + env(safe-area-inset-bottom));",
+  `padding:30px ${INSET}px calc(14px + env(safe-area-inset-bottom));`,
   "background:linear-gradient(#0000,var(--bg) 30%)}",
   ".save{flex:1;display:flex;align-items:center;justify-content:center;",
   "gap:10px;min-height:54px;border-radius:18px;background:var(--bt);",

@@ -6,10 +6,28 @@ import {
   PMREMGenerator, Scene, ShadowMaterial, SRGBColorSpace, WebGLRenderer,
 } from 'three';
 import { HDRLoader } from '@add/loaders/HDRLoader.js';
-import { pickDpr } from './tier.js';
+import { pickDpr, watchVisible } from './tier.js';
 
 const FOV = 30;
 const DIST = 24;
+
+// Demos draw on demand. Skip the draw while the canvas is off screen or the
+// tab is hidden, and catch up with one frame when it is back. Reduced motion
+// shows a poster tier or one still frame, so nothing is redrawn on return.
+function budgetRender(renderer, canvas, tier) {
+  const draw = renderer.render.bind(renderer);
+  const reducedMotion = tier.reduce;
+  let visible = !document.hidden;
+  let last = null;
+  renderer.render = (scene, camera) => {
+    last = [scene, camera];
+    if (visible) draw(scene, camera);
+  };
+  watchVisible(canvas, (on) => {
+    visible = on;
+    if (on && last && !reducedMotion) draw(...last);
+  });
+}
 
 export function makeStage(canvas, tier) {
   const renderer = new WebGLRenderer({
@@ -22,12 +40,14 @@ export function makeStage(canvas, tier) {
   renderer.shadowMap.type = PCFShadowMap;
   renderer.shadowMap.autoUpdate = false; // we flag it per rendered frame
   const scene = new Scene();
+  budgetRender(renderer, canvas, tier);
   const camera = new PerspectiveCamera(FOV, 1, 1, 80);
   camera.position.set(0, 0, DIST);
   const view = { w: 1, h: 1, hw: 1, hh: 1 };
   const fit = () => {
     const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
-    renderer.setPixelRatio(pickDpr(tier, w, h));
+    const dpr = pickDpr(tier, w, h);
+    renderer.setPixelRatio(Math.min(dpr, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();

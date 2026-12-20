@@ -8,27 +8,36 @@ import { ICONS, type IconId, initials, mapUri, socialLink }
 import type { View } from "./gate";
 import { type LabelId, label } from "./labels";
 import { esc } from "./signature";
+import { bareWeb } from "./surface-rec";
 import { telUri } from "./vcard";
 
 export const waUri = (p: string) => `https://wa.me/${telUri(p).slice(5)}`;
 export const ltr = (s: string) => `<bdi dir="ltr">${esc(s)}</bdi>`;
 
 /** One row: icon, label, value, and the link it opens (none for hours). */
-type Row = { icon: IconId; label: string; value: string; href?: string };
+export type Row = { icon: IconId; label: string; value: string;
+  href?: string; kind: "phone" | "whatsapp" | "email" | "web" | "hours" |
+  "address"; text: string; island: boolean };
 
-function rowsOf(v: View, phone: string, mail: string): Row[] {
-  const L = v.lang, r: Row[] = [{ icon: "phone", label: label("phone", L),
-    value: ltr(phone), href: telUri(phone) }];
-  if (v.whatsapp) r.push({ icon: "whatsapp", label: label("whatsapp", L),
-    value: ltr(v.whatsapp), href: waUri(v.whatsapp) });
-  r.push({ icon: "email", label: label("email", L), value: ltr(mail),
-    href: `mailto:${mail}` });
-  if (v.web) r.push({ icon: "web", label: label("web", L),
-    value: ltr(v.web), href: v.web });
+/** The rows of the contact list, one source for the page and for the
+ * record the card gates read. A street address shows only for a shop
+ * or clinic (ban 43). */
+export function rowsOf(v: View, phone: string, mail: string): Row[] {
+  const L = v.lang, isl = (kind: "phone" | "whatsapp" | "email" | "web",
+    icon: IconId, text: string, href: string): Row => ({ icon,
+    label: label(kind, L), value: ltr(text), href, kind, text,
+    island: true });
+  const r: Row[] = [isl("phone", "phone", phone, telUri(phone))];
+  if (v.whatsapp) r.push(isl("whatsapp", "whatsapp", v.whatsapp,
+    waUri(v.whatsapp)));
+  r.push(isl("email", "email", mail, `mailto:${mail}`));
+  if (v.web) r.push(isl("web", "web", bareWeb(v.web), v.web));
   if (v.hours) r.push({ icon: "clock", label: label("hours", L),
-    value: `<i>${esc(v.hours)}</i>` });
-  if (v.address) r.push({ icon: "map", label: label("address", L),
-    value: `<i>${esc(v.address)}</i>`, href: mapUri(v.address) });
+    value: `<i>${esc(v.hours)}</i>`, kind: "hours", text: v.hours,
+    island: false });
+  if (v.address && v.store) r.push({ icon: "map", label: label("address", L),
+    value: `<i>${esc(v.address)}</i>`, href: mapUri(v.address),
+    kind: "address", text: v.address, island: false });
   return r;
 }
 

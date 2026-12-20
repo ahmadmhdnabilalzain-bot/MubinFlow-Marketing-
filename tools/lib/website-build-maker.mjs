@@ -18,6 +18,7 @@ import { clipFaults } from './page-clip.mjs';
 import { scanText } from '../check-ui-bans.mjs';
 import { GATES } from './ui-bans.mjs';
 import { withUsage } from './usage.mjs';
+import { generateWith } from './gen-loop-ports.mjs';
 import { dirOf, uae } from './make-util.mjs';
 import { applyTechnicalLayer } from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
@@ -72,7 +73,13 @@ export function pageFaults(html) {
   return out;
 }
 
-/** The maker; `deps`: { live, ask, jobsRoot, model, read }. */
+/** While the review is held (4ts) the draft is not a page. */
+const held = (r) => ({ ok: false, code: 'not-connected', message:
+  'website-build: review held (4ts): the draft is not final',
+  plan: { draft: r.draft } });
+
+/** The maker; `deps`: { live, ask, jobsRoot, read, loop }. The model
+ * is the loop's: Sonnet drafts and adjusts, Opus reviews. */
 export function buildMaker(deps = {}) {
   return async (ctx) => {
     // the pre-make gate (4tp, 4tr): before any model call
@@ -92,21 +99,27 @@ export function buildMaker(deps = {}) {
       + `\n\n${ctx.guidelines?.text ?? ''}`;
     if (!deps.live) return { ok: false, code: 'not-connected',
       message: 'website-build: dry; live is off', plan: { task } };
-    const model = deps.model ?? writerModel(root);
     const started = Date.now();
-    const meter = (fn) => withUsage({ job: ctx.jobNumber,
-      step: 'website-build', role: ROLE, root: deps.jobsRoot,
-      spend: ctx.order.spend }, fn);
-    const ask = deps.ask ?? claudeAsk;
+    // every call of the five-step loop (4ty) passes the gateway under
+    // the job, the step named by the loop's step
+    const asked = (c) => withUsage({ job: ctx.jobNumber,
+      step: `website-build-${c.step}`, role: ROLE, root: deps.jobsRoot,
+      spend: ctx.order.spend }, () => (deps.ask ?? claudeAsk)({ ...c,
+      system: `${SYSTEM}\n\n${c.system}` }));
+    let n = 0;
+    const gen = (t) => generateWith({ id: `${ctx.jobNumber}:website-build:`
+      + `${n += 1}`, kind: 'website', service: 'website', task: t },
+    asked, { config: deps.loop });
     const out = path.join(dirOf(ctx.file), 'build');
     fs.mkdirSync(out, { recursive: true });
     const file = path.join(out, 'index.html');
-    let said = await meter(() => ask({ model, system: SYSTEM, task }));
-    let cost = said.costUsd ?? 0;
+    let said = await gen(task);
+    if (said.held) return held(said);
+    let cost = said.costUsd;
     let bad = [];
     // one repair round: the faults are told, the whole page again
     for (let round = 0; round < 2; round += 1) {
-      const html = promptOf(said.text);
+      const html = promptOf(said.content);
       bad = [...pageFaults(html), ...banFaults(html)];
       if (bad.length === 0) {
         fs.writeFileSync(file, `${html}\n`);
@@ -115,8 +128,9 @@ export function buildMaker(deps = {}) {
       if (bad.length === 0 || round === 1) break;
       const fix = `${task}\n\nYour page was refused: ${bad.slice(0, 6)
         .join('; ')}. Answer with the whole corrected page.`;
-      said = await meter(() => ask({ model, system: SYSTEM, task: fix }));
-      cost += said.costUsd ?? 0;
+      said = await gen(fix);
+      if (said.held) return held(said);
+      cost += said.costUsd;
     }
     if (bad.length > 0) {
       fs.rmSync(file, { force: true });
@@ -129,7 +143,8 @@ export function buildMaker(deps = {}) {
       deps);
     const layer = made.spec ? applyTechnicalLayer(out, made.spec) : null;
     return { records: [{ artifact: 'website-build', role: ROLE,
-      kind: 'make', model: said.model ?? model, round: 1,
+      kind: 'make', model: said.record.draftModel, round: 1,
+      loop: said.record,
       buildDir: path.relative(path.dirname(ctx.file), out),
       ...(made.spec ? { origin: made.spec.origin } : {}),
       layer: layer ? { files: layer.files, pages: layer.pages.length,

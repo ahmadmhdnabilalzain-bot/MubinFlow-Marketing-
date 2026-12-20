@@ -3,7 +3,7 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 36 open, 70 proven.
+All journeys: 35 open, 71 proven.
 
 ## Website (website): 7 open, 12 proven
 
@@ -54,8 +54,10 @@ All journeys: 36 open, 70 proven.
 - **WEB-08** making: open, unit w-website-flow
   - code: tools/lib/website-steps.mjs:runBound
   - test: tools/website-steps.test.mjs:a filed step is not run again
-  - gap: held (4sm): judging is held by the owner: the journey stops at
-    "ready to judge" and cannot file a live making run until the hold lifts
+  - gap: held (4sm, 4tr): judging is held, and visual making is paused by
+    the pre-make gate (premake: 4tr) until the lead lifts it on the owner's
+    word; the website-concepts journey shows the gate refusing the concept
+    step and nothing made
 - **WEB-09** senior approval: open, unit w-senior-bar
   - code: tools/lib/approval-run.mjs:approve
   - test: tools/approval-run.test.mjs:4rd: a seat sends it back with
@@ -114,9 +116,9 @@ All journeys: 36 open, 70 proven.
   - code: packages/host-prod/src/runner-wiring.ts:wiringOf
   - test: packages/host-prod/tests/runner-orders.test.ts:is put on the order
     once, however often it is told
-  - gap: the paid, jobs, delivery and order-rule steps run only when
-    MARKETING_ORDERS_DIR is set and the flow tools load; without it no order
-    ticks and no reminder or close runs
+  - gap: wiringOf joins the website machine only when MARKETING_ORDERS_DIR
+    is set; without it no website order ticks and no reminder or close runs,
+    and the host's report does not say so (journey step fails on it)
 - **WEB-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
@@ -221,7 +223,7 @@ All journeys: 36 open, 70 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Social media content (social-content): 9 open, 8 proven
+## Social media content (social-content): 8 open, 9 proven
 
 - **SOC-01** sign-up: proven, unit W-Z3
   - code:
@@ -273,15 +275,11 @@ All journeys: 36 open, 70 proven.
     reasons, then approves
   - gap: held (4sm): the senior seat's judgement is a model call, stood in
     by a rule in the journey
-- **SOC-10** previews by email at once: open, unit W-F2
+- **SOC-10** previews by email at once: proven, unit W-D2
   - code: packages/worker-service/src/social-order.ts:previewOf
-  - test: packages/worker-service/tests/silence.test.ts:4ry: one piece: mail
-    at once, reminder at 24 h, approval after 48
-  - gap: BUG: the preview and delivery mails link to /client/messages and
-    /client/messages?piece=..., which are no page of the app (messages has
-    only a download route; the piece page is /client/piece/[id] and reads
-    store posts, not the order's pieces), so a client cannot open a preview to
-    approve or comment; journey SOC-10 fails on it
+  - test: tests/journeys/social-content.test.ts:every link of a preview and
+    of the delivery is a route of the app
+  - live: docs/verification/w-z-journeys.txt
 - **SOC-11** 48 h reminder and auto-approval: open, unit W-F2
   - code: packages/worker-service/src/social-order-rules.ts:silenceApproves
   - test: packages/worker-service/tests/silence.test.ts:4ry: one piece: mail
@@ -299,9 +297,9 @@ All journeys: 36 open, 70 proven.
 - **SOC-13** delivery and the zip with guides: open, unit W-F2
   - code: apps/web/src/server/content-zip.ts:contentZip
   - test: apps/web/tests/content-zip.test.ts:
-  - gap: the zip is made with its guide, but the delivery mail links to
-    /client/messages, which is no page of the app, and nothing hands the kept
-    zip to the client; the same link bug as SOC-10
+  - gap: the zip and its guide are made, and the delivery link now opens a
+    route of the app; nothing yet shows that the route serves the social
+    order's kept zip (it is the website job's download route)
 - **SOC-14** after-sale and support: proven, unit w-s-support
   - code:
     packages/marketing/src/marketing/services/support-answer.ts:marketingAnswe
@@ -551,12 +549,14 @@ All journeys: 36 open, 70 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **SUP-05** the answer reaches the client by e-mail: open, unit w-s-support
+- **SUP-05** the answer reaches the client by e-mail: open, unit W-F2 (mail
+    sender) + owner (account)
   - code: packages/worker-service/src/client-messages.ts:queueClientMessage
   - test: packages/worker-service/tests/support-answer.test.ts:
-  - gap: the answer is queued as an outbox message; the sender that mails it
-    needs the owner's e-mail account (4ry fix note); the live send is not
-    filed
+  - gap: no runner step or process sends the outbox: every client e-mail
+    (preview, reminder, 7-day question, support answer, delivery, hand-over)
+    is a row in host_kv area outbox that no sender takes; needs a mail sender
+    and the owner's mail account (journey step fails on it)
 - **SUP-06** an answer written by the model: open, unit s-support (held 4sm)
   - code: packages/worker-service/src/support-draft.ts:
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
@@ -648,8 +648,8 @@ All journeys: 36 open, 70 proven.
 ## Open rows by owning unit
 
 - W-J2: 8
-- W-F2: 6
 - W-M2: 6
+- W-F2: 5
 - w-senior-bar: 4
 - w-social-beat: 2
 - W-C6: 1
@@ -659,6 +659,6 @@ All journeys: 36 open, 70 proven.
 - w-seo-beat: 1
 - w-card-redesign: 1
 - unowned: 1
-- w-s-support: 1
+- W-F2 (mail sender) + owner (account): 1
 - s-support (held 4sm): 1
 - mubinflow.ae site order (brief v7): 1

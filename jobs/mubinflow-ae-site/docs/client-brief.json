@@ -2,16 +2,11 @@
   "envelope": {
     "artifact": "client-brief",
     "client": "mubinflow-ae-site",
-    "version": 7,
+    "version": 8,
     "date": "2026-12-20",
     "author": "client-onboarding",
     "status": "signed-off",
-    "builtFrom": [
-      {
-        "artifact": "client-brief",
-        "version": 6
-      }
-    ],
+    "builtFrom": [],
     "reviews": [],
     "signOff": {
       "by": "account-manager",
@@ -61,7 +56,7 @@
         "point": "favicon"
       },
       {
-        "item": "Agency copy says 'smart', never 'AI'; old source copy not reused as it stands.",
+        "item": "Wording of AI: only a product page may say AI, where it states AI-tool integration (Amendment 10); elsewhere smart. Old source copy not reused as it stands.",
         "owner": "copywriter",
         "due": "2026-12-24",
         "point": "smart-wording"
@@ -88,8 +83,8 @@
     "handOff": [
       {
         "to": "all",
-        "next": "Strategist: rival scan, no target promised. Analyst: one conversion, a Contact request by product. PM: no fixed date; client approves each step. Copy: 'smart' never 'AI'; products are all-in-one, never only CRM/ERP. Web: 8 products; horizonx.so is the bar.",
-        "by": "2026-12-21"
+        "next": "Start here. Strategist: run the rival scan. Analyst: one metric, form requests by product; baseline Not known until access. PM: no fixed launch date; approver open. AI only on product pages stating AI-tool integration; else smart.",
+        "by": "2026-12-24"
       }
     ]
   },
@@ -121,7 +116,8 @@
         "Marketing Start leading to Contact (Amendment 5: it opens the client app)",
         "Any small-business-only wording (Amendment 3)",
         "The six coming-soon products shown as live",
-        "Legal substance drafted or changed without the managing director"
+        "Legal substance drafted or changed without the managing director",
+        "The word AI anywhere except on a product page that states the product integrates with AI tools; AI never describes our agency's own work to clients (Amendment 10)"
       ],
       "inventoryResultPerAsset": [
         {
@@ -156,7 +152,7 @@
         },
         {
           "asset": "Product page text",
-          "finding": "Amendment 8: our copy team writes every product page; facts only from the filed order materials (MubinFlow product repository, project.management and factories repositories), names stripped. Amendment 9: each product is an all-in-one system for its sector. No client descriptions awaited.",
+          "finding": "Our copy team writes every product page from the filed order materials, names stripped (Amendment 8), as an all-in-one system (Amendment 9). A page may say AI only where it states integration with AI tools (Amendment 10).",
           "result": "missing"
         },
         {
@@ -178,13 +174,13 @@
       "reputation": "Not known: no reviews or press stated.",
       "strategicPriorities": [
         "Read as a large, international technology leader, never a small-business tool",
-        "Each product shown as an all-in-one system for its sector that smooths workflow and reporting and connects with smart tools (Amendment 9)",
+        "Each product an all-in-one system for its sector, smoothing workflow and reporting, connecting with smart tools (Amendments 9, 10)",
         "Marketing app live and linked to the client app",
         "Insurance Brokers demo requests",
         "Six further sectors shown as a visible roadmap, coming soon",
         "Website quality at the level of horizonx.so (Amendment 8)"
       ],
-      "toneOfVoiceObserved": "Amendment 2: a big, ambitious, international technology company; calm, ultra-luxury, minimal, never loud. Agency copy says 'smart', never 'AI'."
+      "toneOfVoiceObserved": "Amendment 2: a big, ambitious, international technology company; calm, ultra-luxury, minimal, never loud. Agency copy says 'smart'; AI appears only on a product page that states integration with AI tools (Amendment 10)."
     },
     "budget": {
       "agencyFee": {
@@ -230,7 +226,7 @@
       }
     },
     "businessGoal": {
-      "quote": "Ambition (owner, 2026-12-20): \"we are a software solution company that is literally doing everything for different sectors\" and \"the vision should be always really big and ambition.\" Amendment 9 (owner): the apps \"go beyond that [CRM and ERP]\", smooth workflow and reporting, integrate with smart tools, and \"cover every aspect that a company would require\", an all-in-one solution. Revenue event: a Contact request for a demo or inquiry, product preselected, for every product except MubinFlow - Marketing, whose Start opens the client app.",
+      "quote": "Ambition (owner, 2026-12-20): \"we are a software solution company that is literally doing everything for different sectors\" and \"the vision should be always really big and ambition.\" Amendments 9 and 10: the apps go beyond CRM and ERP, cover every aspect a company requires, and integrate with AI and related tools; AI is fine on a product page for that purpose. Revenue event: a Contact request for every product except Marketing, whose Start opens the client app.",
       "successAtDay90": "No day-90 measure stated. Working test, for the client to confirm: a visitor sees within seconds that this is a world-class technology company with a system for their sector, in either language, and can reach the team or start Marketing in one step; the team answers every request."
     },
     "channelsAndHistory": {
@@ -286,6 +282,7 @@
       "claimsRestrictions": [
         "No prices; no compliance, certification or regulator claims; no result promises",
         "Efficiency and leaner staffing are what the system makes possible, never a promised result or a figure (Amendment 9)",
+        "The word AI only on a product page that states integration with AI tools; elsewhere smart (Amendment 10)",
         "Only Insurance Brokers and Marketing are live; the other six read Coming soon",
         "Marketing Start opens the client app; link address is not known yet",
         "Footer lines as given: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies'; no TRN",
@@ -451,6 +448,58 @@
       "veto": {
         "askedOf": "client",
         "notKnown": "Not known: not stated."
+      }
+    },
+    "sector": "software",
+    "sectorWords": "We build all-in-one business systems for UAE companies, one for each sector, covering every part of a company's work: eight products, including a marketing service and a product for insurance brokers",
+    "snapshot": {
+      "address": {
+        "askedOf": "client",
+        "notKnown": "Not known: only 'Dubai, United Arab Emirates' is stated; no street address."
+      },
+      "business": "MubinFlow is made by QuotesDone Technologies, Dubai. A multi-sector software and technology company building complete all-in-one systems for UAE businesses of every size, one for each sector, to read as an international technology leader. Each system goes beyond CRM and ERP: it covers every part of a company's work, smooths workflow and reporting, and connects with smart tools; a product page may say AI where it states integration with AI tools (Amendments 9, 10). Eight products under one logo, named 'MubinFlow - [sector]': Insurance Brokers (live), Marketing (live, Start opens the client app), and six coming soon: Projects Management, Legal, F&B, Event Management, Facilities Management, Factories. Only Marketing lives on the site; the others are tailored systems sold to related companies and lead to Contact. Order: upgrade of mubinflow.ae. Pages: Home, Products, seven product pages written by our copy team from the filed order materials (Amendment 8), a Marketing page, About, Contact, Privacy, Terms; English and Arabic (MSA), full right-to-left. Site read 2026-12-18: 6 of 6 pages read, ar and en, 4 social accounts linked, no prices. Sources: signed intake v2, Amendments 1 to 10.",
+      "businessModel": "Tailored all-in-one software systems sold by sector to UAE companies; demo or inquiry through a contact form; Marketing started in the client app (stated).",
+      "contractStart": {
+        "askedOf": "client",
+        "notKnown": "Not known: start waits for accepted terms and an approved plan; no date given."
+      },
+      "customerLanguageShare": {
+        "askedOf": "client",
+        "notKnown": "Not known: share of English against Arabic visitors."
+      },
+      "customerLanguages": [
+        "en",
+        "ar"
+      ],
+      "legalName": "QuotesDone Technologies",
+      "licenceAuthority": "DET Dubai (Dubai Department of Economy and Tourism), as stated by the client in the footer line",
+      "licenceNumber": "1633275 (stated); no TRN",
+      "markets": [
+        "United Arab Emirates"
+      ],
+      "phone": {
+        "askedOf": "client",
+        "notKnown": "Not known: no phone stated; the contact route is the form only."
+      },
+      "revenueDrivers": [
+        "Marketing starts in the client app",
+        "Demo and inquiry requests for Insurance Brokers and, as they arrive, the other tailored products"
+      ],
+      "serviceLines": [
+        "MubinFlow - Insurance Brokers (live)",
+        "MubinFlow - Marketing (live)",
+        "MubinFlow - Projects Management (coming soon)",
+        "MubinFlow - Legal (coming soon)",
+        "MubinFlow - F&B (coming soon)",
+        "MubinFlow - Event Management (coming soon)",
+        "MubinFlow - Facilities Management (coming soon)",
+        "MubinFlow - Factories (coming soon)"
+      ],
+      "tradeName": "MubinFlow",
+      "website": "https://mubinflow.ae/",
+      "zone": {
+        "askedOf": "client",
+        "notKnown": "Not known: mainland or free zone is not stated; no licence paper was attached."
       }
     },
     "questionsForClient": {
@@ -690,58 +739,6 @@
           "why": "Avoids clashes."
         }
       ]
-    },
-    "sector": "software",
-    "sectorWords": "We build all-in-one business systems for UAE companies, one for each sector, covering every part of a company's work: eight products, including a marketing service and a product for insurance brokers",
-    "snapshot": {
-      "address": {
-        "askedOf": "client",
-        "notKnown": "Not known: only 'Dubai, United Arab Emirates' is stated; no street address."
-      },
-      "business": "MubinFlow is made by QuotesDone Technologies, Dubai. A multi-sector software and technology company building complete all-in-one systems for UAE businesses of every size, one for each sector, to read as an international technology leader. Each system goes beyond CRM and ERP: it covers every part of a company's work, smooths workflow and reporting, and connects with smart tools (Amendment 9). Eight products under one logo, named 'MubinFlow - [sector]': Insurance Brokers (live), Marketing (live, Start opens the client app), and six coming soon: Projects Management, Legal, F&B, Event Management, Facilities Management, Factories. Only Marketing lives on the site; the others are tailored systems sold to related companies and lead to Contact. Order: upgrade of mubinflow.ae. Pages: Home, Products, seven product pages written by our copy team from the filed order materials (Amendment 8), a Marketing page, About, Contact, Privacy, Terms; English and Arabic (MSA), full right-to-left. Site read 2026-12-18: 6 of 6 pages read, ar and en, 4 social accounts linked, no prices. Sources: signed intake v2, Amendments 1 to 9.",
-      "businessModel": "Tailored all-in-one software systems sold by sector to UAE companies; demo or inquiry through a contact form; Marketing started in the client app (stated).",
-      "contractStart": {
-        "askedOf": "client",
-        "notKnown": "Not known: start waits for accepted terms and an approved plan; no date given."
-      },
-      "customerLanguageShare": {
-        "askedOf": "client",
-        "notKnown": "Not known: share of English against Arabic visitors."
-      },
-      "customerLanguages": [
-        "en",
-        "ar"
-      ],
-      "legalName": "QuotesDone Technologies",
-      "licenceAuthority": "DET Dubai (Dubai Department of Economy and Tourism), as stated by the client in the footer line",
-      "licenceNumber": "1633275 (stated); no TRN",
-      "markets": [
-        "United Arab Emirates"
-      ],
-      "phone": {
-        "askedOf": "client",
-        "notKnown": "Not known: no phone stated; the contact route is the form only."
-      },
-      "revenueDrivers": [
-        "Marketing starts in the client app",
-        "Demo and inquiry requests for Insurance Brokers and, as they arrive, the other tailored products"
-      ],
-      "serviceLines": [
-        "MubinFlow - Insurance Brokers (live)",
-        "MubinFlow - Marketing (live)",
-        "MubinFlow - Projects Management (coming soon)",
-        "MubinFlow - Legal (coming soon)",
-        "MubinFlow - F&B (coming soon)",
-        "MubinFlow - Event Management (coming soon)",
-        "MubinFlow - Facilities Management (coming soon)",
-        "MubinFlow - Factories (coming soon)"
-      ],
-      "tradeName": "MubinFlow",
-      "website": "https://mubinflow.ae/",
-      "zone": {
-        "askedOf": "client",
-        "notKnown": "Not known: mainland or free zone is not stated; no licence paper was attached."
-      }
     }
   }
 }

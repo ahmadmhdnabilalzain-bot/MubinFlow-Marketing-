@@ -19,6 +19,18 @@ export const SITE = [
   { path: "assets/app.css", bytes: Buffer.from("h1{color:#c60}") },
   { path: "assets/logo.svg", bytes: Buffer.from("<svg/>") }];
 
+/** The licence lines and reports a delivery needs (rival rows WU-6),
+ * for the tests that deliver; the real ones come from the host. */
+export const REPORT_TEXT = "# Report\n\nNo findings to act on in this "
+  + "fixture. Written by the test kit so that a delivery has both "
+  + "reports; the real tools make the real ones.\n";
+export const reportsFor = (files: readonly { path: string }[]) => ({
+  licences: files.filter((f) => /\.(svg|png|jpe?g|webp|woff2?)$/i
+    .test(f.path)).map((f) => ({ path: f.path, licence: "Made for this "
+    + "client; commercial use on the client's site",
+  holder: "the client" })),
+  scan: REPORT_TEXT, audit: REPORT_TEXT });
+
 export async function world(day = 16) {
   const store: MarketingStore = marketingMemoryStore();
   let t = 0;

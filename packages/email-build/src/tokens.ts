@@ -48,19 +48,27 @@ export function legibleOn(c: string, ground: string, min = 4.5): string {
   return to;
 }
 
-// Email apps ship their own fonts: a brand font cannot be loaded, so
-// the stacks name system faces that carry the script well.
-const LATIN = "Helvetica, Arial, sans-serif";
-const DISPLAY = "Georgia, 'Times New Roman', Times, serif";
-const ARABIC = "Tahoma, 'Segoe UI', 'Geeza Pro', Arial, sans-serif";
+// Email apps ship their own fonts and cannot load ours, so each stack
+// leads with the house face (used where it is installed) and falls back
+// to system faces that carry the script well.
+// Names are left unquoted: the renderer would escape the quotes, and a
+// run of plain words is valid CSS.
+const LATIN = "Inter Display, SF Pro Display, Helvetica, Arial, "
+  + "sans-serif";
+const DISPLAY = "Georgia, Times New Roman, Times, serif";
+const ARABIC = "IBM Plex Sans Arabic, SF Arabic, Tahoma, "
+  + "Segoe UI, Geeza Pro, Arial, sans-serif";
+// Dark-mode voids sit in the house band (#070709 to #0D0D11).
+const VOID = "#08080A";
+const VOID_RAISED = "#0A0A0E";
 
 function darkSet(primary: string, accent: string, paper: string): Dark {
-  const canvas = mix(primary, BLACK, 0.8);
+  const canvas = VOID_RAISED;
   const panel = mix(primary, BLACK, 0.62);
   const ink = mix(paper, WHITE, 0.35);
   const button = legibleOn(accent, canvas, 4.5);
   return {
-    backdrop: mix(primary, BLACK, 0.9), canvas, panel, ink,
+    backdrop: VOID, canvas, panel, ink,
     muted: mix(ink, canvas, 0.32),
     head: legibleOn(mix(paper, WHITE, 0.2), canvas, 7),
     button, onButton: readableOn(button),

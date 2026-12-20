@@ -107,13 +107,25 @@ export function crmErpFaults(page, l = 'en') {
     + `a product only a CRM or ERP: "${x.trim().slice(0, 50)}" (4tm)`);
 }
 
+const AI = /\bAI\b|ذكاء اصطناعي/;
+const INTEGRATES = /integrat|connect|يتكامل|تكامل|يتصل|ربط/i;
+
+/** LEDGER 4to, 4kl: the word AI only where a sentence says a product
+ * integrates with AI tools; everywhere else "smart". */
+export function aiWordFaults(page, l = 'en') {
+  return String(page ?? '').split(/(?<=[.;؛\n])/).filter((x) =>
+    AI.test(x) && !INTEGRATES.test(x)).map((x) => `the ${l} summary uses `
+    + `the word AI outside a product's AI integration: "${x.trim()
+      .slice(0, 50)}" (4to)`);
+}
+
 /** Faults: a required fact missing from a page, an amendment missing,
  * a button named in English words on the Arabic page. */
 export function missingFacts(summary, required, amendments = 0) {
   const out = [];
   for (const l of ['en', 'ar']) {
     const t = String(summary?.[l] ?? '');
-    out.push(...crmErpFaults(t, l));
+    out.push(...crmErpFaults(t, l), ...aiWordFaults(t, l));
     for (const f of required) {
       if (!f[l](t)) out.push(`the ${l} summary drops a signed fact: ${f.id}`);
     }

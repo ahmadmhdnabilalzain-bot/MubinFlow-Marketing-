@@ -1,0 +1,91 @@
+// LEDGER 4ty: the website build maker runs the five-step loop.
+import test from "node:test";
+import { openGate } from "./lib/pre-make.mjs";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { buildMaker } from "./lib/website-build-maker.mjs";
+import { makersFor } from "./lib/website-makers.mjs";
+import { config, stepAsk } from "./lib/gen-loop-testkit.mjs";
+import { stepOf } from "./lib/gen-loop-fake.mjs";
+
+const concept = { id: "c1", centralIdea: "one idea", palette: ["112233"],
+  layout: ["hero"], heroTreatment: "glass", lookAndFeel: "calm" };
+const read = () => ({ body: { landingConcepts: [concept] } });
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gen-loop-web-"));
+const order = { records: [{ artifact: "website-concept",
+  files: ["c.json"] }], picks: [{ concept: "c1" }], spend: null };
+const ctx = { order, jobNumber: "J", file: path.join(dir, "order.json") };
+const premake = openGate();
+const BAD = "<html><h1>a</h1><h1>b</h1>";
+
+test("held (4ts): only the Sonnet draft is made, no page is kept",
+  async () => {
+    const log = [];
+    const ask = async (r) => { log.push(`${stepOf(r.system)}@${r.model}`);
+      return { text: BAD, costUsd: 0.1 }; };
+    const out = await buildMaker({ live: true, ask, read, premake,
+      jobsRoot: dir, loop: config(true) })(ctx);
+    assert.deepEqual(log, ["draft@claude-sonnet-5-5"]);
+    assert.equal(out.ok, false);
+    assert.match(out.message, /review held \(4ts\)/);
+    assert.equal(out.plan.draft, BAD);
+    assert.equal(fs.existsSync(path.join(dir, "build", "index.html")),
+      false);
+  });
+
+test("open: draft, review on Opus, then the repair round again", async () => {
+  const log = [];
+  const draft = async (r) => { log.push(`draft@${r.model}`);
+    return { text: BAD, costUsd: 0.1 }; };
+  const ask = stepAsk(async (r) => { const a = await draft(r); return a; });
+  const wrapped = async (r) => { if (stepOf(r.system) === "review") {
+    log.push(`review@${r.model}`); }
+  return ask(r); };
+  const out = await buildMaker({ live: true, ask: wrapped, read, premake,
+    jobsRoot: dir, loop: config(false), clip: async () => [] })(ctx);
+  assert.deepEqual(log, ["draft@claude-sonnet-5-5",
+    "review@claude-opus-5-5", "draft@claude-sonnet-5-5",
+    "review@claude-opus-5-5"]);
+  assert.equal(out.ok, false);
+  assert.match(out.message, /not one h1/);
+});
+
+const wm = path.join(dir, "wm.png");
+fs.writeFileSync(wm, Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0]));
+const png = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+
+function picture(loop) {
+  const log = [];
+  const ask = stepAsk(async (r) => { log.push(`ask@${r.model}`);
+    return { text: "a prompt", costUsd: 0.1 }; });
+  const wrapped = async (r) => { if (stepOf(r.system) === "review") {
+    log.push(`review@${r.model}`); }
+  return ask(r); };
+  const image = async (r) => { log.push(`image:${r.prompt}`);
+    return { png, costUsd: 0.2 }; };
+  const m = makersFor({ live: true, ask: wrapped, image, wordmark: wm,
+    read, premake, jobsRoot: dir, loop })["website-concept-pictures"];
+  return { log, run: () => m(ctx) };
+}
+
+test("a picture maker: prompt, render, Opus review, final render",
+  async () => {
+    const { log, run } = picture(config(false));
+    const out = await run();
+    assert.deepEqual(log, ["ask@claude-sonnet-5-5", "image:a prompt",
+      "review@claude-opus-5-5", "image:a prompt"]);
+    assert.equal(out.records[0].kind, "make");
+    assert.equal(out.records[0].loop.status, "final");
+    assert.ok(Math.abs(out.cost - 0.5) < 1e-9, String(out.cost));
+  });
+
+test("a picture maker under the hold: draft and its render only",
+  async () => {
+    const { log, run } = picture(config(true));
+    const out = await run();
+    assert.deepEqual(log, ["ask@claude-sonnet-5-5", "image:a prompt"]);
+    assert.equal(out.ok, false);
+    assert.match(out.message, /review held \(4ts\)/);
+  });

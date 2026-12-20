@@ -3,6 +3,7 @@ import {
   Mesh, Texture, LinearMipmapLinearFilter, Vector2,
 } from 'three';
 import { vertex, fragment } from '../lib/shaders.js';
+import { reducedMotion } from '../lib/support.js';
 
 const DIST = 1000; // 1 world unit == 1 CSS px at z=0
 
@@ -16,7 +17,7 @@ export function createEngine(canvas, { segments = 24 } = {}) {
   let time = 0;
 
   const resize = (vw, vh, dpr) => {
-    renderer.setPixelRatio(dpr);
+    renderer.setPixelRatio(Math.min(dpr, 2));
     renderer.setSize(vw, vh, false);
     camera.fov = 2 * Math.atan(vh / 2 / DIST) * 180 / Math.PI;
     camera.aspect = vw / vh;
@@ -59,7 +60,9 @@ export function createEngine(canvas, { segments = 24 } = {}) {
   };
 
   const render = (now) => {
-    time = now / 1000;
+    if (document.hidden) return;
+    // Reduced motion freezes the shader clock: no ripple, no drift.
+    time = reducedMotion() ? 0 : now / 1000;
     renderer.render(scene, camera);
   };
   const dispose = () => renderer.dispose();

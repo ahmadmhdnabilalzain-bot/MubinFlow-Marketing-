@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f8bbfc2989",
+   "hash":"eec2fc6bed",
    "tags":[
    "read","playbooks","frameworks","page","site","indexing","links",
    "audits"
@@ -18,10 +18,10 @@
    [131,2,"Router"],
    [132,3,"Playbooks"],
    [179,3,"Frameworks"],
-   [223,3,"Templates"],
-   [229,3,"Examples"],
-   [235,3,"Checklists"],
-   [244,3,"Reference"]
+   [222,3,"Templates"],
+   [228,3,"Examples"],
+   [234,3,"Checklists"],
+   [243,3,"Reference"]
   ]},
   {"file":
    "sources.md",
