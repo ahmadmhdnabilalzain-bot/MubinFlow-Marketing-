@@ -4,7 +4,8 @@
 import type { z } from "zod";
 import {
   Accounts, AnswerBody, Done, Home, Me, MessageBody, Messages, Notes,
-  OrderDetail, Orders, Questions, Reports,
+  Notifications, OrderDetail, Orders, PushBody, PushKey, PushSaved,
+  Questions, Reports,
 } from "./schemas";
 import type { ApiSeat, ClientApiPorts, HistoryRow, Res } from "./ports";
 
@@ -175,3 +176,37 @@ export const notes: H = (p, seat) => asClient(p, seat, async (s, c) => {
   const r = await p.notes(s, c);
   return r.ok ? give(Notes, r.value) : refuse(r);
 });
+
+/** A device says yes: always for the seat's own client. */
+export const pushSave: H = (p, seat, input) =>
+  asClient(p, seat, async (s, c) => {
+    const b = PushBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "the device is wrong");
+    const r = await p.pushSave(s, c, b.data);
+    return r.ok ? give(PushSaved, { ok: true, id: r.value.id })
+      : refuse(r);
+  });
+
+export const pushRemove: H = (p, seat, input) =>
+  asClient(p, seat, async (s, c) => {
+    const r = await p.pushRemove(s, c, input.id ?? "");
+    return r.ok ? give(Done, { ok: true }) : refuse(r);
+  });
+
+export const pushKey: H = (p, seat) => asClient(p, seat, async () => {
+  const key = await p.pushKey();
+  return key ? give(PushKey, { key })
+    : fail(503, "push-off", "notifications are not switched on");
+});
+
+export const notifications: H = (p, seat) => asClient(p, seat,
+  async (s, c) => {
+    const r = await p.inbox(s, c);
+    return r.ok ? give(Notifications, r.value) : refuse(r);
+  });
+
+export const notificationsRead: H = (p, seat) => asClient(p, seat,
+  async (s, c) => {
+    const r = await p.markRead(s, c);
+    return r.ok ? give(Done, { ok: true }) : refuse(r);
+  });

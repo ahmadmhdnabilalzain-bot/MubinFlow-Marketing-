@@ -17,11 +17,13 @@ const data = (c: string) => ({
   job: { number: `J-${c}`, order: `ord-${c}`, title: "Website",
     openedAt: "2026-12-02T08:00:00Z" } });
 
-export const fakePorts = (): ClientApiPorts & { said: string[] } => {
+export const fakePorts = (): ClientApiPorts & { said: string[];
+  devices: { id: string; client: string; sub: unknown }[] } => {
   const said: string[] = [];
+  const devices: { id: string; client: string; sub: unknown }[] = [];
   const guard = <T>(f: (c: string) => T) =>
     async (seat: ApiSeat, c: string) => mine(seat, c) ? ok(f(c)) : deny;
-  return { said,
+  return { said, devices,
     account: guard((c) => ({ business: `Biz ${c}`,
       email: `${c}@x.test`, mobile: "+971500000001" })),
     setup: guard(() => ({ steps: { business: true, files: false },
@@ -45,5 +47,24 @@ export const fakePorts = (): ClientApiPorts & { said: string[] } => {
     say: async (_s, _c, kind, text) => (said.push(`${kind}:${text}`),
       { ok: true }),
     notes: guard(() => ({ where: "Dubai", notes: "hi" })),
+    pushSave: async (seat, c, sub) => {
+      if (!mine(seat, c)) return deny;
+      const id = `psh-${c}-${devices.length}`;
+      devices.push({ id, client: c, sub });
+      return ok({ id });
+    },
+    pushRemove: async (seat, c, id) => {
+      const at = devices.findIndex((d) => d.id === id && d.client === c);
+      if (!mine(seat, c) || at < 0) return { ok: false as const,
+        code: "not-found", message: "no such device" };
+      devices.splice(at, 1);
+      return ok(true as const);
+    },
+    pushKey: async () => "BKEY-test",
+    inbox: guard((c) => ({ unread: 1, items: [{ id: `n-${c}`,
+      kind: "concepts-ready", title: "Your concepts are ready",
+      body: "Pick one.", url: "/client/waiting",
+      at: "2026-12-20T08:00:00Z", read: false }] })),
+    markRead: guard(() => true as const),
   };
 };
