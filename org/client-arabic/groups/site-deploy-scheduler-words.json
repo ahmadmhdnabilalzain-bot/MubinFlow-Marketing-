@@ -1,0 +1,36 @@
+{
+  "en": {
+    "k001": "reply to our last question",
+    "k002": [
+      "A reminder from us: to carry on with your order we need you ",
+      "to {s0}. We will remind you once a day until you do."
+    ],
+    "k003": [
+      "Your order is now closed: we have not heard from you for 30 ",
+      "days since you paid. As the terms say, there is no refund. To ",
+      "go ahead, please place a new order."
+    ],
+    "k004": [
+      "You have used both rounds of changes and we have not received ",
+      "your approval. What exactly is the issue? Please reply and ",
+      "tell us. A senior member of our team will read your answer."
+    ]
+  },
+  "ar": {
+    "k001": "الرد على سؤالنا الأخير",
+    "k002": [
+      "تذكير منا: لنواصل العمل على طلبك نحتاج منك {s0}. سنذكّرك مرة ",
+      "كل يوم إلى أن يتم ذلك."
+    ],
+    "k003": [
+      "تم إغلاق طلبك: لم نتلقَّ ردًّا منك منذ 30 يومًا من تاريخ ",
+      "الدفع. وكما تنص الشروط، لا يوجد استرداد للمبلغ. للمتابعة، ",
+      "يرجى تقديم طلب جديد."
+    ],
+    "k004": [
+      "لقد استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة ",
+      "بالتحديد؟ نرجو أن تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد ",
+      "كبار العاملين في فريقنا."
+    ]
+  }
+}

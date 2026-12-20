@@ -305,6 +305,9 @@ importers:
       '@jsquash/webp':
         specifier: 1.5.0
         version: 1.5.0
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles
@@ -342,6 +345,9 @@ importers:
 
   packages/business-kit:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
       '@payroll/marketing-brand-kit':
         specifier: workspace:*
         version: link:../brand-kit
@@ -859,6 +865,9 @@ importers:
 
   packages/email-build:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
       '@payroll/marketing-brand-kit':
         specifier: workspace:*
         version: link:../brand-kit
@@ -1423,6 +1432,10 @@ importers:
         version: 22.20.7
 
   packages/page-templates:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -1594,6 +1607,9 @@ importers:
 
   packages/proof-cafe:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
       '@payroll/marketing-site-runtime':
         specifier: workspace:*
         version: link:../site-runtime
@@ -1630,6 +1646,10 @@ importers:
         version: 4.23.15
 
   packages/proof-clinic:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
     devDependencies:
       '@fontsource/fraunces':
         specifier: 5.3.1
@@ -1654,6 +1674,10 @@ importers:
         version: 4.23.15
 
   packages/proof-gpu:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
     devDependencies:
       '@fontsource/ibm-plex-sans':
         specifier: 5.3.1
@@ -1678,6 +1702,10 @@ importers:
         version: 4.23.15
 
   packages/proof-law:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
     devDependencies:
       '@fontsource-variable/newsreader':
         specifier: 5.3.1
@@ -1703,6 +1731,9 @@ importers:
 
   packages/proof-scroll:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
       '@payroll/marketing-site-runtime':
         specifier: workspace:*
         version: link:../site-runtime
@@ -2015,6 +2046,9 @@ importers:
 
   packages/site-editor:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
       '@payroll/marketing-site-shaders':
         specifier: workspace:*
         version: link:../site-shaders
@@ -2063,6 +2097,9 @@ importers:
 
   packages/site-runtime:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
       lenis:
         specifier: 1.3.30
         version: 1.3.30(react@19.3.1)
@@ -2292,6 +2329,9 @@ importers:
 
   packages/ui-library:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
       react:
         specifier: 19.3.1
         version: 19.3.1

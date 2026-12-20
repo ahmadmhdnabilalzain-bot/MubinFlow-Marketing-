@@ -1,9 +1,17 @@
 import type { MarketingCopy } from "./types";
+import { marketingArabicOr } from "@payroll/contract";
 
 const FORM_EN = { name: "Your name", email: "Work email",
   message: "What do you need moved?", send: "Request a quote" };
-const FORM_AR = { name: "اسمك", email: "بريد العمل",
-  message: "ما الذي تريد نقله؟", send: "اطلب عرض سعر" };
+const FORM_AR = { name:
+  marketingArabicOr("page-templates-copy-trade.k001", "Your name"),
+  email:
+  marketingArabicOr("page-templates-copy-trade.k002", "Work email"),
+  message:
+    marketingArabicOr("page-templates-copy-trade.k003",
+      "What do you need moved?"),
+    send:
+    marketingArabicOr("page-templates-copy-trade.k004", "Request a quote") };
 
 export const TRADE_EN: MarketingCopy = {
   brand: "Safar Freight", city: "Abu Dhabi",
@@ -58,53 +66,148 @@ export const TRADE_EN: MarketingCopy = {
 };
 
 export const TRADE_AR: MarketingCopy = {
-  brand: "سفر للشحن", city: "أبوظبي",
-  nav: ["الخدمات", "الشبكة", "التتبع", "تواصل"],
-  eyebrow: "شحن في أنحاء الإمارات",
-  title: "كل منصة شحن مُتتبَّعة من جبل علي إلى الباب",
-  lead: "شحن بري وجوي وبحري بحجز واحد وتتبع مباشر، "
-    + "ونتولى عنك أوراق الجمارك.",
-  cta: "اطلب عرض سعر", cta2: "تتبع شحنة",
-  proof: "٤٬٨٠٠ شحنة نُقلت في الربع الماضي",
+  brand: marketingArabicOr("page-templates-copy-trade.k005", "Safar Freight"),
+    city:
+    marketingArabicOr("page-templates-copy-trade.k006", "Abu Dhabi"),
+  nav: [marketingArabicOr("page-templates-copy-trade.k007", "Services"),
+    marketingArabicOr("page-templates-copy-trade.k008", "Network"),
+        marketingArabicOr("page-templates-copy-trade.k009", "Tracking"),
+        marketingArabicOr("page-templates-copy-trade.k010", "Contact")],
+  eyebrow:
+    marketingArabicOr("page-templates-copy-trade.k011",
+      "Freight across the Emirates"),
+  title:
+    marketingArabicOr("page-templates-copy-trade.k012",
+      "Every pallet tracked from Jebel Ali to the door"),
+  lead:
+    marketingArabicOr("page-templates-copy-trade.k013",
+      "Road, air and sea freight with one booking, live tracking and "
+      + "customs paperwork handled for you."),
+  cta: marketingArabicOr("page-templates-copy-trade.k014", "Get a quote"), cta2:
+    marketingArabicOr("page-templates-copy-trade.k015", "Track a shipment"),
+  proof:
+    marketingArabicOr("page-templates-copy-trade.k016",
+      "4,800 shipments moved last quarter"),
   features: [
-    { title: "تتبع مباشر", text: "شاهد كل مرحلة على شاشة واحدة، "
-      + "مع تنبيه قبل أي تأخير." },
-    { title: "جمارك منجزة", text: "نراجع المستندات ونقدمها "
-      + "قبل وصول الشاحنة." },
-    { title: "سلسلة تبريد", text: "تُسجَّل الحرارة كل خمس دقائق "
-      + "من الرصيف إلى الرصيف." },
-    { title: "فاتورة واحدة", text: "الشحن والرسوم والتخزين "
-      + "في فاتورة واحدة بالدرهم." }],
-  stats: [{ value: "٤٬٨٠٠", label: "شحنة في الربع" },
-    { value: "٩٨٫٢٪", label: "في الموعد" },
-    { value: "٧", label: "إمارات نغطيها" },
-    { value: "٢٤/٧", label: "غرفة تحكم" }],
+    { title:
+      marketingArabicOr("page-templates-copy-trade.k017", "Live tracking"),
+      text:
+      marketingArabicOr("page-templates-copy-trade.k018",
+        "See every leg on one screen, with alerts before a delay happens.") },
+    { title:
+      marketingArabicOr("page-templates-copy-trade.k019", "Customs handled"),
+      text:
+      marketingArabicOr("page-templates-copy-trade.k020",
+        "Documents checked and filed before the truck arrives.") },
+    { title: marketingArabicOr("page-templates-copy-trade.k021", "Cold chain"),
+      text:
+      marketingArabicOr("page-templates-copy-trade.k022",
+        "Temperature logged every five minutes, from dock to dock.") },
+    { title: marketingArabicOr("page-templates-copy-trade.k023", "One invoice"),
+      text:
+      marketingArabicOr("page-templates-copy-trade.k024",
+        "Freight, duties and storage billed together in dirhams.") }],
+  stats: [{ value: "٤٬٨٠٠", label:
+    marketingArabicOr("page-templates-copy-trade.k025",
+      "shipments a quarter") },
+    { value: "٩٨٫٢٪", label:
+      marketingArabicOr("page-templates-copy-trade.k026", "on time") },
+    { value: "٧", label:
+      marketingArabicOr("page-templates-copy-trade.k027", "emirates covered") },
+    { value: "٢٤/٧", label:
+      marketingArabicOr("page-templates-copy-trade.k028", "control room") }],
   quotes: [
-    { text: "توقفنا عن مطاردة التحديثات، فصفحة التتبع تكفي.",
-      name: "حصة م.", role: "مسؤولة العمليات" },
-    { text: "كانت الجمارك تكلفنا يومين، وهي الآن ساعات.",
-      name: "راشد ت.", role: "المشتريات" }],
+    { text:
+      marketingArabicOr("page-templates-copy-trade.k029",
+        "We stopped chasing updates. The tracking page does it."),
+      name: marketingArabicOr("page-templates-copy-trade.k030", "Hessa M."),
+        role:
+        marketingArabicOr("page-templates-copy-trade.k031",
+          "Operations lead") },
+    { text:
+      marketingArabicOr("page-templates-copy-trade.k032",
+        "Customs used to cost us two days. Now it is hours."),
+      name: marketingArabicOr("page-templates-copy-trade.k033", "Rashid T."),
+        role:
+        marketingArabicOr("page-templates-copy-trade.k034", "Procurement") }],
   faq: [
-    { q: "أي إمارات تخدمون؟", a: "جميعها السبع، مع رحلات يومية "
-      + "بين دبي وأبوظبي والشارقة." },
-    { q: "هل تخزنون البضائع؟", a: "نعم، في مخازن جمركية ومبردة "
-      + "قرب جبل علي." }],
+    { q:
+      marketingArabicOr("page-templates-copy-trade.k035",
+        "Which emirates do you serve?"),
+      a:
+      marketingArabicOr("page-templates-copy-trade.k036",
+        "All seven, with daily routes between Dubai, Abu Dhabi and "
+        + "Sharjah.") },
+    { q:
+      marketingArabicOr("page-templates-copy-trade.k037",
+        "Can you store goods?"),
+      a:
+      marketingArabicOr("page-templates-copy-trade.k038",
+        "Yes, in bonded and cold storage near Jebel Ali.") }],
   plans: [
-    { name: "حسب الطلب", price: "٤٥٠ د.إ", note: "للمنصة",
-      points: ["من الباب إلى الباب", "تتبع", "إثبات التسليم"] },
-    { name: "عقد", price: "٣٨٠ د.إ", note: "للمنصة",
-      points: ["حجم شهري", "مدير مخصص", "أولوية في المواعيد"] }],
+    { name:
+      marketingArabicOr("page-templates-copy-trade.k039", "Pay as you go"),
+      price:
+      marketingArabicOr("page-templates-copy-trade.k040", "AED 450"),
+      note:
+      marketingArabicOr("page-templates-copy-trade.k041", "per pallet"),
+      points: [
+        marketingArabicOr("page-templates-copy-trade.k042", "Door to door"),
+                marketingArabicOr("page-templates-copy-trade.k043", "Tracking"),
+                marketingArabicOr("page-templates-copy-trade.k044",
+          "Proof of delivery")] },
+    { name: marketingArabicOr("page-templates-copy-trade.k045", "Contract"),
+      price:
+      marketingArabicOr("page-templates-copy-trade.k046", "AED 380"),
+      note:
+      marketingArabicOr("page-templates-copy-trade.k047", "per pallet"),
+      points: [
+        marketingArabicOr("page-templates-copy-trade.k048", "Monthly volume"),
+                marketingArabicOr("page-templates-copy-trade.k049",
+                  "Named manager"),
+                marketingArabicOr("page-templates-copy-trade.k050",
+          "Priority slots")] }],
   steps: [
-    { title: "شاركنا الحمولة", text: "ماذا ومن أين وإلى أين ومتى." },
-    { title: "نحجز ونخلّص", text: "الناقل والجمارك والموعد." },
-    { title: "تتبع حتى الباب", text: "مباشرة حتى التوقيع." }],
-  rows: [{ name: "جبل علي", value: "١٬٢٤٠", delta: "+٦٪" },
-    { name: "أبوظبي", value: "٩٨٠", delta: "+٤٪" },
-    { name: "الشارقة", value: "٧٦٠", delta: "-٢٪" },
-    { name: "العين", value: "٣١٠", delta: "+٩٪" },
-    { name: "الفجيرة", value: "٢٠٥", delta: "+١٪" }],
-  footer: [{ head: "الخدمات", links: ["بري", "جوي", "بحري"] },
-    { head: "الشركة", links: ["من نحن", "وظائف", "الإعلام"] },
-    { head: "قانوني", links: ["الخصوصية", "الشروط"] }],
+    { title:
+      marketingArabicOr("page-templates-copy-trade.k051", "Share the load"),
+      text:
+      marketingArabicOr("page-templates-copy-trade.k052",
+        "Tell us what, where and when.") },
+    { title:
+      marketingArabicOr("page-templates-copy-trade.k053", "We book and clear"),
+      text:
+      marketingArabicOr("page-templates-copy-trade.k054",
+        "Carrier, customs, slot.") },
+    { title:
+      marketingArabicOr("page-templates-copy-trade.k055", "Track to the door"),
+      text:
+      marketingArabicOr("page-templates-copy-trade.k056",
+        "Live, until signed for.") }],
+  rows: [{ name:
+    marketingArabicOr("page-templates-copy-trade.k057", "Jebel Ali"),
+    value: "١٬٢٤٠", delta: "+٦٪" },
+    { name: marketingArabicOr("page-templates-copy-trade.k058", "Abu Dhabi"),
+      value: "٩٨٠", delta: "+٤٪" },
+    { name: marketingArabicOr("page-templates-copy-trade.k059", "Sharjah"),
+      value: "٧٦٠", delta: "-٢٪" },
+    { name: marketingArabicOr("page-templates-copy-trade.k060", "Al Ain"),
+      value: "٣١٠", delta: "+٩٪" },
+    { name: marketingArabicOr("page-templates-copy-trade.k061", "Fujairah"),
+      value: "٢٠٥", delta: "+١٪" }],
+  footer: [{ head:
+    marketingArabicOr("page-templates-copy-trade.k062", "Services"),
+    links: [
+    marketingArabicOr("page-templates-copy-trade.k063", "Road"),
+        marketingArabicOr("page-templates-copy-trade.k064", "Air"),
+        marketingArabicOr("page-templates-copy-trade.k065", "Sea")] },
+    { head: marketingArabicOr("page-templates-copy-trade.k066", "Company"),
+      links: [
+      marketingArabicOr("page-templates-copy-trade.k067", "About"),
+            marketingArabicOr("page-templates-copy-trade.k068", "Careers"),
+            marketingArabicOr("page-templates-copy-trade.k069", "Press")] },
+    { head: marketingArabicOr("page-templates-copy-trade.k070", "Legal"),
+      links: [
+      marketingArabicOr("page-templates-copy-trade.k071", "Privacy"),
+            marketingArabicOr("page-templates-copy-trade.k072", "Terms")] }],
   form: FORM_AR,
 };

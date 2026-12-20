@@ -1,58 +1,98 @@
 import type { Bi } from "./i18n";
+import { marketingArabicOr } from "@payroll/contract";
 
 export const HERO = {
-  eyebrow: { en: "Jumeirah 1, Dubai", ar: "جميرا 1، دبي" } as Bi,
+  eyebrow: { en: "Jumeirah 1, Dubai", ar:
+    marketingArabicOr("proof-clinic-content-home.k001",
+      "Jumeirah 1, Dubai") } as Bi,
   title: {
     en: "A dentist visit that feels unhurried.",
-    ar: "زيارة أسنان بلا استعجال.",
+    ar:
+      marketingArabicOr("proof-clinic-content-home.k002",
+        "A dentist visit that feels unhurried."),
   } as Bi,
   lead: {
     en: "Clear prices, one doctor from start to finish, and "
       + "evening appointments that fit a working day.",
-    ar: "أسعار واضحة، وطبيب واحد من البداية إلى النهاية، "
-      + "ومواعيد مسائية تناسب يوم العمل.",
+    ar:
+      marketingArabicOr("proof-clinic-content-home.k003",
+        "Clear prices, one doctor from start to finish, and evening "
+        + "appointments that fit a working day."),
   } as Bi,
   trust: {
     en: "We call within two working hours to confirm.",
-    ar: "نتصل بك خلال ساعتي عمل للتأكيد.",
+    ar:
+      marketingArabicOr("proof-clinic-content-home.k004",
+        "We call within two working hours to confirm."),
   } as Bi,
 };
 
 export const FACTS: { value: Bi; label: Bi }[] = [
-  { value: { en: "9pm", ar: "9 م" },
+  { value: { en: "9pm", ar:
+    marketingArabicOr("proof-clinic-content-home.k005", "9pm") },
     label: { en: "last appointment, six days a week",
-      ar: "آخر موعد، ستة أيام في الأسبوع" } },
-  { value: { en: "1 doctor", ar: "طبيب واحد" },
+      ar:
+        marketingArabicOr("proof-clinic-content-home.k006",
+          "last appointment, six days a week") } },
+  { value: { en: "1 doctor", ar:
+    marketingArabicOr("proof-clinic-content-home.k007", "1 doctor") },
     label: { en: "from first look to final check",
-      ar: "من الفحص الأول إلى الفحص الأخير" } },
-  { value: { en: "AED 0", ar: "0 درهم" },
+      ar:
+        marketingArabicOr("proof-clinic-content-home.k008",
+          "from first look to final check") } },
+  { value: { en: "AED 0", ar:
+    marketingArabicOr("proof-clinic-content-home.k009", "AED 0") },
     label: { en: "surprises: the price is agreed first",
-      ar: "مفاجآت: نتفق على السعر أولاً" } },
+      ar:
+        marketingArabicOr("proof-clinic-content-home.k010",
+          "surprises: the price is agreed first") } },
 ];
 
 export const STEPS: { title: Bi; text: Bi }[] = [
-  { title: { en: "Tell us when", ar: "أخبرنا بالموعد" },
+  { title: { en: "Tell us when", ar:
+    marketingArabicOr("proof-clinic-content-home.k011", "Tell us when") },
     text: { en: "Pick a day and a time window. Two minutes.",
-      ar: "اختر اليوم والفترة. دقيقتان فقط." } },
-  { title: { en: "We call you", ar: "نتصل بك" },
+      ar:
+        marketingArabicOr("proof-clinic-content-home.k012",
+          "Pick a day and a time window. Two minutes.") } },
+  { title: { en: "We call you", ar:
+    marketingArabicOr("proof-clinic-content-home.k013", "We call you") },
     text: { en: "A coordinator confirms the slot and answers "
-      + "questions.", ar: "منسّقة تؤكد الموعد وتجيب عن أسئلتك." } },
-  { title: { en: "See your doctor", ar: "قابل طبيبك" },
+      + "questions.", ar:
+        marketingArabicOr("proof-clinic-content-home.k014",
+          "A coordinator confirms the slot and answers questions.") } },
+  { title: { en: "See your doctor", ar:
+    marketingArabicOr("proof-clinic-content-home.k015", "See your doctor") },
     text: { en: "A plan and a price on paper before any "
-      + "treatment.", ar: "خطة وسعر مكتوبان قبل أي علاج." } },
+      + "treatment.", ar:
+        marketingArabicOr("proof-clinic-content-home.k016",
+          "A plan and a price on paper before any treatment.") } },
 ];
 
 export const SECTION = {
-  services: { en: "What we treat", ar: "ما نعالجه" } as Bi,
+  services: { en: "What we treat", ar:
+    marketingArabicOr("proof-clinic-content-home.k017",
+      "What we treat") } as Bi,
   all: { en: "See all services and prices",
-    ar: "كل الخدمات والأسعار" } as Bi,
+    ar:
+      marketingArabicOr("proof-clinic-content-home.k018",
+        "See all services and prices") } as Bi,
   steps: { en: "How a first visit works",
-    ar: "كيف تسير الزيارة الأولى" } as Bi,
-  doctors: { en: "Meet the doctors", ar: "تعرّف على الأطباء" } as Bi,
-  visit: { en: "Find us", ar: "موقعنا" } as Bi,
-  cta: { en: "Ready when you are.", ar: "جاهزون متى شئت." } as Bi,
+    ar:
+      marketingArabicOr("proof-clinic-content-home.k019",
+        "How a first visit works") } as Bi,
+  doctors: { en: "Meet the doctors", ar:
+    marketingArabicOr("proof-clinic-content-home.k020",
+      "Meet the doctors") } as Bi,
+  visit: { en: "Find us", ar:
+    marketingArabicOr("proof-clinic-content-home.k021", "Find us") } as Bi,
+  cta: { en: "Ready when you are.", ar:
+    marketingArabicOr("proof-clinic-content-home.k022",
+      "Ready when you are.") } as Bi,
   ctaText: {
     en: "Choose a day and we will do the rest.",
-    ar: "اختر يوماً ونتولى الباقي.",
+    ar:
+      marketingArabicOr("proof-clinic-content-home.k023",
+        "Choose a day and we will do the rest."),
   } as Bi,
 };

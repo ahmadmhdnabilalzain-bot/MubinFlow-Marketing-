@@ -3,78 +3,147 @@
 // plain modern standard Arabic; the brand's own story and values are
 // shown as the designer signed them. A page text with no entry here
 // stays English, and a test lists any such text, so none slips through.
+import { marketingArabicOr } from "@payroll/contract";
 const T: Record<string, string> = {
-  "Brand guidelines": "دليل الهوية البصرية",
-  "Mark on its grid": "الشعار على شبكته", "Clear space": "المساحة الآمنة",
+  "Brand guidelines":
+    marketingArabicOr("brand-kit-guide-ar.k001", "Brand guidelines"),
+  "Mark on its grid":
+    marketingArabicOr("brand-kit-guide-ar.k002", "Mark on its grid"),
+    "Clear space":
+    marketingArabicOr("brand-kit-guide-ar.k003", "Clear space"),
   "Aa": "Aa",
-  "Edition 1": "الإصدار الأول",
+  "Edition 1": marketingArabicOr("brand-kit-guide-ar.k004", "Edition 1"),
   "The mark, the colour, the type and the rules for using them.":
-    "الشعار والألوان والخطوط وقواعد استخدامها.",
-  "Cover": "الغلاف", "The idea": "الفكرة", "The logo": "الشعار",
-  "Clear space and size": "المساحة الآمنة والحجم",
-  "Logo family": "عائلة الشعار", "Colour": "الألوان",
-  "Colour pairs": "أزواج الألوان", "Type": "الخطوط",
-  "Imagery": "الصور", "Brand device": "العنصر المميز",
-  "In use": "في الاستخدام", "Misuse": "الاستخدام الخاطئ",
-  "Checklist": "قائمة التحقق",
+    marketingArabicOr("brand-kit-guide-ar.k005",
+      "The mark, the colour, the type and the rules for using them."),
+  "Cover": marketingArabicOr("brand-kit-guide-ar.k006", "Cover"), "The idea":
+    marketingArabicOr("brand-kit-guide-ar.k007", "The idea"),
+    "The logo":
+    marketingArabicOr("brand-kit-guide-ar.k008", "The logo"),
+  "Clear space and size":
+    marketingArabicOr("brand-kit-guide-ar.k009", "Clear space and size"),
+  "Logo family": marketingArabicOr("brand-kit-guide-ar.k010", "Logo family"),
+    "Colour":
+    marketingArabicOr("brand-kit-guide-ar.k011", "Colour"),
+  "Colour pairs": marketingArabicOr("brand-kit-guide-ar.k012", "Colour pairs"),
+    "Type":
+    marketingArabicOr("brand-kit-guide-ar.k013", "Type"),
+  "Imagery": marketingArabicOr("brand-kit-guide-ar.k014", "Imagery"),
+    "Brand device":
+    marketingArabicOr("brand-kit-guide-ar.k015", "Brand device"),
+  "In use": marketingArabicOr("brand-kit-guide-ar.k016", "In use"), "Misuse":
+    marketingArabicOr("brand-kit-guide-ar.k017", "Misuse"),
+  "Checklist": marketingArabicOr("brand-kit-guide-ar.k018", "Checklist"),
   "01 The idea": "01 الفكرة", "02 The logo": "02 الشعار",
   "03 Space and size": "03 المساحة والحجم", "04 The family": "04 العائلة",
   "05 Colour": "05 الألوان", "06 Colour in use": "06 الألوان في الاستخدام",
   "07 Type": "07 الخطوط", "08 Imagery": "08 الصور",
   "09 The device": "09 العنصر المميز", "10 In use": "10 في الاستخدام",
   "11 Misuse": "11 الاستخدام الخاطئ",
-  "Our signature": "توقيعنا البصري",
-  "Reversed on ink": "معكوس على الخلفية الداكنة",
-  "Reversed on the main colour": "معكوس على اللون الرئيسي",
-  "One colour": "لون واحد", "Room to breathe": "مساحة للتنفس",
-  "One mark, five ways": "شعار واحد بخمس صيغ",
-  "The palette": "لوحة الألوان", "Pairs that read": "أزواج مقروءة",
+  "Our signature":
+    marketingArabicOr("brand-kit-guide-ar.k019", "Our signature"),
+  "Reversed on ink":
+    marketingArabicOr("brand-kit-guide-ar.k020", "Reversed on ink"),
+  "Reversed on the main colour":
+    marketingArabicOr("brand-kit-guide-ar.k021", "Reversed on the main colour"),
+  "One colour": marketingArabicOr("brand-kit-guide-ar.k022", "One colour"),
+    "Room to breathe":
+    marketingArabicOr("brand-kit-guide-ar.k023", "Room to breathe"),
+  "One mark, five ways":
+    marketingArabicOr("brand-kit-guide-ar.k024", "One mark, five ways"),
+  "The palette": marketingArabicOr("brand-kit-guide-ar.k025", "The palette"),
+    "Pairs that read":
+    marketingArabicOr("brand-kit-guide-ar.k026", "Pairs that read"),
   "AA pass": "يجتاز AA", "below AA": "دون AA",
-  "How pictures look": "شكل الصور",
-  "The mark as a pattern": "الشعار نمطًا",
-  "Repeat": "تكرار", "Crop": "اقتطاع", "Orbit": "مدار",
+  "How pictures look":
+    marketingArabicOr("brand-kit-guide-ar.k027", "How pictures look"),
+  "The mark as a pattern":
+    marketingArabicOr("brand-kit-guide-ar.k028", "The mark as a pattern"),
+  "Repeat": marketingArabicOr("brand-kit-guide-ar.k029", "Repeat"), "Crop":
+    marketingArabicOr("brand-kit-guide-ar.k030", "Crop"),
+    "Orbit":
+    marketingArabicOr("brand-kit-guide-ar.k031", "Orbit"),
   "Wrapping, tissue, backgrounds": "التغليف والورق الرقيق والخلفيات",
   "Covers and large-format; the mark bleeds off the edge":
-    "الأغلفة والأحجام الكبيرة؛ يتجاوز الشعار الحافة",
+    marketingArabicOr("brand-kit-guide-ar.k032",
+      "Covers and large-format; the mark bleeds off the edge"),
   "Banners and decks: the mark turns round a point":
-    "اللافتات والعروض: يدور الشعار حول نقطة",
-  "The system at work": "النظام في العمل",
-  "Business card, front and back": "بطاقة العمل، وجه وظهر",
-  "Avatar and app icon": "الصورة الشخصية وأيقونة التطبيق",
-  "Cover banner": "صورة الغلاف", "Letterhead": "الورق الرسمي",
-  "What not to do": "ما لا يجوز فعله",
-  "Before it goes out": "قبل النشر", "Five checks": "خمس نقاط للتحقق",
-  "The right lockup for the space": "الصيغة المناسبة للمساحة",
-  "Clear space kept on every side": "المساحة الآمنة محفوظة من كل جانب",
-  "Colours from the palette only": "ألوان اللوحة فقط",
-  "Text passes the contrast pairs": "النص يجتاز أزواج التباين",
-  "Nothing stretched, rotated or shadowed": "لا شيء ممدود أو مائل أو مظلل",
+    marketingArabicOr("brand-kit-guide-ar.k033",
+      "Banners and decks: the mark turns round a point"),
+  "The system at work":
+    marketingArabicOr("brand-kit-guide-ar.k034", "The system at work"),
+  "Business card, front and back":
+    marketingArabicOr("brand-kit-guide-ar.k035",
+      "Business card, front and back"),
+  "Avatar and app icon":
+    marketingArabicOr("brand-kit-guide-ar.k036", "Avatar and app icon"),
+  "Cover banner": marketingArabicOr("brand-kit-guide-ar.k037", "Cover banner"),
+    "Letterhead":
+    marketingArabicOr("brand-kit-guide-ar.k038", "Letterhead"),
+  "What not to do":
+    marketingArabicOr("brand-kit-guide-ar.k039", "What not to do"),
+  "Before it goes out":
+    marketingArabicOr("brand-kit-guide-ar.k040", "Before it goes out"),
+    "Five checks":
+    marketingArabicOr("brand-kit-guide-ar.k041", "Five checks"),
+  "The right lockup for the space":
+    marketingArabicOr("brand-kit-guide-ar.k042",
+      "The right lockup for the space"),
+  "Clear space kept on every side":
+    marketingArabicOr("brand-kit-guide-ar.k043",
+      "Clear space kept on every side"),
+  "Colours from the palette only":
+    marketingArabicOr("brand-kit-guide-ar.k044",
+      "Colours from the palette only"),
+  "Text passes the contrast pairs":
+    marketingArabicOr("brand-kit-guide-ar.k045",
+      "Text passes the contrast pairs"),
+  "Nothing stretched, rotated or shadowed":
+    marketingArabicOr("brand-kit-guide-ar.k046",
+      "Nothing stretched, rotated or shadowed"),
   "Trade mark registrability is for the client to check with a professional.":
-    "قابلية تسجيل العلامة التجارية يتحقق منها العميل مع مختص.",
-  "Hierarchy": "التدرج", "Heading one": "عنوان رئيسي",
-  "Heading two, a line to lead in": "عنوان فرعي يمهّد للنص",
+    marketingArabicOr("brand-kit-guide-ar.k047",
+      "Trade mark registrability is for the client to check with a "
+      + "professional."),
+  "Hierarchy": marketingArabicOr("brand-kit-guide-ar.k048", "Hierarchy"),
+    "Heading one":
+    marketingArabicOr("brand-kit-guide-ar.k049", "Heading one"),
+  "Heading two, a line to lead in":
+    marketingArabicOr("brand-kit-guide-ar.k050",
+      "Heading two, a line to lead in"),
   ["Body text sets at a comfortable measure and leaves room around it. " +
     "Contrast stays above the AA line."]: "يُضبط النص الأساسي بعرض سطر " +
     "مريح ويترك حوله مساحة، ويبقى التباين فوق حدّ AA.",
-  "Caption and label": "التعليق والوسم", "Name Surname": "الاسم الكامل",
-  "Title": "المسمى الوظيفي",
+  "Caption and label":
+    marketingArabicOr("brand-kit-guide-ar.k051", "Caption and label"),
+    "Name Surname":
+    marketingArabicOr("brand-kit-guide-ar.k052", "Name Surname"),
+  "Title": marketingArabicOr("brand-kit-guide-ar.k053", "Title"),
   "Keep the subject sharp and the ground simple":
-    "اجعل الموضوع واضحًا والخلفية بسيطة",
+    marketingArabicOr("brand-kit-guide-ar.k054",
+      "Keep the subject sharp and the ground simple"),
   "Leave room for the lockup inside its clear space":
-    "اترك مكانًا للشعار ضمن مساحته الآمنة",
+    marketingArabicOr("brand-kit-guide-ar.k055",
+      "Leave room for the lockup inside its clear space"),
   "Let the palette show up as accents, never as a filter":
-    "دع الألوان تظهر لمسات، لا فلترًا",
+    marketingArabicOr("brand-kit-guide-ar.k056",
+      "Let the palette show up as accents, never as a filter"),
   "The mark on its 100-unit grid. The dashed frame is its clear space.":
-    "الشعار على شبكته المؤلفة من 100 وحدة. الإطار المتقطع هو مساحته الآمنة.",
+    marketingArabicOr("brand-kit-guide-ar.k057",
+      "The mark on its 100-unit grid. The dashed frame is its clear "
+      + "space."),
   ["The bar shows the proportion each colour carries on a page. CMYK " +
     "values are a starting point for a printer's proof, not exact."]:
     "يبيّن الشريط نسبة كل لون في الصفحة. قيم CMYK نقطة انطلاق لبروفة " +
     "المطبعة وليست دقيقة.",
-  "Full lockup, in print": "الشعار الكامل في الطباعة",
+  "Full lockup, in print":
+    marketingArabicOr("brand-kit-guide-ar.k058", "Full lockup, in print"),
   "Full lockup on screen, true size at 1280 px":
-    "الشعار الكامل على الشاشة، بحجمه الحقيقي عند 1280 بكسل",
+    marketingArabicOr("brand-kit-guide-ar.k059",
+      "Full lockup on screen, true size at 1280 px"),
   "The mark alone, true size at 1280 px":
-    "الرمز وحده، بحجمه الحقيقي عند 1280 بكسل",
+    marketingArabicOr("brand-kit-guide-ar.k060",
+      "The mark alone, true size at 1280 px"),
   ["Use the horizontal lockup unless the space is square, or the line " +
     "must read right to left."]: "استخدم الصيغة الأفقية ما لم تكن المساحة " +
     "مربعة أو كان السطر يُقرأ من اليمين إلى اليسار.",

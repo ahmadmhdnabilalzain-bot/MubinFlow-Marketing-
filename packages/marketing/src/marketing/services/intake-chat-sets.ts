@@ -5,7 +5,7 @@
 // order in its own words, and records each answer against its field.
 import { createHash } from "node:crypto";
 import {
-  MARKETING_INTAKE_FIELDS, MarketingIntakeSet,
+  MARKETING_INTAKE_FIELDS, marketingGatePairs, MarketingIntakeSet,
   type MarketingIntakeQuestion, type MarketingIntakeService,
 } from "@payroll/contract";
 import website from "../../../../../org/intake/website.json";
@@ -41,7 +41,8 @@ export function marketingIntakeSet(service: MarketingIntakeService):
 MarketingIntakeSet {
   const held = cache.get(service);
   if (held) return held;
-  const set = MarketingIntakeSet.parse(RAW[service]);
+  const set = marketingGatePairs(`data-intake-${service}`,
+    MarketingIntakeSet.parse(RAW[service]));
   if (set.service !== service) {
     throw new Error(`org/intake/${service}.json is the set of ${
       set.service}`);

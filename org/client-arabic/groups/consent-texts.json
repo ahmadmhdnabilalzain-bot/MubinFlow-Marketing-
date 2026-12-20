@@ -1,0 +1,54 @@
+{
+  "en": {
+    "k001": "Your choice about cookies",
+    "k002": [
+      "We use cookies the site needs to work. With your agreement we ",
+      "also measure visits and show relevant adverts. Nothing else ",
+      "runs until you choose."
+    ],
+    "k003": "Accept all",
+    "k004": "Reject all",
+    "k005": "Manage choices",
+    "k006": "Cookie choices",
+    "k007": "Save my choices",
+    "k008": "Close",
+    "k009": "Accept all",
+    "k010": "Needed for the site",
+    "k011": "Keeps the site working and remembers this choice. Always on.",
+    "k012": "Measuring visits",
+    "k013": "Counts visits and pages so we can improve the site.",
+    "k014": "Adverts",
+    "k015": [
+      "Lets us measure our adverts and show you relevant ones, ",
+      "including by sending sign-up and purchase events to ",
+      "advertising platforms."
+    ],
+    "k016": "Your settings",
+    "k017": "Remembers choices such as language."
+  },
+  "ar": {
+    "k001": "خيارك بشأن ملفات تعريف الارتباط",
+    "k002": [
+      "نستخدم ملفات تعريف الارتباط اللازمة لعمل الموقع. وبموافقتك ",
+      "نقيس الزيارات ونعرض إعلانات مناسبة. لا يعمل شيء آخر حتى تختار."
+    ],
+    "k003": "قبول الكل",
+    "k004": "رفض الكل",
+    "k005": "إدارة الخيارات",
+    "k006": "خيارات ملفات تعريف الارتباط",
+    "k007": "حفظ خياراتي",
+    "k008": "إغلاق",
+    "k009": "قبول الكل",
+    "k010": "لازمة لعمل الموقع",
+    "k011": "تُبقي الموقع يعمل وتحفظ هذا الاختيار. مفعّلة دائماً.",
+    "k012": "قياس الزيارات",
+    "k013": "تحصي الزيارات والصفحات لنحسّن الموقع.",
+    "k014": "الإعلانات",
+    "k015": [
+      "تتيح لنا قياس إعلاناتنا وعرض إعلانات مناسبة لك، ومنها إرسال ",
+      "أحداث التسجيل والشراء إلى منصات الإعلان."
+    ],
+    "k016": "إعداداتك",
+    "k017": "تحفظ خيارات مثل اللغة."
+  }
+}

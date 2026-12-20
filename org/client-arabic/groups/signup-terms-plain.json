@@ -1,0 +1,28 @@
+{
+  "en": {
+    "k001": "We do the work you selected and asked for in the order chat.",
+    "k002": "The chat is kept as the record of what you selected.",
+    "k003": "It cannot be changed after you pay.",
+    "k004": "We check our delivery against it.",
+    "k005": "The price includes one minor revision.",
+    "k006": "Your feedback must be clear: name the points to change.",
+    "k007": "Anything more is a paid change order.",
+    "k008": "You pay for it before the work starts.",
+    "k009": "Payments are not refunded.",
+    "k010": "We give no credits.",
+    "k011": "Where a law gives you a right, the law applies."
+  },
+  "ar": {
+    "k001": "يُنفَّذ العمل وفق ما اخترتَه وطلبتَه في المحادثة.",
+    "k002": "تُحفظ المحادثة سجلًّا لما اخترتَه وطلبتَه.",
+    "k003": "ولا يمكن تغييرها بعد الدفع.",
+    "k004": "ونتحقق من التسليم بالرجوع إليها.",
+    "k005": "يشمل السعر مراجعة واحدة بسيطة.",
+    "k006": "يجب أن تكون ملاحظاتك واضحة: حدّد النقاط المطلوب تغييرها.",
+    "k007": "أي طلب إضافي هو أمر تغيير مدفوع.",
+    "k008": "تدفع قيمته قبل بدء العمل.",
+    "k009": "لا تُرَدّ المبالغ المدفوعة.",
+    "k010": "ولا نمنح أرصدة.",
+    "k011": "وحيثما يمنحك القانون حقًّا، يسري القانون."
+  }
+}

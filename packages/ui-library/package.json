@@ -15,6 +15,7 @@
     "gallery": "tsx scripts/gallery.mts"
   },
   "dependencies": {
+    "@payroll/contract": "workspace:*",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

@@ -49,19 +49,60 @@ function storeFiles() {
   return [ar, en];
 }
 
+/** The groups of the store: the two flat files and the group files. */
+function storeGroups() {
+  const [ar, en] = [J('org/client-arabic/ar.json'),
+    J('org/client-arabic/en.json')];
+  const out = Object.keys(ar).map((g) => [g, ar[g], en[g]]);
+  const dir = path.join(ROOT, 'org/client-arabic/groups');
+  for (const n of fs.readdirSync(dir).sort()) {
+    const f = JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8'));
+    out.push([n.replace(/\.json$/, ''), f.ar, f.en]);
+  }
+  return out;
+}
+
+/** The `{ en, ar }` pairs of a data file, by path. */
+function pairsOf(o, p = '') {
+  if (Array.isArray(o)) return o.flatMap((x, i) => pairsOf(x, `${p}[${i}]`));
+  if (!o || typeof o !== 'object') return [];
+  if ('en' in o && 'ar' in o && typeof o.ar !== 'object') {
+    return [[p, join(o.en), join(o.ar)]];
+  }
+  if (Array.isArray(o.ar) && Array.isArray(o.en)
+    && o.ar.every((x) => typeof x === 'string')) {
+    return [[p, o.en.join(' '), o.ar.join(' ')]];
+  }
+  return Object.entries(o).flatMap(([k, v]) => pairsOf(v, p ? `${p}.${k}`
+    : k));
+}
+
 function storeSection() {
-  const [ar, en] = storeFiles();
   const gated = J('org/client-arabic/gated.json').gated;
   const out = ['## A. In the gated store (org/client-arabic/)', '',
     'Run: `node tools/arabic-gate.mjs run client:<group> --job <job>`',
     'then add the group to `org/client-arabic/gated.json`.', ''];
-  for (const g of Object.keys(ar)) {
-    const n = Object.keys(ar[g]).length;
+  for (const [g, a, e] of storeGroups()) {
+    const n = Object.keys(a).length;
     out.push(`### ${g} (${n} line${n === 1 ? '' : 's'}${gated.includes(g)
       ? ', gated' : ', waiting'})`, '');
-    for (const k of Object.keys(ar[g])) {
-      out.push(pair(`${g}.${k}`, join(en[g][k]), join(ar[g][k])));
+    for (const k of Object.keys(a)) {
+      out.push(pair(`${g}.${k}`, join(e[k]), join(a[k])));
     }
+    out.push('');
+  }
+  out.push('## A2. Data files read through marketingGatePairs', '',
+    'Run: `node tools/arabic-gate.mjs run data:<name>`; the group is',
+    '`data-<name>` in gated.json. The Arabic stays in the file.', '');
+  const files = [['data-service-chats', 'org/service-chats.json'],
+    ...fs.readdirSync(path.join(ROOT, 'org/intake')).sort().map((n) => [
+      `data-intake-${n.replace(/\.json$/, '')}`, `org/intake/${n}`])];
+  for (const [g, f] of files) {
+    const rows = pairsOf(J(f));
+    out.push(`### ${g} (${rows.length} lines, waiting)`, '',
+      `Source: \`${f}\``, '');
+    for (const [p, e, a] of rows) out.push(pair(`${g}${p ? `:${p}` : ''}`,
+      e, a));
     out.push('');
   }
   return out;

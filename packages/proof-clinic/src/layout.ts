@@ -3,6 +3,7 @@ import { ADDRESS, BRAND, HOURS, LANG_SWITCH, META, NAV, PHONE,
 import { FOOTER } from "./content-pages";
 import { dirOf, hrefOf, t, type Lang, type PageId } from "./i18n";
 import { MARK } from "./art";
+import { marketingArabicOr } from "@payroll/contract";
 
 const other = (l: Lang): Lang => (l === "en" ? "ar" : "en");
 
@@ -46,7 +47,8 @@ function header(page: PageId, lang: Lang): string {
 <a class="lang" href="${hrefOf(page, other(lang))}"
  hreflang="${other(lang)}" lang="${other(lang)}">
 ${t(LANG_SWITCH, lang)}</a>
-<nav class="nav" aria-label="${lang === "ar" ? "التنقل" : "Main"}">
+<nav class="nav" aria-label="${lang === "ar" ?
+  marketingArabicOr("proof-clinic-layout.k001", "Main") : "Main"}">
 ${links}</nav></div></header>`;
 }
 

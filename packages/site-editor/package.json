@@ -12,6 +12,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@payroll/contract": "workspace:*",
     "@payroll/marketing-site-shaders": "workspace:*"
   },
   "devDependencies": {

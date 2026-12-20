@@ -1,0 +1,30 @@
+{
+  "en": {
+    "k001": "Say it once",
+    "k002": "The same clause, edited.",
+    "k003": "Draft as received",
+    "k004": "As we would write it",
+    "k005": "An invented clause, shown to illustrate the method.",
+    "k006": "The Supplier shall, ",
+    "k007": "subject to the foregoing and ",
+    "k008": [
+      "without prejudice to any other right or remedy available to ",
+      "the Buyer, "
+    ],
+    "k009": "The supplier delivers the goods on the delivery date."
+  },
+  "ar": {
+    "k001": "قلها مرة واحدة",
+    "k002": "البند نفسه، بعد التحرير.",
+    "k003": "المسودة كما وردت",
+    "k004": "كما كنا سنكتبه",
+    "k005": "بند افتراضي يُعرض لتوضيح الأسلوب.",
+    "k006": "يلتزم المورّد، ",
+    "k007": [
+      "مع مراعاة ما تقدّم ودون الإخلال بأي حق أو تعويض آخر يكون ",
+      "متاحاً للمشتري، "
+    ],
+    "k008": "ببذل العناية المعقولة ",
+    "k009": "يسلّم المورّد البضاعة في تاريخ التسليم."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "en": {
+    "k001": "Services and prices",
+    "k002": [
+      "Every price is a starting price and is confirmed in writing ",
+      "before treatment."
+    ],
+    "k003": "From AED",
+    "k004": "min",
+    "k005": "Book a visit",
+    "k006": "Four dentists, one standard",
+    "k007": [
+      "You see the same doctor each time. Here is who does what, and ",
+      "the languages they speak."
+    ],
+    "k008": "Speaks",
+    "k009": "Book with a doctor",
+    "k010": "Book a visit",
+    "k011": "No payment now. We call within two working hours to confirm.",
+    "k012": "Prefer to talk? Call",
+    "k013": "Demonstration site: nothing is sent.",
+    "k014": "An invented clinic for a design proof. Not a real practice.",
+    "k015": "Skip to content"
+  },
+  "ar": {
+    "k001": "الخدمات والأسعار",
+    "k002": "كل سعر هو سعر البداية، ويُؤكَّد كتابةً قبل العلاج.",
+    "k003": "ابتداءً من",
+    "k004": "دقيقة",
+    "k005": "احجز موعدك",
+    "k006": "أربعة أطباء، معيار واحد",
+    "k007": [
+      "ترى الطبيب نفسه في كل مرة. هذا ما يتقنه كل واحد منهم واللغات ",
+      "التي يتحدثها."
+    ],
+    "k008": "اللغات",
+    "k009": "احجز مع طبيب",
+    "k010": "احجز موعدك",
+    "k011": "لا دفع الآن. نتصل بك خلال ساعتي عمل للتأكيد.",
+    "k012": "تفضّل الاتصال؟",
+    "k013": "موقع تجريبي: لا يُرسل شيء.",
+    "k014": "عيادة مُتخيَّلة لإثبات تصميم. ليست عيادة حقيقية.",
+    "k015": "تخطَّ إلى المحتوى"
+  }
+}

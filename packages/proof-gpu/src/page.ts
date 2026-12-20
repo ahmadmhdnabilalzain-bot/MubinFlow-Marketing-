@@ -3,6 +3,7 @@
 // ?lang=ar; /ar/ is the same page rendered as Arabic from the start.
 import { posterSvg } from "../../site-runtime/src/gpu/poster";
 import { DICT, DIR, type Lang } from "./content";
+import { marketingArabicOr } from "@payroll/contract";
 
 export const ARABIC_FONTS = [
   "ibm-plex-sans-arabic-arabic-600-normal.woff2",
@@ -35,7 +36,8 @@ function header(l: Lang, prefix: string): string {
   const ol = l === "en" ? "ar" : "en";
   return `<header class="top"><a class="brand" href="#top">` +
     `<b ${t(l, "brand")}</b><span ${t(l, "brand_sub")}</span></a>` +
-    `<nav class="nav" aria-label="${l === "en" ? "Main" : "الرئيسية"}">` +
+    `<nav class="nav" aria-label="${l === "en" ? "Main" :
+      marketingArabicOr("proof-gpu-page.k001", "Main")}">` +
     ["process", "basis", "services", "contact"].map((k) =>
       `<a href="#${k}" ${t(l, "nav_" + k)}</a>`).join("") +
     `<a class="lang" href="${other}" hreflang="${ol}" lang="${ol}" ` +

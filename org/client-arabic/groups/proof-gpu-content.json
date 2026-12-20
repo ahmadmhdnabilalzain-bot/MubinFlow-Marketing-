@@ -1,0 +1,179 @@
+{
+  "en": {
+    "k001": "Nuqta Water Engineering: where the sea becomes water",
+    "k002": [
+      "Seawater reverse-osmosis plants for the Gulf, engineered from ",
+      "the intake channel to the brine return."
+    ],
+    "k003": "Skip to the content",
+    "k004": "Nuqta",
+    "k005": "Water Engineering",
+    "k006": "How a plant works",
+    "k007": "Design basis",
+    "k008": "Services",
+    "k009": "Contact",
+    "k010": "Seawater desalination engineering",
+    "k011": "Where the sea becomes water.",
+    "k012": [
+      "Nuqta engineers seawater reverse-osmosis plants for the Gulf, ",
+      "from the intake channel to the brine return."
+    ],
+    "k013": "Book a plant review",
+    "k014": "See how a plant works",
+    "k015": "Salt: held back at the membrane",
+    "k016": "Fresh water: passes through",
+    "k017": [
+      "An animated picture of the process. Particles of seawater ",
+      "flow towards a membrane. Salt, in amber, is held back and ",
+      "slides away as brine. Fresh water, in cyan, passes through ",
+      "and runs on. Moving the pointer pushes the particles aside."
+    ],
+    "k018": "Drawn with WebGPU compute, {n} particles",
+    "k019": "Drawn with WebGL2, {n} particles",
+    "k020": "Still picture, no animation",
+    "k021": "Pause animation",
+    "k022": "Resume animation",
+    "k023": "From intake to brine return",
+    "k024": "Four stages, each designed so the next one has less to do.",
+    "k025": "Intake",
+    "k026": [
+      "An open or beach-well intake, screened so shells, sand and ",
+      "weed stay out of the plant."
+    ],
+    "k027": "Pre-treatment",
+    "k028": [
+      "Filtration and dosing prepare the water, so the membranes ",
+      "stay clean and last longer."
+    ],
+    "k029": "Membrane",
+    "k030": [
+      "High pressure pushes water through the membrane. The salt ",
+      "stays behind in a concentrated stream."
+    ],
+    "k031": "Brine return",
+    "k032": [
+      "The concentrate is diluted and returned away from the intake, ",
+      "so the sea is not asked to take it twice."
+    ],
+    "k033": "Design basis",
+    "k034": [
+      "Typical ranges for seawater reverse osmosis, for orientation ",
+      "only. They are not a guarantee or a quotation."
+    ],
+    "k035": "40 to 50 %",
+    "k036": "of the intake leaves as fresh water",
+    "k037": "3 to 4 kWh",
+    "k038": "of energy for each cubic metre, in a modern plant",
+    "k039": "of the salt held back by a seawater membrane",
+    "k040": "What we do",
+    "k041": "Feasibility and pilot",
+    "k042": [
+      "Site, water source and demand, tested on a small pilot before ",
+      "a large decision."
+    ],
+    "k043": "Detailed design",
+    "k044": [
+      "Process, hydraulics and layout drawn so the plant can be ",
+      "built, run and maintained."
+    ],
+    "k045": "Commissioning support",
+    "k046": "Engineers on site from first water to steady running.",
+    "k047": "Book a plant review",
+    "k048": [
+      "Tell us the site, the daily volume and the water source. We ",
+      "reply in writing."
+    ],
+    "k049": "Email the engineering team",
+    "k050": [
+      "Nuqta Water Engineering is an invented company; this is a ",
+      "demonstration site."
+    ],
+    "k051": "That page is not here.",
+    "k052": "The address may have changed. The home page has the way in.",
+    "k053": "Back to the home page"
+  },
+  "ar": {
+    "k001": "نقطة للهندسة المائية: حيث يصبح البحر ماءً",
+    "k002": [
+      "محطات تحلية مياه البحر بالتناضح العكسي للخليج، مصمَّمة من ",
+      "قناة السحب حتى تصريف المحلول الملحي."
+    ],
+    "k003": "انتقل إلى المحتوى",
+    "k004": "نقطة",
+    "k005": "للهندسة المائية",
+    "k006": "كيف تعمل المحطة",
+    "k007": "أساس التصميم",
+    "k008": "الخدمات",
+    "k009": "تواصل معنا",
+    "k010": "هندسة تحلية مياه البحر",
+    "k011": "حيث يصبح البحر ماءً.",
+    "k012": [
+      "تصمّم نقطة محطات تحلية مياه البحر بالتناضح العكسي في الخليج، ",
+      "من قناة السحب حتى تصريف المحلول الملحي."
+    ],
+    "k013": "احجز مراجعة للمحطة",
+    "k014": "اكتشف كيف تعمل المحطة",
+    "k015": "الملح: يُحجَز عند الغشاء",
+    "k016": "الماء العذب: يعبر الغشاء",
+    "k017": [
+      "صورة متحركة للعملية. جسيمات مياه البحر تتدفق نحو غشاء. الملح، ",
+      "بلون العنبر، يُحجَز وينزلق بعيدًا مع المحلول الملحي. والماء ",
+      "العذب، بالسماوي، يعبر ويواصل طريقه. تحريك المؤشر يدفع ",
+      "الجسيمات جانبًا."
+    ],
+    "k018": "مرسومة بحوسبة ⁨WebGPU⁩، {n} جسيم",
+    "k019": "مرسومة بـ ⁨WebGL⁩ الإصدار ٢، {n} جسيم",
+    "k020": "صورة ثابتة، بلا حركة",
+    "k021": "أوقف الحركة",
+    "k022": "استأنف الحركة",
+    "k023": "من السحب إلى تصريف المحلول الملحي",
+    "k024": "أربع مراحل، كل مرحلة مصمَّمة ليكون على التي تليها عمل أقل.",
+    "k025": "السحب",
+    "k026": [
+      "مأخذ مفتوح أو آبار شاطئية، مع حجز الأصداف والرمل والأعشاب ",
+      "خارج المحطة."
+    ],
+    "k027": "المعالجة الأولية",
+    "k028": "الترشيح والجرعات يهيئان الماء، فتبقى الأغشية نظيفة وتدوم أطول.",
+    "k029": "الغشاء",
+    "k030": [
+      "الضغط العالي يدفع الماء عبر الغشاء، ويبقى الملح خلفه في تيار ",
+      "مركّز."
+    ],
+    "k031": "تصريف المحلول الملحي",
+    "k032": [
+      "يُخفَّف المركّز ويُعاد بعيدًا عن المأخذ، فلا يُطلب من البحر ",
+      "أن يستقبله مرتين."
+    ],
+    "k033": "أساس التصميم",
+    "k034": [
+      "نطاقات معتادة للتناضح العكسي لمياه البحر، للاسترشاد فقط. وهي ",
+      "ليست ضمانًا ولا عرض سعر."
+    ],
+    "k035": "٤٠ إلى ٥٠٪",
+    "k036": "من مياه السحب تخرج ماءً عذبًا",
+    "k037": "٣ إلى ٤ كيلوواط ساعة",
+    "k038": "من الطاقة لكل متر مكعب في محطة حديثة",
+    "k039": "من الملح يحجزه غشاء مياه البحر",
+    "k040": "ماذا نفعل",
+    "k041": "الجدوى والتجربة الرائدة",
+    "k042": [
+      "الموقع ومصدر الماء والطلب، تُختبر في تجربة صغيرة قبل قرار ",
+      "كبير."
+    ],
+    "k043": "التصميم التفصيلي",
+    "k044": [
+      "العملية والهيدروليكا والتخطيط، مرسومة ليمكن بناء المحطة ",
+      "وتشغيلها وصيانتها."
+    ],
+    "k045": "دعم التشغيل التجريبي",
+    "k046": "مهندسون في الموقع من أول ماء حتى التشغيل المستقر.",
+    "k047": "احجز مراجعة للمحطة",
+    "k048": "أخبرنا بالموقع والكمية اليومية ومصدر الماء. نردّ كتابةً.",
+    "k049": "راسل الفريق الهندسي",
+    "k050": "نقطة للهندسة المائية شركة مُختلَقة؛ وهذا موقع تجريبي.",
+    "k051": "هذه الصفحة غير موجودة.",
+    "k052": "ربما تغيّر العنوان. الصفحة الرئيسية فيها الطريق.",
+    "k053": "العودة إلى الصفحة الرئيسية"
+  }
+}

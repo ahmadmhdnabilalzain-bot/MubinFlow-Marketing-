@@ -2,6 +2,7 @@
 // (LEDGER 4qu). Plain words about the client's own work: no
 // technology words, never "AI". Read by the server (to build a push)
 // and by the bell and the opt-in (to say the same things on screen).
+import { marketingArabicOr } from "@payroll/contract";
 export type NotifyLang = "en" | "ar";
 
 export const KINDS = ["concepts-ready", "question-waiting",
@@ -47,28 +48,63 @@ const EN: Table = {
 };
 
 const AR: Table = {
-  "concepts-ready": { title: "تصاميمك جاهزة",
-    body: "ألقِ نظرة واختر التصميم الذي يعجبك.", path: "/client/waiting",
+  "concepts-ready": { title:
+    marketingArabicOr("lib-notify-words.k001", "Your concepts are ready"),
+    body:
+      marketingArabicOr("lib-notify-words.k002",
+        "Have a look and pick the one you like."),
+      path: "/client/waiting",
     job: (j) => `/client/job/${j}/concepts` },
-  "question-waiting": { title: "نحتاج إجابة واحدة منك",
-    body: "هناك سؤال ينتظرك حتى يستمر العمل.", path: "/client/questions" },
-  "brief-to-approve": { title: "ملخص مشروعك جاهز للاعتماد",
-    body: "اقرأه وأكّد، ثم نبدأ العمل.", path: "/client/brief" },
-  "round-done": { title: "اكتملت جولة التعديلات",
-    body: "اطّلع على ما تغيّر وأخبرنا إن كان مناسباً.",
+  "question-waiting": { title:
+    marketingArabicOr("lib-notify-words.k003", "We need one answer from you"),
+    body:
+      marketingArabicOr("lib-notify-words.k004",
+        "A question is waiting so your work can go on."),
+      path: "/client/questions" },
+  "brief-to-approve": { title:
+    marketingArabicOr("lib-notify-words.k005",
+      "Your brief is ready to approve"),
+    body:
+      marketingArabicOr("lib-notify-words.k006",
+        "Read it and confirm, and we will begin."),
+      path: "/client/brief" },
+  "round-done": { title:
+    marketingArabicOr("lib-notify-words.k007", "Your round of changes is done"),
+    body:
+      marketingArabicOr("lib-notify-words.k008",
+        "See what changed and tell us if it is right."),
     path: "/client/orders" },
-  "site-delivered": { title: "موقعك جاهز للتحميل",
-    body: "يصلك ملفاً مضغوطاً مع خطوات بسيطة لنشره.",
+  "site-delivered": { title:
+    marketingArabicOr("lib-notify-words.k009",
+      "Your website is ready to download"),
+    body:
+      marketingArabicOr("lib-notify-words.k010",
+        "It comes as a zip with simple steps to put it online."),
     path: "/client/orders" },
-  "site-live": { title: "موقعك أصبح مباشراً",
-    body: "الموقع متاح الآن للجميع. تفضّل بزيارته.",
+  "site-live": { title:
+    marketingArabicOr("lib-notify-words.k011", "Your website is live"),
+    body:
+      marketingArabicOr("lib-notify-words.k012",
+        "It is now public. Take a look."),
     path: "/client/orders" },
-  "reminder": { title: "تذكير بسيط",
-    body: "ما زال هناك أمر ينتظرك.", path: "/client" },
-  "issue-asked": { title: "أخبرنا ما الذي لا يناسبك",
-    body: "نودّ أن نعرف بالضبط ما هي المشكلة.", path: "/client/chat" },
-  "new-message": { title: "لديك رسالة جديدة",
-    body: "فريقك كتب إليك.", path: "/client/chat" },
+  "reminder": { title:
+    marketingArabicOr("lib-notify-words.k013", "A small reminder"),
+    body:
+      marketingArabicOr("lib-notify-words.k014",
+        "Something is still waiting for you."),
+      path: "/client" },
+  "issue-asked": { title:
+    marketingArabicOr("lib-notify-words.k015", "Tell us what is not right"),
+    body:
+      marketingArabicOr("lib-notify-words.k016",
+        "We would like to hear exactly what the issue is."),
+      path: "/client/chat" },
+  "new-message": { title:
+    marketingArabicOr("lib-notify-words.k017", "You have a new message"),
+    body:
+      marketingArabicOr("lib-notify-words.k018",
+        "Your team has written to you."),
+      path: "/client/chat" },
 };
 
 const TABLES: Record<NotifyLang, Table> = { en: EN, ar: AR };
@@ -108,12 +144,22 @@ const UI = {
     unsupported: "This browser cannot show notifications.",
     bell: "Notifications", none: "Nothing new.", read: "Mark all read",
     unread: (n: number) => `${n} unread` },
-  ar: { ask: "أخبرني عندما يحتاج أمر إلى انتباهي",
-    on: "الإشعارات مفعّلة", off: "تفعيل الإشعارات",
-    wait: "جارٍ التفعيل...", denied: "الإشعارات محظورة في هذا المتصفح. "
-      + "اسمح بها من إعدادات الموقع.",
-    unsupported: "هذا المتصفح لا يعرض الإشعارات.",
-    bell: "الإشعارات", none: "لا جديد.", read: "تعليم الكل كمقروء",
+  ar: { ask:
+    marketingArabicOr("lib-notify-words.k019",
+      "Tell me when something needs me"),
+    on: marketingArabicOr("lib-notify-words.k020", "Notifications are on"), off:
+      marketingArabicOr("lib-notify-words.k021", "Turn on notifications"),
+    wait: marketingArabicOr("lib-notify-words.k022", "Turning on..."), denied:
+      marketingArabicOr("lib-notify-words.k023",
+        "Notifications are blocked in this browser. Allow them in the "
+        + "site settings."),
+    unsupported:
+      marketingArabicOr("lib-notify-words.k024",
+        "This browser cannot show notifications."),
+    bell: marketingArabicOr("lib-notify-words.k025", "Notifications"), none:
+      marketingArabicOr("lib-notify-words.k026", "Nothing new."),
+      read:
+      marketingArabicOr("lib-notify-words.k027", "Mark all read"),
     unread: (n: number) => `${n} غير مقروء` },
 } as const;
 

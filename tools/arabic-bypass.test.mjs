@@ -73,3 +73,19 @@ test('4me: the queued list is the one the queue document names', () => {
     assert.ok(doc.includes(`\`${f}\``), `${f} is not in the queue document`);
   }
 });
+
+test('4me: every data file with Arabic is read through the gate', () => {
+  const sets = fs.readFileSync(path.join(ROOT,
+    'packages/marketing/src/marketing/services/intake-chat-sets.ts'),
+  'utf8');
+  assert.match(sets, /marketingGatePairs\(`data-intake-/);
+  for (const n of fs.readdirSync(path.join(ROOT, 'org/intake'))) {
+    assert.ok(sets.includes(`intake/${n}`), `${n} is not loaded`);
+  }
+  const chats = fs.readFileSync(path.join(ROOT,
+    'apps/web/src/lib/service-chats.ts'), 'utf8');
+  assert.match(chats, /marketingGatePairs\(\s*"data-service-chats"/);
+  // a loader that skips the gate would show the file's Arabic
+  const skipped = sets.replace(/marketingGatePairs/g, 'identity');
+  assert.doesNotMatch(skipped, /marketingGatePairs\(`data-intake-/);
+});

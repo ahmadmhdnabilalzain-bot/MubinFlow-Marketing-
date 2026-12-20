@@ -10,6 +10,7 @@
     "judge": "tsx ../site-judge/src/cli.ts dist --out .cache/judgement"
   },
   "dependencies": {
+    "@payroll/contract": "workspace:*",
     "@payroll/marketing-site-runtime": "workspace:*"
   },
   "devDependencies": {

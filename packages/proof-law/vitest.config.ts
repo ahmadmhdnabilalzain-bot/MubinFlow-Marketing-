@@ -1,4 +1,6 @@
 import { defineConfig } from "vitest/config";
 
-export default defineConfig({ test: { testTimeout: 90000,
+export default defineConfig({ test: {
+    env: { MARKETING_ARABIC_TEST_SHOW: "1" },
+    testTimeout: 90000,
   hookTimeout: 30000 } });

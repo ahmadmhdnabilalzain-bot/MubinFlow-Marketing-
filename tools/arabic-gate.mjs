@@ -12,7 +12,9 @@
 //   node tools/arabic-gate.mjs run <subject> --job INT-w-arabic
 //        --jobs-root <dir> [--out dir] [--log file] [--apply yes]
 //        [--brand name]   (the brand kept in Latin letters, LEDGER 4pu)
-// Subjects: a guide id, `common`, `plain`, `messages:<file>:<prefix>`
+// Subjects: `data:<name>` (a file read through marketingGatePairs:
+// service-chats or intake-<service>), a guide id, `common`, `plain`,
+// `messages:<file>:<prefix>`
 // (the strings of an apps/web messages file under a key prefix), or
 // `client:<group>` (a group of org/client-arabic/, the client-facing
 // Arabic that code reads; its record is filed in org/client-arabic/
@@ -57,13 +59,33 @@ export function messageLines(arFile, enFile, prefix) {
   return out;
 }
 
+/** The `{ en, ar }` pairs of a data file as lines named by their path. */
+export function dataPairs(o, p = "") {
+  const j = (v) => (Array.isArray(v) ? v.join(" ") : v);
+  if (Array.isArray(o)) {
+    return o.flatMap((x, i) => dataPairs(x, `${p}[${i}]`));
+  }
+  if (!o || typeof o !== "object") return [];
+  const str = (v) => typeof v === "string" || (Array.isArray(v)
+    && v.every((x) => typeof x === "string"));
+  if (str(o.ar) && str(o.en)) return [{ id: p, ar: j(o.ar), en: j(o.en) }];
+  return Object.entries(o).flatMap(([k, v]) => dataPairs(v, `${p}.${k}`));
+}
+
 export async function linesOf(subject) {
   const dc = await import(SRC("packages/domain-connect/src/index.ts"));
   if (subject === "common") return dc.marketingCommonArabicLines();
   if (subject === "plain") return dc.marketingPlainArabicLines();
   const g = dc.MARKETING_GUIDES.find((x) => x.id === subject);
   if (g) return dc.marketingGuideArabicLines(g);
-  const cg = /^client:([a-z-]+)$/.exec(subject ?? "");
+  const dg = /^data:(service-chats|intake-[a-z-]+)$/.exec(subject ?? "");
+  if (dg) {
+    const f = dg[1] === "service-chats" ? "org/service-chats.json"
+      : `org/intake/${dg[1].slice(7)}.json`;
+    return dataPairs(JSON.parse(fs.readFileSync(path.join(ROOT, f),
+      "utf8")), `data.${dg[1]}`);
+  }
+  const cg = /^client:([a-z0-9-]+)$/.exec(subject ?? "");
   if (cg) {
     const st = await import(SRC(
       "packages/contract/src/marketing-client-arabic.ts"));
@@ -141,7 +163,7 @@ async function run(subject, f) {
   });
   const out = f.out ?? (subject.startsWith("messages:")
     ? path.join(ROOT, "apps/web/src/messages/arabic-records")
-    : subject.startsWith("client:") ? CLIENT_RECORDS : RECORDS);
+    : /^(client|data):/.test(subject) ? CLIENT_RECORDS : RECORDS);
   fs.mkdirSync(out, { recursive: true });
   const file = path.join(out, `${subject.replace(/[^a-z0-9.-]+/gi, "_")}.json`);
   fs.writeFileSync(file, gate.marketingArabicRecordJson(r.record));
@@ -158,7 +180,7 @@ async function run(subject, f) {
   // run starts from them, and the held record is never served.
   if (f.apply === "yes" && changed.length > 0) {
     if (subject.startsWith("messages:")) applyMessages(changed);
-    else if (subject.startsWith("client:")) {
+    else if (/^(client|data):/.test(subject)) {
       console.log("  client lines: set the changed lines in "
         + "org/client-arabic/ar.json by hand (they wrap at 80)");
     } else applyAll(lines, changed);

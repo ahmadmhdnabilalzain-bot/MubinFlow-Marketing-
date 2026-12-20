@@ -17,5 +17,8 @@
     "esbuild": "0.28.2",
     "playwright-core": "1.63.0",
     "tsx": "4.23.15"
+  },
+  "dependencies": {
+    "@payroll/contract": "workspace:*"
   }
 }

@@ -15,6 +15,7 @@ import {
   marketingData,
 } from "./marketing-product-ids";
 import { MarketingRegulatedAnswer } from "./marketing-product-regulated";
+import { marketingArabicOr } from "./marketing-client-arabic";
 
 const ARABIC = /[؀-ۿ]/;
 const arabic = text(1, 200).refine((v) => ARABIC.test(v),
@@ -165,41 +166,70 @@ type SetupChoice = { value: string; en: string; ar: string };
 export const MARKETING_SETUP_SETTINGS = [
   { id: "offers", default: "no",
     legend: { en: "Prices or special offers in the campaign",
-      ar: "الأسعار أو العروض الخاصة في الحملة" },
+      ar:
+        marketingArabicOr("contract-marketing-product-client.k001",
+          "Prices or special offers in the campaign") },
     choices: [
-      { value: "yes", en: "Yes, show them", ar: "نعم، تُعرض" },
-      { value: "no", en: "No, leave them out", ar: "لا، لا تُعرض" },
+      { value: "yes", en: "Yes, show them", ar:
+        marketingArabicOr("contract-marketing-product-client.k002",
+          "Yes, show them") },
+      { value: "no", en: "No, leave them out", ar:
+        marketingArabicOr("contract-marketing-product-client.k003",
+          "No, leave them out") },
     ] },
   { id: "leads", default: "platform",
     legend: { en: "Where interested people are sent",
-      ar: "وجهة المهتمين" },
+      ar:
+        marketingArabicOr("contract-marketing-product-client.k004",
+          "Where interested people are sent") },
     choices: [
-      { value: "whatsapp", en: "My WhatsApp", ar: "واتساب الخاص بي" },
+      { value: "whatsapp", en: "My WhatsApp", ar:
+        marketingArabicOr("contract-marketing-product-client.k005",
+          "My WhatsApp") },
       { value: "platform", en: "Messages kept on the platform",
-        ar: "الرسائل على المنصة نفسها" },
+        ar:
+          marketingArabicOr("contract-marketing-product-client.k006",
+            "Messages kept on the platform") },
     ] },
   { id: "focus", default: "uae",
-    legend: { en: "Where to focus", ar: "نطاق الاستهداف" },
+    legend: { en: "Where to focus", ar:
+      marketingArabicOr("contract-marketing-product-client.k007",
+        "Where to focus") },
     choices: [
       { value: "emirate", en: "The emirate of my trade licence",
-        ar: "الإمارة المذكورة في رخصتي التجارية" },
+        ar:
+          marketingArabicOr("contract-marketing-product-client.k008",
+            "The emirate of my trade licence") },
       { value: "uae", en: "The whole UAE",
-        ar: "دولة الإمارات العربية المتحدة كاملة" },
+        ar:
+          marketingArabicOr("contract-marketing-product-client.k009",
+            "The whole UAE") },
     ] },
   { id: "messages", default: "client",
-    legend: { en: "Messages", ar: "الرسائل" },
+    legend: { en: "Messages", ar:
+      marketingArabicOr("contract-marketing-product-client.k010", "Messages") },
     choices: [
       { value: "agency", en: "The agency replies",
-        ar: "تتولى الوكالة الرد" },
-      { value: "client", en: "I reply", ar: "أتولى الرد بنفسي" },
+        ar:
+          marketingArabicOr("contract-marketing-product-client.k011",
+            "The agency replies") },
+      { value: "client", en: "I reply", ar:
+        marketingArabicOr("contract-marketing-product-client.k012",
+          "I reply") },
     ] },
   { id: "comments", default: "client",
     legend: { en: "Comments from the audience",
-      ar: "تعليقات الجمهور" },
+      ar:
+        marketingArabicOr("contract-marketing-product-client.k013",
+          "Comments from the audience") },
     choices: [
       { value: "agency", en: "The agency replies",
-        ar: "تتولى الوكالة الرد" },
-      { value: "client", en: "I reply", ar: "أتولى الرد بنفسي" },
+        ar:
+          marketingArabicOr("contract-marketing-product-client.k014",
+            "The agency replies") },
+      { value: "client", en: "I reply", ar:
+        marketingArabicOr("contract-marketing-product-client.k015",
+          "I reply") },
     ] },
 ] as const satisfies readonly {
   id: string; default: string; legend: { en: string; ar: string };
@@ -314,21 +344,39 @@ export const MARKETING_SETUP_ITEMS: readonly {
   line: MarketingAccessLine; en: string; ar: string;
 }[] = [
   { line: "pages-and-profiles", en: "Pages and profiles",
-    ar: "الصفحات والحسابات" },
+    ar:
+      marketingArabicOr("contract-marketing-product-client.k016",
+        "Pages and profiles") },
   { line: "advertising-accounts", en: "Advertising accounts",
-    ar: "الحسابات الإعلانية" },
+    ar:
+      marketingArabicOr("contract-marketing-product-client.k017",
+        "Advertising accounts") },
   { line: "analytics-and-tags", en: "Analytics and tags",
-    ar: "التحليلات والوسوم" },
+    ar:
+      marketingArabicOr("contract-marketing-product-client.k018",
+        "Analytics and tags") },
   { line: "search-console", en: "Search console",
-    ar: "أداة بحث الموقع" },
+    ar:
+      marketingArabicOr("contract-marketing-product-client.k019",
+        "Search console") },
   { line: "website-and-domain", en: "Website and domain",
-    ar: "الموقع الإلكتروني والنطاق" },
+    ar:
+      marketingArabicOr("contract-marketing-product-client.k020",
+        "Website and domain") },
   { line: "store-and-product-feed", en: "Store and product feed",
-    ar: "المتجر وقائمة المنتجات" },
+    ar:
+      marketingArabicOr("contract-marketing-product-client.k021",
+        "Store and product feed") },
   { line: "customer-list-and-email", en: "Customer list and email",
-    ar: "قائمة العملاء والبريد الإلكتروني" },
+    ar:
+      marketingArabicOr("contract-marketing-product-client.k022",
+        "Customer list and email") },
   { line: "crm-and-messaging", en: "CRM and messaging platforms",
-    ar: "أنظمة إدارة العملاء ومنصات المراسلة" },
+    ar:
+      marketingArabicOr("contract-marketing-product-client.k023",
+        "CRM and messaging platforms") },
   { line: "brand-files", en: "The brand's own files",
-    ar: "ملفات العلامة التجارية" },
+    ar:
+      marketingArabicOr("contract-marketing-product-client.k024",
+        "The brand's own files") },
 ];

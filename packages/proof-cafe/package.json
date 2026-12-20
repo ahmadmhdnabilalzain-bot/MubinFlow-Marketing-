@@ -10,6 +10,7 @@
     "judge": "pnpm --filter ./packages/site-judge judge"
   },
   "dependencies": {
+    "@payroll/contract": "workspace:*",
     "@payroll/marketing-site-runtime": "workspace:*",
     "three": "0.187.0"
   },

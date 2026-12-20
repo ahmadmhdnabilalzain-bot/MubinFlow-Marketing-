@@ -1,6 +1,7 @@
 // All words on the site, once, in English and Arabic. The pages are
 // built from this one source. The Arabic is drafted for layout and
 // has not been checked by a native reader (LEDGER 4cx).
+import { marketingArabicOr } from "@payroll/contract";
 export type Lang = "en" | "ar";
 export type Page = "home" | "menu" | "visit";
 
@@ -145,107 +146,240 @@ const en: Copy = {
 };
 
 const ar: Copy = {
-  dir: "rtl", brand: "إمبر وغاف", tagline: "محمصة قهوة، القوز",
-  skip: "انتقل إلى المحتوى", switchTo: "English",
-  nav: { home: "الرئيسية", menu: "القائمة", visit: "زيارتنا" },
-  titles: { home: "إمبر وغاف: محمصة قهوة في دبي",
-    menu: "القائمة والبن | إمبر وغاف",
-    visit: "زوروا المحمصة | إمبر وغاف" },
+  dir: "rtl", brand:
+    marketingArabicOr("proof-cafe-content.k001", "Ember & Ghaf"),
+    tagline:
+    marketingArabicOr("proof-cafe-content.k002", "Coffee roasters, Al Quoz"),
+  skip: marketingArabicOr("proof-cafe-content.k003", "Skip to content"),
+    switchTo: "English",
+  nav: { home: marketingArabicOr("proof-cafe-content.k004", "Home"), menu:
+    marketingArabicOr("proof-cafe-content.k005", "Menu"),
+    visit:
+    marketingArabicOr("proof-cafe-content.k006", "Visit") },
+  titles: { home:
+    marketingArabicOr("proof-cafe-content.k007",
+      "Ember & Ghaf: coffee roasters in Dubai"),
+    menu:
+      marketingArabicOr("proof-cafe-content.k008",
+        "Menu and beans | Ember & Ghaf"),
+    visit:
+      marketingArabicOr("proof-cafe-content.k009",
+        "Visit the roastery | Ember & Ghaf") },
   descriptions: {
-    home: "قهوة مختصة بدفعات صغيرة، محمصة في القوز بدبي.",
-    menu: "إسبريسو وقهوة مفلترة وبن كامل من بار إمبر وغاف.",
-    visit: "اعثروا على المحمصة في القوز وخططوا لزيارتكم." },
+    home:
+      marketingArabicOr("proof-cafe-content.k010",
+        "Small-batch specialty coffee, roasted in Al Quoz, Dubai."),
+    menu:
+      marketingArabicOr("proof-cafe-content.k011",
+        "Espresso, filter and whole beans from the Ember & Ghaf bar."),
+    visit:
+      marketingArabicOr("proof-cafe-content.k012",
+        "Find the roastery in Al Quoz and plan your visit.") },
   home: {
-    eyebrow: "نحمّص في القوز كل يوم ثلاثاء",
-    h1: "قهوة تحمل طعم المكان الذي نبتت فيه.",
-    lead: "ثلاث تحميصات بدفعات صغيرة من مزارع زرناها، " +
-      "نحمّصها في دبي ونعبّئها خلال أسبوع.",
-    cta: "شاهدوا القائمة والبن",
-    posterAlt: "كيس قهوة من الورق الكرافت عليه شعار إمبر وغاف",
-    hint: "حرّكوا المؤشر لإضاءة الكيس.",
-    craftH: "كيف نحمّص",
+    eyebrow:
+      marketingArabicOr("proof-cafe-content.k013",
+        "Roasted in Al Quoz, every Tuesday"),
+    h1:
+      marketingArabicOr("proof-cafe-content.k014",
+        "Coffee that tastes of the place it grew."),
+    lead:
+      marketingArabicOr("proof-cafe-content.k015",
+        "Three small-batch roasts from farms we have visited, roasted in "
+        + "Dubai and packed within the week."),
+    cta: marketingArabicOr("proof-cafe-content.k016", "See the menu and beans"),
+    posterAlt:
+      marketingArabicOr("proof-cafe-content.k017",
+        "A kraft coffee bag with the Ember and Ghaf label"),
+    hint:
+      marketingArabicOr("proof-cafe-content.k018",
+        "Move your pointer to light the bag."),
+    craftH: marketingArabicOr("proof-cafe-content.k019", "How we roast"),
     craft: [
-      { h: "نشتري مباشرة", p: "ندفع للمزارع فوق سعر السوق، ونخبركم " +
-        "بالدفعة والارتفاع وموسم الحصاد." },
-      { h: "تحميص خفيف", p: "دفعات من ستين كيلوغراماً بمنحنى يدوي، " +
-        "نوقفها قبل أن تفوح رائحة الدخان." },
-      { h: "تعبئة طازجة", p: "نغلق الأكياس بصمام أحادي الاتجاه " +
-        "خلال يوم من التحميص." }],
-    stats: [{ n: 3, label: "تحميصات على البار" },
-      { n: 14, label: "مزرعة زرناها" },
-      { n: 7, label: "أيام من المحمصة إلى الكيس" }],
-    visitH: "تعالوا واستنشقوها",
-    visitP: "بار المحمصة مفتوح ستة أيام في الأسبوع، " +
-      "ومعه مقعد خشبي بجانب المحمصة.",
-    visitCta: "خططوا لزيارتكم",
+      { h: marketingArabicOr("proof-cafe-content.k020", "Buy direct"), p:
+        marketingArabicOr("proof-cafe-content.k021",
+          "We pay farms above market and tell you the lot, the altitude "
+          + "and the harvest.") },
+      { h: marketingArabicOr("proof-cafe-content.k022", "Roast light"), p:
+        marketingArabicOr("proof-cafe-content.k023",
+          "Sixty-kilo batches, profiled by hand, stopped before the bean "
+          + "tastes of smoke.") },
+      { h: marketingArabicOr("proof-cafe-content.k024", "Pack fresh"), p:
+        marketingArabicOr("proof-cafe-content.k025",
+          "Bags are sealed with a one-way valve within a day of roasting.") }],
+    stats: [{ n: 3, label:
+      marketingArabicOr("proof-cafe-content.k026", "roasts on the bar") },
+      { n: 14, label:
+        marketingArabicOr("proof-cafe-content.k027", "farms we have visited") },
+      { n: 7, label:
+        marketingArabicOr("proof-cafe-content.k028",
+          "days from roaster to bag") }],
+    visitH: marketingArabicOr("proof-cafe-content.k029", "Come and smell it"),
+    visitP:
+      marketingArabicOr("proof-cafe-content.k030",
+        "The roastery bar is open six days a week, with a bench seat by "
+        + "the roaster."),
+    visitCta: marketingArabicOr("proof-cafe-content.k031", "Plan your visit"),
   },
   story: {
-    originEyebrow: "اقلبوا الكيس",
-    originH: "غوجي، إثيوبيا",
-    originLine: "إمبر رقم 2، تحميص خفيف",
-    originRows: [["الارتفاع", "2,100 م"], ["المعالجة", "مغسولة"],
-      ["الحصاد", "نوفمبر"], ["زيارات المزرعة", "ثلاث"]],
-    roastEyebrow: "إحدى عشرة دقيقة",
-    roastH: "نوقفها قبل أن يفوح الدخان.",
-    roastP: "لكل تحميصة منحنى نكتبه بأيدينا. هذه تنتهي مبكراً، " +
-      "فيبقى الياسمين.",
-    roastMarks: [["4:10", "تصفرّ الحبوب"], ["9:40", "الفرقعة الأولى"],
-      ["11:20", "الإنزال عند 204 درجات"]],
-    curveAlt: "منحنى تحميص: ترتفع الحرارة بحدة ثم تستقر نحو " +
-      "الإنزال عند الدقيقة الحادية عشرة والعشرين ثانية.",
+    originEyebrow:
+      marketingArabicOr("proof-cafe-content.k032", "Turn the bag over"),
+    originH: marketingArabicOr("proof-cafe-content.k033", "Guji, Ethiopia"),
+    originLine:
+      marketingArabicOr("proof-cafe-content.k034", "Ember No. 2, light roast"),
+    originRows: [[marketingArabicOr("proof-cafe-content.k035", "Altitude"),
+      marketingArabicOr("proof-cafe-content.k036",
+        "2,100 m")], [
+      marketingArabicOr("proof-cafe-content.k037", "Process"),
+            marketingArabicOr("proof-cafe-content.k038", "Washed")],
+      [marketingArabicOr("proof-cafe-content.k039", "Harvest"),
+        marketingArabicOr("proof-cafe-content.k040",
+          "November")], [
+        marketingArabicOr("proof-cafe-content.k041", "Farm visits"),
+                marketingArabicOr("proof-cafe-content.k042", "Three")]],
+    roastEyebrow:
+      marketingArabicOr("proof-cafe-content.k043", "Eleven minutes"),
+    roastH:
+      marketingArabicOr("proof-cafe-content.k044", "Stopped before the smoke."),
+    roastP:
+      marketingArabicOr("proof-cafe-content.k045",
+        "Every roast follows a curve we write by hand. This one drops "
+        + "early, so the jasmine stays."),
+    roastMarks: [["4:10",
+      marketingArabicOr("proof-cafe-content.k046",
+        "Beans turn yellow")], ["9:40",
+      marketingArabicOr("proof-cafe-content.k047", "First crack")],
+      ["11:20",
+        marketingArabicOr("proof-cafe-content.k048", "Drop at 204 degrees")]],
+    curveAlt:
+      marketingArabicOr("proof-cafe-content.k049",
+        "A roast curve: temperature climbs steeply, then flattens "
+        + "towards the drop at eleven minutes twenty."),
   },
   menu: {
-    h1: "القائمة والبن",
-    lead: "الأسعار بالدرهم وتشمل ضريبة القيمة المضافة.",
-    filters: { all: "الكل", espresso: "إسبريسو", filter: "مفلترة",
-      cold: "باردة" },
-    drinksH: "على البار", beansH: "بن كامل، 250 غراماً",
-    roast: "التحميص", currency: "درهم",
+    h1: marketingArabicOr("proof-cafe-content.k050", "Menu and beans"),
+    lead:
+      marketingArabicOr("proof-cafe-content.k051",
+        "Prices are in dirhams and include VAT."),
+    filters: { all: marketingArabicOr("proof-cafe-content.k052", "All"),
+      espresso:
+      marketingArabicOr("proof-cafe-content.k053", "Espresso"),
+      filter:
+      marketingArabicOr("proof-cafe-content.k054", "Filter"),
+      cold: marketingArabicOr("proof-cafe-content.k055", "Cold") },
+    drinksH: marketingArabicOr("proof-cafe-content.k056", "On the bar"), beansH:
+      marketingArabicOr("proof-cafe-content.k057", "Whole beans, 250 g"),
+    roast: marketingArabicOr("proof-cafe-content.k058", "Roast"), currency:
+      marketingArabicOr("proof-cafe-content.k059", "AED"),
     drinks: [
-      { kind: "espresso", name: "إسبريسو", note: "خليط غاف، " +
-        "كاكاو داكن وتمر", price: 14 },
-      { kind: "espresso", name: "فلات وايت", note: "جرعة مزدوجة " +
-        "وحليب ناعم", price: 18 },
-      { kind: "espresso", name: "كورتادو", note: "أجزاء متساوية " +
-        "من الإسبريسو والحليب", price: 17 },
-      { kind: "filter", name: "في 60", note: "أصل واحد لليوم، " +
-        "يُحضّر عند الطلب", price: 24 },
-      { kind: "filter", name: "قهوة مفلترة", note: "صافية " +
-        "وحلوة، والتعبئة الثانية بستة دراهم", price: 16 },
-      { kind: "cold", name: "كولد برو", note: "منقوعة ثماني " +
-        "عشرة ساعة، تُقدَّم على الثلج", price: 20 },
-      { kind: "cold", name: "إسبريسو تونك", note: "حمضيات " +
-        "وتونك وجرعة طويلة", price: 22 }],
+      { kind: "espresso", name:
+        marketingArabicOr("proof-cafe-content.k060", "Espresso"),
+        note:
+        marketingArabicOr("proof-cafe-content.k061",
+          "Ghaf Blend, dark cocoa and dates"),
+        price: 14 },
+      { kind: "espresso", name:
+        marketingArabicOr("proof-cafe-content.k062", "Flat white"),
+        note:
+        marketingArabicOr("proof-cafe-content.k063",
+          "Double shot, silky milk"),
+        price: 18 },
+      { kind: "espresso", name:
+        marketingArabicOr("proof-cafe-content.k064", "Cortado"),
+        note:
+        marketingArabicOr("proof-cafe-content.k065",
+          "Equal parts espresso and milk"),
+        price: 17 },
+      { kind: "filter", name:
+        marketingArabicOr("proof-cafe-content.k066", "V60"),
+        note:
+        marketingArabicOr("proof-cafe-content.k067",
+          "Single origin of the day, brewed to order"),
+        price: 24 },
+      { kind: "filter", name:
+        marketingArabicOr("proof-cafe-content.k068", "Batch brew"),
+        note:
+        marketingArabicOr("proof-cafe-content.k069",
+          "Clean and sweet, refills 6 dirhams"),
+        price: 16 },
+      { kind: "cold", name:
+        marketingArabicOr("proof-cafe-content.k070", "Cold brew"),
+        note:
+        marketingArabicOr("proof-cafe-content.k071",
+          "Steeped for eighteen hours, over ice"),
+        price: 20 },
+      { kind: "cold", name:
+        marketingArabicOr("proof-cafe-content.k072", "Espresso tonic"),
+        note:
+        marketingArabicOr("proof-cafe-content.k073",
+          "Citrus, tonic and a long shot"),
+        price: 22 }],
     beans: [
-      { name: "خليط غاف", origin: "البرازيل وكولومبيا",
-        notes: "كاكاو داكن، تمر، لوز محمص", roast: 3 },
-      { name: "إمبر رقم 2", origin: "إثيوبيا، غوجي",
-        notes: "ياسمين، خوخ، شاي أسود", roast: 1 },
-      { name: "عسل السدر", origin: "كينيا، نيري",
-        notes: "كشمش أسود، عسل، ليمون أخضر", roast: 2 }],
+      { name: marketingArabicOr("proof-cafe-content.k074", "Ghaf Blend"),
+        origin:
+        marketingArabicOr("proof-cafe-content.k075", "Brazil and Colombia"),
+        notes:
+          marketingArabicOr("proof-cafe-content.k076",
+            "Dark cocoa, dates, toasted almond"),
+          roast: 3 },
+      { name: marketingArabicOr("proof-cafe-content.k077", "Ember No. 2"),
+        origin:
+        marketingArabicOr("proof-cafe-content.k078", "Ethiopia, Guji"),
+        notes:
+          marketingArabicOr("proof-cafe-content.k079",
+            "Jasmine, peach, black tea"),
+          roast: 1 },
+      { name: marketingArabicOr("proof-cafe-content.k080", "Sidr Honey"),
+        origin:
+        marketingArabicOr("proof-cafe-content.k081", "Kenya, Nyeri"),
+        notes:
+          marketingArabicOr("proof-cafe-content.k082",
+            "Blackcurrant, honey, lime"),
+          roast: 2 }],
   },
   visit: {
-    h1: "زوروا المحمصة",
-    lead: "نحن بين المستودعات. اتبعوا الرائحة.",
-    cta: "احصلوا على الاتجاهات",
-    addressH: "العنوان",
-    address: ["وحدة 14، شارع المستودعات", "القوز الصناعية 3",
-      "دبي، الإمارات العربية المتحدة"],
-    hoursH: "ساعات العمل",
-    hours: [["من السبت إلى الخميس", "7:00 إلى 19:00"],
-      ["الجمعة", "13:00 إلى 21:00"]],
-    notesH: "معلومات مفيدة",
-    notes: ["مواقف مجانية أمام الوحدة.",
-      "أيام التحميص: الثلاثاء وصباح الجمعة.",
-      "نرحب بالكلاب المربوطة على الشرفة."],
-    mapAlt: "خريطة مبسطة: شارع المستودعات يمتد من شارع الشيخ زايد " +
-      "إلى المحمصة المعلّمة بجمرة.",
+    h1: marketingArabicOr("proof-cafe-content.k083", "Visit the roastery"),
+    lead:
+      marketingArabicOr("proof-cafe-content.k084",
+        "Find us between the warehouses. Follow the smell."),
+    cta: marketingArabicOr("proof-cafe-content.k085", "Get directions"),
+    addressH: marketingArabicOr("proof-cafe-content.k086", "Address"),
+    address: [
+      marketingArabicOr("proof-cafe-content.k087", "Unit 14, Warehouse Row"),
+            marketingArabicOr("proof-cafe-content.k088",
+              "Al Quoz Industrial 3"),
+      marketingArabicOr("proof-cafe-content.k089",
+        "Dubai, United Arab Emirates")],
+    hoursH: marketingArabicOr("proof-cafe-content.k090", "Opening hours"),
+    hours: [[
+      marketingArabicOr("proof-cafe-content.k091", "Saturday to Thursday"),
+            marketingArabicOr("proof-cafe-content.k092", "7:00 to 19:00")],
+      [marketingArabicOr("proof-cafe-content.k093", "Friday"),
+        marketingArabicOr("proof-cafe-content.k094", "13:00 to 21:00")]],
+    notesH: marketingArabicOr("proof-cafe-content.k095", "Good to know"),
+    notes: [
+      marketingArabicOr("proof-cafe-content.k096",
+        "Free parking in front of the unit."),
+      marketingArabicOr("proof-cafe-content.k097",
+        "Roasting days are Tuesday and Friday morning."),
+      marketingArabicOr("proof-cafe-content.k098",
+        "Dogs on leads are welcome on the terrace.")],
+    mapAlt:
+      marketingArabicOr("proof-cafe-content.k099",
+        "A simple map: Warehouse Row runs from Sheikh Zayed Road to the "
+        + "roastery, which is marked with an ember."),
   },
-  notFound: { h1: "هذه الصفحة ذهبت إلى المحمصة.",
-    p: "العنوان غير صحيح أو انتقلت الصفحة. " +
-      "القائمة والمحمصة على بعد نقرة واحدة.",
-    back: "العودة إلى الصفحة الرئيسية" },
-  footer: "إمبر وغاف نشاط تجاري متخيَّل صُنع لبناء تجريبي.",
+  notFound: { h1:
+    marketingArabicOr("proof-cafe-content.k100",
+      "This page has gone to the roaster."),
+    p:
+      marketingArabicOr("proof-cafe-content.k101",
+        "The address is wrong or the page has moved. The menu and the "
+        + "roastery are one tap away."),
+    back:
+      marketingArabicOr("proof-cafe-content.k102", "Back to the home page") },
+  footer:
+    marketingArabicOr("proof-cafe-content.k103",
+      "Ember & Ghaf is an invented business made for a proof build."),
 };
 
 export const COPY: Record<Lang, Copy> = { en, ar };

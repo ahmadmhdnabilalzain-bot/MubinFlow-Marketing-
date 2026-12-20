@@ -1,4 +1,5 @@
 import type { MarketingCopy } from "./types";
+import { marketingArabicOr } from "@payroll/contract";
 
 export const AI_EN: MarketingCopy = {
   brand: "Rafeeq", city: "Dubai",
@@ -54,54 +55,145 @@ export const AI_EN: MarketingCopy = {
 };
 
 export const AI_AR: MarketingCopy = {
-  brand: "رفيق", city: "دبي",
-  nav: ["المنتج", "الوكلاء", "الأسعار", "التوثيق"],
-  eyebrow: "مساعد ذكي لفرق الإمارات",
+  brand: marketingArabicOr("page-templates-copy-ai.k001", "Rafeeq"), city:
+    marketingArabicOr("page-templates-copy-ai.k002", "Dubai"),
+  nav: [marketingArabicOr("page-templates-copy-ai.k003", "Product"),
+    marketingArabicOr("page-templates-copy-ai.k004", "Agents"),
+    marketingArabicOr("page-templates-copy-ai.k005", "Pricing"),
+        marketingArabicOr("page-templates-copy-ai.k006", "Docs")],
+  eyebrow:
+    marketingArabicOr("page-templates-copy-ai.k007",
+      "AI assistant for UAE teams"),
   title: "مساعد يجيب عملاءك بالعربية والإنجليزية",
-  lead: "يقرأ رفيق سياساتك ويجيب على واتساب والمحادثة المباشرة "
-    + "ويحيل إلى موظف حين يلزم.",
-  cta: "ابدأ مجاناً", cta2: "شاهد عرضاً",
-  proof: "يجيب في أقل من أربع ثوانٍ",
+  lead:
+    marketingArabicOr("page-templates-copy-ai.k008",
+      "Rafeeq reads your policies, answers on WhatsApp and web chat, and "
+      + "hands over to a person when it should."),
+  cta: marketingArabicOr("page-templates-copy-ai.k009", "Start free"), cta2:
+    marketingArabicOr("page-templates-copy-ai.k010", "Watch a demo"),
+  proof:
+    marketingArabicOr("page-templates-copy-ai.k011",
+      "Answers in under four seconds"),
   features: [
-    { title: "إجابات موثقة", text: "ردود تستند إلى مستنداتك "
-      + "ولا تخمّن." },
+    { title:
+      marketingArabicOr("page-templates-copy-ai.k012", "Grounded answers"),
+      text:
+      marketingArabicOr("page-templates-copy-ai.k013",
+        "Replies cite your own documents, never guesses.") },
     { title: "العربية أولاً", text: "الفصحى والإنجليزية في "
       + "محادثة واحدة." },
-    { title: "تحويل إلى موظف", text: "تنتقل الحالات الصعبة إلى "
-      + "فريقك مع كامل المحادثة." },
-    { title: "خاص بطبيعته", text: "تبقى بياناتك في منطقة "
-      + "الإمارات." }],
-  stats: [{ value: "<٤ ث", label: "حتى أول إجابة" },
-    { value: "٨٢٪", label: "تُحل دون موظف" },
-    { value: "٢", label: "لغتان في محادثة" },
-    { value: "الإمارات", label: "منطقة البيانات" }],
+    { title: marketingArabicOr("page-templates-copy-ai.k014", "Human handover"),
+      text:
+      marketingArabicOr("page-templates-copy-ai.k015",
+        "Hard cases go to your team with the full thread.") },
+    { title:
+      marketingArabicOr("page-templates-copy-ai.k016", "Private by default"),
+      text:
+      marketingArabicOr("page-templates-copy-ai.k017",
+        "Your data stays in the UAE region.") }],
+  stats: [{ value: marketingArabicOr("page-templates-copy-ai.k018", "<4 s"),
+    label:
+    marketingArabicOr("page-templates-copy-ai.k019", "to first answer") },
+    { value: "٨٢٪", label:
+      marketingArabicOr("page-templates-copy-ai.k020",
+        "resolved without a person") },
+    { value: "٢", label:
+      marketingArabicOr("page-templates-copy-ai.k021",
+        "languages, one thread") },
+    { value: marketingArabicOr("page-templates-copy-ai.k022", "UAE"), label:
+      marketingArabicOr("page-templates-copy-ai.k023", "data region") }],
   quotes: [
-    { text: "نصف طلباتنا تُغلق قبل أن يفتحها موظف.",
-      name: "سارة ل.", role: "رئيسة الدعم" },
-    { text: "يذكر صفحة السياسة، فنثق بالإجابة.",
-      name: "خالد ر.", role: "الامتثال" }],
+    { text:
+      marketingArabicOr("page-templates-copy-ai.k024",
+        "Half our tickets now close before an agent opens them."),
+      name: marketingArabicOr("page-templates-copy-ai.k025", "Sara L."), role:
+        marketingArabicOr("page-templates-copy-ai.k026", "Head of support") },
+    { text:
+      marketingArabicOr("page-templates-copy-ai.k027",
+        "It cites the policy page, so we trust the answer."),
+      name: marketingArabicOr("page-templates-copy-ai.k028", "Khalid R."), role:
+        marketingArabicOr("page-templates-copy-ai.k029", "Compliance") }],
   faq: [
-    { q: "أي القنوات تعمل؟", a: "واتساب للأعمال والمحادثة "
-      + "المباشرة والبريد." },
-    { q: "أين تُخزَّن البيانات؟", a: "في منطقة الإمارات افتراضياً." }],
+    { q:
+      marketingArabicOr("page-templates-copy-ai.k030", "Which channels work?"),
+      a:
+      marketingArabicOr("page-templates-copy-ai.k031",
+        "WhatsApp Business, web chat and email.") },
+    { q:
+      marketingArabicOr("page-templates-copy-ai.k032", "Where is data stored?"),
+      a:
+      marketingArabicOr("page-templates-copy-ai.k033",
+        "In a UAE region by default.") }],
   plans: [
-    { name: "البداية", price: "٠ د.إ", note: "للتجربة",
-      points: ["٥٠٠ إجابة", "قناة واحدة", "دعم بالبريد"] },
-    { name: "الفريق", price: "١٬٤٠٠ د.إ", note: "شهرياً",
-      points: ["١٠٬٠٠٠ إجابة", "كل القنوات", "صندوق التحويل"] },
-    { name: "التوسع", price: "تواصل معنا", note: "حسب الطلب",
-      points: ["تسعير بالحجم", "مدير مخصص", "جلسات مراجعة"] }],
+    { name: marketingArabicOr("page-templates-copy-ai.k034", "Starter"), price:
+      marketingArabicOr("page-templates-copy-ai.k035", "AED 0"),
+      note:
+      marketingArabicOr("page-templates-copy-ai.k036", "to begin"),
+      points: [marketingArabicOr("page-templates-copy-ai.k037", "500 answers"),
+        marketingArabicOr("page-templates-copy-ai.k038", "One channel"),
+                marketingArabicOr("page-templates-copy-ai.k039",
+                  "Email support")] },
+    { name: marketingArabicOr("page-templates-copy-ai.k040", "Team"), price:
+      marketingArabicOr("page-templates-copy-ai.k041", "AED 1,400"),
+      note:
+      marketingArabicOr("page-templates-copy-ai.k042", "per month"),
+      points: [
+        marketingArabicOr("page-templates-copy-ai.k043", "10,000 answers"),
+                marketingArabicOr("page-templates-copy-ai.k044",
+                  "All channels"),
+                marketingArabicOr("page-templates-copy-ai.k045",
+                  "Handover inbox")] },
+    { name: marketingArabicOr("page-templates-copy-ai.k046", "Scale"), price:
+      marketingArabicOr("page-templates-copy-ai.k047", "Talk to us"),
+      note:
+      marketingArabicOr("page-templates-copy-ai.k048", "custom"),
+      points: [
+        marketingArabicOr("page-templates-copy-ai.k049", "Volume pricing"),
+                marketingArabicOr("page-templates-copy-ai.k050",
+                  "Named manager"),
+                marketingArabicOr("page-templates-copy-ai.k051",
+                  "Review sessions")] }],
   steps: [
-    { title: "أضف مستنداتك", text: "ارفع السياسات أو اربطها." },
-    { title: "اربط قناة", text: "واتساب أو محادثة الموقع." },
-    { title: "راجع وأطلق", text: "جرّب ثم شغّل." }],
-  rows: [{ name: "محلولة", value: "٨٬٢١٤", delta: "+١١٪" },
-    { name: "محوّلة", value: "١٬٦٩٠", delta: "-٤٪" },
+    { title:
+      marketingArabicOr("page-templates-copy-ai.k052", "Add your documents"),
+      text:
+      marketingArabicOr("page-templates-copy-ai.k053",
+        "Upload or link policies.") },
+    { title:
+      marketingArabicOr("page-templates-copy-ai.k054", "Connect a channel"),
+      text:
+      marketingArabicOr("page-templates-copy-ai.k055",
+        "WhatsApp or web chat.") },
+    { title:
+      marketingArabicOr("page-templates-copy-ai.k056", "Review and go live"),
+      text:
+      marketingArabicOr("page-templates-copy-ai.k057",
+        "Test, then switch on.") }],
+  rows: [{ name: marketingArabicOr("page-templates-copy-ai.k058", "Resolved"),
+    value: "٨٬٢١٤", delta: "+١١٪" },
+    { name: marketingArabicOr("page-templates-copy-ai.k059", "Handed over"),
+      value: "١٬٦٩٠", delta: "-٤٪" },
     { name: "محادثات عربية", value: "٥٬١٠٢", delta: "+١٧٪" },
     { name: "محادثات إنجليزية", value: "٤٬٨٠٢", delta: "+٦٪" }],
-  footer: [{ head: "المنتج", links: ["الوكلاء", "القنوات", "الأسعار"] },
-    { head: "الشركة", links: ["من نحن", "الأمان", "تواصل"] },
-    { head: "قانوني", links: ["الخصوصية", "الشروط"] }],
-  form: { name: "اسمك", email: "بريد العمل",
-    message: "ما الذي تريد أن يجيب عنه؟", send: "اطلب عرضاً" },
+  footer: [{ head: marketingArabicOr("page-templates-copy-ai.k060", "Product"),
+    links: [
+    marketingArabicOr("page-templates-copy-ai.k061", "Agents"),
+        marketingArabicOr("page-templates-copy-ai.k062", "Channels"),
+        marketingArabicOr("page-templates-copy-ai.k063", "Pricing")] },
+    { head: marketingArabicOr("page-templates-copy-ai.k064", "Company"),
+      links: [
+      marketingArabicOr("page-templates-copy-ai.k065", "About"),
+            marketingArabicOr("page-templates-copy-ai.k066", "Security"),
+            marketingArabicOr("page-templates-copy-ai.k067", "Contact")] },
+    { head: marketingArabicOr("page-templates-copy-ai.k068", "Legal"), links: [
+      marketingArabicOr("page-templates-copy-ai.k069", "Privacy"),
+            marketingArabicOr("page-templates-copy-ai.k070", "Terms")] }],
+  form: { name: marketingArabicOr("page-templates-copy-ai.k071", "Your name"),
+    email:
+    marketingArabicOr("page-templates-copy-ai.k072", "Work email"),
+    message:
+      marketingArabicOr("page-templates-copy-ai.k073",
+        "What would you like it to answer?"),
+      send:
+      marketingArabicOr("page-templates-copy-ai.k074", "Request a demo") },
 };

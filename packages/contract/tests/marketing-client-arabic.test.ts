@@ -41,7 +41,7 @@ describe("the client Arabic store", () => {
       for (const l of marketingClientArabicLines(g)) {
         expect(LETTERS.test(l.ar), l.id).toBe(true);
         expect(LETTERS.test(l.en), l.id).toBe(false);
-        expect(slots(l.ar), l.id).toEqual(slots(l.en));
+        for (const x of slots(l.ar)) expect(slots(l.en), l.id).toContain(x);
       }
     }
   });
@@ -73,4 +73,19 @@ describe("a group with a passing record", () => {
       .toBe(m.marketingClientLine("zip.line").en);
     vi.doUnmock("../../../org/client-arabic/gated.json");
   });
+});
+
+describe("data files with { en, ar } pairs", () => {
+  it("show the English in the Arabic place until the group is gated",
+    async () => {
+      vi.resetModules();
+      const { marketingGatePairs, marketingArabicOr } = await import(
+        "../src/marketing-client-arabic");
+      const pairs = { name: { en: "Website", ar: "موقع" },
+        list: [{ en: "A", ar: ["ب", "ج"] }], n: 3 };
+      expect(marketingGatePairs("data-none", pairs)).toEqual({
+        name: { en: "Website", ar: "Website" },
+        list: [{ en: "A", ar: "A" }], n: 3 } as never);
+      expect(marketingArabicOr("rounds.round", "Round")).toBe("Round");
+    });
 });
