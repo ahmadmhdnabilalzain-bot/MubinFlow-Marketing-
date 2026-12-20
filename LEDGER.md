@@ -7720,3 +7720,47 @@ The owner's words are in
   sub-sessions on their own machines (Sonnet), each on its own branch,
   not to in-session workers on the lead's machine; the lead's machine
   keeps integration and review only.
+- **4rd** (2026-12-20) Owner: "yea it should not require. operation of
+  the app should be fully automated and senior agents in the
+  organization chart should approve stuff depending on the matter
+  itself. agents should act like a real company rather than having one
+  way workflow." Rule: 4qz is confirmed (no person confirms a live
+  check). Every approval inside an order is made by the senior agent
+  the org chart names for that matter (creative, copy, brand, build,
+  quality, money, client), with escalation to the next senior seat on
+  doubt or disagreement; agents consult each other as a company does,
+  not one fixed line of steps.
+- **4re** (2026-12-20) Owner: "once they start the service and share
+  their documents and request and the agent gets all the information
+  needed, a payment should happen prior even doing the concepts.
+  otherwise clients might take our concepts and apply them somewhere
+  else." Rule: the client pays the full amount once the intake is
+  complete (documents shared, brief confirmed) and before any concept
+  is made; no concept work starts on an unpaid order.
+- **4rf** (2026-12-20) Owner: "yea we can do another 5 concepts. and
+  btw concepts should be totally different from each other, so its not
+  a matter of just changing the layout or font or colors, it should be
+  literally totally different." Rule: the five concepts differ in idea,
+  story, structure and visual world, not in layout, font or colour
+  alone; a set that does not is remade. If the client likes none, one
+  more set of five is made, not counted as a revision round.
+- **4rg** (2026-12-20) Owner: "client goes silent after paying then we
+  make it clear in the terms and conditions that after a month their
+  request will be not valid and there is no refund and the case is
+  closed so they have to make a new order. if they get silent before
+  making the payment then its fine. however, we send reminders in both
+  cases every 24 hours once on their registered email which they
+  signed up with." Rule: a client silent on a step that needs them gets
+  one reminder every 24 hours to their sign-up email, before and after
+  payment. Thirty days of silence after payment closes the order, with
+  no refund; a new order is needed. The terms state this.
+- **4rh** (2026-12-20) Owner: "formal arabic always unless a client
+  asked for something specific like gulf or anything else". Rule: all
+  Arabic we write (app, messages, deliverables) is formal Modern
+  Standard Arabic, unless the client asks for a dialect.
+- **4ri** (2026-12-20) Owner: "all will be available, we wont launch
+  partially". Rule: every service of the module launches together; no
+  partial launch.
+- **4rj** (2026-12-20) Owner: "telr? who said telr? we use stripe
+  only". Rule: Stripe is the only payment provider; any other provider
+  code goes.
