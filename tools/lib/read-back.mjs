@@ -114,7 +114,11 @@ export function taskOf(order) {
     + 'the account manager. Restate the client\'s signed brief on one '
     + `plain page (under ${MAX_WORDS} words) in English and in Modern `
     + 'Standard Arabic, then list its facts. Use only the text given. '
-    + 'Name every colour hex and every product. Answer with JSON only: '
+    + 'Name every colour hex and every product, each group as one compact '
+    + 'line of names only (for example "Coming soon: A, B, C."), and '
+    + 'restate each amendment in one short sentence, so every name fits '
+    + 'the word limit; count the words before you answer. '
+    + 'Answer with JSON only: '
     + '{"summary":{"en":"","ar":""},"facts":{"languages":["en","ar"],'
     + '"colours":["RRGGBB"],"brandKind":"","deliverableCount":0,'
     + '"launchDate":null,"live":[],"coming":[]}}',
