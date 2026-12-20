@@ -45,3 +45,6 @@ export { physics2d as marketingStudioPhysics2d } from './families/physics2d';
 export { probeLottie as marketingStudioLottieProbe,
   renderLottie as marketingStudioLottieRender } from './lottie';
 export { flowDiagram as marketingStudioFlowDiagram } from './families/diagram';
+  probeRive as marketingStudioProbeRive,
+  renderRive as marketingStudioRenderRive,
+} from './rive';
