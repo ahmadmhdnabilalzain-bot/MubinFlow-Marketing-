@@ -138,6 +138,9 @@
     root.className = 'wrap';
     view.appendChild(root);
     fn(root);
+    var calm = (cur === 'home' || cur === 'concepts' || cur === 'signin') ? 1
+      : (innerWidth < 700 ? .35 : .7);
+    if (window.MFScene) MFScene.set({ calm: calm });
     document.title = MF.t(cur === 'signin' ? 'si.send' : 'nav.' + (cur === 'progress' ? 'job' : cur)) + ' · MubinFlow - Marketing';
     chrome();
     requestAnimationFrame(function () {
