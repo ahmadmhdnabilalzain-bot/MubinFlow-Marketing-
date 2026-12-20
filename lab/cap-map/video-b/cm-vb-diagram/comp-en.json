@@ -1,0 +1,109 @@
+{
+  "title": "Flow diagram proof en",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 120
+  },
+  "safe": {
+    "top": 269,
+    "bottom": 672,
+    "left": 65,
+    "right": 65
+  },
+  "fonts": [
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 400,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSans-Regular.woff2"
+    },
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 700,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSans-Bold.woff2"
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 400,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSansArabic-Regular.woff2",
+      "scale": 1.17
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 700,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSansArabic-Bold.woff2",
+      "scale": 1.17
+    }
+  ],
+  "sources": [
+    {
+      "id": "scene",
+      "kind": "photograph",
+      "path": "../../../../packages/studio/assets/media/skyline.jpg"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "under",
+      "clips": [
+        {
+          "id": "under",
+          "component": "picture",
+          "from": 0,
+          "to": 119,
+          "layer": 0,
+          "props": {
+            "source": "scene",
+            "push": 1.04
+          }
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "clips": [
+        {
+          "id": "flow",
+          "component": "flow-diagram",
+          "from": 0,
+          "to": 119,
+          "layer": 5,
+          "props": {
+            "cols": 2,
+            "delay": 6,
+            "stepFrames": 16,
+            "dots": 2,
+            "steps": [
+              {
+                "text": "Customer enquires",
+                "lang": "en"
+              },
+              {
+                "text": "Slot offered",
+                "lang": "en"
+              },
+              {
+                "text": "Deposit paid",
+                "lang": "en"
+              },
+              {
+                "text": "Booking confirmed",
+                "lang": "en"
+              },
+              {
+                "text": "Reminder sent",
+                "lang": "en"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "cues": []
+}
