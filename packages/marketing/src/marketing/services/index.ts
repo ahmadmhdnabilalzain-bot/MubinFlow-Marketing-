@@ -3,6 +3,7 @@ export * from "./meter";
 export * from "./billing";
 export { marketingCreateOrderIn } from "./billing-order";
 export * from "./billing-renewal";
+export * from "./month";
 export * from "./settings";
 export * from "./sync";
 export * from "./arabic";

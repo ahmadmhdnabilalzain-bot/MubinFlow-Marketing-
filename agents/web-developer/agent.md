@@ -271,13 +271,13 @@ tools:
       required:[type,spec],additionalProperties: false},{type: object,
       properties:{type:{type: string,const: boost},post: *s27,platform:
       &s36 {type: string,enum:[meta-ads,tiktok-ads,google-ads,linkedin-ads,
-      snapchat-ads,x-ads]},amount: *s31,days:{type: integer,minimum: 1,maximum:
-      90}},required:[type,post,platform,amount,days],additionalProperties:
-      false},{type: object,properties:{type:{type: string,const: activate},
-      campaign: *s27,total: *s31},required:[type,campaign,total],
+      snapchat-ads,x-ads,pinterest-ads]},amount: *s31,days:{type: integer,
+      minimum: 1,maximum: 90}},required:[type,post,platform,amount,days],
       additionalProperties: false},{type: object,properties:{type:{type: string,
-      const: account-limit},platform: *s36,limit: *s31},required:[type,platform,
-      limit],additionalProperties: false}]},post: *s27,standingRelease:
+      const: activate},campaign: *s27,total: *s31},required:[type,campaign,
+      total],additionalProperties: false},{type: object,properties:{type:{type:
+      string,const: account-limit},platform: *s36,limit: *s31},required:[type,
+      platform,limit],additionalProperties: false}]},post: *s27,standingRelease:
       &s37 {type: string,maxLength: 80,pattern:
       &s38 "^[a-z0-9]+(-[a-z0-9]+)*$"},amount: *s31,audience: *s13,scheduledFor:
       *s32},required:[client,action,summary],additionalProperties: false}
@@ -397,15 +397,15 @@ tools:
     input_schema: {type: object,properties:{client: *s48,platform: &s51 {type:
       string,enum:[instagram,facebook,tiktok,x,youtube,linkedin,snapchat,*s50,
       threads,pinterest,meta-ads,tiktok-ads,google-ads,linkedin-ads,
-      snapchat-ads,x-ads,google-analytics,search-console,tag-manager]},tier:
-      {type: string,enum:[lean,standard,ambitious]},postsPerWeek:{minItems: 1,
-      maxItems: 7,type: array,items:{type: object,properties:{kind:{type:
-      string,enum:[reel,video,short,image,carousel,story,other]},perWeek:{type:
-      number,minimum: 0,maximum: 70}},required:[kind,perWeek],
-      additionalProperties: false}},boostingAed:{type: number,minimum: 0,
-      maximum: 10000000},leaders:{maxItems: 8,type: array,items: *s26},startsOn:
-      *s7},required:[client,platform,tier,postsPerWeek,boostingAed],
-      additionalProperties: false}
+      snapchat-ads,x-ads,pinterest-ads,google-analytics,search-console,
+      tag-manager]},tier:{type: string,enum:[lean,standard,ambitious]},
+      postsPerWeek:{minItems: 1,maxItems: 7,type: array,items:{type: object,
+      properties:{kind:{type: string,enum:[reel,video,short,image,carousel,
+      story,other]},perWeek:{type: number,minimum: 0,maximum: 70}},required:
+      [kind,perWeek],additionalProperties: false}},boostingAed:{type: number,
+      minimum: 0,maximum: 10000000},leaders:{maxItems: 8,type: array,items:
+      *s26},startsOn: *s7},required:[client,platform,tier,postsPerWeek,
+      boostingAed],additionalProperties: false}
   - type: custom
     name: site_check
     description: Run the never-list and minimum-bar checks on your own preview

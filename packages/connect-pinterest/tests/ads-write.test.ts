@@ -21,6 +21,7 @@ type Opts = { currency?: string; live?: boolean; dropGroups?: number;
 function ads(o: Opts = {}) {
   const calls: Call[] = [];
   let n = 100, dropped = 0;
+  const made: Record<string, string[]> = { ad_groups: [], ads: [] };
   const edge = (u: URL) => u.pathname.replace(
     new RegExp(`^/v5/ad_accounts/${ACCT}/?`), "");
   const make = (m: string): Handler => at(m, /^ad_accounts\/\d+\/\w+$/,
@@ -30,17 +31,23 @@ function ads(o: Opts = {}) {
       if (e === "ad_groups" && dropped < (o.dropGroups ?? 0)) {
         dropped += 1; throw new Error("connection reset");
       }
-      return json(200, { items: b.map((x: any) => ({ data: { id: String(
-        ++n), status: o.live && e === "campaigns" && m === "POST"
-          ? "ACTIVE" : x.status } })) });
+      return json(200, { items: b.map((x: any) => {
+        const id = String(++n);
+        made[e]?.push(id);
+        return { data: { id, status: o.live && e === "campaigns"
+          && m === "POST" ? "ACTIVE" : x.status } };
+      }) });
     });
+  const list = (e: string): Handler => at("GET", `ad_accounts/${ACCT}/${e}`,
+    () => json(200, { items: (made[e] ?? []).map((id) => ({ id,
+      status: "PAUSED" })) }));
   const handlers: Handler[] = [...healthy(),
     at("GET", `ad_accounts/${ACCT}`, () => json(200,
       { id: ACCT, currency: o.currency ?? "AED" })),
     at("GET", `ad_accounts/${ACCT}/campaigns`, () => json(200, { items: [
       { id: "101", status: "PAUSED", daily_spend_cap: 50_000_000,
         ...o.now }] })),
-    make("POST"), make("PATCH")];
+    list("ad_groups"), list("ads"), make("POST"), make("PATCH")];
   return { calls, handlers };
 }
 
@@ -82,7 +89,7 @@ describe("a campaign from a plan", () => {
     const a: any = await make(1);
     expect(a).toMatchObject({ ok: true, replayed: false, campaign: {
       state: "paused", platform: "pinterest-ads", totalEnforced: false,
-      platformCampaignIdData: "101", total: "300.00" } });
+      platformCampaignIdData: `${ACCT}:101`, total: "300.00" } });
     expect(writes(h)).toEqual(["POST campaigns", "POST ad_groups",
       "POST ads"]);
     const [c, g, d] = h.calls.map((x) => x.body);
@@ -194,6 +201,8 @@ describe("lowering", () => {
   const made = async (o: Opts = {}) => {
     const x = await ready(o);
     const a: any = await x.make(8);
+    await x.r.host.ports.store.create(CLIENT, "platform-campaign",
+      a.campaign);
     return { ...x, id: a.campaign.id as string };
   };
   const upd = (x: Awaited<ReturnType<typeof made>>, key: number,
@@ -228,6 +237,8 @@ describe("switching on and off", () => {
   const made = async (phase: number | null) => {
     const x = await ready({}, phase);
     const a: any = await x.make(13);
+    await x.r.host.ports.store.create(CLIENT, "platform-campaign",
+      a.campaign);
     return { ...x, id: a.campaign.id as string, n: x.h.calls.length };
   };
   const sw = (x: Awaited<ReturnType<typeof made>>, m: string,
@@ -276,5 +287,59 @@ describe("what is not offered", () => {
         .toMatchObject({ ok: false, code: "operation-not-offered" });
     }
     expect(START).toBeDefined();
+  });
+});
+
+describe("the campaign record is the shared one", () => {
+  const made = async (phase: number | null = 4) => {
+    const x = await ready({}, phase);
+    const a: any = await x.make(30);
+    return { ...x, a };
+  };
+  it("names the account and the campaign, and the store takes it",
+    async () => {
+      const { r, a } = await made();
+      expect(a.campaign).toMatchObject({ platform: "pinterest-ads",
+        platformCampaignIdData: `${ACCT}:101`, client: CLIENT });
+      expect(a.pinterest).toEqual({ account: ACCT, campaign: "101",
+        adGroups: ["102"], ads: ["103", "104"] });
+      const kept: any = await r.host.ports.store.create(CLIENT,
+        "platform-campaign", a.campaign);
+      expect(kept.ok).toBe(true);
+    });
+  it("the groups and ads are read from Pinterest when switching",
+    async () => {
+      const x = await made();
+      await x.r.host.ports.store.create(CLIENT, "platform-campaign",
+        x.a.campaign);
+      const n = x.h.calls.length;
+      const s: any = await x.c.activate(x.w, CLIENT, { idempotencyKey:
+        KEY(31), campaignId: x.a.campaign.id });
+      expect(s).toMatchObject({ ok: true, campaign: { state: "active" } });
+      const urls = x.r.seen.map((q) => q.url);
+      expect(urls.some((u) => /ad_groups\?.*campaign_ids=101/.test(u)))
+        .toBe(true);
+      expect(urls.some((u) => /\/ads\?.*campaign_ids=101/.test(u)))
+        .toBe(true);
+      expect(x.h.calls.slice(n).map((c) => c.edge)).toEqual(["ads",
+        "ad_groups", "campaigns"]);
+    });
+  it("a record of another platform is not this connector's", async () => {
+    const x = await made();
+    const other = { ...x.a.campaign, platform: "x-ads" };
+    await x.r.host.ports.store.create(CLIENT, "platform-campaign", other);
+    const n = x.h.calls.length;
+    expect(await x.c.pause(x.w, CLIENT, { idempotencyKey: KEY(32),
+      campaignId: other.id })).toMatchObject({ ok: false,
+      code: "operation-not-offered" });
+    expect(x.h.calls).toHaveLength(n);
+  });
+  it("no store from the host: nothing is looked up or sent", async () => {
+    const r = rig(ads().handlers, () => ({ ads: { phase: 4 } }) as never);
+    await link(r);
+    expect(await (r.connector as any).pause(r.host.capabilities.worker,
+      CLIENT, { idempotencyKey: KEY(33), campaignId:
+        "7d0a0000-0000-4000-8000-0000000000aa" })).toMatchObject({
+      ok: false, code: "not-linked" });
   });
 });

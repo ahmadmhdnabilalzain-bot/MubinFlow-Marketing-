@@ -9,6 +9,7 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
 import { marketingDoor, marketingTellUser } from "./common";
+import { marketingIsMonthly, marketingMonthEnd } from "./month";
 import { MarketingRenewalIn } from "./input";
 import {
   marketingBillingRefuse, type MarketingBillingAnswer,
@@ -54,19 +55,8 @@ async function owner(e: MarketingBillingEnv, i: In) {
   return last ? last.approvedBy.userId : null;
 }
 
-const MONTHLY = ["organic-social", "paid-social"];
 const DAY_MS = 86_400_000;
 const iso = (ms: number) => new Date(ms).toISOString().slice(0, 10);
-
-/** The last day of the month that starts on a day: the day before
- * the same day of the next month, or the next month's last day when
- * it has no such day. */
-function monthEnd(start: string): string {
-  const [y, m, d] = start.split("-").map(Number) as [number, number, number];
-  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-  if (d > last) return iso(Date.UTC(y, m, last));
-  return iso(Date.UTC(y, m, d) - DAY_MS);
-}
 
 /** The period after this one. A social service is sold by the month
  * (4uo): its next period is the next month, found from the order that
@@ -76,11 +66,12 @@ async function nextOf(e: MarketingBillingEnv, i: In) {
   const l = p ? await e.ports.store.list(i.client, "signup-order") : null;
   const monthly = p !== null && l?.ok === true && l.records.some((r) =>
     marketingPeriodKey(r.record.period) === i.period
-    && MONTHLY.includes(r.record.service ?? ""));
+    && marketingIsMonthly(r.record.service));
   if (!p || !monthly) return marketingNextPeriod(i.period);
   const start = iso(Date.parse(`${p.end}T00:00:00Z`) + DAY_MS);
-  const days = marketingDaysBetween(start, monthEnd(start)) + 1;
-  const next = marketingPeriodFrom(start, days);
+  const end = marketingMonthEnd(start);
+  const next = end === null ? null : marketingPeriodFrom(
+    start, marketingDaysBetween(start, end) + 1);
   return next ? { ok: true as const, period: marketingPeriodKey(next) }
     : marketingNextPeriod(i.period);
 }

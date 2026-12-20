@@ -18,8 +18,9 @@ import { xSignIn } from "./signin";
 import { xWrites } from "./write";
 
 export type { XOptions, FileCheck } from "./ctx";
-export type { XAdsOptions, XAdsCreds } from "./ads-write";
-export { oauth as xAdsSignature } from "./ads-write";
+export type { XAdsOptions } from "./ads-write";
+export type { XAdsCreds } from "./ads-sign";
+export { oauth as xAdsSignature } from "./ads-sign";
 export type { Http, HttpRequest, HttpResponse } from "./http";
 export { fetchHttp, withTimeout } from "./http";
 

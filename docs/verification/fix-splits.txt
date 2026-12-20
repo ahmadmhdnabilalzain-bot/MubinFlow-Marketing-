@@ -1,0 +1,383 @@
+fix-splits: live proof (LEDGER 4kg), run 2026-12-20T17:14Z
+
+What ran: the real code of each touched package against its own
+scripted door (the scripted platform HTTP door of each connector's
+ads-write tests, the scripted agent and reviewer of the intake chat
+scenario, the real signup month rules). No credential was used and
+no real account was touched. The output below is the commands' own,
+wrapped at 80 characters and with colour codes and timings removed.
+
+=== line counts, before (HEAD) and after
+packages/connect-x/src/ads-write.ts: 451 -> 270
+packages/connect-pinterest/src/ads-write.ts: 349 -> 298
+packages/connect-tiktok/src/ads-write.ts: 349 -> 208
+packages/marketing/src/marketing/services/intake-chat.ts: 434 -> 201
+new files:
+89 packages/connect-x/src/ads-sign.ts
+116 packages/connect-x/src/ads-plan.ts
+79 packages/connect-pinterest/src/ads-shape.ts
+151 packages/connect-tiktok/src/ads-plan.ts
+205 packages/marketing/src/marketing/services/intake-chat-core.ts
+59 packages/marketing/src/marketing/services/intake-chat-turn.ts
+73 packages/marketing/src/marketing/services/intake-chat-types.ts
+33 packages/marketing/src/marketing/services/month.ts
+805 total
+
+=== line length
+line length ok (max 80)
+
+=== the scripted-door runs (each package, the real code)
+=== connect-x: the writer against its scripted HTTP door
+(cd packages/connect-x && vitest run tests/ads-write.test.ts --reporter=verbose)
+ ✓ tests/ads-write.test.ts > the OAuth 1.0a signature > matches the worked
+   example of X's own signing guide
+ ✓ tests/ads-write.test.ts > a campaign from a plan > is made paused: campaign,
+   line item, places, Posts
+ ✓ tests/ads-write.test.ts > a campaign from a plan > a lifetime budget carries
+   only the total
+ ✓ tests/ads-write.test.ts > a campaign from a plan > a cap on a bid is sent in
+   micro units
+ ✓ tests/ads-write.test.ts > a campaign from a plan > a repeat with the key
+   touches nothing
+ ✓ tests/ads-write.test.ts > a campaign from a plan > a lost answer resumes
+   without a second campaign
+ ✓ tests/ads-write.test.ts > a campaign from a plan > only the worker writes,
+   with a key and the client's creds
+ ✓ tests/ads-write.test.ts > what is refused before a campaign is made > a
+   budget or total above the caller's limit
+ ✓ tests/ads-write.test.ts > what is refused before a campaign is made > a
+   funding instrument not in dirhams, or too small
+ ✓ tests/ads-write.test.ts > what is refused before a campaign is made > a
+   creative with no Post, and an unmapped objective
+ ✓ tests/ads-write.test.ts > what is refused before a campaign is made > bidding
+   X does not offer for the objective
+ ✓ tests/ads-write.test.ts > what is refused before a campaign is made > an age
+   range, interests, a place X cannot find
+ ✓ tests/ads-write.test.ts > what is refused before a campaign is made > a plan
+   for another platform or client
+ ✓ tests/ads-write.test.ts > a campaign X says is live > is paused again and
+   refused
+ ✓ tests/ads-write.test.ts > lowering, starting and pausing > a lower budget and
+   total are sent
+ ✓ tests/ads-write.test.ts > lowering, starting and pausing > a higher budget or
+   total is refused, nothing sent
+ ✓ tests/ads-write.test.ts > lowering, starting and pausing > the kind of budget
+   cannot change
+ ✓ tests/ads-write.test.ts > lowering, starting and pausing > starting waits for
+   phase 4; nothing is sent before
+ ✓ tests/ads-write.test.ts > lowering, starting and pausing > starting takes the
+   line items, then the campaign
+ ✓ tests/ads-write.test.ts > lowering, starting and pausing > pausing needs no
+   phase and takes the campaign first
+ ✓ tests/ads-write.test.ts > lowering, starting and pausing > an unknown
+   campaign is not found, nothing sent
+ ✓ tests/ads-write.test.ts > what is not offered > a raised total, an account
+   limit, an audience
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+
+=== connect-pinterest: the writer against its scripted HTTP door (incl. the
+  shared record)
+(cd packages/connect-pinterest && vitest run tests/ads-write.test.ts
+  --reporter=verbose)
+ ✓ tests/ads-write.test.ts > a campaign from a plan > is made paused: campaign,
+   ad group, two ads
+ ✓ tests/ads-write.test.ts > a campaign from a plan > a lifetime budget is the
+   platform's own total
+ ✓ tests/ads-write.test.ts > a campaign from a plan > a repeat with the key
+   touches nothing
+ ✓ tests/ads-write.test.ts > a campaign from a plan > a lost answer resumes
+   without a second campaign
+ ✓ tests/ads-write.test.ts > a campaign from a plan > only the worker writes,
+   and with a key
+ ✓ tests/ads-write.test.ts > what is refused before a campaign is made > a
+   budget or total above the caller's limit
+ ✓ tests/ads-write.test.ts > what is refused before a campaign is made > an
+   account that is not in dirhams
+ ✓ tests/ads-write.test.ts > what is refused before a campaign is made > a
+   creative with no Pin, and an unmapped objective
+ ✓ tests/ads-write.test.ts > what is refused before a campaign is made > a place
+   outside the UAE, interests, an age below 18
+ ✓ tests/ads-write.test.ts > what is refused before a campaign is made > a plan
+   for another platform or client
+ ✓ tests/ads-write.test.ts > a campaign Pinterest says is live > is paused again
+   and refused
+ ✓ tests/ads-write.test.ts > lowering > a lower budget and total are sent
+ ✓ tests/ads-write.test.ts > lowering > a higher budget or total is refused,
+   nothing sent
+ ✓ tests/ads-write.test.ts > lowering > the kind of budget cannot change
+ ✓ tests/ads-write.test.ts > switching on and off > starting waits for phase 4;
+   nothing is sent before
+ ✓ tests/ads-write.test.ts > switching on and off > starting takes the ads, the
+   ad group, then the campaign
+ ✓ tests/ads-write.test.ts > switching on and off > pausing needs no phase and
+   takes the campaign first
+ ✓ tests/ads-write.test.ts > switching on and off > an unknown campaign is not
+   found, and nothing is sent
+ ✓ tests/ads-write.test.ts > what is not offered > a raised total, an account
+   limit, an audience
+ ✓ tests/ads-write.test.ts > the campaign record is the shared one > names the
+   account and the campaign, and the store takes it
+ ✓ tests/ads-write.test.ts > the campaign record is the shared one > the groups
+   and ads are read from Pinterest when switching
+ ✓ tests/ads-write.test.ts > the campaign record is the shared one > a record of
+   another platform is not this connector's
+ ✓ tests/ads-write.test.ts > the campaign record is the shared one > no store
+   from the host: nothing is looked up or sent
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+
+=== connect-tiktok: the writer against its recorded HTTP door
+(cd packages/connect-tiktok && vitest run tests/ads-write.test.ts
+  --reporter=verbose)
+ ✓ tests/ads-write.test.ts > a campaign from a plan > is made disabled:
+   campaign, one group, one ad
+ ✓ tests/ads-write.test.ts > a campaign from a plan > sends the money, schedule
+   and targeting as planned
+ ✓ tests/ads-write.test.ts > a campaign from a plan > a lifetime budget is
+   enforced, a daily one is not
+ ✓ tests/ads-write.test.ts > a campaign from a plan > leads use the instant
+   form; a cost cap is a bid
+ ✓ tests/ads-write.test.ts > a campaign from a plan > a request id is a 63-bit
+   number, one for each step
+ ✓ tests/ads-write.test.ts > a repeat and a part-way stop > a repeat with the
+   key touches nothing
+ ✓ tests/ads-write.test.ts > a repeat and a part-way stop > the same key for
+   another plan is refused
+ ✓ tests/ads-write.test.ts > a repeat and a part-way stop > a lapsed token on
+   the group resumes, one campaign
+ ✓ tests/ads-write.test.ts > a repeat and a part-way stop > no answer to a
+   create: a repeat sends nothing
+ ✓ tests/ads-write.test.ts > a repeat and a part-way stop > TikTok's own refusal
+   is final, and repeated as it was
+ ✓ tests/ads-write.test.ts > a repeat and a part-way stop > a limit TikTok names
+   holds the next call back
+ ✓ tests/ads-write.test.ts > refused with no request > a budget above the
+   caller's limit
+ ✓ tests/ads-write.test.ts > refused with no request > a total above the
+   caller's limit
+ ✓ tests/ads-write.test.ts > refused with no request > a daily budget that
+   passes the total over the schedule
+ ✓ tests/ads-write.test.ts > refused with no request > a status in the settings
+ ✓ tests/ads-write.test.ts > refused with no request > a status the contract
+   bans
+ ✓ tests/ads-write.test.ts > refused with no request > a budget in the settings
+ ✓ tests/ads-write.test.ts > refused with no request > a creative with no post
+ ✓ tests/ads-write.test.ts > refused with no request > sales with no pixel
+ ✓ tests/ads-write.test.ts > refused with no request > an objective Smart+ does
+   not take here
+ ✓ tests/ads-write.test.ts > refused with no request > manual bidding
+ ✓ tests/ads-write.test.ts > refused with no request > an audience with
+   interests, or a customer list
+ ✓ tests/ads-write.test.ts > refused with no request > another client, another
+   platform, no worker, bad key
+ ✓ tests/ads-write.test.ts > refused with no request > an audience not in the
+   store; an account not enabled
+ ✓ tests/ads-write.test.ts > the writer's reach > never calls a status or an
+   update path
+ ✓ tests/ads-write.test.ts > the writer's reach > no client is linked: not-
+   linked, and nothing is sent
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+
+=== marketing: the intake chat scenario, scripted agent and reviewer
+(cd packages/marketing && vitest run tests/marketing/services/intake-chat-
+  scenario.test.ts tests/marketing/services/intake-chat.test.ts
+  --reporter=verbose)
+stdout | tests/marketing/services/intake-chat-scenario.test.ts > a Dubai clinic
+  start-up > is asked less, and approves with one click
+AGENT [2026-12-06T09:00:00.000Z] Welcome! I have you as Palm Dental Clinic,
+  +971501234567: is that right? And what does your business do?
+CLIENT [2026-12-06T09:00:00.000Z] Yes that is right, a dental clinic in
+  Jumeirah.
+AGENT [2026-12-06T09:00:00.000Z] A dental clinic in Jumeirah, lovely. Do you
+  have a website today?
+CLIENT [2026-12-06T09:00:00.000Z] No website yet.
+AGENT [2026-12-06T09:00:00.000Z] No problem, we will build one. What should a
+  visitor do first, and why do patients choose you?
+CLIENT [2026-12-06T09:00:00.000Z] Book a visit; gentle same-week care.
+AGENT [2026-12-06T09:00:00.000Z] Got it. Which look feels right? Say show me
+  three directions if you have no sites you love.
+CLIENT [2026-12-06T09:00:00.000Z] Not sure what I like.
+AGENT [2026-12-06T09:00:00.000Z] Three directions: dark editorial luxury, clean
+  Swiss tech, warm minimalist. Which one, and how should the clinic feel?
+CLIENT [2026-12-06T09:00:00.000Z] The warm one.
+AGENT [2026-12-06T09:00:00.000Z] Warm minimalist it is. Pages, tools, language,
+  domain, launch date and where enquiries go?
+CLIENT [2026-12-06T09:00:00.000Z] Pages as you say.
+AGENT [2026-12-06T09:00:00.000Z] Last: does the footer show your DHA licence
+  number?
+CLIENT [2026-12-06T09:00:00.000Z] Yes please, the DHA number.
+AGENT [2026-12-06T09:00:00.000Z] Here is what we deliver: We deliver: 1 landing
+  page, English and Arabic, WhatsApp link. Press Approve or say yes.
+CLIENT [2026-12-06T09:00:00.000Z] [the client pressed Approve]
+CLIENT said "hmm" -> Just press Approve, or say yes, when the list looks right
+  to you. If something should change, tell me and I will update it.
+CLIENT pressed Approve -> confirmed
+questions asked: 8 in 8 agent turns
+ ✓ tests/marketing/services/intake-chat-scenario.test.ts > a Dubai clinic start-
+   up > is asked less, and approves with one click
+ ✓ tests/marketing/services/intake-chat.test.ts > the floor > refuses ready
+   while a floor fact is missing, and does not ask the reviewer
+ ✓ tests/marketing/services/intake-chat.test.ts > the floor > records nothing
+   before the client speaks
+ ✓ tests/marketing/services/intake-chat.test.ts > the floor > takes only floor
+   facts there; the rest goes in the brief
+ ✓ tests/marketing/services/intake-chat.test.ts > the floor > lets the agent ask
+   whatever it likes: no question count, no values
+ ✓ tests/marketing/services/intake-chat.test.ts > a new site (no site, no
+   survey) > hands over with the reviewer's yes and the client's confirm
+ ✓ tests/marketing/services/intake-chat.test.ts > an upgrade (the site is
+   surveyed) > runs the survey when the site is given and shows the agent its
+   facts; the study is in the signed intake
+ ✓ tests/marketing/services/intake-chat.test.ts > an upgrade (the site is
+   surveyed) > cannot hand over a record that has the site but no survey
+ ✓ tests/marketing/services/intake-chat.test.ts > an upgrade (the site is
+   surveyed) > says plainly when the site cannot be read, and goes on
+ ✓ tests/marketing/services/intake-chat.test.ts > the reviewer's gate > sends
+   its gaps back to the agent, which asks in its own words
+ ✓ tests/marketing/services/intake-chat.test.ts > the reviewer's gate > will not
+   hand over or confirm without a recorded yes, and a later change of the brief
+   takes the yes away
+ ✓ tests/marketing/services/intake-chat.test.ts > the reviewer's gate > refuses
+   loudly when the reviewer fails
+ ✓ tests/marketing/services/intake-chat.test.ts > the reviewer's gate > closes
+   the chat after the client confirms
+ ✓ tests/marketing/services/intake-chat.test.ts > uploads > keeps the file,
+   reads it and tells the agent
+ ✓ tests/marketing/services/intake-chat.test.ts > uploads > says so when no
+   reader can read the file
+ ✓ tests/marketing/services/intake-chat.test.ts > the signing refuses what the
+   gates did not pass > signs a confirmed chat that has the yes for this brief
+ ✓ tests/marketing/services/intake-chat.test.ts > the signing refuses what the
+   gates did not pass > refuses a brief changed after the yes, a missing yes and
+   a yes of the other scenario
+ ✓ tests/marketing/services/intake-chat.test.ts > the signing refuses what the
+   gates did not pass > am-9: refuses a logo given as one joined string, a list
+   signs
+ ✓ tests/marketing/services/intake-chat.test.ts > the signing refuses what the
+   gates did not pass > refuses a chat the client has not confirmed
+ ✓ tests/marketing/services/intake-chat.test.ts > the signing refuses what the
+   gates did not pass > drops the survey when the client says there is no site
+   after all
+ ✓ tests/marketing/services/intake-chat.test.ts > the brand source (LEDGER 4lu)
+   > is needed before the brief goes to the reviewer
+ ✓ tests/marketing/services/intake-chat.test.ts > the brand source (LEDGER 4lu)
+   > refuses an existing brand the client did not confirm, or with no logo
+ ✓ tests/marketing/services/intake-chat.test.ts > the brand source (LEDGER 4lu)
+   > is never none on an upgrade unless the survey found no logo
+ ✓ tests/marketing/services/intake-chat.test.ts > the brand source (LEDGER 4lu)
+   > is carried by the signed intake, existing or none
+ ✓ tests/marketing/services/intake-chat.test.ts > the reviewer's list and the
+   length of a turn > keeps at most three blocking gaps and a later list that
+   does not block
+ ✓ tests/marketing/services/intake-chat.test.ts > the reviewer's list and the
+   length of a turn > measures sentences and questions
+ ✓ tests/marketing/services/intake-chat.test.ts > the site comes first (LEDGER
+   4lz) > takes no brief item, brand or ready before `site` is recorded
+ ✓ tests/marketing/services/intake-chat.test.ts > the site comes first (LEDGER
+   4lz) > lets the same turn record the site and the brief, and runs no survey
+   before the site
+ ✓ tests/marketing/services/intake-chat.test.ts > the site comes first (LEDGER
+   4lz) > refuses an upgrade brand whose logo has no origin
+ ✓ tests/marketing/services/intake-chat.test.ts > the logo the survey found
+   (LEDGER 4lx, 4lz-a) > is yes on a strong hint, no when looked and none,
+   unknown when not looked or only og:image
+ ✓ tests/marketing/services/intake-chat.test.ts > the logo the survey found
+   (LEDGER 4lx, 4lz-a) > prefers a logo in the header to the site's icon,
+   whatever the order
+ ✓ tests/marketing/services/intake-chat.test.ts > the logo the survey found
+   (LEDGER 4lx, 4lz-a) > is in the study with its address, and a finding for the
+   agent
+ ✓ tests/marketing/services/intake-chat.test.ts > the logo the survey found
+   (LEDGER 4lx, 4lz-a) > lets an upgrade have brand none only when the survey
+   looked and found no logo AND the client said so in the chat
+ ✓ tests/marketing/services/intake-chat.test.ts > two scenarios, two sets of
+   questions (LEDGER 4ls) > the code asks different things of an upgrade and a
+   new site
+ ✓ tests/marketing/services/intake-chat.test.ts > two scenarios, two sets of
+   questions (LEDGER 4ls) > the two discovery guides differ, each on its own
+   ground
+ ✓ tests/marketing/services/intake-chat.test.ts > an upgrade asks for the
+   original logo file (4lz-a) > the guide asks for the file and records where
+   the logo came from
+ ✓ tests/marketing/services/intake-chat.test.ts > an upgrade asks for the
+   original logo file (4lz-a) > the signed brand says whether the logo is the
+   client's file or the copy from the site
+ Test Files  2 passed (2)
+      Tests  37 passed (37)
+
+=== signup: the month rules, now one copy imported from marketing
+(cd packages/signup && vitest run tests/monthly.test.ts --reporter=verbose)
+ ✓ tests/monthly.test.ts > a month runs to the day before the same day next
+   month > is 31 days from 20 December, 28 from 20 February
+ ✓ tests/monthly.test.ts > a month runs to the day before the same day next
+   month > is the calendar month from the first, leap years kept
+ ✓ tests/monthly.test.ts > a month runs to the day before the same day next
+   month > ends on the last day of a shorter next month
+ ✓ tests/monthly.test.ts > a month runs to the day before the same day next
+   month > is refused for a day that is no date
+ ✓ tests/monthly.test.ts > a month runs to the day before the same day next
+   month > follows on the day after it ends, whole months apart
+ ✓ tests/monthly.test.ts > which services are sold by the month > is the two
+   social services, and no other
+ ✓ tests/monthly.test.ts > which services are sold by the month > gives a month
+   choice to them, the client's days to the rest
+ ✓ tests/monthly.test.ts > a month is taken in full in advance > orders organic-
+   social for the whole month, unpaid until paid
+ ✓ tests/monthly.test.ts > a month is taken in full in advance > orders paid-
+   social for the whole month, unpaid until paid
+ ✓ tests/monthly.test.ts > a renewal opens a new order (4no) > is a new order
+   for the next month; the paid one is left whole
+ ✓ tests/monthly.test.ts > a renewal opens a new order (4no) > has no call that
+   gives money back or credit
+ ✓ tests/monthly.test.ts > other services keep their day count (4nr) > orders a
+   website for the days the client chose
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+
+=== planted breaks (each must make tests fail; source put back)
+-- planted break: X: the signature method changed
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+  (source restored, cmp checked)
+
+-- planted break: TikTok: a create sent enabled, not disabled
+ Test Files  1 failed (1)
+      Tests  1 failed | 25 passed (26)
+  (source restored, cmp checked)
+
+-- planted break: Pinterest: a record of another platform taken as its own
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+  (source restored, cmp checked)
+
+-- planted break: intake chat: the owner terms gate skipped
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+  (source restored, cmp checked)
+
+-- planted break: months: a short month not clipped to its last day
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+  (source restored, cmp checked)
+
+=== package totals, before this work (HEAD) and after
+connect-x:         59 passed, 1 skipped (live)  -> 59 passed, 1 skipped
+connect-pinterest: 67 passed, 1 skipped (live)  -> 71 passed, 1 skipped
+  (the 4 new tests are for the shared record, item 5)
+connect-tiktok:    129 passed, 1 skipped (live) -> 129 passed, 1 skipped
+marketing:         241 files, 2846 passed       -> 241 files, 2846 passed
+signup:            89 passed (one unchanged run before and after)
+contract:          3746 passed, before and after
+engine:            2790 passed (after)
+delivery-profiles: 125 passed (after)
+
+=== the workspace typecheck (pnpm -r --if-present typecheck)
+exit 0, no error in any package or in apps/web
+
+=== generated files (npm run gen:check)
+The contract's ad platform list now names pinterest-ads, and the agent
+files embed it: `npm run gen:agents` rewrote 31 agent.md files (the
+enum, nothing else), then every generated check is current.
+
