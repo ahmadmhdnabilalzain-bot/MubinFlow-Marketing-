@@ -12,6 +12,13 @@
    ],
    "kind": "text",
    "why": "a seat's own drafting (--work)"
+  },
+  {
+   "files": [
+    "tools/lib/social-pictures.mjs"
+   ],
+   "kind": "picture",
+   "why": "social content pictures"
   }
  ],
  "open": [
@@ -127,12 +134,6 @@
    "needs": "concept preview picture",
    "files": [
     "tools/lib/preview-image.mjs"
-   ]
-  },
-  {
-   "needs": "social content pictures",
-   "files": [
-    "tools/lib/social-pictures.mjs"
    ]
   },
   {

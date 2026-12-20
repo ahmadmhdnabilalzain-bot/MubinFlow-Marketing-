@@ -32,7 +32,7 @@ const FORM = {
     + '"text":"the adjusted draft"}.',
 };
 
-async function ask(ctx, step, model, task) {
+async function ask(ctx, step, model, task, files = []) {
   // the segments ride in the message, not the system argument: the
   // command line's argument limit is already near the door's size
   const seg = carried(ctx.pool.segments);
@@ -40,7 +40,7 @@ async function ask(ctx, step, model, task) {
   const want = step === "review" ? isOpus : isSonnet;
   if (!want(model)) throw new LoopRefusal(`${step} runs on ${model}`);
   const a = await ctx.ports.model({ step, model, system, carried: seg,
-    task: `${seg}\n\n--- job ---\n${task}`,
+    task: `${seg}\n\n--- job ---\n${task}`, files,
     segments: ctx.pool.segments, job: ctx.job });
   if (!want(a.model ?? model)) throw new LoopRefusal(`${step} was `
     + `served by ${a.model}`);
@@ -67,7 +67,8 @@ async function draftStep(ctx, media) {
 async function reviewStep(ctx, draft) {
   const task = `${ctx.job.task}\n\n--- draft ---\n${draft.text}`
     + (draft.render ? `\n\n--- render ---\n${draft.render.note ?? ""}` : "");
-  const text = await ask(ctx, "review", ctx.models.review, task);
+  const text = await ask(ctx, "review", ctx.models.review, task,
+    draft.render?.files ?? []);
   mark(ctx.record, "review", "done");
   return parseReview(text, ctx.pool.segments);
 }

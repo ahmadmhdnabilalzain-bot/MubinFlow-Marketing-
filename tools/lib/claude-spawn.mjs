@@ -33,9 +33,14 @@ export function leanArgs(args) {
   return out;
 }
 
+let standIn = null;
+/** Replaces the process start for scenarios and tests (a fake model
+ * command in this process); `useSpawn(null)` restores it. */
+export function useSpawn(fn) { standIn = fn; }
+
 /** `spawn("claude", args)` in a clean directory (removed on exit),
  * lean unless the call asks for the repository. */
-export function spawnClaude(args, opts = {}, start = spawn) {
+export function spawnClaude(args, opts = {}, start = standIn ?? spawn) {
   const { dir, temp } = claudeCwd(opts);
   const p = start("claude", opts.repo ? args : leanArgs(args),
     { stdio: ["pipe", "pipe", "pipe"], cwd: dir });

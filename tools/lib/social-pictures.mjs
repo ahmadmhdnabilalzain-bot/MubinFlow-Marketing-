@@ -45,37 +45,61 @@ export function standInPng(size = 64) {
     chunk('IEND', Buffer.alloc(0))]);
 }
 
-/** One picture: Nano Banana 3 on fal through the typed path of
+/** One render by Nano Banana 3 on fal through the typed path of
  * packages/media-gen (the plan is checked and priced first, the call
- * is metered and capped by the usage gateway), or the reason it was
- * not made. */
-export async function makePicture({ prompt, ratio = '4:5', job, dir }) {
+ * is metered and capped by the usage gateway): the loop's render port.
+ * Returns { content, files, note, costUsd } or throws the reason. */
+async function render({ prompt, ratio, job, dir }) {
+  const { writeCap, withUsage, gatedHttp } = await import('./usage.mjs');
+  writeCap(dir, 3);
+  const m = await import(new URL('../../packages/media-gen/src/index.ts',
+    import.meta.url).href);
+  const { motionNoteCheck } = await import(new URL(
+    '../../packages/host-prod/src/note-source.ts', import.meta.url).href);
+  const check = await motionNoteCheck()('agency');
+  if (!check) throw new Error('the reference notes are not on disk');
+  const op = m.planFalEndpoint(ENDPOINT, { prompt: prompt + TAIL,
+    aspect_ratio: ratio, resolution: '1K', num_images: 1,
+    output_format: 'png' }, { check, uploads: [] });
+  if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
+  const c = { client: 'agency', key: 'x', http: gatedHttp,
+    timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
+    sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
+  const got = await withUsage({ job, step: 'social-picture',
+    role: 'media-generation' }, () => m.runFalOp(c, op));
+  if (got.ok === false) throw new Error(got.message);
+  if (!got.files?.[0]) throw new Error('no picture came back');
+  const bytes = Buffer.from(got.files[0]);
+  return { content: bytes, files: [{ name: 'picture.png', bytes }],
+    note: 'the picture', costUsd: got.cost / 1e6 };
+}
+
+/** One picture, through the five-step loop (LEDGER 4ty): Sonnet writes
+ * the full prompt from the art direction, Nano Banana 3 renders it,
+ * Opus reviews the render against the social segments, Sonnet adjusts
+ * the prompt, the final render is made from it. `d` replaces the seams
+ * (tests): { ask, render, config }. Returns { ok, bytes, record } or
+ * { ok: false, why } (also while the review is held, 4ts). */
+export async function makePicture({ prompt, ratio = '4:5', job, dir,
+  ...d }) {
   try {
-    const { writeCap, withUsage, gatedHttp } = await import('./usage.mjs');
-    writeCap(dir, 3);
-    const m = await import(new URL('../../packages/media-gen/src/index.ts',
-      import.meta.url).href);
-    const { motionNoteCheck } = await import(new URL(
-      '../../packages/host-prod/src/note-source.ts',
-      import.meta.url).href);
-    const check = await motionNoteCheck()('agency');
-    if (!check) return { ok: false, why: 'the reference notes are not '
-      + 'on disk' };
-    const op = m.planFalEndpoint(ENDPOINT, { prompt: prompt + TAIL,
-      aspect_ratio: ratio, resolution: '1K', num_images: 1,
-      output_format: 'png' }, { check, uploads: [] });
-    if (op.ok === false) return { ok: false, why: `plan refused: ${
-      op.message}` };
-    const c = { client: 'agency', key: 'x', http: gatedHttp,
-      timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
-      sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
-      references: [] };
-    const got = await withUsage({ job, step: 'social-picture',
-      role: 'media-generation' }, () => m.runFalOp(c, op));
-    if (got.ok === false) return { ok: false, why: got.message };
-    if (!got.files?.[0]) return { ok: false, why: 'no picture came back' };
-    return { ok: true, bytes: Buffer.from(got.files[0]),
-      costUsd: got.cost / 1e6 };
+    const { claudeAsk } = await import('./claude-ask.mjs');
+    const { withUsage } = await import('./usage.mjs');
+    const { generateWith } = await import('./gen-loop-ports.mjs');
+    const ask = d.ask ?? ((c) => withUsage({ job, step: `social-picture-${
+      c.step}`, role: 'media-generation' }, () => claudeAsk(c)));
+    const shot = (plan, stage) => (d.render ?? render)({ prompt: plan,
+      stage, ratio, job, dir });
+    const r = await generateWith({ id: `${job}:picture`, kind: 'picture',
+      service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
+      task: 'Write the full prompt of one picture for this art direction. '
+        + `Answer with the prompt only.\n\n${prompt}` }, ask,
+    { config: d.config,
+      render: ({ plan, stage }) => shot(plan, stage) });
+    if (r.held) return { ok: false, why: 'review held (4ts)',
+      record: r.record };
+    return { ok: true, bytes: r.content, costUsd: r.costUsd,
+      record: r.record };
   } catch (e) {
     return { ok: false, why: String(e?.message ?? e).slice(0, 200) };
   }
