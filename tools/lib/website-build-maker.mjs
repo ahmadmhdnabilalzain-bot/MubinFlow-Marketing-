@@ -83,8 +83,10 @@ export function pageFaults(html) {
   return out;
 }
 
-/** While the review is held (4ts) the draft is not a page. */
-const held = (r) => ({ ok: false, code: 'not-connected', message:
+/** While the review is held (4ts) the draft is not a page: no file of
+ * an earlier round or run stays in the build folder to pass for one. */
+const held = (r, file) => (fs.rmSync(file, { force: true }), {
+  ok: false, code: 'not-connected', message:
   'website-build: review held (4ts): the draft is not final',
   plan: { draft: r.draft } });
 
@@ -125,7 +127,7 @@ export function buildMaker(deps = {}) {
     fs.mkdirSync(out, { recursive: true });
     const file = path.join(out, 'index.html');
     let said = await gen(task);
-    if (said.held) return held(said);
+    if (said.held) return held(said, file);
     let cost = said.costUsd;
     let bad = [];
     // one repair round: the faults are told, the whole page again
@@ -141,7 +143,7 @@ export function buildMaker(deps = {}) {
       const fix = `${task}\n\nYour page was refused: ${bad.slice(0, 6)
         .join('; ')}. Answer with the whole corrected page.`;
       said = await gen(fix);
-      if (said.held) return held(said);
+      if (said.held) return held(said, file);
       cost += said.costUsd;
     }
     if (bad.length > 0) {

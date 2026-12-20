@@ -113,3 +113,21 @@ test('the job ticks: waits and tells once, then builds on after lock',
     assert.notEqual(b.at(-1)?.state, 'waiting-time');
     assert.equal(read(r.file).picks.length, 1);
   });
+
+test('the pick reaches the order file whole: written beside, renamed',
+  () => {
+    const r = rig(REC);
+    const before = fs.readFileSync(r.file, 'utf8');
+    const real = fs.renameSync;
+    fs.renameSync = () => { throw new Error('the disk went away'); };
+    try {
+      assert.throws(() => takeLockedPick(r.file, REC,
+        '2026-12-20T09:00:00Z'), /disk went away/);
+    } finally { fs.renameSync = real; }
+    // a torn write leaves the old file whole and no stray file beside it
+    assert.equal(fs.readFileSync(r.file, 'utf8'), before);
+    assert.deepEqual(fs.readdirSync(path.dirname(r.file)), ['order.json']);
+    assert.equal(takeLockedPick(r.file, REC, '2026-12-20T09:00:00Z')
+      .status, 'taken');
+    assert.deepEqual(fs.readdirSync(path.dirname(r.file)), ['order.json']);
+  });

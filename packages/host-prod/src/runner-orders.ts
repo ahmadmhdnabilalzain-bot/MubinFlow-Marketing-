@@ -101,6 +101,19 @@ string | undefined {
   return bare.length === 1 && files.length === 1 ? bare[0] : undefined;
 }
 
+/** The order file is replaced whole, never half written: the text goes
+ * beside it and is renamed over it. */
+export function writeAtomic(file: string, text: string): void {
+  const tmp = `${file}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(tmp, text);
+    fs.renameSync(tmp, file);
+  } catch (e) {
+    fs.rmSync(tmp, { force: true });
+    throw e;
+  }
+}
+
 /** The verified event the payment work hands over (LEDGER 4qx): its id
  * and the sum the provider took, as the call-back settled them. */
 export type VerifiedEvent = { id: string; amountFils: number };
@@ -138,7 +151,7 @@ Promise<string[]> {
       const id = o.orderId ?? e.order;
       const list = o.payments ?? [];
       if (!list.some((p) => p.event?.id === e.event.id)) {
-        fs.writeFileSync(file, JSON.stringify({ ...o, orderId: id,
+        writeAtomic(file, JSON.stringify({ ...o, orderId: id,
           payments: [...list, paymentRecord(id, e.event, e.at)] },
         null, 2) + "\n");
       }

@@ -53,10 +53,19 @@ export interface Post {
   dispose: () => void;
 }
 
-export async function buildPost(renderer: WebGLRenderer, scene: Scene,
-  camera: Camera, env: Env, want: PostWant): Promise<Post | null> {
-  const plan = planPost(env, want);
-  if (!plan || (!plan.bloom && !plan.dof)) return null;
+export type Composer = InstanceType<typeof import(
+  "three/addons/postprocessing/EffectComposer.js").EffectComposer>;
+export type Focus = { uniforms: Record<string, { value: number }> };
+
+/** The one set-up both builders share: the pixel ratio, a composer with
+ * the scene's own pass, depth of field and bloom as the plan asks, then
+ * the output pass. `extra` adds passes after the output pass (a grade,
+ * a dither) and its answer comes back with the rest. */
+export async function buildChain<T = undefined>(renderer: WebGLRenderer,
+  scene: Scene, camera: Camera, plan: Pick<PostPlan, "pixelRatio">
+    & { dof?: Dof | null; bloom?: Bloom | null; bloomScale?: number },
+  extra?: (composer: Composer) => Promise<T>):
+  Promise<{ composer: Composer; focus: Focus | null; extra: T }> {
   const [{ EffectComposer }, { RenderPass }, { OutputPass }, three] =
     await Promise.all([
       import("three/addons/postprocessing/EffectComposer.js"),
@@ -67,33 +76,40 @@ export async function buildPost(renderer: WebGLRenderer, scene: Scene,
   renderer.setPixelRatio(plan.pixelRatio);
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const dofPass = plan.dof ? await addDof(composer, scene, camera, plan.dof)
+  const focus = plan.dof ? await addDof(composer, scene, camera, plan.dof)
     : null;
   if (plan.bloom) {
     const { UnrealBloomPass } =
       await import("three/addons/postprocessing/UnrealBloomPass.js");
     const size = renderer.getSize(new three.Vector2());
-    composer.addPass(new UnrealBloomPass(size.multiplyScalar(plan.bloomScale),
-      plan.bloom.strength, plan.bloom.radius, plan.bloom.threshold));
+    composer.addPass(new UnrealBloomPass(
+      size.multiplyScalar(plan.bloomScale ?? 1), plan.bloom.strength,
+      plan.bloom.radius, plan.bloom.threshold));
   }
   composer.addPass(new OutputPass());
+  return { composer, focus, extra: (await extra?.(composer)) as T };
+}
+
+export async function buildPost(renderer: WebGLRenderer, scene: Scene,
+  camera: Camera, env: Env, want: PostWant): Promise<Post | null> {
+  const plan = planPost(env, want);
+  if (!plan || (!plan.bloom && !plan.dof)) return null;
+  const { composer, focus } = await buildChain(renderer, scene, camera,
+    plan);
   return {
     plan,
     render: (dt) => composer.render(dt),
     setSize: (w, h) => composer.setSize(w, h),
-    setFocus: (d) => { if (dofPass) dofPass.uniforms["focus"]!.value = d; },
+    setFocus: (d) => { if (focus) focus.uniforms["focus"]!.value = d; },
     dispose: () => composer.dispose(),
   };
 }
 
-type Composer = InstanceType<typeof import(
-  "three/addons/postprocessing/EffectComposer.js").EffectComposer>;
-
 async function addDof(composer: Composer, scene: Scene, camera: Camera,
-  dof: Dof) {
+  dof: Dof): Promise<Focus> {
   const { BokehPass } =
     await import("three/addons/postprocessing/BokehPass.js");
   const pass = new BokehPass(scene, camera, dof);
   composer.addPass(pass);
-  return pass as unknown as { uniforms: Record<string, { value: number }> };
+  return pass as unknown as Focus;
 }

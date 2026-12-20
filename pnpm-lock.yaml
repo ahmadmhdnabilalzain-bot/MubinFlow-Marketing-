@@ -1621,6 +1621,9 @@ importers:
       '@payroll/marketing-package-plan':
         specifier: workspace:*
         version: link:../package-plan
+      '@payroll/marketing-social-templates':
+        specifier: workspace:*
+        version: link:../social-templates
     devDependencies:
       '@types/node':
         specifier: 22.20.7

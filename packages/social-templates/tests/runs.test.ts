@@ -93,6 +93,7 @@ describe("the page", () => {
     const html = pageOf(input({ copy: { headline: "A ==SUPER== *power*" } }));
     expect(html).toContain('<h1 data-fit>A <span class="rn r-m">SUPER');
     expect(html).toContain(".r-m{background:var(--a)");
+    expect(html).toContain("html[dir=rtl] .r-m{background:linear-gradient");
   });
 
   it("refuses a headline that is only marks", () => {
@@ -147,6 +148,30 @@ describe2("pictures with the runs drawn", () => {
         });
     }
   }
+
+  it("fits the Arabic marker to the glyph run, clear of everything",
+    async () => {
+      const i = input({ family: "poster", role: "cover", shape: "4:5",
+        lang: "ar", copy: { headline:
+          "شاي ==العصر الدافئ== على مهل الليلة هنا", kicker: "افتتحنا",
+        body: "إبريق نحاسي", cta: "احجز" } });
+      const r = await renderSlide(i, path.join(tmp("runs-ar-marker"),
+        "x.png"), b);
+      expect(r.overflow.filter((x) => /marker/.test(x))).toEqual([]);
+      expect(pageOf(i)).toContain("1.15em no-repeat");
+    });
+
+  it("flags a marker box that touches a picture", async () => {
+    const hearth = familyOf("hearth", true);
+    const fam: FamilyDef = { ...hearth, html: { ...hearth.html,
+      post: `<div class="s"><h1 data-fit>{headline}</h1><div class="ph"
+        style="position:absolute;left:300px;top:90px;width:600px;
+        height:900px;background:#888"></div></div>` } };
+    const r = await renderSlide(input({ role: "post", lang: "ar",
+      copy: { headline: "شاي ==العصر الدافئ== على مهل" } }),
+    path.join(tmp("runs-ar-fault"), "x.png"), b, fam);
+    expect(r.overflow.join()).toMatch(/marker box overlaps/);
+  });
 
   it("still finds a marked headline that outgrows its box", async () => {
     const hearth = familyOf("hearth", true);

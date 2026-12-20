@@ -7,6 +7,7 @@
 // same checks and the same keep as the owner's pick (visual-flow-moves
 // `pick`), by the client; never before.
 import fs from 'node:fs';
+import { writeAtomic } from './atomic-write.mjs';
 import { keepShown } from './option-keep.mjs';
 import { pickProblems } from './step-loop.mjs';
 
@@ -34,7 +35,7 @@ export function takeLockedPick(file, rec, now) {
   if (bad.length > 0) return { status: 'refused', problems: bad };
   const kept = keepShown({ ...order, picks: [...list(order.picks), p] },
     'website-concept-pictures', p.order, p.pick, p.at);
-  fs.writeFileSync(file, JSON.stringify(kept, null, 2) + '\n');
+  writeAtomic(file, JSON.stringify(kept, null, 2) + '\n');
   return { status: 'taken' };
 }
 
@@ -57,7 +58,7 @@ export function takeClientActs(file, acts) {
   }
   if (next.approved === order.approved
     && next.hosting === order.hosting) return false;
-  fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
+  writeAtomic(file, JSON.stringify(next, null, 2) + '\n');
   return true;
 }
 

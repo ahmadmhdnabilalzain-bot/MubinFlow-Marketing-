@@ -1562,6 +1562,7 @@
       "motionAnimated": "Animated",
       "motionSave": "Save my choice",
       "motionNotOffered": "Only static is offered for now.",
+      "motionOwnerOnly": "Only the account owner chooses the motion. Ask them.",
       "motionChosen": "You chose: {motion}.",
       "roundsUsedUp": "Both rounds are used.",
       "hostingTag": "Guidance only",

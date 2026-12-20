@@ -5,9 +5,9 @@
 // mirror is one extra small draw into its own target, only when a
 // floor is asked for.
 import type { Camera, Scene, WebGLRenderer } from "three";
-import { Vector2 } from "three";
 import type { Env } from "../../capabilities";
-import { planPost, type PostPlan } from "../../shaders/post";
+import { buildChain, planPost, type Composer, type PostPlan }
+  from "../../shaders/post";
 import { tierFor } from "../../shaders/fallback";
 import { pixelRatioCap } from "../../capabilities";
 import {
@@ -79,34 +79,10 @@ export interface GradedPost {
   dispose: () => void;
 }
 
-type Composer = InstanceType<typeof import(
-  "three/addons/postprocessing/EffectComposer.js").EffectComposer>;
 type Toggle = { enabled: boolean };
-type Focus = { uniforms: Record<string, { value: number }> };
 
 const table = (kind: DitherKind): DitherTable =>
   kind === "blue" ? blueNoise(64, 1) : bayer(8);
-
-async function addDofAndBloom(composer: Composer, renderer: WebGLRenderer,
-  scene: Scene, camera: Camera, post: PostPlan | null): Promise<Focus | null> {
-  let focus: Focus | null = null;
-  if (post?.dof) {
-    const { BokehPass } =
-      await import("three/addons/postprocessing/BokehPass.js");
-    const p = new BokehPass(scene, camera, post.dof);
-    composer.addPass(p);
-    focus = p as unknown as Focus;
-  }
-  if (post?.bloom) {
-    const { UnrealBloomPass } =
-      await import("three/addons/postprocessing/UnrealBloomPass.js");
-    const size = renderer.getSize(new Vector2())
-      .multiplyScalar(post.bloomScale);
-    composer.addPass(new UnrealBloomPass(size, post.bloom.strength,
-      post.bloom.radius, post.bloom.threshold));
-  }
-  return focus;
-}
 
 async function addGrade(composer: Composer, plan: GradePlan, lut?: Lut3D) {
   const { ShaderPass } =
@@ -137,19 +113,14 @@ export async function buildGradedPost(renderer: WebGLRenderer, scene: Scene,
   Promise<GradedPost | null> {
   const plan = planGrade(env, want);
   if (!plan) return null;
-  const [{ EffectComposer }, { RenderPass }, { OutputPass }] =
-    await Promise.all([
-      import("three/addons/postprocessing/EffectComposer.js"),
-      import("three/addons/postprocessing/RenderPass.js"),
-      import("three/addons/postprocessing/OutputPass.js"),
-    ]);
-  renderer.setPixelRatio(plan.pixelRatio);
-  const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  const focus = await addDofAndBloom(composer, renderer, scene, camera,
-    plan.post);
-  composer.addPass(new OutputPass());
-  const { passes, owned } = await addGrade(composer, plan, assets.lut);
+  // the shared chain (shaders/post): scene, depth of field, bloom and
+  // output; the grade and dither passes follow it
+  const { composer, focus, extra } = await buildChain(renderer, scene,
+    camera, { pixelRatio: plan.pixelRatio, dof: plan.post?.dof ?? null,
+      bloom: plan.post?.bloom ?? null,
+      bloomScale: plan.post?.bloomScale ?? 1 },
+    (c) => addGrade(c, plan, assets.lut));
+  const { passes, owned } = extra;
   const mirror = plan.reflect ? createMirror({ ...plan.reflect,
     ...assets.floor }) : null;
   let mirrorOn = true;

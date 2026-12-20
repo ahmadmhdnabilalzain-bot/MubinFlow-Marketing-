@@ -145,7 +145,8 @@ vi.mock("../src/server/data/mine-job", () => ({
 // the motion card is open, so its Arabic words are held to the test too
 vi.mock("../src/server/data/mine-motion", () => ({
   motionCard: async () => ok({ open: true, chosen: null,
-    offered: ["static", "3d", "animated"], motionOffered: false }) }));
+    offered: ["static", "3d", "animated"], motionOffered: false,
+    canChoose: true }) }));
 vi.mock("../src/components/shell", () => ({ Shell: () => null }));
 vi.mock("../src/server/signup", () => ({ signupWorld: async () => ({}) }));
 import ClientHome from "../src/app/client/page";

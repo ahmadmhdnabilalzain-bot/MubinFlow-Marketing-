@@ -5,7 +5,8 @@
 // named and left out. No price, no claim: only plans, ready for
 // `renderSet`.
 import { createHash } from "node:crypto";
-import { MARKETING_LIMITS, type MarketingLang, type MarketingSetKind,
+import { MARKETING_LIMITS, marketingVisibleOf as seen,
+  type MarketingLang, type MarketingSetKind,
   type MarketingSetPlan, type MarketingShape, type MarketingSlideCopy,
   type MarketingSocialBrand } from "@payroll/marketing-social-templates";
 
@@ -68,8 +69,9 @@ function fitting(xs: string[], axis: "hook" | "cta",
   const max = axis === "hook" ? MARKETING_LIMITS.headline
     : MARKETING_LIMITS.cta;
   const kept = norm_all(xs).filter((x) => {
-    const bad = x.length === 0 ? "empty" : x.length > max
-      ? `${x.length} characters, the limit is ${max}` : "";
+    const n = seen(x).length;   // marks are not drawn, so not counted
+    const bad = n === 0 ? "empty" : n > max
+      ? `${n} characters, the limit is ${max}` : "";
     if (bad) dropped.push({ axis, value: x, why: bad });
     return !bad;
   });
@@ -90,14 +92,14 @@ export function variantId(l: VariantLabels, b: VariantBrief,
   return "v-" + createHash("sha256").update(text).digest("hex").slice(0, 10);
 }
 
-function planOf(b: VariantBrief, l: VariantLabels,
+function planOf(b: VariantBrief, l: VariantLabels, hook: string,
   photo: string | null): MarketingSetPlan {
   const last = b.slides.length - 1;
   return { kind: b.kind, shape: b.shape, lang: b.lang, brand: b.brand,
     family: l.family, ...(b.proof ? { proof: true } : {}),
     ...(b.business ? { business: b.business } : {}),
     slides: b.slides.map((copy, i) => ({
-      copy: { ...copy, ...(i === 0 ? { headline: l.hook } : {}),
+      copy: { ...copy, ...(i === 0 ? { headline: hook } : {}),
         ...(i === last ? { cta: l.cta } : {}) },
       ...(i === 0 ? { photo } : {}) })) };
 }
@@ -138,12 +140,12 @@ export function variantsOf(b: VariantBrief): VariantSet {
   const ids = new Set<string>();
   for (const [a, e, d, g] of ordered(h, c, p, f)) {
     if (out.length >= cap) break;
-    const labels: VariantLabels = { hook: h[a]!, cta: c[e]!,
+    const labels: VariantLabels = { hook: seen(h[a]!), cta: c[e]!,
       picture: pictureLabel(p[d]!), family: f[g]! };
     const id = variantId(labels, b, p[d]!);
     if (ids.has(id)) continue;
     ids.add(id);
-    out.push({ id, labels, plan: planOf(b, labels, p[d]!) });
+    out.push({ id, labels, plan: planOf(b, labels, h[a]!, p[d]!) });
   }
   return { variants: out, dropped };
 }

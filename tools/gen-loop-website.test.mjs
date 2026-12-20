@@ -35,6 +35,24 @@ test("held (4ts): only the Sonnet draft is made, no page is kept",
       false);
   });
 
+test("a held repair round removes the stale index.html", async () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), "gen-loop-stale-"));
+  const stale = path.join(out, "build", "index.html");
+  fs.mkdirSync(path.dirname(stale), { recursive: true });
+  fs.writeFileSync(stale, "<html>an earlier round</html>");
+  // the review is open for the first draft and held for the repair
+  let calls = 0;
+  const loop = config(false, { reviewHold: { get held() {
+    calls += 1; return calls > 1; } } });
+  const ask = stepAsk(async () => ({ text: BAD, costUsd: 0.1 }));
+  const r = await buildMaker({ live: true, ask, read, premake,
+    jobsRoot: out, loop, clip: async () => [] })(
+    { ...ctx, file: path.join(out, "order.json") });
+  assert.equal(r.ok, false);
+  assert.match(r.message, /review held \(4ts\)/);
+  assert.equal(fs.existsSync(stale), false);
+});
+
 test("open: draft, review on Opus, then the repair round again", async () => {
   const log = [];
   const draft = async (r) => { log.push(`draft@${r.model}`);
