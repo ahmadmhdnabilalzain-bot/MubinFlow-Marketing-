@@ -65,8 +65,8 @@ not self-serve.
 
 ## Automation rules from X
 
-- Allowed: automated broadcast posts, automated replies to users who
-  engaged with you, automated replies to DMs. [S36]
+- Allowed: automated broadcast posts. Automated replies are the ads
+  management service's work (4uo); X's limits on them follow. [S36]
 - A user must have opted in first (replied to you or messaged you;
   following alone is not enough), the opt-out must be honoured, and
   there is one automated reply or mention per interaction. [S36]

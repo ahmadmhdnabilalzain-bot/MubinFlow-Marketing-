@@ -1,0 +1,209 @@
+{
+  "allow": [
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "platform-facebook.md",
+      "text": [
+        "3. Replies to comments belong to the ads man"
+      ],
+      "services": ["social-content"],
+      "reason": "states the 4uo split: replies are the ads service's"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "platform-instagram.md",
+      "text": [
+        "5. Publish; check the first 30 minutes; a re"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "platform-linkedin.md",
+      "text": [
+        "auto-DM are out. The Community Management AP"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "platform-strategy.md",
+      "text": [
+        "set with the client ([community management]("
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "platform-whatsapp.md",
+      "text": [
+        "sit in the community manager's WhatsApp pric"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "scheduling-service.md",
+      "text": [
+        "- No email marketing and no replies to comme"
+      ],
+      "services": ["social-content"],
+      "reason": "states the 4uo split: replies are the ads service's"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "scheduling-service.md",
+      "text": [
+        "- Replying to a comment because the connecti"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-media-manager",
+      "file": "SKILL.md",
+      "text": [
+        "(the Community Manager's, with `community-ru",
+        "- [Community management](playbooks/community"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-media-manager",
+      "file": "tools.md",
+      "text": [
+        "API: vetted Community Management API. [S29]"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-media-manager",
+      "file": "uae.md",
+      "text": [
+        "and after iftar on request\"), and brief the"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/trend-analyst/playbooks",
+      "file": "listen-to-replies.md",
+      "text": [
+        "- A complaint that needs a reply: pass to th",
+        "requests go to Faisal through the community"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/uae-market",
+      "file": "SKILL.md",
+      "text": [
+        "- [Working week](working-week.md): read when"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "UAE working-week guidance for any dated plan"
+    },
+    {
+      "dir": "skills/uae-market",
+      "file": "working-week.md",
+      "text": [
+        "Read when scheduling posts, calls, launches,",
+        "Rule: schedule B2B outreach Monday to Thursd"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "UAE working-week guidance for any dated plan"
+    },
+    {
+      "dir": "skills/video-production",
+      "file": "formats-and-trends.md",
+      "text": [
+        "- **Reply to a comment or question.** Reuses"
+      ],
+      "services": ["social-content","ugc-photo-video","website"],
+      "reason": "video format idea built on a viewer question"
+    },
+    {
+      "dir": "skills/video-production",
+      "file": "formats-and-trends.md",
+      "text": [
+        "Trial reels need a follower minimum, and sch"
+      ],
+      "services": ["social-campaigns","ugc-photo-video","website"],
+      "reason": "platform feature fact, not a how-to"
+    },
+    {
+      "dir": "skills/video-production",
+      "file": "programmatic-video.md",
+      "text": [
+        "- Auto-post bug sends the wrong language to"
+      ],
+      "services": ["social-campaigns","ugc-photo-video","website"],
+      "reason": "unrelated: feed, playlist, code or calendar schedule"
+    },
+    {
+      "dir": "skills/video-production",
+      "file": "SKILL.md",
+      "text": [
+        "calendar is a standing release for a schedul"
+      ],
+      "services": ["social-campaigns","ugc-photo-video","website"],
+      "reason": "platform feature fact, not a how-to"
+    },
+    {
+      "dir": "skills/zernio",
+      "file": "examples-cafe-clinic.md",
+      "text": [
+        "reception wants replies to comments and mess",
+        "\"reply to comments about opening hours and t"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/zernio",
+      "file": "scopes-and-access.md",
+      "text": [
+        "- `comments`: read and reply to comments; al"
+      ],
+      "services": ["social-content"],
+      "reason": "tool scope or format named, no reply work taught"
+    },
+    {
+      "dir": "skills/zernio",
+      "file": "SKILL.md",
+      "text": [
+        "The social media manager, the community mana"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/zernio",
+      "file": "SKILL.md",
+      "text": [
+        "ads management service owns comment and DM r"
+      ],
+      "services": ["social-content"],
+      "reason": "states the 4uo split: replies are the ads service's"
+    }
+  ]
+}
