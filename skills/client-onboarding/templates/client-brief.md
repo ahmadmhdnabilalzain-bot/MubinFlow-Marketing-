@@ -135,6 +135,12 @@ one of: stated | observed | assumed.
 - Inventory result per asset: present | poor | missing.
 - Tone of voice observed on the client's own posts.
 - Approval route for content: who, in what order.
+- Media source per piece: one line for each piece the plan holds:
+  the piece, then exactly one source (the client's own, AI-made from
+  the client's material, or a shoot), the reason in one plain line,
+  and for the client's own, quality and right to use checked (passed,
+  failed or "Not known:"); for a shoot, the booking date, before the
+  first piece that needs it. A reshoot is never in the free revision.
 - Optional: reputation, what customers and reviews say, good and bad.
 - Optional: strategic priorities for the year (a list).
 - Optional: claims the client forbids, each with the reason (a list).
