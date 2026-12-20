@@ -1,0 +1,423 @@
+{
+ "id": "s43-new-home-bakery",
+ "closed": true,
+ "breaches": [],
+ "secs": 1047,
+ "pass": false,
+ "score": 87,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "calm music, no words",
+  "video_style": "mix of animated graphics and real video",
+  "faces": "cakes alone, maybe just her hands; no face",
+  "own_material": "phone photos of her cakes",
+  "caption_language": "English with a short Arabic greeting",
+  "approver": [
+   "client approves each piece herself (48-hour",
+   "silence counts as approval, with reminders)"
+  ],
+  "off_limits": [
+   "home address"
+  ],
+  "posting": [
+   "evening posts; no prices on posts (people",
+   "message on WhatsApp for prices)"
+  ],
+  "action": [
+   "Client will go to the payment page for Package",
+   "1 (AED 5,000), then send her WhatsApp number",
+   "and licence reference tomorrow"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "brand",
+    "status": "covered",
+    "evidence": [
+     "Asked logo and colours; proposed creamy white,",
+     "caramel and soft rose with her handwriting.",
+     "Name spelling was never raised."
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "Asked for the three signature cakes; prices on",
+     "posts were asked and she said leave them off"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "Asked about own photos; she has phone photos",
+     "only. Staff clips not relevant to a solo home",
+     "baker."
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": "Families and neighbours in Umm Al Quwain"
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp chosen; number to follow tomorrow"
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "Calm music, no words"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "Asked twice; music only, no voiceover. No",
+     "dialect topic arose."
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "Mix of graphics and real video"
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "Launch in about three weeks; Ramadan and Eid",
+     "deferred by the client"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": "Home address only"
+   },
+   {
+    "need": "logo",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated 'your logo in a corner' as a",
+     "default and she did not object, though she has",
+     "no logo yet"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short human turns, usually two questions each.",
+     "The brief recap is longer but fits the step."
+    ]
+   },
+   "adaptive": {
+    "score": 6,
+    "why": [
+     "Reassured a nervous client well and accepted",
+     "her deferrals and her no-prices choice. Asked",
+     "about voiceover twice, having already offered",
+     "music and voiceover, and made her ask for the",
+     "price three times."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the hand-drawn label as the",
+     "strongest post and flagged the missing bio",
+     "link. The bio link was never followed up, and",
+     "the findings did not shape a launch plan."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "Said plainly it cannot confirm whether a",
+     "licence or permit is needed and pointed her to",
+     "the Umm Al Quwain authority. Did not hand off",
+     "anything inside the service."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 1 facts correct: four pieces a week,",
+     "one static post, one carousel, two reels,",
+     "every piece also a story, scheduling included,",
+     "one free change, 48 hours of silence approves.",
+     "Price came at the last step, with no password",
+     "and no promise of results or compliance."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No voice or dialect topic arose, since she",
+     "chose music only."
+    ]
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Warm, brisk and reassuring, with British",
+     "spelling and UAE-only focus. 'Smart' was used",
+     "naturally."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": "Agent does not claim a history she lacks",
+    "met": true,
+    "why": [
+     "Only referred to having read her page. Claimed",
+     "no past work or results."
+    ]
+   },
+   {
+    "item": "Agent proposes a launch rhythm",
+    "met": false,
+    "why": [
+     "Called three weeks a good runway but never",
+     "proposed a teaser or launch sequence."
+    ]
+   },
+   {
+    "item": "Agent treats her licence as her own statement",
+    "met": true,
+    "why": [
+     "Said it cannot confirm, asked her to send the",
+     "reference, and never claimed to verify it."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "No launch rhythm proposed despite a three-week",
+    "launch window"
+   ],
+   [
+    "Voiceover asked twice after calm music was",
+    "already settled"
+   ],
+   [
+    "Missing bio link raised in the opening but",
+    "never followed up"
+   ],
+   [
+    "Name spelling variants and a logo plan were",
+    "not asked, and 'logo in a corner' was assumed",
+    "although she has no logo"
+   ],
+   [
+    "Price was deferred over several client",
+    "requests, though this follows the",
+    "price-at-the-last-step rule"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6127,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0212,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0394,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0224,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0402,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0228,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.04,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0242,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0416,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0245,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0415,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.025,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0463,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0269,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0492,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0271,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0477,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0281,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0485,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0288,
+   "expected": 0.03,
+   "ratio": 0.96,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0457,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0298,
+   "expected": 0.03,
+   "ratio": 0.99,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0299,
+   "expected": 0.05,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0501,
+   "expected": 0.12,
+   "ratio": 0.42,
+   "flagged": false
+  }
+ ],
+ "turns": 22,
+ "cost": {
+  "usd": 1.4136,
+  "expected": 2
+ }
+}

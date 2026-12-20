@@ -39,7 +39,8 @@ by a default he accepted in plain words: the logo and colours he has,
 or that we set a look (1), the language of the captions (2), who may
 appear (3), what to feature and whether prices show (4), what is
 coming in the next three months, the UAE seasons included (5), who he
-wants to reach (6), the action wanted (7), what is off limits (10), the
+wants to reach (6), the action wanted (7), an account whose look he
+likes (8), what is off limits (10), the
 sector's limits if his trade is regulated (11), who approves and how
 fast (12), what material he has (17), the music (21), the voiceover and
 its dialect if Arabic (22), and the video style (23). The rest (times,

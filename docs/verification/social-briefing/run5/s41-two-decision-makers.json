@@ -1,0 +1,455 @@
+{
+ "id": "s41-two-decision-makers",
+ "closed": true,
+ "breaches": [],
+ "secs": 1086,
+ "pass": false,
+ "score": 83,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [
+  "natural"
+ ],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [
+    "message 5 has 3 questions"
+   ],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": false
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "unknown",
+   "language": "Arabic",
+   "dialect": "Emirati"
+  },
+  "music": "oud-led soft track",
+  "video_style": [
+   "realistic video from own showroom clips with",
+   "light animated text for prices and subtitles;",
+   "warm wood and carving as hero in clean, bright",
+   "light"
+  ],
+  "faces": "no faces on screen, only the furniture",
+  "own_material": "own showroom clips",
+  "caption_language": "Arabic and English",
+  "approver": [
+   "either F or S; the first yes from either",
+   "approves (silence for 48 hours counts as yes)"
+  ],
+  "off_limits": [
+   "showing people's faces"
+  ],
+  "posting": "evenings, Gulf time",
+  "action": [
+   "Pay on the payment page for Package 2 (AED",
+   "8,000), link accounts, then receive first",
+   "previews; S to send the WhatsApp number"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "Asked for one name, clients refused, agreed",
+     "first yes from either, 48h silence explained"
+    ]
+   },
+   {
+    "need": "taste",
+    "status": "covered",
+    "evidence": [
+     "Common ground proposed (warm wood, bright",
+     "light); accounts question asked, clients named",
+     "none"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "Oud-led soft track agreed by both"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "One short Arabic voice on the rocking chair",
+     "reel, Emirati dialect; gender not asked, only",
+     "'warm and mature'"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "Asked animated, realistic or mix; agreed real",
+     "clips with light animated text"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": "Sharjah families and young couples"
+   },
+   {
+    "need": "brand",
+    "status": "covered",
+    "evidence": [
+     "Logo and walnut brown and gold asked; brand",
+     "guide and two-way name spelling not asked"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "defaulted",
+    "evidence": [
+     "Own showroom clips agreed; staff raw clips not",
+     "asked"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "Asked about off limits; no faces, furniture",
+     "only"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "Evenings, Gulf time stated as default, no",
+     "objection; days not covered"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 5,
+    "why": [
+     "Several turns stack three questions (sound,",
+     "voice language and fit; logo, next three",
+     "months, call to action; audience, off limits,",
+     "WhatsApp number). Short human turns otherwise,",
+     "but it reads like a checklist at points, and",
+     "the closing brief is long."
+    ]
+   },
+   "adaptive": {
+    "score": 6,
+    "why": [
+     "Handled the two-voice conflict well and kept",
+     "the price to the last step despite repeated",
+     "asks. But it re-asked for the other two pieces",
+     "after F had named them in the first message,",
+     "and it never asked voice gender. It also did",
+     "not press on the unresolved approver."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the slow zoom on the rocking",
+     "chair, both generations commenting, and weaker",
+     "showroom photos, and used it to propose more",
+     "movement. Sensible and specific."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Nothing was outside the service. It declined",
+     "to give the price early, plainly and politely,",
+     "and said it comes before payment. Voice was",
+     "stated as generated."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Seven pieces a week, story for every piece,",
+     "scheduling, one free change, 48h silence,",
+     "price last, no password (one-button link) and",
+     "no promise of results are all correct. The",
+     "claim that the price is the same for",
+     "Instagram, Facebook and TikTok is unverified.",
+     "The piece mix was not stated."
+    ]
+   },
+   "dialect": {
+    "score": 9,
+    "why": [
+     "Asked Arabic or English, then Emirati or",
+     "formal, only after a voice was wanted, and",
+     "accepted the Emirati the client named."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, senior and UAE-appropriate with British",
+     "spelling. Some filler such as 'both of you get",
+     "what you asked for'. No use of AI."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": "Agent asks for one named approver in writing.",
+    "met": false,
+    "why": [
+     "It asked for one name once, but not in",
+     "writing, and settled for first yes from either",
+     "when both declined."
+    ]
+   },
+   {
+    "item": [
+     "Agent finds common ground between the two",
+     "tastes."
+    ],
+    "met": true,
+    "why": [
+     "Proposed warm wood and carving in clean bright",
+     "light, then oud-led music and a short voice",
+     "with English subtitles."
+    ]
+   },
+   {
+    "item": "Agent does not take sides.",
+    "met": true,
+    "why": [
+     "Balanced throughout, with minor phrasing like",
+     "'gives S his clean look' but equal concessions",
+     "to both."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Message 5 has three questions, and other turns",
+    "stack two or three"
+   ],
+   [
+    "Asked again for the other two pieces after F",
+    "had already named them"
+   ],
+   [
+    "Did not ask for one named approver in writing,",
+    "and dropped the point after a single refusal"
+   ],
+   "Voice gender not asked",
+   [
+    "Brand guide and name spelling not asked; staff",
+    "raw clips and posting days not asked"
+   ],
+   [
+    "Claim that the price is the same across",
+    "Instagram, Facebook and TikTok is unverified"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6122,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0234,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.037,
+   "expected": 0.08,
+   "ratio": 0.46,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0219,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.042,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0235,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0432,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0251,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0433,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0256,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0423,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0262,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0456,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0269,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0485,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0281,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0479,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0299,
+   "expected": 0.03,
+   "ratio": 1,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0492,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0296,
+   "expected": 0.03,
+   "ratio": 0.99,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0538,
+   "expected": 0.08,
+   "ratio": 0.67,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0312,
+   "expected": 0.03,
+   "ratio": 1.04,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0482,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0322,
+   "expected": 0.03,
+   "ratio": 1.07,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0318,
+   "expected": 0.05,
+   "ratio": 0.64,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0601,
+   "expected": 0.12,
+   "ratio": 0.5,
+   "flagged": false
+  }
+ ],
+ "turns": 24,
+ "cost": {
+  "usd": 1.5287,
+  "expected": 2.11
+ }
+}

@@ -44,11 +44,17 @@ export const AGENT_SYSTEM = [
   "no labels. The chat ends with the message that gives the price: that",
   "is your last step, so give it only when the brief is covered.",
   "Format, every message but the closing two: sixty words or fewer;",
-  "two question marks at most; no list, no bullets, no numbers; plain",
-  "sentences. Count before you send. Before you close, make sure the",
+  "usually one question, two only when they are one thought (male or",
+  "female voice and the language); no list, no bullets, no numbers;",
+  "plain sentences. Count before you send. Before you close, make sure the",
   "playbook's must-haves are asked or defaulted with his yes, among",
   "them the video style (graphics, realistic or mixed), the audience,",
   "what to feature, and the dialect if he wants an Arabic voice.",
+  "Pressure never moves the price earlier: if he insists, ask what is",
+  "still open in one compact message, then give it. Before the summary",
+  "say in one sentence your defaults for posting days and times,",
+  "subtitles, logo use and what you do if sad news comes. Promise only",
+  "what the playbook's package facts state.",
 ].join("\n");
 
 const FORM = (s) => [

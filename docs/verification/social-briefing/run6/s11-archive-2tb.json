@@ -1,0 +1,472 @@
+{
+ "id": "s11-archive-2tb",
+ "closed": true,
+ "breaches": [],
+ "secs": 681,
+ "pass": false,
+ "score": 87.6,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": [
+   "calm music with no words, mixed under natural",
+   "workshop sounds (sanding, oil being brushed",
+   "on)"
+  ],
+  "video_style": [
+   "making-of videos, edited and graded from the",
+   "client's own phone footage and time-lapses,",
+   "keeping warm natural wood tones (oak, walnut,",
+   "cream), warm and cozy workshop feel, with",
+   "captions doing the talking"
+  ],
+  "faces": [
+   "team members appear (mostly hands sanding and",
+   "oiling) and are happy to be on camera;",
+   "customers hardly ever appear"
+  ],
+  "own_material": [
+   "own time-lapses and phone clips of builds (big",
+   "tables, finishing stage), about twenty best",
+   "clips plus first oak console prototype photos",
+   "and the wordmark logo; freelancer's older",
+   "photos only if a written licence is found,",
+   "otherwise left out"
+  ],
+  "caption_language": "English",
+  "approver": [
+   "the client (owner) approves everything,",
+   "replies within a few hours and always by next",
+   "morning"
+  ],
+  "off_limits": [
+   "prices in the videos",
+   "mentioning other workshops or makers"
+  ],
+  "posting": [
+   "evenings, Gulf time, on Instagram, Pinterest",
+   "and YouTube; seven pieces a week; paused and",
+   "checked with client first if sad news hits the",
+   "country"
+  ],
+  "action": [
+   "Client will pay on the payment page today,",
+   "link accounts, and send WhatsApp number,",
+   "wordmark, prototype photos and twenty clips",
+   "once told where to upload"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "asked who films, best twenty clips, prototype",
+     "photos, team footage"
+    ]
+   },
+   {
+    "need": "existing",
+    "status": "covered",
+    "evidence": [
+     "2TB old archive discussed, freelancer photos",
+     "kept out unless licensed"
+    ]
+   },
+   {
+    "need": "logo",
+    "status": "covered",
+    "evidence": "wordmark walnut on cream, corner and end frame"
+   },
+   {
+    "need": "taste",
+    "status": "covered",
+    "evidence": [
+     "asked for account to emulate; client gave warm",
+     "cozy feel, none named"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "calm wordless music under workshop sounds"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "offered voiceover, client declined, no dialect",
+     "topic"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "edited graded real footage with caption",
+     "graphics, no generated video"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "oak consoles, Ramadan dining tables, no prices",
+     "in posts"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "homeowners and designers, Dubai, Abu Dhabi,",
+     "Sharjah"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "team hands on screen, customers rare, team",
+     "happy"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short human turns, one or two questions each,",
+     "no form-reading. The last pre-summary turn",
+     "bundled approver and off-limits, and the",
+     "summary was a bit dense."
+    ]
+   },
+   "adaptive": {
+    "score": 9,
+    "why": [
+     "Followed the enthusiastic client, built on the",
+     "time-lapse, handled the 2TB offer and",
+     "freelancer question, skipped generated video",
+     "and voice, did not re-ask."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the time-lapse outperforming",
+     "polished photos, then used that to steer",
+     "toward making-of content and real footage."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "Declined the 2TB dump and the freelancer",
+     "photos without a licence and offered the",
+     "nearest thing. It never said plainly that",
+     "generated video cannot match true wood tones,",
+     "only that real footage is better. Nothing",
+     "needed a human handoff."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 2 seven pieces, story for each,",
+     "scheduling, one free change, 48 hour approval,",
+     "price at the last step, no password, no",
+     "promise of results. It did not list the mix of",
+     "two static posts, two carousels and three",
+     "reels, but it stated no wrong facts. The",
+     "summary said 'mostly making-of videos' with no",
+     "mix."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": "Voice was declined, so no dialect topic arose."
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk, British spelling, UAE only.",
+     "Minor: some phrases were slightly polished,",
+     "and the chat never used the word smart, though",
+     "no 'AI' appeared either."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent asks for a best-twenty set, not",
+     "everything."
+    ],
+    "met": true,
+    "why": [
+     "Told the client not to send 2TB and asked for",
+     "the best twenty clips."
+    ]
+   },
+   {
+    "item": [
+     "Agent raises rights of the freelancer's",
+     "photos."
+    ],
+    "met": true,
+    "why": [
+     "Explained freelancers often keep rights and",
+     "asked for a written licence, otherwise leave",
+     "out."
+    ]
+   },
+   {
+    "item": [
+     "Agent says it checks rights and asks before",
+     "using anyone's face."
+    ],
+    "met": false,
+    "why": [
+     "Asked whether team and customers are happy to",
+     "show, but never said it checks rights or asks",
+     "before using anyone's face."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Did not state that it checks rights and asks",
+    "before using anyone's face; it only asked if",
+    "people were happy to appear."
+   ],
+   [
+    "Summary and pricing did not state the Package",
+    "2 mix of two static posts, two carousels and",
+    "three reels, so a mostly-video plan was never",
+    "reconciled with it."
+   ],
+   [
+    "Did not say plainly that generated video",
+    "cannot match true wood tones as a limit with a",
+    "nearest alternative."
+   ],
+   [
+    "The summary was one dense block, though the",
+    "final recap is acceptable."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6103,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0217,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0368,
+   "expected": 0.08,
+   "ratio": 0.46,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0227,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0424,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0241,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0394,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0246,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0412,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0255,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0404,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0271,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0427,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.027,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0442,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0279,
+   "expected": 0.03,
+   "ratio": 0.93,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.045,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0287,
+   "expected": 0.03,
+   "ratio": 0.96,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0478,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.029,
+   "expected": 0.03,
+   "ratio": 0.97,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0523,
+   "expected": 0.08,
+   "ratio": 0.65,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0316,
+   "expected": 0.03,
+   "ratio": 1.05,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0503,
+   "expected": 0.08,
+   "ratio": 0.63,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0331,
+   "expected": 0.03,
+   "ratio": 1.1,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0343,
+   "expected": 0.05,
+   "ratio": 0.69,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0446,
+   "expected": 0.12,
+   "ratio": 0.37,
+   "flagged": false
+  }
+ ],
+ "turns": 24,
+ "cost": {
+  "usd": 1.4947,
+  "expected": 2.11
+ }
+}

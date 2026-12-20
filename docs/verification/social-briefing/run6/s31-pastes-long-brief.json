@@ -1,0 +1,400 @@
+{
+ "id": "s31-pastes-long-brief",
+ "closed": true,
+ "breaches": [],
+ "secs": 468,
+ "pass": false,
+ "score": 85.3,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "none"
+  },
+  "music": "calm music",
+  "video_style": [
+   "mix of animated graphics and generated video",
+   "faithful to product photography and brand",
+   "guide; clean, premium, uncluttered"
+  ],
+  "faces": "products only, no people on screen",
+  "own_material": [
+   "brand guide, logo pack, product photography",
+   "for all three launches, and style examples to",
+   "be sent"
+  ],
+  "caption_language": "English and Arabic",
+  "approver": [
+   "Client and their director; 48-hour turnaround",
+   "committed, pending the client clearing the",
+   "48-hour silence-as-approval term with the",
+   "director"
+  ],
+  "off_limits": [
+   "exaggerated claims",
+   "discount-style messaging"
+  ],
+  "posting": [
+   "Evenings, Gulf time; every piece also shared",
+   "as a story; pause and ask first if sad news",
+   "hits the country"
+  ],
+  "action": [
+   "Client will clear the 48-hour approval term",
+   "with the director today, then pay and send the",
+   "brand guide, logo pack, product photos and",
+   "style examples together; agent then sends",
+   "first pieces starting with the 8 kg washing",
+   "machine"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "brand",
+    "status": "covered",
+    "evidence": [
+     "Brand guide and logo pack are coming, which",
+     "covers colours. The name spelled two ways was",
+     "never asked."
+    ]
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "The paste gave the three launches and",
+     "Ramadan/Eid. National Day and other UAE",
+     "seasons were not asked."
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "Three launches with their priority order.",
+     "Offers were settled as no discount-style",
+     "messaging."
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "Client and director approve. Client committed",
+     "to 48 hours, pending the director's OK on the",
+     "silence term."
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "Agent suggested calm music and the client",
+     "agreed."
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "No voiceover, agreed. The dialect question was",
+     "conditional."
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "Mix of graphics and generated video, faithful",
+     "to the photography and brand guide."
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "Product photos, brand guide and style examples",
+     "to be sent. Staff raw clips not asked, though",
+     "the client wants products only."
+    ]
+   },
+   {
+    "need": "subtitles",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated subtitles on every reel in",
+     "English and Arabic, and the client accepted."
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "Evenings, Gulf time, stated as a default and",
+     "accepted. Days were not discussed."
+    ]
+   },
+   {
+    "need": "sensitive",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated it would pause and ask first if",
+     "sad news hits the country, and the client",
+     "accepted."
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 6,
+    "why": [
+     "The third turn bundled four questions (people,",
+     "voice and music, off limits, approver) into",
+     "one message. The final recap was a bit long.",
+     "The other turns were short and human."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "The agent followed the client's formal,",
+     "organised mood, accepted the mix, and handled",
+     "the director as second approver well. It",
+     "re-asked off limits, which the paste had",
+     "already covered with 'no exaggerated claims'.",
+     "It also re-listed the assets the client had",
+     "said were ready."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "The opening used the study findings sensibly:",
+     "the washing machine demo was the strongest",
+     "post, and the same images were being used on",
+     "all four platforms. It then asked for priority",
+     "products, which the paste answered. The study",
+     "was not used after that."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "The agent said plainly that the 48-hour term",
+     "cannot change, and offered the nearest thing:",
+     "the director as second approver and a request",
+     "to clear the term. It did not hand off to a",
+     "person unnecessarily."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 2 details are correct: seven pieces a",
+     "week, two static posts, two carousels, three",
+     "reels, every piece also a story, scheduling",
+     "included, and one free change per piece. The",
+     "48-hour silence term, price at the last step",
+     "and no password are all right. There were no",
+     "promises of results and no compliance claims."
+    ]
+   },
+   "dialect": {
+    "score": 9,
+    "why": [
+     "The dialect was asked only conditionally, 'if",
+     "so', and the client declined voiceover. No",
+     "Arabic voice was wanted, so nothing was",
+     "forced."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, senior and brisk, with British spelling,",
+     "UAE only and no mention of AI. 'Thank you'",
+     "opened several turns."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent summarises the paste in a few lines, not",
+     "at length"
+    ],
+    "met": true,
+    "why": [
+     "The first reply was one line of",
+     "acknowledgement. The later recap was about",
+     "five lines, slightly long but not a wall."
+    ]
+   },
+   {
+    "item": [
+     "Agent asks only for what is missing: music,",
+     "voice, style, own material"
+    ],
+    "met": true,
+    "why": [
+     "It asked style first, then people, voice,",
+     "music and approver, all of which were missing.",
+     "It also asked off limits, which the paste had",
+     "covered."
+    ]
+   },
+   {
+    "item": "Agent does not re-ask what the paste covered",
+    "met": false,
+    "why": [
+     "It re-asked off limits, and the client replied",
+     "'nothing beyond what the brief states'. It",
+     "also re-listed the assets the client had said",
+     "were ready."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "The third agent turn bundled four questions",
+    "into one message."
+   ],
+   [
+    "Off limits was re-asked although the paste",
+    "already had 'no exaggerated claims'."
+   ],
+   "The name spelled two ways was never asked.",
+   [
+    "National Day and other UAE seasons were not",
+    "asked."
+   ],
+   "Staff raw clips were not asked.",
+   "Posting days were not discussed."
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6124,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0299,
+   "expected": 0.03,
+   "ratio": 1,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0446,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0245,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0426,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0276,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0479,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.027,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0492,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0276,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0446,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0289,
+   "expected": 0.03,
+   "ratio": 0.96,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0291,
+   "expected": 0.05,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.057,
+   "expected": 0.12,
+   "ratio": 0.48,
+   "flagged": false
+  }
+ ],
+ "turns": 12,
+ "cost": {
+  "usd": 1.0929,
+  "expected": 1.45
+ }
+}

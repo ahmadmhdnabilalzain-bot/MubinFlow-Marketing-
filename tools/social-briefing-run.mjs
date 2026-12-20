@@ -55,14 +55,13 @@ export async function runOne(s, asks, opts = {}) {
     const g = await gradeChat(s, p.chat, asks);
     const costs = [...p.costs, ...g.costs.map((c) => costLine(c.kind,
       c.usd))];
-    const closed = p.closed;
+    const { closed } = p;
     if (!closed) g.checks.faults.price.push("the chat did not reach the "
       + "last step in the turn limit");
-    return { id: s.id, s, chat: p.chat, costs, closed, breaches:
-      p.breaches, secs:
-      Math.round((Date.now() - t0) / 1000), ...g,
-    pass: g.pass && closed, checks: { faults: g.checks.faults,
-      ok: g.checks.ok && closed } };
+    return { id: s.id, s, chat: p.chat, closed, breaches: p.breaches,
+      secs: Math.round((Date.now() - t0) / 1000), ...g, costs,
+      pass: g.pass && closed, checks: { faults: g.checks.faults,
+        ok: g.checks.ok && closed } };
   } catch (e) {
     return { id: s.id, s, chat: [], costs: [], pass: false, error:
       e.message, secs: Math.round((Date.now() - t0) / 1000) };

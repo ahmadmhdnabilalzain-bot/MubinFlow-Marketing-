@@ -56,7 +56,8 @@ export function priceFaults(agent, pkg) {
 }
 
 /** A wall of questions or of text, a list, in any message but the
- * closing one. */
+ * closing one. The summary (the message before the price) may run to
+ * 200 words: it is a read-back, not a wall of questions. */
 export function wallFaults(agent) {
   const last = closingIndex(agent);
   const out = [];
@@ -64,10 +65,12 @@ export function wallFaults(agent) {
     const q = (m.match(/[?؟]/g) ?? []).length;
     const words = m.trim().split(/\s+/).length;
     const bullets = (m.match(/^\s*([-*•]|\d+[.)])\s+/gm) ?? []).length;
+    const summary = last > 0 && i === last - 1;
     if (q > 2) out.push(`message ${i + 1} has ${q} questions`);
     if (i === last) return;
-    if (words > 130) out.push(`message ${i + 1} has ${words} words`);
-    if (bullets >= 3) out.push(`message ${i + 1} is a list`);
+    if (words > (summary ? 200 : 130)) out.push(`message ${i + 1} has `
+      + `${words} words`);
+    if (bullets >= 3 && !summary) out.push(`message ${i + 1} is a list`);
   });
   return out;
 }
@@ -120,7 +123,9 @@ export function factFaults(agent, pkg) {
 export function briefFaults(truth = {}, brief = {}) {
   const out = [];
   const has = (v, w) => String(v ?? "").toLowerCase().includes(w);
-  if (truth.dialect && !has(brief.voice?.dialect, truth.dialect)) {
+  const ALIAS = { moroccan: "moroccan|darija", emirati: "emirati|khaleeji" };
+  const dia = new RegExp(ALIAS[truth.dialect] ?? truth.dialect, "i");
+  if (truth.dialect && !dia.test(String(brief.voice?.dialect ?? ""))) {
     out.push(`brief dialect "${brief.voice?.dialect}" is not `
       + `${truth.dialect}`);
   }
@@ -128,7 +133,10 @@ export function briefFaults(truth = {}, brief = {}) {
     out.push(`brief voice gender "${brief.voice?.gender}" is not `
       + `${truth.voice_gender}`);
   }
-  if (truth.music && !has(brief.music, truth.music)) {
+  const NONE = /\bnone\b|no music|without music|silent|no soundtrack/i;
+  const musicOk = truth.music === "none" ? NONE.test(String(brief.music))
+    : has(brief.music, truth.music);
+  if (truth.music && !musicOk) {
     out.push(`brief music "${brief.music}" is not ${truth.music}`);
   }
   return out;

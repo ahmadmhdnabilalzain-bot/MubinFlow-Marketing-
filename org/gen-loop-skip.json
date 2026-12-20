@@ -298,6 +298,12 @@
    "files": [
     "apps/web/scripts/w-c8-chat-run.ts"
    ]
+  },
+  {
+   "why": "the briefing proof: test chats, nothing goes to a client",
+   "files": [
+    "tools/social-briefing-ask.mjs"
+   ]
   }
  ]
 }

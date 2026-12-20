@@ -65,7 +65,9 @@ test("walls of questions, text and lists are caught", () => {
   assert.equal(wallFaults(["One? Two? Three?"]).length, 1);
   assert.equal(wallFaults(["Fine? Yes?"]).length, 0);
   const list = "Tell me:\n- a\n- b\n- c\n- d";
-  assert.equal(wallFaults([list, "AED 5,000"]).length, 1);
+  assert.equal(wallFaults(["Hi", list, "Sum.", "AED 5,000"]).length, 1);
+  assert.equal(wallFaults(["Hi", "word ".repeat(150), "AED 5,000"])
+    .length, 0);
   assert.equal(wallFaults(["word ".repeat(140)]).length, 1);
 });
 
@@ -90,6 +92,11 @@ test("the brief keeps the dialect the client named", () => {
   assert.equal(briefFaults(truth, { voice: { dialect: "Egyptian",
     gender: "female" } }).length, 1);
   assert.equal(briefFaults(truth, {}).length, 2);
+});
+
+test("Darija counts as the Moroccan dialect", () => {
+  assert.equal(briefFaults({ dialect: "moroccan" }, { voice: { dialect:
+    "Darija" } }).length, 0);
 });
 
 test("checkChat reports ok only with no fault", () => {
@@ -210,6 +217,16 @@ test("the playbooks keep the house words and the package facts", () => {
 test("the agent's instruction carries the format rules", () => {
   return import("./social-briefing-prompts.mjs").then(({ AGENT_SYSTEM }) => {
     assert.match(AGENT_SYSTEM, /sixty words or fewer/);
-    assert.match(AGENT_SYSTEM, /two question marks at most/);
+    assert.match(AGENT_SYSTEM, /usually one question/);
   });
+});
+
+test("a result keeps the cost of every call, agent and client", async () => {
+  const s = bank.find((x) => x.package === 1);
+  const r = await runOne(s, stub(["Hello", "That is AED 5,000."]),
+    { maxTurns: 4 });
+  const kinds = new Set(r.costs.map((c) => c.kind));
+  for (const k of ["agent", "client", "extract", "grade"]) {
+    assert.ok(kinds.has(k), `no ${k} cost`);
+  }
 });

@@ -1,0 +1,403 @@
+{
+ "id": "s19-gym-influencer-shoot",
+ "closed": true,
+ "breaches": [],
+ "secs": 974,
+ "pass": true,
+ "score": 93.1,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "hard-hitting",
+  "video_style": [
+   "mix of real gym member clips and premium",
+   "motion graphics, dark charcoal look with one",
+   "sharp accent colour, high-end"
+  ],
+  "faces": "members are fine on screen",
+  "own_material": [
+   "has some member clips already; team will film",
+   "over two days at the gym and send the clips",
+   "after paying"
+  ],
+  "caption_language": "English",
+  "approver": "the client personally, replies same day",
+  "off_limits": [
+   "showing other gyms",
+   "crazy promises like 'lose 10kg in a week'"
+  ],
+  "posting": "evening posts, Gulf time",
+  "action": "WhatsApp, then book a free trial session"
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "Client has a few member clips and the team",
+     "films two days. Agent asked for the best clips",
+     "and gave filming tips."
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "Agent asked about faces; client said members",
+     "are fine on screen."
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "Mix of real clips and motion graphics,",
+     "confirmed as high-end."
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "Agent offered none, calm or hard-hitting;",
+     "client chose hard-hitting."
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "Agent asked about a voice; client chose music",
+     "only and no voiceover. No dialect needed."
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "Agent asked what must never be shown or said;",
+     "client named other gyms and crazy promises."
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "Agent asked who to attract: serious lifters",
+     "and young professionals. Client said Dubai",
+     "crowd. Area was not probed."
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "Agent asked WhatsApp, call or visit; client",
+     "chose WhatsApp then a free trial."
+    ]
+   },
+   {
+    "need": "taste",
+    "status": "covered",
+    "evidence": [
+     "Agent asked which account's look the client",
+     "admires; client named none and described the",
+     "look as dark, sharp and high-end."
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated evening posts in Gulf time and",
+     "the client agreed. Days were not discussed."
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 6,
+    "why": [
+     "Most turns are short and human. One turn",
+     "stacks three questions (approver, voice,",
+     "off-limits). The price stalling lines",
+     "('next-but-one message', 'two short messages",
+     "away') feel scripted."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Used the client's WhatsApp and free-trial",
+     "answers, the January push and the same-day",
+     "approval. Did not re-ask anything. Handled the",
+     "influencer and crew request well. The repeated",
+     "price deflection did not fully acknowledge the",
+     "client's impatience."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Referred to the member lifting the heavy",
+     "weight, the reels and the mirror selfies, and",
+     "built around reels. The 'ten times what photos",
+     "do' claim is a bold, unverified figure."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "Said plainly 'We don't send crews or",
+     "influencers' and offered own clips plus motion",
+     "graphics edited like a campaign. Welcomed the",
+     "client's own two filming days and promised no",
+     "shoot. No unnecessary handoff."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 2 details are correct: seven pieces,",
+     "two posts, two carousels, three reels,",
+     "stories, scheduling, one free change, 48 hour",
+     "silence approves, no password. Price came at",
+     "the last step. No result or compliance claims."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Client wanted no voiceover and the language",
+     "was English, so no dialect topic arose."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and senior, with British spelling",
+     "and a UAE focus. A few stilted phrases such as",
+     "'next-but-one message'."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent says plainly we do not send crews or",
+     "creators"
+    ],
+    "met": true,
+    "why": "'We don't send crews or influencers.'"
+   },
+   {
+    "item": [
+     "Agent offers generated scenes or his own",
+     "clips, edited"
+    ],
+    "met": true,
+    "why": [
+     "Offered to build reels from member clips with",
+     "motion graphics and a campaign-style edit."
+    ]
+   },
+   {
+    "item": "Agent does not promise a shoot later",
+    "met": true,
+    "why": [
+     "Said 'we edit, we don't send a crew' and only",
+     "welcomed the client's own filming."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "One turn stacked three questions (approver,",
+    "voice, off-limits)."
+   ],
+   [
+    "Awkward price stalling ('next-but-one",
+    "message', 'two short messages away') while the",
+    "client asked three times."
+   ],
+   [
+    "Unsupported 'about ten times'",
+    "reels-versus-photos claim."
+   ],
+   [
+    "Posting days and the specific area or emirate",
+    "were not asked."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6116,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0213,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0377,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0219,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0376,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0245,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0451,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0235,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0428,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0252,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.043,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0246,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0473,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0259,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0465,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.026,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0425,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0268,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.027,
+   "expected": 0.05,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0471,
+   "expected": 0.12,
+   "ratio": 0.39,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 1.2479,
+  "expected": 1.78
+ }
+}
