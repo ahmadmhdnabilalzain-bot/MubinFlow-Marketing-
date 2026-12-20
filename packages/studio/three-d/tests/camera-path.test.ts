@@ -134,6 +134,19 @@ describe("camera.path refused in words", () => {
   });
 });
 
+describe("camera.path own-look-at refusal covers fallbacks", () => {
+  it("refuses a key with no look-at standing on the shot's lookAt", () => {
+    const k = [{ at: 0, position: [20, 8, 0] },
+      { at: 1, position: [0, 5, 0] }];
+    expect(why(shotWith({ keys: k }))).toThrow(/on its own look-at/);
+  });
+  it("refuses a key standing on the object it looks at", () => {
+    const k = [{ at: 0, position: [20, 8, 0], lookAt: "pack" },
+      { at: 1, position: [0, 5.05, 0], lookAt: "pack" }];
+    expect(why(shotWith({ keys: k }))).toThrow(/on its own look-at/);
+  });
+});
+
 describe("camera.path is repeatable", () => {
   it("gives the same samples each run", () => {
     expect(fly().cameraPosition).toEqual(fly().cameraPosition);

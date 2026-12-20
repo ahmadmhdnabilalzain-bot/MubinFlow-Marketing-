@@ -51,7 +51,8 @@ export function pathSampler(o: PathOpts): (sec: number) =>
 /** Reasons a path cannot be flown, in words a writer can act on. */
 export function pathRefusals(keys: { at: number; position: V3;
   lookAt?: V3 | string | undefined }[], seconds: number,
-  ids: Set<string>): string[] {
+  ids: Set<string>, point?: (l: V3 | string | undefined) => V3 | undefined,
+): string[] {
   const out: string[] = [];
   keys.forEach((k, i) => {
     if (i > 0 && k.at <= keys[i - 1]!.at) {
@@ -66,8 +67,9 @@ export function pathRefusals(keys: { at: number; position: V3;
       out.push(`camera.path: key ${i + 1} looks at "${k.lookAt}", `
         + "which is not an object in the shot");
     }
-    if (Array.isArray(k.lookAt)
-      && k.lookAt.every((v, j) => v === k.position[j])) {
+    const target = point ? point(k.lookAt)
+      : Array.isArray(k.lookAt) ? k.lookAt : undefined;
+    if (target && target.every((v, j) => v === k.position[j])) {
       out.push(`camera.path: key ${i + 1} has the camera on its own `
         + "look-at point");
     }

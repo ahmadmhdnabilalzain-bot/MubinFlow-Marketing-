@@ -71,6 +71,24 @@ describe('placeholders and filling', () => {
       .toThrow(/would leave an unfilled/);
   });
 
+  it('does not fill a key from the row object\'s prototype', () => {
+    for (const key of ['constructor', 'valueof', 'tostring']) {
+      const hole = `{{${key}}}`;
+      expect(() => fillTemplate({ a: hole }, ROW)).toThrow(
+        /has no value in this row/);
+      expect(() => fillTemplate({ a: `x ${hole}` }, ROW)).toThrow(
+        /has no value in this row/);
+    }
+  });
+
+  it('refuses a value that is not text or a finite number', () => {
+    for (const bad of [true, { a: 1 }, ['x'], NaN, Infinity]) {
+      expect(() => fillTemplate({ a: '{{name}}' },
+        { ...ROW, name: bad as unknown as string })).toThrow(
+        /must be text or a number/);
+    }
+  });
+
   it('refuses a half-written placeholder left in the template', () => {
     expect(() => fillTemplate({ a: 'x {{name' }, ROW)).toThrow(/left over/);
   });

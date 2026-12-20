@@ -27,11 +27,14 @@ function walk(v: unknown, on: (s: string) => void): void {
 }
 
 function valueOf(row: Row, key: string): string | number {
-  const v = row[key];
+  const v: unknown = Object.hasOwn(row, key) ? row[key] : undefined;
   if (v === undefined || v === null || String(v).trim() === '') {
     throw new BatchError(`placeholder {{${key}}} has no value in this row`);
   }
-  return v;
+  if (typeof v === 'number' ? !Number.isFinite(v) : typeof v !== 'string') {
+    throw new BatchError(`the value of {{${key}}} must be text or a number`);
+  }
+  return v as string | number;
 }
 
 function fillString(s: string, row: Row): string | number {
