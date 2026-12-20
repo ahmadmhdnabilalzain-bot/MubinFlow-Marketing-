@@ -13,6 +13,11 @@ import { runBound } from './lib/website-steps.mjs';
 import { banFaults } from './lib/website-build-maker.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
+import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
+
+// the build maker runs the five-step loop (4ty): the stub answers the
+// draft, the review has nothing to adjust
+const loopy = (ask) => ({ ask: stepAsk(ask), loop: loopOf(false) });
 
 register();
 const PAID = { orderId: 'o1', payments: [{ order: 'o1', paid: true }] };
@@ -187,11 +192,11 @@ test('the build maker: dry calls nothing; live keeps a checked page',
     const dry = makersFor({ live: false, ask })['website-build'];
     assert.match((await dry({ order, file: f })).message, /dry/);
     assert.deepEqual(log, []);
-    const m = makersFor({ live: true, ask, model: 'sonnet-x',
+    const m = makersFor({ live: true, ...loopy(ask),
       clip: async () => [] })[
       'website-build'];
     const r = await m({ order, file: f, jobNumber: 'j' });
-    assert.deepEqual(log, ['sonnet-x']);
+    assert.deepEqual(log, ['claude-sonnet-5-5']);
     assert.equal(r.records[0].artifact, 'website-build');
     assert.equal(r.records[0].role, 'web-developer');
     assert.ok(fs.existsSync(path.resolve(r.records[0].files[0])));
@@ -202,8 +207,9 @@ test('the build maker refuses a page that fails its checks', async () => {
   const order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const ask = async () => ({ text: '<html><h1>a</h1><h1>b</h1>',
     costUsd: 0.1 });
-  const r = await makersFor({ live: true, ask, clip: async () => [] })[
-    'website-build']({ order, file: f, jobNumber: 'j' });
+  const r = await makersFor({ live: true, ...loopy(ask),
+    clip: async () => [] })['website-build']({ order, file: f,
+    jobNumber: 'j' });
   assert.equal(r.ok, false);
   assert.match(r.message, /no doctype.*not one h1/);
 });
@@ -215,7 +221,7 @@ test('a clipped page gets one repair round, then is dropped', async () => {
   const ask = async (r) => { asks.push(r.task.includes('refused'));
     return { text: PAGE, costUsd: 0.1 }; };
   const clip = async () => ['360 px ltr: text "Business" is clipped'];
-  const m = makersFor({ live: true, ask, clip })['website-build'];
+  const m = makersFor({ live: true, ...loopy(ask), clip })['website-build'];
   const r = await m({ order, file: f, jobNumber: 'j' });
   assert.deepEqual(asks, [false, true]);
   assert.equal(r.ok, false);
@@ -224,7 +230,7 @@ test('a clipped page gets one repair round, then is dropped', async () => {
     'index.html')));
   let n = 0;
   const heal = async () => (n++ === 0 ? ['x is clipped'] : []);
-  const ok = await makersFor({ live: true, ask, clip: heal })[
+  const ok = await makersFor({ live: true, ...loopy(ask), clip: heal })[
     'website-build']({ order, file: f, jobNumber: 'j' });
   assert.ok(ok.records, JSON.stringify(ok));
   assert.equal(ok.records[0].costUsd, 0.2);
@@ -241,7 +247,8 @@ test('the build maker runs the ui bans: a drawn svg is repaired once',
     const tasks = [];
     const ask = async (r) => { tasks.push(r.task);
       return { text: tasks.length === 1 ? art : PAGE, costUsd: 0.1 }; };
-    const m = makersFor({ live: true, ask, clip: async () => [] })[
+    const m = makersFor({ live: true, ...loopy(ask),
+      clip: async () => [] })[
       'website-build'];
     const r = await m({ order, file: f, jobNumber: 'j' });
     assert.ok(r.records, JSON.stringify(r));
@@ -257,7 +264,7 @@ test('4tc: the build maker gives every build the technical layer', async () => {
   const ask = async () => ({ text: PAGE, costUsd: 0.1, model: 'm' });
   const f = put(base({ spend: { cap: 3 }, ...PAID }));
   const order = JSON.parse(fs.readFileSync(f, 'utf8'));
-  const m = makersFor({ live: true, ask, clip: async () => [],
+  const m = makersFor({ live: true, ...loopy(ask), clip: async () => [],
     origin: 'https://example.test', now: '2026-12-20' })['website-build'];
   const rec = (await m({ order, file: f, jobNumber: 'j' })).records[0];
   const built = path.resolve(path.dirname(f), rec.buildDir);
@@ -272,7 +279,8 @@ test('4tc: the build maker gives every build the technical layer', async () => {
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /rel="canonical"/);
   // no address on the order: filed without the layer, so the gate refuses
-  const none = makersFor({ live: true, ask, clip: async () => [] })[
+  const none = makersFor({ live: true, ...loopy(ask),
+    clip: async () => [] })[
     'website-build'];
   const r2 = (await none({ order, file: f, jobNumber: 'j' })).records[0];
   assert.match(r2.layer.skipped, /no site address/);

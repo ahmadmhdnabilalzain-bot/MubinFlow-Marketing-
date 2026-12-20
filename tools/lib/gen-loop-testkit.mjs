@@ -1,6 +1,7 @@
 // Fakes for the generation loop's tests and live scenario: a model
 // port that answers by step, and a render port. No model is called.
 import { loopConfig } from "./gen-loop-config.mjs";
+import { stepOf } from "./gen-loop-fake.mjs";
 
 export const SEG = [{ id: "logo-bans", files: ["org/gen-loop.json"] },
   { id: "logo-review-bar", files: ["org/pre-make.json"] }];
@@ -33,3 +34,17 @@ export const fakeRender = (log = []) => async (c) => {
   log.push(c);
   return { content: `render of ${c.plan}`, note: `${c.stage} render` };
 };
+
+/** An ask stub for a site that used to call once: the draft step goes
+ * to `draftAsk`, the review answers "nothing to adjust" with a reason
+ * per segment, so the loop's final is the draft. */
+export function stepAsk(draftAsk, service = "website") {
+  const ids = loopConfig().stubPool[service].map((s) => s.id);
+  return async (r) => {
+    const step = stepOf(r.system);
+    if (step === "draft") return draftAsk(r);
+    return { text: JSON.stringify({ adjustments: [], checked: ids.map(
+      (segment) => ({ segment, reason: "read" })) }), costUsd: 0,
+    model: r.model };
+  };
+}

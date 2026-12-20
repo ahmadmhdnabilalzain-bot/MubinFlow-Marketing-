@@ -19,6 +19,13 @@
    ],
    "kind": "picture",
    "why": "social content pictures"
+  },
+  {
+   "files": [
+    "tools/lib/website-build-maker.mjs"
+   ],
+   "kind": "website",
+   "why": "website build page"
   }
  ],
  "open": [
@@ -140,12 +147,6 @@
    "needs": "profile pictures",
    "files": [
     "tools/profile-pictures.mjs"
-   ]
-  },
-  {
-   "needs": "website build page",
-   "files": [
-    "tools/lib/website-build-maker.mjs"
    ]
   },
   {
