@@ -1,0 +1,26 @@
+FIX-LEDGER-GATE live proof (2026-12-20), scratch copy of the branch.
+Note: 'npm run gen' does not write rules-in-force.md; the digest is
+written by node tools/build-pool.mjs, so the proof uses that.
+
+## 1 scratch copy at the branch: ingest-check
+pool ingests: every source is at the baseline or ingested
+rc=0
+## 2 append a fake ledger line to LEDGER.md
+## 3 ingest-check, digest stale: expect fail
+LEDGER.md: changed while docs/ledger/rules-in-force.md is stale: run npm run gen and node tools/build-pool.mjs
+1 pool file(s) changed outside an ingest: node tools/pool.mjs ingest <file> --service ... 
+rc=1
+## 4 regenerate: node tools/build-pool.mjs
+build-pool rc=0
+wrote the map, the index and 22298 copies
+## 5 ingest-check, digest current: expect pass
+pool ingests: every source is at the baseline or ingested
+rc=0
+## 6 revert the generated digest: expect fail
+LEDGER.md: changed while docs/ledger/rules-in-force.md is stale: run npm run gen and node tools/build-pool.mjs
+1 pool file(s) changed outside an ingest: node tools/pool.mjs ingest <file> --service ... 
+rc=1
+## 7 ordinary pool file changed without ingest: expect fail
+docs/standards/judge-standards.md: changed outside an ingest
+1 pool file(s) changed outside an ingest: node tools/pool.mjs ingest <file> --service ... 
+rc=1
