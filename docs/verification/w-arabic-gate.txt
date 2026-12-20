@@ -4,8 +4,9 @@ Spend on INT-arabic-gate: USD 0.00. No seat of Claude was called (the
 judging hold, 4oj, 4ok, 4sm, refused the one try, which spent nothing);
 the spend log holds no line. No Anthropic API key or batch route.
 
-1. Groups gated by the tools tier (25): rounds, zip, live, hosting,
-   outside, delay, refusal, order, piece and the 16 guide groups
+1. Groups gated by the tools tier (26): rounds, zip, live, hosting,
+   outside, delay, refusal, order, piece, ads (arrived with the lead's
+   merge; two lines reworded: the budget sentence) and the 16 guide groups
    (guide-start, -godaddy, -namecheap, -cloudflare, -squarespace,
    -hostinger, -porkbun, -ae, -netlify, -vercel, -cloudflare-pages,
    -github-pages, -cpanel, -dns, -https, -check). `search` and `logo`
@@ -43,7 +44,7 @@ the spend log holds no line. No Anthropic API key or batch route.
    its own group, then `arabic-gate run client:<group> --tier tools`.
      apps/web/src/app/start/seo/words.ts      54 strings  -> `search`
        (FIX-SEO-LAUNCH owns it; gate it with that group)
-     apps/web/src/app/start/ads/page.tsx      40 strings  -> new `ads`
+     apps/web/src/app/start/ads/page.tsx      40 strings  -> `ads` group
      apps/web/src/app/start/social/page.tsx   41 strings  -> `social`
      apps/web/src/app/client/study/page.tsx   25 strings  -> `study`
      apps/web/src/app/gallery/copy.ts         85 strings  -> `gallery`
