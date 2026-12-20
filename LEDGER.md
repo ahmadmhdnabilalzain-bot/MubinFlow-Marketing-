@@ -3755,3 +3755,6 @@ The owner's words are in
   Flagged to the owner, not decided: the licensed activities are
   software design and portal, not advertising or marketing; renew
   before 2027-06-24.
+- **4vm** (2026-12-20) Owner: "Portal covers it dont worry" / "Ya i
+  know about vat so dont worry". The licence activities are settled
+  and VAT watching is the owner's; neither is raised again.

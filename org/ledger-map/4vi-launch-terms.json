@@ -33,5 +33,14 @@
       "tools/ledger-map.test.mjs"
     ],
     "why": "licence kept private; contact set on the host"
+  },
+  {
+    "id": "4vm",
+    "class": "fact",
+    "grade": "enforced",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "owner settled licence scope and VAT; nothing to build"
   }
 ]

@@ -1620,3 +1620,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4vl: "Email is. Management@quotesdone.com". Licence: DET Dubai Trader Licence
   1633275, trade name QuotesDone Technologies / كوتس دن للتكنولوجيا, expires
   2027-06-24.
+- 4vm: "Portal covers it dont worry" / "Ya i know about vat so dont worry". The
+  licence activities are settled and VAT watching is the owner's; neither is
+  raised again.
