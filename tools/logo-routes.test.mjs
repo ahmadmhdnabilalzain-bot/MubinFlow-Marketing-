@@ -81,12 +81,16 @@ test('makeRoutes gives up after three weak sets', async () => {
     ask: async () => '{"routes":[]}' });
   assert.equal(r.ok, false);
 });
-test('the pool of kit-ready marks: one set, then too few', async () => {
+test('the pool of kit-ready marks holds a second set of five', () => {
   assert.equal(markPool().enough, true);
   const first = good().map((r) => r.mark);
-  assert.equal(markPool(first).enough, false);
-  const r = await makeRoutes({ brief: {}, name: 'x', set: 2,
-    earlier: first, ask: async () => { throw new Error('not asked'); } });
+  assert.equal(markPool(first).enough, true);
+  assert.ok(OFFERED.length >= 20);
+});
+test('with the marks used up, no further set is asked for', async () => {
+  const r = await makeRoutes({ brief: {}, name: 'x', set: 3,
+    earlier: OFFERED.slice(2).map((l) => l.id),
+    ask: async () => { throw new Error('not asked'); } });
   assert.equal(r.code, 'no-marks');
 });
 test('five marks from only three families are one world: refused', () => {

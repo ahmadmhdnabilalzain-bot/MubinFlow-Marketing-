@@ -7,6 +7,13 @@
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import type { ModelSession } from "./types";
 
+/** The system text of a call with the door's knowledge: the stable
+ * rules first (so a call can cache them), the call's own system, then
+ * the agent's pack list. */
+export const knowledgeSystem = (system: string,
+  k: { prefix: string; tail: string }): string =>
+  `${k.prefix}\n\n${system}\n\n${k.tail}`;
+
 export type DoorSessionSpec = { model?: string; estimateUsd: number };
 
 /** `inner`, with every run carrying the door's knowledge and rules. */
@@ -17,7 +24,7 @@ export function doorSession(inner: ModelSession,
     await gatedCommand({ provider: "anthropic", model: spec.model ?? r.model,
       estimateUsd: spec.estimateUsd }, async (k) => {
       end = await inner.run({ ...r,
-        system: `${r.system}\n\n${k.text}` });
+        system: knowledgeSystem(r.system, k) });
       return { costUsd: end.costMicros / 1e6, units: {
         tokensIn: end.usage.inputTokens + end.usage.cachedTokens,
         tokensOut: end.usage.outputTokens } };

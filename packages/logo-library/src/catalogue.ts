@@ -1,6 +1,10 @@
 // Every logo of the library, in one list, and the lookups over it.
 import { marketingLogoSvgOf } from "./build";
+<<<<<<< HEAD
 import { BAN_TAGS } from "./ban-tags";
+=======
+import { KIT_LOGOS } from "./marks-kit";
+>>>>>>> origin/claude/w-n-logo
 import { MARKETING_LOGO_META } from "./meta";
 import { BRUSH } from "./marks-brush";
 import { NATURE } from "./marks-nature";
@@ -23,8 +27,12 @@ export const MARKETING_LOGOS: MarketingLogo[] = MARKS.map((m) => {
     tags: [...meta.tags, ...(BAN_TAGS[m.id] ?? [])] };
 });
 
+/** Marks drawn for the kit: beside the catalogue's 75, not among them. */
+export const MARKETING_KIT_LOGOS: MarketingLogo[] = KIT_LOGOS;
+
 export const marketingLogo = (id: string): MarketingLogo => {
-  const l = MARKETING_LOGOS.find((x) => x.id === id);
+  const l = MARKETING_LOGOS.find((x) => x.id === id)
+    ?? KIT_LOGOS.find((x) => x.id === id);
   if (!l) throw new Error(`no logo "${id}" in the library`);
   return l;
 };

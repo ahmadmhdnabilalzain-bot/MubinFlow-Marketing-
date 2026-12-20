@@ -16,7 +16,8 @@ const { marketingLogo, marketingLogoRoles, marketingLogoSvg } = LIB;
  * (tools/logo-kit-marks.mjs keeps the list; a test keeps it true). */
 export const KIT_MARKS = JSON.parse(readFileSync(new URL(
   './logo-kit-marks.json', import.meta.url), 'utf8'));
-export const OFFERED = LIB.MARKETING_LOGOS.filter((l) => l.id in KIT_MARKS);
+export const OFFERED = [...LIB.MARKETING_LOGOS, ...LIB.MARKETING_KIT_LOGOS]
+  .filter((l) => l.id in KIT_MARKS);
 
 /** Whether a set of five can still be drawn from the marks left. */
 export function markPool(earlier = [], sector) {
@@ -158,7 +159,7 @@ export function drawRoute(r, name) {
   const colours = roles.map((_, i) => i === roles.length - 1
     ? r.palette.ink : set[i % set.length]);
   return marketingLogoSvg(r.mark, { name, font: r.font, layout: r.layout,
-    animate: false, part: 'lockup', colours });
+    animate: false, part: 'lockup', colours, finish: 'flat' });
 }
 
 /** Asks for a set until it passes the gate (three tries), then draws

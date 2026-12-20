@@ -6,6 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { agentOf, assemble, checkOutput, DoorRefusal, packIds, registry,
+  withKnowledge,
   REPO, RuleBreach } from "./lib/model-door.mjs";
 import { fileProblems, scan } from "./lib/door-scan.mjs";
 import { gatedCommand, readUsageRaw, withUsage, writeCap } from
@@ -17,7 +18,8 @@ const roster = fs.readdirSync(path.join(REPO, "agents"));
 function plant(fn) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "door-"));
   for (const f of ["org/model-door.json", "org/mistakes-of-agents.json",
-    "docs/standards/ui-bans.md", "docs/standards/logo-bans.md",
+    "docs/standards/ui-bans.md", "docs/standards/ui-bans-2.md",
+    "docs/standards/ui-bans-3.md", "docs/standards/logo-bans.md",
     "tools/lib/ambition-gate.mjs"]) {
     fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true });
     fs.copyFileSync(path.join(REPO, f), path.join(d, f));
@@ -134,6 +136,22 @@ test("a call files its agent, pack hashes and rules version", async () => {
   assert.match(carried, /Your knowledge packs/);
 });
 
+test("a call on an order files the brief's hash on its line", async () => {
+  const j = job("copywriter");
+  await j.run(() => gatedCommand({ provider: "anthropic",
+    model: "claude-sonnet-5-5", estimateUsd: 0.01 }, async () => ({
+    costUsd: 0.001, units: {}, requestId: "r", text: "Big." })));
+  const lines = readUsageRaw(j.dir);
+  const hashes = new Set(lines.map((l) => l.briefHash));
+  assert.equal(hashes.size, 1);
+  const h = [...hashes][0];
+  assert.match(h, /^[0-9a-f]{16,64}$/);
+  for (const l of lines) {
+    assert.equal(l.briefHash, l.brief.sha256);
+    assert.equal(l.rulesVersion, l.rules.version);
+  }
+});
+
 test("a call with no roster role is refused, unsent and logged", async () => {
   const j = job("not-an-agent");
   let sent = false;
@@ -185,8 +203,10 @@ test("an HTTP model call carries the door's text in its system part",
           "claude-sonnet-5-5", max_tokens: 50, system: "You judge.",
         messages: [{ role: "user", content: "hi" }] }) }));
     } finally { globalThis.fetch = real; }
-    assert.match(sent.system, /You judge\./);
-    assert.match(sent.system, /Banned UI, UX and visual patterns/);
+    const sys = JSON.stringify(sent.system);
+    assert.match(sys, /You judge\./);
+    assert.match(sys, /Banned UI, UX and visual patterns/);
+    assert.deepEqual(sent.system[0].cache_control, { type: "ephemeral" });
     const l = readUsageRaw(j.dir).at(-1);
     assert.equal(l.agent, "creative-director");
     assert.equal(l.delivered ?? l.packs.length > 0, true);
@@ -317,6 +337,21 @@ test("fal without NODE_USE_ENV_PROXY is refused with a clear message", () => {
   assert.equal(proxyProblem("fal", { HTTPS_PROXY: "x" }, () => 1), null);
 });
 
+test("every chat agent and reader runs through the door", () => {
+  const read = (f) => fs.readFileSync(path.join(REPO, f), "utf8");
+  const people = read("apps/web/src/server/chat-people.ts");
+  // each agent's session is the door's, never the bare SDK session
+  const sessions = people.match(/session: [^,]*,/g) ?? [];
+  assert.ok(sessions.length >= 3);
+  for (const s of sessions) assert.match(s, /doorSession\(/);
+  assert.doesNotMatch(people.replace(/doorSession\(\s*sdkSession\(\)/g,
+    ""), /sdkSession\(/);
+  // the file reader's model call is gated too
+  const see = read("packages/intake-reader/src/sdk-see.ts");
+  assert.match(see, /gatedCommand\(/);
+  assert.match(see, /knowledgeSystem\(/);
+});
+
 test("planted: an SDK query outside the door is named", () => {
   const bad = 'import { query } from "@anthropic-ai/claude-agent-sdk";\n'
     + "const q = query({ prompt });";
@@ -333,4 +368,51 @@ test("every expected standard is a module the door attaches", () => {
   const k = assemble("copywriter");
   assert.deepEqual(reg.expectedStandards.map((f) => path.basename(f,
     ".md")).filter((id) => !k.rules.modules.some((m) => m.id === id)), []);
+});
+
+// ---- W-T6: the rules are a stable, cacheable prefix ----
+
+test("the rules prefix is byte-identical for every agent and call", () => {
+  const first = assemble("copywriter").prefix;
+  assert.ok(first.length > 30_000);
+  for (const a of roster) assert.equal(assemble(a).prefix, first, a);
+  assert.equal(assemble("copywriter").prefix, first);
+});
+
+test("the rules come in the registry's order, every call", () => {
+  const ids = registry(REPO).modules.map((m) => m.id);
+  const k = assemble("web-developer");
+  assert.deepEqual(k.rules.modules.map((m) => m.id), ids);
+  const at = ids.filter((i) => k.prefix.includes(`### ${i}`)).map((i) =>
+    k.prefix.indexOf(`### ${i}`));
+  assert.deepEqual(at, [...at].sort((a, b) => a - b));
+});
+
+test("the prefix carries the brief; the agent's own packs come last", () => {
+  const jobsRoot = withBrief();
+  const a = assemble("copywriter", REPO, { order: "o-same", jobsRoot });
+  const b = assemble("web-developer", REPO, { order: "o-same", jobsRoot });
+  assert.equal(a.prefix, b.prefix);
+  assert.match(a.prefix, /The signed brief of order o-same/);
+  assert.notEqual(a.tail, b.tail);
+  assert.ok(a.text.endsWith(a.tail));
+});
+
+test("planted: a rules block that changes order between calls differs", () => {
+  const d = plant((r) => {
+    const f = path.join(r, "org/model-door.json");
+    const j = JSON.parse(fs.readFileSync(f, "utf8"));
+    j.modules.reverse();
+    fs.writeFileSync(f, JSON.stringify(j));
+  });
+  assert.notEqual(assemble("copywriter", d).prefix,
+    assemble("copywriter").prefix);
+});
+
+test("the system text puts the prefix first and the packs last", () => {
+  const k = assemble("copywriter");
+  const s = withKnowledge("You write.", k);
+  assert.ok(s.startsWith(k.prefix.trim()));
+  assert.ok(s.endsWith(k.tail));
+  assert.ok(s.indexOf("You write.") > k.prefix.length - 5);
 });

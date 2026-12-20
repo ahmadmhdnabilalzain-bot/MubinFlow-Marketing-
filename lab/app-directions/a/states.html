@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every state - prototype A</title>
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/hub.css">
+</head>
+<body>
+<main class="hub wide">
+  <p class="t2 ac">Direction A · States</p>
+  <h1 class="page-h">Every state of every screen</h1>
+  <p class="mute">Empty, loading, error, success and offline, at 390 px.
+    Add <code>?state=name</code> to any screen to open one.</p>
+  <div id="sheets"></div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/core.js"></script>
+<script>
+(function () {
+  var S = {
+    'Sign in': ['signin.html', ['', 'step=code', 'state=invalid',
+      'state=error', 'state=offline']],
+    'Home': ['home.html', ['', 'state=loading', 'state=empty',
+      'state=error', 'state=offline']],
+    'Chat': ['messages.html', ['', 'state=loading', 'state=empty',
+      'state=error', 'state=offline', 'state=failed']],
+    'Concepts': ['concepts.html', ['', 'state=loading', 'state=error',
+      'state=offline', 'state=chosen']],
+    'Payment': ['payment.html', ['', 'state=processing', 'state=ok',
+      'state=act', 'state=dec', 'state=can', 'state=offline',
+      'state=loading']],
+    'Progress': ['progress.html', ['', 'state=loading', 'state=empty',
+      'state=error', 'state=offline']],
+    'Content approval': ['approvals.html', ['', 'state=loading',
+      'state=empty', 'state=error', 'state=offline', 'state=done']],
+    'Website review': ['job.html', ['', 'used=1', 'used=2', 'state=loading',
+      'state=error', 'state=offline', 'state=approved']],
+    'Delivery': ['delivery.html', ['', 'state=preparing',
+      'state=downloading', 'state=done', 'state=error', 'state=offline',
+      'state=empty', 'state=loading']],
+    'Support': ['support.html', ['', 'state=invalid', 'state=sent',
+      'state=sendError', 'state=offline', 'state=loading']]
+  };
+  var only = MF.q.get('screen');
+  document.getElementById('sheets').innerHTML = Object.keys(S).filter(
+    function (k) { return !only || S[k][0].indexOf(only) === 0; })
+    .map(function (k) {
+      return '<section class="sheet-s"><h2 class="t4">' + k + '</h2>' +
+        '<div class="frames">' + S[k][1].map(function (q) {
+          var u = S[k][0] + '?lang=' + MF.lang + '&theme=' + MF.theme +
+            (q ? '&' + q : '');
+          return '<figure><div class="fr"><iframe src="' + u + '" title="' +
+            k + ' ' + (q || 'default') + '"></iframe></div>' +
+            '<figcaption class="t1 dim">' + (q || 'default') +
+            '</figcaption></figure>';
+        }).join('') + '</div></section>';
+    }).join('');
+})();
+</script>
+</body>
+</html>

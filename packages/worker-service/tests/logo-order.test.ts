@@ -70,7 +70,7 @@ describe("the owner's rules", () => {
       let ev: LogoEvent[] = [...paid, set(1)];
       expect(mayAsk(ev, T0, "more").ok).toBe(true);
       ev = [...ev, { kind: "more-asked", at: T0 }];
-      expect(logoState(ev, T0).step).toBe("routes"); // the second set
+      expect(logoState(ev, T0).step).toBe("routes-more"); // second set
       expect(roundsUsed(ev)).toBe(0);
       ev = [...ev, set(2)];
       expect(setsMade(ev)).toBe(2);

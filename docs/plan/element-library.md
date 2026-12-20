@@ -39,26 +39,29 @@ Not ours to match: game assets (4tk); design systems, branding packs,
 code and vibe-coding packs (sold packs, 4tj). Open for the lead:
 sounds (4,853 entries, not in the owner's list for 4tl).
 
-## 2. What we have (counted from files, to be recounted by LIB-0)
+## 2. What we have (recounted from source by LIB-0, 20 December)
 
-- Shader looks: 251 in `packages/shader-library/src/looks/looks.json`,
-  on 10 base shaders. Image effect looks: 84 in
-  `packages/image-effects/src/looks.json`.
-- Cursors: about 41 in `packages/cursor-library/src/cursors`.
-- Logo marks: about 75 in `packages/logo-library/src/marks-*.ts`.
-- UI elements: 15 section files and about 44 icons in
-  `packages/ui-library`. No tunable element catalogue.
-- Mockups: 11 model files in `packages/mockup-studio/src/models`; the
-  scene count is not catalogued.
-- 3D models and environments: five model files and an environment
-  builder in `tools/lib/asset-3d`; terrain in `packages/scene-kit`.
-  Counts are not catalogued.
-- Sounds: `tools/sound-library.mjs`; not counted.
+The recount is `recount()` in `tools/lib/element-library.mjs`; the
+numbers are in `org/element-library.json` (`existing`) and a test fails
+if they drift. They are counted, not checked, so none counts as passed.
 
-The numbers equal or near HorizonX's for shaders, textures, cursors and
-logos. Count is not quality: those looks have no standing verdict
-(4tl). The real gaps are tools and UI elements, 3D models, 3D
-environments, mockups, icons and one place that lists everything.
+- UI elements: 51 specs in `packages/ui-library/src/specs`, in eight
+  families. Theirs: 354.
+- Shader looks: 251 (`packages/shader-library`, on 32 base shaders).
+- Image effect looks: 84. Cursors: 41. Logo marks: 75.
+- Icon sets: 1 (about 44 icons). Theirs: 12 sets.
+- Mockup scenes: 46 models in `packages/mockup-studio`.
+- 3D models: 31 in `tools/lib/asset-3d`. Theirs: 520.
+- 3D environments: 5. Theirs: 33.
+- Sounds: 154, made in code (`tools/sound-library.mjs`, eight kinds,
+  loudness-checked). Theirs: 4,853. Sound made in code is our own and
+  is allowed, as is the gateway sound model; the 154 are kept and count
+  once they pass the six checks.
+- SVG to 3D: none.
+
+Count is not quality: no look has a valid verdict (4tl). The real gaps
+are UI elements, 3D models, 3D environments, icon sets, sounds and
+one place that lists everything (now `org/element-library.json`).
 
 ## 3. Targets, by kind
 
@@ -74,6 +77,7 @@ count in one catalogue and a test that fails until it is reached.
 - Image effect looks (textures): keep 84, target 100.
 - Cursors: keep about 41, target 50 (theirs 42).
 - Icon sets: target 20 sets (theirs 12).
+- Sounds: target above 4,853 (set at 5,000), built in stages (LIB-12).
 - Logo marks: keep about 75, target 90 (theirs 75); shared with the
   logo service.
 - SVG to 3D: one maker that turns a client mark into a lit 3D object.
@@ -147,6 +151,9 @@ by hand. The made-by path per kind:
   `packages/logo-library/**`.
 - LIB-10, M: SVG to 3D maker. Files: `tools/svg-to-3d.mjs`,
   `packages/vectorise/**`.
+- LIB-12, L: sound effects and UI sounds through the gateway's sound
+  model only, in stages toward 5,000; only sounds that pass the checks
+  count. Files: `tools/lib/sound/**`, `tools/sound-library.mjs`.
 - LIB-11, M: how makers pick: the order's concept asks the catalogue
   for elements by family and mood; no stored layout is offered (4tj).
   Files: `tools/lib/website-makers.mjs` only the picker call, and
@@ -162,11 +169,28 @@ The gateway images and renders are paid calls: each unit estimates its
 cost with the cost tool before it runs and stays under the cap the
 lead sets. Judging stays held (4sm).
 
-## 8. Decisions for the lead
+## 8. Decisions made by the lead (20 December)
 
-- Sounds: 4,853 entries on their shelf; not in the 4tl list. Add a
-  target or skip.
-- Whether LIB-2 counts (400 UI elements) are right, or a smaller set
-  with a higher finish is better.
-- Where the picker (LIB-11) belongs once the website makers are
-  stable.
+- Sounds are in scope (not excluded by 4tk): unit LIB-12, gateway
+  sound model only, target above their 4,853, built in stages.
+- 400 UI elements and a high finish: an element counts toward a
+  target only once it passes every check in section 5. Finish is
+  never traded for count.
+- LIB-11 waits until two kinds are in, and belongs to the
+  website-maker worker (W-H). It is the one reader of the catalogue
+  that the never-sold test allows
+  (`packages/marketing/src/marketing/services/concept-pick.ts`).
+
+## 9. LIB-0 (built)
+
+- `org/element-library.json`: the kinds, theirs, targets, made-by path,
+  unit and recount. `org/element-library/<kind>.json`: the records of
+  elements; each unit owns its kind's file, so branches do not meet.
+- `tools/lib/element-library.mjs` and `tools/element-library.test.mjs`:
+  schema, recount with no drift, targets above theirs, never sold, and
+  planted faults. An element counts only when all six checks say pass;
+  "held" (quality, while judging is held) is not a pass.
+- The gap is not a red test. `node tools/element-library.mjs status`
+  prints passed against target for each kind; the gap is a named debt
+  row for 4tl in `org/ledger-debt.json`. The test asserts that counts
+  are computed correctly and every target is above theirs.
