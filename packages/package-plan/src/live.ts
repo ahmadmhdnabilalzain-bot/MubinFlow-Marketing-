@@ -7,6 +7,7 @@ import { checkBeats } from "./check";
 import { BeatsRefused } from "./refused";
 import type { Beat, WriteRequest, Written, Writer } from "./types";
 import { gatedFetch } from "../../../tools/lib/usage.mjs";
+import { generateWith } from "../../../tools/lib/gen-loop-ports.mjs";
 
 export const KEY_NAME = "MARKETING_CLAUDE_API_KEY";
 export const API_URL = "https://api.anthropic.com/v1/messages";
@@ -28,6 +29,8 @@ export interface LiveWriterOptions {
   direction: string;
   model?: string;
   post?: Post;
+  /** The generation loop's config (a test's own); else the shipped one. */
+  loop?: { config?: unknown };
 }
 
 /** The strict shape of a reply. */
@@ -78,15 +81,20 @@ function parse(text: string): Written | string {
     : "a beat has the wrong types";
 }
 
-async function ask(o: LiveWriterOptions, content: string): Promise<string> {
+/** One call of the model: the loop's model port (the step names the
+ * role: Sonnet drafts and adjusts, Opus reviews). */
+async function ask(o: LiveWriterOptions, content: string, model: string):
+  Promise<{ text: string; model?: string }> {
   const r = await (o.post ?? fetchPost)({ url: API_URL, headers: {
     "x-api-key": o.key!, "anthropic-version": API_VERSION,
     "content-type": "application/json" },
-  body: JSON.stringify({ model: o.model ?? "claude-sonnet-5-5",
-    max_tokens: 2000, messages: [{ role: "user", content }] }) });
+  body: JSON.stringify({ model, max_tokens: 2000,
+    messages: [{ role: "user", content }] }) });
   if (r.status !== 200) throw new Error(`model call failed: ${r.status}`);
-  const j = JSON.parse(r.body) as { content?: { text?: string }[] };
-  return j.content?.map((c) => c.text ?? "").join("") ?? "";
+  const j = JSON.parse(r.body) as { content?: { text?: string }[];
+    model?: string };
+  return { text: j.content?.map((c) => c.text ?? "").join("") ?? "",
+    ...(j.model ? { model: j.model } : {}) };
 }
 
 export function liveWriter(o: LiveWriterOptions): Writer {
@@ -94,7 +102,15 @@ export function liveWriter(o: LiveWriterOptions): Writer {
     if (!o.key) throw new Error(`live writer is off: ${KEY_NAME} is not set`);
     let faults: string[] = [];
     for (let n = 0; n <= MAX_RETRIES; n++) {
-      const w = parse(await ask(o, prompt(req, o.direction, faults)));
+      // a plan is a generation (LEDGER 4ty): the five-step loop; held
+      // (4ts) it stops at the draft and nothing is final
+      const r = await generateWith({ id: `${req.id}:plan:${n}`,
+        kind: "social", service: "social",
+        task: prompt(req, o.direction, faults) }, (c) => ask(o,
+        `${c.system}\n\n${c.task}`, c.model), { config: o.loop?.config });
+      if (r.held) throw new Error("review held (4ts): the plan is not "
+        + "final");
+      const w = parse(r.content ?? "");
       faults = typeof w === "string" ? [w] : checkBeats({ kind: req.kind,
         durationS: req.durationS, slides: req.slides, ...w });
       if (typeof w !== "string" && faults.length === 0) return w;
