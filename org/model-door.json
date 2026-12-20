@@ -74,6 +74,14 @@
       "inline": "whole"
     },
     {
+      "id": "review-bar",
+      "files": [
+        "skills/creative-director/checklists/review-bar.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
       "id": "ambition-copy",
       "files": [
         "tools/lib/ambition-gate.mjs"

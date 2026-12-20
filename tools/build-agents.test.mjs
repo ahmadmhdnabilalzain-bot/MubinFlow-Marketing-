@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import {
-  generate, checkAgents, writeAgents, linkedPacks, HOME_PACKS,
+  generate, checkAgents, writeAgents, linkedPacks, HOME_PACKS, MAKERS,
 } from './build-agents.mjs';
 import { bodySchema, jsonText } from './lib/build-shapes.mjs';
 import { scalarLines } from './lib/build-yaml.mjs';
@@ -515,8 +515,9 @@ test('the real agents that hold motion-design get studio-catalogue', () => {
     const text = fs.readFileSync(
       path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
     const motion = text.includes('  - "../../skills/motion-design"\n');
+    const holds = motion || MAKERS.includes(id) || id === 'creative-director';
     assert.equal(
-      text.includes('  - "../../skills/studio-catalogue"\n'), motion, id);
+      text.includes('  - "../../skills/studio-catalogue"\n'), holds, id);
   }
 });
 

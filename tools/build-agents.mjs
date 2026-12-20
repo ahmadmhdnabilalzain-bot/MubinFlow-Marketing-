@@ -49,6 +49,13 @@ export function judgedRoles(root) {
   }
   return [...out].sort();
 }
+// The makers hold what the director reviews against (owner rule: everyone
+// involved has the same guidelines): the foundations and the catalogue.
+export const MAKERS = ['graphic-designer', 'logo-designer', 'web-developer',
+  'business-kit-designer', 'generation-specialist', 'compositor',
+  'colourist', 'film-editor', 'film-producer', 'sound-designer',
+  'copywriter', 'social-media-manager', 'cro-specialist'];
+export const MAKER_PACKS = ['design-foundations', CATALOGUE];
 // The packs that hold the homes of facts: every agent has all five.
 export const HOME_PACKS = ['compliance', 'uae-market', 'measurement',
   'platform-specs', 'ecommerce'];
@@ -162,7 +169,9 @@ function sharedPacks(id, data, root) {
   const shared = [...new Set([...linkedPacks(root, id, kinds),
     ...HOME_PACKS, SHAPES,
     ...(WEBSITE_ROLES.includes(id) ? [WEBSITE_PACK] : []),
-    ...(judgedRoles(root).includes(id) ? JUDGED_PACKS : [])])];
+    ...(judgedRoles(root).includes(id) ? JUDGED_PACKS : []),
+    ...(MAKERS.includes(id) || id === 'creative-director'
+      ? MAKER_PACKS : [])])];
   // An agent that holds the motion-design pack also gets the studio.
   if (id === 'motion-design' || shared.includes('motion-design')) {
     shared.push(CATALOGUE);
