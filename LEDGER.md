@@ -7715,3 +7715,8 @@ The owner's words are in
   size; no read, brief, concept or copy frames a client as small,
   modest or limited, or lowers the bar for it. Every client gets the
   same top-tier standard; size changes scope, never quality.
+- **4rc** (2026-12-20) Owner: "i think you should open sub sessions
+  instead of more tasks here". Rule: new units of work go to full
+  sub-sessions on their own machines (Sonnet), each on its own branch,
+  not to in-session workers on the lead's machine; the lead's machine
+  keeps integration and review only.

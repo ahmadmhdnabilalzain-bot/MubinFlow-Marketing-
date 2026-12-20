@@ -1402,5 +1402,12 @@
    "test: 4rb the gate is wired into the read and the concept checks"
   ],
   "fix": "None needed"
+ },
+ {
+  "id": "4rc",
+  "class": "rule",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "conduct of the lead: where work runs; not checkable in code"
  }
 ]
