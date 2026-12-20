@@ -5,7 +5,7 @@
 // Arabic) and keeps its pictures. Usage:
 //   tsx scripts/owner-live-run.ts <screens-folder> <report-folder>
 import { spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium, makeRun, startApp } from "../tests/e2e/kit";
 import { demoStore } from "../tests/owner-demo-store";
@@ -83,6 +83,8 @@ try {
   const j = spawnSync("node", args, { cwd: ROOT, encoding: "utf8",
     maxBuffer: 1 << 26 });
   say(j.stdout.trim());
+  // the judge's json has long lines; its report.md is kept
+  rmSync(path.join(shots, "report.json"), { force: true });
   say(`app-judge exit ${j.status}`);
   if (j.status !== 0) process.exitCode = 1;
 } finally { await browser.close(); app.stop(); }
