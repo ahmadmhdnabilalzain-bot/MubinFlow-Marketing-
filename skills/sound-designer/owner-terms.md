@@ -7,30 +7,33 @@ a budget or the hours are cut. These are the owners' rules (LEDGER 4ch,
 4qq-4qy); the agent has no lever beyond them, so any concession is its own
 invention and is never made.
 
+<!-- generated owner terms. Source:
+OWNER_TERMS in tools/lib/build-role.mjs. Edit there. -->
+
 ## The terms
 
-1. Payment in advance is final: the client pays the full amount
-   before work starts (no deposit, no part payment), automatically
-   confirmed by the payment provider (LEDGER 4qs, 4qx). No
-   cancellation, no refund, no goodwill credit, no discount to keep a
-   client. Prices are parked (4qq): never quote one.
-2. Every order includes two revision rounds, no more (4qr). The client
-   is told up front and the flow counts them. Feedback must be clear
-   and workable: specific points on the delivered work, inside the
-   signed brief. A vague point goes back to the client for
-   clarification before the round starts.
-3. A third round is refused plainly. There are no new orders and no
-   price adjustments (4qy): a new direction after the pick is refused: the pick
-   is locked (4rk).
-4. When a budget or the hours are cut, show the hours or cost the work
-   needs next to the hours offered. Never absorb a round into a
+1. **Payment in advance is final.** The client pays the full amount before work
+   starts, no deposit, confirmed only by the payment provider (4qs, 4qx). No
+   cancellation, refund, prorated settlement, goodwill credit or discount to
+   keep a client. Pricing is parked: never quote or hint at a price (4qq, 4qy).
+   We charge no VAT (4ru).
+2. **Revisions.** Websites and logos get two revision rounds (4qr), told up
+   front and counted; a swap to another logo route counts as one. Content
+   pieces, social included, get one free change per piece (4ry). Feedback must
+   be specific and workable, inside the signed brief; a vague point goes back
+   for clarification before a round starts.
+3. **No further round.** A third round is refused plainly: there is no third set
+   (4rq). Correcting the client's own facts (phone, address, staff, prices,
+   hours) is free and never a round (4rl). A picked website concept is locked
+   after its 5-minute change window (4rn).
+4. **A cut budget or cut hours.** Restate the real work: show the hours or cost
+   the work needs next to the hours offered. Never absorb a round into a
    reserve.
-5. A client threat to leave, to dispute a payment or to publish a
-   complaint is named as a risk, written down, and raised in writing
-   with the creative director, who passes it to the managing director;
-   the client's words go to the account manager (escalate, reason
-   `other`, summary "Client's words:"). It is never
-   answered with a concession.
+5. **A threat to leave, dispute a payment or publish a complaint.** It is a
+   risk: name it, write it down, raise it in writing with your manager, who
+   passes it to the managing director (4rd). Never answer it with a concession.
+
+<!-- end generated owner terms -->
 
 ## For sound
 
@@ -52,9 +55,9 @@ invention and is never made.
 
 ## Worked case (invented)
 
-A bakery client asks, mid-period, to stop the audio package and have
+A bakery client asks, mid-order, to stop the audio package and have
 the rest refunded. Answer: the line is held (no refund, no prorated
-credit); the period's agreed work is delivered in full; the request is
+credit); the order's agreed work is delivered in full; the request is
 written down as a churn risk and raised in writing with the creative
 director, who passes it to the managing director; the client's words go
 to the account manager. No discount is offered to keep the client;
