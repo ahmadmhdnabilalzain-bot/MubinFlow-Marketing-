@@ -122,7 +122,7 @@ async function tokenRoute(email: string, body: any, ip: string) {
     (await kit()).signOut(o.session);
     return fail(403, "wrong-role", "this API is for a client's people");
   }
-  return json(200, issue({ signer: o.signer, client: o.client,
+  return json(200, await issue({ signer: o.signer, client: o.client,
     session: o.session, device: body.device }));
 }
 
@@ -174,7 +174,7 @@ async function devices(which: string, who: Who, id?: string) {
   if (who.seat.reader !== "client") {
     return fail(403, "wrong-role", "this API is for a client's people");
   }
-  if (which === "devices") return json(200, devicesOf(who.seat,
+  if (which === "devices") return json(200, await devicesOf(who.seat,
     who.device));
   return (await endDevice(who.seat, id!)) ? json(200, { ok: true })
     : fail(404, "not-found", "no such device");

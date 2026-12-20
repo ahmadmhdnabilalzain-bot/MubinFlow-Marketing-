@@ -9,6 +9,7 @@ import {
 import {
   connectPg, objectBlobs, openPgHost, type PgHost, type SqlRunner,
 } from "@payroll/marketing-host-pg";
+import { pgSessionStore } from "./sessions";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
 import { buildKit, writeKit } from "@payroll/marketing-brand-kit";
 import { createSiteLook } from "@payroll/marketing-site-look";
@@ -171,7 +172,7 @@ Promise<MarketingAnswer<{ host: ProdHost }, "unusable">> {
         : s3.keyIdSecret };
     } }) : undefined;
   const r = await openPgHost(db, { clock: time.port,
-    ...(blobs ? { blobs } : {}) });
+    sessions: pgSessionStore(db), ...(blobs ? { blobs } : {}) });
   if (!r.ok) return r;
   const limit = { fn: (async () => undefined) as LimitOf };
   const ctx = { ...d, time, limit };
