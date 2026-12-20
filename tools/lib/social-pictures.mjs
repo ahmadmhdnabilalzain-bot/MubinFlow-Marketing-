@@ -45,11 +45,18 @@ export function standInPng(size = 64) {
     chunk('IEND', Buffer.alloc(0))]);
 }
 
+/** Visual making is paused (LEDGER 4tr) until the owner lets one pilot
+ * resume: no picture is made unless MARKETING_PICTURES=1 says so. */
+export const picturesPaused = (env = process.env) =>
+  env.MARKETING_PICTURES !== '1';
+
 /** One picture: Nano Banana 3 on fal through the typed path of
  * packages/media-gen (the plan is checked and priced first, the call
  * is metered and capped by the usage gateway), or the reason it was
  * not made. */
 export async function makePicture({ prompt, ratio = '4:5', job, dir }) {
+  if (picturesPaused()) return { ok: false, why: 'picture making is '
+    + 'paused (4tr); a labelled stand-in is used' };
   try {
     const { writeCap, withUsage, gatedHttp } = await import('./usage.mjs');
     writeCap(dir, 3);
