@@ -1,4 +1,32 @@
 {
   "note": "Groups with a passing gate record (4me)",
-  "gated": []
+  "written": "tools/arabic-gate.mjs gated",
+  "gated": [
+    "ads",
+    "delay",
+    "guide-ae",
+    "guide-check",
+    "guide-cloudflare",
+    "guide-cloudflare-pages",
+    "guide-cpanel",
+    "guide-dns",
+    "guide-github-pages",
+    "guide-godaddy",
+    "guide-hostinger",
+    "guide-https",
+    "guide-namecheap",
+    "guide-netlify",
+    "guide-porkbun",
+    "guide-squarespace",
+    "guide-start",
+    "guide-vercel",
+    "hosting",
+    "live",
+    "order",
+    "outside",
+    "piece",
+    "refusal",
+    "rounds",
+    "zip"
+  ]
 }

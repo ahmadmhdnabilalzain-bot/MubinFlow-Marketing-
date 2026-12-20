@@ -1,0 +1,199 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:guide-godaddy",
+ "textHash": [
+  "e39cd011cfef0c0cdd8353b72e2f2af74e87244512d093c36f9c",
+  "ae65ac9308fa"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-godaddy.title",
+   "ar": "GoDaddy: توجيه اسم النطاق إلى موقعك الإلكتروني",
+   "en": "GoDaddy: point your domain name to your website"
+  },
+  {
+   "id": "client.guide-godaddy.intro",
+   "ar": [
+    "استخدم هذه الصفحة إذا كان اسم نطاقك مسجَّلًا لدى ",
+    "GoDaddy ويستخدم خوادم الأسماء الخاصة بها. تزوّدك ",
+    "جهة الاستضافة بالقيم المطلوبة: عنوان للاسم الرئيس ",
+    "واسم للعنوان `www`."
+   ],
+   "en": [
+    "Use this page when your domain name is registered ",
+    "with GoDaddy and uses GoDaddy name servers. Your ",
+    "host gives you the values to enter: an address for ",
+    "the main name and a name for `www`."
+   ]
+  },
+  {
+   "id": "client.guide-godaddy.s1",
+   "ar": [
+    "سجّل الدخول إلى `Domain Portfolio` في حسابك لدى ",
+    "GoDaddy."
+   ],
+   "en": "Sign in to your GoDaddy `Domain Portfolio`."
+  },
+  {
+   "id": "client.guide-godaddy.s2",
+   "ar": [
+    "اختر اسم النطاق لفتح `Domain Settings`، ثم اختر ",
+    "`DNS`."
+   ],
+   "en": [
+    "Select your domain name to open `Domain Settings`, ",
+    "then select `DNS`."
+   ]
+  },
+  {
+   "id": "client.guide-godaddy.s3",
+   "ar": [
+    "احذف أي سجل `A` أو `CNAME` قديم للاسم نفسه، مثل ",
+    "صفحة مؤقتة؛ فوجود سجلين للاسم الواحد يسبب تعارضًا."
+   ],
+   "en": [
+    "Delete any old `A` or `CNAME` record for the same ",
+    "name, such as a temporary page. Two records for one ",
+    "name conflict."
+   ]
+  },
+  {
+   "id": "client.guide-godaddy.s4",
+   "ar": [
+    "اختر `Add New Record` ثم اختر النوع `A`. أدخل `@` ",
+    "في خانة `Name` والعنوان الذي زوّدتك به جهة ",
+    "الاستضافة في خانة `Value`."
+   ],
+   "en": [
+    "Select `Add New Record` and choose `A` as the ",
+    "`Type`. Enter `@` as the `Name` and the address ",
+    "from your host as the `Value`."
+   ]
+  },
+  {
+   "id": "client.guide-godaddy.s5",
+   "ar": [
+    "اختر `Add New Record` مرة أخرى ثم اختر `CNAME`. ",
+    "أدخل `www` في خانة `Name` والاسم الذي زوّدتك به جهة ",
+    "الاستضافة في خانة `Value`."
+   ],
+   "en": [
+    "Select `Add New Record` again and choose `CNAME`. ",
+    "Enter `www` as the `Name` and the name your host ",
+    "gave you as the `Value`."
+   ]
+  },
+  {
+   "id": "client.guide-godaddy.s6",
+   "ar": [
+    "اختر `Save`. وإذا طلبت GoDaddy رمز تحقق فأدخل الرمز ",
+    "الذي ترسله إليك."
+   ],
+   "en": [
+    "Select `Save`. If GoDaddy asks for a verification ",
+    "code, enter the code it sends you."
+   ]
+  },
+  {
+   "id": "client.guide-godaddy.s7",
+   "ar": [
+    "انتظر؛ تسري معظم التغييرات خلال ساعة، وقد تستغرق ",
+    "حتى 48 ساعة."
+   ],
+   "en": [
+    "Wait. Most changes work within an hour and can take ",
+    "up to 48 hours."
+   ]
+  },
+  {
+   "id": "client.guide-godaddy.n1",
+   "ar": [
+    "لكي يفتح `www` الصفحة نفسها التي يفتحها الاسم ",
+    "الرئيس، استخدم `@` قيمةً لسجل `www`."
+   ],
+   "en": [
+    "To make `www` open the same page as your main name, ",
+    "use `@` as the `Value` of the `www` record."
+   ]
+  },
+  {
+   "id": "client.guide-godaddy.n2",
+   "ar": [
+    "تنطبق هذه الخطوات متى كان اسم النطاق يستخدم خوادم ",
+    "أسماء GoDaddy. وإن لم يكن كذلك فعدّل السجلات في ",
+    "الجهة التي تشير إليها خوادم الأسماء، كما تبيّن صفحة ",
+    "سجلات DNS."
+   ],
+   "en": [
+    "These steps apply when your domain name uses ",
+    "GoDaddy name servers. If it does not, edit the ",
+    "records where the name servers point, as the DNS ",
+    "records page explains."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 1
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 4
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.guide-godaddy.n1",
+   "excerpt": "نفسها التي",
+   "message": "gender_0010_alladhi: هل تقصد \"نفسها الذي\"?",
+   "fix": "نفسها الذي",
+   "clearedBecause": "correct: التي follows a non-human plural"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-godaddy.intro",
+   "excerpt": "خوادم",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-godaddy.n2",
+   "excerpt": "خوادم",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-godaddy.n2",
+   "excerpt": "خوادم",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-godaddy.n2",
+   "excerpt": "هذه الخطوات",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "correct: a non-human plural takes هذه"
+  }
+ ]
+}

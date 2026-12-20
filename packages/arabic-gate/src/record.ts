@@ -3,9 +3,13 @@
 // this exact text (by hash), the checkers that ran, both reviewers
 // (two Claude models), and their verdicts. Pure: no tool runs
 // here, so a server can read a record without any checker installed.
-import { createHash } from "node:crypto";
 import { z } from "zod";
+import { marketingToolsRecordProblems } from "./tools-record";
+import type { MarketingToolsRecord } from "./tools-record";
+import { marketingArabicTextHash } from "./text-hash";
 import type { MarketingArabicLine } from "./types";
+
+export { marketingArabicTextHash };
 
 const Finding = z.strictObject({
   ref: z.string().min(1).max(20),
@@ -58,14 +62,6 @@ export type MarketingArabicReview = z.infer<typeof Review>;
 export const MARKETING_ARABIC_REQUIRED_TOOLS =
   ["languagetool", "camel"] as const;
 
-/** The hash of a text: its lines, in order, as id, Arabic, English. */
-export function marketingArabicTextHash(
-  lines: readonly MarketingArabicLine[],
-): string {
-  const canon = JSON.stringify(lines.map((l) => [l.id, l.ar, l.en ?? null]));
-  return createHash("sha256").update(canon, "utf8").digest("hex");
-}
-
 const WIDTH = 52;
 
 /** A string longer than the width, as pieces that join back to it,
@@ -98,14 +94,20 @@ const unwrap = (v: unknown): unknown => Array.isArray(v)
     .map(([k, x]) => [k, unwrap(x)])) : v;
 
 /** The record as the JSON a file keeps: long strings in pieces. */
-export const marketingArabicRecordJson = (r: MarketingArabicRecord):
-string => `${JSON.stringify(wrap(r), null, 1)}\n`;
+export const marketingArabicRecordJson = (
+  r: MarketingArabicRecord | MarketingToolsRecord,
+): string => `${JSON.stringify(wrap(r), null, 1)}\n`;
 
 /** Why a record does not pass for this text; [] when it passes. */
 export function marketingArabicRecordProblems(
   raw: unknown, lines: readonly MarketingArabicLine[],
 ): string[] {
-  const p = MarketingArabicRecord.safeParse(unwrap(raw));
+  const un = unwrap(raw);
+  // A record of the tools tier (LEDGER 4vq) is served like the seat tier.
+  if ((un as { tier?: unknown } | null)?.tier === "tools") {
+    return marketingToolsRecordProblems(un, lines);
+  }
+  const p = MarketingArabicRecord.safeParse(un);
   if (!p.success) return ["the record is not readable"];
   const r = p.data;
   const out: string[] = [];

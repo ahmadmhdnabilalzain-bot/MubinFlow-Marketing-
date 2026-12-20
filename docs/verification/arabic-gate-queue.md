@@ -552,7 +552,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: لا طريقة للتواصل في الصفحة الرئيسية
 - `search.fix.no-contact-route`
   EN: Put a phone number, WhatsApp link, email or form on the home page.
-  AR: ضع رقم هاتف أو رابط واتساب أو بريداً أو نموذجاً في الصفحة الرئيسية.
+  AR: ضع رقم هاتف أو رابط WhatsApp أو بريداً أو نموذجاً في الصفحة الرئيسية.
 - `search.title.lcp-slow`
   EN: Slow Largest Contentful Paint on a phone
   AR: أكبر عنصر يظهر ببطء على الهاتف
@@ -1036,8 +1036,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `guide-check.n1`
   EN: Your browser may keep an old copy. Press `Ctrl+F5` on Windows or
   `Cmd+Shift+R` on a Mac to load the page again.
-  AR: قد يحتفظ متصفحك بنسخة قديمة. اضغط `Ctrl+F5` في ويندوز أو `Cmd+Shift+R`
-  في ماك لتحميل الصفحة من جديد.
+  AR: قد يحتفظ متصفحك بنسخة قديمة. اضغط `Ctrl+F5` في Windows أو `Cmd+Shift+R`
+  في Mac لتحميل الصفحة من جديد.
 - `guide-check.n2`
   EN: Do not worry if it does not work at once. Waiting is normal after a DNS
   change.
@@ -1892,7 +1892,7 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-160 lines sit in gated parts; 1219 lines sit in parts with no gate record at
+160 lines sit in gated parts; 1250 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 53
@@ -1907,10 +1907,11 @@ all and are served as they are. Lines per part:
 - firstShot: 24
 - health: 73
 - me.account: 6
+- me.adsPreview: 23
 - me.agent: 2
 - me.ask: 6
 - me.chat: 18
-- me.connect: 13
+- me.connect: 19
 - me.figures: 117
 - me.home: 12
 - me.jobProgress: 33
@@ -1938,7 +1939,7 @@ all and are served as they are. Lines per part:
 - standing: 12
 - states: 8
 - support: 84
-- titles: 18
+- titles: 20
 - unsubscribe: 8
 
 ### B1. Named in apps/web/arabic-attest.md as awaiting the gate
@@ -1990,7 +1991,7 @@ all and are served as they are. Lines per part:
   AR: منشور متعدد الصور
 - `me.money.line.present.reel`
   EN: Reel
-  AR: فيديو قصير (ريلز)
+  AR: فيديو قصير (Reels)
 - `me.money.line.present.short film`
   EN: Short film
   AR: فيلم قصير
@@ -2110,7 +2111,7 @@ all and are served as they are. Lines per part:
   AR: الصفحات تُحمَّل بسرعة
 - `me.jobProgress.quality.check.links`
   EN: Links, phone and WhatsApp buttons work
-  AR: الروابط وأزرار الهاتف وواتساب تعمل
+  AR: الروابط وأزرار الهاتف و WhatsApp تعمل
 - `me.jobProgress.quality.check.mail`
   EN: Email records are set up
   AR: سجلات البريد الإلكتروني مضبوطة
@@ -2147,6 +2148,9 @@ all and are served as they are. Lines per part:
 - `titles.clientConnectId`
   EN: Connect
   AR: الربط
+- `titles.adsPreview`
+  EN: Your ads plan
+  AR: خطة إعلاناتكم
 - `titles.clientFigures`
   EN: My figures
   AR: أرقامي
@@ -2162,6 +2166,9 @@ all and are served as they are. Lines per part:
 - `titles.clientSetup`
   EN: Set-up
   AR: الإعداد
+- `titles.clientStudy`
+  EN: Your page study
+  AR: دراسة صفحتك
 - `titles.clientAccount`
   EN: Your account
   AR: حسابك
@@ -2193,111 +2200,21 @@ Queued by tools/lib/arabic-scope.mjs. The English is the nearest
 English text in the same file (a reading aid, not a guarantee).
 Large site sets are gated per site, not per string.
 
-### app pages and labels (not edited here) (95 strings in 7 files)
+### app pages and labels (not edited here) (259 strings in 13 files)
 
+- `apps/web/src/app/client/finish/[job]/page.tsx`: 3 strings
+- `apps/web/src/app/client/orders/page.tsx`: 1 strings
 - `apps/web/src/app/client/setup/page.tsx`: 4 strings
-    What to expect | اختياراتك
-    What to expect | حفظ الاختيارات
-    What to expect | ما نطلب ربطه أو تسليمه
-    What to expect | ما يمكن توقعه
+- `apps/web/src/app/client/study/page.tsx`: 25 strings
 - `apps/web/src/app/gallery/copy.ts`: 85 strings
-    We will tell you when it is ready. | Aisha Rahman, Omar, نورة العلي
-    We will tell you when it is ready. | معرض المكوّنات
-    We will tell you when it is ready. | كل مكوّنات التطبيق في مكان واحد. بدّل
-    اللغة من الأعلى.
-    We will tell you when it is ready. | الخطوط
-    We will tell you when it is ready. | الألوان
-    We will tell you when it is ready. | الأزرار
-    We will tell you when it is ready. | الحقول
-    We will tell you when it is ready. | البطاقات والحالات
-    We will tell you when it is ready. | التقدّم والسجل
-    (none) | الفارغ والتحميل
-    (none) | التبويبات
-    (none) | النافذة والتنبيه
-    (none) | الصور الرمزية
-    (none) | اللغة
-    (none) | تسويقك، في حركة
-    (none) | شهرك الأول
-    (none) | منشورات هذا الأسبوع
-    (none) | إنستغرام، ثلاثة منشورات
-    (none) | منشورات وفيديوهات وإعلانات تُصمَّم لنشاطك ولمدينتك.
-    (none) | توافق على كل قطعة قبل نشرها. التعديلات مجانية مرّتين.
-    (none) | أُرسل يوم الثلاثاء الساعة ٩:٣٠.
-    (none) | المسودة ٢ من ٣
-    (none) | موافقة
-    (none) | طلب تعديل
-    (none) | تخطّي
-    (none) | إلغاء الطلب
-    (none) | جارٍ الإرسال
-    (none) | صغير
-    (none) | متابعة
-    (none) | اسم النشاط
-    (none) | كما سيظهر على منشوراتك.
-    (none) | البريد الإلكتروني
-    (none) | اكتب عنوان بريد إلكتروني.
-    (none) | ما الذي نحتاج أن نعرفه؟
-    (none) | حدّثنا عن عملائك
-    (none) | عرض الربيع
-    (none) | ٣ منشورات، فيديو واحد
-    (none) | جاهز لمراجعتك.
-    (none) | تم التسليم
-    (none) | بانتظارك
-    (none) | متأخر
-    (none) | قيد المراجعة
-    (none) | جديد
-    (none) | مسودة
-    (none) | قيد العمل
-    (none) | تقدّم الطلب
-    (none) | الآن
-    (none) | استلمنا الملخّص
-    (none) | الإثنين
-    (none) | المسودات الأولى
-    (none) | نكتب منشوراتك الآن
-    (none) | مراجعتك
-    (none) | تشمل جولتين من التعديل
-    (none) | التسليم
-    (none) | جدولة المنشورات
-    (none) | السجل
-    (none) | أُرسلت المسودة ١ للمراجعة
-    (none) | ٣ منشورات، فيديو واحد
-    (none) | طلبتَ تعديلاً
-    (none) | نبرة أخفّ في المنشور الثاني
-    (none) | استلمنا الملخّص
-    (none) | لا طلبات بعد
-    (none) | ابدأ بملخّص وتصلك أولى المسودات خلال يوم.
-    (none) | ابدأ طلباً
-    (none) | جارٍ التحميل
-    (none) | المنشورات
-    (none) | الفيديوهات
-    (none) | الإعلانات
-    (none) | نوع المحتوى
-    (none) | ثلاثة منشورات جاهزة.
-    (none) | فيديو واحد قيد العمل.
-    (none) | لا إعلانات في هذا الطلب.
-    (none) | فتح النافذة
-    (none) | طلب تعديل
-    (none) | اكتب ما تريد تغييره. جولتان مشمولتان.
-    (none) | إغلاق
-    (none) | إرسال
-    (none) | إلغاء
-    (none) | إظهار تنبيه
-    (none) | أُرسل للمراجعة
-    (none) | سنخبرك عندما يصبح جاهزاً.
-    (none) | تراجع
-    (none) | إخفاء
-    (none) | عائشة الرحمن، Omar، نورة العلي
-    (none) | اللغة
 - `apps/web/src/app/owner/layout.tsx`: 1 strings
-    (none) | توقيع
 - `apps/web/src/app/owner/reports/page.tsx`: 1 strings
-    app-rise grid grid-cols-[minmax(0,1fr)] gap-8 | التقارير
+- `apps/web/src/app/start/ads/page.tsx`: 40 strings
+- `apps/web/src/app/start/seo/words.ts`: 54 strings
+- `apps/web/src/app/start/social/page.tsx`: 41 strings
 - `apps/web/src/components/app/language-switch.tsx`: 1 strings
-    (none) | العربية
 - `apps/web/src/components/lang-switch.tsx`: 1 strings
-    hidden sm:inline | العربية
 - `apps/web/src/lib/pwa.ts`: 2 strings
-    MubinFlow - Marketing | مبين فلو - التسويق
-    MubinFlow - Marketing | مبين فلو
 
 ### intake questions and options (528 strings in 15 files)
 
@@ -2402,7 +2319,7 @@ Large site sets are gated per site, not per string.
     دفعكم. تبدأ خدمة الجدولة فور جاهزية الاتصال بحساباتكم، 
     as the connection to your accounts is ready; we will tell you. | وسنخبركم.
 
-### printed deliverables (266 strings in 10 files)
+### printed deliverables (265 strings in 10 files)
 
 - `org/packages.json`: 1 strings
 - `packages/brand-kit/src/guide-ar.ts`: 106 strings
@@ -2411,7 +2328,7 @@ Large site sets are gated per site, not per string.
 - `packages/business-kit/src/forms-letter.ts`: 1 strings
 - `packages/business-kit/src/labels.ts`: 30 strings
 - `packages/email-build/src/footer.ts`: 1 strings
-- `packages/signup/src/invoice.ts`: 15 strings
+- `packages/signup/src/invoice.ts`: 14 strings
 - `packages/signup/src/terms-plain.ts`: 24 strings
 - `tools/lib/logo-guide.mjs`: 67 strings
 
@@ -2427,7 +2344,7 @@ Large site sets are gated per site, not per string.
 - `packages/field-library/src/map/retail.ts`: 36 strings
 - `packages/field-library/src/map/services.ts`: 73 strings
 
-### site templates and samples (1296 strings in 28 files)
+### site templates and samples (1312 strings in 30 files)
 
 - `packages/page-templates/src/copy-ai.ts`: 90 strings
 - `packages/page-templates/src/copy-clinic.ts`: 97 strings
@@ -2454,13 +2371,15 @@ Large site sets are gated per site, not per string.
 - `packages/site-editor/src/page.ts`: 1 strings
 - `packages/site-runtime/src/consent/texts.ts`: 20 strings
 - `packages/ui-library/src/elements/forms/words.ts`: 26 strings
+- `packages/ui-library/src/elements/index-views/sample.ts`: 12 strings
+- `packages/ui-library/src/elements/index-views/words.ts`: 4 strings
 - `packages/ui-library/src/samples-ar.ts`: 296 strings
 - `packages/ui-library/src/samples.ts`: 1 strings
 - `packages/ui-library/src/strings.ts`: 31 strings
 
-### social order lines and guide (55 strings in 1 files)
+### social order lines and guide (60 strings in 1 files)
 
-- `org/social-client-lines.json`: 55 strings
+- `org/social-client-lines.json`: 60 strings
     brief is read back to you before anything is made. | أخبرنا عن نشاطك
     التجاري وما تريد نشره. نعرض عليك ملخص طلبك قبل 
     brief is read back to you before anything is made. | البدء بأي عمل.
@@ -2500,6 +2419,15 @@ Large site sets are gated per site, not per string.
     شكرًا لك.
     see it. It will reach you shortly. | نصقل منشورك ليوم {day} على {platform}
     قبل أن تراه. سيصلك قريبًا.
+    version reaches you, you can approve it or tell us what else to | نعدّل
+    بالفعل منشورك ليوم {day} على {platform}، ووصلتنا رسالتك 
+    version reaches you, you can approve it or tell us what else to | الثانية
+    بعد بدء التعديل. حين تصلك النسخة الجديدة يمكنك اعتمادها 
+    version reaches you, you can approve it or tell us what else to | أو
+    إخبارنا بما تريد تغييره أيضًا.
+    more is needed from you on it. | تم اعتماد منشورك ليوم {day} على
+    {platform} بالفعل. 
+    more is needed from you on it. | لا يلزمك أي شيء آخر بشأنه.
     How to use your content package | كيف تستخدم باقة المحتوى
     What is inside | محتويات الباقة
     (caption-ar.txt), and the pictures. | مجلد لكل منشور باسم يومه وشبكته. يضم

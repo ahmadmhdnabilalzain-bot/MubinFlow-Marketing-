@@ -1,0 +1,210 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:guide-squarespace",
+ "textHash": [
+  "dfa88211d75d7daf0c864bd7a42298431d04ff4466f2c38ff184",
+  "da65541786db"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-squarespace.title",
+   "ar": [
+    "Squarespace Domains: توجيه اسم النطاق إلى موقعك ",
+    "الإلكتروني"
+   ],
+   "en": [
+    "Squarespace Domains: point your domain name to your ",
+    "website"
+   ]
+  },
+  {
+   "id": "client.guide-squarespace.intro",
+   "ar": [
+    "استخدم هذه الصفحة إذا كان اسم نطاقك مسجَّلًا لدى ",
+    "Squarespace Domains، بما في ذلك الأسماء التي كانت ",
+    "مسجّلة سابقًا لدى Google Domains."
+   ],
+   "en": [
+    "Use this page when your domain name is registered ",
+    "with Squarespace Domains, including names that used ",
+    "to be registered with Google Domains."
+   ]
+  },
+  {
+   "id": "client.guide-squarespace.s1",
+   "ar": [
+    "افتح لوحة النطاقات في Squarespace وانقر اسم نطاقك. ",
+    "لكل اسم نطاق سجلات DNS خاصة به."
+   ],
+   "en": [
+    "Open your domains dashboard at Squarespace and ",
+    "click your domain name. Each domain name has its ",
+    "own DNS records."
+   ]
+  },
+  {
+   "id": "client.guide-squarespace.s2",
+   "ar": "انقر `DNS` في اللوحة الجانبية.",
+   "en": "Click `DNS` in the side panel."
+  },
+  {
+   "id": "client.guide-squarespace.s3",
+   "ar": [
+    "اطّلع على السجلات الموجودة قبل أن تغيّر أي شيء. ",
+    "فحذف سجل أو تعديله يغيّر طريقة اتصال اسم نطاقك، ",
+    "لذلك لا تغيّر إلا ما تطلبه تعليمات جهة الاستضافة."
+   ],
+   "en": [
+    "Look at the records already there before you change ",
+    "anything. Deleting or editing a record changes how ",
+    "your domain name connects, so change only what your ",
+    "host's instructions ask for."
+   ]
+  },
+  {
+   "id": "client.guide-squarespace.s4",
+   "ar": [
+    "لتعديل سجل مرّر المؤشر فوقه وانقر القلم. ولحذف سجل ",
+    "انقر سلة المهملات الحمراء ثم أكّد."
+   ],
+   "en": [
+    "To edit a record, hover over it and click the ",
+    "pencil. To delete one, click the red trash can and ",
+    "confirm."
+   ]
+  },
+  {
+   "id": "client.guide-squarespace.s5",
+   "ar": [
+    "تطلب Squarespace كلمة المرور، أو طريقة المصادقة ",
+    "الثنائية، قبل حفظ أي تغيير. أدخلها وانقر `Continue`."
+   ],
+   "en": [
+    "Squarespace asks for your password, or for your ",
+    "two-factor authentication method, before it saves a ",
+    "change. Enter it and click `Continue`."
+   ]
+  },
+  {
+   "id": "client.guide-squarespace.s6",
+   "ar": [
+    "أضف سجل `A` للاسم الرئيس وسجل `CNAME` للعنوان `www` ",
+    "بالقيم التي زوّدتك بها جهة الاستضافة."
+   ],
+   "en": [
+    "Add the `A` record for the main name and the ",
+    "`CNAME` record for `www` with the values from your ",
+    "host."
+   ]
+  },
+  {
+   "id": "client.guide-squarespace.s7",
+   "ar": [
+    "انتظر؛ فقد يستغرق ظهور التغيير في كل مكان من 24 إلى ",
+    "48 ساعة."
+   ],
+   "en": [
+    "Wait. A change can take 24 to 48 hours to show ",
+    "everywhere."
+   ]
+  },
+  {
+   "id": "client.guide-squarespace.n1",
+   "ar": [
+    "تشترك السجلات التي لها الاسم نفسه في مدة صلاحية ",
+    "واحدة (`TTL`)، وتغييرها لسجل واحد يغيّرها للبقية."
+   ],
+   "en": [
+    "Records with the same name share one lifetime ",
+    "(`TTL`). Changing it on one changes it on all of ",
+    "them."
+   ]
+  },
+  {
+   "id": "client.guide-squarespace.n2",
+   "ar": [
+    "يستطيع دعم Squarespace أن يريك أين تضيف السجلات، ",
+    "لكنه لا يقدّم نصائح تقنية بشأنها. وتستطيع جهة ",
+    "الاستضافة أن تخبرك بالقيم المناسبة."
+   ],
+   "en": [
+    "Squarespace support can show you where to add ",
+    "records, but it cannot give technical advice about ",
+    "them. Your host can tell you which values to use."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 3
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 2
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.guide-squarespace.s1",
+   "excerpt": "النطاقات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "النطافات",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-squarespace.s5",
+   "excerpt": "تطلب Squarespace كلمة",
+   "message": [
+    "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+    "أجنبي أدخله المترجمون، إذ يستعملون \"as\" بمعنى ",
+    "الكاف، فالأَوْلَى النصب على الحالية مثل \" أعمل ",
+    "مديرًا \" أو على الاختصاص في: \"نحن المسلمين\". \"تطلب ",
+    "Squarespace كلمة\", \"تطلب Squarespace كلمتة\", \"تطلب ",
+    "Squarespace لمة\", \"تطلب Squarespace "
+   ],
+   "fix": "تطلب Squarespace كلمة",
+   "clearedBecause": "misfire: كلمة begins with kaf; no as-ka use"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-squarespace.s6",
+   "excerpt": "بالقيم التي",
+   "message": "gender_0010_alladhi: هل تقصد \"بالقيم الذي\"?",
+   "fix": "بالقيم الذي",
+   "clearedBecause": "correct: التي follows a non-human plural"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-squarespace.intro",
+   "excerpt": "ذلك الأسماء",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "misread: the word belongs to another word"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-squarespace.s1",
+   "excerpt": "النطاقات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  }
+ ]
+}

@@ -1,0 +1,457 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:guide-start",
+ "textHash": [
+  "637837e082938d7321573180b184bf10744f64dbdcfb0fd12b95",
+  "b6d65b31418d"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-start.title",
+   "ar": "انشر موقعك الإلكتروني: ابدأ من هنا",
+   "en": "Put your website online: start here"
+  },
+  {
+   "id": "client.guide-start.intro",
+   "ar": [
+    "موقعك الإلكتروني جاهز وهو في هذا المجلد. تبيّن لك ",
+    "هذه الصفحات، خطوة بعد خطوة، كيف تنشره على الإنترنت ",
+    "باسم نطاقك الخاص. اختر المسار الذي يناسب وضعك ",
+    "الحالي."
+   ],
+   "en": [
+    "Your website is finished and sits in this folder. ",
+    "These pages show, step by step, how to put it on ",
+    "the internet under your own domain name. Pick the ",
+    "path that matches where you are."
+   ]
+  },
+  {
+   "id": "client.guide-start.before_h",
+   "ar": "قبل أن تبدأ",
+   "en": "Before you start"
+  },
+  {
+   "id": "client.guide-start.before1",
+   "ar": "فُكَّ ضغط هذا الملف على حاسوبك.",
+   "en": "Unzip this file on your computer."
+  },
+  {
+   "id": "client.guide-start.before2",
+   "ar": [
+    "موقعك هو كل ملف ومجلد باستثناء المجلد `guide` ",
+    "والملف `README.txt`. ارفع هذه الملفات وحدها."
+   ],
+   "en": [
+    "Your website is every file and folder except ",
+    "`guide` and `README.txt`. Upload those only."
+   ]
+  },
+  {
+   "id": "client.guide-start.before3",
+   "ar": [
+    "احتفظ بالمجلد `guide` لنفسك؛ فهو ليس جزءًا من ",
+    "الموقع، ولا ينبغي أن يراه الزوّار."
+   ],
+   "en": [
+    "Keep the `guide` folder for yourself: it is not ",
+    "part of the website and visitors should not see it."
+   ]
+  },
+  {
+   "id": "client.guide-start.d_h",
+   "ar": "1. ليس لدي اسم نطاق بعد",
+   "en": "1. I do not have a domain name yet"
+  },
+  {
+   "id": "client.guide-start.d_t",
+   "ar": [
+    "اسم النطاق هو عنوانك على الإنترنت، مثل ",
+    "`yourbusiness.ae`. تشتريه من شركة تسجيل نطاقات. ",
+    "اختر إحدى الشركات أدناه، أو اقرأ صفحة أسماء ",
+    "النطاقات `.ae`."
+   ],
+   "en": [
+    "A domain name is your address on the internet, such ",
+    "as `yourbusiness.ae`. You buy it from a registrar. ",
+    "Choose one below, or read the page on `.ae` names."
+   ]
+  },
+  {
+   "id": "client.guide-start.h_h",
+   "ar": "2. لدي اسم نطاق ولكن ليس لدي استضافة بعد",
+   "en": "2. I have a domain name but no host yet"
+  },
+  {
+   "id": "client.guide-start.h_t",
+   "ar": [
+    "الاستضافة هي الشركة التي تحفظ ملفات موقعك وتعرضها ",
+    "للزوّار. اختر إحدى الجهات أدناه. وتبيّن كل صفحة ",
+    "أيضًا ما يلزم تغييره في اسم نطاقك."
+   ],
+   "en": [
+    "A host is the company that keeps your website files ",
+    "and shows them to visitors. Choose one below. Each ",
+    "page also says what to change at your domain name."
+   ]
+  },
+  {
+   "id": "client.guide-start.c_h",
+   "ar": "3. لدي الاثنان وأحتاج إلى ربطهما",
+   "en": "3. I have both and need to connect them"
+  },
+  {
+   "id": "client.guide-start.c_t",
+   "ar": [
+    "افتح صفحة شركة تسجيل النطاقات لديك لتعرف أين ",
+    "تُعدَّل سجلات DNS، ثم اتبع صفحة سجلات DNS وصفحة ",
+    "HTTPS وصفحة التحقق."
+   ],
+   "en": [
+    "Open the page of your registrar to find where the ",
+    "DNS records are edited, then follow the DNS records ",
+    "page, the HTTPS page and the check page."
+   ]
+  },
+  {
+   "id": "client.guide-start.reg_h",
+   "ar": "شركات تسجيل النطاقات: حيث يُشترى اسم النطاق ويُدار",
+   "en": [
+    "Registrars: where the domain name is bought and ",
+    "managed"
+   ]
+  },
+  {
+   "id": "client.guide-start.host_h",
+   "ar": "جهات الاستضافة: حيث تُحفظ ملفات الموقع",
+   "en": "Hosts: where the website files live"
+  },
+  {
+   "id": "client.guide-start.point_h",
+   "ar": "الربط والتحقق",
+   "en": "Connecting and checking"
+  },
+  {
+   "id": "client.guide-start.disclaimer",
+   "ar": [
+    "كُتبت هذه الأدلة اعتمادًا على صفحات المساعدة الخاصة ",
+    "بكل جهة. ولا نزكّي أي جهة مذكورة هنا؛ إذ وردت ",
+    "أسماؤها لتسهيل الطريق عليك فقط. والأسماء ملك ",
+    "لأصحابها. وتتغير الشاشات؛ فإن بدت خطوة مختلفة فاتبع ",
+    "صفحة الجهة نفسها المذكورة ضمن المصادر."
+   ],
+   "en": [
+    "These guides are written from each provider's own ",
+    "help pages. We do not endorse any provider named ",
+    "here: they are listed only so you can find your ",
+    "way. Names belong to their owners. Screens change: ",
+    "if a step looks different, follow the provider's ",
+    "own page listed under Sources."
+   ]
+  },
+  {
+   "id": "client.guide-start.own",
+   "ar": [
+    "نحن لا نبيع أسماء النطاقات ولا نسجّلها ولا نعيد ",
+    "بيعها، ولا نستضيف المواقع. تشتري أنت اسم نطاقك ",
+    "واستضافتك من الجهة التي تختارها، وترشدك هذه الصفحات ",
+    "خطوة بعد خطوة."
+   ],
+   "en": [
+    "We do not sell, register or resell domain names, ",
+    "and we do not host websites. You buy your own ",
+    "domain name and your own hosting from the provider ",
+    "you choose, and these pages guide you step by step."
+   ]
+  },
+  {
+   "id": "client.guide-start.help",
+   "ar": [
+    "هل تعثرت؟ أخبرنا بالخطوة التي وصلت إليها وسنساعدك ",
+    "على إتمام الربط."
+   ],
+   "en": [
+    "Stuck? Tell us which step you reached and we will ",
+    "help you connect it."
+   ]
+  },
+  {
+   "id": "client.guide-start.back",
+   "ar": "العودة إلى البداية",
+   "en": "Back to start"
+  },
+  {
+   "id": "client.guide-start.next",
+   "ar": "التالي:",
+   "en": "Next:"
+  },
+  {
+   "id": "client.guide-start.steps_h",
+   "ar": "الخطوات",
+   "en": "Steps"
+  },
+  {
+   "id": "client.guide-start.notes_h",
+   "ar": "معلومات مفيدة",
+   "en": "Good to know"
+  },
+  {
+   "id": "client.guide-start.sources_h",
+   "ar": [
+    "المصادر: صفحات المساعدة الخاصة بالجهة، قُرئت بتاريخ ",
+    "{date}"
+   ],
+   "en": [
+    "Sources: the provider's own help pages, read on ",
+    "{date}"
+   ]
+  },
+  {
+   "id": "client.guide-start.other",
+   "ar": "النسخة الإنجليزية",
+   "en": "Arabic version"
+  },
+  {
+   "id": "client.guide-start.lang",
+   "ar": "العربية",
+   "en": "English"
+  },
+  {
+   "id": "client.guide-start.pending",
+   "ar": [
+    "لا يزال النص العربي لهذه الصفحة قيد المراجعة، لذلك ",
+    "يظهر هنا النص الإنجليزي."
+   ],
+   "en": [
+    "The Arabic text of this page is still being ",
+    "checked, so the English is shown here."
+   ]
+  },
+  {
+   "id": "client.guide-start.n_ae",
+   "ar": "أسماء النطاقات `.ae`",
+   "en": ".ae domain names"
+  },
+  {
+   "id": "client.guide-start.n_cpanel",
+   "ar": "استضافة cPanel المشتركة",
+   "en": "cPanel shared hosting"
+  },
+  {
+   "id": "client.guide-start.n_dns",
+   "ar": "سجلات DNS",
+   "en": "DNS records"
+  },
+  {
+   "id": "client.guide-start.n_https",
+   "ar": "بروتوكول HTTPS",
+   "en": "HTTPS"
+  },
+  {
+   "id": "client.guide-start.n_check",
+   "ar": "تحقق من موقعك",
+   "en": "Check your website"
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 10
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 11
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.guide-start.intro",
+   "excerpt": "جاهز",
+   "message": [
+    "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+    "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+    "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+    "أي ذو جهاز"
+   ],
+   "fix": "مُعدّ",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-start.intro",
+   "excerpt": "تبيّن لك",
+   "message": [
+    "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+    "تصبح \"عندك كتابان\" : \"لك تبيّن\""
+   ],
+   "fix": "لك تبيّن",
+   "clearedBecause": "misfire: an imperative verb, not a subject"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-start.d_t",
+   "excerpt": "نطاقات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "نطافات",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-start.d_t",
+   "excerpt": "النطاقات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "النطافات",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-start.c_t",
+   "excerpt": "النطاقات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "النطافات",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-start.reg_h",
+   "excerpt": "النطاقات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "النطافات",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-start.own",
+   "excerpt": "النطاقات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "النطافات",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-start.n_ae",
+   "excerpt": "النطاقات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "النطافات",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-start.n_https",
+   "excerpt": "بروتوكول",
+   "message": "AR_DARJA_REPLACE: لأن البروتوكول كلمة إغريقية",
+   "fix": "عرف",
+   "clearedBecause": "correct, standard word for protocol"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-start.n_check",
+   "excerpt": "تحقق من موقعك",
+   "message": [
+    "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب في البيت\" ",
+    "تصبح \"في البيت كتاب\" : \"من موقعك تحقق\""
+   ],
+   "fix": "من موقعك تحقق",
+   "clearedBecause": "misfire: an imperative verb, not a subject"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-start.intro",
+   "excerpt": "هذه الصفحات",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "correct: a non-human plural takes هذه"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-start.before2",
+   "excerpt": "هذه الملفات",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "correct: a non-human plural takes هذه"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-start.d_t",
+   "excerpt": "نطاقات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-start.d_t",
+   "excerpt": "النطاقات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-start.c_t",
+   "excerpt": "النطاقات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-start.reg_h",
+   "excerpt": "النطاقات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-start.disclaimer",
+   "excerpt": "هذه الأدلة",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "correct: a non-human plural takes هذه"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-start.own",
+   "excerpt": "النطاقات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-start.own",
+   "excerpt": "هذه الصفحات",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "correct: a non-human plural takes هذه"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-start.lang",
+   "excerpt": "العربية",
+   "message": [
+    "dialect: reads as Nile Basin Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": "a language's own name shows no dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-start.n_ae",
+   "excerpt": "النطاقات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  }
+ ]
+}

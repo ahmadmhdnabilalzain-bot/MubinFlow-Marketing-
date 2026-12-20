@@ -111,11 +111,26 @@ def dialect(did, line, text):
     return []
 
 
+def dialect_uae(did, line, text):
+    """LEDGER 4fq: UAE only. Modern Standard Arabic and Gulf Arabic pass;
+    a line that reads as another region's Arabic is a finding."""
+    r = did.predict([text], "region")[0]
+    top = max(r.scores, key=r.scores.get)
+    if top not in ("Modern Standard Arabic", "Gulf") \
+            and r.scores[top] >= DIALECT_AT:
+        return [hit(line, text, "dialect: reads as " + top + " Arabic, "
+                    "not Gulf or Modern Standard Arabic")]
+    return []
+
+
 def main():
     lines = json.load(sys.stdin)
     mle = MLEDisambiguator.pretrained("calima-msa-r13")
     an = Analyzer(MorphologyDB.builtin_db("calima-msa-r13"))
-    did = DIDModel26.pretrained() if "--dialect" in sys.argv else None
+    uae = "--dialect-uae" in sys.argv
+    did = DIDModel26.pretrained() if uae or "--dialect" in sys.argv \
+        else None
+    check = dialect_uae if uae else dialect
     found = []
     for l in lines:
         tokens = simple_word_tokenize(l["ar"])
@@ -124,7 +139,7 @@ def main():
         for f in (agreement, counted):
             found += f(l["id"], words)
         if did:
-            found += dialect(did, l["id"], l["ar"])
+            found += check(did, l["id"], l["ar"])
     json.dump(found, sys.stdout, ensure_ascii=False)
 
 
