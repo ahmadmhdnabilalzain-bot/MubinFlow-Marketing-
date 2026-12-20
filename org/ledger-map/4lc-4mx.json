@@ -1613,5 +1613,19 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: no domain sales, guidance only"
+ },
+ {
+  "id": "4sa",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: big-tech bar; dark space glass app look"
+ },
+ {
+  "id": "4sb",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Nano Banana imagery, follow the brand"
  }
 ]
