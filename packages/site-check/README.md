@@ -13,6 +13,9 @@ width and a few scroll frames.
   overflow, covered controls, states, placeholders, timing, Arabic,
   first frame). Plain modules: `tools/site-bar-check.mjs` is a thin CLI
   over `src/bar/index.mjs`, and the CLI tests import from here.
+- `src/tablet.ts`: the `tablet layout` check (widths 768 to 1023): it
+  fails on a sideways scroll or a first frame covered past its limit
+  at a tablet width, read from the bar's own results.
 - `src/judge.ts`: the site judge's accessibility sweep and keyboard
   walk, grouped as `keyboard`, `a11y` and `reduced motion`.
 - `src/browser.ts`: one browser locked to the door of `site-look`:

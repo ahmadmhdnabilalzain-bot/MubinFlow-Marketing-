@@ -1,0 +1,15 @@
+rv-site-proof live run, 2026-12-20: packages/site-check, real Chromium, small built page served locally
+'built' = the page; 'planted' = same page with a 1400px bar only at 768-1023px
+== /built (widths 375, 768, 1440)
+PASS overflow never=L8 :: no sideways scroll in 7 stops
+PASS first frame never=L8,T5 :: panel cover 375px: 0%; 768px: 0%; 1440px: 0%; limit 15%
+PASS tablet layout never=L8 :: no layout break at 768px: no sideways scroll, first frame within its limit
+== /planted (widths 375, 768, 1440)
+FAIL overflow never=L8 :: 3 of 7 stops: 768px y=0 (1400>768); 768px y=450 (1400>768); 768px y=573 (1400>768)
+PASS first frame never=L8,T5 :: panel cover 375px: 0%; 768px: 0%; 1440px: 0%; limit 15%
+FAIL tablet layout never=L8 :: layout breaks at 768px: 768px sideways scroll at y=0 (1400>768); 768px sideways scroll at y=450 (1400>768); 768px sideways scroll at y=573 (1400>768)
+
+-- tests (all 7 files)
+ Test Files  7 passed (7)
+      Tests  46 passed (46)
+tsc ok
