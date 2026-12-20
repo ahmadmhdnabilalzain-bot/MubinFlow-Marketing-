@@ -23,7 +23,9 @@ export type Row = { platform: AdsPlatform; before: AdsTotals | null;
 export type MonthReport = { client: string; order: string; from: string;
   to: string; before: { from: string; to: string }; rows: Row[];
   spentAed: number; approvedAed: number; pausedAt: string[];
-  madeAt: string };
+  madeAt: string;
+  /** When the client was told; absent until then. */
+  told?: string };
 
 const pct = (before: number | undefined, now: number): number | null =>
   before === undefined || before <= 0 ? null
@@ -110,26 +112,43 @@ export async function adsReportJobs(e: JobEnv, p: AdsPorts, client: string,
   at: string): Promise<JobRan[]> {
   const out: JobRan[] = [];
   for (const order of await p.order.orders(client)) {
-    const key = `${client}/${order}`, job = `ads-report:${order}`;
-    const rec = await e.records.get<AdsOrderRecord>(ORDERS, key);
-    const s = await e.records.get<AdsState>(COLL, key);
-    if (!rec || rec.closed || !s || s.step !== "running" || !s.plan) continue;
-    const cfg = await p.order.config(client, order);
-    const period = { start: cfg.periodStart, days: cfg.periodDays };
-    if (cfg.closed || gulfDate(at) < addDays(period.start, period.days)) {
-      continue;
-    }
-    if (await e.records.get(REPORT, key)) continue;
-    try {
-      const run = await e.records.get<{ paused: Record<string, unknown> }>(
-        "ads-run", key);
-      const rep = await monthReport(p, client, order, s, period,
-        Object.keys(run?.paused ?? {}), at);
-      await e.records.put(REPORT, key, rep);
-      await queueClientMessage(e, { client, key: `ads/${order}/report`,
-        kind: "stage", at, ...reportWords(rep) });
-      out.push({ job, slot: rep.from, state: "done" });
-    } catch { out.push({ job, slot: period.start, state: "retrying" }); }
+    const ran = await due(e, p, client, order, at)
+      .catch((): JobRan => ({ job: `ads-report:${order}`,
+        slot: gulfDate(at), state: "retrying" }));
+    if (ran) out.push(ran);
   }
   return out;
+}
+
+/** One order's report: made once, then told until told (the message
+ * has its own key, so telling again never sends a second). */
+async function due(e: JobEnv, p: AdsPorts, client: string, order: string,
+  at: string): Promise<JobRan | null> {
+  const key = `${client}/${order}`, job = `ads-report:${order}`;
+  const rec = await e.records.get<AdsOrderRecord>(ORDERS, key);
+  const s = await e.records.get<AdsState>(COLL, key);
+  if (!rec || rec.closed || !s || s.step !== "running" || !s.plan) {
+    return null;
+  }
+  const cfg = await p.order.config(client, order);
+  const period = { start: cfg.periodStart, days: cfg.periodDays };
+  if (cfg.closed || gulfDate(at) < addDays(period.start, period.days)) {
+    return null;
+  }
+  const have = await e.records.get<MonthReport>(REPORT, key);
+  if (have?.told) return null;
+  try {
+    let rep = have;
+    if (!rep) {
+      const run = await e.records.get<{ paused: Record<string, unknown> }>(
+        "ads-run", key);
+      rep = await monthReport(p, client, order, s, period,
+        Object.keys(run?.paused ?? {}), at);
+      await e.records.put(REPORT, key, rep);
+    }
+    await queueClientMessage(e, { client, key: `ads/${order}/report`,
+      kind: "stage", at, ...reportWords(rep) });
+    await e.records.put(REPORT, key, { ...rep, told: at });
+    return { job, slot: rep.from, state: "done" };
+  } catch { return { job, slot: period.start, state: "retrying" }; }
 }

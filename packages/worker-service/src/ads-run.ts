@@ -32,6 +32,8 @@ export type RunState = {
   /** Days a platform spent above its daily limit: noted, never raised. */
   over: string[];
   failures: Partial<Record<AdsPlatform, number>>;
+  /** Passes in a row in which a pause could not be made. */
+  stuck?: Partial<Record<AdsPlatform, number>>;
 };
 type Ctx = { e: JobEnv; p: AdsPorts; client: string; order: string;
   at: string; today: string; s: AdsState; plan: AdsPlan; cap: number;
@@ -85,8 +87,10 @@ async function stop(c: Ctx, x: AdsPlatform, pp: AdsPlatformPlan,
   why: Why): Promise<void> {
   await c.p.run.pause(c.client, c.order, x, c.s.built[x]!.campaignId);
   const spentAed = spentOn(c.rs, x);
-  c.rs.paused[x] = { at: c.at, why, spentAed };
+  // Recorded once the client is told: a failed message leaves the
+  // pause to be made again (it is idempotent) and the message retried.
   await tell(c, `paused/${x}`, pausedWords(x, why, spentAed, pp));
+  c.rs.paused[x] = { at: c.at, why, spentAed };
 }
 
 /** Platforms the machine started and the run has not paused. */
@@ -110,17 +114,30 @@ async function readAll(c: Ctx): Promise<boolean> {
   return bad;
 }
 
-async function act(c: Ctx): Promise<void> {
+/** Pauses what must pause. One platform that cannot be paused never
+ * keeps another from being paused; it is counted and tried again at
+ * the next pass. True when a pause failed. */
+async function act(c: Ctx): Promise<boolean> {
+  let failed = false;
+  const stuck = c.rs.stuck ??= {};
   for (const pp of live(c)) {
-    if (!(pp.platform in c.rs.days)) continue;
-    const why = reason(c, pp.platform, pp);
-    if (why) await stop(c, pp.platform, pp, why);
+    const x = pp.platform;
+    if (!(x in c.rs.days)) continue;
+    const why = reason(c, x, pp);
+    if (!why) continue;
+    try { await stop(c, x, pp, why); delete stuck[x]; } catch {
+      failed = true;
+      stuck[x] = (stuck[x] ?? 0) + 1;
+    }
   }
   const all = spentAll(c.rs);
   if (!c.rs.warned && all < c.cap && all * 100 >= c.cap * 80) {
-    c.rs.warned = c.at;
-    await tell(c, `warn80/${c.plan.id}`, warningWords(all, c.cap));
+    try {
+      await tell(c, `warn80/${c.plan.id}`, warningWords(all, c.cap));
+      c.rs.warned = c.at;
+    } catch { failed = true; }
   }
+  return failed;
 }
 
 async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
@@ -131,7 +148,11 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     return null;
   }
   const s = await e.records.get<AdsState>(COLL, key);
-  if (!s || s.step !== "running" || !s.plan || !s.money) return null;
+  // A half-started order is watched too: what did start spends.
+  if (!s || !s.plan || !s.money) return null;
+  if (s.step !== "running" && Object.keys(s.launched).length === 0) {
+    return null;
+  }
   const rs = await e.records.get<RunState>(RUN, key) ?? { days: {},
     paused: {}, over: [], failures: {} };
   const today = gulfDate(at);
@@ -143,11 +164,13 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     cap: Math.min(s.plan.totalAed, s.money.totalAed) };
   if (live(c).length === 0) return { job, slot: today, state: "done" };
   const bad = await readAll(c);
-  await act(c);
-  rs.readAt = at;
+  const unpaused = await act(c);
+  // A pause not made leaves no read stamp: the next pass tries at once.
+  if (unpaused) delete rs.readAt; else rs.readAt = at;
   await e.records.put(RUN, key, rs);
-  const worst = Math.max(0, ...Object.values(rs.failures) as number[]);
-  return { job, slot: today, state: !bad ? "done"
+  const worst = Math.max(0, ...Object.values(rs.failures) as number[],
+    ...Object.values(rs.stuck ?? {}) as number[]);
+  return { job, slot: today, state: !bad && !unpaused ? "done"
     : worst >= MAX_TRIES ? "gave-up" : "retrying" };
 }
 
@@ -158,8 +181,14 @@ export async function adsRunJobs(e: JobEnv, p: AdsPorts, client: string,
   at: string, force = false): Promise<JobRan[]> {
   const out: JobRan[] = [];
   for (const order of await p.order.orders(client)) {
-    const ran = await one(e, p, client, order, at, force);
-    if (ran) out.push(ran);
+    try {
+      const ran = await one(e, p, client, order, at, force);
+      if (ran) out.push(ran);
+    } catch {
+      // One order's failure never stops the client's other orders.
+      out.push({ job: `ads-run:${order}`, slot: gulfDate(at),
+        state: "retrying" });
+    }
   }
   return out;
 }
