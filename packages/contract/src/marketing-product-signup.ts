@@ -45,6 +45,9 @@ const SignupOrderBase = z.strictObject({
   tier: text(1, 40),
   /** The service the client picked at sign-up (LEDGER 4lm step 1). */
   service: MarketingSignupService.optional(),
+  /** The content package the client picked (1 or 2, LEDGER 4uk): it
+   * names the price of a social order (4vf). */
+  package: z.union([z.literal(1), z.literal(2)]).optional(),
   lines: z.array(MarketingSignupLine).min(1),
   netFils: Fils,
   grossFils: Fils,

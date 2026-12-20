@@ -7,8 +7,8 @@
 import path from "node:path";
 import {
   buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
-  invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
-  scriptedProof,
+  invoiceRows, loadPriceTable, loadTexts, marketingPriceOf, maySpendOn,
+  mayStudy, priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
   showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
   tierLinesFrom, type Supplier, type Tiers,
 } from "@payroll/marketing-signup";
@@ -102,7 +102,23 @@ async function open(k: HostKit) {
       kind: "website-order-start", key: `order:${order.id}`,
       payload: { order: order.id } });
   };
+  /** The month's price of a content package in fils, from the one
+   * table (LEDGER 4vf); null for anything but package 1 or 2. */
+  const socialPrice = (pkg: number | undefined) => {
+    const key = priceKeyOf({ service: SOCIAL_CONTENT_SERVICE,
+      ...(pkg === undefined ? {} : { package: pkg }) });
+    return key === null ? null : marketingPriceOf(prices, key);
+  };
+  /** Keeps the package the client picked on the content order, so the
+   * checkout and every renewal charge its price. */
+  const stampPackage = async (client: string, id: string, pkg: 1 | 2) => {
+    const o = await book.order(client, id);
+    if (o && o.service === SOCIAL_CONTENT_SERVICE) {
+      await book.saveOrder({ ...o, package: pkg });
+    }
+  };
   return { flow, book, proof, texts, now, showAed, fromFils,
+    socialPrice, stampPackage,
     /** Which provider takes the payment: said on the page. */
     provider: chosen.name, pending: scripted.pending,
     callPending: scripted.call,

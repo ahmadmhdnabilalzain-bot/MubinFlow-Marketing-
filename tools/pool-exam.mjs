@@ -15,6 +15,7 @@ import { REPO, SERVICES, loadCases, serviceProblems }
 import { lineOf, serviceVerdict } from "./lib/pool-exam-mark.mjs";
 import { openHoldFile, sitCase } from "./lib/pool-exam-run.mjs";
 import { withScope } from "./lib/judging-hold.mjs";
+import { loaderProblem, loaderState } from "./lib/pool-exam-loader.mjs";
 
 export function parse(argv) {
   const a = { _: [] };
@@ -94,6 +95,8 @@ async function main(argv) {
   }
   if (cmd !== "sit" || !service) throw new Error("usage: pool-exam.mjs "
     + "sit <service> [--cases n] [--dry-run]");
+  const missing = loaderProblem(loaderState());
+  if (missing) throw new Error(missing);
   const r = await sit(service, a);
   console.log(fs.readFileSync(path.join(r.dir, "summary.txt"), "utf8")
     .trim());

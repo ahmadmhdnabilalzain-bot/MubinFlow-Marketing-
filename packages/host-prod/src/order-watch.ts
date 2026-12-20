@@ -6,8 +6,8 @@ import {
   combineWatches, keptOrderWatch, type KeptOrder, type OrderWatch,
 } from "@payroll/marketing-site-deploy";
 import {
-  logoEvents, logoOrderWatch, nextSearchStep, type SearchOrder,
-  type SocialRecord,
+  closeSocialOrder, isSocialClosed, logoEvents, logoOrderWatch,
+  nextSearchStep, type SearchOrder, type SocialRecord,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
@@ -26,6 +26,8 @@ OrderWatch | null {
         const rec = await records.get<SocialRecord>("social-order",
           `${client}/${order}`);
         if (!rec || rec.closed || rec.done) continue;
+        // the close is its own record: a save of this one cannot undo it
+        if (await isSocialClosed(records, client, order)) continue;
         const f = await p.facts(client, order);
         out.push({ order, paid: f.paid, since: rec.since,
           waiting: !f.briefConfirmed || !f.paid,
@@ -34,12 +36,9 @@ OrderWatch | null {
       }
       return out;
     },
-    async close(client, order, at) {
-      const key = `${client}/${order}`;
-      const rec = await records.get<SocialRecord>("social-order", key);
-      await records.put("social-order", key, { ...(rec ?? { step:
-        "closed", since: at, pieces: [] }), closed: true });
-    },
+    // one once-only insert, then the flag: never lost to the job's save
+    close: (client, order, at) => closeSocialOrder(records, client, order,
+      at),
   });
 }
 

@@ -38765,9 +38765,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:200",
+   "id": "org/gen-loop-skip.json:208",
    "file": "org/gen-loop-skip.json",
-   "line": 200,
+   "line": 208,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -38833,8 +38833,38 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3224",
+   "file": "org/knowledge-map.json",
+   "line": 3224,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3228",
+   "file": "org/knowledge-map.json",
+   "line": 3228,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
    ]
   },
   {
@@ -38848,8 +38878,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
    ]
   },
   {
@@ -38863,8 +38893,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
    ]
   },
   {
@@ -38878,38 +38908,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3244",
-   "file": "org/knowledge-map.json",
-   "line": 3244,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3248",
-   "file": "org/knowledge-map.json",
-   "line": 3248,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
    ]
   },
   {
@@ -40774,9 +40774,9 @@
    ]
   },
   {
-   "id": "org/social-client-lines.json:183",
+   "id": "org/social-client-lines.json:206",
    "file": "org/social-client-lines.json",
-   "line": 183,
+   "line": 206,
    "words": [
     "\"We make your content; we do not post it. Every post is ",
     "yours to \","

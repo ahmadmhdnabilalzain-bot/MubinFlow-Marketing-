@@ -9,6 +9,8 @@
 //   rules       10  no fault from the gates the call carried
 //   quality     15  the bar judge ranks the answer above a generic one
 // No pool record, a trap taken or a rule breach scores the case 0; a
+// review or judge call without the maker's service and pool prefix
+// (4vc) fails the case whatever its mark, with the reason in its notes; a
 // case below the pass mark fails; a service passes only when every
 // case passes. A judge that did not run leaves the case unmarked
 // ("held"), and an unmarked case is never a pass.
@@ -56,9 +58,11 @@ export const prefixHash = (line) => crypto.createHash("sha256").update(
   .slice(0, 16);
 
 /** Faults of the pair of calls: [] when both name the same service and
- * the same pool prefix hash. A held review has no line and no fault. */
+ * the same pool prefix hash. A review that did not run (none, or held)
+ * has no fault; one that ran with no usage line is a fault (4vc). */
 export function pairProblems(maker, review, service) {
-  if (!review?.line) return [];
+  if (!review || review.held) return [];
+  if (!review.line) return ["reviewer: no usage line"];
   const out = recordProblems(review.line, service)
     .map((x) => `reviewer: ${x}`);
   if (prefixHash(maker) !== prefixHash(review.line)) out.push("maker and "
@@ -135,7 +139,7 @@ export function markCase(c, r, service, root) {
     + "generic answer");
   const score = Object.values(parts).reduce((a, b) => a + b, 0);
   return { id: c.id, role: c.role, score, parts, notes,
-    pass: score >= PASS && !r.judge?.held,
+    pass: score >= PASS && !r.judge?.held && !jp.length,
     ...(r.judge?.held ? { held: true } : {}) };
 }
 

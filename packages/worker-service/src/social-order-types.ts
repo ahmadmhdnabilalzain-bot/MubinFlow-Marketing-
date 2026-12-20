@@ -22,7 +22,12 @@ export type PieceStatus = "held" | "waiting" | "revising" | "approved";
 export type PieceState = SocialPiece & { status: PieceStatus;
   shownAt?: string; stage: "first" | "final"; reminded: boolean;
   approvedBy?: "client" | "silence"; revised: number;
-  request?: string };
+  request?: string;
+  /** Where the first set's check stands: not yet judged, passed, or
+   * returned by the senior seat (held, with its reasons). A piece is
+   * kept as it is made, so a crash and a retry never remake it. */
+  check?: "todo" | "passed" | "returned";
+  reasons?: string[]; checkedAt?: string };
 
 /** What the job remembers of an order. */
 export type SocialRecord = { step: string; since: string;

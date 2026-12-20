@@ -1,0 +1,21 @@
+[
+  {
+    "id": "4vf",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/signup/tests/pay-first.test.ts",
+      "packages/signup/tests/social-prices.test.ts",
+      "apps/web/tests/social-form.test.ts"
+    ],
+    "fix": "None needed; the one lift of 4ro: only the two packages",
+    "why": "owner: package 1 AED 5,000 and package 2 AED 8,000 a month"
+  },
+  {
+    "id": "4vg",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "a report to the owner first; no code can test it (debt)"
+  }
+]

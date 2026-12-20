@@ -1,111 +1,39 @@
-// The social content order as a job of the clock (LEDGER 4re, 4rp,
-// 4rr, 4rs, 4ry, 4qp). Each tick it takes an order as far as it goes
-// with nobody of ours in the loop: the brief read back and confirmed,
-// payment (nothing is made before it), the first set made within the
-// tick of payment, each piece judged by the senior seat before the
-// client sees it, previewed to the client at once, one reminder after
-// 24 hours, approved by 48 hours of silence, two revision rounds, and the
-// package delivered when every piece is approved. The client's own
-// steps wait for the client, with a message; the 30-day close is the
-// scheduler's (it marks the record `closed`).
 import { roundsOf } from "@payroll/engine/marketing";
-import { queueClientMessage } from "./client-messages";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
+import { isSocialClosed } from "./social-order-close";
+import {
+  keepStory, previewOf, save, show, slots, storyOf, tell, WINDOW,
+  type Ctx, type Kept,
+} from "./social-order-ctx";
+import { makeFirstSet, releaseHeld } from "./social-order-make";
 import { freeChange, hoursSince, reminderDue, silenceApproves }
   from "./social-order-rules";
-import { socialLine, type Words } from "./social-order-lines";
+import { socialLine } from "./social-order-lines";
 import type {
-  ClientAct, PieceState, SocialOrderPorts, SocialPiece, SocialRecord,
+  ClientAct, SocialOrderPorts, SocialPiece, SocialRecord,
 } from "./social-order-types";
 import type { JobResult } from "./types";
 
 export type { SocialRecord, SocialOrderPorts, SocialPiece, ClientAct };
+export { storyOf };
 
 const COLLECTION = "social-order";
-const WINDOW = 48;
 
-/** The order's record, with the story beside each piece (4ul). A story
- * is kept apart from the pieces the client approves: it is made from
- * its piece, so it needs no approval of its own and follows its
- * piece's words as the piece is revised. */
-type Kept = SocialRecord & { stories?: SocialPiece[] };
-
-/** Every piece is also shared as a story, made from the same piece:
- * its words and pictures, never a second making. A piece the maker
- * already made as a story has none beside it. */
-export const storyOf = (p: SocialPiece): SocialPiece => ({
-  id: `${p.id}-story`, kind: "story", platform: p.platform, day: p.day,
-  caption: { ...p.caption }, files: [...p.files], standIn: p.standIn });
-
-function keepStory(rec: Kept, p: SocialPiece) {
-  if (p.kind === "story") return;
-  const s = storyOf(p);
-  rec.stories = [...(rec.stories ?? []).filter((x) => x.id !== s.id), s];
+/** A second act on a piece in one tick finds it moved on: it is said
+ * so to the client, never dropped without a word. */
+async function busy(c: Ctx, a: ClientAct) {
+  const p = c.rec.pieces.find((x) => x.id === a.piece);
+  const line = p?.status === "revising" ? "busy-revising"
+    : p?.status === "approved" ? "busy-approved" : null;
+  if (p && line) await tell(c, `${p.id}/busy/${a.id}`, "stage",
+    socialLine(line, slots(p)));
 }
-
-type Ctx = { e: JobEnv; p: SocialOrderPorts; row: JobRow; client: string;
-  order: string; at: string; zone: string; rec: Kept;
-  regulated: boolean; out: JobRan[] };
-
-const tell = (c: Ctx, key: string, kind: string, w: Words,
-  link?: string) => queueClientMessage(c.e, { client: c.client,
-  key: `social/${c.order}/${key}`, kind, at: c.at, ...w,
-  ...(link ? { link } : {}) });
-
-const save = (c: Ctx) => c.e.records.put(COLLECTION,
-  `${c.client}/${c.order}`, c.rec);
-const slots = (p: PieceState) => ({ day: p.day, platform: p.platform });
-const previewOf = (c: Ctx, p: PieceState) =>
-  `/client/chat?piece=${c.order}/${p.id}`;
-
-/** Shows a piece to the client: the preview mail, at once (4ry). */
-async function show(c: Ctx, p: PieceState, line: "preview" | "revised") {
-  p.status = "waiting"; p.shownAt = c.at; p.reminded = false;
-  const n = roundsOf(p.revised);
-  await tell(c, `${p.id}/${line}${n > 1 ? `-${n}` : ""}/${p.stage}`,
-    "preview", socialLine(line, { ...slots(p), hours: WINDOW }),
-    previewOf(c, p));
-}
-
-/** The senior seat judges a piece before the client sees it; a piece
- * it returns is made again once with its reasons, then held. */
-async function vetted(c: Ctx, piece: SocialPiece):
-  Promise<SocialPiece | null> {
-  let cur = piece;
-  for (let tries = 0; tries < 2; tries++) {
-    const a = await c.p.senior(c.client, c.order, cur);
-    if (a.ok) return a.piece ?? cur;
-    cur = await c.p.repair(c.client, c.order, cur, a.reasons);
-  }
-  const last = await c.p.senior(c.client, c.order, cur);
-  return last.ok ? last.piece ?? cur : null;
-}
-
-async function makeFirstSet(c: Ctx, count: number): Promise<JobResult> {
-  await tell(c, "making", "stage", socialLine("making", { count }));
-  const made = await c.p.makeSet(c.client, c.order, count, c.at);
-  if (!made.ok) return { ok: false, code: "failed", message: made.message };
-  for (const m of made.pieces) {
-    const v = await vetted(c, m);
-    const p: PieceState = { ...(v ?? m), status: "held", stage: "first",
-      reminded: false, revised: 0 };
-    c.rec.pieces.push(p);
-    if (v) keepStory(c.rec, p);
-    if (v) await show(c, p, "preview");
-    else await tell(c, `${p.id}/hold`, "stage", socialLine("hold",
-      slots(p)));
-  }
-  c.rec.made = true;
-  await save(c);
-  return { ok: true };
-}
-
-const pieceOf = (c: Ctx, a: ClientAct) =>
-  c.rec.pieces.find((x) => x.id === a.piece && x.status === "waiting");
 
 async function takeAct(c: Ctx, a: ClientAct) {
-  const p = pieceOf(c, a);
+  const p = c.rec.pieces.find((x) => x.id === a.piece
+    && x.status === "waiting");
+  if (!p) await busy(c, a);
   if (p && a.kind === "approve") {
     p.status = "approved"; p.approvedBy = "client";
   } else if (p && a.kind === "comment") {
@@ -175,13 +103,24 @@ async function waitsOnClient(c: Ctx, step: "intake" | "payment") {
     state: "waiting-client" });
 }
 
+/** Payment ends the client's waits: the record's step and day become
+ * the payment's, so a wait date from before it can never close a paid
+ * order that is in progress (4rm). */
+async function paidOn(c: Ctx) {
+  if (!["start", "intake", "payment"].includes(c.rec.step)) return;
+  c.rec = { ...c.rec, step: "paid", since: c.at };
+  await save(c);
+}
+
 async function one(c: Ctx) {
   const f = await c.p.facts(c.client, c.order);
   c.regulated = f.regulated;
-  if (c.rec.closed || c.rec.done) return;
+  if (c.rec.closed || c.rec.done
+    || await isSocialClosed(c.e.records, c.client, c.order)) return;
   if (!f.briefConfirmed) return waitsOnClient(c, "intake");
   // 4re: nothing is made, and no paid call is made, before payment
   if (!f.paid) return waitsOnClient(c, "payment");
+  await paidOn(c);
   if (!c.rec.made) {
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:make`,
       `social-order:${c.order}`, c.at, c.zone,
@@ -189,6 +128,7 @@ async function one(c: Ctx) {
     if (ran) c.out.push(ran);
     if (!c.rec.made) return;
   }
+  await releaseHeld(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
   await reviseDue(c);
   await watchSilence(c);

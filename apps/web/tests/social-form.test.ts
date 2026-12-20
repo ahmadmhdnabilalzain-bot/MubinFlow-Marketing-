@@ -1,6 +1,7 @@
-// SOC-17 (LEDGER 4uk, 4ul, 4ro): the content order's form. Platform
+// SOC-17 (LEDGER 4uk, 4ul, 4vf): the content order's form. Platform
 // tick-boxes with logos and handles, preset goals, package 1 (four a
-// week) or 2 (seven), no price on the page, the record written once per
+// week) or 2 (seven), the picked package's price last (4vf: AED 5,000 or
+// 8,000 a month, no other price), the record written once per
 // order, a missing handle refused. The data path runs on a real host
 // folder; the page is rendered as the page is.
 import fs from "node:fs";
@@ -111,7 +112,7 @@ describe("the record is written once per order", () => {
     await writeSocialForm(r, "c1", "o1", { ...ok, goal: "x" });
     expect(await r.list("social-form")).toEqual([]);
   });
-  it("holds no price", async () => {
+  it("holds no price: the order's package names it (4vf)", async () => {
     const r = memoryRecords();
     await writeSocialForm(r, "c1", "o1", ok);
     expect(JSON.stringify(await r.list("social-form")))
@@ -177,7 +178,7 @@ const plain = (h: string) => h.replace(/<[^>]*>/g, " ")
 
 describe("the page", () => {
   it("shows a mark and a handle box for every platform, the preset goals "
-    + "and both packages, with no price", async () => {
+    + "and both packages", async () => {
     fresh();
     const h = await html();
     for (const p of POSTING) {
@@ -190,15 +191,51 @@ describe("the page", () => {
     expect(h).toContain('name="package" value="2"');
     expect(plain(h)).toContain("Four posts a week");
     expect(plain(h)).toContain("Seven posts a week");
-    expect(plain(h)).not.toMatch(/aed|dirham|price|\d\s*(fils|vat)|د\.إ/i);
   });
-  it("is in Arabic, and says a filed form is saved", async () => {
+  it("shows the price of each package last, and no other price (4vf)",
+    async () => {
+      fresh();
+      const h = await html();
+      expect(plain(h)).toContain("Package 1 : AED 5,000.00 a month");
+      expect(plain(h)).toContain("Package 2 : AED 8,000.00 a month");
+      expect(plain(h).match(/AED [\d,.]+/g)).toEqual(
+        ["AED 5,000.00", "AED 8,000.00"]);
+      // the price comes after the packages, before the save button
+      expect(h.indexOf('id="price-2"')).toBeGreaterThan(
+        h.indexOf('name="package" value="2"'));
+      expect(h.indexOf('id="price-2"')).toBeLessThan(
+        h.indexOf('type="submit"'));
+    });
+  it("shows the price of the package kept after a refusal", async () => {
+    fresh();
+    const h = await html({ e: "missing-handle", p: "tiktok",
+      package: "2" });
+    expect(h).toMatch(/id="pkg-2"[^>]*checked|checked=""[^>]*id="pkg-2"/);
+  });
+  it("is in Arabic, says a filed form is saved and shows the price "
+    + "of the filed package, with a note that payment follows the brief",
+  async () => {
     process.env["MARKETING_SERVICE_FOLDER"] = FOLDER;
     hoisted.lang.value = "ar";
     const h = await html();
     expect(h).toMatch(/[\u0600-\u06FF]/);
     expect(plain(h)).toContain("تم الحفظ");
+    expect(plain(h)).toMatch(
+      /السعر\s*:\s*AED 5,000\.00\s*شهريًا، يُدفع مقدّمًا/);
+    expect(h).toContain('dir="ltr">AED 5,000.00</b>');
+    expect(h).toContain('data-testid="pay-wait"');
   });
+  it("keeps the picked package on the order, so checkout charges it",
+    async () => {
+      const { signupWorld } = await import("../src/server/signup");
+      const sw = await signupWorld();
+      const o = (await sw.book.order(CLIENT, social))!;
+      expect(o.package).toBe(1);
+      expect(sw.socialPrice(o.package)).toBe(500_000);
+      expect(sw.socialPrice(2)).toBe(800_000);
+      expect(sw.socialPrice(undefined)).toBeNull();
+      expect(sw.socialPrice(3)).toBeNull();
+    });
   it("shows a refusal with the platform named and keeps the entries",
     async () => {
       fresh();

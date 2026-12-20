@@ -1,0 +1,219 @@
+// The ads management order on this host (LEDGER 4un, 4rw, 4ry, 4uo):
+// every door of `AdsPorts` made from the host's own parts, once for a
+// host. The order list and settings come from the order's form record
+// (CAM-03) and the client's rules; accounts, preview and replies are
+// the merged units' doors; a platform's campaign writer, the figures
+// door and the reply doors are seams, and with none nothing reaches an
+// ad platform: a platform with no writer is a named hold (4uo, 4lh).
+// An ads order without a form record is a named hold too.
+import { createHash } from "node:crypto";
+import type { MarketingAdsForm } from "@payroll/contract";
+import type { OrderWatch } from "@payroll/marketing-site-deploy";
+import {
+  ADS_ORDER_STATE, ADS_ORDERS, adsOrderWatch, adsPreviewOver, adsReplies,
+  pauseClosed, recordAdsAct, recordedReplyModel, rulesOf, serviceSettings,
+  spendGates,
+  type AdsAct, type AdsConfig, type AdsOrderPort, type AdsPlatform,
+  type AdsPorts, type AdsRunPort, type AdsState, type CreativeMaker,
+  type JobEnv, type JobPorts, type ReplyDoor, type ReplyFacts, type ReplyModel,
+} from "@payroll/marketing-worker-service";
+import type { Http } from "@payroll/marketing-connect-zernio";
+import type { ProdHost } from "./build";
+import { adsAccountsOver } from "./ads-accounts";
+import { adsFormStore } from "./ads-form";
+import { metaCampaignPort, type MetaAdsDeps } from "./ads-ports-meta";
+import {
+  briefGated, regulated, replyFactsOf, repliesStep, type Step,
+} from "./ads-replies-door";
+import { pgRecords } from "./kv";
+import { serviceHost } from "./service-host";
+
+/** What a host that joins a platform adds; none is set in production
+ * before the owner opens the platforms (4uo, 4lh). */
+export type AdsSeams = { http?: Http;
+  accounts?: AdsPorts["accounts"]; writers?: AdsPorts["writers"];
+  /** Meta's connector, held by the order machine alone. */
+  meta?: MetaAdsDeps; run?: AdsRunPort;
+  doors?: Partial<Record<AdsPlatform, ReplyDoor>>; model?: ReplyModel;
+  creatives?: CreativeMaker; maySpend?: AdsPorts["maySpend"] };
+
+export type AdsDoors = { ports: AdsPorts; watch: OrderWatch; step: Step;
+  env: () => JobEnv };
+
+const DAY = 864e5;
+const records = (h: ProdHost) => pgRecords(h.db, h.time.iso);
+
+/** The month the order covers: the sign-up order's own period, else
+ * the 30 days from the day it was paid. */
+async function periodOf(h: ProdHost, client: string, order: string,
+  paidAt: string) {
+  const o = await h.ports.store.get(client, "signup-order", order);
+  const p = o.ok ? (o.record as unknown as { period?: { start?: string;
+    days?: number } }).period : undefined;
+  const start = typeof p?.start === "string" ? p.start
+    : new Date(Date.parse(paidAt) + 4 * 36e5 + DAY).toISOString()
+      .slice(0, 10);
+  return { periodStart: start, periodDays: typeof p?.days === "number"
+    && p.days > 0 ? p.days : 30 };
+}
+
+/** The order list and settings: the orders opened at payment, each one
+ * read with its form record, the client's rules and the order's period.
+ * A form that is another client's is no form for this one. */
+export function adsOrderPort(h: ProdHost): AdsOrderPort {
+  const forms = adsFormStore(h.db, h.time.iso), rec = records(h);
+  return {
+    orders: async (client) => (await rec.list(ADS_ORDERS)).filter((x) =>
+      x.key.startsWith(`${client}/`)).map((x) =>
+      x.key.slice(client.length + 1)),
+    async config(client, order): Promise<AdsConfig> {
+      const mine = await rec.get<{ paidAt: string; closed?: boolean }>(
+        ADS_ORDERS, `${client}/${order}`);
+      const f = await forms.read(order);
+      const form: MarketingAdsForm | undefined = f?.client === client
+        ? f : undefined;
+      const rules = await rulesOf(rec, client, h.ports);
+      return { ...(form ? { form } : {}),
+        regulated: await regulated(h, client),
+        silenceHours: rules.silenceHours,
+        ...(mine?.closed ? { closed: true } : {}),
+        ...await periodOf(h, client, order, mine?.paidAt ?? h.time.iso()) };
+    },
+  };
+}
+
+const hex = (...w: string[]) => createHash("sha256").update(w.join("\u0001"))
+  .digest("hex");
+const uuid = (...w: string[]) => { const x = hex(...w);
+  return `${x.slice(0, 8)}-${x.slice(8, 12)}-4${x.slice(13, 16)}-8`
+    + `${x.slice(17, 20)}-${x.slice(20, 32)}`; };
+
+const OBJECTIVE = { enquiries: "leads", sales: "sales", visits: "traffic",
+  followers: "engagement", bookings: "leads", installs: "app-installs",
+  awareness: "awareness" } as const;
+const LANG = { english: "en", "modern-standard-arabic": "ar",
+  "emirati-arabic": "ar" } as const;
+
+/** The Meta build's inputs from the order's form: the objective, the
+ * start instant (08:00 in the Gulf of the plan's first day), the
+ * audience, placements, optimisation goal and billing event, and the
+ * client's own Facebook post for each creative (Meta ads are made from
+ * existing posts, kept in `ads-posts`). A creative with no post is a
+ * named hold, never a guess. */
+export function metaInputsOf(h: ProdHost): MetaAdsDeps["inputs"] {
+  const forms = adsFormStore(h.db, h.time.iso), rec = records(h);
+  return async (client, order, _p, creatives) => {
+    const f = await forms.read(order);
+    if (!f || f.client !== client) return { ok: false,
+      why: "no ads form on the order" };
+    const posts = await rec.get<Record<string, string>>("ads-posts",
+      `${client}/${order}`) ?? {};
+    const none = creatives.find((c) => !posts[c.id]);
+    if (none) return { ok: false, why: `the ad ${none.id} has no `
+      + "Facebook post of the client's to be made from" };
+    const s = await rec.get<AdsState>(ADS_ORDER_STATE, `${client}/${order}`);
+    const day = s?.plan?.startDate ?? h.time.iso().slice(0, 10);
+    return { ok: true, objective: OBJECTIVE[f.goal],
+      start: `${day}T04:00:00.000Z`, posts, placements: ["feed"],
+      optimizationGoal: f.goal === "visits" ? "LINK_CLICKS"
+        : "OFFSITE_CONVERSIONS", billingEvent: "IMPRESSIONS",
+      audience: { id: uuid("audience", client, order), client,
+        platform: "meta-ads", name: "UAE audience", source: "targeting",
+        targeting: { locations: f.emirates, interests: [], languages: [
+          ...new Set(f.languages.map((l) => LANG[l]))] },
+        settings: {} } as never };
+  };
+}
+
+const noRun: AdsRunPort = {
+  spend: async () => { throw new Error("no figures door is joined"); },
+  pause: async () => { throw new Error("no figures door is joined"); },
+  totals: async () => { throw new Error("no figures door is joined"); } };
+
+const offAccounts = (why: string): AdsPorts["accounts"] => ({
+  linked: async () => [],
+  connectUrl: async () => { throw new Error(`accounts: ${why}`); } });
+
+async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
+  const rec = records(h);
+  const env = (): JobEnv => ({ host: serviceHost(h), records: rec,
+    ports: {} as JobPorts, settings: serviceSettings(), owner: "ads" });
+  const over = s.accounts ? undefined : await adsAccountsOver(h,
+    s.http ? { http: s.http } : {});
+  const acc: AdsPorts["accounts"] = s.accounts ?? (over && "off" in over
+    ? offAccounts(over.off) : over!);
+  const gate = spendGates(h.ports.store, h.time.ms).unit;
+  const facts = replyFactsOf(h);
+  const replies = briefGated(adsReplies({ doors: s.doors ?? {},
+    now: h.time.iso, model: s.model ?? recordedReplyModel,
+    facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
+      ?? { approved: [], never: [], regulated: true } }), facts);
+  const order = adsOrderPort(h);
+  const ports: AdsPorts = { order, accounts: acc,
+    preview: adsPreviewOver(env(), s.creatives, h.time.iso),
+    writers: { ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),
+      ...s.writers }, run: s.run ?? noRun, replies,
+    maySpend: s.maySpend ?? (async (client) => {
+      const r = await gate({ client });
+      return r.ok ? { ok: true } : { ok: false, reason: r.reason };
+    }) };
+  const base = adsOrderWatch(rec, order.orders);
+  // a closed order's running ads are paused before it is marked closed
+  const watch: OrderWatch = { facts: base.facts, close: async (c, o, at) => {
+    await base.close(c, o, at);
+    await pauseClosed(env(), ports, c, o, at);
+  } };
+  return { ports, watch, env, step: repliesStep(h, ports) };
+}
+
+const KEPT = new WeakMap<ProdHost, Promise<AdsDoors>>();
+
+/** The host's ads doors, made once: every caller of one host (the
+ * runner's wiring, the worker, the app) gets the same machine, the
+ * same watch and the same step. Seams are for a host that joins a
+ * platform, and for tests; they are read on the first call only. */
+export function adsDoorsOf(h: ProdHost, seams?: AdsSeams):
+Promise<AdsDoors> {
+  const had = KEPT.get(h);
+  if (had) return had;
+  const made = build(h, seams ?? {});
+  KEPT.set(h, made);
+  return made;
+}
+
+export type AdsActInput = Pick<AdsAct, "kind"> & (
+  | { kind: "approve-creative"; creative: string }
+  | { kind: "revise"; creative: string; note: string }
+  | { kind: "approve-money"; plan: string; totalAed: number });
+
+/** The client's act from the signed-in door: `signedInAs` is the
+ * sign-in's own client, never typed. Written under the signed-in
+ * client's key, so no act reaches another client's order; the same act
+ * twice in one minute is one act. */
+export async function actAds(h: ProdHost, seat: { client: string;
+  name: string }, order: string, a: AdsActInput):
+Promise<{ ok: true } | { ok: false; why: string }> {
+  const rec = records(h);
+  if (!await rec.get(ADS_ORDERS, `${seat.client}/${order}`)) {
+    return { ok: false, why: "no such order" };
+  }
+  const at = h.time.iso();
+  await recordAdsAct(rec, seat.client, order, { ...a, at, by: seat.name,
+    signedInAs: seat.client, id: hex(seat.client, order, JSON.stringify(a),
+      at.slice(0, 16)).slice(0, 24) } as AdsAct);
+  return { ok: true };
+}
+
+/** What the preview page shows: the plan, each ad in both languages
+ * with its state and the changes left, and the money. No fee of ours. */
+export async function adsViewOf(h: ProdHost, client: string, order: string,
+  plan: string) {
+  const s = await records(h).get<AdsState>(ADS_ORDER_STATE,
+    `${client}/${order}`);
+  if (!s?.plan || s.plan.id !== plan) return null;
+  return { plan: s.plan, creatives: Object.values(s.creatives).map((c) => ({
+    id: c.creative.id, platform: c.creative.platform,
+    text: c.creative.text, status: c.status,
+    left: Math.max(0, 2 - c.rounds) })),
+  moneyAsked: s.moneyAsked !== undefined, moneyApproved: !!s.money };
+}

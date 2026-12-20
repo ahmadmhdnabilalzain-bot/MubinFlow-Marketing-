@@ -1,0 +1,35 @@
+"use server";
+// The three buttons of the ads preview (LEDGER 4un, 4ry): approve an
+// ad, ask for a change, approve the budget. Each is the signed-in
+// client's own act, written through the host's one door; the page the
+// client lands on says what happened. No act is taken for anyone else.
+import { redirect } from "next/navigation";
+import { withoutBase } from "../../../../lib/base-path";
+import { requireClientPerson } from "../../../../server/seat";
+import { adsDoor, type AdsAct } from "./door";
+
+const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
+
+async function act(f: FormData, a: (plan: string) => AdsAct | null) {
+  const order = text(f, "order"), plan = text(f, "plan");
+  const seat = await requireClientPerson();
+  const door = await adsDoor();
+  const made = a(plan);
+  const r = door && made ? await door.act({ client: seat.client,
+    name: seat.signer.name }, order, made) : { ok: false as const };
+  const here = `/ads-preview/${encodeURIComponent(order)}/`
+    + encodeURIComponent(plan);
+  redirect(withoutBase(here) + (r.ok ? "?r=ok" : "?e=other"));
+}
+
+export const approveAd = (f: FormData) => act(f, () => ({
+  kind: "approve-creative", creative: text(f, "creative") }));
+
+export const changeAd = (f: FormData) => act(f, () => {
+  const note = text(f, "note").slice(0, 1500);
+  return note ? { kind: "revise", creative: text(f, "creative"), note }
+    : null;
+});
+
+export const approveBudget = (f: FormData) => act(f, (plan) => ({
+  kind: "approve-money", plan, totalAed: Number(text(f, "total")) }));

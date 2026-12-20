@@ -13,6 +13,8 @@ import { logoWiring } from "./logo-wiring";
 import { httpsMailTransport } from "./mail-transport";
 import { reportMail } from "./runner-mail";
 import { registerSchedule } from "./schedule-doors";
+import { adsDoorsOf } from "./ads-doors";
+import { adsMachine } from "./order-machines";
 
 type Env = Record<string, string | undefined>;
 
@@ -196,9 +198,13 @@ Promise<RunnerWiring> {
   await sayWhat(h, env, tools, mail);
   const self: { w?: RunnerWiring } = {};
   const logo = logoWiring(h, () => self.w!, "runner");
+  // the ads order's doors, made once for the host (ads-doors.ts)
+  const ads = await adsDoorsOf(h);
   const wired: RunnerWiring = { env, mail, ...(search ? { search } : {}),
     ...(schedule ? { schedule } : {}),
-    logo: logo.machine, jobs: logo.jobs,
+    logo: logo.machine, jobs: { ...logo.jobs, adsOrders: ads.ports },
+    campaigns: adsMachine(ads.ports, ads.env),
+    watches: [ads.watch], steps: [ads.step],
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
       tools } } : {}),
     ...(deliver ? { deliver } : {}),

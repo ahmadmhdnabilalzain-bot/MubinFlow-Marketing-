@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { MAX_CASES, MIN_CASES, SERVICES, loadCases, serviceProblems,
   caseProblems } from "./lib/pool-exam-cases.mjs";
 import { markCase, serviceVerdict, trapTaken, recordProblems,
@@ -244,4 +245,58 @@ test("4vc: judgeProblems: same hash passes; other, missing or "
   assert.deepEqual(judgeProblems(a, { held: "x" }, "website"), []);
   assert.deepEqual(judgeProblems(a, null, "website"), []);
   assert.equal(prefixHash(a), prefixHash(structuredClone(a)));
+});
+
+test("4vc: a judge or review without the maker's prefix is no pass, "
+  + "whatever the mark", () => {
+  const c = loadCases("website")[1];
+  const mk = () => ({ line: line("website", c), text: goodAnswer(c),
+    faults: [], judge: { oursWins: true, line: line("website", c) },
+    review: { line: line("website", c), text: "ok" } });
+  assert.equal(markCase(c, mk(), "website", REPO).pass, true);
+  const cases = {
+    "judge: no usage line": { ...mk(), judge: { oursWins: true } },
+    "judge: the usage line has no pool record": { ...mk(),
+      judge: { oursWins: true, line: { callId: "j" } } },
+    "judge: the pool record does not name": { ...mk(),
+      judge: { oursWins: true, line: line("logo-and-identity") } },
+    "maker and judge carry different": (() => {
+      const r = mk(); r.judge.line.pool.segments[0].sha = "zz"; return r;
+    })(),
+    "reviewer: no usage line": { ...mk(), review: { text: "ok" } },
+    "reviewer: the usage line has no pool record": { ...mk(),
+      review: { line: { callId: "r" }, text: "ok" } },
+    "maker and reviewer carry different": (() => {
+      const r = mk(); r.review.line.pool.segments[0].sha = "zz"; return r;
+    })(),
+  };
+  for (const [why, r] of Object.entries(cases)) {
+    const m = markCase(c, r, "website", REPO);
+    assert.equal(m.pass, false, why);
+    assert.match(m.notes.join("; "), new RegExp(why), why);
+  }
+});
+
+test("4vc: the exam refuses plainly when the TypeScript loader is "
+  + "missing", async () => {
+  const { loaderProblem, LOADER_MESSAGE } = await import(
+    "./lib/pool-exam-loader.mjs");
+  assert.equal(loaderProblem({ resolves: true, loaded: true }), null);
+  for (const o of [{ resolves: false, loaded: false },
+    { resolves: false, loaded: true }, { resolves: true, loaded: false }]) {
+    assert.equal(loaderProblem(o), LOADER_MESSAGE);
+  }
+  assert.ok(LOADER_MESSAGE.includes("run pnpm install, then node "
+    + "--import tsx tools/pool-exam.mjs"));
+});
+
+test("4vc: the exam command with no loader refuses and sits nothing",
+() => {
+  const r = spawnSync(process.execPath, [path.join(REPO, "tools",
+    "pool-exam.mjs"), "sit", "website", "--dry-run", "--only", "web-03",
+  "--date", "2000-01-01"], { encoding: "utf8", cwd: REPO });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /run pnpm install, then node --import tsx/);
+  assert.ok(!fs.existsSync(path.join(REPO, "lab", "pool-exam", "website",
+    "2000-01-01")));
 });

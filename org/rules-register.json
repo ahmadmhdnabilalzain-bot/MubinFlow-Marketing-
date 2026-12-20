@@ -26546,6 +26546,48 @@
    "kinds": "all"
   },
   {
+   "id": "L-4vf",
+   "source": {
+    "ledger": "4vf",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"for the prices 5,000 and 8,000 are fine.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/signup/tests/pay-first.test.ts",
+    "packages/signup/tests/social-prices.test.ts",
+    "apps/web/tests/social-form.test.ts"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vg",
+   "source": {
+    "ledger": "4vg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"do we really need that? We can just let the client ",
+    "connect with us ... do you think they will approve us ",
+    "directly? And what are the standards?\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "a report to the owner first; no code can test it"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -10,7 +10,8 @@
 import {
   recordLogoPayment, recordSearchStep, runJobs,
   type SearchRules as Rules, type SearchPorts, type ServiceRecords,
-  markSocialPaid, openScheduling, socialOrderOpen,
+  markSocialPaid, openScheduling, socialOrderOpen, adsOrderJobs,
+  openAdsOrder, type AdsPorts, type JobEnv,
 } from "@payroll/marketing-worker-service";
 import { paymentRecord } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
@@ -81,6 +82,22 @@ function logoMachine(records: ServiceRecords, joined: boolean,
     } };
 }
 
+/** The ads management order's machine (LEDGER 4un, 4rw): it owns the
+ * orders of the ads service (`paid-social`); the verified payment opens
+ * the order once, and its machine takes it as far as it goes at once:
+ * with no form record that is a named hold, and with no payment
+ * nothing starts (the order does not exist before it). */
+export function adsMachine(ports: AdsPorts, env: () => JobEnv):
+OrderMachine {
+  return { id: "ads", owns: (_c, _o, service) => service === "paid-social",
+    async paid(p) {
+      await openAdsOrder(env(), { client: p.client, order: p.order,
+        at: p.at, event: p.event.id });
+      const ran = await adsOrderJobs(env(), ports, p.client, p.at);
+      return { ok: true, ...(ran[0] ? { first: ran[0].slot } : {}) };
+    } };
+}
+
 /** The machines of this host. */
 export async function machinesOf(h: ProdHost, w: RunnerWiring,
   owner: string): Promise<OrderMachine[]> {
@@ -117,9 +134,9 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
   if (w.search) out.push(searchMachine(records, run));
   out.push(w.logo ?? logoMachine(records, w.jobs?.logoOrders !== undefined,
     run));
-  // the ads management service (4un) has its own form and machine: its
-  // hook stays here, parked until that service is designed
-  if (w.campaigns) out.push(w.campaigns);
+  // the ads management service (4un) has its own form and machine,
+  // joined by the host's wiring (ads-doors.ts); it is asked first
+  if (w.campaigns) out.unshift(w.campaigns);
   return out;
 }
 

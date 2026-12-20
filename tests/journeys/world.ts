@@ -6,7 +6,8 @@ import os from "node:os";
 import path from "node:path";
 import { workRound } from "../../packages/queue/src";
 import {
-  hostServices, machinesOf, orderStarter, wiringOf,
+  adsDoorsOf, hostServices, machinesOf, orderStarter, wiringOf,
+  type AdsSeams,
 } from "../../packages/host-prod/src";
 import { FULL, freshDb, hand, host } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
@@ -17,9 +18,13 @@ import { signedPaid } from "./kit";
 export const SECRET = "whsec_0001";
 const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "wj-")),
   "prices.json");
-fs.writeFileSync(PRICES, JSON.stringify({ website: "2500.00",
-  "logo-identity": "1500.00", "organic-social": "900.00",
-  "search-optimisation": "1200.00", "paid-social": "1100.00" }));
+// the owner's own file prices the two content packages (LEDGER 4vf);
+// the other services have test prices only here
+const OWN = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..",
+  "packages", "signup", "texts", "prices.json"), "utf8"));
+fs.writeFileSync(PRICES, JSON.stringify({ ...OWN, website: "2500.00",
+  "logo-identity": "1500.00", "search-optimisation": "1200.00",
+  "paid-social": "1100.00" }));
 
 /** Stripe's session answer, the only outside call the journeys make. */
 const stripeHttp = async (r: { method: string; url: string }) => {
@@ -32,7 +37,7 @@ const stripeHttp = async (r: { method: string; url: string }) => {
 
 /** `social`: the production social machine joined, its seats scripted
  * at the seat boundary (no model call, no picture). */
-export async function world(o: { social?: boolean } = {}) {
+export async function world(o: { social?: boolean; ads?: AdsSeams } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const db = await freshDb();
@@ -42,6 +47,9 @@ export async function world(o: { social?: boolean } = {}) {
     vendors: { stripe: { on: true, keySecret: "stripe-key",
       webhookSecret: "stripe-hook" } } });
   const s = await hostServices(h).signup();
+  // the ads order's doors are made once for the host: the recorded
+  // platform doors of a journey are joined here, before the wiring
+  if (o.ads) await adsDoorsOf(h, o.ads);
   // the production door of a verified payment (the cli's own wiring)
   const ordersDir = fs.mkdtempSync(path.join(os.tmpdir(), "wo-"));
   const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir });
@@ -74,6 +82,10 @@ export async function signUp(w: World, service = "website") {
     { start: "2026-12-20", days: 45 }, service);
   if (!o.ok) return { client: c.client, refused: { code: o.code,
     message: o.message } };
+  // the form's package names a content order's price (4vf): package 1
+  if (service === "organic-social") {
+    await w.s.book.saveOrder({ ...o.order, package: 1 });
+  }
   return { client: c.client, order: o.order, job: o.job };
 }
 

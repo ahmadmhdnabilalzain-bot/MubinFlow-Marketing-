@@ -1,0 +1,153 @@
+gu-ads-wire: live run (LEDGER 4kg), 2026-12-20
+=================================================
+What ran: one UAE ads order (paid-social service, one platform ticked,
+AED 3000 a month of the client's own budget), from sign-up to the first
+month's report, through the production door: the real sign-up flow, the
+signed payment call-back, the queue unit that starts the order
+(orderStarter -> machinesOf -> the ads machine), the jobs table
+(runJobs: rows ads-order, ads-run, ads-close, ads-report), the signed-in
+page's act door (actAds -> recordAdsAct), the reply step and the
+scheduler's order watch (combineWatches). The platform side is RECORDED
+doors only (4uo): accounts, campaign writer, figures and the reply door
+are recorded stand-ins that log every call; no ad account was created or
+changed, no real person was contacted, the reply wording is the recorded
+stand-in (4sm). The test that runs it: tests/journeys/social-campaigns.test.ts
+and tests/journeys/order-steps.test.ts (helper: tests/journeys/ads-drive.ts).
+
+Shown below, in order: payment; two revision rounds taken and the
+third refused; the campaign built PAUSED (platform calls: build only)
+and the money asked; start only after the signed-in approval; the 80
+per cent warning; a thank-you answered, a complaint held and the client
+told; the total pause; the first month's report; and a second order
+closed while its ad ran, paused at once and the client told.
+
+
+== after the signed payment (the production door) (clock
+  2026-12-20T09:00:00.000Z)
+   platform calls so far: []
+   MESSAGE
+     ads-preview/demo-bakery-bef11e-2026-12-20-45d/demo-bakery-bef11e-2026-12-20-45d-plan1/shown
+     EN: Your ads plan is ready to see. Budget: AED 3000 in all, from
+       2026-12-21: Meta up to AED 100 a day for 30 days (AED 3000). Your ads:
+       Meta: Fresh and made for you. Order today. Sign in and open the link to
+       approve an ad or tell us what to change. It is your own budget, paid to
+       the platforms; nothing is spent until you approve it.
+     AR: خطة إعلاناتكم جاهزة للمعاينة. الميزانية 3000 درهماً إجمالاً ابتداءً من
+       2026-12-21: ميتا بحد أقصى 100 درهماً يومياً لمدة 30 يوماً (3000 درهماً).
+       إعلاناتكم: ميتا: طازج ومصنوع لكم. اطلبوا اليوم. ادخلوا وافتحوا الرابط
+       للموافقة على إعلان أو إخبارنا بما نغيّره. الميزانية ميزانيتكم الخاصة
+       وتُدفع للمنصات، ولن يُصرف شيء قبل موافقتكم.
+     LINK:
+       /ads-preview/demo-bakery-bef11e-2026-12-20-45d/demo-bakery-bef11e-2026-12-20-45d-plan1
+   MESSAGE ads/demo-bakery-bef11e-2026-12-20-45d/paid
+     EN: Your payment is received. We are setting up your ads service now and
+       will ask you to link your own ad accounts.
+     AR: وصلنا دفعكم. نجهّز الآن خدمة إعلاناتكم وسنطلب منكم ربط حساباتكم
+       الإعلانية الخاصة.
+
+== three revision asks (two taken, the third refused) (clock
+  2026-12-21T06:04:00.000Z)
+   platform calls so far: []
+   MESSAGE ads-preview/demo-bakery-bef11e-2026-12-20-45d/cr-meta/no-more
+     EN: This ad has had its two changes. We would be glad to make you a new ad
+       instead.
+     AR: استُخدم تعديلا هذا الإعلان. يسعدنا أن نصنع لكم إعلاناً جديداً بدلاً
+       منه.
+   MESSAGE ads-preview/demo-bakery-bef11e-2026-12-20-45d/cr-meta/round-1
+     EN: We are changing this ad as you asked (change 1 of 2).
+     AR: نعدّل هذا الإعلان كما طلبتم (التعديل 1 من 2).
+   MESSAGE ads-preview/demo-bakery-bef11e-2026-12-20-45d/cr-meta/round-2
+     EN: We are changing this ad as you asked (change 2 of 2).
+     AR: نعدّل هذا الإعلان كما طلبتم (التعديل 2 من 2).
+
+== creative approved; campaign built PAUSED; money asked (nothing started yet)
+  (clock 2026-12-21T06:11:00.000Z)
+   platform calls so far: ["build"]
+   MESSAGE
+     ads/demo-bakery-bef11e-2026-12-20-45d/money/demo-bakery-bef11e-2026-12-20-45d-plan1
+     EN: Your campaigns are built and paused. To start them, sign in and approve
+       AED 3000 in all, up to AED 100 a day at most per platform. It is your own
+       budget, paid to the platforms. Nothing is spent until you approve.
+     AR: حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا ووافقوا على 3000 درهماً إجمالاً،
+       وبحد أقصى 100 درهماً يومياً لكل منصة. هذه ميزانيتكم الخاصة وتُدفع
+       للمنصات. لن يُصرف شيء قبل موافقتكم.
+
+== client approved the money in the signed-in page; campaigns started (clock
+  2026-12-21T06:13:00.000Z)
+   platform calls so far: ["build","start"]
+   MESSAGE
+     ads/demo-bakery-bef11e-2026-12-20-45d/launched/demo-bakery-bef11e-2026-12-20-45d-plan1
+     EN: Your campaigns have started within the AED 3000 you approved. They
+       pause by themselves at that amount.
+     AR: بدأت حملاتكم ضمن 3000 درهماً التي وافقتم عليها. تتوقف تلقائياً عند هذا
+       المبلغ.
+
+== day 24: AED 2400 of AED 3000 spent (80 per cent) (clock
+  2027-01-14T12:00:00.000Z)
+   platform calls so far: ["build","start"]
+   MESSAGE
+     ads/demo-bakery-bef11e-2026-12-20-45d/warn80/demo-bakery-bef11e-2026-12-20-45d-plan1
+     EN: Your ads have spent AED 2400 of the AED 3000 you approved. They pause
+       by themselves at that amount; nothing goes beyond it.
+     AR: صُرف 2400 درهماً من 3000 درهماً التي وافقتم عليها. تتوقف الحملات
+       تلقائياً عند هذا المبلغ ولا يُصرف شيء فوقه.
+
+== replies step:
+  [{"order":"demo-bakery-bef11e-2026-12-20-45d","sent":1,"held":[{"id":"m2","why":"money"}],"skipped":0,"told":1}]
+   replies sent by the platform door: ["Thank you, we are glad you wrote."]
+
+== a thank-you answered, a complaint held and the client told (clock
+  2027-01-14T12:00:00.000Z)
+   platform calls so far: ["build","start"]
+   MESSAGE ads/demo-bakery-bef11e-2026-12-20-45d/held/2027-01-14T12:00
+     EN: A message on your ads needs your own answer. We did not reply to it.
+       Please read it and answer in your own words.
+     AR: هناك رسالة على إعلاناتكم تحتاج إلى ردكم الشخصي. لم نرد عليها. يرجى
+       قراءتها والرد بكلماتكم.
+
+== day 30: AED 3000 spent: the total pause (clock 2027-01-20T12:00:00.000Z)
+   platform calls so far: ["build","start","pause"]
+   MESSAGE ads/demo-bakery-bef11e-2026-12-20-45d/paused/meta
+     EN: Your Facebook and Instagram ads have paused: they spent AED 3000 of the
+       AED 3000 you approved. Nothing more is spent.
+     AR: توقفت إعلانات فيسبوك وإنستغرام: صُرف 3000 درهماً من 3000 درهماً التي
+       وافقتم عليها. لن يُصرف شيء آخر.
+
+== the month is over: the first month's report (clock 2027-02-04T06:00:00.000Z)
+   platform calls so far: ["build","start","pause"]
+   MESSAGE ads/demo-bakery-bef11e-2026-12-20-45d/report
+     EN: Your first month of ads is complete (2026-12-20 to 2027-02-02). Spent
+       AED 3,000 of the AED 3,000 you approved. This month beside the 30 days
+       before we started: Facebook and Instagram: 16,000 people reached (before
+       1,000; up 1500%), 640 clicks (before 40; up 1500%), 34 results (before 4;
+       up 750%). These are the figures each platform reports.
+     AR: اكتمل شهركم الأول من الإعلانات (2026-12-20 إلى 2027-02-02). صُرف 3,000
+       درهماً من 3,000 درهماً التي وافقتم عليها. هذا الشهر مقابل الثلاثين يوماً
+       قبل أن نبدأ: فيسبوك وإنستغرام: 16,000 وصلنا إلى (قبل 1,000; ارتفاع
+       1500%)، 640 نقرات (قبل 40; ارتفاع 1500%)، 34 نتائج (قبل 4; ارتفاع 750%).
+       هذه الأرقام كما تعلنها كل منصة.
+
+== second order running: platform calls ["build","start"]
+== the order is closed: platform calls ["build","start","pause"]
+   MESSAGE ads/demo-bakery-46a4f0-2026-12-20-45d/closed
+     EN: Your ads order is closed, so we paused every ad that was running.
+       Nothing more is spent. Nothing starts again unless you ask us for a new
+       one.
+     AR: تم إغلاق طلب الإعلانات، فأوقفنا كل إعلان كان يعمل. لن يُصرف أي مبلغ
+       آخر. لن يبدأ شيء من جديد إلا إذا طلبتم منا طلباً جديداً.
+
+
+Checks run the same day (2026-12-20)
+------------------------------------
+packages/worker-service: vitest run: 39 files passed, 1 skipped; 308
+  tests passed, 1 skipped.
+packages/host-prod: vitest run: 44 files passed, 3 skipped; 236 tests
+  passed, 3 skipped (includes tests/ads-doors.test.ts: 11 tests).
+tests/journeys: social-campaigns.test.ts 8 passed (the ads journey and
+  its run, report, reply and close steps); order-steps.test.ts 21 passed
+  (the parked ads steps CAM-06, CAM-10, CAM-08, CAM-15, CAM-16 now run
+  for both languages). Two journeys already fail on the base branch
+  without this unit (logo-run, website (ar)); they are not touched here.
+tsc --noEmit: packages/worker-service, packages/host-prod, apps/web
+  all clean.
+node tools/check-lines.mjs: line length ok (max 80).

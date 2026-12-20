@@ -12,7 +12,8 @@ type Store = { save(client: string, order: string, fields: unknown):
 const ADS_FORM = "../../../../packages/host-prod/src/ads-form.ts";
 
 /** Keeps the ads order form as the order's one record, through the
- * production host. A client keeps its own order only; a form that is
+ * production host. A client keeps its own order only (one its sign-up
+ * opened, checked first, then claimed in one insert); a form that is
  * not valid comes back with the first problem named. */
 export async function saveAdsForm(form: FormData) {
   const seat = await requireSeat();
@@ -29,6 +30,11 @@ export async function saveAdsForm(form: FormData) {
   }
   const prod = (await kit()).prod;
   if (!prod) return back({ error: "no-host" });
+  // the id comes from a hidden field: only an order the client's own
+  // sign-up opened may take a record, checked before anything is written
+  const own = await prod.ports.store.get(seat.client, "signup-order", order);
+  if (!own.ok) return back({ error: "not-yours",
+    why: "this order is not one of yours" });
   // loaded by file address, as the host is: never bundled
   const m = await loadServer<{ adsFormStore(db: unknown,
     now: () => string): Store }>(ADS_FORM);

@@ -124,6 +124,29 @@
         "see it. It will reach you shortly."
       ],
       "ar": "نصقل منشورك ليوم {day} على {platform} قبل أن تراه. سيصلك قريبًا."
+    },
+    "busy-revising": {
+      "en": [
+        "We are already changing your post for {day} on {platform}. ",
+        "Your second message came after the change began. When the new ",
+        "version reaches you, you can approve it or tell us what else to ",
+        "change."
+      ],
+      "ar": [
+        "نعدّل بالفعل منشورك ليوم {day} على {platform}، ووصلتنا رسالتك ",
+        "الثانية بعد بدء التعديل. حين تصلك النسخة الجديدة يمكنك اعتمادها ",
+        "أو إخبارنا بما تريد تغييره أيضًا."
+      ]
+    },
+    "busy-approved": {
+      "en": [
+        "Your post for {day} on {platform} is already approved. Nothing ",
+        "more is needed from you on it."
+      ],
+      "ar": [
+        "تم اعتماد منشورك ليوم {day} على {platform} بالفعل. ",
+        "لا يلزمك أي شيء آخر بشأنه."
+      ]
     }
   },
   "guide": {

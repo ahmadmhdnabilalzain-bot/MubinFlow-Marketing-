@@ -1,0 +1,52 @@
+LEDGER 4kg live run, rv-front-walk: the client's front on the real screens
+Run: npx vitest run -c vitest.journeys.config.ts
+  tests/journeys/front-walk.test.ts tests/journeys/front-walk-machines.test.ts
+  (SHOTS=<folder> keeps a picture of each screen)
+Setup: the real application (next dev) on a made-up bakery's run folder,
+  a phone-sized Chromium (390 px), signed in as the owner or a member.
+  Screens run on the run-folder host; the machines run in-process on the
+  production wiring (recorded network and ad doors, no account, no price).
+
+Result: 2 files, 11 tests, all pass (140 s).
+
+Screens walked (English and Arabic, each fits the phone):
+  piece page   picture, words, "Waiting for you", Approve, Say no, silence
+               note; member refused; owner's comment sends it back
+               ("Sent back, with the maker"); returned post (Version 2)
+               approved in one touch; Arabic post approved in Arabic, RTL
+  concepts     five concept pictures load, no staging link while the
+               site is not built, Arabic screen reads in Arabic
+  plan, figures  render in both languages, no VAT line
+  preview viewer  opens behind a signed link; no <img>, no file address;
+               Arabic label; unknown job shows no canvas; signed-out is
+               redirected
+Stored approval, read by a second process after the app stopped:
+  gate rows: sentBack {cancelled, awaiting}; approved {stored, person};
+  returned {stored, person}; none scheduled, publishing or public.
+Machines:
+  piece-post   no send without approval, with another file's approval,
+               from a stranger, or unpaid; one send once approved and paid
+  ads order    built paused; money asked once ("Nothing is spent until you
+               approve"; Arabic present); silence over 30 days and an
+               approval of a wrong total start nothing; the signed-in
+               approval of the full plan starts meta and tiktok
+
+FINDINGS (screens that fail; reported, not fixed here):
+  F1 concept preview viewer never draws: all tile requests answer 500.
+     apps/web/src/app/client/preview/[job]/tile/route.ts imports
+     PREVIEW_TOKEN_HEADER from preview-viewer.tsx, a "use client" file;
+     on the server it is a client reference, so headers.get() throws.
+     Fix: move the constant to a plain module. Picture: preview-viewer-en.
+  F2 the mailed ads plan link /ads-preview/o1/o1-plan1 leads to no page
+     (no apps/web/src/app/ads-preview).
+  F3 no signed-in door writes an ads-act (approve creative, revise,
+     approve money): the client cannot give the money approval by screen.
+  F4 (minor) on the piece screen the "Say no" line sits under the fixed
+     bottom bar in a full-page picture; check on a real phone.
+Both machine findings F2 and F3 are asserted by the test, so it fails when
+they are fixed (update this report).
+
+tools/capture.mjs: refused http://localhost ("no name is resolved here");
+it takes public named hosts only and no sign-in, so the signed-in screens
+were taken by Playwright inside the test (14 pictures, kept outside the
+repository).

@@ -24133,7 +24133,7 @@
   },
   {
    "id": "packages/host-prod/src/ads-accounts.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// own page); an account that is not the client's own is ",
@@ -24143,7 +24143,22 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-accounts.test.ts",
-    "packages/host-prod/tests/review-ads-host.test.ts"
+    "packages/host-prod/tests/ads-doors.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-doors.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* named hold, never a guess. */ ⏎ * sign-in's own client, ",
+    "never typed. Written under the signed-in"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -24156,8 +24171,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-form.test.ts",
-    "packages/host-prod/tests/review-ads-form.test.ts"
+    "packages/host-prod/tests/ads-doors.test.ts",
+    "packages/host-prod/tests/ads-form.test.ts"
    ]
   },
   {
@@ -24171,6 +24186,22 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-ports-meta.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-replies-door.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// 4sm): the client's approved facts and never-list read ",
+    "from the ⏎ /** Whether the client's pieces must be ",
+    "released by a person: unless the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -24316,6 +24347,19 @@
     "// connected\" (the unit ends done with that note, never as ",
     "a failure): ⏎ * itself is the jobs table's logo ports, ",
     "which the host joins only when"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-doors.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/order-watch.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// one once-only insert, then the flag: never lost to the ",
+    "job's save"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -25419,6 +25463,21 @@
     "/** Puts the charge on the order; in force only when it ",
     "succeeded. */ ⏎ * (4ea, 4ml): the price is given, never ",
     "worked out from the sheet's"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/billing-renewal.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// an inbox that cannot be read may hold the notice: never ",
+    "send blind"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32328,6 +32387,20 @@
    ]
   },
   {
+   "id": "packages/site-editor/src/order-export.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// that client's own piece, never a pack (LEDGER 4tj). Who ",
+    "may open it is ⏎ * false: it is never offered, listed or ",
+    "kept as a pack. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-editor/tests/order-export.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-editor/src/server.ts",
    "rules": 1,
    "kinds": "website",
@@ -34592,6 +34665,22 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/ads-close.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// A closed ads order never keeps spending (LEDGER 4un, ",
+    "4rw): when the ⏎ * open, never started a campaign, or has ",
+    "nothing left to pause. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/ads-commerce.ts",
    "rules": 4,
    "kinds": "all",
@@ -35120,6 +35209,48 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/social-order-close.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// else, so it can never be written over: every reader ",
+    "asks it first."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-order-fixes.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-order-ctx.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* its words and pictures, never a second making. A piece ",
+    "the maker"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-order-make.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* asked again once a day, never every tick. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/social-order-rules.ts",
    "rules": 1,
    "kinds": "all",
@@ -35149,31 +35280,32 @@
   },
   {
    "id": "packages/worker-service/src/social-order-types.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "/** The verified payment event came (never typed by a ",
-    "person). */ ⏎ /** A person must release this client's ",
-    "public pieces. */"
+    "* kept as it is made, so a crash and a retry never remake ",
+    "it. */ ⏎ /** The verified payment event came (never typed ",
+    "by a person). */"
    ],
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/schedule-ports.test.ts",
-    "packages/worker-service/tests/social-order-store.test.ts"
+    "packages/worker-service/tests/social-order-kit.ts"
    ]
   },
   {
    "id": "packages/worker-service/src/social-order.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* its words and pictures, never a second making. A piece ",
-    "the maker"
+    "* so to the client, never dropped without a word. */ ⏎ * ",
+    "the payment's, so a wait date from before it can never ",
+    "close a paid"
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/social-order-store.test.ts",
-    "packages/worker-service/tests/social-order-stories.test.ts"
+    "packages/worker-service/tests/social-order-kit.ts",
+    "packages/worker-service/tests/social-order-store.test.ts"
    ]
   },
   {
