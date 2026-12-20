@@ -1,0 +1,22 @@
+LEDGER 4kg live run, gu-ads-preview: preview door in the ads order
+Run: npx tsx proof.ts (packages/worker-service; recorded ad doors and creative stand-in (4sm), no network)
+h00 paid, accounts linked, tick -> creatives/waiting-client
+PREVIEW MAIL link=/ads-preview/o1/o1-plan1
+  EN: Your ads plan is ready to see. Budget: AED 3000 in all, from 2026-12-02: Meta up to AED 50 a day for 30 days (AED 1500); TikTok up to AED 50 a day for 30 days (AED 1500). Your ads: Meta: Fresh and made for you. Order today | TikTok: Fresh and made for you. Order today. Sign in and open the link to approve an ad or tell us what to change. It is your own budget, paid to the platforms; nothing is spent until you approve it.
+  AR: خطة إعلاناتكم جاهزة للمعاينة. الميزانية 3000 درهماً إجمالاً ابتداءً من 2026-12-02: ميتا بحد أقصى 50 درهماً يومياً لمدة 30 يوماً (1500 درهماً)؛ تيك توك بحد أقصى 50 درهماً يومياً لمدة 30 يوماً (1500 درهماً). إعلاناتكم: ميتا: طازج ومصنوع لكم. اطلبوا اليوم | تيك توك: طازج ومصنوع لكم. اطلبوا اليوم. ادخلوا وافتحوا الرابط للموافقة على إعلان أو إخبارنا بما نغيّره. الميزانية ميزانيتكم الخاصة وتُدفع للمنصات، ولن يُصرف شيء قبل موافقتكم.
+h01 tick again (no second mail) -> creatives/waiting-client
+preview mails queued: 1
+h02 client asks change 1 on cr-meta -> creatives/waiting-client
+h03 client asks change 2 on cr-meta -> creatives/waiting-client
+h04 client asks change 3 on cr-meta (rule says no) -> creatives/waiting-client
+h05 client asks change 1 on cr-tiktok (own count) -> creatives/waiting-client
+rounds: {"cr-meta":2,"cr-tiktok":1}
+held: {"cr-meta":["This piece has had its two revision rounds. We would be glad to make you a new piece instead."]}
+act source (as the machine reads it): r1,r2,r3,x1
+client messages in the queue:
+ - This ad has had its two changes. We would be glad to make you a new ad instead.
+ - We are changing this ad as you asked (change 1 of 2).
+ - We are changing this ad as you asked (change 2 of 2).
+ - We are changing this ad as you asked (change 1 of 2).
+ - Your ads plan is ready to see. Budget: AED 3000 in all, from 2026-12-02: Meta up to AED 50 a day for 30 days (
+ - Your payment is received. We are setting up your ads service now and will ask you to link your own ad accounts
