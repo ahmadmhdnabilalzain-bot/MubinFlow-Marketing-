@@ -94,7 +94,8 @@ function pictureMaker(step, deps) {
         `${step}-render-${stage}`);
       pics += pic.costUsd ?? 0;
       return { content: pic.png, files: [{ name: 'picture.png',
-        bytes: pic.png }], note: `${stage} render`, costUsd: pic.costUsd };
+        bytes: pic.png }], note: `${stage} render`, costUsd: pic.costUsd,
+        model: 'nano_banana_3', route: 'fal' };
     } });
     if (r.held) return { ok: false, code: 'not-connected', message:
       `${step}: review held (4ts): the draft is not final`,

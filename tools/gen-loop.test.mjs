@@ -3,7 +3,8 @@ import test from "node:test";
 import { openGate } from "./lib/pre-make.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { assertDeliverable, generate, HELD_NOTE } from "./lib/gen-loop.mjs";
+import { assertDeliverable, assetRecordOf, generate, HELD_NOTE } from
+  "./lib/gen-loop.mjs";
 import { POOL_MODULE } from "./lib/gen-loop-pool.mjs";
 import { recordProblems, sha } from "./lib/gen-loop-record.mjs";
 import { config, fakeModel, fakeRender, job } from
@@ -176,3 +177,23 @@ test("the pool stub is retired when W-POOL's module lands", () => {
     "knowledge-pool.mjs exists: call its opener in "
     + "tools/lib/gen-loop-pool.mjs and delete the stub");
 });
+
+test("a made picture's asset record names model, route and loop id",
+  async () => {
+    const media = job({ kind: "picture", madeBy: "gateway",
+      premakeConfig: openGate() });
+    const draw = async ({ stage, plan }) => ({ content: `${stage}:${plan}`,
+      model: "nano_banana_3", route: "fal" });
+    const a = await generate(media, { config: config(false),
+      model: fakeModel(), render: draw });
+    const where = { client: "demo", jobNumber: "J-1",
+      path: "assets/hero.png", at: "2026-12-20T10:00:00.000Z" };
+    assert.deepEqual(assetRecordOf(a, where), { ...where, origin: "made",
+      model: "nano_banana_3", route: "fal", loop: "job-1" });
+    const bare = await generate(media, { config: config(false),
+      model: fakeModel(), render: fakeRender() });
+    assert.throws(() => assetRecordOf(bare, where), /no render model/);
+    const held = await generate(media, { config: config(true),
+      model: fakeModel(), render: draw });
+    assert.throws(() => assetRecordOf(held, where), /not delivered/);
+  });
