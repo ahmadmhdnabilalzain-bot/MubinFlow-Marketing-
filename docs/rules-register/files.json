@@ -25057,6 +25057,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/claude-uncapped.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// LEDGER 4ui: no money cap stops or refuses a Claude ",
+    "call, ever (it"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/client-record.ts",
    "rules": 1,
    "kinds": "all",
@@ -25625,9 +25640,11 @@
    "words": [
     "/** A request holds 20 MB at most; far less is asked. */"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/floor-guide-ceiling.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -30650,12 +30667,12 @@
   },
   {
    "id": "packages/runner/src/budget.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// one, so that an estimate is never low for want of a ",
-    "name. ⏎ /** What the next turn will cost at most, in ",
-    "micro-dollars. */"
+    "// never a limit: no money cap stops or refuses a Claude ",
+    "run (4ui). A run ⏎ // one, so that an estimate is never ",
+    "low for want of a name."
    ],
    "check": "code",
    "evidence": [
