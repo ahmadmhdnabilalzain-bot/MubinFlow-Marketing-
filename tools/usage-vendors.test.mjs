@@ -20,14 +20,17 @@ test("a Mailgun send is paid and priced per email; a domain call is not",
       false);
   });
 
-test("X reads and writes and ScrapeCreators requests are priced", () => {
+test("X reads and writes are priced; ScrapeCreators is on the hold", () => {
   assert.equal(estimateCall(rq("https://api.x.com/2/tweets/1")).micros,
     5000);
   assert.equal(estimateCall(rq("https://api.x.com/2/tweets", "POST", "{}"))
     .micros, 15_000);
+  // 4ic: no data purchase from ScrapeCreators; the price row is removed
+  // and a call to it has no price (the gateway refuses what it cannot
+  // price).
   const sc = rq("https://api.scrapecreators.com/v1/instagram/profile");
   assert.equal(isPaid(sc), true);
-  assert.equal(estimateCall(sc).micros, 1880);
+  assert.equal(estimateCall(sc).micros, null);
 });
 
 test("the gateway files a vendor call under its order", async () => {
@@ -42,11 +45,11 @@ test("the gateway files a vendor call under its order", async () => {
   try {
     await withUsage({ job: "INT-vend", step: "send", role: "community-manager",
       root, order: "o-vend" }, () => gatedFetch(
-      "https://api.scrapecreators.com/v1/tiktok/profile"));
+      "https://api.x.com/2/tweets/1"));
   } finally { globalThis.fetch = real; }
   const [l] = readUsage(dir);
-  assert.equal(l.provider, "scrapecreators");
-  assert.equal(l.costUsd, 0.00188);
+  assert.equal(l.provider, "x");
+  assert.equal(l.costUsd, 0.005);
   assert.equal(l.order, "o-vend");
   assert.equal(l.agent, undefined);
 });

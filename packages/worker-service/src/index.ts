@@ -33,6 +33,15 @@ export {
 } from "./search-set";
 export { logoEventsOver, recordLogoPayment } from "./logo-events";
 export { logoJobs, logoOrderPorts } from "./logo-ports";
+export { socialOrderJobs } from "./social-order";
+export {
+  confirmSocialBrief, markSocialPaid, openSocialOrder, recordSocialAct,
+  recordsPorts, socialOrderOpen, socialOrdersOf, socialPieces, socialPieceView,
+  type FactsRecord, type SocialSeams,
+} from "./social-order-store";
+export type {
+  ClientAct, PieceState, SocialFacts, SocialPiece,
+} from "./social-order-types";
 export { supportHook, type SupportHookOptions } from "./support-hook";
 export { claudeSeatDrafter } from "./support-draft";
 export {

@@ -203,6 +203,14 @@ html[lang="ar"] .app-t-caption { font-size: 0.875rem;
   html[lang="ar"] .app-t-h1 { font-size: 2.125rem; line-height: 3.25rem; }
 }
 
+/* Arabic needs room (ui-bans-3, 25 and 37): headings at least 1.5,
+   small running text at least 1.6, and Arabic text at 16 px. These
+   cover the pages that still use plain size classes. */
+html[lang="ar"] :is(h1, h2, h3, h4) { line-height: 1.5; }
+html[lang="ar"] :is(p, li, dt, dd, summary, label, span, small, time,
+  figcaption, td, th, legend, button, a) { line-height: 1.6; }
+html[lang="ar"] :is(.text-xs, .text-sm) { font-size: 1rem; }
+
 /* One focus ring for everything a keyboard can reach. */
 .app-focus:focus-visible, .app-scope :focus-visible {
   outline: 2px solid var(--app-focus); outline-offset: 2px;

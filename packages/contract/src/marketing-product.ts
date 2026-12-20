@@ -118,7 +118,7 @@ export const MARKETING_SERVICES = [
   {
     id: "search-optimisation",
     name: "SEO, GEO, AEO, AIO and SXO",
-    available: false,
+    available: true,
     nameAr: "SEO وGEO وAEO وAIO وSXO",
     description: [
       ["SEO: Ranking in Google search results."],
@@ -216,7 +216,7 @@ export const MARKETING_SERVICES = [
   {
     id: "logo-identity",
     name: "Logo and identity",
-    available: false,
+    available: true,
     artifacts: ["logo-brief", "logo-routes", "business-kit"],
   },
   {

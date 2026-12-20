@@ -128,7 +128,7 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
     const previews = msgs.filter((m) => m.kind === "preview");
     expect(previews).toHaveLength(3);
     for (const m of previews) {
-      expect(m.link).toContain("/client/messages?piece=");
+      expect(m.link).toContain("/client/chat?piece=");
       expect(m[lang].length).toBeGreaterThan(0);
       if (lang === "ar") expect(AR.test(m.ar)).toBe(true);
     }

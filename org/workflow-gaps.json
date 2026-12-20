@@ -514,23 +514,18 @@
       "id": "SOC-10",
       "journey": "social-content",
       "step": "previews by email at once",
-      "code": "packages/worker-service/src/social-order.ts:previewOf",
-      "test": [
-        "packages/worker-service/tests/silence.test.ts:",
-        "4ry: one piece: mail at once, reminder at 24 h, ",
-        "approval after 48"
+      "code": [
+        "packages/worker-service/src/social-order.ts:",
+        "previewOf"
       ],
-      "live": null,
-      "unit": "W-F2",
-      "status": "open",
-      "gap": [
-        "BUG: the preview and delivery mails link to",
-        "/client/messages and /client/messages?piece=..., which are",
-        "no page of the app (messages has only a download route;",
-        "the piece page is /client/piece/[id] and reads store",
-        "posts, not the order's pieces), so a client cannot open a",
-        "preview to approve or comment; journey SOC-10 fails on it"
-      ]
+      "test": [
+        "tests/journeys/social-content.test.ts:every link of a preview ",
+        "and of the delivery is a route of the app"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "W-D2",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SOC-11",
@@ -582,10 +577,10 @@
       "unit": "W-F2",
       "status": "open",
       "gap": [
-        "the zip is made with its guide, but the delivery mail",
-        "links to /client/messages, which is no page of the app,",
-        "and nothing hands the kept zip to the client; the same",
-        "link bug as SOC-10"
+        "the zip and its guide are made, and the delivery link",
+        "now opens a route of the app; nothing yet shows that the route",
+        "serves the social order's kept zip (it is the website job's",
+        "download route)"
       ]
     },
     {
@@ -758,18 +753,15 @@
       "id": "SEO-07",
       "journey": "seo-geo",
       "step": "order machine runs in production",
-      "code": "packages/worker-service/src/jobs-table.ts:JOBS",
-      "test": "packages/worker-service/tests/search-order.test.ts:",
-      "live": null,
+      "code": "packages/worker-service/src/search-order.ts:tick",
+      "test": [
+        "tests/journeys/seo-geo.test.ts:runs from sign-up ",
+        "to the hand-over pack"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
       "unit": "W-F2",
-      "status": "open",
-      "gap": [
-        "the search order machine is pure: it has no entry in the",
-        "jobs table and no production port, so no clock takes an",
-        "order forward",
-        "who writes the audit findings (site read, AI-answer",
-        "checks) for a paid order is not wired"
-      ]
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-08",
@@ -805,77 +797,48 @@
       "id": "SEO-10",
       "journey": "seo-geo",
       "step": "previews by email",
-      "code": [
-        "packages/worker-service/src/client-messages.ts:",
-        "queueClientMessage"
-      ],
-      "test": [
-        "packages/signup/tests/parts.test.ts:finishes only ",
-        "with the proof that proved the address"
-      ],
-      "live": null,
-      "unit": "w-seo-beat",
-      "status": "open",
-      "gap": [
-        "no step mails the change set or the audit to the client",
-        "with a preview link; the pack is stored at hand-over only",
-        "(4ry asks for a preview mail of every content piece)"
-      ]
+      "code": "packages/worker-service/src/search-client.ts:show",
+      "test": "tests/journeys/seo-geo.test.ts:SEO-10: a preview link is mailed",
+      "live": "docs/verification/w-g5-seo-client-steps.txt",
+      "unit": "W-G5",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-11",
       "journey": "seo-geo",
       "step": "48 h reminder and auto-approval",
-      "code": "packages/worker-service/src/search-order.ts:approve",
-      "test": [
-        "packages/signup/tests/parts.test.ts:finishes only ",
-        "with the proof that proved the address"
-      ],
-      "live": null,
-      "unit": "w-seo-beat",
-      "status": "open",
-      "gap": [
-        "no client approval step exists: the senior seat approves,",
-        "the client is never asked, so no reminder or silence rule",
-        "applies; confirm with the owner if the client should",
-        "approve (4ry)"
-      ]
+      "code": "packages/worker-service/src/search-client.ts:watchSilence",
+      "test": "tests/journeys/seo-geo.test.ts:SEO-11: one reminder at 24 h",
+      "live": "docs/verification/w-g5-seo-client-steps.txt",
+      "unit": "W-G5",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-12",
       "journey": "seo-geo",
       "step": "one free revision",
-      "code": "packages/worker-service/src/search-order.ts:approve",
-      "test": [
-        "packages/signup/tests/parts.test.ts:finishes only ",
-        "with the proof that proved the address"
-      ],
-      "live": null,
-      "unit": "w-seo-beat",
-      "status": "open",
-      "gap": [
-        "no client revision step exists for a change set"
-      ]
+      "code": "packages/worker-service/src/search-client.ts:clientComment",
+      "test": "tests/journeys/seo-geo.test.ts:SEO-12: one free revision",
+      "live": "docs/verification/w-g5-seo-client-steps.txt",
+      "unit": "W-G5",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-13",
       "journey": "seo-geo",
       "step": "delivery and the zip with guides",
-      "code": "packages/worker-service/src/search-set.ts:packFiles",
+      "code": "packages/worker-service/src/search-client.ts:deliveryZip",
       "test": [
-        "packages/worker-service/tests/search-order.test.ts:",
-        "runs from payment to the hand-over with no one ",
-        "else"
+        "tests/journeys/seo-geo.test.ts:",
+        "SEO-13: delivery is a zip with the set-up guides"
       ],
-      "live": null,
-      "unit": "w-seo-beat",
-      "status": "open",
-      "gap": [
-        "the pack (change set, guide, summary) is made in EN and AR",
-        "but is stored by a port only; no step puts it in front of",
-        "the client or zips it with the registrar and host guides",
-        "(4rx)"
-      ]
+      "live": "docs/verification/w-g5-seo-client-steps.txt",
+      "unit": "W-G5",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-14",

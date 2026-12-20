@@ -1,6 +1,7 @@
 // 4sr: a signed-intake order waits for the client's read-back before
 // any maker spends (the one list of holds, order-holds). A maker is a
 // stand-in: no money. The order is made by the flow's own init.
+import './lib/gate-testkit.mjs';
 import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
