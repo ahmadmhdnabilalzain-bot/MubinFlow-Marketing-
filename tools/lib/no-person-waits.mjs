@@ -12,7 +12,6 @@ export const PARKED_4QQ = [
   'packages/marketing/src/marketing/services/job-change-order.ts',
   'packages/signup/',
   'packages/pay-stripe/',
-  'packages/pay-telr/',
   'apps/web/src/app/operator/orders/',
 ];
 

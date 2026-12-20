@@ -602,7 +602,7 @@
    "title": "Company operation: selling and running the business with",
    "status": "partial",
    "where": [
-    "packages/signup", "packages/pay-stripe", "packages/pay-telr",
+    "packages/signup", "packages/pay-stripe",
     "org/prices.json"
    ],
    "gap": [
@@ -646,7 +646,7 @@
    "status": "partial",
    "where": [
     "packages/signup/src/invoice.ts", "packages/pay-stripe",
-    "packages/pay-telr", "packages/engine/src/marketing/billing-rules.ts",
+    "packages/engine/src/marketing/billing-rules.ts",
     "packages/host-prod/src/terms.ts"
    ],
    "gap": [

@@ -6,6 +6,9 @@
 import fs from 'node:fs';
 import { nextStep } from './brand-source.mjs';
 import { orderIsPaid } from './order-wiring.mjs';
+import {
+  askProblems, CONCEPT_STEPS, payHolds, paymentOwed,
+} from './pay-first.mjs';
 import { readText } from './read-text.mjs';
 
 const AUTO = ['floor-guidelines', 'council-record', 'website-concept',
@@ -24,6 +27,12 @@ export function stateOf(order, floorReady = true) {
   const signed = list(order.signed);
   let step = flow;
   const picked = list(order.picks).length > 0;
+  // LEDGER 4re: pay first, then concepts; the client is asked to pay
+  // only once the brief is confirmed
+  if (CONCEPT_STEPS.includes(flow) && paymentOwed(order)) {
+    return { step: askProblems(order).length === 0 ? 'payment'
+      : 'brief-confirm', ahead: [] };
+  }
   const pictured = list(order.records).some((r) =>
     r.artifact === 'website-concept-pictures');
   if (pictured && !picked && PICK_FOR.includes(flow)) step = 'pick';
@@ -54,8 +63,10 @@ export function websiteOrderPort(client, files, flow, dry = false) {
   return {
     orders: async () => Object.keys(files),
     state: async (c, id) => stateOf(readJson(files[id])),
-    maySpend: async (c, id) => {
+    maySpend: async (c, id, step) => {
       const o = readJson(files[id]);
+      const held = payHolds(o, step);
+      if (held.length > 0) return { ok: false, reason: held.join('; ') };
       return o.spend || orderIsPaid(o) || o.ownSite ? { ok: true }
         : { ok: false, reason: 'no spend rule and no payment recorded' };
     },

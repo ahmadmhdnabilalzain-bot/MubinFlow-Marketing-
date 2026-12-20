@@ -1,0 +1,47 @@
+LEDGER 4re, 4qs, 4qx, 4rj live run, 2026-12-20. Real flow, real Stripe adapter (recorded HTTP seam, made-up test keys), real signed-event check, real council step, real flow tool.
+Run: node --import tsx lab/w-q-pay-first/live-run.ts
+
+--- 0. the product's price table is empty
+packages/signup/texts/prices.json: {}
+
+--- 1. sign-up done, the website picked, the order opened
+order: {"id":"rimal-cafe-01c14b-2026-12-20-45d","state":"awaiting-payment","job":"C-0001-J001"}
+
+--- 2. the intake is under way: payment is not asked
+pay(): {"ok":false,"code":"brief-not-confirmed","message":"Payment is asked after you confirm your brief."}
+stripe sessions made: 0
+
+--- 3. concept work is refused on the unpaid order
+council step: unpaid: payment: order rimal-cafe-01c14b-2026-12-20-45d is not paid; the unit waits for payment
+
+--- 4. the client confirms the brief (signed brief, approved by the client)
+brief filed: true
+
+--- 5. payment is asked: one session, the full amount
+pay(): {"url":"https://checkout.stripe.test/c/cs_test_1"}
+amount asked in fils (full, no deposit): 250000
+order state: awaiting-payment
+council step, still unpaid: refused: unpaid
+
+--- 6. a forged Stripe test event pays nothing
+wrong secret: {"ok":false,"code":"bad-signature","message":"The call-back is not signed."}
+order state: awaiting-payment
+
+--- 7. the signed Stripe test event pays the order
+verified call-back: {"ok":true,"applied":true}
+order: {"state":"paid","grossFils":250000,"invoice":"INV-operator-own-2026-00001"}
+same event again: {"ok":true,"applied":false}
+
+--- 8. the concept step is now allowed
+council step: ran, filed j:C-0001-J001/council-record/-/-/v1
+
+--- 9. a job on another, unpaid order stays refused
+council step: unpaid
+
+--- 10. the flow tool: the same refusals on an order file
+make website-concept: REFUSED unpaid-order: website-concept is concept work and starts only when the order demo-bakery-site is paid in full by the verified Stripe event (LEDGER 4re)
+make concept-preview: REFUSED unpaid-order: concept-preview is concept work and starts only when the order demo-bakery-site is paid in full by the verified Stripe event (LEDGER 4re)
+council: REFUSED unpaid-order: council-record is concept work and starts only when the order demo-bakery-site is paid in full by the verified Stripe event (LEDGER 4re)
+next: {"step":"held","held":"council-record","why":"unpaid-order: council-record is concept work and starts only when the order demo-bakery-site is paid in full by the verified Stripe event (LEDGER 4re)"}
+(the tool tests stand for the verified event with a fixture, as every tool test does; the app path above is the real signed event)
+next, once paid: {"step":"council-record","why":"the brand is settled"}

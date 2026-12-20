@@ -102,8 +102,7 @@ export type ProdHost = Omit<PgHost, "close"> & {
 
 const purposeOf = (c: HostConfig) => {
   const pay = new Set([c.vendors.stripe.keySecret,
-    c.vendors.stripe.webhookSecret, c.vendors.telr.storeSecret,
-    c.vendors.telr.authSecret, c.vendors.telr.webhookSecret]);
+    c.vendors.stripe.webhookSecret]);
   return (n: string) => pay.has(n) ? PAY : TOKEN;
 };
 

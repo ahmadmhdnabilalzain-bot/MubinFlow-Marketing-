@@ -1,0 +1,81 @@
+Planted faults (LEDGER 4re, 4rj), 2026-12-20: each was put in, the test run, the failure kept here, the fault taken out and the test seen to pass.
+
+## F1 the hold list no longer holds unpaid concept work
+fault: s/  ...payHolds(order, step)\];/  ];/ in tools/lib/order-holds.mjs
+not ok 1 - 4re: no concept work starts on an unpaid order
+not ok 4 - 4re planted: an entry point without the pay hold is caught
+# pass 4
+# fail 2
+removed: # pass 6 # fail 0 
+
+## F2 the record gate no longer holds it
+fault: s/ ...payHolds(order, rec.artifact),// in tools/visual-flow.mjs
+not ok 1 - 4re: no concept work starts on an unpaid order
+not ok 4 - 4re planted: an entry point without the pay hold is caught
+# pass 4
+# fail 2
+removed: # pass 6 # fail 0 
+
+## F4 payment is asked before the brief is confirmed
+fault: s/^export function askProblems(order) {/export function askProblems(order) {\n  return [];/ in tools/lib/pay-first.mjs
+not ok 5 - 4re: payment is asked only after the brief is confirmed
+not ok 6 - 4re: the order's steps run intake, confirm, pay, then concepts
+# pass 4
+# fail 2
+removed: # pass 6 # fail 0 
+
+## F3 the order port lets a spend rule open concept work
+fault: s/const held = payHolds(o, step);/const held = [];/ in tools/lib/website-order-port.mjs
+not ok 2 - 4re: a spend rule on the order does not open concept work
+not ok 5 - 4re planted: an entry point without the pay hold is caught
+# pass 5
+# fail 2
+removed: # pass 7 # fail 0 
+
+## F5 payment is asked with the brief unconfirmed
+fault: s/briefConfirmed: await (d.briefConfirmed?.(o.client, o) ?? false),/briefConfirmed: true,/ in packages/signup/src/flow.ts
+     × refuses while the brief is not confirmed, and makes no page 59ms
+     × the brief is named first, before payments off or a price 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 7 passed (9)
+removed:       Tests  9 passed (9) 
+
+## F6 an order with no price is asked for anyway
+fault: s/  if (net === null) return refuse("no-price",/  if (net === null \&\& false) return refuse("no-price",/ in packages/signup/src/pay-ask.ts
+     × waits at payment with no price, brief confirmed or not 12ms
+     × a price that is not an amount is no price 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 7 passed (9)
+removed:       Tests  9 passed (9) 
+
+## F7 payments off is not honoured
+fault: s/paymentsOn: d.paymentsOn?.() ?? true,/paymentsOn: true,/ in packages/signup/src/flow.ts
+     × waits at payment while payments are off, price set 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 8 passed (9)
+removed:       Tests  9 passed (9) 
+
+## F8 a second provider is named in the host (4rj)
+fault: 1i // import { chooseTelr } from "@payroll/marketing-pay-telr"; in packages/host-prod/src/vendors.ts
+     × names no other provider in the product's code 110ms
+     × the host's pay vendor is Stripe or the scripted stand-in 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 3 passed (5)
+removed:       Tests  5 passed (5) 
+
+## F9 the host config accepts a provider key (4rj)
+fault: s/    stripe: Switch.extend({ keySecret: Name.optional(),/    telr: Vendor.default({ on: false }),\n    stripe: Switch.extend({ keySecret: Name.optional(),/ in packages/host-prod/src/config.ts
+     × names no other provider in the product's code 115ms
+     × the host's configuration has no key for another provider 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 3 passed (5)
+removed:       Tests  5 passed (5) 
+
+
+## F10 the pay step shows the button with no price (page)
+fault: waiting={null} in the checkout page
+     × the checkout page asks only through the step, on the pay state 12ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++             {num(locale, l.quantity)} × {aed(l.unitFils)}
+      Tests  1 failed | 2 passed (3)
+removed:       Tests  3 passed (3)

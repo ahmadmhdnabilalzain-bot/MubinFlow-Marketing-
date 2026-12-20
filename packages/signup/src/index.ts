@@ -10,6 +10,8 @@ export * from "./book";
 export * from "./invoice";
 export * from "./pdf";
 export * from "./gate";
+export * from "./prices";
+export * from "./pay-ask";
 export * from "./callback";
 export * from "./flow";
 export * from "./tiers";

@@ -176,6 +176,8 @@ test('a new site needs no study, strategy, brand or direction', () => {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GOOD = 'lab/w-claude-only/fixtures/review.md';
 const order = { signed: CHAIN, orderVersion: 1, job: 'client',
+  // LEDGER 4re: concept steps are asked on a paid order
+  orderId: 'o-1', payments: [{ order: 'o-1', paid: true }],
   sector: 'food-drink',
   businessRead: { file: 'b.md', version: 1, writtenBy: 'strategist',
     signedBy: 'creative-director' } };

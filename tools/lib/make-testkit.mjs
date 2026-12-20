@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { init } from './visual-flow-init.mjs';
+import { payOrder } from './paid-order.fixture.mjs';
 import { EXISTING_BRAND, signedIntake } from './intake-testkit.mjs';
 
 export const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -40,7 +41,7 @@ export function workdir(name) {
 }
 
 /** A fictional UAE bakery's order, opened as `init` opens one. */
-export function openOrder(dir, change = {}, opts = {}) {
+export function openOrder(dir, change = {}, { unpaid, ...opts } = {}) {
   const intake = path.join(dir, 'intake.json');
   const base = signedIntake();
   write(intake, signedIntake({ brandSource: EXISTING_BRAND,
@@ -57,6 +58,9 @@ export function openOrder(dir, change = {}, opts = {}) {
   const order = path.join(dir, 'order.json');
   init(order, { intake, job: 'client', client: 'demo-bakery',
     'order-id': 'demo-bakery-site', ...opts });
+  // LEDGER 4re: concept work needs a paid order; the verified event is
+  // stood for by the fixture, as in every tool test (4qx)
+  if (!unpaid) payOrder(order);
   return order;
 }
 

@@ -3,13 +3,13 @@ import { isLocale } from "../../../i18n/config";
 import { num } from "../../../lib/format";
 import { MARKETING_SIGNUP_COMING } from "@payroll/contract";
 import Link from "next/link";
-import { Button } from "../../../components/ui/button";
 import {
   Card, Frame, Problem,
 } from "../../../components/signup/frame";
 import { Progress, Questions, StudyFee } from
   "../../../components/signup/study";
 import { askLabel } from "../../../lib/ask-label";
+import { PayStep } from "../../../components/signup/pay-step";
 import { SeoGeoNote } from "../../../components/client/seo-geo-note";
 import { lineNamer } from "../../../lib/line-text";
 import { waitingFor } from "../../../server/data/waiting";
@@ -40,6 +40,8 @@ export default async function Checkout({ params, searchParams }: {
   const asks = started.ok ? await waitingFor(seat, client) : null;
   const names = await w.flow.tierNames(client);
   const gate = await w.spend(client);
+  const paying = order ? await w.flow.payState(client, order.id)
+    : { ok: false as const, code: "no-order" };
   const aed = (f: number) => w.fromFils(f);
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
@@ -110,10 +112,8 @@ export default async function Checkout({ params, searchParams }: {
       {order.state === "paid" ? <p className="mt-3" role="status">
         {t("paid")} <Link className="underline"
           href={`/invoices/${client}`}>{t("invoices")}</Link></p>
-        : <form action={startPayment} className="mt-3">
-          <input type="hidden" name="client" value={client} />
-          <input type="hidden" name="order" value={order.id} />
-          <Button type="submit">{t("pay")}</Button></form>}
+        : <PayStep client={client} order={order.id} action={startPayment}
+          waiting={paying.ok ? null : paying.code} />}
       {!gate.ok ? <p className="mt-2 text-xs text-ink-3"
         data-testid="gate">{t("held")}</p> : null}
     </Card> : null}

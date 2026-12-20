@@ -137,7 +137,7 @@ Built: 9 rows. Partly built: 12. Not built: 7. Rows: 28.
 - State: partly built
 - Backed by: apps/web/src/app/checkout/[client]/page.tsx,
   apps/web/src/app/api/pay/callback/route.ts, apps/web/tests/e2e/signup.test.ts,
-  packages/pay-stripe/tests/stripe.test.ts, packages/pay-telr/src/verify.ts
+  packages/pay-stripe/tests/stripe.test.ts, packages/pay-stripe/src/index.ts
 - Gap: The live gateway test needs keys and has not run; no real card has been
   charged; no refund or dispute path is tested. The forged call-back and failed
   payment tests pass (Ran 2026-12-11 (audit 49): apps/web 24 test files, 132

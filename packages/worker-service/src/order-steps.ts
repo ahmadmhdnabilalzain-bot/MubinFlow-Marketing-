@@ -16,8 +16,10 @@ export const CLIENT_STEPS: Readonly<Record<string, Words>> = {
     ar: "اختر تصميم الموقع الذي يعجبك أكثر" },
   "website-motion-choice": { en: "choose how much movement the site has",
     ar: "اختر مقدار الحركة في الموقع" },
-  "payment": { en: "complete the payment so we can build your site",
-    ar: "أكمل الدفع لنبدأ ببناء موقعك" },
+  "brief-confirm": { en: "read your brief and confirm it",
+    ar: "اقرأ ملخص طلبك وأكّد صحته" },
+  "payment": { en: "pay, so the design work can start",
+    ar: "أكمل الدفع ليبدأ العمل على التصميم" },
   "approve": { en: "check the site and give your final approval",
     ar: "راجع الموقع واعتمده نهائيًا" },
   "hosting": { en: "share your hosting details so we can publish",
@@ -50,7 +52,8 @@ export const AUTO_STEPS: Readonly<Record<string, Words & { days: number }>> =
 };
 
 /** Steps that spend on a paid call, held by the spend rule. */
-export const PAID_STEPS: readonly string[] = ["website-concept-pictures",
+export const PAID_STEPS: readonly string[] = ["council-record",
+  "website-concept", "concept-preview", "website-concept-pictures",
   "website-visuals", "website-design", "website-motion", "website-build"];
 
 export const isClientStep = (s: string) => s in CLIENT_STEPS;

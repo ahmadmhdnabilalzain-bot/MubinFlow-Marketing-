@@ -1245,5 +1245,16 @@
       "lead": "The link may be old. Your work is one tap away.",
       "home": "Back to my work"
     }
+  },
+  "payFirst": {
+    "title": "Payment opens the design work",
+    "why": "You pay the full amount once, after you confirm the brief.",
+    "opens": "No concept is made for you before it is paid.",
+    "ready": "Your brief is confirmed. Pay in full to open the work.",
+    "action": "Pay the full amount",
+    "waits": "Nothing after payment starts until it is paid.",
+    "brief-not-confirmed": "Confirm your brief first. Then we ask for payment.",
+    "payments-off": "Payment is not open yet. Your order waits here.",
+    "no-price": "The price is not set yet. Your order waits here."
   }
 }

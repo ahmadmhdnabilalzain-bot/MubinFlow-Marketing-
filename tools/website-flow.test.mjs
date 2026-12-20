@@ -19,7 +19,9 @@ import {
 
 // The gates of LEDGER 4kh, 4jz, 4kc hold in these orders and records, so
 // each test shows the rule it is about (the gates have their own tests).
-const GATED = { sector: 'food-drink', orderVersion: 1,
+// LEDGER 4re: concept steps are asked on a paid order
+const GATED = { sector: 'food-drink', orderVersion: 1, orderId: 'o-1',
+  payments: [{ order: 'o-1', paid: true }],
   businessRead: { file: 'b.md', version: 1,
   writtenBy: 'strategist', signedBy: 'creative-director' } };
 const refusals = (order, rec, ...rest) => flowRefusals({ ...GATED, ...order },
