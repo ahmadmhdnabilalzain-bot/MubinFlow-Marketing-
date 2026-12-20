@@ -1,0 +1,128 @@
+{
+ "note": [
+  "Recorded stand-in times, not measured with the real writer",
+  "(4sm) or live accounts (4uo). They show the tool's output only."
+ ],
+ "jobs": [
+  {
+   "job": "C-0900-J001",
+   "kind": "logo",
+   "standIn": true,
+   "paidAt": "2026-12-20T09:00:00.000Z",
+   "history": [
+    {
+     "seq": 1,
+     "at": "2026-12-20T09:00:30.000Z",
+     "kind": "opened",
+     "what": "Job opened"
+    },
+    {
+     "seq": 2,
+     "at": "2026-12-20T09:12:00.000Z",
+     "kind": "version-saved",
+     "what": "First deliverable filed"
+    }
+   ]
+  },
+  {
+   "job": "C-0900-J002",
+   "kind": "website",
+   "standIn": true,
+   "paidAt": "2026-12-20T09:00:00.000Z",
+   "history": [
+    {
+     "seq": 1,
+     "at": "2026-12-20T09:00:30.000Z",
+     "kind": "opened",
+     "what": "Job opened"
+    },
+    {
+     "seq": 2,
+     "at": "2026-12-20T09:25:00.000Z",
+     "kind": "version-saved",
+     "what": "First deliverable filed"
+    }
+   ]
+  },
+  {
+   "job": "C-0900-J003",
+   "kind": "social-content",
+   "standIn": true,
+   "paidAt": "2026-12-20T09:00:00.000Z",
+   "history": [
+    {
+     "seq": 1,
+     "at": "2026-12-20T09:00:30.000Z",
+     "kind": "opened",
+     "what": "Job opened"
+    },
+    {
+     "seq": 2,
+     "at": "2026-12-20T09:09:00.000Z",
+     "kind": "version-saved",
+     "what": "First deliverable filed"
+    }
+   ]
+  },
+  {
+   "job": "C-0900-J004",
+   "kind": "seo-geo",
+   "standIn": true,
+   "paidAt": "2026-12-20T09:00:00.000Z",
+   "history": [
+    {
+     "seq": 1,
+     "at": "2026-12-20T09:00:30.000Z",
+     "kind": "opened",
+     "what": "Job opened"
+    },
+    {
+     "seq": 2,
+     "at": "2026-12-20T09:18:00.000Z",
+     "kind": "delivered",
+     "what": "First deliverable filed"
+    }
+   ]
+  },
+  {
+   "job": "C-0900-J005",
+   "kind": "scheduling",
+   "standIn": true,
+   "paidAt": "2026-12-20T09:00:00.000Z",
+   "history": [
+    {
+     "seq": 1,
+     "at": "2026-12-20T09:00:30.000Z",
+     "kind": "opened",
+     "what": "Job opened"
+    },
+    {
+     "seq": 2,
+     "at": "2026-12-20T09:06:00.000Z",
+     "kind": "delivered",
+     "what": "First deliverable filed"
+    }
+   ]
+  },
+  {
+   "job": "C-0900-J006",
+   "kind": "ads",
+   "standIn": true,
+   "paidAt": "2026-12-20T09:00:00.000Z",
+   "history": [
+    {
+     "seq": 1,
+     "at": "2026-12-20T09:00:30.000Z",
+     "kind": "opened",
+     "what": "Job opened"
+    },
+    {
+     "seq": 2,
+     "at": "2026-12-20T09:31:00.000Z",
+     "kind": "version-saved",
+     "what": "First deliverable filed"
+    }
+   ]
+  }
+ ]
+}

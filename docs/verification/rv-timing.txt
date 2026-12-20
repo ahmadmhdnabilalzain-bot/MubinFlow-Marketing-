@@ -1,0 +1,19 @@
+RV-TIMING live proof, 2026-12-20: tools/order-timing.mjs on the filed recorded runs.
+Prepares the 46 speed rows; they stay held for the real writer (4sm) and live accounts (4uo). No row closed.
+
+1. The only filed run with a job table (docs/verification/4qt-zip-delivery-run.txt):
+$ node tools/order-timing.mjs docs/verification/4qt-zip-delivery-run.txt
+website: 1 job(s), no time measured; not measured: 1 no-payment-stamp
+
+Its record holds no payment stamp, so the tool says so and gives no minutes.
+Other filed runs hold no job table: logo, social, search, scheduling, ads have no measured run yet.
+
+2. One line per service on recorded STAND-IN times (docs/verification/rv-timing-standins.json),
+   labelled as such; they are not measured times:
+$ node tools/order-timing.mjs docs/verification/rv-timing-standins.json
+ads: 1 job(s), median 31 min (31 to 31) from 1 [stand-in time]
+logo: 1 job(s), median 12 min (12 to 12) from 1 [stand-in time]
+scheduling: 1 job(s), median 6 min (6 to 6) from 1 [stand-in time]
+seo-geo: 1 job(s), median 18 min (18 to 18) from 1 [stand-in time]
+social-content: 1 job(s), median 9 min (9 to 9) from 1 [stand-in time]
+website: 1 job(s), median 25 min (25 to 25) from 1 [stand-in time]
