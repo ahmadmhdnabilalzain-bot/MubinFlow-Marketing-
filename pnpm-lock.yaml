@@ -915,6 +915,19 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/effects-stylise:
+    dependencies:
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../image-effects
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/email-build:
     dependencies:
       '@payroll/marketing-brand-kit':
@@ -1279,6 +1292,21 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/layer-stack:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
       tsx:
         specifier: 4.23.15
         version: 4.23.15
@@ -2579,6 +2607,18 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/ui-motion:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/vector-kit:
     dependencies:
       '@napi-rs/canvas':
@@ -2628,6 +2668,16 @@ importers:
       tsx:
         specifier: 4.23.15
         version: 4.23.15
+
+  packages/video-fx:
+    dependencies:
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../image-effects
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
 
   packages/video-tools:
     dependencies:
