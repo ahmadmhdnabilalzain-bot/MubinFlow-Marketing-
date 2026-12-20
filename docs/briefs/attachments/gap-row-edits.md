@@ -16,3 +16,8 @@ Each line: row, new status, code, test, live. Applied by a worker to
 - Follow-ups: the sign-up host must send `{start, month: true}` for
   the social services (choiceFor); goes to gu-ads-wire. The month
   maths is copied in two packages; move to packages/contract.
+- CAM-26 proven; code packages/connect-google/src/gads-write.ts:
+  createAdsWriter; test packages/connect-google/tests/
+  gads-write.test.ts; live docs/verification/gu-ads-google.txt.
+  Follow-ups: share sign-in helpers with gads-auth.ts; a host-level
+  idempotency ledger before wiring (gu-ads-wire).
