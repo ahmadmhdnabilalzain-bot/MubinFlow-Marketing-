@@ -2,19 +2,6 @@
  "note": "Existing breaches by file and rule. It may only shrink.",
  "files": {
   "lab": {
-   "cap-kinetic": {
-    "03-path.html": {
-     "svg-art": 1
-    },
-    "src": {
-     "css": {
-      "fonts.css": {
-       "banned-fonts": 1,
-       "fonts-max-two": 1
-      }
-     }
-    }
-   },
    "cap-layoutsys": {
     "static": {
      "assets": {
