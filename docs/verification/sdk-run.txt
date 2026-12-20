@@ -1,0 +1,44 @@
+$ SDK against http://localhost:3951/marketing/api/v1 as owner@kestrel.example
+requestCode
+  {"ok":true,"devCode":"581754"}
+  [PASS] scripted provider returned a dev code
+verifyCode
+  {"device":"dev_3b2c222b747e","accessExpiresAt":1797739325706}
+  [PASS] signed in
+me
+  {"client":"kestrel-bakery","name":"Kestrel Bakery","role":"client-owner","business":"Kestrel Bakery","email":"owner@kestrel.example","phone":"+971500000000"}
+  [PASS] me gives the client's email
+orders
+  {"orders":[{"id":"kestrel-bakery-2026-12-20-45d","tier":"lean","period":{"start":"2026-12-20","end":"2027-02-02"},"state":"awaiting-payment","stage":"in-progress","job":"C-0012-J001"}]}
+  [PASS] orders has an order
+order(first)
+  {"id":"kestrel-bakery-2026-12-20-45d","tier":"lean","period":{"start":"2026-12-20","end":"2027-02-02"},"state":"awaiting-payment","stage":"in-progress","job":"C-0012-J001","title":"Your website","openedAt":"2026-12-20T03:43:18.854Z","timeline":[{"at":"2026-12-20T03:43:18.856Z","kind":"opened","label":"Work started"}]}
+  [PASS] order detail has a timeline
+order(not-mine)
+  {"status":404,"code":"not-found","message":"no such order","kind":"not-found"}
+  [PASS] a missing order is a typed not-found
+  [PASS] home answers
+  [PASS] reports answers
+  [PASS] devices answers
+  [PASS] accounts answers
+refresh
+  {"device":"dev_3b2c222b747e","accessExpiresAt":1797739325869}
+  [PASS] refresh rotated both tokens
+  [PASS] the new pair works
+replayed the spent refresh token -> HTTP 401
+  [PASS] a replayed refresh is refused (401)
+me after the replay
+  {"status":401,"code":"unauthenticated","message":"sign in again","kind":"unauthenticated"}
+  [PASS] the replay ended the device: the next call is signed out
+  [PASS] the SDK forgot the tokens
+  [PASS] a spent code is refused
+  [PASS] a fresh sign-in works
+signOut (revoke)
+  {"ok":true}
+  [PASS] revoke ok and tokens forgotten
+  [PASS] calls after revoke are signed out
+requestCode x12 (same e-mail)
+  {"status":429,"code":"too-many","message":"too many tries, wait a few minutes","kind":"rate-limited","retryAfterSeconds":null}
+  [PASS] the server's 429 is a typed rate-limited result
+auth events: signed-in, signed-out, signed-in, signed-out
+ALL CHECKS PASSED
