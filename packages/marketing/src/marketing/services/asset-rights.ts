@@ -81,24 +81,46 @@ function lineOf(r: MarketingAssetRecord, ctx: AssetRightsContext):
   holder: `as the terms at ${route.termsUrl} state` };
 }
 
-/** The licence line of every asset in the site, from its record; and
- * the problems: an asset with no record, a record with no line. */
+/** The OFL asks that its text travel with the font: one copy of the
+ * licence file beside each font that ships (once for a font used in
+ * several files of one folder). */
+function licenceText(r: MarketingAssetRecord, ctx: AssetRightsContext,
+  out: Map<string, ZipEntry>) {
+  const text = ctx.fontText(r.font ?? "");
+  if (text === null) return;
+  const dir = r.path.includes("/")
+    ? r.path.slice(0, r.path.lastIndexOf("/") + 1) : "";
+  const p = `${dir}${r.font}-OFL.txt`;
+  if (!out.has(p)) out.set(p, { path: p, bytes: Buffer.from(text, "utf8") });
+}
+
+/** The licence line of every asset in the site, from its record; the
+ * licence text of every font that ships; and the problems: an asset
+ * with no record, a record with no line. */
 export async function marketingAssetLines(s: Ops, client: string,
   job: string, files: readonly ZipEntry[], ctx: AssetRightsContext):
-  Promise<{ lines: ZipLicenceLine[]; problems: string[] }> {
+  Promise<{ lines: ZipLicenceLine[]; problems: string[];
+    texts: ZipEntry[]; fonts: string[] }> {
   const got = await s.list(client, "asset-record",
     (x) => x.jobNumber === job);
-  if (!got.ok) return { lines: [], problems: [got.message] };
+  if (!got.ok) return { lines: [], problems: [got.message], texts: [],
+    fonts: [] };
   const by = new Map(got.records.map((x) => [marketingAssetKey(x.record),
     x.record]));
   const lines: ZipLicenceLine[] = [];
   const problems: string[] = [];
+  const texts = new Map<string, ZipEntry>();
+  const fonts: string[] = [];
   for (const p of marketingAssetPaths(files)) {
     const rec = by.get(marketingAssetKey({ jobNumber: job, path: p }));
     if (!rec) { problems.push(`${p}: no asset record`); continue; }
     const l = lineOf(rec, ctx);
     if (typeof l === "string") problems.push(`${p}: ${l}`);
     else lines.push(l);
+    if (rec.origin === "our-font") {
+      fonts.push(p);
+      licenceText(rec, ctx, texts);
+    }
   }
-  return { lines, problems };
+  return { lines, problems, texts: [...texts.values()], fonts };
 }
