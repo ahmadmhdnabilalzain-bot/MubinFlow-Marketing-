@@ -15,7 +15,9 @@
     "@payroll/contract": "workspace:*",
     "@payroll/engine": "workspace:*",
     "@payroll/marketing": "workspace:*",
-    "@payroll/marketing-pilot": "workspace:*"
+    "@payroll/marketing-connect-zernio": "workspace:*",
+    "@payroll/marketing-pilot": "workspace:*",
+    "@payroll/marketing-queue": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

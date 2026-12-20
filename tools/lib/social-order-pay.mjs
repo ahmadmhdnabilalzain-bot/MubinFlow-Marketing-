@@ -6,6 +6,7 @@
 // event the way Stripe's signing does, for the live run's HTTP edge.
 import { createHmac } from 'node:crypto';
 import { eventOf, signatureOk } from '../../packages/pay-stripe/src/index.ts';
+import { paymentRecord } from '../../packages/signup/src/callback.ts';
 
 /** A signed `checkout.session.completed` body and its header. */
 export function fakeEvent({ client, order, amount, secret, nowMs, id }) {
@@ -34,4 +35,19 @@ export function confirmPayment({ body, header, secret, nowMs, expect }) {
     return { ok: false, why: 'the event is for another order' };
   }
   return { ok: true, event: e };
+}
+
+/** A payment for a test or a scenario (Stripe TEST mode: no real
+ * charge, LEDGER 4qx): a test event signed with the test secret, run
+ * through the real `confirmPayment`, and the record the sign-up
+ * call-back's own builder makes from it. Nothing writes `paid` by hand:
+ * a refused event throws, and no record exists. */
+export function testPayment({ client, order, amount, id,
+  secret = 'whsec_test_secret', nowMs = Date.now() }) {
+  const e = fakeEvent({ client, order, amount, secret, nowMs, id });
+  const r = confirmPayment({ body: e.body, header: e.header, secret, nowMs,
+    expect: { client, order } });
+  if (!r.ok) throw new Error(`the test payment was refused: ${r.why}`);
+  return paymentRecord(order, { id: r.event.id,
+    amountFils: r.event.amount }, new Date(nowMs).toISOString());
 }

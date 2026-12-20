@@ -1,0 +1,59 @@
+LIVE RUN on fakes: scheduling and campaigns order (cost USD 0)
+2026-12-20T08:00:00Z  nothing linked yet: the client is asked
+   -> link:waiting-client; units waiting in the queue: 0
+   (the client links Instagram and a Meta ad account)
+2026-12-20T08:30:00Z  accounts found, calendar made
+   -> campaign:waiting-client; units waiting in the queue: 0
+2026-12-20T12:30:00Z  client signs in and approves reel-1
+   -> campaign:waiting-client; units waiting in the queue: 1
+   queue runs: posted
+2026-12-21T09:00:00Z  24 hours: post-2 gets one reminder
+   -> campaign:waiting-client; units waiting in the queue: 0
+2026-12-22T08:30:00Z  48 hours: silence approves post-2
+   -> campaign:waiting-client; units waiting in the queue: 1
+   queue runs: posted
+   silence approvals: post-2
+2026-12-22T09:05:00Z  client approves AED 50 x 4 days = 200
+   -> monitor:done; units waiting in the queue: 0
+2026-12-24T09:00:00Z  spend 170 of 200: the client is warned
+   -> monitor:done; units waiting in the queue: 0
+2026-12-25T09:00:00Z  spend 200 of 200: the campaign is paused
+   -> monitor:done; units waiting in the queue: 0
+   campaign paused at the fake: true
+2027-01-03T06:00:00Z  period end + 48 hours: the report
+   -> monitor:done; units waiting in the queue: 0
+
+What the fake Zernio saw:
+   POST /posts -> account ig1 at 2026-12-22T08:30:00.000Z
+   POST /posts -> account ig1 at 2026-12-22T15:30:00.000Z
+   posts sent: 2; distinct posts kept: 2
+   any call naming an account of ours: false
+
+Messages queued for the client:
+   [schedule/o1/calendar/2]
+      EN: Your posting calendar is ready: 2 posts, the first on 2026-12-22 12:30. Each one goes out only after you approve it.
+      AR: جدول النشر جاهز: 2 منشورات، أولها بتاريخ 2026-12-22 12:30. لا يُنشر أي منها إلا بعد موافقتكم.
+   [schedule/o1/campaign-ask/c1]
+      EN: We suggest boosting one post for 4 days at AED 50 a day, from your own ad account. Nothing is spent until you approve it.
+      AR: نقترح الترويج لمنشور واحد لمدة 4 أيام بمبلغ 50 درهماً يومياً من حسابكم الإعلاني. لن يُصرف شيء قبل موافقتكم.
+   [schedule/o1/campaign-stop/c1]
+      EN: Your campaign reached the AED 200 you approved and was paused.
+      AR: بلغت حملتكم 200 درهماً التي وافقتم عليها وتم إيقافها.
+   [schedule/o1/campaign-warn/c1]
+      EN: Your campaign has used AED 170 of the AED 200 you approved. It stops at the full amount.
+      AR: استهلكت حملتكم 170 درهماً من أصل 200 درهماً وافقتم عليها. ستتوقف عند المبلغ كاملاً.
+   [schedule/o1/link]
+      EN: To start, link your own accounts with one tap each: https://link.example/instagram. We only ask for the right to post.
+      AR: للبدء، اربطوا حساباتكم الخاصة بنقرة واحدة لكل حساب: https://link.example/instagram. نطلب فقط صلاحية النشر.
+   [schedule/o1/posted/post-2]
+      EN: The post "post-2" is scheduled for 2026-12-22 19:30 (Gulf time) on your own account.
+      AR: المنشور "post-2" مجدول في 2026-12-22 19:30 (بتوقيت الخليج) على حسابكم.
+   [schedule/o1/posted/reel-1]
+      EN: The post "reel-1" is scheduled for 2026-12-22 12:30 (Gulf time) on your own account.
+      AR: المنشور "reel-1" مجدول في 2026-12-22 12:30 (بتوقيت الخليج) على حسابكم.
+   [schedule/o1/remind/post-2]
+      EN: The post "post-2" waits for you. If we hear nothing by 2026-12-22 12:00 it goes out as approved. Sign in to approve it or ask for a change.
+      AR: المنشور "post-2" بانتظاركم. إن لم نسمع منكم قبل 2026-12-22 12:00 سيُنشر كما هو. ادخلوا للموافقة أو لطلب تعديل.
+   [schedule/o1/report/2026-12-01]
+      EN: Your report for 2026-12-01 to 2026-12-30: 6 posts, reach 1200, 85 engagements; reach changed by 50 per cent against the period before we started.
+      AR: تقريركم عن الفترة من 2026-12-01 إلى 2026-12-30: 6 منشورات، الوصول 1200، 85 تفاعلاً؛ تغيّر الوصول بنسبة 50 بالمئة مقارنة بالفترة التي سبقت بدايتنا.

@@ -1,0 +1,131 @@
+import { describe, expect, it } from "vitest";
+import {
+  campaignFault, campaignRequest, change, createZernio, fakeZernio,
+  freeInstants, instantsAfter, monitorAction, periodBefore, periodRange,
+  readAccounts,
+  setSlotsRequest, STARTING_SLOTS, targetFault, totalOf,
+  type CampaignApproval, type CampaignPlan, type LinkedAccount,
+} from "../src";
+
+const A: LinkedAccount[] = [
+  { accountId: "ig1", platform: "instagram", username: "bakery",
+    profileId: "p1", ads: false },
+  { accountId: "ad1", platform: "meta-ads", username: "bakery ads",
+    profileId: "p1", ads: true },
+  { accountId: "ig2", platform: "instagram", username: "other",
+    profileId: "p2", ads: false }];
+const AGENCY = ["ours1"];
+
+describe("only the client's own accounts", () => {
+  it("passes the client's own account", () => {
+    expect(targetFault([{ platform: "instagram", accountId: "ig1" }], A,
+      "p1", AGENCY)).toBeNull();
+  });
+  it("planted: an account of the agency is refused", () => {
+    expect(targetFault([{ platform: "instagram", accountId: "ours1" }], A,
+      "p1", AGENCY)).toMatch(/agency/);
+  });
+  it("planted: another client's account and a wrong platform", () => {
+    expect(targetFault([{ platform: "instagram", accountId: "ig2" }], A,
+      "p1")).toMatch(/another profile/);
+    expect(targetFault([{ platform: "tiktok", accountId: "ig1" }], A,
+      "p1")).toMatch(/not a tiktok/);
+    expect(targetFault([{ platform: "instagram", accountId: "zz" }], A,
+      "p1")).toMatch(/not linked/);
+  });
+  it("reads a listing and drops a row with no id", () => {
+    expect(readAccounts({ accounts: [{ id: "a", platform: "X" }, {}] }))
+      .toHaveLength(1);
+    expect(readAccounts(null)).toEqual([]);
+  });
+});
+
+describe("the calendar in Gulf time", () => {
+  const from = new Date("2026-12-20T10:00:00Z"); // Sunday 14:00 Gulf
+  it("gives the next evening slot as 19:30 Gulf, in order", () => {
+    const [a, b] = instantsAfter(STARTING_SLOTS, from, 2);
+    expect(a!.toISOString()).toBe("2026-12-21T08:30:00.000Z"); // Mon 12:30
+    expect(b!.toISOString()).toBe("2026-12-21T15:30:00.000Z"); // 19:30
+  });
+  it("never gives the past and leaves a taken slot alone", () => {
+    const taken = [new Date("2026-12-21T08:30:00Z")];
+    const out = freeInstants(STARTING_SLOTS, from, 2, taken);
+    expect(out.every((d) => d > from)).toBe(true);
+    expect(out.map((d) => d.toISOString())).not.toContain(
+      "2026-12-21T08:30:00.000Z");
+  });
+  it("planted: a bad slot is refused before it is sent", () => {
+    expect(() => setSlotsRequest("k", { profileId: "p1", name: "q",
+      slots: [{ dayOfWeek: 9, time: "19:30" }] })).toThrow(/0 to 6/);
+    expect(() => setSlotsRequest("k", { profileId: "p1", name: "q",
+      slots: [{ dayOfWeek: 1, time: "7:30pm" }] })).toThrow(/24-hour/);
+  });
+});
+
+const PLAN: CampaignPlan = { id: "c1", adAccountId: "ad1", objective:
+  "engagement", postId: "post-1", dailyAed: 50, days: 7,
+startDate: "2026-12-22", sendsTo: "https://bakery.example/menu" };
+const OK: CampaignApproval = { campaignId: "c1", adAccountId: "ad1",
+  dailyAed: 50, totalAed: 350, by: "Mariam", at: "2026-12-21T09:00:00Z",
+  how: "client-signed-in" };
+
+describe("a campaign is the client's, as approved", () => {
+  it("passes the approved plan", () => {
+    expect(totalOf(PLAN)).toBe(350);
+    expect(campaignFault(PLAN, OK, A, AGENCY)).toBeNull();
+  });
+  it("planted: no approval, silence, another account, more money",
+    () => {
+      expect(campaignFault(PLAN, undefined, A)).toMatch(/not approved/);
+      expect(campaignFault(PLAN, { ...OK, how: "silence" }, A))
+        .toMatch(/silence/);
+      expect(campaignFault({ ...PLAN, adAccountId: "ours1" }, OK, A,
+        AGENCY)).toMatch(/agency/);
+      expect(campaignFault({ ...PLAN, adAccountId: "zz" }, OK, A))
+        .toMatch(/not one the client linked/);
+      expect(campaignFault({ ...PLAN, dailyAed: 80 }, OK, A))
+        .toMatch(/more than the client approved/);
+      expect(campaignFault({ ...PLAN, days: 10 }, OK, A))
+        .toMatch(/more than the client approved/);
+      expect(campaignFault(PLAN, { ...OK, campaignId: "c9" }, A))
+        .toMatch(/another campaign/);
+    });
+  it("sends nothing when the plan is refused", async () => {
+    const f = fakeZernio(A);
+    const z = createZernio({ apiKey: "k", http: f.http });
+    await expect(z.startCampaign({ ...PLAN, dailyAed: 80 }, OK, A))
+      .rejects.toThrow(/refused/);
+    expect(f.calls).toHaveLength(0);
+    expect(() => campaignRequest("k", PLAN, undefined, A)).toThrow();
+  });
+  it("pauses at the approved total and warns at 80 per cent", () => {
+    expect(monitorAction(100, OK)).toBe("ok");
+    expect(monitorAction(280, OK)).toBe("warn");
+    expect(monitorAction(350, OK)).toBe("pause");
+  });
+});
+
+describe("the fake address and the figures", () => {
+  it("lists only the client's profile and replays a key as 200", async () => {
+    const f = fakeZernio(A);
+    const z = createZernio({ apiKey: "k", http: f.http });
+    expect((await z.accounts("p1")).map((a) => a.accountId))
+      .toEqual(["ig1", "ad1"]);
+    const post = { content: "Fresh bread", idempotencyKey: "k1",
+      platforms: [{ platform: "instagram", accountId: "ig1" }],
+      scheduledFor: "2026-12-21T15:30:00Z" };
+    expect((await z.post(post)).outcome).toBe("posted");
+    expect((await z.post(post)).outcome).toBe("posted");
+    expect(f.posts.size).toBe(1);
+  });
+  it("figures: change is null when nothing came before", () => {
+    const z = { posts: 0, reach: 0, impressions: 0, engagements: 0,
+      clicks: 0, followers: 0 };
+    expect(change(z, { ...z, reach: 5 }).reach).toBeNull();
+    expect(change({ ...z, reach: 100 }, { ...z, reach: 150 }).reach)
+      .toBe(50);
+    expect(periodRange("2026-12-01", 30)).toEqual({ from: "2026-12-01",
+      to: "2025-12-30".replace("2025", "2026") });
+    expect(periodBefore("2026-12-01", 30)).toBe("2026-11-01");
+  });
+});

@@ -1642,5 +1642,33 @@
     },
     "fullBrief": "The whole brief",
     "inEnglish": "The brief is written in English."
+  },
+  "decide": {
+    "title": "Decisions for the owner",
+    "lead": "What the last seat could not settle: money or an exception.",
+    "none": "Nothing is waiting for you.",
+    "open": "Waiting",
+    "wrote": "What they wrote",
+    "told": "What the client was told",
+    "wordLabel": "Your decision, typed",
+    "wordHint": "Type approve, decline or reply. A reply needs both texts.",
+    "replyEn": "Your reply in English",
+    "replyAr": "Your reply in Arabic",
+    "send": "Send my decision",
+    "done": "Sent. The client has your answer.",
+    "errWord": "Type approve, decline or reply.",
+    "errOther": "That could not be sent. A reply needs both languages.",
+    "topic": {
+      "complaint": "A complaint",
+      "payment": "Payment",
+      "delivery": "Delivery",
+      "account": "Account",
+      "other": "Something else"
+    },
+    "answered": {
+      "approve": "Approved",
+      "decline": "Declined",
+      "reply": "Replied"
+    }
   }
 }

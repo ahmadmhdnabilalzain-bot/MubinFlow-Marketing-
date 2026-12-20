@@ -1,7 +1,7 @@
 "use client";
 // Shows a watermarked preview and never exposes the file (LEDGER 4kv).
 // The picture is drawn on a canvas from tiles that are fetched with a
-// short-lived signed link held in a header: no <img>, no direct address
+// short-lived signed link held in a header: no image tag, no direct address
 // in the page, nothing to save with right-click or drag. Right-click,
 // drag and text selection are blocked. Screenshots stay possible: the
 // visible and invisible marks in the preview are the protection, not
