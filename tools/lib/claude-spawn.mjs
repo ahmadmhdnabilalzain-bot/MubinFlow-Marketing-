@@ -22,7 +22,10 @@ export function claudeCwd({ repo = false, cwd } = {}) {
  * `repo: true` (tool work that needs the repository) is the one way
  * out. */
 export const LEAN = ["--disable-slash-commands", "--strict-mcp-config",
-  "--mcp-config", '{"mcpServers":{}}'];
+  "--mcp-config", '{"mcpServers":{}}', "--setting-sources", "local"];
+// `--bare` would skip hooks too, but it reads no sign-in (API key only).
+// `--setting-sources local` skips the user's settings, where the
+// plugins and their SessionStart hooks live, and keeps the login.
 
 /** The arguments with the lean ones in, each once. */
 export function leanArgs(args) {
@@ -31,6 +34,7 @@ export function leanArgs(args) {
   if (!has(LEAN[0])) out.push(LEAN[0]);
   if (!has(LEAN[1])) out.push(LEAN[1]);
   if (!has(LEAN[2])) out.push(LEAN[2], LEAN[3]);
+  if (!has(LEAN[4])) out.push(LEAN[4], LEAN[5]);
   return out;
 }
 
