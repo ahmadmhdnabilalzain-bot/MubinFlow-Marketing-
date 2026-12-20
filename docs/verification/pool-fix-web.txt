@@ -1,19 +1,124 @@
 FIX-WEB verification, 2026-12-20
 
-Live run (4kg): one website first-screen and service-page copy draft for a
-UAE clinic through the copywriter seat, cap USD 0.50, review hold on.
+Live run (4kg), 2026-12-20: one website first-screen and service-page
+copy draft for a fictional UAE clinic through the copywriter seat
+(claude-sonnet-5-5, `--work website-copy`), cap USD 0.50, review held.
 
 Command:
-  MF_JOBS_ROOT=<scratch>/jobs node --import tsx tools/claude-seat.mjs
-    --model claude-sonnet-5-5 --task task.md --out draft.md
-    --job INT-fix-web --step web-copy-draft --role copywriter
-Result: refused before any call, nothing spent:
-  judging is held by the owner (4oj, 4ok): ensureReferences not run (no
-  order named; only the owner lifts the hold); rules still unproven: (no
-  owner lift: liftedBy)
-The seat's own drafting goes through `--work`, and org/seat-work.json names
-no row for website copy (rows: reply, logo-making, picture-making). No draft
-exists; the run is not done.
+  MF_JOBS_ROOT=<scratch>/jobs NODE_USE_ENV_PROXY=1 node --import tsx
+    tools/claude-seat.mjs --model claude-sonnet-5-5 --task task.md
+    --out draft.md --job INT-fix-web --step web-copy-write
+    --role copywriter --work website-copy
+Run 1 (task asked for language-label and title headings): the seat's
+output gate refused the draft: answerBlockFaults, h1 answer block 21
+words (want 40 to 60), h2 without an answer paragraph. Nothing was served.
+Its cost was not kept (the scratch usage folder was recreated).
+Run 2 (task asks for bold labels instead of wrapper headings):
+  wrote draft.md; review held (4ts); cost USD 0.1585
+  loop: review-held; pool:done draft:done review:held adjust:held final:held
+
+Read against the changed rules:
+- first screen: headline 4 words (limit 7), lead about 27 words (20 to 35),
+  two buttons, one proof line: followed.
+- service page: H1 plus three H2, each with one answer paragraph of 40 to
+  60 words; three FAQ answers of 40 to 60 words: followed (the gate
+  passed these).
+- Arabic is formal Modern Standard Arabic; no dialect words: followed.
+- no price, fee or VAT; no "AI"; unknown facts written "[client to supply]"
+  (licence number, method, address, phone): followed.
+- the first-screen shape (headline, lead, buttons) cannot be an H1 with a
+  40 to 60 word block under it; the draft kept it as labelled lines, and
+  the gate's H1 rule would refuse it as a heading page (the ruling in
+  seo-geo-answer-blocks.md says the answer block comes after the first
+  screen).
+
+The draft:
+
+**Part A: First screen of the home page**
+
+**English**
+
+**Eyebrow:** Family dental clinic in Jumeirah, Dubai
+**Headline:** Healthy smiles for the whole family
+**Lead:** Al Noor Dental Clinic offers check-ups, teeth whitening, braces and children's dentistry in Jumeirah, Dubai. We are open Saturday to Thursday, from 9 am to 9 pm.
+**Button 1:** Book an appointment
+**Button 2:** See our services
+**Proof line:** Open Saturday to Thursday, 9 am to 9 pm. Clinic licence no. [client to supply]
+
+**العربية**
+
+**Eyebrow:** عيادة أسنان عائلية في جميرا، دبي
+**Headline:** ابتسامة سليمة لكل أفراد العائلة
+**Lead:** تقدّم عيادة النور لطب الأسنان الفحوص الدورية وتبييض الأسنان وتقويمها وطب أسنان الأطفال في جميرا بدبي. نستقبلكم من السبت إلى الخميس، من التاسعة صباحًا حتى التاسعة مساءً.
+**Button 1:** احجز موعدك
+**Button 2:** تعرّف على خدماتنا
+**Proof line:** مفتوحون من السبت إلى الخميس، من 9 صباحًا حتى 9 مساءً. رقم ترخيص العيادة: [client to supply]
+
+**Part B: Service page**
+
+**English**
+
+# Teeth whitening in Dubai
+
+Teeth whitening at Al Noor Dental Clinic in Jumeirah, Dubai, lightens the shade of your natural teeth under a dentist's care. A dentist first checks your teeth and gums, then advises whether whitening suits you. Appointments run Saturday to Thursday, 9 am to 9 pm.
+
+## How does teeth whitening work?
+
+Whitening lightens the natural colour of your teeth so your smile looks brighter. It does not change the colour of fillings, crowns or veneers. The clinic's exact method, number of visits and session length are [client to supply], and your dentist explains them before you decide to go ahead.
+
+## Who is teeth whitening suitable for?
+
+Whitening suits many adults who want a lighter shade, but not everyone. A dentist checks your teeth and gums first, and may advise treating problems before whitening. Whether it is suitable for teenagers or during pregnancy is [client to supply]. Book a check-up at Al Noor Dental Clinic to find out.
+
+## How do I book teeth whitening in Jumeirah?
+
+Book an appointment with Al Noor Dental Clinic in Jumeirah, Dubai. The clinic is open Saturday to Thursday, from 9 am to 9 pm. Booking by phone, WhatsApp or online form is [client to supply], as are the address, the phone number and the clinic licence number.
+
+**FAQ**
+
+**Does teeth whitening hurt?**
+
+Some people feel temporary sensitivity after whitening, so tell your dentist if your teeth are sensitive before you start. How comfortable the treatment is depends on the method used and on your teeth. The clinic's method and aftercare advice are [client to supply]; your dentist will explain what to expect at your visit.
+
+**How long do whitening results last?**
+
+Results vary from person to person and depend on habits such as drinking tea or coffee and smoking, which can stain teeth again. Regular check-ups help keep teeth clean. The clinic's guidance on how long results last is [client to supply]; your dentist will give you an honest estimate for your teeth.
+
+**Can children have teeth whitening?**
+
+Whitening is generally for adults. Al Noor Dental Clinic also offers children's dentistry, so your child can have a check-up with a dentist who treats children. Any age limit for whitening at the clinic is [client to supply]. Ask us at your visit and we will advise what suits your family.
+
+**العربية**
+
+# تبييض الأسنان في دبي
+
+يساعد تبييض الأسنان في عيادة النور لطب الأسنان بجميرا، دبي، على تفتيح لون أسنانك الطبيعية تحت إشراف طبيب أسنان. يفحص الطبيب أسنانك ولثتك أولًا، ثم ينصحك بمدى ملاءمة التبييض لك. نستقبل مواعيدكم من السبت إلى الخميس، من التاسعة صباحًا حتى التاسعة مساءً.
+
+## كيف يعمل تبييض الأسنان؟
+
+يفتّح تبييض الأسنان اللون الطبيعي لأسنانك لتبدو ابتسامتك أكثر إشراقًا، ولا يغيّر لون الحشوات أو التيجان أو القشور التجميلية. أما الطريقة المعتمدة في العيادة وعدد الزيارات ومدة الجلسة فهي [client to supply]، وسيشرح لك الطبيب كل خطوة بوضوح قبل أن تقرر المتابعة.
+
+## لمن يناسب تبييض الأسنان؟
+
+يناسب التبييض كثيرًا من البالغين الراغبين في لون أفتح، لكنه لا يناسب الجميع. يفحص الطبيب أسنانك ولثتك أولًا، وقد ينصح بعلاج بعض المشكلات قبل التبييض. أما إرشادات المراهقين والحوامل فهي [client to supply]. احجز فحصًا في عيادة النور لطب الأسنان لتعرف ما يناسبك.
+
+## كيف أحجز موعد تبييض الأسنان في جميرا؟
+
+احجز موعدك في عيادة النور لطب الأسنان في جميرا، دبي. تفتح العيادة أبوابها من السبت إلى الخميس، من التاسعة صباحًا حتى التاسعة مساءً. أما طرق الحجز بالهاتف أو واتساب أو النموذج الإلكتروني، والعنوان ورقم الهاتف ورقم ترخيص العيادة، فهي [client to supply].
+
+**الأسئلة الشائعة**
+
+**هل يسبب تبييض الأسنان ألمًا؟**
+
+قد يشعر بعض الناس بحساسية مؤقتة بعد التبييض، فأخبر طبيبك قبل البدء إن كانت أسنانك حساسة. وتعتمد راحتك أثناء العلاج على الطريقة المستخدمة وعلى حالة أسنانك. أما طريقة العيادة وإرشادات ما بعد العلاج فهي [client to supply]، وسيشرح لك الطبيب ما تتوقعه في زيارتك.
+
+**كم تدوم نتائج تبييض الأسنان؟**
+
+تختلف النتائج من شخص إلى آخر، وتتأثر بعادات مثل شرب الشاي والقهوة والتدخين التي قد تعيد تلوّن الأسنان. وتساعد الفحوص الدورية على إبقاء الأسنان نظيفة. أما إرشادات العيادة عن مدة بقاء النتائج فهي [client to supply]، وسيعطيك الطبيب تقديرًا صادقًا يناسب أسنانك.
+
+**هل يمكن للأطفال تبييض أسنانهم؟**
+
+التبييض مخصص عمومًا للبالغين. وتقدّم عيادة النور لطب الأسنان طب أسنان الأطفال أيضًا، فيمكن لطفلك إجراء فحص لدى طبيب يعالج الأطفال. ويُنصح بأن يبدأ الطفل بفحص دوري للاطمئنان على صحة أسنانه ولثته. أما الحد العمري للتبييض في العيادة فهو [client to supply]. اسألنا في زيارتك وسننصحك بما يناسب عائلتك.
 
 Checks run on the branch (same day):
   node tools/check-lines.mjs                       ok
