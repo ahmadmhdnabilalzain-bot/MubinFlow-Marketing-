@@ -37,3 +37,6 @@ export { runnerSteps, notifyDepsOf, type RunnerStep, type RunnerWiring }
 export { outboxChannel } from "./runner-outbox";
 export { wiringOf } from "./runner-wiring";
 export { claim as claimRunnerSlot, slotOf } from "./runner-lease";
+export { recordVerifiedPayment, applyPayments, deliverDue, filesIn,
+  loadTools, websiteOrders, zipPath, type Deliver, type OrderDeps }
+  from "./runner-orders";

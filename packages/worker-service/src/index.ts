@@ -8,6 +8,7 @@ export {
 } from "./settings";
 export type {
   JobPorts, JobResult, ServiceHost, ServicePorts, WalkRequest,
+  WebsiteOrderPorts,
 } from "./types";
 export { JOBS, dueSlot, type JobRow } from "./jobs-table";
 export { heartbeatLost, type Heartbeat } from "./status";

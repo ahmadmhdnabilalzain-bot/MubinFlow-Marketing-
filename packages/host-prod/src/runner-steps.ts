@@ -15,12 +15,17 @@ import {
   runJobs, serviceSettings, type JobPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import {
+  applyPayments, deliverDue, loadTools, websiteOrders, type Deliver,
+  type OrderDeps,
+} from "./runner-orders";
 import { pgRecords } from "./kv";
 import { outboxChannel } from "./runner-outbox";
 import { serviceHost, serviceJobs } from "./service-host";
 
 const MIN = 60_000;
 
+export { loadTools };
 export type RunnerStep = { id: string; everyMs: number;
   run(): Promise<unknown> };
 
@@ -34,6 +39,10 @@ export type RunnerWiring = {
   jobs?: Partial<JobPorts>;
   /** Steps that other work registers (a seat's replies, ...). */
   steps?: RunnerStep[];
+  /** The order files and the flow behind the website order. */
+  order?: OrderDeps;
+  /** Delivers a built site as a zip (the app's `deliverSiteZip`). */
+  deliver?: Deliver;
   /** The app's base path, for the links in a push. */
   base?: string;
   /** Replaces the keys' source (tests). */
@@ -88,13 +97,18 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
   }) };
 }
 
+function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
+  const orders = w.order ? { websiteOrders: websiteOrders(h, w.order) }
+    : {};
+  return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
+    ports: { ...serviceJobs(h), ...orders, ...w.jobs } as JobPorts,
+    settings: serviceSettings(), owner };
+}
+
 function jobsStep(h: ProdHost, w: RunnerWiring, owner: string):
 RunnerStep {
-  const env = { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
-    ports: { ...serviceJobs(h), ...w.jobs } as JobPorts,
-    settings: serviceSettings(), owner };
   return { id: "jobs", everyMs: 5 * MIN, run: async () => {
-    const out: unknown[] = [];
+    const env = jobsEnv(h, w, owner), out: unknown[] = [];
     for (const c of await clientsOf(h)()) {
       out.push(...await runJobs(env, c, h.time.iso()));
     }
@@ -102,11 +116,34 @@ RunnerStep {
   } };
 }
 
+/** A verified payment moves its order at once: the payment is put on the
+ * order and that client's jobs are taken up in the same tick. */
+function paidStep(h: ProdHost, w: RunnerWiring, owner: string):
+RunnerStep {
+  return { id: "paid", everyMs: MIN, run: async () => {
+    if (!w.order) return [];
+    const env = jobsEnv(h, w, owner), out: unknown[] = [];
+    for (const c of await applyPayments(h.db, w.order.files)) {
+      out.push(...await runJobs(env, c, h.time.iso()));
+    }
+    return out;
+  } };
+}
+
+function deliveryStep(h: ProdHost, w: RunnerWiring): RunnerStep {
+  return { id: "delivery", everyMs: 5 * MIN, run: async () => {
+    if (!w.order || !w.deliver) return [];
+    return deliverDue(h, { ...w.order, deliver: w.deliver,
+      builds: w.builds ?? process.env.MARKETING_BUILDS_DIR ?? "" });
+  } };
+}
+
 /** Every step of the runner for this host. */
 export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   owner = "runner"): RunnerStep[] {
   const nd = notifyDepsOf(h, w);
-  return [schedulerStep(h, w, nd), jobsStep(h, w, owner),
+  return [schedulerStep(h, w, nd), paidStep(h, w, owner),
+    jobsStep(h, w, owner), deliveryStep(h, w),
     { id: "notify-watch", everyMs: 5 * MIN, run: () => runNotifyWatch({
       ...nd, ops: h.ports.store, clients: clientsOf(h) }) },
     ...(w.steps ?? [])];

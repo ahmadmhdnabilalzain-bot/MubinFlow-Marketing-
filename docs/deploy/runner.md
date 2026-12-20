@@ -23,6 +23,17 @@ row and tried again at its next slot; it never stops the others.
   special case.
 - `notify-watch`, every 5 minutes: concepts ready, a question waiting,
   and the pushes held in the quiet hours.
+- `paid`, every minute: a verified payment event put on its order, and
+  that client's jobs taken up in the same tick (4rp). The payment work
+  calls `recordVerifiedPayment(db, { client, order, event, at })` once
+  it has verified the provider's event, and never before; nothing else
+  marks an order paid (4qx).
+- `delivery`, every 5 minutes: a built site of an approved order with no
+  host is delivered as a zip with the set-up guides (4qt, 4rx), once for
+  the job, and the client is told.
+- The website order, inside `jobs` and `paid`: the order's file, the
+  flow's own functions and the client's locked concept pick, joined at its
+  lock (4rn), then the next step.
 - Others, at their own pace: steps that other work hands in
   (`RunnerWiring.steps`), such as a seat's replies.
 
