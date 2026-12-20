@@ -59,8 +59,9 @@ export default async function Setup({ searchParams }: {
     <div role="progressbar" aria-valuemin={0} aria-valuemax={STEPS.length}
       aria-valuenow={done} aria-label={t("steps")} className={
         "mt-4 h-1.5 overflow-hidden rounded-full bg-wash"}>
-      <div className="h-full rounded-full bg-accent transition-all"
-        style={{ width: `${Math.round(100 * done / STEPS.length)}%` }} />
+      <div className={"h-full w-full rounded-full bg-accent "
+        + "transition-transform ltr:origin-left rtl:origin-right"}
+        style={{ transform: `scaleX(${done / STEPS.length})` }} />
     </div>
     <ol className="mt-4 flex gap-1.5" aria-label={t("steps")}>
       {STEPS.map((s, n) => <li key={s} className="flex-1">

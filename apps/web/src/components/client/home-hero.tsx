@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Layers } from "lucide-react";
 import { Button } from "../app";
 import { cn } from "../../lib/cn";
 
@@ -18,10 +18,7 @@ export function HomeHero({ w, order }: { w: HeroWords;
   const at = order ? STAGES.indexOf(order.stage as never) : -1;
   return <section data-testid="home-hero" className={cn(
     "relative overflow-hidden rounded-app-sheet bg-app-ink p-6 "
-    + "text-app-on-ink shadow-app-float md:p-9",
-    "before:pointer-events-none before:absolute before:-top-24 "
-    + "before:-end-16 before:size-72 before:rounded-full "
-    + "before:bg-app-mark/25 before:blur-3xl")}>
+    + "text-app-on-ink shadow-app-float md:p-9")}>
     <p className="app-t-small relative !text-app-on-ink opacity-75">
       {w.hello}</p>
     <h1 className="app-t-display relative mt-1 !text-app-on-ink">
@@ -50,7 +47,7 @@ export function HomeHero({ w, order }: { w: HeroWords;
       </Button> : null}
     </div> : <div className="relative mt-6 max-w-md">
       <p className="flex items-center gap-2 app-t-h3 !text-app-on-ink">
-        <Sparkles size={18} aria-hidden className="text-app-mark" />
+        <Layers size={18} aria-hidden className="text-app-mark" />
         {w.emptyTitle}</p>
       <p className="app-t-small mt-1 !text-app-on-ink opacity-80">
         {w.emptyLead}</p>

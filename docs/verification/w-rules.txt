@@ -1,0 +1,425 @@
+filed: 2026-12-20  unit: W-R (rules register, LEDGER 4tn 4tp 4ts)
+branch: claude/w-rules-register
+
+== 1. Totals per list, before and after (node tools/rules-register.mjs before)
+before = rows a gate in the repository held before this work;
+code = built gates with a planted fault; planned = gate another worker
+is building (W-N3 logo, W-N4 card); premake = checked on the plan
+(prompt words, built here); review = a person must see or read it.
+                  items   before     code  planned  premake   review
+ui1                  21        1       16        0        2        3
+ui2                  51        4       21        1        6       23
+ui3                 200       12      115        0        5       80
+logo                150        0       10       59        1       80
+card                100        0        0       48        0       52
+seo                 100       62       68        0        0       32
+owner-clauses        25        9       14        4        0        7
+ledger              437      353      358        0        0       79
+mistakes             37       36       36        0        0        1
+TOTAL              1121      477      638      112       14      357
+
+== 2. Counts as the status command prints them (node tools/rules-register.mjs status)
+                 items    code planned premake pm-plan  review
+ui1                 21      16       0       2       0       3
+ui2                 51      21       0       6       1      23
+ui3                200     115       0       5       0      80
+logo               150      10      59       1       0      80
+card               100       0      48       0       0      52
+seo                100      68       0       0       0      32
+owner-clauses       25      14       0       0       4       7
+ledger             437     358       0       0       0      79
+mistakes            37      36       0       0       0       1
+TOTAL             1121     638     107      14       5     357
+review: 357 (79 open ledger rules with no code check yet, 278 a person must see or read)
+
+== 3. Tests (node --test, this branch against its base 5e3fc8a5)
+full tools suite: base 3368 tests, 158 fail; this branch 3530 tests, 158 fail;
+the same 158 fail on both (packages not installed here); none is new.
+# tests 162
+# pass 162
+# fail 0
+
+== 4. Live runs on real files (same day)
+-- new UI gates over lab/ and apps/ (node tools/check-ui-bans.mjs):
+ui-bans: 1116 files, 905 breaches, 0 new, 0 stale
+-- a real catch: the 4tm rule (never only a CRM or ERP) on a lab site:
+lab/w-site-mubinflow/engine-run5/index.html 161 a product described as only a CRM or an ERP | <p class="sub rise d3">MubinFlow builds the CRM and ERP systems that UAE companies of every size run
+-- picture file gates over a real folder (lab/cap-a11y):
+broken-image 4 /media/hero-1200.jpg is missing (FALSE finding, fixed: a
+root-absolute path is now also looked for under the folder's public/;
+the same folder now gives 0)
+asset-weight 0 
+asset-dims 0 
+-- picture prompt words over the 21 real prompts in lab/ and org/:
+21 prompts, 0 refused (each says no text, no logos, no people)
+
+== 5. Planted faults
+Every new gate fails on its planted fault and passes a clean sample:
+  tools/rules-gates-ui.test.mjs      110 UI gates (kit: rules-gate-kit)
+  tools/rules-assets.test.mjs        broken-image, asset-weight, asset-dims
+  tools/rules-prompt-words.test.mjs  12 prompt rules (pre-make words)
+  tools/logo-more-gates.test.mjs     8 logo SVG gates
+  tools/seo-geo-more.test.mjs        6 extra SEO and GEO gates
+  tools/made-by-paths.test.mjs       4tn made-by path (element library)
+  tools/rules-gates-site.test.mjs    sideways scroll (site check)
+  tools/rules-register.test.mjs      the register itself: file current,
+    every item and ledger rule has a row, every code row names a gate
+    in the index whose test mentions it, review rows give a reason,
+    words are verbatim, planted: no gate, unknown gate, test that never
+    names the gate, no reason, missing item, changed word, planned row
+    whose gate file now exists.
+
+== 6. Review rows left (reason keys are in tools/lib/rules-map-reasons.mjs)
+[ui1]
+  taste (1): 05
+  hierarchy (1): 11
+  motion (1): 19
+[ui2]
+  motion (2): A3 C12
+  taste (11): A7 A8 B04 B06 B07 B08 B09 B14 C08 E07 S2
+  hierarchy (1): B01
+  picture-look (5): B12 C01 C02 C03 C07
+  facts (1): C11
+  copy (1): C15
+  arabic (1): C16
+  process (1): E06
+[ui3]
+  taste (38): 001 010 012 013 014 019 034 035 047 049 054 057 058 075 085 086 087 089 090 094 096 098 099 100 134 149 153 185 187 188 189 190 191 192 193 195 196 198
+  hierarchy (2): 008 039
+  device (3): 060 180 199
+  picture-look (4): 068 069 070 079
+  motion (7): 091 105 108 112 113 115 118
+  behaviour (18): 116 122 124 125 129 130 135 137 140 168 169 170 172 175 176 177 179 194
+  strategy (1): 127
+  copy (2): 128 147
+  arabic (1): 145
+  facts (1): 152
+  brand (2): 181 197
+  process (1): 200
+[logo]
+  brand (9): 018 021 073 092 101 120 128 149 150
+  logo-look (51): 019 023 028 029 030 034 035 036 037 038 039 040 041 042 043 044 046 048 049 056 059 066 069 072 076 077 079 081 082 083 084 085 090 091 093 094 096 097 098 102 103 107 112 113 126 127 129 132 135 140 147
+  meaning (6): 020 045 068 100 123 133
+  process (4): 065 070 095 134
+  device (2): 071 141
+  arabic (5): 086 087 088 089 104
+  motion (1): 118
+  legal (2): 122 139
+[card]
+  card-look (47): 004 005 008 010 014 018 019 020 021 023 024 025 028 030 031 032 038 039 040 043 044 045 046 047 048 054 055 057 059 064 065 066 067 070 077 078 081 082 083 085 086 089 090 094 095 099 100
+  arabic (1): 061
+  meaning (3): 071 073 075
+  brand (1): 084
+[seo]
+  process (2): 020 093
+  copy (7): 022 031 037 041 043 094 095
+  strategy (7): 024 026 027 036 045 067 100
+  facts (2): 025 096
+  arabic (1): 065
+  offsite (13): 071 072 073 074 075 078 079 080 081 082 085 091 092
+[own]
+  brand (1): 4sv-d
+  copy (1): 4tm-b
+  picture-look (1): 4tn-b
+  process (4): 4tn-c 4tn-d 4tq-a 4tr-a
+[am]
+  process (1): 3
+[ledger] 79 open ledger rules: no code check yet per the ledger map and
+  its debt list (org/ledger-debt.json); the reason is that plan text.
+
+== 7. Planned rows (code another worker is building)
+logo: 59 rows name W-N3's gates (SVG hygiene, colours, strokes, sizes,
+  lockups, surfaces, kit files, cliche tags, library no-reuse).
+card: 48 rows name W-N4's gates. 4sg, 4tp, ui2-E05: 5 rows name the
+  pre-make gate (W-T7, tools/lib/pre-make.mjs). tools/rules-register.
+  test fails a planned row once the gate file exists on the branch.
+
+== 8. Not done, and why
+- seo-geo-g-more.mjs is not wired into seo-geo-gates.mjs or check-seo-
+  geo.mjs (W-G4's files); wire after W-G4 merges: add MORE to GATES.
+- tools/lib/rules-assets.mjs and logo-more-gates.mjs are not in any
+  pipeline yet; the site build and the logo order should call them.
+- 18 ui3 rows are 'behaviour' (what a running flow does): they need a
+  scripted browser run per flow; playwright is not installed here.
+- own-4tn-b (objects must touch their base) needs a glb bounding-box
+  check; left review.
+
+== 9. Changes outside the new files
+- tools/lib/ui-bans.mjs: GATES now ends with ...RULE_GATES (one line).
+- org/ui-bans-baseline.json: 70 file and rule entries (139 breaches)
+  before, 532 (905) now: 462 entries for the new gates over lab/ and
+  apps/, 0 new breaches. It may only shrink from here.
+- tools/lib/element-library.mjs: recordProblems calls madeByProblems.
+- tools/lib/no-gemini-arabic.mjs: the pack scan skips org/rules-
+  register.json (it lists test names that hold 'gemini' and 'arabic').
+
+== 10. After merging keen (2026-12-20, second round)
+Merged origin/claude/keen-hawking-l3f8cw. Changes: logo rows now name the
+real gates of tools/lib/logo-bans.mjs (logo:svg, colour, stroke, size,
+lockup, surface, kit, guide, cliche, reuse); pre-make rows name
+tools/lib/pre-make.mjs; 7 logo rows with no gate stay planned, card
+(48) stays planned until W-N4 lands; seo-geo-g-more.mjs MORE is in
+GATES (items 14, 29, 30, 32, 33, 39) with planted faults in
+tools/lib/seo-geo-faults-c.mjs and the fixture site made to pass them;
+12 of my UI gates had the same id as W-K5's, so W-K5's run and mine
+stay tested but are not run twice (SHADOWED in rules-gates-ui.mjs).
+promptFaults is exported and not wired into pre-make.mjs (W-T7's).
+
+-- counts now (status, then before/after)
+                 items    code planned premake pm-plan  review
+ui1                 21      16       0       2       0       3
+ui2                 51      21       0       6       1      23
+ui3                200     115       0       5       0      80
+logo               150      64       7       1       0      78
+card               100       0      48       0       0      52
+seo                100      68       0       0       0      32
+owner-clauses       25      13       0       4       1       7
+ledger             445     359       0       0       0      86
+mistakes            37      36       0       0       0       1
+TOTAL             1129     692      55      18       2     362
+review: 362 (86 open ledger rules with no code check yet, 276 a person must see or read)
+                  items   before     code  planned  premake   review
+ui1                  21        1       16        0        2        3
+ui2                  51        4       21        1        6       23
+ui3                 200       12      115        0        5       80
+logo                150        0       64        7        1       78
+card                100        0        0       48        0       52
+seo                 100       62       68        0        0       32
+owner-clauses        25        9       13        1        4        7
+ledger              445      354      359        0        0       86
+mistakes             37       36       36        0        0        1
+TOTAL              1129      478      692       57       18      362
+
+-- check-ui-bans, keen against this branch (node tools/check-ui-bans.mjs)
+keen:   ui-bans: 1157 files, 327 breaches, 1 new, 0 stale
+branch: ui-bans: 1157 files, 1201 breaches (after --update), same 1 new
+The one new breach is on keen too: lab/w-t7/dry-run.mjs [image-gateway]
+(W-T7's file). Baselined new-detected breaches are a ratchet (may only
+shrink): 874 more than keen, all from this register's gates.
+
+-- breaches by rule and folder (top 5 folders each; fix-down list)
+spacing-scale         264  lab/app-directions 65, lab/w-motion-email-visual 36, lab/craft-layout 29, lab/cap-shaders 22, lab/w-brand-beat 16
+scroll-hijack         105  lab/cap-layoutsys 30, lab/cap-scrollseq 12, lab/cap-transitions 12, lab/cap-camera 11, lab/cap-domgl 10
+share-meta            102  lab/craft-3d 18, lab/app-directions 14, lab/craft-layout 8, lab/cap-kinetic 7, lab/cap-physics 7
+webgl-budget           81  lab/cap-depth 13, lab/craft-3d 11, lab/cap-gpgpu 8, lab/cap-perf 8, lab/cap-a11y 5
+img-size               50  lab/w-gap-props 22, lab/cap-camera 10, lab/w-motion-email-visual 10, lab/craft-layout 4, lab/cap-blender 2
+img-dims               49  lab/w-gap-props 22, lab/cap-camera 10, lab/w-motion-email-visual 10, lab/craft-layout 4, lab/cap-blender 2
+logical-css            45  lab/w-motion-email-visual 22, lab/cap-shaders 7, lab/cap-depth 5, lab/cap-physics 4, lab/craft-3d 3
+decorative-3d          42  lab/cap-layoutsys 10, lab/craft-3d 8, lab/cap-scrollseq 7, lab/cap-physics 5, lab/cap-a11y 4
+heading-wrap           37  lab/cap-physics 4, lab/w-brand-beat 4, lab/cap-shaders 3, lab/craft-3d 3, lab/w-editor 3
+banned-fonts           37  lab/w-motion-email-visual 36, lab/cap-kinetic 1
+physical-direction     36  lab/w-motion-email-visual 18, lab/cap-depth 5, lab/cap-shaders 5, lab/cap-physics 2, lab/craft-3d 2
+selection-style        23  lab/app-directions 3, lab/cap-kinetic 2, lab/cap-layoutsys 2, lab/craft-layout 2, apps/web 1
+hover-state            22  apps/web 8, lab/app-directions 8, lab/cap-a11y 2, lab/cap-domgl 1, lab/cap-physics 1
+flat-gradient          19  lab/app-directions 9, lab/cap-aiux 2, lab/cap-blender 2, lab/cap-shaders 2, lab/craft-layout 2
+slow-ui                19  lab/craft-layout 4, lab/cap-a11y 3, lab/cap-camera 2, lab/cap-perf 2, lab/cap-shaders 2
+svg-art                17  lab/w-brand-beat 8, lab/cap-kinetic 2, lab/cap-aiux 1, lab/cap-physics 1, lab/cap-shaders 1
+safe-area              16  lab/cap-depth 2, lab/cap-kinetic 2, lab/cap-physics 2, lab/cap-a11y 1, lab/cap-blender 1
+viewport-unit          15  lab/w-brand-beat 4, lab/cap-shaders 2, lab/craft-3d 2, lab/craft-layout 2, lab/cap-a11y 1
+arabic-body            15  lab/w-brand-beat 8, lab/craft-layout 3, lab/cap-layoutsys 2, lab/cap-aiux 1, lab/cap-kinetic 1
+viewport-100vh         13  lab/w-brand-beat 4, lab/cap-shaders 2, lab/craft-3d 2, lab/cap-a11y 1, lab/cap-domgl 1
+bidi-isolate           11  lab/w-domain-connect 8, lab/craft-layout 2, apps/web 1
+caps-tracking          11  lab/cap-kinetic 7, lab/craft-layout 3, lab/w-gap-shaders 1
+nested-cards           10  lab/cap-domgl 8, lab/app-directions 2
+select-arrow            9  apps/web 6, lab/cap-a11y 1, lab/w-component-library 1, lab/w-gap-props 1
+blob-bg                 9  lab/w-gap-shaders 6, apps/web 3
+mixed-greys             8  apps/web 2, lab/w-gap-props 2, lab/app-directions 1, lab/cap-aiux 1, lab/w-gap-mockups 1
+off-band-void           8  lab/w-motion-email-visual 6, lab/cap-gpgpu 1, lab/craft-3d 1
+easing                  7  lab/app-directions 4, apps/web 2, lab/cap-a11y 1
+glass-edge              7  lab/app-directions 2, lab/cap-layoutsys 2, apps/web 1, lab/craft-layout 1, lab/w-gap-shaders 1
+radius-scale            7  lab/cap-shaders 2, lab/app-directions 1, lab/cap-a11y 1, lab/craft-3d 1, lab/craft-layout 1
+body-leading            7  lab/cap-blender 1, lab/cap-camera 1, lab/cap-gpgpu 1, lab/cap-kinetic 1, lab/cap-perf 1
+image-gateway           7  lab/claude 2, lab/claude-w-social-templates 1, lab/w-card-redesign 1, lab/w-motion-email-visual 1, lab/w-order-pay 1
+accent-count            6  lab/w-editor 2, apps/web 1, lab/cap-aiux 1, lab/cap-kinetic 1, lab/w-gap-shaders 1
+font-synthesis          6  lab/app-directions 4, lab/cap-kinetic 1, lab/cap-layoutsys 1
+tap-target              6  lab/app-directions 2, lab/craft-layout 2, lab/cap-gpgpu 1, lab/w-gap-shaders 1
+no-reduced-motion       6  lab/craft-layout 2, lab/cap-a11y 1, lab/cap-kinetic 1, lab/cap-physics 1, lab/craft-3d 1
+reduced-motion          6  lab/craft-layout 2, lab/cap-a11y 1, lab/cap-kinetic 1, lab/cap-physics 1, lab/craft-3d 1
+black-shadow            6  lab/craft-layout 5, lab/craft-3d 1
+tabular-nums            4  lab/app-directions 2, lab/cap-kinetic 1, lab/w-site-mubinflow 1
+parallax                4  lab/cap-kinetic 3, lab/cap-depth 1
+modal-transition        3  apps/web 2, lab/w-gap-props 1
+scroll-lock             3  apps/web 2, lab/cap-domgl 1
+heavy-shadow            3  apps/web 1, lab/app-directions 1, lab/craft-3d 1
+gimmick-libs            3  lab/cap-gpgpu 3
+low-contrast            3  lab/cap-shaders 1, lab/craft-3d 1, lab/craft-layout 1
+bounce                  2  apps/web 1, lab/app-directions 1
+sparkle                 2  apps/web 2
+font-weights            2  lab/app-directions 1, lab/cap-layoutsys 1
+icon-stroke             2  lab/cap-shaders 1, lab/craft-3d 1
+pure-black              2  lab/cap-transitions 1, lab/w-effects-lift 1
+machine-words           2  lab/w-component-library 1, lab/w-gap-shaders 1
+text-underline          2  lab/w-component-library 2
+phone-format            2  lab/w-gap-mockups 2
+outline-none            2  lab/w-motion-email-visual 2
+frontend-secrets        1  apps/web 1
+form-fields             1  apps/web 1
+placeholder-label       1  apps/web 1
+elevation-levels        1  apps/web 1
+sticky-bars             1  lab/app-directions 1
+fixed-width             1  lab/app-directions 1
+escape-key              1  lab/cap-domgl 1
+fonts-max-two           1  lab/cap-kinetic 1
+font-families           1  lab/cap-kinetic 1
+gradient-text           1  lab/cap-kinetic 1
+neon-glow               1  lab/cap-physics 1
+blue-glow               1  lab/cap-physics 1
+currency-code           1  lab/w-component-library 1
+raw-markup              1  lab/w-component-library 1
+console-log             1  lab/w-gap-mockups 1
+crm-only                1  lab/w-site-mubinflow 1
+
+== 11. Ledger map
+org/ledger-map/4lc-4mx.json: 4rh, 4sm, 4sz, 4tj enforced (evidence: the
+tests above) and out of org/ledger-debt.json; 4sd, 4se, 4sf, 4sh, 4ta,
+4tb, 4tc, 4tn, 4tp, 4ts partial and 4tq, 4tr text only, each with
+'register: N of M items are code with a planted fault'. 4tl stays partial
+(no element has passed every check). tools/rules-register.mjs lists the
+rows; the ledger-map test is green.
+
+== 12. Full suite (pnpm install --frozen-lockfile, then
+node --import tsx --test tools/*.test.mjs)
+keen (origin/claude/keen-hawking-l3f8cw): 4243 tests, 8 fail
+branch:                                   4502 tests, 8 fail
+keen failures that stay failing on both (6):
+  4ic: no TikTok data purchase or Meta set-up step in the org
+  4me: no client-facing Arabic in code bypasses the gate
+  4me: the queued list is the one the queue document names
+  4td: the list holds only drafting, each with a ledger and why
+  4tr: every visual step is refused by the pre-make gate while making is paused, before any spend
+  planted: only claude-seat and ensure-references know seatWork
+fixed here by the merge or by my edits (2): 4nd: with the flag true the
+  seat caps do not apply; a reply under the cap is made, lean.
+new on the full run, then fixed and passing in isolation (2): 'a dry maker
+  plans from the concept and files no layout' (passes alone; it can be
+  order-dependent in the full run, rerun to confirm) and 'the repository
+  check passes with its named gaps only' (fixed: site-v2 named gaps for
+  bing-verify and brand-hub, which need the owner's Bing code and facts).
+Edits to others' files this round: check-ui-bans-more.test.mjs (adds my
+gates to its planted-fault table), website-makers.test.mjs (page fixture
+gets apple-touch-icon and og:image), rules-u08.test.mjs and org/gen-models
+.json (the register quotes ledger words), seo-geo fixture and standard
+(new gates), docs/standards/ui-bans-judge.md (regenerated).
+
+== 13. Whole-repository sweep (lead's wider scope; node tools/rules-register.mjs sweep)
+Scope: skills, agents, org, docs/standards, evals, packages/*/src and
+root *.md; not lab/, docs/briefs, docs/assessment, docs/benchmarks,
+docs/research (studies, W-POOL's), the ledger map and files already
+split per item (ui-bans*, seo-geo-bans, logo-bans, card-bans, LEDGER).
+A rule line says never/must/do not/ban/at most/at least/only when/refuses
+(code files: comment lines only). Rows: docs/rules-register/files.json
+(one per file) and lines.json (one per rule line, file and line, for
+agents, docs/standards, org/*.json, release-policy, taste library, judge-
+standards, */checklists). tools/rules-register-sweep.test.mjs fails when a
+file with a rule line has no row or a row's line has changed.
+                                      rows   rules    code  review
+skills/web-developer                   344    1988       0     344
+skills/generation-specialist           138     973       0     138
+skills/copywriter                      152     760       0     152
+skills/creative-director               152     750       0     152
+skills/seo-specialist                  119     719       0     119
+skills/ppc-specialist                  150     703       0     150
+skills/graphic-designer                146     691       0     146
+skills/compliance                       61     690       0      61
+docs/standards                         666     666     270     396
+skills/crm-email-specialist            103     614       0     103
+skills/quality-reviewer                130     597       0     130
+skills/social-media-manager            141     594       0     141
+skills/marketing-strategist            149     569       0     149
+skills/cro-specialist                  120     558       0     120
+skills/film-editor                     117     532       0     117
+skills/performance-lead                122     509       0     122
+skills/community-manager               104     482       0     104
+skills/motion-design                    73     482       0      73
+skills/business-kit-designer           110     480       0     110
+skills/account-manager                 114     451       0     114
+skills/managing-director               104     449       0     104
+skills/sound-designer                   76     446       0      76
+skills/arabic-editor                    94     445       0      94
+skills/marketing-analyst               101     445       0     101
+skills/logo-designer                    87     431       0      87
+other (363 dirs)                      6171   16386     548    5623
+TOTAL                                 9844   32410     818    9026
+check kinds in the sweep: code = a test names the org or standards file,
+or a test of the same package imports the source file; review = guidance
+to an agent (the door hands it over, reviewers judge) or a judging
+criterion (held judge, 4ts). Nothing in skills/ or agents/ is called code.
+
+== 14. Ledger rules by grade, named (node tools/rules-register.mjs gaps)
+text only (11): 3k 4t 4af 4ag 4bk 4co 4fg 4lr 4rc 4tq 4tr
+partial (53): 4c 4i 4v 4x 4ae 4aj 4ar 4bj 4bv 4by 4cc 4cg 4ev 4ez 4fe 4ft 4fy 4ga 4gc 4gt 4gx 4he 4hl 4kl 4mh 4nj 4nk 4nm 4nn 4nz 4oa 4qp 4qt 4qv 4qz 4re 4rf 4rg 4rl 4rn 4rp 4rs 4sd 4se 4sf 4sh 4ta 4tb 4tc 4tl 4tn 4tp 4ts
+missing (49): 4qh 4qm 4qn 4qo 4qu 4rd 4rj 4rk 4ro 4rr 4ru 4rv 4rw 4ry 4sa 4sb 4sc 4sg 4si 4sj 4sk 4sl 4sn 4so 4sp 4sq 4ss 4st 4su 4sv 4sw 4sx 4sy 4te 4tf 4tg 4th 4ti 4tk 4tm 4to 4tt 4tu 4tv 4tw 4tx 4ty 4tz 4ua
+n/a: 106 ledger rows (facts and superseded entries) are in the register
+with check n/a and their reason; see org/rules-register.json.
+
+== 15. kinds
+Every row in the three files has kinds: all, all-but:<service> or a list
+of W-POOL's six services (website, logo-and-identity, social-content,
+seo-geo, social-campaigns, ugc-photo-video); tools/lib/rules-kinds.mjs
+(expandKinds reads it back).
+
+== 16. broken-image fix
+A root-absolute address is also looked for under the folder's public/
+(lab/cap-a11y now gives 0); planted tests for served and truly missing.
+
+== 17. Full suite after the sweep (node --import tsx --test tools/*.test.mjs)
+keen 4243 tests / 8 fail; branch 4510 / 8 fail before the last fix, then
+no-carbon.test.mjs allows org/rules-register.json (its n/a rows quote
+superseded ledger entries). New against keen after that: only 'a dry maker
+plans from the concept and files no layout' (passes alone; order-dependent
+in the full run, same as before; please rerun).
+
+== 18. Round 4: ui-bans to zero on the merged tree (keen merged in)
+Result: node tools/check-ui-bans.mjs -> ui-bans: 1170 files, 0 breaches,
+0 new, 0 stale; org/ui-bans-baseline.json is empty (files: {}).
+Before this round the register's gates found 752 breaches on keen:
+  lab/ 710 in 26 folders, apps/web 42 (packages, skills, templates: 0
+  in the scanned roots lab/ and apps/).
+1. lab/ is exempt from the register's gates only, by kind 'lab-study' in
+   org/ui-bans-fixtures.json (a folder, a reason each; W-K5's own gates
+   still run there; tools/ui-bans-fixtures.test.mjs plants both ways):
+   26 folders, listed with their reasons in that file: cap-aiux,
+   cap-a11y, cap-blender, cap-camera, cap-depth, cap-domgl, cap-gpgpu,
+   cap-kinetic, cap-layoutsys, cap-perf, cap-physics, cap-scrollseq,
+   cap-shaders, cap-transitions (capability studies of one technique),
+   craft-layout, craft-3d (craft studies), app-directions (directions
+   for the owner to choose from; the app is apps/web), w-brand-beat,
+   w-component-library, w-domain-connect, w-editor, w-gap-props,
+   w-gap-shaders, w-motion-email-visual, w-site-mubinflow, w-adjust-
+   guide (worker studies and runs, never shipped).
+2. Gate false positives fixed, each with a planted test: share-meta (a
+   page that sets no canonical, og:title or icon is not asked), bounce
+   (a live-state pulse that stops under reduced motion is allowed),
+   frontend-secrets (run scripts are not shipped), select-arrow,
+   placeholder-label, hover-state, modal-transition, bidi-isolate (a
+   .tsx source holds both languages as data), scroll-lock (a body
+   overflow set in script, aria-modal only), form-fields (sign-up and
+   lead forms only), img-size (tailwind aspect-), accent-count (status
+   colours), elevation-levels (hairline rings are not elevations).
+3. Product fixes in apps/web (real): progress bars use scaleX, not
+   width, and not transition-all (client/setup, signup/study); a stock
+   shadow-lg replaced by a soft tinted one (bell); the blur glow blobs
+   removed (auth-frame x2, home-hero); the Sparkles icon replaced by
+   Layers (home-hero); ::selection added and the warm greys #e7e4dc,
+   #f3f1ea, #f1efe9 made cool in offline.html only; text-wrap: balance on headings (app-tokens);
+   top-edge line on the owner glass and a hover state on owner buttons
+   (owner-theme). apps/web vitest on the four files that touch them: 67
+   passed.
+4. Merge with keen: ledger-debt.json and ui-bans-baseline.json taken from
+   keen (my four lifts removed again), ui-bans-judge.md regenerated.
+5. W-N4's card gates are on keen: 54 card rows now name card:layout,
+   card:text, card:pair (tools/lib/card-bans.mjs); no card row is planned.
+   Register: node tools/rules-register.mjs status -> 1241 rows, code 749,
+   planned 7 (logo, no gate), pre-make 18 (+2 planned), review 358, n/a 107.
+6. One look decision for the owner (LEDGER 4ei): the app's theme block in
+   globals.css mixes warm paper greys with cool ink greys (item 53). The look
+   is pinned (rules-u06 4ei), so I did not change it; the file carries a
+   visible exception on its first line (ui-bans-allow: mixed-greys) until the
+   owner decides. Everything else in apps/web is fixed.
+7. Full suite, same method as before, against a fresh keen run: keen 4412
+   tests / 37 fail; branch 4688 / 40 fail. New against keen: 3, of which
+   one was my own build output (apps/web/.next from a vitest run, deleted;
+   pre-make test passes), one was the pinned look (fixed as in 6), and one
+   is 'a dry maker plans from the concept and files no layout' (passes alone;
+   order-dependent in the full run, same on every round). The other 37
+   failures are keen's own (they also fail on keen).

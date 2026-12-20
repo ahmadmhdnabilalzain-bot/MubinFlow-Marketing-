@@ -7764,3 +7764,24 @@ The owner's words are in
   it), and the ledger holds only rules in force; the lead's technical
   readings and history move out of it to docs/. The owner's own words
   are never changed.
+- **4ui** (2026-12-20) Owner, on spend caps: "Don't put any cap on
+  anything now. Anything we're doing now here in Claude sessions ...
+  Don't put caps, because in many cases I've realized that an
+  interruption happened because of a cap, and then we repeat the same
+  thing, so we burn the money twice. So instead, you don't put a cap,
+  you monitor how much it costed, and you just logically estimate, is
+  it normal, is it more than what's expected, why, if it's more, what
+  happened." Rule: no spend cap stops or refuses a Claude model call
+  (no brief cap, no per-call or per-job budget that aborts a call).
+  Every Claude call logs its expected and actual cost; a call above
+  its expected cost is flagged with the reason. Other vendors' APIs
+  are not covered by this entry.
+- **4uj** (2026-12-20) Owner, on the social media order: "our app is
+  purely chat ... what I want people to feel when they use our app,
+  the same way I feel when I talk to you here ... I talk, I share
+  attachment, I get feedback, it's interactive communication ... for
+  social media, you will need to propose to me what is the most
+  suitable workflow." Rule: every client service runs as a chat
+  conversation (talk, attachments, feedback, interactive), not forms;
+  the social media workflow is proposed by the lead for the owner's
+  approval.
