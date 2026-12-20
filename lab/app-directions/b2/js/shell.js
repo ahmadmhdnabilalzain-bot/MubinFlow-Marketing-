@@ -96,12 +96,12 @@
     });
   }
   function chrome() {
-    var sw = bar.querySelector('.sw');
+    var sw = document.querySelector('.sw');
     sw.querySelectorAll('button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.l === lang);
     });
-    bar.querySelector('.avatar').textContent = lang === 'ar' ? 'م' : 'M';
-    bar.querySelectorAll('[data-k]').forEach(function (n) {
+    document.querySelector('.avatar').textContent = lang === 'ar' ? 'م' : 'M';
+    document.querySelectorAll('[data-k]').forEach(function (n) {
       n.textContent = MF.t(n.dataset.k);
     });
     MF.follow(sw.querySelector('.thumb'), sw, sw.querySelector(
@@ -130,6 +130,8 @@
   function show(name, same) {
     var fn = routes[name] || routes.home;
     cur = routes[name] ? name : 'home';
+    var hb = document.querySelector('.bar');
+    if (hb && hb.parentNode !== bar) bar.prepend(hb);
     view.innerHTML = '';
     view.scrollTop = 0;
     var root = document.createElement('div');
