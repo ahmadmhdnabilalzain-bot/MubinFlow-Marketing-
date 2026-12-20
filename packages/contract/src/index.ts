@@ -2,6 +2,7 @@
 // Do not edit: run `pnpm gen` instead.
 export * from "./primitives";
 export * from "./marketing-ad-spend";
+export * from "./marketing-ads-form";
 export * from "./marketing-alternatives";
 export * from "./marketing-arabic-variety";
 export * from "./marketing-art-access-checklist";

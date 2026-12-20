@@ -1,0 +1,25 @@
+{
+  "unit": "FIX-SCOPE-TEXT",
+  "branch": "claude/fix-scope-text",
+  "sha": "4fb2595d",
+  "date": "2026-12-20",
+  "ledger": [
+    "4fq",
+    "4kg",
+    "4tx",
+    "4un",
+    "4uo",
+    "4ut"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/fix-scope-text-tests.txt"
+    }
+  ],
+  "live": "docs/verification/fix-scope-text.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}

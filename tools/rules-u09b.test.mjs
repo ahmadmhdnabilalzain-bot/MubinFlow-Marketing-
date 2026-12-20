@@ -98,11 +98,14 @@ test('4gb: the engine holds the owner days: 3 accept, 5 deliver, 3 client',
 test('4gb: the chat and clock tests pass (real vitest run)', () => {
   const env = { ...process.env };
   delete env.NODE_TEST_CONTEXT;
+  env.NO_COLOR = '1'; // CI sets FORCE_COLOR, which colours the summary
+  delete env.FORCE_COLOR;
   const r = spawnSync('npx', ['vitest', 'run', 'tests/marketing/ugc-4gb'
     + '.test.ts', 'tests/marketing/ugc-rules.test.ts'],
   { cwd: 'packages/engine', encoding: 'utf8', env, timeout: 280_000 });
   assert.equal(r.status, 0, (r.stdout + r.stderr).slice(-600));
-  assert.match(r.stdout + r.stderr, /Tests\s+\d+ passed/);
+  const plain = (r.stdout + r.stderr).replace(/\x1b\[[0-9;]*m/g, '');
+  assert.match(plain, /Tests\s+\d+ passed/);
   const src = read('packages/engine/tests/marketing/ugc-4gb.test.ts');
   for (const n of ['hides a phone number', 'refunds in full after 3 days',
     'a silent client loses the slot', 'one reshoot']) {

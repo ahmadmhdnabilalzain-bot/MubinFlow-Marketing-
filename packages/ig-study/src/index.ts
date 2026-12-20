@@ -14,3 +14,4 @@ export * from "./direction";
 export * from "./compare";
 export { readBeats, tempo, onsetStrength, beatGrid, cutsOnBeat }
   from "./beats";
+export * from "./profile-report";

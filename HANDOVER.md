@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T16:35Z
+Updated: 2026-12-20T17:03Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -38,9 +38,17 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   gu-social-form, gu-ads-x-pinterest, gu-soc-guard. Audit checks
   1, 2, 4, 5, 6 and 7 at 0. Row edits queued in
   docs/briefs/attachments/gap-row-edits.md.
-- Running now (16:40), cloud sub-sessions: W-CI-GREEN, FIX-REACH,
-  FIX-CUTS, gu-ads-form, gu-brief-chat, gu-ads-tiktok,
-  gu-profile-study, gu-ads-snap-linkedin; in-session: fix-allow-06.
+- Merged 16:50: gu-ads-tiktok, gu-brief-chat, gu-profile-study,
+  gu-ads-snap-linkedin, fix-allow-06 (audit check 3 now 0: all
+  checks 1 to 7 at 0). Owner lifted review and judge for pool exams
+  only (4va); maker, reviewer and judge share one pool (4vc); caching
+  guarded (4vb).
+- Merged 16:55: w-ci-green, gu-ads-form, fix-rows-1 (gaps 47 to 37
+  open), fix-integ-1. check:a red only on 2 ui-bans in
+  start/social/page.tsx (gu-soc-wire fixes); PR #66 quick red on
+  the same. pool-map-3b passes.
+- Running now (16:55), cloud: FIX-REACH, FIX-CUTS, W-EXAM-LIFT,
+  W-CACHE-GUARD, gu-soc-wire, FIX-SPLITS, gu-ads-machine.
   Next wave after gu-ads-form: gu-ads-machine.
   16:20: the lead-edit guard (4bw) wrongly blocked claude/gu-* and
   claude/fix-* workers; widened in 475bc1fa8, workers told to merge

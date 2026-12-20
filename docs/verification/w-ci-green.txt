@@ -1,0 +1,60 @@
+filed: 2026-12-20
+W-CI-GREEN report (branch claude/w-ci-green)
+
+Items
+1. gen-models 4pa/4pc: pool-audit-owner.mjs added to the existing
+   exemptions in org/gen-models.json (detects banned generators, makes
+   none). tools/gen-models.test.mjs: 8 pass, 0 fail.
+2. option-keep 4nz: pickHost (tools/pick-host.mjs) exempt in
+   org/option-sites.json, reason: lead's host pick, no option shown.
+   12 pass, 0 fail.
+3. reference-consumers 4ny: social-briefing-ask.mjs doorAsk listed as
+   exempt (words with a client; no visual piece made or judged). The
+   tool scan ignored the exempt list (only services honoured it), so
+   tools/lib/reference-consumers.mjs now adds exempt paths to the
+   accounted set; an unlisted paid tool still fails (planted-fault
+   tests pass). 8 pass, 0 fail. JUDGEMENT CALL: the alternative was a
+   consumer entry plus an ensureReferences call inside doorAsk, a
+   runtime change to the live briefing path; lead may prefer that.
+4. rules-4up 4uq: the test already used git; CI's shallow clone gave
+   every brief the boundary date. check.yml quick job now uses
+   fetch-depth: 0; on a shallow clone the test uses
+   tools/lib/briefs-before-4uq.json (156 briefs added before the
+   rule). Proved on a --depth 1 clone: 4 pass. Old briefs untouched.
+5. rules-u09b 4gb: NO_COLOR=1, FORCE_COLOR removed, ANSI stripped before
+   matching. Ran with FORCE_COLOR=1 set: 9 pass, 0 fail.
+6. Browser tests: playwright 1.63.0 (same as playwright-core) added as
+   a root dev dependency, lockfile updated (pnpm install
+   --frozen-lockfile ok). check.yml: step `pnpm exec playwright install
+   --with-deps chromium`, then MARKETING_SITE_CHROMIUM is set to
+   chromium.executablePath() via GITHUB_ENV (findChromium only knows
+   /opt/pw-browsers and that variable). browser-fn + page-clip: 9 pass
+   locally (Chromium at /opt/pw-browsers). The CI install step itself
+   is untested here: only a CI run will prove it.
+7. done-gate: ten records in org/acceptance (w-fresh, w-paud, w-contra,
+   w-study, w-paudit, w-merge-soc, fix-scope-text, w-cache, w-lean,
+   w-tidy), sha = head of origin/claude/<id>, all ancestors of the
+   integration branch. Test runs filed as summaries in
+   org/acceptance/runs/<id>-tests.txt (full TAP lines tripped the
+   rules-register sweep). `node tools/done-gate.mjs`: ok;
+   done-gate.test.mjs: 15 pass.
+   Notes: no briefs exist for W-PAUD, W-CONTRA, W-STUDY, so their
+   ledger ids come from their commit messages (W-PAUD 4tz 4uh;
+   W-CONTRA 4qr 4un 4uo; W-STUDY 4un 4uo 4kl): lead to confirm.
+   fix-scope-text's run excludes tools/pool-map-3b.test.mjs (FIX-MAP's)
+   and says so in its cmd line.
+8. pool-map-3b test 5: not touched.
+
+Generated files regenerated, not hand-edited (conflict risk if other
+units regenerate too: re-run these after merging):
+ org/knowledge-pool.json (node tools/build-pool.mjs),
+ docs/rules-register/lines.json (node tools/rules-register.mjs build).
+
+Totals (this machine, after the last commit)
+ check:a: exit 0.
+ check:b: npm test 5021 tests, 5019 pass, 1 fail (pool-map-3b "5:
+  app-design leaves the rules", FIX-MAP's). Because that fails,
+  `npm test` stops before `validate`; run separately: validate 58
+  validated, 0 failed. test:packs: 639 tests, 635 pass, 0 fail.
+ gen:check: exit 0. typecheck: exit 0.
+ node tools/check-lines.mjs: ok.

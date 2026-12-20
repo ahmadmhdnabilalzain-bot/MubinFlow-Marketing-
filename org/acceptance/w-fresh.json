@@ -1,0 +1,24 @@
+{
+  "unit": "W-FRESH",
+  "branch": "claude/w-fresh",
+  "sha": "b2b711e4",
+  "date": "2026-12-20",
+  "ledger": [
+    "4kg",
+    "4lc",
+    "4up",
+    "4uw",
+    "4ux"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/w-fresh-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-fresh.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}

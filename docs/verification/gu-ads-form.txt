@@ -1,0 +1,50 @@
+gu-ads-form live proof (CAM-03), 2026-12-20
+Run: the real server action `saveAdsForm`
+(apps/web/src/app/start/ads/actions.ts) over the production host's
+database (host-prod `buildHost` on an in-process PostgreSQL, table
+`host_kv`, area `ads-form`) and the real store
+(packages/host-prod/src/ads-form.ts). Only the sign-in seat and the
+redirect are stood in. A made-up client and order; no real account, no
+price, no person contacted.
+Form sent: order ord-live-1; Meta (account act_2002) and TikTok (no
+account); goal enquiries; Dubai and Sharjah; Emirati Arabic and
+English; budget typed "6,000"; package left open.
+
+ACTION -> REDIRECT /start/ads?order=ord-live-1&saved=1
+ORDERS ["ord-live-1"]
+RECORD {
+ "order": "ord-live-1",
+ "client": "kestrel-bakery",
+ "savedAt": "2026-12-07T09:00:00.000Z",
+ "platforms": [
+  {
+   "platform": "meta",
+   "adAccount": "act_2002"
+  },
+  {
+   "platform": "tiktok",
+   "adAccount": null
+  }
+ ],
+ "goal": "enquiries",
+ "emirates": [
+  "dubai",
+  "sharjah"
+ ],
+ "languages": [
+  "emirati-arabic",
+  "english"
+ ],
+ "adBudget": {
+  "monthlyAed": 6000,
+  "paidTo": "platforms"
+ },
+ "package": {
+  "tier": null,
+  "price": null
+ }
+}
+DB ROWS [{"area":"ads-form","key":"ord-live-1"}]
+
+Reads: the ad budget is the client's own (paidTo platforms); the
+package slot has price null; one row for the order.
