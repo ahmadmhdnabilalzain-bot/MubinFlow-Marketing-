@@ -1,0 +1,25 @@
+W-G4 (LEDGER 4tc), commit after 742f9651
+
+$ node --test tools/build-vitals.test.mjs
+# pass 4
+# fail 0
+$ node --test tools/answer-block.test.mjs
+# pass 6
+# fail 0
+$ node --test tools/seo-plan-rules.test.mjs
+# pass 5
+# fail 0
+$ node --test tools/website-makers.test.mjs
+# pass 14
+# fail 0
+$ node --test tools/model-door.test.mjs
+# pass 38
+# fail 0
+$ node --test tools/order-wiring.test.mjs
+# pass 12
+# fail 0
+$ node --test tools/delivery-cli.test.mjs
+# pass 4
+# fail 0
+
+Gaps: Lighthouse is not a repo dependency: set LIGHTHOUSE_BIN on the build machine. 4tp pre-make.mjs does not exist yet: seoPlanFaults is ready with proposed field names. No live run: the order is held at website-concept.

@@ -14,6 +14,7 @@ import { stateOf } from './lib/website-state.mjs';
 import { conceptFingerprint } from './lib/step-loop.mjs';
 import { confirmedReadBack } from './lib/readback-testkit.mjs';
 import { jobDir, readUsage, spentUsd, writeCap } from './lib/usage.mjs';
+import { testPayment } from './lib/social-order-pay.mjs';
 
 const dir = path.resolve(process.argv[2] ?? 'scratch-makers');
 const live = process.argv.includes('--live');
@@ -43,7 +44,8 @@ o.records.push(rec('website-concept', 'make'),
 o.signed.push('website-concept', 'concept-preview');
 o.ownerGo = true;
 // scratch only: a recorded payment so the pay-first hold (4re) opens
-o.payments = [{ order: o.orderId, paid: true, scratch: true }];
+o.payments = [testPayment({ client: o.client ?? 'scratch',
+  order: o.orderId, amount: 100, id: 'makers-live' })];
 o.scratch = 'a scratch copy for the maker live run; never a client order';
 fs.writeFileSync(file, `${JSON.stringify(o, null, 2)}\n`);
 // 4sr: a signed-intake order waits for the client's read-back

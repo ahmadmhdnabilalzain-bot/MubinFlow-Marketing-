@@ -185,3 +185,13 @@ test('the baseline round-trips with short lines', () => {
     assert.ok(l.length <= 80);
   }
 });
+
+test('a minified page is scanned, not skipped', () => {
+  const pad = '<p>x</p>'.repeat(400);
+  const mini = `<html><body>${pad}<svg width="400" height="300">`
+    + `<g/></svg>${pad}</body></html>`;
+  assert.ok(!mini.includes('\n') && mini.length > 2000);
+  has('a.html', mini, 'svg-art');
+  const css = '.a{color:red}'.repeat(300) + 'x{background:#000}';
+  has('a.css', css, 'pure-black');
+});

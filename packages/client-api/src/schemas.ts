@@ -223,21 +223,6 @@ export const PickBody = z.strictObject({
   comments: z.string().trim().max(600).optional(),
 });
 
-/** What the owner confirms on a website order (LEDGER 4te): the brief
- * waiting for the typed word, then the read-back page. */
-export const OwnerConfirm = z.strictObject({
-  order: z.string(),
-  next: z.enum(["sign-brief", "confirm-readback", "readback-pending",
-    "none"]),
-  brief: z.nullable(z.strictObject({ version: z.number().int(),
-    since: z.string() })),
-  readBack: z.nullable(z.strictObject({ status: z.string(),
-    lang: z.enum(["en", "ar"]), en: z.string(), ar: z.string() })),
-});
-export type OwnerConfirm = z.infer<typeof OwnerConfirm>;
-export const ConfirmBody = z.strictObject({
-  word: z.string().trim().min(1).max(80) });
-
 /** The confirmed brief, read back in plain words (LEDGER 4qp). */
 export const Brief = z.strictObject({
   state: z.enum(["none", "drafting", "ready", "approved"]),
