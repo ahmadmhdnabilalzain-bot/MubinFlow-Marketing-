@@ -8272,3 +8272,37 @@ The owner's words are in
   that the product integrates with AI tools; everywhere else on the
   site "smart" stays (4kl). The word never describes our agency's
   own work to clients.
+- **4tp** (2026-12-20) Owner, on 4tn: "but the agent shouldnt even
+  generate them because there are guideliness. what is point if they
+  generate non accepted content and waste tokens and time while that
+  will be rejected anyway in the quality review". Rule: guidelines
+  are checked before making, not after. Every make tool first runs a
+  pre-make gate on the plan (kind, made-by path, inputs, prompt): a
+  plan that breaks a guideline is refused before any model, picture
+  or render call is made, and no tokens or money are spent on it.
+  Banned paths (code-drawn 3D shapes, raw model calls, stock, rival
+  inputs) are not offered by the tools at all. A worker's plan for a
+  new kind is checked the same way before its first batch.
+- **4tq** (2026-12-20) Owner: "the whole point of the quality review
+  part with the creative director who is on opus is to reach
+  "perfection" instead of "fine or good"". Rule: the creative
+  director's review (Opus seat) holds every piece to perfection; work
+  that is only fine or good is returned with what to change, and it
+  never counts as passed. Workers and makers aim at that bar from the
+  first batch; "ready to judge" is not "done".
+- **4tr** (2026-12-20) Owner: "but none of the stuff generated so
+  far before i comment even qualify for "good" they are abosulety
+  garbage". Rule: no visual made so far counts as accepted or as
+  "good"; workers and the lead do not call visual work good. All
+  visual making (library elements, app directions, site and logo
+  pictures) stops until the 4tp pre-make gate and the creative
+  director's perfection review (4tq) are wired into the make path;
+  until then workers build only the gate, the review path and its
+  rubric. Making resumes one pilot at a time, shown to the owner.
+- **4ts** (2026-12-20) Owner, on whether the creative director's
+  review may run now: "i dont want the judgement now. our code is
+  clearly full of bugs. there is no point to activate judgement".
+  Rule: the judging hold (4sm) stays, the creative director's review
+  included. The priority is bugs: every worker's unit is fixing
+  failures and wiring, proved by tests and live runs, until the full
+  check is green. Visual making stays paused (4tr).

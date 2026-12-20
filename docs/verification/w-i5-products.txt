@@ -37,3 +37,9 @@ open items:
  - legal-text
 product-text: gone (answered). legal-text: kept as the standing rule item (language-only re-edit; substance change stops for the managing director). horizonx.so listed as the main benchmark.
 Awaiting the owner's typed word to sign v6; read-back after.
+
+# Owner sign path (LEDGER 4te), 2026-12-20T07:10Z
+Screen: /client/orders/<order id> (here /client/orders/mubinflow-ae-site), signed in as the client's owner. Step 1: card 'Confirm what we will build' shows 'Your brief, version 6' + field 'Your confirming word' + button 'Sign the brief'. Step 2 (after the read-back page is remade): the page text + 'Confirm this page'.
+API: GET /orders/{id}/confirm, POST /orders/{id}/confirm/brief, POST /orders/{id}/confirm/readback (body {word}); docs/api/client-v1.json regenerated.
+Order file the app reads: MARKETING_ORDERS_DIR/<client>/order.json (the same folder filesIn() gives the runner); env MARKETING_REPO_ROOT (default ../..).
+Local run (apps/web/tests/e2e/order-confirm.test.ts, next dev + Chromium, 2 passed): brief v6 shown on a COPY of the order; wrong word -> 'Nothing was signed'; right word on the copy -> 'We are writing the page'. Screenshots: docs/screens/order-confirm/*.png. The live order is untouched: awaiting client-brief v6.

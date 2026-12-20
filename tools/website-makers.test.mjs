@@ -248,3 +248,28 @@ test('the build maker runs the ui bans: a drawn svg is repaired once',
       'utf8');
     assert.ok(!/<svg/.test(kept));
   });
+
+test('4tc: the build maker gives every build the technical layer', async () => {
+  const ask = async () => ({ text: PAGE, costUsd: 0.1, model: 'm' });
+  const f = put(base({ spend: { cap: 3 }, ...PAID }));
+  const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const m = makersFor({ live: true, ask, clip: async () => [],
+    origin: 'https://example.test', now: '2026-12-20' })['website-build'];
+  const rec = (await m({ order, file: f, jobNumber: 'j' })).records[0];
+  const built = path.resolve(path.dirname(f), rec.buildDir);
+  assert.equal(rec.origin, 'https://example.test');
+  for (const n of ['robots.txt', 'sitemap.xml', 'llms.txt',
+    'llms-full.txt', '404.html']) {
+    assert.ok(fs.existsSync(path.join(built, n)), n);
+  }
+  const html = fs.readFileSync(path.join(built, 'index.html'), 'utf8');
+  assert.match(html, /property="og:title"/);
+  assert.match(html, /name="twitter:card"/);
+  assert.match(html, /application\/ld\+json/);
+  assert.match(html, /rel="canonical"/);
+  // no address on the order: filed without the layer, so the gate refuses
+  const none = makersFor({ live: true, ask, clip: async () => [] })[
+    'website-build'];
+  const r2 = (await none({ order, file: f, jobNumber: 'j' })).records[0];
+  assert.match(r2.layer.skipped, /no site address/);
+});

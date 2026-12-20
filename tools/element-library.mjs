@@ -4,15 +4,16 @@
 // Prints passed against target for each kind, and what exists in code
 // (counted, not checked). Exit 0: the gap is tracked in
 // org/ledger-debt.json (4tl), not by a red test.
-import { catalogue, standing } from './lib/element-library.mjs';
+import { catalogue, existing, standing } from './lib/element-library.mjs';
 
 const pad = (v, n) => String(v).padStart(n);
 
-export function statusLines(cat = catalogue(), rows = standing(cat)) {
+export function statusLines(cat = catalogue(), rows = standing(cat),
+  have = {}) {
   const out = ['kind              theirs  exists  passed  target  short'];
   for (const k of cat.kinds) {
     const s = rows.find((r) => r.id === k.id);
-    out.push(`${k.id.padEnd(16)} ${pad(k.theirs, 7)} ${pad(k.existing, 7)}`
+    out.push(`${k.id.padEnd(16)} ${pad(k.theirs, 7)} ${pad(have[k.id] ?? 0, 7)}`
       + ` ${pad(s.passed, 7)} ${pad(k.target, 7)} ${pad(
         Math.max(0, k.target - s.passed), 6)}`);
   }
@@ -26,5 +27,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     console.error('usage: node tools/element-library.mjs status');
     process.exit(2);
   }
-  console.log(statusLines().join('\n'));
+  const cat = catalogue();
+  console.log(statusLines(cat, standing(cat), await existing(cat))
+    .join('\n'));
 }

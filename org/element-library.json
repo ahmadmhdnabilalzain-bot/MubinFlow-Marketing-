@@ -15,8 +15,7 @@
    "target": 400,
    "madeBy": "code in packages/ui-library; no hand-drawn svg art",
    "unit": "LIB-2a LIB-2b LIB-2c",
-   "records": "org/element-library/ui-elements.json",
-   "existing": 51
+   "records": "org/element-library/ui-elements.json"
   },
   {
    "id": "shaders",
@@ -26,8 +25,7 @@
    "target": 300,
    "madeBy": "GLSL in packages/shader-library under the WebGL budget",
    "unit": "LIB-1",
-   "records": "org/element-library/shaders.json",
-   "existing": 251
+   "records": "org/element-library/shaders.json"
   },
   {
    "id": "image-looks",
@@ -37,8 +35,7 @@
    "target": 100,
    "madeBy": "packages/image-effects engines on gateway sources",
    "unit": "LIB-6",
-   "records": "org/element-library/image-looks.json",
-   "existing": 84
+   "records": "org/element-library/image-looks.json"
   },
   {
    "id": "cursors",
@@ -48,8 +45,7 @@
    "target": 50,
    "madeBy": "packages/cursor-library",
    "unit": "LIB-7",
-   "records": "org/element-library/cursors.json",
-   "existing": 41
+   "records": "org/element-library/cursors.json"
   },
   {
    "id": "logo-marks",
@@ -59,8 +55,7 @@
    "target": 90,
    "madeBy": "packages/logo-library with the logo service gates",
    "unit": "LIB-9",
-   "records": "org/element-library/logo-marks.json",
-   "existing": 75
+   "records": "org/element-library/logo-marks.json"
   },
   {
    "id": "icons",
@@ -70,8 +65,7 @@
    "target": 20,
    "madeBy": "icon sets under the svg and emoji bans",
    "unit": "LIB-8",
-   "records": "org/element-library/icons.json",
-   "existing": 1
+   "records": "org/element-library/icons.json"
   },
   {
    "id": "mockups",
@@ -81,8 +75,7 @@
    "target": 60,
    "madeBy": "packages/mockup-studio with Blender scenes",
    "unit": "LIB-5",
-   "records": "org/element-library/mockups.json",
-   "existing": 46
+   "records": "org/element-library/mockups.json"
   },
   {
    "id": "models-3d",
@@ -92,8 +85,7 @@
    "target": 600,
    "madeBy": "Blender engine and tools/lib/asset-3d pipeline, glb",
    "unit": "LIB-3a LIB-3b LIB-3c",
-   "records": "org/element-library/models-3d.json",
-   "existing": 31
+   "records": "org/element-library/models-3d.json"
   },
   {
    "id": "environments-3d",
@@ -103,8 +95,7 @@
    "target": 40,
    "madeBy": "tools/lib/asset-3d envs and scene-kit terrain",
    "unit": "LIB-4",
-   "records": "org/element-library/environments-3d.json",
-   "existing": 5
+   "records": "org/element-library/environments-3d.json"
   },
   {
    "id": "sounds",
@@ -114,8 +105,7 @@
    "target": 5000,
    "madeBy": "the gateway sound model only; staged",
    "unit": "LIB-12",
-   "records": "org/element-library/sounds.json",
-   "existing": 154
+   "records": "org/element-library/sounds.json"
   },
   {
    "id": "svg-to-3d",
@@ -126,12 +116,11 @@
    "madeBy": "one maker turning a client mark into a lit 3D object",
    "unit": "LIB-10",
    "records": "org/element-library/svg-to-3d.json",
-   "single": true,
-   "existing": 0
+   "single": true
   }
  ],
- "existingNote": [
-  "Counted from source on 20 December 2026;",
-  "not checked, so not passed."
+ "existingRule": [
+  "existing is computed, not stored: the source scan",
+  "plus the records of each kind (tools/lib/element-library.mjs)."
  ]
 }
