@@ -30,3 +30,12 @@ export {
   changeSetOf, packFiles as searchPackFiles, setProblems as searchSetProblems,
   type ChangeSet,
 } from "./search-set";
+export { socialOrderJobs } from "./social-order";
+export {
+  confirmSocialBrief, markSocialPaid, openSocialOrder, recordSocialAct,
+  recordsPorts, socialOrdersOf, socialPieces, socialPieceView,
+  type FactsRecord, type SocialSeams,
+} from "./social-order-store";
+export type {
+  ClientAct, PieceState, SocialFacts, SocialOrderPorts, SocialPiece,
+} from "./social-order-types";

@@ -68,6 +68,7 @@ export interface SocialOrderPorts {
   settle(client: string, order: string, act: string): Promise<void>;
   /** Builds and keeps the package: zip, guide, hash. */
   deliver(client: string, order: string, pieces: SocialPiece[],
-    at: string): Promise<{ ok: true; ref: string; sha256: string }
+    at: string): Promise<{ ok: true; ref: string; sha256: string;
+    bytes?: number }
     | { ok: false; message: string }>;
 }

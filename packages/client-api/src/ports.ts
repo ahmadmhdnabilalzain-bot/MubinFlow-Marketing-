@@ -24,8 +24,9 @@ export type HistoryRow = { at: string; kind: string };
 
 export type ThreadRow = { id: string; at: string;
   kind: "intake" | "adjust" | "delivery" | "reminder" | "site-live"
-  | "site-waiting"; from: "agent" | "you" | "system";
+  | "site-waiting" | "piece" | "notice"; from: "agent" | "you" | "system";
   text: { en: string; ar: string }; job: string | null; unread: boolean;
+  link: string | null;
   download: { job: string; version: number; name: string; bytes: number;
     sha256: string; url: string } | null };
 

@@ -11,6 +11,8 @@ import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
 import { buildThread, unreadOf, type ThreadEntry, type ThreadInput }
   from "../../lib/thread";
+import { socialDeliveries, serviceMessages, socialDelivery }
+  from "../social-view";
 import { readZip } from "../zip-store";
 import { no, seatFor, yes, type Result } from "./common";
 import { jobAct } from "./mine-job";
@@ -41,8 +43,11 @@ Promise<{ own: To; all: To[] }> {
 
 /** One inbox item for each message, made once (the key repeats), so a
  * message is unread until the client opens the thread. */
+type Said = Pick<MarketingClientMessage, "id" | "jobNumber" | "reason"
+  | "text" | "delivery" | "at" | "direction"> & { link?: string };
+
 async function messagesOf(k: HostKit, client: string, to: To,
-  all: MarketingClientMessage[]) {
+  all: Said[]) {
   const out: ThreadInput["messages"] = [], marks: Mark[] = [];
   for (const m of all.filter((x) => !x.id.endsWith("/sent"))) {
     let read = m.direction === "in";
@@ -57,7 +62,8 @@ async function messagesOf(k: HostKit, client: string, to: To,
     }
     out.push({ id: m.id, job: m.jobNumber, reason: m.reason,
       text: m.text, delivery: m.delivery, at: m.at,
-      direction: m.direction, read });
+      direction: m.direction, read,
+      ...(m.link ? { link: m.link } : {}) });
   }
   return { out, marks };
 }
@@ -103,14 +109,22 @@ async function gather(k: HostKit, seat: Seat, client: string) {
     if (a.ok) adjust.push({ job, turns: a.record.turns,
       open: await adjustOpen(k, client, job) });
   }
-  const m = await messagesOf(k, client, a.own, msgs.ok
-    ? msgs.records.map((x) => x.record) : []);
+  const svc = (await serviceMessages(client)).map((x): Said => ({
+    id: `svc/${x.key}`, reason: x.key.endsWith("/delivery") ? "delivery"
+      : x.kind, text: { en: x.en, ar: x.ar }, at: x.at,
+    direction: "out", ...(x.link ? { link: x.link } : {}),
+    ...(x.key.endsWith("/delivery") ? { delivery: `${x.key.split("/")[1]
+      }/v1` } : {}) }));
+  const m = await messagesOf(k, client, a.own, [...(msgs.ok
+    ? msgs.records.map((x) => x.record) : []), ...svc]);
   const n = await noticesOf(k, client, a.all, numbers);
   const input: ThreadInput = { intake: chat.ok ? { status:
     chat.record.status, turns: chat.record.turns } : null, adjust,
-  messages: m.out, notices: n.out, deliveries: dels.ok
+  messages: m.out, notices: n.out, deliveries: [...(dels.ok
     ? dels.records.map((d) => ({ ...d.record, job: d.record.jobNumber }))
-    : [] };
+    : []), ...(await socialDeliveries(client)).map((d) => ({
+    job: d.order, version: 1, name: d.name, bytes: d.bytes,
+    sha256: d.sha256 }))] };
   return { input, chat: chat.ok ? chat.record : null, numbers,
     marks: [...m.marks, ...n.marks] };
 }
@@ -165,6 +179,12 @@ export async function threadSay(seat: Seat, client: string,
     d.message ?? "that was not accepted");
 }
 
+/** A social content order's package, from the job's own record. */
+async function socialRow(client: string, order: string) {
+  const d = await socialDelivery(client, order);
+  return d && { name: d.name, ref: d.ref, sha: d.sha256 };
+}
+
 /** The delivered zip, for the client it was delivered to and nobody
  * else: the delivery is read under the seat's own client, and the
  * bytes must match the hash the delivery record names. */
@@ -174,11 +194,14 @@ export async function zipOf(seat: Seat, client: string, job: string,
   if (!s.ok) return s;
   const d = await s.value.ports.store.get(client, "job-delivery",
     `${job}/v${version}`);
-  if (!d.ok) return no("not-found", "there is no such download");
-  const bytes = readZip(client, d.record.stored);
+  const mine = d.ok ? { name: d.record.name, ref: d.record.stored,
+    sha: d.record.sha256 } : version === 1 ? await socialRow(client, job)
+    : undefined;
+  if (!mine) return no("not-found", "there is no such download");
+  const bytes = readZip(client, mine.ref);
   if (!bytes) return no("not-found", "the file is not kept any more");
   const sha = createHash("sha256").update(bytes).digest("hex");
-  if (sha !== d.record.sha256) return no("damaged",
+  if (sha !== mine.sha) return no("damaged",
     "the file does not match its record");
-  return yes({ name: d.record.name, bytes });
+  return yes({ name: mine.name, bytes });
 }

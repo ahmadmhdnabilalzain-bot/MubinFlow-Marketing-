@@ -1558,7 +1558,9 @@
                               "delivery",
                               "reminder",
                               "site-live",
-                              "site-waiting"
+                              "site-waiting",
+                              "piece",
+                              "notice"
                             ]
                           },
                           "from": {
@@ -1593,6 +1595,12 @@
                           },
                           "unread": {
                             "type": "boolean"
+                          },
+                          "link": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "download": {
                             "anyOf": [
@@ -1646,6 +1654,7 @@
                           "text",
                           "job",
                           "unread",
+                          "link",
                           "download"
                         ],
                         "additionalProperties": false

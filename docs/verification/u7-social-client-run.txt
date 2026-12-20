@@ -1,0 +1,31 @@
+U7 social content order, client side: live run (LEDGER 4kg), 2026-12-20.
+Command: NODE_USE_ENV_PROXY=1 MARKETING_CHAT_MODEL=sonnet \
+  npx tsx apps/web/scripts/shoot-social.ts docs/screens/u7-social
+Real: the order job with the real copywriter and creative director
+(Claude, through the runner), pictures by Nano Banana 3 on fal (metered,
+cap USD 3), the senior matrix of org/approvals.json, the signed Stripe
+test event through the real verify path, the web application (next dev)
+and a real browser as the client, in another process on the same
+records folder, the durable zip folder. Fake: the job's clock after the
+first set (reminder and silence need 25 h and 51 h), and the Stripe
+event is signed locally (no call to Stripe).
+==================================================================
+[+0h] tick: brief not confirmed, nothing made
+[+0h] brief confirmed; tick: payment asked, nothing made
+signed Stripe test event: verified
+[+0h] paid; tick makes the first set with the real agents
+first set ready 103 s after the payment was seen (real model and pictures)
+messages queued: kestrel-bakery/social/o1/intake, kestrel-bakery/social/o1/making, kestrel-bakery/social/o1/p1/preview/first, kestrel-bakery/social/o1/p2/preview/first, kestrel-bakery/social/o1/p3/preview/first, kestrel-bakery/social/o1/payment
+thread: 3 post previews, unread "6 new"
+client approved p1 in the browser
+client asked one change to p2 in the browser
+[+0h] tick: p1 approved, p2 changed by the real writer
+p2 now: منشورك ليوم ⁨24‏/12‏/2026⁩بانتظاركالنص بالإنجليزيةChristmas Eve is better when the table is full. Bring something fresh from Kestrel Bakery to share with family and friends. Message us on WhatsApp before 3 pm and we will take it from there.النص بالعربيةتكتمل ليلة عيد الميلاد بمائدة عامرة. شاركوا أحب
+client approved the changed p2
+[+0h] tick
+[+25h] tick +25h: p3 reminder
+[+51h] tick +51h: p3 approved by silence, package delivered
+owner downloaded o1-content.zip (5625657 bytes)
+not signed in: download -> 401
+FINAL p1:approved/client p2:approved/client p3:approved/silence done=true
+model cost: 0.102 USD in 5 calls

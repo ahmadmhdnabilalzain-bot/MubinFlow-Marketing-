@@ -100,7 +100,7 @@ const Both = z.strictObject({ en: z.string(), ar: z.string() });
 export const ThreadEntry = z.strictObject({
   id: z.string(), at: Stamp,
   kind: z.enum(["intake", "adjust", "delivery", "reminder", "site-live",
-    "site-waiting"]),
+    "site-waiting", "piece", "notice"]),
   /** Who speaks: the agent, the client, or a notice of the system. */
   from: z.enum(["agent", "you", "system"]),
   /** Both languages; a chat turn holds the same words in each. */
@@ -108,6 +108,8 @@ export const ThreadEntry = z.strictObject({
   /** A notice or message not opened, or an agent turn that waits for
    * the client's answer. */
   unread: z.boolean(),
+  /** A page to open for this entry, such as a post waiting for you. */
+  link: z.string().nullable(),
   download: z.nullable(z.strictObject({ job: z.string(),
     version: z.number().int(), name: z.string(),
     bytes: z.number().int(), sha256: z.string(),

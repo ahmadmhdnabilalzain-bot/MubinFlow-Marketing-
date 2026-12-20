@@ -2,18 +2,24 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { MARKETING_ROUNDS_TEXT } from "@payroll/contract";
 import { MessagesSquare, Paperclip } from "lucide-react";
 import { Notice } from "../../../components/client/notice";
+import { PieceReview, type ReviewWords }
+  from "../../../components/client/piece-review";
 import { Thread } from "../../../components/client/thread";
+import { kindWords, uiWords } from "../../../lib/social-words";
+import { day as dayOf } from "../../../lib/format";
+import { pieceOf } from "../../../server/social-view";
 import {
   Badge, Button, Card, EmptyState, Input, Textarea,
 } from "../../../components/app";
+import { withBase } from "../../../lib/base-path";
 import { pageTitle } from "../../../lib/page-title";
 import { markThreadRead, threadOf } from "../../../server/data/mine-thread";
 import { requireClientPerson } from "../../../server/seat";
 import { signupWorld } from "../../../server/signup";
 import { serviceChat } from "../../../lib/service-chats";
 import {
-  approveChat, confirmChat, handOverChat, sendChat, sendThread, startChat,
-  uploadChat,
+  approveChat, approvePiece, commentPiece, confirmChat, handOverChat,
+  sendChat, sendThread, startChat, uploadChat,
 } from "./actions";
 
 export const generateMetadata = pageTitle("clientChat");
@@ -34,11 +40,15 @@ export default async function Messages({ searchParams }: {
   const orders = await (await signupWorld()).book.orders(seat.client);
   const website = orders.filter((o) => o.service === "website").at(-1);
   const labels = { kind: { ...(t.raw("kind") as Record<string, string>),
-    thread: t("thread") }, from: t.raw("from") as Record<string, string>,
+    ...kindWords(lang), thread: t("thread") }, open: uiWords(lang)["open"]!,
+  from: t.raw("from") as Record<string, string>,
   fresh: t("new"), download: t("download"),
   meta: (name: string, size: string) => t("downloadMeta", { name, size }),
   job: (job: string) => t("job", { job }) };
   const intake = th?.intake;
+  const [order, pid] = (q["piece"] ?? "").split("/");
+  const shown = order && pid ? await pieceOf(seat, seat.client, order,
+    pid) : null;
   return <div className="rise">
     <h1 className="app-t-h1 flex flex-wrap items-center gap-3">
       {t("title")}
@@ -47,6 +57,11 @@ export default async function Messages({ searchParams }: {
     <p className="app-t-lead mt-1">{t("lead")}</p>
     <div className="mt-4"><Notice q={q} /></div>
     <div className="grid gap-4">
+      {shown?.ok ? <PieceReview piece={shown.value} order={order!}
+        words={uiWords(lang, dayOf(lang, shown.value.day)) as ReviewWords}
+        picture={withBase(`/client/messages/piece/${encodeURIComponent(
+          order!)}/${encodeURIComponent(pid!)}`)} approve={approvePiece}
+        comment={commentPiece} /> : null}
       {th && th.entries.length > 0
         ? <Thread entries={th.entries} lang={lang} t={labels} />
         : !website ? <EmptyState icon={<MessagesSquare size={20} />}

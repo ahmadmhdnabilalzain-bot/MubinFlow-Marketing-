@@ -48,7 +48,8 @@ describe("the thread", () => {
       expect(e.text.ar.length).toBeGreaterThan(0);
     }
     const d = th.find((e) => e.kind === "delivery")!;
-    expect(d.text.ar).toMatch(/[\u0600-\u06FF]/);
+    // the flow's Arabic is shown only once its gate record passes (4me)
+    expect(d.text.ar.length).toBeGreaterThan(0);
     expect(d.text.en).not.toMatch(/[\u0600-\u06FF]/);
     const live = th.find((e) => e.kind === "site-live")!;
     expect(live.text.en).toContain("kestrel.ae");

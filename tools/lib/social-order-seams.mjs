@@ -1,0 +1,111 @@
+// The social order's doors to the rest of the product (LEDGER 4rr, 4rs,
+// 4sg, 4ry): the copywriter and the creative director on the runner
+// (a model), pictures by Nano Banana 3 on fal, the senior matrix of
+// org/approvals.json for the copy, and the delivery zip in the durable
+// zip folder. The pieces and their pictures are kept under `base`
+// (pieces/<client>/<order>/), so the client's screen can show them.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { approve } from './approval-run.mjs';
+import { loadApprovals } from './approvals.mjs';
+import { pictureOrStandIn, jobDir } from './social-pictures.mjs';
+import { contentZip } from '../../apps/web/src/server/content-zip.ts';
+import { keepZip } from '../../apps/web/src/server/zip-store.ts';
+
+const root = new URL('../../', import.meta.url).pathname;
+const DAY = 86_400_000;
+
+/** The next `n` working days (Monday to Friday, the UAE week) from
+ * `at`, every second day, starting two days on. */
+export function postingDays(at, n) {
+  const out = [];
+  let t = Date.parse(at) + 2 * DAY;
+  while (out.length < n) {
+    const wd = new Date(t).getUTCDay();
+    if (wd !== 0 && wd !== 6) { out.push(new Date(t).toISOString()
+      .slice(0, 10)); t += 2 * DAY; } else t += DAY;
+  }
+  return out;
+}
+
+export function socialSeams({ agents, briefOf, base, platform, job,
+  jobsRoot }) {
+  const matrix = loadApprovals(root);
+  const org = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'));
+  const names = org.agents.map((a) => a.id);
+  const dir = (c, o) => path.join(base, 'pieces', c, o);
+  const sidecar = (c, o, id) => path.join(dir(c, o), `${id}.json`);
+  const written = (c, o, id) => JSON.parse(fs.readFileSync(
+    sidecar(c, o, id), 'utf8'));
+  const picture = async (c, o, id, w) => {
+    const r = await pictureOrStandIn({ prompt: w.picture, ratio: '4:5',
+      job, dir: jobDir(jobsRoot, job) });
+    fs.writeFileSync(path.join(dir(c, o), `${id}.png`), r.bytes);
+    return r;
+  };
+  const keep = (c, o, id, w) => {
+    fs.mkdirSync(dir(c, o), { recursive: true });
+    fs.writeFileSync(sidecar(c, o, id), JSON.stringify(w));
+  };
+  const asPiece = (id, w, r) => ({ id, kind: w.kind, platform: w.platform,
+    day: w.day, caption: w.caption, files: [`${id}.png`],
+    standIn: r.standIn });
+  return {
+    async makeSet(c, o, n, at) {
+      try {
+        const ws = await agents.write(await briefOf(c, o), postingDays(at,
+          n), platform);
+        const pieces = [];
+        for (const [i, w] of ws.entries()) {
+          const id = `p${i + 1}`;
+          keep(c, o, id, w);
+          pieces.push(asPiece(id, w, await picture(c, o, id, w)));
+        }
+        return { ok: true, pieces };
+      } catch (e) { return { ok: false, message: String(e.message) }; }
+    },
+    async senior(c, o, p) {
+      const w = written(c, o, p.id), b = await briefOf(c, o);
+      const cur = { ...w, caption: p.caption };
+      let reasons = [];
+      const ask = async (i) => {
+        if (i.kind === 'consult') return { stance: 'approve',
+          reasons: [] };
+        const a = await agents.seat(b, cur, i.seat);
+        if (!a.ok) reasons = a.reasons;
+        return a.ok ? { verdict: 'approve', reasons: ['read and passed'] }
+          : { verdict: 'return', reasons: a.reasons };
+      };
+      const r = await approve({ artifact: 'copy-deliverable', matrix,
+        agents: names, ask });
+      return r.status === 'signed-off' ? { ok: true }
+        : { ok: false, reasons };
+    },
+    async repair(c, o, p, reasons) {
+      const w = await agents.repair(await briefOf(c, o), {
+        ...written(c, o, p.id), caption: p.caption }, reasons);
+      keep(c, o, p.id, w);
+      return { ...p, caption: w.caption };
+    },
+    async revise(c, o, p, request) {
+      const old = written(c, o, p.id);
+      const w = await agents.revise(await briefOf(c, o),
+        { ...old, caption: p.caption }, request);
+      keep(c, o, p.id, w);
+      const again = w.picture !== old.picture
+        ? await picture(c, o, p.id, w) : { standIn: p.standIn };
+      return { ...asPiece(p.id, w, again), day: p.day };
+    },
+    async deliver(c, o, pieces) {
+      const z = contentZip({ paid: true, pieces: pieces.map((p) => ({
+        date: p.day, platform: p.platform, caption: p.caption.en,
+        captionAr: p.caption.ar, files: p.files.map((f) => ({ name: f,
+          bytes: fs.readFileSync(path.join(dir(c, o), f)),
+          standIn: p.standIn })) })) });
+      if (!z.ok) return { ok: false, message: z.reason };
+      return { ok: true, ref: keepZip(c, z.zip), sha256: createHash(
+        'sha256').update(z.zip).digest('hex'), bytes: z.zip.length };
+    },
+  };
+}
