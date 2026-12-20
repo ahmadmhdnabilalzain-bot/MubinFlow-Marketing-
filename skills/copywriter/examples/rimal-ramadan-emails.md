@@ -10,7 +10,7 @@
   signs off after review
 - Client approval: Not known: Layla, founder, requested with this deliverable;
   the reply is filed with the claims log
-- Release: Not known: a person releases after sign-off, at level 1
+- Release: Not known: after sign-off, at level 1; senior agent approves
 
 ## Brief
 - Job: email copy, the three emails of a Ramadan and Eid flow; the WhatsApp
@@ -71,7 +71,7 @@
 - Asset id: `rim_flow_ramadan_e1_ar`
 - Placement: Klaviyo email 1; field limits in `platform-specs`.
 - Language: ar.
-- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
+- Arabic check: every Arabic line goes through the Arabic gate (4me).
 - Headline: Subject "رمضان كريم من رمال" (control); preheader "تحميصة ناعمة
   للأمسيات تصلكم خلال خمسة أيام"
 - Body:
@@ -126,7 +126,7 @@
 - Asset id: `rim_flow_ramadan_e2_ar`
 - Placement: Klaviyo email 2; field limits in `platform-specs`.
 - Language: ar.
-- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
+- Arabic check: every Arabic line goes through the Arabic gate (4me).
 - Headline: Subject "تنتهي تحميصة السهرة؟", "Running out of the evening roast?";
   preheader "التحميصة نفسها، محمّصة هذا الأسبوع".
 - Body:
@@ -186,7 +186,7 @@
 - Asset id: `rim_flow_ramadan_e3_ar`
 - Placement: Klaviyo email 3; field limits in `platform-specs`.
 - Language: ar.
-- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
+- Arabic check: every Arabic line goes through the Arabic gate (4me).
 - Headline: Subject "صناديق هدايا العيد: اطلبوا قبل الثاني عشر", "Eid gift
   boxes: order before the 12th"; preheader "اختاروا صندوقاً وأضيفوا بطاقة
   بالعربية أو الإنجليزية".
@@ -222,7 +222,7 @@
 
 The case is in the `creative-brief`; each row adds the hook as written.
 
-Every Arabic hook below is `[AU pending]` (4cx).
+Every Arabic hook below goes through the Arabic gate (4me).
 
 - `rim_flow_ramadan_e1_en`, `rim_flow_ramadan_e1_ar`
   - Case of: `creative-brief` v1.
@@ -282,7 +282,7 @@ Every Arabic hook below is `[AU pending]` (4cx).
   variable, the subject of email 1; random split of the 6,100 with consent.
 
 ## Self-check
-- Pre-handoff checklist: passed except the attested-usage check and the claims
+- Pre-handoff checklist: passed except the Arabic gate (4me) and the claims
   marked needs document.
 
 ## Open items
@@ -290,7 +290,7 @@ Every Arabic hook below is `[AU pending]` (4cx).
 |---|---|---|
 | Send to the 6,100; confirm consent records | Layla, founder | 2026-12-13 |
 | Confirm offer terms, delivery data, cut-off | Omar, operations | 2026-12-13 |
-| Attested-usage check of the six emails | `account-manager` | - |
+| Arabic gate of the six emails | `account-manager` | - |
 
 ## Hand-off
 | To | What they do next | By |

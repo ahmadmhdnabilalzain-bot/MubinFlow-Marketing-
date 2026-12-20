@@ -103,8 +103,9 @@ describe("marketingScope", () => {
     expect(run().inScope).toContain("search-keywords");
     const s = run({ connections: scopeInput().connections
       .filter((c) => c.platform !== "google-ads") });
-    expect(s.inScope).not.toContain("search-keywords");
-    expect(reason(s, "search-keywords")).toBeDefined();
+    expect(s.inScope).not.toContain("paid-search");
+    expect(s.inScope).toContain("search-optimisation");
+    expect(s.inScope).toContain("search-keywords");
   });
   it("a measurement or advertising account carries no organic content",
     () => {

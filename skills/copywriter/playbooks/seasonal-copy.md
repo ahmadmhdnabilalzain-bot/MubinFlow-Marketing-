@@ -90,7 +90,7 @@ working week and tone-and-imagery page
 7. **Bilingual and Arabic.** Write Arabic as its own piece, in the register the
    brief names ([Arabic craft](../frameworks/arabic-craft.md)); set the address
    rule ([address and gender](../frameworks/arabic-address-gender.md)); every
-   greeting passes the attested-usage check, because a greeting from the wrong
+   greeting passes the Arabic gate (4me), because a greeting from the wrong
    occasion is the commonest fault.
 8. **Run the claims and permit pass.** Price-cap rules for essential
    goods in Ramadan, discount permits and dated "was" prices are in
@@ -162,7 +162,7 @@ Brief: Ramadan and Eid gifting; subscription push; evening focus.
   roasted on Monday".
 - Arabic: "رمضان كريم" in the greeting; the line "قهوتكم بعد الإفطار" (your
   coffee after iftar) written as its own piece, plural address because the
-  audience is mixed; put through the attested-usage check.
+  audience is mixed; put through the Arabic gate (4me).
 - Plain working-week line: "Orders by Tuesday 6 pm reach you by
   Thursday" is held back until Omar confirms the roast and courier
   days.

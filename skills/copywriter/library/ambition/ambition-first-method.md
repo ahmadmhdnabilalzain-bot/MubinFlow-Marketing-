@@ -38,11 +38,10 @@ after [judgment].
 5. **Run the duel.** Ask: if a fresh writer with no repository got
    the same one-paragraph brief, would the line lose? If it might, go
    back to step 3. This is the owner's own test (4qn).
-6. **Then run the checks.** Honesty, invented proof, regulator
-   wording, no compliance claim, UAE only, British spelling, no "AI"
-   in client copy. Fix each failure by making the line more
-   specific, not smaller: replace a claim you cannot prove with a
-   fact you can.
+6. **Then run the checks.** Honesty, invented proof, regulator wording, no
+   compliance claim, UAE only, British spelling, no "AI" for our own work (4kl;
+   exceptions 4to, 4ip). Fix each failure by making the line more specific, not
+   smaller: replace a claim you cannot prove with a fact you can.
 7. **Run the self-check** in
    [the top-company self-check](top-company-self-check.md) and
    record the answers in the hand-over note.

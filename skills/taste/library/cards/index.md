@@ -149,10 +149,10 @@ but ordinary"; `rock-demir-energy.md` says so plainly.
 - **Tech:** one clear sentence or one interface shape on warm paper
   (`seegno`, `capt`, `stevenson-systems`).
 
-## What the Gulf and Arabic pieces do well
+## What the UAE and Arabic pieces do well
 
 This group was thin until round 58, when twelve pieces by a Dubai studio
-were added: see "Gulf-made cards" below. What the first round held:
+were added: see "Dubai-made cards" below. What the first round held:
 
 - `philip-attar`: Arabic calligraphy by a named calligrapher, composed
   as an emblem and pressed with no ink on its own side, with the Latin
@@ -174,13 +174,13 @@ two scripts equal weight and one finish; prefer one script per side
 over two squeezed on one; never stretch or letter-space Arabic to match
 a Latin line; keep numerals and phone formats consistent across sides.
 
-## Gulf-made cards
+## Dubai-made cards
 
 Twelve cards and small stationery sets added in round 58, seen on
 2026-12-11. All twelve are by one studio, Moloobhoy & Brown of Dubai,
 and were read from the studio's own project pages; its robots file
 allows them. One studio is a narrow base, and the section says so: these
-show one house's taste, not the region's. No printer, stock or process
+show one house's taste, not the UAE's. No printer, stock or process
 is named on the pages, so finishes are described as they look.
 
 | Piece | Category | Scripts | In short |
@@ -198,7 +198,7 @@ is named on the pages, so finishes are described as they look.
 | [virgin](gulf-virgin-megastore.md) | Retail | EN | contrast piece |
 
 The first finding is the column of scripts: nine of twelve pieces made
-in the Gulf for Gulf businesses show English alone. A bilingual card is
+in the UAE for UAE businesses show English alone. A bilingual card is
 still a choice here, not a habit, and it is where our clients can stand
 apart.
 
@@ -266,7 +266,7 @@ Pick a reference by the brief, not by habit. Each study ends with a
   Press, Fracas), which bury a quiet message.
 - A maker, studio or print house: the cards that are a sample of the
   work (Black Sheep, Marina Cardoso, Oteyza).
-- A bilingual Gulf client: the Wasl and National Pavilion studies for
+- A bilingual UAE client: the Wasl and National Pavilion studies for
   script order and weight. Not the English-only sets, which show a
   finish and no second script.
 - A short run or a small budget: one finish in one place (Lux Capital,

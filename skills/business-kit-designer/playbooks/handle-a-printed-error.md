@@ -42,18 +42,16 @@ cut-off, the date and hour the pieces are needed.
 7. Rebuild from the signed version, not from the printed file. Name the
    new file with its version. Compare every field again; say "checked by
    automated readers", never that a person checked.
-8. Cost every remedy, the refused one too. Build a remedy table:
-   option, what it fixes, cost, delivery date against the date needed,
-   risk. Rows: full reprint; express reprint (reprint price x (1 +
-   express uplift), rounded to whole dirhams); partial reprint of the
-   affected item only; correction by redirect only, where the code's
-   address is ours or can be repointed at no print cost; and a sticker,
-   listed and refused with the reason and its cost shown beside it, so
-   the client sees why not. Costs are the printer's quote; our own work
-   is the owner's fixed price, AED, no discount (4ml). An option that lands
-   after the event is not an option. Mark the recommended row; the
-   client chooses among costed options. The cut-off hour is part of
-   the plan.
+8. Cost every remedy, the refused one too. Build a remedy table: option, what it
+   fixes, cost, delivery date against the date needed, risk. Rows: full reprint;
+   express reprint (reprint price x (1 + express uplift), rounded to whole
+   dirhams); partial reprint of the affected item only; correction by redirect
+   only, where the code's address is ours or can be repointed at no print cost;
+   and a sticker, listed and refused with the reason and its cost shown beside
+   it, so the client sees why not. Costs are the printer's quote; pricing of our
+   own work is parked (4qq). An option that lands after the event is not an
+   option. Mark the recommended row; the client chooses among costed options.
+   The cut-off hour is part of the plan.
 9. Write the hour plan backward from the deadline, with the authorised
    person's approval and order placed before the printer's cut-off. We
    do not contact the printer; the client's authorised person orders.

@@ -15,7 +15,7 @@ store. The label must match the web colour.
 
 1. Lettering: skeleton drawn for the Arabic word; pen angle fixed;
    spacing by area; tested at 12 mm tall on the jar, one colour and
-   reversed; a native reader corrected a dot position; vector master
+   reversed; the Arabic gate (4me) passed the dot positions; vector master
    outlined.
 2. Wide gamut: the brand green set as sRGB first; a P3 value of the
    same hue with more chroma for phones; the sRGB line placed before
@@ -60,5 +60,5 @@ method and the numbers are the example's.
   no brand colour [S8634].
 - A 12 mm test height is the example's; test at the real height. [judgment]
 
-- A native reader's correction applied after outlining; fix before.
+- An Arabic correction applied after outlining; fix before.
 - Reading the web colour on one monitor.

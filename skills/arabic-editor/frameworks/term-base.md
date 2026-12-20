@@ -20,7 +20,7 @@ or a secret: write an entry so it can stand without them.
 2. **One preferred form per term and sector.** The same English word
    may have two forms in two sectors; list both rows.
 3. **Evidence on every row.** A dictionary (S24), a regulator's own Arabic page,
-   the attested-usage check or the sheet. A row with none is status "proposed"
+   the Arabic gate (4me) or the sheet. A row with none is status "proposed"
    and is never applied.
 4. **Date and owner on every row.** The editor owns the base; the
    reader or source named on the row is who confirmed it.
@@ -36,7 +36,7 @@ or a secret: write an entry so it can stand without them.
 | Preferred Arabic | the form, with marks only where needed |
 | Plural or variants | plural, article form, accepted spellings |
 | Not used | the rejected form and why |
-| Register | msa, white-dialect, Gulf |
+| Register | msa; Gulf only if the client asked |
 | Gloss | a literal English reading of the Arabic |
 | Evidence | dictionary entry, regulator page, reader, sheet |
 | Status | proposed, confirmed, disputed, retired |

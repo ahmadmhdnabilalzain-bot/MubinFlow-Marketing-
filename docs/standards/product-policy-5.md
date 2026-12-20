@@ -146,7 +146,7 @@ Charges: service-price.
 #### `concepts`
 Performed by: the client.
 Gesture: choose.
-Choose a logo route; one free revision.
+Choose a logo route; two revision rounds.
 Documents: logo-routes (in-scope).
 
 #### `handover`
@@ -233,7 +233,7 @@ Logo and identity: available.
 Documents: logo-brief, logo-routes, business-kit.
 
 #### `standalone`
-One service sold alone: not available yet.
+One service ordered on its own: not available yet.
 Documents: service-plan, service-update.
 
 ## Conditional needs

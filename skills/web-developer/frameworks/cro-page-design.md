@@ -107,8 +107,8 @@ client's; no invented proof in any module. [judgment]
 - **Comparison**: job, help a choice. A real table (`th` with `scope`),
   limits and exclusions in a visible note; on a phone, label and value
   rows. Fails when the rival column is a straw man.
-- **Pricing**: job, remove price doubt. Holds price, period, VAT
-  stated, setup fee, renewal and cancellation terms in one view. Fails
+- **Pricing**: job, remove price doubt. Holds price, period,
+  setup fee, renewal and cancellation terms in one view. Fails
   with a price that grows at checkout. See compliance pack.
 - **Team**: job, show who does the work. Holds real names, roles,
   photos supplied. Fails with stock people or invented staff.
@@ -199,8 +199,8 @@ copy.
 
 ## The 20-hour trade-off table
 
-A fee of AED 6,000 over 20 hours is AED 300 an hour. Write the table
-before accepting, and say what is cut to fit. [judgment]
+A build of 20 hours is a small scope. Write the table before accepting,
+and say what is cut to fit. State no price (4qq). [judgment]
 
 - Plan and gaps: 4 h (spec read, questions, budget, section order).
 - Build: 8 h (one page, system or one subset font, one AVIF hero,
@@ -215,10 +215,9 @@ Fits only if: one language, five fields or fewer, no custom motion,
 no stock hunt, two revision rounds in the 2 h of hand-over. Options
 when the client asks for more:
 - Arabic twin: about +20 % (4 h): trade for a smaller QA pass, or
-  quote the extra AED 1,200 (4 h x AED 300), or state the gap in
-  writing. Never ship a machine translation.
+  state the gap in writing. Never ship a machine translation.
 - Custom animation: not in 20 h; offer a static hero.
-- Second landing page for another offer: new quote.
+- Second landing page for another offer: a new order.
 - Extra fields or a booking calendar: swap with the Arabic twin.
 The client decides; write the choice and the hours in the build.
 

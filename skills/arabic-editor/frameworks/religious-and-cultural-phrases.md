@@ -5,9 +5,7 @@ Verified: 2026-12-14
 Read when a piece carries a greeting, a blessing, a sacred phrase, an occasion
 or a cultural reference. The brand's own choices sit in the Greetings and
 occasions line of the Arabic brand sheet. Any phrase of this kind passes the
-gulf-reader's attested-usage check
-(`../../gulf-reader/frameworks/attested-usage.md`); the agent never settles one
-alone.
+Arabic gate (4me); the agent never settles one alone.
 
 ## Phrases that fit a brand, and when
 
@@ -55,9 +53,8 @@ alone.
    the blessing to a separate greeting sentence, or drop it. Rank:
    level 2 when the claim is weakened; level 1 if it also sells with
    a sacred phrase. [judgment] Whether a blessing is in real use at
-   all is the attested-usage check's call; this item is not a second
-   test of it
-   (`../../gulf-reader/frameworks/attested-usage.md`).
+   all is the Arabic gate (4me)'s call; this item is not a second
+   test of it.
 
 Worked case (Wadi Pharmacy, fictional). Three captions.
 (a) "طلبكم جاهز للاستلام غداً قبل السادسة بإذن الله": a blessing on a
@@ -142,7 +139,7 @@ a religious invocation followed by the offer is a finding at level 1.
    الله) and its place: greeting, closing or inside a claim.
 3. Check the sheet's Greetings and occasions line and the client's
    calendar for the occasion date; never a Hijri date from memory.
-4. Send each phrase to the attested-usage check; the editor never
+4. Send each phrase to the Arabic gate (4me); the editor never
    settles one alone.
 5. Rank by the severity framework: offence is level 1.
 Starting point: a greeting at the opening or close is rarely a finding;

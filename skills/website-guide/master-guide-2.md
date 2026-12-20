@@ -45,7 +45,7 @@ you report each G id. Every item binds.
 - Do: pin dates, headers or visuals with CSS `position: sticky`;
   tie progress to scroll with scroll-driven animation
   (`animation-timeline: scroll()` or `view()`) and a JS fallback;
-  Lenis for smooth scroll on the 3D page only; `IntersectionObserver`
+  native scroll, read and never taken over; `IntersectionObserver`
   for step states. Never GSAP ScrollTrigger (T1; map
   (`skills/web-developer/frameworks/gsap-to-open-map.md`)).
 - Check: read imports and the lockfile for `gsap`: zero; keyboard,
@@ -90,7 +90,7 @@ you report each G id. Every item binds.
 - Do: hide the HTML image (keep it in the DOM for text, search and
   fallback) while a three plane draws it at the same coordinates.
   Read each element's rect once, on load and on resize
-  (`ResizeObserver`), then add the Lenis scroll offset; never call
+  (`ResizeObserver`), then add the native scroll offset; never call
   `getBoundingClientRect()` in a scroll handler (M4). Not OGL, not
   Curtains. If WebGL fails the image shows.
 - Check: code: rect reads only in resize paths; blocked-scene picture
@@ -138,21 +138,15 @@ you report each G id. Every item binds.
 
 ## Loading, pacing and atmosphere
 
-### G36. Intentional preloader
-- Do: shaders, fonts and textures never pop in unstyled: a short
-  choreographed preloader (a 0 to 100 counter or a curtain wipe) waits
-  for compiled shaders (`renderer.compileAsync`) and `document.fonts.ready`
-  before the hero reveal. It may not hold first paint, or the LCP
-  element, past the 2.5 s largest-contentful-paint budget of the
-  performance budget (`skills/web-developer/frameworks/performance-budget.md`);
-  at that
-  ceiling it reveals anyway on the poster. Headline text is in the
-  first paint (T5). Skipped on a repeat visit (a flag in `localStorage`,
-  read in a `try`), shown as a plain still under reduced motion, and
-  skippable at once (M5).
-- Check: code: one ceiling constant at or under 2500 ms; `site_check`
-  timing: LCP at or under 2.5 s with the preloader on; a 4 s preloader
-  fails.
+### G36. No preloader curtain
+- Do: shaders, fonts and textures never pop in unstyled, and no
+  preloader, counter or curtain holds the page (4sh item 117). The
+  headline text and the poster are in the first paint (T5); the scene
+  compiles (`renderer.compileAsync`) and `document.fonts.ready` resolves
+  behind the poster, and the scene fades in over it when ready, within
+  the page budget (LCP within 1 s unthrottled).
+- Check: code: no full-screen loading layer; `site_check` timing: the
+  poster and headline paint first; a curtain or counter fails.
 
 ### G37. Visual pacing
 - Do: alternate dense, high-energy interactive 3D moments with quiet,
@@ -188,10 +182,10 @@ you report each G id. Every item binds.
 ## Tools the guide names, and what you use
 
 ### G41. Substitutions (LEDGER 4jg)
-- Do: GSAP, ScrollTrigger, scrub and pin: CSS sticky, scroll-driven
-  animation, Lenis, rAF lerp (T1). Barba, Taxi: View Transitions and
-  client routing (G32). OGL, Curtains: three. Howler: Web Audio
-  (G35). Spline: not used; build the scene in three.
+- Do: GSAP, ScrollTrigger, scrub and pin: CSS sticky, scroll-driven animation,
+  an rAF lerp of the read scroll value (T1). Barba, Taxi: View Transitions and
+  client routing (G32). OGL, Curtains: three. Howler: Web Audio (G35). Spline:
+  not used; build the scene in three.
 - Check: search imports and the lockfile for `gsap`, `barba`, `taxi`,
   `ogl`, `curtainsjs`, `howler`, `spline`: zero.
 

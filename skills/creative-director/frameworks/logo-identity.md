@@ -4,9 +4,10 @@ Verified: 2026-12-06
 
 ## When to use it
 
-Use it when designing, commissioning or judging a logo, or building the
-system around it. Skip it for campaign lock-ups that borrow an
-existing logo.
+Use it when judging a logo or the system around it. The logo craft
+(routes, drawing, tests, files, minimum sizes) is owned by the Logo
+Designer: see logo designer (`skills/logo-designer/SKILL.md`). Skip it
+for campaign lock-ups that borrow an existing logo.
 
 ## Logo principles
 
@@ -31,16 +32,17 @@ under the 3:1 non-text rule [S2].
    Done when the brief fits one page.
 2. **Audit:** collect 15 competitor and adjacent logos; mark the
    clichés. Done when you can list the shapes and colours to avoid.
-3. **Explore:** 20 to 30 rough sketches, no colour. Done when three
+3. **Explore:** 20 to 30 rough sketches, no colour. Done when five
    routes are distinct in idea, not in font.
-4. **Refine:** develop three routes in black and white at small size.
+4. **Refine:** develop five routes in black and white at small size.
 5. **Test:** small size, reverse, one colour, mocked on a van, an app
    icon and a social avatar.
-6. **Select:** present two routes with reasons
-   ([client presentation](../playbooks/client-presentation.md)).
+6. **Select:** present the five routes, recommended first, with
+   reasons (4hm; [client presentation](../playbooks/client-presentation.md)).
 7. **Finalise:** vectors, lockups, clear space, minimums, colour
    versions.
-8. **Clear:** trademark search before delivery
+8. **Clear:** the trade mark search is the client's step; the
+   hand-over carries the note
    ([rights clearance](../playbooks/rights-clearance.md)).
 
 ## Files the system needs
@@ -51,20 +53,20 @@ under the 3:1 non-text rule [S2].
 - Positive, reversed, one-colour, greyscale.
 - Formats: SVG, PDF vector, PNG with transparency, favicon set.
 - Clear space: one logo-height unit on all sides (state the unit)
-  [judgment]. Minimum size: digital 24 px height for the compact
-  mark, 120 px width for the full logo; print 15 mm width
-  [judgment]. Verify with the client's real uses.
+  [judgment]. Minimum sizes: see
+  marks that scale (`skills/logo-designer/frameworks/marks-that-scale.md`),
+  the one source. Verify with the client's real uses.
 - Avatars: upload a square with the mark well inside the circle crop;
   platforms crop to a circle, and exact pixel rules change often, so
   check the platform's current help page.
 
 ## Calligraphy and Arabic logotypes
 
-- A calligraphic logotype is drawn, not typed; commission a
-  calligrapher or a type designer, and obtain the files and rights in
-  writing.
-- Test legibility with five people from the audience who do not know the brand
-  name; if fewer than four read it first time, simplify.
+- A calligraphic logotype is drawn, not typed: the Logo Designer
+  draws letterforms in the manner of a studied style
+  (Arabic lettering (`skills/logo-designer/frameworks/arabic-lettering.md`)).
+- Test legibility with the machine stranger test; if the name is not
+  read first time, simplify.
 - Do not fake a calligraphic style with a font filter.
 - A logo that uses a verse, a divine name or the national emblem
   needs a cultural and legal review
@@ -74,15 +76,14 @@ under the 3:1 non-text rule [S2].
 
 A costume borrows how calligraphy looks; an identity borrows how it is
 built. Find one construction rule of the script and make the whole
-mark obey it. Two rules to work from, each confirmed with the
-calligrapher you commission, because the numbers differ by style and
-by hand [judgment]:
+mark obey it. Two rules to work from; the numbers differ by style and
+by hand, so the construction sheet records them [judgment]:
 
 - **The dot unit.** In proportioned script the rhombic dot, made by
   pressing the pen flat, is the unit of measure: letters are sized in
   dots, and the alif is the module for the circle the other letters
-  sit in. The calligrapher states the count for the chosen style; you
-  write it in the guidelines. An idea in one sentence: "every stroke
+  sit in. The construction sheet states the count for the chosen
+  style; write it in the guidelines. An idea in one sentence: "every stroke
   of the mark is measured in the same dot, so the mark is built, not
   drawn".
 - **The nib angle.** The pen's cut fixes where strokes are thick and
@@ -92,24 +93,6 @@ by hand [judgment]:
 The idea is not a master's hand and not a verse. Say "drawn
 letterforms in the manner of the proportioned tradition", never a
 named master's style.
-
-## Commissioning the calligrapher
-
-1. Brief in both languages; name the rule you want built on.
-2. Shortlist three by published work; pay for a first exploration of
-   the same word from each, so the choice is made on drawings.
-3. Name one maker. The Arabic is drawn first by a person; the Latin
-   is then drawn to match its stroke contrast and x-height, by the
-   same hand or a type designer working with it.
-4. No letter-spacing and no tatweel stretch to fit a lock-up: redraw
-   the join or change the lock-up.
-5. Rights: a written assignment, signed by the people concerned,
-   stating the right, purpose, duration and place, covering the
-   drawings, the vector files and any font made from them; moral
-   rights recorded; the agency signs nothing. See
-   [rights](../playbooks/rights-clearance.md).
-6. Files: master drawings, vector marks, the construction sheet (the
-   dot grid and angle) so a successor can extend the mark.
 
 ## The size ladder, from 16 px to 6 m
 
@@ -126,8 +109,8 @@ version where the full one fails.
   which is 384 dots (48 x 8), so a mark 40 mm wide is 320 dots; take
   the printable dots from the printer's own spec sheet, never from
   memory, and check the width fits.
-- **Print and screen.** The full version from 120 px wide; the compact
-  mark below 120 px.
+- **Print and screen.** Minimum sizes from
+  marks that scale (`skills/logo-designer/frameworks/marks-that-scale.md`).
 - **6 m stone façade.** A mock-up at 1:10 (a 600 mm mark) is judged at
   one tenth of the viewing distance: a 30 m view becomes 3 m. A
   stonemason's trial on a real sample slab comes before approval.
@@ -143,7 +126,7 @@ version where the full one fails.
      of 20 mm need counters of 30 mm or more.
   3. Scale check: the 600 mm mock-up at 1:10 shows these at 2 mm and
      3 mm, so draw them to that and view at 3 m.
-  4. Dots: keep the dot count the calligrapher states for the style;
+  4. Dots: keep the dot count the construction sheet states;
      on the relief, each dot is at least m wide and the gap between a
      dot and its letter at least 1.5 x m. Never drop a dot to save
      space; if it will not fit, enlarge the whole mark or choose a
@@ -153,15 +136,15 @@ version where the full one fails.
      sheet, with the date and the mason's name, and change them only
      from a new trial.
 
-Test with at least five automated readers (one briefed as a
-practising calligrapher) at 16 px and at 3 m, with OCR read-back,
+Test with at least five automated readers at 16 px and at 3 m, with
+OCR read-back,
 glyph shaping and a small-size render. The mark passes when the name
 is read and the sector placed; say "checked by automated readers".
 
 ## Motion in stroke order
 
-A mark that animates writes itself in the order the calligrapher
-writes it, not as a wipe or a fade. Total 600 to 900 ms; split the
+A mark that animates writes itself in the order the script is
+written, not as a wipe or a fade. Total 600 to 900 ms; split the
 time by stroke length. Five strokes of 1, 2, 1, 3 and 1 units in
 750 ms: 750 / 8 = 93.75 ms a unit, so about 94, 188, 94, 281 and 94
 ms. Give a still end state and a reduced-motion version: a static
@@ -178,9 +161,11 @@ system of twelve.
 
 ## When to redesign
 
-Redesign only for a business reason: merger, new positioning, legal
-conflict, or a mark that fails at core sizes. "We are bored" is not a
-reason; the cost is the loss of existing fame.
+A logo order makes a new mark. It refreshes or redraws an existing
+mark only when the client asks (4lu covers existing brands in website
+orders). Redesign only for a business reason: merger, new positioning,
+legal conflict, or a mark that fails at core sizes. "We are bored" is
+not a reason; the cost is the loss of existing fame.
 
 ## Worked mini-example (Tharwa Advisory)
 
@@ -224,10 +209,9 @@ five veins to one.
 - Monogram: fits a long name or a two-script name that needs a compact
   mark (see the logo designer's monograms).
 - Calligraphic Arabic logotype: fits heritage and display; it needs a
-  calligrapher's commission and a small form; the pack has none to hire
-  and says "drawn in the manner of" otherwise.
-- Redesign vs refresh vs keep: keep a loved mark; refresh to fix files
-  and weights; redesign only for a legal conflict or a repositioning.
+  small form; say "drawn in the manner of" a style.
+- Redesign vs refresh vs keep: a new order makes a new mark; keep or
+  refresh an existing one only when the client asks.
 
 ## More traps
 

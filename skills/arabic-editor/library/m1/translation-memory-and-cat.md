@@ -51,7 +51,7 @@ Rule: set the fuzzy threshold by trial. Starting point: take twenty
 matches in each band (100 percent, 85 to 99, 75 to 84) and count how
 many need an edit. Put the threshold where more than half need no
 edit. Depart when the text is legal: only 100 percent matches are
-reused unreviewed. Trap: a threshold copied from a vendor price sheet.
+reused unreviewed. Trap: a threshold copied from a vendor default.
 
 ## Tools
 

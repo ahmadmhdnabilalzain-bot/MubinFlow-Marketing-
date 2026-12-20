@@ -230,7 +230,7 @@ export function scanColours() {
   return [...new Set(hits)];
 }
 
-// A preloader-like cover still over the page; run at the LCP budget.
+// A preloader-like cover still over the page; run at the 1 s budget.
 export function scanCover() {
   const name = /pre-?load|loader|loading|splash|curtain|intro-screen/i;
   const area = innerWidth * innerHeight;
@@ -292,11 +292,11 @@ export function pureColourResult(hits) {
       : 'no opaque pure black or white');
 }
 
-/** 4jg: a preloader may not hold first paint past the LCP budget. */
-export function preloaderResult(covers, at = 2500) {
+/** 4sh item 117: no preloader curtain over the page at the 1 s bar. */
+export function preloaderResult(covers, at = 1000) {
   return r('preloader', ok(covers.length === 0),
-    covers.length ? `still covering at ${at} ms: ${list(covers)}`
-      : `no cover left at ${at} ms`);
+    covers.length ? `a curtain still covers at ${at} ms: ${list(covers)}`
+      : `no curtain over the page at ${at} ms`);
 }
 
 /** 4jg: a custom cursor never replaces the native one on touch or

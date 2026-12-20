@@ -142,7 +142,7 @@ mark.
 
 - Ad copy for a platform with a punctuation policy: strict, remove
   repeats. Why not leave as style: the policy can reject the ad.
-- A social caption in white dialect: one mark per sentence, no
+- A social caption: one mark per sentence, no
   repeated marks. Why not allow elongation: it reads as casual speech
   and not as the brand.
 - A legal or notice text: Arabic marks throughout, quotes as the sheet

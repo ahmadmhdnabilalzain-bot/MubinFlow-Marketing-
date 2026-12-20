@@ -6,6 +6,7 @@
 // through the real verify path. Run:
 //   NODE_USE_ENV_PROXY=1 MARKETING_CHAT_MODEL=sonnet \
 //     npx tsx scripts/shoot-social.ts <screens-folder> | tee <log>
+import { paymentRecord } from "@payroll/marketing-signup";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -62,9 +63,9 @@ async function main() {
     expect: { client: CLIENT, order: ORDER } });
   log(`signed Stripe test event: ${ok.ok ? "verified" : "refused"}`);
   if (!ok.ok) throw new Error(ok.why);
-  await markSocialPaid(rec, CLIENT, ORDER, { event: ok.event.id,
-    amount: ok.event.amount, currency: ok.event.currency,
-    at: new Date(now).toISOString() });
+  await markSocialPaid(rec, CLIENT, ORDER, paymentRecord(ORDER,
+    { id: ok.event.id, amountFils: ok.event.amount },
+    new Date(now).toISOString()));
   const t1 = Date.now();
   await step("paid; tick makes the first set with the real agents");
   log(`first set ready ${Math.round((Date.now() - t1) / 1000)} s after `

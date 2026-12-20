@@ -2,9 +2,8 @@
 
 ## Trigger
 
-A mark exists as a vector: each of the three built marks, the two
-shown routes after colour, and the signed mark before files are
-built.
+A mark exists as a vector: each of the five built marks, the
+routes after colour, and the signed mark before files are built.
 
 ## Inputs
 
@@ -179,7 +178,7 @@ should.
 ## Choosing
 
 - The full sheet (16, 24, 32, 80 px, one colour, reversed, blurred at
-  two strengths, shelf): fits each of the three built marks and the
+  two strengths, shelf): fits each of the five built marks and the
   signed mark. Near alternative, a three-size sheet: why not, blur and
   shelf find the faults that sizes do not.
 - True-size print proof: fits a stamp, a card and any use under 20 mm.

@@ -106,7 +106,7 @@ crosses bright glass. That crossing is the signature moment.
 
 ## Scroll flight
 
-Body 400vh (about 300vh of travel). Lenis (lerp .085) reports progress;
+Body 400vh (about 300vh of travel). Native scroll reports progress;
 a second damped value (`1 - exp(-dt*4)`) feeds the camera: z from 10 to
 -26 with an ease, drifting left 2.2 and up .6, looking ahead; the
 letter also turns by progress * 2.6 rad so it sweeps past. The headline

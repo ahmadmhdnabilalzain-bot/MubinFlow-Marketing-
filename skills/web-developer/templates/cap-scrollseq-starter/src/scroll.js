@@ -1,18 +1,15 @@
-// One clock: Lenis smooths the scroll, our loop reads progress 0..1.
-import Lenis from 'lenis';
-
+// One clock: our loop reads native scroll progress 0..1 each frame.
 export function startScroll(onFrame) {
-  const lenis = new Lenis({ lerp: 0.1, autoRaf: false });
   let stop = false;
   const loop = (now) => {
     if (stop) return;
-    lenis.raf(now);
-    const p = lenis.limit > 0 ? lenis.scroll / lenis.limit : 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? scrollY / max : 0;
     onFrame(Math.min(1, Math.max(0, p)), now);
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
-  return { lenis, destroy: () => { stop = true; lenis.destroy(); } };
+  return { destroy: () => { stop = true; } };
 }
 
 export const reducedMotion = () =>

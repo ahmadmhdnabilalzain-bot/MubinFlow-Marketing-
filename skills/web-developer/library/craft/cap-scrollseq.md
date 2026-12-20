@@ -12,8 +12,8 @@ numbers come from our own test bed. Starter code:
 Render the film offline from one pure pose function, encode it twice
 (frame sets and all-keyframe video), pin one canvas or video, and let
 smoothed scroll progress choose the frame. Text beats read the same
-progress, so copy and picture cannot drift. No GSAP; Lenis plus our
-own loop [S39215].
+progress, so copy and picture cannot drift. No GSAP; native scroll plus our
+own loop.
 
 ## What the reference does [S39360][S39361]
 
@@ -54,7 +54,7 @@ own loop [S39215].
 ```js
 const set = pickSet(innerWidth, innerHeight, devicePixelRatio);
 const seq = new Sequence({ set, ext: avif ? 'avif' : 'webp' });
-startScroll((p) => {                       // Lenis, one clock
+startScroll((p) => {                       // native scroll, one clock
   const frame = Math.round(p * (seq.n - 1));
   seq.focus(frame);                        // decode +-6, trim memory
   const at = seq.bitmaps.has(frame) ? frame : seq.nearestIndex(frame);

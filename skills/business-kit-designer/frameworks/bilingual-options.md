@@ -43,10 +43,9 @@ kit.
 - Page order and page numbers follow each language's direction.
 - Photographs that carry text, a logo or a recognisable place are
   re-cropped, never flipped.
-- Arabic spelling, names and transliteration pass the attested-usage
-  check (ledger 4cx) before print; every Arabic line is `[AU pending]`
-  until it does. Nothing tells the client a native speaker checked the
-  work.
+- Arabic spelling, names and transliteration pass the Arabic gate
+  (4me) before print. Nothing tells the client a native speaker
+  checked the work.
 - Company names: give the English and Arabic forms exactly as on the
   licence; never retranslate or re-spell them.
 - Dates: Gregorian first; add Hijri only when the client asks.

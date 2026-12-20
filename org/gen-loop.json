@@ -95,7 +95,10 @@
  "workServices": {
   "reply": "support",
   "logo-making": "logo",
-  "picture-making": "social"
+  "picture-making": "social",
+  "social-post": "social",
+  "website-copy": "website",
+  "caption": "social"
  },
  "stubNote": [
   "Stand-in for W-POOL's segments (LEDGER 4tt-4tx); retired",

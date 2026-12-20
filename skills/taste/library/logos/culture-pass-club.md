@@ -54,7 +54,7 @@ photo of a majlis.
 ## Lessons for our agent
 
 - A square-grid Arabic or bilingual monogram is a strong route
-  for Gulf clients; keep stroke and gap equal.
+  for UAE clients; keep stroke and gap equal.
 - Use metallics matt and small.
 - Take frame outlines from the mark's angles.
 - When a source page gives no brief, say so and study only what
@@ -62,7 +62,7 @@ photo of a majlis.
 
 ## Suits and does not suit
 
-- Suits: a Gulf or bilingual client where a square-grid monogram, one stroke
+- Suits: a UAE or bilingual client where a square-grid monogram, one stroke
   and shaped picture frames can be built
 - Does not suit: a brief with no business stated; the source gave pictures
   only, so nothing about the business is confirmed

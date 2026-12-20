@@ -72,7 +72,8 @@ async function render({ prompt, ratio, job, dir }) {
   if (!got.files?.[0]) throw new Error('no picture came back');
   const bytes = Buffer.from(got.files[0]);
   return { content: bytes, files: [{ name: 'picture.png', bytes }],
-    note: 'the picture', costUsd: got.cost / 1e6 };
+    note: 'the picture', costUsd: got.cost / 1e6,
+    model: 'nano_banana_3', route: 'fal' };
 }
 
 /** One picture, through the five-step loop (LEDGER 4ty): Sonnet writes
@@ -95,6 +96,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
     const { generateWith } = await import('./gen-loop-ports.mjs');
+    const { assetRecordOf } = await import('./gen-loop.mjs');
     const { orderAsk } = await import('./order-context.mjs');
     // the seat is given the order context first when the order is named
     const seat = d.order ? orderAsk(claudeAsk, d.order) : claudeAsk;
@@ -110,8 +112,11 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       render: ({ plan, stage }) => shot(plan, stage) });
     if (r.held) return { ok: false, why: 'review held (4ts)',
       record: r.record };
+    // `asset(where)` is the made asset's record for the store
+    // (marketingRecordAsset): model, route and this loop record's id
     return { ok: true, bytes: r.content, costUsd: r.costUsd,
-      record: r.record };
+      record: r.record, asset: (where) => assetRecordOf({
+        content: r.content, record: r.record }, where) };
   } catch (e) {
     return { ok: false, why: String(e?.message ?? e).slice(0, 200) };
   }

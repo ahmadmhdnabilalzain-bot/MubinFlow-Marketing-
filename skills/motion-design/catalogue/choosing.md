@@ -132,8 +132,8 @@ Works:
 
 Clashes:
 
-- Lenis smooth scroll (43) with a native scroll-snap section set (50):
-  inertia fights snapping; choose one.
+- A damped scroll-read (43) with a native scroll-snap section set (50):
+  easing fights snapping; choose one.
 - Parallax (32) with velocity skew (49) with zoom-through (39): three
   scroll-linked motions on one hero; pick one.
 - Curtain wipe (18) with the View Transition cross-fade (16): two page

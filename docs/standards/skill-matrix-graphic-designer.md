@@ -21,7 +21,7 @@ Tools named here:
 - **business-kit** (`packages/business-kit/`): typeset, print and
   office files for a client.
 - **picture checks** (`packages/finish/src/picture-check.ts`).
-- **A reader panel** (`packages/reader-panel`): three blind model
+- **The Arabic gate (4me)** (`packages/reader-panel`): three blind model
   readers that did not make the piece. The proof names it where used.
 
 The agent counts as built only when every row has passed and the owner
@@ -153,7 +153,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Mastery: a chart that tells one fact truthfully: axis from zero
   where needed, labelled, no decoration that misleads.
 - Proof task: build the tharwa data post from a table of figures.
-- Measured by: a figure-to-source check and a reader panel.
+- Measured by: a figure-to-source check and the Arabic gate (4me).
 - Pass line: every plotted value equals its source value (zero
   differences); 3 of 3 readers state the one fact correctly.
   Reference: Tufte and the Financial Times Visual Vocabulary.

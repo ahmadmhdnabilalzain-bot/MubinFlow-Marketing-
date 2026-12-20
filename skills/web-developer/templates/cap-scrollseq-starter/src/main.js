@@ -1,4 +1,4 @@
-// Frame sequence on a pinned canvas, scrubbed by Lenis.
+// Frame sequence on a pinned canvas, scrubbed by native scroll.
 import { Sequence, pickSet, supportsAvif, SETS } from './seq.js';
 import { makePainter } from './draw.js';
 import { startScroll, reducedMotion, query } from './scroll.js';

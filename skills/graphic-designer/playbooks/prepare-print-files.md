@@ -112,7 +112,7 @@ printer's spec sheet.
 ## Quality gate
 
 Preflight clean; ten answers in writing; converted colours recorded;
-Arabic passes OCR read-back, shaping check and reader panel; finishes
+Arabic passes OCR read-back, shaping check and the Arabic gate; finishes
 layered; proof released by the client against the file; job folder
 holds the PDF, the report, the printer's reply and the proof record.
 Use the pre-hand-off checklist.

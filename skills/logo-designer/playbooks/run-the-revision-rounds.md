@@ -1,9 +1,10 @@
-# Playbook: run the two revision rounds
+# Playbook: run the revision rounds
 
 ## Trigger
 
-The client replies to the routes with notes. Two revision rounds are included
-(`LEDGER.md` 4qr).
+The client replies to the routes with notes. The rule is in
+[revision rules](../frameworks/revision-rules.md): two rounds, a swap
+to another route counts as one.
 
 ## Inputs
 
@@ -30,10 +31,8 @@ framework.
    Done when the revised sheet passes both.
 6. Show the revised route with a list of what changed, note by note,
    and what was not applied and why. Done when the client has both.
-7. Mark the round used in the job record. After the second round, further
-   changes to the same work are refused plainly; new scope is a new order, paid
-   in advance, and the client's decision.
-   Done when the record shows the revision used.
+7. Mark the round used in the job record; at the limit, follow the
+   revision rules. Done when the record shows the round used.
 
 ## Decision points
 
@@ -43,8 +42,8 @@ framework.
   which stands.
 - A note says "make it pop" or "something more modern": it is not
   workable; ask what to change, with two readings offered.
-- The client wants to swap to the other route: allowed once instead
-  of refinement, if the notes are clear; the revision is then used.
+- The client wants to swap to another route: allowed if the notes
+  are clear; it counts as one round.
 
 ## Quality gate
 
@@ -57,19 +56,18 @@ Revised `logo-routes` entry and the change list.
 
 ## Failure modes
 
-- Silent extra rounds: each costs real calls and breaks the terms.
+- Silent extra rounds: they break the terms.
 - Applying a note that breaks the 24 px test: refuse it and show why.
 - Treating a refusal as a dead end: offer the new order route.
 
 ## Effort
 
-Half a day.
+Set by the client's reply.
 
 ## Choosing
 
-- Refine the chosen route: fits clear, workable notes. Near alternative,
-  switch to the other route: allowed once instead, if the notes are
-  clear; the revision is then used.
+- Refine the chosen route: fits clear, workable notes. Near
+  alternative, switch to another route: it counts as one round.
 - Ask once, consolidated: fits notes that vary in clarity. A call: fits
   an approver who answers faster aloud; log the call as notes.
 - Mix two routes: read as a revision of one, naming which parts come
@@ -87,5 +85,4 @@ Half a day.
 
 ## Note on sources
 
-No outside source sets the number of rounds; the two rounds are
-the owner's rule (`LEDGER.md` 4qr). Say it as a rule in the brief.
+No outside source sets the number of rounds; see the revision rules.

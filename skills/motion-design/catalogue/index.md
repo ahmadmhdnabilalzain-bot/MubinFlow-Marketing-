@@ -127,8 +127,8 @@ interface moves stay at 100 to 300 ms [judgment][S917][S915].
 
 ### [Scroll motion (3)](scroll-3.md)
 
-- 43. Lenis smooth scroll: Wheel scroll glides with inertia instead of
-     stepping.
+- 43. Native scroll, read: The page scrolls as the browser does; a number
+     follows it.
 - 44. Scroll-linked counter: A figure counts as its section moves through the
      screen.
 - 45. Sticky card stack: Cards pile on top of each other as you scroll;
@@ -282,7 +282,7 @@ variant.
   to use our screens [S907][S8800].
 - Remotion: free for individuals, up to three employees and non-profits;
   a company licence otherwise [S910].
-- Lenis, Motion, lottie-web and three.js carry MIT licences (read from
+- Motion, lottie-web and three.js carry MIT licences (read from
   each package here).
 
 Guidance for marketers, not legal advice; confirm with counsel before

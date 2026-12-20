@@ -11,10 +11,9 @@ printer's sheet contradicts.
 
 ## Print items
 
-- Business card: 90 x 50 mm (UAE standard) or 85 x 55 mm [S40609];
-  stock 300 to 400 gsm; matt or
-  soft-touch lamination, spot UV, foil, edge paint; type minimum 7 pt
-  contact, 6 pt legal line.
+- Business card: 90 x 50 mm (UAE standard) [S40609]; stock 300 to
+  400 gsm; matt or soft-touch lamination, spot UV, foil, edge paint;
+  type sizes and margins per card bans (`docs/standards/card-bans.md`).
 - Letterhead: A4 210 x 297 mm; stock 100 to 120 gsm uncoated; usually no
   finish; check laser-printer fit and the unprinted edge.
 - Envelope: DL 110 x 220 mm, C5 162 x 229 mm, C4 229 x 324 mm; stock 100
@@ -34,16 +33,19 @@ printer's sheet contradicts.
 ## Arabic type minimums [judgment]
 
 Arabic at the same point size looks smaller than Latin; set it larger.
-- Card contact lines: 8 pt minimum (Latin 7 pt); legal line 7 pt.
+- Card type: see card bans (`docs/standards/card-bans.md`)
+  (ruling 5); a legal line counts as a contact detail.
 - Body text on letterhead, brochure and profile: 9 pt minimum for
   print, 10 pt for a long text; line space 1.5 times the size.
-- Foil or emboss on Arabic: 8 pt minimum, thicker strokes only.
+- Foil or emboss on Arabic: large, thicker strokes only.
 - Check on the smallest item and the printer's proof, not on screen.
 
 ## Common rules
 
-- Bleed 3 mm and safe margin 5 mm are what one UAE printer states; use
-  the printer's own number.
+- Bleed 3 mm and a 3 mm safe margin are the sheet floor for kit items
+  other than the business card; use the printer's own number. A
+  business card keeps 6 to 8 mm from the trim to any text, icon or
+  logo (card-bans 2).
 - Resolution: 300 dpi at final size for near view; large format follows
   viewing-distance bands.
 - Proof before the run for every colour-critical item: digital proof at
@@ -52,14 +54,15 @@ Arabic at the same point size looks smaller than Latin; set it larger.
 - Matching: print the card, letterhead and envelope from one colour
   recipe, with the same printer where possible.
 - Finishing on Arabic: foil or emboss on thin strokes loses dots and
-  joins; never foil Arabic text under 8 pt.
+  joins; never foil small Arabic text.
 
 ## Digital items
 
 - Email signature: HTML table layout, 600 px maximum width, inline CSS,
   under about 10 KB; Gmail's own limit is 10,000 characters [S1].
 - QR: error correction M or higher; M is 15 per cent, Q is 25 per cent
-  [S4]; 20 mm minimum on a card; quiet zone four modules [judgment].
+  [S4]; at most 14 mm on a card (card-bans 92); quiet zone four modules
+  [judgment].
 - Web PDF of the profile: under 10 MB for email [judgment]; check the
   client's mail limit.
 - Deck: 10 to 20 slides from one master.

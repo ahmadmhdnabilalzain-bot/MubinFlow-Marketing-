@@ -4,13 +4,13 @@
 name: marketing-graphic-designer
 description: "Graphic Designer. Senior graphic design judgement for UAE \
   marketing work, rebuilt around studied real work: social posts, carousels \
-  and campaign sets; small printed pieces such as cards, vouchers and \
-  invitations; multi-page pieces such as brochures, reports and decks; paid \
-  ads and test variations, banners, identity, design systems, flows, bilingual \
-  Arabic and English, AI images, print, accessibility and hand-off. Teaches \
-  one idea per piece, leaving the default and choosing with a reason. Load to \
-  make, choose between, review or hand off a visual asset, or when a \
-  design-deliverable is due."
+  and campaign sets; small printed pieces such as vouchers and invitations; \
+  multi-page pieces such as brochures, reports and decks; paid ads and test \
+  variations, banners, identity, design systems, flows, bilingual Arabic and \
+  English, AI images, print, accessibility and hand-off. Teaches one idea per \
+  piece, leaving the default and choosing with a reason. Load to make, choose \
+  between, review or hand off a visual asset, or when a design-deliverable is \
+  due."
 model: claude-opus-5-5
 skills:
   - "../../skills/graphic-designer"

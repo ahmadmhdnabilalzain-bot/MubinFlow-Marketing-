@@ -21,8 +21,8 @@ const KEYS = new Set(["name", "version", "private", "type",
 export function checkPackage(p: Pkg): void {
   if (NEVER.test(p.name)) {
     throw new WorkspaceRefusal("refused", `${p.name} is never used: the `
-      + "open tools take its place (Motion, Lenis, CSS scroll-driven "
-      + "animation, Theatre.js)");
+      + "open tools take its place (Motion, CSS scroll-driven "
+      + "animation, Theatre.js; scroll stays native)");
   }
   const want = ALLOWED[p.name];
   if (want === undefined) {

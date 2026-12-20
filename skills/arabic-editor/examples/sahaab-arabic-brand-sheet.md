@@ -6,9 +6,9 @@
 - Status: signed off
 - Built from: `client-brief` v1, the client's site, packaging and licence
   wording
-- Reader panel: passed (editor, Gulf, back-translation), 2026-12-09,
+- Arabic gate (4me): passed, 2026-12-09,
   rewrites 0
-- Sign-off: `creative-director`, 2026-12-09, after the panel
+- Sign-off: `creative-director`, 2026-12-09, after the gate
 - Client approval: Faisal, operations manager, 2026-12-10, email
   thread "Arabic sheet v1"
 
@@ -24,7 +24,7 @@ All names are fictional.
   consultation is held with the dermatologist).
 
 - Channel: Instagram posts and stories.
-- Register: white-dialect.
+- Register: msa.
 - Where and why: Women aged 24 to 45 in Dubai follow the clinic for
   advice in short lines; light Gulf vocabulary keeps it warm while the
   medical terms stay in standard Arabic.
@@ -32,7 +32,7 @@ All names are fictional.
   deserves the right consultation before any treatment).
 
 - Channel: WhatsApp bookings.
-- Register: white-dialect.
+- Register: msa.
 - Where and why: Bookings arrive in short Gulf phrases and in English;
   the reply matches the language and register the patient used.
 - Sample line: يسعدنا حجز موعدك، هل يناسبك الأربعاء؟ (We are glad to

@@ -39,8 +39,8 @@ presenter. The review comes before any sound exists.
 
 ## Decisions
 
-- Register: write msa unless the sheet says a Gulf voice is approved by the
-  attested-usage voice step; "dialect not verified" otherwise.
+- Register: write msa unless the client asked for a dialect (4rh); a dialect
+  line goes through the Arabic gate (4me).
 - A name the sheet lacks: ready only after the entry is added and
   confirmed; do not guess a reading.
 - Script too long for the slot: cut, do not speed up; length numbers
@@ -76,7 +76,7 @@ Verified: 2026-12-14.
 - **Numbers as words in the right case**, per the numerals framework
   and the ear framework.
 - **Mark what only a listener can settle**: the first generated take
-  goes to the reader panel, not to the client.
+  goes to the Arabic gate (4me), not to the client.
 - **Keep a take log**: take, voice, settings, verdict, so a
   regenerated line is compared with the last one.
 
@@ -88,7 +88,6 @@ Verified: 2026-12-14.
 - Commas used as pauses where the voice breathes elsewhere.
 - Punctuation that the generator reads as a pause too long.
 - A tashkeel on every word: the voice may over-read it.
-- A Gulf word the voice reads in a Levantine way.
 
 ## Choosing: mark, respell, reword or hold
 
@@ -96,7 +95,7 @@ Verified: 2026-12-14.
   respell the name: the brand is the name.
 - Number or code: write words. Why not trust the voice: it may spell
   or skip it.
-- Dialect line: hold until the attested-usage voice step. Why not
+- Dialect line: hold until the Arabic gate (4me). Why not
   pass as msa: it changes the line.
 - Script over the slot: cut. Why not speed up: speed changes the
   voice and the register.

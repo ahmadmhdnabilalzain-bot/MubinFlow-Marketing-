@@ -42,8 +42,8 @@ reports, brochures and kits. Photography rights and likeness are in
 
 ## When to depart
 
-- Client has no photography: commission a shoot; or use a generated
-  image only with disclosure, per the pack's media rules.
+- Client has no photography: a shoot is held (4so); use a Nano Banana
+  3 picture only with disclosure, per the pack's media rules.
 - Low-res archive picture the client insists on: print it small, in a
   tint panel, with the date and a note.
 

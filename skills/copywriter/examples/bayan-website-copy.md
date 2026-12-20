@@ -10,8 +10,8 @@
   director signs off after review
 - Client approval: Not known: Hanan, founder, asked with this copy; the
   reply is filed with the Claims list
-- Release: Not known: a person releases the site after sign-off, at
-  level 1
+- Release: Not known: after sign-off, at level 1; senior agent
+  approves
 
 ## Brief
 - Concept: a bookkeeper who makes the books quiet, so the owner can

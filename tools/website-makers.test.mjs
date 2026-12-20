@@ -52,7 +52,7 @@ fs.writeFileSync(wm, Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0]));
 const seams = (log, live = true) => ({ live, wordmark: wm,
   loop: loopOf(false),
   ask: stepAsk(async (r) => { log.push(`ask:${r.model}`);
-    return { text: 'a prompt', costUsd: 0.1, model: 'm' }; }),
+    return { text: 'a prompt', costUsd: 0.1, model: 'claude-sonnet-5-5' }; }),
   image: async (r) => { log.push(`image:${r.prompt}`);
     return { png, costUsd: 0.2 }; } });
 const flow = (file, log) => ({ main: async (argv) => {
@@ -188,7 +188,7 @@ test('the build maker: dry calls nothing; live keeps a checked page',
   async () => {
     const log = [];
     const ask = async (r) => { log.push(r.model);
-      return { text: PAGE, costUsd: 0.2, model: 'm' }; };
+      return { text: PAGE, costUsd: 0.2, model: 'claude-sonnet-5-5' }; };
     const f = put(base({ spend: { cap: 3 }, ...PAID }));
     const order = JSON.parse(fs.readFileSync(f, 'utf8'));
     const dry = makersFor({ live: false, ask })['website-build'];
@@ -263,7 +263,8 @@ test('the build maker runs the ui bans: a drawn svg is repaired once',
   });
 
 test('4tc: the build maker gives every build the technical layer', async () => {
-  const ask = async () => ({ text: PAGE, costUsd: 0.1, model: 'm' });
+  const ask = async () => ({ text: PAGE, costUsd: 0.1,
+    model: 'claude-sonnet-5-5' });
   const f = put(base({ spend: { cap: 3 }, ...PAID }));
   const order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const m = makersFor({ live: true, ...loopy(ask), clip: async () => [],

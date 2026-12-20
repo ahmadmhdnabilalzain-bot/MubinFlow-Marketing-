@@ -7,7 +7,7 @@ const AT = "2026-12-20T08:00:00.000Z";
 
 export function seeded(): Facts {
   return {
-    asOf: AT,
+    asOf: AT, entries: [], decisions: [], inbox: [],
     clients: [
       { client: "c-bakery", nameEn: "Kestrel Bakery",
         nameAr: "مخبز الكستريل", sector: "Food", stage: "production",
@@ -120,6 +120,7 @@ export function seeded(): Facts {
     alerts: [{ id: "a1", rule: "vendor-refusing", severity: "warn",
       subject: "anthropic", client: "c-bakery", message: "Refused for "
         + "two minutes", raisedAt: "2026-12-20T07:30:00.000Z", sends: {} }] },
+    entries: [], decisions: [], inbox: [],
     agents: ["copywriter", "graphic-designer", "marketing-analyst",
       "quality-reviewer"],
     rules: [

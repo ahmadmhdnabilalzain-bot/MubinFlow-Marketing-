@@ -252,7 +252,7 @@ Built: 7 rows. Partly built: 14. Not built: 7. Rows: 28.
 ### A13. Arabic wording
 
 - Mastery: every client line reads as natural Gulf business Arabic, with the
-  reader panel's attestation, not a literal translation.
+  Arabic gate (4me)'s attestation, not a literal translation.
 - Proof task: send every Arabic line in the messages file to the gulf-reader's
   attested-usage check and read the verdict.
 - Measured by: the message-keys test for parity; the gulf-reader's check for
@@ -263,16 +263,16 @@ Built: 7 rows. Partly built: 14. Not built: 7. Rows: 28.
 - Backed by: apps/web/src/messages/ar.json, apps/web/src/messages/en.json,
   apps/web/tests/message-keys.test.ts, apps/web/arabic-attest.md,
   packages/reader-panel/src/panel.ts
-- Gap: Message-key parity passes. New Arabic lines wait for the reader panel
-  (built, run on recorded answers only; live readers need the key, 4eg); today
-  nothing says an Arabic line was read as Gulf Arabic.
+- Gap: Message-key parity passes. New Arabic lines wait for the Arabic gate
+  (4me) (built, run on recorded answers only; live readers need the key, 4eg);
+  today nothing says an Arabic line was read as Gulf Arabic.
 
 ### A14. Arabic layout
 
 - Mastery: the screens mirror as a native app would: direction, icons, charts,
   numerals, fonts and spacing, with no broken join.
 - Proof task: capture every client and operator screen in Arabic at 1440 and 390
-  px; the reader panel marks faults.
+  px; the Arabic gate (4me) marks faults.
 - Measured by: a screenshot set from site-judge or the browser tests; the
   reader's fault list.
 - Pass line: zero layout faults marked on all captured screens; every chart and

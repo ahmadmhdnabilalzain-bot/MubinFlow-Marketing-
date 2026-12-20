@@ -21,13 +21,13 @@ Three routes exist. Pick one before drawing anything.
 2. Customised: an existing face with redrawn joins, dots or terminals,
    so the mark is ownable. Right when the client needs an Arabic mark
    that is not the same as every other mark in the face [judgment].
-3. Custom or calligraphic: drawn from letters up, by the designer or a
-   commissioned calligrapher. Right when the mark is the main brand
+3. Custom or calligraphic: drawn from letters up, by the designer.
+   Right when the mark is the main brand
    asset and will be seen large (signage, packaging) [judgment].
 
 Decision rule: take the lowest route that passes the 24 px test below.
 Move up one route only when the typeset version is mistaken for
-another brand in a blind test of five people [judgment].
+another brand in the machine stranger test [judgment].
 
 ## The styles and where each earns its place
 
@@ -73,7 +73,7 @@ brand's positioning before showing options.
 6. Build the lockup with the Latin mark (next section).
 7. Record the licence or ownership: who drew it, the transfer of
    rights and the source files. A calligrapher's signature or flourish
-   stays out unless agreed. Done when the record is in the deliverable.
+   stays out. Done when the record is in the deliverable.
 
 ## Joining, shaping and kashida in a mark
 

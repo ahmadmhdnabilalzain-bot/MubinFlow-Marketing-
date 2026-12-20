@@ -9,6 +9,9 @@ export type UsageCaller = {
   /** The guideline files the plan lists answers for (4tn, 4tp). */
   checklist?: string[] | undefined;
   premake?: unknown;
+  /** The services the step serves, and its step kind: carried with
+   * the caller (the runner sets both); the gateway does not price on them. */
+  services?: string[] | undefined; kind?: string | undefined;
 };
 export type UsageLine = {
   at: string; job: string; order: string | null; kind: string;

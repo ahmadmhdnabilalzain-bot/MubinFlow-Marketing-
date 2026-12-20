@@ -56,8 +56,7 @@ slow. Demo: `/interact.en.html` and `/interact.ar.html`.
 - `mountHoverDistort`: plain image for reduced motion, touch or no WebGL.
 - `mountPageTransitions`: plain change without support or with reduced
   motion; slide direction mirrors in RTL.
-- `mountPreloader`: goes at once for reduced motion; locale digits,
-  Arabic-Indic opt-in.
+- No preloader: nothing covers the page while it loads (4sh item 117).
 - `mountSound` (off by default): 44px toggle at the inline end; not drawn
   without Web Audio.
 - `mountTilt`: flat for reduced motion and touch.

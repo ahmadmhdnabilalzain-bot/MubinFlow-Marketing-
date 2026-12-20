@@ -26,9 +26,8 @@ hand-over says so.
   offer only if a printer asks [S10]. L.
 - EPS: older print shops and vinyl cutters; PostScript, outlined,
   flat, no transparency. L.
-- Native AI: needs Illustrator [S12]. N. Say: editable masters are
-  SVG and PDF; a native file can be made on request with a paid tool,
-  quoted separately. Affinity opens SVG and PDF at no cost [S13].
+- Masters: SVG, EPS and PDF, outlined, paths only. Illustrator and
+  Affinity open them [S12][S13].
 - PNG, transparent, at set widths: office and web. W.
 - PNG on ground: social and email; with the paper colour. W.
 - JPG, sRGB, on ground: email and forms; quality 90 [judgment]. L.
@@ -41,10 +40,27 @@ hand-over says so.
 - Social avatars: one set per platform, from `platform-specs`. L.
 - Variants: colour, one-colour, reversed, black; primary, stacked,
   horizontal, icon only, Arabic only. W.
-- Colour sheet: hex, RGB, CMYK start, Pantone or RAL reference. W in
-  part.
+- Colour sheet: hex, RGB, CMYK start, and the nearest Pantone
+  reference, labelled "confirm on the swatch book". W in part.
 - Short guidelines: `guide.html`, exported to PDF. W.
 - Manifest with a hash for every file. W.
+
+## The kit's five delivery files
+
+One source for the file lists; other files link here and do not
+restate them. The kit's five checked names map onto the folder names
+(`<slug>-<lockup>-<variant>-<width>.<ext>`) so no file is promised
+twice:
+
+- `logo-dark.svg`: the reversed full lockup, for dark grounds
+  (`svg/<slug>-primary-reversed.svg`).
+- `logo-light.svg`: the full-colour full lockup, for light grounds
+  (`svg/<slug>-primary-colour.svg`).
+- `mark-only.svg`: the mark alone (`svg/<slug>-icon-colour.svg`).
+- `favicon.svg`: the small master with its dark-mode rule
+  (`app/<slug>-favicon.svg`).
+- `og-image.png`: 1200 x 630 px share picture
+  (`social/<slug>-primary-colour-1200.png`).
 
 ## Icons for web and apps: what the platform says
 
@@ -98,8 +114,7 @@ SVG under 10 KB; ICO 16, 32, 48; PNG 180, 192, 512, maskable 512.
 
 ## Failure modes
 
-- A PDF renamed `.ai`: never done; whether it opens reliably is
-  untested [unverified].
+- A PDF renamed with another extension: never done.
 - A gradient logo exported to EPS: refused; supply the flat twin.
 - A promised format absent from the folder.
 - A maskable icon with the mark touching the edge: the crop cuts it.

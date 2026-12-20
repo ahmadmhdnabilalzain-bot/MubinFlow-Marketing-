@@ -13,10 +13,10 @@ import { assertPremake } from "./pre-make.mjs";
 import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
   reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
-import { assertDeliverable, parseAdjust, parseReview, sha, STEPS } from
-  "./gen-loop-record.mjs";
+import { assertDeliverable, assetRecordOf, parseAdjust, parseReview, sha,
+  STEPS } from "./gen-loop-record.mjs";
 
-export { assertDeliverable, LoopRefusal };
+export { assertDeliverable, assetRecordOf, LoopRefusal };
 export const HELD_NOTE = "review held (4ts)";
 
 const carried = (segs) => segs.map((s) => `## segment ${s.id}\n${s.text}`)
@@ -61,6 +61,7 @@ async function draftStep(ctx, media) {
   { config: ctx.job.premakeConfig });
   const render = await ctx.ports.render({ plan: text, stage: "draft",
     job: ctx.job });
+  noteRender(ctx.record, render);
   return { text, render };
 }
 
@@ -89,10 +90,19 @@ async function adjustStep(ctx, draft, review) {
   return a.text;
 }
 
+/** Who rendered: the model and the route the render port names. */
+function noteRender(record, r) {
+  if (r?.model) record.render = { model: r.model, route: r.route };
+}
+
 async function finalStep(ctx, adjusted, media) {
-  const content = media
-    ? (await ctx.ports.render({ plan: adjusted, stage: "final",
-      job: ctx.job })).content : adjusted;
+  let content = adjusted;
+  if (media) {
+    const r = await ctx.ports.render({ plan: adjusted, stage: "final",
+      job: ctx.job });
+    noteRender(ctx.record, r);
+    content = r.content;
+  }
   mark(ctx.record, "final", "done");
   ctx.record.finalHash = sha(content);
   ctx.record.status = "final";
