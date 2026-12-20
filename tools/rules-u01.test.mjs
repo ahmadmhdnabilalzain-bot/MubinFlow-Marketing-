@@ -230,8 +230,11 @@ export function scraperProblems({ tools, deps, uses }) {
 const facts = () => {
   const names = ORG.flatMap((id) => [...agentHead(id).matchAll(
     /type: custom\n\s+name: (\w+)/g)].map((m) => m[1]));
-  const pkgs = fs.readdirSync(path.join(ROOT, 'packages')).map((p) =>
-    json(`packages/${p}/package.json`));
+  // a folder with no package.json (a package dropped from the tree whose
+  // ignored node_modules stayed behind) is not a package
+  const pkgs = fs.readdirSync(path.join(ROOT, 'packages')).filter((p) =>
+    fs.existsSync(path.join(ROOT, 'packages', p, 'package.json')))
+    .map((p) => json(`packages/${p}/package.json`));
   const deps = pkgs.flatMap((p) => Object.keys({ ...p.dependencies,
     ...p.devDependencies }));
   const src = ['packages', 'apps'].flatMap((d) => srcFiles(

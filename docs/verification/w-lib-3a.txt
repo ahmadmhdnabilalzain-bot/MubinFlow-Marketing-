@@ -1,0 +1,13 @@
+LIB-3a: no model counts (LEDGER 4tr, 4tn)
+
+The pilot of three models (picture, image-to-3D, Blender clean) was made
+on 2026-12-20 against the pause of visual making (4tr). It is not
+accepted, not counted and not shown. Its three records are removed from
+org/element-library/models-3d.json, and its pictures, meshes and sheet
+are not filed.
+
+What stays on this branch is code only: discovery of models-*.mjs files
+(pipeline.mjs), glb-check.mjs (ground contact), the fal price row for the
+image-to-3D model, photo-model.mjs and blender-clean.py. Nothing makes
+until the pre-make gate (4tp) and the creative director's review (4tq)
+are wired and the lead lifts the pause.
