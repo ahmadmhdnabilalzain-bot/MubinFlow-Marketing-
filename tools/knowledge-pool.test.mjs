@@ -274,10 +274,13 @@ test("JSON sources are copied byte for byte with a .pool sidecar", () => {
     /source: org\/product-names\.json/);
 });
 
-test("the rules segment lists LEDGER and mistakes, inlines the rest", () => {
+test("the rules segment lists mistakes, inlines the rest; the ledger "
+  + "digest rides in the order steps", () => {
   const files = open("website", "rules").files;
   const by = Object.fromEntries(files.map((f) => [f.path, f.inline]));
-  assert.equal(by["LEDGER.md"], false);
+  assert.ok(!("LEDGER.md" in by));
+  assert.ok(open("website", "order-steps").files.some((f) =>
+    f.path === "docs/ledger/rules-in-force.md" && f.inline));
   assert.equal(by["org/mistakes-of-agents.json"], false);
   assert.equal(by["org/product-names.json"], true);
   assert.ok(!("docs/standards/judge-standards.md" in by));
