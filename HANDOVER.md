@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T18:12Z
+Updated: 2026-12-20T18:25Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -90,20 +90,40 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   (4vg). Started: FIX-SOCIAL-PRICES, W-APPROVALS, FIX-FOLLOWUPS-1,
   W-REVIEW ads-units, rv-mockup-video, W-FABLE-REVIEW (Fable, 4ve;
   report to lab/private only).
-- Running now (18:15), cloud: W-REVIEW social-host, signup-intake,
-  ads-host; FIX-ONCE; FIX-ADS-GUARD; gu-ads-wire (notes in
-  docs/briefs/attachments/ads-wire-notes.md); FIX-EXAM; FIX-SOCIAL-
-  ORDER; FIX-ROWS-2; 21 rival units (rv-unit.md): rv-k-site-story
-  (proves ingest), rv-site-proof, rv-front-walk, rv-seo-walk, rv-tuner,
-  rv-finish-editor, rv-mockup-video, rv-model-upload, rv-svg3d,
-  rv-view-index, rv-scene-chat, rv-site-forms, rv-site-booking,
-  rv-site-blog, rv-site-shop, rv-roi-content, rv-seo-fixes,
-  rv-ads-crisis, rv-ads-preflight, rv-ads-listen, rv-ads-commerce.
-  Waiting: rv-k-site-commerce, rv-k-seo-fix, rv-k-roi (one ingest
-  lane, after rv-k-site-story); rv-site-wire; rv-ads-roi and
-  rv-ads-dashboard; rv-combo-order; rv-timing; rv-sched-labels;
-  connect-meta guard after gu-ads-wire; W-REVIEW of gu-ads-meta,
-  preview, run, replies, live-harness, exam-lift when slots free.
+- Merged 18:20 (lead re-tests running, t5): rv-site-booking,
+  rv-finish-editor, rv-site-shop, rv-seo-walk, rv-site-blog,
+  rv-site-proof, rv-view-index, rv-scene-chat, rv-svg3d,
+  rv-site-forms, rv-ads-commerce, rv-ads-preflight, w-review-ads-host
+  (7 bugs fixed). Lockfile regenerated. Their rival rows are not yet
+  flipped in org/rival-gaps (one rows worker later).
+- Found 18:15: host-prod social-ports 2 fails (8 vs 12 pieces) ->
+  FIX-SOCIAL-COUNT; CI quick red because ingest-check flags every
+  LEDGER append -> FIX-LEDGER-GATE.
+- W-FABLE-REVIEW done (summary in lab/private, git-ignored). Acted on:
+  FIX-EXAM extended (dry never PASS, reviewer verdict gates, mode
+  line); W-COST-TRUTH (service and cache on every spend line, door
+  size ceiling). Next from it: study cards with a fixed head (via the
+  ingest lane, after the rv-k units), card selection, loop v2 (three
+  candidates, two-part review, verify, round cap), results page,
+  winners as cards, lead path, account health, Arabic written from
+  the brief. Owner asked 18:25: lift judging for a lean-door A/B;
+  social content first to a paying client.
+- Follow-ups queued after gu-ads-wire: search-doors `revise` port
+  (client words never reach a revised SEO set), search-start sells
+  monthly=false, no month-2 start path; ads start port returns void;
+  catalogue plus main campaign can reach 150 per cent of a row (use
+  rowLeft); `why` query text shown raw on start/ads; transactional
+  mail for site-forms; exports for scene-chat, extrude, index-views.
+- Running now (18:25), cloud: gu-ads-wire; FIX-EXAM; FIX-SOCIAL-
+  ORDER; W-REVIEW ads-units; W-APPROVALS; FIX-SOCIAL-PRICES;
+  FIX-FOLLOWUPS-1; FIX-LEDGER-GATE; FIX-SOCIAL-COUNT; W-COST-TRUTH;
+  rival units rv-k-site-story (ingest lane), rv-front-walk, rv-tuner,
+  rv-mockup-video, rv-roi-content, rv-seo-fixes, rv-ads-crisis,
+  rv-ads-listen.
+  Waiting: rv-k-site-commerce, rv-k-seo-fix, rv-k-roi (ingest lane);
+  rv-site-wire; rv-ads-roi, rv-ads-dashboard; rv-combo-order;
+  rv-timing; rv-sched-labels; rv-model-upload; connect-meta guard;
+  reviews of gu-ads-meta/preview/run/replies, live-harness, exam-lift.
   After FIX-EXAM: sit all six services for real and report marks.
   16:20: the lead-edit guard (4bw) wrongly blocked claude/gu-* and
   claude/fix-* workers; widened in 475bc1fa8, workers told to merge
