@@ -3777,3 +3777,8 @@ The owner's words are in
   cant be used if any? How big is context in every section?" A
   generated pool report per service (`pool.mjs report`, W-DOOR-SPLIT
   item 8) answers each question and is sent to the owner as a page.
+- **4vp** (2026-12-20) Lead, on the owner's word in 4vi ("I didn't say
+  pictures are on hold. I said you can reuse Nano Banana"): the 4tr
+  pause in org/pre-make.json is lifted for making. 4tr's other half
+  stands: a worker never calls a visual good; the creative director
+  and the owner do.

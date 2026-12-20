@@ -26624,15 +26624,10 @@
     "seo",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "an open-source Arabic checker as an automatic check, with ",
-    "a test"
-   ],
-   "also": [
-    "tools/launch-services.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/launch-services.test.mjs",
+    "tools/arabic-check.test.mjs"
    ],
    "kinds": "all-but:website"
   },
@@ -26773,6 +26768,27 @@
     "tools/ledger-map.test.mjs"
    ],
    "kinds": "all"
+  },
+  {
+   "id": "L-4vp",
+   "source": {
+    "ledger": "4vp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I didn't say pictures are on hold. I said you can reuse ",
+    "Nano Banana\""
+   ],
+   "applies": [
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/pre-make.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "am-1",

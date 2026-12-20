@@ -1630,3 +1630,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4vo: "Eventually i need a breakdown for every section. What was upgraded, what
   does it include, what is duplicated knowledge that is in every section, how
   does the agent use it, what cant be used if...
+- 4vp: Lead, on the owner's word in 4vi ("I didn't say pictures are on hold. I
+  said you can reuse Nano Banana"): the 4tr pause in org/pre-make.json is lifted
+  for making.

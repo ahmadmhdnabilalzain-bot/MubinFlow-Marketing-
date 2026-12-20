@@ -61,5 +61,14 @@
       "tools/ledger-map.test.mjs"
     ],
     "why": "pool report built by W-DOOR-SPLIT item 8"
+  },
+  {
+    "id": "4vp",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/pre-make.test.mjs"
+    ],
+    "why": "the real pre-make file holds making open; workers never judge"
   }
 ]

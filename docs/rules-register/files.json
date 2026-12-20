@@ -24147,11 +24147,11 @@
   },
   {
    "id": "packages/host-prod/src/ads-doors.ts",
-   "rules": 3,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "* link clicks, never for conversions that no pixel is ",
-    "there to count. */ ⏎ * named hold, never a guess. */"
+    "there to count. */ ⏎ * an order that was never opened. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -24170,8 +24170,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-doors.test.ts",
-    "packages/host-prod/tests/ads-form.test.ts"
+    "packages/host-prod/tests/ads-decisions.test.ts",
+    "packages/host-prod/tests/ads-doors.test.ts"
    ]
   },
   {
@@ -24184,8 +24184,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-ports-meta.test.ts",
-    "packages/host-prod/tests/review-ads-meta.test.ts"
+    "packages/host-prod/tests/ads-decisions.test.ts",
+    "packages/host-prod/tests/ads-ports-meta.test.ts"
    ]
   },
   {
@@ -27157,6 +27157,21 @@
      "packages/marketing/tests/marketing/services/paid-request",
      ".test.ts"
     ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/pay-period.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* the payment event, never for an order that is not paid, ",
+    "with the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -34666,18 +34681,17 @@
   },
   {
    "id": "packages/worker-service/src/ads-close.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// A closed ads order never keeps spending (LEDGER 4un, ",
-    "4rw): when the ⏎ * open, never started a campaign, or has ",
-    "nothing left to pause. */"
+    "4rw): when the ⏎ * and tells the client; null when the ",
+    "order is open, never started a"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-decisions-run.test.ts",
+    "packages/worker-service/tests/proof-fix-ads-decisions.test.ts"
    ]
   },
   {
@@ -34804,23 +34818,23 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-preflight.test.ts",
-    "packages/worker-service/tests/ads-preview.test.ts"
+    "packages/worker-service/tests/ads-decisions-replies.test.ts",
+    "packages/worker-service/tests/ads-preflight.test.ts"
    ]
   },
   {
    "id": "packages/worker-service/src/ads-replies.ts",
-   "rules": 3,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "* seen is never answered twice: it is marked `sending` ",
-    "before the ⏎ * write, so a failure after the write never ",
-    "brings a second one. A"
+    "* answer): shown to the operator, never sent again. */ ⏎ ",
+    "/** Sends once, and again only when the platform itself ",
+    "refused: a"
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-replies.test.ts",
-    "packages/worker-service/tests/review-ads-replies.test.ts"
+    "packages/worker-service/tests/ads-decisions-replies.test.ts",
+    "packages/worker-service/tests/ads-replies.test.ts"
    ]
   },
   {
@@ -34834,8 +34848,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-replies.test.ts",
-    "packages/worker-service/tests/review-ads-replies.test.ts"
+    "packages/worker-service/tests/ads-decisions-replies.test.ts",
+    "packages/worker-service/tests/ads-replies.test.ts"
    ]
   },
   {
@@ -34867,8 +34881,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-run.test.ts",
-    "packages/worker-service/tests/review-ads-run.test.ts"
+    "packages/worker-service/tests/ads-decisions-kit.ts",
+    "packages/worker-service/tests/ads-run.test.ts"
    ]
   },
   {
@@ -34881,8 +34895,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-listen.test.ts",
-    "packages/worker-service/tests/ads-preflight.test.ts"
+    "packages/worker-service/tests/ads-decisions-replies.test.ts",
+    "packages/worker-service/tests/ads-decisions-run.test.ts"
    ]
   },
   {
@@ -35025,8 +35039,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-kit.ts",
-    "packages/worker-service/tests/ads-preview.test.ts"
+    "packages/worker-service/tests/ads-decisions-replies.test.ts",
+    "packages/worker-service/tests/ads-kit.ts"
    ]
   },
   {
