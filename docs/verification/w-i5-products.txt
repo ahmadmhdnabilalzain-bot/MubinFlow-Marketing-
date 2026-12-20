@@ -19,3 +19,21 @@ chars 6655 | Manar in text: false
  MubinFlow for Insurance Brokers Insurance Broker Edition Your whole brokerage. One live system. Sales, service, claims, finance and payroll in one place, with a client app, a company portal and online quotes built in, made for insurance brokers in the UAE. For every party Three experiences, one system Each party gets its own view of the same live data. Individual customers A personal insurance app Motor, health and home cover explained in plain words Hospital and garage networks by emirate and specialty Pay premiums or instalments, start and follow claims, accept quotes, download documents Corporate clients A portal for HR and fleet Group medical members and e-cards; 
 
 Not filed: projects-management (4tg) and factories (4th): no local clone (add_repo/clone of those repos refused by the session's auto mode). Facts for those two are required by the read-back only once their material is filed.
+
+# Brief v6 (amendment 8), 2026-12-20T06:59Z
+amend --changes a8.json (product-text, legal-text, horizonx.so benchmark; owner words cited LEDGER 4te 4tf 4tg 4th 4tl)
+make client-brief --model claude-sonnet-5-5: client-onboarding USD 0.67, account-manager sign-off USD 0.21
+envelope: version 6 date 2026-12-20 status signed-off builtFrom [{'artifact': 'client-brief', 'version': 5}] clientApproval None
+open items:
+ - form-inbox
+ - marketing-app
+ - accounts
+ - approver
+ - overlay
+ - rival-scan
+ - favicon
+ - smart-wording
+ - fonts
+ - legal-text
+product-text: gone (answered). legal-text: kept as the standing rule item (language-only re-edit; substance change stops for the managing director). horizonx.so listed as the main benchmark.
+Awaiting the owner's typed word to sign v6; read-back after.
