@@ -63,7 +63,7 @@ describe("a run past its limit is stopped before the turn", () => {
         }
       });
       // enough for the first turn, then not for the third
-      const { runner, events } = make(s, limits(250_000));
+      const { runner, events } = make(s, limits(350_000));
       await runner.run(task.client, { task: task as never,
         tools: fakeHost().host });
       expect(calls).toBeGreaterThan(0);

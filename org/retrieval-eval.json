@@ -1,0 +1,209 @@
+{
+ "note": [
+  "The retrieval eval (LEDGER 4tz): 12 realistic tasks, two per",
+  "service. `expect` lists path patterns a senior would accept as on",
+  "topic. precision@6 = share of the returned passages (up to 6) whose",
+  "path matches; a task that returns nothing scores 0. The test fails",
+  "below 0.8 on average."
+ ],
+ "minPrecision": 0.8,
+ "tasks": [
+  {
+   "service": "website",
+   "role": "web-developer",
+   "task": [
+    "Build the homepage and booking page for a family dental ",
+    "clinic in Jumeirah: English and Arabic, right-to-left, ",
+    "fast on phones, with an online booking form."
+   ],
+   "expect": [
+    [
+     "^skills/(web-developer|website-guide|web-library|",
+     "cro-specialist|design-foundations|arabic-editor)/"
+    ],
+    "^docs/benchmarks/(site-teardown|web-)"
+   ]
+  },
+  {
+   "service": "website",
+   "role": "cro-specialist",
+   "task": [
+    "Raise the enquiry rate of a property agent's landing ",
+    "page: rework the hero, shorten the form, add trust proof ",
+    "and a clearer call to action."
+   ],
+   "expect": [
+    [
+     "^skills/(cro-specialist|web-developer|website-guide|",
+     "copywriter|design-foundations)/"
+    ],
+    "^skills/taste/library/websites/",
+    "^docs/benchmarks/(site-teardown|web-)"
+   ]
+  },
+  {
+   "service": "logo-and-identity",
+   "role": "logo-designer",
+   "task": [
+    "A logo for a neighbourhood bakery in Al Quoz: Latin trade ",
+    "name only, five routes, a small shop sign and an ",
+    "Instagram avatar."
+   ],
+   "expect": [
+    [
+     "^skills/(logo-designer|graphic-designer|colourist|",
+     "business-kit-designer|design-foundations)/"
+    ],
+    "^skills/taste/library/logos/",
+    "^docs/benchmarks/logo-identity/"
+   ]
+  },
+  {
+   "service": "logo-and-identity",
+   "role": "business-kit-designer",
+   "task": [
+    "Design business cards, an email signature and a company ",
+    "stamp for a Dubai accounting firm: print sizes, paper, ",
+    "signature layout and stamp rules."
+   ],
+   "expect": [
+    [
+     "^skills/(business-kit-designer|logo-designer|",
+     "graphic-designer|colourist)/"
+    ],
+    "^skills/taste/library/cards/",
+    "^docs/benchmarks/business-kit/"
+   ]
+  },
+  {
+   "service": "social-content",
+   "role": "social-media-manager",
+   "task": [
+    "Plan a week of Instagram posts for a neighbourhood gym in ",
+    "Dubai: a carousel, a reel script, captions, hashtags and ",
+    "posting times."
+   ],
+   "expect": [
+    [
+     "^skills/(social-media-manager|copywriter|",
+     "platform-specs|community-manager|trend-analyst|",
+     "graphic-designer)/"
+    ],
+    "^skills/taste/library/social/"
+   ]
+  },
+  {
+   "service": "social-content",
+   "role": "copywriter",
+   "task": [
+    "Write English and Arabic captions for a restaurant's ",
+    "Ramadan offer, within platform length limits and in the ",
+    "brand's voice."
+   ],
+   "expect": [
+    [
+     "^skills/(copywriter|arabic-editor|",
+     "social-media-manager|platform-specs|gulf-reader|",
+     "uae-market)/"
+    ],
+    "^skills/taste/library/social/"
+   ]
+  },
+  {
+   "service": "seo-geo",
+   "role": "seo-specialist",
+   "task": [
+    "Audit a clinic website for search: titles, headings, ",
+    "schema, internal links; make the pages answerable by AI ",
+    "assistants."
+   ],
+   "expect": [
+    [
+     "^skills/(seo-specialist|ai-search|web-developer|",
+     "measurement|google-data)/"
+    ],
+    "^docs/standards/seo-geo"
+   ]
+  },
+  {
+   "service": "seo-geo",
+   "role": "ai-search",
+   "task": [
+    "Get a law firm's practice pages cited by AI answer ",
+    "engines: answer blocks, entity facts and sources."
+   ],
+   "expect": [
+    [
+     "^skills/(ai-search|seo-specialist|copywriter|",
+     "web-developer)/"
+    ],
+    "^docs/standards/seo-geo"
+   ]
+  },
+  {
+   "service": "social-campaigns",
+   "role": "ppc-specialist",
+   "task": [
+    "Plan a one-month paid campaign for a car service in Abu ",
+    "Dhabi: Google search and Meta ads, budget split, ",
+    "keywords, tracking and weekly reporting."
+   ],
+   "expect": [
+    [
+     "^skills/(ppc-specialist|performance-lead|",
+     "marketing-strategist|uae-media-buying|measurement|",
+     "google-data|zernio|marketing-analyst)/"
+    ]
+   ]
+  },
+  {
+   "service": "social-campaigns",
+   "role": "marketing-strategist",
+   "task": [
+    "Build the campaign calendar and posting schedule for a ",
+    "retail launch across Instagram, TikTok and email, with ",
+    "approvals and a launch-week plan."
+   ],
+   "expect": [
+    [
+     "^skills/(marketing-strategist|social-media-manager|",
+     "zernio|crm-email-specialist|performance-lead|",
+     "community-manager|uae-media-buying)/"
+    ]
+   ]
+  },
+  {
+   "service": "ugc-photo-video",
+   "role": "film-producer",
+   "task": [
+    "Plan a 30-second product film for a perfume brand: shot ",
+    "list, locations, talent, music, deliverables and the ",
+    "production schedule."
+   ],
+   "expect": [
+    [
+     "^skills/(film-producer|film-editor|video-production|",
+     "video-editing|sound-designer|creative-director|",
+     "media-generation|generation-specialist)/"
+    ],
+    "^docs/benchmarks/higgsfield/"
+   ]
+  },
+  {
+   "service": "ugc-photo-video",
+   "role": "film-editor",
+   "task": [
+    "Edit a UGC-style testimonial video for a skincare shop: ",
+    "cut, Arabic and English captions, sound levels and ",
+    "vertical formats."
+   ],
+   "expect": [
+    [
+     "^skills/(film-editor|video-editing|sound-designer|",
+     "platform-specs|arabic-editor|video-production|",
+     "film-producer)/"
+    ]
+   ]
+  }
+ ]
+}

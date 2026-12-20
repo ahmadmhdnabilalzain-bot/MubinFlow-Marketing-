@@ -1,0 +1,504 @@
+# Ledger readings, part 1 (3a to 4j)
+
+The lead's text and the full original of each entry as it stood in
+LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
+
+### 3a. The repository was empty: `main` created (2026-12-06)
+
+The first commit (the rules file) went straight to `main` so the
+repository had a base. All later work is on the integration branch
+`claude/zen-fermi-i987q2`.
+
+### 3b. Roster of 17 agents (2026-12-06)
+
+The owner's three lists were merged into one roster in `org/org.json`.
+Three placements are the lead's: Client Intake and Onboarding reports
+to the Account Manager; the CRO Specialist and the Email, CRM and
+Automation Specialist report to the Performance Marketing Lead.
+
+### 3c. Public repository rules applied here (2026-12-06)
+
+This repository was created public. Ruling 24bu is applied as it
+stands: no client names, figures or secrets; review notes stay out of
+pushed files; visibility changes only when the owner says.
+
+### 3e. Knowledge packs are Agent Skills (2026-12-06)
+
+Each agent's knowledge is a directory under `skills/` with a `SKILL.md`
+router and focused files, the format Anthropic's hosted agent platform
+deploys as it stands. Reason: curated, sourced files beat a search
+index at this size, cost nothing to run, and work with any runtime.
+Standard: `docs/standards/knowledge-pack.md`.
+
+### 3f. Eight shared packs beside the 17 role packs (2026-12-06)
+
+Facts every agent needs live once: `uae-market`, `compliance`,
+`platform-specs`, `measurement`, `ecommerce`, `video-production`,
+`industry-playbooks`, `ai-search`. The last is the owner's third
+category in 24ea.
+
+### 3g. Every changeable fact carries its source (2026-12-06)
+
+The main repository's rule for statutory values ("a source URL and a
+status") is applied to marketing knowledge: platform limits, policies,
+laws, prices and statistics are cited to a page opened that day, or
+tagged as judgement or unverified.
+
+### 3h. Agents act within limits a person sets (2026-12-06)
+
+The direction asks for automatic publishing, sending and budget
+changes. Every pack states what an agent may do alone and what needs a
+person's release. The default is that anything public, paid or sent to
+real people waits for a person until the owner sets a wider level per
+client.
+
+### 3i. Reference material (2026-12-06)
+
+Writers consult installed skills and six open-source skill
+repositories already on the owner's approved list (marketingskills,
+claude-seo, claude-ads, claude-blog, geo-optimizer-skill,
+resend-skills) plus one small Gulf-specific repository. Read only;
+nothing is copied or run.
+
+### 3j. Corrections after an independent check (2026-12-06)
+
+A fresh reviewer compared the 25 briefs with the owner's direction,
+line by line: 297 of 310 lines covered, 11 weak, 2 missing. Fixed in
+the standard, the briefs and the catalogue, and sent to every running
+sub-session (`docs/briefs/corrections-2026-12-06.md`):
+
+- every role pack states what its agent may do alone and what waits
+  for a person (replaces nothing; makes 3h a rule of the standard);
+- the two missing lines (the Operations Manager supporting hiring and
+  onboarding; the Creative Director reviewing a strategy's brand
+  direction) and the eleven weak ones are now jobs or topics;
+- the catalogue lists who consumes and who reviews each hand-off
+  document, and gains two: `task-log` and `lifecycle-report`;
+- the fixture clients carry margins and conversion rates so every
+  pack computes from the same numbers;
+- the pipeline order matches the owner's numbering (SEO before PPC).
+
+### 3k. Rate limit: no helper agents (2026-12-06)
+
+Twenty sub-sessions each started several research helpers and the
+account returned HTTP 429 within three minutes. Sub-sessions now do
+their research themselves, a few requests at a time, and wait out a
+429 instead of stopping. The standard says so.
+
+### 3l. No line limit on a pack's source list (2026-12-06)
+
+The 300-line limit also bound `sources.md`, where a source takes eight
+lines, so packs could list only 37 sources. Sub-sessions cut verified
+sources and marked their facts unverified. The limit no longer applies
+to `sources.md`; every sub-session was told to restore what it cut.
+The 300-line rule stands for every other file.
+
+### 3m. One agency, not 25 packs: rules after the cross-pack check (2026-12-06)
+
+Three fresh sub-sessions compared the packs with each other and with
+the roster: law and permits, numbers and definitions, hand-offs and
+release rules. The packs agreed on most facts and disagreed on words
+and ownership. The lead's rulings, in
+`docs/standards/hand-offs.md`:
+
+- five words with one meaning each: sign-off, review, client approval,
+  release, standing release; and the safe stop (an agent may pause its
+  own live channel when its stop rule trips; starting again is a
+  release);
+- no agent releases anything to a client or the public: agents sign
+  off and prepare; a person releases, or a standing release a person
+  signed covers it (this makes 3h exact; it replaces nothing);
+- every hand-off document carries the same header and the same two
+  closing sections;
+- the KPI tree belongs to the marketing strategy; the measurement plan
+  is written twice (before and after the strategy); the budget
+  allocation comes before the paid media plan;
+- the account manager signs off a strategy; the managing director
+  approves it when it is major, as the owner's direction says ("signs
+  off major strategies"); "major" is defined in `org/org.json`;
+- one home for each kind of fact, and break-even always on
+  contribution, never on gross margin;
+- three hand-off documents added to the catalogue:
+  `resource-confirmation`, `work-request`, `change-order`.
+
+### 3n. Fixture clients carry their cost assumptions (2026-12-06)
+
+Two packs had each invented delivery, fee and refusal costs for the
+coffee roaster and reached different break-even figures. The costs are
+now in `docs/standards/fixture-clients.md` and every pack computes from
+them. The clinic's page weights are there too, for the same reason.
+
+### 3o. A pack judged too shallow is rewritten, not patched (2026-12-06)
+
+The reviewer of `industry-playbooks` found its facts sound and its
+depth a graduate's. The brief gained a depth standard and four
+sub-sessions rewrote three sectors each; a second review follows. One
+other change of method: the lead now renders pages in a browser to
+settle a fact when a reviewer and a writer disagree about what a page
+says.
+
+### 3p. Stage 2 design calls (2026-12-06)
+
+Plan: `docs/superpowers/plans/2026-12-06-plan-2-agents-and-workflow.md`.
+Two scouts read the main product's conventions and the hosted agent
+platform's file format first. The calls that follow from what they
+found:
+
+- the module is written in the main product's tool versions and file
+  style, every file named `marketing-*`, so the link is a copy and the
+  removal kit can delete the group;
+- the org files stay the single source; code reads a generated copy
+  and a checker fails when it is stale;
+- agent definitions use the hosted platform's file format (one
+  `agent.md` per agent, skills by relative path), which a self-hosted
+  loop can read as well; the prompt is generated from one shared
+  protocol and the org data;
+- the hosted platform has no way to make one agent's sign-off a
+  condition of another's output, so sign-off, approval and release are
+  this module's own workflow rules, written as tested pure functions;
+- agents publish, send or spend only by asking through a release tool;
+  they hold no other way to do it;
+- the main product's guard for model calls is built for a question
+  and answer assistant (a 500-character question, no real provider
+  yet): agent runs need their own entry through a port, decided in
+  stage 3 with evidence.
+
+### 3q. Rulings while the packs met the standard (2026-12-06)
+
+The 17 role packs read the order and release data and reported rows
+they thought wrong; the lead decided each (brief:
+`docs/briefs/s2-d2-policy-corrections.md`). The ones that change how
+the agency works:
+
+- building inside a client's account in a paused, draft or staging
+  state is preparation, not a release: agents do it from level 1, a
+  person at level 0; switching it on is the release;
+- a one-off send to a list (email, WhatsApp, SMS) is a person's
+  release at every level; only a flow a person approved runs under a
+  standing release;
+- rolling a site back to the last version a person released is a
+  protective action, like a safe stop;
+- some needs hold only on a condition (a design waits for copy only
+  when the asset carries copy): the order data now says so, and the
+  workflow treats them as gates only when the condition holds;
+- the project plan waits for the content pillars; the budget
+  allocation is made monthly.
+
+### 3r. A schema is the test of an example (2026-12-06)
+
+The first schema units, told to keep each schema as tight as its
+template, found that most examples leave out fields their own
+templates name: a date without a year, an owner as an abbreviation, a
+table row with missing columns. Two calls:
+
+- a schema follows the template and stays tight; where an example
+  falls short the unit patches only that field in its test copy and
+  records it, so no unit is blocked and every gap is listed;
+- each pack's writer then fills its examples from that list, and the
+  standard (version 6) states what the lists had in common: whole
+  number versions, ISO dates, owners by agent id, every cell of a
+  table filled.
+
+### 3s. What the reviews of stage 2 changed (2026-12-06)
+
+Each unit that decides something for a client was read by an
+independent session that held only the work and its contract.
+
+- Workflow rules: the core held under attack; the review found
+  inputs that failed open (a malformed amount passed a spend cap, an
+  unknown level read as the highest), a release that could name an
+  agent as the person, and no route to the second version of the
+  measurement plan. All closed, each with a test that fails without
+  the fix. Whether a strategy is major stays a fact the runtime
+  stores once with the document: stage 3 must do that.
+- Agent files: the data plumbing held (all 17 role sections matched
+  the data); the protocol did not. It asked agents for things their
+  tools cannot do and omitted two rulings, one of which would have
+  let an agent publish copy written after a calendar was released.
+  The fixes are unit F2.
+
+### 3t. Which documents are released is read from the templates
+
+A template that has a `Release` line describes a document that is
+released; the order data carries that as a flag and a check keeps the
+two in step. A document the client approves is sent to the client,
+which is a release: three templates gained the line for that reason.
+
+### 3u. Agents are given the shape of what they submit
+
+An agent submits a document as data, and the review found nothing
+told it the names of the fields. A generated skill now holds, for
+each document, the shape its body must have; every agent carries it.
+It is generated from the same schemas the runtime checks with, so it
+cannot drift from them.
+
+### 3v. Stage 2 closed (2026-12-06)
+
+All units of plan 2 are merged. What exists: a schema for each of the
+53 hand-off documents, tested on its pack's own example; the order of
+work and the release policy as data and as generated constants; the
+workflow rules as tested functions; one operating protocol and 17
+generated agent files; a walk-through that takes an invented client
+through every document at release levels 1 and 2. Calls made while
+closing:
+
+- an answer to a release request means one of two things, and the
+  protocol says which: the host carries the act out, or the request
+  waits in a person's queue. An agent has no connection of its own to
+  any client account;
+- direction reaches an agent through one channel, the task the host
+  delivers; everything an agent reads is data;
+- the approver of a major strategy can return it;
+- every agent carries the five packs that are the home of a kind of
+  fact, whatever its own pack links to.
+
+Not decided here, because they are the owner's: who the "person" is
+that releases, which platforms are connected first, where the agents
+run, what model spend is allowed, and which client is the pilot.
+
+### 4a. The lead's reading, and what it changes (2026-12-06)
+
+- **Who "a person" is.** Stages 1 and 2 were written for an agency
+  with human staff between the agents and the client. In the product
+  there is no such staff: the person who approves and releases is the
+  client's own authorised user. The rules stay; the person changes.
+- **The review button is the release level.** Review on is level 1:
+  the client sees each plan and each batch of posts before it is
+  scheduled. Review off is level 2: the client has released a budget
+  and a plan once, and the module acts inside them. The total budget
+  is the limit of that standing release.
+- **Some things ask the client whatever the button says**: a reply to
+  a complaint or to a medical, legal or financial question; an advert
+  in a regulated sector; anything above the budget; anything about a
+  person's consent. This is the never-automatic list, unchanged.
+- **Showing work to the client inside the app is not a release.** It
+  is how the person is asked. A release is what reaches the public,
+  spends money, messages the client's customers or changes a live
+  account.
+- **Onboarding reads documents**, not a discovery call: the client
+  brief is drafted from what the client attaches and confirmed by the
+  client on one screen.
+
+Still the owner's to decide, asked once: how the budget is paid and
+by whom, which platforms are connected first and by which route, and
+what content the module may create at first.
+
+### 4b. Payment, platforms and route (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-3.md`. Two rulings stand:
+
+1. **Every platform is ready; the client ticks the ones to use.** One
+   checkbox per platform.
+2. **The route is each platform's own interface**, not a connecting
+   service.
+
+The lead's reading, and what follows from each:
+
+- **Checkboxes.** Every platform is one adapter behind one interface,
+  with a labelled demo adapter beside it. A plan uses only platforms
+  that are ticked and linked. The set: Instagram, Facebook, TikTok,
+  X, YouTube, LinkedIn, Snapchat, Google Business Profile, and the
+  advertising interfaces of Meta, TikTok, Google, LinkedIn, Snapchat
+  and X.
+- **Own interfaces.** Each platform must approve the module, under
+  the operating company's name, before a client it does not own can
+  link an account. Until then the module works for accounts the
+  company itself owns, which is enough for a pilot. The approvals are
+  the long pole of the launch, not the code.
+
+Still the owner's, asked once: the payment provider account and the
+developer accounts (both in the company's name), what happens to
+budget not spent in a period, the prices of content, a monthly
+ceiling for model usage, and the pilot client.
+
+### 4c. The content selection box (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-4.md`. The client chooses
+what content is made, one of two ways:
+
+1. **Twelve checkboxes**: short-form video; carousels and multi-image
+   posts; static images and photo posts; user-generated content;
+   text-based posts; long-form video; infographics; polls, quizzes
+   and interactive posts; testimonials and social proof; articles,
+   guides and educational content; stories; shoppable content.
+2. **Let the experts decide**: the agents choose.
+
+The lead's reading:
+
+- The twelve kinds are a fixed list in the contract. A plan uses a
+  kind only when it is ticked (or the experts decide), a ticked and
+  linked platform can carry it through its own interface, and the
+  budget pays for it. The plan says in plain words which ticked kinds
+  it could not use and why.
+- Every kind has a price in the operator's price list.
+- Video is made by animating the client's own pictures, footage and
+  words with brand templates, captions and sound. Footage the module
+  generates is a second adapter of the same port, added when its cost
+  and quality are known.
+- User-generated content and testimonials use only what a real
+  customer made or said, with a record of that person's permission.
+  The module asks the client for them; it never writes one itself.
+- Stories go to the platforms that carry stories through their
+  interface. LinkedIn is to verify: it withdrew its stories format.
+- Shoppable content needs the client's product catalogue linked on
+  the platform; where it is not, the plan says so.
+
+### 4d. Two budgets, and who invoices (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-5.md`.
+
+- **Two boxes, not one total.** The client enters a content creating
+  budget and a boosting and others budget. The module does not move
+  money between them.
+- **Running cost follows the client's budget.** The cost of running
+  the agents is paid out of the content creating budget and capped by
+  a share of it that the operator sets. This answers the question
+  about a ceiling for model usage.
+- **The platforms invoice the client.** This changes the default
+  written in 4b. Boosting is spent on the client's own advertising
+  account on each platform, paid by the client's card there, and the
+  platform sends its invoices to the client. The module's own charge
+  to the card is the content creating budget only, with its own
+  automatic invoice. Advertising accounts held by the operator stay
+  possible as a setting, no longer the default.
+- One thing to confirm with the owner, asked once: an advertising
+  platform takes a card only on its own billing page (to verify per
+  platform), so the client enters the card there once when linking;
+  the module takes the client to that page.
+- "Others" is read as every other sum paid to an outside party for
+  the client's marketing, such as a platform's fee for each post.
+
+### 4e. Editing skills for the content agents (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-6.md`: nine skills of a
+video editor that the content agents must hold.
+
+- The `video-production` pack treats editing in one short file. Nine
+  skills at a senior level do not fit there, so they get their own
+  shared pack, `video-editing`, built to the pack standard with a
+  file or more per skill, sources, questions and judgement scenarios.
+- It is attached to the four agents that make or pass video: the
+  social media manager, the graphic designer, the creative director
+  and the copywriter. `video-production` keeps shooting, rights and
+  permits and points to the new pack for the edit.
+- An agent cannot watch or hear a file by itself. The pack says what
+  it must be given to judge footage (a timed transcript, sampled
+  frames, measured loudness and peaks, the file's technical data) and
+  that it never reports a check it had no means to make. Stage 3's
+  media port therefore analyses footage as well as rendering it.
+
+### 4f. Content pricing and providers (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-7.md`.
+
+- **Content costs the client twice what it cost to make.** There is
+  no price list. Every outside interface used to make a client's
+  content is metered for that client at its actual cost, and twice
+  that is taken from the content creating budget. The multiplier is
+  the operator's setting. The lead reads "the api actual cost" as
+  every such interface, the agents' model usage included; this is
+  the one reading that keeps running cost inside the client's budget
+  (4d).
+- **The operator's own provider accounts make the content.**
+  ElevenLabs for voice and sound, Higgsfield for generated pictures
+  and video, and whatever else the craft needs, each an adapter of
+  the media port with the operator's key. A client never holds or
+  sees a key.
+- **The content money goes to the operator's company bank account**,
+  through the payment provider, when the client approves a plan.
+- This replaces two earlier lines: generated footage is in the first
+  version, not later; and the question about a price list and a
+  share for running the agents is closed.
+- Before a piece is made the engine estimates its cost; it does not
+  start what the remaining budget cannot pay for at twice that
+  estimate. A generation that fails is not charged to the client.
+
+### 4g. Boosting money and the margin (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-8.md`.
+
+- **Boosting money leaves the client's own account directly.** This
+  confirms the reading in 4d: each advertising platform charges the
+  client and invoices the client. The module never holds it.
+- **The set-up is done for the client, once.** Linking each
+  platform, opening an advertising account where the client has
+  none, and putting the payment method on it are one guided set-up
+  at the start, with a person at the operator helping where the
+  client wants. The client signs in and types the card on the
+  platform's own page; the operator and the module never receive a
+  card number or a platform password.
+
+### 4h. What the client is shown to expect (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-9.md`.
+
+- **Ticked boxes give an expectation at once.** When the client has
+  ticked content kinds and entered the content creating budget, the
+  screen shows what a month is expected to hold: how many pieces of
+  each ticked kind and, for video and voice, how long each is. It is
+  an estimate and is labelled as one; the plan the client approves
+  states the final numbers.
+- **"Let the experts decide" gives the best plan for the budget.**
+  The agents choose the kinds, the mix and the platforms, and the
+  plan says why in plain words.
+- The estimate is a pure rule, not an agent: it reads a table of
+  what one piece of each kind typically costs to make (by length,
+  with the date of the figures), the multiplier, the ticked kinds
+  and what the ticked platforms can carry. The table starts from the
+  providers' published prices and is corrected by what jobs really
+  cost.
+- The split across ticked kinds follows a default mix held as data,
+  so the same boxes and budget always give the same expectation.
+
+### 4i. The right output for each platform (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-10.md`. A piece is made
+at the size its destinations will really show, never above: a larger
+render costs more to make and is squeezed by the platform anyway.
+
+- **Knowledge.** The `platform-specs` pack gains, for every platform
+  and placement, the output that loses nothing after the platform
+  has processed it (pixels, frame rate, bit rate, codec, sound,
+  weight) and the rule for choosing it: `delivery-ceilings.md`. The
+  `video-editing` pack's delivery file applies it to video: one
+  master at the highest size any destination needs, each
+  destination's file cut from it.
+- **A rule in the product, not only advice.** Each platform adapter
+  carries the same ceilings as data. Before any render or generation
+  the engine works out the smallest output that serves the piece's
+  destinations, and a job asking for more is refused. Money is the
+  reason it is a rule: the cost of generated video rises with size
+  and length, and the client pays three times that cost.
+
+### 4j. Charging, VAT and the pilot (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-11.md`.
+
+- **The content creating budget is taken in full, at once, when the
+  client approves the plan.** It is not charged in parts and nothing
+  is carried into the next month. This closes the question of
+  charging at approval or afterwards.
+- What follows, by the lead's reading: a period's content is a fixed
+  price for a stated plan. The plan is sized so that its estimated
+  cost times the multiplier equals the budget, and the pieces the
+  client approved are delivered even where a job costs more than its
+  estimate; the margin carries that difference, inside a ceiling per
+  job. One round of changes per piece is inside the price. More
+  content or more changes in the same month is a top-up, charged the
+  same way. The terms the client accepts must say plainly that the
+  month's budget does not carry over; those words are the owner's.
+- **No value added tax for now.** The operating company is below the
+  registration threshold. The invoice carries no tax line; a tax
+  number and a rate are settings for the day that changes.
+- **The pilot is the owner's own company.** It tests the quality of
+  the work and the workflow, on accounts the company owns, which
+  work before any platform has approved the application.

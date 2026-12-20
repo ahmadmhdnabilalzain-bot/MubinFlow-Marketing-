@@ -46,11 +46,17 @@ const HOLD = new RegExp('scrapecreators|apify|brightdata|'
   + 'meta.{0,40}(business verification|set-?up)', 'i');
 test('4ic: no TikTok data purchase or Meta set-up step in the org', () => {
   const rows = ['org/artifacts.json', 'org/services.json',
-    'org/prices.json', 'tools/lib/usage-prices.json'];
+    'org/prices.json'];
   for (const f of [...rows, ...files('org/lifecycle')
     .map((x) => `org/lifecycle/${x}`)]) {
     assert.doesNotMatch(read(f), HOLD, `${f} holds a spend on the hold`);
   }
+  // the price table only reads what a vendor charges (4ro): the paid
+  // seam of public figures is priced, never bought; no other vendor of
+  // the hold may appear in it
+  assert.doesNotMatch(read('tools/lib/usage-prices.json'),
+    /apify|brightdata|tiktok.{0,40}(purchase|buy)|meta.{0,40}set-?up/i,
+    'the price table holds a spend on the hold');
   assert.match('TikTok data pack purchase', HOLD);
 });
 
