@@ -24,7 +24,11 @@ export function walkthroughText(s: WalkthroughSpec): string {
 }
 
 export function refuseCopiedWalkthrough(s: WalkthroughSpec,
-  c: NoteCheck): void {
+  c: NoteCheck | undefined): void {
+  if (!c) {
+    throw new Error("refused (LEDGER 4pk): no reference-note check was "
+      + "supplied for this spec; every spec is held against the notes");
+  }
   marketingRefuseCopiedNote(walkthroughText(s), c.notes, c.sections,
     c.own ?? []);
 }
