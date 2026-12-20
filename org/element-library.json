@@ -146,7 +146,7 @@
    "target": 40,
    "madeBy": "tools/lib/asset-3d envs and scene-kit terrain",
    "unit": "LIB-4",
-   "records": "org/element-library/environments-3d.json",
+   "records": "org/element-library/scene-environments-3d.json",
    "approvedMadeBy": [
     [
      "code:asset-3d-env"

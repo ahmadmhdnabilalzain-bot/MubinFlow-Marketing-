@@ -18,7 +18,10 @@ export const KINDS = ['ui-elements', 'shaders', 'image-looks', 'cursors',
   'sounds', 'svg-to-3d'];
 
 export const catalogue = () => J('org/element-library.json');
-export const records = (kind) => J(`org/element-library/${kind}.json`);
+/** A kind's file; "environment" is a reserved name prefix (org.mjs). */
+const FILE = { 'environments-3d': 'scene-environments-3d' };
+export const records = (kind) =>
+  J(`org/element-library/${FILE[kind] ?? kind}.json`);
 
 const flat = (v) => (Array.isArray(v) ? v.join(' ') : v);
 const text = (v) => typeof flat(v) === 'string' && flat(v).trim() !== '';
