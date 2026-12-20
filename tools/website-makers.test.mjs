@@ -14,6 +14,7 @@ import { stateOf } from './lib/website-state.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 
 register();
+const PAID = { orderId: 'o1', payments: [{ order: 'o1', paid: true }] };
 const { orderJobs } = await import(
   '../packages/worker-service/src/website-order.ts');
 const { memoryRecords } = await import(
@@ -63,7 +64,7 @@ test('three picture makers, three named gaps', () => {
 test('dry by default: no model call, no image call', async () => {
   const log = [];
   const m = makersFor({ ...seams(log), live: false });
-  const f = put(base({ spend: { cap: 3 } }));
+  const f = put(base({ spend: { cap: 3 }, ...PAID }));
   const r = await m['website-concept-pictures']({ order: JSON.parse(
     fs.readFileSync(f, 'utf8')), file: f, jobNumber: 'j' });
   assert.equal(r.ok, false);
@@ -83,10 +84,10 @@ test('a named gap refuses and says why', async () => {
 test('live (stand-ins): one make record, the png written, then held',
   async () => {
     const log = [];
-    const f = put(base({ spend: { cap: 3 } }));
+    const f = put(base({ spend: { cap: 3 }, ...PAID }));
     const r = await runBound('website-concept-pictures', { file: f,
       flow: flow(f, log), jobNumber: 'j', makers: makersFor(seams(log)) });
-    assert.equal(r.ok, true);
+    assert.equal(r.ok, true, JSON.stringify(r));
     assert.deepEqual(log.map((x) => x.split(':')[0]),
       ['ask', 'image', 'step']);
     const o = JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -101,7 +102,7 @@ test('live (stand-ins): one make record, the png written, then held',
 test('the engine holds a made step: no message, no second run',
   async () => {
     const log = [];
-    const f = put(base({ spend: { cap: 3 } }));
+    const f = put(base({ spend: { cap: 3 }, ...PAID }));
     const records = memoryRecords();
     const e = { records, settings: SERVICE_DEFAULTS, owner: 't',
       ports: { websiteOrders: websiteOrderPort('c', { c: f },
