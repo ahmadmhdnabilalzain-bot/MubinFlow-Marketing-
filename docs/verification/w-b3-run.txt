@@ -1,0 +1,56 @@
+# Search order, live run on <a public UAE business site, named to the lead only>
+read only; a public site; no contact with its owner; no paid call
+
+## 1. client steps (brief, read-back, payment)
+brief: true
+readback (client typed confirm): true
+payment before the event is refused: true
+payment from the (simulated) payment event: true
+
+## 2. the order runs by itself after payment
+ran: audit-technical > audit-onpage > audit-local > audit-geo > change-set > approval > handover > monthly-report
+waiting for: nobody; stuck: no
+log: monthly report: held with the judging (4sm)
+
+## 3. the audit read 8 pages with 102 requests; 13 audit findings
+
+## 4. the change set (19 changes)
+{"geo":6,"onpage":9,"local":2,"technical":2}
+- [geo/high] Pages without exactly one h1 (x1)
+  AR (store, shown once gated): Pages without exactly one h1
+- [geo/high] No language set on the page (x1)
+  AR (store, shown once gated): No language set on the page
+- [geo/medium] The business is not stated in structured data (x5)
+  AR (store, shown once gated): The business is not stated in structured data
+- [onpage/medium] Images with no alt attribute (x5)
+  AR (store, shown once gated): Images with no alt attribute
+- [onpage/medium] Pages with no canonical link (x3)
+  AR (store, shown once gated): Pages with no canonical link
+- [geo/medium] No canonical link on the page (x2)
+  AR (store, shown once gated): No canonical link on the page
+- [onpage/medium] Pages with no meta description (x2)
+  AR (store, shown once gated): Pages with no meta description
+- [geo/medium] Pages with very little text in the served HTML (x1)
+  AR (store, shown once gated): Pages with very little text in the served HTML
+approval: performance-lead approved
+
+## 5. the hand-over pack
+change-set.en.md, guide.en.md, change-set.ar.md, guide.ar.md, change-set.json, README.md
+arabicShown (gate): false
+
+steps done: brief, readback, payment, audit-technical, audit-onpage, audit-local, audit-geo, change-set, approval, handover, monthly-report
+artefacts kept in <temp folder>
+
+## what this run did not do (said plainly)
+
+- Payment: the payment event was simulated. No Stripe test key is in
+  this session, so the real Stripe test payment is not proved here.
+- The change set's words come from the store group `search` (written
+  once, EN and AR, per rule); no model wrote text for this site, and the
+  approving seat's verdict was the rule's stand-in. Both are held with
+  the judging (4sm) and a seat run is the next step.
+- The Arabic shows English until the group `search` has a passing gate
+  record (4me), so the Arabic files in the pack read English now.
+- The audit ran without the browser (no Core Web Vitals here) and read
+  8 pages; the technical section is therefore short.
+- Cost: USD 0 (no model, no paid call); 102 read-only requests.
