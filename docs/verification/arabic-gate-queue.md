@@ -1024,7 +1024,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: يستطيع دعم Squarespace أن يريك أين تضيف السجلات، لكنه لا يقدّم نصائح
   تقنية بشأنها. وتستطيع جهة الاستضافة أن تخبرك بالقيم المناسبة.
 
-### guide-start (30 lines, waiting)
+### guide-start (31 lines, waiting)
 
 - `guide-start.title`
   EN: Put your website online: start here
@@ -1096,6 +1096,13 @@ then add the group to `org/client-arabic/gated.json`.
   أي جهة مذكورة هنا؛ إذ وردت أسماؤها لتسهيل الطريق عليك فقط. والأسماء ملك
   لأصحابها. وتتغير الشاشات؛ فإن بدت خطوة مختلفة فاتبع صفحة الجهة نفسها
   المذكورة ضمن المصادر.
+- `guide-start.own`
+  EN: We do not sell, register or resell domain names, and we do not host
+  websites. You buy your own domain name and your own hosting from the
+  provider you choose, and these pages guide you step by step.
+  AR: نحن لا نبيع أسماء النطاقات ولا نسجّلها ولا نعيد بيعها، ولا نستضيف
+  المواقع. تشتري أنت اسم نطاقك واستضافتك من الجهة التي تختارها، وترشدك هذه
+  الصفحات خطوة بعد خطوة.
 - `guide-start.help`
   EN: Stuck? Tell us which step you reached and we will help you connect it.
   AR: هل تعثرت؟ أخبرنا بالخطوة التي وصلت إليها وسنساعدك على إتمام الربط.

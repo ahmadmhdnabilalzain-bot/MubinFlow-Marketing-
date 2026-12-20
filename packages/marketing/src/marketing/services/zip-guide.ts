@@ -119,7 +119,8 @@ function indexOf(lang: Lang, o: GuideOptions): string {
     p.kind)).map((p) => linkTo(c, p));
   const before = section({ heading: c.start("before_h"), items: [
     "before1", "before2", "before3"].map((k) => inline(c.start(k))) });
-  const extra = [before, pathBlock(c, "d", "registrars"),
+  const extra = [before, `<p class="note">${esc(c.start("own"))}</p>`,
+    pathBlock(c, "d", "registrars"),
     pathBlock(c, "h", "hosts"), pathBlock(c, "c"),
     linkList(c.start("reg_h"), "registrars", of("registrar", "both")),
     linkList(c.start("host_h"), "hosts", of("host", "both")),

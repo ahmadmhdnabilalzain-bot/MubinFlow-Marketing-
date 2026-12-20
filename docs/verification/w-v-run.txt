@@ -4,7 +4,7 @@ coded flow, in a temporary folder; nothing under jobs/ was touched.
 Run: npx vitest run tests/marketing/zip-guide-scenario.test.ts
 
 === DELIVERY (coded flow: marketingDeliverZip) ===
-zip: C-0042-J001-v1.zip, 47712 bytes
+zip: C-0042-J001-v1.zip, 47828 bytes
 No errors detected in compressed data of /tmp/scenario-4rx/delivered/C-0042-J001-v1.zip.
 files in the zip: 36 (site 3, guide 32, README 1)
 === FILE LIST ===
@@ -22,7 +22,7 @@ guide/ar/github-pages.html  (3791 bytes)
 guide/ar/godaddy.html  (3137 bytes)
 guide/ar/hostinger.html  (3604 bytes)
 guide/ar/https.html  (3741 bytes)
-guide/ar/index.html  (3721 bytes)
+guide/ar/index.html  (3939 bytes)
 guide/ar/namecheap.html  (3293 bytes)
 guide/ar/netlify.html  (3364 bytes)
 guide/ar/porkbun.html  (2790 bytes)
@@ -37,7 +37,7 @@ guide/github-pages.html  (3688 bytes)
 guide/godaddy.html  (3034 bytes)
 guide/hostinger.html  (3501 bytes)
 guide/https.html  (3638 bytes)
-guide/index.html  (3618 bytes)
+guide/index.html  (3836 bytes)
 guide/namecheap.html  (3190 bytes)
 guide/netlify.html  (3261 bytes)
 guide/porkbun.html  (2687 bytes)
@@ -56,8 +56,8 @@ right-to-left Arabic pages: 16 of 16
 unzipped: 32 pages opened in Chromium (390px wide, offline): 0 problems, 0 right-to-left
 unzipped-ar: 32 pages opened in Chromium (390px wide, offline): 0 problems, 16 right-to-left
 
-Provider help pages read with tools/web.mjs on 2026-12-20: about 30 pages
-(each page's own source list is in its guide page). Not readable: the
-TDRA accredited-registrar list (it renders only in a browser script).
-Arabic pages are written in Arabic only once their group has a gate
-record (4me); none has one yet, so they carry the English and a notice.
+4rz: the start page says plainly that the client buys their own
+domain and hosting; the 4rz test fails on any offer of either.
+Provider help pages read with tools/web.mjs on 2026-12-20: about 30.
+Not readable: the TDRA accredited-registrar list (script-rendered).
+Arabic pages carry English and a notice until their gate record is filed.

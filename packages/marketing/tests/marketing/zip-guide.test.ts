@@ -184,3 +184,44 @@ describe("4rx: what the guide may and may not say", () => {
       "File Manager"]) expect(text, n).toContain(n);
   });
 });
+
+describe("4rz: we never sell, register, resell or host", () => {
+  const EN = [
+    "\\bwe (?:will |can |also )?(?:sell|register|resell|host)\\b",
+    "\\bour (?:own )?(?:web )?(?:hosting|domains?)\\b",
+    "\\bbuy (?:it |them )?from us\\b",
+    "\\bregistered (?:by|with) us\\b",
+    "\\bhosted (?:by|on|with) (?:us|our)\\b",
+    "\\b(?:free|included|includes?) (?:web )?hosting\\b",
+    "\\bwe manage your (?:domain|hosting)\\b"]
+    .map((r) => new RegExp(r, "i"));
+  const AR = new RegExp("(?<!لا )نستضيف|استضافتنا|نسجّل لك|"
+    + "اشترِ منا|نبيع لك");
+  const pages = (arabic: boolean) => [...zipOf(arabic).entries()]
+    .filter(([k]) => k.startsWith("guide/"));
+  it("says plainly that the client buys their own", () => {
+    const html = zipOf(false).get("guide/index.html") as string;
+    expect(html).toContain("We do not sell, register or resell domain "
+      + "names, and we do not host websites");
+    expect(html).toContain("You buy your own domain name and your own "
+      + "hosting from the provider you choose");
+    const ar = zipOf(true).get("guide/ar/index.html") as string;
+    expect(ar).toContain("نحن لا نبيع أسماء النطاقات");
+  });
+  it("has no wording that offers domains or hosting, EN or AR", () => {
+    for (const arabic of [false, true]) {
+      for (const [k, html] of pages(arabic)) {
+        const text = html.replace(/<[^>]+>/g, " ");
+        for (const re of EN) expect(text, `${k} ${re}`).not.toMatch(re);
+        expect(text, k).not.toMatch(AR);
+      }
+    }
+  });
+  it("the check catches planted wording", () => {
+    for (const bad of ["we register your domain", "Buy from us",
+      "our hosting plan", "we can host it", "free hosting"]) {
+      expect(EN.some((re) => re.test(bad)), bad).toBe(true);
+    }
+    expect(EN.some((re) => re.test("we do not host websites"))).toBe(false);
+  });
+});
