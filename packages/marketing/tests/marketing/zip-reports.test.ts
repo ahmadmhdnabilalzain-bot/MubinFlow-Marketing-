@@ -1,6 +1,6 @@
 // Rival rows WU-6: every website zip carries the licence note, the
-// site's scan report and the audit, AI-visibility and schema report; a
-// delivery without any of them is refused. The licence lines are read
+// site's scan report and the audit, smart-answer visibility and schema
+// report; a delivery without any of them is refused. The licence lines are read
 // from the assets' records (made, client-supplied, our font), never
 // given: an asset with no record, or a record with no line, is refused.
 import { describe, expect, it } from "vitest";
@@ -59,7 +59,7 @@ describe("WU-6: the reports in every website zip", () => {
   });
   it("planted: a missing audit report fails the delivery", async () => {
     const { d } = await send({ ...reportsFor(), audit: "  " });
-    expect(why(d)).toContain("audit, AI-visibility");
+    expect(why(d)).toContain("audit, smart-answer visibility");
   });
   it("planted: no reports at all fails the delivery", async () => {
     const { d } = await send(undefined);

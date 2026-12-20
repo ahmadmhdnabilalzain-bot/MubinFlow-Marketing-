@@ -95,7 +95,7 @@ The covers carry no outcome claim and no face.
     Faisal, operations manager; paid and organic use.
   - LIC-font-sahaab: licence; brand typeface in titles; holder Sahaab
     Skin Clinic; desktop and web.
-- AI use:
+- Smart-tool use:
 
 | Part | Provider | Model | Step |
 |---|---|---|---|

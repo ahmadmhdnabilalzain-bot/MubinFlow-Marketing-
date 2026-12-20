@@ -34,7 +34,7 @@ certification, audit, accreditation or compliance, anywhere.
 The buyer's form name, date received and number of questions. Then a
 table: Q | group | question in the buyer's words. Never reword.
 Groups: governance, access, data inventory, roles, sub-processors,
-residency, retention, incident, continuity, AI use.
+residency, retention, incident, continuity, smart-tool use.
 
 ## 2. Answers
 Table: Q | answer (yes | no | partly | not in place, then one

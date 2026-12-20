@@ -17,8 +17,8 @@ the [media source rule](../frameworks/media-source-per-piece.md).
    yourself and mark it `assumed`. Done when no field waits.
 4. Derive platforms, formats, sizes and the mix with the strategist's
    method. Done when the plan fits the goal and the budget tick.
-5. Settle the media source for each piece (client's own, AI-made, or
-   a shoot) and ask the field-work questions where needed. Done
+5. Settle the media source for each piece (client's own, smart-tool made,
+   or a shoot) and ask the field-work questions where needed. Done
    when every piece has one source and one reason.
 6. Write one plain line: what you chose and why, and how to
    correct it. Done when a client with no marketing words can answer
