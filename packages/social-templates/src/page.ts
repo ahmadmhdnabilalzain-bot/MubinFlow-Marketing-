@@ -9,6 +9,8 @@ import { checkCopy, digitsFor, esc, fitPx } from "./fit";
 import { facesOf, stackOf } from "./fonts";
 import { ICONS } from "./icons";
 import { familyOf } from "./families";
+import { runsHtml, visibleOf, widthFactor } from "./runs";
+import { RUNS_CSS } from "./runs-css";
 import { assertPictureTag } from "./tag";
 import { MARKETING_SHAPES, type FamilyDef, type FontKey, type SlideInput }
   from "./types";
@@ -63,7 +65,7 @@ function valuesOf(inp: SlideInput, t: Tokens): Record<string, string> {
     ? `<span class="logo">${safeSvg(inp.brand.logoSvg)}</span>`
     : `<span class="wm">${esc(inp.brand.name)}</span>`;
   const [n, total] = [two(idx), two(inp.total ?? 1)];
-  return { headline: d(c.headline), kicker: d(c.kicker ?? ""),
+  return { headline: runsHtml(c.headline, inp.lang), kicker: d(c.kicker ?? ""),
     body: d(c.body ?? ""), cta: d(c.cta ?? ""), stat: d(c.stat ?? ""),
     n: d(n), total: d(total),
     pair: `<bdi dir="ltr">${d(n)} / ${d(total)}</bdi>`, brand: mark,
@@ -89,17 +91,22 @@ string {
 
 export function pageOf(inp: SlideInput,
   fam: FamilyDef = familyOf(inp.family, inp.proof)): string {
-  checkBrand(inp.brand); checkCopy(inp.copy, inp.lang);
+  // Limits and fit count what a reader sees, not the marks around it.
+  const seen = visibleOf(inp.copy.headline);
+  checkBrand(inp.brand);
+  checkCopy({ ...inp.copy, headline: seen }, inp.lang);
   const t = tokensOf(inp.brand), ar = inp.lang === "ar";
-  const hs = fitPx(inp.copy.headline, fam.boxes[inp.role], inp.lang,
-    inp.lang === "en" ? fam.em : undefined);
+  const em = (inp.lang === "en" ? fam.em ?? 0.56 : 0.58)
+    * widthFactor(inp.copy.headline, inp.lang);
+  const hs = fitPx(seen, fam.boxes[inp.role], inp.lang, em);
   const body = fill(fam.html[inp.role], valuesOf(inp, t));
   const keys: FontKey[] = ar ? [fam.arabic, "noto"] : [fam.latin];
   return `<!doctype html><html lang="${inp.lang}" dir="${ar ? "rtl" : "ltr"}">`
     + `<head><meta charset="utf-8"><meta name="viewport" content="width=`
     + `${MARKETING_SHAPES[inp.shape].w}"><style>`
     + `${facesOf([...keys, fam.latin, "roboto"])}\n`
-    + `:root{${rootOf(inp, fam, t, hs)}}${BASE_CSS}${fam.css}</style></head>`
+    + `:root{${rootOf(inp, fam, t, hs)}}${BASE_CSS}${fam.css}`
+    + `${RUNS_CSS}</style></head>`
     + `<body class="role-${inp.role} shape-${inp.shape.replace(":", "x")} `
     + `f${inp.index ?? 1} fam-${fam.id}">${body}</body></html>`;
 }

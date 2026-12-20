@@ -37,3 +37,5 @@ export { renderTrend as marketingRenderTrend,
   TREND_LIMITS as MARKETING_TREND_LIMITS }
   from "./trend";
 export type { TrendInput as MarketingTrendInput } from "./trend";
+export { runsOf as marketingRunsOf, runsHtml as marketingRunsHtml,
+  visibleOf as marketingVisibleOf } from "./runs";
