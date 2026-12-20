@@ -1,5 +1,7 @@
 # Holding statement for a comment crisis
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Drafted by you when a level 3 or 4 incident opens; the Account Manager

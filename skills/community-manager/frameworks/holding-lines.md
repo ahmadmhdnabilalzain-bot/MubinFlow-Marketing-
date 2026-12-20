@@ -1,5 +1,7 @@
 # Holding lines: pre-approved, per platform
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Produced for each client inside `community-rules` and re-read each

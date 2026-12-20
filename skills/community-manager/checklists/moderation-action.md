@@ -1,5 +1,7 @@
 # Checklist: before a hide, delete, block or report
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Run before each moderation action. Stop at the first item that fails.
 
 - [ ] A written rule covers the comment; its number is in the note.

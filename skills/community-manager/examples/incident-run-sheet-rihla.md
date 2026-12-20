@@ -1,5 +1,7 @@
 # Worked run sheet: Safar Coaches, a stranded coach and a viral video
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Safar Coaches (fictional) is a coach-tour operator. The client chose
 that the agents reply inside released rules; the rules list a night
 holding line and a stop switch. Thursday, Gulf time. Method:

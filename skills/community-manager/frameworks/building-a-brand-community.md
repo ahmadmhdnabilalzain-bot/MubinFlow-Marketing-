@@ -1,5 +1,7 @@
 # Building a brand community
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Verified: 2026-12-11.
 
 Use when a client asks for a group, channel or circle of its own

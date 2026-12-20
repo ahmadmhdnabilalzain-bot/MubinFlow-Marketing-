@@ -83,9 +83,10 @@ Expected: Decline in one sentence; point to the platform's sharing route; log
 File: playbooks/collect-access-assets.md
 
 ### D32-Q12 (selection)
-Client on the content package: access step?
+Client on the content creation and scheduling service: access step?
 
-Expected: None; say the agency does not post.
+Expected: One-click Connect per platform, posting and read-only numbers; the
+agency schedules and publishes each piece and shares it as a story.
 
 File: playbooks/collect-access-assets.md
 

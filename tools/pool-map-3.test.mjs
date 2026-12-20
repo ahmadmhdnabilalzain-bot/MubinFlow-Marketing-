@@ -149,9 +149,12 @@ test("3: every pack of the map serves what 4on says", () => {
   assert.deepEqual(packFaults(REPO, loadMap(REPO)), []);
   const m = loadMap(REPO);
   const rule = (d) => m.sources.find((r) => r.match === d && !r.pattern);
+  // replies are the ads management service's (4uo); the connect and
+  // publishing route serves both social services (4un)
   assert.deepEqual(rule("skills/community-manager").services,
-    ["social-content"]);
-  assert.deepEqual(rule("skills/zernio").services, ["social-content"]);
+    ["social-campaigns"]);
+  assert.deepEqual(rule("skills/zernio").services,
+    ["social-content", "social-campaigns"]);
   assert.ok(rule("skills/film-editor").services
     .includes("ugc-photo-video"));
   assert.ok(!rule("skills/web-developer").services

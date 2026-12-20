@@ -91,7 +91,7 @@ Business. Last: "Which platforms the service offers by default".
 
 ## Which platforms the service offers by default
 
-The scheduling service posts where the client can feed content for
+The content service posts where the client can feed content for
 90 days (the social media manager's platform strategy playbook).
 For a UAE SME the default set is Instagram, TikTok and Facebook,
 adding LinkedIn for B2B, YouTube for long video and Google Business

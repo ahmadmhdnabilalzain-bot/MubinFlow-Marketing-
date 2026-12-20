@@ -1,5 +1,7 @@
 # Clinic review replies: a reply set in English and Arabic
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use for a clinic, hospital, dental, fertility or therapy client whose

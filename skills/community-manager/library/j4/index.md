@@ -1,5 +1,7 @@
 # Index: unit J4, owned communities and moderator operations
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Verified: 2026-12-14
 
 What this unit adds to the pack, and which file answers which question.

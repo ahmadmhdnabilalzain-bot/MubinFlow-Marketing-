@@ -1,5 +1,7 @@
 # Engagement log (`engagement-log`)
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2027-05-15
 - Author: `community-manager`

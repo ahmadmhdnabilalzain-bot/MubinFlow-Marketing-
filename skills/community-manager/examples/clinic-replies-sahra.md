@@ -1,5 +1,7 @@
 # Worked replies: Al Sahra Dental (fictional)
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Al Sahra Dental, Sharjah. The client chose that the agents reply inside
 released rules; the clinic releases every health reply. Method:
 [clinic review replies](../frameworks/clinic-review-replies.md).

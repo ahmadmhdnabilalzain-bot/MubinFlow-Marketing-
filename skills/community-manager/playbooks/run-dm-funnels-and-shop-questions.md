@@ -1,5 +1,7 @@
 # Playbook: DM funnels, keyword triggers and shop questions
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 A post or ad says "comment WORD and we send the link", a person asks a

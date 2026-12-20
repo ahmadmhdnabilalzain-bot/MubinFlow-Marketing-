@@ -1,5 +1,7 @@
 # Community channels, tools and insight: index (unit J5)
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Read this file to find the right method. Each entry says when to read
 it. Older files stay in [SKILL.md](../../SKILL.md). Sources are tagged
 S8100 to S8112 in [sources](../../sources.md); paid tools are marked

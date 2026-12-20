@@ -1,5 +1,7 @@
 # Checklist: before sending a reply
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Run on every reply, a person's or a machine's. Each item passes or fails
 on what is on the screen or in the log.
 

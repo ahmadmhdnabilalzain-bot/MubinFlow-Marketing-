@@ -1,5 +1,7 @@
 # Playbook: messages that become leads
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 A comment or message shows intent to buy, book, ask for a quote or

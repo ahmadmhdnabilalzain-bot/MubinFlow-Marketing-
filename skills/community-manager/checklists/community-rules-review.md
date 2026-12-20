@@ -1,5 +1,7 @@
 # Checklist: community rules review
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Run before sending `community-rules` to the Account Manager.
 
 - [ ] The setting (the client handles, or agents reply) is written with

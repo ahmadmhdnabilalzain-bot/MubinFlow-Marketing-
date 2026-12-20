@@ -46,7 +46,7 @@ A webhook receives only the events it lists, so list them [S17]:
   `account.rate_limited`, `account.recovered` [S17][S18][S26].
 - `analytics.synced` after each sync [S34].
 - `comment.received` and `message.received`, subscribed at Connect
-  when the client said yes to replies (LEDGER 4hr): the first is a
+  on an ads management client's account (LEDGER 4uo): the first is a
   comment on a tracked post, the second a direct message. No other
   DM event is needed; `message.sent`, `message.delivered` and
   `message.failed` report the agency's own answers [S14621][S14625].

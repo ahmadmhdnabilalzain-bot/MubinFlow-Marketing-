@@ -11,7 +11,7 @@ reports a screen that does not match.
    and picks the assets (for Meta: the Page, the Instagram account and,
    for campaigns, the ad account). The client is never asked to add a
    partner, invite an admin, open Business Manager, change a setting
-   or share a login. Content-package clients get no access step.
+   or share a login. Content service clients connect for posting.
 1. The client entity owns every asset. The agency acts only on what
    the client's yes on the consent page allows, never as the owner.
 2. Ask for the least the job needs, and write the reason in the
@@ -32,7 +32,7 @@ reports a screen that does not match.
 Limits, lapse and decline states for each platform below:
 [access limits and states](access-limits-and-states.md).
 
-Meta (campaigns package only)
+Meta (ads management service)
 - The client presses Connect, signs in on Meta's own consent page,
   says yes and picks the Page, the Instagram account and the ad
   account. Nothing else is asked: no partner, no admin invite, no
@@ -41,22 +41,22 @@ Meta (campaigns package only)
   a card on the ad account. Where one is missing the app links the
   client straight to that one Meta screen; the agency does not create
   it for them.
-- Ask for the consent to cover only what the campaigns need: posts
-  and reels, comments, insights, and the ad account; plus messages
-  when the client said yes to comment and DM replies (4hr), which is
-  why Connect then asks for comments and messaging access. The client can
+- Ask for the consent to cover only what ads management needs:
+  comments, messages, insights, and the ad account, because comment
+  and DM replies belong to that service (4uo); it makes no organic
+  posts, so no posting right is asked. The client can
   withdraw it on Meta at any time; record the date it was given.
 - The agency never creates assets inside its own portfolio for the
   client. Only the owner of an asset can pick it on the consent page
   [S1].
 
-Scheduling service (posting only)
+Content creation and scheduling service (posting)
 - The client presses Connect, says yes on the platform's own page and
-  picks the accounts. The consent is for posting only: no comment
-  replies unless the client said yes at intake, no ad account, no
-  account settings, no messages. Record the date it was given.
-- The content-package client is not connected; scheduling is a
-  separate service the client chooses, bought apart.
+  picks the accounts. The consent is for posting and read-only
+  numbers: no comment replies, no ad account, no account settings, no
+  messages. Record the date it was given.
+- Every content client is connected: scheduling is part of the
+  package, not a separate purchase (4ul).
 - All in one and all in one plus full rework connect once, with the
   rights each of their services needs and no more.
 

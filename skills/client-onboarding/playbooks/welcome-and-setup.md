@@ -27,12 +27,10 @@ client's release or sent through the account manager.
    the client's preferred language(s).
 2. Day 0, second message: for a package that needs access, the
    Connect button for each platform and the line "we never ask for
-   passwords". A content-package client gets no access message; say
-   instead that the agency makes the posts and reels, the client
-   downloads them as one zip once paid, and the agency does not post;
-   posting is the scheduling service, offered as a yes or no.
-   Done when each platform has its Connect step, or the content
-   client has the no-posting line.
+   passwords". A content creation and scheduling client is told that
+   the agency makes the pieces, schedules and publishes them through
+   the connected accounts, and shares each one as a story too. Done
+   when each platform has its Connect step.
 3. Day 1: the draft brief for factual confirmation on the intake
    screen, and two warm-up questions in the same message ("what would
    make this a success by day 90", "what would worry you"), answered

@@ -1,5 +1,7 @@
 # Intent classes: what an item is before you answer it
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use on every inbound comment, mention, message and review, before any

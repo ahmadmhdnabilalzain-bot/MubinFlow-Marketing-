@@ -4,11 +4,12 @@ Verified: 2026-12-14
 
 ## When to read
 
-When a client says yes to replies (LEDGER 4hr), when a dashboard
-must show new comments or messages, or when a `comment.received` or
-`message.received` delivery is missing or doubled. Without the
-client's yes the account stays posting-only and none of this is
-called.
+For a client of the ads management service, which owns comment and
+DM replies (LEDGER 4uo), when a dashboard must show new comments or
+messages, or when a `comment.received` or `message.received`
+delivery is missing or doubled. On the content creation and
+scheduling service none of this is called: that account carries no
+`comments` or `messaging` scope.
 
 ## Map
 
@@ -18,9 +19,9 @@ messages: "Direct messages". Limits: "Rate limits". Mistakes:
 
 ## Owner rule first
 
-The agency answers comments and direct messages on the client's
-accounts the moment they arrive (LEDGER 4hr), only if the client said
-yes, and only inside the details the client confirmed (location,
+The ads management service answers comments and direct messages on
+the client's accounts the moment they arrive (LEDGER 4uo), only inside
+the details the client confirmed (location,
 hours, the reply sheet they approved). A general comment ("great
 video") needs no reply. Complaints, refunds, health, legal, prices or
 offers the client did not confirm, anger and abuse are not answered:
@@ -124,7 +125,7 @@ Facebook DM event; `message.received` carries `message.platform`.
   polled and can be minutes late [S14622]. TikTok DMs are outside
   the EEA, Switzerland and the UK only, and the person writes first
   [S14622]. LinkedIn, YouTube, Threads and Pinterest have no DM API
-  [S14622]. WhatsApp is not answered (LEDGER 4hr).
+  [S14622]. WhatsApp is not answered (the ads management reply sheet).
 - Where a platform has no real-time event, poll
   `GET /v1/inbox/conversations` every 5 minutes and read the new
   messages of each thread that changed [S14622][judgment].
