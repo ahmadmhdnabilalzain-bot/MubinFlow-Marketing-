@@ -224,8 +224,7 @@ Examples:
 
 Checklists:
 - [Pre-handoff](checklists/pre-handoff.md): read before every hand-off.
-- [Sign-off review](checklists/signoff-review.md): read for the
-  account manager's review.
+- [Sign-off review](checklists/signoff-review.md): the account review.
 - [Onboarding metrics](checklists/onboarding-metrics.md): service
   levels, action log, day-30 review.
 

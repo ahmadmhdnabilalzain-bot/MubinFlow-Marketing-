@@ -202,8 +202,7 @@ The client's switch sets the level (1 by default, 2 when off).
   script that totals Search Console files: "combine the exports", "append
   this month's file", "weekly pull", "numbers do not match the console".
 - [Scope under a cut](frameworks/scope-under-a-cut.md): read when the
-  budget falls: "half the budget", "cut the package", "same results for
-  less".
+  budget falls: "half the budget", "cut the package", "same for less".
 - [Forecasting and testing](frameworks/forecasting-testing.md): read to test.
 - [Test designs](frameworks/seo-test-designs.md): read for split tests.
 - [KPIs and share of search](frameworks/kpis-share-of-search.md): read for
