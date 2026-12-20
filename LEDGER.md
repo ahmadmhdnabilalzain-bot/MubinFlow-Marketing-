@@ -7773,3 +7773,9 @@ The owner's words are in
   for another service (logo, social posts, any other) is answered with
   a link to that service's own chat, never handled in this one. A
   picked concept is locked: no change of direction after the pick.
+- **4rl** (2026-12-20) Owner: "we can accommodate all those edits you
+  mentioned such as phone number or staff name or price, our agent can
+  update that in a minute thats not a big a deal". Rule: corrections to
+  the client's own facts (phone, address, staff names, prices, hours)
+  are made by the agent on request, at any time, and never count as a
+  revision round.
