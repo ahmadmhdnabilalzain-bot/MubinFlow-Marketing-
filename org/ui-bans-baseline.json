@@ -511,6 +511,13 @@
       "img-dims": 20
      }
     }
+   },
+   "w-site-mubinflow": {
+    "engine-run5": {
+     "index.html": {
+      "viewport-100vh": 1
+     }
+    }
    }
   }
  }
