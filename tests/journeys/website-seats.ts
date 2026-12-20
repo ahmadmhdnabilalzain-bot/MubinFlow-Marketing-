@@ -66,7 +66,10 @@ function filed(f: string, cmd: string, step?: string) {
   const add = (r: object) => { o.records = [...(o.records ?? []), r]; };
   if (cmd === "council") {
     add(stamp({ artifact: "council-record" }));
-    o.signed = [...(o.signed ?? []), "council-record"];
+    // the strategy chain's sign-offs the build needs: their seats are
+    // recorded stand-ins (4sm), as the other seats are
+    o.signed = [...new Set([...(o.signed ?? []), "council-record",
+      "measurement-plan", "website-brief"])];
   } else if (step === "website-concept") {
     add(stamp({ artifact: step, files: [docIn(f, step, {
       landingConcepts: concepts() })] }));
@@ -104,43 +107,68 @@ const ANSWER = "Demo Bakery is a home bakery in Dubai that bakes custom "
   + "cakes for families across the UAE. Each cake is made to order, shown "
   + "to the client for approval, and delivered the same day, with the "
   + "price written down first.";
-const PAGE = `<!doctype html>\n<html lang="en" dir="ltr"><head><title>Demo
-Bakery</title>
-<link rel="apple-touch-icon" href="/a.png">
-<meta property="og:image" content="/o.png"></head>
-<body><header>Demo Bakery</header><main><h1>Cakes made for you</h1>
-<p>${ANSWER}</p>${"<p>x</p>".repeat(400)}</main></body></html>`;
+const MORE = "Write to us on the contact page with the date, the "
+  + "number of guests and any allergy, and we reply within one working "
+  + "day with a sketch, a price and the earliest delivery slot we hold "
+  + "for you. Our cakes use butter, eggs and flour from UAE suppliers, "
+  + "and every box carries a card with the baker's name and the "
+  + "ingredients, so you can serve it with confidence at any table.";
+const SECTIONS: [string, string][] = [
+  ["How do we make each cake?", "Each cake is baked to order in our "
+    + "Dubai kitchen after you approve the design. We show you the sketch "
+    + "and the price first, change what you ask once, then bake. Nothing "
+    + "is made before you say yes, so you never pay for a cake you did "
+    + "not choose."],
+  ["Where do we deliver?", "We deliver the same day to homes and offices "
+    + "across Dubai, Sharjah and Ajman, and book a later day for the "
+    + "other emirates. You choose a time window when you order, and the "
+    + "driver calls you ten minutes before arriving with your cake in a "
+    + "sealed box."],
+  ["What does a cake cost?", "Every price is written down before we "
+    + "start, in dirhams, with delivery and the card message included. A "
+    + "small birthday cake begins at a fixed price and a tiered cake is "
+    + "quoted from your photo. There are no extra fees added later on "
+    + "your invoice."],
+];
+/** The model's recorded answer: one page, as the seat is told to build. */
+const PAGE = [`<!doctype html>`,
+  `<html lang="en" dir="ltr"><head><title>Demo Bakery</title></head>`,
+  `<body><header>Demo Bakery</header><main><h1>Cakes made for you</h1>`,
+  `<img src="/demo-bakery-cake.png" width="640" height="480" `
+    + `alt="A birthday cake from Demo Bakery">`,
+  `<p>${ANSWER}</p>`,
+  ...SECTIONS.map(([h, t]) => `<h2>${h}</h2>\n<p>${t}</p>\n<p>${MORE}</p>`),
+  `</main><footer>Demo Bakery, Dubai</footer></body></html>`].join("\n");
 
 /** What a tick threw while the walk went on, kept for the story. */
 export const thrown: string[] = [];
 /** What the flow's own `step` and `build` refused: none now (WL-5). */
 export const refusals: string[] = [];
-/** What the build's SEO and GEO gates refused (WL-17, open). */
-export const seoHeld: string[] = [];
-
-/** The maker's record kept on the order file as it made it. */
-function keep(a: string[]) {
-  const o = readOrder(a[1]!);
-  const rec = JSON.parse(fs.readFileSync(a[2]!, "utf8"));
-  o.records = [...(o.records ?? []), rec];
-  o.signed = [...new Set([...(o.signed ?? []), "website-build"])];
-  o.build = { dir: rec.buildDir, at: "2026-12-21" };
-  writeOrder(a[1]!, o);
-}
 
 /** The seats of the makers at their edge (4sm): the model's and the
  * picture model's answers are recorded; the makers, their gates and
  * their filing are the production ones, wired by `wiringOf`. */
 export function websiteSeams() {
+  // the lab vitals run (item 9) needs Lighthouse and Chromium on the
+  // machine; the walk says it did not run it (a dry machine, 4tc)
+  process.env["SEO_GEO_VITALS"] = "off";
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wl-wm-"));
   const wm = path.join(dir, "wm.png");
   const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0]);
   fs.writeFileSync(wm, png);
+  // the site's address is given by the caller (the order names none:
+  // the client's domain is "Not yet"), so the build gets its layer
   return { wordmark: wm, loop: loopOf(false),
+    origin: "https://demo-bakery.example", name: "Demo Bakery",
     ask: stepAsk(async (r: { system: string }) => ({
       text: /Web Developer/.test(r.system) ? PAGE : "a prompt",
       costUsd: 0, model: "claude-sonnet-5-5" })),
-    clip: async () => [],
+    // the picture the page names sits in the build folder with the page
+    clip: async (f: string) => {
+      fs.writeFileSync(path.join(path.dirname(f), "demo-bakery-cake.png"),
+        png);
+      return [];
+    },
     image: async () => ({ png, costUsd: 0 }) };
 }
 
@@ -212,14 +240,9 @@ export function seats(w: World, c: Ctx) {
         console.log = (...x: unknown[]) => { lines.push(x.join(" ")); };
         try { await real.main(a); } finally { console.log = log; }
         const refused = lines.filter((l) => l.startsWith("REFUSED"));
-        if (process.exitCode && a[0] === "build") {
-          // WL-17 (open): the SEO and GEO gates ask a whole site (about
-          // page, glossary, Bing check) of the maker's one page; the
-          // record is kept as the maker made it so the walk goes on
-          seoHeld.push(...refused);
-          keep(a);
-          process.exitCode = 0;
-        } else if (process.exitCode) refusals.push(...refused);
+        if (process.exitCode) {
+          refusals.push(...(refused.length ? refused : lines));
+        }
         else for (const l of lines) console.log(l);
       } };
     },

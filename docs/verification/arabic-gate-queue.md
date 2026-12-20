@@ -321,7 +321,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: اجعل العناوين المجهولة تُرجع 404؛ الخادم يُخفي كل الأخطاء.
 - `search.title.orphan-page`
   EN: Pages in the sitemap no page links to
-  AR: صفحات في خريطة الموقع لا تربط بها صفحة
+  AR: صفحات في خريطة الموقع لا تشير إليها أي صفحة
 - `search.fix.orphan-page`
   EN: Link to each from a page that fits, or drop it from the sitemap.
   AR: اربط بكل صفحة من صفحة مناسبة، أو احذفها من خريطة الموقع.
@@ -477,7 +477,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: يجب أن تذكر كل نسخة نفسها وكل النسخ الأخرى بعناوين كاملة.
 - `search.title.hreflang-no-return`
   EN: hreflang with no link back
-  AR: hreflang بلا رابط عودة
+  AR: ‏hreflang بلا رابط عودة
 - `search.fix.hreflang-no-return`
   EN: Make each language version link back to the page that links to it.
   AR: اجعل كل نسخة لغوية تربط بالصفحة التي تربط بها.
@@ -495,7 +495,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: أضف x-default يسمّي الصفحة المخصصة لبقية الزوار.
 - `search.title.hreflang-lang-mismatch`
   EN: hreflang says one language, the page another
-  AR: hreflang يذكر لغة والصفحة بلغة أخرى
+  AR: ‏hreflang يذكر لغة والصفحة بلغة أخرى
 - `search.fix.hreflang-lang-mismatch`
   EN: Make the html lang match the hreflang code.
   AR: اجعل lang في html يطابق رمز hreflang.
@@ -592,7 +592,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: أصلح الأخطاء المذكورة.
 - `search.title.phone-overflow`
   EN: The phone page scrolls sideways
-  AR: صفحة الهاتف تتمرر أفقيًا
+  AR: يمكن تمرير صفحة الهاتف أفقيًا
 - `search.fix.phone-overflow`
   EN: Find the element wider than the screen and constrain it.
   AR: ابحث عن العنصر الأعرض من الشاشة وقيّده.
@@ -984,8 +984,8 @@ then add the group to `org/client-arabic/gated.json`.
   EN: More visitors to my shop
   AR: زوار أكثر لمتجري
 - `search.form.goal.ai-answers`
-  EN: Be named in AI answers
-  AR: أن يُذكر نشاطي في إجابات الذكاء الاصطناعي
+  EN: Be named in smart assistant answers
+  AR: أن يُذكر نشاطي في إجابات المساعد الذكي
 - `search.pages.title`
   EN: Pages to write
   AR: صفحات للكتابة
@@ -1043,7 +1043,8 @@ then add the group to `org/client-arabic/gated.json`.
   AR: صفحة أسئلة وأجوبة
 - `search.pages.goal.ai-answers.fix`
   EN: Answer the ten questions customers ask most. Start each answer with a
-  plain sentence that an AI assistant can quote, and name your business in it.
+  plain sentence that a smart assistant can quote, and name your business in
+  it.
   AR: أجب عن الأسئلة العشرة التي يطرحها العملاء أكثر من غيرها. ابدأ كل جواب
   بجملة بسيطة يستطيع المساعد الذكي اقتباسها، واذكر اسم نشاطك فيها.
 - `search.report.gsc.read`
@@ -1054,31 +1055,32 @@ then add the group to `org/client-arabic/gated.json`.
 - `search.report.gsc.empty`
   EN: Google Search Console, {from} to {to}: your site has not shown in any
   search yet.
-  AR: Google Search Console، من {from} إلى {to}: لم يظهر موقعك في أي بحث بعد.
+  AR: ‏Google Search Console، من {from} إلى {to}: لم يظهر موقعك في أي بحث بعد.
 - `search.report.gsc.none`
   EN: Google Search Console is not connected, so there are no clicks,
   impressions or positions to show. Connect it in your account and next
   month's report will include them.
-  AR: Google Search Console غير مربوط بحسابك، لذلك لا توجد نقرات أو ظهور أو
+  AR: ‏Google Search Console غير مربوط بحسابك، لذلك لا توجد نقرات أو ظهور أو
   ترتيب لعرضها. اربطه من حسابك وسيتضمنها تقرير الشهر القادم.
 - `search.report.gsc.failed`
   EN: Google Search Console is connected but could not be read this month, so
   no figures are shown. We will try again next month.
-  AR: Google Search Console مربوط لكن تعذّرت قراءته هذا الشهر، لذلك لا نعرض أي
-  أرقام. سنحاول مرة أخرى الشهر القادم.
+  AR: ‏Google Search Console مربوط لكن تعذّرت قراءته هذا الشهر، لذلك لا نعرض
+  أي أرقام. سنحاول مرة أخرى الشهر القادم.
 - `search.report.ai.line`
-  EN: We put {asked} of your agreed questions to an AI assistant; it named
+  EN: We put {asked} of your agreed questions to a smart assistant; it named
   your business in {named}.
   AR: طرحنا {asked} من أسئلتك المتفق عليها على مساعد ذكي، وذكر نشاطك في
   {named} منها.
 - `search.report.ai.none`
-  EN: No AI answer check was made this month.
-  AR: لم يُجرَ فحص لإجابات الذكاء الاصطناعي هذا الشهر.
+  EN: No smart assistant check was made this month.
+  AR: لم يُجرَ فحص لإجابات المساعد الذكي هذا الشهر.
 - `search.report.ai.failed`
-  EN: The AI answer check could not be made this month, so no result is shown.
-  AR: تعذّر إجراء فحص إجابات الذكاء الاصطناعي هذا الشهر، لذلك لا نعرض نتيجة.
+  EN: The smart assistant check could not be made this month, so no result is
+  shown.
+  AR: تعذّر إجراء فحص إجابات المساعد الذكي هذا الشهر، لذلك لا نعرض نتيجة.
 
-### logo (28 lines, waiting)
+### logo (28 lines, gated)
 
 - `logo.msg.concept`
   EN: Logo concept {n} is ready to look at. Open it to pick it, or tell us
@@ -1125,11 +1127,11 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Your logo kit is ready to download. It holds your logo, business cards,
   email signature, stamp artwork and guides for your domain registrar and
   host.
-  AR: حقيبة شعارك جاهزة للتنزيل. تضمّ شعارك وبطاقات العمل وتوقيع البريد وملف
-  الختم ودليلين لمسجّل النطاق والاستضافة.
+  AR: حقيبة شعارك جاهزة للتنزيل. تضمّ شعارك وبطاقات العمل وتوقيع البريد
+  الإلكتروني وملف الختم وأدلّةً لمسجّل النطاق ومزوّد الاستضافة.
 - `logo.msg.working`
   EN: We are now working on {what}. Expect it by {by}.
-  AR: نعمل الآن على {what}. توقّع وصوله بحلول {by}.
+  AR: نعمل الآن على {what}. توقّع أن يصلك ذلك بحلول {by}.
 - `logo.msg.needs-you`
   EN: Your turn: please {step}. We carry on within a day of your reply, and
   expect to finish by {by}.
@@ -1256,7 +1258,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: إعلاناتكم بانتظاركم. إن لم نسمع منكم قبل {by} نعتمد الصياغة كما عُرضت.
   أما المبلغ فلا يُعتمد بهذه الطريقة أبدًا: أنتم من توافقون عليه.
 
-### guide-ae (10 lines, waiting)
+### guide-ae (10 lines, gated)
 
 - `guide-ae.title`
   EN: .ae domain names: point your domain name to your website
@@ -1277,8 +1279,8 @@ then add the group to `org/client-arabic/gated.json`.
   AR: حدّد شركة التسجيل لديك. وإن لم تكن لديك شركة بعد، فتنشر الهيئة العامة
   لتنظيم قطاع الاتصالات والحكومة الرقمية (TDRA) قائمة بالشركات المعتمدة في
   صفحات `aeDA`. وتُظهر القائمة الإماراتية التي قرأناها (آخر تحديث 20/08/2025)
-  du، Etisalat، BUZINESSWARE، Gate Hills، Host Arabia، AEserver، وفيها تبويبات
-  أخرى لحماة العلامات التجارية والشركات الدولية. والقائمة ليست توصية.
+  du، وEtisalat، وBUZINESSWARE، وGate Hills، وHost Arabia، وAEserver، وفيها
+  تبويبات أخرى لحماة العلامات التجارية والشركات الدولية. والقائمة ليست توصية.
 - `guide-ae.s2`
   EN: Sign in to your registrar's client area and open the list of your domain
   names.
@@ -1290,7 +1292,7 @@ then add the group to `org/client-arabic/gated.json`.
   Management`, your host's `Zone Editor` in cPanel, or another provider such
   as Cloudflare.
   AR: افتح اسم نطاقك `.ae` وابحث عن موضع تعديل سجلات DNS الخاصة به. ويتوقف ذلك
-  على الجهة التي تشير إليها خوادم الأسماء: أداة `DNS Management` لدى شركة
+  على الجهة التي تشير إليها خوادم الأسماء: أداة «DNS Management» لدى شركة
   التسجيل، أو «Zone Editor» في cPanel لدى جهة الاستضافة، أو مزوّد آخر مثل
   Cloudflare.
 - `guide-ae.s4`
@@ -1313,13 +1315,13 @@ then add the group to `org/client-arabic/gated.json`.
   or email offline. If you are not sure, ask your registrar's support to add
   the records for you.
   AR: قد يؤدي تعديل سجل `A` أو `MX` الخاطئ أو حذفه إلى توقف موقعك أو بريدك
-  الإلكتروني. وإن لم تكن متأكدًا فاطلب من دعم شركة التسجيل أن تضيف السجلات
+  الإلكتروني. وإن لم تكن متأكدًا فاطلب من دعم شركة التسجيل أن يضيف السجلات
   نيابةً عنك.
 - `guide-ae.n2`
   EN: Each registrar has its own screens. If yours is not shown here, look for
   `DNS`, `DNS Management` or `Zone Editor` in the settings of the domain name.
   AR: لكل شركة تسجيل شاشاتها الخاصة. فإن لم تكن شركتك مذكورة هنا فابحث عن
-  `DNS` أو `DNS Management` أو «Zone Editor» في إعدادات اسم النطاق.
+  «DNS» أو «DNS Management» أو «Zone Editor» في إعدادات اسم النطاق.
 
 ### guide-check (11 lines, gated)
 
@@ -1374,7 +1376,7 @@ then add the group to `org/client-arabic/gated.json`.
   change.
   AR: لا تقلق إن لم يعمل الموقع فورًا؛ فالانتظار أمر طبيعي بعد تغيير DNS.
 
-### guide-cloudflare-pages (12 lines, waiting)
+### guide-cloudflare-pages (12 lines, gated)
 
 - `guide-cloudflare-pages.title`
   EN: Cloudflare Pages: publish your website and add your domain
@@ -1392,7 +1394,7 @@ then add the group to `org/client-arabic/gated.json`.
   باستثناء `guide` و`README.txt`.
 - `guide-cloudflare-pages.s2`
   EN: In the Cloudflare dashboard go to `Workers & Pages`.
-  AR: في لوحة تحكم Cloudflare انتقل إلى `Workers & Pages`.
+  AR: في لوحة تحكم Cloudflare انتقل إلى «Workers & Pages».
 - `guide-cloudflare-pages.s3`
   EN: Select `Create application`, then `Get started`, then `Drag and drop
   your files`.
@@ -1431,7 +1433,7 @@ then add the group to `org/client-arabic/gated.json`.
   new folder.
   AR: لنشر تحديث اختر «Create a new deployment» ثم اسحب المجلد الجديد وأفلته.
 
-### guide-cloudflare (9 lines, waiting)
+### guide-cloudflare (9 lines, gated)
 
 - `guide-cloudflare.title`
   EN: Cloudflare Registrar: point your domain name to your website
@@ -1446,24 +1448,25 @@ then add the group to `org/client-arabic/gated.json`.
   AR: سجّل الدخول إلى لوحة تحكم Cloudflare واختر اسم نطاقك.
 - `guide-cloudflare.s2`
   EN: Open the `DNS Records` page and select `Add record`.
-  AR: افتح الصفحة `DNS Records` ثم اختر «Add record».
+  AR: افتح الصفحة «DNS Records» ثم اختر «Add record».
 - `guide-cloudflare.s3`
   EN: Choose `A` as the `Type`, enter `@` as the name (your main name) and the
   address from your host as the content.
-  AR: اختر `A` نوعًا، وأدخل `@` اسمًا (وهو الاسم الرئيس)، وأدخل العنوان الذي
-  زوّدتك به جهة الاستضافة في خانة المحتوى.
+  AR: في خانة «Type» اختر `A`، وفي خانة «Name» أدخل `@` (وهو الاسم الرئيس)،
+  وأدخل العنوان الذي زوّدتك به جهة الاستضافة في خانة «Content».
 - `guide-cloudflare.s4`
   EN: Select `Save`. Add a second record: type `CNAME`, name `www`, target the
   name your host gave you.
-  AR: اختر «Save». ثم أضف سجلًا ثانيًا: النوع `CNAME` والاسم `www` والوجهة هي
-  الاسم الذي زوّدتك به جهة الاستضافة.
+  AR: اختر «Save». ثم أضف سجلًا ثانيًا: في خانة «Type» اختر `CNAME`، وفي خانة
+  «Name» أدخل `www`، وفي خانة «Target» أدخل الاسم الذي زوّدتك به جهة
+  الاستضافة.
 - `guide-cloudflare.s5`
   EN: Look at `Proxy status`. It decides whether visitors' traffic goes
   through Cloudflare. If your host's instructions ask for the record to point
   straight to it, choose `DNS only`. Then select `Save`.
   AR: انظر إلى «Proxy status»؛ فهو يحدد ما إذا كانت حركة الزوّار تمر عبر
   Cloudflare. وإذا طلبت تعليمات جهة الاستضافة أن يشير السجل إليها مباشرة فاختر
-  `DNS only`. ثم اختر «Save».
+  «DNS only». ثم اختر «Save».
 - `guide-cloudflare.n1`
   EN: To change a record later, select `Edit` on it, make the change and
   select `Save`.
@@ -1484,8 +1487,8 @@ then add the group to `org/client-arabic/gated.json`.
   cPanel and your user name and password. You can upload with File Manager or
   with FTP.
   AR: تستخدم كثير من خطط الاستضافة المشتركة لوحة cPanel. وتزوّدك جهة الاستضافة
-  بعنوان cPanel واسم المستخدم وكلمة المرور. ويمكنك الرفع بأداة File Manager أو
-  ببروتوكول FTP.
+  بعنوان cPanel واسم المستخدم وكلمة المرور. ويمكنك الرفع بأداة «File Manager»
+  أو ببروتوكول FTP.
 - `guide-cpanel.s1`
   EN: Make a zip file of your website files and folders only. Leave out the
   `guide` folder and `README.txt`.
@@ -1510,30 +1513,31 @@ then add the group to `org/client-arabic/gated.json`.
 - `guide-cpanel.s6`
   EN: To use FTP instead, open `FTP Accounts` in cPanel, type a user name,
   choose the domain name, set a password and select `Create FTP Account`.
-  AR: للرفع عبر FTP بدلًا من ذلك افتح `FTP Accounts` في cPanel، واكتب اسم
+  AR: للرفع عبر FTP بدلًا من ذلك افتح «FTP Accounts» في cPanel، واكتب اسم
   مستخدم، واختر اسم النطاق، وعيّن كلمة مرور، ثم اختر «Create FTP Account».
 - `guide-cpanel.s7`
   EN: In an FTP program such as FileZilla, connect with that user name and
   password and the host name your host gives you, and upload your files into
   the document root.
-  AR: في برنامج FTP مثل FileZilla اتصل باسم المستخدم وكلمة المرور تلك واسم
-  المضيف الذي تزوّدك به جهة الاستضافة، وارفع ملفاتك إلى المجلد الجذري.
+  AR: في برنامج FTP مثل FileZilla اتصل باسم المستخدم وكلمة المرور اللذين
+  أنشأتهما، واسم المضيف الذي تزوّدك به جهة الاستضافة، وارفع ملفاتك إلى المجلد
+  الجذري.
 - `guide-cpanel.s8`
   EN: Open your domain name in a browser and check the pages.
   AR: افتح اسم نطاقك في المتصفح وتحقق من الصفحات.
 - `guide-cpanel.n1`
   EN: File Manager cannot upload a folder, only files, so upload the zip file
   and extract it.
-  AR: لا تستطيع File Manager رفع مجلد، بل ملفات فقط؛ لذلك ارفع ملف الضغط ثم
-  استخرجه.
+  AR: لا تستطيع أداة «File Manager» رفع مجلد، بل ملفات فقط؛ لذلك ارفع ملف
+  الضغط ثم استخرجه.
 - `guide-cpanel.n2`
   EN: If your host has not turned FTP on for your account, use File Manager.
-  AR: إذا لم تفعّل جهة الاستضافة FTP لحسابك فاستخدم File Manager.
+  AR: إذا لم تفعّل جهة الاستضافة FTP لحسابك فاستخدم «File Manager».
 - `guide-cpanel.n3`
   EN: If your name servers point to your host, DNS records are edited in `Zone
   Editor` in cPanel. Otherwise edit them at your registrar.
-  AR: إذا كانت خوادم أسمائك تشير إلى جهة الاستضافة فتُعدَّل سجلات DNS في «Zone
-  Editor» داخل cPanel، وإلا فعدّلها لدى شركة التسجيل.
+  AR: إذا كانت خوادم أسماء نطاقك تشير إلى جهة الاستضافة فتُعدَّل سجلات DNS في
+  «Zone Editor» داخل cPanel، وإلا فعدّلها لدى شركة التسجيل.
 
 ### guide-dns (12 lines, gated)
 
@@ -1601,7 +1605,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: أبقِ مدة الصلاحية (`TTL`) على قيمتها الافتراضية ما لم تطلب جهة الاستضافة
   غير ذلك.
 
-### guide-github-pages (11 lines, waiting)
+### guide-github-pages (11 lines, gated)
 
 - `guide-github-pages.title`
   EN: GitHub Pages: publish your website and add your domain
@@ -1658,7 +1662,7 @@ then add the group to `org/client-arabic/gated.json`.
   else publishing a site under your name.
   AR: إضافة اسم النطاق إلى GitHub قبل سجلات DNS تمنع غيرك من نشر موقع باسمك.
 
-### guide-godaddy (11 lines, waiting)
+### guide-godaddy (11 lines, gated)
 
 - `guide-godaddy.title`
   EN: GoDaddy: point your domain name to your website
@@ -1675,7 +1679,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: سجّل الدخول إلى «Domain Portfolio» في حسابك لدى GoDaddy.
 - `guide-godaddy.s2`
   EN: Select your domain name to open `Domain Settings`, then select `DNS`.
-  AR: اختر اسم النطاق لفتح «Domain Settings»، ثم اختر `DNS`.
+  AR: اختر اسم النطاق لفتح «Domain Settings»، ثم اختر «DNS».
 - `guide-godaddy.s3`
   EN: Delete any old `A` or `CNAME` record for the same name, such as a
   temporary page. Two records for one name conflict.
@@ -1684,8 +1688,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `guide-godaddy.s4`
   EN: Select `Add New Record` and choose `A` as the `Type`. Enter `@` as the
   `Name` and the address from your host as the `Value`.
-  AR: اختر «Add New Record» ثم اختر النوع `A`. أدخل `@` في خانة «Name»
-  والعنوان الذي زوّدتك به جهة الاستضافة في خانة «Value».
+  AR: اختر «Add New Record» ثم اختر `A` في خانة «Type». أدخل `@` في خانة
+  «Name» والعنوان الذي زوّدتك به جهة الاستضافة في خانة «Value».
 - `guide-godaddy.s5`
   EN: Select `Add New Record` again and choose `CNAME`. Enter `www` as the
   `Name` and the name your host gave you as the `Value`.
@@ -1701,8 +1705,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `guide-godaddy.n1`
   EN: To make `www` open the same page as your main name, use `@` as the
   `Value` of the `www` record.
-  AR: لكي يفتح `www` الصفحة نفسها التي يفتحها الاسم الرئيس، استخدم `@` قيمةً
-  لسجل `www`.
+  AR: لكي يفتح `www` الصفحة نفسها التي يفتحها الاسم الرئيس، أدخل `@` في خانة
+  «Value» لسجل `www`.
 - `guide-godaddy.n2`
   EN: These steps apply when your domain name uses GoDaddy name servers. If it
   does not, edit the records where the name servers point, as the DNS records
@@ -1711,7 +1715,7 @@ then add the group to `org/client-arabic/gated.json`.
   يكن كذلك فعدّل السجلات في الجهة التي تشير إليها خوادم الأسماء، كما تبيّن
   صفحة سجلات DNS.
 
-### guide-hostinger (13 lines, waiting)
+### guide-hostinger (13 lines, gated)
 
 - `guide-hostinger.title`
   EN: Hostinger: upload your website and point your domain name
@@ -1748,7 +1752,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: To point a domain name registered with Hostinger, open the `Domain
   portfolio` page, select `Manage` next to it and choose `DNS / Nameservers`.
   AR: لتوجيه اسم نطاق مسجَّل لدى Hostinger افتح الصفحة «Domain portfolio»،
-  واختر «Manage» بجانبه، ثم اختر `DNS / Nameservers`.
+  واختر «Manage» بجانبه، ثم اختر «DNS / Nameservers».
 - `guide-hostinger.s7`
   EN: Delete old `A`, `AAAA` or `CNAME` records for `@` and `www`, then add
   the `A` records with the server address Hostinger shows for your plan.
@@ -1762,7 +1766,7 @@ then add the group to `org/client-arabic/gated.json`.
   host name, user name and password under `FTP Accounts` in the `Files`
   section, and upload into `public_html`.
   AR: وللرفع ببرنامج FTP مثل FileZilla بدلًا من ذلك، ستجد اسم مضيف FTP واسم
-  المستخدم وكلمة المرور ضمن `FTP Accounts` في القسم «Files»، ثم ارفع الملفات
+  المستخدم وكلمة المرور ضمن «FTP Accounts» في القسم «Files»، ثم ارفع الملفات
   إلى `public_html`.
 - `guide-hostinger.n2`
   EN: The `Import Website` tool in the dashboard accepts `.zip`, `.tar` and
@@ -1775,7 +1779,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تصف صفحة Hostinger التي قرأناها سجلات `A` لخطة الخادم الافتراضي (VPS).
   أما في خطة أخرى فاستخدم العنوان المعروض في صفحة خطتك.
 
-### guide-https (11 lines, waiting)
+### guide-https (11 lines, gated)
 
 - `guide-https.title`
   EN: HTTPS: the padlock that keeps visitors safe
@@ -1816,7 +1820,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: cPanel hosting: open `SSL/TLS Status` to see which domain names are
   secured, and run `AutoSSL` if your host offers it. If a domain name shows
   `Unsecured`, ask your host to help.
-  AR: استضافة cPanel: افتح `SSL/TLS Status` لترى أسماء النطاقات المؤمَّنة،
+  AR: استضافة cPanel: افتح «SSL/TLS Status» لترى أسماء النطاقات المؤمَّنة،
   وشغّل «AutoSSL» إذا وفّرته جهة الاستضافة. وإذا ظهر اسم نطاق بحالة
   «Unsecured» فاطلب المساعدة من جهة الاستضافة.
 - `guide-https.s7`
@@ -1940,7 +1944,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تصدر Netlify شهادة مجانية لاسم نطاقك من تلقاء نفسها. وتجد التفاصيل في
   صفحة HTTPS.
 
-### guide-porkbun (10 lines, waiting)
+### guide-porkbun (10 lines, gated)
 
 - `guide-porkbun.title`
   EN: Porkbun: point your domain name to your website
@@ -1953,13 +1957,13 @@ then add the group to `org/client-arabic/gated.json`.
 - `guide-porkbun.s1`
   EN: Log in to Porkbun, choose `ACCOUNT` in the top-right corner and select
   `Domain Management`.
-  AR: سجّل الدخول إلى Porkbun، واختر `ACCOUNT` في الزاوية العلوية اليمنى ثم
+  AR: سجّل الدخول إلى Porkbun، واختر «ACCOUNT» في الزاوية العلوية اليمنى ثم
   اختر «Domain Management».
 - `guide-porkbun.s2`
   EN: Find your domain name, open its `Details` drop-down list and click the
   edit icon next to `DNS Records`.
   AR: ابحث عن اسم نطاقك وافتح القائمة المنسدلة «Details» الخاصة به ثم انقر
-  أيقونة التعديل بجانب `DNS Records`.
+  أيقونة التعديل بجانب «DNS Records».
 - `guide-porkbun.s3`
   EN: In the `Current Records` section, delete any `ALIAS`, `CNAME` or `A`
   record that points somewhere else, using the trash can icon.
@@ -1968,9 +1972,9 @@ then add the group to `org/client-arabic/gated.json`.
 - `guide-porkbun.s4`
   EN: At the top, add a record: `Type` is `A - Address record`, leave `Host`
   blank and enter the address from your host as the `Answer`. Click `Add`.
-  AR: في الأعلى أضف سجلًا: النوع `A - Address record`، واترك خانة «Host»
-  فارغة، وأدخل العنوان الذي زوّدتك به جهة الاستضافة في خانة «Answer». ثم انقر
-  «Add».
+  AR: في الأعلى أضف سجلًا: اختر في «Type» القيمة «A - Address record»، واترك
+  خانة «Host» فارغة، وأدخل العنوان الذي زوّدتك به جهة الاستضافة في خانة
+  «Answer». ثم انقر «Add».
 - `guide-porkbun.s5`
   EN: Add a second record: the same type, `www` as the `Host` and the same
   address as the `Answer`. Click `Add`.
@@ -2448,7 +2452,7 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-160 lines sit in gated parts; 1281 lines sit in parts with no gate record at
+160 lines sit in gated parts; 1282 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 61
@@ -2470,7 +2474,7 @@ all and are served as they are. Lines per part:
 - me.chat: 18
 - me.connect: 19
 - me.figures: 117
-- me.home: 12
+- me.home: 13
 - me.jobProgress: 33
 - me.kept: 1
 - me.messages: 31
@@ -3024,7 +3028,7 @@ Large site sets are gated per site, not per string.
 - `tools/lib/watermark.mjs`: 1 strings
     (none) | مبين فلو · معاينة
 
-### notices and reminders to clients (52 strings in 4 files)
+### notices and reminders to clients (70 strings in 5 files)
 
 - `packages/notify/src/words.ts`: 28 strings
     Your team has written to you. | تصاميمك جاهزة
@@ -3069,6 +3073,31 @@ Large site sets are gated per site, not per string.
     تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار 
     us. A senior member of our team will read your answer. | العاملين في
     فريقنا.
+- `packages/worker-service/src/ads-roi.ts`: 18 strings
+    Facebook and Instagram | فيسبوك وإنستغرام
+    Facebook and Instagram | تيك توك
+    Facebook and Instagram | جوجل
+    Facebook and Instagram | سناب شات
+    Facebook and Instagram | لينكدإن
+    Facebook and Instagram | بنترست
+    other places | أماكن أخرى
+    (none) | عملية شراء واحدة
+    (none) | استفسار واحد
+    recorded customer paths to share the credit between places. | عدد مسارات
+    العملاء المسجلة قليل جداً لتوزيع الفضل بين الأماكن.
+    caused the sale or enquiry. | الطريق، لا ما تسبب في الشراء أو الاستفسار.
+    we will read it after four weeks. | المبيعات والاستفسارات غير قابلة للقياس
+    بعد: لم نجد سجلاً صالحاً 
+    we will read it after four weeks. | لها لهذا الشهر. لجعلها قابلة للقياس،
+    ستسجلون كل عملية بيع 
+    we will read it after four weeks. | واستفسار وكيف عرفكم كل عميل، ابتداءً
+    من 
+    after next month's figures. | النتائج قليلة جداً فلا نستطيع تمييزها عن
+    الصدفة. سننظر فيها 
+    after next month's figures. | مجدداً بعد أرقام الشهر القادم.
+    from the ads. | لا نستطيع القول كم جاء من هذا من الإعلانات.
+    left out: not valid, outside this month or repeated. | تُرك سجل واحد: غير
+    صالح أو خارج هذا الشهر أو مكرر.
 - `packages/worker-service/src/logo-watch.ts`: 5 strings
     answer our questions about your business | الإجابة عن أسئلتنا حول نشاطك
     confirm your brief | تأكيد ملخص طلبك

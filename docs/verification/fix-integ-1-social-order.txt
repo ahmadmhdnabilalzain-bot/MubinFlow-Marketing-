@@ -1,0 +1,65 @@
+UAE client Dune & Co. Bakery; start 2026-12-21T08:00:00.000Z
++000h MESSAGE intake
+    EN: Tell us about your business and what you want to post. Your brief is read back to you before anything is made.
+    AR: أخبرنا عن نشاطك التجاري وما تريد نشره. نعرض عليك ملخص طلبك قبل البدء بأي عمل.
++001h the client confirms the read-back brief
++001h MESSAGE payment
+    EN: Your brief is confirmed. Pay for your content package to start: your first posts are ready minutes after payment.
+    AR: تم تأكيد طلبك. ادفع ثمن باقة المحتوى لنبدأ: تصلك أولى منشوراتك بعد دقائق من الدفع.
++002h Stripe test event, wrong secret: refused (not signed by Stripe, or too old)
++002h Stripe test event, body changed: refused (not signed by Stripe, or too old)
++002h Stripe test event, another order: refused (the event is for another order)
++002h Stripe test event, signed: verified, 900 AED, order paid
++002h senior seat creative-director on p1: signed-off
++002h senior seat managing-director on p2: held (sent back)
++002h senior seat creative-director on p2: signed-off
++002h senior seat creative-director on p3: signed-off
++002h MESSAGE making
+    EN: Payment received. We are writing and designing your first 3 posts now, in English and Arabic.
+    AR: وصلنا الدفع. نكتب ونصمم الآن أولى منشوراتك وعددها 3، بالإنجليزية والعربية.
++002h MESSAGE p1/preview/first link=/client/chat?piece=o-1/p1
+    EN: Your post for 28 Dec 2026 on Instagram is ready. Sign in to approve it or tell us what to change. Posts with no answer in 48 hours are approved for you.
+    AR: منشورك ليوم 28 ديسمبر 2026 على Instagram جاهز. سجّل الدخول لاعتماده أو لإخبارنا بما تريد تغييره. المنشور الذي لا يصلنا ردٌّ عليه خلال 48 ساعة نعتمده نيابةً عنك.
++002h MESSAGE p2/preview/first link=/client/chat?piece=o-1/p2
+    EN: Your post for 30 Dec 2026 on Instagram is ready. Sign in to approve it or tell us what to change. Posts with no answer in 48 hours are approved for you.
+    AR: منشورك ليوم 30 ديسمبر 2026 على Instagram جاهز. سجّل الدخول لاعتماده أو لإخبارنا بما تريد تغييره. المنشور الذي لا يصلنا ردٌّ عليه خلال 48 ساعة نعتمده نيابةً عنك.
++002h MESSAGE p3/preview/first link=/client/chat?piece=o-1/p3
+    EN: Your post for 1 Jan 2027 on Instagram is ready. Sign in to approve it or tell us what to change. Posts with no answer in 48 hours are approved for you.
+    AR: منشورك ليوم 1 يناير 2027 على Instagram جاهز. سجّل الدخول لاعتماده أو لإخبارنا بما تريد تغييره. المنشور الذي لا يصلنا ردٌّ عليه خلال 48 ساعة نعتمده نيابةً عنك.
++002h first set made: p1:waiting p2:waiting p3:waiting
++003h client approves p1 and asks one change to p2
++003h MESSAGE p2/revised/final link=/client/chat?piece=o-1/p2
+    EN: Your changed post for 30 Dec 2026 on Instagram is ready. Sign in to approve it. With no answer it is approved for you in 48 hours.
+    AR: منشورك المعدَّل ليوم 30 ديسمبر 2026 على Instagram جاهز. سجّل الدخول لاعتماده. إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد 48 ساعة.
++003h MESSAGE p2/revising
+    EN: Thank you. We are changing your post for 30 Dec 2026 on Instagram as you asked. This is one of your two revision rounds for it.
+    AR: شكرًا لك. نعدّل الآن منشورك ليوم 30 ديسمبر 2026 على Instagram كما طلبت. هذه إحدى جولتَي التعديل المشمولتين لهذا المنشور.
++015h client asks a second change to p2 (not free)
++015h MESSAGE p2/revised-2/final link=/client/chat?piece=o-1/p2
+    EN: Your changed post for 30 Dec 2026 on Instagram is ready. Sign in to approve it. With no answer it is approved for you in 48 hours.
+    AR: منشورك المعدَّل ليوم 30 ديسمبر 2026 على Instagram جاهز. سجّل الدخول لاعتماده. إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد 48 ساعة.
++015h MESSAGE p2/revising-2
+    EN: Thank you. We are changing your post for 30 Dec 2026 on Instagram as you asked. This is one of your two revision rounds for it.
+    AR: شكرًا لك. نعدّل الآن منشورك ليوم 30 ديسمبر 2026 على Instagram كما طلبت. هذه إحدى جولتَي التعديل المشمولتين لهذا المنشور.
++027h MESSAGE p3/reminder/first link=/client/chat?piece=o-1/p3
+    EN: A reminder: your post for 1 Jan 2027 on Instagram is waiting for you. With no answer it is approved for you in 23 hours.
+    AR: تذكير: منشورك ليوم 1 يناير 2027 على Instagram بانتظارك. إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد 23 ساعة.
++039h MESSAGE p2/reminder/final link=/client/chat?piece=o-1/p2
+    EN: A reminder: your post for 30 Dec 2026 on Instagram is waiting for you. With no answer it is approved for you in 24 hours.
+    AR: تذكير: منشورك ليوم 30 ديسمبر 2026 على Instagram بانتظارك. إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد 24 ساعة.
++051h MESSAGE p3/silence/first
+    EN: You did not answer in 48 hours, so your post for 1 Jan 2027 on Instagram was approved as agreed.
+    AR: لم يصلنا ردّ خلال 48 ساعة، فاعتمدنا منشورك ليوم 1 يناير 2027 على Instagram كما هو متفق عليه.
++069h MESSAGE p2/silence/final
+    EN: You did not answer in 48 hours, so your post for 30 Dec 2026 on Instagram was approved as agreed.
+    AR: لم يصلنا ردّ خلال 48 ساعة، فاعتمدنا منشورك ليوم 30 ديسمبر 2026 على Instagram كما هو متفق عليه.
++075h FINAL p1:approved/client p2:approved/silence p3:approved/silence done=undefined
+--- package
+--- pictures
+spent: USD 0.0000 (cap 3)
+p1: STAND-IN, said: picture making is refused (checklist): the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md; a labelled stand-in is used
+p2: STAND-IN, said: picture making is refused (checklist): the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md; a labelled stand-in is used
+p3: STAND-IN, said: picture making is refused (checklist): the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md; a labelled stand-in is used
+reads back from the kept folder: no
+zip kept under /tmp/u7-3zCOt8/zips
+pieces approved by client: 1, by silence: 2
