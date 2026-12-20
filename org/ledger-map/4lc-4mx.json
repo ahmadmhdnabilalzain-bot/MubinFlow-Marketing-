@@ -1878,7 +1878,7 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [],
-  "why": "register: 0 of 100 items are code with a planted fault"
+  "why": "register: 54 of 100 items are code with a planted fault"
  },
  {
   "id": "4tc",
@@ -1973,7 +1973,7 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [],
-  "why": "register: 1 of 4 items are code with a planted fault"
+  "why": "register: 0 of 4 items are code with a planted fault"
  },
  {
   "id": "4to",

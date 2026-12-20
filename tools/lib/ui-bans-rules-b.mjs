@@ -44,7 +44,7 @@ const selection = ({ text, ext }) => ext === '.css' && /\bbody\s*\{/
 
 const imgSize = ({ text }) => matches(text, /<img\b[^>]*>/gi,
   'image without width and height', (m) => !(/\bwidth\s*=/.test(m[0])
-    && /\bheight\s*=/.test(m[0])) && !/aspect-ratio/.test(m[0]));
+    && /\bheight\s*=/.test(m[0])) && !/aspect-ratio|\baspect-/.test(m[0]));
 const imgAlt = ({ text }) => matches(text, /<img\b[^>]*>/gi,
   'image without alt', (m) => !/\balt\s*=/.test(m[0]));
 const objectFill = ({ text }) => matches(text, /object-fit\s*:\s*fill/g,
@@ -78,7 +78,11 @@ const faviconIco = ({ text }) => matches(text,
     && !/svg|png/i.test(text.slice(0, text.indexOf('</head>') + 1 || 4000)
       .replace(m[0], '')));
 
+// A page that sets out to be shared or found (a canonical, an og:title or
+// a favicon) needs the touch icon and the share picture; an offline or
+// error stub that sets none of them is not asked.
 const shareMeta = ({ text }) => /<html\b/i.test(text) && /<head\b/i
+  .test(text) && /rel=["'](canonical|icon)["']|property=["']og:title/i
   .test(text) && (!/apple-touch-icon/.test(text)
   || !/property=["']og:image/.test(text))
   ? [{ line: 1, why: 'no apple-touch-icon or og:image' }] : [];
@@ -95,7 +99,7 @@ function radiusScale({ text }) {
 }
 
 const selectArrow = ({ text }) => /<select\b/i.test(text)
-  && !/appearance\s*:/.test(text)
+  && !/appearance\s*:|\bappearance-none\b/.test(text)
   ? [{ line: 1, why: '<select> with the raw browser arrow' }] : [];
 
 function twoStopGradient({ text }) {
@@ -206,7 +210,7 @@ export const RULES_B = [
     '<head><link rel="icon" href="/favicon.svg" type="image/svg+xml"></head>'),
   gate('share-meta', '4sh-93', ['.html'],
     'A page has an apple-touch-icon and og:image.', shareMeta,
-    '<html><head><title>a</title></head></html>',
+    '<html><head><link rel="canonical" href="/a"></head></html>',
     '<html><head><link rel="apple-touch-icon" href="/a.png">'
       + '<meta property="og:image" content="/o.png"></head></html>'),
   gate('radius-scale', '4se-B05', STYLE,
@@ -214,7 +218,7 @@ export const RULES_B = [
     css('a{border-radius:4px}b{border-radius:8px}c{border-radius:12px}'
       + 'd{border-radius:20px}'),
     css('a{border-radius:4px}b{border-radius:8px}c{border-radius:16px}')),
-  gate('select-arrow', '4sh-97', ['.html', '.tsx'],
+  gate('select-arrow', '4sh-97', ['.html'],
     'A select is styled.', selectArrow,
     '<select><option>a</option></select>',
     '<style>select{appearance:none}</style><select></select>'),

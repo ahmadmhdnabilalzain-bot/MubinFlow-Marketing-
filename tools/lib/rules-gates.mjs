@@ -8,6 +8,7 @@ import { ACTIVE_GATES } from './rules-gates-ui.mjs';
 import { ASSET_GATES } from './rules-assets.mjs';
 import { LOGO_MORE } from './logo-more-gates.mjs';
 import { GATES as LOGO_GATES } from './logo-bans.mjs';
+import { GATES as CARD_GATES } from './card-bans.mjs';
 import { PROMPT_RULES } from './rules-prompt-words.mjs';
 import { GATES as SEO_GATES } from './seo-geo-gates.mjs';
 
@@ -43,6 +44,10 @@ for (const g of LOGO_MORE) {
 for (const name of Object.keys(LOGO_GATES)) {
   add(`logo:${name}`, `${T}lib/logo-bans.mjs`, `${T}logo-bans.test.mjs`,
     'logoBansGate', 'files');
+}
+for (const name of Object.keys(CARD_GATES)) {
+  add(`card:${name}`, `${T}lib/card-bans.mjs`, `${T}card-bans.test.mjs`,
+    'cardBansGate', 'files');
 }
 add('pre-make', `${T}lib/pre-make.mjs`, `${T}pre-make.test.mjs`, 'premake',
   'plan');

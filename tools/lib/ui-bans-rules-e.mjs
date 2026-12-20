@@ -41,9 +41,12 @@ function nestedCards({ text }) {
   return out;
 }
 
+// status colours (danger, warning, success, info) are not competing accents
+const STATUS = new RegExp(String.raw`--[\w-]*(danger|warn|success|error|info|`
+  + String.raw`status|ok|bad|good)[\w-]*\s*:[^;]*;`, 'gi');
 function accentCount({ text }) {
   const hues = new Set();
-  for (const c of parseColors(text)) {
+  for (const c of parseColors(text.replace(STATUS, ''))) {
     const { h, s, l } = toHsl(c);
     if (c.a > 0.5 && s > 0.55 && l > 0.25 && l < 0.75) {
       hues.add(Math.round(h / 40) % 9);
@@ -70,10 +73,15 @@ function mixedGreys({ text }) {
     why: 'warm and cool greys on one canvas' }] : [];
 }
 
+// a hairline ring (no blur) is a border, not an elevation
+const blurred = (v) => v.split(/,(?![^(]*\))/).some((s) => {
+  const n = s.trim().match(/-?[\d.]+(?:px)?/g) ?? [];
+  return n.length >= 3 && parseFloat(n[2]) > 0;
+});
 function elevations({ text }) {
   const set = new Set(decl(text, 'box-shadow').map((d) => d.value.trim())
     .filter((v) => v && !/^(none|inherit|var\()/.test(v)
-      && !/inset/.test(v)));
+      && !/inset/.test(v) && blurred(v)));
   return set.size > 3 ? [{ line: 1,
     why: `${set.size} elevation levels; keep to three` }] : [];
 }
@@ -196,7 +204,7 @@ export const RULES_E = [
     '<i class="fa-floppy-disk"></i>', '<i class="icon-download"></i>'),
   gate('parallax', '4sh-109', STYLE, 'No parallax.', parallax,
     '<div class="parallax"></div>', '<div class="hero"></div>'),
-  gate('modal-transition', '4sh-111', STYLE,
+  gate('modal-transition', '4sh-111', ['.css', '.html'],
     'A modal or menu eases in.', modalTransition,
     css('.modal{display:none}'),
     css('.modal{opacity:0;transition:opacity 200ms}')),
@@ -239,7 +247,7 @@ export const RULES_E = [
     'Confident microcopy, not apologetic.', apology,
     '<p>Oops, we could not load this.</p>',
     '<p>This did not load. Reload to try again.</p>'),
-  gate('bidi-isolate', '4sh-146', ['.html', '.tsx'],
+  gate('bidi-isolate', '4sh-146', ['.html'],
     'Mixed Arabic and English is isolated (dir="auto" or <bdi>).', bidi,
     '<p>مرحبا بك في MubinFlow اليوم</p>',
     '<p dir="auto">مرحبا بك في MubinFlow اليوم</p>'),

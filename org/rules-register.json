@@ -9593,7 +9593,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -9613,7 +9615,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -9632,7 +9636,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -9698,7 +9704,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -9717,7 +9725,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -9736,11 +9746,9 @@
     "card",
     "logo"
    ],
-   "check": "review",
-   "reasonKey": "card-look",
-   "reason": [
-    "a reviewer must look at the card: balance, focal point and ",
-    "taste are seen on the printed face"
+   "check": "code",
+   "gate": [
+    "card:pair"
    ],
    "kinds": "logo-and-identity"
   },
@@ -9762,7 +9770,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -9806,7 +9816,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -9825,7 +9837,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -9845,7 +9859,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -9888,7 +9904,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -9908,7 +9926,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -9928,7 +9948,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -9992,11 +10014,9 @@
    "applies": [
     "card"
    ],
-   "check": "review",
-   "reasonKey": "card-look",
-   "reason": [
-    "a reviewer must look at the card: balance, focal point and ",
-    "taste are seen on the printed face"
+   "check": "code",
+   "gate": [
+    "card:layout"
    ],
    "kinds": "logo-and-identity"
   },
@@ -10041,7 +10061,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10130,7 +10152,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10149,7 +10173,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10193,7 +10219,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10282,7 +10310,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10302,7 +10332,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10320,7 +10352,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10340,7 +10374,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10360,7 +10396,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10453,7 +10491,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10472,7 +10512,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10490,11 +10532,9 @@
    "applies": [
     "card"
    ],
-   "check": "review",
-   "reasonKey": "card-look",
-   "reason": [
-    "a reviewer must look at the card: balance, focal point and ",
-    "taste are seen on the printed face"
+   "check": "code",
+   "gate": [
+    "card:text"
    ],
    "kinds": "logo-and-identity"
   },
@@ -10513,11 +10553,9 @@
    "applies": [
     "card"
    ],
-   "check": "review",
-   "reasonKey": "card-look",
-   "reason": [
-    "a reviewer must look at the card: balance, focal point and ",
-    "taste are seen on the printed face"
+   "check": "code",
+   "gate": [
+    "card:text"
    ],
    "kinds": "logo-and-identity"
   },
@@ -10630,7 +10668,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10649,7 +10689,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10668,7 +10710,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10687,7 +10731,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10706,7 +10752,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10747,11 +10795,9 @@
    "applies": [
     "card"
    ],
-   "check": "review",
-   "reasonKey": "card-look",
-   "reason": [
-    "a reviewer must look at the card: balance, focal point and ",
-    "taste are seen on the printed face"
+   "check": "code",
+   "gate": [
+    "card:text"
    ],
    "kinds": "logo-and-identity"
   },
@@ -10775,7 +10821,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:pair"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10823,7 +10871,9 @@
     "copy"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10867,7 +10917,9 @@
     "arabic"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:pair"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10913,7 +10965,9 @@
     "arabic"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:pair"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -10934,7 +10988,9 @@
     "arabic"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11053,7 +11109,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:pair"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11073,7 +11131,9 @@
     "arabic"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:pair"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11116,11 +11176,9 @@
    "applies": [
     "card"
    ],
-   "check": "review",
-   "reasonKey": "meaning",
-   "reason": [
-    "a reader who knows the UAE must read it: the meaning or ",
-    "association of a mark or phrase is not in the file"
+   "check": "code",
+   "gate": [
+    "card:text"
    ],
    "kinds": "logo-and-identity"
   },
@@ -11142,7 +11200,9 @@
     "arabic"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11187,7 +11247,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11233,7 +11295,9 @@
     "copy"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11299,7 +11363,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11318,7 +11384,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11479,7 +11547,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:pair"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11498,7 +11568,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11565,7 +11637,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11586,7 +11660,9 @@
     "arabic"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11606,7 +11682,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11675,7 +11753,9 @@
     "picture"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
   },
   {
@@ -11695,7 +11775,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:layout"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -11715,7 +11797,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "card-gates",
+   "gate": [
+    "card:text"
+   ],
    "kinds": "logo-and-identity"
   },
   {
@@ -23646,6 +23730,7 @@
     "packages/marketing/tests/marketing/services/billing-more.test.ts",
     "packages/signup/tests/terms-plain.test.ts",
     "apps/web/tests/terms-plain.test.ts",
+    "apps/web/tests/support-page.test.tsx",
     "packages/host-prod/tests/hw1.test.ts"
    ],
    "kinds": "all"
@@ -26974,8 +27059,13 @@
    "check": "review",
    "reasonKey": "open",
    "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
+    "no code check fails on a breach yet (ledger map: partial). ",
     "one loop in code; skip refused"
+   ],
+   "also": [
+    "tools/gen-loop.test.mjs",
+    "tools/gen-loop-scan.test.mjs",
+    "tools/gen-loop-live.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -27018,6 +27108,125 @@
    "reason": [
     "no code check fails on a breach yet (ledger map: missing). ",
     "review held switch; held test"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4ub",
+   "source": {
+    "ledger": "4ub",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"use more sub sessions\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): Owner: use more sub sessions; lead's ",
+    "working pace."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4uc",
+   "source": {
+    "ledger": "4uc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"pass mark 90\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "Pass marks to 90 in cd-rubric, quality-bar, ",
+    "judge-standards; test."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4ud",
+   "source": {
+    "ledger": "4ud",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"for pictures its nano banana 3 for generation through ",
+    "fal. for watching videos its google flash\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "Strip other picture models; gate: fal Nano Banana 3 only."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4ue",
+   "source": {
+    "ledger": "4ue",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea these are exceptions\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/rival-gaps.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4uf",
+   "source": {
+    "ledger": "4uf",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"We don't do marketing campaigns for emails ... We don't ",
+    "have that service ... I don't want to get involved in ",
+    "email marketing campaigns ... I have already an email.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/no-email-marketing.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4ug",
+   "source": {
+    "ledger": "4ug",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It's a Microsoft email ... I can link it to you later.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/runner-mail.test.ts",
+    "tools/no-email-marketing.test.mjs"
    ],
    "kinds": "all"
   },

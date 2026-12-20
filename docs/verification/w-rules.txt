@@ -368,3 +368,58 @@ no-carbon.test.mjs allows org/rules-register.json (its n/a rows quote
 superseded ledger entries). New against keen after that: only 'a dry maker
 plans from the concept and files no layout' (passes alone; order-dependent
 in the full run, same as before; please rerun).
+
+== 18. Round 4: ui-bans to zero on the merged tree (keen merged in)
+Result: node tools/check-ui-bans.mjs -> ui-bans: 1170 files, 0 breaches,
+0 new, 0 stale; org/ui-bans-baseline.json is empty (files: {}).
+Before this round the register's gates found 752 breaches on keen:
+  lab/ 710 in 26 folders, apps/web 42 (packages, skills, templates: 0
+  in the scanned roots lab/ and apps/).
+1. lab/ is exempt from the register's gates only, by kind 'lab-study' in
+   org/ui-bans-fixtures.json (a folder, a reason each; W-K5's own gates
+   still run there; tools/ui-bans-fixtures.test.mjs plants both ways):
+   26 folders, listed with their reasons in that file: cap-aiux,
+   cap-a11y, cap-blender, cap-camera, cap-depth, cap-domgl, cap-gpgpu,
+   cap-kinetic, cap-layoutsys, cap-perf, cap-physics, cap-scrollseq,
+   cap-shaders, cap-transitions (capability studies of one technique),
+   craft-layout, craft-3d (craft studies), app-directions (directions
+   for the owner to choose from; the app is apps/web), w-brand-beat,
+   w-component-library, w-domain-connect, w-editor, w-gap-props,
+   w-gap-shaders, w-motion-email-visual, w-site-mubinflow, w-adjust-
+   guide (worker studies and runs, never shipped).
+2. Gate false positives fixed, each with a planted test: share-meta (a
+   page that sets no canonical, og:title or icon is not asked), bounce
+   (a live-state pulse that stops under reduced motion is allowed),
+   frontend-secrets (run scripts are not shipped), select-arrow,
+   placeholder-label, hover-state, modal-transition, bidi-isolate (a
+   .tsx source holds both languages as data), scroll-lock (a body
+   overflow set in script, aria-modal only), form-fields (sign-up and
+   lead forms only), img-size (tailwind aspect-), accent-count (status
+   colours), elevation-levels (hairline rings are not elevations).
+3. Product fixes in apps/web (real): progress bars use scaleX, not
+   width, and not transition-all (client/setup, signup/study); a stock
+   shadow-lg replaced by a soft tinted one (bell); the blur glow blobs
+   removed (auth-frame x2, home-hero); the Sparkles icon replaced by
+   Layers (home-hero); ::selection added and the warm greys #e7e4dc,
+   #f3f1ea, #f1efe9 made cool in offline.html only; text-wrap: balance on headings (app-tokens);
+   top-edge line on the owner glass and a hover state on owner buttons
+   (owner-theme). apps/web vitest on the four files that touch them: 67
+   passed.
+4. Merge with keen: ledger-debt.json and ui-bans-baseline.json taken from
+   keen (my four lifts removed again), ui-bans-judge.md regenerated.
+5. W-N4's card gates are on keen: 54 card rows now name card:layout,
+   card:text, card:pair (tools/lib/card-bans.mjs); no card row is planned.
+   Register: node tools/rules-register.mjs status -> 1241 rows, code 749,
+   planned 7 (logo, no gate), pre-make 18 (+2 planned), review 358, n/a 107.
+6. One look decision for the owner (LEDGER 4ei): the app's theme block in
+   globals.css mixes warm paper greys with cool ink greys (item 53). The look
+   is pinned (rules-u06 4ei), so I did not change it; the file carries a
+   visible exception on its first line (ui-bans-allow: mixed-greys) until the
+   owner decides. Everything else in apps/web is fixed.
+7. Full suite, same method as before, against a fresh keen run: keen 4412
+   tests / 37 fail; branch 4688 / 40 fail. New against keen: 3, of which
+   one was my own build output (apps/web/.next from a vitest run, deleted;
+   pre-make test passes), one was the pinned look (fixed as in 6), and one
+   is 'a dry maker plans from the concept and files no layout' (passes alone;
+   order-dependent in the full run, same on every round). The other 37
+   failures are keen's own (they also fail on keen).

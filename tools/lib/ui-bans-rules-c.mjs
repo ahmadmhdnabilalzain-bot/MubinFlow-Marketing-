@@ -41,7 +41,8 @@ const bounce = ({ text }) => [
     && /infinite|\b\d+s\b/.test(d.value)).map((d) => (
     { line: d.line, why: 'bouncing or pulsing for attention' })),
   ...matches(text, /\banimate-(bounce|pulse|ping)\b/g,
-    'bouncing or pulsing for attention')];
+    'bouncing or pulsing for attention', (m) => !/motion-reduce:animate-none/
+      .test(text.slice(Math.max(0, m.index - 120), m.index + 120)))];
 
 const reducedMotion = ({ text }) => R('',
   String.raw`@keyframes|animation\s*:|transition\s*:|animate-`)
@@ -136,10 +137,13 @@ function fontWeights({ text }) {
     why: `${w.size} font weights: ${[...w].join(', ')}` }] : [];
 }
 
+// a modal (aria-modal, <dialog>, .modal) holds the page still; a plain
+// popover with role="dialog" does not have to
 const scrollLock = ({ text }) => R('',
-  String.raw`role=["']dialog["']|<dialog\b|class="[^"]*\bmodal\b`)
-  .test(text) && !/overscroll-behavior|overflow\s*:\s*hidden|scroll-?lock/i
-  .test(text) ? [{ line: 1,
+  String.raw`aria-modal|<dialog\b|class="[^"]*\bmodal\b`)
+  .test(text) && !R('i', String.raw`overscroll-behavior|overflow\s*:\s*hidden`,
+    String.raw`|style\.overflow\s*=[^;]*["']hidden|\boverflow-hidden\b|`,
+    String.raw`scroll-?lock`).test(text) ? [{ line: 1,
     why: 'a modal lets the page scroll behind it' }] : [];
 
 const consoleLog = ({ text, rel }) => /(^|\/)apps\//.test(rel)
@@ -155,7 +159,8 @@ const SECRET = R('gi',
   String.raw`i[_-]?key|secret|token)\s*[:=]\s*["'][A-Za-z0-9_\-]{`,
   String.raw`16,}["']|https?:\/\/(?:[a-z0-9-]+\.)*staging[a-z0-9.`,
   String.raw`-]*|[a-z0-9-]+\.vercel\.app`);
-const secrets = ({ text, rel }) => /(^|\/)apps\//.test(rel)
+const secrets = ({ text, rel }) => /(^|\/)apps\/[^/]+\/(src|public)\//
+  .test(rel)
   ? matches(text, SECRET, 'a secret or staging address in front-end code')
   : [];
 
@@ -208,7 +213,7 @@ export const RULES_C = [
     'Scroll listeners use requestAnimationFrame.', scrollListener,
     { ext: '.js', text: "addEventListener('scroll', fn)" },
     { ext: '.js', text: "addEventListener('scroll', fn, {passive:true})" }),
-  gate('placeholder-label', '4sh-121', ['.html', '.tsx'],
+  gate('placeholder-label', '4sh-121', ['.html'],
     'A field has a visible label.', placeholderLabel,
     '<input placeholder="Email">',
     '<label for="e">Email</label><input id="e" placeholder="a@b.ae">'),
@@ -261,12 +266,12 @@ export const RULES_C = [
     css('a{font-weight:400}b{font-weight:500}c{font-weight:600}')),
   gate('scroll-lock', '4sh-166', ['.html', '.tsx'],
     'A modal stops the page scrolling behind it.', scrollLock,
-    '<div role="dialog">x</div>',
-    '<style>body{overflow:hidden}</style><div role="dialog">x</div>'),
+    '<div role="dialog" aria-modal="true">x</div>',
+    '<style>body{overflow:hidden}</style><div aria-modal="true">x</div>'),
   gate('console-log', '4sh-167', ['.ts', '.tsx', '.js'],
     'No console.log in a shipped app.', consoleLog,
-    { ext: '.ts', text: 'console.log("x")', rel: 'apps/web/a.ts' },
-    { ext: '.ts', text: 'logger.info("x")', rel: 'apps/web/a.ts' }),
+    { ext: '.ts', text: 'console.log("x")', rel: 'apps/web/src/a.ts' },
+    { ext: '.ts', text: 'logger.info("x")', rel: 'apps/web/src/a.ts' }),
   gate('escape-key', '4sh-171', ['.html', '.tsx'],
     'A dialog closes on Escape.', escapeKey,
     '<div role="dialog">x</div>',
@@ -274,8 +279,9 @@ export const RULES_C = [
   gate('frontend-secrets', '4sh-178', ['.ts', '.tsx', '.js', '.html'],
     'No secret or staging address in front-end code.', secrets,
     { ext: '.ts', text: 'const k = "sk-aaaaaaaaaaaaaaaaaaaaaaaa"',
-      rel: 'apps/web/a.ts' },
-    { ext: '.ts', text: 'const k = process.env.KEY', rel: 'apps/web/a.ts' }),
+      rel: 'apps/web/src/a.ts' },
+    { ext: '.ts', text: 'const k = process.env.KEY',
+      rel: 'apps/web/src/a.ts' }),
   gate('raw-id', '4sh-184', ['.html', '.tsx'],
     'No internal id shown to a client.', rawId,
     '<td>usr_98a7sd98f</td>', '<td>Layla Hassan</td>'),

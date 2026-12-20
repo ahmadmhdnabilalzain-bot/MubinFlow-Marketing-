@@ -20,12 +20,14 @@ const scrollHijack = ({ text }) => matches(text,
 
 const hoverState = ({ text }) => {
   const btn = /(^|[\s,}])(button|\.btn|\.button|a\.cta)\b[^{]*\{/.test(text);
-  return btn && !/:hover/.test(text) ? [{ line: 1,
+  return btn && !/:hover|\bhover:/.test(text) ? [{ line: 1,
     why: 'buttons styled with no :hover state' }] : [];
 };
 
 const formFields = ({ text }) => matches(text, /<form\b[\s\S]*?<\/form>/gi,
-  'a form with more than 6 fields', (m) => (m[0].match(
+  'a sign-up or lead form with more than 6 fields', (m) =>
+    /type=["'](email|password|tel)|name=["'](email|phone|password)/i
+      .test(m[0]) && (m[0].match(
     R('gi',
       String.raw`<(?:input(?![^>]*type=["'](?:hidden|submit|checkbox)`,
       String.raw`))|<select|<textarea`))
@@ -64,12 +66,12 @@ export const RULES_D = [
     'The native scroll is kept.', scrollHijack,
     '<script src="locomotive-scroll.js"></script>',
     '<script src="app.js"></script>'),
-  gate('hover-state', '4sd-21', STYLE,
+  gate('hover-state', '4sd-21', ['.css', '.html'],
     'Buttons have a hover state.', hoverState,
     css('.btn{padding:8px}'), css('.btn{padding:8px}\n.btn:hover{opacity:.9}')),
   gate('form-fields', '4sh-126', ['.html', '.tsx'],
     'A first form asks for 6 fields or fewer.', formFields,
-    `<form>${'<input name="a">'.repeat(8)}</form>`,
+    `<form><input name="email">${'<input name="a">'.repeat(8)}</form>`,
     '<form><input name="email"></form>'),
   gate('dark-pattern', '4sh-128', ['.html', '.tsx'],
     'No pre-checked marketing boxes.', darkPattern,

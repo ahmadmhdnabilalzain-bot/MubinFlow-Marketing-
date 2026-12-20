@@ -10,7 +10,7 @@ export const PLANNED = {
   // no gate yet for these items: the name is one nobody has built
   'logo-gates': { dir: 'tools/lib', re: /^logo-ban-more/ },
   'logo-tags': { dir: 'tools/lib', re: /^logo-ban-more/ },
-  'card-gates': { dir: 'tools/lib', re: /^card-(bans|gates)/ },
+  'card-gates': { dir: 'tools/lib', re: /^card-ban-more/ },
   'nb3-route': { dir: 'tools/lib', re: /^nb3-route/ },
 };
 
