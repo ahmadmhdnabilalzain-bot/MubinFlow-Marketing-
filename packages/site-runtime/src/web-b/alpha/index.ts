@@ -81,8 +81,9 @@ function video(host: HTMLElement, r: "mov" | "webm", o: AlphaOptions,
   v.play().catch(() => undefined);
   const win = host.ownerDocument.defaultView;
   const seen = win && "IntersectionObserver" in win
-    ? new win.IntersectionObserver(([e]) => {
-      if (e?.isIntersecting) v.play().catch(() => undefined);
+    ? new win.IntersectionObserver((entries) => {
+      // reports can arrive together; the latest is where the loop is
+      if (entries.at(-1)?.isIntersecting) v.play().catch(() => undefined);
       else v.pause();
     }) : null;
   seen?.observe(v);
