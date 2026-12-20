@@ -8222,5 +8222,6 @@ The owner's words are in
   templates or ready-made sites are exceptions, not gaps; a sector's
   knowledge may inform a bespoke design but never ships as a layout.
 - **4tk** (2026-12-20) Owner: "skip game assets" and "skip
-  courses". We make no game assets and sell no courses; those rival
-  rows are exceptions, not gaps (as 4so).
+  courses", then "newsletter and labs skipped also". We make no game
+  assets, sell no courses, and run no labs page or newsletter of our
+  own; those rival rows are exceptions, not gaps (as 4so).
