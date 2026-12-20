@@ -43,3 +43,13 @@ PICTURE job w-loop-pic-open
   delivery: accepted (record whole)
 
 gateway: 8 metered calls, models claude-sonnet-5-5, claude-opus-5-5; opus calls 2
+----------------------------------------------------------------------
+Full node --test tools/*.test.mjs, same container (tsx and the package
+dependencies installed with --no-save), before and after:
+  before (48507d80): 3810 tests, 3650 pass, 159 fail, 1 skipped
+  after  (this branch): 3840 tests, 3680 pass, 159 fail, 1 skipped
+  the 159 failing names are identical before and after; 30 new tests
+  (tools/gen-loop*.test.mjs), all passing.
+Failures that stand on the base: modules missing in this container
+(@napi-rs/canvas path, logo-library catalogue) and the 147 KB door text
+over the 128 KB single-argument limit (seat-cost tests 7 and 12).
