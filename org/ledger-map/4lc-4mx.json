@@ -1605,9 +1605,12 @@
  {
   "id": "4rx",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: the zip carries set-up guides for every domain"
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-guide.test.ts: guide pages",
+   "packages/marketing/tests/marketing/zip-guide-scenario.test.ts: live run"
+  ],
+  "fix": "None needed"
  },
  {
   "id": "4ry",
@@ -1619,9 +1622,12 @@
  {
   "id": "4rz",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: no domain sales, guidance only"
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-guide.test.ts: 4rz",
+   "tools/delivery-cli.test.mjs: steps point to the guides"
+  ],
+  "fix": "None needed"
  },
  {
   "id": "4sa",
