@@ -10,7 +10,7 @@ import { footer } from "../src/render/footer.js";
 import { family } from "../src/render/family.js";
 import { en } from "../src/content/en.js";
 import { ar } from "../src/content/ar.js";
-import { PRODUCTS, hrefFor } from "../src/content/products.js";
+import { PRODUCTS, hrefFor, APP_ROUTES } from "../src/content/products.js";
 
 const LANGS = [en, ar];
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,7 +18,9 @@ const BUILT = ["/", "/en/", "/ar/"];
 
 const links = (html) =>
   [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map((m) => m[1]);
-const internal = (h) => h.startsWith("/") || h.startsWith("#");
+const appRoute = (h) => APP_ROUTES.includes(h.split(/[?#]/)[0]);
+const internal = (h) => (h.startsWith("/") || h.startsWith("#"))
+  && !appRoute(h);
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)]
   .map((m) => m[1]));
 const leads = (h, html) => (h.startsWith("#")
@@ -113,10 +115,10 @@ test("4is: a coming-soon card is name and mark only", () => {
   }
 });
 
-test("4il/4is: Marketing leads to its home, others to contact", () => {
+test("4il/4is/4sx: Marketing leads to the app, others to contact", () => {
   const by = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
-  assert.equal(hrefFor(by.marketing, ""), "/marketing/");
-  assert.equal(hrefFor(by.marketing, "/ar"), "/ar/marketing/");
+  assert.equal(hrefFor(by.marketing, ""), "/marketing/start?lang=en");
+  assert.equal(hrefFor(by.marketing, "/ar"), "/marketing/start?lang=ar");
   assert.equal(hrefFor(by.insurance, ""),
     "/contact/?product=insurance-brokers");
   for (const p of PRODUCTS.filter((x) => !x.live)) {
@@ -148,5 +150,25 @@ test("4lg: the built page names all five search parts, both languages", () => {
     for (const part of FIVE) {
       assert.ok(html.includes(part), `${t.lang}: ${part} is missing`);
     }
+  }
+});
+
+test("4sx: Marketing is Live and its Start opens the client app, in "
+  + "both languages, never the placeholder or Contact", () => {
+  const app = readFileSync(join(ROOT, "..", "apps/web/src/app/start/"
+    + "page.tsx"), "utf8");
+  assert.match(app, /startTarget/, "the app has the Start route");
+  const marketing = PRODUCTS.find((p) => p.id === "marketing");
+  assert.equal(marketing.live, true);
+  for (const t of LANGS) {
+    const href = hrefFor(marketing, t.prefix);
+    assert.match(href, /^\/marketing\/start\?lang=(en|ar)$/, t.lang);
+    assert.ok(href.endsWith(t.lang === "ar" ? "ar" : "en"), t.lang);
+    const html = page(t);
+    assert.ok(html.includes(`href="${href}"`),
+      `${t.lang}: the page links Marketing's Start to ${href}`);
+    assert.doesNotMatch(html, /href="(\/ar)?\/marketing\/"/,
+      `${t.lang}: the old placeholder is gone`);
+    assert.doesNotMatch(html, /href="[^"]*\/contact\/\?product=marketing/);
   }
 });

@@ -1,0 +1,23 @@
+$ node --test tools/seat-cost.test.mjs tools/seat-work.test.mjs tools/judging-hold.test.mjs tools/reference-consumers.test.mjs tools/ledger-map.test.mjs tools/model-door.test.mjs tools/leftovers.test.mjs tools/usage-command.test.mjs
+# pass 111
+# fail 0
+
+$ node tools/check-lines.mjs
+line length ok (max 80)
+
+$ cd packages/marketing && npx vitest run tests/marketing/support-entry.test.ts tests/marketing/support-answer.test.ts tests/marketing/support-decide.test.ts
+ Test Files  3 passed (3)
+      Tests  30 passed (30)
+
+$ cd packages/worker-service && npx vitest run tests/support-answer.test.ts tests/support-hosts.test.ts
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+
+$ cd packages/contract && npx vitest run
+ Test Files  160 passed (160)
+      Tests  3746 passed (3746)
+
+$ cd apps/web && npx vitest run tests/owner-queue.test.ts tests/owner-demo.test.ts tests/owner-export.test.ts tests/owner-access.test.ts tests/owner-readonly.test.ts tests/owner-scope.test.ts tests/owner-ui-bans.test.ts tests/support-page.test.tsx tests/support-file.test.ts tests/start.test.ts tests/message-keys.test.ts
+ Test Files  11 passed (11)
+      Tests  90 passed (90)
+

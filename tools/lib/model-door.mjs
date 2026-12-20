@@ -12,6 +12,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { materialsText } from "./order-materials.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.join(HERE, "..", "..");
@@ -134,19 +135,24 @@ export function briefOf(order, jobsRoot, root = REPO) {
     throw new DoorRefusal(`order ${order}: the client brief is not signed`);
   }
   const of = path.join(base, "order.json");
-  const amendments = fs.existsSync(of)
-    ? JSON.parse(fs.readFileSync(of, "utf8")).amendments ?? [] : [];
+  const ord = fs.existsSync(of) ? JSON.parse(fs.readFileSync(of, "utf8"))
+    : {};
+  const amendments = ord.amendments ?? [];
+  let sources = "";
+  try { sources = materialsText(ord); } catch (err) {
+    throw new DoorRefusal(`order ${order}: ${err.message}`);
+  }
   const latest = amendments.map((a) => String(a.date ?? "")).sort().at(-1);
   if (latest && String(env.date ?? "") < latest) {
     throw new DoorRefusal(`order ${order}: the client brief (${env.date}) `
       + `is older than its latest amendment (${latest})`);
   }
-  const body = `${raw}\n${JSON.stringify(amendments)}`;
+  const body = `${raw}\n${JSON.stringify(amendments)}${sources}`;
   return { sha256: sha(body), version: env.version ?? null,
     amendments: amendments.length, text: [`## The signed brief of order `
       + `${order} (version ${env.version}), with its amendments`, "",
     raw.trim(), "", "### Amendments", JSON.stringify(amendments, null, 1),
-    ""].join("\n") };
+    "", ...(sources ? [sources] : [])].join("\n") };
 }
 
 function moduleText(root, m, agent) {
@@ -184,12 +190,17 @@ export function assemble(role, root = REPO, opts = {}) {
     .join("")}`).slice(0, 12);
   const rules = { version, modules: mods.map((x) => ({ id: x.m.id,
     sha256: x.hash.slice(0, 12) })) };
-  const text = ["## Rules that bind you on every call", "",
+  // The stable part first, so a call can cache it: the rules (the same
+  // for every agent, in the registry's order), then the order's brief
+  // (the same for every agent on the order); the agent's own pack list
+  // comes last (LEDGER 4sk, W-T6).
+  const prefix = ["## Rules that bind you on every call", "",
     ...mods.filter((x) => x.text).flatMap((x) => [`### ${x.m.id}`,
-      x.text, ""]), "## Your knowledge packs", "",
-    packs.map((p) => `- ${p.id} (${p.sha256})`).join("\n"),
-    ...(brief?.text ? ["", brief.text] : [])].join("\n");
-  return { agent, packs, rules, text,
+      x.text, ""]), ...(brief?.text ? [brief.text, ""] : [])].join("\n");
+  const tail = ["## Your knowledge packs", "", packs.map((p) =>
+    `- ${p.id} (${p.sha256})`).join("\n")].join("\n");
+  return { agent, packs, rules, prefix, tail,
+    text: `${prefix}\n${tail}`,
     ...(brief ? { brief: brief.pending ? { pending: true }
       : { sha256: brief.sha256, version: brief.version,
         amendments: brief.amendments } } : {}),
@@ -199,11 +210,13 @@ export function assemble(role, root = REPO, opts = {}) {
 
 /** What the usage line records of a call's knowledge. */
 export const recordOf = (k) => ({ agent: k.agent, packs: k.packs,
-  rules: k.rules, ...(k.brief ? { brief: k.brief } : {}) });
+  rules: k.rules, rulesVersion: k.rules.version,
+  briefHash: k.brief?.sha256 ?? null,
+  ...(k.brief ? { brief: k.brief } : {}) });
 
 /** The system prompt with the door's text appended. */
-export const withKnowledge = (system, k) => [system ?? "", "", k.text]
-  .join("\n").trim();
+export const withKnowledge = (system, k) => [k.prefix, "", system ?? "",
+  "", k.tail].join("\n").trim();
 
 /** Judges an output against the rules the call carried: the faults,
  * [] when it passes. The checks are existing gate functions. */
@@ -230,18 +243,20 @@ export function inject(provider, body, k) {
   if (IMAGE_MODEL.test(String(j.model ?? ""))) {
     return { body, delivered: false };
   }
-  const add = `\n\n${k.text}`;
   if (provider === "anthropic") {
-    if (Array.isArray(j.system)) j.system.push({ type: "text",
-      text: k.text });
-    else j.system = `${j.system ?? ""}${add}`.trim();
+    // the stable prefix is a block of its own, marked for the cache
+    const own = j.system === undefined ? []
+      : Array.isArray(j.system) ? j.system : [{ type: "text",
+        text: j.system }];
+    j.system = [{ type: "text", text: k.prefix, cache_control: {
+      type: "ephemeral" } }, ...own, { type: "text", text: k.tail }];
   } else if (provider === "google") {
     const key = j.systemInstruction ? "systemInstruction"
       : "system_instruction";
     const cur = j[key];
-    if (typeof cur === "string") j[key] = cur + add;
-    else if (cur?.parts) cur.parts.push({ text: k.text });
-    else j[key] = { parts: [{ text: k.text }] };
+    const own = typeof cur === "string" ? [{ text: cur }]
+      : cur?.parts ?? [];
+    j[key] = { parts: [{ text: k.prefix }, ...own, { text: k.tail }] };
   } else return { body, delivered: false };
   return { body: JSON.stringify(j), delivered: true };
 }

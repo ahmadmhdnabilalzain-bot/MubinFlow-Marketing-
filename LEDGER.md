@@ -8225,3 +8225,84 @@ The owner's words are in
   courses", then "newsletter and labs skipped also". We make no game
   assets, sell no courses, and run no labs page or newsletter of our
   own; those rival rows are exceptions, not gaps (as 4so).
+- **4tl** (2026-12-20) Owner, typed by mistake in the W-W session
+  (confirmed to the lead: "i was texting w-w sub session by mistake
+  instead of you"): "for websites to me horizonx has the strongest
+  library and kits and models. so if you beat them, most of the
+  others will be beaten already i think"; "its true we dont do
+  templates, but the elements they have is massive, so they have many
+  options when it comes to designs and creativity thats why i want to
+  have a stronger library"; "forget about previous judgement. it was
+  all wrong"; "yea by previous judgement i meant that score were you
+  said we won. its absolutely not true"; "i think you didnt browse
+  horizonx.so and thats why you dont understand how strong in the
+  visuals they are". Rules: HorizonX is the website bar; we build an
+  element library (shapes, 3D models, textures, icons, effects,
+  cursors) broader than theirs, made by us, drawn on by our makers
+  for bespoke designs and never sold as a pack (4tj); every earlier
+  "we won" verdict is void and no such claim stands until a fresh
+  side by side under the lifted judging (4sm).
+- **4tm** (2026-12-20) Owner, on reading brief v5: "but those apps
+  are not just erp and crm. they go beyond that and they
+  significantly smoothen companies' workflow and reporting and could
+  lead into higher efficiency and possibility of less staff and they
+  integrate with AI and relative tools", "so my apps cover every
+  aspect that a company would require. its like an all in one
+  solution that will cover all their needs." Rule: the products are
+  never described as only CRM or ERP. Each is an all-in-one system
+  for its sector: it covers every part of a company's work, smooths
+  workflow and reporting, and connects with smart tools. Efficiency
+  and leaner staffing are stated as what the system makes possible,
+  never as a promised result or a figure. The word for the
+  integration follows 4kl ("smart", not "AI") unless the owner rules
+  otherwise. Brief v7 and every product page carry this.
+- **4tn** (2026-12-20) Owner, on the first 3D model batch (code-made
+  primitive shapes, a floating lipstick): "so again for the 3rd time
+  they skip guidelines". Rule: a guideline is enforced in code before
+  any worker or agent makes the thing it governs. The element library
+  refuses a record whose made-by path is not the approved path for its
+  kind (3D models: gateway picture, image-to-3D through the gateway,
+  Blender clean-up; never code-drawn shapes); objects must touch
+  their base; every brief lists its guideline files and every report
+  answers each one. A batch that breaks one is not counted and the
+  check that let it through is fixed the same day.
+- **4to** (2026-12-20) Owner, on whether product pages may say "AI"
+  for the integration (4tm): "about the AI its fine for that purpose".
+  Rule: a product page may say "AI" (and its Arabic) where it states
+  that the product integrates with AI tools; everywhere else on the
+  site "smart" stays (4kl). The word never describes our agency's
+  own work to clients.
+- **4tp** (2026-12-20) Owner, on 4tn: "but the agent shouldnt even
+  generate them because there are guideliness. what is point if they
+  generate non accepted content and waste tokens and time while that
+  will be rejected anyway in the quality review". Rule: guidelines
+  are checked before making, not after. Every make tool first runs a
+  pre-make gate on the plan (kind, made-by path, inputs, prompt): a
+  plan that breaks a guideline is refused before any model, picture
+  or render call is made, and no tokens or money are spent on it.
+  Banned paths (code-drawn 3D shapes, raw model calls, stock, rival
+  inputs) are not offered by the tools at all. A worker's plan for a
+  new kind is checked the same way before its first batch.
+- **4tq** (2026-12-20) Owner: "the whole point of the quality review
+  part with the creative director who is on opus is to reach
+  "perfection" instead of "fine or good"". Rule: the creative
+  director's review (Opus seat) holds every piece to perfection; work
+  that is only fine or good is returned with what to change, and it
+  never counts as passed. Workers and makers aim at that bar from the
+  first batch; "ready to judge" is not "done".
+- **4tr** (2026-12-20) Owner: "but none of the stuff generated so
+  far before i comment even qualify for "good" they are abosulety
+  garbage". Rule: no visual made so far counts as accepted or as
+  "good"; workers and the lead do not call visual work good. All
+  visual making (library elements, app directions, site and logo
+  pictures) stops until the 4tp pre-make gate and the creative
+  director's perfection review (4tq) are wired into the make path;
+  until then workers build only the gate, the review path and its
+  rubric. Making resumes one pilot at a time, shown to the owner.
+- **4ts** (2026-12-20) Owner, on whether the creative director's
+  review may run now: "i dont want the judgement now. our code is
+  clearly full of bugs. there is no point to activate judgement".
+  Rule: the judging hold (4sm) stays, the creative director's review
+  included. The priority is bugs: every worker's unit is fixing
+  failures and wiring, proved by tests and live runs, until the full
+  check is green. Visual making stays paused (4tr).

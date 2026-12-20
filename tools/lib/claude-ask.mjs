@@ -14,6 +14,8 @@ import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
+import { callCapUsd, estimateSeatUsd, seatCostProblem } from
+  "./seat-cost.mjs";
 
 /** What one call is held at against the cap, by model (the first runs:
  * Opus 0.065, Sonnet 0.03 a call, doubled; pictures add to it). */
@@ -76,8 +78,14 @@ export async function claudeAsk({ model, system = "", task, files = [] }) {
   const alias = aliasOf(model);
   const content = contentOf(task, files);
   return gatedCommand({ provider: "anthropic", model,
-    estimateUsd: ESTIMATE_USD[alias] }, async (k) => {
-    const j = await run(alias, withKnowledge(system, k), content);
+    estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
+      task, files.length) }, async (k) => {
+    const full = withKnowledge(system, k);
+    // the cap of a call, held before it is made (LEDGER 4td)
+    const over = seatCostProblem(alias, full, task, callCapUsd(),
+      files.length);
+    if (over) throw new Error(`seat spend refused: ${over}`);
+    const j = await run(alias, full, content);
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));
@@ -87,6 +95,8 @@ export async function claudeAsk({ model, system = "", task, files = [] }) {
       requestId: j.session_id, units: { tokensIn: (u.input_tokens ?? 0)
         + (u.cache_creation_input_tokens ?? 0)
         + (u.cache_read_input_tokens ?? 0),
-      tokensOut: u.output_tokens ?? 0 } };
+      tokensOut: u.output_tokens ?? 0,
+      cacheRead: u.cache_read_input_tokens ?? 0,
+      cacheWrite: u.cache_creation_input_tokens ?? 0 } };
   });
 }

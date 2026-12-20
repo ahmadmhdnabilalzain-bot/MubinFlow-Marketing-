@@ -157,9 +157,12 @@ Promise<Response> {
   if (r.id === "devices" || r.id === "device-end") {
     return devices(r.id, who, id);
   }
-  const span = new URL(req.url).searchParams.get("span") ?? undefined;
+  const sp = new URL(req.url).searchParams;
+  const span = sp.get("span") ?? undefined;
+  const service = sp.get("service") ?? undefined;
   const out = await r.run!(apiPorts, who.seat as ApiSeat,
-    { ...(id ? { id } : {}), body: raw, ...(span ? { span } : {}) });
+    { ...(id ? { id } : {}), body: raw, ...(span ? { span } : {}),
+      ...(service ? { service } : {}) });
   return json(out.status, out.body);
 }
 

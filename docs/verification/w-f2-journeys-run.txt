@@ -1,0 +1,162 @@
+> journeys
+> vitest run -c vitest.journeys.config.ts --reporter=verbose
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-
+ × tests/journeys/logo.test.ts > logo journey (en) > runs from sign-up on, or names the missing step 1797ms
+   → journey logo: first missing step "sign-up" (open row LOGO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
+ × tests/journeys/logo.test.ts > logo journey (ar) > runs from sign-up on, or names the missing step 78ms
+   → journey logo: first missing step "sign-up" (open row LOGO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
+ ✓ tests/journeys/logo.test.ts > logo deliverables that exist (en) > makes cards and an e-mail signature in the language, checked 7905ms
+ ✓ tests/journeys/logo.test.ts > logo deliverables that exist (ar) > makes cards and an e-mail signature in the language, checked 7686ms
+ × tests/journeys/social-content.test.ts > social content journey (en) > runs from sign-up on, or names the missing step 1596ms
+   → journey social-content: first missing step "sign-up" (open row SOC-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
+ × tests/journeys/social-content.test.ts > social content journey (ar) > runs from sign-up on, or names the missing step 77ms
+   → journey social-content: first missing step "sign-up" (open row SOC-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
+ ✓ tests/journeys/social-content.test.ts > social content after sign-up (en) > pays on a signed event, makes at once, previews, remembers, approves by silence, one free change, delivers 13ms
+ ✓ tests/journeys/social-content.test.ts > social content after sign-up (ar) > pays on a signed event, makes at once, previews, remembers, approves by silence, one free change, delivers 3ms
+ ✓ tests/journeys/website.test.ts > website journey (en) > runs from sign-up to the concepts, or names the missing step 1631ms
+ × tests/journeys/website.test.ts > website journey (ar) > runs from sign-up to the concepts, or names the missing step 118ms
+   → journey website: first missing step "client-lines-in-arabic" (open row WEB-AR): the walk is whole but its Arabic is not (ar; reached: sign-up > readback-confirm > payment-verified-event > concepts-after-payment; also: payment: the Arabic line is served in English (row WEB-AR); pick: the Arabic line is served in English (row WEB-AR); approve: the Arabic line is served in English (row WEB-AR)
+ ✓ tests/journeys/website.test.ts > website stretch after payment (en) > the first automatic step runs at once and the client is told 1ms
+ ✓ tests/journeys/website.test.ts > website stretch after payment (en) > the pick holds for five minutes, then joins the order 1ms
+ ✓ tests/journeys/website.test.ts > website stretch after payment (ar) > the first automatic step runs at once and the client is told 0ms
+ ✓ tests/journeys/website.test.ts > website stretch after payment (ar) > the pick holds for five minutes, then joins the order 0ms
+ × tests/journeys/seo-geo.test.ts > seo-geo journey (en) > runs from sign-up on, or names the missing step 1614ms
+   → journey seo-geo: first missing step "sign-up" (open row SEO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
+ × tests/journeys/seo-geo.test.ts > seo-geo journey (ar) > runs from sign-up on, or names the missing step 70ms
+   → journey seo-geo: first missing step "sign-up" (open row SEO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo after sign-up (en) > pays on a signed event, audits, approves by the senior seat and hands over a pack with guides 5ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo after sign-up (ar) > pays on a signed event, audits, approves by the senior seat and hands over a pack with guides 1ms
+ × tests/journeys/social-campaigns.test.ts > social-campaigns journey (en) > runs from sign-up on, or names the missing step 1581ms
+   → journey social-campaigns: first missing step "sign-up" (open row CAM-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
+ × tests/journeys/social-campaigns.test.ts > social-campaigns journey (ar) > runs from sign-up on, or names the missing step 67ms
+   → journey social-campaigns: first missing step "sign-up" (open row CAM-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
+ ✓ tests/journeys/social-campaigns.test.ts > scheduling that exists > schedules a paid, approved piece at its Gulf time, and confirms 6ms
+ ✓ tests/journeys/social-campaigns.test.ts > scheduling that exists > refuses an unpaid period and an unapproved file 1ms
+ ✓ tests/journeys/website-concepts.test.ts > website concepts after payment (en) > a signed paid event puts the payment on the order's file and the concept step runs, never before 1659ms
+ ✓ tests/journeys/website-concepts.test.ts > website concepts after payment (ar) > a signed paid event puts the payment on the order's file and the concept step runs, never before 123ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/journeys/logo.test.ts > logo journey (en) > runs from sign-up on, or names the missing step
+MissingStep: journey logo: first missing step "sign-up" (open row LOGO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
+ ❯ Trail.stop tests/journeys/kit.ts:53:11
+     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     52|       : "";
+     53|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     54|       `${why} (${this.lang}; ${seen}${also})`);
+     55|   }
+ ❯ tests/journeys/logo.test.ts:19:9
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'logo', step: 'sign-up', row: 'LOGO-01' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+ FAIL  tests/journeys/logo.test.ts > logo journey (ar) > runs from sign-up on, or names the missing step
+MissingStep: journey logo: first missing step "sign-up" (open row LOGO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
+ ❯ Trail.stop tests/journeys/kit.ts:53:11
+     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     52|       : "";
+     53|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     54|       `${why} (${this.lang}; ${seen}${also})`);
+     55|   }
+ ❯ tests/journeys/logo.test.ts:19:9
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'logo', step: 'sign-up', row: 'LOGO-01' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+ FAIL  tests/journeys/seo-geo.test.ts > seo-geo journey (en) > runs from sign-up on, or names the missing step
+MissingStep: journey seo-geo: first missing step "sign-up" (open row SEO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
+ ❯ Trail.stop tests/journeys/kit.ts:53:11
+     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     52|       : "";
+     53|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     54|       `${why} (${this.lang}; ${seen}${also})`);
+     55|   }
+ ❯ tests/journeys/seo-geo.test.ts:49:9
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'seo-geo', step: 'sign-up', row: 'SEO-01' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+ FAIL  tests/journeys/seo-geo.test.ts > seo-geo journey (ar) > runs from sign-up on, or names the missing step
+MissingStep: journey seo-geo: first missing step "sign-up" (open row SEO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
+ ❯ Trail.stop tests/journeys/kit.ts:53:11
+     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     52|       : "";
+     53|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     54|       `${why} (${this.lang}; ${seen}${also})`);
+     55|   }
+ ❯ tests/journeys/seo-geo.test.ts:49:9
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'seo-geo', step: 'sign-up', row: 'SEO-01' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+ FAIL  tests/journeys/social-campaigns.test.ts > social-campaigns journey (en) > runs from sign-up on, or names the missing step
+MissingStep: journey social-campaigns: first missing step "sign-up" (open row CAM-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
+ ❯ Trail.stop tests/journeys/kit.ts:53:11
+     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     52|       : "";
+     53|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     54|       `${why} (${this.lang}; ${seen}${also})`);
+     55|   }
+ ❯ tests/journeys/social-campaigns.test.ts:48:9
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'social-campaigns', step: 'sign-up', row: 'CAM-01' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+ FAIL  tests/journeys/social-campaigns.test.ts > social-campaigns journey (ar) > runs from sign-up on, or names the missing step
+MissingStep: journey social-campaigns: first missing step "sign-up" (open row CAM-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
+ ❯ Trail.stop tests/journeys/kit.ts:53:11
+     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     52|       : "";
+     53|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     54|       `${why} (${this.lang}; ${seen}${also})`);
+     55|   }
+ ❯ tests/journeys/social-campaigns.test.ts:48:9
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'social-campaigns', step: 'sign-up', row: 'CAM-01' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+ FAIL  tests/journeys/social-content.test.ts > social content journey (en) > runs from sign-up on, or names the missing step
+MissingStep: journey social-content: first missing step "sign-up" (open row SOC-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
+ ❯ Trail.stop tests/journeys/kit.ts:53:11
+     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     52|       : "";
+     53|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     54|       `${why} (${this.lang}; ${seen}${also})`);
+     55|   }
+ ❯ tests/journeys/social-content.test.ts:35:9
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'social-content', step: 'sign-up', row: 'SOC-01' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+ FAIL  tests/journeys/social-content.test.ts > social content journey (ar) > runs from sign-up on, or names the missing step
+MissingStep: journey social-content: first missing step "sign-up" (open row SOC-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
+ ❯ Trail.stop tests/journeys/kit.ts:53:11
+     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     52|       : "";
+     53|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     54|       `${why} (${this.lang}; ${seen}${also})`);
+     55|   }
+ ❯ tests/journeys/social-content.test.ts:35:9
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'social-content', step: 'sign-up', row: 'SOC-01' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+ FAIL  tests/journeys/website.test.ts > website journey (ar) > runs from sign-up to the concepts, or names the missing step
+MissingStep: journey website: first missing step "client-lines-in-arabic" (open row WEB-AR): the walk is whole but its Arabic is not (ar; reached: sign-up > readback-confirm > payment-verified-event > concepts-after-payment; also: payment: the Arabic line is served in English (row WEB-AR); pick: the Arabic line is served in English (row WEB-AR); approve: the Arabic line is served in English (row W
+ ❯ Trail.stop tests/journeys/kit.ts:53:11
+     51|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     52|       : "";
+     53|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     54|       `${why} (${this.lang}; ${seen}${also})`);
+     55|   }
+ ❯ Trail.end tests/journeys/kit.ts:59:12
+ ❯ tests/journeys/website.test.ts:71:9
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'website', step: 'client-lines-in-arabic', row: 'WEB-AR' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+ Test Files  5 failed | 1 passed (6)
+      Tests  9 failed | 15 passed (24)
+   Start at  07:01:34
+   Duration  39.80s (tests 66%, import 29%, transform 5%)
+     Import  2367 modules were evaluated 2984 times · 11.40s total, 29% of tracked time
+             ~2.36s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation

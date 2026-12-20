@@ -74,10 +74,15 @@ export interface JobPorts {
   Promise<JobResult | null>;
   /** The website orders of a client; absent: none are run. */
   websiteOrders?: WebsiteOrderPorts;
+  /** The logo orders of a client (logo-ports.ts); absent: none. */
+  logoOrders?: WebsiteOrderPorts;
   /** The search orders' adapters and approval rules; absent: none run. */
   searchOrders?: import("./search-jobs").SearchJobPorts;
   /** The social content orders of a client; absent: none are run. */
   socialOrders?: import("./social-order-types").SocialOrderPorts;
+  /** The scheduling and campaigns orders of a client (LEDGER 4rw);
+   * absent: none are run. */
+  scheduleOrders?: import("./schedule-order").SchedulePorts;
 }
 
 /** Where a website order stands, as the order's own records say. */

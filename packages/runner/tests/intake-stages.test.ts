@@ -82,6 +82,14 @@ describe("the rules", () => {
       expect(stagedChatRules("conversion")).not.toMatch(
         /has a website and its address/);
     });
+  it("never ask a third time: a recommended answer is taken", () => {
+    for (const svc of ["website", "search-optimisation", "paid-social"]) {
+      const t = stagedChatRules(svc);
+      expect(t).toMatch(/Never ask the same question a third time/);
+      expect(t).toMatch(/take that recommended answer/);
+      expect(t).toMatch(/corrects it at the read-back/);
+    }
+  });
   it("ask the reviewer for the list and the assets", () => {
     expect(stagedReviewRules("website")).toMatch(/upgrade/);
     expect(stagedReviewRules("paid-search")).not.toMatch(/upgrade/);
