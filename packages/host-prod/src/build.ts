@@ -15,7 +15,7 @@ import { buildKit, writeKit } from "@payroll/marketing-brand-kit";
 import { createSiteLook } from "@payroll/marketing-site-look";
 import { chooseSession } from "@payroll/marketing-queue";
 import {
-  doorSession, loopSession, sdkSession, type ModelSession,
+  doorSession, sdkSession, type ModelSession,
 } from "@payroll/marketing-runner";
 import {
   kvBook, webhookNotifier, scriptedNotifier, type AlertBook, type Notifier,
@@ -309,8 +309,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
     tools: { ...toolParts(config, d, db, ports, pg, vendors),
       ...(ws ? { workspace: ws.host } : {}) },
-    alerts, settings: operator.read,
-    session: loopSession(model.session),
+    alerts, settings: operator.read, session: model.session,
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.time.ms, time: d.time,
     startOrder: (c, o) => so.fn ? so.fn(c, o) : Promise.resolve({

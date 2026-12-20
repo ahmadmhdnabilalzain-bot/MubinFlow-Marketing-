@@ -47,27 +47,6 @@
    ],
    "kind": "picture",
    "why": "website picture makers"
-  },
-  {
-   "files": [
-    "packages/host-prod/src/build.ts"
-   ],
-   "kind": "text",
-   "why": "the agents' runner session (queue)"
-  },
-  {
-   "files": [
-    "packages/pilot/src/host.ts"
-   ],
-   "kind": "text",
-   "why": "the pilot host's runner session"
-  },
-  {
-   "files": [
-    "tools/lib/make-host.mjs"
-   ],
-   "kind": "text",
-   "why": "runStep of the file orders"
   }
  ],
  "open": [
@@ -160,6 +139,13 @@
    "needs": "3D from a picture: picture loop then image-to-3D render",
    "files": [
     "tools/lib/asset-3d/photo-model.mjs"
+   ]
+  },
+  {
+   "needs": "loopSession built, not wired: see report",
+   "files": [
+    "packages/host-prod/src/build.ts", "packages/pilot/src/host.ts",
+    "tools/lib/make-host.mjs"
    ]
   }
  ]

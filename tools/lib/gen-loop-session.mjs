@@ -88,7 +88,10 @@ async function runLoop(inner, r, o) {
   const ctx = { ...usageContext() };
   // a judge, a review or a log is not a generation: it runs as it was
   const skip = (cfg.sessionPassThrough ?? ["$^"]).join("|");
-  if (new RegExp(skip, "i").test(ctx.step ?? "")) return inner.run(r);
+  if (new RegExp(skip, "i").test(ctx.step ?? "")
+    || (cfg.sessionPassThroughKinds ?? []).includes(ctx.kind)) {
+    return inner.run(r);
+  }
   const st = { cost: { micros: 0, usd: 0 }, final: null,
     reads: readsOf(cfg) };
   const services = o.services ?? ctx.services ?? (o.service
@@ -110,9 +113,14 @@ async function runLoop(inner, r, o) {
     st.cost.usd * 1e6), loop: made.record };
 }
 
+let injected = {};
+/** A test's own loop config and review call, set in code by a test kit
+ * (no variable can open the hold, LEDGER 4ua): { config, ask }. */
+export const injectLoop = (o) => { injected = o ?? {}; };
+
 /** `inner`, run through the five-step loop. `o`: { services | service,
  * ask, config, pool } (tests replace the seams). */
 export function loopSession(inner, o = {}) {
-  return { run: (r) => runLoop(inner, r, o) };
+  return { run: (r) => runLoop(inner, r, { ...injected, ...o }) };
 }
 

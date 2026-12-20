@@ -189,7 +189,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     const session = sessionFor(agent.model, cfg);
     end = await withUsage({ job: t.jobNumber, step: t.artifact,
       role: t.agent, root: cfg.jobsRoot,
-      services: [...services] }, () => session.run({
+      services: [...services], kind: t.step }, () => session.run({
       system, first, model: agent.model,
       tools, native, limits: cfg.limits, signal: ctl.signal, dispatch,
       ...(marketingBatchable(t.artifact, tools.length, native.length)

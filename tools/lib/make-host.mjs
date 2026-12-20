@@ -154,7 +154,7 @@ function metered(inner, spec, deps) {
  * real one is the Claude Agent SDK's. Returns { ok, why, run, text,
  * costUsd, events, log }. */
 export async function runStep(w, spec, deps = {}) {
-  const { createRunner, sdkSession, loopSession } = await import(
+  const { createRunner, sdkSession } = await import(
     pkg('runner/src/index.ts'));
   const step = { kind: spec.kind, artifact: spec.artifact,
     version: spec.version, by: spec.agent };
@@ -165,7 +165,7 @@ export async function runStep(w, spec, deps = {}) {
     ?? sdkSession(process.env.MARKETING_RUNNER_CLAUDE);
   // every paid call is metered under the order's job number (LEDGER
   // 4la), also a job of our own (INT-): a task names a store job only
-  const session = loopSession(metered(inner, spec, deps));
+  const session = metered(inner, spec, deps);
   const runner = createRunner({ root, clock: w.clock, ids: w.host.ids,
     session,
     limits: deps.limits ?? LIMITS, sink, services: SERVICES,
