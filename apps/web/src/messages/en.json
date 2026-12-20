@@ -1268,7 +1268,9 @@
     "askedTitle": "Five new ideas are on the way",
     "asked": "We are drawing them now. They appear here when ready.",
     "errUnpaid": "Your ideas start once the order is paid.",
-    "errAsked": "You already asked for a new set on this order."
+    "errAsked": "You already asked for a new set on this order.",
+    "lock": "Your pick is final. Later changes stay within this idea.",
+    "locked": "This idea is locked. Changes from here stay within it."
   },
   "appBrief": {
     "title": "Your brief",

@@ -71,6 +71,8 @@ export default async function Concepts({ params, searchParams }: {
             rows={3} placeholder={t("likeHint")} />
           <Button type="submit" size="lg" data-testid="pick">
             {t("pick")}</Button>
+          <p className="app-t-small" data-testid="lock-note">
+            {t("lock")}</p>
           <p className="app-t-small">{t("rounds")}</p>
         </div>
       </form>}
@@ -107,6 +109,7 @@ function Picked({ t, ar, v }: { t: T; ar: boolean;
       {v.pick!.comments ? <p dir="auto" className="app-t-body">
         <Badge>{t("yourWords")}</Badge> {v.pick!.comments}</p> : null}
       <p className="app-t-small">{t("next")}</p>
+      <p className="app-t-small" data-testid="locked">{t("locked")}</p>
     </div>
   </div>;
 }

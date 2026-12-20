@@ -139,9 +139,20 @@ describe("the pick", () => {
   it("shows the pick, and refuses a second one", async () => {
     const r = await conceptsOf(w.owner, CLIENT, w.orderId);
     expect(r.ok && r.value.pick?.concept).toBe("idea-3");
-    expect(await pickConcept(w.owner, CLIENT, w.orderId,
-      { concept: "idea-1", comments: "" }))
-      .toMatchObject({ ok: false, code: "already-picked" });
+    const again = await pickConcept(w.owner, CLIENT, w.orderId,
+      { concept: "idea-1", comments: "" });
+    expect(again).toMatchObject({ ok: false, code: "already-picked",
+      message: expect.stringContaining("locked") });
+    const g = await w.kit.ports.store.get(CLIENT, "concept-pick", w.job);
+    expect(g.ok && g.record.pick).toBe("idea-3");
+  });
+  it("is locked (LEDGER 4rk): no new set, no other pick after it",
+  async () => {
+    expect(await moreConcepts(w.owner, CLIENT, w.orderId, "x"))
+      .toMatchObject({ ok: false, message: expect.stringContaining(
+        "locked") });
+    const r = await conceptsOf(w.owner, CLIENT, w.orderId);
+    expect(r.ok && r.value.more).toBe("unavailable");
   });
 });
 
