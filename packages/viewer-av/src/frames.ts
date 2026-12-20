@@ -1,3 +1,4 @@
+// 4ox-allowed: a still picture only; a film gives null, never frames.
 // A still picture as the part a model can read (LEDGER 4na, 4nb). A
 // film is read through its motion note (notes.ts), never as frames.
 import { readFile } from "node:fs/promises";

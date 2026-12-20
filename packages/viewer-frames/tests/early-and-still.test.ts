@@ -43,18 +43,16 @@ async function film(secs: number) {
   const session = scripted(async (r) => (await r.dispatch("show_frames",
     {})).images.length);
   const v = createFrameViewer({ files, session, model: "m", clock });
-  await v.watch("demo-cafe", put.ref);
-  return session;
+  return { session, out: await v.watch("demo-cafe", put.ref) };
 }
 
-describe("the question on the first two seconds says which frames", () => {
-  it("names the frames of the first two seconds in the first message",
+describe("a film is never cut into frames for a model", () => {
+  it("4ox: a film is refused and the model is never called",
     async () => {
-      const s = await film(4);
-      const first = s.seen[0]!.first;
-      expect(first).toMatch(/Frames 1, 2, 3[0-9, ]* are of the first two/);
-      expect(first).toContain("about-after-two-seconds");
-      expect(s.shown[0]).toBeGreaterThanOrEqual(4);
+      const { session, out } = await film(4);
+      expect(!out.ok && out.code).toBe("invalid-input");
+      expect(!out.ok && out.message).toContain("4ox");
+      expect(session.seen.length).toBe(0);
     });
 });
 

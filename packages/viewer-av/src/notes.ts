@@ -1,3 +1,4 @@
+// 4ox-allowed: crops of Arabic captions only (LEDGER 4na), no frames.
 // A film is given to a model as its motion note and the figures code
 // measured, never as frames (LEDGER 4or, 4ox). The notes are
 // org/motion-notes/<sha256 of the film>.json, written by
