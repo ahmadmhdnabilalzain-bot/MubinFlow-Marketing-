@@ -45,7 +45,7 @@ describe("/start and the client shell", () => {
           document.documentElement.scrollWidth > innerWidth);
         expect(over).toBe(false);
         if (width < 768) expect(await p.locator(
-          "nav.fixed a").count()).toBe(4);
+          "nav.fixed a").count()).toBe(5);
         await p.screenshot({ path: `${OUT}/home-${name}-${lang}.png` });
         await ctx.close();
       }, 120_000);

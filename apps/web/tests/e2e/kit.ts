@@ -56,3 +56,28 @@ export async function signInAs(page: import("playwright").Page,
   await page.click("form:has(select) button");
   await page.waitForLoadState("networkidle");
 }
+
+/** The text of a page's main part once its loading skeleton is gone: a
+ * page streams in after "load", and dev compiles it on first use. */
+export async function mainText(page: import("playwright").Page):
+  Promise<string> {
+  await page.waitForFunction(() => {
+    const m = document.querySelector("main");
+    return m !== null && !/Loading your page/.test(m.innerText);
+  }, null, { timeout: 90_000 });
+  return page.locator("main").innerText();
+}
+
+/** Chooses a tier for 30 days with no service named: the older pick
+ * that goes to the order and its payment (the pay code stays in place
+ * behind the payments switch, LEDGER 4qq). A pick with a service opens
+ * the job and lands in its intake chat instead. */
+export async function pickTierForOrder(page: import("playwright").Page,
+  tier: string): Promise<void> {
+  await page.fill("input[name=days]", "30");
+  await page.evaluate(() => document.querySelectorAll(
+    "input[name=service]").forEach((r) => {
+    (r as HTMLInputElement).checked = false;
+  }));
+  await page.click(`button[name=tier][value=${tier}]`);
+}

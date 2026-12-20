@@ -7,7 +7,8 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { chromium, makeRun, signInAs, startApp, type Server } from "./kit";
+import { chromium, mainText, makeRun, pickTierForOrder, signInAs,
+  startApp, type Server } from "./kit";
 
 type Page = import("playwright").Page;
 const WEB = path.resolve(import.meta.dirname, "../..");
@@ -44,7 +45,7 @@ async function as(person: string) {
   await signInAs(x.p, app.url, person);
   return x;
 }
-const main = (p: Page) => p.locator("main").innerText();
+const main = mainText;
 const shot = async (p: Page, name: string) => {
   if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `${name}.png`),
     fullPage: true });
@@ -61,20 +62,20 @@ async function arabic(p: Page) {
 async function signUp(p: Page, email: string, business: string) {
   await p.goto(`${app.url}/sign-up`);
   await p.fill("#email", email);
-  await p.click("button[type=submit]");
+  await p.click("form:has(#email) button[type=submit]");
   const note = await p.locator("[data-testid=scripted-note]").innerText();
   await p.fill("#code", /\d{6}/.exec(note)![0]);
-  await p.click("button[type=submit]");
+  await p.click("form:has(#code) button[type=submit]");
   await p.fill("#business", business);
   await p.fill("#mobile", "050 000 0001");
   await p.check("input[name=accept]");
-  await p.click("button[type=submit]");
+  await p.click("form:has(#business) button[type=submit]");
   await p.waitForURL(/\/checkout\/[^/?]+$/);
   return p.url().split("/checkout/")[1]!;
 }
 
 async function payStandard(p: Page) {
-  await p.click("button[name=tier][value=standard]");
+  await pickTierForOrder(p, "standard");
   await p.waitForSelector("[data-testid=order]");
   await p.click("form:has(input[name=order]) button");
   await p.waitForURL(/\/checkout\/hosted\//);
@@ -182,48 +183,31 @@ describe("linking an account", () => {
     }, 120_000);
 });
 
-describe("the questions for the client", () => {
-  it("lists them with what waits, keeps an answer, in both languages",
+describe("the agency's working list is not the client's form", () => {
+  // LEDGER 4br, 4le: what the client sets is on the set-up screen
+  it("sends the old questions address to the set-up, in both languages",
     async () => {
       const { p, ctx } = await as("owner");
-      await p.goto(`${app.url}/client`);
-      const before = Number(await p.locator("[data-testid=questions-count]")
-        .innerText());
-      expect(before).toBeGreaterThan(0);
       await p.goto(`${app.url}/client/questions`);
-      expect(await p.locator("[data-testid=question]").count())
-        .toBe(before);
-      await shot(p, "questions-en");
-      const first = p.locator("[data-testid=question] textarea").first();
-      await first.fill("We open at seven and close at six.");
-      await p.click("button:has-text('Save my answers')");
-      await p.waitForSelector("main [role=status]");
-      expect(await p.locator("[data-testid=question] textarea").first()
-        .inputValue()).toBe("We open at seven and close at six.");
-      await p.goto(`${app.url}/client`);
-      expect(Number(await p.locator("[data-testid=questions-count]")
-        .innerText())).toBe(before - 1);
-      // the notes of the files step are untouched by an answer
-      await p.goto(`${app.url}/client/setup?step=files`);
-      expect(await p.locator("textarea[name=notes]").inputValue())
-        .not.toContain("Answer ");
-      await p.goto(`${app.url}/client/questions`);
+      await p.waitForURL(/\/client\/setup/);
+      expect(await p.locator("[data-testid=question]").count()).toBe(0);
+      expect(await main(p)).toContain("Set-up");
+      await shot(p, "setup-en");
       await arabic(p);
-      expect(await main(p)).toContain("أسئلة لك");
-      await shot(p, "questions-ar");
+      expect(await main(p)).toContain("الإعداد");
+      await shot(p, "setup-ar");
       expect(await fits(p)).toBe(true);
       await ctx.close();
     }, 240_000);
 
-  it("refuses a card number in an answer", async () => {
+  it("refuses a card number in a set-up answer", async () => {
     const { p, ctx } = await as("owner");
-    await p.goto(`${app.url}/client/questions`);
-    await p.locator("[data-testid=question] textarea").nth(1)
-      .fill("4111 1111 1111 1111");
-    await p.click("button:has-text('Save my answers')");
+    await p.goto(`${app.url}/client/setup?step=business`);
+    await p.fill("input[name=sector]", "4111 1111 1111 1111");
+    await p.click("button:has-text('Save this step')");
     await p.waitForSelector("main [role=alert]");
     expect(await p.locator("main [role=alert]").innerText())
-      .toContain("card-number-refused");
+      .toContain("No card number here");
     await ctx.close();
   }, 120_000);
 });
@@ -289,7 +273,7 @@ describe("orders and invoices are the client's own", () => {
       await a.p.waitForURL(/\/invoices\//);
       const b = await phone();
       const cb = await signUp(b.p, "florist@example.test", "Oud Florist");
-      await b.p.click("button[name=tier][value=lean]");
+      await pickTierForOrder(b.p, "lean");
       await b.p.waitForSelector("[data-testid=order]");
       await a.p.goto(`${app.url}/client/orders`);
       expect(await a.p.locator("[data-testid=order]").count())
