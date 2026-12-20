@@ -152,7 +152,7 @@ a day for a campaign's pieces planned together.
 ## Choosing
 
 - **Return to you** fits an average under the bar or a line at 3 or
-  below; **sign off** fits 90 for the leading piece and 85 for the rest.
+  below; **sign off** fits a score of 90 or more, for every piece.
 - **Cut a class's shots or change the estimate** fits steps above the
   estimate; trimming attempts below a class's need is rejected because it
   moves the cost into rework.

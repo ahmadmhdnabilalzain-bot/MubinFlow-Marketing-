@@ -103,7 +103,6 @@
         "docs/standards/ambition-copy.md"
       ],
       "roles": "*",
-      "inline": "whole",
       "check": {
         "file": "tools/lib/ambition-gate.mjs",
         "fn": "copyAmbitionFaults"

@@ -35,7 +35,8 @@ const hits = (t, re) => lines(t).filter((l) => re.test(l));
 const NOT_UNIT = '(?!\\s?(?:%|per cent|percent|px|pixels|mm|Hz))';
 const PASS_RE = new RegExp('pass(?:es)? (?:mark|only at|score)\\b[^.\\n]'
   + `{0,60}\\b(?:80|85)\\b${NOT_UNIT}|routine piece|total is at least`
-  + ` (?:80|85)\\b`, 'i');
+  + ` (?:80|85)\\b|\\b90 for the leading piece|\\b(?:80|85) for `
+  + 'the rest', 'i');
 export const passMarkFaults = (t) => hits(t, PASS_RE);
 
 // 4uc / 2: one scorecard. The ten-area weights and a second total

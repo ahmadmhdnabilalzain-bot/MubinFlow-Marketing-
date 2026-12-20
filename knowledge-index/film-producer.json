@@ -1087,9 +1087,9 @@
   ]},
   {"file":
    "write-the-production-plan.md",
-   "hash":"09332bcc2c",
+   "hash":"cec1edfa5e",
    "tags":[
-   "plan","steps","line","estimate","every","shot","attempt","piece"
+   "plan","steps","every","line","estimate","shot","attempt","piece"
   ],"sections":[
    [1,1,"Playbook: write the production plan"],
    [5,2,"Trigger"],

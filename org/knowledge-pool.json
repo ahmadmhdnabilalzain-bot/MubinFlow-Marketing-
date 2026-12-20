@@ -119,7 +119,7 @@
   },
   "ugc-photo-video/order-steps": {
    "files": 28,
-   "bytes": 202583
+   "bytes": 202577
   },
   "website/taste": {
    "files": 93,
@@ -24667,9 +24667,9 @@
      "write-the-production-plan.md": [
       "Playbook: write the production plan",
       "Verified: 2026-12-14",
-      "17a1f2126d629151",
+      "282c7426ee4a1819",
       "order-steps",
-      7926
+      7920
      ]
     },
     "sources.md": [

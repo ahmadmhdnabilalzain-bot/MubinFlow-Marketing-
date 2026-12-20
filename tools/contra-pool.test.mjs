@@ -33,7 +33,8 @@ test('4uc: no pack or standard names a pass mark of 80 or 85', () => {
 test('4uc: the pass-mark check sees planted second marks', () => {
   for (const l of ['Pass mark 80 of 100.', 'Pass mark: 85 (routine piece)',
     'the total is at least 85; no line', 'A page passes only at 80 or more',
-    'The pass mark is 90 for the leading piece and 85 for the rest']) {
+    'The pass mark is 90 for the leading piece and 85 for the rest',
+    'sign off fits 90 for the leading piece and 85 for the rest']) {
     assert.equal(passMarkFaults(l).length, 1, l);
   }
   for (const l of ['Pass mark 90 for every piece.',
