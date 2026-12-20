@@ -10,6 +10,7 @@ import {
   GAPS, makersFor, PICTURE_MAKERS,
 } from './lib/website-makers.mjs';
 import { runBound } from './lib/website-steps.mjs';
+import { banFaults } from './lib/website-build-maker.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 
@@ -224,3 +225,26 @@ test('a clipped page gets one repair round, then is dropped', async () => {
   assert.ok(ok.records, JSON.stringify(ok));
   assert.equal(ok.records[0].costUsd, 0.2);
 });
+
+test('the build maker runs the ui bans: a drawn svg is repaired once',
+  async () => {
+    const f = put(base({ spend: { cap: 3 }, ...PAID }));
+    const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const art = PAGE.replace('<header>', '<svg viewBox="0 0 200 200" '
+      + 'width="200" height="200"><g/></svg><header>');
+    assert.deepEqual(banFaults(PAGE), []);
+    assert.match(banFaults(art)[0], /^svg-art/);
+    const tasks = [];
+    const ask = async (r) => { tasks.push(r.task);
+      return { text: tasks.length === 1 ? art : PAGE, costUsd: 0.1 }; };
+    const m = makersFor({ live: true, ask, clip: async () => [] })[
+      'website-build'];
+    const r = await m({ order, file: f, jobNumber: 'j' });
+    assert.ok(r.records, JSON.stringify(r));
+    assert.equal(tasks.length, 2);
+    assert.match(tasks[0], /No hand-drawn SVG illustration/);
+    assert.match(tasks[1], /refused: svg-art/);
+    const kept = fs.readFileSync(path.resolve(r.records[0].files[0]),
+      'utf8');
+    assert.ok(!/<svg/.test(kept));
+  });
