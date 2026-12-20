@@ -38,8 +38,13 @@ export const SEARCH_STEPS: readonly Step[] = [
 const AFTER_PAYMENT = SEARCH_STEPS.filter((s) => s.who === "agent")
   .map((s) => s.id);
 
+/** What the client's search form said: sector, UAE areas, goals. */
+export type SearchBrief = { sector: string; areas: string[];
+  goals: string[] };
+
 export type SearchOrder = {
   id: string; client: string; site: string; monthly: boolean;
+  brief?: SearchBrief;
   done: string[]; paid: boolean; findings: FindingIn[];
   set?: ChangeSet; returns: number; pack?: Record<string, string>;
   stuck?: string;
@@ -54,9 +59,10 @@ export type SearchOrder = {
 };
 
 export const newOrder = (id: string, client: string, site: string,
-  monthly: boolean): SearchOrder => ({ id, client, site, monthly,
-  done: [], paid: false, findings: [], returns: 0, attempts: {}, log: [],
-  reminded: false, stage: "first", revised: 0 });
+  monthly: boolean, brief?: SearchBrief): SearchOrder => ({ id, client,
+  site, monthly, ...(brief ? { brief } : {}), done: [], paid: false,
+  findings: [], returns: 0, attempts: {}, log: [], reminded: false,
+  stage: "first", revised: 0 });
 
 /** The rules the approval follows, from org/approvals.json. */
 export type Rules = { seat: string; escalateTo: string;
