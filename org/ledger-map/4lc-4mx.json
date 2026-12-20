@@ -2115,5 +2115,13 @@
   "evidence": "",
   "why": "no email marketing; only order service mail is sent",
   "note": "test due: email-and-messaging unavailable, connect-email unwired"
+ },
+ {
+  "id": "4ug",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": "",
+  "why": "service mail from the owner's Microsoft mailbox, linked later",
+  "note": "no address in repo; outbox holds mail until linked"
  }
 ]
