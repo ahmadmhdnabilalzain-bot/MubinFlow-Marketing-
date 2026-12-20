@@ -79,3 +79,5 @@ export * as consent from "./consent";
 export * as webBPost from "./web-b/post";
 // web-b fluid
 export * as webBFluid from "./web-b/fluid";
+// web-b clip
+export * as webBClip from "./web-b/clip";
