@@ -1692,5 +1692,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: real-phone testing tool chosen later"
+ },
+ {
+  "id": "4sk",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every agent call carries its packs and rules, proven"
  }
 ]

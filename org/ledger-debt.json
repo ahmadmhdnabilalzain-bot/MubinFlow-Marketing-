@@ -1010,5 +1010,17 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4sk",
+  "grade": "missing",
+  "unit": "wiring",
+  "plan": "one call door, refusal on missing packs, call trace, bypass scan",
+  "files": [
+   "tools/lib",
+   "packages"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

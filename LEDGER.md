@@ -7961,3 +7961,16 @@ The owner's words are in
   paid device cloud for now; our checks run WebKit and mobile Chromium
   with real device profiles, and every report names the real-phone
   gap until the owner picks a tool.
+- **4sk** (2026-12-20) Owner: "you have to make sure the wiring in the
+  app is done correctly. so you wont tell me later that an agent made
+  a mistake because he couldn't access the knowledge or rules, or he
+  didnt use them or any excuse". Rule: every model call any agent
+  makes in the product goes through one door that assembles its
+  knowledge packs and the rules (4sd-4sh and every rule bound to its
+  role) and refuses the call if any is missing; each call records
+  which packs and rule versions it carried; a check fails if any call
+  site bypasses the door; each output is judged against the rules it
+  carried, and a breach sends it back before anyone sees it. "The
+  agent did not have or did not use the rule" is never an accepted
+  cause: if it happens, the wiring is the fault and is fixed with a
+  test.
