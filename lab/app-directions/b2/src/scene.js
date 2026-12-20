@@ -1,7 +1,7 @@
 // The space: ink backdrop, holographic state rings, drifting dust.
 import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, Group, Points,
   PlaneGeometry, BufferGeometry, BufferAttribute, ShaderMaterial,
-  PointsMaterial, AdditiveBlending, Color, Vector2 } from 'three';
+  PointsMaterial, AdditiveBlending, Color, Vector2, Vector4 } from 'three';
 
 const MF = window.MF;
 const VERT = 'varying vec2 vUv;void main(){vUv=uv;'
@@ -39,13 +39,25 @@ void main(){
   gl_FragColor=vec4(col*a,a);
 }`;
 const BACK = HASH + `
-varying vec2 vUv;uniform vec2 uC;uniform float uGlow;
+varying vec2 vUv;uniform vec2 uC;uniform float uGlow,uRim,uA;
+uniform vec4 uP;
+float sdb(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;
+  return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 void main(){
   vec2 u=vUv;vec3 c=vec3(.031,.031,.039);
   c+=vec3(.97,.79,.28)*exp(-length((u-vec2(uC.x,.04))*vec2(1.,2.1))*2.6)
     *.17*uGlow;
   c+=vec3(.0627,.0824,.1098)*exp(-length((u-vec2(.5,1.1))*vec2(.8,1.))*1.7)*1.6;
   c+=vec3(.0627,.0824,.1098)*exp(-length((u-uC)*vec2(1.,1.4))*3.)*1.1;
+  // warm rim light behind and below the panel, and a pool on the plinth
+  vec2 q=(u-uP.xy)*vec2(uA,1.);
+  float d=sdb(q,uP.zw*vec2(uA,1.),.05);
+  float below=smoothstep(.35,-.55,u.y-(uP.y-uP.w));
+  vec3 amb=vec3(.97,.66,.22);
+  c+=amb*exp(-max(d,0.)*16.)*(.12+.5*below)*uRim*step(0.,d);
+  vec2 pc=vec2(uP.x,uP.y-uP.w-.03);
+  c+=amb*exp(-length((u-pc)*vec2(uA*.55,3.2))*3.4)*.34*uRim;
+  c+=amb*exp(-abs(u.y-(uP.y-uP.w-.05))*60.)*.05*uRim*exp(-abs(u.x-uP.x)*uA*2.2);
   c*=1.-.45*smoothstep(.55,1.15,length((u-.5)*vec2(1.,1.1)));
   c+=(h(gl_FragCoord.xy)-.5)/70.;
   gl_FragColor=vec4(c,1.);
@@ -68,6 +80,7 @@ function mkRing(seg, spin) {
 function layout() {
   const w = innerWidth, h = innerHeight;
   aspect = w / h;
+  if (back) back.material.uniforms.uA.value = aspect;
   cam.aspect = aspect; cam.updateProjectionMatrix();
   H = Math.tan(cam.fov * Math.PI / 360) * camZ; W = H * aspect;
   R.setSize(w, h, false);
@@ -78,7 +91,8 @@ function place() {
   dirty = true;
   const half = Math.tan(cam.fov * Math.PI / 360) * 7;
   const hw = half * aspect;
-  const base = Math.max(Math.min(hw * .7, half * 1.5), hw * .85);
+  const base = aspect < 1 ? hw * 1.15
+    : Math.max(Math.min(hw * .7, half * 1.5), hw * .85);
   const fx = (state.focus[0] - .5) * 2 * hw;
   const fy = -(state.focus[1] - .5) * 2 * half;
   rings.forEach((r, i) => {
@@ -133,7 +147,9 @@ function init(canvas) {
     vertexShader: 'varying vec2 vUv;void main(){vUv=uv;'
       + 'gl_Position=vec4(position.xy,.999,1.);}',
     fragmentShader: BACK, depthWrite: false, depthTest: false,
-    uniforms: { uC: { value: new Vector2(.5, .5) }, uGlow: { value: 1 } } }));
+    uniforms: { uC: { value: new Vector2(.5, .5) }, uGlow: { value: 1 },
+      uRim: { value: 0 }, uA: { value: 1.6 },
+      uP: { value: new Vector4(.5, .5, .4, .3) } } }));
   back.renderOrder = -10; back.frustumCulled = false;
   S.add(back);
   const g = new Group(); S.add(g);
@@ -188,6 +204,9 @@ function set(s) {
   if (s.show) s.show.forEach((v, i) => sp.on[i].go(v ? 1 : 0));
   if (s.focus) { sp.fx.go(s.focus[0]); sp.fy.go(s.focus[1]); }
   if (s.glow != null) back.material.uniforms.uGlow.value = s.glow;
+  const bu = back.material.uniforms;
+  bu.uRim.value = s.panel ? 1 : 0;
+  if (s.panel) bu.uP.value.set(...s.panel);
 }
 // Camera push-in: start a little back, settle to the working distance.
 function push() { sp.cam.set(7.9); sp.cam.go(7); }

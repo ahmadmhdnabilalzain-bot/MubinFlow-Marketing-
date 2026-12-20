@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
-  FACTS, ORDER_FACTS, missingFacts, requiredFacts,
+  FACTS, ORDER_FACTS, crmErpFaults, missingFacts, requiredFacts,
 } from './lib/read-back-facts.mjs';
 
 const intake = JSON.parse(fs.readFileSync(new URL(
@@ -103,5 +103,27 @@ test('planted: the products list, pages and upgrade rule each missing', () => {
   const noAr = missingFacts({ en: EN2, ar: AR2.replace('المنتجات:', 'x:') },
     r, 2);
   assert.ok(noAr.some((b) => /ar summary drops.*products-list/.test(b)));
-  assert.equal(ORDER_FACTS.length, 4);
+  assert.equal(ORDER_FACTS.length, 5);
+});
+
+test('planted: a product called only CRM or ERP is refused (4tm)', () => {
+  assert.equal(crmErpFaults('Sector-specific CRM and ERP systems.').length,
+    1);
+  assert.equal(crmErpFaults('Each goes beyond CRM and ERP.').length, 0);
+  assert.equal(crmErpFaults('All-in-one systems for every sector.').length,
+    0);
+  const bad = missingFacts({ en: `${EN}\nWe sell CRM systems.`, ar: AR },
+    [], 2);
+  assert.ok(bad.some((b) => /only a CRM or ERP/.test(b)), bad.join());
+});
+
+test('the all-in-one fact is required once an amendment says so', () => {
+  const r = requiredFacts(text, 'every product is an all-in-one system');
+  assert.ok(r.some((f) => f.id === 'all-in-one'));
+  const en = `${EN}\nAll-in-one: every part of a company's work, smart tools.`;
+  const ar = `${AR}\nنظام متكامل ذكي.`;
+  assert.ok(!missingFacts({ en, ar }, r.filter((f) => f.id
+    === 'all-in-one'), 2).length);
+  assert.ok(missingFacts({ en: EN, ar }, r.filter((f) => f.id
+    === 'all-in-one'), 2).some((b) => /all-in-one/.test(b)));
 });

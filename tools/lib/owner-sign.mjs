@@ -29,6 +29,14 @@ export function readBackCurrent(order) {
   return signed.length === 0 || Date.parse(rb.at) >= Math.max(...signed);
 }
 
+/** The open items of the brief waiting for the word, as plain lines. */
+function briefOpenItems(wait) {
+  try {
+    return (read(path.resolve(wait.doc)).envelope?.openItems ?? [])
+      .map((o) => String(o.item).slice(0, 200));
+  } catch { return []; }
+}
+
 /** What the card shows: the brief waiting for the typed word, or the
  * read-back page, in the client's language and the other; else none. */
 export function ownerView(file) {
@@ -40,8 +48,10 @@ export function ownerView(file) {
     : order.readBack?.status === 'awaiting-client' ? 'readback-pending'
       : 'none';
   return { order: order.orderId ?? order.client, client: order.client,
-    next, brief: wait ? { version: wait.version ?? 1, since: wait.since }
-      : null,
+    next, brief: wait ? { version: wait.version ?? 1, since: wait.since,
+      changes: (order.amendments ?? []).map((a, i) => ({ n: i + 1,
+        said: String(a.said ?? '').slice(0, 700) })),
+      open: briefOpenItems(wait) } : null,
     readBack: rb ? { status: rb.status, lang: clientLangOf(order),
       en: rb.summary?.en ?? '', ar: rb.summary?.ar ?? '' } : null };
 }

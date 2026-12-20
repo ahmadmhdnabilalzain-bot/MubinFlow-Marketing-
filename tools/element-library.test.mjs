@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CHECKS, KINDS, catalogue, catalogueProblems, passedCount, passes,
-  recount, recordProblems, sellingHits, standing,
+  existing, recount, recordProblems, sellingHits, standing,
 } from './lib/element-library.mjs';
 import { statusLines } from './element-library.mjs';
 
@@ -40,9 +40,21 @@ test('what we have is recounted from source, and is a list', async () => {
   assert.ok(n.shaders > 0 && n.cursors > 0 && n.mockups > 0);
 });
 
-test('the recorded counts match a fresh recount (no drift)', async () => {
-  const n = await recount();
-  for (const k of catalogue().kinds) assert.equal(k.existing, n[k.id], k.id);
+test('existing is computed: the scan plus the kind records',
+  async () => {
+  const cat = catalogue();
+  for (const k of cat.kinds) assert.equal(k.existing, undefined, k.id);
+  const scan = async () => Object.fromEntries(KINDS.map((id) => [id, 10]));
+  const none = () => ({ records: [] });
+  const base = await existing(cat, none, scan);
+  assert.equal(base.cursors, 10);
+  const two = (id) => ({ records: id === 'cursors'
+    ? [good('a', 'cursors'), good('b', 'cursors')] : [] });
+  const more = await existing(cat, two, scan);
+  assert.equal(more.cursors, 12);
+  assert.equal(more.shaders, 10);
+  const real = await existing(cat);
+  for (const id of KINDS) assert.ok(real[id] >= 0, id);
 });
 
 test('every target is above theirs (broader, 4tl)', () => {
