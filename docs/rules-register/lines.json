@@ -38765,9 +38765,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:200",
+   "id": "org/gen-loop-skip.json:208",
    "file": "org/gen-loop-skip.json",
-   "line": 200,
+   "line": 208,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -38833,8 +38833,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
    ]
   },
   {
@@ -38848,8 +38848,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
    ]
   },
   {
@@ -38863,8 +38863,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
    ]
   },
   {
@@ -38878,8 +38878,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
    ]
   },
   {
@@ -38893,8 +38893,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
    ]
   },
   {
@@ -38908,8 +38908,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
    ]
   },
   {
@@ -40774,9 +40774,9 @@
    ]
   },
   {
-   "id": "org/social-client-lines.json:183",
+   "id": "org/social-client-lines.json:206",
    "file": "org/social-client-lines.json",
-   "line": 183,
+   "line": 206,
    "words": [
     "\"We make your content; we do not post it. Every post is ",
     "yours to \","
