@@ -314,9 +314,8 @@ const OWNER_TERMS = [
    'Websites and logos get two revision rounds (4qr), told up front and'
      + ' counted; a swap to'
      + ' another logo route counts as one. Content pieces, social included,'
-     + ' get two revision rounds per piece (4qr); only the 48 hours of'
-     + ' silence stays from 4ry, with its regulated-client carve-out.'
-     + ' Feedback must be specific and'
+     + ' get two revision rounds per piece (4qr), the preview mailed at once'
+     + ' (4ry). Feedback must be specific and'
      + ' workable, inside the signed brief; a vague point goes back for'
      + ' clarification before a round starts.'],
   ['No further round',

@@ -18,9 +18,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"5122ed4e67",
+   "hash":"a7a4fa6c2c",
    "tags":[
-   "orders","rounds","terms","work","hours","client","never","refund"
+   "orders","rounds","terms","work","client","hours","never","refund"
   ],"sections":[
    [1,1,"Owner terms: money, repeat orders and cancellation"],
    [12,2,"The terms"],
@@ -2775,7 +2775,7 @@
   ]},
   {"file":
    "signoff-workflow.md",
-   "hash":"fc5e0e6b5b",
+   "hash":"685955d0db",
    "tags":[
    "release","approval","client","post","standing","claims","rule",
    "approver"

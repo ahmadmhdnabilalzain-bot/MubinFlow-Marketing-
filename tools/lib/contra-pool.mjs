@@ -99,3 +99,39 @@ export function pictureRouteFaults(text, file = '') {
 // 4ru: no VAT line, rate or wording in anything we price or quote.
 export const vatFaults = (t) => lines(t).filter(
   (l) => ownerTermsFaults(l, ['4ru']).length > 0);
+
+// 4qr: every client order includes two revision rounds. "One free
+// revision" or "one free change" is the old rule, unless it sits inside
+// a verbatim owner quote (between quote marks), with the rule beside it.
+const FREE_RE = new RegExp('\\bone free (?:change|revision|round)|\\b'
+  + '(?:your|its|the) free (?:change|revision)|free revision (?:is|of)'
+  + '|one minor revision|only one revision', 'gi');
+const quoted = (l, at) => (l.slice(0, at).match(/"/g) ?? []).length % 2 === 1;
+export function oneFreeFaults(text) {
+  return lines(text).filter((l) => [...l.matchAll(FREE_RE)]
+    .some((m) => !quoted(l, m.index)));
+}
+
+/** The source of the packages and the web app, as [path, text]. */
+export function codeFiles() {
+  const out = [];
+  const walk = (rel) => {
+    for (const e of fs.readdirSync(path.join(ROOT, rel),
+      { withFileTypes: true })) {
+      const r = `${rel}/${e.name}`;
+      if (/node_modules|\.next|\/tests?(\/|$)|dist/.test(r)) continue;
+      if (r.endsWith('lib/contra-pool.mjs')) continue; // its own words
+      if (e.isDirectory()) walk(r);
+      else if (/\.(ts|tsx|mjs)$/.test(e.name) && !/\.test\./.test(e.name)) {
+        out.push([r, fs.readFileSync(path.join(ROOT, r), 'utf8')]);
+      }
+    }
+  };
+  for (const d of fs.readdirSync(path.join(ROOT, 'packages'))) {
+    if (fs.existsSync(path.join(ROOT, 'packages', d, 'src'))) {
+      walk(`packages/${d}/src`);
+    }
+  }
+  walk('apps/web/src'); walk('tools/lib');
+  return out;
+}

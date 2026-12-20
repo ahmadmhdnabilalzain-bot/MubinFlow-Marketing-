@@ -21,7 +21,7 @@ export type PieceStatus = "held" | "waiting" | "revising" | "approved";
 /** A piece and where it stands with the client. */
 export type PieceState = SocialPiece & { status: PieceStatus;
   shownAt?: string; stage: "first" | "final"; reminded: boolean;
-  approvedBy?: "client" | "silence"; revised: boolean;
+  approvedBy?: "client" | "silence"; revised: number;
   request?: string };
 
 /** What the job remembers of an order. */
@@ -63,7 +63,7 @@ export interface SocialOrderPorts {
   /** Makes the piece again with the seat's reasons. */
   repair(client: string, order: string, p: SocialPiece,
     reasons: string[]): Promise<SocialPiece>;
-  /** The one free change the client asked for. */
+  /** The revision the client asked for (two rounds, 4qr). */
   revise(client: string, order: string, p: SocialPiece, request: string):
   Promise<SocialPiece>;
   /** The client's acts not yet taken in. */

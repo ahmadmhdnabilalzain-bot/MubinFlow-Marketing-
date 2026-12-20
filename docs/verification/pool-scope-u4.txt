@@ -1,0 +1,22 @@
+# pool-scope-u4 live run (LEDGER 4kg), 2026-12-20
+# command: node live.mjs  (real assemble() from tools/lib/model-door.mjs
+# and open() from tools/lib/knowledge-pool.mjs, after node tools/build-pool.mjs)
+
+== assemble("copywriter", service=social-campaigns): prefix 310810 chars
+  prefix inlines zernio SKILL.md: true
+  pool files in social-campaigns: 5061
+  zernio/comments-api.md: ["craft:skills/zernio/comments-api.md"]
+  zernio/connect-flow.md: ["craft:skills/zernio/connect-flow.md"]
+  zernio order-steps: ["order-steps:skills/zernio/SKILL.md"]
+  app-design.md: []
+  app-design-study.md: []
+== assemble("copywriter", service=website): prefix 394143 chars
+  prefix inlines zernio SKILL.md: false
+  pool files in website: 5158
+  zernio/comments-api.md: []
+  zernio/connect-flow.md: []
+  zernio order-steps: []
+  app-design.md: ["studies:docs/standards/app-design.md"]
+  app-design-study.md: ["studies:docs/standards/app-design-study.md"]
+
+# checks: node --test (5 files) 44 pass 0 fail; npm run -s pool, check-lines, npm run -s org all ok

@@ -88,26 +88,30 @@ describe("the two acts", () => {
     expect((await actOnSearch(r.env, "c1", "S1", { kind: "approve" })).ok)
       .toBe(false);
   });
-  it("one free revision; the second comment is declined in words",
+  it("two revision rounds; the third comment is declined in words",
     async () => {
       const r = await rig();
       const c = (text: string) => actOnSearch(r.env, "c1", "S1",
         { kind: "comment", text });
       expect((await c("change the title wording")).ok).toBe(true);
-      const o = (await get(r))!;
-      expect(o.revised).toBe(true);
+      let o = (await get(r))!;
+      expect(o.revised).toBe(1);
       expect(o.done).not.toContain("preview");
       // the order is put back to be written again; it is shown again
       await tickSearchOrder(o, ports, "2026-12-20T10:00:00Z", rules);
       await r.records.put("search-order", "c1/S1", o);
-      const again = await actOnSearch(r.env, "c1", "S1", { kind: "comment",
-        text: "one more" });
+      expect((await c("and the heading")).ok).toBe(true);
+      o = (await get(r))!;
+      expect(o.revised).toBe(2);
+      await tickSearchOrder(o, ports, "2026-12-20T11:00:00Z", rules);
+      await r.records.put("search-order", "c1/S1", o);
+      const again = await c("one more");
       expect(again.ok).toBe(false);
       const v = await searchViewOf(r.records, "c1", "S1", "en");
       expect(v).toMatchObject({ state: "waiting", canComment: false });
       const keys = (await queuedMessages(r.records, "c1")).map((m) =>
         m.key);
-      expect(keys.some((k) => /revising/.test(k))).toBe(true);
+      expect(keys.filter((k) => /revising/.test(k))).toHaveLength(2);
       expect(keys.some((k) => /revision-used/.test(k))).toBe(true);
     });
   it("an act on an order that is not the client's is refused", async () => {

@@ -1,5 +1,5 @@
 // The change set the client reads, with its two buttons (LEDGER 4ry,
-// 4sy): approve it, or send comments for the one free revision. The
+// 4sy): approve it, or send comments for a revision round. The
 // items come in the client's language; nothing here is about us.
 import { getTranslations } from "next-intl/server";
 import { Check } from "lucide-react";

@@ -40613,11 +40613,9 @@
     "number, never\","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -40629,11 +40627,9 @@
     "do not \","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -40645,11 +40641,9 @@
     "yours to \","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -41126,11 +41120,9 @@
     "\"packages/signup/tests/pay-first.test.ts:refuses \","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -41141,11 +41133,9 @@
     "\"step\": \"silence never approves a website\","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -41156,11 +41146,9 @@
     "\"silence never approves a website delivery\""
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -41171,11 +41159,9 @@
     "\"sends once, files it for the senior seat, never \","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -41186,11 +41172,9 @@
     "\"runs the monthly report only when it was sold\""
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -41202,11 +41186,9 @@
     "th\","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -41217,11 +41199,9 @@
     "\"packages/signup/tests/pay-first.test.ts:refuses \","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -41232,11 +41212,9 @@
     "\"packages/signup/tests/parts.test.ts:refuses a \","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -41247,11 +41225,9 @@
     "\"packages/signup/tests/parts.test.ts:refuses a \","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -41262,11 +41238,9 @@
     "\"step\": \"owner sign-in only, never shown to clients\","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {

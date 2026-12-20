@@ -1,32 +1,25 @@
 import { z } from "zod";
 import { text } from "./primitives";
+import { MARKETING_CD_WEIGHTS } from "./marketing-cd";
 import {
   marketingOptionalSection,
   marketingProse,
   marketingTable,
 } from "./marketing-fields";
 
-/** The ten areas of the release scorecard and their weights. */
-export const MARKETING_SCORECARD_AREAS = {
-  "objective-and-audience-fit": 10,
-  "concept-and-originality": 10,
-  "story-and-script": 10,
-  "visual-quality": 10,
-  "editing-and-pacing": 15,
-  "audio-and-sound": 10,
-  "brand-consistency": 10,
-  "factual-and-product-accuracy": 10,
-  "technical-delivery": 10,
-  "rights-and-safety": 5,
-} as const;
-type Area = keyof typeof MARKETING_SCORECARD_AREAS;
-const AREAS = Object.keys(MARKETING_SCORECARD_AREAS) as [Area, ...Area[]];
+/** The six scores of the release scorecard and their weights: the
+ * creative director's review bar (org/cd-rubric.json, LEDGER 4oh, 4uc).
+ * There is one scorecard; the quality bar's ten areas only feed it. */
+export const MARKETING_SCORECARD_ASPECTS = MARKETING_CD_WEIGHTS;
+type Aspect = keyof typeof MARKETING_SCORECARD_ASPECTS;
+const ASPECTS = Object.keys(MARKETING_SCORECARD_ASPECTS) as
+  [Aspect, ...Aspect[]];
 
-const AreaScore = z.strictObject({
-  area: z.enum(AREAS),
+const AspectScore = z.strictObject({
+  aspect: z.enum(ASPECTS),
   weight: z.number().int(),
   points: z.union([
-    z.number().min(0).max(15),
+    z.number().min(0).max(25),
     z.strictObject({ notScored: text(1, 200) }),
   ]),
 });
@@ -39,11 +32,11 @@ const Reference = z.strictObject({
 /** LEDGER 4ad: the top five of the field a piece is set beside. */
 export const MARKETING_REFERENCE_COUNT = 5;
 
-/** The release scorecard: ten areas, the five references (4ad), what
- * was not scored, the total. */
+/** The release scorecard: the six review-bar scores, the five
+ * references (4ad), what was not scored, the total. */
 export const MarketingReleaseScorecard = marketingOptionalSection({
   passMark: z.literal(90),
-  areas: marketingTable(AreaScore),
+  aspects: marketingTable(AspectScore),
   references: marketingTable(Reference, { min: 5, max: 5 }),
   feedersNotScored: z.array(text(1, 300)),
   total: z.number().min(0).max(100),
@@ -92,21 +85,22 @@ const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
 
 function checkScorecard(b: Rec, ctx: Ctx, signs: boolean) {
   const s = b.releaseScorecard;
-  if (!s || !("areas" in s)) return;
-  const names = s.areas.map((a) => a.area);
-  for (const n of AREAS) {
+  if (!s || !("aspects" in s)) return;
+  const names = s.aspects.map((a) => a.aspect);
+  for (const n of ASPECTS) {
     if (names.filter((x) => x === n).length !== 1) {
-      fail(ctx, ["releaseScorecard", "areas"], `the scorecard has ${n} once`);
+      fail(ctx, ["releaseScorecard", "aspects"],
+        `the scorecard has ${n} once`);
     }
   }
-  s.areas.forEach((a, i) => {
-    const w = MARKETING_SCORECARD_AREAS[a.area];
+  s.aspects.forEach((a, i) => {
+    const w = MARKETING_SCORECARD_ASPECTS[a.aspect];
     if (a.weight !== w) {
-      fail(ctx, ["releaseScorecard", "areas", i, "weight"],
-        `the weight of ${a.area} is ${w}`);
+      fail(ctx, ["releaseScorecard", "aspects", i, "weight"],
+        `the weight of ${a.aspect} is ${w}`);
     }
     if (typeof a.points === "number" && a.points > w) {
-      fail(ctx, ["releaseScorecard", "areas", i, "points"],
+      fail(ctx, ["releaseScorecard", "aspects", i, "points"],
         "points do not pass the weight");
     }
   });
@@ -116,15 +110,16 @@ function checkScorecard(b: Rec, ctx: Ctx, signs: boolean) {
     fail(ctx, ["releaseScorecard", "references"],
       "the comparison names five distinct reference companies");
   }
-  const sum = s.areas.reduce((n, a) =>
+  const sum = s.aspects.reduce((n, a) =>
     n + (typeof a.points === "number" ? a.points : 0), 0);
   if (Math.abs(sum - s.total) > 0.05) {
-    fail(ctx, ["releaseScorecard", "total"], "the total is the sum of areas");
+    fail(ctx, ["releaseScorecard", "total"],
+      "the total is the sum of the scores");
   }
-  const unscored = s.areas.some((a) => typeof a.points !== "number");
+  const unscored = s.aspects.some((a) => typeof a.points !== "number");
   if (signs && (unscored || s.total < s.passMark)) {
     fail(ctx, ["decision", "decision"],
-      "a piece signs off only with every area scored and the pass mark met");
+      "a piece signs off only with every score given and the pass mark met");
   }
 }
 

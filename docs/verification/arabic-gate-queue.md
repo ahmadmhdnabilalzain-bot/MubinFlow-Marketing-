@@ -258,10 +258,10 @@ then add the group to `org/client-arabic/gated.json`.
 
 - `piece.preview`
   EN: A new piece is ready. Sign in to see it, then approve it or send your
-  comments. You have one free revision of each piece. If we hear nothing in
+  comments. You have two revision rounds on each piece. If we hear nothing in
   {hours} hours, we approve it.
   AR: مادة جديدة جاهزة. سجّل الدخول لمعاينتها ثم اعتمدها أو أرسل ملاحظاتك. لك
-  تعديل واحد مجاني لكل مادة. إن لم نسمع منك خلال {hours} ساعة نعتمدها.
+  جولتا تعديل لكل مادة. إن لم نسمع منك خلال {hours} ساعة نعتمدها.
 - `piece.reminder`
   EN: A reminder: a piece is waiting for you. Sign in to approve it or send
   your comments. After {hours} hours of silence we approve it.
@@ -794,11 +794,10 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تغييراتك ودليلك جاهزة في حزمتك.
 - `search.msg.preview`
   EN: Your change set is ready to read. Sign in to see it, then approve it or
-  send your comments. You have one free revision. If we hear nothing in
+  send your comments. You have two revision rounds. If we hear nothing in
   {hours} hours, we approve it.
   AR: مجموعة التغييرات جاهزة للقراءة. سجّل الدخول لتراها، ثم اعتمدها أو أرسل
-  ملاحظاتك. لك مراجعة واحدة مجانية. إن لم نسمع منك خلال {hours} ساعة
-  اعتمدناها.
+  ملاحظاتك. لك جولتا تعديل. إن لم نسمع منك خلال {hours} ساعة اعتمدناها.
 - `search.msg.reminder`
   EN: A reminder: your change set is waiting for you. Sign in to approve it or
   send your comments. After {hours} hours of silence we approve it.
@@ -813,9 +812,10 @@ then add the group to `org/client-arabic/gated.json`.
   approve.
   AR: نعدّل مجموعة التغييرات كما طلبت. ستراها مرة أخرى لتعتمدها.
 - `search.msg.revision-used`
-  EN: Your free revision is used. We would be glad to make you a new change
-  set instead.
-  AR: استُخدمت مراجعتك المجانية. يسعدنا أن نُعدّ لك مجموعة تغييرات جديدة.
+  EN: Your two revision rounds are used. We would be glad to make you a new
+  change set instead.
+  AR: استُخدمت جولتا التعديل المشمولتان. يسعدنا أن نُعدّ لك مجموعة تغييرات
+  جديدة.
 - `search.msg.delivery`
   EN: Your pack is ready: the change set, the guide and the set-up steps for
   your domain and host, in English and Arabic.
@@ -850,9 +850,9 @@ then add the group to `org/client-arabic/gated.json`.
   look at.
   AR: نعمل الآن على التعديل الذي طلبته، وسنرسل لك النسخة الجديدة لتطّلع عليها.
 - `logo.msg.revision-used`
-  EN: Your free change for this piece is used. Another change would be a new
-  piece: tell us if you want one.
-  AR: استُخدم تعديلك المجاني لهذه القطعة. أي تعديل آخر يُعدّ قطعة جديدة:
+  EN: Your two revision rounds for this piece are used. Another change would
+  be a new piece: tell us if you want one.
+  AR: استُخدمت جولتا التعديل لهذه القطعة. أي تعديل آخر يُعدّ قطعة جديدة:
   أخبرنا إن رغبت بها.
 - `logo.msg.pick-locked`
   EN: You can change your pick for {minutes} minutes. After that it is locked
@@ -2482,16 +2482,16 @@ Large site sets are gated per site, not per string.
     {platform} was approved as agreed. | لم يصلنا ردّ خلال {hours} ساعة،
     فاعتمدنا منشورك ليوم {day} على 
     {platform} was approved as agreed. | {platform} كما هو متفق عليه.
-    you asked. This is your one free change for it. | شكرًا لك. نعدّل الآن
-    منشورك ليوم {day} على {platform} كما طلبت. 
-    you asked. This is your one free change for it. | هذا تعديلك المجاني
-    الوحيد عليه.
+    you asked. This is one of your two revision rounds for it. | شكرًا لك.
+    نعدّل الآن منشورك ليوم {day} على {platform} كما طلبت. 
+    you asked. This is one of your two revision rounds for it. | هذه إحدى
+    جولتَي التعديل المشمولتين لهذا المنشور.
     approve it. With no answer it is approved for you in {hours} | منشورك
     المعدَّل ليوم {day} على {platform} جاهز. سجّل الدخول 
     approve it. With no answer it is approved for you in {hours} | لاعتماده.
     إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد {hours} ساعة.
-    you a new post instead. | استُخدم التعديل المجاني الوحيد على هذا المنشور.
-    يسعدنا أن نصنع 
+    you a new post instead. | استُخدمت جولتا التعديل المشمولتان على هذا
+    المنشور. يسعدنا أن نصنع 
     you a new post instead. | لك منشورًا جديدًا بدلاً منه.
     post it. | اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. تضم كل 
     post it. | منشور وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. نحن نصنع المحتوى
@@ -2528,8 +2528,8 @@ Large site sets are gated per site, not per string.
     Caption in Arabic | النص بالعربية
     Approve this post | اعتمد هذا المنشور
     Ask for a change | اطلب تغييرًا
-    Tell us what to change. Each post has one free change. | أخبرنا بما تريد
-    تغييره. لكل منشور تعديل مجاني واحد.
+    Tell us what to change. Each post has two revision rounds. | أخبرنا بما
+    تريد تغييره. لكل منشور جولتا تعديل.
     Send the change | أرسل التعديل
     This picture is a placeholder; the final one is made for you. | هذه الصورة
     مؤقتة؛ تُصنع لك الصورة النهائية.

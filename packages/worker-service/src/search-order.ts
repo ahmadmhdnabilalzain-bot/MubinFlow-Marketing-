@@ -44,10 +44,10 @@ export type SearchOrder = {
   set?: ChangeSet; returns: number; pack?: Record<string, string>;
   stuck?: string;
   /** The client's steps (4ry): when the preview began to wait, whether
-   * its one reminder went, which preview this is, the free revision,
+   * its one reminder went, which preview this is, the revision rounds used,
    * and who approved it. */
   shownAt?: string; reminded: boolean; stage: "first" | "final";
-  revised: boolean; request?: string; approvedBy?: "client" | "silence";
+  revised: number; request?: string; approvedBy?: "client" | "silence";
   zip?: { name: string; paths: string[] };
   /** Closed by the scheduler after 30 silent days (4rg). */
   closed?: boolean; attempts: Record<string, number>; log: string[];
@@ -56,7 +56,7 @@ export type SearchOrder = {
 export const newOrder = (id: string, client: string, site: string,
   monthly: boolean): SearchOrder => ({ id, client, site, monthly,
   done: [], paid: false, findings: [], returns: 0, attempts: {}, log: [],
-  reminded: false, stage: "first", revised: false });
+  reminded: false, stage: "first", revised: 0 });
 
 /** The rules the approval follows, from org/approvals.json. */
 export type Rules = { seat: string; escalateTo: string;

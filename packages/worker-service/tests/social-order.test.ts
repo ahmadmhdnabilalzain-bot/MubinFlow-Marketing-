@@ -191,8 +191,8 @@ describe("reminder and silence (4ry)", () => {
     });
 });
 
-describe("one free change (4ry)", () => {
-  it("is made once, previewed again; a second is declined politely",
+describe("two revision rounds (4qr)", () => {
+  it("is made twice, previewed again; a third is declined politely",
     async () => {
       const s = stub();
       const r = rig(s);
@@ -205,7 +205,11 @@ describe("one free change (4ry)", () => {
       expect(ks.some((k) => k.startsWith("p1/revised"))).toBe(true);
       act(s, { kind: "comment", piece: "p1", text: "and the font" });
       await r.tick();
-      expect(s.calls.revise).toBe(1);
+      expect(s.calls.revise).toBe(2);
+      expect(await keys(r)).toContain("p1/revising-2");
+      act(s, { kind: "comment", piece: "p1", text: "and the size" });
+      await r.tick();
+      expect(s.calls.revise).toBe(2);
       const used = (await r.msgs()).find((x) =>
         x.key.endsWith("p1/revision-used"))!;
       expect(used.en).toMatch(/new post/);

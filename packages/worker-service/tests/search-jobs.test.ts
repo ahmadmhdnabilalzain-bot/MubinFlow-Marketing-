@@ -98,7 +98,7 @@ describe("the search order job", () => {
     expect(kinds).toContain("search/S1/msg.done");
     expect(await r.tick()).toEqual([]);
   });
-  it("a revision goes through the job; the second is declined and said",
+  it("a revision goes through the job; the third is declined and said",
     async () => {
       const r = rig();
       await startSearchOrder(r.records, "c1", "S1", "u", false);
@@ -107,7 +107,9 @@ describe("the search order job", () => {
         "2026-12-20T10:00:00Z", { kind: "comment", text: t });
       expect((await c("change the title wording")).ok).toBe(true);
       await r.tick("2026-12-20T11:00:00Z");
-      expect((await c("one more change")).ok).toBe(false);
+      expect((await c("one more change")).ok).toBe(true);
+      await r.tick("2026-12-20T12:00:00Z");
+      expect((await c("and a third change")).ok).toBe(false);
       const keys = (await queuedMessages(r.records, "c1"))
         .map((x) => x.key);
       expect(keys.some((k) => /revising/.test(k))).toBe(true);

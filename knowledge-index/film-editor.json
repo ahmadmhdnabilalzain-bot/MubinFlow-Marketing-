@@ -21,9 +21,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"bd41474125",
+   "hash":"b7d017318e",
    "tags":[
-   "round","hours","terms","client","never","owner","leave","payment"
+   "round","terms","client","hours","never","owner","leave","payment"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -1375,7 +1375,7 @@
   ]},
   {"file":
    "change-after-lock.md",
-   "hash":"3f1c62e0d0",
+   "hash":"91b07e7f7f",
    "tags":[
    "change","shot","version","line","lock","first","cards","client"
   ],"sections":[
@@ -1675,7 +1675,7 @@
   ]},
   {"file":
    "review-and-brief-another-editor.md",
-   "hash":"ba63a904d3",
+   "hash":"b7283775e1",
    "tags":[
    "review","brief","change","holds","frame","frames","against","notes"
   ],"sections":[

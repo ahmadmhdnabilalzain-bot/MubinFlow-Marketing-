@@ -137,7 +137,7 @@ or rate card, and no discount is offered.
    scope is in the proposal.
 2. **State the rounds included.** A website and a logo have two rounds (4qr);
    a logo is shown as five routes and a swap to another route counts as a
-   round; a social piece has one free change (4ry). A further round is refused
+   round; a social piece has two rounds (4qr). A further round is refused
    plainly, and a new direction after the pick is refused because the pick is
    locked after 5 minutes (4rk, 4rn) (`request-routing`). A correction of the
    client's own facts is free and never a round (4rl).

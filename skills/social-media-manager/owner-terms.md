@@ -18,10 +18,10 @@ OWNER_TERMS in build-role.mjs. Edit there. -->
    We charge no VAT (4ru).
 2. **Revisions.** Websites and logos get two revision rounds (4qr), told up
    front and counted; a swap to another logo route counts as one. Content
-   pieces, social included, get two revision rounds per piece (4qr); only the 48
-   hours of silence stays from 4ry, with its regulated-client carve-out.
-   Feedback must be specific and workable, inside the signed brief; a vague
-   point goes back for clarification before a round starts.
+   pieces, social included, get two revision rounds per piece (4qr), the preview
+   mailed at once (4ry). Feedback must be specific and workable, inside the
+   signed brief; a vague point goes back for clarification before a round
+   starts.
 3. **No further round.** A third round is refused plainly: there is no third set
    (4rq). Correcting the client's own facts (phone, address, staff, prices,
    hours) is free and never a round (4rl). A picked website concept is locked

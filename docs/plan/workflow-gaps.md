@@ -186,10 +186,10 @@ All journeys: 26 open, 80 proven.
   - test: tests/journeys/order-steps.test.ts:LOGO-11: one reminder at 24 h,
     silence approves at 48 h
   - live: docs/verification/w-logo-m-run.txt
-- **LOGO-12** one free revision: proven, unit W-LOGO-M
+- **LOGO-12** two revision rounds: proven, unit W-LOGO-M
   - code: packages/worker-service/src/logo-acts.ts:logoAct
-  - test: tests/journeys/order-steps.test.ts:LOGO-12: one free change for
-    each piece, by decideRevision
+  - test: tests/journeys/order-steps.test.ts:LOGO-12: two rounds, counted by
+    the order; a third is refused
   - live: docs/verification/w-logo-m-run.txt
 - **LOGO-13** delivery and the zip with guides: proven, unit W-LOGO-M
   - code: packages/worker-service/src/logo-standin.ts:deliveryZip
@@ -282,11 +282,11 @@ All journeys: 26 open, 80 proven.
   - test: packages/host-prod/tests/social-ports.test.ts:silence approves at
     48 hours, not before, for a client that is not regulated
   - live: docs/verification/w-socprod-run.txt
-- **SOC-12** one free revision: proven, unit W-SOCPROD
+- **SOC-12** two revision rounds: proven, unit W-SOCPROD
   - code: packages/host-prod/src/social-ports.ts:socialBookPorts
   - test: packages/host-prod/tests/social-ports.test.ts:approve and comment
-    come from the app's act source; one free change runs on a real comment, a
-    second is refused
+    come from the app's act source; two revision rounds run on real comments,
+    a third is refused
   - live: docs/verification/w-socprod-run.txt
 - **SOC-13** delivery and the zip with guides: proven, unit W-SOCPROD
   - code: apps/web/src/server/data/mine-thread.ts:zipOf
@@ -376,9 +376,9 @@ All journeys: 26 open, 80 proven.
   - code: packages/worker-service/src/search-client.ts:watchSilence
   - test: tests/journeys/seo-geo.test.ts:SEO-11: one reminder at 24 h
   - live: docs/verification/w-g5-seo-client-steps.txt
-- **SEO-12** one free revision: proven, unit W-G5
+- **SEO-12** two revision rounds: proven, unit W-G5
   - code: packages/worker-service/src/search-client.ts:clientComment
-  - test: tests/journeys/seo-geo.test.ts:SEO-12: one free revision
+  - test: tests/journeys/seo-geo.test.ts:SEO-12: two revision rounds
   - live: docs/verification/w-g5-seo-client-steps.txt
 - **SEO-13** delivery and the zip with guides: proven, unit W-G5
   - code: packages/worker-service/src/search-client.ts:deliveryZip
@@ -475,10 +475,10 @@ All journeys: 26 open, 80 proven.
     at once, reminder at 24 h, approval after 48
   - gap: the silence rule works on pieces in the store; no campaign order
     puts its pieces there
-- **CAM-12** one free revision: open, unit W-J2
+- **CAM-12** two revision rounds: open, unit W-J2
   - code: packages/engine/src/marketing/revisions.ts:decideRevision
-  - test: packages/engine/tests/marketing/revisions.test.ts:4ry: one free
-    revision per piece
+  - test: packages/engine/tests/marketing/revisions.test.ts:4qr: two
+    revision rounds per piece
   - gap: no campaign step applies the rule
 - **CAM-13** scheduling and posting of approved pieces: proven, unit
     w-social-beat

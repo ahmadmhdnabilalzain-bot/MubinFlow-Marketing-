@@ -248,7 +248,7 @@ describe("service order: moves, new orders, revision, refund", () => {
       .toMatchObject({ ok: false, code: "order-not-open" });
     expect(s.r.host.test.payments.effects()).toBe(0);
   });
-  it("one revision: vague asks again, clear starts, a second is refused",
+  it("two rounds: vague asks again, clear starts, a third is refused",
     async () => {
       const s = await paidOrder();
       await move(s, "working"); await move(s, "delivered");
@@ -263,6 +263,8 @@ describe("service order: moves, new orders, revision, refund", () => {
         change: "enlarge the arabic letters by ten percent" }];
       expect(await rev(ok)).toMatchObject({ ok: true, verdict: "start" });
       expect((await s.order()).roundsUsed).toBe(1);
+      expect(await rev(ok)).toMatchObject({ ok: true, verdict: "start" });
+      expect((await s.order()).roundsUsed).toBe(2);
       expect(await rev(ok)).toMatchObject({ ok: true,
         verdict: "no-round" });
     });

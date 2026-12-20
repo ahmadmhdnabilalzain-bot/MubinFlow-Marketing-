@@ -16,9 +16,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"f13b5de42d",
+   "hash":"0808b58251",
    "tags":[
-   "round","work","client","hours","never","terms","owner","refund"
+   "round","work","client","never","terms","hours","owner","refund"
   ],"sections":[
    [1,1,"Owner terms for a reviewer facing a client push"],
    [14,2,"The terms"],
@@ -656,7 +656,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "accept-rows.md",
-   "hash":"5ef3927da3",
+   "hash":"0b582b0f3e",
    "tags":[
    "rows","input","loudness","plan","number","page","pass","return"
   ],"sections":[
