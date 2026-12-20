@@ -141,7 +141,8 @@ test('4tr: every visual step is refused by the pre-make gate while '
     const r = allow(order, step, { premake: paused });
     assert.equal(r.ok, false, step);
     assert.match(r.reason, /premake: 4tr/, step);
-    assert.equal(allow(order, step, { premake: lifted }).ok, true, step);
+    assert.equal(allow(order, step, { premake: lifted,
+      checklist: paused.requiredGuidelines }).ok, true, step);
   }
   const ran = [];
   const f = put(order);

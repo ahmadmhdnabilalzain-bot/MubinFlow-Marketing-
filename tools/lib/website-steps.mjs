@@ -36,7 +36,7 @@ const fail = (code, message) => ({ ok: false, code, message });
 export function allowance(order, step, o = {}) {
   const kind = VISUAL_KIND[step];
   const refused = kind ? premake({ kind, madeBy: 'agent-flow', inputs: [],
-    prompt: '' }, { config: o.premake }) : [];
+    prompt: '', checklist: o.checklist }, { config: o.premake }) : [];
   if (refused.length > 0) return { ok: false, reason: `premake: ${refused
     .map((r) => `${r.rule}: ${r.why}`).join('; ')}` };
   // the one list of holds (order-holds): pay-first, read-back, questions
@@ -71,7 +71,8 @@ export async function runBound(step, ctx) {
     `no flow function is bound to ${step}`);
   const order = readJson(file);
   if (filed(order, step)) return { ok: true, note: `${step} already filed` };
-  const may = allowance(order, step, { premake: ctx.premake });
+  const may = allowance(order, step, { premake: ctx.premake,
+    checklist: ctx.checklist });
   if (!may.ok) return fail('not-connected', may.reason);
   const at = stateOf(order).step;
   if (at !== step) return fail('failed',
