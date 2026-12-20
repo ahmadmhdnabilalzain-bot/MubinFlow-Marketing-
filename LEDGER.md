@@ -7779,3 +7779,11 @@ The owner's words are in
   the client's own facts (phone, address, staff names, prices, hours)
   are made by the agent on request, at any time, and never count as a
   revision round.
+- **4rm** (2026-12-20) Owner: "if a client refuses to approve after
+  the 7 days, we share an email asking for his issue exactly. and on
+  the website their should be a support page with FAQ and form to fill
+  for complaints or any related matters". Rule: when the 7 days after
+  the last round pass with no approval, the client is emailed and asked
+  what exactly the issue is. The site has a support page: FAQ and a
+  form for complaints and related matters; each form entry is filed
+  and handled by the senior agent for that matter (4rd).
