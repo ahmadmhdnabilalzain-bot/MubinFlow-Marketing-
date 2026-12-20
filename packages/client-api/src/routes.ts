@@ -3,9 +3,9 @@
 import type { z } from "zod";
 import * as h from "./handlers";
 import {
-  Accounts, AnswerBody, Brief, CodeBody, CodeSent, Concepts, Devices,
-  Done, Home, Me, MoreBody, PickBody,
-  MessageBody, Messages, Notes, OrderDetail, Orders, Questions,
+  Accounts, AnswerBody, Brief, CodeBody, CodeSent, Concepts, Devices, Done,
+  Home, Me, MessageBody, Messages, MoreBody, Notes, Notifications,
+  OrderDetail, Orders, PickBody, PushBody, PushKey, PushSaved, Questions,
   RefreshBody, Reports, TokenBody, Tokens,
 } from "./schemas";
 
@@ -78,6 +78,22 @@ export const ROUTES: Route[] = [
   seat({ id: "notes", method: "GET", path: "/notes",
     summary: "My notes and where I work", response: Notes,
     run: h.notes }),
+  seat({ id: "push-key", method: "GET", path: "/devices/push/key",
+    summary: "The key a browser subscribes with", response: PushKey,
+    statuses: [200, 401, 403, 503], run: h.pushKey }),
+  seat({ id: "push-save", method: "POST", path: "/devices/push",
+    summary: "Say yes to notifications on this device",
+    body: PushBody, response: PushSaved,
+    statuses: [200, 400, 401, 403], run: h.pushSave }),
+  seat({ id: "push-remove", method: "DELETE", path: "/devices/push/{id}",
+    summary: "Stop notifications on a device", response: Done,
+    statuses: [200, 401, 403, 404], run: h.pushRemove }),
+  seat({ id: "notifications", method: "GET", path: "/notifications",
+    summary: "What I have been told, newest first",
+    response: Notifications, run: h.notifications }),
+  seat({ id: "notifications-read", method: "POST",
+    path: "/notifications/read", summary: "Mark everything as read",
+    response: Done, run: h.notificationsRead }),
   { id: "code", method: "POST", path: "/auth/code", auth: "none",
     summary: "Ask for a one-time code by e-mail", body: CodeBody,
     response: CodeSent, statuses: [200, 400, 429, 503] },

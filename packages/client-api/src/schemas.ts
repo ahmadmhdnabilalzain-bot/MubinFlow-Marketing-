@@ -131,6 +131,36 @@ export const Devices = z.strictObject({ devices: z.array(
     createdAt: Stamp, lastUsedAt: Stamp, current: z.boolean() })) });
 export type Devices = z.infer<typeof Devices>;
 
+/** A device that said yes to being told things: a browser's web push
+ * subscription, or a phone's token kept for the mobile app. */
+export const PushBody = z.strictObject({
+  kind: z.enum(["web", "mobile"]),
+  lang: z.enum(["en", "ar"]).default("en"),
+  /** web: the browser's subscription. */
+  endpoint: z.string().startsWith("https://").max(1000).optional(),
+  keys: z.strictObject({ p256dh: z.string().min(10).max(200),
+    auth: z.string().min(10).max(100) }).optional(),
+  /** mobile: the phone's token. */
+  platform: z.enum(["ios", "android"]).optional(),
+  token: z.string().min(10).max(4096).optional(),
+}).superRefine((b, ctx) => {
+  const ok = b.kind === "web"
+    ? b.endpoint && b.keys && !b.token && !b.platform
+    : b.token && b.platform && !b.endpoint && !b.keys;
+  if (!ok) ctx.addIssue({ code: "custom",
+    message: `a ${b.kind} device needs its own fields, and no others` });
+});
+export type PushBody = z.infer<typeof PushBody>;
+export const PushSaved = z.strictObject({ ok: z.literal(true),
+  id: z.string() });
+/** The public key a browser subscribes with. */
+export const PushKey = z.strictObject({ key: z.string() });
+export const Notifications = z.strictObject({ unread: z.number().int(),
+  items: z.array(z.strictObject({ id: z.string(), kind: z.string(),
+    title: z.string(), body: z.string(), url: z.string(), at: Stamp,
+    read: z.boolean() })) });
+export type Notifications = z.infer<typeof Notifications>;
+
 /** The concept previews of an order, for the client to look at and
  * pick from (LEDGER 4qp: the client picks, nobody on our side). The
  * pictures carry no words; each concept's headline is text, in both

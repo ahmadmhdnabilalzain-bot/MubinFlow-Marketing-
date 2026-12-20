@@ -12,12 +12,24 @@
 //     output, LEDGER 4lm) or, for our own site (--job agency-only)
 //     only, --stand-in-brief <file> (the recorded stand-in for the
 //     chat); neither: refused
+//     [--read-back required]  (a signed-intake order: no step before the
+//     read-back seat has restated the brief and the client confirmed)
 //     [--brand existing|none --brand-file source.json --guidelines yes
 //     --logo-order id]   (LEDGER 4lu: the signed intake's brandSource;
 //     with none, a linked logo order is recorded and the job waits)
 //   node tools/visual-flow.mjs reintake <order.json> --intake <signed>
 //     (LEDGER 4pr: the client changed the list after confirming; only
 //     before any step is recorded; the old intake is kept superseded)
+//   node tools/visual-flow.mjs ask <order.json> --question <q.json>
+//     (an agent's question for the client: {question, why, options?,
+//     blocking, needs, by}; one bilingual message is queued; a blocking
+//     one holds only the steps in "needs")
+//   node tools/visual-flow.mjs answer <order.json> --id q1 --by <name>
+//     (--option <key> | --said "<words>")   remind <order.json>
+//     read-questions <order.json> (the read's open fields as questions)
+//     readback <order.json> (a second seat restates the signed brief;
+//     a fact mismatch holds the order)   readback-confirm <order.json>
+//     --typed <word> --by <name>   questions <order.json>
 //   node tools/visual-flow.mjs council <order.json> [--run-dir d]
 //     [--rehearse | --preflight]
 //     [--members <module, for a trial>] [--job-number C-NNNN-JNNN]
@@ -94,6 +106,8 @@ import { gateProblems } from './lib/step-gates.mjs';
 import { init } from './lib/visual-flow-init.mjs';
 import { reintake } from './lib/visual-flow-reintake.mjs';
 import { amendCommand } from './lib/visual-flow-amend.mjs';
+import { clientCommand } from './lib/client-flow-commands.mjs';
+import { holdProblems } from './lib/order-holds.mjs';
 import { spendCommand } from './lib/spend-rule.mjs';
 import {
   logo, motion, pick,
@@ -272,18 +286,21 @@ async function send(file, picture, opts) {
     `(${marked ? 'preview' : 'original'})`);
 }
 
+const CLIENT_TALK = ['ask', 'answer', 'remind', 'read-questions',
+  'readback', 'readback-confirm', 'questions'];
+
 export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
   // make and signoff make and judge no picture: text products only
   if (!['init', 'paid', 'next', 'reintake', 'make', 'signoff', 'show',
-    'go', 'amend', 'spend']
+    'go', 'amend', 'spend', ...CLIENT_TALK]
     .includes(cmd)) {
     await ensureReferences({ pack: ['creative-director'],
       guidelines: true, evidence: true });
   }
   const opts = {};
   const args = ['init', 'paid', 'next', 'reintake', 'council', 'show', 'go',
-    'amend', 'spend', ...NO_FILE]
+    'amend', 'spend', ...CLIENT_TALK, ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
     const flag = args[i]?.startsWith('--');
@@ -296,6 +313,9 @@ export async function main(argv) {
   if (isDelivery(cmd)) await deliveryCommand(cmd, file, rec, opts);
   else if (cmd === 'init') init(file, opts);
   else if (cmd === 'reintake') reintake(file, opts);
+  else if (CLIENT_TALK.includes(cmd)) {
+    await clientCommand(cmd, file, opts, { read, write });
+  }
   else if (cmd === 'amend') await amendCommand(file, opts, { read, write });
   else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
   else if (cmd === 'step') step(file, rec, opts);
@@ -305,12 +325,21 @@ export async function main(argv) {
   }
   else if (cmd === 'logo') logo(file, rec);
   else if (cmd === 'council') {
+    const held = holdProblems(read(file), 'council-record');
+    if (held.length > 0) {
+      for (const h of held) console.log(`REFUSED ${h}`);
+      process.exitCode = 1;
+      return;
+    }
     await councilCommand(file, opts, { read, write, needsOf, refusals });
   }
   else if (cmd === 'next') {
     const o = read(file);
     const doc = (f) => { const t = readText(f); return t && JSON.parse(t); };
-    console.log(JSON.stringify(nextStep(o, await floorReady(o), doc)));
+    const n = nextStep(o, await floorReady(o), doc);
+    const held = holdProblems(o, n.step);
+    console.log(JSON.stringify(held.length > 0 ? { step: 'held', held: n.step,
+      why: held.join(' | ') } : n));
   }
   else if (cmd === 'show') showCommand(file, { read });
   else if (cmd === 'go') goCommand(file, opts, { read, write, needsOf,

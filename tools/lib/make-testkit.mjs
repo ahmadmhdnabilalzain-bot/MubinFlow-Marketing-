@@ -141,7 +141,10 @@ export function signs(client, artifact, decision = 'pass', version = 1) {
 }
 
 /** The business read as a strategist's answer: `n` statements. */
-export const readText = (n = 5) => ['Category: bakery and gifting, '
+export const readText = (n = 5) => ['Ambition: the bakery Dubai asks '
+  + 'for first when a gift must impress, with a site that sells like a '
+  + 'flagship and looks like a gallery.',
+'Category: bakery and gifting, '
   + 'Dubai. Sold: custom cakes and pastry boxes for events and offices. '
   + 'To whom: families and office managers. Money: orders by WhatsApp. '
   + 'Leaders: three Dubai patisseries present photography first.',

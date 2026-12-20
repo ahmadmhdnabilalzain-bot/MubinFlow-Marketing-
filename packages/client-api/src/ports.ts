@@ -2,6 +2,8 @@
 // The web app wires each to the loader the pages already use
 // (server/data/mine-*): the handlers hold no logic of their own about
 // where a record lives, so a page and the API cannot read differently.
+import type { PushBody } from "./schemas";
+
 export type ApiSeat = {
   session: string;
   signer: { userId: string; name: string; role: string };
@@ -61,6 +63,17 @@ export type ClientApiPorts = {
     message?: string | undefined }>;
   notes(seat: ApiSeat, client: string): Rd<{ where: string;
     notes: string }>;
+  /** Keeps a device for this client; the client comes from the seat. */
+  pushSave(seat: ApiSeat, client: string, sub: PushBody):
+  Rd<{ id: string }>;
+  /** Removes one of this client's devices; "not-found" if not theirs. */
+  pushRemove(seat: ApiSeat, client: string, id: string): Rd<true>;
+  /** The public key a browser subscribes with; null when push is off. */
+  pushKey(): Promise<string | null>;
+  inbox(seat: ApiSeat, client: string): Rd<{ unread: number;
+    items: { id: string; kind: string; title: string; body: string;
+      url: string; at: string; read: boolean }[] }>;
+  markRead(seat: ApiSeat, client: string): Rd<true>;
   /** The concept previews of an order and the client's pick. */
   concepts(seat: ApiSeat, client: string, order: string):
   Rd<ConceptsRead>;

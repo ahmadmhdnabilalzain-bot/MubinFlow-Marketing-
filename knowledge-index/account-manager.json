@@ -327,7 +327,7 @@
   ]},
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"62bf676be5",
+   "hash":"cadf6bc9ba",
    "tags":[
    "pages","period","posts","client","product","arabic","order","store"
   ],"sections":[
@@ -1573,20 +1573,19 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"9fa537bc77",
+   "hash":"757b936960",
    "tags":[
-   "client","tiers","assessments","line","month","planning","done",
-   "holds"
+   "client","tiers","assessments","line","month","never","done","holds"
   ],"sections":[
    [1,1,"Playbook: the agency recommends, after assessing a clie…"],
    [29,2,"Social-media quote: two packages from one plan"],
    [50,2,"Steps"],
-   [187,2,"Two tracks from day one"],
-   [211,2,"Decision points"],
-   [234,2,"Quality gate"],
-   [248,2,"Failure modes"],
-   [267,2,"Effort"],
-   [272,2,"Choosing"]
+   [188,2,"Two tracks from day one"],
+   [212,2,"Decision points"],
+   [235,2,"Quality gate"],
+   [249,2,"Failure modes"],
+   [268,2,"Effort"],
+   [273,2,"Choosing"]
   ]},
   {"file":
    "regulated-launch.md",
@@ -1720,7 +1719,7 @@
   ]},
   {"file":
    "agency-recommendation.md",
-   "hash":"49b99dd9d7",
+   "hash":"34baa5b348",
    "tags":[
    "client","line","tier","period","choice","name","reads","saying"
   ],"sections":[
