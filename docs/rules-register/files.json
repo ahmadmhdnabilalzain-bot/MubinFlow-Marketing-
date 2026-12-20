@@ -89255,36 +89255,6 @@
    ]
   },
   {
-   "id": "skills/social-media-manager/playbooks/signoff-workflow.md",
-   "rules": 5,
-   "kinds": "social-content",
-   "words": [
-    "piece (4ry), never for a regulated client. A correction of ",
-    "the ⏎ client's own facts is free and never a round (4rl)."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/social-media-manager/playbooks/signoff-workflow.md",
-   "rules": 5,
-   "kinds": "social-content",
-   "words": [
-    "piece (4ry), never for a regulated client. A correction of ",
-    "the ⏎ client's own facts is free and never a round (4rl)."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": [
     "skills/social-media-manager/playbooks/social-commerce-an",
     "d-dm-funnels.md"
