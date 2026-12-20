@@ -1,0 +1,25 @@
+{
+  "unit": "W-PAUDIT",
+  "branch": "claude/w-paudit",
+  "sha": "0d7104ef",
+  "date": "2026-12-20",
+  "ledger": [
+    "4fq",
+    "4tw",
+    "4tx",
+    "4tz",
+    "4un",
+    "4uo"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/w-paudit-tests.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/w-paudit-tests.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}

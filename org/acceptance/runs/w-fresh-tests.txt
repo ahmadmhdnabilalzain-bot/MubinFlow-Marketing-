@@ -1,0 +1,21 @@
+filed: 2026-12-20
+cmd: node --test tools/check-handover-fresh.test.mjs tools/pick-host.test.mjs
+exit: 0
+ok 1 - missing stamp fails
+ok 2 - bad format fails
+ok 3 - stamp beyond line 15 fails
+ok 4 - fresh passes
+ok 5 - stale by 31 minutes fails
+ok 6 - exactly 30 minutes passes
+ok 7 - timezone offsets are honoured
+ok 8 - no commit time checks the stamp only
+ok 9 - load below cores gives subagent
+ok 10 - load equal to cores gives session
+ok 11 - load above cores gives session
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

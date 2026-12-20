@@ -1,0 +1,15 @@
+filed: 2026-12-20
+cmd: node --test tools/door-cache.test.mjs
+exit: 0
+ok 1 - planted: two calls of a role carry identical system bytes
+ok 2 - the passages are in the message, never in the system text
+ok 3 - the usage line records the cache read and write tokens
+ok 4 - the door: only the passages differ between two queries
+ok 5 - the system text has no clock in it: same bytes on a later day
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

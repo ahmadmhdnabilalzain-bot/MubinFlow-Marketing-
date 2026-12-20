@@ -1,0 +1,22 @@
+{
+  "unit": "W-STUDY",
+  "branch": "claude/w-study",
+  "sha": "9e34e416",
+  "date": "2026-12-20",
+  "ledger": [
+    "4un",
+    "4uo",
+    "4kl"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/w-study-tests.txt"
+    }
+  ],
+  "live": "docs/verification/social-study-bakeoff.md",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}

@@ -88,7 +88,7 @@ const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
 // on a shallow one the fixed list of briefs older than the rule decides.
 const SHALLOW = git('rev-parse', '--is-shallow-repository') === 'true';
 const OLD = new Set(JSON.parse(fs.readFileSync(
-  'org/briefs-before-4uq.json', 'utf8')).briefs);
+  'tools/lib/briefs-before-4uq.json', 'utf8')).briefs);
 const addedOn = (f) => (SHALLOW && OLD.has(path.basename(f))
   ? '2026-12-19'
   : git('log', '--diff-filter=A', '--format=%cs', '--', f)

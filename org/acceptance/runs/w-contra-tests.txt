@@ -1,0 +1,38 @@
+filed: 2026-12-20
+cmd: node --test tools/contra-pool.test.mjs tools/pool-scope-u4.test.mjs
+exit: 0
+ok 1 - 4uc: one pass mark, 90, in the rubric and the contract
+ok 2 - 4uc: no pack or standard names a pass mark of 80 or 85
+ok 3 - 4uc: the pass-mark check sees planted second marks
+ok 4 - 4uc: one scorecard: review-bar scores, quality-bar feeds it
+ok 5 - 4uc: the scorecard check sees a planted second scorecard
+ok 6 - 4qr: no pack sells one round or one minor revision
+ok 7 - 4qr: the round check sees the old one-round wording
+ok 8 - 4ry: silence approves a content piece, with the carve-outs
+ok 9 - 4ry: the silence check sees the old and the bare rule
+ok 10 - 4pc 4ud 4sg: no picture model but Nano Banana 3 is a route
+ok 11 - 4pc: reference-only picture pages carry the banner
+ok 12 - 4pc: the picture check sees a planted picture route
+ok 13 - 4ru: VAT fact lines are only in files kept with a reason
+ok 14 - 4ru: no kept file is stale, and the named files are clean
+ok 15 - 4ru: the VAT check sees a planted VAT line on our price
+ok 16 - 4rb: the ambition rule is in the pool, and matches the check
+ok 17 - 4rb: each refusal the check makes is stated in the rule
+ok 18 - 4qr: no pack, text or code line says one free revision
+ok 19 - 4qr: the free-revision check sees the old rule, not a quote
+ok 20 - 4qr: the code counts two rounds, and a third is refused
+ok 21 - 4uc: the release scorecard in code and shape is the six scores
+ok 22 - 4ru: the proposal carries no VAT object, in code or shape
+ok 23 - 4qs, 4ru: no contract record or shape has a deposit or vat field
+ok 24 - 4qs, 4ru: the planted field is seen
+ok 25 - 4qr: nothing writes "minor-used"; the enum keeps it for old data
+ok 26 - the map holds to the three scoping rules
+ok 27 - the built pool holds to them
+ok 28 - a broken map or pool is caught
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

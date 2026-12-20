@@ -1,0 +1,26 @@
+filed: 2026-12-20
+cmd: node --test tools/social-study.test.mjs tools/usage-kind-watch.test.mjs
+exit: 0
+ok 1 - count reads K and M figures
+ok 2 - shortcode takes the post or reel code
+ok 3 - parseArgs needs a handle and an output folder
+ok 4 - quoted strings and years are the claims of a sheet
+ok 5 - single quotes count, apostrophes do not
+ok 6 - a claim is kept when two passes agree, else unverified
+ok 7 - a claim the embed holds is kept even when one pass has it
+ok 8 - the sheet text carries the figures and sections
+ok 9 - scoreCheck counts true, false and unverified claims
+ok 10 - the report task tells Claude to use only kept claims as fact
+ok 11 - the Gemini estimate is small and grows with the answer
+ok 12 - a fal model that only watches is a model, not video
+ok 13 - generation models with video in the name keep the video kind
+ok 14 - only fal gets the exemption
+ok 15 - the gateway asks the pre-make checklist for video, not models
+ok 16 - a film watcher is no render; a generator with a prompt is
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

@@ -1,0 +1,22 @@
+{
+  "unit": "W-TIDY",
+  "branch": "claude/w-tidy",
+  "sha": "65769256",
+  "date": "2026-12-20",
+  "ledger": [
+    "4fq",
+    "4kg",
+    "4up"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/w-tidy-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-tidy.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}

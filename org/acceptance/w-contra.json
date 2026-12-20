@@ -1,0 +1,22 @@
+{
+  "unit": "W-CONTRA",
+  "branch": "claude/w-contra",
+  "sha": "c483c875",
+  "date": "2026-12-20",
+  "ledger": [
+    "4qr",
+    "4un",
+    "4uo"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/w-contra-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-contra-live-run.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}
