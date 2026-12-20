@@ -27,3 +27,7 @@ export { reflowSlide as marketingReflowSlide, reflowSet as
 export type { ReflowShape as MarketingReflowShape, ReflowInput as
   MarketingReflowInput, ReflowRendered as MarketingReflowRendered, Focus as
   MarketingFocus } from "./reflow";
+export { overlaySlide as marketingOverlaySlide, overlaySet as
+  marketingOverlaySet, overlaySvg as marketingOverlaySvg, OVERLAY_LAYERS as
+  MARKETING_OVERLAY_LAYERS, OVERLAY_ANCHORS as MARKETING_OVERLAY_ANCHORS }
+  from "./overlay-set";
