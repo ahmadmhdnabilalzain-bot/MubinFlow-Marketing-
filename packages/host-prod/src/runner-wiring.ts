@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { filesIn, loadTools } from "./runner-orders";
+import { searchWiring, type Ask } from "./search-doors";
 import type { RunnerWiring } from "./runner-steps";
 
 type Env = Record<string, string | undefined>;
@@ -82,6 +83,68 @@ Promise<RunnerWiring["social"]> {
     h.time.iso), model, base, jobsRoot })).ports;
 }
 
+const REPO = path.resolve(import.meta.dirname, "../../..");
+
+/** The rules of the search order's approval, from org/approvals.json:
+ * the matter's seat, who it is escalated to, and the returns allowed. */
+export function searchRules(root = REPO) {
+  const a = JSON.parse(fs.readFileSync(path.join(root,
+    "org/approvals.json"), "utf8")) as { maxReturns: number;
+    escalation: Record<string, string>;
+    matters: Record<string, { seat: string }> };
+  const seat = a.matters["performance"]!.seat;
+  return { seat, escalateTo: a.escalation[seat]!,
+    maxReturns: a.maxReturns };
+}
+
+/** One model call by a seat through the knowledge door and the usage
+ * gateway (LEDGER 4sk, 4kg): a job of its own under the jobs root with
+ * a cap in USD, refused past it. Model: Sonnet 5.5. */
+export async function askOf(env: Env): Promise<Ask | null> {
+  const root = env.MF_JOBS_ROOT;
+  if (!root || !fs.existsSync(path.join(REPO, "tools/lib/claude-ask.mjs"))) {
+    return null;
+  }
+  const u = await import(pathToFileURL(path.join(REPO,
+    "tools/lib/usage.mjs")).href) as { withUsage: Function;
+    jobDir: (r: string, j: string) => string | null;
+    writeCap: (d: string, c: number) => void; readCap:
+    (d: string) => number | null };
+  const c = await import(pathToFileURL(path.join(REPO,
+    "tools/lib/claude-ask.mjs")).href) as { claudeAsk: (a: {
+    model: string; system: string; task: string }) =>
+    Promise<{ text: string }> };
+  const job = env.MARKETING_SEARCH_JOB ?? "INT-search-orders";
+  const dir = path.join(root, "internal", job);
+  if (u.readCap(dir) === null) {
+    u.writeCap(dir, Number(env.MARKETING_SEARCH_CAP_USD ?? "1"));
+  }
+  return ({ role, system, task }) => u.withUsage({ job, step: role, role,
+    root }, async () => (await c.claudeAsk({ model: "claude-sonnet-5-5", system,
+    task })).text) as Promise<string>;
+}
+
+/** The search orders of a client not yet whole, each with the moment
+ * the host first saw it (kept once), for the scheduler's rules. */
+function openSearch(h: ProdHost) {
+  const records = pgRecords(h.db, h.time.iso);
+  return async (client: string) => {
+    const out: { order: string; since: string }[] = [];
+    for (const { value: o } of await records.list<{ id: string;
+      client: string; stuck?: string; closed?: boolean }>(
+      "search-order")) {
+      if (o.client !== client || o.stuck || o.closed) continue;
+      await h.db.query("insert into host_kv values ('search-since', $1, "
+        + "$2, $2) on conflict (area, key) do nothing",
+      [`${client}/${o.id}`, h.time.iso()]);
+      const r = await h.db.query("select value from host_kv where area = "
+        + "'search-since' and key = $1", [`${client}/${o.id}`]);
+      out.push({ order: o.id, since: String(r.rows[0]!.value) });
+    }
+    return out;
+  };
+}
+
 export async function wiringOf(h: ProdHost, env: Env = process.env):
 Promise<RunnerWiring> {
   const orders = await ordersOf(h, env).catch(() => undefined);
@@ -90,7 +153,11 @@ Promise<RunnerWiring> {
   const deliver = tools ? await deliverOf(h).catch(() => undefined)
     : undefined;
   const social = await socialOf(h, env).catch(() => undefined);
-  return { env,
+  const ask = env.MARKETING_SEARCH_OUT ? await askOf(env)
+    .catch(() => null) : null;
+  const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
+    out: env.MARKETING_SEARCH_OUT! }), open: openSearch(h) } : undefined;
+  return { env, ...(search ? { search } : {}),
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
       tools } } : {}),
     ...(deliver ? { deliver } : {}),

@@ -27,10 +27,9 @@ import { contentZip } from '../apps/web/src/server/content-zip.ts';
 import { keepZip, readZip } from '../apps/web/src/server/zip-store.ts';
 import { approve } from './lib/approval-run.mjs';
 import { loadApprovals } from './lib/approvals.mjs';
-import { confirmPayment, fakeEvent } from './lib/social-order-pay.mjs';
+import { confirmPayment, fakeEvent, testPayment }
+  from './lib/social-order-pay.mjs';
 import { jobDir, pictureOrStandIn } from './lib/social-pictures.mjs';
-// The job calls deliver only once the order is paid (never before).
-const afterPayment = true;
 
 const root = new URL('..', import.meta.url).pathname;
 const org = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'));
@@ -41,6 +40,9 @@ process.env.MARKETING_ZIPS_DIR = path.join(work, 'zips');
 process.env.MF_JOBS_ROOT = path.join(work, 'jobs');
 const JOB = 'INT-u7-social';
 const C = 'dune-bakery', ORDER = 'o-1', SECRET = 'whsec_test_secret';
+// the package is built from a verified (test-mode) payment, never typed
+const payment = testPayment({ client: C, order: ORDER, amount: 90000,
+  id: 'zip', secret: SECRET });
 const AR = /[\u0600-\u06FF]/;
 const say = (s) => console.log(s);
 const HOUR = 3_600_000;
@@ -111,7 +113,7 @@ const ports = {
     en: `${p.caption.en} (changed: ${req})`, ar: p.caption.ar } }),
   acts: async () => acts.splice(0), settle: async () => {},
   deliver: async (_c, _o, pieces) => {
-    const z = contentZip({ paid: afterPayment, pieces: pieces.map((p) => ({
+    const z = contentZip({ paid: payment.paid, pieces: pieces.map((p) => ({
       date: p.day, platform: p.platform, caption: p.caption.en,
       captionAr: p.caption.ar, files: bytes.get(p.id) })) });
     if (!z.ok) return { ok: false, message: z.reason };

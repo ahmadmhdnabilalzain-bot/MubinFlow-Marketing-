@@ -54,7 +54,7 @@ const ROWS: Row[] = [
     "dm-serif", "side"],
   ["chain-nodes", "Technology", "chain links purple connected techy",
     "inter", "side", { caps: true, track: 0.22, scale: 0.2 }],
-  ["wing-pair", "Abstract", "wings orange swoosh fast energy",
+  ["wing-pair", "Abstract", "wings orange swept fast energy",
     "inter", "side", { caps: true, track: 0.22, scale: 0.2 }],
   ["fold-pair", "Symbol", "ribbons blue fold wrap secure", "inter", "side"],
   ["orbit-swept", "Symbol", "orbit circle blue quick confident", "poppins",

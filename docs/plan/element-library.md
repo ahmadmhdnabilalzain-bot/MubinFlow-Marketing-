@@ -39,29 +39,17 @@ Not ours to match: game assets (4tk); design systems, branding packs,
 code and vibe-coding packs (sold packs, 4tj). Open for the lead:
 sounds (4,853 entries, not in the owner's list for 4tl).
 
-## 2. What we have (recounted from source by LIB-0, 20 December)
+## 2. What we have (computed, never stored)
 
-The recount is `recount()` in `tools/lib/element-library.mjs`; the
-numbers are in `org/element-library.json` (`existing`) and a test fails
-if they drift. They are counted, not checked, so none counts as passed.
-
-- UI elements: 51 specs in `packages/ui-library/src/specs`, in eight
-  families. Theirs: 354.
-- Shader looks: 251 (`packages/shader-library`, on 32 base shaders).
-- Image effect looks: 84. Cursors: 41. Logo marks: 75.
-- Icon sets: 1 (about 44 icons). Theirs: 12 sets.
-- Mockup scenes: 46 models in `packages/mockup-studio`.
-- 3D models: 31 in `tools/lib/asset-3d`. Theirs: 520.
-- 3D environments: 5. Theirs: 33.
-- Sounds: 154, made in code (`tools/sound-library.mjs`, eight kinds,
-  loudness-checked). Theirs: 4,853. Sound made in code is our own and
-  is allowed, as is the gateway sound model; the 154 are kept and count
-  once they pass the six checks.
-- SVG to 3D: none.
+Run `node tools/element-library.mjs status`. It scans the sources for
+what exists (`recount()`), adds the records of each kind, and shows
+`ready` (every check passes but quality, which is held while judging
+is held, 4sm), `passed` and `target`. No count of ours is written in
+this plan or in `org/element-library.json`, so none can go stale.
 
 Count is not quality: no look has a valid verdict (4tl). The real gaps
-are UI elements, 3D models, 3D environments, icon sets, sounds and
-one place that lists everything (now `org/element-library.json`).
+are the kinds where the scan finds far fewer than HorizonX's: UI
+elements, 3D models, 3D environments, icon sets and sounds.
 
 ## 3. Targets, by kind
 
@@ -184,7 +172,7 @@ lead sets. Judging stays held (4sm).
 ## 9. LIB-0 (built)
 
 - `org/element-library.json`: the kinds, theirs, targets, made-by path,
-  unit and recount. `org/element-library/<kind>.json`: the records of
+  unit and recount. `org/element-library/<kind>-<unit>.json`: the records of
   elements; each unit owns its kind's file, so branches do not meet.
 - `tools/lib/element-library.mjs` and `tools/element-library.test.mjs`:
   schema, recount with no drift, targets above theirs, never sold, and
@@ -194,3 +182,29 @@ lead sets. Judging stays held (4sm).
   prints passed against target for each kind; the gap is a named debt
   row for 4tl in `org/ledger-debt.json`. The test asserts that counts
   are computed correctly and every target is above theirs.
+
+## 10. Guidelines enforced in code (LEDGER 4tn)
+
+A guideline is enforced before anything it governs is made.
+
+- Approved made-by path per kind: `approvedMadeBy` in
+  `org/element-library.json` (`tools/lib/element-paths.mjs`, read by
+  the pre-make gate). A record's `path` must be one of them. 3D
+  models: gateway picture, image-to-3D through the gateway, Blender
+  clean-up; code-drawn shapes are refused.
+- A paid step needs `proof`: the `usage.jsonl` line (file, line, job,
+  model). A missing line, another job or model, an unapproved model or
+  a different cost is refused. The approved model patterns are in
+  `steps` of the same file; the lead sets the image-to-3D one.
+- 3D models and mockups need a `file` (the glb), which is read:
+  ground contact (`tools/lib/model-metrics.mjs`: the object's lowest
+  vertex must touch the base top; no part floats) and detail
+  (`tools/lib/model-checks.mjs`: at least 2,500 welded vertices and
+  900 surface directions, and under half the triangles in untouched
+  primitives).
+- Tuned on the first 3D batch (ten code-made models, fixtures in
+  `tools/fixtures/lib3a-rejected`): all ten are refused; two
+  Blender-made models in `lab/cap-blender` pass.
+- Every `docs/briefs/w-lib-*.md` must carry the checklist.
+- All of it is tested in `tools/element-guidelines.test.mjs`, each
+  check with a planted fault.

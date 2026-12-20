@@ -72,6 +72,7 @@ export type { GatePiece, GatePorts, GateResult }
   from "./gate-types";
 export * from "./prepublish";
 export * from "./prepublish-rules";
+export * from "./prepublish-schedule";
 export * from "./intake-guard-secrets";
 export * from "./intake-guard-hold";
 export * from "./intake-guard-cost";

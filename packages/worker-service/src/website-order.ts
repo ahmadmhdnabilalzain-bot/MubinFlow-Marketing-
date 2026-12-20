@@ -57,6 +57,11 @@ async function guarded(e: JobEnv, k: OrderKind, client: string,
   const p = k.ports;
   if (k.paid.includes(step)) {
     const m = await p.maySpend(client, order, step);
+    // a pre-make refusal (4tr, the pause) is ours to lift, never a
+    // payment the client owes: the client is told nothing
+    if (!m.ok && m.reason.startsWith("premake:")) {
+      return { ok: false, code: "not-connected", message: m.reason };
+    }
     if (!m.ok) {
       await tell(e, client, `order/${order}/payment/${step}`, at, "stage",
         say.needsYou("payment", dateAfter(at, 1 + daysFor([step]))));

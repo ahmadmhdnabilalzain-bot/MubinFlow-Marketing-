@@ -21,7 +21,8 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'delivery-cli-'));
 const order = path.join(tmp, 'order.json');
 const run = (args) => {
   const r = spawnSync(process.execPath, ['--import', 'tsx', tool, ...args],
-    { cwd: root, encoding: 'utf8' });
+    { cwd: root, encoding: 'utf8',
+      env: { ...process.env, SEO_GEO_VITALS: 'off' } });
   return r.stdout + r.stderr;
 };
 const put = (name, v) => {

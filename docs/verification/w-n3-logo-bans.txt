@@ -1,0 +1,198 @@
+W-N3 live run, 2026-12-20 (LEDGER 4ta, 4kg)
+command: node --import tsx tools/logo-bans-run.mjs
+node v22.23.5; real tools: library svgs, vector-kit outlines (Noto Sans, Noto Sans Arabic), the real route maker and kit of the logo order (tools/lib/logo-routes.mjs, logo-kit.mjs), the canvas renderer, the ten gates of tools/lib/logo-bans.mjs. No paid model call was made (USD 0 of the USD 3 cap); no picture model draws any letter or logo (LEDGER 4mn).
+
+PART A: the 75 library marks (flat, still, mark only)
+marks passing every single-mark gate: 0 of 75
+marks failing, and the rules they break (listed, none hidden):
+  petal-quad: ban-50 duplicate-path, ban-137 loose-viewbox, ban-61 alpha
+  leaf-turn: ban-50 unexpanded-stroke, ban-50 duplicate-path, ban-137 loose-viewbox, ban-51 colour-only-seam, ban-14 tag-leaf
+  knot-ring: ban-116 fractional, ban-137 loose-viewbox, ban-61 alpha
+  molecule: ban-116 fractional, ban-50 unexpanded-stroke, ban-50 duplicate-path, ban-137 loose-viewbox, ban-33 stroke-too-thin
+  frost-six: ban-116 fractional, ban-50 unexpanded-stroke, ban-50 duplicate-path, ban-137 loose-viewbox, ban-51 colour-only-seam, ban-33 stroke-too-thin
+  iris-six: ban-50 duplicate-path, ban-137 loose-viewbox, ban-51 colour-only-seam, ban-16 tag-lens
+  north-star: ban-137 loose-viewbox, ban-1 tag-sparkle
+  compass-star: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-33 stroke-too-thin, ban-1 tag-sparkle
+  asterisk-hand: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-51 colour-only-seam, ban-44 tag-hand-drawn
+  flash-cross: ban-137 loose-viewbox, ban-58 too-many-colours, ban-61 alpha, ban-51 colour-only-seam, ban-1 tag-sparkle
+  view-brackets: ban-50 unexpanded-stroke, ban-50 duplicate-path, ban-137 loose-viewbox
+  wave-bands: ban-137 loose-viewbox, ban-58 too-many-colours, ban-51 colour-only-seam
+  infinity-fade: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-11 tag-infinity
+  loop-cross: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-61 alpha, ban-51 colour-only-seam
+  seal-loop: ban-50 unexpanded-stroke, ban-125 mixed-caps, ban-137 loose-viewbox, ban-33 stroke-too-thin, ban-11 tag-infinity
+  chain-nodes: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-51 colour-only-seam
+  wing-pair: ban-137 loose-viewbox
+  fold-pair: ban-50 duplicate-path, ban-137 loose-viewbox, ban-51 colour-only-seam, ban-130 grey-merge, ban-24 tag-ribbon-letter
+  ripple-twin: ban-50 unexpanded-stroke, ban-137 loose-viewbox
+  drop-arcs: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-33 stroke-too-thin, ban-121 vanishes, ban-14 tag-drop
+  sparkle-ring: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-1 tag-sparkle
+  quarter-split: ban-137 loose-viewbox
+  diamond-grid: ban-50 unexpanded-stroke, ban-137 loose-viewbox
+  pixel-plus: ban-137 loose-viewbox, ban-5 tag-pixel-grid
+  stripe-tile: ban-137 loose-viewbox, ban-58 too-many-colours, ban-106 smudges, ban-144 smudges
+  fold-corner: ban-137 loose-viewbox
+  notch-block: ban-50 unexpanded-stroke, ban-137 loose-viewbox
+  slash-glitch: ban-137 loose-viewbox, ban-58 too-many-colours, ban-106 smudges, ban-144 smudges
+  eight-tile: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-51 colour-only-seam, ban-130 grey-merge
+  lattice-weave: ban-137 loose-viewbox
+  ribbon-tile: ban-137 loose-viewbox, ban-58 too-many-colours, ban-106 smudges, ban-144 smudges, ban-24 tag-ribbon-letter
+  slab-cut: ban-137 loose-viewbox, ban-58 too-many-colours, ban-144 smudges
+  gem-notch: ban-116 fractional, ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-58 too-many-colours
+  arrow-down: ban-50 unexpanded-stroke, ban-137 loose-viewbox
+  stride-h: ban-50 unexpanded-stroke, ban-137 loose-viewbox
+  chevron-k: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-61 alpha
+  knot-x: ban-50 duplicate-path, ban-137 loose-viewbox, ban-51 colour-only-seam
+  hex-cube: ban-116 fractional, ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-58 too-many-colours, ban-51 colour-only-seam, ban-13 tag-hex-cube
+  spire: ban-137 loose-viewbox, ban-33 gap-too-thin
+  finch: ban-137 loose-viewbox, ban-58 too-many-colours, ban-61 alpha, ban-51 colour-only-seam
+  pixel-tree: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-58 too-many-colours, ban-33 stroke-too-thin, ban-33 gap-too-thin, ban-14 tag-leaf, ban-5 tag-pixel-grid
+  facet-fox: ban-137 loose-viewbox, ban-58 too-many-colours, ban-61 alpha, ban-51 colour-only-seam
+  tulip-disc: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-61 alpha, ban-51 colour-only-seam
+  chalice: ban-116 fractional, ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-33 stroke-too-thin, ban-15 tag-crown
+  quill: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-51 colour-only-seam, ban-33 stroke-too-thin, ban-16 tag-nib
+  column-brackets: ban-50 unexpanded-stroke, ban-137 loose-viewbox
+  arrow-pair: ban-137 loose-viewbox, ban-3 tag-arrow-up
+  script-letter: ban-116 fractional, ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-33 stroke-too-thin, ban-106 smudges, ban-144 smudges, ban-121 vanishes
+  current-three: ban-116 fractional, ban-137 loose-viewbox, ban-58 too-many-colours, ban-61 alpha
+  spiral-wind: ban-116 fractional, ban-137 loose-viewbox, ban-61 alpha, ban-51 colour-only-seam, ban-33 stroke-too-thin, ban-33 gap-too-thin
+  orange-loop: ban-116 fractional, ban-137 loose-viewbox, ban-33 stroke-too-thin
+  orbit-swept: ban-116 fractional, ban-137 loose-viewbox, ban-61 alpha, ban-51 colour-only-seam, ban-33 stroke-too-thin, ban-4 tag-orbit, ban-4 tag-swoosh
+  ink-dragon: ban-116 fractional, ban-137 loose-viewbox, ban-51 colour-only-seam, ban-33 stroke-too-thin
+  flourish: ban-116 fractional, ban-137 loose-viewbox, ban-33 stroke-too-thin
+  swash: ban-116 fractional, ban-137 loose-viewbox, ban-33 stroke-too-thin
+  ringed-planet: ban-116 fractional, ban-50 unexpanded-stroke, ban-50 duplicate-path, ban-137 loose-viewbox, ban-58 too-many-colours, ban-61 alpha, ban-51 colour-only-seam, ban-4 tag-orbit
+  plane-stack: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-58 too-many-colours
+  open-cube: ban-116 fractional, ban-50 unexpanded-stroke, ban-137 loose-viewbox
+  hub-square: ban-116 fractional, ban-50 unexpanded-stroke, ban-50 duplicate-path, ban-137 loose-viewbox
+  starburst: ban-116 fractional, ban-137 loose-viewbox, ban-51 colour-only-seam, ban-16 tag-splash
+  ornament: ban-116 fractional, ban-50 duplicate-path, ban-137 loose-viewbox, ban-51 colour-only-seam
+  view-circle: ban-50 unexpanded-stroke, ban-50 duplicate-path, ban-125 mixed-caps, ban-137 loose-viewbox, ban-33 stroke-too-thin, ban-106 smudges, ban-144 smudges
+  fold-tiles: ban-50 duplicate-path, ban-137 loose-viewbox, ban-58 too-many-colours, ban-61 alpha, ban-51 colour-only-seam, ban-130 grey-merge
+  dandelion: ban-116 fractional, ban-50 unexpanded-stroke, ban-137 loose-viewbox
+  dune-rise: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-61 alpha, ban-33 stroke-too-thin
+  arch-twin: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-51 colour-only-seam, ban-33 gap-too-thin, ban-106 smudges
+  link-loop: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-51 colour-only-seam
+  bow-frame: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-51 colour-only-seam
+  quad-tan: ban-50 unexpanded-stroke, ban-137 loose-viewbox
+  sprout-ribs: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-58 too-many-colours, ban-33 stroke-too-thin, ban-33 gap-too-thin, ban-106 smudges, ban-14 tag-leaf
+  tilt-ring: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-61 alpha, ban-51 colour-only-seam, ban-4 tag-orbit
+  split-oval: ban-137 loose-viewbox
+  stripe-globe: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-58 too-many-colours, ban-33 gap-too-thin, ban-106 smudges, ban-144 smudges, ban-5 tag-globe
+  ring-core: ban-116 fractional, ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-61 alpha, ban-33 gap-too-thin, ban-10 tag-target
+  wire-cube: ban-116 fractional, ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-58 too-many-colours, ban-51 colour-only-seam, ban-144 smudges
+marks that break each rule:
+  ban-1 tag-sparkle: 4
+  ban-10 tag-target: 1
+  ban-106 smudges: 8
+  ban-11 tag-infinity: 2
+  ban-116 fractional: 22
+  ban-121 vanishes: 2
+  ban-125 mixed-caps: 2
+  ban-13 tag-hex-cube: 1
+  ban-130 grey-merge: 3
+  ban-137 loose-viewbox: 75
+  ban-14 tag-drop: 1
+  ban-14 tag-leaf: 3
+  ban-144 smudges: 8
+  ban-15 tag-crown: 1
+  ban-16 tag-lens: 1
+  ban-16 tag-nib: 1
+  ban-16 tag-splash: 1
+  ban-24 tag-ribbon-letter: 2
+  ban-3 tag-arrow-up: 1
+  ban-33 gap-too-thin: 7
+  ban-33 stroke-too-thin: 18
+  ban-4 tag-orbit: 3
+  ban-4 tag-swoosh: 1
+  ban-44 tag-hand-drawn: 1
+  ban-5 tag-globe: 1
+  ban-5 tag-pixel-grid: 2
+  ban-50 duplicate-path: 13
+  ban-50 unexpanded-stroke: 43
+  ban-51 colour-only-seam: 28
+  ban-58 too-many-colours: 18
+  ban-61 alpha: 16
+
+PART B: the delivery for Rimal Roastery (fixture client)
+  gate svg: pass
+  gate colour: pass
+  gate stroke: pass
+  gate size: pass
+  gate lockup: pass
+  gate surface: pass
+  gate kit: pass
+  gate guide: pass
+  gate cliche: pass
+  gate reuse: pass
+  faults in all: 0
+
+PART C: faults planted in the real delivery
+  drop shadow (114): ban-114 filter-or-blend
+  hairline (33): ban-33 stroke-too-thin
+  sparkle tag (1): ban-1 tag-sparkle
+  no sector (ruling 8): ban-9 sector-missing
+  light version on the void (60): ban-60 low-contrast
+
+PART D: the kit of the logo order (no model call): the route maker, then the kit the order builds, under every gate
+  route maker, sector hospitality: 14 clean marks in 6 families; a set needs 5 in 4: ok
+  route maker, sector security-hardware: 14 clean marks in 6 families; a set needs 5 in 4: ok
+  kit of 122 files, 55 of its own checks ok: true
+  faults under the logo bans: 18 (the order's gates step now stops on every one)
+    ban-105 missing x4: logo-stacked-ar.svg is not in the kit
+    ban-115 not-square x1: logo-stacked-en.svg is 1.98:1; a social avatar needs 0.75 to 1.25
+    ban-116 fractional x1: off the 0.5 grid: anchor 38.13 108.64, anchor 37.21 106.11, anchor 35.81 102.73, anchor 34
+    ban-137 loose-viewbox x1: wasted margin: left 18.3%, right 18.3%, top 18.6%, bottom 18.8%
+    ban-143 no-bespoke-cut x1: no bespoke optical cut or proportion is recorded for this client
+    ban-146 missing x2: favicon.svg is not in the kit
+    ban-146 no-version x1: the kit has no version (it is not under version control)
+    ban-33 stroke-too-thin x3: a stroke under 1.5 pt at business-card size (429 px near 173,171)
+    ban-74 cmyk x2: #566421: CMYK missing or not near 14,0,67,61
+    ban-74 pantone x2: #566421: no Pantone reference
+
+DRY ORDER (stand-in agents, real order job, makers, kit and gates): command: node --import tsx tools/logo-live-run.mjs --dry --out <dir>
+== before payment (nothing may run): payment:waiting-client -> next: payment
+== after payment: five routes: L1:routes:done, pick:waiting-client -> next: pick
+== the second set of five: L1:routes-more:done, pick:waiting-client -> next: pick
+== feedback: one route adjusted: L1:adjust:done, pick:waiting-client -> next: pick
+== inside the five minutes: no work starts: pick:waiting-client -> next: pick
+== pick locked: kit, gates, approval: L1:kit:done, L1:kit-gates:retrying -> next: kit-gates
+== revision and correction, kit rebuilt: nothing to run -> next: fix
+== accepted: delivery: nothing to run -> next: fix
+FAILED: expected done, got fix
+the order's gates.json logoBans:
+  ban-116 fractional: off the 0.5 grid: anchor 25.34 45.41, anchor 26.45 44.44, anchor 27.87 43.07, anchor 29.53 41.38
+  ban-137 loose-viewbox: wasted margin: left 17.3%, right 17.3%, top 32.9%, bottom 32.9%
+  ban-74 cmyk: #3a0ca3: CMYK missing or not near 64,93,0,36
+  ban-74 pantone: #3a0ca3: no Pantone reference
+  ban-74 cmyk: #3a0ca3: CMYK missing or not near 64,93,0,36
+  ban-74 pantone: #3a0ca3: no Pantone reference
+  ban-33 stroke-too-thin: a stroke under 1.5 pt at business-card size (591 px near 521,139)
+  ban-33 stroke-too-thin: a stroke under 1.5 pt at business-card size (840 px near 168,160)
+  ban-33 stroke-too-thin: a stroke under 1.5 pt at business-card size (1194 px near 436,220)
+  ban-33 stroke-too-thin: a stroke under 1.5 pt at business-card size (393 px near 240,223)
+  ban-105 missing: logo-stacked-ar.svg is not in the kit
+  ban-105 missing: app-icon.svg is not in the kit
+  ban-105 missing: wordmark-en.svg is not in the kit
+  ban-105 missing: wordmark-ar.svg is not in the kit
+  ban-115 not-square: logo-stacked-en.svg is 1.95:1; a social avatar needs 0.75 to 1.25
+  ban-146 missing: favicon.svg is not in the kit
+  ban-146 missing: og-image.png is not in the kit
+  ban-146 no-version: the kit has no version (it is not under version control)
+  ban-143 no-bespoke-cut: no bespoke optical cut or proportion is recorded for this client
+
+TESTS
+command: node --import tsx --test tools/model-door.test.mjs tools/logo-bans.test.mjs tools/logo-bans-b.test.mjs tools/logo-bans-routes.test.mjs tools/option-keep.test.mjs
+# tests 92
+# pass 92
+# fail 0
+command: node --import tsx --test tools/logo-routes.test.mjs tools/logo-kit.test.mjs tools/logo-zip.test.mjs tools/logo-live-run.test.mjs
+# tests 25
+# pass 25
+# fail 0
+command: pnpm --filter @payroll/marketing-logo-library test
+ Test Files  4 passed (4)
+      Tests  203 passed (203)
+command: node tools/check-lines.mjs
+line length ok (max 80)
+
+FULL SUITE: node --import tsx --test tools/*.test.mjs: failures left that are not in W-N3 files: 4me Arabic bypass (2 tests, also on base), Gemini route scans, 4pa, pack index 6, 4qt, 4re, product-policy-5 generated doc, 1a brief headers (w-k-ui-bans-2.md and w-n-card-bans-list.md are the lead's files), 4dd tracked pdf, 4ic.

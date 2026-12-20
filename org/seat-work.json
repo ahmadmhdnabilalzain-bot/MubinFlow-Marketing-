@@ -1,5 +1,5 @@
 {
- "ledger": ["4oj", "4ok", "4rm", "4td"],
+ "ledger": ["4oj", "4ok", "4rm", "4td", "4sm"],
  "note": [
   "The owner's judging hold (4oj) refuses paid JUDGE calls: floor,",
   "scroll-set, pair, effects, logo, picture-fit and any judge, score or",
@@ -15,6 +15,18 @@
    "stepPrefix": "support-",
    "ledger": "4rm",
    "why": "a seat's reply to a client's support message"
+  },
+  {
+   "work": "logo-making",
+   "stepPrefix": "logo-",
+   "ledger": "4sm",
+   "why": "the logo designer makes and adjusts routes; judges nothing"
+  },
+  {
+   "work": "picture-making",
+   "stepPrefix": "profile-picture",
+   "ledger": "4sm",
+   "why": "pictures of the client's world for its profile; none is judged"
   }
  ]
 }
