@@ -109,3 +109,45 @@ test("passages cut at blank lines with line ranges", () => {
   assert.ok(ps.length >= 2);
   assert.ok(ps.every((p) => p.from >= 1 && p.to >= p.from));
 });
+
+// ---- audit 5.7: every door path retrieves; reviews read review-bar ----
+import fs from "node:fs";
+import { assemble } from "./lib/model-door.mjs";
+import { fileProblems } from "./lib/door-scan.mjs";
+
+test("a review step retrieves from review-bar, a make step does not", () => {
+  const q = "Review this logo brief against the checklist: routes, "
+    + "rounds, hand-over, size test sheet and rights line.";
+  const base = { service: "logo-and-identity", query: q };
+  const rev = assemble("quality-reviewer", undefined, { ...base,
+    stepKind: "review" });
+  const mk = assemble("quality-reviewer", undefined, base);
+  assert.ok(rev.passages.length > 0 && mk.passages.length > 0);
+  assert.ok(rev.passages.some((p) => p.segment.endsWith("/review-bar")));
+  assert.ok(!mk.passages.some((p) => p.segment.endsWith("/review-bar")));
+});
+
+test("every review step passes stepKind 'review' (source wiring)", () => {
+  for (const f of ["tools/lib/claude-ask.mjs", "tools/claude-seat.mjs",
+    "tools/lib/gen-loop-chat.mjs", "packages/runner/src/floor-seats.ts"]) {
+    const t = fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+    assert.match(t, /stepKind/, f);
+    assert.match(t, /review/, f);
+  }
+});
+
+test("planted: a door call with no query is named by the scan", () => {
+  const bad = "await gatedCommand({ provider: 'anthropic' }, "
+    + "async (k) => ask(withKnowledge(s, k)));";
+  assert.match(fileProblems("tools/q.mjs", bad).join(), /without a `query`/);
+  const ok = bad.replace("provider:", "query: task, provider:");
+  assert.ok(!fileProblems("tools/q.mjs", ok).join().includes("query"));
+});
+
+test("the pool notice does not send a toolless seat to a shell", () => {
+  const k = assemble("copywriter", undefined, { service: "website" });
+  assert.match(k.prefix, /You work from what is given/);
+  assert.match(k.prefix, /A seat with a shell may/);
+  assert.doesNotMatch(k.prefix, /Open the pool before you act/);
+  assert.doesNotMatch(k.prefix, /\. Search: node tools\/pool\.mjs/);
+});

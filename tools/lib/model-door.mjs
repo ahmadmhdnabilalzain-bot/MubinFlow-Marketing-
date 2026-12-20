@@ -132,10 +132,12 @@ export function servicesOf(raw, root = REPO) {
 /** The map of the call's services, the same for every seat (a stable
  * cache prefix): each segment's entry, and how to open one. */
 export function poolNotice(services, root = REPO) {
-  const lines = ["## The knowledge pool: a map, open what you need", "",
-    "Open the pool before you act. Rules are above, whole. Everything",
-    "else is one segment away: node tools/pool.mjs map [service],",
-    "open <service>/<segment>, read <file>, search <words>."];
+  const lines = ["## The knowledge pool: a map of what exists", "",
+    "Rules and order steps are above, whole. The segments below are what",
+    "else the pool holds for your service. The passages for this task",
+    "come after your packs. You work from what is given: if something",
+    "you need is not here, say what it is. A seat with a shell may open",
+    "a segment: node tools/pool.mjs open <service>/<segment>."];
   for (const s of services) {
     lines.push("", `### ${s}`);
     for (const g of mapAt(s, root)) {
