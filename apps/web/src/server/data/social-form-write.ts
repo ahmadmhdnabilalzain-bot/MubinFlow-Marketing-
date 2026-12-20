@@ -59,6 +59,13 @@ export async function ordersOf(seat: Seat): Promise<string[]> {
     .map((o) => o.id) : [];
 }
 
+/** Keeps the package on the order; a failure never undoes the form, and
+ * a later submit stamps it again (the stamp is the same each time). */
+async function stamp(client: string, order: string, pkg: 1 | 2) {
+  try { await (await signupWorld()).stampPackage(client, order, pkg); }
+  catch { /* the form stays filed */ }
+}
+
 /** Files the form of one of the seat's own orders, once. Refusals
  * say why in the host's own words and name the platform at fault. */
 export async function fileSocialForm(seat: Seat, order: string,
@@ -72,13 +79,14 @@ export async function fileSocialForm(seat: Seat, order: string,
   // the form is once-only: a queue that refused the study at the first
   // filing is asked again here (the unit's key keeps it to one)
   if (!w.ok && w.code === "already-filed") {
+    const kept = await f.readSocialForm(r, o.value.client, order);
+    if (kept) await stamp(o.value.client, order, kept.package);
     await startStudy(o.value.kit, o.value.client, order);
   }
   if (!w.ok) return { ...no(w.code, w.message),
     ...(w.field ? { field: w.field } : {}) };
   // the package names the order's price at checkout and at renewal (4vf)
-  await (await signupWorld()).stampPackage(o.value.client, order,
-    w.form.package);
+  await stamp(o.value.client, order, w.form.package);
   await startStudy(o.value.kit, o.value.client, order);
   return yes(w.form);
 }
