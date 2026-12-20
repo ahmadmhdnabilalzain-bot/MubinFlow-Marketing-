@@ -1,0 +1,243 @@
+{
+  "en": {
+    "lines.intake": [
+      "Tell us about your business and what you want to post. ",
+      "Your brief is read back to you before anything is made."
+    ],
+    "lines.payment": [
+      "Your brief is confirmed. Pay for your content package ",
+      "to start: your first posts are ready minutes after ",
+      "payment."
+    ],
+    "lines.making": [
+      "Payment received. We are writing and designing your ",
+      "first {count} posts now, in English and Arabic."
+    ],
+    "lines.preview": [
+      "Your post for {day} on {platform} is ready. Sign in to ",
+      "approve it or tell us what to change. Posts with no ",
+      "answer in {hours} hours are approved for you."
+    ],
+    "lines.reminder": [
+      "A reminder: your post for {day} on {platform} is ",
+      "waiting for you. With no answer it is approved for you ",
+      "in {left} hours."
+    ],
+    "lines.silence": [
+      "You did not answer in {hours} hours, so your post for ",
+      "{day} on {platform} was approved as agreed."
+    ],
+    "lines.revising": [
+      "Thank you. We are changing your post for {day} on ",
+      "{platform} as you asked. This is one of your two ",
+      "revision rounds for it."
+    ],
+    "lines.revised": [
+      "Your changed post for {day} on {platform} is ready. ",
+      "Sign in to approve it. With no answer it is approved ",
+      "for you in {hours} hours."
+    ],
+    "lines.revision-used": [
+      "This post has had its two revision rounds. We would be ",
+      "glad to make you a new post instead."
+    ],
+    "lines.delivery": [
+      "All your posts are approved. Download your content ",
+      "package from your order page. It holds every post, its ",
+      "pictures, a schedule and a short guide on using them. ",
+      "We make your content; we do not post it."
+    ],
+    "lines.done": [
+      "Your content order is complete. Thank you."
+    ],
+    "lines.hold": [
+      "We are polishing your post for {day} on {platform} ",
+      "before you see it. It will reach you shortly."
+    ],
+    "lines.busy-revising": [
+      "We are already changing your post for {day} on ",
+      "{platform}. Your second message came after the change ",
+      "began. When the new version reaches you, you can ",
+      "approve it or tell us what else to change."
+    ],
+    "lines.busy-approved": [
+      "Your post for {day} on {platform} is already approved. ",
+      "Nothing more is needed from you on it."
+    ],
+    "guide.title": "How to use your content package",
+    "guide.inside": "What is inside",
+    "guide.folders": [
+      "One folder for each post, named by its day and network. ",
+      "Each holds the caption in English (caption-en.txt) and ",
+      "in Arabic (caption-ar.txt), and the pictures."
+    ],
+    "guide.schedule": [
+      "schedule.csv: every post with its day, network, folder ",
+      "and both captions, to load into any scheduling tool you ",
+      "use."
+    ],
+    "guide.steps_title": "To use a post",
+    "guide.step1": [
+      "1. Open the post's folder and copy the caption in the ",
+      "language you want to post."
+    ],
+    "guide.step2": [
+      "2. Upload the pictures from the same folder in the ",
+      "order of their names."
+    ],
+    "guide.step3": [
+      "3. Post it on its day, or schedule it in your tool for ",
+      "that day."
+    ],
+    "guide.own": [
+      "We make your content; we do not post it. Every post is ",
+      "yours to use as you wish."
+    ],
+    "guide.changes": [
+      "Want another post? Ask for it in your messages: we will ",
+      "make it for you."
+    ],
+    "guide.standin": [
+      "Files whose name ends in -standin hold a labelled ",
+      "stand-in, not a finished picture; ask us to make it ",
+      "again."
+    ],
+    "ui.title": "Your post for {day}",
+    "ui.captionEn": "Caption in English",
+    "ui.captionAr": "Caption in Arabic",
+    "ui.approve": "Approve this post",
+    "ui.change": "Ask for a change",
+    "ui.hint": [
+      "Tell us what to change. Each post has two revision ",
+      "rounds."
+    ],
+    "ui.send": "Send the change",
+    "ui.standIn": [
+      "This picture is a placeholder; the final one is made ",
+      "for you."
+    ],
+    "ui.waiting": "Waiting for you",
+    "ui.approved": "Approved",
+    "ui.revising": "Being changed",
+    "ui.held": "Being polished",
+    "ui.open": "Open the post",
+    "ui.done": "Thank you. We have it.",
+    "ui.noPicture": "Picture",
+    "labels.piece": "Your post",
+    "labels.notice": "Your order"
+  },
+  "ar": {
+    "lines.intake": [
+      "أخبرنا عن نشاطك التجاري وما تريد نشره. نعرض عليك ملخص ",
+      "طلبك قبل البدء بأي عمل."
+    ],
+    "lines.payment": [
+      "تم تأكيد طلبك. ادفع ثمن باقة المحتوى لنبدأ: تصلك أولى ",
+      "منشوراتك بعد دقائق من الدفع."
+    ],
+    "lines.making": [
+      "وصلنا الدفع. نكتب ونصمم الآن أولى منشوراتك وعددها ",
+      "{count}، بالإنجليزية والعربية."
+    ],
+    "lines.preview": [
+      "منشورك ليوم {day} على {platform} جاهز. سجّل الدخول ",
+      "لاعتماده أو لإخبارنا بما تريد تغييره. المنشور الذي لا ",
+      "يصلنا ردٌّ عليه خلال {hours} ساعة نعتمده نيابةً عنك."
+    ],
+    "lines.reminder": [
+      "تذكير: منشورك ليوم {day} على {platform} بانتظارك. إن لم ",
+      "يصلنا ردّ فسنعتمده نيابةً عنك بعد {left} ساعة."
+    ],
+    "lines.silence": [
+      "لم يصلنا ردّ خلال {hours} ساعة، فاعتمدنا منشورك ليوم ",
+      "{day} على {platform} كما هو متفق عليه."
+    ],
+    "lines.revising": [
+      "شكرًا لك. نعدّل الآن منشورك ليوم {day} على {platform} ",
+      "كما طلبت. هذه إحدى جولتَي التعديل المشمولتين لهذا ",
+      "المنشور."
+    ],
+    "lines.revised": [
+      "منشورك المعدَّل ليوم {day} على {platform} جاهز. سجّل ",
+      "الدخول لاعتماده. إن لم يصلنا ردّ فسنعتمده نيابةً عنك ",
+      "بعد {hours} ساعة."
+    ],
+    "lines.revision-used": [
+      "استُخدمت جولتا التعديل المشمولتان على هذا المنشور. ",
+      "يسعدنا أن نصنع لك منشورًا جديدًا بدلًا منه."
+    ],
+    "lines.delivery": [
+      "اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. ",
+      "تضم كل منشور وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. ",
+      "نحن نصنع المحتوى ولا ننشره."
+    ],
+    "lines.done": "اكتمل طلب المحتوى الخاص بك. شكرًا لك.",
+    "lines.hold": [
+      "نصقل منشورك ليوم {day} على {platform} قبل أن تراه. ",
+      "سيصلك قريبًا."
+    ],
+    "lines.busy-revising": [
+      "نعدّل بالفعل منشورك ليوم {day} على {platform}، ووصلتنا ",
+      "رسالتك الثانية بعد بدء التعديل. حين تصلك النسخة الجديدة ",
+      "يمكنك اعتمادها أو إخبارنا بما تريد تغييره أيضًا."
+    ],
+    "lines.busy-approved": [
+      "تم اعتماد منشورك ليوم {day} على {platform} بالفعل. لا ",
+      "يلزمك أي شيء آخر بشأنه."
+    ],
+    "guide.title": "كيف تستخدم باقة المحتوى",
+    "guide.inside": "محتويات الباقة",
+    "guide.folders": [
+      "مجلد لكل منشور باسم يومه وشبكته. يضم كل مجلد النص ",
+      "بالإنجليزية (caption-en.txt) وبالعربية (caption-ar.txt) ",
+      "والصور."
+    ],
+    "guide.schedule": [
+      "schedule.csv: كل منشور مع يومه وشبكته ومجلده والنصّين، ",
+      "لتحميله في أي أداة جدولة تستخدمها."
+    ],
+    "guide.steps_title": "لاستخدام منشور",
+    "guide.step1": [
+      "1. افتح مجلد المنشور وانسخ النص باللغة التي تريد النشر ",
+      "بها."
+    ],
+    "guide.step2": [
+      "2. ارفع الصور من المجلد نفسه بحسب ترتيب أسمائها."
+    ],
+    "guide.step3": [
+      "3. انشر المنشور في يومه، أو جدوله في أداتك لذلك اليوم."
+    ],
+    "guide.own": [
+      "نحن نصنع المحتوى ولا ننشره. كل منشور ملك لك تستخدمه كما ",
+      "تشاء."
+    ],
+    "guide.changes": [
+      "تريد منشورًا آخر؟ اطلبه من صفحة الرسائل وسنصنعه لك."
+    ],
+    "guide.standin": [
+      "الملفات التي ينتهي اسمها بالرمز standin- صورة مؤقتة ",
+      "معلَّمة لا صورة نهائية؛ اطلب منا صنعها من جديد."
+    ],
+    "ui.title": "منشورك ليوم {day}",
+    "ui.captionEn": "النص بالإنجليزية",
+    "ui.captionAr": "النص بالعربية",
+    "ui.approve": "اعتمد هذا المنشور",
+    "ui.change": "اطلب تغييرًا",
+    "ui.hint": [
+      "أخبرنا بما تريد تغييره. لكل منشور جولتا تعديل."
+    ],
+    "ui.send": "أرسل التعديل",
+    "ui.standIn": [
+      "هذه الصورة مؤقتة؛ تُصنع لك الصورة النهائية."
+    ],
+    "ui.waiting": "بانتظارك",
+    "ui.approved": "معتمد",
+    "ui.revising": "قيد التعديل",
+    "ui.held": "قيد الصقل",
+    "ui.open": "افتح المنشور",
+    "ui.done": "شكرًا لك. وصلنا ردّك.",
+    "ui.noPicture": "الصورة",
+    "labels.piece": "منشورك",
+    "labels.notice": "طلبك"
+  }
+}

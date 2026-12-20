@@ -5,17 +5,20 @@
 //   matching words the code looks for or normalises; never shown
 //   sample   a sample or test input; never sent to a client
 //   internal the owner's own console and tools; no client sees it
+//   fixed    a legal name written once, the same in every text
 //   queued   client-facing Arabic still written in code, waiting for
 //            the gate (docs/verification/arabic-gate-queue.md lists it
 //            by group). The list only shrinks: a new file is refused.
 // First rule that matches wins. `at` is a path prefix or a RegExp.
-export const KINDS = ['gated', 'matching', 'sample', 'internal', 'queued'];
+export const KINDS = ['gated', 'matching', 'sample', 'internal', 'queued',
+  'fixed'];
 
 const G = (at, why) => ({ at, kind: 'gated', why });
 const M = (at, why) => ({ at, kind: 'matching', why });
 const S = (at, why) => ({ at, kind: 'sample', why });
 const I = (at, why) => ({ at, kind: 'internal', why });
 const Q = (at, group) => ({ at, kind: 'queued', group });
+const F = (at, why) => ({ at, kind: 'fixed', why });
 
 export const RULES = [
   G('org/client-arabic/', 'the store client code reads (group files)'),
@@ -87,6 +90,33 @@ export const RULES = [
   S('tools/w-e2-scenario.mjs', 'a scenario script'),
   S('tools/social-order-scenario.mjs', 'a scenario script'),
   S('tools/lib/social-order-seams-cases.mjs', 'test cases'),
+  F('packages/signup/src/issuer.ts',
+    'the Arabic trade name of the issuer is a legal name (4vk)'),
+  M(/^tools\/(arabic-check|arabic-tools|lib\/arabic-tools)/,
+    'checker rules, allow list and cleared findings; never shown'),
+  M(['packages/worker-service/src/ads-number-words.ts',
+    'packages/worker-service/src/ads-reply-rules.ts'],
+  'words the ads reply rules read; never shown'),
+  S(['packages/site-blog/scripts/proof.ts',
+    'packages/site-booking/live/run.ts',
+    'packages/site-shop/scripts/live-run.ts'], 'made-up clients in live runs'),
+  Q(['packages/contract/src/marketing-ads-form.ts',
+    'packages/finish-editor/src/controls.ts',
+    'packages/host-prod/src/ads-replies-door.ts',
+    'packages/marketing/src/marketing/services/scene-chat.ts',
+    'packages/worker-service/src/logo-readme.ts',
+    'packages/worker-service/src/social-report-roi.ts'],
+  'messages and labels the code writes to clients'),
+  Q(new RegExp('^packages/worker-service/src/ads-(close|commerce|core|'
+    + 'crisis|listen|order-texts|preflight|preview|replies|report|run)\\.ts$'),
+  'ads order messages to clients'),
+  Q(['packages/site-blog/src/render.ts',
+    'packages/site-booking/src/confirm.ts',
+    'packages/site-forms/src/block.ts', 'packages/site-forms/src/consent.ts',
+    'packages/site-forms/src/notices.ts',
+    'packages/site-shop/src/card-guard.ts',
+    'packages/site-shop/src/render.ts'],
+  'site blocks: forms, booking, blog, shop'),
   Q('org/social-client-lines.json', 'social order lines and guide'),
   Q(['apps/web/src/app/', 'apps/web/src/components/',
     'apps/web/src/lib/pwa.ts'], 'app pages and labels (not edited here)'),

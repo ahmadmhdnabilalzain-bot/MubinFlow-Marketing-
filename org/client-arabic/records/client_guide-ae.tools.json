@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:guide-ae",
  "textHash": [
-  "07778bd53d6dbbca5a8dbbe3389b480ba10cb43626110213c8a2",
-  "28cd2384fdb9"
+  "416a7160d822e26b212b24be491bd913b451e69a4128a151b117",
+  "135971942302"
  ],
  "lines": [
   {
@@ -20,8 +20,8 @@
    "ar": [
     "تُشترى الأسماء المنتهية باللاحقة `.ae` عبر شركات ",
     "تسجيل معتمدة لدى سجل النطاقات في دولة الإمارات. ",
-    "والخطوات واحدة أيًا كانت شركة التسجيل المعتمدة التي ",
-    "تستخدمها."
+    "والخطوات واحدة أيًّا كانت شركة التسجيل المعتمدة ",
+    "التي تستخدمها."
    ],
    "en": [
     "Names ending in `.ae` are bought through registrars ",
@@ -36,8 +36,8 @@
     "فتنشر الهيئة العامة لتنظيم قطاع الاتصالات والحكومة ",
     "الرقمية (TDRA) قائمة بالشركات المعتمدة في صفحات ",
     "`aeDA`. وتُظهر القائمة الإماراتية التي قرأناها (آخر ",
-    "تحديث 20/08/2025) du وEtisalat وBUZINESSWARE وGate ",
-    "Hills وHost Arabia وAEserver، وفيها تبويبات أخرى ",
+    "تحديث 20/08/2025) du، Etisalat، BUZINESSWARE، Gate ",
+    "Hills، Host Arabia، AEserver، وفيها تبويبات أخرى ",
     "لحماة العلامات التجارية والشركات الدولية. والقائمة ",
     "ليست توصية."
    ],
@@ -68,7 +68,7 @@
     "افتح اسم نطاقك `.ae` وابحث عن موضع تعديل سجلات DNS ",
     "الخاصة به. ويتوقف ذلك على الجهة التي تشير إليها ",
     "خوادم الأسماء: أداة `DNS Management` لدى شركة ",
-    "التسجيل، أو `Zone Editor` في cPanel لدى جهة ",
+    "التسجيل، أو «Zone Editor» في cPanel لدى جهة ",
     "الاستضافة، أو مزوّد آخر مثل Cloudflare."
    ],
    "en": [
@@ -106,8 +106,9 @@
   {
    "id": "client.guide-ae.s6",
    "ar": [
-    "انتظر؛ ففي شركة تسجيل واحدة قرأنا صفحة المساعدة ",
-    "الخاصة بها تسري التغييرات عادةً خلال ساعتين تقريبًا."
+    "انتظر قليلًا؛ فقد ذكرت صفحة المساعدة لدى إحدى شركات ",
+    "التسجيل التي اطلعنا عليها أن التغييرات تسري عادةً ",
+    "خلال ساعتين تقريبًا."
    ],
    "en": [
     "Wait. At one registrar whose help page we read, ",
@@ -134,7 +135,7 @@
    "ar": [
     "لكل شركة تسجيل شاشاتها الخاصة. فإن لم تكن شركتك ",
     "مذكورة هنا فابحث عن `DNS` أو `DNS Management` أو ",
-    "`Zone Editor` في إعدادات اسم النطاق."
+    "«Zone Editor» في إعدادات اسم النطاق."
    ],
    "en": [
     "Each registrar has its own screens. If yours is not ",
@@ -155,7 +156,7 @@
    "tool": "languagetool",
    "version": "LanguageTool 6.6",
    "ran": true,
-   "findings": 10
+   "findings": 6
   },
   {
    "tool": "camel",
@@ -187,41 +188,6 @@
   },
   {
    "tool": "languagetool",
-   "line": "client.guide-ae.s1",
-   "excerpt": "وEtisalat",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "clearedBecause": "a Latin name or loan word, not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-ae.s1",
-   "excerpt": "وBUZINESSWARE",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "clearedBecause": "a Latin name or loan word, not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-ae.s1",
-   "excerpt": "وGate",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "clearedBecause": "a Latin name or loan word, not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-ae.s1",
-   "excerpt": "وHost",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "clearedBecause": "a Latin name or loan word, not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-ae.s1",
-   "excerpt": "وAEserver",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "clearedBecause": "a Latin name or loan word, not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
    "line": "client.guide-ae.s2",
    "excerpt": "نطاقاتك",
    "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
@@ -234,6 +200,14 @@
    "excerpt": "بالقيم التي",
    "message": "gender_0010_alladhi: هل تقصد \"بالقيم الذي\"?",
    "fix": "بالقيم الذي",
+   "clearedBecause": "correct: التي follows a non-human plural"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-ae.s6",
+   "excerpt": "التسجيل التي",
+   "message": "gender_0010_alladhi: هل تقصد \"التسجيل الذي\"?",
+   "fix": "التسجيل الذي",
    "clearedBecause": "correct: التي follows a non-human plural"
   },
   {

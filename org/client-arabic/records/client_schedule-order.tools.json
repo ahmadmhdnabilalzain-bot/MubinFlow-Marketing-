@@ -1,0 +1,229 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:schedule-order",
+ "textHash": [
+  "9f15825bb8d9a8981586a26bfb5a79ae7874b2667260c3cc4b8d",
+  "2c0c68768bf4"
+ ],
+ "lines": [
+  {
+   "id": "client.schedule-order.calendarReady",
+   "ar": [
+    "جدول النشر جاهز: {n} منشورات، أولها بتاريخ {first}. ",
+    "لا يُنشر أي منها إلا بعد موافقتكم."
+   ],
+   "en": [
+    "Your posting calendar is ready: {n} posts, the ",
+    "first on {first}. Each one goes out only after you ",
+    "approve it."
+   ]
+  },
+  {
+   "id": "client.schedule-order.campaignAsk",
+   "ar": [
+    "نقترح الترويج لمنشور واحد لمدة {days} أيام بمبلغ ",
+    "{aed} درهمًا يوميًا من حسابكم الإعلاني. لن يُصرف ",
+    "شيء قبل موافقتكم."
+   ],
+   "en": [
+    "We suggest boosting one post for {days} days at AED ",
+    "{aed} a day, from your own ad account. Nothing is ",
+    "spent until you approve it."
+   ]
+  },
+  {
+   "id": "client.schedule-order.campaignNear",
+   "ar": [
+    "استهلكت حملتكم {spent} درهمًا من أصل {total} درهمًا ",
+    "وافقتم عليها. ستتوقف عند المبلغ كاملًا."
+   ],
+   "en": [
+    "Your campaign has used AED {spent} of the AED ",
+    "{total} you approved. It stops at the full amount."
+   ]
+  },
+  {
+   "id": "client.schedule-order.campaignStopped",
+   "ar": [
+    "بلغت حملتكم {total} درهمًا التي وافقتم عليها وتم ",
+    "إيقافها."
+   ],
+   "en": [
+    "Your campaign reached the AED {total} you approved ",
+    "and was paused."
+   ]
+  },
+  {
+   "id": "client.schedule-order.held",
+   "ar": "لم يُرسل المنشور \"{id}\": {why}. نعمل على إصلاحه.",
+   "en": [
+    "The post \"{id}\" was not sent: {why}. We are fixing ",
+    "it."
+   ]
+  },
+  {
+   "id": "client.schedule-order.linkAccounts",
+   "ar": [
+    "للبدء، اربطوا حساباتكم الخاصة بنقرة واحدة لكل حساب: ",
+    "{links}. نطلب فقط صلاحية النشر."
+   ],
+   "en": [
+    "To start, link your own accounts with one tap each: ",
+    "{links}. We only ask for the right to post."
+   ]
+  },
+  {
+   "id": "client.schedule-order.paidAndStarting",
+   "ar": [
+    "وصلنا دفعكم. نجهّز الآن جدول النشر وسنطلب منكم ربط ",
+    "حساباتكم."
+   ],
+   "en": [
+    "Your payment is received. We are setting up your ",
+    "posting calendar now and will ask you to link your ",
+    "accounts."
+   ]
+  },
+  {
+   "id": "client.schedule-order.paidAndWaiting",
+   "ar": [
+    "وصلنا دفعكم. تبدأ خدمة الجدولة فور جاهزية الاتصال ",
+    "بحساباتكم، وسنخبركم."
+   ],
+   "en": [
+    "Your payment is received. Your scheduling service ",
+    "starts as soon as the connection to your accounts ",
+    "is ready; we will tell you."
+   ]
+  },
+  {
+   "id": "client.schedule-order.payFirst",
+   "ar": [
+    "تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء قبل ",
+    "ذلك."
+   ],
+   "en": [
+    "Your scheduling service starts once the payment is ",
+    "made. Nothing is posted before then."
+   ]
+  },
+  {
+   "id": "client.schedule-order.posted",
+   "ar": [
+    "المنشور \"{id}\" مجدول في {when} (بتوقيت الخليج) على ",
+    "حسابكم."
+   ],
+   "en": [
+    "The post \"{id}\" is scheduled for {when} (Gulf time) ",
+    "on your own account."
+   ]
+  },
+  {
+   "id": "client.schedule-order.report",
+   "ar": [
+    "تقريركم عن الفترة من {from} إلى {to}: {posts} ",
+    "منشورات، الوصول {reach}، {engagements} تفاعلًا؛ ",
+    "تغيّر الوصول بنسبة {reachChange} بالمئة مقارنة ",
+    "بالفترة التي سبقت بدايتنا."
+   ],
+   "en": [
+    "Your report for {from} to {to}: {posts} posts, ",
+    "reach {reach}, {engagements} engagements; reach ",
+    "changed by {reachChange} per cent against the ",
+    "period before we started."
+   ]
+  },
+  {
+   "id": "client.schedule-order.silenceReminder",
+   "ar": [
+    "المنشور \"{id}\" بانتظاركم. إن لم نسمع منكم قبل {by} ",
+    "سيُنشر كما هو. ادخلوا للموافقة أو لطلب تعديل."
+   ],
+   "en": [
+    "The post \"{id}\" waits for you. If we hear nothing ",
+    "by {by} it goes out as approved. Sign in to approve ",
+    "it or ask for a change."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 4
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 1
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.schedule-order.calendarReady",
+   "excerpt": "جاهز",
+   "message": [
+    "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+    "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+    "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+    "أي ذو جهاز"
+   ],
+   "fix": "مُعدّ",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.schedule-order.campaignAsk",
+   "excerpt": "واحد لمدة",
+   "message": [
+    "syntax_1492_L_modda_1: التعبير بالظرفية \"ساعتين، ",
+    "ثلاث ساعات\" هو المراد، وليس بالجار والمجرور\" اللام ",
+    "تحذف فلا ضرورة لها، قبل الظرف : \"واحد مدة\""
+   ],
+   "fix": "واحد مدة",
+   "clearedBecause": "misfire: a date phrase (ليوم), not a duration"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.schedule-order.campaignStopped",
+   "excerpt": "درهمًا التي",
+   "message": "gender_0010_alladhi: هل تقصد \"درهمًا الذي\"?",
+   "fix": "درهمًا الذي",
+   "clearedBecause": "correct: التي follows a non-human plural"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.schedule-order.report",
+   "excerpt": "الفترة",
+   "message": [
+    "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",
+    "والسكون وانكسار الحدة والنشاط، وتطلق على ما بين ",
+    "نبيين"
+   ],
+   "fix": "المدّة",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "camel",
+   "line": "client.schedule-order.linkAccounts",
+   "excerpt": "اربطوا",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  }
+ ]
+}
