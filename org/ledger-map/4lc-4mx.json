@@ -1912,8 +1912,11 @@
  {
   "id": "4tl",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: HorizonX bar, element library, old verdicts void"
+  "grade": "partial",
+  "evidence": [
+   "tools/element-library.test.mjs",
+   "tools/effects-void.test.mjs"
+  ],
+  "why": "Catalogue and six checks enforced; no element passes yet."
  }
 ]
