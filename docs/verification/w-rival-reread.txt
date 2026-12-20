@@ -1,0 +1,74 @@
+Rival re-read, 2026-12-20 (public pages only, tools/web.mjs read; facts only)
+
+2026-12-20 403 https://looka.com
+2026-12-20 200 https://brandmark.io
+2026-12-20 200 https://www.brandcrowd.com
+2026-12-20 200 https://blinq.me
+2026-12-20 200 https://www.hihello.com
+2026-12-20 403 https://skyne.com
+2026-12-20 200 https://www.marrow.red
+2026-12-20 200 https://vowels.ae
+2026-12-20 200 https://www.aimstyle.com
+2026-12-20 200 https://seosherpa.com/services/
+2026-12-20 200 https://www.ayrank.com/
+2026-12-20 200 https://digitalgravity.ae/services/
+2026-12-20 200 https://seotechexperts.ae/seo-audit
+2026-12-20 200 https://mutant.ae/insights/how-to-rank-in-chatgpt
+2026-12-20 200 https://feedbird.com
+2026-12-20 200 https://mixbloom.com
+2026-12-20 200 https://lyfemarketing.com
+2026-12-20 200 https://99dollarsocial.com
+2026-12-20 200 https://superside.com
+2026-12-20 200 https://vaynermedia.com
+2026-12-20 200 https://wearesocial.com
+2026-12-20 200 https://jellyfish.com
+2026-12-20 200 https://monks.com
+2026-12-20 200 https://whalar.com
+2026-12-20 200 https://viralnation.com
+2026-12-20 200 https://ignitesocialmedia.com
+2026-12-20 200 https://ogilvy.com
+2026-12-20 200 https://edelman.com
+2026-12-20 200 https://wearesocial.com/us/
+2026-12-20 200 https://horizonx.so
+2026-12-20 200 https://www.unicorn.studio
+2026-12-20 200 https://lusion.co
+2026-12-20 200 https://www.igloo.inc
+2026-12-20 200 https://shaders.paper.design
+2026-12-20 200 https://reactbits.dev
+2026-12-20 200 https://ui.aceternity.com
+2026-12-20 200 https://obys.agency
+2026-12-20 200 https://www.apple.com/siri/
+2026-12-20 200 https://overrrides.com
+2026-12-20 403 https://lovable.dev
+2026-12-20 200 https://www.figma.com/sites/
+2026-12-20 200 https://www.wix.com
+2026-12-20 pricing/support page tried https://brandmark.io/pricing/
+2026-12-20 pricing/support page tried https://www.brandcrowd.com/pricing
+2026-12-20 pricing/support page tried https://feedbird.com/pricing/
+2026-12-20 pricing/support page tried https://www.99dollarsocial.com/pricing
+2026-12-20 pricing/support page tried https://looka.com/pricing
+2026-12-20 pricing/support page tried https://www.mixbloom.com/pricing
+2026-12-20 pricing/support page tried https://www.wix.com/plans
+2026-12-20 pricing/support page tried https://www.figma.com/pricing/
+2026-12-20 pricing/support page tried https://vowels.ae/pricing
+2026-12-20 pricing/support page tried https://www.hihello.com/pricing
+2026-12-20 pricing/support page tried https://blinq.me/pricing
+2026-12-20 pricing/support page tried https://www.ayrank.com/pricing
+2026-12-20 pricing/support page tried https://www.unicorn.studio/pricing
+2026-12-20 pricing/support page tried https://lovable.dev/pricing
+2026-12-20 pricing/support page tried https://help.figma.com/hc/en-us/articles/45691199003799
+
+Not read (bot check or no text; nothing bypassed):
+looka.com 403 (also render-text: security check), skyne.com 403 (blocked)
+lovable.dev home 403 (pricing page read), igloo.inc (graphics only, name only)
+404 on read: brandcrowd /pricing, vowels.ae /pricing, ayrank /pricing
+
+UAE: only these showed a UAE base on the page read: marrow.red, vowels.ae,
+aimstyle.com, digitalgravity.ae, seotechexperts.ae, mutant.ae. All other rivals
+show no UAE service on the page read; rows say so. None removed (tests need them).
+
+logo: rows 63, read+dated 63, still open/building 39, price rows open 9
+seo-geo: rows 35, read+dated 35, still open/building 27, price rows open 5
+social-campaigns: rows 142, read+dated 142, still open/building 136, price rows open 14
+social-content: rows 98, read+dated 98, still open/building 98, price rows open 14
+website: rows 145, read+dated 145, still open/building 137, price rows open 13
