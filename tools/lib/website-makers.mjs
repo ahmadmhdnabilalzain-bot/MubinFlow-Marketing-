@@ -17,6 +17,8 @@ import { imageSeam } from './preview-run.mjs';
 import { wordmarkFile, wordmarkPng } from './preview-image.mjs';
 import { withUsage } from './usage.mjs';
 import { dirOf, uae } from './make-util.mjs';
+import { floorMaker } from './floor-preflight.mjs';
+import { buildMaker } from './website-build-maker.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -34,9 +36,6 @@ const BRIEF = {
 export const PICTURE_MAKERS = Object.keys(BRIEF);
 export const GAPS = {
   'website-motion': 'motion needs Gemini, which has no key here',
-  'website-build': 'the web-developer toolchain is not wired to a maker',
-  'floor-guidelines': 'the live run is far above the test cap (Opus '
-    + 'checker over the whole floor study)',
 };
 
 /** The picked concept (or the first) of the filed concept document. */
@@ -101,6 +100,10 @@ function pictureMaker(step, deps) {
 export function makersFor(deps = {}) {
   const out = {};
   for (const s of PICTURE_MAKERS) out[s] = pictureMaker(s, deps);
+  out['website-build'] = buildMaker(deps);
+  out['floor-guidelines'] = floorMaker({ live: deps.live,
+    capUsd: deps.floorCapUsd, ...(deps.floorRun ? { run: deps.floorRun }
+      : {}) });
   for (const [s, why] of Object.entries(GAPS)) {
     out[s] = async () => ({ ok: false, code: 'not-connected',
       message: `${s}: dry, a named gap: ${why}` });
