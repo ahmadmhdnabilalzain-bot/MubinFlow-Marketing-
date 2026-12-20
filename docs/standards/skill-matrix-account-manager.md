@@ -26,7 +26,7 @@ Re-marked in round 49 (audit): the engine suite (129 files, 2568
 tests) and the marketing suite (146 files, 1760 tests) were run and
 passed. Each row was read against its pass line, not only its tests.
 Ledger 4er stands: no person is in the loop, so a "reader" is the
-automated reader panel and a "person" is the owner.
+automated Arabic gate (4me) and a "person" is the owner.
 
 ## Summary of state
 
@@ -194,7 +194,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   terms, numerals and direction right, not a translation.
 - Proof task: write the same memo in both languages and have the
   `gulf-reader` pack mark both.
-- Measured by: the reader panel (`packages/reader-panel`); engine
+- Measured by: the Arabic gate (4me) (`packages/reader-panel`); engine
   Arabic copy tests.
 - Pass line: reader accepts both with no change; copy tests find no
   direction, numeral or term fault.
@@ -205,7 +205,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   packages/arabic-check/tests/check.test.ts
 - Taught in: the fixed shape and both-language rules in `bilingual-memo.md`;
   culture and numerals in `uae.md`.
-- Gap: faults are detected by code (run, pass); the reader panel
+- Gap: faults are detected by code (run, pass); the Arabic gate (4me)
   passes on recorded answers (15 tests) and the machine Arabic checks
   run keyless (32 pass, 20 skipped: browser and OCR). No memo is
   drafted by the agent and read live; that waits for the key (4er).

@@ -23,7 +23,7 @@ Tools named here:
 - **gulf calendar** (`packages/engine/src/marketing/gulf-calendar-*.ts`):
   Ramadan and Eid dates and the consumer window.
 - **brief routes and review** (`brief-routes.ts`, `brief-review.ts`).
-- **A reader panel**: three automated readers that did not make the
+- **The Arabic gate (4me)**: three automated readers that did not make the
   work, scoring on the pack's sheets. No tool; the proof names it.
 
 The agent counts as built only when every row has passed and the owner
@@ -80,7 +80,7 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
   reason, a risk and the line that would kill it.
 - Proof task: write three routes for the sahaab brief and rank them
   against the proposition.
-- Measured by: the routes sheet; a reader panel of three.
+- Measured by: the routes sheet; the Arabic gate (4me) of three.
 - Pass line: all three readers name each route's idea from its one
   line; no two ideas share a mechanism; each route cites a brief line.
   Reference: D&AD jury method of judging an idea before its execution.
@@ -101,7 +101,7 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
   carries it across formats without changing meaning.
 - Proof task: write the idea for a fixture client and test it by
   swapping in a rival's name.
-- Measured by: the swap test and a reader panel.
+- Measured by: the swap test and the Arabic gate (4me).
 - Pass line: with the rival's name the idea fails for 3 of 3 readers;
   with the client's name it holds. Reference: Ehrenberg-Bass distinctive
   assets method (Romaniuk), technique only.
@@ -144,7 +144,7 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
   light, lens, palette and grain, and rejects off-look frames.
 - Proof task: direct six frames for one campaign and reject any that
   break the look.
-- Measured by: the picture checks in packages/finish and a reader panel.
+- Measured by: the picture checks in packages/finish and the Arabic gate (4me).
 - Pass line: the six frames sit within one stated grade range; three of
   three readers call them one campaign. Reference: a published
   agency campaign case, read for technique.
@@ -211,7 +211,7 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
   repeats, what flexes, and a rule for every new piece.
 - Proof task: build the system for the daleel campaign across six
   formats and add a seventh from the rules alone.
-- Measured by: a reader panel and the pre-hand-off checklist.
+- Measured by: the Arabic gate (4me) and the pre-hand-off checklist.
 - Pass line: the seventh piece, made by a second person from the rules
   alone, is called one of the set by 3 of 3 readers.
   Reference: the Cannes Lions integrated campaign shortlist, technique.

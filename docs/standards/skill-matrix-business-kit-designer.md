@@ -316,7 +316,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
 - Mastery: Every Arabic line in every file is read back, shaped and read for
   meaning by the automated readers, before it is handed on.
 - Proof task: Render each Arabic file page, run arabic-check on it and the
-  reader panel on its lines; list refusals.
+  Arabic gate (4me) on its lines; list refusals.
 - Measured by: arabic-check and reader-panel on the written kit.
 - Pass line: Every Arabic page reads back at 90 percent or more at 32 px; all
   three readers pass each line; none is called checked by a person.
