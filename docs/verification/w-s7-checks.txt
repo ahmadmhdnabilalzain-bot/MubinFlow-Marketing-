@@ -1,0 +1,9 @@
+$ node --test tools/seat-cost.test.mjs tools/seat-work.test.mjs tools/judging-hold.test.mjs tools/reference-consumers.test.mjs tools/ledger-map.test.mjs tools/usage-command.test.mjs tools/arabic-seats.test.mjs tools/leftovers.test.mjs tools/rules-u11.test.mjs tools/claude-only.test.mjs tools/model-door.test.mjs
+not ok 6 - no source calls a Gemini text route outside the allowed list
+# pass 121
+# fail 1
+$ node tools/check-lines.mjs
+line length ok (max 80)
+$ cd packages/worker-service && npx vitest run tests/support-answer.test.ts tests/support-hosts.test.ts
+      Tests  9 passed (9)
+The one failure (no source calls a Gemini text route: tools/lib/ui-bans-media.mjs) also fails on the merged keen tip with my changes stashed.
