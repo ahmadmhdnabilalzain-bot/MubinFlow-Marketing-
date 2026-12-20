@@ -2,10 +2,11 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T15:20Z
+Updated: 2026-12-20T15:25Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
-work runs. Live state is in "Running now" below.
+work runs. Live state is in "Running now" below. Rule 4ux: when load
+average >= cores, a new unit runs as a cloud sub-session.
 
 The owner moved to this account after the old one hit its weekly limit.
 Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
@@ -36,7 +37,8 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   own branch; brief in `docs/briefs/`): FIX-MAP (`claude/fix-map`),
   FIX-GEN-PRICE (`claude/fix-gen-price`), W-SPEND-LOG
   (`claude/w-spend-log`), W-INGEST (`claude/w-ingest`), W-POOL-EXAM
-  (`claude/w-pool-exam`, builds exams; sitting waits for audit 0).
+  (`claude/w-pool-exam`, builds exams; sitting waits for audit 0),
+  W-FRESH (`claude/w-fresh`, check for 4uw and 4ux).
   Merged today: W-PAUD, W-CONTRA, W-STUDY, W-PAUDIT, W-MERGE-SOC,
   FIX-SCOPE-TEXT, W-CACHE, W-LEAN, W-TIDY. FIX-PATH closed, no change.
 - If this account stops: in a new session, fetch the five branches
