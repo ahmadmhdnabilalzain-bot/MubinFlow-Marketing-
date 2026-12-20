@@ -1826,5 +1826,26 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: agents skip guidelines; visual work stops until checker"
+ },
+ {
+  "id": "4ta",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: 150-item logo blacklist, gated and in every logo seat"
+ },
+ {
+  "id": "4tb",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner card bans; gates and standard pending"
+ },
+ {
+  "id": "4tc",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner seo and geo bans; gates and standard pending"
  }
 ]

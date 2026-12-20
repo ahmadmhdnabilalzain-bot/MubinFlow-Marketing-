@@ -1143,5 +1143,40 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4ta",
+  "grade": "missing",
+  "unit": "W-N3",
+  "plan": "logo-bans standard, gates, seat coverage",
+  "files": [
+   "docs/standards/logo-bans.md",
+   "tools/lib/logo-gates.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tb",
+  "grade": "missing",
+  "unit": "W-N4",
+  "plan": "card-bans standard, gates, seat coverage",
+  "files": [
+   "docs/standards/card-bans.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tc",
+  "grade": "missing",
+  "unit": "W-G3",
+  "plan": "seo-geo standard, gates, preflight wiring",
+  "files": [
+   "docs/standards/seo-geo-bans.md",
+   "tools/lib/seo-geo-gates.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
