@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "fps": 25,
+  "frames": 125,
+  "faceFrames": 125,
+  "faceShare": 1,
+  "audio": {
+    "present": true,
+    "peakDb": -5.848055589809771
+  },
+  "mouthSpread": 0.24716249474500596,
+  "correlationAtZero": 0.9761249020667818,
+  "bestOffsetMs": 0.8956762251382672,
+  "bestCorrelation": 0.9761249020667818,
+  "curve": [
+    {
+      "offsetMs": -600,
+      "correlation": 0.17345268176096695
+    },
+    {
+      "offsetMs": -560,
+      "correlation": -0.09632073621779977
+    },
+    {
+      "offsetMs": -520,
+      "correlation": -0.33538475689732183
+    },
+    {
+      "offsetMs": -480,
+      "correlation": -0.38186143433079683
+    },
+    {
+      "offsetMs": -440,
+      "correlation": -0.17234943641137423
+    },
+    {
+      "offsetMs": -400,
+      "correlation": 0.1777576154891187
+    },
+    {
+      "offsetMs": -360,
+      "correlation": 0.4083024816710504
+    },
+    {
+      "offsetMs": -320,
+      "correlation": 0.34656548395295245
+    },
+    {
+      "offsetMs": -280,
+      "correlation": 0.09525943157938307
+    },
+    {
+      "offsetMs": -240,
+      "correlation": -0.15396932616953513
+    },
+    {
+      "offsetMs": -200,
+      "correlation": -0.33483136753751674
+    },
+    {
+      "offsetMs": -160,
+      "correlation": -0.4359493581033162
+    },
+    {
+      "offsetMs": -120,
+      "correlation": -0.4010613500774998
+    },
+    {
+      "offsetMs": -80,
+      "correlation": -0.07586068928745679
+    },
+    {
+      "offsetMs": -40,
+      "correlation": 0.5631689983257053
+    },
+    {
+      "offsetMs": 0,
+      "correlation": 0.9761249020667818
+    },
+    {
+      "offsetMs": 40,
+      "correlation": 0.5985710385397852
+    },
+    {
+      "offsetMs": 80,
+      "correlation": -0.04670905595131184
+    },
+    {
+      "offsetMs": 120,
+      "correlation": -0.39327609028417515
+    },
+    {
+      "offsetMs": 160,
+      "correlation": -0.4394332565281736
+    },
+    {
+      "offsetMs": 200,
+      "correlation": -0.3461546224761051
+    },
+    {
+      "offsetMs": 240,
+      "correlation": -0.1676889607209582
+    },
+    {
+      "offsetMs": 280,
+      "correlation": 0.08658512138086905
+    },
+    {
+      "offsetMs": 320,
+      "correlation": 0.3523857880708828
+    },
+    {
+      "offsetMs": 360,
+      "correlation": 0.43726779430631
+    },
+    {
+      "offsetMs": 400,
+      "correlation": 0.22427453869833006
+    },
+    {
+      "offsetMs": 440,
+      "correlation": -0.1436994942229543
+    },
+    {
+      "offsetMs": 480,
+      "correlation": -0.38240082227951216
+    },
+    {
+      "offsetMs": 520,
+      "correlation": -0.34509945290915145
+    },
+    {
+      "offsetMs": 560,
+      "correlation": -0.11177590829822859
+    },
+    {
+      "offsetMs": 600,
+      "correlation": 0.14828262596339375
+    }
+  ],
+  "file": "lab/cap-map/video-a/va-sync-check/control-aligned.mp4",
+  "verdict": "pass",
+  "reason": "within the working limits: best offset 1 ms, correlation 0.98"
+}

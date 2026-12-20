@@ -1,0 +1,52 @@
+LEDGER 4vy unit va-sync-check (cap map video-a, closes T14), run
+2026-12-20. Real code, real clips, no fal call: spend USD 0.00.
+
+Run: node --import tsx lab/cap-map/video-a/va-sync-check/proof.mts
+(VIDEO_TOOLS_PYTHON = a venv of py/requirements.txt plus
+py/requirements-sync.txt; VIDEO_TOOLS_FACE_MODEL = face_landmarker.task)
+Outputs: lab/cap-map/video-a/va-sync-check/*.json (curve included).
+
+Licence check, before adding: MediaPipe 1.5.0 Apache-2.0; OpenCV
+Apache-2.0; face_landmarker.task (sha256 64184e22...e0bc9ff) is the
+FaceMesh V2 and Blendshape V2 models, whose Google model cards read
+"Licensed under Apache License, Version 2.0". Weights are not in git.
+
+Thresholds (src/sync-check.ts, ours, not tuned on real speakers):
+offset at most 120 ms either way; correlation at the best offset at
+least 0.40; face in at least 50% of frames; mouth spread at least 0.03;
+sound peak above -50 dBFS; at least 1.5 s of film.
+Offset is positive when the sound comes later than the mouth.
+
+=== numbers ===
+clip                     fps frames face  best offset  r(best)  r(0)   verdict
+shot1-speaks (live)       24    97  100%   +507 ms      0.05   -0.17  fail
+shot2-same-face (live)    24    97  100%   +469 ms      0.40   -0.25  fail
+control-aligned           25   125  100%     +1 ms      0.98    0.98  pass
+control-sound-400ms-late  25   125  100%   +401 ms      0.97    0.15  fail
+
+Controls: the lab portrait, cropped, with the lower face pushed down and
+a dark mouth drawn on an uneven syllable pattern; sound is a voiced buzz
+whose loudness follows the same pattern, moved 0 or 400 ms.
+
+=== what the live clips show (numbers only, no judgement) ===
+Mouth opening and sound level, mean per half second:
+shot1-speaks   mouth 0.16 0.18 0.17 0.05 0.07 0.11 0.16 0.17 0.19
+               sound 0.013 0.067 0.075 0.096 0.071 0.072 0.054 0.013 0.007
+shot2-same-face mouth 0.17 0.14 0.18 0.21 0.14 0.05 0.14 0.15 0.16
+               sound 0.016 0.017 0.016 0.013 0.077 0.021 0.012 0.016 0.012
+Both clips are 4 s. In neither does the measured mouth follow the
+sound at any offset within 600 ms at the 0.40 limit. With 97 frames,
+a correlation of 0.4 at the best of 29 offsets can happen by chance.
+
+=== limits ===
+One face (the largest found) is followed; two speakers are not
+separated. Sound energy is the whole 100 Hz to 4 kHz band, so loud
+music or ambience weakens the correlation. Constant frame rate is
+assumed. Clips are measured up to 120 s.
+
+=== checks ===
+Before the change: vitest tests/sync-check.test.ts 8 failed (module
+missing); pytest py/tests/test_sync_check.py collection error.
+After: video-tools vitest 5 files, 30 passed (8 new); pytest 14 passed
+(7 new); tsc --noEmit (both configs) clean; node tools/check-lines.mjs
+ok; node tools/pool.mjs ingest-check ok.
