@@ -32,7 +32,7 @@ export function storeOrderWatch(store: MarketingStore,
   } };
 }
 
-async function rounds(store: MarketingStore, client: string,
+export async function rounds(store: MarketingStore, client: string,
   job: string | undefined) {
   if (!job) return { approved: false, roundsUsed: 0 };
   const r = await store.list(client, "job-adjustment",

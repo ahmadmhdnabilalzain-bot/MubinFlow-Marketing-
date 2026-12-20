@@ -1613,5 +1613,33 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: no domain sales, guidance only"
+ },
+ {
+  "id": "4sa",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: big-tech bar; dark space glass app look"
+ },
+ {
+  "id": "4sb",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Nano Banana imagery, follow the brand"
+ },
+ {
+  "id": "4sc",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: two mock-ups are the minimum app bar"
+ },
+ {
+  "id": "4sd",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: banned UI patterns for every agent"
  }
 ]

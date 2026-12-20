@@ -22,7 +22,7 @@ describe("errors are typed results", () => {
   });
   it("409 when the service refuses a message", async () => {
     const { client } = await signedIn();
-    const r = await client.say("busy");
+    const r = await client.reply("busy");
     expect(r).toMatchObject({ ok: false, error: { kind: "conflict" } });
   });
   it("400 for a body the schema refuses", async () => {
@@ -100,6 +100,14 @@ describe("language", () => {
       }
     }
   });
+  it("switches language for later requests, keeping the sign-in",
+    async () => {
+      const { client, api } = await signedIn({ language: "en" });
+      client.setLanguage("ar");
+      await client.thread();
+      expect(api.seen.at(-1)!.headers.get("accept-language")).toBe("ar");
+      expect(await client.isSignedIn()).toBe(true);
+    });
   it("defaults to English", async () => {
     const { client, api } = setup();
     await client.requestCode("a@b.example");

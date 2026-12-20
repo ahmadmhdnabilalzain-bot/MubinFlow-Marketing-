@@ -24,14 +24,5 @@ export function needsYou(step: string, by: string): Words {
     ar: marketingClientLine("order.needs-you", { step: a.ar, by }).ar };
 }
 
-export const remind = (step: string, n: 1 | 2): Words => {
-  const a = asked(step), k = n === 2 ? "remind-second" : "remind";
-  return {
-    en: marketingClientLine(`order.${k}`, { step: a.en }).en,
-    ar: marketingClientLine(`order.${k}`, { step: a.ar }).ar };
-};
-
-export const parked = (): Words => marketingClientLine("order.parked");
-
 export const finished = (): Words => marketingClientLine("order.finished");
 

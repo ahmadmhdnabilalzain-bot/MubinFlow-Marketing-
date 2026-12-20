@@ -7858,3 +7858,43 @@ The owner's words are in
   to host". Rule: we never sell, register or resell domains, and never
   host (4qt); our help with going live is guidance only: the zip guides
   (4rx) and answers in the chat.
+- **4sa** (2026-12-20) Owner, on the app design: "would 'meta' for
+  example accept this app by their standard of design? if not then
+  you didnt do the right thing. think of me like 'meta' 'apple'
+  'openAI'", and "i am expecting such design for the app or even
+  better 'Smooth 3D UI motion graphics animation, a translucent
+  frosted glass dashboard floating in dark space, glowing holographic
+  data rings smoothly rotating and expanding, subtle camera push-in,
+  iridescent light reflections gliding across metallic edges, 60fps,
+  ultra-clean big tech product reveal style, Octane render.'" Rule:
+  the pass mark for every app screen is that a big-tech design team
+  would ship it unchanged. The app's look is dark space, frosted
+  glass panels, live holographic rings for state, camera push-in on
+  transitions and light gliding on edges, at 60 fps, with a
+  reduced-motion fallback and full Arabic RTL. Owner: "the app
+  visuals and pictures you shared with me earlier are 100% rejected
+  and no where near my vision": every earlier app look and shot is
+  rejected, none is a base.
+- **4sb** (2026-12-20) Owner: "you can generate pictures using nano
+  banana using google api you have and animate them as well. and in
+  terms of my logo and brand identity you have to follow". Rule: app
+  imagery is made with Nano Banana through the Google API and
+  animated; the app follows the MubinFlow logo and brand identity as
+  filed in the mubinflow.ae order (wordmark, ink 10151C and 232B36,
+  slates, paper F4F6F8, never pure white, one yellow F7C948; calm,
+  ultra-luxury, minimal, never loud).
+- **4sc** (2026-12-20) Owner sent two app mock-ups: "at least something
+  like this". Rule: those two are the minimum bar for the client app
+  (kept in the private references repo, ours/app-look-owner/): a dark
+  frosted glass panel floating in dark space, a warm amber rim light
+  and glow, a glowing gold node on the progress track, glass buttons,
+  cards and a glass pill language switch, a floating glass tab bar,
+  quiet light type. The 4sa vision goes further than them.
+- **4sd** (2026-12-20) Owner: "all our agents should have this as a
+  rule: BANNED UI/UX & VISUAL PATTERNS (STRICT ENFORCEMENT)", followed
+  by five lists: layout and containers, colour and lighting,
+  typography and bilingual, iconography, motion and interaction. Rule:
+  the full text is kept word for word in docs/standards/ui-bans.md.
+  Every agent that designs, builds, reviews or judges a screen, site,
+  app or visual works to it, for clients and for us, and every check
+  that can be made by code fails the work that breaks it.

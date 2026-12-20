@@ -11,7 +11,8 @@
 //     accepted. A fact correction (4rl) is not a round, so it does not
 //     move the seven days.
 import {
-  marketingLogIn, marketingOk, type MarketingJobEnv,
+  marketingCloseForSilence, marketingLogIn, marketingOk,
+  type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import type { SchedulerRecords } from "./scheduler";
 import { OWES_WORDS, NOTES } from "./scheduler-words";
@@ -87,11 +88,20 @@ async function closeIfSilent(env: MarketingJobEnv, f: OrderFacts,
     "order-closed", NOTES.closed, "Order closed: 30 days of silence "
     + "after payment, no refund");
   if (!r.ok) return s;
+  if (f.job && !await closeJob(env, client, f.job)) return s;
   await records.put("order-close", `${client}/${f.order}`, { client,
     order: f.order, at, by: SYSTEM, refund: false,
     reason: "30 days without the client after payment" });
   await w.close?.(client, f.order, at);
   return { ...s, closedAt: at };
+}
+
+/** Files the job's close as the system's; closed already is done. */
+async function closeJob(env: MarketingJobEnv, client: string,
+  job: string): Promise<boolean> {
+  const r = await env.store.transaction(client, (tx) =>
+    marketingCloseForSilence(tx, env.now, { client, job, by: SYSTEM }));
+  return r.ok || r.code === "job-closed";
 }
 
 async function askIssue(env: MarketingJobEnv, f: OrderFacts,
