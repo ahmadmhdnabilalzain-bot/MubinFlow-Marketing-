@@ -1,0 +1,37 @@
+instance: No meshes with >=3 parent nodes were found.
+prune: Removed types... Accessor (3)
+instance: No meshes with >=3 parent nodes were found.
+prune: Removed types... Accessor (3)
+instance: Created 1 batches, with 11 total instances.
+product-bottle (desktop) within budget
+  ok   triangles           1248 / 150000
+  ok   drawCalls              3 / 60
+  ok   textureBytes      0.0 KB / 65536.0 KB
+  ok   fileBytes         6.7 KB / 3072.0 KB
+  - dedup, instance repeats, prune, weld
+  - geometry: draco
+  licences:
+  MIT procedural:made-in-code
+
+abstract-sculpture (desktop) within budget
+  ok   triangles          15652 / 150000
+  ok   drawCalls              3 / 60
+  ok   textureBytes      0.0 KB / 65536.0 KB
+  ok   fileBytes        24.4 KB / 3072.0 KB
+  - dedup, instance repeats, prune, weld
+  - geometry: draco
+  licences:
+  MIT procedural:made-in-code
+
+architectural-block (desktop) within budget
+  ok   triangles            156 / 150000
+  ok   drawCalls              3 / 60
+  ok   textureBytes   5461.3 KB / 65536.0 KB
+  ok   fileBytes       363.7 KB / 3072.0 KB
+  - dedup, instance repeats, prune, weld
+  - textures: webp, at most 2048px
+  - geometry: draco
+  licences:
+  MIT procedural:made-in-code
+
+written to /home/user/MubinFlow-Marketing-/lab/cap-map/web-b/assets

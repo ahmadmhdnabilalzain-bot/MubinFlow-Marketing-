@@ -1,0 +1,50 @@
+{
+  "name": "product-bottle",
+  "tier": "desktop",
+  "measure": {
+    "triangles": 1248,
+    "drawCalls": 3,
+    "textureBytes": 0,
+    "fileBytes": 6836
+  },
+  "lines": [
+    {
+      "key": "triangles",
+      "used": 1248,
+      "limit": 150000,
+      "ok": true
+    },
+    {
+      "key": "drawCalls",
+      "used": 3,
+      "limit": 60,
+      "ok": true
+    },
+    {
+      "key": "textureBytes",
+      "used": 0,
+      "limit": 67108864,
+      "ok": true
+    },
+    {
+      "key": "fileBytes",
+      "used": 6836,
+      "limit": 3145728,
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "steps": [
+    "dedup, instance repeats, prune, weld",
+    "geometry: draco"
+  ],
+  "licences": [
+    {
+      "source": "procedural",
+      "id": "made-in-code",
+      "licence": "MIT",
+      "url": "https://github.com/mrdoob/three.js",
+      "file": "(generated)"
+    }
+  ]
+}
