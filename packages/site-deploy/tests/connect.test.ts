@@ -44,11 +44,12 @@ describe("the connect path of each answer", () => {
     expect(p.hostType).toBeNull();
     expect(p.asks.every((a) => a.via === "client-hand")).toBe(true);
   });
-  it("none yet: the client buys, we give steps and never buy", () => {
+  it("4qt: none yet is a zip, we never host and never buy", () => {
     const p = connectPath(ans({ host: "none-yet" }));
-    expect(p.clientBuys).toBe(true);
-    expect(p.clientSteps.join(" ")).toContain("never buy");
-    expect(p.asks.every((a) => a.via === "client-hand")).toBe(true);
+    expect(p.zip).toBe(true);
+    expect(p.zipSteps.join(" ")).toContain("never host");
+    expect(p.zipSteps.join(" ")).toContain("zip");
+    expect(p.asks).toEqual([]);
     expect(p.hostType).toBeNull();
   });
   it("never asks for more than the path needs", () => {

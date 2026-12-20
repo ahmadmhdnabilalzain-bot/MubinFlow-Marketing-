@@ -90,7 +90,8 @@ const LAUNCH: [MarketingCollection, string][] = [
   ["job-approval", "approvals"], ["job-live-check", "live-checks"],
   ["job-site-bar", "site-bars"],
   ["job-grant", "grants"], ["job-dns-change", "dns-changes"],
-  ["job-floor", "floor"]];
+  ["job-floor", "floor"], ["job-delivery", "deliveries"],
+  ["client-followup", "follow-ups"], ["client-message", "messages"]];
 
 /** The hosting, adjustment, approval and live-check records of a
  * job (LEDGER 4lo), one file each and only when there are some. */

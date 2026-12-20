@@ -256,8 +256,6 @@ when cost passes half the price, as 4hj does for the packages.
   The earlier 4ho split (2,500 + 800 + 1,000, bundle 4,300) is replaced.
 - Search: no set-up fee (4ho). Set-up costs once, uncharged: search AED
   197, scheduling 32, ads with replies 63.
-- Hosting (4hs): only if the agency hosts, AED 500 a year on the lean
-  plan (Workers Paid, AED 18 a month): cost AED 220 a year, margin AED
-  280 (56%), no flag. A site that needs the Pro plan costs about AED
-  1,102 a year: quoted on its own line, never sold at AED 500. The
-  domain is the client's cost. See section 6a for the sources.
+- Hosting (4hs) is withdrawn: we never host a client's site (4qt).
+  No hosting is sold, quoted or costed as ours; the domain and the host
+  are the client's own. Section 6a keeps the old figures as history.

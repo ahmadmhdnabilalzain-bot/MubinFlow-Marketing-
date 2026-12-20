@@ -21,9 +21,9 @@ optimisation, being named and cited in AI answers) 1,500 a period;
 scheduling 800 a period; paid ads management 3,000 a period with the
 daily comment and DM replies included (ad spend apart, 4hn); logo
 package (logo, three card drafts, company stamp) 1,500 once; website
-2,000 once; Cloudflare hosting AED 500 a year on the lean plan when the
-agency hosts (4hs), Pro quoted apart; an extra business-card name AED
-10 (4hz). Email and WhatsApp marketing are not offered.
+2,000 once; an extra business-card name AED 10 (4hz). There is no
+hosting line: we never host a client's site (4qt), so 4hs is
+withdrawn. Email and WhatsApp marketing are not offered.
 
 Cost is still worked out, never to set a price: it is shown with the
 margin (AED and %) and a cost over half the price is flagged to the

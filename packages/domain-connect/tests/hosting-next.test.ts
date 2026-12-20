@@ -58,12 +58,12 @@ describe("after the client names the provider", () => {
     expect(r.next.route?.method).toBe("scoped-token");
     expect(r.next.route?.url).toContain("dash.cloudflare.com");
   });
-  it("none yet gives the buy steps, not a connect step", async () => {
+  it("none yet gives the zip, not a connect step", async () => {
     const w = await world();
     const r = await marketingHostingNext(w.env, C, w.job, client,
       { host: "none-yet", registrar: "", dnsHolder: "unknown" },
       deps("godaddy"));
-    expect(r.ok && r.next.kind).toBe("buy");
+    expect(r.ok && r.next.kind).toBe("zip");
   });
   it("a provider that cannot be read still gets the guide", async () => {
     const w = await world();
@@ -106,5 +106,25 @@ describe("after the client names the provider", () => {
       { host: "cloudflare", registrar: "Cloudflare",
         dnsHolder: "cloudflare" }, deps("cloudflare"));
     expect(r.ok).toBe(false);
+  });
+});
+
+describe("4qt: the link-up after a zip hand-over", () => {
+  it("4qt: naming a host from the record shows the guide and closes "
+    + "the no-host follow-up", async () => {
+    const w = await world();
+    const id = `${w.job}/no-host-yet`;
+    await w.store.create(C, "client-followup", { id, client: C,
+      jobNumber: w.job, kind: "no-host-yet", state: "open",
+      raisedAt: NOW.toISOString(), reminders: [{ afterDays: 30,
+        dueAt: NOW.toISOString() }] });
+    const f = fixture("cloudflare");
+    const r = await marketingHostingNext(w.env, C, w.job, client,
+      { host: "cloudflare", registrar: "Cloudflare", domain: f.domain,
+        dnsHolder: "cloudflare" }, deps("cloudflare"));
+    expect(r.ok && r.next.kind).toBe("connect");
+    const up = await w.store.get(C, "client-followup", id);
+    expect(up.ok && up.record.state).toBe("closed");
+    expect(up.ok && up.record.closedBy).toBe("client:owner");
   });
 });

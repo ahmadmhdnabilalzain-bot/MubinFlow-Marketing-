@@ -9,6 +9,8 @@ import { marketingRoundKey } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import { marketingLogIn, type MarketingJobEnv } from "./job";
+import { marketingCloseNoHostIn } from "./client-followup";
+import type { MarketingStoreOps } from "../ports/store";
 import { marketingVisualProblems } from "./floor-gate";
 import { marketingEnsureReferences } from "./references";
 
@@ -28,8 +30,23 @@ export function marketingRecordHosting(env: Env, h: MarketingJobHosting): A {
       job: h.jobNumber, by: h.by, kind: "hosting-recorded",
       ref: h.host, what: `Hosting: ${h.host}, registrar ${h.registrar}, `
         + `DNS at ${h.dnsHolder}` });
-    return ev.ok ? marketingOk() : ev;
+    if (!ev.ok) return ev;
+    if (h.host === "none-yet") return marketingOk();
+    return marketingConnected(tx, env.now, h);
   });
+}
+
+/** A real host named for a delivered job: the "no host yet" follow-up
+ * closes, and the closing stands in the job's history (LEDGER 4qt). */
+async function marketingConnected(tx: MarketingStoreOps,
+  now: () => string, h: MarketingJobHosting): A {
+  const r = await marketingCloseNoHostIn(tx, h.client, h.jobNumber,
+    now(), `${h.by.kind}:${h.by.id}`);
+  if (!r.ok || !r.closed) return r;
+  const ev = await marketingLogIn(tx, now, { client: h.client,
+    job: h.jobNumber, by: h.by, kind: "follow-up", ref: "no-host-yet",
+    what: `Follow-up closed: the client named a host (${h.host})` });
+  return ev.ok ? marketingOk() : ev;
 }
 
 type Ask = Pick<MarketingAdjustmentRound, "client" | "jobNumber"

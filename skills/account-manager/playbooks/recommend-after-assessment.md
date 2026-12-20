@@ -145,10 +145,11 @@ receives.
     client's yes (4hr; ad spend apart, 4hn); logo package 1,500
     once: the logo, three business card drafts (the client picks one)
     and the company stamp in blue and black as vector files; printing
-    and making the stamp are not included; website 2,000 once. Ask
-    for the website the hosting choice: the client hosts, or we host
-    on Cloudflare for AED 500 a year (Pro plan quoted apart).
-    WhatsApp and email marketing are not offered now.
+    and making the stamp are not included; website 2,000 once. We
+    never host a site: say that a client with a host has it connected
+    there, and one with none yet gets the site as a zip and we connect
+    it when they have one (4qt). WhatsApp and email marketing are not
+    offered now.
     Say in one line that work making no piece (set up, a claims
     sheet) is priced by the operator's price screen. A client document
     never names a model, a provider or a tool; the product refuses it. A tier

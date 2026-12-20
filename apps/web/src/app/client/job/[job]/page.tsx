@@ -55,7 +55,8 @@ export default async function JobPage({ params, searchParams }: {
         { host: t(`host.${v.hosting.host}` as never) })}</p> : null}
       {v.hosting?.host === "none-yet" ? <ol data-testid="buy-steps"
         className="mt-2 list-decimal ps-5 text-sm">
-        {v.steps.map((s) => <li key={s}>{t(`steps.${s}` as never)}</li>)}
+        {v.steps.map((s) => <li key={s.id}>{lang === "ar" ? s.ar : s.en}
+          {s.id === "zip" && v.delivery ? ` (${v.delivery.name})` : ""}</li>)}
       </ol> : null}
       {v.next?.kind === "connect" ? <div data-testid="connect"
         className="mt-3 text-sm">
