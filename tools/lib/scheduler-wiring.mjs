@@ -15,6 +15,7 @@ import { CLIENT_STEPS } from
   '../../packages/worker-service/src/order-steps.ts';
 import { orderIsPaid } from './order-wiring.mjs';
 import { websiteOrderPort } from './website-order-port.mjs';
+import { gatedFetch } from './usage.mjs';
 
 /** `host` is a file host (ports.store); `folder` holds the outbox and
  * the scheduler's records. `http` and `resolver` default to the real
@@ -43,7 +44,7 @@ export function schedulerDeps({ host, folder, builds, now, http,
         version: 1, pages, pointsAt: { type: 'A', content: hostIp ?? '' } };
     },
     http: http ?? (async (r) => {
-      const res = await fetch(r.url, { redirect: 'manual' });
+      const res = await gatedFetch(r.url, { redirect: 'manual' });
       return { status: res.status, headers: {},
         body: new Uint8Array(await res.arrayBuffer()) };
     }),

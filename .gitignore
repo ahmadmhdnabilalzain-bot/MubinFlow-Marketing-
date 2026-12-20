@@ -110,3 +110,6 @@ credentials.json
 
 # Cost reports hold business figures from real orders (LEDGER 4ro).
 docs/cost/report-*
+
+# a document of ours is never tracked (4dd)
+docs/screens/owner/live-run/*.pdf

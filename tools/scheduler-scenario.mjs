@@ -14,6 +14,7 @@ import { marketingOpenJob, marketingRaiseNoHost } from
 import { runScheduler, writeBuild } from
   '../packages/site-deploy/src/index.ts';
 import { schedulerDeps } from './lib/scheduler-wiring.mjs';
+import { gatedFetch } from './lib/usage.mjs';
 
 const DAY = 86_400_000, OP = 'operator-own';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sched-run-'));
@@ -66,7 +67,7 @@ writeBuild({ root: builds, name: jobs['demo-florist'].toLowerCase() },
 const d = schedulerDeps({ host: o.host, folder: path.join(tmp, 'sched'),
   builds, now, hostIp: '198.51.100.7',
   http: async (r) => {
-    const res = await fetch(`http://127.0.0.1:${port}${new URL(r.url)
+    const res = await gatedFetch(`http://127.0.0.1:${port}${new URL(r.url)
       .pathname}`);
     return { status: res.status, headers: {},
       body: new Uint8Array(await res.arrayBuffer()) };
