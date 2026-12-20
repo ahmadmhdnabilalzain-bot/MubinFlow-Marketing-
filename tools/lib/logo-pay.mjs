@@ -7,6 +7,9 @@
 // empty (4qq), so the amount here is the one a run names.
 import './logo-tsx.mjs';
 import { createHmac } from 'node:crypto';
+import { register } from 'tsx/esm/api';
+
+register();
 
 const { paymentRecord } = await import(new URL(
   '../../packages/signup/src/callback.ts', import.meta.url).href);

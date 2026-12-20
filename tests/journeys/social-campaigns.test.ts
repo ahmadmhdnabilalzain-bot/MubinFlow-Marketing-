@@ -53,7 +53,9 @@ describe.each(LANGS)("social-campaigns journey (%s)", (lang: Lang) => {
     const unit = await payAndStart(w, t, up as Required<typeof up>);
     if (unit.includes("no order machine")) {
       t.stop("making", "CAM-06", "the paid unit ended with no machine "
-        + `joined for the service (the campaigns-order hook is pending with W-J): ${unit.slice(0, 160)}`);
+        + "joined for the service ("
+        + "the campaigns-order hook is pending with W-J"
+        + `): ${unit.slice(0, 160)}`);
     }
     t.did("making");
     t.end();

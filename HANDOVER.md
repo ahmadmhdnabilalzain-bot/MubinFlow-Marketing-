@@ -19,9 +19,11 @@
   Sonnet draft, Opus review, adjust, final. Review step held (4ua)
   until all pending units are built and zero bugs is confirmed.
 - W-R builds the rules register over the whole repository.
-- Merged: W-N logo U6 (17d2208f2; its two pictures made in the pause
-  are not accepted), W-F notify and search doors, W-S support, W-C
-  pick, W-H engine, W-K5 review bar, W-T7 pre-make gate.
+- On keen as code, units still open: W-N logo U6 (17d2208f2; its
+  two pictures made in the pause do not count), W-F notify and search
+  doors, W-S support, W-C pick and signed-in pages, W-H engine, W-K5
+  review bar, W-T7 pre-make gate with brief checklist, W-Xa lab
+  ui-bans fixes.
 - Waiting: W-I5 brief v8 (Arabic brief on the card, queued for the
   held Arabic gate), W-D2, W-M2 re-merges. Owner signs v8 at
   `/sign/orders/mubinflow-ae-site`; nobody types his word. Open

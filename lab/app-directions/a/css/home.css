@@ -41,3 +41,7 @@ html[lang=ar] .team small{font-size:var(--t2)}
 }
 .vall{margin-top:8px;margin-inline-start:-16px;color:var(--ac-tx)}
 .card .meter{margin-top:8px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

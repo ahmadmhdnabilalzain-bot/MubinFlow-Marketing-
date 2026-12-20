@@ -1,4 +1,6 @@
 export type Plan = { kind: string; madeBy?: string;
+  checklist?: string[] | undefined;
+  pieces?: unknown[];
   inputs?: { kind?: string; source?: string }[]; prompt?: string;
   order?: string };
 export type Refusal = { rule: string; why: string };

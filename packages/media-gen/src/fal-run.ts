@@ -86,7 +86,8 @@ Promise<{ ok: true; files: Uint8Array[]; id: string; cost: number;
   // the pre-make gate (LEDGER 4tp, 4tr): before any call, nothing spent
   const refused = premakeRefusals({ kind: noun(op.model) === "picture"
     ? "pictures" : "video", madeBy: "gateway", inputs: [],
-  prompt: String((op.body as { prompt?: string }).prompt ?? "") },
+  prompt: String((op.body as { prompt?: string }).prompt ?? ""),
+  checklist: (c as { checklist?: string[] }).checklist },
   (c as { premake?: unknown }).premake);
   if (refused) return { ok: false, code: "render-refused",
     message: refused };

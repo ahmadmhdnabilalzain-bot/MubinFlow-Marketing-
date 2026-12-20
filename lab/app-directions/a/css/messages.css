@@ -75,3 +75,7 @@ html[lang=ar] .stt{font-size:var(--t2)}
 .comp{align-items:flex-end}
 .evt .btn{grid-column:1/-1;justify-self:start}
 .evt>span{min-width:0}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

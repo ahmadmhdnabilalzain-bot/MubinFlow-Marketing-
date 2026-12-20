@@ -18,6 +18,7 @@ const paused = { ...config(), visualMaking: { paused: true } };
 const rules = (plan, cfg = live) => premake(plan, { config: cfg })
   .map((r) => r.rule);
 const GOOD = "gateway-picture+image-to-3d+blender-clean";
+const CL = live.requiredGuidelines;
 
 test("the pause switch is one value in org/pre-make.json (4tr)", () => {
   const c = config();
@@ -26,9 +27,10 @@ test("the pause switch is one value in org/pre-make.json (4tr)", () => {
 });
 
 test("a visual plan is refused while 4tr stands, a text plan is not", () => {
-  assert.deepEqual(rules({ kind: "pictures", madeBy: "gateway" }, paused),
-    ["4tr"]);
-  assert.deepEqual(rules({ kind: "pictures", madeBy: "gateway" }), []);
+  assert.deepEqual(rules({ kind: "pictures", madeBy: "gateway",
+    checklist: CL }, paused), ["4tr"]);
+  assert.deepEqual(rules({ kind: "pictures", madeBy: "gateway",
+    checklist: CL }), []);
   assert.deepEqual(rules({ kind: "client-brief", madeBy: "agent-flow" },
     paused), []);
 });
@@ -42,7 +44,8 @@ test("planted: banned paths are refused", () => {
 });
 
 test("planted: 3D models only by the approved path", () => {
-  assert.deepEqual(rules({ kind: "models-3d", madeBy: GOOD }), []);
+  assert.deepEqual(rules({ kind: "models-3d", madeBy: GOOD,
+    checklist: CL }), []);
   assert.ok(rules({ kind: "models-3d", madeBy: "hand-modelled" })
     .includes("approved-path"));
 });
@@ -75,7 +78,30 @@ test("planted: prompts that break the ui-bans are refused", () => {
   assert.ok(p("a rocket 🚀 icon").includes("emoji"));
   assert.ok(p("on a pure black background").includes("void-colour"));
   assert.ok(p("a poster that says مرحبا").includes("arabic-in-picture"));
-  assert.deepEqual(p("a ceramic vase on a warm paper backdrop"), []);
+  assert.deepEqual(rules({ kind: "pictures", madeBy: "gateway", checklist:
+    CL, prompt: "a ceramic vase on a warm paper backdrop" }), []);
+});
+
+test("planted: no brief checklist, no making", () => {
+  const plan = { kind: "models-3d", madeBy: GOOD };
+  assert.deepEqual(rules(plan), ["checklist"]);
+  assert.deepEqual(rules({ ...plan, checklist: CL.slice(1) }),
+    ["checklist"]);
+  assert.deepEqual(rules({ ...plan, checklist: CL }), []);
+});
+
+test("website and SEO plans use the one SEO plan rule set", () => {
+  const piece = (over) => ({ id: "home", text: "t", facts: [{ claim: "c",
+    source: "client-file" }], prices: [], offSite: [], ...over });
+  const plan = (p) => ({ kind: "website", madeBy: "agent-flow",
+    checklist: CL, pieces: [p] });
+  assert.deepEqual(rules(plan(piece({}))), []);
+  assert.deepEqual(rules(plan(piece({ facts: [{ claim: "We are the best",
+    source: "guess" }] }))), ["seo-plan"]);
+  assert.deepEqual(rules(plan(piece({ prices: [{ amount: 99, currency:
+    "AED", releasedBy: "agent" }] }))), ["seo-plan"]);
+  assert.deepEqual(rules({ kind: "pictures", madeBy: "gateway",
+    checklist: CL, pieces: [{ facts: [{ source: "guess" }] }] }), []);
 });
 
 function job() {

@@ -2,7 +2,7 @@
 // an agent: no cookie, no redirect, so a test can run them. The page's
 // action file adds the signed-in person and the answer in the address.
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
-import { startSearchFromChat } from "./search-start";
+import { loadServer } from "./load";
 import { startServiceOrder } from "./service-hooks";
 import { marketingChatKey, marketingChatRef,
   type MarketingIntakeService } from "@payroll/contract";
@@ -69,8 +69,12 @@ export async function chatAct(ports: ChatPorts, who: ChatPeople,
   if (a.kind !== "hand-over") return { ok: true };
   const svc = a.service ?? "website";
   const s = await startOf(ports, a.client, svc);
+  // the search order is filed by a file Node loads itself: it reaches
+  // the worker service, which the bundler cannot follow (host-pg's SQL)
   const o = svc === "search-optimisation" && who.records
-    ? await startSearchFromChat(ports, who.records, a.client) : null;
+    ? await (await loadServer<typeof import("./search-start")>(
+      "search-start.ts")).startSearchFromChat(ports, who.records,
+      a.client) : null;
   const machine = s?.machine ?? (o?.started ? "search-order" : undefined);
   return machine ? { ok: true, machine } : { ok: true };
 }
