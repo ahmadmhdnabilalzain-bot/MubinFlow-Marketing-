@@ -2586,9 +2586,14 @@
     ]
    },
    "ours": "none",
-   "gap": "Not in 4so; lead to recommend an owner exception.",
+   "gap": "Excluded: the owner skips game assets (4tk).",
    "unit": "W-LIBRARY library, kits, exports, agent access",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4tk",
+    "kind": "game-assets",
+    "why": "4tk: the owner skips game assets."
+   }
   },
   {
    "id": "website.horizonx.cap10",
@@ -2725,9 +2730,14 @@
     ]
    },
    "ours": "none",
-   "gap": "Not a client service; confirm as not needed or build.",
+   "gap": "Excluded: no labs page or own newsletter (4tk).",
    "unit": "W-SHOW whole-site bar of the showcase studios",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4tk",
+    "kind": "labs",
+    "why": "4tk: the owner skips labs and our own newsletter."
+   }
   },
   {
    "id": "website.lusion.cap17",
@@ -3194,9 +3204,14 @@
     ]
    },
    "ours": "none",
-   "gap": "Not in 4so; lead to recommend an owner exception.",
+   "gap": "Excluded: the owner skips courses (4tk).",
    "unit": "W-COMMERCE shop, booking, forms, blog on the site",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4tk",
+    "kind": "courses",
+    "why": "4tk: the owner skips courses."
+   }
   },
   {
    "id": "website.wix.cap41",
