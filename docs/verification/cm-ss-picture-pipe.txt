@@ -1,0 +1,36 @@
+cm-ss-picture-pipe: live proof, 20 December 2026 (closes T10, T15)
+Run: node --import tsx lab/cap-map/social-static/cm-ss-picture-pipe/run.mjs
+Output: lab/cap-map/social-static/cm-ss-picture-pipe/ (run.txt and slides)
+
+A. People, one character across a set of three (T15): NOT MADE LIVE.
+   The character sheet and the three frame prompts were built by our
+   tool (character char-a4db6688, same id on all three frames). The
+   typed fal path then refused every frame before any money moved:
+   "a render carries the id of the pool-carrying plan call that produced
+   its prompt; none was given (LEDGER 4tz)". A render needs a plan call
+   of a model on the job's usage file. This worker has no model call
+   (4us, 4sm) and was refused a fake claude to fill that line, so no fal
+   call was made. The frames are labelled stand-ins, as the order does
+   when a call is refused. Spend: USD 0.0000 (no spend line).
+   Open for the lead: give the people frames a recorded plan line, or
+   run the loop's draft step, then re-run run.mjs: it makes the three
+   frames (frame 1 text to image, frames 2 and 3 through the /edit
+   function with frame 1 as the reference), at most USD 1.
+
+B. Look on the set (T10): made today through our code. lookPort runs the
+   named image-effects look on each made picture; a stand-in is skipped.
+   On a rendered slide of the proof set (1080 px poster), at 540 px:
+     halftone-generator   256 ms   13709 bytes
+     riso-offset          652 ms  323524 bytes
+     linocut              236 ms   25118 bytes
+   Files: slide-halftone-generator.png, slide-riso-offset.png,
+   slide-linocut.png. Spend: USD 0.
+
+Checks (all run today): worker-service vitest 58 files passed, 508
+tests passed, 2 skipped; tsc --noEmit (both configs) clean;
+check-lines ok; pool ingest-check ok. New tests: 13 in
+tests/social-picture-pipe.test.ts; with social-order-make.ts reverted
+the "calls each port once" test fails (1 failed, 12 passed), with
+social-look.ts absent the file does not load.
+Rows closed: none named in this repo's org/rival-gaps by this worker;
+the lead closes those for T10 and T15 (T15 only after A is re-run).
