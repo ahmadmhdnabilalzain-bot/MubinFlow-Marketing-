@@ -1,0 +1,70 @@
+cm-b-hls: an adaptive film in three rungs (closes A06)
+Run: 20 December 2026, headless Chromium, the real packHls (FFmpeg)
+and the real mountHls through our own bundle, a local server, the
+line throttled by the browser's own network emulation. No model step,
+no fal call: spend USD 0.00 (no spend lines to file).
+
+Code: packages/edit/src/hls-pack.ts (one export line in the edit
+index), packages/site-runtime/src/web-b/hls/{index,player}.ts.
+hls.js 1.7.4 (Apache-2.0) added to site-runtime; it is imported on
+demand, only when the browser has no native HLS.
+Tests: edit tests/hls-pack.test.ts (11, node + FFmpeg);
+site-runtime tests/web-b-hls.test.ts (11, node) and
+tests/web-b-hls.browser.test.ts (7, Chromium; page script
+tests/web-b-hls-entry.ts). Proof script:
+packages/site-runtime/scripts/proof-web-b-hls.ts.
+Outputs: lab/cap-map/web-b/cm-b-hls/ (numbers.json, hls.json,
+master.m3u8, poster.jpg, one playlist per rung; segment files are not
+filed, they are 9 MB). The film is a made 20 s test pattern with a
+tone, 1280x720 at 30 frames: a made file, not judged.
+
+Before: the three new test files fail on the base (modules
+../src/hls-pack and ../src/web-b/hls not found, 0 tests ran).
+After: 11 of 11, 11 of 11 and 7 of 7 pass. Whole edit package: 18
+files, 128 tests pass (1 file, 2 tests skipped as on the base). Whole
+site-runtime package: 34 files, 379 tests pass (1 file, 2 skipped as
+on the base). tsc --noEmit passes for both packages (both configs),
+tools/check-lines.mjs and `node tools/pool.mjs ingest-check` pass.
+
+The ladder (packHls): rungs r360, r540, r720 (half, three quarters and
+all of the short side, at most 720, never above the source), one frame
+rate (whole frames, at most 30), a keyframe every 2 s on every rung
+(-g, -keyint_min, scene cut off, forced keyframes), fMP4 segments.
+compareGops checked the three playlists: 10 segments each, every edge
+within one frame. Bandwidths measured from the files (bit/s, peak and
+mean): r360 618 292 / 581 298; r540 1 259 272 / 1 191 773; r720
+2 064 456 / 2 037 433. The master lists the lowest rung first. A
+source under 240 px on its short side is refused with the reason.
+
+1. hls.js, a fast line then a slow one then a fast one (page 1280 px,
+   buffer 6 s): the first rung event came at 236 ms on r720 (loopback
+   estimate far above every rung); the video clock ran 1.06, 2.07,
+   3.07, 4.07 s in four one-second samples. The line was then cut to
+   87 KB per second (1.15 times the low rung's peak, in bytes): at
+   15 037 ms the rung fell to r360 (estimate 720 724 bit/s); the line
+   was freed and at 21 004 ms it rose to r720 (estimate 1 824 539).
+   605 frames shown by the end; no video error. (The film loops; the
+   clock wraps at 20 s, so frames shown is the measure.)
+2. A phone (390 px, touch): form phone, plan start rung 0. The first
+   media playlist asked for was r360/index.m3u8, then its init and
+   first segment; the first rung event was level 0, r360.
+3. Native HLS: Chromium here reports native support (canPlayType
+   "maybe"). Forced native, the film played (clock above 1 s, state
+   playing) at 640x360, the lowest rung, the first master entry.
+4. Failure floor: a master playlist that does not exist, through
+   hls.js: state poster in under 20 s, engine poster, the video keeps
+   its poster (/film/poster.jpg), no src left, no page error. With no
+   engine at all (none supported) no playlist or segment was asked
+   for and the play button stays hidden.
+5. Held film: with reduced motion, form still; no playlist or segment
+   was asked for in 600 ms; a button showed (English "Play film",
+   left; Arabic "تشغيل الفيلم" on a right-to-left page, right);
+   pressing it started the film and the state reached playing.
+6. Off screen: with the film 2400 px down the page the state stayed
+   idle and nothing loaded; scrolled into view it played; scrolled
+   away it paused.
+
+Not testable here, named: Safari and iOS native HLS (this is a
+Chromium run), a real phone's radio, and any picture quality (no
+picture is judged, 4tr). The film is a test pattern, not a client's.
+Rows closed: A06.
