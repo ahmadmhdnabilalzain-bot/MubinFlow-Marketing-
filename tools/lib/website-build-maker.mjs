@@ -19,6 +19,7 @@ import { scanText } from '../check-ui-bans.mjs';
 import { GATES } from './ui-bans.mjs';
 import { withUsage } from './usage.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
+import { clientTextFaults } from './owner-terms-gate.mjs';
 import { dirOf, uae } from './make-util.mjs';
 import { applyTechnicalLayer } from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
@@ -47,6 +48,10 @@ const SYSTEM = 'You are the Web Developer of a UAE marketing agency. '
 /** The banned UI patterns (LEDGER 4sd-4sh, 4sz) the page shows. */
 // a line over 2000 characters is skipped by the scanner (minified
 // code): the page is broken into lines first, so none can hide
+/** The owner terms a page's words must keep (the brand written right). */
+export const termFaults = (html) => clientTextFaults(html, 'page-text')
+  .map((f) => `${f.id}: ${f.term}: "${f.line}"`);
+
 export const banFaults = (html) => scanText('index.html',
   html.replace(/></g, '>\n<').replace(/(.{1500})/g, '$1\n'))
   .map((f) => `${f.rule}: ${f.why}`);
@@ -120,7 +125,8 @@ export function buildMaker(deps = {}) {
     // one repair round: the faults are told, the whole page again
     for (let round = 0; round < 2; round += 1) {
       const html = promptOf(said.content);
-      bad = [...pageFaults(html), ...banFaults(html)];
+      bad = [...pageFaults(html), ...banFaults(html),
+        ...termFaults(html)];
       if (bad.length === 0) {
         fs.writeFileSync(file, `${html}\n`);
         bad = await (deps.clip ?? clipFaults)(file);
