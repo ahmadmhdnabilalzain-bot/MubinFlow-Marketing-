@@ -3614,3 +3614,34 @@ The owner's words are in
     kinds together; this rule decides where a unit runs, not how many.
   - A test run that times out while the machine is loaded is re-run
     once on a quiet machine before it counts as a failure.
+- **4uy** (2026-12-20) Owner, on closing the pool for good: "I'm hoping
+  it's solved once and for all, so we don't open the subject again ...
+  the agents use it perfectly. It's not like just they have access to
+  it, no, but they actually use it and they follow the rules, the
+  standard skills ... whoever is reviewing that task or working on the
+  same job ... they all share the same knowledge. So when a model like
+  the reviewer is using Opus and who designed the element itself or
+  created the content is using Sonnet, then at that point we actually
+  benefit from the higher end model". Rule: the pool is done, and the
+  subject closed, only when all of these hold on one commit:
+  - The full audit (`node tools/pool.mjs audit --full`) is 0 on every
+    check for all six services, and is a gate in `npm run check`.
+  - Every service sits its pool exam through the door with the real
+    loop: Sonnet makes, Opus reviews; each case passes at 90 (4uc).
+    The exam marks use, not access: the pool items the task needs are
+    retrieved, the rules are followed (traps refused), and the maker
+    and the reviewer of a case carried the same service pool (same
+    prefix hash in their pool records).
+  - Caching is measured on that run: share of input read from the
+    cache, and time to first reply cold against warm.
+  - After that, the pool changes only through ingest (4uv); a change
+    any other way fails the checks, so the subject does not reopen.
+- **4uz** (2026-12-20) Owner: "if there is an extra work you can do in
+  parallel as sub-sessions, you can open up to 20 ... open those
+  sub-sessions in a smart way so that they don't keep on burning
+  tokens randomly. Efficiency is very important. I'm not compromising
+  on the quality". Rule: up to 20 workers at once (replaces the 6 of
+  4up); a worker opens only for a real unit whose files overlap no
+  running unit, with a brief that names its files, so it reads little;
+  no session is opened to fill a slot. 4ux still decides where a unit
+  runs.

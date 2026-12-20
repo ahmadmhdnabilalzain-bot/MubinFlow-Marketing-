@@ -937,3 +937,13 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   - Before starting a unit the lead reads this machine's load. When the 1-minute
   load average is at or above the number of cores, the unit runs as a full cloud
   sub-session (its own machine, Sonnet, the same brief and branch...
+- 4uy: Owner, on closing the pool for good: "I'm hoping it's solved once and for
+  all, so we... | the pool is done, and the subject closed, only when all of
+  these hold on one commit: - The full audit (`node tools/pool.mjs audit
+  --full`) is 0 on every check for all six services, and is a gate in `npm run
+  check`. - Every...
+- 4uz: Owner: "if there is an extra work you can do in parallel as sub-sessions,
+  you can open... | up to 20 workers at once (replaces the 6 of 4up); a worker
+  opens only for a real unit whose files overlap no running unit, with a brief
+  that names its files, so it reads little; no session is opened to fill a slot.
+  4ux still...
