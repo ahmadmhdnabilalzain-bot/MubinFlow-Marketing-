@@ -8,8 +8,7 @@
 // connected" (the unit ends done with that note, never as a failure):
 // the logo order's hook is `RunnerWiring.logo`.
 import {
-  newSearchOrder as newOrder, runJobs, tickSearchOrder as tick,
-  type SearchRules as Rules, type SearchOrder, type SearchPorts,
+  recordSearchStep, runJobs, type SearchRules as Rules, type SearchPorts,
   type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
@@ -33,56 +32,31 @@ export interface OrderMachine {
   paid(p: Paid): Promise<Started>;
 }
 
-/** The search order's doors: what the host knows of the order, the
- * machine's own ports and the approval rules. */
+/** The search order's doors: the ports the jobs table's search order
+ * calls (the audits, the seats), and the approval rules. The order is
+ * filed by the chat's hand-over; the clock is the jobs table's. */
 export type SearchWiring = { ports: SearchPorts; rules: Rules;
   /** The orders of a client not yet whole, and when each began to
    * wait (the scheduler's reminders and close read them). */
-  open?(client: string): Promise<{ order: string; since: string }[]>;
-  facts(client: string, order: string): Promise<{ site: string;
-    monthly: boolean; briefDone: boolean; readbackDone: boolean } | null> };
+  open?(client: string): Promise<{ order: string; since: string }[]> };
 
 const COLLECTION = "search-order";
 
-async function searchMachine(h: ProdHost, s: SearchWiring,
-  records: ServiceRecords): Promise<OrderMachine> {
+/** The search order's machine: it owns an order the chat filed, takes
+ * the verified payment onto it as the order's own `payment` step, and
+ * runs the jobs table at once, so the first audit is made now. */
+function searchMachine(records: ServiceRecords,
+  run: (client: string, at: string) => Promise<string[]>): OrderMachine {
   return { id: "search",
-    owns: async (c, o) => await s.facts(c, o) !== null,
+    owns: async (c, o) => await records.get(COLLECTION, `${c}/${o}`)
+      !== undefined,
     async paid(p) {
-      const key = `${p.client}/${p.order}`;
-      const f = await s.facts(p.client, p.order);
-      if (!f) return { ok: true, message: "search: no order facts yet" };
-      const o = await records.get<SearchOrder>(COLLECTION, key)
-        ?? newOrder(p.order, p.client, f.site, f.monthly);
-      for (const [id, done] of [["brief", f.briefDone],
-        ["readback", f.readbackDone]] as const) {
-        if (done && !o.done.includes(id)) o.done.push(id);
-      }
-      if (!o.done.includes("payment")) {
-        if (!o.done.includes("brief") || !o.done.includes("readback")) {
-          return { ok: true, message: "search: brief or read-back not "
-            + "done; the payment waits" };
-        }
-        o.done.push("payment"); o.paid = true;
-      }
-      const r = await tick(o, s.ports, p.at, s.rules);
-      await records.put(COLLECTION, key, o);
-      return { ok: true, ...(r.ran[0] ? { first: r.ran[0] } : {}) };
+      const r = await recordSearchStep(records, p.client, p.order,
+        "payment", p.event.id);
+      if (!r.ok) return { ok: true, message: `search: ${r.why}` };
+      const ran = await run(p.client, p.at);
+      return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } };
-}
-
-/** Takes every search order forward as far as it goes. */
-export async function searchTick(h: ProdHost, s: SearchWiring):
-Promise<string[]> {
-  const records = pgRecords(h.db, h.time.iso), out: string[] = [];
-  for (const { key, value } of await records.list<SearchOrder>(
-    COLLECTION)) {
-    if (value.stuck || value.closed || !value.paid) continue;
-    const r = await tick(value, s.ports, h.time.iso(), s.rules);
-    await records.put(COLLECTION, key, value);
-    out.push(...r.ran.map((x) => `${key}:${x}`));
-  }
-  return out;
 }
 
 /** The machines of this host. */
@@ -107,8 +81,9 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
       const ran = await run(p.client, p.at);
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } });
-  if (w.search) out.push(await searchMachine(h, w.search, records));
+  if (w.search) out.push(searchMachine(records, run));
   if (w.logo) out.push(w.logo);
+  if (w.campaigns) out.push(w.campaigns);
   return out;
 }
 

@@ -13,6 +13,8 @@ import {
   type OrderMachine, type RunnerWiring,
 } from "../src";
 import { pgRecords } from "../src/kv";
+import { recordSearchStep, startSearchOrder }
+  from "@payroll/marketing-worker-service";
 import { CLIENT, freshDb, host } from "./kit";
 
 const OID = "00000000-0000-4000-8000-0000000000a1";
@@ -72,10 +74,12 @@ RunnerWiring) {
 /** The orders that sign-up does not open yet (only the website is): the
  * unit the verified call-back puts for an order is put here directly;
  * each machine says by its own records whether the order is its. */
-async function paidOther(service: string, wiring: RunnerWiring) {
+async function paidOther(service: string, wiring: RunnerWiring,
+  before?: (h: Awaited<ReturnType<typeof host>>) => Promise<void>) {
   process.env["MARKETING_PAYMENTS"] = "1";
   const h = await host(await freshDb());
   h.useStartOrder(orderStarter(h, await machinesOf(h, wiring, "w")));
+  await before?.(h);
   const at = new Date().toISOString();
   // the record the verified call-back settles for a paid order
   const made = await h.ports.store.create(CLIENT, "signup-payment", {
@@ -188,23 +192,55 @@ describe("a signed paid event reaches each order machine", () => {
     expect(made).toEqual([OID]);
     await w.h.close();
   }, 60_000);
-  it("search: the payment is recorded and the first audit runs",
-    async () => {
-      const seen: string[] = [];
-      const search = { rules: { seat: "performance-lead", escalateTo:
-        "operations-manager", maxReturns: 2 },
-      facts: async () => ({ site: "https://demo.example/", monthly: false,
-        briefDone: true, readbackDone: true }),
-      ports: { audit: async (step: string) => { seen.push(step);
-        return []; }, approve: async (_s: unknown, seat: string) => ({
-        seat, verdict: "approved" as const, at: "", notes: [] }),
-      store: async () => undefined } };
-      const w = await paidOther("search", { env: {},
-        search: search as never });
-      await w.round();
-      expect(seen[0]).toBe("audit-technical");
-      await w.h.close();
-    }, 60_000);
+  it("search: the payment is recorded on the order and the first "
+    + "audit runs", async () => {
+    const seen: string[] = [];
+    const search = { rules: { seat: "performance-lead", escalateTo:
+      "operations-manager", maxReturns: 2 },
+    ports: { audit: async (step: string) => { seen.push(step);
+      return []; }, approve: async (_s: unknown, seat: string) => ({
+      seat, verdict: "approved" as const, at: "", notes: [] }),
+    store: async () => undefined } };
+    const w = await paidOther("search", { env: {},
+      search: search as never }, async (h) => {
+      // what the chat's hand-over files: the order, brief, read-back
+      const rec = pgRecords(h.db, h.time.iso);
+      await startSearchOrder(rec, CLIENT, OID, "https://demo.example/",
+        false);
+      await recordSearchStep(rec, CLIENT, OID, "brief");
+      await recordSearchStep(rec, CLIENT, OID, "readback", "chat");
+    });
+    await w.round();
+    expect(seen[0]).toBe("audit-technical");
+    await w.h.close();
+  }, 60_000);
+  it("search: with no read-back on the order the payment waits and "
+    + "nothing is audited", async () => {
+    const seen: string[] = [];
+    const search = { rules: { seat: "p", escalateTo: "o", maxReturns: 2 },
+      ports: { audit: async (s: string) => { seen.push(s); return []; },
+        approve: async () => ({}), store: async () => undefined } };
+    const w = await paidOther("search", { env: {}, search: search as never },
+      async (h) => {
+        const rec = pgRecords(h.db, h.time.iso);
+        await startSearchOrder(rec, CLIENT, OID, "https://demo.example/",
+          false);
+        await recordSearchStep(rec, CLIENT, OID, "brief");
+      });
+    await w.round();
+    expect(seen).toEqual([]);
+    await w.h.close();
+  }, 60_000);
+  it("campaigns: a hook is named like the logo's", async () => {
+    const got: string[] = [];
+    const campaigns: OrderMachine = { id: "campaigns",
+      owns: (_c, o) => o === OID,
+      paid: async (p) => { got.push(p.order); return { ok: true }; } };
+    const w = await paidOther("paid-social", { env: {}, campaigns });
+    await w.round();
+    expect(got).toEqual([OID]);
+    await w.h.close();
+  }, 60_000);
   it("logo: a hook is named; with none joined the unit ends as not "
     + "connected, and a joined machine is called", async () => {
     const got: string[] = [];
