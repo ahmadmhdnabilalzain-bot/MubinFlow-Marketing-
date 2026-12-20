@@ -89,3 +89,11 @@ test('the pool of kit-ready marks: one set, then too few', async () => {
     earlier: first, ask: async () => { throw new Error('not asked'); } });
   assert.equal(r.code, 'no-marks');
 });
+test('five marks from only three families are one world: refused', () => {
+  const r = good();
+  const by = (f) => OFFERED.filter((l) => l.family === f).map((l) => l.id);
+  const ids = [...by('stroke').slice(0, 2), ...by('tile').slice(0, 2),
+    ...by('type').slice(0, 1)];
+  ids.forEach((id, i) => { r[i].mark = id; });
+  assert.ok(routeProblems(r).some((p) => /fewer than 4 families/.test(p)));
+});

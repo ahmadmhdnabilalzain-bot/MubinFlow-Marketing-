@@ -23,12 +23,15 @@ export function orderStore(dir) {
   fs.mkdirSync(dir, { recursive: true });
   const f = (n) => path.join(dir, n);
   const get = (n, d) => fs.existsSync(f(n)) ? readJson(f(n)) : d;
-  const put = (n, v) => fs.writeFileSync(f(n), `${JSON.stringify(v, null, 1)}\n`);
-  return { dir, get, put,
-    events: { orders: async () => ['L1'], list: async () => get('events.json', []),
-      add: async (_c, _o, e) => put('events.json', [...get('events.json', []), e]) },
-    save: (rel, bytes) => { fs.mkdirSync(path.dirname(f(rel)), { recursive: true });
-      fs.writeFileSync(f(rel), bytes); } };
+  const put = (n, v) => fs.writeFileSync(f(n),
+    `${JSON.stringify(v, null, 1)}\n`);
+  const save = (rel, bytes) => {
+    fs.mkdirSync(path.dirname(f(rel)), { recursive: true });
+    fs.writeFileSync(f(rel), bytes);
+  };
+  const list = async () => get('events.json', []);
+  return { dir, get, put, save, events: { orders: async () => ['L1'], list,
+    add: async (_c, _o, e) => put('events.json', [...await list(), e]) } };
 }
 
 const parseJson = (t) => JSON.parse(/\{[\s\S]*\}/.exec(t)[0]);
@@ -49,8 +52,9 @@ export function makers({ st, ask, seatAsk, readBack }) {
   const ok = { ok: true };
   const fail = (message) => ({ ok: false, code: 'failed', message });
   return {
-    maySpend: async () => (st.get('events.json', []).some((e) => e.kind === 'paid')
-      ? { ok: true } : { ok: false, reason: 'payment comes first (4rp)' }),
+    maySpend: async () => st.get('events.json', [])
+      .some((e) => e.kind === 'paid') ? { ok: true }
+      : { ok: false, reason: 'payment comes first (4rp)' },
     async routes(_c, _o, set) {
       const sets = st.get('sets.json', []);
       const earlier = sets.flatMap((s) => s.routes.map((r) => r.mark));
@@ -96,11 +100,14 @@ export function makers({ st, ask, seatAsk, readBack }) {
 function listKit(dir) {
   const root = path.join(dir, 'kit');
   const out = [];
-  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-    const p = path.join(d, e.name);
-    if (e.isDirectory()) walk(p);
-    else out.push({ path: path.relative(root, p), bytes: fs.readFileSync(p) });
-  } };
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else out.push({ path: path.relative(root, p),
+        bytes: fs.readFileSync(p) });
+    }
+  };
   walk(root);
   return out;
 }

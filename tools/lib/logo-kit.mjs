@@ -8,10 +8,10 @@ import { shapesOf } from './logo-svg.mjs';
 import { LIB } from './logo-lib.mjs';
 import { stampFiles } from './logo-stamp.mjs';
 
-const KIT = await import(new URL(
-  '../../packages/business-kit/src/index.ts', import.meta.url).href);
 const BKK = await import(new URL(
   '../../packages/brand-kit/src/index.ts', import.meta.url).href);
+const KIT = await import(new URL(
+  '../../packages/business-kit/src/index.ts', import.meta.url).href);
 export const { KitRefused } = KIT;
 
 /** Smallest sizes a mark may be used at, tried in turn: a fine mark is
@@ -39,14 +39,14 @@ const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
 /** The kit sets dark ink on a light paper whatever the route's own
  * ground: a route on a dark ground gives the kit its two the other
  * way round, and its reversed lockups carry the dark look. */
-export function kitPalette(p) {
+export function kitInks(p) {
   const [dark, light] = lum(p.ink) <= lum(p.ground)
     ? [p.ink, p.ground] : [p.ground, p.ink];
   return { ...p, ink: dark, ground: light };
 }
 
 export function identityOf(route, sheet) {
-  const p = kitPalette(route.palette);
+  const p = kitInks(route.palette);
   const roles = [['primary', p.primary, 'primary'],
     ['secondary', p.secondary, 'secondary'], ['accent', p.accent, 'accent'],
     ['ink', p.ink, 'neutral'], ['paper', p.ground, 'neutral']];
@@ -101,9 +101,13 @@ export async function makeKit(route, sheet) {
   const kit = await KIT.buildBusinessKit({ identity, sheet,
     langs: ['en', 'ar'] });
   const stamps = sheet.wordingCleared ? stampFiles(sheet) : [];
+  // the logo itself: English, Arabic, bilingual, stacked and mark-only,
+  // in colour, one colour, reversed and black, as svg, pdf and png
+  const logo = BKK.buildKit(BKK.parseIdentity(identity)).files.map((f) =>
+    ({ path: `logo/${f.path}`, bytes: Buffer.from(f.bytes) }));
   const files = [...kit.files.map((f) => ({ path: f.path, bytes: f.bytes })),
-    ...stamps,
-    { path: 'logo/logo.svg', bytes: Buffer.from(route.svg) }];
+    ...stamps, ...logo,
+    { path: 'logo/route-lockup.svg', bytes: Buffer.from(route.svg) }];
   return { files, checks: kit.checks.map((c) => ({ name: c.name,
     ok: c.ok })), manifest: kit.manifest };
 }

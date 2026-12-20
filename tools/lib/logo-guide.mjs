@@ -19,7 +19,9 @@ const T = {
     intro: 'Everything in this zip is yours to use. Here is how to print '
       + 'the cards, set up your e-mail signature and order your stamp.',
     nav: 'Arabic', home: 'English',
-    inside: ['logo/: your logo as a vector file',
+    inside: ['logo/: your logo as svg, pdf and png, in English, Arabic, '
+      + 'bilingual and stacked versions, in colour, one colour, reversed '
+      + 'and black',
       'print/: business cards and letterheads as print-ready PDFs, with '
       + 'bleed and crop marks', 'signature/: your e-mail signature',
       'stamp/: your company stamp as vector files, round and rectangular, '
@@ -58,8 +60,10 @@ const T = {
     intro: 'كل ما في هذا الملف المضغوط لك. إليك طريقة طباعة البطاقات '
       + 'وإعداد توقيع البريد الإلكتروني وطلب الختم.',
     nav: 'English', home: 'العربية',
-    inside: ['logo/: شعارك بصيغة متجهة', 'print/: بطاقات العمل والأوراق '
-      + 'الرسمية بملفات PDF جاهزة للطباعة، مع حدود القص وعلامات القص',
+    inside: ['logo/: شعارك بصيغ svg وpdf وpng بنسخ إنجليزية وعربية وثنائية '
+      + 'اللغة ومتراصة، بالألوان وبلون واحد ومعكوساً وبالأسود',
+    'print/: بطاقات العمل والأوراق الرسمية بملفات PDF جاهزة للطباعة، '
+      + 'مع حدود القص وعلامات القص',
     'signature/: توقيع بريدك الإلكتروني', 'stamp/: ختم الشركة بملفات '
       + 'متجهة، دائري ومستطيل، بالأزرق وبالأسود',
     'card/ و vcard/: بطاقتك الرقمية',

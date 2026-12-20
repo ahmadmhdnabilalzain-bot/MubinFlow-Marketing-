@@ -27,7 +27,9 @@ test('the kit makes cards, signatures and stamps in both languages',
     for (const p of ['print/card-1-front-en.pdf', 'print/card-1-back-ar.pdf',
       'signature/email-signature-1.html', 'vcard/1.vcf',
       'stamp/stamp-round-blue.svg', 'stamp/stamp-rect-black.svg',
-      'logo/logo.svg']) assert.ok(paths.includes(p), p);
+      'logo/svg/zaytoon-cafe-arabic-colour.svg',
+      'logo/svg/zaytoon-cafe-bilingual-colour.svg',
+      'logo/route-lockup.svg']) assert.ok(paths.includes(p), p);
     assert.ok(kit.checks.length > 10);
     assert.ok(kit.checks.every((c) => c.ok));
   });
