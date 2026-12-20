@@ -1,0 +1,82 @@
+import { describe, expect, it } from "vitest";
+import {
+  emptyContinuity, planVoices, Sheet, type ContinuitySheet,
+} from "../src";
+import type { Shot } from "../src/storyboard-shots";
+
+const MARIAM = "voice-mariam-01";
+const OMAR = "voice-omar-0001";
+function cast(voices = true): ContinuitySheet {
+  const c = emptyContinuity();
+  c.characters.push({ id: "mariam", name: "Mariam (AI character)",
+    references: [], ...(voices ? { voice: { id: MARIAM, language: "ar",
+      note: "warm, quick, Emirati stall owner" } } : {}) });
+  c.characters.push({ id: "omar", name: "Omar (AI character)",
+    references: [], ...(voices ? { voice: { id: OMAR, language: "en" } }
+      : {}) });
+  return c;
+}
+const shot = (id: string, who: string, text: string): Shot => ({ id,
+  scene: "s1", size: "close-up", angle: "eye-level", move: "static",
+  seconds: 3, action: `${who} speaks`, cast: [who], line: { who, text } });
+const SILENT: Shot = { id: "s1-1", scene: "s1", size: "wide",
+  angle: "eye-level", move: "pan", seconds: 3, action: "the stall",
+  cast: [] };
+
+describe("a voice bound to a character", () => {
+  it("gives two shots of one character the one voice id", () => {
+    const p = planVoices(cast(), [SILENT,
+      shot("s1-2", "Mariam", "مرحبا، تفضل"),
+      shot("s1-3", "Omar", "Which are the sweetest?"),
+      shot("s1-4", "Mariam", "هذه، الأحلى")]);
+    expect(p.ok).toBe(true);
+    if (!p.ok) return;
+    expect(p.jobs.map((j) => j.shot)).toEqual(["s1-2", "s1-3", "s1-4"]);
+    const hers = p.jobs.filter((j) => j.who === "Mariam");
+    expect(new Set(hers.map((j) => j.voiceId))).toEqual(new Set([MARIAM]));
+    expect(p.jobs[1]!.voiceId).toBe(OMAR);
+    for (const j of p.jobs) expect(Sheet.safeParse(j.sheet).success)
+      .toBe(true);
+  });
+  it("refuses a character with no voice before any spend", () => {
+    const p = planVoices(cast(false), [shot("s1-2", "Omar", "Hello")]);
+    expect(p).toMatchObject({ ok: false });
+    if (p.ok) return;
+    expect(p.message).toContain("s1-2");
+    expect(p.message).toContain("has no voice");
+  });
+  it("refuses all or none: one bad line stops the whole plan", () => {
+    const c = cast(); delete c.characters[1]!.voice;
+    const p = planVoices(c, [shot("s1-2", "Mariam", "مرحبا"),
+      shot("s1-3", "Omar", "Hello")]);
+    expect(p.ok).toBe(false);
+  });
+  it("refuses a speaker the sheet does not hold", () => {
+    const p = planVoices(cast(), [shot("s1-2", "Layla", "Hello")]);
+    expect(p).toMatchObject({ ok: false });
+  });
+  it("sends Arabic lines only to a voice with language ar", () => {
+    const p = planVoices(cast(), [shot("s1-2", "Omar", "مرحبا")]);
+    expect(p).toMatchObject({ ok: false });
+    if (p.ok) return;
+    expect(p.message).toContain("speaks en");
+    const q = planVoices(cast(), [shot("s1-2", "Mariam", "Hello")]);
+    expect(q.ok).toBe(false);
+    const ok = planVoices(cast(), [shot("s1-2", "Mariam", "مرحبا")]);
+    expect(ok.ok && ok.jobs[0]!.sheet.voice?.language).toBe("ar");
+  });
+  it("holds no character or client name in a request sheet", () => {
+    const c = cast(); c.characters[0]!.name = "Mariam of Acme Dates";
+    const p = planVoices(c, [shot("s1-2", "Mariam", "مرحبا")]);
+    expect(p.ok).toBe(true);
+    if (!p.ok) return;
+    const text = JSON.stringify(p.jobs[0]!.sheet);
+    expect(text).not.toMatch(/Acme|Mariam|note|warm/);
+    expect(Object.keys(p.jobs[0]!.sheet).sort())
+      .toEqual(["kind", "prompt", "purpose", "sheet", "voice"]);
+  });
+  it("plans no job for a silent shot", () => {
+    const p = planVoices(cast(), [SILENT]);
+    expect(p).toEqual({ ok: true, jobs: [] });
+  });
+});
