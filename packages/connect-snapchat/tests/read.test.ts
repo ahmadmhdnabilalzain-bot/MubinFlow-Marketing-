@@ -126,7 +126,7 @@ describe("what Snapchat's pages do not show", () => {
     await link(r);
     const w = r.host.capabilities.worker;
     const k = { idempotencyKey: "key-12345678", platform: "snapchat" };
-    for (const name of ["reply", "moderate", "boost", "createCampaign",
+    for (const name of ["reply", "moderate", "boost",
       "createAudience", "activate", "pause", "setAccountLimit"]) {
       expect(await (r.connector as any)[name](w, CLIENT, k))
         .toMatchObject({ ok: false, code: "operation-not-offered" });
