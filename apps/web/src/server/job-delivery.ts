@@ -26,6 +26,11 @@ import {
   marketingDayPeriodKey, type MarketingHostGrant,
   type MarketingJobChangeOrder,
 } from "@payroll/contract";
+import {
+  expectedOn, stageOf, stagingOf, timelineOf, type StageFacts,
+} from "../lib/job-stage";
+import { qualityOf, type BuildBody, type QaBody }
+  from "../lib/job-quality";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
 
@@ -86,6 +91,34 @@ async function builtVersion(s: HostKit["ports"]["store"], client: string,
     Math.max(m, x.record.envelope.version), 0) : 0;
 }
 
+type Doc = { envelope: { version: number; status: string }; body: unknown };
+
+/** The latest document of one kind on the job, or null. */
+async function latestDoc(s: HostKit["ports"]["store"], client: string,
+  job: string, artifact: string): Promise<Doc | null> {
+  const d = await s.list(client, "document", (x) => x.jobNumber === job
+    && x.envelope.artifact === artifact);
+  if (!d.ok) return null;
+  const all = d.records.map((r) => r.record as unknown as Doc);
+  return all.sort((a, b) => b.envelope.version
+    - a.envelope.version)[0] ?? null;
+}
+
+/** The stage, the private link and the passed checks of the job. */
+async function progressOf(s: HostKit["ports"]["store"], client: string,
+  job: string, f: Omit<StageFacts, "checked">) {
+  const [b, q] = await Promise.all([
+    latestDoc(s, client, job, "website-build"),
+    latestDoc(s, client, job, "qa-report")]);
+  const qa = q && q.envelope.status === "signed-off"
+    ? q.body as QaBody : null;
+  const build = b ? b.body as BuildBody & { round: Parameters<
+    typeof stagingOf>[0] } : null;
+  const quality = qualityOf(qa, build);
+  const facts = { ...f, checked: quality !== null };
+  return { facts, quality, staging: stagingOf(build?.round) };
+}
+
 /** What the job page shows, read in one place. */
 export async function jobView(k: HostKit, client: string, job: string,
   deps?: HostingDeps | null, lang: Lang = "en") {
@@ -109,6 +142,14 @@ export async function jobView(k: HostKit, client: string, job: string,
   const next = await nextOf(k, h.ok ? h.record : null, job, deps, lang);
   const tickets = await marketingTicketsOf(s, client, job);
   const waiting = gate.missing.map((m) => m.artifact);
+  const order = await s.list(client, "signup-order");
+  const prog = await progressOf(s, client, job, { paid,
+    documentsIn: waiting.length === 0, built: false,
+    live: lc.ok && lc.records.at(-1)?.record.passed === true });
+  const built = await builtVersion(s, client, job);
+  const facts = { ...prog.facts, built: built > 0 };
+  const orderPeriod = order.ok ? order.records.find((x) =>
+    x.record.id === pay.order)?.record.period : undefined;
   return { job: j.record, gate: { ok: gate.ok, code: gate.code ?? null,
     waiting }, order: pay.order ?? null, paid,
   hosting: h.ok ? h.record : null,
@@ -119,7 +160,9 @@ export async function jobView(k: HostKit, client: string, job: string,
   // LEDGER 4qy: no change order is shown, priced or paid
   changeOrders: [] as MarketingJobChangeOrder[],
   chat: chat.ok ? chat.record.turns.slice(-20) : [],
-  built: await builtVersion(s, client, job),
+  built, stage: { rows: timelineOf(facts), now: stageOf(facts),
+    expected: expectedOn(orderPeriod, facts) },
+  staging: prog.staging, quality: prog.quality,
   steps: MARKETING_NONE_YET_STEPS.map((x) => ({ id: x.id, en: x.en,
     ar: x.ar })),
   delivery: await zipOf(s, client, job),

@@ -23,6 +23,12 @@ describe("the content security policy", () => {
     expect(p).toContain("frame-ancestors 'none'");
     expect(p).toContain("object-src 'none'");
   });
+  it("frames a private link only where the job page asks", () => {
+    expect(p).not.toContain("frame-src");
+    expect(policy("n", false, true)).toContain("frame-src https:;");
+    expect(policy("n", false, true)).not.toContain("http://");
+    expect(policy("n", false, true)).toContain("frame-ancestors 'none'");
+  });
   it("allows eval only in development", () => {
     expect(policy("n", true)).toContain("'unsafe-eval'");
     expect(p).not.toContain("unsafe-eval");
