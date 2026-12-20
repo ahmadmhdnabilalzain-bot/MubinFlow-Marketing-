@@ -8383,3 +8383,11 @@ The owner's words are in
   carries that service's pool segments; a call that touches several
   services carries each one's. A seat call without a pool record is
   refused, and a scan test fails on any model call that bypasses it.
+- **4ua** (2026-12-20) Owner, on whether step 3 of the generation loop
+  (4ty, the Opus review) runs now: "yea the review step remains on
+  hold till we build everything pending and you confirm 0 bugs".
+  Rule: the loop's review step stays held (with 4ts and 4sm) until
+  every pending unit is built and the lead confirms zero bugs on
+  evidence (full checks green, live runs filed). Until then seats may
+  draft (steps 1-2) and nothing becomes final; the lead flips the
+  review switch in org/gen-loop.json only after the owner's word.
