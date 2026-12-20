@@ -39,7 +39,9 @@ export async function marketingRenewalNotice(
   const ref = `renewal-${next.period}`;
   const had = await e.ports.notify.list(i.client,
     { kind: "user", userId, role: "client-owner" });
-  if (had.ok && had.items.some((x) => x.refersTo.includes(ref))) {
+  // an inbox that cannot be read may hold the notice: never send blind
+  if (!had.ok) return marketingBillingRefuse("store-failed", had.message);
+  if (had.items.some((x) => x.refersTo.includes(ref))) {
     return marketingOk({ sent: false });
   }
   await marketingTellUser(e.ports, i.client,

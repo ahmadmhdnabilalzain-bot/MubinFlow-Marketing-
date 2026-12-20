@@ -8,6 +8,7 @@ import {
 } from "@payroll/contract";
 import { adsFormStore } from "../../../packages/host-prod/src/ads-form";
 import { freshDb, host } from "../../../packages/host-prod/tests/kit";
+import { openOrder } from "./ads-kit";
 
 const OWN = vi.hoisted((): Record<string, string[]> => ({
   "kestrel-bakery": ["ord-1", "ord-2"], "other-florist": ["ord-9"] }));
@@ -44,6 +45,7 @@ async function world() {
   const h = await host(await freshDb());
   state.prod = h;
   state.seat = { client: "kestrel-bakery" };
+  await openOrder(h, "kestrel-bakery", "ord-1");
   return adsFormStore(h.db, h.time.iso);
 }
 
@@ -93,6 +95,7 @@ describe("the server action", () => {
     expect(await run(form())).toContain("error=no-order");
     state.seat = { client: "kestrel-bakery" };
     await run(form());
+    await openOrder(state.prod as never, "other-florist", "ord-2");
     state.seat = { client: "other-florist" };
     expect(await run(form({ goal: "sales" }))).toContain("not-yours");
     expect((await s.read("ord-1"))!.goal).toBe("bookings");
