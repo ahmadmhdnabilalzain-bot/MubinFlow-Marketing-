@@ -66,6 +66,11 @@ async function refuseFor(ctx: PinCtx, w: Who, res: HttpResponse,
       + `${new Date(now + secs * 1000).toISOString()}.`);
   }
   if (res.status === 401) return marketingRefuse("token-lapsed", said);
+  // A server error may follow a write that took: a repeat with the key
+  // may go, but a write is never sent blindly again.
+  if ([500, 502, 503, 504].includes(res.status)) return marketingRefuse(
+    "platform-error", `Pinterest answered, try again: ${said
+      .replace(/^Pinterest said: /, "")}`);
   return marketingRefuse("platform-error", said);
 }
 

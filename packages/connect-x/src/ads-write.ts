@@ -50,12 +50,28 @@ const MADE = new Set(["PAUSED"]);
 const idOf = (j: Json) => /^[a-z0-9]{1,20}$/.test(String(j.data?.id))
   ? String(j.data.id) : undefined;
 
+const UNKNOWN = "outcome unknown: look at the account";
+const unsure = (m: string) => m.startsWith("X gave no answer")
+  || m.startsWith("X answered, try again");
+/** Notes the write before it goes; a repeat that finds the note with
+ * no answer sends nothing. Any answer of X's clears it. */
+async function sendOnce(st: Steps, name: string,
+  f: () => Ans<{ json: Json }>) {
+  const k = `sending:${name}`;
+  if (st.get(k) === "1") return marketingRefuse("platform-error", UNKNOWN);
+  await st.set(k, "1");
+  const r = await f();
+  if (r.ok || !unsure(r.message)) await st.set(k, "0");
+  return r;
+}
+
 /** Makes one thing and says its id; pauses it if X made it live. */
 async function make(ctx: XCtx, client: string, o: Open, st: Steps,
   step: string, path: string, p: Record<string, string>) {
   const seen = st.get(step);
   if (seen) return marketingOk({ id: seen });
-  const r = await call(ctx, client, o, "POST", path, p);
+  const r = await sendOnce(st, step, () => call(ctx, client, o, "POST",
+    path, p));
   if (!r.ok) return r;
   const id = idOf(r.json);
   if (!id) return marketingRefuse("platform-error", "X's answer did "
@@ -106,15 +122,17 @@ async function attach(ctx: XCtx, client: string, o: Open, st: Steps,
   const a = `accounts/${o.acct}`;
   for (const [k, v] of locs.entries()) {
     if (st.get(`loc${n}.${k}`)) continue;
-    const r = await call(ctx, client, o, "POST", `${a}/targeting_criteria`,
-      { line_item_id: line, targeting_type: "LOCATION",
-        targeting_value: v, operator_type: "EQ" });
+    const r = await sendOnce(st, `loc${n}.${k}`, () => call(ctx, client,
+      o, "POST", `${a}/targeting_criteria`, { line_item_id: line,
+        targeting_type: "LOCATION", targeting_value: v,
+        operator_type: "EQ" }));
     if (!r.ok) return r;
     await st.set(`loc${n}.${k}`, "done");
   }
   if (st.get(`tweets${n}`)) return marketingOk();
-  const r = await call(ctx, client, o, "POST", `${a}/promoted_tweets`,
-    { line_item_id: line, tweet_ids: tweets.join(",") });
+  const r = await sendOnce(st, `tweets${n}`, () => call(ctx, client, o,
+    "POST", `${a}/promoted_tweets`, { line_item_id: line,
+      tweet_ids: tweets.join(",") }));
   if (r.ok) await st.set(`tweets${n}`, "done");
   return r;
 }
@@ -127,6 +145,8 @@ async function createCampaign(ctx: XCtx, client: string,
   const spec = p.value;
   if (spec.client !== client) return marketingRefuse("client-mismatch",
     "that plan belongs to another client");
+  if (new Set(spec.common.audiences).size !== spec.common.audiences
+    .length) return bad("an audience is listed twice");
   if (spec.platform.platform !== "x-ads") return marketingRefuse(
     "operation-not-offered", `${spec.platform.platform} is not X ads`);
   const s = marketingParse(Settings, spec.platform.settings,

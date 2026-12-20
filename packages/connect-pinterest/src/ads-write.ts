@@ -18,7 +18,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { cents, micro, type Opts, Settings, shape, target, type Spec }
   from "./ads-shape";
-import { send, type Ans } from "./call";
+import { send, type Ans, type Json } from "./call";
 import type { PinCtx, PinOptions } from "./ctx";
 import { once, type Steps } from "./ledger";
 import { openSession } from "./session";
@@ -81,12 +81,28 @@ query?: Record<string, string | number>) => send(ctx, { client },
     edge ? `/${edge}` : ""}`, ...(json ? { json } : {}),
   ...(query ? { query } : {}) });
 
+const UNKNOWN = "outcome unknown: look at the account";
+const unsure = (m: string) => m.startsWith("Pinterest gave no answer")
+  || m.startsWith("Pinterest answered, try again");
+/** Notes the write before it goes; a repeat that finds the note with
+ * no answer sends nothing. Any answer of Pinterest's clears it. */
+async function sendOnce(st: Steps, name: string,
+  f: () => Ans<{ json: Json }>) {
+  const k = `sending:${name}`;
+  if (st.get(k) === "1") return marketingRefuse("platform-error", UNKNOWN);
+  await st.set(k, "1");
+  const r = await f();
+  if (r.ok || !unsure(r.message)) await st.set(k, "0");
+  return r;
+}
+
 /** Creates a batch, once for each step; pauses what came back live. */
 async function make(ctx: PinCtx, client: string, o: Opened, edge: string,
   items: object[], st: Steps): Ans<{ ids: string[] }> {
   const seen = st.get(edge);
   if (seen) return marketingOk({ ids: JSON.parse(seen) });
-  const r = await call(ctx, client, o, "POST", edge, items);
+  const r = await sendOnce(st, edge, () => call(ctx, client, o, "POST",
+    edge, items));
   if (!r.ok) return r;
   const it = (Array.isArray(r.json.items) ? r.json.items : []) as Item[];
   const ex = it.find((x) => x.exceptions?.length);
@@ -150,6 +166,8 @@ async function createCampaign(ctx: PinCtx, client: string,
   const spec = p.value;
   if (spec.client !== client) return marketingRefuse("client-mismatch",
     "that plan belongs to another client");
+  if (new Set(spec.common.audiences).size !== spec.common.audiences
+    .length) return bad("an audience is listed twice");
   const s = marketingParse(Settings, spec.platform.settings,
     "invalid-input");
   if (!s.ok) return s;
