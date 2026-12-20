@@ -39,6 +39,14 @@ export function fileProblems(name, text) {
   if (SPAWN.test(t) && !CMD.test(t)) {
     out.push(`${name}: starts the Claude command outside gatedCommand`);
   }
+  const bare = [...t.matchAll(/sdkSession\(/g)].filter((m) =>
+    !/doorSession\(\s*$/.test(t.slice(Math.max(0, m.index - 14),
+      m.index)));
+  const door = CMD.test(t) && CARRIES.test(t);
+  if (bare.length && !door && !/^packages\/runner\/src\//.test(name)) {
+    out.push(`${name}: runs a model session with sdkSession outside `
+      + "doorSession");
+  }
   if (CMD.test(t) && !CARRIES.test(t)) {
     out.push(`${name}: calls through gatedCommand but never puts the `
       + "door's knowledge into the call");

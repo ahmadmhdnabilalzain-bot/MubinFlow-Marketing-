@@ -4,6 +4,8 @@ export type UsageCaller = {
   job?: string | undefined; step?: string | undefined;
   role?: string | undefined; root?: string | undefined;
   dir?: string | undefined; order?: string | undefined;
+  /** The call makes the brief, so it may go without one (4su). */
+  preBrief?: boolean | undefined;
 };
 export type UsageLine = {
   at: string; job: string; order: string | null; kind: string;

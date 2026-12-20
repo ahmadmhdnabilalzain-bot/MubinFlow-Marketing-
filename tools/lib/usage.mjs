@@ -263,7 +263,11 @@ function toLine(c, r, e, o) {
 /** The knowledge door (LEDGER 4sk): what a call of this caller's role
  * carries, or a refusal that is logged and thrown. */
 function doorOf(c, dir) {
-  try { return assemble(c.role); } catch (err) {
+  try {
+    return assemble(c.role, undefined, { jobsRoot: c.root,
+      order: c.order ?? readOrderId(dir) ?? undefined,
+      preBrief: c.preBrief });
+  } catch (err) {
     if (err instanceof DoorRefusal) {
       fs.appendFileSync(path.join(dir, "door-refusals.jsonl"),
         `${JSON.stringify({ at: nowUae(), job: c.job, step: c.step,
