@@ -1,7 +1,12 @@
-Tools suite 2026-12-20T09:53:01Z, round 5 (the machine and its watch)
-$ node --test tools/*.test.mjs   (this branch, before the last merge of keen)
-# tests 4412
-# pass 4404
-# fail 7
-Six tests failed here that were not in the earlier keen list. keen had moved: the five files that hold them (client-strings, no-gemini-arabic, rules-u08, rules-u10, website-flow) were run again after merging keen 4e38f76a2: 85 pass, 2 fail, and the same 2 fail on keen's own tip (4ja: never-list in the web agent file; the Arabic rule in the role notes).
-None touches this unit's files.
+Tools suite 2026-12-20T10:30:20Z, round 6 (media route)
+$ node --test tools/*.test.mjs
+# tests 4497
+# pass 4492
+# fail 4
+Failing: 4. Two of them (4px order-context, the knowledge pool copies) concern files this unit does not touch: 4px names tools/lib/gen-loop-chat.mjs (keen's), fixed by merging keen 0880ffc60 (re-run: order-context passes); the knowledge pool test lists pool/ copies from keen and fails with no pool file changed on this branch (git diff against keen: empty for pool).
+
+Failing in this run:
+4ja: every never-list item reaches the web agent file
+4px: every file that asks Claude is an order call site that builds its input from the order context, or says w
+the Arabic rule is in the role notes and the playbook
+the real map, index and copies are current and sound
