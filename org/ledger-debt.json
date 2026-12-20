@@ -1544,5 +1544,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4vi",
+  "grade": "partial",
+  "unit": "W-ARABIC-CHECK",
+  "plan": "an open-source Arabic checker as an automatic check, with a test",
+  "files": [
+   "tools/arabic-check.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

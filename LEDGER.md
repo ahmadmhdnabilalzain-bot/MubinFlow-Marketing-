@@ -3713,3 +3713,18 @@ The owner's words are in
   only; pushed results call them site A to D); nobody is contacted;
   seat calls only, no Anthropic API (4us). Nothing in 4su changes
   until the owner reads the result.
+- **4vi** (2026-12-20) Owner: "we won't launch only one service. We will
+  launch them all except UGC and the photo video", answering the
+  Wednesday terms. Rulings: (1) launch website, logo-and-identity,
+  social-content, social-campaigns and seo-geo; ugc-photo-video stays
+  off. (2) Prices and the Opus review are set by the owner at launch
+  ("a matter of 5-10 minutes"); they do not hold the build. (3)
+  Pictures are not on hold: Nano Banana is reused; the first case study
+  is the upgrade of our own website (order `mubinflow-ae-site`, already
+  allowed by 4pq), resumed now through the coded flow (4lc) since the
+  pool is done. (4) Arabic: "There will never be an Arabic reviewer or
+  reader"; Arabic is checked by a tool (an open-source Arabic checker
+  wired as an automatic check), never by a person. (5) Zernio is the
+  owner's (5-10 minutes). (6) Go-live follows: the website upgrade
+  done, the app built, the visuals made by the agents; then deploy to
+  the existing domain.

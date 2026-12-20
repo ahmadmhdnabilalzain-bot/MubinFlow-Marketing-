@@ -1,0 +1,12 @@
+[
+  {
+    "id": "4vi",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/launch-services.test.mjs"
+    ],
+    "fix": "W-ARABIC-CHECK adds the tool check and its test; W-LAUNCH-*",
+    "why": "owner: launch all but ugc-photo-video; Arabic by a tool"
+  }
+]
