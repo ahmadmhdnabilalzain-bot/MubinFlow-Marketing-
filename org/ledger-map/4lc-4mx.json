@@ -1754,5 +1754,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner confirmed the site read-back; upgrade allowed"
+ },
+ {
+  "id": "4ss",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: nothing visual shown before checker, door and review"
  }
 ]

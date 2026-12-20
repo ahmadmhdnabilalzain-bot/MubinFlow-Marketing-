@@ -8038,3 +8038,14 @@ The owner's words are in
   it". Rule: the read-back is confirmed with those words; our writers
   and the concept council may raise the copy and ideas above the
   summary, within its facts and every rule; no fact changes.
+- **4ss** (2026-12-20) Owner showed two designs (an app screen set and
+  a business-kit company profile) that broke 4sd-4sh and asked why.
+  Cause found by the lead: the rules reached the workers as briefs
+  before they reached the code; the rules module, the code checker
+  and the door binding for 4se-4sh were not yet merged, so nothing
+  stopped a breach, and the lead's own review did not catch them
+  first. Rule: no screen, page, document or picture is shown to the
+  owner or a client until the code checker passes on it, the agent
+  door shows it carried every bound rule, and the lead has reviewed
+  it against the full list; work made before a rule was added is
+  re-checked against it.
