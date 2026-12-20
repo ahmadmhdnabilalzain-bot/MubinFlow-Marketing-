@@ -120,3 +120,13 @@ export function judgeCriteria(kind) {
 }
 
 export const GATE_BY_ID = new Map(GATES.map((g) => [g.id, g]));
+
+// The criteria as text for a judge's task: the question, then the items
+// it carries, each cut to a short clause with its id.
+export function judgeText(kinds) {
+  const items = kinds.flatMap((k) => judgeCriteria(k).items);
+  const short = (t) => (t.length > 90 ? `${t.slice(0, 87)}...` : t);
+  return [`${GENERATED_QUESTION} Any item below that the work breaks `
+    + 'also fails it:', ...items.map((i) => `- ${i.id} ${short(i.text)}`)]
+    .join('\n');
+}

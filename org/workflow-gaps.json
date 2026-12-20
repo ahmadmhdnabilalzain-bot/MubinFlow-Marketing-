@@ -222,17 +222,18 @@
       "journey": "website",
       "step": "two revision rounds, fact edits free",
       "code": [
-        "packages/site-deploy/src/scheduler-orders.ts:ROUNDS_INCLUD",
-        "ED"
+        "packages/marketing/src/marketing/services/job-adjust.ts:",
+        "marketingAdjustmentRefusal"
       ],
-      "test": "tools/site-rounds.test.mjs:",
-      "live": null,
-      "unit": "w-site-mubinflow",
-      "status": "open",
-      "gap": [
-        "no journey step drives a revision round on a website order",
-        "end to end; the rule is unit-tested only"
-      ]
+      "test": [
+        "tests/journeys/website-rounds.test.ts:round 1:",
+        " asked, said back, confirmed, made, reviewed, ",
+        "back to the client"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "W-Z4",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "WEB-13",
@@ -1691,17 +1692,16 @@
     {
       "id": "DASH-05",
       "journey": "dashboard",
-      "step": "the ledger map shows 4ra as missing",
+      "step": "the ledger map grades 4ra enforced",
       "code": "org/ledger-map/4lc-4mx.json:",
-      "test": "tools/ledger-map.test.mjs:",
-      "live": null,
+      "test": [
+        "apps/web/tests/owner-readonly.test.ts:4ra: the ",
+        "owner dashboard changes nothing"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
       "unit": "lead (org/ledger-map)",
-      "status": "open",
-      "gap": [
-        "org/ledger-map/4lc-4mx.json grades 4ra \"missing\" although",
-        "the dashboard and its tests exist; out of scope here: the",
-        "lead owns org/ledger-*"
-      ]
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SITE-01",

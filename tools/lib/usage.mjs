@@ -401,7 +401,8 @@ export async function gatedFetch(url, init = {}) {
     model: meterModelOf(r) });
   if (kind === "pictures" || kind === "video") {
     assertPremake({ kind, madeBy: "gateway", inputs: [],
-      prompt: promptOf(r.json) }, { config: c.premake });
+      prompt: promptOf(r.json), checklist: c.checklist },
+    { config: c.premake });
   }
   const noProxy = proxyProblem(r.provider);
   if (noProxy) fail(noProxy);

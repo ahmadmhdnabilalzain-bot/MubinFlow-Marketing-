@@ -28,7 +28,7 @@ export function rect(x: number, y: number, w: number, h: number,
  * brand's accent, so a mark never goes blank (a square with a round
  * hole knocked out of it). */
 export function lockupItems(id: Identity, lang: Lang, x: number, y: number,
-  height: number, reversed?: string, rightEdge = false):
+  height: number, reversed?: string, rightEdge = false, mono = false):
   { items: Item[]; width: number } {
   const lk = lockupFor(id, lang);
   const k = height / lk.height;
@@ -45,7 +45,8 @@ export function lockupItems(id: Identity, lang: Lang, x: number, y: number,
   const items = lk.items.map((i) => ({
     cmds: place(i.cmds, k, at, y),
     hex: reversed === undefined ? colourOf(id, i.colour) :
-      i.part === "mark" && i !== big && accent ? accent.hex.toUpperCase() :
+      i.part === "mark" && i !== big && accent && !mono ?
+      accent.hex.toUpperCase() :
         reversed }));
   return { items, width: lk.width * k };
 }

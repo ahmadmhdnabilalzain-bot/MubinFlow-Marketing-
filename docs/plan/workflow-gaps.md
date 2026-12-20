@@ -3,9 +3,9 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 47 open, 59 proven.
+All journeys: 45 open, 61 proven.
 
-## Website (website): 8 open, 11 proven
+## Website (website): 7 open, 12 proven
 
 - **WEB-01** sign-up: proven, unit w-order-pay
   - code: packages/signup/src/flow.ts:createFlow
@@ -72,11 +72,13 @@ All journeys: 47 open, 59 proven.
   - test: packages/worker-service/tests/silence.test.ts:silence never
     approves a website delivery
   - live: docs/verification/w-z-journeys.txt
-- **WEB-12** two revision rounds, fact edits free: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:ROUNDS_INCLUDED
-  - test: tools/site-rounds.test.mjs:
-  - gap: no journey step drives a revision round on a website order end to
-    end; the rule is unit-tested only
+- **WEB-12** two revision rounds, fact edits free: proven, unit W-Z4
+  - code:
+    packages/marketing/src/marketing/services/job-adjust.ts:marketingAdjustmen
+    tRefusal
+  - test: tests/journeys/website-rounds.test.ts:round 1: asked, said back,
+    confirmed, made, reviewed, back to the client
+  - live: docs/verification/w-z-journeys.txt
 - **WEB-13** delivery, the zip with guides: proven, unit w-wire-delivery
   - code:
     packages/marketing/src/marketing/services/zip-deliver.ts:marketingDeliverZ
@@ -579,7 +581,7 @@ All journeys: 47 open, 59 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## The owner's dashboard (dashboard): 1 open, 4 proven
+## The owner's dashboard (dashboard): 0 open, 5 proven
 
 - **DASH-01** owner sign-in only, never shown to clients: proven, unit
     w-owner-dashboard
@@ -603,13 +605,12 @@ All journeys: 47 open, 59 proven.
   - test: apps/web/tests/owner-export.test.ts:holds Arabic text, set right
     to left
   - live: docs/verification/w-z-journeys.txt
-- **DASH-05** the ledger map shows 4ra as missing: open, unit lead
+- **DASH-05** the ledger map grades 4ra enforced: proven, unit lead
     (org/ledger-map)
   - code: org/ledger-map/4lc-4mx.json:
-  - test: tools/ledger-map.test.mjs:
-  - gap: org/ledger-map/4lc-4mx.json grades 4ra "missing" although the
-    dashboard and its tests exist; out of scope here: the lead owns
-    org/ledger-*
+  - test: apps/web/tests/owner-readonly.test.ts:4ra: the owner dashboard
+    changes nothing
+  - live: docs/verification/w-z-journeys.txt
 
 ## mubinflow.ae (site): 1 open, 6 proven
 
@@ -665,12 +666,10 @@ All journeys: 47 open, 59 proven.
 - W-C6: 1
 - w-intake-chat: 1
 - w-website-flow: 1
-- w-site-mubinflow: 1
 - owner (4ro): 1
 - w-seo-beat: 1
 - w-card-redesign: 1
 - unowned: 1
 - w-s-support: 1
 - s-support (held 4sm): 1
-- lead (org/ledger-map): 1
 - mubinflow.ae site order (brief v7): 1

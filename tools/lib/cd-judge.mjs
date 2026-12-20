@@ -4,6 +4,7 @@
 // itself: the judge is told the counts and may not change them). The
 // model call is given in by the tool that judges, never made here.
 import fs from 'node:fs';
+import { judgeText } from './ui-bans.mjs';
 import { register } from 'tsx/esm/api';
 
 // The contract is TypeScript: load it whether or not the tool was
@@ -86,6 +87,9 @@ export function cdTask({ kind, lang, piece, brief, aspects }) {
     + `${JSON.stringify(counts.passive)}; focal points above the fold `
     + `${counts.focal ?? 'not counted (no layout)'}; numbers not in the `
     + `brief ${JSON.stringify(counts.invented)}.`,
+  'Banned patterns (LEDGER 4se, 4sh); a breach sets template.yes to '
+    + 'true and is named in its reason: ' + judgeText(['visual', 'copy',
+      'picture']),
   'Score each aspect from 0 to 10 as a senior creative director would, '
     + 'never as a beginner. Judge only what you see and read. A claim '
     + 'the brief does not hold scores nothing.', ...asked,
