@@ -3,6 +3,7 @@
 // website makers never offer a stored layout as a deliverable: no
 // order-facing code reaches the template package, and a maker with no
 // filed concept makes nothing instead of falling back on a layout.
+import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
