@@ -18,7 +18,7 @@ vec3 flat1=ramp(.05+.9*q*u_i);
 vec3 soft=ramp(.05+.9*v*u_i);
 vec3 c=mix(soft,flat1,.8);
 c+=u_c[3]*pow(f,4.)*.22*u_i;
-float seam=smoothstep(.06,0.,f)+smoothstep(.94,1.,f);
+float seam=1.-smoothstep(0.,.06,f)+smoothstep(.94,1.,f);
 c+=u_c[4]*seam*.2;
 return c*(1.-.4*smoothstep(.6,1.8,length(p)));}`,
 };

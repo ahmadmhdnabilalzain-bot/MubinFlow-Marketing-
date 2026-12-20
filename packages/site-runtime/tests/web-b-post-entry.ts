@@ -35,7 +35,8 @@ interface Stage {
 }
 
 async function stage(w: number, h: number, env: Env, want: GradeWant,
-  fill: (s: Scene, cam: PerspectiveCamera) => void): Promise<Stage> {
+  fill: (s: Scene, cam: PerspectiveCamera) => void, size = true):
+Promise<Stage> {
   const canvas = document.createElement("canvas");
   document.body.appendChild(canvas);
   const renderer = new WebGLRenderer({ canvas, preserveDrawingBuffer: true });
@@ -46,7 +47,7 @@ async function stage(w: number, h: number, env: Env, want: GradeWant,
   const post = (await buildGradedPost(renderer, scene, camera, env, want,
     { lut: LUT, floor: { size: 40, y: 0, strength: 0.85 } }))!;
   if (post.mirror) scene.add(post.mirror.mesh);
-  post.setSize(w, h);
+  if (size) post.setSize(w, h);
   let n = 0;
   const draw = renderer.render.bind(renderer);
   renderer.render = (s: Scene, c: PerspectiveCamera) => {
@@ -157,6 +158,31 @@ const API = {
     const n = s.count();
     s.renderer.dispose();
     return n;
+  },
+  // What a page that never calls setSize gets: the mirror's target.
+  async mirrorSize(size: boolean) {
+    const s = await stage(640, 400, DESK, { reflect: true }, objects, size);
+    const mat = s.post.mirror!.mesh.material as ShaderMaterial;
+    const img = mat.uniforms["tMirror"]!.value.image as { width: number };
+    const out = { width: img.width, want: Math.round(640 * 0.5) };
+    s.renderer.dispose();
+    return out;
+  },
+  // GPU objects left after dispose (textures and shader programs).
+  async leak(want: GradeWant = { lut: true, dither: true,
+    reflect: true, bloom: true, dof: true }) {
+    const s = await stage(320, 200, DESK, want, objects);
+    s.post.render(); s.post.render();
+    const during = s.renderer.info.memory.textures;
+    s.post.dispose(); s.post.dispose();
+    s.scene.traverse((o) => {
+      const m = (o as Mesh).material as MeshBasicMaterial | undefined;
+      if (m && o !== s.post.mirror?.mesh) m.dispose();
+    });
+    const left = s.renderer.info.memory.textures;
+    const progs = (s.renderer.info.programs ?? []).map((p) => p.name);
+    s.renderer.dispose();
+    return { during, left, progs };
   },
   async png(want: GradeWant, on: Partial<Record<PassName, boolean>>) {
     const s = await stage(640, 400, DESK, want, objects);
