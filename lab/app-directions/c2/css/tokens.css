@@ -1,0 +1,60 @@
+:root {
+  --void: #08080a;
+  --ink: #10151c;
+  --ink-2: #232b36;
+  --slate-1: #434c59;
+  --slate-2: #5b6471;
+  --slate-3: #aeb7c4;
+  --paper: #f4f6f8;
+  --accent: #f7c948;
+  --t1: rgba(244, 246, 248, 0.95);
+  --t2: rgba(244, 246, 248, 0.5);
+  --t3: rgba(244, 246, 248, 0.3);
+  --hair: rgba(244, 246, 248, 0.06);
+  --edge: rgba(244, 246, 248, 0.16);
+  --f-lat: "Inter", "Plex Arabic", system-ui, sans-serif;
+  --f-ar: "Plex Arabic", "Inter", system-ui, sans-serif;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 16px;
+  --s4: 24px;
+  --s5: 32px;
+  --s6: 48px;
+  --s7: 64px;
+  --r1: 12px;
+  --r2: 24px;
+  --rp: 999px;
+  --fs1: 12px;
+  --fs2: 14px;
+  --fs3: 16px;
+  --fs4: 20px;
+  --fs5: 32px;
+  --fs6: 56px;
+  --lh1: 16px;
+  --lh2: 24px;
+  --lh3: 24px;
+  --lh4: 28px;
+  --lh5: 40px;
+  --lh6: 64px;
+  --tap: 48px;
+  --panel-w: 480px;
+}
+:root[dir="rtl"] {
+  --lh3: 32px;
+  --lh4: 32px;
+  --lh5: 48px;
+  --lh6: 72px;
+  --lh2: 24px;
+}
+@media (max-width: 720px) {
+  :root {
+    --fs5: 28px;
+    --lh5: 40px;
+    --fs6: 40px;
+    --lh6: 48px;
+  }
+  :root[dir="rtl"] {
+    --lh5: 44px;
+    --lh6: 56px;
+  }
+}
