@@ -8,7 +8,7 @@ import {
   marketingFileLiveCheck, marketingFinalApproval, marketingHostingAnswered,
   marketingBuildFactsOf, marketingMayBuild, marketingMemoryStore,
   marketingOpenJob,
-  marketingOrderFacts, marketingStartJobStep, MARKETING_BUY_STEPS,
+  marketingOrderFacts, marketingStartJobStep, MARKETING_NONE_YET_STEPS,
   type MarketingJobEnv, type MarketingStore,
 } from "../../src/marketing";
 import { passFloor } from "./floor-kit";
@@ -108,7 +108,7 @@ describe("hosting, adjustments, approval, live check", () => {
     const w = await world();
     const r = await marketingHostingAnswered(w.env, C, w.job, client,
       { host: "none-yet", registrar: "", dnsHolder: "unknown" });
-    expect(r.ok && r.steps).toEqual(MARKETING_BUY_STEPS);
+    expect(r.ok && r.steps).toEqual(MARKETING_NONE_YET_STEPS);
     const h = await w.store.get(C, "job-hosting", w.job);
     expect(h.ok && h.record.host).toBe("none-yet");
     const k = { client: C, job: w.job, artifact: "website-launch",

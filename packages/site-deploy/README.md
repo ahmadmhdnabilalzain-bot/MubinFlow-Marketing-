@@ -5,7 +5,11 @@ HA1; `LEDGER.md` 4dv, 4dy; flow in `docs/benchmarks/service-routes/
 host-access-flow.md`). The client buys and pays for host and domain
 and gives us access through the secure form; the agent sets the site
 up on protected staging, goes live only with the client owner's
-release, and hands back with revoke advice.
+release, and hands back with revoke advice. We never host a client's
+site (`LEDGER.md` 4qt): this package works only on a host the client
+already has, and its staging is a preview, not a live host. A client
+with no host yet gets the site as a zip (`connect.ts`, none-yet), and
+the order closes on our side; this package runs when they get a host.
 
 ## The steps, and where each lives
 

@@ -179,6 +179,7 @@ export * from "./marketing-product-effort";
 export * from "./marketing-product-flag";
 export * from "./marketing-product-hash";
 export * from "./marketing-product-hosting";
+export * from "./marketing-product-crm";
 export * from "./marketing-product-ids";
 export * from "./marketing-product-inbox";
 export * from "./marketing-product-invoice-number";

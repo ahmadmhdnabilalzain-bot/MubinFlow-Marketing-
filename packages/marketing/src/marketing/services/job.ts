@@ -29,6 +29,11 @@ type Event = { client: string; job: string; by: By;
   kind: MarketingJobEventKind; step?: string; ref?: string;
   what: string };
 
+/** What may still be written to a closed job: a delivered site whose
+ * client later names a host (LEDGER 4qt). Nothing else. */
+const AFTER_CLOSE: readonly MarketingJobEventKind[] = ["hosting-recorded",
+  "follow-up"];
+
 const pad = (n: number) => String(n).padStart(6, "0");
 
 /** Writes one event inside a transaction the caller holds. */
@@ -59,7 +64,7 @@ async function appendIn(ops: MarketingStoreOps, now: () => string,
   if (!job.ok) return marketingRefuse("no-job", "no such job");
   const l = await lastEvent(ops, e.client, e.job);
   if (!l.ok) return l;
-  if (l.last?.kind === "closed") {
+  if (l.last?.kind === "closed" && !AFTER_CLOSE.includes(e.kind)) {
     return marketingRefuse("job-closed", "the job is closed");
   }
   if (e.kind === "closed" && job.record.kind === "website") {

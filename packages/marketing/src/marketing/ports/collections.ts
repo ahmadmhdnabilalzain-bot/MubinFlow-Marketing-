@@ -61,6 +61,8 @@ import {
   marketingVisualKey,
   MarketingAdjustChat, MarketingGuideDraft, MarketingGuideTask,
   MarketingJobChangeOrder, marketingChangeOrderKey, MarketingHelpTicket,
+  MarketingJobDelivery, marketingDeliveryKey, MarketingClientMessage,
+  MarketingFollowUp,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -262,6 +264,11 @@ export const MARKETING_COLLECTIONS = {
   "provider-guide": def(MarketingGuideDraft, (r) => r.id),
   // The help widget's tickets (LEDGER 4np), written once.
   "help-ticket": def(MarketingHelpTicket, (r) => r.id, true),
+  // Our own client record (LEDGER 4qt): the zip handed over, every
+  // message to or from the client, and the follow-ups the flow raises.
+  "job-delivery": def(MarketingJobDelivery, marketingDeliveryKey, true),
+  "client-message": def(MarketingClientMessage, (r) => r.id, true),
+  "client-followup": def(MarketingFollowUp, (r) => r.id),
   // The options a step showed and the pick (LEDGER 4nz): only added to.
   "shown-options": def(MarketingShownOptions, marketingShownOptionsKey,
     true),

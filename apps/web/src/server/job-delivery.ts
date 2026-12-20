@@ -8,7 +8,7 @@ import {
   marketingTicketsOf, marketingFinalApproval,
   marketingHostingAnswered, marketingMayBuild, marketingOrderFacts,
   marketingStepAgent,
-  MARKETING_BUY_STEPS, MARKETING_HOST_CHOICES,
+  MARKETING_NONE_YET_STEPS, MARKETING_HOST_CHOICES,
   type MarketingHostChoice, type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import {
@@ -119,10 +119,20 @@ export async function jobView(k: HostKit, client: string, job: string,
   changeOrders: cos.ok ? cos.records.map((r) => r.record) : [],
   chat: chat.ok ? chat.record.turns.slice(-20) : [],
   built: await builtVersion(s, client, job),
-  steps: MARKETING_BUY_STEPS.map((x) => x.id),
+  steps: MARKETING_NONE_YET_STEPS.map((x) => ({ id: x.id, en: x.en,
+    ar: x.ar })),
+  delivery: await zipOf(s, client, job),
   next, tickets: tickets.map((t) => ({ kind: t.kind, state: t.state,
     offers: t.offers })),
   paths: marketingHostingPaths(next, { asked: false, tickets }) };
+}
+
+/** The zip handed over for this job, if any (LEDGER 4qt). */
+async function zipOf(s: HostKit["ports"]["store"], client: string,
+  job: string) {
+  const r = await s.list(client, "job-delivery", (x) => x.jobNumber === job);
+  const d = r.ok ? r.records.at(-1)?.record : undefined;
+  return d ? { name: d.name, bytes: d.bytes, at: d.at } : null;
 }
 
 /** The client's grant as the page shows it: never the token's
