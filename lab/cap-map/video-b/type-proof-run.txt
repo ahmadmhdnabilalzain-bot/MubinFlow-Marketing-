@@ -1,0 +1,5 @@
+rendered 150 frames to ../../lab/cap-map/video-b/type-proof.mp4 in 17.0 s, 67924 bytes.
+
+real	0m18.212s
+user	0m19.449s
+sys	0m3.504s
