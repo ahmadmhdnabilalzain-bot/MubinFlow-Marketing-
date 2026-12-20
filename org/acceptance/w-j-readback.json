@@ -1,0 +1,24 @@
+{
+  "unit": "w-j-readback",
+  "branch": "claude/w-j-readback",
+  "sha": "09c37d57a",
+  "date": "2026-12-20",
+  "ledger": [
+    "4kg"
+  ],
+  "checks": [
+    {
+      "cmd": "tsx test tools/read-back-default.test.mjs",
+      "output": "org/acceptance/runs/readback-tests.txt"
+    },
+    {
+      "cmd": "node tools/check-lines.mjs",
+      "output": "org/acceptance/runs/lines.txt"
+    }
+  ],
+  "live": "lab/w-site-mubinflow/readback-run.txt",
+  "visual": false,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [],
+  "status": "done"
+}

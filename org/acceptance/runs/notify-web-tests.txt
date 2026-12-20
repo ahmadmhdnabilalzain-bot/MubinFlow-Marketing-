@@ -1,0 +1,13 @@
+filed: 2026-12-20
+head: fa0981f0
+cmd: pnpm --filter @payroll/marketing-web exec vitest run tests/notify-api.test.ts tests/notify-hooks.test.ts tests/notify.test.tsx
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/apps/web
+
+
+ Test Files  3 passed (3)
+      Tests  47 passed (47)
+   Start at  05:53:35
+   Duration  13.22s (transform 58%, import 34%, tests 7%)
+
+exit: 0
