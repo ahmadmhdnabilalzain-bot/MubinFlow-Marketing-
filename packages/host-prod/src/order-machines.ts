@@ -14,6 +14,7 @@ import {
   openAdsOrder, type AdsPorts, type JobEnv,
 } from "@payroll/marketing-worker-service";
 import { paymentRecord } from "@payroll/marketing-signup";
+import { marketingRecordPlanPayment } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
@@ -133,9 +134,15 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
         await h.queue.enqueue({ client: p.client, kind: "profile-study",
           key: `study:${p.order}`, payload: { order: p.order } });
       }
-      // the package includes scheduling (4ul): its record starts here
-      await openScheduling(jobsEnv(h, w, owner), p,
-        w.schedule !== undefined);
+      // what the client chose and paid is the plan they approved: the
+      // run budget's gate reads it (once, named by the payment event)
+      await marketingRecordPlanPayment(h.ports.store, p);
+      // the package includes scheduling (4ul): its record starts here,
+      // over the order's own period (start and its days, 4uo)
+      const so = await h.ports.store.get(p.client, "signup-order", p.order);
+      await openScheduling(jobsEnv(h, w, owner), { ...p, ...(so.ok
+        ? { period: { start: so.record.period.start,
+          days: so.record.period.days } } : {}) }, w.schedule !== undefined);
       const ran = await run(p.client, p.at);
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } });

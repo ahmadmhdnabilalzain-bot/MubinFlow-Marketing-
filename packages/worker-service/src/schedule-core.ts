@@ -30,6 +30,11 @@ export type ScheduleConfig = { profileId: string; platforms: string[];
   noForm?: boolean };
 export type Money = { ok: true } | { ok: false; reason: string };
 
+/** A post Zernio took: what the figures readers need of it (4uo). */
+export type SentPost = { client: string; order: string; piece: string;
+  platform: string; accountId: string; postId: string; publishAt: string;
+  caption: string; files: string[]; at: string };
+
 /** What the order needs of the rest of the product. */
 export interface SchedulePorts {
   orders(client: string): Promise<string[]>;
@@ -49,6 +54,8 @@ export interface SchedulePorts {
   campaignApproval(client: string, order: string, campaign: string):
   Promise<CampaignApproval | undefined>;
   maySpend(client: string, order: string, step: string): Promise<Money>;
+  /** Told of each send that succeeded, so the store keeps its `post`. */
+  posted?(x: SentPost): Promise<void>;
 }
 
 export type Step = "link" | "calendar" | "approve" | "post" | "campaign"

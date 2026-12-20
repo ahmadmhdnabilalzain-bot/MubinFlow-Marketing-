@@ -14,8 +14,10 @@ import { runOrderRules } from "../../packages/site-deploy/src";
 import {
   queuedMessages, recordSocialAct, runJobs,
 } from "../../packages/worker-service/src";
-import { allOrderWatch, hostServices } from "../../packages/host-prod/src";
-import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
+import { allOrderWatch } from "../../packages/host-prod/src";
+import {
+  jobsEnv, runnerSteps,
+} from "../../packages/host-prod/src/runner-steps";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import {
   piecesForPackage, writeSocialForm,
@@ -108,17 +110,12 @@ const walk = (lang: Lang, pkg: 1 | 2) => async () => {
       { piece: p.id, kind: "approve" }, at());
   }
   t.did("revision-and-approval");
-  // 7. scheduled posting through the Zernio door. BREAK SOC-L3: the
-  // run budget's gate never sees a signed-up client's payment; its real
-  // refusal is kept in the story, and the walk goes on on the one fact
-  // the sign-up does record (the order is paid).
-  const real = await w.wiring.schedule!.maySpend(client, order.id, "post");
-  say(`BREAK SOC-L3 real spend gate for the first post: ${JSON.stringify(
-    real)}`);
-  expect(real.ok).toBe(false);
-  w.wiring.schedule = { ...w.wiring.schedule!, maySpend: async () => (
-    (await w.s.book.order(client, order.id))?.state === "paid"
-      ? { ok: true } : { ok: false, reason: "order not paid" }) };
+  // 7. scheduled posting through the Zernio door. The verified payment
+  // wrote the plan approval the run budget's gate reads (SOC-L3): the
+  // gate itself answers, nothing stands in for it.
+  const gate = await w.wiring.schedule!.maySpend(client, order.id, "post");
+  say(`real spend gate for the first post: ${JSON.stringify(gate)}`);
+  expect(gate.ok).toBe(true);
   await run(1);
   await run(1);
   const sched = await rec.get<{ planned: object; sent: object }>(
@@ -153,11 +150,16 @@ const walk = (lang: Lang, pkg: 1 | 2) => async () => {
   for (const m of await sets()) t.line(m.key, m);
   say(`every one of ${(await sets()).length} lines the client was sent `
     + `reads in ${lang}`);
-  // 9. the 72-hour figures: a public post record to read at 72 hours
-  const posts = await w.h.ports.store.list(client, "post");
+  // 9. the figures: every send wrote a public post record (SOC-L4)
+  // that the 1h, 24h, 72h and 7-day readers find
+  const posts = await w.h.ports.store.list(client, "post",
+    (p) => p.state === "public");
   const n72 = posts.ok ? posts.records.length : -1;
-  say(`BREAK SOC-L4 72-hour figures: ${n72} post records in the store `
-    + "for the figures reader (it reads `post` records in state public)");
+  say(`post records for the figures readers: ${n72} public, `
+    + `${fake.posts.size} sent`);
+  expect(n72).toBe(fake.posts.size);
+  const seen = await jobsEnv(w.h, w.wiring, "journey").ports.posts!(client);
+  expect(seen).toHaveLength(n72);
   // 10. the month's report, in the client's language
   const msgs = await sets();
   const rep = msgs.find((m) => m.key.includes("/report/"));
@@ -167,12 +169,29 @@ const walk = (lang: Lang, pkg: 1 | 2) => async () => {
   expect(`${rep!.en} ${rep!.ar}`).not.toMatch(/AED|revenue|ROI|sales/i);
   say(`report (${lang}): ${rep![lang].replace(/\s+/g, " ").slice(0, 220)}`);
   t.did("report");
-  // 11. the renewal notice for month 2
-  const ren = await hostServices(w.h).billing.renewal({ client,
-    period: order.id.slice(client.length + 1), daysBefore: 7,
-    ownerUserId: "owner-1" } as never) as { ok: boolean; message?: string };
-  say(`BREAK SOC-L5 renewal notice for month 2: ${JSON.stringify(ren)}; `
-    + "no job of the machine fires it");
+  // 11. the renewal notice for month 2: the runner's own step sends it
+  // seven days before the period ends, once, to the order's owner
+  const step = runnerSteps(w.h, w.wiring, "journey")
+    .find((x) => x.id === "renewal-notice")!;
+  const terms = await w.h.ports.store.list(client, "terms");
+  const ownerId = terms.ok ? terms.records[0]!.record.by.userId : "";
+  const owed = async () => {
+    const r = await w.h.ports.notify.list(client, { kind: "user",
+      userId: ownerId, role: "client-owner" });
+    return r.ok ? r.items.filter((x) => x.refersTo.some((k) =>
+      k.startsWith("renewal-"))).length : -1;
+  };
+  const today = w.h.time.ms();
+  w.clock.set(Date.parse("2027-01-05T09:00:00Z"));
+  await step.run();
+  expect(await owed()).toBe(0);
+  w.clock.set(Date.parse("2027-01-12T09:00:00Z"));
+  await step.run();
+  await step.run();
+  expect(await owed()).toBe(1);
+  w.clock.set(today);
+  say("renewal notice for month 2: sent once, 7 days before the end, to "
+    + "the order's owner by the runner's step");
   const watch = allOrderWatch(w.h, w.wiring)!;
   const rules = await runOrderRules({ store: w.h.ports.store,
     now: w.h.time.iso } as never, client, watch, rec as never);
