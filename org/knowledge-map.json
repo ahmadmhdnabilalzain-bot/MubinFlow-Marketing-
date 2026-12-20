@@ -2825,6 +2825,16 @@
    "segment": "rules"
   },
   {
+   "match": "docs/standards/ambition-copy",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns"
+   ],
+   "segment": "rules"
+  },
+  {
    "match": "docs/standards/product-policy",
    "services": "all",
    "segment": "rules"

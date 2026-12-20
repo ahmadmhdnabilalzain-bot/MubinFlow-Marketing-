@@ -21,7 +21,7 @@ Not for a film already approved.
    is involved.
 7. **If a series**, write the bible (`series-bible.md`).
 8. **Cost the range** with `playbook-quote-a-shoot.md`.
-9. **Client review**, one round; lock.
+9. **Client review**, within the two rounds (4qr); lock.
 10. **Hand to the production plan** (`../../templates/production-plan.md`).
 
 ## Quality gate

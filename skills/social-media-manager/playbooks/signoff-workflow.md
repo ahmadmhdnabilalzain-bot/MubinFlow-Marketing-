@@ -69,7 +69,8 @@ A live item outside the listed classes waits for the approver. See
   language or image voids it; a typo fix does not.
 - Social pieces: the preview link is emailed at once, the client has one
   free change per piece, and 48 hours of silence approves the piece
-  (4ry). A correction of the client's own facts is free and never the
+  (4ry), never for a regulated client. A correction of the client's own facts is
+  free and never the
   change (4rl).
 - Reply templates go through the chain once, as rules; individual
   replies do not.

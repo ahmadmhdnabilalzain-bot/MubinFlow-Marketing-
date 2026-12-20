@@ -1008,9 +1008,9 @@
   ]},
   {"file":
    "client-feedback-repair.md",
-   "hash":"46aaff88a5",
+   "hash":"048abc2ed2",
    "tags":[
-   "voice","note","date","music","client","reply","versions","class"
+   "voice","note","client","date","music","reply","versions","class"
   ],"sections":[
    [1,1,"Client feedback repair"],
    [18,2,"The five steps"],
@@ -1054,7 +1054,7 @@
   ]},
   {"file":
    "effects-to-picture.md",
-   "hash":"eddd71031f",
+   "hash":"754f05253f",
    "tags":[
    "frame","sound","effects","joins","done","first","blurred","contact"
   ],"sections":[

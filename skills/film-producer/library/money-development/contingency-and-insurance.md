@@ -95,7 +95,7 @@ Rimal Roastery shoots outdoors with a drone. Risk list: heat stops
 work (medium), permit late (medium), drone fault (low). The reserve is
 the sum of each cost times its weight, rounded up. Insurance sits on its
 own line, with the drone operator's certificate attached. The base
-excludes insurance, fee and VAT.
+excludes insurance and fee.
 
 ## Not run
 

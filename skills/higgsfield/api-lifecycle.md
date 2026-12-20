@@ -32,7 +32,7 @@ model page: catalogue-video.md, catalogue-picture.md).
 ## Endpoint and auth
 
 - Base: `https://api.higgsfield.ai`; the endpoint id is the path,
-  for example `higgsfield-ai/soul/v2/standard` [S3].
+  for example `bytedance/seedance-2.5/text-to-video` [S3].
 - Credentials are a key id and a secret from the console, sent as
   `Authorization: Key ID:SECRET`; the legacy `hf-api-key` and
   `hf-secret` headers still work, and new work uses `Authorization`

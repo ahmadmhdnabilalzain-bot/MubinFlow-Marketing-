@@ -1375,20 +1375,20 @@
   ]},
   {"file":
    "change-after-lock.md",
-   "hash":"6aadf95888",
+   "hash":"3f1c62e0d0",
    "tags":[
-   "change","shot","version","line","lock","first","cards","re-run"
+   "change","shot","version","line","lock","first","cards","client"
   ],"sections":[
    [1,1,"Playbook: change after lock"],
    [5,2,"Trigger"],
    [11,2,"Steps"],
    [45,2,"Costing a change"],
-   [76,2,"Worked example: call by call"],
-   [89,2,"Decision points"],
-   [101,2,"Quality gate"],
-   [105,2,"Failure modes"],
-   [112,2,"Effort"],
-   [116,2,"Choosing"]
+   [77,2,"Worked example: call by call"],
+   [91,2,"Decision points"],
+   [103,2,"Quality gate"],
+   [107,2,"Failure modes"],
+   [114,2,"Effort"],
+   [118,2,"Choosing"]
   ]},
   {"file":
    "choose-takes.md",

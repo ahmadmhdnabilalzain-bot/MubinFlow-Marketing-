@@ -34,7 +34,7 @@ never a cost, model or price.
 - Document and who approves
 
 ## Rounds
-- Used and left, which together make the one round sold
+- Used and left, which together make the two rounds included
 
 ## New orders
 - How many are open, a whole number

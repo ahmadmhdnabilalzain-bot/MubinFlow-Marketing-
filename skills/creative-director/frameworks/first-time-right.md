@@ -27,7 +27,8 @@ this order, because each one is cheaper than the one after it.
    Done when the approval is recorded against the brief version.
 3. **Show the preview as agreed (4ry, 4rm, 4qr).** A social piece:
    the preview link is emailed at once, the client has one free
-   change, and 48 hours of silence approves it (4ry). A website:
+   change, and 48 hours of silence approves it (4ry; never for a regulated
+   client). A website:
    two revision rounds (4qr); silence never approves it (4rm), and
    seven days after the last round with no approval the client is
    asked by email what exactly is wrong. A logo: two revision
@@ -84,8 +85,8 @@ this order, because each one is cheaper than the one after it.
 - Consolidated notes through the stakeholder map: fits any client with
   more than one voice; not a founder who decides alone.
 - Preview timing: a social piece's preview link is emailed at once and
-  48 hours of silence approves it (4ry); silence never approves a
-  website (4rm).
+  48 hours of silence approves it (4ry; not for a regulated client);
+  silence never approves a website (4rm).
 
 ## More traps
 

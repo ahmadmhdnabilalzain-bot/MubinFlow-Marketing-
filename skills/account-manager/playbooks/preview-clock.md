@@ -17,8 +17,9 @@ rules, not examples.
 
 - The second preview is final. A final "no" takes the piece off the
   schedule; no refund [S37600].
-- Silence at either client step is approval; the piece goes out as it
-  stands [S37600].
+- Silence at either client step is approval (4ry); the piece goes out as
+  it stands [S37600]. Never for a client in a regulated sector: its piece
+  waits for a person's release, with reminders and escalation.
 - Two rounds per piece, on clear workable feedback [S37601].
 
 ## Numbered checks (run in order)
@@ -35,13 +36,15 @@ rules, not examples.
    ask what changed ([feedback rounds](feedback-rounds.md)).
 5. **A "no" on the first preview** is feedback: ask what to change,
    in one message; the 48 hours keep running. A "no" with no workable
-   point by the end of the window is silence: approval.
+   point by the end of the window is silence: approval (not for a
+   regulated client).
 6. **A final "no" inside the final window** takes the piece off the
    schedule on the minute it arrives. No refund, no new clock, no
    second revision. Tell the client in writing what happens next.
 7. **A client point after its window closed** (LEDGER 4qr, 4fs, 4ft,
    4gc). Silence approved the piece on the minute the window ended,
-   so a point that arrives later is not feedback inside the round:
+   (a client who is not regulated), so a point that arrives later is not
+   feedback inside the round:
    a) Work out the window's end: the preview's show minute plus 48
    hours (first) or 24 hours (final). Write both times in the log.
    b) The point is later than that minute: the approval stands, the two rounds

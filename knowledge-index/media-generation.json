@@ -37,18 +37,18 @@
   ]},
   {"file":
    "choosing-models.md",
-   "hash":"1f672fee71",
+   "hash":"cddfdc35a2",
    "tags":[
-   "model","image","video","kling","take","real","seedance","shot"
+   "model","video","kling","seedance","shot","still","take","real"
   ],"sections":[
    [1,1,"Choosing a model and a mode"],
    [13,2,"Step 1: choose the route, not the model"],
    [29,2,"Step 2: choose by shot type"],
-   [60,2,"Step 3: what each family does badly"],
-   [88,2,"Step 4: mode inside a model"],
-   [106,2,"Decision rule when two models fit"],
-   [112,2,"Failure modes"],
-   [119,2,"Choosing"]
+   [52,2,"Step 3: what each family does badly"],
+   [80,2,"Step 4: mode inside a model"],
+   [98,2,"Decision rule when two models fit"],
+   [104,2,"Failure modes"],
+   [111,2,"Choosing"]
   ]},
   {"file":
    "fallbacks.md",
@@ -88,23 +88,23 @@
   ]},
   {"file":
    "model-parameters.md",
-   "hash":"3c3d4b5f61",
+   "hash":"402fb24b83",
    "tags":[
-   "defaults","image","prompt","model","video","field","page","aspect"
+   "defaults","model","video","image","field","page","prompt","duration"
   ],"sections":[
    [1,1,"Model parameters, dated"],
    [12,2,"Sizes"],
-   [26,2,"Exclusion fields"],
-   [35,2,"Rules for every request"],
-   [51,2,"Higgsfield video"],
-   [115,2,"Higgsfield image"],
-   [150,2,"Account limits and retries"],
-   [159,2,"ElevenLabs"],
-   [191,2,"Choosing"]
+   [25,2,"Exclusion fields"],
+   [34,2,"Rules for every request"],
+   [50,2,"Higgsfield video"],
+   [114,2,"Film restyle"],
+   [119,2,"Account limits and retries"],
+   [128,2,"ElevenLabs"],
+   [160,2,"Choosing"]
   ]},
   {"file":
    "never-in-a-request.md",
-   "hash":"c82b5af42d",
+   "hash":"3931e68f8c",
    "tags":[
    "never","rule","words","consent","model","real","request","client's"
   ],"sections":[
@@ -138,19 +138,19 @@
   ]},
   {"file":
    "product-fidelity.md",
-   "hash":"a4114d42f7",
+   "hash":"aad7a746c5",
    "tags":[
-   "label","product","reference","image","video","frame","photograph",
+   "label","product","video","reference","frame","image","photograph",
    "pack"
   ],"sections":[
    [1,1,"Product fidelity with generated video and pictures"],
    [10,2,"The order of preference"],
    [24,2,"The label, the logo, the print"],
    [39,2,"What each listed model does with a reference image"],
-   [74,2,"Pre-flight for a product shot"],
-   [86,2,"Judging a product shot from frames"],
-   [100,2,"Failure modes"],
-   [108,2,"Choosing"]
+   [68,2,"Pre-flight for a product shot"],
+   [80,2,"Judging a product shot from frames"],
+   [94,2,"Failure modes"],
+   [102,2,"Choosing"]
   ]},
   {"file":
    "reference-method.md",
@@ -168,24 +168,24 @@
   ]},
   {"file":
    "references-consistency.md",
-   "hash":"79ada46935",
+   "hash":"69da3b0f29",
    "tags":[
-   "reference","character","shots","image","product","files","images",
-   "accepted"
+   "reference","shots","character","files","product","accepted","images",
+   "model"
   ],"sections":[
    [1,1,"References and consistency"],
    [11,2,"What a reference can do, by model"],
-   [27,2,"Counting"],
-   [36,2,"Rules"],
-   [62,2,"Quality of a reference (check before attaching)"],
-   [75,2,"Consistency across pieces"],
-   [95,2,"Continuity between shots: clothing, proportions, places…"],
-   [130,2,"Failure modes"],
-   [137,2,"Choosing"]
+   [21,2,"Counting"],
+   [30,2,"Rules"],
+   [56,2,"Quality of a reference (check before attaching)"],
+   [69,2,"Consistency across pieces"],
+   [88,2,"Continuity between shots: clothing, proportions, places…"],
+   [123,2,"Failure modes"],
+   [130,2,"Choosing"]
   ]},
   {"file":
    "request-sheet.md",
-   "hash":"04cf3622a2",
+   "hash":"94dd36e7ac",
    "tags":[
    "attempt","sheet","step","call","never","piece","plate","route"
   ],"sections":[
@@ -311,10 +311,10 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"7ea0ca1409",
+   "hash":"5aef945a37",
    "tags":[
-   "docs","higgsfield","https","published","publisher","title",
-   "retrieved","supports"
+   "docs","higgsfield","https","published","publisher","retrieved",
+   "supports","tier"
   ],"sections":[
    [1,1,"Sources"],
    [5,2,"S1"],
@@ -337,95 +337,90 @@
    [158,2,"S18"],
    [167,2,"S19"],
    [176,2,"S20"],
-   [185,2,"S21"],
-   [194,2,"S22"],
-   [203,2,"S23"],
-   [212,2,"S24"],
-   [221,2,"S25"],
-   [230,2,"S26"],
-   [239,2,"S27"],
-   [248,2,"S28"],
-   [257,2,"S29"],
-   [266,2,"S30"],
-   [275,2,"S31"],
-   [284,2,"S32"],
-   [293,2,"S33"],
-   [302,2,"S34"],
-   [311,2,"S35"],
-   [320,2,"S36"],
-   [329,2,"S37"],
-   [338,2,"S38"],
-   [347,2,"S39"],
-   [356,2,"S40"],
-   [365,2,"S41"],
-   [374,2,"S42"],
-   [383,2,"S43"],
-   [392,2,"S44"],
-   [401,2,"S45"],
-   [410,2,"S46"],
-   [419,2,"S47"],
-   [428,2,"S48"],
-   [437,2,"S49"],
-   [446,2,"S14520"],
-   [456,2,"S14521"],
-   [466,2,"S17600"],
-   [476,2,"S17601"],
-   [486,2,"S17602"],
-   [496,2,"S17603"],
-   [506,2,"S17604"],
-   [516,2,"S17605"],
-   [526,2,"S17606"],
-   [537,2,"S17607"],
-   [547,2,"S17608"],
-   [557,2,"S17609"],
-   [566,2,"S17610"],
-   [576,2,"S17611"],
-   [585,2,"S17612"],
-   [595,2,"S17613"],
-   [605,2,"S17614"],
-   [615,2,"S17615"],
-   [624,2,"S17616"],
-   [634,2,"S17617"],
-   [644,2,"S17618"],
-   [654,2,"S17619"],
-   [664,2,"S17620"],
-   [673,2,"S17621"],
-   [682,2,"S17622"],
-   [692,2,"S17623"],
-   [702,2,"S17624"],
-   [713,2,"S17625"],
-   [724,2,"S17626"],
-   [734,2,"S17627"],
-   [745,2,"S17628"],
-   [755,2,"S17629"],
-   [764,2,"S17630"],
-   [774,2,"S17631"],
-   [783,2,"S17632"],
-   [792,2,"S17633"]
+   [185,2,"S22"],
+   [194,2,"S23"],
+   [203,2,"S24"],
+   [212,2,"S25"],
+   [221,2,"S26"],
+   [230,2,"S27"],
+   [239,2,"S29"],
+   [248,2,"S30"],
+   [257,2,"S31"],
+   [266,2,"S32"],
+   [275,2,"S33"],
+   [284,2,"S34"],
+   [293,2,"S35"],
+   [302,2,"S36"],
+   [311,2,"S37"],
+   [320,2,"S38"],
+   [329,2,"S39"],
+   [338,2,"S40"],
+   [347,2,"S41"],
+   [356,2,"S42"],
+   [365,2,"S43"],
+   [374,2,"S44"],
+   [383,2,"S45"],
+   [392,2,"S46"],
+   [401,2,"S48"],
+   [410,2,"S49"],
+   [419,2,"S14520"],
+   [429,2,"S14521"],
+   [439,2,"S17600"],
+   [449,2,"S17601"],
+   [459,2,"S17602"],
+   [469,2,"S17603"],
+   [479,2,"S17604"],
+   [489,2,"S17605"],
+   [499,2,"S17608"],
+   [509,2,"S17609"],
+   [518,2,"S17610"],
+   [528,2,"S17611"],
+   [537,2,"S17612"],
+   [547,2,"S17613"],
+   [557,2,"S17614"],
+   [567,2,"S17615"],
+   [576,2,"S17617"],
+   [586,2,"S17618"],
+   [596,2,"S17619"],
+   [606,2,"S17620"],
+   [615,2,"S17621"],
+   [624,2,"S17622"],
+   [634,2,"S17623"],
+   [644,2,"S17624"],
+   [655,2,"S17625"],
+   [666,2,"S17626"],
+   [676,2,"S17627"],
+   [687,2,"S17628"],
+   [697,2,"S17629"],
+   [706,2,"S17630"],
+   [716,2,"S17631"],
+   [725,2,"S17632"],
+   [734,2,"S17633"]
   ]},
   {"file":
    "still-requests.md",
-   "hash":"7d1992d002",
+   "hash":"c07a0af887",
    "tags":[
-   "light","product","judgment","fields","image","model","print","words"
+   "light","product","judgment","print","requests","field","model",
+   "plain"
   ],"sections":[
    [1,1,"Requests for still pictures"],
    [10,2,"Choose the route first"],
    [26,2,"The anatomy"],
-   [43,2,"Exclusions, by family"],
-   [58,2,"Camera, lens and light words models respond to"],
-   [82,2,"By subject"],
-   [84,3,"Product on a clean background or in a scene"],
-   [94,3,"Food"],
-   [101,3,"Interior and property"],
-   [107,3,"People"],
-   [118,3,"Abstract backgrounds"],
-   [126,2,"Seeds"],
-   [132,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
+   [38,2,"Exclusions, by family"],
+   [50,2,"Camera, lens and light words models respond to"],
+   [74,2,"By subject"],
+   [76,3,"Product on a clean background or in a scene"],
+   [86,3,"Food"],
+   [93,3,"Interior and property"],
+   [99,3,"People"],
+   [110,3,"Abstract backgrounds"],
+   [118,2,"Seeds"],
+   [123,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
   ]},
   {"file":
    "transformations.md",
-   "hash":"4d80d4e02c",
+   "hash":"eaad4b609b",
    "tags":[
    "source","video","file","steps","product","first","photograph","real"
   ],"sections":[
@@ -434,10 +429,10 @@
    [27,2,"Video to video"],
    [66,2,"Background removal"],
    [85,2,"Inpainting, outpainting, generative fill, object replac…"],
-   [107,2,"Upscaling"],
-   [130,2,"Transcription as a paid step"],
-   [150,2,"Failure modes"],
-   [159,2,"Choosing"]
+   [106,2,"Upscaling"],
+   [129,2,"Transcription as a paid step"],
+   [149,2,"Failure modes"],
+   [158,2,"Choosing"]
   ]},
   {"file":
    "video-from-image.md",

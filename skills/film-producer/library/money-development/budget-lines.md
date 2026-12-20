@@ -65,9 +65,8 @@ The layout is a convention of commercial producers, not a law
 4. **Fee rule.** The agency's fee follows `SKILL.md` and
    `scripts/price-lines.mjs` (shoot lines at cost plus 20%,
    pass-through at cost). Do not add a second margin inside a line.
-5. **Tax rule.** State whether each quote is before or after VAT; VAT
-   is added once, at the end. Rules of VAT are the `compliance`
-   pack's.
+5. **Tax rule.** Supplier quotes are read as stated. Our price carries
+   no tax line (LEDGER 4ru).
 6. **Adds-up rule.** Run `scripts/price-lines.mjs` on the lines and
    compare the total with the top sheet. A sheet that does not add up
    is not sent.
@@ -98,7 +97,7 @@ the base.
 
 Najd Date Co. wants a 30 s film, one location, two days, two
 actors. The cost report has sections B to J filled from three
-quotes; the top sheet shows the fee, the contingency row, then VAT.
+quotes; the top sheet shows the fee and the contingency row.
 Section D holds fees, a usage row and a kill-fee row marked "not
 spent unless the day is cancelled". The finance team reads section
 D first; the usage row has the term and the platforms next to it.

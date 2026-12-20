@@ -26,7 +26,7 @@ fully generated film (attempt budget) or a phone tier job.
    agents for fee and usage terms (`talent-and-buyout-terms.md`).
 6. **Build the cost report** (`budget-lines.md`), with the
    reserve and insurance lines (`contingency-and-insurance.md`).
-7. **Price** with `scripts/price-lines.mjs`; add VAT once.
+7. **Price** with `scripts/price-lines.mjs`; no tax line (4ru).
 8. **Terms.** Deposit, payment dates, kill-fee steps, overage rate,
    what the reserve covers, what a change costs, validity of the
    quote.

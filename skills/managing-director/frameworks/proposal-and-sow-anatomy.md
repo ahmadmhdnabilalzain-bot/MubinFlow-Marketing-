@@ -30,8 +30,8 @@ first two follow.
    photography, platform fees).
 6. **Timeline**: start, first deliverable, first report; dates, not
    weeks, once access is granted.
-7. **Fees and billing**: fee, billing date, payment term, VAT shown
-   separately, currency, late-payment position.
+7. **Fees and billing**: fee, billing date, payment term, no tax
+   line (4ru), currency, late-payment position.
 8. **Change control**: how extra work is raised, priced and approved;
    extra work is a new order, the owner's price, paid first; who can approve
    on the client side.

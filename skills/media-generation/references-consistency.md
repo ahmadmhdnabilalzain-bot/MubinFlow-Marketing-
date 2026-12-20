@@ -10,12 +10,6 @@ for files it stores; the agent never uploads a client's file itself
 
 ## What a reference can do, by model
 
-- Marketing Studio Image: up to 16 image URLs for editing with
-  enhancement off; with enhancement on, a preset and one or two
-  images, product first [S22][S17607].
-- Grok Image 2.0: up to ten image references [S14][S17616].
-- Soul 2: a completed character reference the account owns
-  (strength above 0, up to 1) and a seed [S21][S17606].
 - Seedance 2.0 reference to video: 1 to 9 images, 1 to 3 videos, 1
   to 3 audio files; audio alone is not enough; do not mix with
   `image_url` [S17][S17602].
@@ -28,8 +22,8 @@ for files it stores; the agent never uploads a client's file itself
 
 A reference set is a piece whose header states how many images it
 holds; each image is a step with two attempts at most, so a set of
-six images has a worst case of twelve calls. Training a character
-(Soul ID) and any finetune are steps in the header too
+six images has a worst case of twelve calls. Making a character anchor
+and any finetune are steps in the header too
 (attempt-budget.md). An accepted, stored reference set costs nothing
 to reuse; an image cannot be added to it later.
 
@@ -66,7 +60,7 @@ All of these are craft thresholds [judgment]:
 - Product photo: the product fills most of the frame, sharp, even
   light, no cut-off edges. (Half the frame is a floor.)
 - Size at least the output size; never upscale a reference.
-- Format: JPEG, PNG or WebP for Marketing Studio [S22].
+- Format: JPEG, PNG or WebP.
 - Evidence: the analysis's technical data for each file. If absent:
   "reference not measured", stop for that reference.
 - If the only photo is poor, the route is a template render or a new
@@ -78,12 +72,11 @@ All of these are craft thresholds [judgment]:
   files, the model and mode, the seed where there is one, and the
   request text. Reuse all of them; change only what the brief
   changes.
-- Seeds, by model: Soul 2 has one (1 to 1,000,000) [S21][S17606];
-  speech has one, best
+- Seeds, by model: speech has one, best
   effort and not guaranteed [S9]; music has one on the composition-plan route
   only: it cannot be used with a prompt [S38]; Seedance 2.0, Kling 3.0, Kling
-  O3 and Marketing Studio Image have none in their schemas
-  [S15][S18][S20][S22][S17600][S17603]. A seed narrows variation;
+  O3 have none in their schemas
+  [S15][S18][S20][S17600][S17603]. A seed narrows variation;
   never promise an identical
   result.
 - Keep the same model between pieces of one series: a different
@@ -144,7 +137,6 @@ apply to the shot; the sequence is not retried as a whole.
 - A place or prop that must repeat: a real photograph composited, not
   a reference; references hold a look, not an exact object.
 - Choose the reference route by what the model accepts: Seedance for
-  mixed image, video and audio; Marketing Studio for product edits;
-  Kling elements only for ids the account owns.
+  mixed image, video and audio; Kling elements only for ids the account owns.
 - Never promise identical results from a seed or a reference; promise a
   set judged against the sheet.

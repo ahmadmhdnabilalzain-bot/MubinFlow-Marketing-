@@ -34,7 +34,7 @@ evidence; a fail blocks sending.
 
 ## Money and terms
 
-- [ ] AED, VAT on its own line, billing date and payment term in days.
+- [ ] AED, no tax line, billing date and payment term in days.
 - [ ] Media paid by the client directly to the platform, or pre-funded
       into a client-owned account.
 - [ ] Mark-ups, rebates and third-party margins disclosed or absent.

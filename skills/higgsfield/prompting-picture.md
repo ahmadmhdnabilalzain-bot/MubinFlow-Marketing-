@@ -1,5 +1,9 @@
 # Prompting pictures
 
+> Reference only. Not a route: pictures are made only by Nano Banana 3
+> through fal (LEDGER 4pc, 4ud, 4sg). Read this to understand a supplied
+> or past output, never to order a picture.
+
 Verified: 2026-12-14
 
 Read this to write or fix a picture prompt. Field limits come from

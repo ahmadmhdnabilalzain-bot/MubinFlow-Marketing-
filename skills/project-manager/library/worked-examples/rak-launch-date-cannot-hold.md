@@ -17,7 +17,8 @@ The brief contradicts itself: its kick-off cannot reach its window.
 
 The first preview goes out at least five working days before
 the due date, so Thursday 6 May. The client has 48 hours, to Saturday
-8 May (silence is approval); revisions come back in 24. Splitting the
+8 May (silence is approval, as the client is
+not regulated); revisions come back in 24. Splitting the
 film into two cuts to run in parallel is allowed; the finished film
 still gets its five-day preview. The preview is not shortened.
 

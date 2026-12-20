@@ -59,25 +59,25 @@ Reviewer: the Arabic editor. Date: 2027-02-13. Outcome: no concerns.
 
 ## Release scorecard
 
-- Pass mark: 85 (routine piece)
+- Pass mark: 90
 - Areas:
 
 | Area | Weight | Points |
 |---|---|---|
-| Objective and audience fit | 10 | 8.5 |
-| Concept and originality | 10 | 8.0 |
-| Story and script | 10 | 8.5 |
-| Visual quality | 10 | 8.0 |
-| Editing and pacing | 15 | 13.5 |
-| Audio and sound | 10 | 8.5 |
+| Objective and audience fit | 10 | 9.0 |
+| Concept and originality | 10 | 9.0 |
+| Story and script | 10 | 9.0 |
+| Visual quality | 10 | 9.0 |
+| Editing and pacing | 15 | 14.0 |
+| Audio and sound | 10 | 9.0 |
 | Brand consistency | 10 | 9.0 |
 | Factual and product accuracy | 10 | 9.0 |
-| Technical delivery | 10 | 8.5 |
+| Technical delivery | 10 | 9.0 |
 | Rights and safety | 5 | 4.5 |
 
 - Feeders not scored: none. The Arabic lettering feeder was confirmed by
   Layla on 2027-02-15.
-- Total: 86.0
+- Total: 90.5
 
 ## Critical failures checked
 

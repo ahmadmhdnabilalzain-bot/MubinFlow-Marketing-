@@ -29,7 +29,7 @@ heading for heading.
 - Kind: video, motion, picture, voice or sound.
 - Brief line: the line of the brief this piece answers.
 - Leading piece: yes or no. Yes when the creative brief names it the
-  campaign's leading piece (pass mark 90); otherwise no (85).
+  campaign's leading piece; otherwise no. The pass mark is 90 either way.
 - Ratios: a picture only: the ratios it is designed for (4:5, 9:16,
   1:1, 1.91:1), each with a layout of its own; never cropped to another.
 - Declares: `piece-is-generated` when any route below is generated (it
