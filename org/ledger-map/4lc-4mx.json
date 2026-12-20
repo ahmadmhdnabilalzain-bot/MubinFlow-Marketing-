@@ -1341,8 +1341,12 @@
  {
   "id": "4qv",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "docs/standards/app-design.md",
+   "tools/app-judge.test.mjs",
+   "apps/web/tests/app-components.test.tsx"
+  ],
   "why": "owner: app UX at leading international company level"
  },
  {
@@ -1357,15 +1361,19 @@
  {
   "id": "4qx",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/no-mark-paid.test.ts 4qx"
+  ],
   "why": "owner: paid only by verified Stripe event; no mark paid"
  },
  {
   "id": "4qy",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/job-change.test.ts 4qy"
+  ],
   "why": "owner: no change orders, no manual price adjustment"
  },
  {
