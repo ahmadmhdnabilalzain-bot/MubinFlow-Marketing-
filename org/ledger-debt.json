@@ -1557,17 +1557,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4vk",
-  "grade": "partial",
-  "unit": "FIX-ISSUER",
-  "plan": "issuer filled, no tax line, invoice-issuer test merged",
-  "files": [
-   "apps/web/tests/invoice-issuer.test.ts"
-  ],
-  "due": "2026-12-21",
-  "added": "2026-12-20"
- },
- {
   "id": "4vl",
   "grade": "partial",
   "unit": "FIX-ISSUER and deploy set-up",

@@ -20,9 +20,9 @@
   {
     "id": "4vk",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/ledger-map.test.mjs"
+      "apps/web/tests/invoice-issuer.test.ts"
     ],
     "why": "issuer from the published footer; no VAT number"
   },
