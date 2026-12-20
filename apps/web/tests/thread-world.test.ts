@@ -2,6 +2,7 @@
 // client's thread from the flow's own records, read and unread, the
 // replies a chat allows or refuses, the API over the same data, and
 // the delivered zip: only the client it was delivered to can fetch it.
+import { expectServedArabic } from "./ar-served";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { ROUTES } from "@payroll/marketing-client-api";
@@ -81,14 +82,14 @@ describe("the thread over the flow's records", () => {
       expect(at).toEqual([...at].sort());
       const rem = t.entries.find((e) => e.kind === "reminder")!;
       expect(rem.text.en).toContain("30 days");
-      expect(rem.text.ar).toMatch(/[\u0600-\u06FF]/);
+      expectServedArabic(rem.text);
       // the scheduler's own note, once, though a /sent copy is filed
       expect(siteReport.clients[0]?.live[0]).toMatchObject({
         ran: true, passed: true });
       const live = t.entries.filter((e) => e.kind === "site-live");
       expect(live).toHaveLength(1);
       expect(live[0]!.text.en).toContain("kestrelbakery.ae");
-      expect(live[0]!.text.ar).toMatch(/[\u0600-\u06FF]/);
+      expectServedArabic(live[0]!.text);
       expect(t.entries.filter((e) => e.kind === "delivery")).toHaveLength(1);
       expect(t.entries.find((e) => e.kind === "delivery")!.download)
         .toMatchObject({ version: 1, sha256: seeded.delivery.sha256 });

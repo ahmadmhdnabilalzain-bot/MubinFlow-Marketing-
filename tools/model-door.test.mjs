@@ -135,6 +135,22 @@ test("a call files its agent, pack hashes and rules version", async () => {
   assert.match(carried, /Your knowledge packs/);
 });
 
+test("a call on an order files the brief's hash on its line", async () => {
+  const j = job("copywriter");
+  await j.run(() => gatedCommand({ provider: "anthropic",
+    model: "claude-sonnet-5-5", estimateUsd: 0.01 }, async () => ({
+    costUsd: 0.001, units: {}, requestId: "r", text: "Big." })));
+  const lines = readUsageRaw(j.dir);
+  const hashes = new Set(lines.map((l) => l.briefHash));
+  assert.equal(hashes.size, 1);
+  const h = [...hashes][0];
+  assert.match(h, /^[0-9a-f]{16,64}$/);
+  for (const l of lines) {
+    assert.equal(l.briefHash, l.brief.sha256);
+    assert.equal(l.rulesVersion, l.rules.version);
+  }
+});
+
 test("a call with no roster role is refused, unsent and logged", async () => {
   const j = job("not-an-agent");
   let sent = false;
