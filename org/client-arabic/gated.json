@@ -4,6 +4,7 @@
   "gated": [
     "ads",
     "delay",
+    "guide-ae",
     "guide-check",
     "guide-cloudflare",
     "guide-cloudflare-pages",
