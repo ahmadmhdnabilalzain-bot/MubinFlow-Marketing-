@@ -1547,8 +1547,15 @@
  {
   "id": "4rq",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/concept-chat.test.ts",
+   "tools/rules-4rq.test.mjs",
+   "test: 4rq: a third set is refused, and the refusal says what to do",
+   "test: 4rq: an adjustment of one concept is accepted, alone, not a round",
+   "test: 4rq: the adjusted concept keeps its id, in either set",
+   "test: 4rq: distinctness applies between sets, not to an adjustment"
+  ],
   "why": "owner: no third concept set; chat agent adjusts one concept"
  },
  {

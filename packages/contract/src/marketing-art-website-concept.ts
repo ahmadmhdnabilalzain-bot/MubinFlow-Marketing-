@@ -149,4 +149,5 @@ export const MARKETING_WEBSITE_CONCEPT_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_CONCEPT_HEADER = ["brand"] as const;
+export const MARKETING_WEBSITE_CONCEPT_HEADER = ["brand",
+  "earlierSets"] as const;
