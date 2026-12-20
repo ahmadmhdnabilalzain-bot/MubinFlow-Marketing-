@@ -887,6 +887,19 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/effects-stylise:
+    dependencies:
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../image-effects
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/email-build:
     dependencies:
       '@payroll/marketing-brand-kit':
