@@ -9,8 +9,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { main } from './claude-seat.mjs';
 import { LEAN, spawnClaude } from './lib/claude-spawn.mjs';
+import { assemble } from './lib/model-door.mjs';
 import {
-  DEFAULT_SEAT_CAP_USD, estimateSeatUsd, seatCapUsd, seatCostProblem,
+  DEFAULT_SEAT_CAP_USD, estimateSeatTokens, estimateSeatUsd, seatCapUsd,
+  seatCostProblem,
 } from './lib/seat-cost.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -130,3 +132,18 @@ test('the cap is set by the environment, before the call', async () => {
     assert.equal(fs.existsSync(log), false);
   } finally { delete process.env.MF_SEAT_REPLY_CAP_USD; }
 });
+
+test('4td: the estimate covers what the real judge calls measured',
+  () => {
+    // docs/verification/w-s9-picture-tokens.txt: the same call code the
+    // judges use, sent 0, 1, 2 and 4 of the app's own screenshots
+    const MEASURED = { 0: 20_316, 1: 21_174, 2: 22_100, 4: 27_973 };
+    const door = assemble('managing-director').text;
+    for (const [n, tokens] of Object.entries(MEASURED)) {
+      const est = estimateSeatTokens(`Answer with one word.\n${door}`,
+        'Reply with the single word OK. Do not describe anything.',
+        Number(n));
+      assert.ok(est >= tokens, `${n} pictures: ${est} < ${tokens}`);
+      assert.ok(est <= tokens * 2.5, `${n} pictures: ${est} too loose`);
+    }
+  });
