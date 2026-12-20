@@ -3511,3 +3511,18 @@ The owner's words are in
   order form and workflow; the content and scheduling service does not
   reply; both bill monthly, paid in full in advance; ScrapeCreators and
   account set-ups wait until the builds are done; the pool comes first.
+- **4up** (2026-12-20) Owner, after the weekly limit ran out on the old
+  account: "I dont know why suddenly the limit was burned so quick ...
+  There must be something that was eating up the account", then "Yes,
+  apply both and resume the work" to the lead's two proposals. Rule:
+  sessions are run lean. Replaces the count of 4fn and 4sq and the 5
+  minutes of 4bz.
+  - At most 6 sub-sessions run at once (was 30, 4fn and 4sq).
+  - The lead checks running workers every 15 to 20 minutes (was 5),
+    and sooner only when a worker reports.
+  - A worker reads its brief, not `HANDOVER.md` or `LEDGER.md`; the
+    brief quotes the rules it needs. `HANDOVER.md` holds the current
+    state only, kept short; older state moves to
+    `docs/history/handover-archive.md`.
+  - The owner turns off plugins and connectors the project does not
+    use; that is the owner's step in claude.ai settings.
