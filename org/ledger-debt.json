@@ -733,5 +733,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4ra",
+  "grade": "missing",
+  "unit": "owner-dashboard",
+  "plan": "owner-only read-only dashboard; reports PDF/XLSX/CSV",
+  "files": [
+   "apps/web/src/app/owner"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

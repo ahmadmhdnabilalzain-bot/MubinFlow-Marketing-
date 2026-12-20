@@ -1368,5 +1368,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: live check automatic, no person"
+ },
+ {
+  "id": "4ra",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: private read-only dashboard with reports"
  }
 ]

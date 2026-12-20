@@ -7698,3 +7698,12 @@ The owner's words are in
   site is live runs automatically (fetch the domain, match the
   delivered build, record the result as the system); no person
   confirms it and the live-check screen goes.
+- **4ra** (2026-12-20) Owner: "For the read only, thats a dashboard
+  that i can open and check the status of the app in all its aspects
+  and generate reports accordingly in all types needed." Rule: the
+  owner has a private, read-only dashboard (owner sign-in only, never
+  shown to clients) showing the state of the whole business and app:
+  clients, orders and stages, health, costs, quality, standing and
+  alarms; and it generates reports on any of these in every needed
+  format (on screen, PDF, spreadsheet, CSV), EN and AR. Nothing in it
+  lets anyone change an order.
