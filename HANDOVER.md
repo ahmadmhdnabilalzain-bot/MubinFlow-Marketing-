@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T23:40Z
+Updated: 2026-12-20T23:38Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -224,7 +224,7 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
 
-Night state 2026-12-20T23:40Z. Merged since 22:56: review cap-social
+Night state 2026-12-20T23:38Z. Merged since 22:56: review cap-social
 (15 bugs fixed), FIX-ARABIC-HELD (tools tier clean for search, social,
 ads-order, schedule-order; the lead re-runs their seat tier next),
 cm-vb-track (track-pin family; FIX-STUDIO-FAMILIES-N registers it),
