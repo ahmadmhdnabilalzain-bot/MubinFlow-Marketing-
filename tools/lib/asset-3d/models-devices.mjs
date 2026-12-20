@@ -8,8 +8,6 @@ import {
   cyl,
   sph,
   lathe,
-  torus,
-  tube,
   group,
   asItem,
 } from './shapes.mjs';
@@ -255,82 +253,6 @@ function skylinePiece() {
   return g;
 }
 
-function watchRound() {
-  const body = mat(P.ink2, 1, 0.3, { tex: 'brushed' });
-  const face = mesh(cyl(0.021, 0.021, 0.011, 48), metal(P.mark),
-    [0, 0.07, 0], [Math.PI / 2, 0, 0]);
-  const glass = mesh(cyl(0.0185, 0.0185, 0.0015, 48), mat(P.ink, 0, 0.1),
-    [0, 0.07, 0.0058], [Math.PI / 2, 0, 0]);
-  const hands = mesh(slab(0.0016, 0.012, 0.0004), glow(P.onInk2, 0.8),
-    [0, 0.074, 0.0067]);
-  const crown = mesh(cyl(0.0035, 0.0035, 0.004, 16), metal(P.mark),
-    [0.022, 0.07, 0], [0, 0, Math.PI / 2]);
-  const strap = (y) => mesh(box(0.019, 0.04, 0.003, 0.001, 1), body,
-    [0, y, -0.0045]);
-  const base = mesh(cyl(0.04, 0.045, 0.01, 40), mat(P.paper, 0, 0.5),
-    [0, 0.005, 0]);
-  return group(base, strap(0.1), strap(0.04), face, glass, hands, crown);
-}
-
-function monitor() {
-  const w = 0.5, h = 0.29;
-  const panel = mesh(box(w, h, 0.012, 0.004, 2), metal(P.ink2), [0, 0.26, 0]);
-  const scr = uiScreen(w * 0.96, h * 0.94);
-  scr.position.set(0, 0.26, 0.0068);
-  const neck = mesh(box(0.04, 0.12, 0.012, 0.002, 1), metal(),
-    [0, 0.07, -0.01]);
-  const foot = mesh(box(0.2, 0.008, 0.14, 0.004, 2), metal(), [0, 0.004, 0]);
-  return group(foot, neck, panel, scr);
-}
-
-function posTerminal() {
-  const shell = mat(P.ink2, 0.3, 0.45);
-  const base = mesh(box(0.08, 0.05, 0.16, 0.008, 3), shell, [0, 0.025, 0]);
-  const scr = uiScreen(0.066, 0.05);
-  scr.rotation.x = -0.8;
-  scr.position.set(0, 0.075, -0.05);
-  const keys = [0, 1, 2, 3].flatMap((r) => [0, 1, 2].map((c) => mesh(
-    box(0.016, 0.003, 0.016, 0.001, 1), mat(P.onInk2, 0, 0.5),
-    [(c - 1) * 0.021, 0.0515, 0.03 + r * 0.02 - 0.03])));
-  const slot = mesh(slab(0.07, 0.002, 0.006), mat(P.ink), [0, 0.0505, 0.07]);
-  return group(base, scr, ...keys, slot);
-}
-
-function headphones() {
-  const band = mesh(tube([[-0.08, 0.1, 0], [-0.07, 0.19, 0], [0, 0.225, 0],
-    [0.07, 0.19, 0], [0.08, 0.1, 0]], 0.006, 48), metal(P.ink2));
-  const cup = (x) => group(
-    mesh(cyl(0.045, 0.045, 0.03, 40), metal(P.ink2), [x, 0.1, 0],
-      [0, 0, Math.PI / 2]),
-    mesh(torus(0.04, 0.012, 32, 16), mat(P.ink, 0, 0.8, { tex: 'weave' }),
-      [x * 0.93, 0.1, 0], [0, Math.PI / 2, 0]),
-    mesh(cyl(0.012, 0.012, 0.004, 24), metal(P.mark),
-      [x * 1.1, 0.1, 0], [0, 0, Math.PI / 2]));
-  const stand = mesh(cyl(0.035, 0.05, 0.012, 40), mat(P.paper, 0, 0.5),
-    [0, 0.006, 0]);
-  const post = mesh(cyl(0.006, 0.006, 0.21, 16), metal(), [0, 0.117, 0]);
-  return group(stand, post, band, cup(-0.092), cup(0.092));
-}
-
-function camera() {
-  const body = mesh(box(0.13, 0.08, 0.05, 0.008, 3), metal(P.ink2),
-    [0, 0.052, 0]);
-  const grip = mesh(box(0.03, 0.085, 0.045, 0.01, 3),
-    mat(P.ink, 0, 0.8, { tex: 'grain' }), [0.045, 0.052, 0.005]);
-  const hump = mesh(box(0.05, 0.02, 0.04, 0.005, 2), metal(P.ink2),
-    [-0.01, 0.102, 0]);
-  const ring = (r, d, z) => mesh(cyl(r, r, d, 48), metal(P.ink2),
-    [0, 0.052, z], [Math.PI / 2, 0, 0]);
-  const lens = group(ring(0.036, 0.02, 0.035), ring(0.032, 0.03, 0.055),
-    mesh(cyl(0.026, 0.026, 0.002, 48), mat(P.ink, 0.2, 0.05),
-      [0, 0.052, 0.071], [Math.PI / 2, 0, 0]));
-  const dial = mesh(cyl(0.01, 0.01, 0.006, 24), metal(P.mark),
-    [0.03, 0.097, 0.0]);
-  const base = mesh(cyl(0.07, 0.075, 0.012, 40), mat(P.paper, 0, 0.5),
-    [0, 0.006, 0]);
-  return group(base, body, grip, hump, lens, dial);
-}
-
 export const MODELS_DEVICES = [
   asItem('phone-stand', 'Phone on stand', 'device', ['phone', 'app'], phone),
   asItem('laptop-open', 'Open laptop', 'device', ['laptop', 'saas'], laptop),
@@ -390,14 +312,4 @@ export const MODELS_DEVICES = [
     ['city', 'night'],
     skylinePiece,
   ),
-  asItem('smartwatch-round', 'Round smartwatch on stand', 'device',
-    ['watch', 'wearable'], watchRound),
-  asItem('desktop-monitor', 'Desktop monitor with a lit dashboard', 'device',
-    ['monitor', 'saas'], monitor),
-  asItem('pos-terminal', 'Card payment terminal', 'device',
-    ['payment', 'retail'], posTerminal),
-  asItem('headphones-stand', 'Over-ear headphones on a stand', 'device',
-    ['audio', 'retail'], headphones),
-  asItem('mirrorless-camera', 'Mirrorless camera on a base', 'device',
-    ['camera', 'creator'], camera),
 ];

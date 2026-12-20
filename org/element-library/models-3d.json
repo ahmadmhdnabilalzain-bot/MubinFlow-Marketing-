@@ -2,41 +2,41 @@
  "kind": "models-3d",
  "records": [
   {
-   "id": "lipstick-plinth",
+   "id": "perfume-bottle-gold",
    "kind": "models-3d",
    "family": "product",
-   "name": "Lipstick on plinth",
    "tags": [
-    "lipstick",
-    "beauty"
+    "perfume",
+    "luxury"
    ],
    "date": "2026-12-20",
    "madeBy": [
-    "tools/lib/asset-3d procedural model (three.js),",
-    "glb with a budget file, unit LIB-3a"
+    "Nano Banana 3 picture, image-to-3D on fal, cleaned in",
+    "Blender (decimate, normals, ground contact), unit LIB-3a"
    ],
-   "costUsd": 0,
+   "costUsd": 0.41453,
    "inputs": [
     {
-     "source": [
-      "procedural code (asset-3d shapes.mjs) and",
-      "MubinFlow palette; no picture, scan or rival input"
-     ]
+     "source": "google/nano-banana-3: our own prompt, no reference"
+    },
+    {
+     "source": "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d: the picture above"
     }
    ],
    "licence": "ours-never-sold",
    "budget": {
-    "triangles": 672,
-    "bytes": 86472,
-    "materials": 3,
+    "bytes": 800880,
+    "tris": 25000,
+    "textures": "1024 px jpeg",
     "sizeMetres": [
-     0.1,
-     0.129,
-     0.1
+     0.079,
+     0.16,
+     0.051
     ],
-    "limit": "model: 40000 tris, 1.5 MB, 8 materials"
+    "groundGapMm": 0,
+    "problems": []
    },
-   "glb": "5ac4bc2fa0c52678cd4df47b6ba66bb86209d4244ec6b922243d9879a77c69db",
+   "glb": "e20decbc8709ed54e6345da628eb0737b2cd9ead4c676c7956ddc376b96d83c1",
    "checks": {
     "ui-bans": "pass",
     "record": "pass",
@@ -47,356 +47,41 @@
    }
   },
   {
-   "id": "candle-jar-plinth",
-   "kind": "models-3d",
-   "family": "product",
-   "name": "Lit candle in a jar on plinth",
-   "tags": [
-    "candle",
-    "home"
-   ],
-   "date": "2026-12-20",
-   "madeBy": [
-    "tools/lib/asset-3d procedural model (three.js),",
-    "glb with a budget file, unit LIB-3a"
-   ],
-   "costUsd": 0,
-   "inputs": [
-    {
-     "source": [
-      "procedural code (asset-3d shapes.mjs) and",
-      "MubinFlow palette; no picture, scan or rival input"
-     ]
-    }
-   ],
-   "licence": "ours-never-sold",
-   "budget": {
-    "triangles": 992,
-    "bytes": 45088,
-    "materials": 5,
-    "sizeMetres": [
-     0.11,
-     0.186,
-     0.11
-    ],
-    "limit": "model: 40000 tris, 1.5 MB, 8 materials"
-   },
-   "glb": "22bb2470554572778a1a62de96953d7e041ee2e7770d141a37e2d5ad0bc90641",
-   "checks": {
-    "ui-bans": "pass",
-    "record": "pass",
-    "not-copied": "pass",
-    "responsive": "pass",
-    "arabic": "pass",
-    "quality": "held"
-   }
-  },
-  {
-   "id": "attar-bottle-plinth",
-   "kind": "models-3d",
-   "family": "product",
-   "name": "Attar bottle on plinth",
-   "tags": [
-    "attar",
-    "gift"
-   ],
-   "date": "2026-12-20",
-   "madeBy": [
-    "tools/lib/asset-3d procedural model (three.js),",
-    "glb with a budget file, unit LIB-3a"
-   ],
-   "costUsd": 0,
-   "inputs": [
-    {
-     "source": [
-      "procedural code (asset-3d shapes.mjs) and",
-      "MubinFlow palette; no picture, scan or rival input"
-     ]
-    }
-   ],
-   "licence": "ours-never-sold",
-   "budget": {
-    "triangles": 1760,
-    "bytes": 177732,
-    "materials": 3,
-    "sizeMetres": [
-     0.1,
-     0.236,
-     0.1
-    ],
-    "limit": "model: 40000 tris, 1.5 MB, 8 materials"
-   },
-   "glb": "bbc91b926e8161c7a66107de08f724a925f64681003b522cd25985f941caab36",
-   "checks": {
-    "ui-bans": "pass",
-    "record": "pass",
-    "not-copied": "pass",
-    "responsive": "pass",
-    "arabic": "pass",
-    "quality": "held"
-   }
-  },
-  {
-   "id": "shopping-bag-plinth",
-   "kind": "models-3d",
-   "family": "product",
-   "name": "Paper shopping bag on plinth",
-   "tags": [
-    "bag",
-    "retail"
-   ],
-   "date": "2026-12-20",
-   "madeBy": [
-    "tools/lib/asset-3d procedural model (three.js),",
-    "glb with a budget file, unit LIB-3a"
-   ],
-   "costUsd": 0,
-   "inputs": [
-    {
-     "source": [
-      "procedural code (asset-3d shapes.mjs) and",
-      "MubinFlow palette; no picture, scan or rival input"
-     ]
-    }
-   ],
-   "licence": "ours-never-sold",
-   "budget": {
-    "triangles": 2244,
-    "bytes": 229308,
-    "materials": 4,
-    "sizeMetres": [
-     0.14,
-     0.276,
-     0.14
-    ],
-    "limit": "model: 40000 tris, 1.5 MB, 8 materials"
-   },
-   "glb": "c5504bd8e8b79042bc21345c7ab8922b9948866715d913b3101468df490c6a17",
-   "checks": {
-    "ui-bans": "pass",
-    "record": "pass",
-    "not-copied": "pass",
-    "responsive": "pass",
-    "arabic": "pass",
-    "quality": "held"
-   }
-  },
-  {
-   "id": "coffee-bag-plinth",
-   "kind": "models-3d",
-   "family": "product",
-   "name": "Coffee bag on plinth",
-   "tags": [
-    "coffee",
-    "retail"
-   ],
-   "date": "2026-12-20",
-   "madeBy": [
-    "tools/lib/asset-3d procedural model (three.js),",
-    "glb with a budget file, unit LIB-3a"
-   ],
-   "costUsd": 0,
-   "inputs": [
-    {
-     "source": [
-      "procedural code (asset-3d shapes.mjs) and",
-      "MubinFlow palette; no picture, scan or rival input"
-     ]
-    }
-   ],
-   "licence": "ours-never-sold",
-   "budget": {
-    "triangles": 996,
-    "bytes": 147096,
-    "materials": 4,
-    "sizeMetres": [
-     0.12,
-     0.254,
-     0.12
-    ],
-    "limit": "model: 40000 tris, 1.5 MB, 8 materials"
-   },
-   "glb": "45d5047da481eef7efceb3f5a2f1ffa5258588e1651547bb9039a56ff371f922",
-   "checks": {
-    "ui-bans": "pass",
-    "record": "pass",
-    "not-copied": "pass",
-    "responsive": "pass",
-    "arabic": "pass",
-    "quality": "held"
-   }
-  },
-  {
-   "id": "smartwatch-round",
+   "id": "headphones-over-ear",
    "kind": "models-3d",
    "family": "device",
-   "name": "Round smartwatch on stand",
-   "tags": [
-    "watch",
-    "wearable"
-   ],
-   "date": "2026-12-20",
-   "madeBy": [
-    "tools/lib/asset-3d procedural model (three.js),",
-    "glb with a budget file, unit LIB-3a"
-   ],
-   "costUsd": 0,
-   "inputs": [
-    {
-     "source": [
-      "procedural code (asset-3d shapes.mjs) and",
-      "MubinFlow palette; no picture, scan or rival input"
-     ]
-    }
-   ],
-   "licence": "ours-never-sold",
-   "budget": {
-    "triangles": 836,
-    "bytes": 117960,
-    "materials": 5,
-    "sizeMetres": [
-     0.09,
-     0.12,
-     0.09
-    ],
-    "limit": "model: 40000 tris, 1.5 MB, 8 materials"
-   },
-   "glb": "33a881604354200ca9a9dbbad9f842c5a131143c863d6bfeeecac68bc4e8da37",
-   "checks": {
-    "ui-bans": "pass",
-    "record": "pass",
-    "not-copied": "pass",
-    "responsive": "pass",
-    "arabic": "pass",
-    "quality": "held"
-   }
-  },
-  {
-   "id": "desktop-monitor",
-   "kind": "models-3d",
-   "family": "device",
-   "name": "Desktop monitor with a lit dashboard",
-   "tags": [
-    "monitor",
-    "saas"
-   ],
-   "date": "2026-12-20",
-   "madeBy": [
-    "tools/lib/asset-3d procedural model (three.js),",
-    "glb with a budget file, unit LIB-3a"
-   ],
-   "costUsd": 0,
-   "inputs": [
-    {
-     "source": [
-      "procedural code (asset-3d shapes.mjs) and",
-      "MubinFlow palette; no picture, scan or rival input"
-     ]
-    }
-   ],
-   "licence": "ours-never-sold",
-   "budget": {
-    "triangles": 900,
-    "bytes": 150788,
-    "materials": 5,
-    "sizeMetres": [
-     0.5,
-     0.405,
-     0.14
-    ],
-    "limit": "model: 40000 tris, 1.5 MB, 8 materials"
-   },
-   "glb": "d5c4c8534a633207267b18a651843bb3f67876e9616549bbaeb9b62128d050cd",
-   "checks": {
-    "ui-bans": "pass",
-    "record": "pass",
-    "not-copied": "pass",
-    "responsive": "pass",
-    "arabic": "pass",
-    "quality": "held"
-   }
-  },
-  {
-   "id": "pos-terminal",
-   "kind": "models-3d",
-   "family": "device",
-   "name": "Card payment terminal",
-   "tags": [
-    "payment",
-    "retail"
-   ],
-   "date": "2026-12-20",
-   "madeBy": [
-    "tools/lib/asset-3d procedural model (three.js),",
-    "glb with a budget file, unit LIB-3a"
-   ],
-   "costUsd": 0,
-   "inputs": [
-    {
-     "source": [
-      "procedural code (asset-3d shapes.mjs) and",
-      "MubinFlow palette; no picture, scan or rival input"
-     ]
-    }
-   ],
-   "licence": "ours-never-sold",
-   "budget": {
-    "triangles": 2088,
-    "bytes": 218780,
-    "materials": 6,
-    "sizeMetres": [
-     0.08,
-     0.093,
-     0.16
-    ],
-    "limit": "model: 40000 tris, 1.5 MB, 8 materials"
-   },
-   "glb": "00a32477631a2e40d4aea1a8a093c1c8f8a5eb4a9238b4ecb7e621a6aa929487",
-   "checks": {
-    "ui-bans": "pass",
-    "record": "pass",
-    "not-copied": "pass",
-    "responsive": "pass",
-    "arabic": "pass",
-    "quality": "held"
-   }
-  },
-  {
-   "id": "headphones-stand",
-   "kind": "models-3d",
-   "family": "device",
-   "name": "Over-ear headphones on a stand",
    "tags": [
     "audio",
     "retail"
    ],
    "date": "2026-12-20",
    "madeBy": [
-    "tools/lib/asset-3d procedural model (three.js),",
-    "glb with a budget file, unit LIB-3a"
+    "Nano Banana 3 picture, image-to-3D on fal, cleaned in",
+    "Blender (decimate, normals, ground contact), unit LIB-3a"
    ],
-   "costUsd": 0,
+   "costUsd": 0.41453,
    "inputs": [
     {
-     "source": [
-      "procedural code (asset-3d shapes.mjs) and",
-      "MubinFlow palette; no picture, scan or rival input"
-     ]
+     "source": "google/nano-banana-3: our own prompt, no reference"
+    },
+    {
+     "source": "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d: the picture above"
     }
    ],
    "licence": "ours-never-sold",
    "budget": {
-    "triangles": 3936,
-    "bytes": 244712,
-    "materials": 5,
+    "bytes": 1014004,
+    "tris": 25000,
+    "textures": "1024 px jpeg",
     "sizeMetres": [
-     0.214,
-     0.231,
-     0.104
+     0.175,
+     0.22,
+     0.098
     ],
-    "limit": "model: 40000 tris, 1.5 MB, 8 materials"
+    "groundGapMm": 0,
+    "problems": []
    },
-   "glb": "16d413a9c60cc230fc71de3f24f8a1e1f018e35e5e45a8e33aabddfa9d41e509",
+   "glb": "f3d5d73904ce24cc254e73e83a91d7c6a6240703bf931e9778e0d6d003cccf52",
    "checks": {
     "ui-bans": "pass",
     "record": "pass",
@@ -410,38 +95,38 @@
    "id": "mirrorless-camera",
    "kind": "models-3d",
    "family": "device",
-   "name": "Mirrorless camera on a base",
    "tags": [
     "camera",
     "creator"
    ],
    "date": "2026-12-20",
    "madeBy": [
-    "tools/lib/asset-3d procedural model (three.js),",
-    "glb with a budget file, unit LIB-3a"
+    "Nano Banana 3 picture, image-to-3D on fal, cleaned in",
+    "Blender (decimate, normals, ground contact), unit LIB-3a"
    ],
-   "costUsd": 0,
+   "costUsd": 0.41453,
    "inputs": [
     {
-     "source": [
-      "procedural code (asset-3d shapes.mjs) and",
-      "MubinFlow palette; no picture, scan or rival input"
-     ]
+     "source": "google/nano-banana-3: our own prompt, no reference"
+    },
+    {
+     "source": "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d: the picture above"
     }
    ],
    "licence": "ours-never-sold",
    "budget": {
-    "triangles": 2308,
-    "bytes": 315404,
-    "materials": 5,
+    "bytes": 1181864,
+    "tris": 25000,
+    "textures": "1024 px jpeg",
     "sizeMetres": [
-     0.15,
-     0.112,
-     0.15
+     0.175,
+     0.1,
+     0.104
     ],
-    "limit": "model: 40000 tris, 1.5 MB, 8 materials"
+    "groundGapMm": 0,
+    "problems": []
    },
-   "glb": "6864bfadc21dcc700c90a71c986886a1b3daef537b1f51d4443e6e21bad3fe40",
+   "glb": "2dfcb0aba49ef532534ef6078648181d9028f9af3593b51c9a4dba4cc36ca734",
    "checks": {
     "ui-bans": "pass",
     "record": "pass",

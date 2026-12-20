@@ -180,73 +180,6 @@ function dropper() {
   );
 }
 
-const wax = () => mat(P.paper, 0, 0.6);
-const tag = (m) => mesh(box(0.045, 0.02, 0.0008, 0.0003, 1), m);
-
-function lipstick() {
-  const bullet = lathe(
-    [[0, 0], [0.0085, 0], [0.0085, 0.02], [0.0048, 0.033], [0, 0.034]],
-    40,
-  );
-  const case_ = mesh(cyl(0.011, 0.011, 0.05, 40), gold(), [0, 0.07, 0]);
-  const lip = mesh(bullet, mat(N.coral, 0, 0.35), [0, 0.095, 0]);
-  return group(plinth(0.045, 0.05, stone()), case_, lip);
-}
-
-function candle() {
-  const jar = mesh(
-    lathe([[0.04, 0], [0.043, 0.004], [0.043, 0.07], [0.04, 0.072]], 48),
-    glass(N.cream),
-    [0, 0.1, 0],
-  );
-  const fill = mesh(cyl(0.039, 0.039, 0.058, 48), wax(), [0, 0.13, 0]);
-  const wick = mesh(cyl(0.0012, 0.0012, 0.012, 8), mat(P.ink), [0, 0.165, 0]);
-  const flame = lathe([[0, 0], [0.0035, 0.004], [0.002, 0.012], [0, 0.017]]);
-  const lit = mesh(flame, mat(P.mark, 0, 0.4, { emit: P.mark, emitK: 1 }), [
-    0, 0.169, 0,
-  ]);
-  return group(plinth(0.1, 0.055, stone()), jar, fill, wick, lit);
-}
-
-function attar() {
-  const body = lathe(
-    [[0, 0], [0.03, 0.004], [0.036, 0.03], [0.026, 0.062], [0.01, 0.078],
-      [0.008, 0.092]],
-    48,
-  );
-  const glassM = glass(N.coral);
-  const neck = mesh(cyl(0.011, 0.011, 0.008, 32), gold(), [0, 0.2, 0]);
-  const stop = mesh(sph(0.014), gold(), [0, 0.222, 0]);
-  return group(
-    plinth(0.1, 0.05, mat(P.ink2, 0, 0.4, { tex: 'grain' })),
-    mesh(body, glassM, [0, 0.1, 0]),
-    neck,
-    stop,
-  );
-}
-
-function shopBag() {
-  const paper = mat(P.paper, 0, 0.7, { tex: 'grain' });
-  const body = mesh(box(0.1, 0.13, 0.05, 0.002, 2), paper, [0, 0.165, 0]);
-  const band = mesh(box(0.1, 0.012, 0.0505, 0.001, 1), gold(), [0, 0.2, 0]);
-  const handle = (z) => mesh(
-    tube([[-0.025, 0.23, z], [-0.02, 0.27, z], [0.02, 0.27, z],
-      [0.025, 0.23, z]], 0.0012, 32),
-    mat(P.ink, 0, 0.6),
-  );
-  return group(plinth(0.1, 0.07, stone(), true), body, band, handle(0.026),
-    handle(-0.026));
-}
-
-function coffeeBag() {
-  const foil = mat(P.ink2, 0.6, 0.35, { tex: 'brushed' });
-  const bag = mesh(box(0.09, 0.14, 0.04, 0.012, 3), foil, [0, 0.17, 0]);
-  const fold = mesh(box(0.092, 0.012, 0.012, 0.002, 1), gold(), [0, 0.248, 0]);
-  const label = tag(mat(P.paper, 0, 0.6));
-  label.position.set(0, 0.17, 0.0205);
-  return group(plinth(0.1, 0.06, stone()), bag, fold, label);
-}
-
 export const MODELS_PRODUCTS = [
   asItem(
     'perfume-plinth',
@@ -290,14 +223,4 @@ export const MODELS_PRODUCTS = [
     ['beauty', 'serum'],
     dropper,
   ),
-  asItem('lipstick-plinth', 'Lipstick on plinth', 'product',
-    ['lipstick', 'beauty'], lipstick),
-  asItem('candle-jar-plinth', 'Lit candle in a jar on plinth', 'product',
-    ['candle', 'home'], candle),
-  asItem('attar-bottle-plinth', 'Attar bottle on plinth', 'product',
-    ['attar', 'gift'], attar),
-  asItem('shopping-bag-plinth', 'Paper shopping bag on plinth', 'product',
-    ['bag', 'retail'], shopBag),
-  asItem('coffee-bag-plinth', 'Coffee bag on plinth', 'product',
-    ['coffee', 'retail'], coffeeBag),
 ];
