@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
+import { orderAsk } from './lib/order-context.mjs';
 import { socialSeams, writeBrief } from './lib/social-order-seams.mjs';
 import { loopWriter } from './lib/social-loop.mjs';
 import { writeCap } from './lib/usage.mjs';
@@ -27,8 +28,16 @@ const repo = path.resolve(import.meta.dirname, '..');
 writeCap(path.join(jobsRoot, 'internal', JOB), CAP);
 writeBrief(jobsRoot, ORDER, brief, new Date().toISOString().slice(0, 10));
 const records = [];
-// the seams wrap every call in the usage gateway and the knowledge door
-const agents = { write: loopWriter(claudeAsk, { id: JOB,
+// the order's shared context goes first (4px): the signed brief and
+// its deliverables; the seams add the usage gateway and the door
+const intake = path.join(tmp, 'intake.json');
+fs.writeFileSync(intake, JSON.stringify({ brief,
+  deliverables: { list: ['2 Instagram posts, English and Arabic'] } }));
+const orderFile = path.join(tmp, 'order.json');
+fs.writeFileSync(orderFile, JSON.stringify({ intake: { file: intake,
+  kind: 'file' } }));
+const agents = { write: loopWriter(orderAsk(claudeAsk, orderFile), {
+  id: JOB,
   onRecord: (r) => records.push(r) }),
 seat: async () => { throw new Error('not reached while held'); },
 repair: async () => { throw new Error('not reached while held'); },
