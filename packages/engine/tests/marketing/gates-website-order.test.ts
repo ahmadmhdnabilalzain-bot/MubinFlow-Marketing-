@@ -20,6 +20,9 @@ const ask = (id: MarketingArtifactId, h: MarketingHave[],
   conditions: string[] = [], more: { order?: string; orders?: OrderPayment[];
     ownSite?: boolean } = {}) => marketingCanStart(id, h,
   { scope: SCOPE, period: "2026-12-01-31d", conditions, ...more });
+// LEDGER 4re: concept work is asked with the job's own order paid.
+const askPaid = (id: MarketingArtifactId, h: MarketingHave[],
+  conditions: string[] = []) => ask(id, h, conditions, PAID);
 const missing = (r: ReturnType<typeof ask>) => r.missing.map((m) =>
   m.artifact);
 // LEDGER 4lu: a website job records its brand source before concepts.
@@ -29,41 +32,42 @@ const OWN = marketingClientFacts([], undefined, { brand: "existing",
 describe("website-concept needs the intake and a council record", () => {
   const base = signed("client-brief", "council-record");
   it("starts on a new site with the intake and the council record", () => {
-    expect(ask("website-concept", base, OWN).ok).toBe(true);
+    expect(askPaid("website-concept", base, OWN).ok).toBe(true);
   });
   it("is refused with no council record", () => {
-    const r = ask("website-concept", signed("client-brief"), OWN);
+    const r = askPaid("website-concept", signed("client-brief"), OWN);
     expect(r.ok).toBe(false);
     expect(missing(r)).toEqual(["council-record"]);
   });
   it("is refused with no signed intake", () => {
-    const r = ask("website-concept", signed("council-record"), OWN);
+    const r = askPaid("website-concept", signed("council-record"), OWN);
     expect(missing(r)).toEqual(["client-brief"]);
   });
   it("needs the website study when the job is an upgrade", () => {
     const up = marketingClientFacts([], undefined, { scenario: "upgrade",
       brand: "existing", brandConfirmed: true });
-    const r = ask("website-concept", base, up);
+    const r = askPaid("website-concept", base, up);
     expect(r.ok).toBe(false);
     expect(missing(r)).toEqual(["assessment-website"]);
-    expect(ask("website-concept",
+    expect(askPaid("website-concept",
       [...base, ...signed("assessment-website")], up).ok).toBe(true);
   });
   it("does not need the study on a new site", () => {
-    const r = ask("website-concept", base, OWN);
+    const r = askPaid("website-concept", base, OWN);
     expect(r.advice.map((a) => a.artifact)).toContain("assessment-website");
     expect(r.ok).toBe(true);
   });
   it("cites strategy and brand only when they exist, never needs them",
     () => {
-      expect(ask("website-concept", base, OWN).cite).toEqual([]);
-      const r = ask("website-concept", [...base,
+      expect(askPaid("website-concept", base, OWN).cite).toEqual([]);
+      const r = askPaid("website-concept", [...base,
         ...signed("marketing-strategy", "brand-guidelines")], OWN);
       expect(r.ok).toBe(true);
       expect(r.cite).toEqual(["marketing-strategy", "brand-guidelines"]);
     });
   it("holds the council record to the same intake", () => {
-    expect(ask("council-record", signed("client-brief")).ok).toBe(true);
+    expect(askPaid("council-record", signed("client-brief")).ok)
+      .toBe(true);
     expect(ask("council-record", []).ok).toBe(false);
     const up = marketingClientFacts([], undefined, { scenario: "upgrade" });
     expect(ask("council-record", signed("client-brief"), up).ok)
@@ -130,9 +134,24 @@ describe("payment gates the build", () => {
     expect(ask("website-build", core, [], { ownSite: false }).code)
       .toBe("unpaid");
   });
-  it("leaves the job's start unpaid: intake and concepts need no pay",
+  it("refuses every concept step while the order is unpaid (4re)",
     () => {
-      expect(ask("website-concept", signed("client-brief",
-        "council-record"), OWN).ok).toBe(true);
+      const unpaid = { order: "acme-job-1",
+        orders: [{ id: "acme-job-1", paid: false }] };
+      const steps = [
+        ["council-record", signed("client-brief")],
+        ["website-concept", signed("client-brief", "council-record")],
+        ["concept-preview", signed("council-record")],
+        ["website-concept-pictures",
+          signed("website-concept", "concept-preview")]] as const;
+      for (const [id, h] of steps) {
+        const r = ask(id, h, OWN, unpaid);
+        expect(r.ok, id).toBe(false);
+        expect(r.code, id).toBe("unpaid");
+        expect(ask(id, h, OWN).code, id).toBe("unpaid");
+      }
     });
+  it("starts the intake's own steps with no payment", () => {
+    expect(ask("client-brief", [], OWN).code).not.toBe("unpaid");
+  });
 });

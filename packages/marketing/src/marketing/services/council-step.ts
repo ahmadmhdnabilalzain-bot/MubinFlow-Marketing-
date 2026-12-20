@@ -9,6 +9,8 @@ import { marketingOk, marketingRefuse, type MarketingAnswer }
 import { marketingGulfDate } from "../ports/clock";
 import { marketingSaveVersion, type MarketingJobEnv } from "./job";
 import { marketingCouncilRecordBody } from "./council-record";
+import { orderPaid } from "@payroll/engine/marketing";
+import { marketingOrderFacts } from "./job-delivery";
 import { marketingRunCouncil } from "./council-run";
 import type {
   MarketingCouncilMember, MarketingCouncilOptions,
@@ -32,6 +34,10 @@ export async function marketingRunCouncilStep(env: MarketingJobEnv,
     return marketingRefuse("wrong-job", "the council input is for "
       + `${i.input.job}, not ${i.jobNumber}`);
   }
+  // LEDGER 4re: no concept work starts on an unpaid order
+  const pay = await marketingOrderFacts(env.store, i.client, i.jobNumber);
+  const paid = orderPaid(pay.order, pay.orders);
+  if (!paid.ok) return marketingRefuse("unpaid", paid.reason);
   const had = await env.store.list(i.client, "document", (x) =>
     x.jobNumber === i.jobNumber && x.envelope.artifact === "council-record");
   if (!had.ok) return had;

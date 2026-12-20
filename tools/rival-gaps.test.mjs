@@ -13,6 +13,7 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
 const closed = (d) => { // a file with every row closed, for faults
   const c = clone(d);
   for (const r of c.rows) {
+    if (r.exception) continue; // an exception stays one (4so)
     r.status = 'closed-with-proof'; r.proof = 'LEDGER.md';
   }
   return c;
