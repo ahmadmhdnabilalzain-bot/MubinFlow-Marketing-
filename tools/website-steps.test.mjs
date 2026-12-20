@@ -1,5 +1,6 @@
 // The later steps of a website order as engine functions (LEDGER 4lc,
 // 4qp): stubbed makers, no money, a copy of an order in a temp folder.
+import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -131,7 +132,7 @@ import { allowance as allow, VISUAL_KIND } from './lib/website-steps.mjs';
 const paused = JSON.parse(fs.readFileSync(new URL(
   '../org/pre-make.json', import.meta.url), 'utf8'));
 const lifted = { ...paused, visualMaking: { ...paused.visualMaking,
-  paused: false } };
+  paused: false }, requiredGuidelines: [] };
 
 test('4tr: every visual step is refused by the pre-make gate while '
   + 'making is paused, before any spend', async () => {
