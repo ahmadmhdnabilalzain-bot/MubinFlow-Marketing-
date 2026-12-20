@@ -1,0 +1,29 @@
+@font-face{font-family:"Inter Display";font-weight:300;font-display:swap;
+  src:url(../fonts/inter-display-Light.woff2)}
+@font-face{font-family:"Inter Display";font-weight:400;font-display:swap;
+  src:url(../fonts/inter-display-Regular.woff2)}
+@font-face{font-family:"Inter Display";font-weight:500;font-display:swap;
+  src:url(../fonts/inter-display-Medium.woff2)}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:300;
+  font-display:swap;
+  src:url(../fonts/ibm-plex-sans-arabic-arabic-300-normal.woff2);
+  unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;
+  font-display:swap;
+  src:url(../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2);
+  unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;
+  font-display:swap;
+  src:url(../fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2);
+  unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+:root{
+  --ink:#10151C;--ink-2:#232B36;--slate-1:#434C59;--slate-2:#5B6471;
+  --slate-3:#AEB7C4;--paper:#F4F6F8;--gold:#F7C948;
+  --t1:rgba(244,246,248,.95);--t2:rgba(244,246,248,.5);
+  --t3:rgba(244,246,248,.3);--hair:rgba(244,246,248,.06);
+  --f:"Inter Display","SF Pro Display",ui-sans-serif;
+  --r-s:12px;--r-m:20px;--r-l:32px;--r-p:999px;
+  --gut:clamp(16px,4vw,64px);
+}
+:root[dir=rtl]{--f:"IBM Plex Sans Arabic","SF Arabic","Inter Display",
+  ui-sans-serif}
