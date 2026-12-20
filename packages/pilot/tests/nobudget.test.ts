@@ -124,7 +124,7 @@ describe("a client with no budget yet", () => {
     expect(sc.record.inScope).toEqual(["always"]);
     expect(sc.record.out.every((x: any) => x.reason
       === "No budget is entered yet."
-      || /does not offer|agency's own/.test(x.reason))).toBe(true);
+      || /does not offer|agency's own|did not buy/.test(x.reason))).toBe(true);
     const pr: any = await st.get(CLIENT, "profile", CLIENT);
     expect(JSON.stringify(pr.record)).not.toMatch(/sample/i);
     const conn = await st.list(CLIENT, "connection");

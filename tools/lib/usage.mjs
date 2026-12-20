@@ -22,6 +22,7 @@ import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
+import { heldReason } from "./usage-vendors.mjs";
 import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
 } from "./model-door.mjs";
@@ -382,6 +383,8 @@ export async function gatedFetch(url, init = {}) {
     : "GET");
   const r = readRequest(href, method, bodyOf(init));
   if (!r) return fetch(url, init);
+  const held = heldReason(r);
+  if (held) fail(held);
   const c = usageContext();
   const why = r.method !== "POST" ? null : geminiRefusal({ role: c.role,
     provider: r.provider, model: modelOf(r), body: bodyOf(init),

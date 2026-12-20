@@ -401,12 +401,6 @@
    "readAt": "2026-12-20",
    "source": "https://aws.amazon.com/s3/pricing/"
   },
-  "scrapecreators/request": {
-   "micros": 1880,
-   "unit": "request (1 credit)",
-   "readAt": "2026-12-20",
-   "source": "https://scrapecreators.com/pricing"
-  },
   "stripe/ae-card-domestic:share": {
    "micros": 29000,
    "unit": "millionths of the sale (2.9%), UAE domestic cards",
