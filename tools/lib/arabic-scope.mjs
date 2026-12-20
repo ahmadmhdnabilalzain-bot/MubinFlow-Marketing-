@@ -30,6 +30,8 @@ export const RULES = [
   S(/^packages\/e2e-agency\/src\/client\.ts$/, 'made-up client'),
   S('packages/road/src/steps-start.ts', 'made-up client'),
   S('tools/lib/site-fixture.mjs', 'fixture builder'),
+  S(/^tools\/lib\/seo-geo-(fixture|faults)/, 'fixture and planted faults'),
+  M(/^tools\/lib\/seo-geo-(g-|util|page)/, 'SEO and GEO gate detectors'),
   S('tools/lib/concept-flow-kit.mjs', 'fixture builder'),
   S('tools/lib/readback-testkit.mjs', 'fixture builder'),
   S('packages/site-runtime/scripts/', 'demo pages for our own checks'),

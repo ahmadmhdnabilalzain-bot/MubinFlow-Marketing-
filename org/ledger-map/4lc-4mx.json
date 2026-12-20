@@ -1473,22 +1473,33 @@
  {
   "id": "4re",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/worker-service/tests/logo-order.test.ts",
+   "packages/worker-service/tests/logo-ports.test.ts"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: client pays before concepts"
  },
  {
   "id": "4rf",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/worker-service/tests/logo-order.test.ts",
+   "tools/logo-routes.test.mjs"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: another five distinct concepts"
  },
  {
   "id": "4rg",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/worker-service/tests/logo-scheduler.test.ts"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: reminders when a paying client goes silent"
  },
  {
@@ -1515,8 +1526,12 @@
  {
   "id": "4rl",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/worker-service/tests/logo-order.test.ts",
+   "packages/worker-service/tests/logo-ports.test.ts"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: fact corrections outside the revision rounds"
  },
  {
@@ -1542,8 +1557,12 @@
  {
   "id": "4rn",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/worker-service/tests/logo-order.test.ts",
+   "packages/worker-service/tests/logo-ports.test.ts"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: concept pick can change for 5 minutes, then locks"
  },
  {
@@ -1556,8 +1575,12 @@
  {
   "id": "4rp",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/worker-service/tests/logo-order.test.ts",
+   "packages/worker-service/tests/logo-ports.test.ts"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: concepts made and shown straight after payment"
  },
  {
@@ -1565,6 +1588,7 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
+   "packages/worker-service/tests/logo-order.test.ts",
    "packages/marketing/tests/marketing/concept-chat.test.ts",
    "tools/rules-4rq.test.mjs",
    "test: 4rq: a third set is refused, and the refusal says what to do",
@@ -1584,8 +1608,12 @@
  {
   "id": "4rs",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "tools/logo-kit.test.mjs",
+   "tools/logo-zip.test.mjs"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: every site comes in English and Arabic"
  },
  {
@@ -1626,7 +1654,8 @@
   "grade": "enforced",
   "evidence": [
    "packages/marketing/tests/marketing/zip-guide.test.ts: guide pages",
-   "packages/marketing/tests/marketing/zip-guide-scenario.test.ts: live run"
+   "packages/marketing/tests/marketing/zip-guide-scenario.test.ts: live run",
+   "tools/logo-zip.test.mjs: the logo zip's guide"
   ],
   "fix": "None needed"
  },
@@ -1925,5 +1954,19 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: all-in-one products, not only CRM or ERP"
+ },
+ {
+  "id": "4tn",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: guidelines enforced in code before making"
+ },
+ {
+  "id": "4to",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: AI allowed for product integration only"
  }
 ]

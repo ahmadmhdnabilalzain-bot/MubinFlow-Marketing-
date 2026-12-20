@@ -99,6 +99,12 @@ export type ClientApiPorts = {
   /** The concept previews of an order and the client's pick. */
   concepts(seat: ApiSeat, client: string, order: string):
   Rd<ConceptsRead>;
+  /** What the owner confirms on an order: brief, then read-back. */
+  confirmView(seat: ApiSeat, client: string, order: string):
+  Rd<OwnerConfirmRead>;
+  /** The owner's typed word on one step; the flow judges the word. */
+  confirmSign(seat: ApiSeat, client: string, order: string,
+    step: "brief" | "readback", word: string): Rd<true>;
   /** Files the client's own pick; refused for anyone else. */
   pickConcept(seat: ApiSeat, client: string, order: string,
     pick: { concept: string; comments: string }): Rd<true>;
@@ -132,3 +138,9 @@ export type ConceptsRead = { order: string; job: string | null;
 export type BriefRead = { state: "none" | "drafting" | "ready"
   | "approved"; make: string[]; pages: string[]; languages: string[];
   vision: string; approvedAt: string | null };
+
+export type OwnerConfirmRead = { order: string;
+  next: "sign-brief" | "confirm-readback" | "readback-pending" | "none";
+  brief: { version: number; since: string } | null;
+  readBack: { status: string; lang: "en" | "ar"; en: string;
+    ar: string } | null };

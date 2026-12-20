@@ -5,6 +5,7 @@ import { saveAnswersOf } from "./data/mine-answers";
 import { figuresOf } from "./data/mine-figures";
 import { accountOf, historyOf, jobsOf, notesOf } from "./data/mine-api";
 import { briefOf } from "./data/mine-brief";
+import { confirmSign, confirmView } from "./data/mine-order-confirm";
 import { conceptsOf, moreConcepts, pickConcept } from
   "./data/mine-concepts";
 import { conceptChatOf, sayConcepts } from
@@ -60,7 +61,7 @@ export const apiPorts: ClientApiPorts = {
   notes: w(notesOf), concepts: w(conceptsOf), pickConcept: w(pickConcept),
   moreConcepts: w(moreConcepts),
   conceptChat: w(conceptChatOf), sayConcepts: w(sayConcepts),
-  brief: w(briefOf),
+  brief: w(briefOf), confirmView: w(confirmView), confirmSign: w(confirmSign),
   fileSupport: w((s, c, e: Parameters<ClientApiPorts["fileSupport"]>[2]) =>
     fileSupport(s, c, e)),
   ...notifyApiPorts(),

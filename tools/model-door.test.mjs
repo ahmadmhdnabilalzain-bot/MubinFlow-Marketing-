@@ -19,7 +19,9 @@ function plant(fn) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "door-"));
   for (const f of ["org/model-door.json", "org/mistakes-of-agents.json",
     "docs/standards/ui-bans.md", "docs/standards/ui-bans-2.md",
-    "docs/standards/ui-bans-3.md", "tools/lib/ambition-gate.mjs"]) {
+    "docs/standards/ui-bans-3.md", "docs/standards/seo-geo-bans.md",
+    "skills/seo-specialist/checklists/seo-geo-rubric.md",
+    "tools/lib/ambition-gate.mjs"]) {
     fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true });
     fs.copyFileSync(path.join(REPO, f), path.join(d, f));
   }
