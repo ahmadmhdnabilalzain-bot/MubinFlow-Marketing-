@@ -17,7 +17,8 @@ const SIGNER: Record<string, string> = { social: "account-manager",
   paid: "performance-lead", conversion: "performance-lead",
   lifecycle: "performance-lead", website: "operations-manager" };
 const kinds = Object.keys(MAKERS);
-// The rig sells social and paid, so only those assessments are made.
+// The rig sells social and paid, so only those assessments are made:
+// search and logo are in scope only when bought (4ri), and it did not.
 const SOLD = ["organic-social", "paid"] as never[];
 const made = kinds.filter((k) =>
   marketingAssessmentSold(`assessment-${k}`, SOLD));

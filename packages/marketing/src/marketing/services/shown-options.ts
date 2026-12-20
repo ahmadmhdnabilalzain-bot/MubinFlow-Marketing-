@@ -91,6 +91,13 @@ const rows = (v: unknown): Record<string, unknown>[] =>
 const strs = (v: unknown): string[] => Array.isArray(v)
   ? v.filter((x): x is string => typeof x === "string") : [];
 const idOf = (v: unknown) => typeof v === "string" ? v : null;
+/** A route's name as an option id: letters and digits, dashes between. */
+const slugOf = (v: unknown) => {
+  const t = typeof v === "string" ? v.normalize("NFKD")
+    .replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
+    .slice(0, 80) : "";
+  return t === "" ? null : t;
+};
 const sub = (b: Body, key: string) => b?.[key] as Body;
 
 /** The motion choices a client is shown (LEDGER 4lo): always these. */
@@ -127,12 +134,13 @@ export const MARKETING_OPTION_DOCUMENTS: Record<string, Reader> = {
   },
   // Two routes shown of the three built; the third is kept beside them.
   "logo-routes": (b) => {
-    const shown = rows(b?.routes).map((r) => idOf(r.name)!)
+    const shown = rows(b?.routes).map((r) => slugOf(r.name)!)
       .filter(Boolean);
-    const built = strs(sub(b, "built")?.names);
+    const built = strs(sub(b, "built")?.names).map((n) => slugOf(n)!)
+      .filter(Boolean);
     return shown.length > 0 ? { step: "logo-routes",
       shown: [...new Set([...shown, ...built])],
-      picked: idOf(sub(b, "choice")?.chosen) } : null;
+      picked: slugOf(sub(b, "choice")?.chosen) } : null;
   },
   "website-motion-choice": (b) => {
     const m = idOf(sub(b, "choice")?.motion);
