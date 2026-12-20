@@ -13,7 +13,10 @@ import { marketingLogIn } from "./job";
 
 /** What a channel is handed: one message, in both languages. */
 export type MarketingOutgoing = { id: string; client: string;
-  to: string; subject: string; en: string; ar: string };
+  to: string; subject: string; en: string; ar: string;
+  /** Why the message exists (`delivery`, `ask-issue`, ...): lets a
+   * channel tell the client in another way as well. */
+  reason?: string };
 
 /** A channel sends one message. It must treat the same `id` twice as
  * one message, so a run that stopped between sending and filing it
@@ -75,7 +78,8 @@ export async function marketingSendQueued(env: MarketingJobEnv,
       || have.has(`${m.id}/sent`)) continue;
     if (to === null) { out.held.push(m.id); continue; }
     const r = await channel.send({ id: m.id, client, to,
-      subject: SUBJECT, en: m.text.en, ar: m.text.ar });
+      subject: SUBJECT, en: m.text.en, ar: m.text.ar,
+      reason: m.reason });
     if (!r.ok) { out.held.push(m.id); continue; }
     const filed = await fileSent(env, m);
     if (!filed.ok) return filed;

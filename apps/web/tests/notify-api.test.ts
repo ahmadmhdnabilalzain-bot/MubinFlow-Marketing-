@@ -5,12 +5,15 @@ import { handleApi } from "../src/server/api-v1";
 import { scriptedCode } from "../src/server/auth";
 import { theNotifyStore } from "../src/server/notify-store";
 import { notify, doublePort } from "../src/server/notify-port";
+import { fresh } from "../src/server/vapid";
 import { CLIENT, jobWorld } from "./job-world";
 
 // LEDGER 4qu: the devices and the bell, over the real API route, for
 // two clients at once. Nothing reaches a real device (the double).
 process.env["MARKETING_AUTH"] = "scripted";
 process.env["MARKETING_OPERATOR_EMAILS"] = "ops@agency.example";
+Object.assign(process.env, { VAPID_PUBLIC_KEY: fresh().publicKey,
+  VAPID_PRIVATE_KEY: fresh().privateKey, VAPID_SUBJECT: "https://x.test" });
 const OWNER = "owner@kestrel.example";
 const OTHER = "boss@olive.example";
 type W = Awaited<ReturnType<typeof jobWorld>>;
@@ -61,6 +64,13 @@ describe("devices and the bell over the API", () => {
       expect(k.status).toBe(200);
       expect(k.body.key).toMatch(/^B[\w-]{80,}$/);
     });
+  it("says push is off (503) when no keys are set", async () => {
+    const was = { ...process.env };
+    delete process.env["VAPID_PUBLIC_KEY"];
+    const t = await login(OWNER);
+    expect((await call("GET", "/devices/push/key", t)).status).toBe(503);
+    Object.assign(process.env, was);
+  });
   it("keeps a device for the signed-in client only, and no other can"
     + " end it", async () => {
     const a = await login(OWNER), b = await login(OTHER);

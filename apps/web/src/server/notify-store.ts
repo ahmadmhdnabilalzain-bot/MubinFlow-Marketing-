@@ -33,6 +33,8 @@ export interface NotifyStore {
   hold(h: Held): Promise<void>;
   /** Takes every held push (all clients), oldest first. */
   takeHeld(): Promise<Held[]>;
+  /** True the first time a key is seen, false every time after. */
+  once(key: string): Promise<boolean>;
 }
 
 /** A stable id for one device: the same endpoint gives the same id. */
@@ -40,11 +42,12 @@ export const subId = (client: string, key: string) =>
   "psh_" + createHash("sha256").update(`${client}\n${key}`)
     .digest("hex").slice(0, 20);
 
-type Data = { subs: Sub[]; inbox: InboxItem[]; held: Held[] };
+type Data = { subs: Sub[]; inbox: InboxItem[]; held: Held[];
+  seen: string[] };
 
 /** The store in memory; with `file`, loaded from it and saved to it. */
 export function notifyStore(file?: string): NotifyStore {
-  const d: Data = { subs: [], inbox: [], held: [] };
+  const d: Data = { subs: [], inbox: [], held: [], seen: [] };
   if (file && existsSync(file)) {
     try { Object.assign(d, JSON.parse(readFileSync(file, "utf8"))); }
     catch { /* an unreadable file starts empty */ }
@@ -87,6 +90,13 @@ export function notifyStore(file?: string): NotifyStore {
     },
     async hold(h) { d.held.push(h); save(); },
     async takeHeld() { const h = d.held; d.held = []; save(); return h; },
+    async once(key) {
+      if (d.seen.includes(key)) return false;
+      d.seen.push(key);
+      if (d.seen.length > 5000) d.seen = d.seen.slice(-4000);
+      save();
+      return true;
+    },
   };
 }
 
