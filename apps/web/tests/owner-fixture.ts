@@ -83,6 +83,14 @@ export function seeded(): Facts {
       { client: "c-clinic", order: null, kind: null, agent: null,
         provider: "anthropic", day: "2026-12-15", costMicros: 50000 },
     ],
+    support: [
+      { id: "s1", client: "c-bakery", kind: "complaint",
+        subject: "A post went out with the wrong opening hours",
+        state: "open", at: "2026-12-19T09:30:00.000Z", channel: "form" },
+      { id: "s2", client: "c-clinic", kind: "form",
+        subject: "How do I change the sign-in e-mail?", state: "closed",
+        at: "2026-12-12T11:00:00.000Z", channel: "form" },
+    ],
     standing: [
       { client: "c-bakery", nameEn: "Kestrel Bakery",
         nameAr: "مخبز الكستريل", standing: "behind",

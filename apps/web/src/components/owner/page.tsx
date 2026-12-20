@@ -1,13 +1,19 @@
 import Link from "next/link";
 import { FileText } from "lucide-react";
-import { Badge } from "../ui/badge";
+import { Badge, Button } from "../app";
 import { DatasetView } from "./dataset";
 import { FilterBar } from "./filters";
 import { say, show, type Filters, type Subject } from "../../owner/model";
 import { queryOf } from "../../owner/scope";
 import { UI } from "../../owner/ui-words";
-import { orderStateL } from "../../owner/words";
+import { orderStateL, supportStateL } from "../../owner/words";
 import type { OwnerData } from "../../server/owner/page";
+
+const STATES: Partial<Record<Subject, [string[], (s: string) => {
+  en: string; ar: string }]>> = {
+  orders: [["awaiting-payment", "payment-failed", "paid"], orderStateL],
+  support: [["new", "open", "closed"], supportStateL],
+};
 
 /** The frame every owner's view shares: title, as-of, a way to make a
  * report of exactly this view, the filters, then the figures. */
@@ -17,29 +23,27 @@ export function OwnerPage({ x, subject, action, filters, id, agents }: {
   const { d, lang, f, facts } = x;
   const q: Filters = { ...f, ...(id ? { id } : {}) };
   const report = `/owner/reports?subject=${subject}&${queryOf(q)}`;
-  return <div className="rise">
-    <div className="flex flex-wrap items-start justify-between gap-3">
+  const st = STATES[subject];
+  return <div className="app-rise">
+    <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight">
-          {say(d.title, lang)}</h1>
-        <p className="mt-1 text-ink-2">{say(d.lead, lang)}</p>
-        <p className="mt-1 flex items-center gap-2 text-xs text-ink-3">
+        <h1 className="app-t-h1">{say(d.title, lang)}</h1>
+        <p className="app-t-lead mt-1 max-w-[60ch]">{say(d.lead, lang)}</p>
+        <p className="app-t-caption mt-2 flex flex-wrap items-center gap-2">
           <Badge>{say(UI.readOnly, lang)}</Badge>
-          {say(UI.asOf, lang)} {show(lang, "date", d.asOf)}</p>
+          <span>{say(UI.asOf, lang)} {show(lang, "date", d.asOf)}</span></p>
       </div>
-      <Link href={report} className={"inline-flex min-h-10 items-center "
-        + "gap-2 rounded-xl border border-line px-4 text-sm "
-        + "hover:bg-wash"}><FileText size={16} aria-hidden />
-        {say(UI.report, lang)}</Link>
+      <Button asChild variant="secondary"><Link href={report}>
+        <FileText size={16} aria-hidden />{say(UI.report, lang)}</Link>
+      </Button>
     </div>
-    {filters ? <div className="mt-6"><FilterBar lang={lang} f={f}
+    {filters ? <div className="mt-8"><FilterBar lang={lang} f={f}
       action={action} clients={facts.clients.map((c) => ({ id: c.client,
         name: lang === "ar" && c.nameAr ? c.nameAr : c.nameEn }))}
       {...(agents ? { agents: facts.agents } : {})}
-      {...(subject === "orders" ? { states: ["awaiting-payment",
-        "payment-failed", "paid"].map((s) => ({ id: s,
-        name: say(orderStateL(s), lang) })) } : {})} /></div> : null}
-    <div className={filters ? "" : "mt-6"}>
+      {...(st ? { states: st[0].map((s) => ({ id: s,
+        name: say(st[1](s), lang) })) } : {})} /></div> : null}
+    <div className="mt-8">
       <DatasetView d={d} lang={lang} /></div>
   </div>;
 }

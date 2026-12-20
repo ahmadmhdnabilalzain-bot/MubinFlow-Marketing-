@@ -16,13 +16,14 @@ export async function Shell(p: {
   return p.kit ? <KitShell {...p} /> : <PlainShell {...p} />;
 }
 
-async function KitShell({ seat, home, children, nav, account }: {
+async function KitShell({ seat, home, children, nav, account, wide }: {
   seat: Seat; home: string; children: React.ReactNode;
-  nav?: React.ReactNode; account?: string }) {
+  nav?: React.ReactNode; account?: string; wide?: boolean }) {
   const t = await getTranslations("shell");
   const a = await getTranslations("app");
   const locale = (await getLocale()) === "ar" ? "ar" as const : "en" as const;
-  const frame = "mx-auto w-full max-w-4xl px-4 md:px-8";
+  const frame = `mx-auto w-full ${wide ? "max-w-7xl" : "max-w-4xl"} `
+    + "px-4 md:px-8";
   return <div className="app-scope min-h-dvh bg-app-canvas text-app-ink">
     <a href="#main" className={
       "app-focus fixed start-3 top-3 z-30 inline-flex min-h-11 "

@@ -43,3 +43,22 @@ Standard wording; nothing tells a client a native speaker read them.
   labels, download line, reply lines): plain Modern Standard wording,
   no native reader yet. The texts of delivery, reminders and site
   notices are the flow's own Arabic lines, not new here.
+
+## Added by the owner dashboard restyle (w-u-owner), awaiting the gate
+
+All formal Modern Standard Arabic (4rh), no native reader yet. New lines
+in `src/owner/` (read only, shown on `/owner` and in its reports):
+
+- Support view (`build-support.ts`, `words.ts`, `ui-words.ts`): الدعم;
+  نموذج الدعم; شكوى; جديد; مفتوح; مغلق; "رسائل نموذج الدعم والشكاوى،
+  الأحدث أولًا."; الرسائل; غير مغلقة; الشكاوى; وقت الاستلام; النوع;
+  الموضوع; القناة.
+- Costs (`build-costs.ts`): حسب الخدمة; حسب المزوّد (النداءات
+  المدفوعة); النداءات والرسوم المدفوعة; النداءات; المزوّد; بنود الكلفة;
+  المقابل; "من سجلات الاستخدام، للكلف فقط. تنتظر الأسعار حتى تُعرف
+  الكلفة الفعلية لكل خدمة."
+- Orders (`build-core.ts`): الدفع; مرحلة العمل.
+- Service and cost-kind words (`words.ts`): الموقع الإلكتروني;
+  المحتوى الاجتماعي العضوي; الإعلانات الاجتماعية المدفوعة; إعلانات
+  البحث المدفوعة; الكلمات المفتاحية للبحث; دون خدمة محددة; النماذج
+  اللغوية; الصور; الفيديو; الصوت; الاستضافة; أخرى.
