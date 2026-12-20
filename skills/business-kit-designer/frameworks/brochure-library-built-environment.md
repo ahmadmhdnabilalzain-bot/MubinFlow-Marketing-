@@ -7,7 +7,7 @@ Verified: 2026-12-11
 Contracting and construction (CON) and industrial and manufacturing
 (IND). Read the
 [library index](brochure-library.md) first for the codes (BF, TF, P2,
-A1 and the rest). Every Arabic line is `[AU pending]` (ledger 4cx).
+A1 and the rest). Every Arabic line goes through the Arabic gate (4me).
 Facts such as licences, project values and certificates come from the
 signed data sheet only, never from a pattern.
 
@@ -158,5 +158,5 @@ signed data sheet only, never from a pattern.
 - Copying a pattern as a design; the library shows the average.
 - Treating a production figure as a printer's quote; confirm with the
   printer's own sheet for the stock and quantity.
-- Arabic lines marked pending are not final copy; a native reader
-  settles them.
+- Arabic lines go through the Arabic gate (4me) before they are
+  final copy.

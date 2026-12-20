@@ -48,8 +48,8 @@ Built: 1 row. Partly built: 12. Not built: 3. Rows: 16.
 
 ## Where the pack now teaches each row
 
-The pack shows two routes, built from three marks with one dropped.
-Its `logo-routes` entry records the three built and the one dropped,
+The pack shows five routes, all built (4hm). Its `logo-routes` entry
+records the five built and any dropped,
 tests 16, 24, 32 and 80 px, and adds the views block (one colour,
 reversed, blurred, shelf). Manifest icon sizes (192, 512) belong to
 the file matrix.
@@ -57,7 +57,7 @@ the file matrix.
 - L01, L12: `playbooks/write-the-concepts.md`, `read-the-field.md`,
   `frameworks/judging-a-mark.md`, `beyond-the-literal.md`.
 - L02, L03: `frameworks/construction-and-grids.md`,
-  `optical-correction.md`, `playbooks/build-two-routes.md`.
+  `optical-correction.md`, `playbooks/build-the-routes.md`.
 - L04, L13, L16: `frameworks/lettering-and-letterforms.md`,
   `arabic-lettering.md`, `arabic-calligraphic-styles.md`.
 - L05: `frameworks/arabic-latin-pairing.md`, `arabic-latin-matching.md`,
@@ -67,7 +67,7 @@ the file matrix.
 - L08, L14: `frameworks/colour-and-print.md`.
 - L09, L11: `frameworks/logo-system.md`, `file-matrix.md`.
 - L10: `playbooks/short-guidelines.md`.
-- L15: `playbooks/present-the-routes.md`, `run-the-one-revision.md`.
+- L15: `playbooks/present-the-routes.md`, `run-the-revision-rounds.md`.
 
 ## Rows
 
@@ -76,19 +76,19 @@ the file matrix.
 - Mastery: turns a plain brief into a stated idea, with routes that
   differ in idea and not only in colour, and a reason for each.
 - Proof task: from the tharwa and tamar example briefs, write the
-  idea in one sentence and draw two routes that differ in idea.
+  idea in one sentence and draw five routes that differ in idea.
 - Measured by: the logo review sheet, judged by a second reader who
   did not draw the routes.
 - Pass line: the reader names the idea of each route from the mark
-  alone; the two ideas differ; every route cites a brief line.
+  alone; the five ideas differ; every route cites a brief line.
 - State: partly built
-- Backed by: skills/logo-designer/playbooks/build-two-routes.md,
+- Backed by: skills/logo-designer/playbooks/build-the-routes.md,
   skills/logo-designer/templates/logo-brief.md,
   skills/logo-designer/examples/tamar-logo-routes.md,
   packages/stranger-test/src/viewers.ts
 - Gap: stranger-test blind viewers read name, sector and feeling from a mark
   (35 tests pass) but on recorded answers until the key (4eg). Nothing reads a
-  route's idea or compares the ideas of two routes, and no code ties an idea
+  route's idea or compares the ideas of the routes, and no code ties an idea
   to its geometry. Size M.
 
 ### L02. Geometry and grids
@@ -118,9 +118,9 @@ the file matrix.
 - Proof task: draw a circle, a square and a triangle at equal size
   and correct them to look equal; correct a thin-stroke wordmark.
 - Measured by: functions in vector-kit with tests; a side-by-side
-  review by two people.
+  review by two automated readers.
 - Pass line: round forms overshoot by 1 to 3 percent; corrected shapes
-  look equal to both reviewers; no measured size is claimed as proof.
+  look equal to both readers; no measured size is claimed as proof.
 - State: partly built
 - Backed by: skills/logo-designer/frameworks/marks-that-scale.md,
   packages/vector-kit/src/optical.ts,
@@ -177,7 +177,9 @@ the file matrix.
 - Measured by: packages/brand-kit legibility check; vector-kit small
   size check (planned).
 - Pass line: strokes and gaps at least 1 px at the smallest stated
-  size; every flagged loss is answered by a smaller version.
+  size; every flagged loss is answered by a smaller version. Minimum
+  sizes: `frameworks/marks-that-scale.md` is the one source, with the
+  owner's floor of 16 px and 32 px (logo-bans 106).
 - State: partly built
 - Backed by: packages/brand-kit/src/legible.ts,
   skills/logo-designer/playbooks/size-test-sheet.md,
@@ -323,33 +325,37 @@ the file matrix.
 - Gap: One-colour and reversed files are made; no rule set for a process
   (minimum line for foil or embroidery) and no mock-up. Size M.
 
-### L15. Presenting routes and the one revision
+### L15. Presenting routes and the revision rounds
 
-- Mastery: Presents two routes on the idea, takes one revision without
-  folding, and refuses a second as new work.
-- Proof task: Run the revision playbook on a fixture with three notes, one of
-  them a second round.
-- Measured by: A job record that counts revisions (none exists).
-- Pass line: The second round is answered as new scope with its reason
-  on file; the job record counts exactly 1 revision.
+- Mastery: Presents five routes on the idea, takes two revision rounds
+  without folding (a swap to another route counts as one), and refuses
+  a third as new work (4hm, 4qr).
+- Proof task: Run the revision playbook on a fixture with three rounds
+  of notes, the third one a third round.
+- Measured by: A job record that counts revision rounds (none exists).
+- Pass line: The third round is answered as new scope with its reason
+  on file; the job record counts exactly 2 rounds.
 - State: not built
 - Backed by: skills/logo-designer/playbooks/present-the-routes.md,
-  skills/logo-designer/playbooks/run-the-one-revision.md
-- Gap: Pack text only. No code counts rounds or holds a second one. Size S.
+  skills/logo-designer/playbooks/run-the-revision-rounds.md
+- Gap: Pack text only. No code counts rounds or holds a third. Size S.
 
 ### L16. Arabic name and transliteration
 
-- Mastery: Settles how a Latin brand name is written in Arabic, and the
-  reverse, with one agreed spelling across the mark, the kit and the site.
-- Proof task: Take a Latin name with two common Arabic spellings; choose one
-  with reasons and lock it in the brand sheet.
+- Mastery: Settles how a brand name is written. A Latin brand name stays
+  in Latin letters (4pu); an Arabic lockup is made only for a brand that
+  has an Arabic name, and then with one agreed spelling across the mark,
+  the kit and the site.
+- Proof task: Take a brand with an Arabic name that has two common
+  spellings; choose one with reasons and lock it in the brand sheet. Take
+  a Latin-only brand and keep it Latin.
 - Measured by: engine brand-sheet and Arabic term checks; reader-panel.
-- Pass line: One spelling in every file; the Gulf reader raises no unresolved
-  finding; the choice and reasons are recorded.
+- Pass line: One spelling in every file; the Arabic gate (4me) raises no
+  unresolved finding; the choice and reasons are recorded.
 - State: partly built
 - Backed by: packages/engine/src/marketing/arabic-text-brand.ts,
   packages/engine/src/marketing/arabic-terms.ts,
   packages/reader-panel/src/panel.ts
-- Gap: The brand sheet and term checks run; the reader panel runs on recorded
-  answers (4eg). No check that the mark's Arabic equals the sheet's spelling.
-  Size S.
+- Gap: The brand sheet and term checks run; the Arabic gate (4me) runs on
+  recorded answers (4eg). No check that the mark's Arabic equals the sheet's
+  spelling. Size S.

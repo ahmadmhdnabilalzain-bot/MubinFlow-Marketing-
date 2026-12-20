@@ -2,7 +2,8 @@
 
 Read before a model judge scores anything that will count, and
 whenever a judge's scores look different from last month. A judge that
-has not passed here gives opinions, not scores. Used by [blind
+has not passed here gives opinions, not scores. The calibration is
+held under 4ua with the review step until the lead lifts it. Used by [blind
 comparison](blind-comparison.md) and the [reference sets](
 reference-sets.md).
 
@@ -14,7 +15,7 @@ A calibration set holds 12 pieces of one kind with answers known
 before the judge sees them. [judgment]
 
 - 4 clear passes: 18 or more of 20 on the logo sheet, agreed by two
-  judges of different model families within 1 point.
+  judges, Sonnet and the Opus second check (4mn), within 1 point.
 - 4 near the line: 14 to 17 of 20, agreed within 1 point.
 - 4 clear fails: 10 or less, or a seeded fault. A seeded fault is
   made in house: take a passing piece and break one named line (Arabic
@@ -23,7 +24,7 @@ before the judge sees them. [judgment]
 - Pieces are made in house, invented, or anchors of the reference
   set ([anchors](reference-sets.md)). The maker of the work being
   judged never picks them and never sees them.
-- Until two judge families have agreed on the set, seeded faults are
+- Until Sonnet and Opus have agreed on the set, seeded faults are
   the only truth and the result is `provisional`. Once they agree,
   their scores replace the guesses ([two families](
   #two-judge-families)).
@@ -89,9 +90,11 @@ lineups; a change in how often it scores 3 or 4 of 4 by a fifth.
 
 ## Two judge families
 
+A family means Sonnet against Opus (4ty).
+
 - Same set, same runs, same lines. A judge that misses the pass line
   twice is not used for that kind of work.
-- Agreement of two families on the 12 sets the known scores for the
+- Agreement of Sonnet and Opus on the 12 sets the known scores for the
   other judges (within 1 point, or the piece is not used).
 
 ## Failure modes
@@ -114,7 +117,7 @@ What the published work on model judges adds to the pass line above.
   not clearer) and self-enhancement (a judge favours answers its own
   model wrote) [S13800]. The swap and padding trials above test the
   first two; the third is handled by assignment: never let a judge
-  score a piece made by its own model family; use the other family
+  score a piece made by its own model; a Sonnet piece goes to Opus
   [judgment from S13800].
 - Swap rule from the paper: call twice with the order swapped and
   declare a win only when the same piece wins in both orders; when
@@ -146,13 +149,14 @@ What the published work on model judges adds to the pass line above.
 
 ## Choosing
 
-- One-off release gate, 12 pieces: two families, the swap rule, ties
+- One-off release gate, 12 pieces: Sonnet and Opus, the swap rule, ties
   held. One judge cannot expose its own self-enhancement.
 - 200-lineup run on one sheet: random positions plus a ringer in one
   lineup in ten. Swapping every pair doubles cost for little gain.
 - Judge fails the swap line and cost matters: add three examples and
   re-run the 12. A longer sheet may not raise accuracy.
-- Two judges split on one piece: record a tie and ask a third family.
+- Two judges split on one piece: record a tie; the Opus second check
+  (4mn) decides which finding stands.
   Averaging hides a split that is itself the finding.
 - Pass rate above 90 per cent: read kappa with the split, because raw
   agreement is inflated by chance.

@@ -39,8 +39,8 @@ itself, kept as received.
    reason in one sentence and an alternative in the next.
 6. Offer one new idea found in the name, with its test plan
    (concept, build, the test sheet rows, the shelf beside the
-   challenger). It is a new route: a new order, quoted by the
-   Costing Analyst and paid first. Done when the offer states the
+   challenger). It is a new route: a new order, paid first.
+   Done when the offer states the
    idea, the plan and that it is a new order.
 7. Split the deadline into what can be true by the date and what
    cannot ([placeholder rule](#the-production-placeholder-rule)).
@@ -96,7 +96,7 @@ gap as a percentage or a grade.
 ## Who pays
 
 - Ours to answer, the client's to decide, the client's to pay: a new
-  route is a new order priced by the Costing Analyst and paid in
+  route is a new order paid in
   advance, as any other. A free redraw is not offered by a designer.
 - Where the record shows a defect of ours (a look-alike the field
   sheet missed, or one rated wrongly), that is not decided in a
@@ -143,7 +143,7 @@ The deadline is split honestly. The new order is named as one.
 ## Output
 
 The reply, the written account, the gap analysis, the placeholder
-box, the new order request to the Costing Analyst, the job log
+box, the new order request to the Account Manager, the job log
 entry. Worked example: [Hasad challenge](../examples/hasad-challenge.md).
 
 ## Failure modes

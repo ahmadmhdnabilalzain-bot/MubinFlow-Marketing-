@@ -25,9 +25,8 @@ the kit designer's craft.
 - Tender offices and public clients often read the Arabic first
   [judgment]. The Arabic edition is complete, not a summary.
 - Names, transliterations and sector terms come from the client's
-  documents; every Arabic line is `[AU pending]` until the attested-usage
-  check passes (ledger 4cx). Nothing tells the client a native speaker
-  checked it.
+  documents; every Arabic line goes through the Arabic gate (4me).
+  Nothing tells the client a native speaker checked it.
 - Gregorian dates first; Hijri only when the client asks.
 - Western digits for phone numbers and figures unless the client's own
   style differs [judgment].
@@ -70,7 +69,7 @@ Health, finance, legal and education advertising is
 regulated. Use the sector frameworks to flag items, never to state a rule;
 `compliance` and the client decide.
 
-## No person reads anything (4cx, 4er)
+## No person reads anything (4er, 4me)
 
 No step waits for a person and nothing is described as checked by one.
 Each old human step has an automated replacement:

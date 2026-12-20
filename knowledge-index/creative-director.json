@@ -975,27 +975,26 @@
   ]},
   {"file":
    "logo-identity.md",
-   "hash":"03315fcd5d",
+   "hash":"b22582479c",
    "tags":[
-   "mark","logo","name","stroke","arabic","dots","least","rule"
+   "mark","logo","name","sizes","arabic","dots","least","stroke"
   ],"sections":[
    [1,1,"Logo design and identity systems"],
    [5,2,"When to use it"],
-   [11,2,"Logo principles"],
-   [28,2,"Process (steps with exits)"],
-   [46,2,"Files the system needs"],
-   [61,2,"Calligraphy and Arabic logotypes"],
-   [73,2,"An identity built on a rule of the script"],
-   [96,2,"Commissioning the calligrapher"],
-   [114,2,"The size ladder, from 16 px to 6 m"],
-   [161,2,"Motion in stroke order"],
-   [172,2,"System beyond the logo"],
-   [179,2,"When to redesign"],
-   [185,2,"Worked mini-example (Tharwa Advisory)"],
-   [193,2,"Failure modes"],
-   [201,2,"What the vendors and glossaries add, read 14 Dec 2026"],
-   [217,2,"Choosing"],
-   [232,2,"More traps"]
+   [12,2,"Logo principles"],
+   [29,2,"Process (steps with exits)"],
+   [48,2,"Files the system needs"],
+   [63,2,"Calligraphy and Arabic logotypes"],
+   [75,2,"An identity built on a rule of the script"],
+   [97,2,"The size ladder, from 16 px to 6 m"],
+   [144,2,"Motion in stroke order"],
+   [155,2,"System beyond the logo"],
+   [162,2,"When to redesign"],
+   [170,2,"Worked mini-example (Tharwa Advisory)"],
+   [178,2,"Failure modes"],
+   [186,2,"What the vendors and glossaries add, read 14 Dec 2026"],
+   [202,2,"Choosing"],
+   [216,2,"More traps"]
   ]},
   {"file":
    "long-and-short.md",

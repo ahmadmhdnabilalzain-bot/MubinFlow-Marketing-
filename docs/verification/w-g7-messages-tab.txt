@@ -1,0 +1,18 @@
+W-G7 (LEDGER 4sy): the Messages tab in the client navigation.
+Tab bar and header links now: Home, Orders, Chat, Messages, Account. The old Messages tab (the intake chat) is renamed Chat / المحادثة; the new Messages tab opens /client/messages.
+
+$ signed-in app-judge on /client and /client/messages, EN and AR, phone and desktop
+client-phone-en: 0 fail, 0 warn
+client-phone-ar: 0 fail, 0 warn
+client-desktop-en: 0 fail, 0 warn
+client-desktop-ar: 0 fail, 0 warn
+client_messages-phone-en: 0 fail, 1 warn
+client_messages-phone-ar: 0 fail, 0 warn
+client_messages-desktop-en: 0 fail, 0 warn
+client_messages-desktop-ar: 0 fail, 0 warn
+34 of 34 pairs reach AA
+(the one warn is the dev server's first-load LCP, indicative; no pictures filed)
+
+$ vitest run tests/e2e/search.test.ts tests/start.test.ts tests/message-keys.test.ts tests/plain-words.test.ts
+ Test Files  4 passed (4)
+      Tests  50 passed (50)

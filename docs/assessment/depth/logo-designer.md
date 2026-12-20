@@ -64,14 +64,14 @@ Scale 0 to 3 against LEDGER 4gt. Scored 2026-12-14 from structure
 - library/m15/playbook-voice-and-image-rules.md: 2: no src
 - library/m15/verbal-identity.md: 2: none found
 - playbooks/accept-and-build.md: 0: no src, Choosing, traps
-- playbooks/build-two-routes.md: 0: no src, Choosing, traps
+- playbooks/build-the-routes.md: 0: no src, Choosing, traps
 - playbooks/hand-over.md: 0: no src, Choosing, traps
 - playbooks/logo-method.md: 0: no src, Choosing, traps
 - playbooks/open-the-job.md: 1: no src, Choosing
 - playbooks/present-the-routes.md: 0: no src, Choosing, traps
 - playbooks/read-the-field.md: 1: no src, Choosing
 - playbooks/release-before-signature.md: 0: no src, Choosing, traps
-- playbooks/run-the-one-revision.md: 1: no src, Choosing
+- playbooks/run-the-revision-rounds.md: 1: no src, Choosing
 - playbooks/short-guidelines.md: 0: no src, Choosing, traps
 - playbooks/size-test-sheet.md: 1: no src, Choosing
 - playbooks/when-a-mark-is-challenged.md: 0: no src, Choosing, traps
@@ -102,14 +102,14 @@ Before>after, path, what is still missing for a 3.
 - 1>2 frameworks/revision-rules.md - owner rule, no outside source
 - 1>2 frameworks/what-the-library-teaches.md - house method
 - 0>2 playbooks/accept-and-build.md - kit-specific, vendor numbers added
-- 0>2 playbooks/build-two-routes.md - house method
+- 0>2 playbooks/build-the-routes.md - house method
 - 0>2 playbooks/hand-over.md - file lists from one marketplace page
 - 0>2 playbooks/logo-method.md - house method
 - 1>2 playbooks/open-the-job.md - fee practice unsourced
 - 0>2 playbooks/present-the-routes.md - house method
 - 1>2 playbooks/read-the-field.md - register pages are the agent's
 - 0>2 playbooks/release-before-signature.md - business rule, no source
-- 1>2 playbooks/run-the-one-revision.md - owner rule
+- 1>2 playbooks/run-the-revision-rounds.md - owner rule
 - 0>2 playbooks/short-guidelines.md - house method
 - 1>2 playbooks/size-test-sheet.md - thresholds judgment
 - 0>2 playbooks/when-a-mark-is-challenged.md - legal view sits with counsel

@@ -43,7 +43,8 @@ Map: when to letter from "When"; the steps from "Method"; Arabic from
    if the contract says so (see
    [licensing](../../frameworks/licensing.md)).
 - Depart when: the style is a known historic hand (a calligrapher's
-  work); then commission the hand, do not imitate it.
+  work); then say "drawn letterforms in the manner of", do not
+  imitate it.
 - Trap: letters that read well big and clog small; test at the smallest
   size at step 7, not at the end.
 - Trap: tracing a font and calling it lettering; check the licence of
@@ -63,8 +64,8 @@ Map: when to letter from "When"; the steps from "Method"; Arabic from
 - Stretching (kashida) lengthens a join to fit a space; use it
   sparingly in logos and never to justify a long line of text.
   [judgment]
-- Have a native reader check the finished word: a misplaced dot or a
-  wrong join changes the word. This is a craft check, not a step for
+- Run the finished word through the Arabic gate (4me): a misplaced
+  dot or a wrong join changes the word. This is a craft check, not a step for
   the owner. The Arabic editor agent holds the language check.
 - Religious phrases and verses are handled with care and are not
   set in a decorative hand that makes them hard to read. [judgment]
@@ -81,8 +82,6 @@ Map: when to letter from "When"; the steps from "Method"; Arabic from
   report or a menu body; it will cost and tire the reader.
 - Modified font (adjusted letters on a licensed font): a tight budget
   or deadline. Misfit: a brief that needs ownership of the shapes.
-- Commissioned calligrapher: a heritage or institutional brand. Misfit:
-  a fast social campaign.
 - Full typeface: a brand with years of use and many languages.
   Misfit: one campaign.
 
@@ -90,5 +89,5 @@ Map: when to letter from "When"; the steps from "Method"; Arabic from
 
 - Tested at the smallest and largest size, one colour and reversed.
 - Spacing checked by eye on a printed sheet, not only on screen.
-- Arabic letter forms and dots checked by a native reader.
+- Arabic letter forms and dots checked by the Arabic gate (4me).
 - Vector master outlined; rights and any font licence noted.

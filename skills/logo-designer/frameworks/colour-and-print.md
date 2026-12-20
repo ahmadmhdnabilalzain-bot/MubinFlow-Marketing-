@@ -12,10 +12,10 @@ print note in the hand-over. Never state a match; state a reference.
 1. Hex and RGB are for screen. CMYK values are a start for a
    printer's proof, never exact; name the output condition (a coated
    or an uncoated profile) when you give them.
-2. Pantone: the libraries moved behind a paid subscription in 2022
-   [S8], and without the licensed data we cannot compute a match.
-   Write "nearest reference, to be confirmed against the printer's
-   Pantone book". The price of access varied across sources
+2. Pantone: the libraries moved behind a paid subscription in 2022 [S8], and
+   without the licensed data we cannot compute a match. Write "nearest Pantone
+   reference, confirm on the swatch book". The price of access varied across
+   sources
    [unverified]; quote none.
 3. RAL: the digital library offers RGB and Lab values for screen
    design, not for measurement; binding samples are physical fan
@@ -86,8 +86,9 @@ carries its warning: read ISO 15930 before claiming anything.
 
 1. Take colours from the signed palette only.
 2. Give CMYK from the kit's profile route with the output condition.
-3. Add the reference lines for Pantone and RAL only where the client
-   prints spot colour, vinyl or paint.
+3. Give every colour its nearest Pantone reference, labelled "confirm
+   on the swatch book". Add the RAL reference line only where the
+   client prints vinyl or paint.
 4. Send the printer's proof request in the hand-over: ask for a
    physical proof before a run.
 

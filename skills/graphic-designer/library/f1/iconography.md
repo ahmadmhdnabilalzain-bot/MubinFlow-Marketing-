@@ -37,7 +37,7 @@ the `logo-designer`'s; its small-size versions are
 Rule: one metaphor per meaning for the whole product. Start from
 the platform's own meaning where one exists (a cog for settings).
 Depart when the audience reads the metaphor differently; test with
-five people before drawing the set.
+the machine stranger test before drawing the set.
 
 Right to left: mirror icons whose direction means something (back
 arrow, list indent, send); do not mirror a clock, a logo or a tick.

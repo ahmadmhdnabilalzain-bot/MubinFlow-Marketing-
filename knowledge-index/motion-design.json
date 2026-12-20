@@ -1011,9 +1011,9 @@
   ]},
   {"file":
    "tool-motion-libraries.md",
-   "hash":"d73e0d228f",
+   "hash":"9fdbad99f7",
    "tags":[
-   "three","rendered","motion","canvas","times","gsap","scene","anime"
+   "three","rendered","motion","scene","canvas","scroll","gsap","times"
   ],"sections":[
    [1,1,"GSAP, anime.js, three, PixiJS and D3: movement, depth, …"],
    [12,2,"Licence rules, one line each (no legal advice)"],
@@ -1022,10 +1022,10 @@
    [92,2,"PixiJS: filtered 2D"],
    [118,2,"D3: a chart in SVG"],
    [137,3,"What makes three look expensive or cheap"],
-   [173,2,"Motion and Lenis for the live web, read 2026-12-14"],
-   [208,2,"Choosing"],
-   [236,2,"Failure modes met"],
-   [245,2,"Checks on the output"]
+   [173,2,"Motion and native scroll for the live web, read 2026-12…"],
+   [203,2,"Choosing"],
+   [226,2,"Failure modes met"],
+   [235,2,"Checks on the output"]
   ]},
   {"file":
    "tool-remotion.md",
@@ -1053,7 +1053,7 @@
   ]},
   {"file":
    "toolbox.md",
-   "hash":"96c4ec605b",
+   "hash":"91088684ea",
    "tags":[
    "tool","hyperframes","proved","arabic","motion","piece","canvas",
    "licence"
@@ -1245,9 +1245,9 @@
   ]},
   {"file":
    "choosing.md",
-   "hash":"dab430adf5",
+   "hash":"f8fae0292f",
    "tags":[
-   "reveal","line","move","page","motion","scroll","arabic","read"
+   "reveal","line","move","page","motion","arabic","read","scroll"
   ],"sections":[
    [1,1,"Choosing and combining catalogue techniques"],
    [21,2,"The job a move does"],
@@ -1260,7 +1260,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"8aa266d4a9",
+   "hash":"20236e3e90",
    "tags":[
    "scroll","motion","card","word","move","fades","start","cent"
   ],"sections":[
@@ -1385,20 +1385,20 @@
   ]},
   {"file":
    "scroll-3.md",
-   "hash":"d6e0bc28bb",
+   "hash":"bc26c5fb6c",
    "tags":[
    "scroll","background","judgment","class","section","motion","reduced",
    "height"
   ],"sections":[
    [1,1,"Scroll motion (3)"],
-   [15,2,"43. Lenis smooth scroll"],
-   [47,2,"44. Scroll-linked counter"],
-   [84,2,"45. Sticky card stack"],
-   [115,2,"46. Section colour shift"],
-   [148,2,"47. Path draw on scroll"],
-   [183,2,"48. Split panels open"],
-   [215,2,"49. Scroll velocity skew"],
-   [249,2,"50. Snap sections with dot index"]
+   [15,2,"43. Native scroll, read"],
+   [44,2,"44. Scroll-linked counter"],
+   [81,2,"45. Sticky card stack"],
+   [112,2,"46. Section colour shift"],
+   [145,2,"47. Path draw on scroll"],
+   [180,2,"48. Split panels open"],
+   [212,2,"49. Scroll velocity skew"],
+   [246,2,"50. Snap sections with dot index"]
   ]},
   {"file":
    "type-1.md",
@@ -1432,7 +1432,7 @@
   ]},
   {"file":
    "vendor-reads.md",
-   "hash":"a320c09bea",
+   "hash":"26a064c987",
    "tags":[
    "available","widely","newly","s17812","transform","pointer","s17814",
    "s17815"

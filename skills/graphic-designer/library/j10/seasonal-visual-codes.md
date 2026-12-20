@@ -63,7 +63,7 @@ These are practice, not rules [judgment]; verify against the audience.
   generosity.
 - The price you show must be the price paid: seasonal offers fall under
   consumer protection (see [design ethics](design-ethics.md)). [S8646]
-- Review by a native reader from the region for any phrase and image.
+- Any phrase and image in Arabic goes through the Arabic gate (4me).
 
 ## Choosing
 

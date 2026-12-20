@@ -61,12 +61,12 @@ script font and a different colour per scent.
   redraw the letters that break the rhythm; note what changed.
 - Let the product carry the colour and keep the pack quiet.
 - For a range, design the row on the shelf, not the single box.
-- A premium Gulf brand does not need pattern or a crest to feel
+- A premium UAE brand does not need pattern or a crest to feel
   rooted; material and proportion do it.
 
 ## Suits and does not suit
 
-- Suits: a premium Gulf perfume or retail house letting a carved wordmark
+- Suits: a premium UAE perfume or retail house letting a carved wordmark
   stand alone with material doing the rooting
 - Does not suit: a brand that needs a crest or pattern; the study argues
   against both

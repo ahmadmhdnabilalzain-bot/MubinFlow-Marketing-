@@ -2,16 +2,15 @@
 
 Verified: 2026-12-14
 
-Use for a business card inside an identity or campaign job, and for
-any small piece that is handed over and kept: a voucher, a loyalty
+Use for any small piece that is handed over and kept: a voucher, a loyalty
 card, a swing tag, an invitation, a menu card, a thank-you slip. The
 studies live in the shared taste pack at `skills/taste/library/cards/`,
 46 cards by business category, with `index.md` holding the ten
 patterns and a guide by category [S108]. Reach them through
 [taste](../../taste/SKILL.md). File names below are in that folder.
 
-Not for: a full business kit sold alone (the `business-kit-designer`
-lays that out from the signed data sheet), press settings (the print
+Not for: a business card or any kit item (the `business-kit-designer` owns them
+and lays them out from the signed data sheet), press settings (the print
 framework and the print-files playbook) or the mark itself (the
 `logo-designer`).
 
@@ -121,9 +120,9 @@ the piece does after the meeting and design that side first.
   (`full-of-luck-club.md` does this for another pair of scripts).
 - Never stretch or letter-space Arabic to match a Latin line; change
   the size or the layout.
-- Arabic lettering for a name is commissioned from a calligrapher or
-  type designer and credited, or set in a licensed face; it is not
-  typed in a system font beside a drawn Latin mark.
+- Arabic lettering for a name is drawn by the logo designer or set in
+  a licensed face; it is not typed in a system font beside a drawn
+  Latin mark.
 - Keep numerals and phone formats the same on both sides.
 - For a printed kit in two languages the business kit package
   renders shaped Arabic and justified lines; see the round-53

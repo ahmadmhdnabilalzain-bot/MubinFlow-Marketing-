@@ -27,8 +27,8 @@ feedback; more is a new order).
    feedback is clear and listed as numbered points.
 4. Apply the revision once, to all affected items, and note what moved.
    Done when each numbered point has a result against it.
-5. Second revision or more: it is a new order, a second charge by
-   the same path, estimated by the costing analyst. Done when the client
+5. A request beyond the two revision rounds (4qr): it is a new order,
+   paid in advance through the account manager. Done when the client
    has accepted the new order before work starts.
 6. Printed items already ordered: warn that a change after a run
    costs a reprint at the client's expense; the printer's quote is the

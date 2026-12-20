@@ -21,12 +21,12 @@
       "deliverable": "print-ready files",
       "clientMustGive": [
         "confirmed logo",
-        "six details",
+        "five details",
         "QR link"
       ],
       "sources": [
         "S40609",
-        "S15814"
+        "S15815"
       ],
       "excluded": [
         "printing"

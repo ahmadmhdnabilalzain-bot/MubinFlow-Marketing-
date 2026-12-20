@@ -134,7 +134,7 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
   fonts by name only (Inter, Noto Sans Arabic); no font is bundled.
   `templatePdf` gives a proof PDF with the same pages and sizes.
 - Limits: starting swatches, not the client's; text is placeholders in
-  square brackets; the Arabic is the attested labels only (4cx).
+  square brackets; the Arabic is the attested labels only (4me).
   Opened here as a zip with the required parts; not yet opened in
   InDesign itself, so open one before sending to a client.
 

@@ -68,7 +68,7 @@ test('4td: the list holds only drafting, each with a ledger and why', () => {
   for (const r of list) {
     assert.ok(r.work && r.stepPrefix && r.ledger && r.why);
     assert.equal(seatWorkProblem(r.work, `${r.stepPrefix}x`), null);
-    assert.match(r.stepPrefix, /^[a-z]+-$/);
+    assert.match(r.stepPrefix, /^[a-z]+(-[a-z]+)*-$/);
     assert.doesNotMatch(r.stepPrefix, /judg|score|rank|floor|pair|effects/);
   }
 });
@@ -107,3 +107,18 @@ test('4td, 4rr: a social post draft passes; unnamed work is refused',
     const row = seatWorkList().find((r) => r.work === 'social-post');
     assert.deepEqual(row.pool, ['social-content']);
   });
+
+test('4td: website-copy and caption drafts pass; judges and strays '
+  + 'do not', () => {
+  assert.equal(seatWorkProblem('website-copy', 'web-copy-home'), null);
+  assert.equal(seatWorkProblem('caption', 'caption-p1'), null);
+  for (const [w, s] of [['website-copy', 'web-copy-judge'],
+    ['website-copy', 'caption-p1'], ['website-copy', 'web-build'],
+    ['caption', 'caption-score'], ['caption', 'web-copy-home'],
+    ['caption', 'social-write'], ['web-copy', 'web-copy-home']]) {
+    assert.notEqual(seatWorkProblem(w, s), null, `${w}/${s}`);
+  }
+  const by = (w) => seatWorkList().find((r) => r.work === w);
+  assert.deepEqual(by('website-copy').pool, ['website']);
+  assert.deepEqual(by('caption').pool, ['social-content']);
+});

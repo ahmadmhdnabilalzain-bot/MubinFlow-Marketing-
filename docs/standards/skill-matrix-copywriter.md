@@ -27,7 +27,7 @@ Tools named here:
   direction marks, punctuation and term spelling in Arabic copy.
 - **lexicon** (`lexicon-*.ts`): whether a Gulf word is attested for a
   country on a day.
-- **The reader panel** (`packages/reader-panel`): three blind model
+- **The Arabic gate (4me)** (`packages/reader-panel`): three blind model
   readers (Arabic only). Built; tested on recorded answers; a live run
   waits on the key (`LEDGER.md` 4eg).
 - **arabic-check** (`packages/arabic-check`): render, shaping and OCR
@@ -50,7 +50,7 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   no stock shape.
 - Proof task: write ten headlines for the daleel search ads and the rimal
   captions; cut to the best three with reasons.
-- Measured by: taste lint plus a reader panel ranking.
+- Measured by: taste lint plus the Arabic gate (4me) ranking.
 - Pass line: lint finds zero stock tells in the three; 3 of 3 readers can say
   what the line promises. Reference: the Ogilvy and Bernbach published copy
   craft, and the Cannes Lions copy shortlist.
@@ -63,7 +63,7 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   packages/engine/src/marketing/taste-lint.ts,
   packages/engine/tests/marketing/taste-lint.test.ts,
   skills/copywriter/examples/daleel-search-ads.md
-- Gap: lint finds stock words, not weak ideas. The reader panel
+- Gap: lint finds stock words, not weak ideas. The Arabic gate (4me)
   (packages/reader-panel) reads Arabic only and has run on recorded answers
   only; no English panel, no ranking trial.
 
@@ -73,7 +73,7 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   words it uses and words it never uses.
 - Proof task: write a voice sheet from the rimal brief; a second writer writes a
   caption from the sheet alone.
-- Measured by: a blind reader panel and taste lint.
+- Measured by: the Arabic gate (4me) and taste lint.
 - Pass line: 3 of 3 readers pick the second writer's caption as the brand's from
   a set of three; lint finds zero tells. Reference: the Mailchimp and GOV.UK
   published voice guides, technique only.
@@ -136,8 +136,8 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 - Mastery: Arabic written as Arabic, for the Gulf reader: register, address and
   gender right, no calque from English.
 - Proof task: write the rimal Ramadan WhatsApp text in Arabic and have the
-  Arabic editor and the blind reader panel read it.
-- Measured by: arabic copy check, lexicon and the blind reader panel.
+  Arabic editor and the Arabic gate (4me) read it.
+- Measured by: arabic copy check, lexicon and the Arabic gate (4me).
 - Pass line: the copy check finds zero faults; every dialect word is attested or
   marked; 3 of 3 readers call it written, not translated. Reference: Gulf press
   and the pack's attested-usage rule.
@@ -153,8 +153,8 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   packages/arabic-check/src/check.ts,
   packages/reader-panel/src/panel.ts
 - Gap: the copy check and arabic-check (render, shaping, OCR read-back) run and
-  pass here. The reader panel is built and tested on recorded answers only; a
-  live run waits on the key (4eg). No package imports either of them, so the
+  pass here. The Arabic gate (4me) is built and tested on recorded answers only;
+  a live run waits on the key (4eg). No package imports either of them, so the
   copy path does not call them.
 
 ### C06. Transcreation
@@ -184,7 +184,7 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   in search and in AI answers.
 - Proof task: write the tharwa article from a keyword brief and read it against
   the SEO checklist.
-- Measured by: the SEO specialist's page audit and a reader panel.
+- Measured by: the SEO specialist's page audit and the Arabic gate (4me).
 - Pass line: the audit finds zero blocking faults; every claim has a source; 3
   of 3 readers finish it. Reference: Google's published helpful-content guidance
   and the NN/g web writing studies.
@@ -198,7 +198,8 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   skills/copywriter/examples/tharwa-article.md,
   packages/site-look/src/audit-run.ts
 - Gap: site-audit reads a live public site and site-judge a built folder;
-  neither reads an article draft before it goes live. No English reader panel.
+  neither reads an article draft before it goes live. No English Arabic gate
+  (4me).
 
 ### C08. Scripts for voice and video
 
@@ -372,7 +373,7 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   first sentence, a quote that says something, and facts that hold.
 - Proof task: write a launch announcement for tharwa in both languages with one
   quote.
-- Measured by: the claims gate, arabic compare and the reader panel.
+- Measured by: the claims gate, arabic compare and the Arabic gate (4me).
 - Pass line: every fact has a source and a date; protected terms are exact in
   both; the panel passes both. Reference: the CIPR and PRCA published practice,
   technique only.

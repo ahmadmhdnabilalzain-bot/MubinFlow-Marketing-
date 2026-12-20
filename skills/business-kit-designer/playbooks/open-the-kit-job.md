@@ -2,9 +2,10 @@
 
 ## Trigger
 
-A client has bought the company profile and kit alone, paid in full, and
-the plan names a kit list. Run this before any layout. It decides what
-is made, in which languages, from which identity, and what waits.
+A client's order includes kit items (the business cards, email signatures and
+stamp of the logo package, or a profile and kit order), paid in full, and the
+plan names a kit list. Run this before any layout. It decides what is made, in
+which languages, from which identity, and what waits.
 
 ## Inputs
 
@@ -32,10 +33,10 @@ client's licence documents and logo files, if any.
 3. Ask the client which kind of licence they hold: mainland department
    or free-zone authority (`uae.md`). Done when the answer is on the data
    sheet; no licence line is laid out before it.
-   Logo package job: the cards and the stamp are inside the one
-   AED 1,500 logo package, and start only after the client confirms
-   the logo (the logo designer hands the job over). Cards: three
-   drafts, the client picks one. Stamp: delivered in blue
+   Logo package job: the cards, the email signatures and the stamp
+   are inside the logo package, and start only after the client
+   confirms the logo (the logo designer hands the job over). Cards:
+   three drafts, the client picks one. Stamp: delivered in blue
    and black as vector files; making the physical stamp is not
    included. Printing is not included. Done when the job note says so.
    Ask before any card draft, by
@@ -53,8 +54,9 @@ client's licence documents and logo files, if any.
    [print hand-off](hand-off-to-print.md) says. Done when each printed
    item has a sheet or a recorded "client has no printer; we use the
    starting spec and say so".
-7. Count revision rounds: the sale includes two rounds of clear,
-   workable feedback; more is a new order through the account manager.
+7. Count revision rounds: the order includes two rounds of clear,
+   workable feedback (4qr); more is a new order through the account
+   manager.
    Done when the client has seen this in the terms they accepted.
 8. List what is the client's own step: printing, ordering a stamp,
    signage approval, sending to their customers, registering anything.
@@ -66,10 +68,15 @@ client's licence documents and logo files, if any.
 ## What the client must give (logo package)
 
 - The confirmed logo files from the logo designer.
-- Per card person: name, title, phone, email, website, address.
-- Answers to the card questions: one face or two, QR code or not (and
-  its link), language or languages, size.
-- A copy of the trade licence, and the stamp shape they want.
+- Per card person: name, title, one direct phone, email on their own
+  domain, website; an address only for a retail or clinic client.
+- Answers to the card questions: faces (two by default), QR code or
+  not (and its link), language, size.
+- Per email signature: name, title, phone, website, the mail program
+  in use, and the logo files ([signature](make-the-email-signature.md)).
+- A copy of the trade licence, for the stamp only, and the stamp shape
+  they want. The licence is taken for the invoice (4gh); the stamp is
+  the one thing that also needs it (4hw).
 - Their printer's sheet, if they have a printer.
 
 ## Decision points
@@ -77,8 +84,8 @@ client's licence documents and logo files, if any.
 - Client has no identity and no money for one: the profile and kit still
   need a mark. Do not draw one here; route to the logo service and tell
   the client plainly that the kit starts when the identity is signed.
-- Kit list names more than the plan priced: tell the account manager
-  now; a new order is a second charge by the same path.
+- Kit list names more than the order: tell the account manager now;
+  the extra is a new order, paid in advance.
 - Client wants an item this pack has no playbook for (a calendar, a
   menu): it is a design job, not a kit item; ask the Creative Director
   whether the graphic designer takes it.
@@ -127,14 +134,13 @@ given to the Creative Director. It is not a catalogued artifact.
 
 ## Effort
 
-Half a day for a standard profile with five kit items; one day with
-signage or a roll-up.
+Set by the kit list and the client's answers.
 
 ## Choosing
 
 - Open from the kit list line by line: every kit sale. Misfit: a job
   with no signed identity, which waits for the logo service.
-- New order for extras: items beyond the priced plan. Misfit: a
+- New order for extras: items beyond the plan. Misfit: a
   client who drops an item; swap, never add free.
 - PDF, SVG, DOCX, PPTX, fonts and licences: the promised sources.
   Misfit: IDML or INDD, which are not promised.

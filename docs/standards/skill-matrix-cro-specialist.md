@@ -181,7 +181,7 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
   numerals, mirrored order and type that hold on a phone.
 - Proof task: review a fixture Arabic landing page for direction, numerals and
   mixed text.
-- Measured by: the engine Arabic checks and the reader panel.
+- Measured by: the engine Arabic checks and the Arabic gate (4me).
 - Pass line: 0 direction or numeral faults from the checker; the reader
   panel marks no sentence as translated-sounding.
 - Taught in: `playbooks/arabic-reader-review.md`,

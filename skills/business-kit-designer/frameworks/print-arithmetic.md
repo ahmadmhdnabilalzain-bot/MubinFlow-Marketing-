@@ -69,16 +69,21 @@ Top and bottom margins, if given, come off H before step 3.
    on two phones. Under the floor, shorten the payload before you
    enlarge the code.
 
-Worked (fictional): vCard of about 340 bytes at level M, counted with
-seven-component `N` lines (each 2 bytes longer than the old five-
-component form, 4 for an English and an Arabic `N`; the version is
-unchanged here). 340 > 287
-and <= 362, so version 14, 73 modules. At 22 mm, module = 22 / 73 =
-0.30 mm, under the floor. Options: a short link of 40 bytes is
-version 3, 29 modules, 0.76 mm; or name, mobile and email only,
-about 120 bytes, is version 7, 45 modules, 0.49 mm; or a 30 mm code
-at version 14, 0.41 mm. Level L alone does not rescue it: 340 bytes
-is version 12, 65 modules, 0.34 mm.
+Worked (fictional): a card QR is at most 14 mm (card-bans 92). At the
+0.4 mm floor the dark pattern holds 14 / 0.4 = 35 modules at most, so
+version 4 (33 modules, 14 / 33 = 0.42 mm). Version 5 (37 modules) is
+0.38 mm: under the floor. Version 4 holds 62 bytes at level M, 78 at
+L and 46 at Q (byte mode, from the standard's table [S83]
+[unverified]). A vCard of about 340 bytes is version 14, 73 modules,
+14 / 73 = 0.19 mm: it never fits a card. A short link of 40 bytes is
+version 3, 29 modules, 0.48 mm: it fits. Name, mobile and email only,
+about 120 bytes, is version 7, 45 modules, 0.31 mm: it does not. So a
+card QR carries a short link, never a vCard; the vCard sits behind
+the link or on the digital card page.
+If the box is counted with its quiet zone inside the 14 mm (four
+modules each side), the modules available are 35 less 8, so version 2
+(25 modules, 33 with the zone, 0.42 mm): 26 bytes at level M. Keep
+the box at 14 mm or less either way.
 
 ## Creep, with two leaves on every sheet
 

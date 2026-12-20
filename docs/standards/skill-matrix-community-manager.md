@@ -22,7 +22,7 @@ step, and no row claims compliance or certification.
 Tools named: **the engine checks** (`packages/engine`), run as their test
   files; **the connectors** (`packages/connect-*`), tested on fakes;
   **eval-run** (`packages/eval-run`), which needs a live run; **the
-  reader panel** (`packages/reader-panel`, recorded answers only, a
+  Arabic gate (4me)** (`packages/reader-panel`, recorded answers only, a
   live run waits on the key, 4eg); **arabic-check**
   (`packages/arabic-check`, no key needed); **listening**
   (`packages/listening`).

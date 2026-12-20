@@ -110,55 +110,53 @@ Expected: A layout app with a native reader; Express's Arabic shaping was not
 File: library/d39/adobe-express-depth.md
 
 ### Q13
-Level: basic. Where do Midjourney parameters go in a prompt and what are the
-spacing rules?
+Level: basic. Which picture maker does the pack use, and through what?
 
-Expected: At the end, after the text, with a space before the dashes and no
-  punctuation.
+Expected: Nano Banana 3 through fal, and no other (4pc, 4ud, 4qi).
 
-File: library/d39/midjourney-depth.md
+File: playbooks/ai-images.md
 
 ### Q14
-Level: expert. A company has over 1,000,000 US dollars a year in revenue. What
-does the terms page require to own assets?
+Level: expert. May an image prompt carry a logo, letters or Arabic?
 
-Expected: A Pro or Mega plan.
+Expected: No. No image model draws a logo, letters or Arabic (4r, 4qg);
+  Arabic is laid by the renderer and composited.
 
-File: library/d39/midjourney-depth.md
+File: playbooks/ai-images.md
 
 ### Q15
-Level: expert. What is the range and default of style weight, and which
-parameter picks the style reference version?
+Level: senior. Selection: a client with no photography asks for a stock
+photograph. What is offered instead?
 
-Expected: 0 to 1000, default 100; --sv.
+Expected: No stock or free-library photograph is used (4sg); a consented
+  client photo, a Nano Banana 3 picture, an illustration or type. A shoot is
+  held (4so).
 
-File: library/d39/midjourney-depth.md
+File: playbooks/ai-images.md
 
 ### Q16
-Level: senior. Selection: confidential launch imagery for a large client
-versus internal concept boards. Plan and privacy for each?
+Level: expert. How many reference images does the picture model accept, and
+what mark does it leave on outputs?
 
-Expected: Launch: Pro or Mega with Stealth on, not a shared room, and a
-  revenue check. Concept boards: any plan.
+Expected: Up to 14 reference images; a SynthID watermark.
 
-File: library/d39/midjourney-depth.md
+File: tools.md
 
 ### Q17
-Level: senior. Selection: a brand-consistent set of eight images. Approach and
-why not a new prompt each time?
+Level: senior. What does the rights table record for a generated picture?
 
-Expected: One style reference or code with a pinned version and --sv; free
-  prompts let the look drift.
+Expected: Source (Nano Banana 3 through fal), the vendor's terms, holder,
+  limits, date and the generation log.
 
-File: library/d39/midjourney-depth.md
+File: frameworks/licensing.md
 
 ### Q18
-Level: expert. Why is a reference taken from another brand's work a risk?
+Level: expert. What may be done with embedded Content Credentials?
 
-Expected: It carries the same infringement risk as copying it; use the
-  client's own images or your own earlier generations.
+Expected: They are kept intact; removing, altering or disabling them is
+  forbidden.
 
-File: library/d39/midjourney-depth.md
+File: playbooks/ai-images.md
 
 ### Q19
 Level: expert. Contrast ratio 4.499:1 for body text. Pass or fail?

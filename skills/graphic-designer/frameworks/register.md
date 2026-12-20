@@ -88,7 +88,7 @@ raw footage usually fails on trust.
 - The same founder face in every creator-style piece wears out; plan a
   second voice (a staff member) after the first month [judgment].
 - Creator-style Arabic captions typed by hand drift in spelling and
-  letter shape; a native reader checks the caption, not only the
+  letter shape; the Arabic gate (4me) checks the caption, not only the
   cover.
 - A UAE creator's paid post needs the platform's partnership label and
   the advertising rules (see `compliance`).

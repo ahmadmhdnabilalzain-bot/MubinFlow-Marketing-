@@ -142,7 +142,7 @@ const PKG = 'org/logo-package.json';
 const MUST = new RegExp('^## What the client must give[^\\n]*\\n'
   + '([\\s\\S]*?)(?=^## |$(?![\\s\\S]))', 'm');
 const KEYWORDS = { 'confirmed logo': /confirmed logo/i,
-  'six details': /six details|per card person/i,
+  'five details': /five details|per card person/i,
   'QR link': /qr link|its link/i,
   'trade licence copy': /trade licence/i, shape: /shape/i };
 

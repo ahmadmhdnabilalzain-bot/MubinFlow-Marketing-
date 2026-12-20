@@ -74,9 +74,9 @@ Pick the type from five facts of the brief, in this order:
 
 Choosing the type by taste or fashion: abstract because the portfolio
 looks good, mascot because the client smiles. The choice is written
-down with the five facts, not with adjectives. A second trap: two
+down with the five facts, not with adjectives. A second trap: five
 routes of one type, one with a gradient. Routes differ by type or
-idea ([build three, show two](../../playbooks/build-two-routes.md)).
+idea ([build the five routes](../../playbooks/build-the-routes.md)).
 
 ## Choosing
 
