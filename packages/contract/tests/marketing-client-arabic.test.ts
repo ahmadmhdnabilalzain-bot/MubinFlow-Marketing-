@@ -79,13 +79,14 @@ describe("data files with { en, ar } pairs", () => {
   it("show the English in the Arabic place until the group is gated",
     async () => {
       vi.resetModules();
-      const { marketingGatePairs, marketingArabicOr } = await import(
-        "../src/marketing-client-arabic");
+      const { marketingGatePairs, marketingArabicIn } = await import(
+        "../src/marketing-arabic-in");
       const pairs = { name: { en: "Website", ar: "موقع" },
         list: [{ en: "A", ar: ["ب", "ج"] }], n: 3 };
       expect(marketingGatePairs("data-none", pairs)).toEqual({
         name: { en: "Website", ar: "Website" },
         list: [{ en: "A", ar: "A" }], n: 3 } as never);
-      expect(marketingArabicOr("rounds.round", "Round")).toBe("Round");
+      const arIn = marketingArabicIn("rounds", { ar: { k: "س {s0}" } });
+      expect(arIn("k", "Round", { s0: 1 })).toBe("Round");
     });
 });

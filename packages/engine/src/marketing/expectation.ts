@@ -12,7 +12,10 @@ import {
   MARKETING_MAX_FILS, marketingFilsToMoney, marketingMoneyToFils,
 } from "./plan-size";
 import { MARKETING_NO_PRICE_TEXT } from "./proposal-price";
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../../org/client-arabic/groups/marketing-expectation.json";
+const arIn = marketingArabicIn("marketing-expectation", arGroup);
 
 /** Why an expectation could not be worked out. */
 export const MARKETING_EXPECTATION_CODES = [
@@ -214,7 +217,7 @@ export const MARKETING_EXPECTATION_TEXT = {
     + "and, for video and voice, how long each is. This is an "
     + "estimate. The plan you approve states the final numbers.",
   ar:
-    marketingArabicOr("marketing-expectation.k001",
+    arIn("k001",
       "Tick the kinds of content and enter the content budget to see "
       + "what your period is expected to hold: how many pieces of each "
       + "kind and, for video and voice, how long each is. This is an "

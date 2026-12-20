@@ -1701,7 +1701,7 @@ then add the group to `org/client-arabic/gated.json`.
   added and have spread.
   AR: لا تستطيع Vercel إصدار الشهادة إلا بعد إضافة سجلات DNS وانتشارها.
 
-### lib-notify-words (27 lines, waiting)
+### lib-notify-words (28 lines, waiting)
 
 - `lib-notify-words.k001`
   EN: Your concepts are ready
@@ -1785,6 +1785,9 @@ then add the group to `org/client-arabic/gated.json`.
 - `lib-notify-words.k027`
   EN: Mark all read
   AR: تعليم الكل كمقروء
+- `lib-notify-words.k028`
+  EN: {s0} unread
+  AR: {s0} غير مقروء
 
 ### marketing-expectation (1 line, waiting)
 
@@ -6792,10 +6795,6 @@ Large site sets are gated per site, not per string.
 - `apps/web/src/lib/pwa.ts`: 2 strings
     MubinFlow - Marketing | مبين فلو - التسويق
     MubinFlow - Marketing | مبين فلو
-
-### client notices (one slot) (0 strings in 1 files)
-
-- `apps/web/src/lib/notify-words.ts`: 0 strings
 
 ### messages the flow tools write (6 strings in 2 files)
 

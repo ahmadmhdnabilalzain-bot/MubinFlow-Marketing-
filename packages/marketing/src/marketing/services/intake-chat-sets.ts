@@ -35,18 +35,31 @@ const RAW: Record<MarketingIntakeService, unknown> = {
 };
 
 const cache = new Map<string, MarketingIntakeSet>();
+const filed = new Map<string, MarketingIntakeSet>();
 
-/** The question set of a service; throws when its file is not a set. */
+/** The set as filed, its Arabic included: for the checks and the gate,
+ * never shown to a client (LEDGER 4me). */
+export function marketingIntakeSetFiled(service: MarketingIntakeService):
+MarketingIntakeSet {
+  const held = filed.get(service);
+  if (held) return held;
+  const set = MarketingIntakeSet.parse(RAW[service]);
+  if (set.service !== service) {
+    throw new Error(`org/intake/${service}.json is the set of ${
+      set.service}`);
+  }
+  filed.set(service, set);
+  return set;
+}
+
+/** The question set of a service as a client reads it: the Arabic of
+ * each text shows only once its set has a passing gate record. */
 export function marketingIntakeSet(service: MarketingIntakeService):
 MarketingIntakeSet {
   const held = cache.get(service);
   if (held) return held;
   const set = marketingGatePairs(`data-intake-${service}`,
-    MarketingIntakeSet.parse(RAW[service]));
-  if (set.service !== service) {
-    throw new Error(`org/intake/${service}.json is the set of ${
-      set.service}`);
-  }
+    marketingIntakeSetFiled(service));
   cache.set(service, set);
   return set;
 }

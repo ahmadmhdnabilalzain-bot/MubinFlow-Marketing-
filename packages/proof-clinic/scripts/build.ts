@@ -53,7 +53,10 @@ async function assets(): Promise<void> {
   }
   await bundle({ entryPoints: [join(root, "src/form-client.ts")],
     outfile: join(dist, "assets/form.js"), bundle: true,
-    minify: true, format: "iife", target: "es2020" });
+    minify: true, format: "iife", target: "es2020",
+    // a test run draws Arabic pages with the Arabic shown (LEDGER 4me)
+    ...(process.env["MARKETING_ARABIC_TEST_SHOW"] === "1" ? { banner: { js:
+      "globalThis.__MARKETING_ARABIC_SHOW__=true;" } } : {}) });
 }
 
 async function main(): Promise<void> {

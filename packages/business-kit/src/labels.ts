@@ -4,70 +4,45 @@
 // the attested-usage check (4cx): nobody tells a client a native
 // speaker checked it.
 import type { Lang } from "./types";
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../org/client-arabic/groups/business-kit-labels.json";
+const arIn = marketingArabicIn("business-kit-labels", arGroup);
 
 export const LABELS = {
-  profile: { en: "Company profile", ar:
-    marketingArabicOr("business-kit-labels.k001", "Company profile") },
-  about: { en: "About us", ar:
-    marketingArabicOr("business-kit-labels.k002", "About us") },
-  services: { en: "Our services", ar:
-    marketingArabicOr("business-kit-labels.k003", "Our services") },
-  team: { en: "Our team", ar:
-    marketingArabicOr("business-kit-labels.k004", "Our team") },
-  contact: { en: "Contact", ar:
-    marketingArabicOr("business-kit-labels.k005", "Contact") },
+  profile: { en: "Company profile", ar: arIn("k001", "Company profile") },
+  about: { en: "About us", ar: arIn("k002", "About us") },
+  services: { en: "Our services", ar: arIn("k003", "Our services") },
+  team: { en: "Our team", ar: arIn("k004", "Our team") },
+  contact: { en: "Contact", ar: arIn("k005", "Contact") },
   credentials: { en: "Certificates and memberships",
-    ar:
-      marketingArabicOr("business-kit-labels.k006",
-        "Certificates and memberships") },
-  licence: { en: "Licence", ar:
-    marketingArabicOr("business-kit-labels.k007", "Licence") },
+    ar: arIn("k006", "Certificates and memberships") },
+  licence: { en: "Licence", ar: arIn("k007", "Licence") },
   trn: { en: "Tax registration number", ar:
-    marketingArabicOr("business-kit-labels.k008", "Tax registration number") },
-  phone: { en: "Phone", ar:
-    marketingArabicOr("business-kit-labels.k009", "Phone") },
-  whatsapp: { en: "WhatsApp", ar:
-    marketingArabicOr("business-kit-labels.k010", "WhatsApp") },
-  email: { en: "Email", ar:
-    marketingArabicOr("business-kit-labels.k011", "Email") },
-  web: { en: "Website", ar:
-    marketingArabicOr("business-kit-labels.k012", "Website") },
-  address: { en: "Address", ar:
-    marketingArabicOr("business-kit-labels.k013", "Address") },
-  hours: { en: "Opening hours", ar:
-    marketingArabicOr("business-kit-labels.k014", "Opening hours") },
-  saveContact: { en: "Save contact", ar:
-    marketingArabicOr("business-kit-labels.k015", "Save contact") },
-  scanToSave: { en: "Scan to save", ar:
-    marketingArabicOr("business-kit-labels.k016", "Scan to save") },
-  share: { en: "Share", ar:
-    marketingArabicOr("business-kit-labels.k017", "Share") },
-  map: { en: "Map", ar: marketingArabicOr("business-kit-labels.k018", "Map") },
-  quote: { en: "Request a quote", ar:
-    marketingArabicOr("business-kit-labels.k019", "Request a quote") },
-  book: { en: "Book an appointment", ar:
-    marketingArabicOr("business-kit-labels.k020", "Book an appointment") },
-  menu: { en: "See the menu", ar:
-    marketingArabicOr("business-kit-labels.k021", "See the menu") },
+    arIn("k008", "Tax registration number") },
+  phone: { en: "Phone", ar: arIn("k009", "Phone") },
+  whatsapp: { en: "WhatsApp", ar: arIn("k010", "WhatsApp") },
+  email: { en: "Email", ar: arIn("k011", "Email") },
+  web: { en: "Website", ar: arIn("k012", "Website") },
+  address: { en: "Address", ar: arIn("k013", "Address") },
+  hours: { en: "Opening hours", ar: arIn("k014", "Opening hours") },
+  saveContact: { en: "Save contact", ar: arIn("k015", "Save contact") },
+  scanToSave: { en: "Scan to save", ar: arIn("k016", "Scan to save") },
+  share: { en: "Share", ar: arIn("k017", "Share") },
+  map: { en: "Map", ar: arIn("k018", "Map") },
+  quote: { en: "Request a quote", ar: arIn("k019", "Request a quote") },
+  book: { en: "Book an appointment", ar: arIn("k020", "Book an appointment") },
+  menu: { en: "See the menu", ar: arIn("k021", "See the menu") },
   consult: { en: "Book a consultation", ar:
-    marketingArabicOr("business-kit-labels.k022", "Book a consultation") },
-  ourServices: { en: "What we do", ar:
-    marketingArabicOr("business-kit-labels.k023", "What we do") },
-  ourWork: { en: "Our work", ar:
-    marketingArabicOr("business-kit-labels.k024", "Our work") },
-  viaMail: { en: "By email", ar:
-    marketingArabicOr("business-kit-labels.k025", "By email") },
-  viaWeb: { en: "Online", ar:
-    marketingArabicOr("business-kit-labels.k026", "Online") },
-  viaWhatsApp: { en: "On WhatsApp", ar:
-    marketingArabicOr("business-kit-labels.k027", "On WhatsApp") },
-  viaPhone: { en: "By phone", ar:
-    marketingArabicOr("business-kit-labels.k028", "By phone") },
-  mailAct: { en: "Email", ar:
-    marketingArabicOr("business-kit-labels.k029", "Email") },
-  webAct: { en: "Website", ar:
-    marketingArabicOr("business-kit-labels.k030", "Website") },
+    arIn("k022", "Book a consultation") },
+  ourServices: { en: "What we do", ar: arIn("k023", "What we do") },
+  ourWork: { en: "Our work", ar: arIn("k024", "Our work") },
+  viaMail: { en: "By email", ar: arIn("k025", "By email") },
+  viaWeb: { en: "Online", ar: arIn("k026", "Online") },
+  viaWhatsApp: { en: "On WhatsApp", ar: arIn("k027", "On WhatsApp") },
+  viaPhone: { en: "By phone", ar: arIn("k028", "By phone") },
+  mailAct: { en: "Email", ar: arIn("k029", "Email") },
+  webAct: { en: "Website", ar: arIn("k030", "Website") },
 } as const;
 
 export type LabelId = keyof typeof LABELS;

@@ -1,5 +1,8 @@
 import type { MarketingCopy } from "./types";
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../org/client-arabic/groups/page-templates-copy-clinic.json";
+const arIn = marketingArabicIn("page-templates-copy-clinic", arGroup);
 
 export const CLINIC_EN: MarketingCopy = {
   brand: "Noor Dental", city: "Dubai",
@@ -65,195 +68,99 @@ export const CLINIC_EN: MarketingCopy = {
 };
 
 export const CLINIC_AR: MarketingCopy = {
-  brand: marketingArabicOr("page-templates-copy-clinic.k001", "Noor Dental"),
-    city:
-    marketingArabicOr("page-templates-copy-clinic.k002", "Dubai"),
-  nav: [marketingArabicOr("page-templates-copy-clinic.k003", "Care"),
-    marketingArabicOr("page-templates-copy-clinic.k004", "Team"),
-    marketingArabicOr("page-templates-copy-clinic.k005", "Prices"),
-        marketingArabicOr("page-templates-copy-clinic.k006", "Visit")],
-  eyebrow:
-    marketingArabicOr("page-templates-copy-clinic.k007",
-      "Dental care in Dubai"),
-  title:
-    marketingArabicOr("page-templates-copy-clinic.k008",
-      "A calm visit, a clear price, a smile you keep"),
+  brand: arIn("k001", "Noor Dental"), city: arIn("k002", "Dubai"),
+  nav: [arIn("k003", "Care"), arIn("k004", "Team"), arIn("k005", "Prices"),
+    arIn("k006", "Visit")],
+  eyebrow: arIn("k007", "Dental care in Dubai"),
+  title: arIn("k008", "A calm visit, a clear price, a smile you keep"),
   lead:
-    marketingArabicOr("page-templates-copy-clinic.k009",
+    arIn("k009",
       "Check-ups, whitening and braces in Jumeirah, with the price "
       + "agreed before we start."),
-  cta: marketingArabicOr("page-templates-copy-clinic.k010", "Book a visit"),
-    cta2:
-    marketingArabicOr("page-templates-copy-clinic.k011", "See prices"),
-  proof:
-    marketingArabicOr("page-templates-copy-clinic.k012",
-      "Rated 4.9 by 1,200 patients"),
+  cta: arIn("k010", "Book a visit"), cta2: arIn("k011", "See prices"),
+  proof: arIn("k012", "Rated 4.9 by 1,200 patients"),
   features: [
-    { title:
-      marketingArabicOr("page-templates-copy-clinic.k013", "Same-week slots"),
-      text:
-      marketingArabicOr("page-templates-copy-clinic.k014",
+    { title: arIn("k013", "Same-week slots"), text:
+      arIn("k014",
         "Most patients are seen within five working days.") },
-    { title:
-      marketingArabicOr("page-templates-copy-clinic.k015",
-        "Price agreed first"),
-      text:
-      marketingArabicOr("page-templates-copy-clinic.k016",
+    { title: arIn("k015", "Price agreed first"), text:
+      arIn("k016",
         "A written plan in dirhams before any treatment.") },
-    { title:
-      marketingArabicOr("page-templates-copy-clinic.k017", "Gentle by design"),
-      text:
-      marketingArabicOr("page-templates-copy-clinic.k018",
+    { title: arIn("k017", "Gentle by design"), text:
+      arIn("k018",
         "Quiet rooms, short waits and a dentist who explains.") },
-    { title:
-      marketingArabicOr("page-templates-copy-clinic.k019", "Family friendly"),
-      text:
-      marketingArabicOr("page-templates-copy-clinic.k020",
+    { title: arIn("k019", "Family friendly"), text:
+      arIn("k020",
         "One booking for parents and children, Saturday to Thursday.") },
-    { title:
-      marketingArabicOr("page-templates-copy-clinic.k021", "Clear aligners"),
-      text:
-      marketingArabicOr("page-templates-copy-clinic.k022",
+    { title: arIn("k021", "Clear aligners"), text:
+      arIn("k022",
         "Scans in the chair, a preview of your result the same day.") },
-    { title: marketingArabicOr("page-templates-copy-clinic.k023", "Open late"),
-      text:
-      marketingArabicOr("page-templates-copy-clinic.k024",
+    { title: arIn("k023", "Open late"), text:
+      arIn("k024",
         "Evening clinics until nine on weekdays.") },
   ],
-  stats: [{ value:
-    marketingArabicOr("page-templates-copy-clinic.k025", "12 yrs"),
-    label:
-    marketingArabicOr("page-templates-copy-clinic.k026", "in Jumeirah") },
-    { value: "١٬٢٠٠", label:
-      marketingArabicOr("page-templates-copy-clinic.k027",
-        "five-star reviews") },
-    { value: marketingArabicOr("page-templates-copy-clinic.k028", "5 days"),
-      label:
-      marketingArabicOr("page-templates-copy-clinic.k029",
-        "to your first slot") },
-    { value: "٠", label:
-      marketingArabicOr("page-templates-copy-clinic.k030", "surprise bills") }],
+  stats: [{ value: arIn("k025", "12 yrs"), label: arIn("k026", "in Jumeirah") },
+    { value: "١٬٢٠٠", label: arIn("k027", "five-star reviews") },
+    { value: arIn("k028", "5 days"), label: arIn("k029",
+      "to your first slot") },
+    { value: "٠", label: arIn("k030", "surprise bills") }],
   quotes: [
     { text:
-      marketingArabicOr("page-templates-copy-clinic.k031",
+      arIn("k031",
         "I walked in nervous and walked out booked for the whole family."),
-      name: marketingArabicOr("page-templates-copy-clinic.k032", "Mariam A."),
-        role:
-        marketingArabicOr("page-templates-copy-clinic.k033", "Parent") },
+      name: arIn("k032", "Mariam A."), role: arIn("k033", "Parent") },
     { text:
-      marketingArabicOr("page-templates-copy-clinic.k034",
+      arIn("k034",
         "The plan came with the price on one page. No pressure at all."),
-      name: marketingArabicOr("page-templates-copy-clinic.k035", "Omar K."),
-        role:
-        marketingArabicOr("page-templates-copy-clinic.k036", "Engineer") },
+      name: arIn("k035", "Omar K."), role: arIn("k036", "Engineer") },
     { text:
-      marketingArabicOr("page-templates-copy-clinic.k037",
-        "Whitening done in an hour, and it still looks natural."),
-      name: marketingArabicOr("page-templates-copy-clinic.k038", "Layla S."),
-        role:
-        marketingArabicOr("page-templates-copy-clinic.k039", "Teacher") }],
+      arIn("k037", "Whitening done in an hour, and it still looks natural."),
+      name: arIn("k038", "Layla S."), role: arIn("k039", "Teacher") }],
   faq: [
-    { q:
-      marketingArabicOr("page-templates-copy-clinic.k040",
-        "Do you accept insurance?"),
-      a:
-      marketingArabicOr("page-templates-copy-clinic.k041",
+    { q: arIn("k040", "Do you accept insurance?"), a:
+      arIn("k041",
         "Yes. We bill the main UAE insurers directly and give you a "
         + "receipt.") },
-    { q:
-      marketingArabicOr("page-templates-copy-clinic.k042",
-        "How long is a first visit?"),
-      a:
-      marketingArabicOr("page-templates-copy-clinic.k043",
+    { q: arIn("k042", "How long is a first visit?"), a:
+      arIn("k043",
         "About 40 minutes, with a scan and a written plan.") },
-    { q:
-      marketingArabicOr("page-templates-copy-clinic.k044",
-        "Do you treat children?"),
-      a:
-      marketingArabicOr("page-templates-copy-clinic.k045",
+    { q: arIn("k044", "Do you treat children?"), a:
+      arIn("k045",
         "Yes, from age three, with a gentle first-visit routine.") }],
   plans: [
-    { name: marketingArabicOr("page-templates-copy-clinic.k046", "Check-up"),
-      price:
-      marketingArabicOr("page-templates-copy-clinic.k047", "AED 250"),
-      note:
-      marketingArabicOr("page-templates-copy-clinic.k048", "per visit"),
-      points: [
-        marketingArabicOr("page-templates-copy-clinic.k049", "Exam and scan"),
-                marketingArabicOr("page-templates-copy-clinic.k050",
-                  "Written plan"),
-                marketingArabicOr("page-templates-copy-clinic.k051",
-                  "Polish")] },
-    { name: marketingArabicOr("page-templates-copy-clinic.k052", "Whitening"),
-      price:
-      marketingArabicOr("page-templates-copy-clinic.k053", "AED 1,100"),
-      note:
-      marketingArabicOr("page-templates-copy-clinic.k054", "one session"),
-      points: [
-        marketingArabicOr("page-templates-copy-clinic.k055",
-          "In-chair, 60 minutes"),
-                marketingArabicOr("page-templates-copy-clinic.k056",
-                  "Shade guide"),
-                marketingArabicOr("page-templates-copy-clinic.k057",
-          "Aftercare kit")] },
-    { name: marketingArabicOr("page-templates-copy-clinic.k058", "Aligners"),
-      price:
-      marketingArabicOr("page-templates-copy-clinic.k059", "AED 9,500"),
-      note:
-      marketingArabicOr("page-templates-copy-clinic.k060", "full course"),
-      points: [
-        marketingArabicOr("page-templates-copy-clinic.k061", "Digital scan"),
-                marketingArabicOr("page-templates-copy-clinic.k062",
-                  "Monthly review"),
-                marketingArabicOr("page-templates-copy-clinic.k063",
-                  "Retainers")] }],
+    { name: arIn("k046", "Check-up"), price: arIn("k047", "AED 250"),
+      note: arIn("k048", "per visit"),
+      points: [arIn("k049", "Exam and scan"), arIn("k050", "Written plan"),
+        arIn("k051", "Polish")] },
+    { name: arIn("k052", "Whitening"), price: arIn("k053", "AED 1,100"),
+      note: arIn("k054", "one session"),
+      points: [arIn("k055", "In-chair, 60 minutes"), arIn("k056",
+        "Shade guide"),
+        arIn("k057", "Aftercare kit")] },
+    { name: arIn("k058", "Aligners"), price: arIn("k059", "AED 9,500"),
+      note: arIn("k060", "full course"),
+      points: [arIn("k061", "Digital scan"), arIn("k062", "Monthly review"),
+        arIn("k063", "Retainers")] }],
   steps: [
-    { title:
-      marketingArabicOr("page-templates-copy-clinic.k064", "Book online"),
-      text:
-      marketingArabicOr("page-templates-copy-clinic.k065",
-        "Pick a slot in under a minute.") },
-    { title:
-      marketingArabicOr("page-templates-copy-clinic.k066", "Meet your dentist"),
-      text:
-      marketingArabicOr("page-templates-copy-clinic.k067",
-        "Scan, talk and a plan.") },
-    { title:
-      marketingArabicOr("page-templates-copy-clinic.k068", "Start when ready"),
-      text:
-      marketingArabicOr("page-templates-copy-clinic.k069",
-        "Treatment only after you agree.") }],
-  rows: [{ name:
-    marketingArabicOr("page-templates-copy-clinic.k070", "Check-ups"),
-    value: "١٨٢", delta: "+٨٪" },
-    { name: marketingArabicOr("page-templates-copy-clinic.k071", "Whitening"),
-      value: "٦٤", delta: "+١٢٪" },
-    { name: marketingArabicOr("page-templates-copy-clinic.k072", "Aligners"),
-      value: "٢١", delta: "+٥٪" },
-    { name: marketingArabicOr("page-templates-copy-clinic.k073", "Children"),
-      value: "٩٧", delta: "+٣٪" }],
-  footer: [{ head:
-    marketingArabicOr("page-templates-copy-clinic.k074", "Clinic"),
-    links: [
-    marketingArabicOr("page-templates-copy-clinic.k075", "Care"),
-        marketingArabicOr("page-templates-copy-clinic.k076", "Team"),
-        marketingArabicOr("page-templates-copy-clinic.k077", "Prices")] },
-    { head: marketingArabicOr("page-templates-copy-clinic.k078", "Visit"),
-      links: [
-      marketingArabicOr("page-templates-copy-clinic.k079", "Jumeirah 1"),
-            marketingArabicOr("page-templates-copy-clinic.k080",
-              "Opening hours"),
-            marketingArabicOr("page-templates-copy-clinic.k081", "Parking")] },
-    { head: marketingArabicOr("page-templates-copy-clinic.k082", "Legal"),
-      links: [
-      marketingArabicOr("page-templates-copy-clinic.k083", "Privacy"),
-            marketingArabicOr("page-templates-copy-clinic.k084", "Terms")] }],
-  form: { name:
-    marketingArabicOr("page-templates-copy-clinic.k085", "Your name"),
-    email:
-    marketingArabicOr("page-templates-copy-clinic.k086", "Email"),
-    message:
-      marketingArabicOr("page-templates-copy-clinic.k087", "How can we help?"),
-      send:
-      marketingArabicOr("page-templates-copy-clinic.k088", "Send message") },
+    { title: arIn("k064", "Book online"), text:
+      arIn("k065", "Pick a slot in under a minute.") },
+    { title: arIn("k066", "Meet your dentist"), text: arIn("k067",
+      "Scan, talk and a plan.") },
+    { title: arIn("k068", "Start when ready"), text:
+      arIn("k069", "Treatment only after you agree.") }],
+  rows: [{ name: arIn("k070", "Check-ups"), value: "١٨٢", delta: "+٨٪" },
+    { name: arIn("k071", "Whitening"), value: "٦٤", delta: "+١٢٪" },
+    { name: arIn("k072", "Aligners"), value: "٢١", delta: "+٥٪" },
+    { name: arIn("k073", "Children"), value: "٩٧", delta: "+٣٪" }],
+  footer: [{ head: arIn("k074", "Clinic"), links: [arIn("k075", "Care"),
+    arIn("k076", "Team"),
+    arIn("k077", "Prices")] },
+    { head: arIn("k078", "Visit"), links: [arIn("k079", "Jumeirah 1"),
+      arIn("k080", "Opening hours"),
+      arIn("k081", "Parking")] },
+    { head: arIn("k082", "Legal"), links: [arIn("k083", "Privacy"), arIn("k084",
+      "Terms")] }],
+  form: { name: arIn("k085", "Your name"), email: arIn("k086", "Email"),
+    message: arIn("k087", "How can we help?"), send: arIn("k088",
+      "Send message") },
 };

@@ -15,7 +15,10 @@ import {
   marketingData,
 } from "./marketing-product-ids";
 import { MarketingRegulatedAnswer } from "./marketing-product-regulated";
-import { marketingArabicOr } from "./marketing-client-arabic";
+import { marketingArabicIn } from "./marketing-arabic-in";
+import arGroup from
+  "../../../org/client-arabic/groups/contract-marketing-product-client.json";
+const arIn = marketingArabicIn("contract-marketing-product-client", arGroup);
 
 const ARABIC = /[؀-ۿ]/;
 const arabic = text(1, 200).refine((v) => ARABIC.test(v),
@@ -166,70 +169,43 @@ type SetupChoice = { value: string; en: string; ar: string };
 export const MARKETING_SETUP_SETTINGS = [
   { id: "offers", default: "no",
     legend: { en: "Prices or special offers in the campaign",
-      ar:
-        marketingArabicOr("contract-marketing-product-client.k001",
-          "Prices or special offers in the campaign") },
+      ar: arIn("k001", "Prices or special offers in the campaign") },
     choices: [
       { value: "yes", en: "Yes, show them", ar:
-        marketingArabicOr("contract-marketing-product-client.k002",
-          "Yes, show them") },
+        arIn("k002", "Yes, show them") },
       { value: "no", en: "No, leave them out", ar:
-        marketingArabicOr("contract-marketing-product-client.k003",
-          "No, leave them out") },
+        arIn("k003", "No, leave them out") },
     ] },
   { id: "leads", default: "platform",
     legend: { en: "Where interested people are sent",
-      ar:
-        marketingArabicOr("contract-marketing-product-client.k004",
-          "Where interested people are sent") },
+      ar: arIn("k004", "Where interested people are sent") },
     choices: [
-      { value: "whatsapp", en: "My WhatsApp", ar:
-        marketingArabicOr("contract-marketing-product-client.k005",
-          "My WhatsApp") },
+      { value: "whatsapp", en: "My WhatsApp", ar: arIn("k005", "My WhatsApp") },
       { value: "platform", en: "Messages kept on the platform",
-        ar:
-          marketingArabicOr("contract-marketing-product-client.k006",
-            "Messages kept on the platform") },
+        ar: arIn("k006", "Messages kept on the platform") },
     ] },
   { id: "focus", default: "uae",
-    legend: { en: "Where to focus", ar:
-      marketingArabicOr("contract-marketing-product-client.k007",
-        "Where to focus") },
+    legend: { en: "Where to focus", ar: arIn("k007", "Where to focus") },
     choices: [
       { value: "emirate", en: "The emirate of my trade licence",
-        ar:
-          marketingArabicOr("contract-marketing-product-client.k008",
-            "The emirate of my trade licence") },
+        ar: arIn("k008", "The emirate of my trade licence") },
       { value: "uae", en: "The whole UAE",
-        ar:
-          marketingArabicOr("contract-marketing-product-client.k009",
-            "The whole UAE") },
+        ar: arIn("k009", "The whole UAE") },
     ] },
   { id: "messages", default: "client",
-    legend: { en: "Messages", ar:
-      marketingArabicOr("contract-marketing-product-client.k010", "Messages") },
+    legend: { en: "Messages", ar: arIn("k010", "Messages") },
     choices: [
       { value: "agency", en: "The agency replies",
-        ar:
-          marketingArabicOr("contract-marketing-product-client.k011",
-            "The agency replies") },
-      { value: "client", en: "I reply", ar:
-        marketingArabicOr("contract-marketing-product-client.k012",
-          "I reply") },
+        ar: arIn("k011", "The agency replies") },
+      { value: "client", en: "I reply", ar: arIn("k012", "I reply") },
     ] },
   { id: "comments", default: "client",
     legend: { en: "Comments from the audience",
-      ar:
-        marketingArabicOr("contract-marketing-product-client.k013",
-          "Comments from the audience") },
+      ar: arIn("k013", "Comments from the audience") },
     choices: [
       { value: "agency", en: "The agency replies",
-        ar:
-          marketingArabicOr("contract-marketing-product-client.k014",
-            "The agency replies") },
-      { value: "client", en: "I reply", ar:
-        marketingArabicOr("contract-marketing-product-client.k015",
-          "I reply") },
+        ar: arIn("k014", "The agency replies") },
+      { value: "client", en: "I reply", ar: arIn("k015", "I reply") },
     ] },
 ] as const satisfies readonly {
   id: string; default: string; legend: { en: string; ar: string };
@@ -344,39 +320,21 @@ export const MARKETING_SETUP_ITEMS: readonly {
   line: MarketingAccessLine; en: string; ar: string;
 }[] = [
   { line: "pages-and-profiles", en: "Pages and profiles",
-    ar:
-      marketingArabicOr("contract-marketing-product-client.k016",
-        "Pages and profiles") },
+    ar: arIn("k016", "Pages and profiles") },
   { line: "advertising-accounts", en: "Advertising accounts",
-    ar:
-      marketingArabicOr("contract-marketing-product-client.k017",
-        "Advertising accounts") },
+    ar: arIn("k017", "Advertising accounts") },
   { line: "analytics-and-tags", en: "Analytics and tags",
-    ar:
-      marketingArabicOr("contract-marketing-product-client.k018",
-        "Analytics and tags") },
+    ar: arIn("k018", "Analytics and tags") },
   { line: "search-console", en: "Search console",
-    ar:
-      marketingArabicOr("contract-marketing-product-client.k019",
-        "Search console") },
+    ar: arIn("k019", "Search console") },
   { line: "website-and-domain", en: "Website and domain",
-    ar:
-      marketingArabicOr("contract-marketing-product-client.k020",
-        "Website and domain") },
+    ar: arIn("k020", "Website and domain") },
   { line: "store-and-product-feed", en: "Store and product feed",
-    ar:
-      marketingArabicOr("contract-marketing-product-client.k021",
-        "Store and product feed") },
+    ar: arIn("k021", "Store and product feed") },
   { line: "customer-list-and-email", en: "Customer list and email",
-    ar:
-      marketingArabicOr("contract-marketing-product-client.k022",
-        "Customer list and email") },
+    ar: arIn("k022", "Customer list and email") },
   { line: "crm-and-messaging", en: "CRM and messaging platforms",
-    ar:
-      marketingArabicOr("contract-marketing-product-client.k023",
-        "CRM and messaging platforms") },
+    ar: arIn("k023", "CRM and messaging platforms") },
   { line: "brand-files", en: "The brand's own files",
-    ar:
-      marketingArabicOr("contract-marketing-product-client.k024",
-        "The brand's own files") },
+    ar: arIn("k024", "The brand's own files") },
 ];

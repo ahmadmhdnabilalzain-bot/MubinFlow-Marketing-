@@ -1,5 +1,8 @@
 import type { MarketingCopy } from "./types";
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../org/client-arabic/groups/page-templates-copy-ai.json";
+const arIn = marketingArabicIn("page-templates-copy-ai", arGroup);
 
 export const AI_EN: MarketingCopy = {
   brand: "Rafeeq", city: "Dubai",
@@ -55,145 +58,78 @@ export const AI_EN: MarketingCopy = {
 };
 
 export const AI_AR: MarketingCopy = {
-  brand: marketingArabicOr("page-templates-copy-ai.k001", "Rafeeq"), city:
-    marketingArabicOr("page-templates-copy-ai.k002", "Dubai"),
-  nav: [marketingArabicOr("page-templates-copy-ai.k003", "Product"),
-    marketingArabicOr("page-templates-copy-ai.k004", "Agents"),
-    marketingArabicOr("page-templates-copy-ai.k005", "Pricing"),
-        marketingArabicOr("page-templates-copy-ai.k006", "Docs")],
-  eyebrow:
-    marketingArabicOr("page-templates-copy-ai.k007",
-      "AI assistant for UAE teams"),
+  brand: arIn("k001", "Rafeeq"), city: arIn("k002", "Dubai"),
+  nav: [arIn("k003", "Product"), arIn("k004", "Agents"), arIn("k005",
+    "Pricing"), arIn("k006", "Docs")],
+  eyebrow: arIn("k007", "AI assistant for UAE teams"),
   title: "مساعد يجيب عملاءك بالعربية والإنجليزية",
   lead:
-    marketingArabicOr("page-templates-copy-ai.k008",
+    arIn("k008",
       "Rafeeq reads your policies, answers on WhatsApp and web chat, and "
       + "hands over to a person when it should."),
-  cta: marketingArabicOr("page-templates-copy-ai.k009", "Start free"), cta2:
-    marketingArabicOr("page-templates-copy-ai.k010", "Watch a demo"),
-  proof:
-    marketingArabicOr("page-templates-copy-ai.k011",
-      "Answers in under four seconds"),
+  cta: arIn("k009", "Start free"), cta2: arIn("k010", "Watch a demo"),
+  proof: arIn("k011", "Answers in under four seconds"),
   features: [
-    { title:
-      marketingArabicOr("page-templates-copy-ai.k012", "Grounded answers"),
-      text:
-      marketingArabicOr("page-templates-copy-ai.k013",
+    { title: arIn("k012", "Grounded answers"), text:
+      arIn("k013",
         "Replies cite your own documents, never guesses.") },
     { title: "العربية أولاً", text: "الفصحى والإنجليزية في "
       + "محادثة واحدة." },
-    { title: marketingArabicOr("page-templates-copy-ai.k014", "Human handover"),
-      text:
-      marketingArabicOr("page-templates-copy-ai.k015",
+    { title: arIn("k014", "Human handover"), text:
+      arIn("k015",
         "Hard cases go to your team with the full thread.") },
-    { title:
-      marketingArabicOr("page-templates-copy-ai.k016", "Private by default"),
-      text:
-      marketingArabicOr("page-templates-copy-ai.k017",
+    { title: arIn("k016", "Private by default"), text:
+      arIn("k017",
         "Your data stays in the UAE region.") }],
-  stats: [{ value: marketingArabicOr("page-templates-copy-ai.k018", "<4 s"),
-    label:
-    marketingArabicOr("page-templates-copy-ai.k019", "to first answer") },
-    { value: "٨٢٪", label:
-      marketingArabicOr("page-templates-copy-ai.k020",
-        "resolved without a person") },
-    { value: "٢", label:
-      marketingArabicOr("page-templates-copy-ai.k021",
-        "languages, one thread") },
-    { value: marketingArabicOr("page-templates-copy-ai.k022", "UAE"), label:
-      marketingArabicOr("page-templates-copy-ai.k023", "data region") }],
+  stats: [{ value: arIn("k018", "<4 s"), label: arIn("k019",
+    "to first answer") },
+    { value: "٨٢٪", label: arIn("k020", "resolved without a person") },
+    { value: "٢", label: arIn("k021", "languages, one thread") },
+    { value: arIn("k022", "UAE"), label: arIn("k023", "data region") }],
   quotes: [
     { text:
-      marketingArabicOr("page-templates-copy-ai.k024",
-        "Half our tickets now close before an agent opens them."),
-      name: marketingArabicOr("page-templates-copy-ai.k025", "Sara L."), role:
-        marketingArabicOr("page-templates-copy-ai.k026", "Head of support") },
-    { text:
-      marketingArabicOr("page-templates-copy-ai.k027",
-        "It cites the policy page, so we trust the answer."),
-      name: marketingArabicOr("page-templates-copy-ai.k028", "Khalid R."), role:
-        marketingArabicOr("page-templates-copy-ai.k029", "Compliance") }],
+      arIn("k024", "Half our tickets now close before an agent opens them."),
+      name: arIn("k025", "Sara L."), role: arIn("k026", "Head of support") },
+    { text: arIn("k027", "It cites the policy page, so we trust the answer."),
+      name: arIn("k028", "Khalid R."), role: arIn("k029", "Compliance") }],
   faq: [
-    { q:
-      marketingArabicOr("page-templates-copy-ai.k030", "Which channels work?"),
-      a:
-      marketingArabicOr("page-templates-copy-ai.k031",
+    { q: arIn("k030", "Which channels work?"), a:
+      arIn("k031",
         "WhatsApp Business, web chat and email.") },
-    { q:
-      marketingArabicOr("page-templates-copy-ai.k032", "Where is data stored?"),
-      a:
-      marketingArabicOr("page-templates-copy-ai.k033",
-        "In a UAE region by default.") }],
+    { q: arIn("k032", "Where is data stored?"), a:
+      arIn("k033", "In a UAE region by default.") }],
   plans: [
-    { name: marketingArabicOr("page-templates-copy-ai.k034", "Starter"), price:
-      marketingArabicOr("page-templates-copy-ai.k035", "AED 0"),
-      note:
-      marketingArabicOr("page-templates-copy-ai.k036", "to begin"),
-      points: [marketingArabicOr("page-templates-copy-ai.k037", "500 answers"),
-        marketingArabicOr("page-templates-copy-ai.k038", "One channel"),
-                marketingArabicOr("page-templates-copy-ai.k039",
-                  "Email support")] },
-    { name: marketingArabicOr("page-templates-copy-ai.k040", "Team"), price:
-      marketingArabicOr("page-templates-copy-ai.k041", "AED 1,400"),
-      note:
-      marketingArabicOr("page-templates-copy-ai.k042", "per month"),
-      points: [
-        marketingArabicOr("page-templates-copy-ai.k043", "10,000 answers"),
-                marketingArabicOr("page-templates-copy-ai.k044",
-                  "All channels"),
-                marketingArabicOr("page-templates-copy-ai.k045",
-                  "Handover inbox")] },
-    { name: marketingArabicOr("page-templates-copy-ai.k046", "Scale"), price:
-      marketingArabicOr("page-templates-copy-ai.k047", "Talk to us"),
-      note:
-      marketingArabicOr("page-templates-copy-ai.k048", "custom"),
-      points: [
-        marketingArabicOr("page-templates-copy-ai.k049", "Volume pricing"),
-                marketingArabicOr("page-templates-copy-ai.k050",
-                  "Named manager"),
-                marketingArabicOr("page-templates-copy-ai.k051",
-                  "Review sessions")] }],
+    { name: arIn("k034", "Starter"), price: arIn("k035", "AED 0"),
+      note: arIn("k036", "to begin"),
+      points: [arIn("k037", "500 answers"), arIn("k038", "One channel"),
+        arIn("k039", "Email support")] },
+    { name: arIn("k040", "Team"), price: arIn("k041", "AED 1,400"),
+      note: arIn("k042", "per month"),
+      points: [arIn("k043", "10,000 answers"), arIn("k044", "All channels"),
+        arIn("k045", "Handover inbox")] },
+    { name: arIn("k046", "Scale"), price: arIn("k047", "Talk to us"),
+      note: arIn("k048", "custom"),
+      points: [arIn("k049", "Volume pricing"), arIn("k050", "Named manager"),
+        arIn("k051", "Review sessions")] }],
   steps: [
-    { title:
-      marketingArabicOr("page-templates-copy-ai.k052", "Add your documents"),
-      text:
-      marketingArabicOr("page-templates-copy-ai.k053",
-        "Upload or link policies.") },
-    { title:
-      marketingArabicOr("page-templates-copy-ai.k054", "Connect a channel"),
-      text:
-      marketingArabicOr("page-templates-copy-ai.k055",
-        "WhatsApp or web chat.") },
-    { title:
-      marketingArabicOr("page-templates-copy-ai.k056", "Review and go live"),
-      text:
-      marketingArabicOr("page-templates-copy-ai.k057",
-        "Test, then switch on.") }],
-  rows: [{ name: marketingArabicOr("page-templates-copy-ai.k058", "Resolved"),
-    value: "٨٬٢١٤", delta: "+١١٪" },
-    { name: marketingArabicOr("page-templates-copy-ai.k059", "Handed over"),
-      value: "١٬٦٩٠", delta: "-٤٪" },
+    { title: arIn("k052", "Add your documents"), text: arIn("k053",
+      "Upload or link policies.") },
+    { title: arIn("k054", "Connect a channel"), text: arIn("k055",
+      "WhatsApp or web chat.") },
+    { title: arIn("k056", "Review and go live"), text: arIn("k057",
+      "Test, then switch on.") }],
+  rows: [{ name: arIn("k058", "Resolved"), value: "٨٬٢١٤", delta: "+١١٪" },
+    { name: arIn("k059", "Handed over"), value: "١٬٦٩٠", delta: "-٤٪" },
     { name: "محادثات عربية", value: "٥٬١٠٢", delta: "+١٧٪" },
     { name: "محادثات إنجليزية", value: "٤٬٨٠٢", delta: "+٦٪" }],
-  footer: [{ head: marketingArabicOr("page-templates-copy-ai.k060", "Product"),
-    links: [
-    marketingArabicOr("page-templates-copy-ai.k061", "Agents"),
-        marketingArabicOr("page-templates-copy-ai.k062", "Channels"),
-        marketingArabicOr("page-templates-copy-ai.k063", "Pricing")] },
-    { head: marketingArabicOr("page-templates-copy-ai.k064", "Company"),
-      links: [
-      marketingArabicOr("page-templates-copy-ai.k065", "About"),
-            marketingArabicOr("page-templates-copy-ai.k066", "Security"),
-            marketingArabicOr("page-templates-copy-ai.k067", "Contact")] },
-    { head: marketingArabicOr("page-templates-copy-ai.k068", "Legal"), links: [
-      marketingArabicOr("page-templates-copy-ai.k069", "Privacy"),
-            marketingArabicOr("page-templates-copy-ai.k070", "Terms")] }],
-  form: { name: marketingArabicOr("page-templates-copy-ai.k071", "Your name"),
-    email:
-    marketingArabicOr("page-templates-copy-ai.k072", "Work email"),
-    message:
-      marketingArabicOr("page-templates-copy-ai.k073",
-        "What would you like it to answer?"),
-      send:
-      marketingArabicOr("page-templates-copy-ai.k074", "Request a demo") },
+  footer: [{ head: arIn("k060", "Product"), links: [arIn("k061", "Agents"),
+    arIn("k062", "Channels"),
+    arIn("k063", "Pricing")] },
+    { head: arIn("k064", "Company"), links: [arIn("k065", "About"), arIn("k066",
+      "Security"), arIn("k067", "Contact")] },
+    { head: arIn("k068", "Legal"), links: [arIn("k069", "Privacy"), arIn("k070",
+      "Terms")] }],
+  form: { name: arIn("k071", "Your name"), email: arIn("k072", "Work email"),
+    message: arIn("k073", "What would you like it to answer?"), send:
+      arIn("k074", "Request a demo") },
 };

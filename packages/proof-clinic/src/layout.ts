@@ -3,7 +3,10 @@ import { ADDRESS, BRAND, HOURS, LANG_SWITCH, META, NAV, PHONE,
 import { FOOTER } from "./content-pages";
 import { dirOf, hrefOf, t, type Lang, type PageId } from "./i18n";
 import { MARK } from "./art";
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../org/client-arabic/groups/proof-clinic-layout.json";
+const arIn = marketingArabicIn("proof-clinic-layout", arGroup);
 
 const other = (l: Lang): Lang => (l === "en" ? "ar" : "en");
 
@@ -47,8 +50,7 @@ function header(page: PageId, lang: Lang): string {
 <a class="lang" href="${hrefOf(page, other(lang))}"
  hreflang="${other(lang)}" lang="${other(lang)}">
 ${t(LANG_SWITCH, lang)}</a>
-<nav class="nav" aria-label="${lang === "ar" ?
-  marketingArabicOr("proof-clinic-layout.k001", "Main") : "Main"}">
+<nav class="nav" aria-label="${lang === "ar" ? arIn("k001", "Main") : "Main"}">
 ${links}</nav></div></header>`;
 }
 

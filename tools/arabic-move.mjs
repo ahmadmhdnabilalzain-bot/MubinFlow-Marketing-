@@ -154,7 +154,7 @@ function wrapLit(text, col) {
  * `return` precedes) and after a comma that follows it. */
 function call(id, staticEn, enSrc, vars, ctx) {
   const { ind, before, rest } = ctx;
-  const one = `marketingArabicOr("${id}", ${enSrc}${vars ? `, ${vars}` : ''})`;
+  const one = `arIn("${id}", ${enSrc}${vars ? `, ${vars}` : ''})`;
   const comma = /^\s*,\s*/.exec(rest);
   const tail = comma ? 1 : rest.length;
   const flat = !one.includes('\n');
@@ -167,7 +167,7 @@ function call(id, staticEn, enSrc, vars, ctx) {
   if (!flat || at + one.length + tail > 80) {
     const pad = ' '.repeat(Math.max(ind, at) + 2);
     const en = staticEn !== null ? wrapLit(staticEn, pad.length) : enSrc;
-    text = `marketingArabicOr("${id}",\n${pad}${en}${vars
+    text = `arIn("${id}",\n${pad}${en}${vars
       ? `,\n${pad}${vars}` : ''})`;
   }
   const lead = moved ? `\n${' '.repeat(ind + 2)}` : '';
@@ -236,7 +236,7 @@ export function moveFile(file, src, group, twinSrc = null) {
     const restText = bytes.subarray(node.span.end - base, le < 0
       ? undefined : le).toString();
     const ind = /^ */.exec(bytes.subarray(ls).toString())[0].length;
-    const c = call(`${group}.${key}`, eps && !eps.some((p) => p.slot)
+    const c = call(key, eps && !eps.some((p) => p.slot)
       ? eps.map((p) => p.text).join('') : null, enSrc, vars,
     { ind, before: bytes.subarray(ls, node.span.start - base).toString(),
       rest: restText });
@@ -293,16 +293,23 @@ export function reflowLine(line) {
   return out;
 }
 
-/** The new source: edits applied and the import added. */
+/** The new source: edits applied and the reader added: the helper
+ * import, the group's file and `arIn`, bound to this group. */
 export function convert(file, src, contractFile, twin = null, group = file) {
   const r = moveFile(file, src, group, twin);
   if (r.edits.length === 0) return { ...r, text: src };
-  const spec = contractFile ? `./${contractFile}` : '@payroll/contract';
-  const imp = `import { marketingArabicOr } from "${spec}";\n`;
+  const spec = contractFile ? `./${contractFile}`
+    : '@payroll/contract/arabic-in';
+  let rel = path.relative(path.dirname(path.join(ROOT, file)),
+    path.join(ROOT, 'org/client-arabic/groups', `${group}.json`));
+  if (!rel.startsWith('.')) rel = `./${rel}`;
+  const head = `import { marketingArabicIn } from "${spec}";\n`
+    + `import arGroup from\n  "${rel}";\n`
+    + `const arIn = marketingArabicIn("${group}", arGroup);\n`;
   const edits = [...r.edits];
   if (r.importAt !== null) {
-    edits.push([r.importAt, r.importAt, `\n${imp.trimEnd()}`]);
-  } else edits.push([r.firstAt, r.firstAt, imp]);
+    edits.push([r.importAt, r.importAt, `\n${head.trimEnd()}`]);
+  } else edits.push([r.firstAt, r.firstAt, head]);
   const text = applyEdits(r.bytes, edits).split('\n').flatMap(reflowLine)
     .join('\n');
   return { ...r, text };
@@ -373,7 +380,7 @@ function main(files, dry) {
   for (const f of files) {
     const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
     const own = f.startsWith('packages/contract/src/')
-      ? 'marketing-client-arabic' : null;
+      ? 'marketing-arabic-in' : null;
     const tw = TWINS[f] ? fs.readFileSync(path.join(ROOT, TWINS[f]),
       'utf8') : null;
     const r = convert(f, src, own, tw, names[f]);

@@ -1,3 +1,4 @@
+import { marketingClientArabicShown } from "../src/marketing-arabic-in";
 import { describe, expect, it } from "vitest";
 import {
   MarketingAccessChecklist,
@@ -55,7 +56,11 @@ describe("the set-up screen is the access checklist (4o)", () => {
   it("names every item in English and in Arabic", () => {
     for (const i of MARKETING_SETUP_ITEMS) {
       expect(i.en.length, i.line).toBeGreaterThan(2);
-      expect(i.ar, i.line).toMatch(/[؀-ۿ]/);
+      // 4me: Arabic shows once its group has a gate record; until
+      // then the English stands in its place
+      if (marketingClientArabicShown("contract-marketing-product-client")) {
+        expect(i.ar, i.line).toMatch(/[؀-ۿ]/);
+      } else expect(i.ar, i.line).toBe(i.en);
     }
   });
   it("keeps the five settings as choices, never free text (4br)", () => {

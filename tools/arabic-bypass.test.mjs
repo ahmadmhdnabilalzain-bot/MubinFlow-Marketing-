@@ -89,3 +89,38 @@ test('4me: every data file with Arabic is read through the gate', () => {
   const skipped = sets.replace(/marketingGatePairs/g, 'identity');
   assert.doesNotMatch(skipped, /marketingGatePairs\(`data-intake-/);
 });
+
+test('4me: the test-only switch that shows Arabic is set nowhere served',
+  () => {
+    const ok = new RegExp('(vitest\\.config\\.ts'
+      + '|scripts/build(-demo|-gallery)?\\.ts'
+      + '|/tests?/|\\.test\\.|marketing-arabic-in\\.ts|arabic-bypass)');
+    const hits = [];
+    const walk = (rel) => {
+      for (const e of fs.readdirSync(path.join(ROOT, rel),
+        { withFileTypes: true })) {
+        const r = `${rel}/${e.name}`;
+        if (e.isDirectory()) {
+          if (!/(node_modules|\.next|dist|\.git)$/.test(r)) walk(r);
+        } else if (/\.(ts|tsx|mjs|js|json)$/.test(e.name)
+          && !ok.test(r) && fs.readFileSync(path.join(ROOT, r), 'utf8')
+          .includes('MARKETING_ARABIC_TEST_SHOW')) hits.push(r);
+      }
+    };
+    ['packages', 'apps/web/src', 'tools'].forEach(walk);
+    assert.deepEqual(hits, []);
+  });
+
+test('4me: a queued file missing from the document, and a rule that '
+  + 'covers nothing, are each caught', () => {
+  const doc = fs.readFileSync(path.join(ROOT,
+    'docs/verification/arabic-gate-queue.md'), 'utf8');
+  const queued = found.filter((f) => ruleOf(f).kind === 'queued');
+  const missing = (d) => queued.filter((f) => !d.includes(`\`${f}\``));
+  assert.deepEqual(missing(doc), []);
+  const cut = doc.split(`\`${queued[0]}\``).join('x');
+  assert.deepEqual(missing(cut), [queued[0]]);
+  const fake = { at: 'packages/nothing-here/', kind: 'queued', group: 'x' };
+  assert.equal(found.some((f) => ruleOf(f) === fake), false);
+  assert.equal(ruleOf('packages/nothing-here/src/a.ts'), undefined);
+});

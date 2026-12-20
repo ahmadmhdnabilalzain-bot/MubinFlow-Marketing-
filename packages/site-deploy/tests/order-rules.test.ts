@@ -28,7 +28,8 @@ describe("4rg: one reminder every 24 hours while the client owes us",
       await w.run();
       expect(ids(w, "nudge")).toHaveLength(2);
       expect(w.channel.sent[0]?.to).toBe("owner@demobakery.example");
-      expect(w.channel.sent[0]?.ar).toMatch(/[\u0600-\u06FF]/);
+      // 4me: no Arabic is served before its group has a gate record
+      expect(w.channel.sent[0]?.ar).not.toMatch(/[\u0600-\u06FF]/);
     });
     it("after payment too, and it stops when the client acts",
       async () => {
@@ -63,7 +64,8 @@ describe("4rg: thirty days of silence after payment closes the order",
           by: { kind: "system", id: "scheduler" } });
         const closing = w.channel.sent.find((m) => m.id.endsWith("closed"));
         expect(closing?.en).toContain("new order");
-        expect(closing?.ar).toMatch(/[\u0600-\u06FF]/);
+        // 4me: no Arabic is served before its group has a gate record
+        expect(closing?.ar).not.toMatch(/[\u0600-\u06FF]/);
         const nudges = ids(w, "nudge").length;
         w.jump(5 * DAY);
         await w.run();

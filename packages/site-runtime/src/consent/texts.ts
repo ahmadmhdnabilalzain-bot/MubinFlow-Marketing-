@@ -2,7 +2,10 @@
 // what each choice does; no claim about any law or standard.
 // ARABIC: written for layout and plain meaning; the attested-usage check
 // (LEDGER 4cx) is still pending.
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../../org/client-arabic/groups/consent-texts.json";
+const arIn = marketingArabicIn("consent-texts", arGroup);
 export interface Row { title: string; description: string }
 export interface Texts {
   dir: "ltr" | "rtl";
@@ -40,41 +43,34 @@ export const EN: Texts = {
 
 export const AR: Texts = {
   dir: "rtl",
-  title: marketingArabicOr("consent-texts.k001", "Your choice about cookies"),
+  title: arIn("k001", "Your choice about cookies"),
   description:
-    marketingArabicOr("consent-texts.k002",
+    arIn("k002",
       "We use cookies the site needs to work. With your agreement we "
       + "also measure visits and show relevant adverts. Nothing else runs "
       + "until you choose."),
-  acceptAll: marketingArabicOr("consent-texts.k003", "Accept all"), rejectAll:
-    marketingArabicOr("consent-texts.k004", "Reject all"),
-  manage: marketingArabicOr("consent-texts.k005", "Manage choices"), prefsTitle:
-    marketingArabicOr("consent-texts.k006", "Cookie choices"),
-  save: marketingArabicOr("consent-texts.k007", "Save my choices"),
-    close: marketingArabicOr("consent-texts.k008", "Close"), accept:
-    marketingArabicOr("consent-texts.k009", "Accept all"),
+  acceptAll: arIn("k003", "Accept all"), rejectAll: arIn("k004", "Reject all"),
+  manage: arIn("k005", "Manage choices"), prefsTitle: arIn("k006",
+    "Cookie choices"),
+  save: arIn("k007", "Save my choices"), close: arIn("k008", "Close"),
+    accept: arIn("k009", "Accept all"),
   rows: {
-    necessary: { title:
-      marketingArabicOr("consent-texts.k010", "Needed for the site"),
+    necessary: { title: arIn("k010", "Needed for the site"),
       description:
-        marketingArabicOr("consent-texts.k011",
+        arIn("k011",
           "Keeps the site working and remembers this choice. Always on.") },
-    analytics: { title:
-      marketingArabicOr("consent-texts.k012", "Measuring visits"),
+    analytics: { title: arIn("k012", "Measuring visits"),
       description:
-        marketingArabicOr("consent-texts.k013",
+        arIn("k013",
           "Counts visits and pages so we can improve the site.") },
-    marketing: { title: marketingArabicOr("consent-texts.k014", "Adverts"),
+    marketing: { title: arIn("k014", "Adverts"),
       description:
-        marketingArabicOr("consent-texts.k015",
+        arIn("k015",
           "Lets us measure our adverts and show you relevant ones, "
           + "including by sending sign-up and purchase events to "
           + "advertising platforms.") },
-    preferences: { title:
-      marketingArabicOr("consent-texts.k016", "Your settings"),
-      description:
-        marketingArabicOr("consent-texts.k017",
-          "Remembers choices such as language.") },
+    preferences: { title: arIn("k016", "Your settings"),
+      description: arIn("k017", "Remembers choices such as language.") },
   },
 };
 

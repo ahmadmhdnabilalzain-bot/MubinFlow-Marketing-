@@ -2,7 +2,10 @@
 // (LEDGER 4qu). Plain words about the client's own work: no
 // technology words, never "AI". Read by the server (to build a push)
 // and by the bell and the opt-in (to say the same things on screen).
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../../org/client-arabic/groups/lib-notify-words.json";
+const arIn = marketingArabicIn("lib-notify-words", arGroup);
 export type NotifyLang = "en" | "ar";
 
 export const KINDS = ["concepts-ready", "question-waiting",
@@ -48,63 +51,33 @@ const EN: Table = {
 };
 
 const AR: Table = {
-  "concepts-ready": { title:
-    marketingArabicOr("lib-notify-words.k001", "Your concepts are ready"),
-    body:
-      marketingArabicOr("lib-notify-words.k002",
-        "Have a look and pick the one you like."),
+  "concepts-ready": { title: arIn("k001", "Your concepts are ready"),
+    body: arIn("k002", "Have a look and pick the one you like."),
       path: "/client/waiting",
     job: (j) => `/client/job/${j}/concepts` },
-  "question-waiting": { title:
-    marketingArabicOr("lib-notify-words.k003", "We need one answer from you"),
-    body:
-      marketingArabicOr("lib-notify-words.k004",
-        "A question is waiting so your work can go on."),
+  "question-waiting": { title: arIn("k003", "We need one answer from you"),
+    body: arIn("k004", "A question is waiting so your work can go on."),
       path: "/client/questions" },
-  "brief-to-approve": { title:
-    marketingArabicOr("lib-notify-words.k005",
-      "Your brief is ready to approve"),
-    body:
-      marketingArabicOr("lib-notify-words.k006",
-        "Read it and confirm, and we will begin."),
+  "brief-to-approve": { title: arIn("k005", "Your brief is ready to approve"),
+    body: arIn("k006", "Read it and confirm, and we will begin."),
       path: "/client/brief" },
-  "round-done": { title:
-    marketingArabicOr("lib-notify-words.k007", "Your round of changes is done"),
-    body:
-      marketingArabicOr("lib-notify-words.k008",
-        "See what changed and tell us if it is right."),
+  "round-done": { title: arIn("k007", "Your round of changes is done"),
+    body: arIn("k008", "See what changed and tell us if it is right."),
     path: "/client/orders" },
-  "site-delivered": { title:
-    marketingArabicOr("lib-notify-words.k009",
-      "Your website is ready to download"),
-    body:
-      marketingArabicOr("lib-notify-words.k010",
-        "It comes as a zip with simple steps to put it online."),
+  "site-delivered": { title: arIn("k009", "Your website is ready to download"),
+    body: arIn("k010", "It comes as a zip with simple steps to put it online."),
     path: "/client/orders" },
-  "site-live": { title:
-    marketingArabicOr("lib-notify-words.k011", "Your website is live"),
-    body:
-      marketingArabicOr("lib-notify-words.k012",
-        "It is now public. Take a look."),
+  "site-live": { title: arIn("k011", "Your website is live"),
+    body: arIn("k012", "It is now public. Take a look."),
     path: "/client/orders" },
-  "reminder": { title:
-    marketingArabicOr("lib-notify-words.k013", "A small reminder"),
-    body:
-      marketingArabicOr("lib-notify-words.k014",
-        "Something is still waiting for you."),
+  "reminder": { title: arIn("k013", "A small reminder"),
+    body: arIn("k014", "Something is still waiting for you."),
       path: "/client" },
-  "issue-asked": { title:
-    marketingArabicOr("lib-notify-words.k015", "Tell us what is not right"),
-    body:
-      marketingArabicOr("lib-notify-words.k016",
-        "We would like to hear exactly what the issue is."),
+  "issue-asked": { title: arIn("k015", "Tell us what is not right"),
+    body: arIn("k016", "We would like to hear exactly what the issue is."),
       path: "/client/chat" },
-  "new-message": { title:
-    marketingArabicOr("lib-notify-words.k017", "You have a new message"),
-    body:
-      marketingArabicOr("lib-notify-words.k018",
-        "Your team has written to you."),
-      path: "/client/chat" },
+  "new-message": { title: arIn("k017", "You have a new message"),
+    body: arIn("k018", "Your team has written to you."), path: "/client/chat" },
 };
 
 const TABLES: Record<NotifyLang, Table> = { en: EN, ar: AR };
@@ -144,23 +117,17 @@ const UI = {
     unsupported: "This browser cannot show notifications.",
     bell: "Notifications", none: "Nothing new.", read: "Mark all read",
     unread: (n: number) => `${n} unread` },
-  ar: { ask:
-    marketingArabicOr("lib-notify-words.k019",
-      "Tell me when something needs me"),
-    on: marketingArabicOr("lib-notify-words.k020", "Notifications are on"), off:
-      marketingArabicOr("lib-notify-words.k021", "Turn on notifications"),
-    wait: marketingArabicOr("lib-notify-words.k022", "Turning on..."), denied:
-      marketingArabicOr("lib-notify-words.k023",
+  ar: { ask: arIn("k019", "Tell me when something needs me"),
+    on: arIn("k020", "Notifications are on"), off: arIn("k021",
+      "Turn on notifications"),
+    wait: arIn("k022", "Turning on..."), denied:
+      arIn("k023",
         "Notifications are blocked in this browser. Allow them in the "
         + "site settings."),
-    unsupported:
-      marketingArabicOr("lib-notify-words.k024",
-        "This browser cannot show notifications."),
-    bell: marketingArabicOr("lib-notify-words.k025", "Notifications"), none:
-      marketingArabicOr("lib-notify-words.k026", "Nothing new."),
-      read:
-      marketingArabicOr("lib-notify-words.k027", "Mark all read"),
-    unread: (n: number) => `${n} غير مقروء` },
+    unsupported: arIn("k024", "This browser cannot show notifications."),
+    bell: arIn("k025", "Notifications"), none: arIn("k026", "Nothing new."),
+      read: arIn("k027", "Mark all read"),
+    unread: (n: number) => arIn("k028", `${n} unread`, { s0: n }) },
 } as const;
 
 export const uiWords = (lang: NotifyLang) => UI[lang];

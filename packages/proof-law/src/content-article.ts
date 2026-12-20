@@ -1,5 +1,8 @@
 import { join, type T } from "./i18n";
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../org/client-arabic/groups/proof-law-content-article.json";
+const arIn = marketingArabicIn("proof-law-content-article", arGroup);
 
 export interface Q { n: string; h: T; p: T[] }
 
@@ -7,23 +10,21 @@ export const ARTICLE = {
   title: {
     en: "Five questions before you sign a supply agreement | Harbour Wynne",
     ar:
-      marketingArabicOr("proof-law-content-article.k001",
+      arIn("k001",
         "Five questions before you sign a supply agreement | Harbour "
         + "Wynne"),
   } as T,
   description: {
     en: "A practice note on reading a supply agreement before signing it.",
     ar:
-      marketingArabicOr("proof-law-content-article.k002",
+      arIn("k002",
         "A practice note on reading a supply agreement before signing it."),
   } as T,
   tag: { en: "Practice note, commercial contracts",
-    ar:
-      marketingArabicOr("proof-law-content-article.k003",
-        "Practice note, commercial contracts") } as T,
+    ar: arIn("k003", "Practice note, commercial contracts") } as T,
   h1: { en: "Five questions to ask before you sign a supply agreement",
     ar:
-      marketingArabicOr("proof-law-content-article.k004",
+      arIn("k004",
         "Five questions to ask before you sign a supply agreement") } as T,
   standfirst: {
     en: join("Most supply disputes begin in a clause nobody discussed. ",
@@ -33,28 +34,17 @@ export const ARTICLE = {
       "تكشف هذه الأسئلة الخمسة ذلك البند ما دام تغييره زهيداً."),
   } as T,
   by: { en: "By the commercial contracts team",
-    ar:
-      marketingArabicOr("proof-law-content-article.k005",
-        "By the commercial contracts team") } as T,
-  dateLabel: { en: "Dated", ar:
-    marketingArabicOr("proof-law-content-article.k006", "Dated") } as T,
-  date: { en: "11 December 2026", ar:
-    marketingArabicOr("proof-law-content-article.k007",
-      "11 December 2026") } as T,
+    ar: arIn("k005", "By the commercial contracts team") } as T,
+  dateLabel: { en: "Dated", ar: arIn("k006", "Dated") } as T,
+  date: { en: "11 December 2026", ar: arIn("k007", "11 December 2026") } as T,
   isoDate: "2026-12-11",
-  readLabel: { en: "Reading time", ar:
-    marketingArabicOr("proof-law-content-article.k008", "Reading time") } as T,
-  read: { en: "6 minutes", ar:
-    marketingArabicOr("proof-law-content-article.k009", "6 minutes") } as T,
-  refLabel: { en: "Reference", ar:
-    marketingArabicOr("proof-law-content-article.k010", "Reference") } as T,
-  toc: { en: "In this note", ar:
-    marketingArabicOr("proof-law-content-article.k011", "In this note") } as T,
+  readLabel: { en: "Reading time", ar: arIn("k008", "Reading time") } as T,
+  read: { en: "6 minutes", ar: arIn("k009", "6 minutes") } as T,
+  refLabel: { en: "Reference", ar: arIn("k010", "Reference") } as T,
+  toc: { en: "In this note", ar: arIn("k011", "In this note") } as T,
   qs: [
     { n: "1", h: { en: "Who carries the risk while the goods move?",
-      ar:
-        marketingArabicOr("proof-law-content-article.k012",
-          "Who carries the risk while the goods move?") },
+      ar: arIn("k012", "Who carries the risk while the goods move?") },
     p: [
       { en: join("Risk and ownership usually pass at different moments, ",
         "and the contract should say both. If it names a delivery term, ",
@@ -69,9 +59,7 @@ export const ARTICLE = {
         "ومن يلزمه التأمين عليها. العقد الصامت يترك السؤالين للمحكمة.") },
     ] },
     { n: "2", h: { en: "What exactly counts as late?",
-      ar:
-        marketingArabicOr("proof-law-content-article.k013",
-          "What exactly counts as late?") },
+      ar: arIn("k013", "What exactly counts as late?") },
     p: [
       { en: join("A delivery date without a tolerance is a trap for the ",
         "supplier; a tolerance without a limit is a trap for the buyer. ",
@@ -80,9 +68,7 @@ export const ARTICLE = {
         "للمشتري. ابحث عن اليوم الذي يصبح فيه التأخير إخلالاً.") },
     ] },
     { n: "3", h: { en: "How is the price allowed to move?",
-      ar:
-        marketingArabicOr("proof-law-content-article.k014",
-          "How is the price allowed to move?") },
+      ar: arIn("k014", "How is the price allowed to move?") },
     p: [
       { en: join("Fixed prices are rare in long agreements. Find the ",
         "formula, the index it uses, and who may call for a review."),
@@ -90,9 +76,7 @@ export const ARTICLE = {
         "حدّد المعادلة والمؤشر المعتمد ومن يحق له طلب المراجعة.") },
     ] },
     { n: "4", h: { en: "Which law and which forum will decide?",
-      ar:
-        marketingArabicOr("proof-law-content-article.k015",
-          "Which law and which forum will decide?") },
+      ar: arIn("k015", "Which law and which forum will decide?") },
     p: [
       { en: join("Choose the governing law and the forum together. A ",
         "clause that names one and not the other tends to produce the ",
@@ -102,9 +86,7 @@ export const ARTICLE = {
         "أين يُنظر النزاع.") },
     ] },
     { n: "5", h: { en: "How does it end, and what survives?",
-      ar:
-        marketingArabicOr("proof-law-content-article.k016",
-          "How does it end, and what survives?") },
+      ar: arIn("k016", "How does it end, and what survives?") },
     p: [
       { en: join("List what continues after termination: payment, ",
         "confidentiality, stock held for the other side. Then check ",
@@ -120,47 +102,32 @@ export const ARTICLE = {
     ar: "البند الذي لم يناقشه أحد هو البند الذي سيُتنازع عليه.",
   } as T,
   tableTitle: { en: "The five questions at a glance",
-    ar:
-      marketingArabicOr("proof-law-content-article.k017",
-        "The five questions at a glance") } as T,
+    ar: arIn("k017", "The five questions at a glance") } as T,
   cols: [
     { en: "Clause", ar:
-      marketingArabicOr("proof-law-content-article.k018",
-        "Clause") }, { en: "Check", ar:
-      marketingArabicOr("proof-law-content-article.k019", "Check") },
-    { en: "Days to settle", ar:
-      marketingArabicOr("proof-law-content-article.k020", "Days to settle") },
+      arIn("k018", "Clause") }, { en: "Check", ar: arIn("k019", "Check") },
+    { en: "Days to settle", ar: arIn("k020", "Days to settle") },
   ] as T[],
   rows: [
-    [{ en: "Risk transfer", ar:
-      marketingArabicOr("proof-law-content-article.k021", "Risk transfer") },
+    [{ en: "Risk transfer", ar: arIn("k021", "Risk transfer") },
       { en: "Delivery term and insurance", ar:
-        marketingArabicOr("proof-law-content-article.k022",
-          "Delivery term and insurance") },
+        arIn("k022", "Delivery term and insurance") },
       "5"],
-    [{ en: "Late delivery", ar:
-      marketingArabicOr("proof-law-content-article.k023", "Late delivery") },
+    [{ en: "Late delivery", ar: arIn("k023", "Late delivery") },
       { en: "Tolerance and breach date", ar:
-        marketingArabicOr("proof-law-content-article.k024",
-          "Tolerance and breach date") },
+        arIn("k024", "Tolerance and breach date") },
       "3"],
-    [{ en: "Price review", ar:
-      marketingArabicOr("proof-law-content-article.k025", "Price review") },
+    [{ en: "Price review", ar: arIn("k025", "Price review") },
       { en: "Index and who may call", ar:
-        marketingArabicOr("proof-law-content-article.k026",
-          "Index and who may call") },
+        arIn("k026", "Index and who may call") },
       "10"],
-    [{ en: "Law and forum", ar:
-      marketingArabicOr("proof-law-content-article.k027", "Law and forum") },
+    [{ en: "Law and forum", ar: arIn("k027", "Law and forum") },
       { en: "Both named, and agreeing", ar:
-        marketingArabicOr("proof-law-content-article.k028",
-          "Both named, and agreeing") },
+        arIn("k028", "Both named, and agreeing") },
       "2"],
-    [{ en: "Termination", ar:
-      marketingArabicOr("proof-law-content-article.k029", "Termination") },
+    [{ en: "Termination", ar: arIn("k029", "Termination") },
       { en: "What survives, in writing", ar:
-        marketingArabicOr("proof-law-content-article.k030",
-          "What survives, in writing") }, "7"],
+        arIn("k030", "What survives, in writing") }, "7"],
   ] as [T, T, string][],
   note: {
     en: join("Illustrative text for a demonstration site, from an ",
@@ -170,12 +137,8 @@ export const ARTICLE = {
   } as T,
   contactLead: {
     en: "Questions about a draft in front of you? Write to",
-    ar:
-      marketingArabicOr("proof-law-content-article.k031",
-        "Questions about a draft in front of you? Write to"),
+    ar: arIn("k031", "Questions about a draft in front of you? Write to"),
   } as T,
   back: { en: "All notes on the home page",
-    ar:
-      marketingArabicOr("proof-law-content-article.k032",
-        "All notes on the home page") } as T,
+    ar: arIn("k032", "All notes on the home page") } as T,
 };

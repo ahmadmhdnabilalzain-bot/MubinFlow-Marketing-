@@ -1,0 +1,25 @@
+== served as shipped (no group gated)
+Arabic shown for the demo group: false
+live notice
+  {"kind":"live","en":"Your website is live at demo.example.","ar":"Your website is live at demo.example."}
+order step, client's turn
+  {"en":"Your turn: please check the site and give your final approval. We carry on within a day of your reply, and expect to finish by 22 Dec.","ar":"Your turn: please check the site and give your final approval. We carry on within a day of your reply, and expect to finish by 22 Dec."}
+five-minute lock
+  {"en":"You picked your concept. You can change it for five minutes (until 10:05 UTC); then we start building.","ar":"You picked your concept. You can change it for five minutes (until 10:05 UTC); then we start building."}
+round line
+  {"en":"Round 1 of 2","ar":"Round 1 of 2"}
+intake set name (data file gated at load)
+  {"en":"Website","ar":"Website"}
+
+== with the group gated (the test switch stands for a passing record)
+Arabic shown for the demo group: true
+live notice
+  {"kind":"live","en":"Your website is live at demo.example.","ar":"موقعك الإلكتروني متاح الآن على demo.example."}
+order step, client's turn
+  {"en":"Your turn: please check the site and give your final approval. We carry on within a day of your reply, and expect to finish by 22 Dec.","ar":"دورك الآن: راجع الموقع واعتمده نهائيًا. نكمل خلال يوم من ردك، ونتوقع الانتهاء بحلول 22 Dec."}
+five-minute lock
+  {"en":"You picked your concept. You can change it for five minutes (until 10:05 UTC); then we start building.","ar":"اخترت تصميمك. يمكنك تغييره خلال خمس دقائق (حتى 10:05 بالتوقيت العالمي)، ثم نبدأ البناء."}
+round line
+  {"en":"Round 1 of 2","ar":"الجولة 1 من 2"}
+intake set name (data file gated at load)
+  {"en":"Website","ar":"موقع إلكتروني"}

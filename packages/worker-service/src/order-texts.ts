@@ -2,7 +2,10 @@
 // builder returns one plain pair of sentences: no ids, no rule numbers.
 import { marketingClientLine } from "@payroll/contract";
 import { AUTO_STEPS, CLIENT_STEPS, type Words } from "./order-steps";
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../org/client-arabic/groups/worker-service-order-texts.json";
+const arIn = marketingArabicIn("worker-service-order-texts", arGroup);
 
 export type { Words };
 
@@ -33,7 +36,7 @@ export const locking = (until: string): Words => ({
   en: "You picked your concept. You can change it for five minutes "
     + `(until ${until.slice(11, 16)} UTC); then we start building.`,
   ar:
-    marketingArabicOr("worker-service-order-texts.k001",
+    arIn("k001",
       "You picked your concept. You can change it for five minutes "
     + `(until ${until.slice(11, 16)} UTC); then we start building.`,
       { s0: until.slice(11, 16) }) });

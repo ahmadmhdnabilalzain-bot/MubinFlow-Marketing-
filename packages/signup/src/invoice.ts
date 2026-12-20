@@ -6,7 +6,10 @@
 // a record the product keeps, not a claim that it meets any rule.
 import type { Book, Invoice, Order } from "./book";
 import { fromFils } from "./money";
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../org/client-arabic/groups/signup-invoice.json";
+const arIn = marketingArabicIn("signup-invoice", arGroup);
 
 /** Who issues invoices; the operator supplies it. A placeholder is
  * marked so and shown so. */
@@ -62,58 +65,42 @@ export function invoiceRows(v: Invoice): Row[] {
   const rows: Row[] = [
     { en: v.title, ar: v.title === "Tax invoice" ? "فاتورة ضريبية"
       : "فاتورة" },
-    { en: "Number", ar: marketingArabicOr("signup-invoice.k001", "Number"),
-      value: v.number },
-    { en: "Date", ar: marketingArabicOr("signup-invoice.k002", "Date"),
-      value: v.issuedOn },
-    { en: "From", ar: marketingArabicOr("signup-invoice.k003", "From"),
-      value: s.name },
-    ...(s.address ? [{ en: "Address", ar:
-      marketingArabicOr("signup-invoice.k004", "Address"),
+    { en: "Number", ar: arIn("k001", "Number"), value: v.number },
+    { en: "Date", ar: arIn("k002", "Date"), value: v.issuedOn },
+    { en: "From", ar: arIn("k003", "From"), value: s.name },
+    ...(s.address ? [{ en: "Address", ar: arIn("k004", "Address"),
       value: s.address }] : []),
-    ...(s.contact ? [{ en: "Contact", ar:
-      marketingArabicOr("signup-invoice.k005", "Contact"),
+    ...(s.contact ? [{ en: "Contact", ar: arIn("k005", "Contact"),
       value: s.contact }] : []),
     ...(s.commercialRegistration ? [{ en: "Registration number",
-      ar: marketingArabicOr("signup-invoice.k006", "Registration number"),
+      ar: arIn("k006", "Registration number"),
         value: s.commercialRegistration }] : []),
-    ...(s.taxNumber ? [{ en: "Tax number", ar:
-      marketingArabicOr("signup-invoice.k007", "Tax number"),
+    ...(s.taxNumber ? [{ en: "Tax number", ar: arIn("k007", "Tax number"),
       value: s.taxNumber }] : []),
-    { en: "To", ar: marketingArabicOr("signup-invoice.k008", "To"),
-      value: v.customer.name }];
+    { en: "To", ar: arIn("k008", "To"), value: v.customer.name }];
   for (const l of v.lines) {
     rows.push({ en: l.description, ar: lineAr(l.kind),
       value: `${l.quantity} x ${fromFils(l.unitFils)} = `
         + fromFils(l.netFils) });
   }
   if (v.vat.rateBp > 0) {
-    rows.push({ en: "Net (AED)", ar:
-      marketingArabicOr("signup-invoice.k009", "Net (AED)"),
+    rows.push({ en: "Net (AED)", ar: arIn("k009", "Net (AED)"),
       value: fromFils(v.netFils) },
     { en: `VAT ${v.vat.rateBp / 100}% (AED)`,
-      ar:
-        marketingArabicOr("signup-invoice.k010",
-          `VAT ${v.vat.rateBp / 100}% (AED)`),
+      ar: arIn("k010", `VAT ${v.vat.rateBp / 100}% (AED)`),
       value: fromFils(v.vat.amountFils) });
   }
-  rows.push({ en: "Total (AED)", ar:
-    marketingArabicOr("signup-invoice.k011", "Total (AED)"),
+  rows.push({ en: "Total (AED)", ar: arIn("k011", "Total (AED)"),
     value: fromFils(v.grossFils) });
   if (v.creditFils > 0) {
     rows.push({ en: "Credit for the study fee paid (AED)",
-      ar:
-        marketingArabicOr("signup-invoice.k012",
-          "Credit for the study fee paid (AED)"),
+      ar: arIn("k012", "Credit for the study fee paid (AED)"),
       value: fromFils(v.creditFils) },
-    { en: "Amount due (AED)", ar:
-      marketingArabicOr("signup-invoice.k013", "Amount due (AED)"),
+    { en: "Amount due (AED)", ar: arIn("k013", "Amount due (AED)"),
       value: fromFils(v.grossFils - v.creditFils) });
   }
   if (s.placeholder) rows.push({ en: "Supplier details are placeholders.",
-    ar:
-      marketingArabicOr("signup-invoice.k014",
-        "Supplier details are placeholders.") });
+    ar: arIn("k014", "Supplier details are placeholders.") });
   return rows;
 }
 

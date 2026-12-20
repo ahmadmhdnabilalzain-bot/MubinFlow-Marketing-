@@ -1,7 +1,10 @@
 // The words the components themselves speak (labels for assistive
 // technology and controls). Arabic is Modern Standard Arabic.
 import type { MarketingLang } from "./theme";
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../org/client-arabic/groups/ui-library-strings.json";
+const arIn = marketingArabicIn("ui-library-strings", arGroup);
 
 export type MarketingStrings = {
   menu: string; closeMenu: string; close: string; previous: string;
@@ -33,53 +36,33 @@ const en: MarketingStrings = {
 };
 
 const ar: MarketingStrings = {
-  menu: marketingArabicOr("ui-library-strings.k001", "Menu"), closeMenu:
-    marketingArabicOr("ui-library-strings.k002", "Close menu"),
-    close:
-    marketingArabicOr("ui-library-strings.k003", "Close"),
-  previous: marketingArabicOr("ui-library-strings.k004", "Previous"), next:
-    marketingArabicOr("ui-library-strings.k005", "Next"),
-    play:
-    marketingArabicOr("ui-library-strings.k006", "Play"),
-    pause:
-    marketingArabicOr("ui-library-strings.k007", "Pause"),
-  skip: marketingArabicOr("ui-library-strings.k008", "Skip to content"),
+  menu: arIn("k001", "Menu"), closeMenu: arIn("k002", "Close menu"),
+    close: arIn("k003", "Close"),
+  previous: arIn("k004", "Previous"), next: arIn("k005", "Next"),
+    play: arIn("k006", "Play"), pause:
+    arIn("k007", "Pause"),
+  skip: arIn("k008", "Skip to content"),
   forDays: (n) => n === 1 ? "لمدة يوم واحد" : n === 2 ? "لمدة يومين"
     : n <= 10 ? `لمدة ${n} أيام` : `لمدة ${n} يومًا`,
-  mostChosen: marketingArabicOr("ui-library-strings.k009", "Most chosen"),
-  required: marketingArabicOr("ui-library-strings.k010", "required"), sent:
-    marketingArabicOr("ui-library-strings.k011", "Thank you. We received it."),
-  dismiss: marketingArabicOr("ui-library-strings.k012", "Dismiss"), breadcrumb:
-    marketingArabicOr("ui-library-strings.k013", "Breadcrumb"),
-    pages:
-    marketingArabicOr("ui-library-strings.k014", "Pages"),
-  page: marketingArabicOr("ui-library-strings.k015", "Page"),
-    slide: marketingArabicOr("ui-library-strings.k016", "Slide"), of:
-    marketingArabicOr("ui-library-strings.k017", "of"),
-    zoom:
-    marketingArabicOr("ui-library-strings.k018", "View larger"),
-  compare:
-    marketingArabicOr("ui-library-strings.k019", "Compare before and after"),
-    accept:
-    marketingArabicOr("ui-library-strings.k020", "Accept"),
-    decline:
-    marketingArabicOr("ui-library-strings.k021", "Decline"),
-  days: marketingArabicOr("ui-library-strings.k022", "days"),
-    hours: marketingArabicOr("ui-library-strings.k023", "hours"), minutes:
-    marketingArabicOr("ui-library-strings.k024", "minutes"),
-    seconds:
-    marketingArabicOr("ui-library-strings.k025", "seconds"),
-  ends: marketingArabicOr("ui-library-strings.k026", "Offer ends in"), language:
-    marketingArabicOr("ui-library-strings.k027", "Language"),
+  mostChosen: arIn("k009", "Most chosen"),
+  required: arIn("k010", "required"), sent: arIn("k011",
+    "Thank you. We received it."),
+  dismiss: arIn("k012", "Dismiss"), breadcrumb: arIn("k013", "Breadcrumb"),
+    pages: arIn("k014", "Pages"),
+  page: arIn("k015", "Page"), slide: arIn("k016", "Slide"), of: arIn("k017",
+    "of"), zoom: arIn("k018", "View larger"),
+  compare: arIn("k019", "Compare before and after"), accept: arIn("k020",
+    "Accept"), decline:
+    arIn("k021", "Decline"),
+  days: arIn("k022", "days"), hours: arIn("k023", "hours"),
+    minutes: arIn("k024", "minutes"), seconds:
+    arIn("k025", "seconds"),
+  ends: arIn("k026", "Offer ends in"), language: arIn("k027", "Language"),
     included:
-    marketingArabicOr("ui-library-strings.k028", "Included"),
-  notIncluded: marketingArabicOr("ui-library-strings.k029", "Not included"),
-    stepOf:
-    marketingArabicOr("ui-library-strings.k030", "Step"),
-    total:
-    marketingArabicOr("ui-library-strings.k031", "Total"),
-  before: marketingArabicOr("ui-library-strings.k032", "Before"),
-    after: marketingArabicOr("ui-library-strings.k033", "After"),
+    arIn("k028", "Included"),
+  notIncluded: arIn("k029", "Not included"), stepOf: arIn("k030", "Step"),
+    total: arIn("k031", "Total"),
+  before: arIn("k032", "Before"), after: arIn("k033", "After"),
 };
 
 export const MARKETING_STRINGS: Record<MarketingLang, MarketingStrings> = {

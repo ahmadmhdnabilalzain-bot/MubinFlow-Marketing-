@@ -1,5 +1,8 @@
 import type { MarketingCopy } from "./types";
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../org/client-arabic/groups/page-templates-copy-shop.json";
+const arIn = marketingArabicIn("page-templates-copy-shop", arGroup);
 
 export const SHOP_EN: MarketingCopy = {
   brand: "Dar Oud", city: "Sharjah",
@@ -57,160 +60,77 @@ export const SHOP_EN: MarketingCopy = {
 };
 
 export const SHOP_AR: MarketingCopy = {
-  brand: marketingArabicOr("page-templates-copy-shop.k001", "Dar Oud"), city:
-    marketingArabicOr("page-templates-copy-shop.k002", "Sharjah"),
-  nav: [marketingArabicOr("page-templates-copy-shop.k003", "Oud"),
-    marketingArabicOr("page-templates-copy-shop.k004", "Bakhoor"),
-    marketingArabicOr("page-templates-copy-shop.k005", "Gifts"),
-        marketingArabicOr("page-templates-copy-shop.k006", "Stores")],
-  eyebrow:
-    marketingArabicOr("page-templates-copy-shop.k007",
-      "Fragrance house, Sharjah"),
-  title:
-    marketingArabicOr("page-templates-copy-shop.k008",
-      "Oud blended slowly, delivered the same day"),
+  brand: arIn("k001", "Dar Oud"), city: arIn("k002", "Sharjah"),
+  nav: [arIn("k003", "Oud"), arIn("k004", "Bakhoor"), arIn("k005", "Gifts"),
+    arIn("k006", "Stores")],
+  eyebrow: arIn("k007", "Fragrance house, Sharjah"),
+  title: arIn("k008", "Oud blended slowly, delivered the same day"),
   lead:
-    marketingArabicOr("page-templates-copy-shop.k009",
+    arIn("k009",
       "Small-batch oud and bakhoor, gift wrapped and delivered across "
       + "the UAE by tomorrow evening."),
-  cta:
-    marketingArabicOr("page-templates-copy-shop.k010", "Shop the collection"),
-    cta2:
-    marketingArabicOr("page-templates-copy-shop.k011", "Gift finder"),
-  proof:
-    marketingArabicOr("page-templates-copy-shop.k012",
-      "Free delivery over AED 250"),
+  cta: arIn("k010", "Shop the collection"), cta2: arIn("k011", "Gift finder"),
+  proof: arIn("k012", "Free delivery over AED 250"),
   features: [
-    { title:
-      marketingArabicOr("page-templates-copy-shop.k013", "Same-day Dubai"),
-      text:
-      marketingArabicOr("page-templates-copy-shop.k014",
+    { title: arIn("k013", "Same-day Dubai"), text:
+      arIn("k014",
         "Order before noon, at your door by evening.") },
-    { title: marketingArabicOr("page-templates-copy-shop.k015", "Gift wrapped"),
-      text: "علب مربوطة يدوياً مع بطاقة "
+    { title: arIn("k015", "Gift wrapped"), text: "علب مربوطة يدوياً مع بطاقة "
       + "بالعربية أو الإنجليزية." },
-    { title: marketingArabicOr("page-templates-copy-shop.k016", "Pay your way"),
-      text:
-      marketingArabicOr("page-templates-copy-shop.k017",
+    { title: arIn("k016", "Pay your way"), text:
+      arIn("k017",
         "Cards, Apple Pay or cash on delivery.") },
-    { title: marketingArabicOr("page-templates-copy-shop.k018", "Easy returns"),
-      text:
-      marketingArabicOr("page-templates-copy-shop.k019",
+    { title: arIn("k018", "Easy returns"), text:
+      arIn("k019",
         "Seven days, unopened, no questions.") }],
-  stats: [{ value: "٣٦", label:
-    marketingArabicOr("page-templates-copy-shop.k020", "blends") },
-    { value: marketingArabicOr("page-templates-copy-shop.k021", "AED 250"),
-      label:
-      marketingArabicOr("page-templates-copy-shop.k022",
-        "free delivery from") },
-    { value: marketingArabicOr("page-templates-copy-shop.k023", "7 days"),
-      label:
-      marketingArabicOr("page-templates-copy-shop.k024", "returns") },
-    { value: "٤٫٨", label:
-      marketingArabicOr("page-templates-copy-shop.k025", "average rating") }],
+  stats: [{ value: "٣٦", label: arIn("k020", "blends") },
+    { value: arIn("k021", "AED 250"), label: arIn("k022",
+      "free delivery from") },
+    { value: arIn("k023", "7 days"), label: arIn("k024", "returns") },
+    { value: "٤٫٨", label: arIn("k025", "average rating") }],
   quotes: [
-    { text:
-      marketingArabicOr("page-templates-copy-shop.k026",
-        "The wrapping alone made it a proper gift."),
-      name: marketingArabicOr("page-templates-copy-shop.k027", "Noura H."),
-        role:
-        marketingArabicOr("page-templates-copy-shop.k028", "Verified buyer") },
-    { text:
-      marketingArabicOr("page-templates-copy-shop.k029",
-        "Arrived the same evening. The scent lasts for days."),
-      name: marketingArabicOr("page-templates-copy-shop.k030", "Yousef B."),
-        role:
-        marketingArabicOr("page-templates-copy-shop.k031", "Verified buyer") }],
+    { text: arIn("k026", "The wrapping alone made it a proper gift."),
+      name: arIn("k027", "Noura H."), role: arIn("k028", "Verified buyer") },
+    { text: arIn("k029", "Arrived the same evening. The scent lasts for days."),
+      name: arIn("k030", "Yousef B."), role: arIn("k031", "Verified buyer") }],
   faq: [
-    { q:
-      marketingArabicOr("page-templates-copy-shop.k032",
-        "Do you ship outside the UAE?"),
-      a:
-      marketingArabicOr("page-templates-copy-shop.k033",
+    { q: arIn("k032", "Do you ship outside the UAE?"), a:
+      arIn("k033",
         "Not yet. We deliver across the seven emirates.") },
-    { q:
-      marketingArabicOr("page-templates-copy-shop.k034",
-        "Can I send a gift directly?"),
-      a:
-      marketingArabicOr("page-templates-copy-shop.k035",
+    { q: arIn("k034", "Can I send a gift directly?"), a:
+      arIn("k035",
         "Yes. Add a name, an address and a card message at checkout.") }],
   plans: [
-    { name: marketingArabicOr("page-templates-copy-shop.k036", "Oud chips"),
-      price:
-      marketingArabicOr("page-templates-copy-shop.k037", "AED 180"),
-      note:
-      marketingArabicOr("page-templates-copy-shop.k038", "50 g"),
-      points: [
-        marketingArabicOr("page-templates-copy-shop.k039", "Cambodian oud"),
-                marketingArabicOr("page-templates-copy-shop.k040", "Gift box"),
-                marketingArabicOr("page-templates-copy-shop.k041",
-                  "Free delivery")] },
-    { name: marketingArabicOr("page-templates-copy-shop.k042", "Bakhoor set"),
-      price:
-      marketingArabicOr("page-templates-copy-shop.k043", "AED 240"),
-      note:
-      marketingArabicOr("page-templates-copy-shop.k044", "three blends"),
-      points: [
-        marketingArabicOr("page-templates-copy-shop.k045", "Burner included"),
-                marketingArabicOr("page-templates-copy-shop.k046",
-                  "Gift wrapped"),
-                marketingArabicOr("page-templates-copy-shop.k047",
-                  "Free delivery")] },
-    { name: marketingArabicOr("page-templates-copy-shop.k048", "Majlis box"),
-      price:
-      marketingArabicOr("page-templates-copy-shop.k049", "AED 520"),
-      note:
-      marketingArabicOr("page-templates-copy-shop.k050", "the full set"),
-      points: [
-        marketingArabicOr("page-templates-copy-shop.k051",
-          "Oud, bakhoor, burner"),
-                marketingArabicOr("page-templates-copy-shop.k052",
-                  "Brass tray"),
-                marketingArabicOr("page-templates-copy-shop.k053",
-                  "Free delivery")] }],
+    { name: arIn("k036", "Oud chips"), price: arIn("k037", "AED 180"),
+      note: arIn("k038", "50 g"),
+      points: [arIn("k039", "Cambodian oud"), arIn("k040", "Gift box"),
+        arIn("k041", "Free delivery")] },
+    { name: arIn("k042", "Bakhoor set"), price: arIn("k043", "AED 240"),
+      note: arIn("k044", "three blends"),
+      points: [arIn("k045", "Burner included"), arIn("k046", "Gift wrapped"),
+        arIn("k047", "Free delivery")] },
+    { name: arIn("k048", "Majlis box"), price: arIn("k049", "AED 520"),
+      note: arIn("k050", "the full set"),
+      points: [arIn("k051", "Oud, bakhoor, burner"), arIn("k052", "Brass tray"),
+        arIn("k053", "Free delivery")] }],
   steps: [
-    { title:
-      marketingArabicOr("page-templates-copy-shop.k054", "Choose a blend"),
-      text:
-      marketingArabicOr("page-templates-copy-shop.k055",
-        "Browse by mood or occasion.") },
-    { title: marketingArabicOr("page-templates-copy-shop.k056", "Pay securely"),
-      text:
-      marketingArabicOr("page-templates-copy-shop.k057",
-        "Card, wallet or on delivery.") },
-    { title:
-      marketingArabicOr("page-templates-copy-shop.k058", "Receive by evening"),
-      text:
-      marketingArabicOr("page-templates-copy-shop.k059",
-        "Tracked to your door.") }],
-  rows: [{ name:
-    marketingArabicOr("page-templates-copy-shop.k060", "Oud chips"),
-    value: "٤١٢", delta: "+١٤٪" },
-    { name: marketingArabicOr("page-templates-copy-shop.k061", "Bakhoor"),
-      value: "٣٦٨", delta: "+٩٪" },
-    { name: marketingArabicOr("page-templates-copy-shop.k062", "Gift boxes"),
-      value: "٢٥٥", delta: "+٢١٪" },
-    { name: marketingArabicOr("page-templates-copy-shop.k063", "Burners"),
-      value: "١٤٠", delta: "-٣٪" },
-    { name: marketingArabicOr("page-templates-copy-shop.k064", "Perfume oils"),
-      value: "٩٨", delta: "+٦٪" }],
-  footer: [{ head: marketingArabicOr("page-templates-copy-shop.k065", "Shop"),
-    links: [
-    marketingArabicOr("page-templates-copy-shop.k066", "Oud"),
-        marketingArabicOr("page-templates-copy-shop.k067", "Bakhoor"),
-        marketingArabicOr("page-templates-copy-shop.k068", "Gifts")] },
-    { head: marketingArabicOr("page-templates-copy-shop.k069", "Help"), links: [
-      marketingArabicOr("page-templates-copy-shop.k070", "Delivery"),
-            marketingArabicOr("page-templates-copy-shop.k071", "Returns"),
-            marketingArabicOr("page-templates-copy-shop.k072", "Contact")] },
-    { head: marketingArabicOr("page-templates-copy-shop.k073", "Legal"),
-      links: [
-      marketingArabicOr("page-templates-copy-shop.k074", "Privacy"),
-            marketingArabicOr("page-templates-copy-shop.k075", "Terms")] }],
-  form: { name: marketingArabicOr("page-templates-copy-shop.k076", "Your name"),
-    email:
-    marketingArabicOr("page-templates-copy-shop.k077", "Email"),
-    message: marketingArabicOr("page-templates-copy-shop.k078", "Your message"),
-      send:
-      marketingArabicOr("page-templates-copy-shop.k079", "Send") },
+    { title: arIn("k054", "Choose a blend"), text: arIn("k055",
+      "Browse by mood or occasion.") },
+    { title: arIn("k056", "Pay securely"), text: arIn("k057",
+      "Card, wallet or on delivery.") },
+    { title: arIn("k058", "Receive by evening"), text: arIn("k059",
+      "Tracked to your door.") }],
+  rows: [{ name: arIn("k060", "Oud chips"), value: "٤١٢", delta: "+١٤٪" },
+    { name: arIn("k061", "Bakhoor"), value: "٣٦٨", delta: "+٩٪" },
+    { name: arIn("k062", "Gift boxes"), value: "٢٥٥", delta: "+٢١٪" },
+    { name: arIn("k063", "Burners"), value: "١٤٠", delta: "-٣٪" },
+    { name: arIn("k064", "Perfume oils"), value: "٩٨", delta: "+٦٪" }],
+  footer: [{ head: arIn("k065", "Shop"), links: [arIn("k066", "Oud"),
+    arIn("k067", "Bakhoor"), arIn("k068", "Gifts")] },
+    { head: arIn("k069", "Help"), links: [arIn("k070", "Delivery"), arIn("k071",
+      "Returns"), arIn("k072", "Contact")] },
+    { head: arIn("k073", "Legal"), links: [arIn("k074", "Privacy"), arIn("k075",
+      "Terms")] }],
+  form: { name: arIn("k076", "Your name"), email: arIn("k077", "Email"),
+    message: arIn("k078", "Your message"), send: arIn("k079", "Send") },
 };

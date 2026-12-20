@@ -1,6 +1,9 @@
 // The panel's words, English and Modern Standard Arabic. A missing
 // key is a test failure (tests/editor.test.ts), not a silent blank.
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../org/client-arabic/groups/site-editor-i18n.json";
+const arIn = marketingArabicIn("site-editor-i18n", arGroup);
 export type MarketingEditorLang = "en" | "ar";
 export const MARKETING_EDITOR_LANGS: readonly MarketingEditorLang[] = [
   "en", "ar"];
@@ -23,51 +26,33 @@ export const MARKETING_EDITOR_WORDS: Record<MarketingEditorLang,
     size: "Size", noWebgl: "This browser cannot draw the preview."
   },
   ar: {
-    title: marketingArabicOr("site-editor-i18n.k001", "Live editor"), preset:
-      marketingArabicOr("site-editor-i18n.k002", "Effect"),
+    title: arIn("k001", "Live editor"), preset: arIn("k002", "Effect"),
       language:
-      marketingArabicOr("site-editor-i18n.k003", "Language"),
-    section:
-      marketingArabicOr("site-editor-i18n.k004", "Edit as a page section"),
-      panel:
-      marketingArabicOr("site-editor-i18n.k005", "Settings"),
-    preview: marketingArabicOr("site-editor-i18n.k006", "Live preview"),
-      exported:
-      marketingArabicOr("site-editor-i18n.k007", "Goes into the export"),
-    previewOnly: marketingArabicOr("site-editor-i18n.k008", "Preview only"),
-      copy:
-      marketingArabicOr("site-editor-i18n.k009", "Copy export"),
-    copied: marketingArabicOr("site-editor-i18n.k010", "Copied"), export:
-      marketingArabicOr("site-editor-i18n.k011", "Export"),
-      code:
-      marketingArabicOr("site-editor-i18n.k012", "Exported code"),
-    reset: marketingArabicOr("site-editor-i18n.k013", "Reset"),
-      on: marketingArabicOr("site-editor-i18n.k014", "On"), off:
-      marketingArabicOr("site-editor-i18n.k015", "Off"),
-    colour: marketingArabicOr("site-editor-i18n.k016", "Colour"), scrollRate:
-      marketingArabicOr("site-editor-i18n.k017", "Scroll rate"),
+      arIn("k003", "Language"),
+    section: arIn("k004", "Edit as a page section"), panel: arIn("k005",
+      "Settings"),
+    preview: arIn("k006", "Live preview"), exported: arIn("k007",
+      "Goes into the export"),
+    previewOnly: arIn("k008", "Preview only"), copy: arIn("k009",
+      "Copy export"),
+    copied: arIn("k010", "Copied"), export: arIn("k011", "Export"),
+      code: arIn("k012", "Exported code"),
+    reset: arIn("k013", "Reset"), on: arIn("k014", "On"), off: arIn("k015",
+      "Off"),
+    colour: arIn("k016", "Colour"), scrollRate: arIn("k017", "Scroll rate"),
       maxDpr:
-      marketingArabicOr("site-editor-i18n.k018", "Sharpness"),
-    budget: marketingArabicOr("site-editor-i18n.k019", "Slow-device guard"),
-      atlas:
-      marketingArabicOr("site-editor-i18n.k020", "Card pictures"),
-    titleText: marketingArabicOr("site-editor-i18n.k021", "Headline"), lead:
-      marketingArabicOr("site-editor-i18n.k022", "Lead line"),
+      arIn("k018", "Sharpness"),
+    budget: arIn("k019", "Slow-device guard"), atlas: arIn("k020",
+      "Card pictures"),
+    titleText: arIn("k021", "Headline"), lead: arIn("k022", "Lead line"),
       layout:
-      marketingArabicOr("site-editor-i18n.k023", "Layout"),
-    dark: marketingArabicOr("site-editor-i18n.k024", "Dark page"), paused:
-      marketingArabicOr("site-editor-i18n.k025", "Pause preview"),
-    time: marketingArabicOr("site-editor-i18n.k026", "Time (seconds)"),
-      pointerX:
-      marketingArabicOr("site-editor-i18n.k027", "Pointer, across"),
-    pointerY: marketingArabicOr("site-editor-i18n.k028", "Pointer, up"), band:
-      marketingArabicOr("site-editor-i18n.k029", "Band"),
-      side:
-      marketingArabicOr("site-editor-i18n.k030", "Side"),
-    full: marketingArabicOr("site-editor-i18n.k031", "Full"),
-      size: marketingArabicOr("site-editor-i18n.k032", "Size"),
-    noWebgl:
-      marketingArabicOr("site-editor-i18n.k033",
-        "This browser cannot draw the preview.")
+      arIn("k023", "Layout"),
+    dark: arIn("k024", "Dark page"), paused: arIn("k025", "Pause preview"),
+    time: arIn("k026", "Time (seconds)"), pointerX: arIn("k027",
+      "Pointer, across"),
+    pointerY: arIn("k028", "Pointer, up"), band: arIn("k029", "Band"),
+      side: arIn("k030", "Side"),
+    full: arIn("k031", "Full"), size: arIn("k032", "Size"),
+    noWebgl: arIn("k033", "This browser cannot draw the preview.")
   }
 };

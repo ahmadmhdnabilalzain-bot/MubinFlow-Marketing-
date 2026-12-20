@@ -10,7 +10,7 @@ import {
   MARKETING_SIGNUP_SERVICES,
 } from "@payroll/contract";
 import {
-  marketingIntakeFieldsOf, marketingIntakeSet, marketingIntakeSource,
+  marketingIntakeFieldsOf, marketingIntakeSetFiled, marketingIntakeSource,
   marketingIntakeText,
 } from "../../../src/marketing";
 
@@ -43,7 +43,7 @@ describe("the intake chat's lists", () => {
 });
 
 describe.each([...MARKETING_INTAKE_SERVICES])("the set of %s", (service) => {
-  const set = marketingIntakeSet(service);
+  const set = marketingIntakeSetFiled(service);
   it("has the five stages in order, and the contract's fields", () => {
     expect(set.stages.map((s) => s.id)).toEqual([...MARKETING_INTAKE_STAGES]);
     const mine = marketingIntakeFieldsOf(set);
@@ -81,7 +81,7 @@ describe.each([...MARKETING_INTAKE_SERVICES])("the set of %s", (service) => {
 });
 
 it("the website asks the owner's questions in the owner's order", () => {
-  const q = marketingIntakeSet("website").stages.map((s) =>
+  const q = marketingIntakeSetFiled("website").stages.map((s) =>
     s.questions.map((x) => x.id));
   expect(q[0]).toEqual(["contact", "site", "offer", "action", "whyUs"]);
   expect(q[1]).toEqual(["references", "feel", "assets"]);
@@ -90,6 +90,6 @@ it("the website asks the owner's questions in the owner's order", () => {
   expect(q[3]).toEqual(["domain", "traffic", "maintainer", "launch",
     "enquiries"]);
   expect(q[4]).toEqual(["licence"]);
-  const feel = marketingIntakeSet("website").stages[1]!.questions[1]!;
+  const feel = marketingIntakeSetFiled("website").stages[1]!.questions[1]!;
   expect(feel.choices).toHaveLength(3);
 });

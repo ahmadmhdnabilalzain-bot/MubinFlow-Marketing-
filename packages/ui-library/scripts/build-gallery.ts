@@ -85,6 +85,9 @@ export async function buildGallery(outDir: string): Promise<string> {
     write: false, minify: true, format: "iife", platform: "browser",
     jsx: "automatic", target: "es2022",
     define: { "process.env.NODE_ENV": '"production"' },
+    // a test run draws Arabic pages with the Arabic shown (LEDGER 4me)
+    ...(process.env["MARKETING_ARABIC_TEST_SHOW"] === "1" ? { banner: {
+      js: "globalThis.__MARKETING_ARABIC_SHOW__=true;" } } : {}),
   });
   const js = r.outputFiles[0]!.text.replace(/<\/script/g, "<\\/script");
   const html = `<!doctype html><html><head><meta charset="utf-8">`

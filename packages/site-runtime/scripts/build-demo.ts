@@ -36,6 +36,9 @@ export async function buildDemo(): Promise<string> {
       join(root, "demo", "consent.ts")], outdir: OUT,
     bundle: true, format: "esm", splitting: true, minify: true,
     target: "es2022", platform: "browser", logLevel: "error",
+    // a test run draws Arabic pages with the Arabic shown (LEDGER 4me)
+    ...(process.env["MARKETING_ARABIC_TEST_SHOW"] === "1" ? { banner: { js:
+      "globalThis.__MARKETING_ARABIC_SHOW__=true;" } } : {}),
   });
   const all = { ...pages, ...scenePages, ...interactPages,
     ...consentPages };

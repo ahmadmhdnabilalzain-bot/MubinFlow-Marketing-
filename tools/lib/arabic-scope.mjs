@@ -45,8 +45,6 @@ export const RULES = [
     'service names (generated)'),
   Q(['tools/lib/client-questions.mjs', 'tools/lib/watermark.mjs'],
     'messages the flow tools write'),
-  Q(['apps/web/src/lib/notify-words.ts'],
-    'client notices (one slot)'),
   M(['packages/page-templates/src/', 'packages/proof-cafe/src/',
     'packages/proof-clinic/src/', 'packages/proof-gpu/src/',
     'packages/proof-scroll/src/', 'packages/ui-library/src/samples.ts',

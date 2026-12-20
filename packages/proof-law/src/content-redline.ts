@@ -1,27 +1,23 @@
 import type { Lang, T } from "./i18n";
-import { marketingArabicOr } from "@payroll/contract";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../org/client-arabic/groups/proof-law-content-redline.json";
+const arIn = marketingArabicIn("proof-law-content-redline", arGroup);
 
 /** A clause in two states: the draft, with cuts, and the plain text. */
 export type Part = string | { cut: string };
 
 export const REDLINE = {
-  eyebrow: { en: "Say it once", ar:
-    marketingArabicOr("proof-law-content-redline.k001", "Say it once") } as T,
+  eyebrow: { en: "Say it once", ar: arIn("k001", "Say it once") } as T,
   title: { en: "The same clause, edited.",
-    ar:
-      marketingArabicOr("proof-law-content-redline.k002",
-        "The same clause, edited.") } as T,
+    ar: arIn("k002", "The same clause, edited.") } as T,
   draftLabel: { en: "Draft as received", ar:
-    marketingArabicOr("proof-law-content-redline.k003",
-      "Draft as received") } as T,
+    arIn("k003", "Draft as received") } as T,
   plainLabel: { en: "As we would write it", ar:
-    marketingArabicOr("proof-law-content-redline.k004",
-      "As we would write it") } as T,
+    arIn("k004", "As we would write it") } as T,
   note: {
     en: "An invented clause, shown to illustrate the method.",
-    ar:
-      marketingArabicOr("proof-law-content-redline.k005",
-        "An invented clause, shown to illustrate the method."),
+    ar: arIn("k005", "An invented clause, shown to illustrate the method."),
   } as T,
   draft: {
     en: [
@@ -35,13 +31,10 @@ export const REDLINE = {
       "the Delivery Date.",
     ],
     ar: [
-      marketingArabicOr("proof-law-content-redline.k006",
-        "The Supplier shall, "),
+      arIn("k006", "The Supplier shall, "),
+      { cut: arIn("k007", "subject to the foregoing and ") },
       { cut:
-        marketingArabicOr("proof-law-content-redline.k007",
-          "subject to the foregoing and ") },
-      { cut:
-        marketingArabicOr("proof-law-content-redline.k008",
+        arIn("k008",
           "without prejudice to any other right or remedy available to "
           + "the Buyer, ") },
       "لتسليم البضاعة في تاريخ التسليم ",
@@ -51,8 +44,6 @@ export const REDLINE = {
   } as Record<Lang, Part[]>,
   plain: {
     en: "The supplier delivers the goods on the delivery date.",
-    ar:
-      marketingArabicOr("proof-law-content-redline.k009",
-        "The supplier delivers the goods on the delivery date."),
+    ar: arIn("k009", "The supplier delivers the goods on the delivery date."),
   } as T,
 };

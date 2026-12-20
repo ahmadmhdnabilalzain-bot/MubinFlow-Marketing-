@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { MARKETING_INTAKE_SERVICES } from "@payroll/contract";
 import {
-  marketingChatMissing, marketingChatProblems, marketingIntakeSet,
+  marketingChatMissing, marketingChatProblems, marketingIntakeSetFiled,
   marketingIsConfirmWord,
 } from "../../../src/marketing";
 import {
@@ -73,8 +73,9 @@ describe("confirming", () => {
   });
   it("knows the synonyms of every set", () => {
     for (const s of MARKETING_INTAKE_SERVICES) {
-      expect(marketingIsConfirmWord(marketingIntakeSet(s), "OK")).toBe(true);
-      expect(marketingIsConfirmWord(marketingIntakeSet(s), "no")).toBe(false);
+      const set = marketingIntakeSetFiled(s);
+      expect(marketingIsConfirmWord(set, "OK")).toBe(true);
+      expect(marketingIsConfirmWord(set, "no")).toBe(false);
     }
   });
 });
@@ -82,7 +83,7 @@ describe("confirming", () => {
 describe("the licence", () => {
   it("is asked only of a sector the set names", async () => {
     for (const s of MARKETING_INTAKE_SERVICES) {
-      const set = marketingIntakeSet(s);
+      const set = marketingIntakeSetFiled(s);
       const q = set.stages.flatMap((x) => x.questions)
         .find((x) => x.id === "licence");
       if (!q) continue;
@@ -111,7 +112,7 @@ describe("the licence", () => {
 describe("three directions", () => {
   it("is offered in every set, in both languages", () => {
     for (const s of MARKETING_INTAKE_SERVICES) {
-      const q = marketingIntakeSet(s).stages.flatMap((x) => x.questions)
+      const q = marketingIntakeSetFiled(s).stages.flatMap((x) => x.questions)
         .find((x) => x.id === "references");
       expect(q?.en.join(" ")).toContain("show me three directions");
       expect(q?.ar.join(" ")).toContain("ثلاثة اتجاهات");
