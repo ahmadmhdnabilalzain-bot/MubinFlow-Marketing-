@@ -1912,8 +1912,18 @@
  {
   "id": "4tl",
   "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/element-library.test.mjs",
+   "tools/effects-void.test.mjs"
+  ],
+  "why": "Catalogue and six checks enforced; no element passes yet."
+ },
+ {
+  "id": "4tm",
+  "class": "rule",
   "grade": "missing",
   "evidence": [],
-  "why": "owner: HorizonX bar, element library, old verdicts void"
+  "why": "owner: all-in-one products, not only CRM or ERP"
  }
 ]

@@ -1,0 +1,22 @@
+.hd{display:grid;gap:4px;margin-bottom:24px}
+.grid,.col{display:grid;gap:16px;align-content:start;min-width:0}
+.hh{margin-bottom:16px}
+.pk-h{display:flex;align-items:center;gap:16px;margin-block:16px}
+.pk-h .grow{flex:1;min-width:0}
+.pk-h b{display:block;font-weight:500;overflow-wrap:anywhere}
+.pk-h small{display:block;color:var(--tx2);font-size:var(--t2);
+  line-height:var(--l2)}
+.card .banner{margin-bottom:16px}
+.sk-s{display:grid;gap:8px}
+.steps2{display:grid;gap:24px;margin-bottom:24px}
+.steps2 li{display:flex;gap:16px}
+.steps2 b{display:block;font-weight:500}
+.steps2 small{display:block;color:var(--tx2);font-size:var(--t2);
+  line-height:var(--l2)}
+.num2{display:grid;place-items:center;width:32px;height:32px;flex:none;
+  border-radius:50%;background:var(--ac-bg);color:var(--ac-tx);
+  font-weight:600;font-size:var(--t2)}
+@media (min-width:900px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .col{gap:24px}
+}
