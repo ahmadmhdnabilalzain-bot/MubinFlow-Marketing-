@@ -1,6 +1,8 @@
 // The acts of the intake chat page (LEDGER 4lm), over the ports and
 // an agent: no cookie, no redirect, so a test can run them. The page's
 // action file adds the signed-in person and the answer in the address.
+import type { ServiceRecords } from "@payroll/marketing-worker-service";
+import { startSearchFromChat } from "./search-start";
 import { startServiceOrder } from "./service-hooks";
 import { marketingChatKey, marketingChatRef,
   type MarketingIntakeService } from "@payroll/contract";
@@ -26,7 +28,7 @@ export type ChatAct =
   | ({ kind: "hand-over" } & Of);
 export type ChatSaid = { ok: boolean; code?: string; message?: string;
   /** Which order machine the signed intake started (LEDGER 4rw). */
-  machine?: string };
+  machine?: string; note?: string };
 
 /** The agent of a host that has none: every turn is refused loudly. */
 export const noChatAgent: MarketingIntakeAgent = async () => {
@@ -40,7 +42,9 @@ export const noChatReviewer: MarketingIntakeReviewer = async () => {
 
 /** Who holds a chat: the agent, the reviewer, the file reader. */
 export type ChatPeople = { agent: MarketingIntakeAgent;
-  reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader };
+  reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader;
+  /** The service's records: the search order is filed here. */
+  records?: ServiceRecords };
 
 async function run(chat: ReturnType<typeof marketingIntakeChat>,
   a: ChatAct) {
@@ -63,8 +67,12 @@ export async function chatAct(ports: ChatPorts, who: ChatPeople,
   const r = await run(marketingIntakeChat({ ports, ...who }), a);
   if (!r.ok) return { ok: false, code: r.code, message: r.message };
   if (a.kind !== "hand-over") return { ok: true };
-  const s = await startOf(ports, a.client, a.service ?? "website");
-  return s ? { ok: true, machine: s.machine } : { ok: true };
+  const svc = a.service ?? "website";
+  const s = await startOf(ports, a.client, svc);
+  const o = svc === "search-optimisation" && who.records
+    ? await startSearchFromChat(ports, who.records, a.client) : null;
+  const machine = s?.machine ?? (o?.started ? "search-order" : undefined);
+  return machine ? { ok: true, machine } : { ok: true };
 }
 
 /** The signed intake starts its service's order machine (4rw). */

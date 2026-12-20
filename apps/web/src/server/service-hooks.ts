@@ -9,9 +9,6 @@
 import {
   marketingLogEvent, type MarketingPorts,
 } from "@payroll/marketing/marketing";
-import {
-  newSearchOrder, searchClientStep,
-} from "@payroll/marketing-worker-service";
 
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type HookIn = { ports: Ports; client: string; order: string;
@@ -24,18 +21,9 @@ const ok = (machine: string) => ({ machine, ok: true });
 const pending = (machine: string, who: string) => ({ machine, ok: false,
   code: "hook-pending", message: `${machine} is not built yet: ${who}` });
 
-/** The search order's own start: the brief and the read-back are the
- * client's, taken from the confirmed intake chat. */
-export async function startSearchOrder(i: HookIn):
-Promise<Omit<Started, "service">> {
-  const o = newSearchOrder(i.order, i.client, i.site, false);
-  const a = searchClientStep(o, "brief");
-  const b = searchClientStep(o, "readback", `confirmed ${i.at}`);
-  if (a.ok && b.ok) return ok("search-order");
-  const bad = !a.ok ? a : b;
-  return { machine: "search-order", ok: false, code: "refused",
-    message: bad.ok ? "refused" : bad.why };
-}
+/** The search order itself is filed by `startSearchFromChat`, which
+ * the chat hand-over calls (search-start.ts). */
+export const startSearchOrder: Hook = async () => ok("search-order");
 
 /** The social order's machine takes its orders from the host: the
  * confirmed order is the signal; nothing more is made here. */
