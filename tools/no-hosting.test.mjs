@@ -32,3 +32,35 @@ test('4qt: the open pricing line for hosting stays in view', () => {
   const r = scanNoHosting(ROOT);
   assert.ok(r.pending.length <= 1, JSON.stringify(r.pending));
 });
+
+const scanned = (text) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nohost-'));
+  fs.mkdirSync(path.join(dir, 'skills/x'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'skills/x/a.md'), `${text}\n`);
+  const r = scanNoHosting(dir, ['skills']).found;
+  fs.rmSync(dir, { recursive: true, force: true });
+  return r.map((x) => x.rule);
+};
+
+test('4qt: an Arabic denial is allowed, an Arabic offer is refused', () => {
+  const nostd = String.fromCharCode(0x644, 0x627);
+  const verb = String.fromCharCode(0x646, 0x633, 0x62a, 0x636, 0x64a,
+    0x641);
+  const our = String.fromCharCode(0x646, 0x62d, 0x646);
+  // "we do not host your site", "and we do not host", "we host your site"
+  assert.deepEqual(scanned(`${our} ${nostd} ${verb} x`), []);
+  assert.deepEqual(scanned(`x ${String.fromCharCode(0x648)}${nostd} `
+    + `${verb}.`), []);
+  assert.deepEqual(scanned(`${our} ${verb} x ${String.fromCharCode(
+    0x645, 0x62c, 0x627, 0x646, 0x627)}`), ['arabic']);
+  assert.deepEqual(scanned(`${verb} x`), ['arabic']);
+});
+
+test('4qt: an English denial is allowed, an offer is refused', () => {
+  assert.deepEqual(scanned('We never host your site.'), []);
+  assert.deepEqual(scanned('We do not offer hosting; you host it.'), []);
+  assert.deepEqual(scanned('We host your site on our own hosting.'),
+    ['we-host', 'our-hosting']);
+  assert.deepEqual(scanned('Free hosting for a year.'),
+    ['hosting-included']);
+});
