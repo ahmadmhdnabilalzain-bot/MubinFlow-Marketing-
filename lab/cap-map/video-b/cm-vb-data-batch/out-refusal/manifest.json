@@ -1,0 +1,40 @@
+{
+  "template": "template.json",
+  "placeholders": [
+    "city",
+    "lang",
+    "name",
+    "thanks"
+  ],
+  "total": 3,
+  "done": 2,
+  "refused": 1,
+  "failed": 0,
+  "rows": [
+    {
+      "index": 0,
+      "id": "mariam-dubai",
+      "file": "mariam-dubai.mp4",
+      "status": "done",
+      "frames": 90,
+      "bytes": 36515,
+      "seconds": 4.9
+    },
+    {
+      "index": 1,
+      "id": "no-city",
+      "file": "no-city.mp4",
+      "status": "refused",
+      "error": "placeholder {{city}} has no value in this row"
+    },
+    {
+      "index": 2,
+      "id": "layla-fujairah",
+      "file": "layla-fujairah.mp4",
+      "status": "done",
+      "frames": 90,
+      "bytes": 31943,
+      "seconds": 5.9
+    }
+  ]
+}

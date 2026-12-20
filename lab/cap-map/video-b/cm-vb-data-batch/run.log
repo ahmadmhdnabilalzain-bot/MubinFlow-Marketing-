@@ -1,0 +1,10 @@
+mariam-dubai: done 90 frames 36515 bytes 6.1 s 
+khalid-sharjah: done 90 frames 31866 bytes 5.2 s 
+noura-abudhabi: done 90 frames 43716 bytes 5.1 s 
+omar-ajman: done 90 frames 30587 bytes 5.2 s 
+layla-fujairah: done 90 frames 31943 bytes 5.2 s 
+total 5 done 5 refused 0 failed 0 in 26.9 s
+manifest out/manifest.json
+refusal batch mariam-dubai: done 
+refusal batch no-city: refused placeholder {{city}} has no value in this row
+refusal batch layla-fujairah: done 
