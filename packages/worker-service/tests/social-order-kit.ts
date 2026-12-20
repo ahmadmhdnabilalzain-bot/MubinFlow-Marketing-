@@ -41,8 +41,8 @@ export function stub(h: Hooks = {}, facts0: Partial<SocialFacts> = {}) {
     senior: async (_c, _o, p) => { calls.senior++;
       if (!threw && p.id === h.seniorThrowsOn) {
         threw = true; throw new Error("seat is down"); }
-      seen[p.id] = (seen[p.id] ?? 0) + 1;
-      const why = (h.senior ?? (() => []))(p, seen[p.id]);
+      const n = seen[p.id] = (seen[p.id] ?? 0) + 1;
+      const why = (h.senior ?? (() => []))(p, n);
       return why.length ? { ok: false, reasons: why } : { ok: true }; },
     repair: async (_c, _o, p) => { calls.repair++; return p; },
     revise: async (_c, _o, p, req) => { calls.revise++;

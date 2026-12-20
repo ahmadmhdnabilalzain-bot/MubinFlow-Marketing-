@@ -24,7 +24,7 @@ const ROWS: LinkedAccount[] = [
     profileId: "p1", ads: false }];
 
 function make(form: MarketingAdsForm | null = FORM) {
-  const f = fakeZernio();
+  const f = fakeZernio([]);
   const seen: string[] = [];
   const base = createZernio({ apiKey: "k", http: async (r) => {
     seen.push(r.url);

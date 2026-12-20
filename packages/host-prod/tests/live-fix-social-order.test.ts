@@ -41,7 +41,7 @@ function doors() {
       if (crash && p.id === "p2") { crash = false;
         throw new Error("senior seat is down"); }
       seen[p.id] = (seen[p.id] ?? 0) + 1;
-      return p.id === "p2" && seen[p.id] <= 4
+      return p.id === "p2" && (seen[p.id] ?? 0) <= 4
         ? { ok: false, reasons: ["tone is off for the brand"] }
         : { ok: true }; },
     repair: async (_c, _o, p) => p,

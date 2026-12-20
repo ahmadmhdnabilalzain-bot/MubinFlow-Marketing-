@@ -5,7 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { verifyPreviewLink } from "../../../../../lib/preview-link";
 import {
   PREVIEW_TOKEN_HEADER,
-} from "../../../../../components/client/preview-viewer";
+} from "../../../../../lib/preview-header";
 import { requireClientPerson } from "../../../../../server/seat";
 import { tileOf } from "../../../../../server/preview-tiles";
 import {
@@ -22,6 +22,7 @@ export async function GET(req: NextRequest,
   const key = previewKey();
   const folder = previewFolder();
   const token = req.headers.get(PREVIEW_TOKEN_HEADER) ?? "";
+  if (!token) return none(401);
   if (!key || !folder || !verifyPreviewLink(key, job, token, Date.now())) {
     return none(403);
   }

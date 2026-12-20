@@ -7,6 +7,7 @@
 // visible and invisible marks in the preview are the protection, not
 // this component.
 import { useEffect, useRef, useState } from "react";
+import { PREVIEW_TOKEN_HEADER } from "../../lib/preview-header";
 
 export type PreviewViewerProps = {
   /** The address that serves one tile: `${tileUrl}?i=<n>`. */
@@ -17,7 +18,7 @@ export type PreviewViewerProps = {
   label: string;
 };
 
-export const PREVIEW_TOKEN_HEADER = "x-preview-token";
+export { PREVIEW_TOKEN_HEADER };
 
 /** The default handler of events that would offer the picture to save. */
 export const blockSave = (e: { preventDefault: () => void }) =>

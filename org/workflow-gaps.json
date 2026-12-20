@@ -757,7 +757,7 @@
    "id": "SOC-09",
    "journey": "social-content",
    "step": "senior approval",
-   "code": "packages/worker-service/src/social-order.ts:vetted",
+   "code": "packages/worker-service/src/social-order-make.ts:vetted",
    "test": [
     "tools/approval-run.test.mjs:4rd: a seat sends ",
     "it back with reasons, then approves"

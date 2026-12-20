@@ -14,7 +14,8 @@ import { useSpawn } from "./claude-spawn.mjs";
 import { claudeAsk } from "./claude-ask.mjs";
 import { barJudge } from "./bar-judge.mjs";
 import { judgingOpenHere } from "./judging-hold.mjs";
-import { jobDir, readUsage, withUsage } from "./usage.mjs";
+import { importLines } from "./spend.mjs";
+import { jobDir, readUsage, readUsageRaw, withUsage } from "./usage.mjs";
 import { REPO, taskOf } from "./pool-exam-cases.mjs";
 import { markCase, meterOf } from "./pool-exam-mark.mjs";
 
@@ -153,6 +154,17 @@ const usageOf = (l) => l ? { callId: l.callId, units: l.units,
   costUsd: l.costUsd, estimateUsd: l.estimateUsd, outcome: l.outcome }
   : null;
 
+/** Files a spend line for every usage line of the case's job that has
+ * none yet (the gateway writes one with each usage line; this makes
+ * sure of it, so the spend check never finds a sit's line missing).
+ * Returns how many it added. */
+export function fileSpend(ctx) {
+  const dir = jobDir(ctx.root, ctx.job);
+  const source = path.relative(ctx.repo ?? REPO, path.join(dir,
+    "usage.jsonl"));
+  return importLines(readUsageRaw(dir).map((line) => ({ line, source })));
+}
+
 /** Sits one case; returns its marks and what the call carried. */
 export async function sitCase(c, ctx) {
   const model = seatModel(c.role, ctx.repo);
@@ -171,7 +183,10 @@ export async function sitCase(c, ctx) {
     r.judge = await judgeAnswer(c, r.text, ctx);
   } catch (err) {
     if (err.faults) r.faults = err.faults; else r.error = err.message;
-  } finally { if (ctx.dry) useSpawn(null); }
+  } finally {
+    if (ctx.dry) useSpawn(null);
+    fileSpend(ctx);
+  }
   return { ...markCase(c, r, ctx.service, ctx.repo),
     costUsd: r.costUsd ?? 0, model, meter: r.meter ?? null,
     review: r.review?.held ? { held: r.review.held } : r.review

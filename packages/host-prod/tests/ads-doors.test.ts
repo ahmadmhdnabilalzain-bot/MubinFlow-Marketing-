@@ -92,7 +92,7 @@ describe("an order without its form record", () => {
       const { h, ads } = await rig();
       await adsFormStore(h.db, h.time.iso).save(CLIENT, ORDER, FIELDS);
       await openAdsOrder(ads.env(), { client: CLIENT, order: ORDER,
-        at: h.time.iso() }, false);
+        at: h.time.iso(), event: { id: "evt-1" } }, false);
       expect(await ads.ports.order.orders(CLIENT)).toEqual([ORDER]);
       const c = await ads.ports.order.config(CLIENT, ORDER);
       expect(c.form?.adBudget.monthlyAed).toBe(3000);
@@ -119,7 +119,7 @@ describe("the client's acts", () => {
     async () => {
       const { h, records, ads } = await rig();
       await openAdsOrder(ads.env(), { client: CLIENT, order: ORDER,
-        at: h.time.iso() }, false);
+        at: h.time.iso(), event: { id: "evt-1" } }, false);
       const seat = { client: CLIENT, name: "Noor" };
       const a = { kind: "approve-creative" as const, creative: "cr-meta" };
       expect(await actAds(h, seat, ORDER, a)).toEqual({ ok: true });
@@ -159,9 +159,11 @@ describe("the Meta build's inputs", () => {
 });
 
 describe("the return from the ads connect marks the account", () => {
-  const FORM = { ...FIELDS, platforms: [{ platform: "tiktok",
+  // An account whose ads connect keeps the platform's own name (TikTok's
+  // is a separate `tiktokads` account, so it needs no mark).
+  const FORM = { ...FIELDS, platforms: [{ platform: "snapchat",
     adAccount: null }] } as never;
-  const rows = [{ accountId: "tt1", platform: "tiktok", username: "bake",
+  const rows = [{ accountId: "tt1", platform: "snapchat", username: "bake",
     profileId: "prof-1", ads: false }];
   const port = () => {
     const marks = new Map<string, string[]>();
@@ -179,7 +181,7 @@ describe("the return from the ads connect marks the account", () => {
       expect(await a.linked(CLIENT, ORDER)).toEqual([]);
       expect(await a.returned(CLIENT, { profileId: "prof-1",
         accountId: "tt1" })).toBe(true);
-      expect(await a.linked(CLIENT, ORDER)).toEqual([{ platform: "tiktok",
+      expect(await a.linked(CLIENT, ORDER)).toEqual([{ platform: "snapchat",
         accountId: "tt1", username: "bake", owned: true }]);
     });
   it("is refused for a profile that is not the client's own", async () => {
