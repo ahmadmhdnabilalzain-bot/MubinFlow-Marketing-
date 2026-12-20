@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:ads-order",
  "textHash": [
-  "1342620f3cf13987f1b35586486a935bf96c2f8cb33710ac73d4",
-  "bd9e54070bc8"
+  "dc4935cbf44eed1416477d043d9a6929b6233ff7dd2e542fd481",
+  "b1462b038f4a"
  ],
  "lines": [
   {
@@ -21,8 +21,8 @@
   {
    "id": "client.ads-order.launched",
    "ar": [
-    "بدأت حملاتكم ضمن {total} درهمًا التي وافقتم عليها. ",
-    "تتوقف تلقائيًا عند هذا المبلغ."
+    "بدأت حملاتكم ضمن المبلغ الذي وافقتم عليه، وقدره ",
+    "{total} درهم. تتوقف تلقائيًا عند بلوغ هذا المبلغ."
    ],
    "en": [
     "Your campaigns have started within the AED {total} ",
@@ -44,10 +44,10 @@
   {
    "id": "client.ads-order.moneyAsk",
    "ar": [
-    "حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا ووافقوا على ",
-    "{total} درهمًا إجمالًا، وبحد أقصى {daily} درهمًا ",
-    "يوميًا لكل منصة. هذه ميزانيتكم الخاصة وتُدفع ",
-    "للمنصات. لن يُصرف شيء قبل موافقتكم."
+    "حملاتكم جاهزة ومتوقفة. لبدئها سجّلوا الدخول ووافقوا ",
+    "على مبلغ إجمالي قدره {total} درهم، وبحد أقصى قدره ",
+    "{daily} درهم يوميًا لكل منصة. هذه ميزانيتكم الخاصة ",
+    "وتُدفع للمنصات. لن يُصرف شيء قبل موافقتكم."
    ],
    "en": [
     "Your campaigns are built and paused. To start them, ",
@@ -120,9 +120,9 @@
    ]
   }
  ],
- "date": "2026-12-20T22:10:12.532Z",
+ "date": "2026-12-20T22:49:02.640Z",
  "verdict": "held",
- "heldBecause": "the languagetool checker did not run",
+ "heldBecause": "6 fault(s) stand after 2 rewrites",
  "rounds": [
   {
    "n": 0,
@@ -134,9 +134,53 @@
    "tools": [
     {
      "tool": "languagetool",
-     "ran": false,
-     "why": "fetch failed",
-     "findings": []
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.ads-order.launched",
+       "excerpt": "درهمًا التي",
+       "message": "gender_0010_alladhi: هل تقصد \"درهمًا الذي\"?\n      ",
+       "fix": "درهمًا الذي",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.ads-order.linkAccounts",
+       "excerpt": "نطلب كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"نطلب كلمة\", \"نطلب كلمتة\", ",
+        "\"نطلب لمة\", \"نطلب لمتة\"\n        \"نطلب بصفة لمة\"\n\n   ",
+        "   "
+       ],
+       "fix": "نطلب كلمة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.ads-order.notYours",
+       "excerpt": "ربطتموه",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ربطتماه",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.ads-order.silenceReminder",
+       "excerpt": "من توافقون",
+       "message": [
+        "grammar_0000_jar_plural: :انتبه لحرف الجر فالجمع ",
+        "المذكر السالم  يُجَرّ بالياء\n        \"من توافقين\"\n  ",
+        "    "
+       ],
+       "fix": "من توافقين",
+       "ref": "F4"
+      }
+     ]
     },
     {
      "tool": "camel",
@@ -147,7 +191,340 @@
        "line": "client.ads-order.linkAccounts",
        "excerpt": "اربطوا",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F1"
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"التي\" refers to the plural inanimate \"دراهم\" (the ",
+        "amount), so the feminine singular relative pronoun ",
+        "is correct. The suggested \"الذي\" is not required."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"نطلب كلمة مرور\" is ordinary object-verb usage. The ",
+        "\"as\" rule does not apply, so the finding is a false ",
+        "positive."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"ربطتموه\" (ربطتم plus the pronoun ه, with the waw ",
+        "of the plural) is correct. The spell-checker's ",
+        "\"ربطتماه\" is a dual form and is wrong here."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"من\" here is a relative pronoun (\"the ones who ",
+        "approve\"), not a preposition, so \"توافقون\" with a ",
+        "nominative plural is correct. The jar rule does not ",
+        "apply."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"اربطوا\" is a regular masculine-plural imperative ",
+        "of ربط. The lexicon's gap is not an error in the ",
+        "text."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:47:48.496Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.ads-order.launched",
+       "fault": [
+        "the relative pronoun follows an indefinite noun and ",
+        "does not agree with it (درهم is masculine). The ",
+        "fixed accusative \"درهمًا\" is also wrong for most ",
+        "values {total} will hold: 100 and above, and 3 to ",
+        "10, take a different form."
+       ],
+       "fix": [
+        "بدأت حملاتكم ضمن المبلغ الذي وافقتم عليه، وقدره ",
+        "{total} درهم. تتوقف تلقائيًا عند بلوغ هذا المبلغ."
+       ]
+      },
+      {
+       "line": "client.ads-order.moneyAsk",
+       "fault": [
+        "the fixed accusative tamyiz is wrong for most ",
+        "values the placeholders will hold, for example ",
+        "\"5000 درهمًا\". \"ادخلوا\" alone means \"enter\", not ",
+        "\"sign in\"."
+       ],
+       "fix": [
+        "حملاتكم جاهزة ومتوقفة. لبدئها سجّلوا الدخول ووافقوا ",
+        "على مبلغ إجمالي قدره {total} درهم، وبحد أقصى قدره ",
+        "{daily} درهم يوميًا لكل منصة. هذه ميزانيتكم الخاصة ",
+        "وتُدفع للمنصات. لن يُصرف شيء قبل موافقتكم."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "the fault stands, but the suggested \"درهمًا الذي\" ",
+        "does not fix it. The relative clause still follows ",
+        "an indefinite tamyiz. It is covered by the FAULT ",
+        "line above."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"كلمة مرور\" is the standard compound for ",
+        "\"password\". There is no comparative kaf here, so ",
+        "the rule misfired."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"ربطتموه\" is correct. When an object suffix follows ",
+        "the plural ending -تم, the waw is added (ربطتموه). ",
+        "\"ربطتماه\" is the dual, which is wrong here."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"من\" here is a relative pronoun, not a preposition. ",
+        "\"أنتم من توافقون عليه\" is correct, and \"توافقين\" ",
+        "would be feminine singular."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"اربطوا\" is the correct MSA plural imperative of ",
+        "ربط. It is missing from the lexicon only as an ",
+        "inflected form."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:48:20.308Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "dc4935cbf44eed1416477d043d9a6929b6233ff7dd2e542fd481",
+    "b1462b038f4a"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.ads-order.launched",
+     "excerpt": [
+      "بدأت حملاتكم ضمن المبلغ الذي وافقتم عليه، وقدره ",
+      "{total} درهم. تتوقف تلقائيًا عند بلوغ هذا المبلغ."
+     ],
+     "message": [
+      "the rewrite changed a word that must not differ: A ",
+      "word that must not differ differs: عليها درهم."
+     ],
+     "ref": "F1"
+    },
+    {
+     "source": "engine",
+     "line": "client.ads-order.moneyAsk",
+     "excerpt": [
+      "حملاتكم جاهزة ومتوقفة. لبدئها سجّلوا الدخول ووافقوا ",
+      "على مبلغ إجمالي قدره {total} درهم، وبحد أقصى قدره ",
+      "{daily} درهم يوميًا لكل منصة. هذه ميزانيتكم الخاصة ",
+      "وتُدفع للمنصات. لن يُصرف شيء قبل موافقتكم."
+     ],
+     "message": [
+      "the rewrite changed a word that must not differ: A ",
+      "word that must not differ differs: اجمالا درهم. A ",
+      "word that must not differ differs: درهما درهم."
+     ],
+     "ref": "F2"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.ads-order.linkAccounts",
+       "excerpt": "نطلب كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"نطلب كلمة\", \"نطلب كلمتة\", ",
+        "\"نطلب لمة\", \"نطلب لمتة\"\n        \"نطلب بصفة لمة\"\n\n   ",
+        "   "
+       ],
+       "fix": "نطلب كلمة",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.ads-order.notYours",
+       "excerpt": "ربطتموه",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ربطتماه",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.ads-order.silenceReminder",
+       "excerpt": "من توافقون",
+       "message": [
+        "grammar_0000_jar_plural: :انتبه لحرف الجر فالجمع ",
+        "المذكر السالم  يُجَرّ بالياء\n        \"من توافقين\"\n  ",
+        "    "
+       ],
+       "fix": "من توافقين",
+       "ref": "F5"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.ads-order.linkAccounts",
+       "excerpt": "اربطوا",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "dc4935cbf44eed1416477d043d9a6929b6233ff7dd2e542fd481",
+    "b1462b038f4a"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.ads-order.launched",
+     "excerpt": [
+      "بدأت حملاتكم ضمن المبلغ الذي وافقتم عليه، وقدره ",
+      "{total} درهم. تتوقف تلقائيًا عند بلوغ هذا المبلغ."
+     ],
+     "message": [
+      "the rewrite changed a word that must not differ: A ",
+      "word that must not differ differs: عليها درهم."
+     ],
+     "ref": "F1"
+    },
+    {
+     "source": "engine",
+     "line": "client.ads-order.moneyAsk",
+     "excerpt": [
+      "حملاتكم جاهزة ومتوقفة. لبدئها سجّلوا الدخول ووافقوا ",
+      "على مبلغ إجمالي قدره {total} درهم، وبحد أقصى قدره ",
+      "{daily} درهم يوميًا لكل منصة. هذه ميزانيتكم الخاصة ",
+      "وتُدفع للمنصات. لن يُصرف شيء قبل موافقتكم."
+     ],
+     "message": [
+      "the rewrite changed a word that must not differ: A ",
+      "word that must not differ differs: اجمالا درهم. A ",
+      "word that must not differ differs: درهما درهم."
+     ],
+     "ref": "F2"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.ads-order.linkAccounts",
+       "excerpt": "نطلب كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"نطلب كلمة\", \"نطلب كلمتة\", ",
+        "\"نطلب لمة\", \"نطلب لمتة\"\n        \"نطلب بصفة لمة\"\n\n   ",
+        "   "
+       ],
+       "fix": "نطلب كلمة",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.ads-order.notYours",
+       "excerpt": "ربطتموه",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ربطتماه",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.ads-order.silenceReminder",
+       "excerpt": "من توافقون",
+       "message": [
+        "grammar_0000_jar_plural: :انتبه لحرف الجر فالجمع ",
+        "المذكر السالم  يُجَرّ بالياء\n        \"من توافقين\"\n  ",
+        "    "
+       ],
+       "fix": "من توافقين",
+       "ref": "F5"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.ads-order.linkAccounts",
+       "excerpt": "اربطوا",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
       }
      ]
     }
