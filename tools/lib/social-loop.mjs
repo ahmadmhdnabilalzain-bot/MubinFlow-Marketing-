@@ -4,6 +4,7 @@
 // `review held (4ts)` with the loop record, so no post is made and the
 // order waits. `ask` is the seat call, wrapped in the usage gateway.
 import { generateWith } from './gen-loop-ports.mjs';
+import { gateClientText } from './owner-terms-gate.mjs';
 
 const RULES = 'You write social posts for a business in the United '
   + 'Arab Emirates, one for each day given. Each post has its own '
@@ -45,6 +46,11 @@ export function loopWriter(ask, { config, onRecord, id = 'social' } = {}) {
         + '</brief>' }, ask, { config });
     onRecord?.(r.record, r);
     if (r.held) throw new ReviewHeld(r.record);
-    return parsePieces(r.content);
+    // the exit of the writer: owner terms on every caption (post-copy)
+    return parsePieces(r.content).map((w) => {
+      gateClientText(w.caption.en, 'post-copy');
+      gateClientText(w.caption.ar, 'post-copy');
+      return w;
+    });
   };
 }
