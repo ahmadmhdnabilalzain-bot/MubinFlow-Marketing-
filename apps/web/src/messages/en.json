@@ -1646,7 +1646,9 @@
       "confirm-readback": "Confirm the page",
       "readback-pending": "We are writing the page",
       "none": "Nothing to do"
-    }
+    },
+    "fullBrief": "The whole brief",
+    "inEnglish": "The brief is written in English."
   },
   "decide": {
     "title": "Decisions for the owner",

@@ -45,7 +45,8 @@ describe("Arabic mirrors the client screens", () => {
       for (const m of s.matchAll(/<(Arrow|Chevron)(Left|Right)\b[^>]*>/gs)) {
         const tag = m[0] + s.slice(m.index! + m[0].length, m.index!
           + m[0].length + 80);
-        expect(tag, `${f} ${m[0].slice(0, 30)}`).toMatch(/rtl:/);
+        // "app-dir" is turned by the Button that holds it (button.tsx)
+        expect(tag, `${f} ${m[0].slice(0, 30)}`).toMatch(/rtl:|app-dir/);
       }
     }
   });

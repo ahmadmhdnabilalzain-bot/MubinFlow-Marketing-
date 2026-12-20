@@ -1646,7 +1646,9 @@
       "confirm-readback": "أكِّد الصفحة",
       "readback-pending": "نكتب الصفحة",
       "none": "لا شيء مطلوب"
-    }
+    },
+    "fullBrief": "الموجز كاملًا",
+    "inEnglish": "الموجز مكتوب بالإنجليزية."
   },
   "decide": {
     "title": "قرارات المالك",
