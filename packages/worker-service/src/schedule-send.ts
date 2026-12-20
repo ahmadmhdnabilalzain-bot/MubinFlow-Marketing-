@@ -82,6 +82,10 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   const id = (got.body as { id?: string } | null)?.id;
   await put({ state: "posted", at, uploads: m.uploads,
     ...(id ? { postId: id } : {}) });
+  if (id) await p.posted?.({ client, order, piece: body.piece,
+    platform: body.platform, accountId: body.accountId, postId: id,
+    publishAt: s.planned[body.piece]!.publishAt, caption: x.caption,
+    files: (x.media ?? []).map((f) => f.name), at });
   await tell(r, `posted/${body.piece}`, say.posted(body.piece,
     gulf(s.planned[body.piece]!.publishAt)));
   return "posted";
