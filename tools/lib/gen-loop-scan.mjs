@@ -14,6 +14,8 @@ const CALL = new RegExp("(?<![.\\w])(gatedCommand|gatedFetch|gatedHttp|"
   + "assertPremake)\\(|queue\\.fal\\.run|claude-ask\\.mjs|"
   + "api\\.elevenlabs\\.io|packages/media-gen|claude-agent-sdk");
 const LOOP = /gen-loop[\w-]*\.mjs|(?<![.\w])generate(With)?\(/;
+// files that only list paths (the Arabic and Gemini path scans)
+const PATH_LISTS = /(arabic-scope|no-gemini-arabic)\.mjs$/;
 const code = (t) => t.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/
   .test(l)).join("\n");
 
@@ -35,6 +37,7 @@ export function callSites(root) {
   for (const d of ["tools", "packages", "engines", "apps"]) {
     for (const f of walk(path.join(root, d))) {
       const rel = path.relative(root, f);
+      if (PATH_LISTS.test(rel)) continue;
       if (CALL.test(code(fs.readFileSync(f, "utf8")))) out.push(rel);
     }
   }

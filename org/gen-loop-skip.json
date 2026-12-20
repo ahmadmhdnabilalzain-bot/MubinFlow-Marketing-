@@ -216,12 +216,6 @@
    ]
   },
   {
-   "why": "lists paths only",
-   "files": [
-    "tools/lib/arabic-scope.mjs", "tools/lib/no-gemini-arabic.mjs"
-   ]
-  },
-  {
    "why": "fetches a client's site to check it",
    "files": [
     "tools/lib/scheduler-wiring.mjs"
