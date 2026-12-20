@@ -52,3 +52,14 @@ export type { SearchJobPorts } from "./search-jobs";
 export {
   folderStore, gateApprover, searchJobPorts, searchRules, siteAuditPort,
 } from "./search-adapters";
+export {
+  logoOrderPorts, logoJobs, type LogoEvents, type LogoMakers,
+} from "./logo-ports";
+export { logoOrderWatch } from "./logo-watch";
+export {
+  logoEvents, logoFileOf, markLogoPaid, openLogoOrder, type LogoFile,
+} from "./logo-store";
+export { standInMakers, workOf as logoWorkOf, STAND_IN } from "./logo-standin";
+export { logoAct, LOGO_PIECES, type ActAnswer, type LogoAct }
+  from "./logo-acts";
+export { stampFiles, type Licence } from "./logo-stamp";

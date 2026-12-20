@@ -933,12 +933,12 @@
       "journey": "logo",
       "step": "sign-up",
       "code": [
-        "packages/contract/src/marketing-intake-chat.ts:",
-        "MARKETING_SIGNUP_SERVICES"
+        "packages/contract/src/marketing-intake-chat.ts:MARKETING",
+        "_SIGNUP_SERVICES"
       ],
       "test": [
-        "apps/web/tests/service-chats.test.ts:opens exactly ",
-        "the services a client can order at sign-up"
+        "apps/web/tests/service-chats.test.ts:opens exactly the s",
+        "ervices a client can order at sign-up"
       ],
       "live": "docs/verification/w-z-journeys.txt",
       "unit": "W-Z3",
@@ -951,8 +951,8 @@
       "step": "service chat",
       "code": "apps/web/src/app/client/chat/page.tsx:Messages",
       "test": [
-        "apps/web/tests/service-chats.test.ts:starts for ",
-        "the service named, not only the website"
+        "apps/web/tests/service-chats.test.ts:starts for the serv",
+        "ice named, not only the website"
       ],
       "live": "docs/verification/w-z-journeys.txt",
       "unit": "W-Z3",
@@ -964,12 +964,12 @@
       "journey": "logo",
       "step": "brief",
       "code": [
-        "packages/contract/src/marketing-intake-stages.ts:",
-        "MARKETING_INTAKE_SERVICES"
+        "packages/contract/src/marketing-intake-stages.ts:MARKETI",
+        "NG_INTAKE_SERVICES"
       ],
       "test": [
-        "packages/signup/tests/parts.test.ts:refuses a ",
-        "service the agency does not offer"
+        "packages/signup/tests/parts.test.ts:refuses a service th",
+        "e agency does not offer"
       ],
       "live": null,
       "unit": "w-card-redesign",
@@ -985,8 +985,8 @@
       "step": "read-back and the client's confirm",
       "code": "packages/signup/src/brief-confirmed.ts:storeBriefConfirmed",
       "test": [
-        "packages/signup/tests/pay-first.test.ts:refuses ",
-        "while the brief is not confirmed"
+        "packages/signup/tests/pay-first.test.ts:refuses while th",
+        "e brief is not confirmed"
       ],
       "live": "docs/verification/w-z-journeys.txt",
       "unit": "W-Z3",
@@ -999,8 +999,8 @@
       "step": "payment (Stripe, verified event)",
       "code": "packages/signup/src/callback.ts:handleCallback",
       "test": [
-        "packages/signup/tests/pay-first.test.ts:an event ",
-        "with a wrong signature pays nothing"
+        "packages/signup/tests/pay-first.test.ts:an event with a ",
+        "wrong signature pays nothing"
       ],
       "live": "docs/verification/w-z-journeys.txt",
       "unit": "W-Z3",
@@ -1011,37 +1011,29 @@
       "id": "LOGO-06",
       "journey": "logo",
       "step": "concepts at once after payment",
-      "code": "org/logo-package.json:steps",
+      "code": "packages/host-prod/src/logo-wiring.ts:logoWiring",
       "test": [
-        "packages/signup/tests/parts.test.ts:refuses a ",
-        "service the agency does not offer"
+        "tests/journeys/order-steps.test.ts:a machine takes the p",
+        "aid order to its first "
       ],
-      "live": null,
-      "unit": "W-N2",
-      "status": "open",
-      "gap": [
-        "no order machine exists for the logo service: nothing",
-        "takes a paid order to a first set of concepts",
-        "org/logo-package.json lists steps (logo, business-cards,",
-        "signature, stamp) with no code that runs them as an order"
-      ]
+      "live": "docs/verification/w-logo-m-run.txt",
+      "unit": "W-LOGO-M",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "LOGO-07",
       "journey": "logo",
       "step": "the 5-minute pick lock",
-      "code": "tools/lib/pick-lock.mjs:takeLockedPick",
+      "code": "packages/worker-service/src/logo-acts.ts:logoAct",
       "test": [
-        "tools/pick-lock.test.mjs:the order waits for the ",
-        "lock; then the pick joins it"
+        "tests/journeys/order-steps.test.ts:the client may change",
+        " the pick for 5 minutes"
       ],
-      "live": null,
-      "unit": "W-N2",
-      "status": "open",
-      "gap": [
-        "the lock is built for website concepts; no logo pick uses",
-        "it"
-      ]
+      "live": "docs/verification/w-logo-m-run.txt",
+      "unit": "W-LOGO-M",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "LOGO-08",
@@ -1049,8 +1041,8 @@
       "step": "making: logo, cards, signatures",
       "code": "packages/business-kit/src/index.ts:buildBusinessKit",
       "test": [
-        "packages/business-kit/tests/kit.test.ts:makes ",
-        "every item in both editions"
+        "packages/business-kit/tests/kit.test.ts:makes every item",
+        " in both editions"
       ],
       "live": "docs/verification/w-z-journeys.txt",
       "unit": "w-card-redesign",
@@ -1063,8 +1055,8 @@
       "step": "senior approval",
       "code": "tools/lib/approval-run.mjs:approve",
       "test": [
-        "tools/approval-run.test.mjs:4rd: a seat sends ",
-        "it back with reasons, then approves"
+        "tools/approval-run.test.mjs:4rd: a seat sends it back wi",
+        "th reasons, then approves"
       ],
       "live": null,
       "unit": "w-senior-bar",
@@ -1079,85 +1071,71 @@
       "id": "LOGO-10",
       "journey": "logo",
       "step": "previews by email",
-      "code": [
-        "packages/worker-service/src/client-messages.ts:",
-        "queueClientMessage"
-      ],
+      "code": "packages/worker-service/src/logo-client.ts:logoClientSteps",
       "test": [
-        "packages/signup/tests/parts.test.ts:finishes only ",
-        "with the proof that proved the address"
+        "tests/journeys/order-steps.test.ts:a preview is mailed a",
+        "t once, its link opens "
       ],
-      "live": null,
-      "unit": "W-N2",
-      "status": "open",
-      "gap": [
-        "no step mails logo concepts or card drafts with a preview",
-        "link"
-      ]
+      "live": "docs/verification/w-logo-m-run.txt",
+      "unit": "W-LOGO-M",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "LOGO-11",
       "journey": "logo",
       "step": "48 h reminder and auto-approval",
-      "code": [
-        "packages/worker-service/src/social-order-rules.ts:",
-        "silenceApproves"
-      ],
+      "code": "packages/worker-service/src/logo-client.ts:watchReview",
       "test": [
-        "packages/signup/tests/parts.test.ts:finishes only ",
-        "with the proof that proved the address"
+        "tests/journeys/order-steps.test.ts:LOGO-11: one reminder",
+        " at 24 h, silence approves at 48 h"
       ],
-      "live": null,
-      "unit": "W-N2",
-      "status": "open",
-      "gap": [
-        "no logo piece waits for approval in any machine"
-      ]
+      "live": "docs/verification/w-logo-m-run.txt",
+      "unit": "W-LOGO-M",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "LOGO-12",
       "journey": "logo",
       "step": "one free revision",
-      "code": "packages/engine/src/marketing/revisions.ts:decideRevision",
+      "code": "packages/worker-service/src/logo-acts.ts:logoAct",
       "test": [
-        "packages/engine/tests/marketing/revisions.test.ts:",
-        "4ry: one free revision per piece"
+        "tests/journeys/order-steps.test.ts:LOGO-12: one free cha",
+        "nge for each piece, by decideRevision"
       ],
-      "live": null,
-      "unit": "W-N2",
-      "status": "open",
-      "gap": [
-        "the rule exists for pieces; no logo step applies it"
-      ]
+      "live": "docs/verification/w-logo-m-run.txt",
+      "unit": "W-LOGO-M",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "LOGO-13",
       "journey": "logo",
       "step": "delivery and the zip with guides",
-      "code": "packages/business-kit/src/index.ts:writeBusinessKit",
-      "test": "packages/business-kit/tests/kit-writers.test.ts:",
-      "live": null,
-      "unit": "W-N2",
-      "status": "open",
-      "gap": [
-        "the kit builder writes cards and signatures, but nothing",
-        "zips them for the client with the guides",
-        "the stamp (org/logo-package.json) has no builder: the",
-        "business kit makes no stamp file"
-      ]
+      "code": "packages/worker-service/src/logo-standin.ts:deliveryZip",
+      "test": [
+        "packages/worker-service/tests/logo-standin.test.ts:label",
+        "s every concept and file as a stand-in and zips the guid",
+        "es"
+      ],
+      "live": "docs/verification/w-logo-m-run.txt",
+      "unit": "W-LOGO-M",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "LOGO-14",
       "journey": "logo",
       "step": "after-sale and support",
       "code": [
-        "packages/marketing/src/marketing/services/support-answer.t",
-        "s:marketingAnswerSupport"
+        "packages/marketing/src/marketing/services/support-answer",
+        ".ts:marketingAnswerSupport"
       ],
       "test": [
-        "packages/marketing/tests/marketing/support-answer.test.ts:",
-        "gives the entry to its seat and queues the reply ",
-        "to the sender"
+        "packages/marketing/tests/marketing/support-answer.test.t",
+        "s:gives the entry to its seat and queues the reply to th",
+        "e sender"
       ],
       "live": "docs/verification/w-z-journeys.txt",
       "unit": "w-s-support",
@@ -1168,51 +1146,31 @@
       "id": "LOGO-15",
       "journey": "logo",
       "step": "7-day silence: ask the exact issue",
-      "code": [
-        "packages/site-deploy/src/scheduler-orders-multi.ts:",
-        "combineWatches"
-      ],
-      "test": [
-        "packages/site-deploy/tests/order-rules-all.test.ts:",
-        "asks once after the last round with no approval"
-      ],
-      "live": null,
-      "unit": "W-N2",
-      "status": "open",
-      "gap": [
-        "the rules read every watch joined through",
-        "RunnerWiring.watches (tested); this service has no machine",
-        "yet, so it adds its watch when the machine lands"
-      ]
+      "code": "packages/host-prod/src/order-watch.ts:logoWatch",
+      "test": "tests/journeys/order-steps.test.ts:the scheduler's order ",
+      "live": "docs/verification/w-logo-m-run.txt",
+      "unit": "W-LOGO-M",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "LOGO-16",
       "journey": "logo",
       "step": "24-hour reminders and the 30-day close",
-      "code": [
-        "packages/site-deploy/src/scheduler-orders-multi.ts:",
-        "combineWatches"
-      ],
-      "test": [
-        "packages/site-deploy/tests/order-rules-all.test.ts:",
-        "reminds a social and a search order, and the website's"
-      ],
-      "live": null,
-      "unit": "W-N2",
-      "status": "open",
-      "gap": [
-        "the rules read every watch joined through",
-        "RunnerWiring.watches (tested); this service has no machine",
-        "yet, so it adds its watch when the machine lands"
-      ]
+      "code": "packages/host-prod/src/order-watch.ts:logoWatch",
+      "test": "tests/journeys/order-steps.test.ts:the scheduler's order ",
+      "live": "docs/verification/w-logo-m-run.txt",
+      "unit": "W-LOGO-M",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "LOGO-AR",
       "journey": "logo",
       "step": "client lines in Arabic",
       "code": [
-        "packages/contract/src/marketing-client-arabic.ts:",
-        "marketingClientLine"
+        "packages/contract/src/marketing-client-arabic.ts:marketi",
+        "ngClientLine"
       ],
       "test": "tools/arabic-gate.test.mjs:the strings of a messages key",
       "live": null,

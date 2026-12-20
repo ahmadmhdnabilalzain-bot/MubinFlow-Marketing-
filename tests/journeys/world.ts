@@ -8,7 +8,7 @@ import { workRound } from "../../packages/queue/src";
 import {
   hostServices, machinesOf, orderStarter, wiringOf,
 } from "../../packages/host-prod/src";
-import { FULL, freshDb, host } from "../../packages/host-prod/tests/kit";
+import { FULL, freshDb, hand, host } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { pgRecords } from "../../packages/host-prod/src/kv";
@@ -36,7 +36,8 @@ export async function world(o: { social?: boolean } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const db = await freshDb();
-  const h = await host(db, { http: { stripe: stripeHttp } }, {
+  const clock = hand();
+  const h = await host(db, { http: { stripe: stripeHttp }, now: clock }, {
     secrets: { ...FULL.secrets, "stripe-hook": "HOOK" },
     vendors: { stripe: { on: true, keySecret: "stripe-key",
       webhookSecret: "stripe-hook" } } });
@@ -50,7 +51,7 @@ export async function world(o: { social?: boolean } = {}) {
   const round = () => workRound({ db, now: h.time.ms,
     handlers: h.queue.handlers, id: "w", slots: 1,
     settings: h.queue.settings });
-  return { db, h, s, round, ordersDir, wiring };
+  return { db, h, s, round, ordersDir, wiring, clock };
 }
 export type World = Awaited<ReturnType<typeof world>>;
 

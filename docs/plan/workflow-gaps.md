@@ -3,7 +3,7 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 43 open, 63 proven.
+All journeys: 35 open, 71 proven.
 
 ## Website (website): 7 open, 12 proven
 
@@ -128,7 +128,7 @@ All journeys: 43 open, 63 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Logo, cards, signatures, stamps (logo): 11 open, 6 proven
+## Logo, cards, signatures, stamps (logo): 3 open, 14 proven
 
 - **LOGO-01** sign-up: proven, unit W-Z3
   - code:
@@ -158,18 +158,16 @@ All journeys: 43 open, 63 proven.
   - test: packages/signup/tests/pay-first.test.ts:an event with a wrong
     signature pays nothing
   - live: docs/verification/w-z-journeys.txt
-- **LOGO-06** concepts at once after payment: open, unit W-N2
-  - code: org/logo-package.json:steps
-  - test: packages/signup/tests/parts.test.ts:refuses a service the agency
-    does not offer
-  - gap: no order machine exists for the logo service: nothing takes a paid
-    order to a first set of concepts org/logo-package.json lists steps (logo,
-    business-cards, signature, stamp) with no code that runs them as an order
-- **LOGO-07** the 5-minute pick lock: open, unit W-N2
-  - code: tools/lib/pick-lock.mjs:takeLockedPick
-  - test: tools/pick-lock.test.mjs:the order waits for the lock; then the
-    pick joins it
-  - gap: the lock is built for website concepts; no logo pick uses it
+- **LOGO-06** concepts at once after payment: proven, unit W-LOGO-M
+  - code: packages/host-prod/src/logo-wiring.ts:logoWiring
+  - test: tests/journeys/order-steps.test.ts:a machine takes the paid order
+    to its first 
+  - live: docs/verification/w-logo-m-run.txt
+- **LOGO-07** the 5-minute pick lock: proven, unit W-LOGO-M
+  - code: packages/worker-service/src/logo-acts.ts:logoAct
+  - test: tests/journeys/order-steps.test.ts:the client may change the pick
+    for 5 minutes
+  - live: docs/verification/w-logo-m-run.txt
 - **LOGO-08** making: logo, cards, signatures: proven, unit w-card-redesign
   - code: packages/business-kit/src/index.ts:buildBusinessKit
   - test: packages/business-kit/tests/kit.test.ts:makes every item in both
@@ -181,27 +179,26 @@ All journeys: 43 open, 63 proven.
     reasons, then approves
   - gap: held (4sm): no logo step asks the senior seat; the approval matrix
     names the seat, nothing calls it for a logo
-- **LOGO-10** previews by email: open, unit W-N2
-  - code: packages/worker-service/src/client-messages.ts:queueClientMessage
-  - test: packages/signup/tests/parts.test.ts:finishes only with the proof
-    that proved the address
-  - gap: no step mails logo concepts or card drafts with a preview link
-- **LOGO-11** 48 h reminder and auto-approval: open, unit W-N2
-  - code: packages/worker-service/src/social-order-rules.ts:silenceApproves
-  - test: packages/signup/tests/parts.test.ts:finishes only with the proof
-    that proved the address
-  - gap: no logo piece waits for approval in any machine
-- **LOGO-12** one free revision: open, unit W-N2
-  - code: packages/engine/src/marketing/revisions.ts:decideRevision
-  - test: packages/engine/tests/marketing/revisions.test.ts:4ry: one free
-    revision per piece
-  - gap: the rule exists for pieces; no logo step applies it
-- **LOGO-13** delivery and the zip with guides: open, unit W-N2
-  - code: packages/business-kit/src/index.ts:writeBusinessKit
-  - test: packages/business-kit/tests/kit-writers.test.ts:
-  - gap: the kit builder writes cards and signatures, but nothing zips them
-    for the client with the guides the stamp (org/logo-package.json) has no
-    builder: the business kit makes no stamp file
+- **LOGO-10** previews by email: proven, unit W-LOGO-M
+  - code: packages/worker-service/src/logo-client.ts:logoClientSteps
+  - test: tests/journeys/order-steps.test.ts:a preview is mailed at once,
+    its link opens 
+  - live: docs/verification/w-logo-m-run.txt
+- **LOGO-11** 48 h reminder and auto-approval: proven, unit W-LOGO-M
+  - code: packages/worker-service/src/logo-client.ts:watchReview
+  - test: tests/journeys/order-steps.test.ts:LOGO-11: one reminder at 24 h,
+    silence approves at 48 h
+  - live: docs/verification/w-logo-m-run.txt
+- **LOGO-12** one free revision: proven, unit W-LOGO-M
+  - code: packages/worker-service/src/logo-acts.ts:logoAct
+  - test: tests/journeys/order-steps.test.ts:LOGO-12: one free change for
+    each piece, by decideRevision
+  - live: docs/verification/w-logo-m-run.txt
+- **LOGO-13** delivery and the zip with guides: proven, unit W-LOGO-M
+  - code: packages/worker-service/src/logo-standin.ts:deliveryZip
+  - test: packages/worker-service/tests/logo-standin.test.ts:labels every
+    concept and file as a stand-in and zips the guides
+  - live: docs/verification/w-logo-m-run.txt
 - **LOGO-14** after-sale and support: proven, unit w-s-support
   - code:
     packages/marketing/src/marketing/services/support-answer.ts:marketingAnswe
@@ -209,20 +206,14 @@ All journeys: 43 open, 63 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **LOGO-15** 7-day silence: ask the exact issue: open, unit W-N2
-  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
-  - test: packages/site-deploy/tests/order-rules-all.test.ts:asks once after
-    the last round with no approval
-  - gap: the rules read every watch joined through RunnerWiring.watches
-    (tested); this service has no machine yet, so it adds its watch when the
-    machine lands
-- **LOGO-16** 24-hour reminders and the 30-day close: open, unit W-N2
-  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
-  - test: packages/site-deploy/tests/order-rules-all.test.ts:reminds a
-    social and a search order, and the website's
-  - gap: the rules read every watch joined through RunnerWiring.watches
-    (tested); this service has no machine yet, so it adds its watch when the
-    machine lands
+- **LOGO-15** 7-day silence: ask the exact issue: proven, unit W-LOGO-M
+  - code: packages/host-prod/src/order-watch.ts:logoWatch
+  - test: tests/journeys/order-steps.test.ts:the scheduler's order 
+  - live: docs/verification/w-logo-m-run.txt
+- **LOGO-16** 24-hour reminders and the 30-day close: proven, unit W-LOGO-M
+  - code: packages/host-prod/src/order-watch.ts:logoWatch
+  - test: tests/journeys/order-steps.test.ts:the scheduler's order 
+  - live: docs/verification/w-logo-m-run.txt
 - **LOGO-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
@@ -656,7 +647,6 @@ All journeys: 43 open, 63 proven.
 
 ## Open rows by owning unit
 
-- W-N2: 8
 - W-J2: 8
 - W-M2: 6
 - W-F2: 5

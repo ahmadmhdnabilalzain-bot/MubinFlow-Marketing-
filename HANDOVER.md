@@ -31,6 +31,25 @@
   provider, VAPID, phone tool, prices. Brief v8 is signed by the
   owner at `/sign/orders/mubinflow-ae-site`; nobody types his word.
 
+## Logo order machine (W-LOGO-M, 20 December 2026, `claude/w-logo-m`)
+
+- Joined through `RunnerWiring.logo` (`packages/host-prod/src/
+  logo-wiring.ts`); the verified payment alone pays it (`markLogoPaid`
+  over `paymentRecord`). Events and files are service records
+  (`logo-store.ts`); client moves go through `logoAct` (pick with its
+  5-minute lock, more, feedback, one free change per piece by
+  `decideRevision`, accept). Mails, 24 h reminder, 48 h silence (never
+  for a regulated client) and delivery are `logo-client.ts`.
+- Makers are labelled stand-ins (`logo-standin.ts`): no picture, no
+  model call, USD 0; the approval seat says "ready to judge". The zip
+  carries the registrar and host guides and the stamp files
+  (`logo-stamp.ts`). Live run: `docs/verification/w-logo-m-run.txt`.
+- Gaps: nothing writes `client-regulated` yet (absent means regulated,
+  so silence never approves); the app's download page reads
+  `social-delivery`, not `logo-delivery`; the real makers
+  (`tools/lib/logo-run.mjs`) replace the stand-ins when the pause lifts;
+  LOGO-09 (judging held) and LOGO-AR (gate) stay open.
+
 ## Approvals by seat (4rd; 20 December 2026, worker `claude/w-p-approvals`)
 
 - Matrix: `org/approvals.json`. 10 matters (creative, copy, arabic,
