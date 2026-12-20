@@ -799,6 +799,28 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/depth-relight:
+    dependencies:
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../image-effects
+      '@payroll/marketing-media-gen':
+        specifier: workspace:*
+        version: link:../media-gen
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/domain-connect:
     dependencies:
       '@payroll/contract':
