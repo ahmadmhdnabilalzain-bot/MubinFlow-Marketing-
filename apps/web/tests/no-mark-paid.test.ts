@@ -30,15 +30,33 @@ const ALLOWED = new Set([
   // called only after the signature check) on its order file
   "packages/host-prod/src/runner-orders.ts",
 ]); // a provider charge that succeeded
-const WRITES = /state:\s*["']paid["']|markPaid|markedBy|paid:\s*true\b/;
+const WRITES = /state:\s*["']paid["']|markPaid|markedBy/;
+// `paid: true` writes only as a record built into a binding or handed
+// to a store; a type declaration or a view of it only names the state.
+const TYPE_DECL = /(?:export\s+)?type\s+\w+\s*=\s*\{[^}]*\}/g;
+const RECORD = /(?:=|\.(?:put|set)\([^)]*,)\s*\{[^{}]*\bpaid:\s*true\b/;
+export const writesPaid = (src: string): boolean =>
+  WRITES.test(src) || RECORD.test(src.replace(TYPE_DECL, ""));
 
 describe("4qx: no code path marks an order paid except the verified "
   + "Stripe event", () => {
   it("no file outside the allowed four writes the paid state", () => {
     const hits = product.filter((f) => !ALLOWED.has(rel(f)))
       .filter((f) => !rel(f).startsWith("packages/delivery-profiles/"))
-      .filter((f) => WRITES.test(readFileSync(f, "utf8"))).map(rel);
+      .filter((f) => writesPaid(readFileSync(f, "utf8"))).map(rel);
     expect(hits).toEqual([]);
+  });
+  it("the match flags a real write and spares a read", () => {
+    expect(writesPaid('const rec = { paid: true, paidAt: at };')).toBe(true);
+    expect(writesPaid('await put(C, k, { paid: true, paidAt })')).toBe(false);
+    expect(writesPaid('await e.records.put(C, k, { paid: true })'))
+      .toBe(true);
+    expect(writesPaid('const o = { ...x, state: "paid" };')).toBe(true);
+    expect(writesPaid("markPaid(order)")).toBe(true);
+    expect(writesPaid("type R = { paid: true; paidAt: string };"))
+      .toBe(false);
+    expect(writesPaid("out.push({ order, paid: true, waiting });"))
+      .toBe(false);
   });
   it("the manual paths are gone", () => {
     expect(existsSync(join(ROOT,

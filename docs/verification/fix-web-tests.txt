@@ -1,0 +1,34 @@
+fix-web-tests, branch claude/fix-web-tests
+Run: apps/web, npx vitest run tests/{client-numbers,message-keys,
+no-mark-paid}*.test.ts
+
+Before (on origin/claude/magical-wright-yhgtbn):
+  3 files, 107 tests: 106 pass, 1 fail (no-mark-paid "allowed four").
+Item 1 (client-numbers) and item 2 (message-keys): already pass on this
+  branch; the study page has no toFixed and uses
+  generateMetadata = pageTitle("clientStudy"). Nothing to change.
+
+Item 3 found (the test flagged three files):
+  - packages/worker-service/src/ads-core.ts: NAMES the state only
+    (line 26 a type, line 116 a read-model fact). Not a writer. The
+    match is now precise and no longer flags it.
+  - packages/worker-service/src/ads-order.ts:34 (openAdsOrder): REALLY
+    WRITES the paid record (ORDERS put, line 36). No product caller
+    outside index.ts re-export. Reported to the lead; allow-list not
+    widened. Out of scope (worker-service).
+  - packages/site-shop/src/orders.ts:59 (confirmPayment): REALLY
+    WRITES state "paid" from the pay door's status. Not named in the
+    brief; reported, allow-list not widened.
+
+Change: tests/no-mark-paid.test.ts: `paid: true` counts as a write only
+  as a record bound with = or handed to .put/.set; type declarations and
+  views are spared. New test: a real write in a new file is still
+  caught (and a type or read-model line is not).
+
+After: 4 tests in the file; 3 pass, 1 fails, correctly, on the two real
+  writers above (ads-order.ts, site-shop orders.ts). The lead decides.
+Other checks: check-lines ok. tsc --noEmit and the rest of apps/web
+  vitest cannot run clean in this container: workspace packages
+  (@payroll/*, next-intl) are not linked (npm install added 48
+  packages); unrelated to these files. Full apps/web run: 82 files fail
+  to import for that reason, before and after alike.
