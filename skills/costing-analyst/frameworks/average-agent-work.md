@@ -31,7 +31,7 @@ Section D of `docs/plan/quote-flow-design.md` (the counted runs of
   film 2.18 (73 calls). A static post takes the carousel's;
   a motion or cinematic reel takes the film's [judgment].
 - **After acceptance, a piece**: carousel 0.59 (25 calls), film 1.47
-  (56 calls): finishing, passes, QC, scheduling. A post takes the
+  (56 calls): finishing, passes, QC and the last steps. A post takes the
   carousel's. Not batched.
 
 ## Batching, assumed [estimate, to be replaced by the first

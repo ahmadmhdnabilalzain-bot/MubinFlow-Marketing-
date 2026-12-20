@@ -30,8 +30,9 @@ a service without a full-scope cost section fails `tools/prices.test.mjs`.
   client's, never here (4hn).
 
 ## Unit runs (Fable USD; tokens in / out)
-- Analyst, report 0.618 (72,544 / 944); social manager, schedule 0.453
-  (52,920 / 753); calendar 0.847 (97,763 / 1,626).
+- Analyst, report 0.618 (72,544 / 944).
+- Social manager, schedule 0.453 (52,920 / 753); calendar 0.847
+  (97,763 / 1,626).
 - Copywriter, captions 0.863 (96,962 / 2,192); scripts and articles
   1.067 (122,436 / 2,192); Arabic editor 0.361 (42,258 / 578);
   Gulf reader 0.448 (53,145 / 578).

@@ -691,7 +691,7 @@
   },
   "logo-and-identity/review-bar": {
    "files": 207,
-   "bytes": 1174257
+   "bytes": 1173177
   },
   "social-content/review-bar": {
    "files": 233,
@@ -719,27 +719,27 @@
   },
   "website/craft": {
    "files": 1681,
-   "bytes": 11022211
+   "bytes": 11018213
   },
   "logo-and-identity/craft": {
    "files": 885,
-   "bytes": 6106138
+   "bytes": 6101671
   },
   "social-content/craft": {
    "files": 1574,
-   "bytes": 10390284
+   "bytes": 10386957
   },
   "seo-geo/craft": {
    "files": 946,
-   "bytes": 6592704
+   "bytes": 6588706
   },
   "social-campaigns/craft": {
    "files": 1659,
-   "bytes": 10977019
+   "bytes": 10976339
   },
   "ugc-photo-video/craft": {
    "files": 1503,
-   "bytes": 10145028
+   "bytes": 10141030
   },
   "website/taste": {
    "files": 93,
@@ -19425,7 +19425,7 @@
      "You are the agency's costing desk. You report t...",
      "ebc8ab30b6c5bcad",
      "craft",
-     14258
+     14052
     ],
     "checklists": {
      "cost-sheet-checks.md": [
@@ -19533,9 +19533,9 @@
      "average-agent-work.md": [
       "Agent work, stored figures",
       "Read 2026-12-14. Use for part one of a quote",
-      "6dd71db8e1bd4c30",
+      "e28c109a2cf57514",
       "craft",
-      3726
+      3733
      ],
      "client-price-and-vat.md": [
       "What the client is charged: tiers and month, no...",
@@ -19570,7 +19570,7 @@
       "Use to turn a post type into calls. A post is o...",
       "91a0591be658276f",
       "craft",
-      3673
+      3365
      ],
      "discount-ladder.md": [
       "Discounts, ladders by cost and disguised discounts",
@@ -19680,16 +19680,16 @@
      "service-costs-2.md": [
       "Service costs, part 2",
       "Sections 4 to 6b of [service costs](service-cos...",
-      "d0d7473db54e4324",
+      "1ab23081fc9593aa",
       "craft",
-      11535
+      8741
      ],
      "service-costs.md": [
       "Service costs, full scope, dearest model",
       "Use when a service other than the two social pa...",
-      "e106e354e9802492",
+      "f4ca3a5b3eeec934",
       "craft",
-      14973
+      14369
      ],
      "service-route-lines.md": [
       "Service route lines",
@@ -19724,7 +19724,7 @@
       "Use to size Claude cost for each agent run. Tok...",
       "8978aa053476a25b",
       "craft",
-      7633
+      7560
      ],
      "two-part-costing.md": [
       "Two-part costing",
@@ -33160,9 +33160,9 @@
      "access-management.md": [
       "Access management",
       "Verified: 2026-12-06",
-      "18b49e3a57e08c29",
+      "d9d882794b90a84e",
       "craft",
-      7614
+      7610
      ],
      "ad-account-risk.md": [
       "Ad account and page risk",
@@ -33506,23 +33506,23 @@
      "cost-per-piece-and-messages.md": [
       "Cost per approved piece, and WhatsApp message cost",
       "what output costs; a WhatsApp programme starts...",
-      "9459442e77b85317",
+      "27cb7736648d6721",
       "craft",
-      3323
+      3309
      ],
      "hiring-onboarding.md": [
       "Hiring and onboarding support",
       "above 80 per cent for six weeks [judgment]); a...",
-      "4662e9c62a341ebd",
+      "5b62173e86f4741f",
       "craft",
-      8053
+      8050
      ],
      "incident-response.md": [
       "Incident response",
       "suspended; a suspected data incident (wrong rec...",
-      "05b9efade09f34c5",
+      "89332e5a082a2a11",
       "craft",
-      13058
+      13059
      ],
      "meeting-retro.md": [
       "Playbook: chair a retrospective",
@@ -33548,9 +33548,9 @@
      "retention-schedule.md": [
       "Retention schedule for client data and files",
       "Verified: 2026-12-11",
-      "27ab256e8849fd1f",
+      "1948b07cb25d5fcd",
       "craft",
-      5512
+      5510
      ],
      "reviews-in-the-room.md": [
       "Leadership and client reviews in the room",

@@ -48,14 +48,13 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
   (USD 242.93), mix AED 325. No margin or half-price flag is worked
   until the owner sets a price. Set-up once (4 + 5): Fable AED 63, mix
   AED 16; no set-up fee is named, so it is the agency's [judgment]. It
-  makes no organic posts: those are the content creation and scheduling
-  service.
+  makes no organic posts: those are the content service's (4un).
 - Files: ppc-specialist playbooks `optimisation`, `testing`, `tracking-check`,
   `meta-campaign-build`, `tiktok-campaign-build`, `google-ads-build`,
   `paid-media-plan`. All run counts [estimate].
 
 ## 5. Community management, comments and DMs daily
-Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
+Monthly, community (task: agent, model, runs x Fable unit; * is quality-gated):
 - Shift triage, daily, 30 days: community S, 30 x 0.453 = 13.59
 - English reply drafts, daily*: community S, 30 x 0.300 = 9.00
 - Gulf Arabic reply drafts, daily*: arabic editor S, 30 x 0.361 = 10.83
@@ -71,7 +70,7 @@ Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
   then USD 1 per 10,000 [S14624]; worst case 1,000 replies for this
   client, all billed: USD 0.10
 - Monthly Claude with rework: Fable 63.95; mix 15.99; fees 0.10.
-One-off (task: agent, model, runs x Fable unit; * is quality-gated):
+One-off, community (task: agent, model, runs x Fable unit; * is quality-gated):
 - Community rules and reply sets*: community S, 3 x 0.863 = 2.59
 - Arabic edit of reply sets*: arabic editor S, 2 x 0.361 = 0.72
 - Filter test and set-up*: quality rev. S, 1 x 0.498 = 0.50
