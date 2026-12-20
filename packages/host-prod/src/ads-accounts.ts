@@ -81,6 +81,11 @@ export function adsAccountsPort(d: AdsAccountsDeps): AdsAccountsPort & {
   };
 }
 
+/** Where the platform sends the client back to: the app's own origin
+ * (a path or a trailing slash on the configured address is dropped). */
+export const adsReturnUrl = (origin: string) =>
+  `${new URL(origin).origin}/client/connect/zernio/return`;
+
 /** The door over a running host: the host's own Zernio key from the
  * vault, the form record from the database, the client's profile (made
  * once; a second call finds it). Off, with the reason, when the
@@ -99,6 +104,6 @@ Promise<ReturnType<typeof adsAccountsPort> | { off: string }> {
   return adsAccountsPort({ zernio, form: (order) => forms.read(order),
     profileOf: (client, order) => zernio.createProfile({ name: client,
       externalId: `${client}/${order}` }),
-    redirectUrl: () => `${origin}/client/connect/zernio/return`,
+    redirectUrl: () => adsReturnUrl(origin),
     agencyAccountIds: z.agencyAccountIds });
 }

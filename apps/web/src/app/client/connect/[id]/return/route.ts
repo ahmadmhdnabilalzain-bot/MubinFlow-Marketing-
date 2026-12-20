@@ -10,10 +10,19 @@ import {
 import { setupOf } from "../../../../../server/data/mine-setup";
 
 const SETUP = "/client/setup?step=platforms";
+/** The id the ads connect's return address carries (host-prod). */
+const ADS_RETURN = "zernio";
 
 export async function GET(req: NextRequest,
   { params }: { params: Promise<{ id: string }> }) {
   const id = (await params).id;
+  // an ads account is linked on Zernio's own page; the client comes back
+  // here only to be sent on (the order's next tick reads the account)
+  if (id === ADS_RETURN) {
+    await requireClientPerson();
+    return NextResponse.redirect(new URL(withBase(`${SETUP}&r=ok`),
+      req.url), 303);
+  }
   const platform = platformParam(req.cookies.get(CONNECT_COOKIE)?.value
     ?? id);
   const k = await kit();

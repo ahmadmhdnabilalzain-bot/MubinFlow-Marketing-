@@ -72,8 +72,11 @@ export function makePlan(order: string, form: MarketingAdsForm,
   linked: AdsLinked[], startDate: string): AdsPlan {
   const n = form.platforms.length;
   const share = Math.floor(form.adBudget.monthlyAed / n);
-  const platforms = form.platforms.map((t, i) => {
-    const mine = share + (i === 0 ? form.adBudget.monthlyAed - share * n : 0);
+  const shares = form.platforms.map((t, i) => ({ t, mine: share
+    + (i === 0 ? form.adBudget.monthlyAed - share * n : 0) }));
+  // a platform whose share is zero dirhams is left out: a campaign with
+  // a daily limit and no total is a budget nobody approved
+  const platforms = shares.filter((x) => x.mine > 0).map(({ t, mine }) => {
     const days = Math.min(PLAN_DAYS, mine);
     const dailyAed = Math.max(1, Math.floor(mine / PLAN_DAYS));
     const acc = linked.find((a) => a.platform === t.platform);
