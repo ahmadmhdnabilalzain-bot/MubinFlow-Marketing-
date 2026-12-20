@@ -51,8 +51,26 @@ export function briefProblems(text) {
   if (!/report|send_message/i.test(text)) out.push('no report target');
   return out;
 }
-const briefs = () => fs.readdirSync(path.join(ROOT, 'docs/briefs'))
-  .filter((n) => n.endsWith('.md'));
+// Only the files of the folder are briefs: a subfolder such as
+// attachments/ holds material for a brief, not a brief.
+export const briefFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true })
+  .filter((e) => e.isFile() && e.name.endsWith('.md')).map((e) => e.name);
+const briefs = () => briefFiles(path.join(ROOT, 'docs/briefs'));
+
+test('1a: attachments are not briefs; a real brief missing a part fails',
+  () => {
+    const dir = tmp();
+    fs.mkdirSync(path.join(dir, 'attachments'));
+    fs.writeFileSync(path.join(dir, 'attachments', 'note.md'), 'no role\n');
+    fs.writeFileSync(path.join(dir, 'good.md'),
+      'ROLE: WORKER\nBranch x. Report to lead.\n');
+    fs.writeFileSync(path.join(dir, 'bad.md'),
+      'ROLE: WORKER\nBranch x. Nothing else.\n');
+    assert.deepEqual(briefFiles(dir).sort(), ['bad.md', 'good.md']);
+    const bad = briefFiles(dir).filter((n) => briefProblems(
+      fs.readFileSync(path.join(dir, n), 'utf8')).length > 0);
+    assert.deepEqual(bad, ['bad.md']);
+  });
 
 test('1a: a brief lacking ROLE, branch or report target fails', () => {
   const ok = 'ROLE: WORKER\nBranch x. Report to lead.';
