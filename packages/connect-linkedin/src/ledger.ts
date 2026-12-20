@@ -82,6 +82,8 @@ export type Steps = {
 };
 
 type Result = MarketingAnswer<Record<string, unknown>, Code>;
+/** The shape each running call was started with. */
+const shapes = new WeakMap<Promise<unknown>, string>();
 /** Refusals that left the platform untouched, or whose outcome is not
  * known (no answer): a repeat with the key may try again. An answer
  * of LinkedIn's own ("LinkedIn said:") is final. */
@@ -97,13 +99,16 @@ const repeatable = (r: { code: Code; message: string }) =>
 export async function once(ctx: LiCtx, client: string, key: string,
   op: string, input: unknown, act: (s: Steps) => Promise<Result>):
   Promise<Result & { replayed?: boolean }> {
-  const id = `${client}\n${key}`;
+  const id = `${client}\n${key}`, shape = shapeOf(op, input);
   const running = ctx.flying.get(id);
   if (running) {
+    if (shapes.get(running) !== shape) return marketingRefuse(
+      "idempotency-conflict", "that key was used for something else");
     const r = await running as Result;
     return r.ok ? { ...r, replayed: true } : r;
   }
   const job = run(ctx, client, key, op, input, act);
+  shapes.set(job, shape);
   ctx.flying.set(id, job);
   try { return await job; } finally { ctx.flying.delete(id); }
 }
