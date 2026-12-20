@@ -13,7 +13,8 @@ native-N.png and motion-N.png: made files, not judged).
 
 Before: both test files fail on the base (module ../src/web-b/keys not
 found, 9 browser tests skipped). After: 16 of 16 and 9 of 9 pass; whole
-package 34 files pass, 1 skipped (as on the base), 386 tests pass; tsc
+package 34 files pass, 1 file skipped (not one of mine; not checked
+against the base), 386 tests pass; tsc
 --noEmit passes (both configs); check-lines and pool ingest-check pass.
 
 1. A group has many tracks of three or more stops: one track is refused
