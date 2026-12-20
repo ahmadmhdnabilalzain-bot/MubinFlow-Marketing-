@@ -1,0 +1,17 @@
+LEDGER 4kg live run, rv-ads-commerce: catalogue step of the ads order
+Run: npx tsx proof.mts (packages/worker-service; the real order machine and catalogue step; recorded shop feed and recorded catalogue door (4uo), no network, no model)
+shop feed: 8 products
+h00 before the budget is approved -> [{"job":"ads-commerce:o1","slot":"the budget is not approved yet","state":"held"}] door calls: 0
+h01 creatives approved, money not yet -> [{"job":"ads-commerce:o1","slot":"the budget is not approved yet","state":"held"}] door calls: 0
+h03 client signed in and approved AED 3000
+h04 catalogue step -> [{"job":"ads-commerce:o1","slot":"catalogue","state":"done"}]
+h05 again (idempotent) -> [{"job":"ads-commerce:o1","slot":"catalogue","state":"done"}] door calls: 2
+PLAN o1-plan1-cat-meta meta status=paused AED 25/day x 30 days = 750; items: Date and tahini loaf | Za'atar manakish box of six | Saffron cardamom cake
+PLAN o1-plan1-cat-tiktok tiktok status=paused AED 25/day x 30 days = 750; items: Date and tahini loaf | Za'atar manakish box of six | Saffron cardamom cake
+left out: [{"id":"gid://shop/Product/4","why":"no-price"},{"id":"gid://shop/Product/5","why":"no-price"},{"id":"gid://shop/Product/6","why":"not-aed"},{"id":"gid://shop/Product/7","why":"sold-out"},{"id":"gid://shop/Product/8","why":"no-picture"}]
+row left for the other ads: {"meta":{"dailyAed":25,"totalAed":750},"tiktok":{"dailyAed":25,"totalAed":750}}
+catalogue total AED 1500 <= approved AED 3000: true
+plan holds a price/currency field: false
+campaign starts by the catalogue step: start:meta,start:tiktok (the machine's own launch only)
+CLIENT EN: Your shop's products are ready as a catalogue ad, built and paused: 3 products are in it, 5 left out because the shop gives no usable price, picture or stock for them. It uses AED 1500 of the AED 3000 you approved, never more, and it stays paused until you ask us to start it.
+CLIENT AR: منتجات متجركم جاهزة كإعلان كتالوج، مبني ومتوقف. عدد المنتجات فيه: 3، وتركنا 5 خارجه لأن المتجر لا يعطي لها سعراً أو صورة أو مخزوناً صالحاً. يستعمل 1500 درهماً من الـ 3000 درهماً التي وافقتم عليها دون زيادة، ويبقى متوقفاً إلى أن تطلبوا منا بدأه.
