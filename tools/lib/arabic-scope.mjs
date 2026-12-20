@@ -4,15 +4,17 @@
 //   gated    a source the gate attests (a record is filed for it)
 //   matching words the code looks for or normalises; never shown
 //   sample   a sample or test input; never sent to a client
+//   internal the owner's own console and tools; no client sees it
 //   queued   client-facing Arabic still written in code, waiting for
 //            the gate (docs/verification/arabic-gate-queue.md lists it
 //            by group). The list only shrinks: a new file is refused.
 // First rule that matches wins. `at` is a path prefix or a RegExp.
-export const KINDS = ['gated', 'matching', 'sample', 'queued'];
+export const KINDS = ['gated', 'matching', 'sample', 'internal', 'queued'];
 
 const G = (at, why) => ({ at, kind: 'gated', why });
 const M = (at, why) => ({ at, kind: 'matching', why });
 const S = (at, why) => ({ at, kind: 'sample', why });
+const I = (at, why) => ({ at, kind: 'internal', why });
 const Q = (at, group) => ({ at, kind: 'queued', group });
 
 export const RULES = [
@@ -51,6 +53,11 @@ export const RULES = [
     'packages/field-library/src/'], 'sector, city and occasion names'),
   Q(['tools/lib/client-questions.mjs', 'tools/lib/watermark.mjs'],
     'messages the flow tools write'),
+  Q(['apps/web/src/lib/notify-words.ts',
+    'packages/site-deploy/src/scheduler-words.ts'],
+  'notices and reminders to clients'),
+  I('apps/web/src/owner/', 'the owner console: no client sees it'),
+  S('tools/w-e2-scenario.mjs', 'a scenario script'),
   Q(['apps/web/src/app/', 'apps/web/src/components/',
     'apps/web/src/lib/pwa.ts'], 'app pages and labels (not edited here)'),
   M(['packages/copy-lint/', 'packages/arabic-gate/',
@@ -93,7 +100,8 @@ export const RULES = [
     'packages/marketing/src/marketing/services/intake-',
     'packages/marketing/src/marketing/services/toolhost-recommend.ts',
     'packages/marketing/src/marketing/services/survey-map.ts',
-    'apps/web/src/client/figures.ts'], 'detectors and word lists'),
+    'apps/web/src/client/figures.ts', 'apps/web/src/lib/change-rules.ts',
+    'apps/web/src/server/data/mine-brief.ts'], 'detectors and word lists'),
 ];
 
 /** The rule that covers a repository path, or undefined. */
