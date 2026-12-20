@@ -1,0 +1,802 @@
+{
+  "category": "software-suite",
+  "studiedOn": "2026-12-20",
+  "anatomy": [
+    {
+      "wrap": [
+        "eyebrow (optional, up to 5 words, names the suite or ",
+        "category)"
+      ]
+    },
+    "headline (short and plain)",
+    {
+      "wrap": [
+        "lead (one or two sentences: who it is for, what ",
+        "changes)"
+      ]
+    },
+    "primary button (verb first)",
+    "secondary button",
+    "proof line (a number or a customer)",
+    "product visual"
+  ],
+  "patterns": [
+    {
+      "id": "category-in-plain-words",
+      "rule": {
+        "wrap": [
+          "Say what the company is in plain category words: ",
+          "CRM, platform, operating system, suite, apps. The ",
+          "title line or headline carries it."
+        ]
+      },
+      "sites": [
+        "salesforce.com",
+        "hubspot.com",
+        "zoho.com",
+        "odoo.com"
+      ],
+      "evidence": [
+        {
+          "site": "salesforce.com",
+          "quote": "The #1 AI CRM"
+        },
+        {
+          "site": "hubspot.com",
+          "quote": "all on one platform"
+        },
+        {
+          "site": "zoho.com",
+          "quote": "Cloud Software Suite for Businesses"
+        },
+        {
+          "site": "odoo.com",
+          "quote": "Open Source ERP and CRM"
+        }
+      ]
+    },
+    {
+      "id": "outcome-not-process",
+      "rule": {
+        "wrap": [
+          "The headline promises what the buyer gets or does, ",
+          "never how the company works inside."
+        ]
+      },
+      "sites": [
+        "hubspot.com",
+        "servicenow.com",
+        "apple.com"
+      ],
+      "evidence": [
+        {
+          "site": "hubspot.com",
+          "quote": "Build demand, win deals, and delight customers"
+        },
+        {
+          "site": "servicenow.com",
+          "quote": "Put AI to Work"
+        },
+        {
+          "site": "apple.com",
+          "quote": "Last-minute gifts they’ll love."
+        }
+      ]
+    },
+    {
+      "id": "lead-names-who-and-what",
+      "rule": {
+        "wrap": [
+          "The lead is one or two sentences that name the buyer ",
+          "(your teams, your business) and the change they get."
+        ]
+      },
+      "sites": [
+        "salesforce.com",
+        "hubspot.com",
+        "atlassian.com",
+        "zoho.com"
+      ],
+      "evidence": [
+        {
+          "site": "salesforce.com",
+          "quote": {
+            "wrap": [
+              "every customer interaction reflects your business at ",
+              "its best"
+            ]
+          }
+        },
+        {
+          "site": "hubspot.com",
+          "quote": "so your teams and AI always know what customers need"
+        },
+        {
+          "site": "atlassian.com",
+          "quote": {
+            "wrap": [
+              "Give your teams and AI agents the shared context ",
+              "they need"
+            ]
+          }
+        },
+        {
+          "site": "zoho.com",
+          "quote": "Run your entire business on Zoho"
+        }
+      ]
+    },
+    {
+      "id": "speak-to-you",
+      "rule": {
+        "wrap": [
+          "Address the buyer directly: you, your team, your ",
+          "business."
+        ]
+      },
+      "sites": [
+        "salesforce.com",
+        "hubspot.com",
+        "atlassian.com",
+        "odoo.com"
+      ],
+      "evidence": [
+        {
+          "site": "salesforce.com",
+          "quote": "Your agents, your team, your data"
+        },
+        {
+          "site": "hubspot.com",
+          "quote": "your customer data"
+        },
+        {
+          "site": "atlassian.com",
+          "quote": "Give your teams"
+        },
+        {
+          "site": "odoo.com",
+          "quote": "at your disposal"
+        }
+      ]
+    },
+    {
+      "id": "one-suite-many-functions",
+      "rule": {
+        "wrap": [
+          "Show many products as one suite: one name, one ",
+          "number, and the functions named in a line."
+        ]
+      },
+      "sites": [
+        "zoho.com",
+        "sap.com",
+        "hubspot.com",
+        "odoo.com"
+      ],
+      "evidence": [
+        {
+          "site": "zoho.com",
+          "quote": "50+ applications"
+        },
+        {
+          "site": "sap.com",
+          "quote": "finance, supply chain, HR, and more"
+        },
+        {
+          "site": "hubspot.com",
+          "quote": "marketing, sales, and service"
+        },
+        {
+          "site": "odoo.com",
+          "quote": "vast collection of business apps"
+        }
+      ]
+    },
+    {
+      "id": "concrete-function-nouns",
+      "rule": {
+        "wrap": [
+          "Name real business functions (finance, supply chain, ",
+          "HR, sales, service) instead of abstract benefits."
+        ]
+      },
+      "sites": [
+        "sap.com",
+        "hubspot.com",
+        "zoho.com"
+      ],
+      "evidence": [
+        {
+          "site": "sap.com",
+          "quote": "finance, supply chain, HR"
+        },
+        {
+          "site": "hubspot.com",
+          "quote": "marketing, sales, and service"
+        },
+        {
+          "site": "zoho.com",
+          "quote": "operational needs"
+        }
+      ]
+    },
+    {
+      "id": "proof-is-a-number-or-customer",
+      "rule": {
+        "wrap": [
+          "Proof is a number, a customer count or a named ",
+          "customer, close to the first screen."
+        ]
+      },
+      "sites": [
+        "odoo.com",
+        "atlassian.com",
+        "hubspot.com",
+        "zoho.com"
+      ],
+      "evidence": [
+        {
+          "site": "odoo.com",
+          "quote": "Join 28 million happy users"
+        },
+        {
+          "site": "atlassian.com",
+          "quote": "44% better answer quality"
+        },
+        {
+          "site": "hubspot.com",
+          "quote": "129% more leads"
+        },
+        {
+          "site": "zoho.com",
+          "quote": "BRANDS THAT TRUST US"
+        }
+      ]
+    },
+    {
+      "id": "short-and-verb-led",
+      "rule": {
+        "wrap": [
+          "Headlines are short and active. Many open with a ",
+          "verb or are one sentence with a clear subject."
+        ]
+      },
+      "sites": [
+        "servicenow.com",
+        "atlassian.com",
+        "hubspot.com",
+        "sap.com",
+        "zoho.com"
+      ],
+      "evidence": [
+        {
+          "site": "servicenow.com",
+          "quote": "Put AI to Work"
+        },
+        {
+          "site": "atlassian.com",
+          "quote": "Discover the power of knowing"
+        },
+        {
+          "site": "hubspot.com",
+          "quote": "Build demand, win deals"
+        },
+        {
+          "site": "sap.com",
+          "quote": "SAP puts the Autonomous Enterprise to work"
+        },
+        {
+          "site": "zoho.com",
+          "quote": "The operating system for business"
+        }
+      ]
+    },
+    {
+      "id": "buttons-verb-first",
+      "rule": "Two buttons at most, two or three words, verb first.",
+      "sites": [
+        "microsoft.com",
+        "zoho.com",
+        "atlassian.com"
+      ],
+      "evidence": [
+        {
+          "site": "microsoft.com",
+          "quote": "Shop now"
+        },
+        {
+          "site": "zoho.com",
+          "quote": "TRY ZOHO ONE"
+        },
+        {
+          "site": "atlassian.com",
+          "quote": "Explore Teamwork Graph"
+        }
+      ]
+    }
+  ],
+  "never": [
+    {
+      "id": "process-words",
+      "rule": {
+        "wrap": [
+          "No process or status words in the headline: ",
+          "approved, in review, step one, live means live."
+        ]
+      },
+      "shownBy": [
+        "apple.com",
+        "microsoft.com",
+        "salesforce.com",
+        "sap.com",
+        "zoho.com",
+        "odoo.com",
+        "servicenow.com",
+        "atlassian.com",
+        "hubspot.com"
+      ]
+    },
+    {
+      "id": "inside-jokes",
+      "rule": {
+        "wrap": [
+          "No slogan that needs the company to explain it. A ",
+          "stranger must get it in one read."
+        ]
+      },
+      "shownBy": [
+        "apple.com",
+        "microsoft.com",
+        "salesforce.com",
+        "sap.com",
+        "zoho.com",
+        "odoo.com",
+        "servicenow.com",
+        "atlassian.com",
+        "hubspot.com"
+      ]
+    },
+    {
+      "id": "language-claims",
+      "rule": {
+        "wrap": [
+          "No claim about which languages the work is in. ",
+          "Leaders show it by being clear."
+        ]
+      },
+      "shownBy": [
+        "apple.com",
+        "microsoft.com",
+        "salesforce.com",
+        "sap.com",
+        "zoho.com",
+        "odoo.com",
+        "servicenow.com",
+        "atlassian.com",
+        "hubspot.com"
+      ]
+    },
+    {
+      "id": "compliance-claims",
+      "rule": {
+        "wrap": [
+          "No certification or compliance badge words in the ",
+          "first screen."
+        ]
+      },
+      "shownBy": [
+        "apple.com",
+        "microsoft.com",
+        "salesforce.com",
+        "sap.com",
+        "zoho.com",
+        "odoo.com",
+        "servicenow.com",
+        "atlassian.com",
+        "hubspot.com"
+      ]
+    },
+    {
+      "id": "coming-soon",
+      "rule": {
+        "wrap": [
+          "No \"coming soon\" or build status as the message. Say ",
+          "what the company does today."
+        ]
+      },
+      "shownBy": [
+        "apple.com",
+        "microsoft.com",
+        "salesforce.com",
+        "sap.com",
+        "zoho.com",
+        "odoo.com",
+        "servicenow.com",
+        "atlassian.com",
+        "hubspot.com"
+      ]
+    },
+    {
+      "id": "abstract-nouns-only",
+      "rule": {
+        "wrap": [
+          "No headline made only of abstract nouns. Name the ",
+          "category, the buyer or the outcome."
+        ]
+      },
+      "shownBy": [
+        "apple.com",
+        "microsoft.com",
+        "salesforce.com",
+        "sap.com",
+        "zoho.com",
+        "odoo.com",
+        "servicenow.com",
+        "atlassian.com",
+        "hubspot.com"
+      ]
+    }
+  ],
+  "sites": [
+    {
+      "site": "apple.com",
+      "url": "https://www.apple.com/",
+      "studiedOn": "2026-12-20",
+      "how": "web-read",
+      "title": "Apple",
+      "eyebrow": "",
+      "headline": "Last-minute gifts they’ll love.",
+      "lead": {
+        "wrap": [
+          "There’s still time to find something perfect this ",
+          "holiday."
+        ]
+      },
+      "primary": "",
+      "secondary": "",
+      "proof": "",
+      "nav": [],
+      "reviewed": {
+        "note": {
+          "wrap": [
+            "Seasonal promo on the day read. Below it, each ",
+            "product is a name plus one plain line, e.g. \"iPhone: ",
+            "Meet the most powerful iPhone lineup ever.\""
+          ]
+        },
+        "proof": ""
+      }
+    },
+    {
+      "site": "microsoft.com",
+      "url": "https://www.microsoft.com/",
+      "studiedOn": "2026-12-20",
+      "how": "web-read",
+      "title": {
+        "wrap": [
+          "Microsoft – AI, Cloud, Productivity, Computing, ",
+          "Gaming & Apps"
+        ]
+      },
+      "eyebrow": "days hours minutes seconds",
+      "headline": "Hi there, welcome to Microsoft",
+      "lead": {
+        "wrap": [
+          "Personal_Find what you need faster with AI-powered ",
+          "suggestions"
+        ]
+      },
+      "primary": "Shop now",
+      "secondary": "Get offer​",
+      "proof": {
+        "wrap": [
+          "Get powerful productivity apps with Copilot, ",
+          "advanced AI features, and cloud storage—all in one ",
+          "plan. For a limited time, start for 30% off your ",
+          "first month or year. Terms apply.​"
+        ]
+      },
+      "nav": [],
+      "reviewed": {
+        "note": {
+          "wrap": [
+            "A greeting plus holiday offers on the day read. The ",
+            "page title carries the category: AI, Cloud, ",
+            "Productivity, Computing, Gaming & Apps."
+          ]
+        },
+        "primary": "Shop now",
+        "secondary": "Get offer"
+      }
+    },
+    {
+      "site": "salesforce.com",
+      "url": "https://www.salesforce.com/",
+      "studiedOn": "2026-12-20",
+      "how": "web-read",
+      "title": "Salesforce: The #1 AI CRM",
+      "eyebrow": "",
+      "headline": "Get started with the #1 AI CRM",
+      "lead": {
+        "wrap": [
+          "Your agents, your team, your data — working together ",
+          "so every customer interaction reflects your business ",
+          "at its best."
+        ]
+      },
+      "primary": "",
+      "secondary": "",
+      "proof": "",
+      "nav": [],
+      "reviewed": {
+        "note": {
+          "wrap": [
+            "Title line: \"Salesforce: The #1 AI CRM\". Buttons ",
+            "were not in the reader output."
+          ]
+        },
+        "proof": {
+          "wrap": [
+            "Customers of every size, business, and industry ",
+            "succeed with Salesforce"
+          ]
+        }
+      }
+    },
+    {
+      "site": "sap.com",
+      "url": "https://www.sap.com/",
+      "studiedOn": "2026-12-20",
+      "how": "web-read",
+      "title": {
+        "wrap": [
+          "SAP Software Solutions | Business Applications and ",
+          "Technology"
+        ]
+      },
+      "eyebrow": "",
+      "headline": "SAP puts the Autonomous Enterprise to work",
+      "lead": {
+        "wrap": [
+          "Joule Work helps make the Autonomous Enterprise a ",
+          "reality across finance, supply chain, HR, and more ",
+          "by connecting your apps, data, and agents to help ",
+          "you find answers, execute workflows, and build ",
+          "solutions."
+        ]
+      },
+      "primary": "",
+      "secondary": "",
+      "proof": "",
+      "nav": [],
+      "reviewed": {
+        "note": "Buttons were not in the reader output.",
+        "proof": {
+          "wrap": [
+            "AI that's trusted by companies large and small ",
+            "around the globe"
+          ]
+        }
+      }
+    },
+    {
+      "site": "oracle.com",
+      "url": "https://www.oracle.com/",
+      "studiedOn": "2026-12-20",
+      "refused": true,
+      "reason": {
+        "wrap": [
+          "sign-in wall: the page answered 403; write \"not ",
+          "seen: behind a sign-in\" for this page"
+        ]
+      },
+      "replacedBy": "hubspot.com"
+    },
+    {
+      "site": "zoho.com",
+      "url": "https://www.zoho.com/",
+      "studiedOn": "2026-12-20",
+      "how": "web-read",
+      "title": "Zoho | Cloud Software Suite for Businesses",
+      "eyebrow": "All-in-one suite",
+      "headline": "Zoho One",
+      "lead": {
+        "wrap": [
+          "The operating system for business Run your entire ",
+          "business on Zoho—our unified platform with 50+ ",
+          "applications for all your operational needs."
+        ]
+      },
+      "primary": "TRY ZOHO ONE",
+      "secondary": "Learn more",
+      "proof": "",
+      "nav": [],
+      "reviewed": {
+        "headline": "The operating system for business",
+        "eyebrow": "All-in-one suite",
+        "lead": {
+          "wrap": [
+            "Run your entire business on Zoho—our unified ",
+            "platform with 50+ applications for all your ",
+            "operational needs."
+          ]
+        },
+        "primary": "TRY ZOHO ONE",
+        "secondary": "",
+        "proof": "BRANDS THAT TRUST US",
+        "note": {
+          "wrap": [
+            "Product name Zoho One sits under the eyebrow; the ",
+            "headline above is the hero line."
+          ]
+        }
+      }
+    },
+    {
+      "site": "odoo.com",
+      "url": "https://www.odoo.com/",
+      "studiedOn": "2026-12-20",
+      "how": "web-read",
+      "title": "Open Source ERP and CRM | Odoo",
+      "eyebrow": "",
+      "headline": "Level up your quality of work",
+      "lead": "",
+      "primary": "Compare Editions",
+      "secondary": "",
+      "proof": "Community: Open Source, 100% free.",
+      "nav": [],
+      "reviewed": {
+        "headline": {
+          "wrap": [
+            "Imagine a vast collection of business apps at your ",
+            "disposal."
+          ]
+        },
+        "lead": {
+          "wrap": [
+            "Got something to improve? There is an app for that. ",
+            "No complexity, no cost, just a one-click install."
+          ]
+        },
+        "primary": "",
+        "secondary": "",
+        "proof": {
+          "wrap": [
+            "Join 28 million happy users who grow their business ",
+            "with Odoo"
+          ]
+        },
+        "alsoSeen": "All your business on one platform.",
+        "note": "Two hero variants were seen on the day; both quoted."
+      }
+    },
+    {
+      "site": "servicenow.com",
+      "url": "https://www.servicenow.com/",
+      "studiedOn": "2026-12-20",
+      "how": "web-read",
+      "title": "ServiceNow - Put AI to Work",
+      "headline": "Put AI to Work",
+      "headlineFrom": "title",
+      "eyebrow": "",
+      "lead": "",
+      "primary": "",
+      "secondary": "",
+      "proof": "",
+      "nav": [],
+      "reviewed": {
+        "note": {
+          "wrap": [
+            "Hero text was not in the reader output; the headline ",
+            "is the tagline of the page title."
+          ]
+        }
+      }
+    },
+    {
+      "site": "atlassian.com",
+      "url": "https://www.atlassian.com/",
+      "studiedOn": "2026-12-20",
+      "how": "web-read",
+      "title": "Collaboration for Software, IT & Business Teams",
+      "eyebrow": "",
+      "headline": "Discover the power of knowing",
+      "lead": {
+        "wrap": [
+          "Give your teams and AI agents the shared context ",
+          "they need to make smarter decisions and ship with ",
+          "confidence."
+        ]
+      },
+      "primary": "Explore Teamwork Graph",
+      "secondary": "",
+      "proof": {
+        "wrap": [
+          "Findings based on Atlassian Engineering Productivity ",
+          "Study, 2026. In internal studies, we have achieved ",
+          "up to 44% better answer quality and used up to 48% ",
+          "fewer tokens. Individual results may vary."
+        ]
+      },
+      "nav": [],
+      "reviewed": {
+        "proof": "44% better answer quality",
+        "note": "Extra site beyond the eight asked for."
+      }
+    },
+    {
+      "site": "hubspot.com",
+      "url": "https://www.hubspot.com/",
+      "studiedOn": "2026-12-20",
+      "how": "web-read",
+      "title": {
+        "wrap": [
+          "HubSpot | Software & Tools for your Business - ",
+          "Homepage"
+        ]
+      },
+      "eyebrow": "",
+      "headline": {
+        "wrap": [
+          "Build demand, win deals, and delight customers — all ",
+          "on one platform"
+        ]
+      },
+      "lead": {
+        "wrap": [
+          "HubSpot aligns marketing, sales, and service around ",
+          "your customer data, so your teams and AI always know ",
+          "what customers need."
+        ]
+      },
+      "primary": "",
+      "secondary": "",
+      "proof": "",
+      "nav": [
+        "Products",
+        "Solutions",
+        "Resources",
+        "Pricing",
+        "About"
+      ],
+      "reviewed": {
+        "note": {
+          "wrap": [
+            "Replaced oracle.com (refused). Buttons were not in ",
+            "the reader output."
+          ]
+        },
+        "proof": {
+          "wrap": [
+            "HubSpot customers acquire 129% more leads, close 36% ",
+            "more deals"
+          ]
+        }
+      }
+    }
+  ],
+  "ranges": {
+    "headlineWords": {
+      "min": 4,
+      "median": 5,
+      "max": 12
+    },
+    "leadWords": {
+      "min": 8,
+      "median": 19,
+      "max": 33
+    },
+    "buttonWords": {
+      "min": 2,
+      "median": 3,
+      "max": 3
+    },
+    "sitesCounted": 9
+  },
+  "note": {
+    "wrap": [
+      "Global references for craft only. Text read on the ",
+      "studied date. No pictures kept."
+    ]
+  }
+}
