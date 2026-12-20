@@ -1,0 +1,12 @@
+[
+  {
+    "id": "4va",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/judging-scope.test.mjs",
+      "tools/pool-exam.test.mjs"
+    ],
+    "fix": "Review and judge open for pool exams only; all else held"
+  }
+]

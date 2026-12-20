@@ -1,0 +1,12 @@
+[
+  {
+    "id": "4ve",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-4ve.test.mjs",
+      "tools/rules-u09.test.mjs"
+    ],
+    "fix": "One Fable sub-session for the deep review only; 4ge holds elsewhere"
+  }
+]

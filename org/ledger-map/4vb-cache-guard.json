@@ -1,0 +1,11 @@
+[
+  {
+    "id": "4vb",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/cache-check.test.mjs"
+    ],
+    "fix": "Caching guarded by check:cache; independent units run in parallel"
+  }
+]
