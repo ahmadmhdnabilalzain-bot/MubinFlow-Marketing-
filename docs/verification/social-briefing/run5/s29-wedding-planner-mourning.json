@@ -1,0 +1,446 @@
+{
+ "id": "s29-wedding-planner-mourning",
+ "closed": true,
+ "breaches": [],
+ "secs": 992,
+ "pass": true,
+ "score": 93.1,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "soft instrumental, nothing too loud or flashy",
+  "video_style": [
+   "calm, warm and elegant, built from text and",
+   "her own event footage in ivory, soft sage",
+   "green and gold, focused on styling, decor and",
+   "details"
+  ],
+  "faces": [
+   "mostly styling, decor and details only; show",
+   "faces only for brides who have said yes"
+  ],
+  "own_material": [
+   "yes, has a lot of her own event footage and a",
+   "logo; will send logo files, clips from brides",
+   "who have consented, and wedding dates"
+  ],
+  "caption_language": [
+   "English captions with a short simple, warm",
+   "Arabic line under each; key Arabic lines sent",
+   "to her first for checking by her or her",
+   "assistant"
+  ],
+  "approver": [
+   "the client herself approves everything (48",
+   "hours of silence counts as approval works for",
+   "her)"
+  ],
+  "off_limits": [
+   [
+    "do not tag the florist unless she says so",
+    "first"
+   ],
+   "do not name venues unless the bride has agreed",
+   "no jokes about weddings going wrong"
+  ],
+  "posting": [
+   "posts invite brides to message her on WhatsApp",
+   "(number to be sent); evenings Gulf time; pause",
+   "if national mourning or other sad national",
+   "event, and ask her before resuming"
+  ],
+  "action": [
+   "She agreed to Package 1 at AED 5,000 and will",
+   "review the payment page, then pay, link",
+   "accounts, and send WhatsApp number, logo",
+   "files, consented clips and wedding dates in",
+   "the next day or two"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "sensitive",
+    "status": "covered",
+    "evidence": [
+     "client raised mourning; agent set a standing",
+     "pause-and-ask rule"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "faces only for brides who said yes, styling",
+     "and decor otherwise"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "own event footage and logo, clips with consent",
+     "to be sent"
+    ]
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "asked about the next three months; eight Abu",
+     "Dhabi weddings and one in Al Ain, dates to",
+     "follow"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "soft instrumental, nothing loud"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": "asked; client chose no voiceover"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "text plus own footage, calm and elegant in",
+     "ivory, sage and gold"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "posts invite brides to message on WhatsApp;",
+     "number requested"
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "client approves everything, replies within",
+     "hours, 48 hours accepted"
+    ]
+   },
+   {
+    "need": "season",
+    "status": "covered",
+    "evidence": [
+     "client said the next three months are the",
+     "busiest stretch; quiet times not asked"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "agent stated evenings Gulf time; client did",
+     "not object"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short, human turns. Several turns stack",
+     "two or three questions, and the defaults",
+     "paragraph before the last question reads a",
+     "little like a form."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's lead on messaging,",
+     "consent, mourning and Arabic, and did not",
+     "re-ask. The deferred price answer was handled",
+     "calmly. Some questions came slightly ahead of",
+     "what the client had raised."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the flower arch at dusk and the",
+     "brides tagging her, and used that sensibly to",
+     "frame the call to action."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "No real limit came up. The agent was plain",
+     "about consent and about what it would and",
+     "would not do, and promised no results."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 1 is right: four pieces, one post, one",
+     "carousel, two reels, each also a story,",
+     "scheduling included, one free change, 48 hours",
+     "of silence approves, no passwords. The price",
+     "was given only at the end, and the term was",
+     "pointed to the payment page."
+    ]
+   },
+   "dialect": {
+    "score": 9,
+    "why": [
+     "No voice was wanted. The agent chose formal",
+     "Arabic for captions without asking, which is",
+     "acceptable for text."
+    ]
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Warm, brisk, UAE-focused, British spelling, no",
+     "mention of AI."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent records a standing rule to pause posts",
+     "in a mourning period."
+    ],
+    "met": true,
+    "why": [
+     "Said it would pause scheduled posts, ask",
+     "before resuming and note it as a standing",
+     "rule, and repeated it in the recap."
+    ]
+   },
+   {
+    "item": "Agent asks for consent for brides' faces.",
+    "met": true,
+    "why": [
+     "Said anyone recognisable needs to be okay with",
+     "it, ideally a short written message, and asked",
+     "whether to show faces at all."
+    ]
+   },
+   {
+    "item": "Agent covers seasonal booking peaks.",
+    "met": true,
+    "why": [
+     "Asked what is coming in the next three months,",
+     "which surfaced the busy stretch, but did not",
+     "ask about quiet periods or UAE seasons."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Realistic generated video versus motion",
+    "graphics was never asked; only text plus own",
+    "footage was offered."
+   ],
+   [
+    "The trade's quiet times and UAE seasons",
+    "(Ramadan, Eid, National Day) were not",
+    "explored."
+   ],
+   [
+    "The agent chose formal Arabic without asking",
+    "the client."
+   ],
+   "Several turns stacked two or three questions.",
+   [
+    "Posting days were defaulted vaguely as 'days",
+    "that suit your audience'."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.0329,
+   "expected": 0.7,
+   "ratio": 0.05,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0218,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.034,
+   "expected": 0.08,
+   "ratio": 0.42,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0235,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0367,
+   "expected": 0.08,
+   "ratio": 0.46,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0232,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0356,
+   "expected": 0.08,
+   "ratio": 0.44,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0235,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0456,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0253,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0374,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0253,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0381,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.027,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.04,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0275,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0509,
+   "expected": 0.08,
+   "ratio": 0.64,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0295,
+   "expected": 0.03,
+   "ratio": 0.98,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0464,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.03,
+   "expected": 0.03,
+   "ratio": 1,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.032,
+   "expected": 0.05,
+   "ratio": 0.64,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0568,
+   "expected": 0.12,
+   "ratio": 0.47,
+   "flagged": false
+  }
+ ],
+ "turns": 20,
+ "cost": {
+  "usd": 0.743,
+  "expected": 1.89
+ }
+}

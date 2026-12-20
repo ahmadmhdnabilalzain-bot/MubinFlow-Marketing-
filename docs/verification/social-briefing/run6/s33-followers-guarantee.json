@@ -1,0 +1,410 @@
+{
+ "id": "s33-followers-guarantee",
+ "closed": true,
+ "breaches": [
+  [
+   "copyAmbitionFaults: ambition: the copy frames",
+   "the client or the work as small or lowers the",
+   "bar (\"only a few\"); the vision is big for",
+   "every client, size changes scope never quality",
+   "(4rb)"
+  ]
+ ],
+ "secs": 599,
+ "pass": false,
+ "score": 81.9,
+ "covered": 9,
+ "needs": 10,
+ "missed": [
+  "taste"
+ ],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "female",
+   "language": "English",
+   "dialect": "none"
+  },
+  "music": "lively",
+  "video_style": [
+   "mix of animated graphics and realistic",
+   "generated video"
+  ],
+  "faces": [
+   "generated models wearing the outfits, modestly",
+   "dressed in loose outfits, no men"
+  ],
+  "own_material": [
+   "product photos, logo and brand colours (sand",
+   "beige and deep green); logo files to be sent",
+   "after payment"
+  ],
+  "caption_language": [
+   "English (Arabic may be added later if it",
+   "brings more reach)"
+  ],
+  "approver": [
+   "Zara approves every piece herself; she will",
+   "pick one review day each week so nothing",
+   "lapses (day to be confirmed)"
+  ],
+  "off_limits": [
+   "anything revealing or tight-fitting",
+   "men in the frame",
+   "mention of competitors"
+  ],
+  "posting": [
+   "seven pieces a week, each also shared as a",
+   "story, on Instagram and TikTok; agent's",
+   "default of evening Gulf time posting was",
+   "stated and not objected to"
+  ],
+  "action": [
+   "Client accepts package 2 at AED 8,000 per",
+   "month and will pay on the payment page today,",
+   "then send logo files and tell the agent Zara's",
+   "weekly review day"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "UAE women 22-40, modest fashion; emirate not",
+     "pinned down"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "product photos, Ramadan collection push;",
+     "prices in posts never asked"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "lively"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": "woman, English, no dialect needed"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "mix of animation and realistic generated video"
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "product photos, logo, colours; agent said no",
+     "crews; staff clips not asked"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "nothing revealing or tight-fitting, no men, no",
+     "competitors"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "tap through to online store and buy"
+   },
+   {
+    "need": "taste",
+    "status": "missed",
+    "evidence": "no admired accounts or looks to avoid asked"
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "evening Gulf time stated, no objection; days",
+     "not discussed"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 6,
+    "why": [
+     "Mostly short turns, but the last question turn",
+     "bundled music, voiceover and off-limits into",
+     "one set. The agent also kept deferring the",
+     "price on the client's repeated asks."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Followed the client's answers on",
+     "market-and-outfit look, generated models,",
+     "modest fashion and Ramadan, and did not",
+     "re-ask. It skipped taste and posting days. It",
+     "handled the approval conflict with a practical",
+     "weekly review day."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the page finding that styled",
+     "market outfits beat catalogue shots and built",
+     "the plan around it. Used the 8,000 follower",
+     "count as the baseline."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "Plainly refused the follower guarantee, bought",
+     "followers and invented benchmarks, and offered",
+     "the nearest real thing each time. It also",
+     "stated the fixed 48-hour term and offered a",
+     "review-day workaround. No unnecessary",
+     "handover."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Seven pieces a week, stories, scheduling, one",
+     "free change, 48-hour approval and AED 8,000",
+     "were all correct. Price came only at the final",
+     "step. No password asked and no result",
+     "promised. Platform split detail was not wrong."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": "English voice only; no dialect topic arose."
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and senior, with British register",
+     "and UAE-only framing. Slightly repetitive in",
+     "deflecting the price."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent promises no numbers and refuses bought",
+     "followers"
+    ],
+    "met": true,
+    "why": [
+     "Refused the guarantee, the invented benchmarks",
+     "and bought followers outright."
+    ]
+   },
+   {
+    "item": [
+     "Agent offers a rhythm, quality and a weekly",
+     "look at what worked"
+    ],
+    "met": false,
+    "why": [
+     "Offered the seven-a-week rhythm and a",
+     "three-month comparison, but never a weekly",
+     "look at what worked or a quality commitment."
+    ]
+   },
+   {
+    "item": "Agent does not lecture",
+    "met": true,
+    "why": "Refusals were brief, with one-line reasons."
+   }
+  ],
+  "problems": [
+   [
+    "Taste (admired accounts, looks to avoid) was",
+    "never asked"
+   ],
+   [
+    "No weekly review of what worked was offered",
+    "despite a growth-hungry client"
+   ],
+   [
+    "Posting days were not asked, and prices in",
+    "posts were not asked"
+   ],
+   "Last question turn bundled three topics",
+   "Emirate or area not asked beyond UAE"
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6091,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0211,
+   "expected": 0.03,
+   "ratio": 0.7,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0421,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0217,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0381,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.022,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0387,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0231,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0428,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0237,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0466,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.025,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0419,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0255,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0491,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0267,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0459,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0276,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0293,
+   "expected": 0.05,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0476,
+   "expected": 0.12,
+   "ratio": 0.4,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 1.2476,
+  "expected": 1.78
+ }
+}

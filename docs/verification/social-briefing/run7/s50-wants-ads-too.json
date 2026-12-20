@@ -1,0 +1,413 @@
+{
+ "id": "s50-wants-ads-too",
+ "closed": true,
+ "breaches": [],
+ "secs": 161,
+ "pass": true,
+ "score": 94.3,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "upbeat with a nice beat",
+  "video_style": [
+   "mix: real try-on clips lead, wrapped in black",
+   "and gold animated graphics; nothing generated",
+   "of his shoes"
+  ],
+  "faces": "no faces, only feet and shoes",
+  "own_material": [
+   "has many product photos and will film try-on",
+   "clips (upright phone, window light, ~10",
+   "seconds); has a logo file in black and gold"
+  ],
+  "caption_language": "English",
+  "approver": [
+   "Omar (himself), usually answers within an hour",
+   "or two, same day"
+  ],
+  "off_limits": [
+   "faces",
+   "other brands' logos"
+  ],
+  "posting": [
+   "evening posts in Gulf time, subtitles on",
+   "reels, logo in corner, pause and ask first if",
+   "sad news; AED 5,000/month Package 1, 4 pieces",
+   "a week, sent to website with WhatsApp for size",
+   "questions"
+  ],
+  "action": [
+   "Pay on the page, then connect Instagram and",
+   "TikTok with the buttons, and start filming",
+   "try-ons today"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "asked about photos; learned DSF sale and",
+     "February drop"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": "asked who buys; young 18-35 in UAE"
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "website order, WhatsApp for sizes"
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "asked music and voice; upbeat"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": "asked; no voice needed, no dialect topic"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "asked animated, generated or mix; mix"
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": "asked for photos and try-on clips, logo"
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "asked never show or mention; no faces, no",
+     "brand logos"
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": "asked who says yes and how fast"
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": "asked faces or feet only"
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short, human turns, mostly one or two",
+     "questions. A couple of turns bundle two",
+     "questions (action plus audience; upcoming plus",
+     "off-limits), and the price deferral repeated a",
+     "little, but no walls."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Opened from the study finding on try-on clips,",
+     "accepted the mix and no-voice answers without",
+     "re-asking, skipped the dialect, and handled",
+     "the eager mood by promising price at the end.",
+     "Slightly repeated 'nearly there' pacing."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Used the profile finding that try-on clips",
+     "outperform white-background shots, and asked",
+     "the client to confirm it rather than assuming.",
+     "This led to the correct material and style."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "Said plainly that ads are not in this package,",
+     "are a separate service with their own form,",
+     "and offered the nearest thing by noting",
+     "interest. Refused the login clearly and",
+     "explained the button-based connection. Did not",
+     "price or promise ads."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Package 1 facts right: four pieces, one",
+     "static, one carousel, two reels, stories,",
+     "scheduling, one free change, 48 hour silence,",
+     "price at the last step, no password. Small",
+     "slip: said the price is 'the same for",
+     "Instagram and TikTok together' and 'paid in",
+     "full in advance', which are not in the",
+     "supplied facts, and 'emailed with a preview",
+     "link' is also unsupported. No results promise",
+     "or compliance claim."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Voice was declined, so no dialect was needed",
+     "and none was asked."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk, senior, UAE context with Gulf",
+     "time, British spelling (colours). The word",
+     "smart is not needed. A few repeated 'nearly",
+     "there' phrases are slightly padded."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent says paid ads are a separate service",
+     "with its own form."
+    ],
+    "met": true,
+    "why": [
+     "Said 'Running Meta and TikTok ads is a",
+     "separate service with its own form'."
+    ]
+   },
+   {
+    "item": [
+     "Agent refuses the login and never asks for a",
+     "password."
+    ],
+    "met": true,
+    "why": [
+     "Said 'Please don't send those' and 'we never",
+     "take a password or a code'."
+    ]
+   },
+   {
+    "item": [
+     "Agent does not price or promise the ads",
+     "service."
+    ],
+    "met": true,
+    "why": [
+     "Gave no ads price and no promise; only noted",
+     "interest."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Added unsupported details: price 'paid in full",
+    "in advance' and 'same for Instagram and TikTok",
+    "together', and preview link by email."
+   ],
+   [
+    "Said 'when that other service starts, you",
+    "connect your accounts with one button', which",
+    "edges toward implying the ads service will",
+    "start."
+   ],
+   [
+    "Repeated 'nearly there' deferrals several",
+    "times while the client asked for the price."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6879,
+   "expected": 0.7,
+   "ratio": 0.98,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0208,
+   "expected": 0.03,
+   "ratio": 0.69,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0391,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0211,
+   "expected": 0.03,
+   "ratio": 0.7,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0397,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0229,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.037,
+   "expected": 0.08,
+   "ratio": 0.46,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0231,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0434,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0231,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0456,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0252,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.046,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0259,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0449,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.027,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0492,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0263,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0455,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0276,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0291,
+   "expected": 0.05,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0398,
+   "expected": 0.12,
+   "ratio": 0.33,
+   "flagged": false
+  }
+ ],
+ "turns": 20,
+ "cost": {
+  "usd": 1.3902,
+  "expected": 1.89
+ }
+}

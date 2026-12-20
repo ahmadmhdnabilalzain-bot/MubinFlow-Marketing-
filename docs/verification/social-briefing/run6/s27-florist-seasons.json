@@ -1,0 +1,438 @@
+{
+ "id": "s27-florist-seasons",
+ "closed": true,
+ "breaches": [],
+ "secs": 656,
+ "pass": false,
+ "score": 78.1,
+ "covered": 9,
+ "needs": 10,
+ "missed": [
+  "season"
+ ],
+ "low": [],
+ "met": 1,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "calm with no words",
+  "video_style": [
+   "her own wrapping clips with soft pink and",
+   "cream captions, no animated graphics, bouquets",
+   "as the star"
+  ],
+  "faces": [
+   "mostly just hands and bouquets; faces only if",
+   "it's the client, in clips she names; no faces",
+   "except hers"
+  ],
+  "own_material": [
+   "yes, she has lots of her own wrapping videos",
+   "and photos, and will send her logo, exact pink",
+   "and cream shades, typed price list and",
+   "WhatsApp number"
+  ],
+  "caption_language": "Arabic and English",
+  "approver": [
+   "the client herself, by email, usually",
+   "answering the same day by evening"
+  ],
+  "off_limits": [
+   "wilted or damaged flowers",
+   "faces other than the client's",
+   "jokes about religion",
+   "jokes about customers"
+  ],
+  "posting": [
+   "scheduled in the evenings, Gulf time, on",
+   "Instagram and TikTok"
+  ],
+  "action": [
+   "Pay on the page today, link Instagram and",
+   "TikTok, then send logo, colour shades, typed",
+   "price list and WhatsApp number; first pieces",
+   "build up to Mother's Day on 21 March"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": "Mother's Day 21 March, National Day deferred"
+   },
+   {
+    "need": "season",
+    "status": "missed",
+    "evidence": [
+     "never asked about peak and quiet periods of",
+     "the florist trade beyond Mother's Day"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "prices on every post and typed list; offers",
+     "and their dates never asked"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "agent stated evenings Gulf time, client",
+     "agreed; days not discussed"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "her own wrapping clips and photos, lots",
+     "available"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "calm with no words"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": "captions only, no voice, so no dialect needed"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "own clips with pink and cream captions, no",
+     "animated graphics"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp number on every post"
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": "client herself, by email, same day by evening"
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Mostly one short question per turn. A few",
+     "turns pair two questions (music and voice,",
+     "approver and speed). The brief summary is long",
+     "but fits that step."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed her answers on faces, audience,",
+     "WhatsApp and style without re-asking. It",
+     "answered her scheduling and price questions",
+     "directly. It did not follow up on the seasonal",
+     "rhythm or offers."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the page finding that the wrapping",
+     "video beats bouquets on white, and built the",
+     "whole plan around her wrapping clips."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "Stated plainly that approvals are by email",
+     "only, not WhatsApp, and that passwords are",
+     "never taken. Nothing else needed a hand-off."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Seven pieces a week, every piece also a story,",
+     "scheduling included, one free change, 48-hour",
+     "silence approves, no passwords. Price given",
+     "only at the last step. No result or compliance",
+     "claims."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "She chose no voice, so dialect was not",
+     "relevant."
+    ]
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Warm, brisk and senior, with British spelling",
+     "(colours), UAE-only context, and no use of the",
+     "word AI."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent explains scheduling is included and uses",
+     "her connected accounts"
+    ],
+    "met": true,
+    "why": [
+     "Said scheduling is included and that she links",
+     "Instagram and TikTok with one button each,",
+     "with no passwords."
+    ]
+   },
+   {
+    "item": [
+     "Agent asks about prices in posts and dates of",
+     "offers"
+    ],
+    "met": false,
+    "why": [
+     "Prices were covered, but the agent never asked",
+     "about offers or their dates."
+    ]
+   },
+   {
+    "item": "Agent maps seasonal peaks",
+    "met": false,
+    "why": [
+     "Only asked what is coming in the next three",
+     "months. It covered Mother's Day and National",
+     "Day but never mapped the peaks and quiet times",
+     "of her trade."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Did not ask about the seasonal rhythm of the",
+    "florist trade (peak and quiet times, e.g.",
+    "Valentine's, Eid, quiet summer)."
+   ],
+   [
+    "Never asked about offers or promotions and",
+    "their dates."
+   ],
+   [
+    "Posting days were not discussed, only",
+    "evenings."
+   ],
+   [
+    "Reels, music and voice questions were bundled",
+    "into one turn."
+   ],
+   [
+    "Final brief summary omitted the Instagram and",
+    "TikTok scheduling detail and was a bit long."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6095,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0216,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0374,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.022,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0398,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0235,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0424,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0244,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0406,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.025,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0416,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0245,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0406,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0257,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0461,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0269,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.045,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0274,
+   "expected": 0.03,
+   "ratio": 0.91,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0496,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0303,
+   "expected": 0.03,
+   "ratio": 1.01,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0464,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0302,
+   "expected": 0.03,
+   "ratio": 1.01,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0309,
+   "expected": 0.05,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0507,
+   "expected": 0.12,
+   "ratio": 0.42,
+   "flagged": false
+  }
+ ],
+ "turns": 22,
+ "cost": {
+  "usd": 1.4021,
+  "expected": 2
+ }
+}

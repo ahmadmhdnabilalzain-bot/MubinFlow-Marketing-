@@ -124,6 +124,7 @@
     "ui-bans-3",
     "ui-bans-judge",
     "ambition-copy",
+    "briefing-gate",
     "seo-geo-bans"
    ],
    "segments": {
@@ -3837,6 +3838,10 @@
   }
  ],
  "leftOut": [
+  {
+   "match": "org/pool-scope-allow.json",
+   "why": "a gate or hold of the checker, not guidance for making"
+  },
   {
    "match": "org/judging-hold.json",
    "why": "a gate or hold of the checker, not guidance for making"

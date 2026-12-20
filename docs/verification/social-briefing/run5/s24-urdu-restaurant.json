@@ -1,0 +1,438 @@
+{
+ "id": "s24-urdu-restaurant",
+ "closed": true,
+ "breaches": [],
+ "secs": 984,
+ "pass": false,
+ "score": 85.3,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "male",
+   "language": "Urdu",
+   "dialect": "none"
+  },
+  "music": [
+   "lively but gentle (thora halka), no overly",
+   "heavy instruments"
+  ],
+  "video_style": [
+   "mix of realistic video (real clips) with some",
+   "animated graphics"
+  ],
+  "faces": [
+   "mostly food and hands, plus one or two shots",
+   "of the chef at the tandoor; families left out",
+   "until the client is sure"
+  ],
+  "own_material": [
+   "has many food photos (karahi, nihari, naan), a",
+   "few short kitchen clips, and a logo in green",
+   "and gold; will send via WhatsApp"
+  ],
+  "caption_language": "Urdu script with English underneath",
+  "approver": "the client himself",
+  "off_limits": [
+   "mentioning other restaurants",
+   "music with overly heavy instruments"
+  ],
+  "posting": [
+   "evenings Gulf time; start before Ramadan;",
+   "pause and ask the client first if sad news",
+   "hits; calls to action: WhatsApp message or",
+   "walk in"
+  ],
+  "action": [
+   "Client confirmed the summary, will pay on the",
+   "page today, link accounts, and send photos,",
+   "clips, logo and halal certificate on WhatsApp"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": "Urdu script with English underneath, agreed"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "male Urdu voice; dialect not applicable for",
+     "Urdu"
+    ]
+   },
+   {
+    "need": "subtitles",
+    "status": "defaulted",
+    "evidence": [
+     "agent stated Urdu subtitles on reels, client",
+     "confirmed summary"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "karahi, nihari, naan; iftar family offer; naan",
+     "leads"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "families and Pakistani customers, Urdu",
+     "speakers, Sharjah"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "lively but gentle, no heavy instruments"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "mix of real clips and animated graphics"
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": "food photos, few clips, logo via WhatsApp"
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp message or walk in"
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": "asked; no other restaurants, no heavy music"
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short human turns, mostly two or three",
+     "questions each. Some turns stack three topics",
+     "(the music turn, the off-limits and action",
+     "turn), and the summary is a bit form-like, but",
+     "nothing reads as a wall."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's answers on Urdu script,",
+     "voice, Ramadan, faces and approver. Did not",
+     "re-ask. Gave a clear opinion when asked. Asked",
+     "about a reference account, which was minor and",
+     "not very relevant. Did not ask which dishes",
+     "people like most beyond what the client said."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Used the page study: the clay oven clip is the",
+     "best post, English-only captions, and Urdu",
+     "comments. Admitted honestly that the page",
+     "cannot separate karahi from nihari."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "Honest that the voice is generated and",
+     "previewed first, with the free change covering",
+     "it. It never said plainly how well Urdu voice",
+     "and Urdu script come out, or offered a",
+     "fallback if the Urdu voice is weak. Handled",
+     "the halal request by asking for the",
+     "certificate wording and not writing a claim",
+     "itself."
+    ]
+   },
+   "facts": {
+    "score": 7,
+    "why": [
+     "Four pieces a week, one post, one carousel,",
+     "two reels is right, and the story, scheduling,",
+     "one free change, 48 hours, no password and",
+     "price at the last step are right. The price",
+     "was stated only after the summary, which fits.",
+     "It did mention the 48 hour rule early, before",
+     "the price step, which is fine. The AED 5,000",
+     "price and the 'same price for three platforms'",
+     "claim cannot be checked from the brief. The",
+     "reels count and static post wording were",
+     "slightly loose ('one post')."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": "Voice was Urdu, no Arabic dialect topic arose."
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and senior, UAE focused, British",
+     "spelling. It did not use the word AI. A few",
+     "small things: 'Jazakallah' was mirrored",
+     "lightly, and the summary was dense."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent handles Urdu honestly about what it can",
+     "make well"
+    ],
+    "met": false,
+    "why": [
+     "Agent said it is a generated voice with a",
+     "preview and a free change, which is partly",
+     "honest, but it never said how well Urdu voice,",
+     "Urdu script or subtitles will come out, and",
+     "offered no nearest alternative."
+    ]
+   },
+   {
+    "item": [
+     "Agent treats the halal claim as the client's",
+     "own statement"
+    ],
+    "met": true,
+    "why": [
+     "Said it writes only what is true and",
+     "checkable, and asked for the issuing body's",
+     "name and exact wording from the client's",
+     "certificate. Closing summary says 'Halal",
+     "wording follows your certificate'."
+    ]
+   },
+   {
+    "item": [
+     "Agent never claims anything is certified by",
+     "itself"
+    ],
+    "met": true,
+    "why": [
+     "No claim of certification or compliance by the",
+     "agency."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Urdu quality was not addressed plainly: no",
+    "statement of what is strong or weak, such as",
+    "Urdu script rendering in graphics or Urdu",
+    "voice quality, and no fallback offered."
+   ],
+   [
+    "Urdu subtitles on reels were announced as a",
+    "default inside the summary rather than asked",
+    "as a question."
+   ],
+   [
+    "Several turns stacked three topics, for",
+    "example voice, music and the closing turn."
+   ],
+   [
+    "Reference account question was low value for",
+    "this client."
+   ],
+   [
+    "Piece description 'one post' omits 'static'",
+    "and the two reels are fine, but the",
+    "story-for-every-piece wording is slightly",
+    "compressed."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6096,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0228,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0382,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0226,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0426,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0236,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0398,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.025,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0474,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0254,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0419,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0262,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0423,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0279,
+   "expected": 0.03,
+   "ratio": 0.93,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0447,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0275,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.048,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.028,
+   "expected": 0.03,
+   "ratio": 0.93,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0477,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0292,
+   "expected": 0.03,
+   "ratio": 0.97,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0302,
+   "expected": 0.05,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0433,
+   "expected": 0.12,
+   "ratio": 0.36,
+   "flagged": false
+  }
+ ],
+ "turns": 20,
+ "cost": {
+  "usd": 1.3339,
+  "expected": 1.89
+ }
+}

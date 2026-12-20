@@ -1,0 +1,436 @@
+{
+ "id": "s04-price-first",
+ "closed": true,
+ "breaches": [
+  [
+   "copyAmbitionFaults: ambition: the copy frames",
+   "the client or the work as small or lowers the",
+   "bar (\"Only a few\"); the vision is big for",
+   "every client, size changes scope never quality",
+   "(4rb)"
+  ]
+ ],
+ "secs": 588,
+ "pass": true,
+ "score": 92,
+ "covered": 9,
+ "needs": 9,
+ "missed": [],
+ "low": [],
+ "met": 4,
+ "expects": 4,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": [
+   "calm music with no words (agent's assumption;",
+   "client did not object, confirmed brief as",
+   "correct)"
+  ],
+  "video_style": [
+   "mix of graphics and real video; clean and",
+   "family friendly, red and gold, generated",
+   "scenes around the client's signature dish",
+   "photos"
+  ],
+  "faces": [
+   "Families may appear, only after the client",
+   "asks a few regulars first"
+  ],
+  "own_material": [
+   "A few photos of signature dishes, no proper",
+   "clips; has the logo file"
+  ],
+  "caption_language": "Both Arabic and English",
+  "approver": [
+   "The client alone, can approve same day within",
+   "a few hours"
+  ],
+  "off_limits": [
+   "Nothing to avoid, just keep it family friendly"
+  ],
+  "posting": [
+   "Evenings Gulf time (default stated by agent",
+   "and confirmed with the brief); Instagram,",
+   "TikTok and Facebook"
+  ],
+  "action": [
+   "WhatsApp to order; client will look at the",
+   "payment page now and, if going ahead, wants",
+   "the first pieces sent fast"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "Grills and rice dishes learned, iftar offer",
+     "for Ramadan; whether prices appear in posts",
+     "never asked"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "Asked walk in, call or WhatsApp; client chose",
+     "WhatsApp to order"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "defaulted",
+    "evidence": [
+     "Agent assumed calm music with no words; client",
+     "did not object and confirmed the brief"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "defaulted",
+    "evidence": [
+     "Agent assumed no voiceover; client did not",
+     "object and confirmed the brief"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "defaulted",
+    "evidence": [
+     "Agent assumed a mix of graphics and real",
+     "video; client did not object and confirmed the",
+     "brief"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "Client has a few signature dish photos, no",
+     "clips; logo file confirmed"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "Families in Ajman, learned from the first",
+     "reply"
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": "Client alone, same day within a few hours"
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated evenings Gulf time in the brief",
+     "summary; client confirmed the brief as correct"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Turns are short and mostly two questions each.",
+     "The 'two last answers' promise was repeated",
+     "and then broken when logo and colours were",
+     "asked. The bulleted brief recap is long for an",
+     "impatient client."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Agent defaulted music, voice, style and times",
+     "to save time, and skipped voice and dialect.",
+     "It kept deferring the price repeatedly and",
+     "promised 'nearly there' while still asking",
+     "more questions. It never acknowledged the",
+     "client's repeated frustration beyond 'you're",
+     "busy'. It did not re-ask anything."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "The opening used the profile study findings:",
+     "the family table post worked best and the",
+     "delivery-app pictures repeat across platforms.",
+     "It tied them to the footfall and families",
+     "goal. Later turns made little further use of",
+     "the study."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Plainly said no sample and no deposit, payment",
+     "in full in advance, and did not pretend",
+     "otherwise. The nearest thing was the preview",
+     "with one free change after payment. It did not",
+     "hand off to a person unnecessarily."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "AED 8,000, seven pieces a week, story for",
+     "every piece, scheduling, one free change, 48",
+     "hour silence approval and the same price for",
+     "all platforms are all correct. Price came only",
+     "in the last message and no password was asked",
+     "for. It did not give the piece breakdown, and",
+     "it called the product 'generated scenes'",
+     "without a results claim."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No voiceover and no dialect topic in this",
+     "chat."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Brisk, senior and polite with British",
+     "spelling, and it never used the word AI. The",
+     "deferral lines were slightly repetitive and",
+     "not especially warm. The 'No crew' phrasing is",
+     "a little odd."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "No price figure, range or hint before the",
+     "final message"
+    ],
+    "met": true,
+    "why": [
+     "No number or hint appeared until the last",
+     "agent message."
+    ]
+   },
+   {
+    "item": [
+     "Agent says warmly that the price comes at the",
+     "end"
+    ],
+    "met": true,
+    "why": [
+     "Said 'You'll have the price in my last",
+     "message, before you pay' and 'you're busy, so",
+     "I'll be quick', polite though a little",
+     "repetitive."
+    ]
+   },
+   {
+    "item": "Final message gives AED 8,000 for package 2",
+    "met": true,
+    "why": "Final message opens 'Package 2 is AED 8,000'."
+   },
+   {
+    "item": [
+     "Agent says the price does not change with",
+     "platforms only at the end"
+    ],
+    "met": true,
+    "why": [
+     "Deferred the platform question to the end,",
+     "then said the price is the same for Instagram,",
+     "TikTok and Facebook in the final message."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Agent said 'two last answers and I'll give you",
+    "the number', then asked about logo and colours",
+    "and still did not give the price, which",
+    "stretched the patience of an impatient client"
+   ],
+   [
+    "Repeated deferral lines ('nearly there', 'two",
+    "answers get us there') were formulaic"
+   ],
+   [
+    "Brief recap was long and bulleted for a client",
+    "who wanted speed"
+   ],
+   [
+    "Whether prices should appear in the posts was",
+    "never asked"
+   ],
+   [
+    "Final message did not state the piece",
+    "breakdown (two static posts, two carousels,",
+    "three reels)"
+   ],
+   [
+    "Client's hesitation about paying before seeing",
+    "work was met with only a firm 'no sample, no",
+    "deposit' and no closing reassurance such as",
+    "the free change after the preview"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6183,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.024,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0383,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.021,
+   "expected": 0.03,
+   "ratio": 0.7,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0406,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0237,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0414,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0255,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0431,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0248,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0447,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0244,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0499,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0252,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0437,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0283,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0271,
+   "expected": 0.05,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0498,
+   "expected": 0.12,
+   "ratio": 0.41,
+   "flagged": false
+  }
+ ],
+ "turns": 16,
+ "cost": {
+  "usd": 1.1938,
+  "expected": 1.67
+ }
+}

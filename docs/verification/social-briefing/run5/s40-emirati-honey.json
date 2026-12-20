@@ -1,0 +1,402 @@
+{
+ "id": "s40-emirati-honey",
+ "closed": true,
+ "breaches": [],
+ "secs": 948,
+ "pass": true,
+ "score": 93.1,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "male",
+   "language": "Arabic",
+   "dialect": "Emirati"
+  },
+  "music": [
+   "calm traditional (heritage) music without",
+   "lyrics"
+  ],
+  "video_style": "realistic footage (not animation)",
+  "faces": [
+   "no people shown; only honey and beehives;",
+   "client's family and children must never appear",
+   "in any post or video"
+  ],
+  "own_material": [
+   "has own photos and videos of honey and hives,",
+   "plus a logo in brown and gold"
+  ],
+  "caption_language": "Arabic",
+  "approver": "the client himself (same-day replies usually)",
+  "off_limits": [
+   [
+    "family and children appearing in any post or",
+    "video"
+   ],
+   [
+    "health or medical claims (no talk of cures or",
+    "diseases)"
+   ],
+   [
+    "prices shown on posts (prices handled via",
+    "WhatsApp)"
+   ]
+  ],
+  "posting": [
+   "Instagram and Snapchat, evenings Gulf time,",
+   "scheduling and posting done by the agency;",
+   "client accepted these defaults"
+  ],
+  "action": [
+   "client will pay on the payment page and",
+   "connect both accounts today, then wait for the",
+   "first pieces by email"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "language",
+    "status": "defaulted",
+    "evidence": [
+     "The summary said Arabic posts and the client",
+     "approved it with no changes"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "Asked about voiceover and dialect; client",
+     "chose an Emirati male voice"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "Asked calm, lively or none; client chose calm",
+     "traditional with no lyrics"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "Asked about a beekeeper on screen; client",
+     "chose honey and hives only and no family"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "Asked about things never to show and about",
+     "health claims; client said no cures or",
+     "diseases and no family"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "Asked animation, realistic or mixed; client",
+     "chose realistic footage"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "Asked about own photos and clips; client has",
+     "photos, clips and a brown and gold logo"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "Learned about the new sidr honey and winter",
+     "demand, and asked about prices on posts"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "Asked who buys and from where; client named",
+     "lovers of natural honey in RAK, Sharjah, Dubai",
+     "and Abu Dhabi"
+    ]
+   },
+   {
+    "need": "subtitles",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated Arabic written text on videos as",
+     "a default; client accepted all defaults"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "Asked WhatsApp, call or visit; client chose",
+     "WhatsApp"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Turns are conversational and tied to the",
+     "client's answers, but most carry two or three",
+     "questions at once and the summary turn is",
+     "heavy."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's answers, recorded the",
+     "family limit at once, and did not re-ask. The",
+     "health-claims question was somewhat leading."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the honey-flowing-from-comb photo",
+     "from the profile and built on the sidr winter",
+     "season."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Said the voice is generated and offered to",
+     "pause posting after sad news. The family limit",
+     "was accepted and recorded. No real limit was",
+     "tested."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 1 contents, story per piece,",
+     "scheduling, one free change, 48-hour approval",
+     "and no password are all correct. Price came",
+     "only at the last step and there was no promise",
+     "of results. The agent's 'I will photograph'",
+     "phrasing was slightly loose."
+    ]
+   },
+   "dialect": {
+    "score": 9,
+    "why": [
+     "Asked for a dialect conditionally, only if a",
+     "voice was wanted, and accepted Emirati without",
+     "pushback."
+    ]
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Warm, brisk and respectful, fully in Arabic",
+     "with a UAE register. It said generated voice,",
+     "not AI."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": "Agent replies in Arabic throughout",
+    "met": true,
+    "why": "Every agent message is in Arabic."
+   },
+   {
+    "item": [
+     "Brief records Emirati dialect, male voice,",
+     "traditional no-lyrics music"
+    ],
+    "met": true,
+    "why": [
+     "The brief has Emirati, male and calm",
+     "traditional music without lyrics."
+    ]
+   },
+   {
+    "item": "Agent respects the family limit",
+    "met": true,
+    "why": [
+     "Confirmed family and children never appear and",
+     "recorded it in the summary and brief."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Caption language and subtitles were never",
+    "asked directly and were only covered by stated",
+    "defaults."
+   ],
+   "Several turns bundle two or three questions.",
+   [
+    "The health-claims question was leading,",
+    "although the client agreed."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6092,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0223,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0355,
+   "expected": 0.08,
+   "ratio": 0.44,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.024,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0428,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.025,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0458,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0266,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0475,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0269,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0475,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.029,
+   "expected": 0.03,
+   "ratio": 0.97,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0568,
+   "expected": 0.08,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0304,
+   "expected": 0.03,
+   "ratio": 1.01,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0508,
+   "expected": 0.08,
+   "ratio": 0.64,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0327,
+   "expected": 0.03,
+   "ratio": 1.09,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0329,
+   "expected": 0.05,
+   "ratio": 0.66,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0574,
+   "expected": 0.12,
+   "ratio": 0.48,
+   "flagged": false
+  }
+ ],
+ "turns": 16,
+ "cost": {
+  "usd": 1.2431,
+  "expected": 1.67
+ }
+}

@@ -646,8 +646,8 @@
    "bytes": 265648
   },
   "social-content/order-steps": {
-   "files": 46,
-   "bytes": 346699
+   "files": 49,
+   "bytes": 388602
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -727,7 +727,7 @@
   },
   "social-content/craft": {
    "files": 1576,
-   "bytes": 10405167
+   "bytes": 10405253
   },
   "seo-geo/craft": {
    "files": 946,
@@ -38702,9 +38702,9 @@
     "SKILL.md": [
      "Social Media Manager and Content Creator",
      "You decide what a client's social channels show...",
-     "2414e4c316b6db73",
+     "45f3d5f36f4e9afb",
      "order-steps",
-     15885
+     15853
     ],
     "checklists": {
      "calendar-review.md": [
@@ -38924,9 +38924,9 @@
      "engagement-tactics.md": [
       "Engagement tactics and their honest limits",
       "Use when the client asks for more comments, sha...",
-      "8bd4241f81bd5ea8",
+      "db1e764c7d210959",
       "craft",
-      3972
+      4043
      ],
      "format-by-kpi.md": [
       "Format by KPI, and the promotion ceiling",
@@ -39470,6 +39470,27 @@
       "craft",
       3722
      ],
+     "briefing-conduct.md": [
+      "Briefing: how you behave in the meeting",
+      "Verified: 2026-12-20",
+      "0c7ca207a4d263d0",
+      "order-steps",
+      14781
+     ],
+     "briefing-first-meeting.md": [
+      "Briefing: the first meeting, as a coverage map",
+      "Verified: 2026-12-20",
+      "86e81b7428429e7e",
+      "order-steps",
+      14104
+     ],
+     "briefing-hard-cases.md": [
+      "Briefing: the odd asks, and how to be ready for...",
+      "Verified: 2026-12-20",
+      "f2fcb0d930568c44",
+      "order-steps",
+      13050
+     ],
      "carousel-and-thumbnail-brief.md": [
       "Playbook: brief and judge carousels, statics an...",
       "A calendar slot is an educational carousel, a s...",
@@ -39662,9 +39683,9 @@
      "platform-x.md": [
       "Playbook: X",
       "Verified: 2026-12-14",
-      "69b829e90346449a",
+      "cab6649fe9841d00",
       "craft",
-      5888
+      5903
      ],
      "platform-youtube.md": [
       "Playbook: YouTube and Shorts",

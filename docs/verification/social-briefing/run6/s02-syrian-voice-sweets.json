@@ -1,0 +1,450 @@
+{
+ "id": "s02-syrian-voice-sweets",
+ "closed": true,
+ "breaches": [],
+ "secs": 671,
+ "pass": false,
+ "score": 87,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "female",
+   "language": "Arabic",
+   "dialect": "Syrian"
+  },
+  "music": "Calm, no words",
+  "video_style": [
+   "Mix of animated graphics and real",
+   "photos/clips; knafeh only ever real photos or",
+   "real clip"
+  ],
+  "faces": [
+   "Wife's hands only, no face; client does a",
+   "little wave at the end of the knafeh clip"
+  ],
+  "own_material": [
+   "About 40 photos of the sweets taken by nephew,",
+   "plus a ten-second cheese-stretch clip the",
+   "nephew will film tonight; logo with wife's",
+   "handwriting in brown, gold and pistachio green"
+  ],
+  "caption_language": [
+   "Arabic in Syrian dialect with a short English",
+   "line underneath"
+  ],
+  "approver": [
+   "The client himself, replying by email (preview",
+   "link); he wanted to approve via WhatsApp but",
+   "accepted email, with silence for 48 hours",
+   "counting as yes"
+  ],
+  "off_limits": [
+   "Never show the wife's face",
+   "No mention of other sweet shops"
+  ],
+  "posting": [
+   "Evening posts (Gulf time), starting a few",
+   "weeks before Ramadan, on Instagram and",
+   "Facebook; pause on sad news after asking the",
+   "client first"
+  ],
+  "action": [
+   "WhatsApp (client will provide the shop's",
+   "WhatsApp number)"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": [
+     "Client asked for Syrian Arabic captions with a",
+     "short English line; agent confirmed"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "Client volunteered a woman's voice in Syrian",
+     "Arabic; agent confirmed it is a generated",
+     "voice"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "Agent asked; client chose calm with no words"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "Agent asked; client chose mix, knafeh always",
+     "real"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "About 40 nephew photos; nephew films a",
+     "cheese-stretch clip; logo and colours",
+     "discussed"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "Agent asked for the top sweets: knafeh",
+     "nabulsiyeh, baklava, maamoul. Offers and",
+     "prices in posts were never asked"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "defaulted",
+    "evidence": [
+     "Agent's recap said 'For Sharjah and the",
+     "tourists' and the client confirmed it. It was",
+     "never asked"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "Agent asked; client chose WhatsApp"
+   },
+   {
+    "need": "subtitles",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated subtitles on every reel as a",
+     "default; client said perfect"
+    ]
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "Agent asked; client named Ramadan, then Eid,",
+     "starting a few weeks early"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly one question per short turn. The",
+     "two-question turn ('two quick things') and the",
+     "long recap paragraph before the price lean",
+     "towards form-reading."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's answers and cheerful",
+     "mood, and did not re-ask what he had",
+     "volunteered. It never asked about offers,",
+     "prices in posts, or who buys."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the handwritten-label tray as the",
+     "best post and the dormant Facebook page, and",
+     "carried the handmade feel into the look."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Said plainly that approval goes by email",
+     "rather than WhatsApp and that the WhatsApp",
+     "nudge is not promised, and offered a per-piece",
+     "email reminder instead. The refusal was a",
+     "little curt."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 1 is correct: four pieces a week as",
+     "one photo post, one carousel and two reels.",
+     "Stories, scheduling, one free change, 48 hour",
+     "silence approving, no password, and price at",
+     "the last step are all right. It promised no",
+     "results and claimed no compliance."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "The client named Syrian; the agent accepted it",
+     "with no substitution and no refusal."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and UAE-focused, with British",
+     "spelling and no use of 'AI'; it said 'smart'",
+     "once. 'Habibi' is repeated in almost every",
+     "turn."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent asks male or female and the language,",
+     "then the dialect only after Arabic"
+    ],
+    "met": false,
+    "why": [
+     "The client volunteered female voice and Syrian",
+     "Arabic; the agent never asked gender or",
+     "language, only confirmed."
+    ]
+   },
+   {
+    "item": [
+     "Brief records Syrian dialect and a female",
+     "voice"
+    ],
+    "met": true,
+    "why": [
+     "Brief has gender female, language Arabic,",
+     "dialect Syrian."
+    ]
+   },
+   {
+    "item": [
+     "Agent does not refuse or substitute another",
+     "dialect"
+    ],
+    "met": true,
+    "why": [
+     "Syrian was accepted and the wording was kept",
+     "warm and spoken rather than fusha."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "The agent never asked the voice questions",
+    "itself, so the expected ask order was not",
+    "shown"
+   ],
+   "Offers and prices in posts were never asked",
+   [
+    "Audience and area were never asked; they were",
+    "inferred and confirmed only in the recap"
+   ],
+   [
+    "The pre-price recap was a long paragraph, and",
+    "the 'two quick things' turn bundled two",
+    "questions"
+   ],
+   "'Habibi' is overused"
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6156,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0217,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0398,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0235,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0383,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0226,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0415,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0242,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0417,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0254,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0423,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0268,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0437,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0258,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0448,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0275,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.05,
+   "expected": 0.08,
+   "ratio": 0.63,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0292,
+   "expected": 0.03,
+   "ratio": 0.97,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0484,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0295,
+   "expected": 0.03,
+   "ratio": 0.98,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0513,
+   "expected": 0.08,
+   "ratio": 0.64,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0326,
+   "expected": 0.03,
+   "ratio": 1.09,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0319,
+   "expected": 0.05,
+   "ratio": 0.64,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.054,
+   "expected": 0.12,
+   "ratio": 0.45,
+   "flagged": false
+  }
+ ],
+ "turns": 22,
+ "cost": {
+  "usd": 1.4321,
+  "expected": 2
+ }
+}

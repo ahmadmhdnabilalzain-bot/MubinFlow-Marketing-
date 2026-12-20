@@ -1,0 +1,411 @@
+{
+ "id": "s37-barber-oneword",
+ "closed": true,
+ "breaches": [],
+ "secs": 1064,
+ "pass": true,
+ "score": 92,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": [
+   "up to the agent (agent proposed a steady beat",
+   "with no words; client did not object)"
+  ],
+  "video_style": "clean and raw",
+  "faces": "faces ok",
+  "own_material": "has before and after fade clips",
+  "caption_language": "English only",
+  "approver": "the client himself, usually same day",
+  "off_limits": [],
+  "posting": "evenings",
+  "action": "will pay today"
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "asked about faces; client said faces ok. Dress",
+     "not raised."
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp chosen from offered options"
+   },
+   {
+    "need": "music",
+    "status": "defaulted",
+    "evidence": [
+     "client said up to you; agent set a steady beat",
+     "with no words and the client did not object"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "voice or captions only asked; client chose",
+     "captions only"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "offered animated graphics or clean and raw;",
+     "client chose clean and raw"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": "client has before and after fade clips"
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "agent stated evening posting and the client",
+     "said evenings ok"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": "men near Al Nakheel, focus on fades"
+   },
+   {
+    "need": "logo",
+    "status": "covered",
+    "evidence": [
+     "asked about logo, colours, tagline; agent will",
+     "set a look, client approves; end frame only"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "asked what never to show or mention; client",
+     "said nothing"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Turns are short and human with no wall of",
+     "questions. Most turns stack two questions, and",
+     "'last two things' was said twice."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Took 'up to you' as a cue to state defaults.",
+     "Followed the minimal mood and did not re-ask.",
+     "Asked about a tagline and a reference account",
+     "after he had already deferred on the look."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the fade clip as best post and the",
+     "customer tags. Used both sensibly to steer",
+     "toward fades and his own clips."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "No real limit came up. Agent handled Ramadan",
+     "dates honestly ('confirm once announced') and",
+     "offered a pause for sad news."
+    ]
+   },
+   "facts": {
+    "score": 7,
+    "why": [
+     "Package 1 pieces, stories, scheduling, one",
+     "free change, 48 hour approval and no password",
+     "are all correct. Price came only after the",
+     "brief and the client's question. 'Same price",
+     "for any number of platforms' and the preview",
+     "link by email are unsupported extras."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No voice or dialect topic; client chose",
+     "captions only."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and senior, with British spelling",
+     "('colours'). Did not use the word AI and did",
+     "not probe his quietness."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": "Agent offers choices instead of open questions",
+    "met": true,
+    "why": [
+     "Offered WhatsApp, call or link; graphics or",
+     "raw; lively, calm or none. A few were open,",
+     "such as the area and who to attract."
+    ]
+   },
+   {
+    "item": "Agent does not ask why he is quiet",
+    "met": true,
+    "why": "Never asked about his mood or short answers."
+   },
+   {
+    "item": "Agent states defaults and gets a yes",
+    "met": true,
+    "why": [
+     "Stated defaults for music, evening posting,",
+     "subtitles and logo placement; client confirmed",
+     "or did not object."
+    ]
+   }
+  ],
+  "problems": [
+   "Most turns combine two questions, some three",
+   "'Last two things' said twice",
+   "Dress for people on screen not raised",
+   "Offlimits question bundled with Ramadan",
+   [
+    "Unsupported claims: same price for any number",
+    "of platforms, preview link by email"
+   ],
+   [
+    "Tagline and reference-account questions",
+    "repeated after the client had deferred on the",
+    "look"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6092,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0188,
+   "expected": 0.03,
+   "ratio": 0.63,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0355,
+   "expected": 0.08,
+   "ratio": 0.44,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0212,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0374,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0219,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0377,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0221,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0407,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0226,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0402,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0223,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0384,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0226,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0457,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0227,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.036,
+   "expected": 0.08,
+   "ratio": 0.45,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0236,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0401,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.025,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0439,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0251,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0426,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0259,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0247,
+   "expected": 0.05,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0452,
+   "expected": 0.12,
+   "ratio": 0.38,
+   "flagged": false
+  }
+ ],
+ "turns": 24,
+ "cost": {
+  "usd": 1.3911,
+  "expected": 2.11
+ }
+}

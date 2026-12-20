@@ -20,8 +20,9 @@ goal when the goal is bookings; read it as a signal that content lands.
   limit: not on every post.
 - Use polls and quiz stickers in stories to learn; limit: low action
   value unless the answer changes something.
-- Reply to comments with a video reply on TikTok or Instagram to reuse
-  questions as content; limit: needs a camera slot.
+- Answer a question seen under a post with a new video on TikTok or
+  Instagram, the question as the hook; limit: needs a camera slot. The
+  written reply is the ads management service's (4uo).
 - Collaborate: Instagram collab posts publish to both audiences. [S68]
 - Respond to people who mention the brand in their stories; limit:
   needs listening.

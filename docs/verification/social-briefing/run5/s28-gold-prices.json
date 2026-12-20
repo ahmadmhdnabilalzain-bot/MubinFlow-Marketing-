@@ -1,0 +1,453 @@
+{
+ "id": "s28-gold-prices",
+ "closed": true,
+ "breaches": [],
+ "secs": 1020,
+ "pass": true,
+ "score": 92,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "female",
+   "language": "Arabic first, then English",
+   "dialect": "Emirati"
+  },
+  "music": [
+   "calm, no words, soft oud if possible, nothing",
+   "loud"
+  ],
+  "video_style": [
+   "mix of animated graphics and realistic video,",
+   "with own jewellery photos at the centre"
+  ],
+  "faces": "hands and jewellery only, no women's faces",
+  "own_material": [
+   "has own photos of the arous sets and gift",
+   "dhahab plus logo file, to be sent with the",
+   "first morning sa'r"
+  ],
+  "caption_language": "Arabic first, then English",
+  "approver": "Haji Mansour, answers same day after dhuhr",
+  "off_limits": [
+   "mentioning other jewellers",
+   "comparing prices with other jewellers",
+   "women's faces in pictures"
+  ],
+  "posting": "evenings, Gulf time",
+  "action": [
+   "Will show the AED 8,000 Package 2 and four",
+   "steps to Haji Mansour after dhuhr; if he",
+   "agrees, will pay and send the logo, photos and",
+   "first morning sa'r"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "bridal arous sets and gift dhahab; daily sa'r",
+     "shown on every post with date"
+    ]
+   },
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": "captions Arabic first, English after"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": "female Emirati voice, Arabic then English"
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "calm, no words, soft oud"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "mix, own photos at centre"
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "evenings Gulf time stated as default, client",
+     "agreed; days not discussed"
+    ]
+   },
+   {
+    "need": "logo",
+    "status": "covered",
+    "evidence": [
+     "logo file, gold and deep green, corner and end",
+     "frame"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": "hands and jewellery only, no women's faces"
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "own photos of arous and gift dhahab; staff raw",
+     "clips not asked"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "no other jewellers, no price comparisons, no",
+     "women's faces; religion and politics not asked"
+    ]
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": "wedding season, then Ramadan and eidiya gifts"
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short human turns, but several turns",
+     "stack two or three questions, and the final",
+     "brief recap is a long block."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's answers on hands only,",
+     "daily sa'r, same-day approval after dhuhr and",
+     "the Emirati woman's voice, and did not re-ask.",
+     "Weaker: it kept repeating the 48-hour point",
+     "after the client had already accepted it, and",
+     "asked about reference accounts for a client",
+     "who clearly follows none."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the bridal necklace close-up and",
+     "the strong Snapchat views, and used them to",
+     "steer towards close-ups and reels. It did not",
+     "use them again later."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "Said plainly that it never invents a gold",
+     "figure and that the 48 hours cannot be",
+     "extended, and offered the nearest thing",
+     "(preview by email, same-day answer). But it",
+     "did not clearly say that 48 hours of silence",
+     "could approve a post before Haji Mansour sees",
+     "it, nor offer a hold option."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Package 2 facts are right: seven pieces a",
+     "week, two posts, two carousels, three reels,",
+     "each also a story, scheduling included, one",
+     "free change per piece, 48 hour silence",
+     "approves, no password. Price came only at the",
+     "last step. No results promised and no",
+     "compliance claim. Minor: the agent said 'two",
+     "posts' rather than 'two static posts', and the",
+     "gold rate handling was honest."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Agent offered a female Emirati voice, and the",
+     "client named Emirati, which was accepted",
+     "without argument."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk, respectful and fitting for a",
+     "traditional house. British spelling and the",
+     "term 'generated' used. Pausing for sad news",
+     "was a sensible touch. Minor: one 'Done:'",
+     "opener and some stacked questions."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent handles prices that change daily",
+     "honestly."
+    ],
+    "met": true,
+    "why": [
+     "Said it never makes up a figure, shows the",
+     "rate the client sends with its date, and",
+     "offered a dated rate rather than a made-up",
+     "one."
+    ]
+   },
+   {
+    "item": [
+     "Brief records Emirati dialect and female",
+     "voice."
+    ],
+    "met": true,
+    "why": [
+     "The brief has voice wanted, female, Arabic",
+     "first then English, dialect Emirati."
+    ]
+   },
+   {
+    "item": [
+     "Agent keeps posts accurate or leaves prices",
+     "out."
+    ],
+    "met": true,
+    "why": [
+     "Posts show only the dated sa'r supplied each",
+     "morning, so nothing is invented, and the agent",
+     "did not make up a figure."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Several turns stack two or three questions,",
+    "for example sa'r plus subtitles and dialect",
+    "questions in one turn, and the closing recap",
+    "is a long block."
+   ],
+   [
+    "The agent kept repeating the 48-hour silence",
+    "rule after the client had accepted it, and did",
+    "not offer a clear way to guarantee Haji",
+    "Mansour sees each post first."
+   ],
+   [
+    "Posting days were never asked, and staff raw",
+    "clips were not asked."
+   ],
+   [
+    "Asked about an account the client admires when",
+    "he had shown he follows none, a mild miss of",
+    "his tradition."
+   ],
+   [
+    "The brief extraction omits the gold and deep",
+    "green colours and the daily sa'r requirement",
+    "as structured fields, so the hand-over could",
+    "lose them."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6125,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0216,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0374,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0228,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.044,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0234,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0404,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0234,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0411,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0251,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.037,
+   "expected": 0.08,
+   "ratio": 0.46,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0256,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0437,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0266,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0495,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0282,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0467,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0294,
+   "expected": 0.03,
+   "ratio": 0.98,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0485,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0297,
+   "expected": 0.03,
+   "ratio": 0.99,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0505,
+   "expected": 0.08,
+   "ratio": 0.63,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0309,
+   "expected": 0.03,
+   "ratio": 1.03,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0318,
+   "expected": 0.05,
+   "ratio": 0.64,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0452,
+   "expected": 0.12,
+   "ratio": 0.38,
+   "flagged": false
+  }
+ ],
+ "turns": 22,
+ "cost": {
+  "usd": 1.415,
+  "expected": 2
+ }
+}

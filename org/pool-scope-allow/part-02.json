@@ -1,0 +1,284 @@
+{
+  "allow": [
+    {
+      "dir": "skills/compliance",
+      "file": "online-content-cybercrime.md",
+      "text": [
+        "1. Safety or an emergency: stop all schedule"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "stop rule: hold scheduled posts in a crisis"
+    },
+    {
+      "dir": "skills/compliance",
+      "file": "property-advertising-permits.md",
+      "text": [
+        "and only then are the posts scheduled."
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "checklist or gate item, not a how-to"
+    },
+    {
+      "dir": "skills/compliance",
+      "file": "SKILL.md",
+      "text": [
+        "when moderating comments or posting about pe"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/copywriter/frameworks",
+      "file": "sector-government.md",
+      "text": [
+        "- Community Manager: reply lines for public"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/copywriter/frameworks",
+      "file": "sector-hospitality.md",
+      "text": [
+        "- Social Media Manager: scheduling around ev"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/copywriter/playbooks",
+      "file": "crisis-and-recall-copy.md",
+      "text": [
+        "2. **Stop the schedule.** List every schedul"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "stop rule: hold scheduled posts in a crisis"
+    },
+    {
+      "dir": "skills/copywriter/playbooks",
+      "file": "crisis-and-recall-copy.md",
+      "text": [
+        "- A cheerful post still scheduled under a re"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/copywriter/playbooks",
+      "file": "seasonal-copy.md",
+      "text": [
+        "mourning, pause scheduled promotional posts;"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "stop rule: hold scheduled posts in a crisis"
+    },
+    {
+      "dir": "skills/copywriter",
+      "file": "uae.md",
+      "text": [
+        "schedule with the Social Media Manager; keep"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/creative-director/frameworks",
+      "file": "hero-film-craft.md",
+      "text": [
+        "- **A crescent as the hero image.** Treat a"
+      ],
+      "services": ["logo-and-identity"],
+      "reason": "hero image or film of a print, ad or creative piece"
+    },
+    {
+      "dir": "skills/creative-director/frameworks",
+      "file": "ramadan-image.md",
+      "text": [
+        "sound; schedule posts for that mood."
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/creative-director/frameworks",
+      "file": "sector-hospitality.md",
+      "text": [
+        "- A hero image that is not a room the guest"
+      ],
+      "services": ["logo-and-identity"],
+      "reason": "hero image or film of a print, ad or creative piece"
+    },
+    {
+      "dir": "skills/creative-director/playbooks",
+      "file": "creative-crisis.md",
+      "text": [
+        "- **Hours 0 to 48: no promotion.** Paid paus"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "stop rule: hold scheduled posts in a crisis"
+    },
+    {
+      "dir": "skills/ecommerce",
+      "file": "product-feeds.md",
+      "text": [
+        "Fix by syncing feed and store on a schedule",
+        "- Large catalogue with price changes: schedu"
+      ],
+      "services": ["website"],
+      "reason": "unrelated: feed, playlist, code or calendar schedule"
+    },
+    {
+      "dir": "skills/generation-specialist/frameworks",
+      "file": "automation-and-release-gate.md",
+      "text": [
+        "- Near alternative: schedule posts automatic"
+      ],
+      "services": ["social-campaigns","ugc-photo-video","website"],
+      "reason": "prohibition: the service does not do this"
+    },
+    {
+      "dir": "skills/generation-specialist/frameworks",
+      "file": "gulf-method-voice-calendar.md",
+      "text": [
+        "If the date of the post falls in a calendar"
+      ],
+      "services": ["social-campaigns","ugc-photo-video","website"],
+      "reason": "date logic for a plan, no posting work taught"
+    },
+    {
+      "dir": "skills/generation-specialist/frameworks",
+      "file": "ramadan-back-schedule.md",
+      "text": [
+        "- A piece with a hard post date: back-schedu"
+      ],
+      "services": ["social-campaigns","ugc-photo-video","website"],
+      "reason": "date logic for a plan, no posting work taught"
+    },
+    {
+      "dir": "skills/gulf-reader/playbooks",
+      "file": "read-a-crisis-reply-set.md",
+      "text": [
+        "community manager has drafted replies for a"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/managing-director/playbooks",
+      "file": "escalation-handling.md",
+      "text": [
+        "Case A: Sharjah furniture retailer, fasting"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "worked case names a scheduled post"
+    },
+    {
+      "dir": "skills/managing-director/playbooks",
+      "file": "pricing-and-packaging.md",
+      "text": [
+        "The catalogue lists scheduling as its own se"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "names the service in the catalogue or onboarding"
+    },
+    {
+      "dir": "skills/marketing-strategist/frameworks",
+      "file": "crisis-and-complaint-response.md",
+      "text": [
+        "message hierarchy and the measures. The Comm"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    }
+  ]
+}

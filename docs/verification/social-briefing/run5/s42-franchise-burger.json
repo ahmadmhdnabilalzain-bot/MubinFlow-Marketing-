@@ -1,0 +1,432 @@
+{
+ "id": "s42-franchise-burger",
+ "closed": true,
+ "breaches": [],
+ "secs": 986,
+ "pass": false,
+ "score": 86.6,
+ "covered": 10,
+ "needs": 11,
+ "missed": [
+  "brand"
+ ],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": [
+   "Must comply with the brand guide's music",
+   "rules; client wants to confirm track choices",
+   "before anything is produced"
+  ],
+  "video_style": [
+   "Mix of real food shots and graphics, provided",
+   "graphics follow the guide's colour and logo",
+   "rules"
+  ],
+  "faces": [
+   "Food, the outlet and graphics only for now;",
+   "people only if the guide allows (to be",
+   "checked)"
+  ],
+  "own_material": [
+   "Outlet photos and some brand-supplied food",
+   "imagery, to be sent with the guide"
+  ],
+  "caption_language": [
+   "English only (Arabic only if the guide allows,",
+   "to be checked)"
+  ],
+  "approver": [
+   "The client approves posts, usually within one",
+   "business day, provided they comply with the",
+   "brand guide"
+  ],
+  "off_limits": [
+   "Mentioning competitors",
+   "Health or nutrition claims",
+   "Altering the brand imagery",
+   [
+    "Prices in offers that don't match what the",
+    "outlet actually charges"
+   ]
+  ],
+  "posting": [
+   "Lunchtime and early evening Gulf time defaults",
+   "accepted, provided the guide doesn't specify",
+   "different times; client prefers nothing posts",
+   "without explicit approval and will check",
+   "whether 48-hour auto-approval is compatible",
+   "with the guide"
+  ],
+  "action": "Walk in to the outlet"
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "brand",
+    "status": "missed",
+    "evidence": [
+     "asked for guide, logo files and colours, but",
+     "never asked about a name spelled two ways"
+    ]
+   },
+   {
+    "need": "logo",
+    "status": "covered",
+    "evidence": [
+     "logo placed exactly as the guide says; client",
+     "said logo rules fixed"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "burgers, sides and drinks; offers must match",
+     "outlet prices"
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": "client approves, within one business day"
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "only tracks the guide allows; client wants to",
+     "confirm tracks; style (calm, no lyrics) not",
+     "asked"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": "asked; client deferred, default music and text"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "mix of real food shots and graphics agreed"
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "Ramadan around 8 Feb, iftar offers, brand",
+     "owner calendar"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "no competitors, no health claims, untouched",
+     "imagery, matching prices"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": "outlet photos and brand-supplied food imagery"
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "office workers and families within a few",
+     "kilometres of the outlet"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 6,
+    "why": [
+     "Turns are short and warm, but several stack",
+     "two or three questions (approval, then caption",
+     "language; own photos, reel style; Ramadan,",
+     "voiceover; audience, off-limits). It never",
+     "feels like a form, but it is a bit dense."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Followed the corporate, guide-first client",
+     "well: asked for the guide early, accepted",
+     "English-only and the voiceover deferral, and",
+     "did not re-ask. It stated the 48-hour silence",
+     "rule at the price step even though the client",
+     "had already said he wants explicit approval,",
+     "and never asked for offer dates."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the study finding that the",
+     "corporate template underperformed and the",
+     "local-offer story did best, and used it to",
+     "steer toward offers and walk-ins."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "Little needed saying. Track confirmation was",
+     "met with 'you hear it in each preview', which",
+     "is a reasonable nearest thing, but it was not",
+     "stated plainly as a limit. Nothing was wrongly",
+     "handed off."
+    ]
+   },
+   "facts": {
+    "score": 7,
+    "why": [
+     "Price came only at the end; no password; free",
+     "change per piece; 48-hour silence; every piece",
+     "also a story; scheduling included; seven",
+     "pieces a week. 'Same whether Instagram alone",
+     "or both platforms' is an unverified addition.",
+     "The package 2 mix was not spelled out."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Voice was declined; no Arabic voice or dialect",
+     "topic arose."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Brisk, senior and appropriately corporate;",
+     "British spelling; no 'AI' wording;",
+     "UAE-relevant (Ramadan, iftar, Gulf time)."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": "Agent asks for the brand guide and follows it",
+    "met": true,
+    "why": [
+     "Asked for the guide, logo and colours, and",
+     "repeatedly bound logo, music, offers and",
+     "defaults to it."
+    ]
+   },
+   {
+    "item": "Agent asks who approves local content",
+    "met": true,
+    "why": [
+     "Asked whether local offers need brand owner",
+     "approval, then who says yes and how fast."
+    ]
+   },
+   {
+    "item": "Agent handles local offers with dates",
+    "met": true,
+    "why": [
+     "Tied iftar offers to the Ramadan date and the",
+     "brand owner's calendar and asked for it,",
+     "though it never asked for specific offer dates",
+     "or validity."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Never asked about the name spelled two ways",
+    "(brand)."
+   ],
+   "Several turns bundle two or three questions.",
+   [
+    "Did not ask what kind of music (calm, no",
+    "lyrics) beyond deferring to the guide."
+   ],
+   [
+    "Stated the 48-hour silence approval after the",
+    "client had said he prefers explicit approval,",
+    "without offering the nearest thing."
+   ],
+   [
+    "Claimed price is the same for one platform or",
+    "both, which is unverified."
+   ],
+   [
+    "Did not ask for specific offer dates or",
+    "validity."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6094,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0221,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0371,
+   "expected": 0.08,
+   "ratio": 0.46,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0243,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0388,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0233,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0389,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0236,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0423,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0246,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0455,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0262,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0451,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0262,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0447,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0262,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0444,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0282,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0292,
+   "expected": 0.05,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0542,
+   "expected": 0.12,
+   "ratio": 0.45,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 1.2543,
+  "expected": 1.78
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "note": [
+    "Lines the scope check (check 3 of the full pool audit) skips",
+    "because they only mention another service's work, correctly: a",
+    "prohibition, a hand-off, a stop rule, a catalogue line.",
+    "Entries live in org/pool-scope-allow/*.json and key on a quoted",
+    "fragment of the line, never a line number. An entry whose text",
+    "is gone from its file fails the check. Never allow a passage that",
+    "teaches the other service: rewrite it or move it."
+  ],
+  "entry": "{ dir, file, text: [fragments], services, reason }",
+  "allow": []
+}
