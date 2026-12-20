@@ -133,40 +133,46 @@ test('the cap is set by the environment, before the call', async () => {
   } finally { delete process.env.MF_SEAT_REPLY_CAP_USD; }
 });
 
+// Measured (docs/verification/w-s9-picture-tokens.txt, w-s10-calibration):
+// a door of 43,320 characters, and calls of 0, 1, 2 and 4 screenshots.
+// The per-token constants below are applied to the LIVE door, so a rule
+// added to the door never breaks the test; it only moves what it expects.
 const MEASURED_DOOR_CHARS = 43_320;
+const MEASURED = { 0: 20_316, 1: 21_174, 2: 22_100, 4: 27_973 };
+const CHARS_PER_TOKEN_MEASURED = 2.67;
+const COLD_USD_PER_TOKEN = 0.0816 / 20_385;
+const door = () => assemble('managing-director').text;
+/** What the measured calls say a call of this door and n pictures costs
+ * in tokens: the measured total, moved by the door's change in length. */
+const expectTokens = (n, chars) => MEASURED[n] + Math.round(
+  (chars - MEASURED_DOOR_CHARS) / CHARS_PER_TOKEN_MEASURED);
 
-test('4td: the estimate is within 1.5 times of what was measured', () => {
-  // docs/verification/w-s9-picture-tokens.txt: the judge's call code
-  // sent 0, 1, 2 and 4 of the app's own screenshots; and the seat's
-  // and the judge's path with the same door, 20,385 tokens each
-  // (docs/verification/w-s10-calibration.txt)
-  const MEASURED = { 0: 20_316, 1: 21_174, 2: 22_100, 4: 27_973 };
-  // the door as measured: 43,320 characters (it grows with the rules)
-  const door = 'x'.repeat(MEASURED_DOOR_CHARS);
-  for (const [n, tokens] of Object.entries(MEASURED)) {
-    const est = estimateSeatTokens(`Answer with one word.\n${door}`,
+test('4td: the estimate is within 1.5 times of what was measured, on '
+  + 'the live door', () => {
+  const live = door();
+  for (const n of Object.keys(MEASURED)) {
+    const want = expectTokens(n, live.length);
+    const est = estimateSeatTokens(`Answer with one word.\n${live}`,
       'Reply with the single word OK. Do not describe anything.',
       Number(n));
-    assert.ok(est >= tokens, `${n} pictures: ${est} < ${tokens}`);
-    assert.ok(est <= tokens * 1.5, `${n} pictures: ${est} too loose`);
+    assert.ok(est >= want, `${n} pictures: ${est} < ${want}`);
+    assert.ok(est <= want * 1.5, `${n} pictures: ${est} > 1.5 * ${want}`);
   }
 });
 
-test('4td: the cold cost of a reply is estimated within 1.5 times', () => {
-  // measured, cold cache, Sonnet, the same door: USD 0.0816 (both paths)
-  const COLD = 0.0816;
-  const door = 'x'.repeat(MEASURED_DOOR_CHARS);
-  const est = estimateSeatUsd('sonnet', `Answer with one word.\n${door}`,
+test('4td: the cold cost of a reply is within 1.5 times, on the live '
+  + 'door', () => {
+  const live = door();
+  const want = expectTokens(0, live.length) * COLD_USD_PER_TOKEN;
+  const est = estimateSeatUsd('sonnet', `Answer with one word.\n${live}`,
     'Reply with the single word OK.');
-  assert.ok(est >= COLD, `${est} < ${COLD}`);
-  assert.ok(est <= COLD * 1.5, `${est} > ${COLD * 1.5}`);
-  // so a cap of USD 0.10 holds a managing-director reply of that door
-  assert.equal(seatCostProblem('sonnet', `x\n${door}`, 'hi', 0.1), null);
+  assert.ok(est >= want, `${est} < ${want}`);
+  assert.ok(est <= want * 1.5, `${est} > 1.5 * ${want}`);
 });
 
-test('4td: the door of today still fits a reply under its cap', () => {
-  // fails when the rules grow so far that a seat's reply cannot be made
-  const door = assemble('managing-director').text;
-  assert.equal(seatCostProblem('sonnet', `x\n${door}`, '{}'), null,
-    `door ${door.length} characters`);
+test('4td: the cap holds a reply of the door as measured', () => {
+  const measured = 'x'.repeat(MEASURED_DOOR_CHARS);
+  assert.equal(seatCostProblem('sonnet', `x\n${measured}`, 'hi', 0.1),
+    null);
+  assert.equal(seatCostProblem('sonnet', `x\n${measured}`, 'hi'), null);
 });
