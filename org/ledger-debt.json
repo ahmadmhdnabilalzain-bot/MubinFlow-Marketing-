@@ -1599,5 +1599,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4vr",
+  "grade": "partial",
+  "unit": "W-ARABIC-GATE",
+  "plan": "arabic-gate runs under withScope('arabic-gate'), capped USD 15",
+  "files": [
+   "tools/lib/judging-hold.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

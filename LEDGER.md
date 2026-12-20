@@ -3789,3 +3789,8 @@ The owner's words are in
   checkers (hunspell, LanguageTool, CAMeL Tools) all at 0 findings,
   recorded with versions and a text hash. The model seat tier waits
   for the owner's lift; asked once.
+- **4vr** (2026-12-20) Owner: "Yea fine", to the lead's question
+  "Do you want me to let the AI Arabic checker review our client
+  messages, capped at USD 15?". The judging hold is lifted for scope
+  `arabic-gate` (the gate's seats over org/client-arabic groups), cap
+  USD 15 on job INT-arabic-gate; every other judging stays held.

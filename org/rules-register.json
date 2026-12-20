@@ -26811,6 +26811,31 @@
    "kinds": "all"
   },
   {
+   "id": "L-4vr",
+   "source": {
+    "ledger": "4vr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Do you want me to let the AI Arabic checker review our ",
+    "client messages, capped at USD 15?\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "arabic-gate runs under withScope('arabic-gate'), capped ",
+    "USD 15"
+   ],
+   "also": [
+    "tools/judging-hold.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

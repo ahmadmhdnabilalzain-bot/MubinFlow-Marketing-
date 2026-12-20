@@ -79,5 +79,14 @@
       "tools/arabic-check.test.mjs"
     ],
     "why": "tools tier built by W-ARABIC-GATE"
+  },
+  {
+    "id": "4vr",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/judging-hold.test.mjs"
+    ],
+    "why": "scope arabic-gate lifted; code scope added by W-ARABIC-GATE"
   }
 ]
