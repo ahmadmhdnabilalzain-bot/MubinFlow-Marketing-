@@ -159,9 +159,11 @@ describe("the Meta build's inputs", () => {
 });
 
 describe("the return from the ads connect marks the account", () => {
-  const FORM = { ...FIELDS, platforms: [{ platform: "tiktok",
+  const FORM = { ...FIELDS, platforms: [{ platform: "pinterest",
     adAccount: null }] } as never;
-  const rows = [{ accountId: "tt1", platform: "tiktok", username: "bake",
+  // a platform Zernio lists by its plain name: only the return's mark
+  // makes it an ads account (TikTok's ads connect is its own `tiktokads`)
+  const rows = [{ accountId: "tt1", platform: "pinterest", username: "bake",
     profileId: "prof-1", ads: false }];
   const port = () => {
     const marks = new Map<string, string[]>();
@@ -179,7 +181,7 @@ describe("the return from the ads connect marks the account", () => {
       expect(await a.linked(CLIENT, ORDER)).toEqual([]);
       expect(await a.returned(CLIENT, { profileId: "prof-1",
         accountId: "tt1" })).toBe(true);
-      expect(await a.linked(CLIENT, ORDER)).toEqual([{ platform: "tiktok",
+      expect(await a.linked(CLIENT, ORDER)).toEqual([{ platform: "pinterest",
         accountId: "tt1", username: "bake", owned: true }]);
     });
   it("is refused for a profile that is not the client's own", async () => {
