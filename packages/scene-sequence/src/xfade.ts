@@ -4,6 +4,9 @@ import type { Format, Plan } from "./types";
 
 const seconds = (frames: number, fps: number) => (frames / fps).toFixed(6);
 
+// A cut is joined by concat, whose output carries a microsecond
+// timebase; the fps filter after it puts the timebase back to 1/fps so
+// that a later xfade (which needs matching timebases) accepts it.
 export function buildGraph(plan: Plan): string {
   const { shots, fps } = plan;
   const parts = shots.map((_, i) =>
@@ -12,7 +15,7 @@ export function buildGraph(plan: Plan): string {
   for (const s of shots.slice(1)) {
     const next = `j${s.index}`;
     parts.push(s.kind === "cut" ?
-      `[${acc}][s${s.index}]concat=n=2:v=1:a=0[${next}]` :
+      `[${acc}][s${s.index}]concat=n=2:v=1:a=0,fps=${fps}[${next}]` :
       `[${acc}][s${s.index}]xfade=transition=${s.kind}:duration=` +
       `${seconds(s.joinFrames, fps)}:offset=${seconds(s.startFrame, fps)}` +
       `[${next}]`);

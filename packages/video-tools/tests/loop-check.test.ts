@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { copyFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { loopCheck } from "../src";
 import { box } from "./motion";
@@ -52,5 +53,15 @@ describe("loop check", () => {
     const r = await loopCheck(p);
     expect(r.seam.verdict).toBe("held for machine check");
     expect(r.direction.verdict).toBe("held for machine check");
+  });
+  it("reads a relative file name that starts with a dash", async () => {
+    const made = make("dashsrc", SINE);
+    const name = "-loop-check-dash.mp4";
+    copyFileSync(made, name);
+    try {
+      const r = await loopCheck(name);
+      expect(r.frames).toBe(90);
+      expect(r.file).toBe(name);
+    } finally { rmSync(name, { force: true }); }
   });
 });

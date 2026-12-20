@@ -12,3 +12,9 @@ export const slug = (s: string): string =>
 
 export const indent = (s: string, pad: string): string =>
   s.replace(/^(?=.)/gm, pad);
+
+/** A scene name made safe for inside a markup comment: no `<`, `>` or
+ * double hyphen, one line. Arabic and other scripts stay as written. */
+export const forComment = (s: string): string =>
+  s.replace(/[<>]/g, "").replace(/-{2,}/g, "-").replace(/\s+/g, " ")
+    .trim();

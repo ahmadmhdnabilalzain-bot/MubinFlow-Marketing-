@@ -9,7 +9,8 @@ import { promisify } from "node:util";
 import { setAt } from "./ease";
 import { checkSpec, locate, planSequence } from "./timeline";
 import type { Check } from "./timeline";
-import { checkWidth, STILL_FORMATS, sizeOf } from "./limits";
+import { checkAspect, checkShot, checkWidth, STILL_FORMATS, sizeOf }
+  from "./limits";
 import { buildGraph, encoderArgs } from "./xfade";
 import type { FrameSource, Plan, SequenceSpec, StillSpec } from "./types";
 
@@ -64,9 +65,12 @@ export async function renderStill(spec: StillSpec, out: string,
   height: number; look: string; bytes: number }> {
   const bad: string[] = [];
   checkWidth(spec.width, bad);
+  checkAspect(spec.aspect, spec.width, bad);
   if (!STILL_FORMATS.includes(spec.format))
     bad.push(`still format "${spec.format}" is not offered; use png or jpeg`);
-  if (!(spec.at >= 0)) bad.push(`time ${spec.at} s is before the start`);
+  if (!(spec.at >= 0 && Number.isFinite(spec.at)))
+    bad.push(`time ${spec.at} s is not a moment of the clip`);
+  if (!spec.sequence) checkShot(spec.shot, 0, bad, opt.hasLook);
   if (bad.length) throw new SequenceRefused(bad);
   const [width, height] = sizeOf(spec.width, spec.aspect);
   let shot = spec.shot, local = spec.at;
@@ -76,8 +80,7 @@ export async function renderStill(spec: StillSpec, out: string,
     if (!c.ok) throw new SequenceRefused(c.reasons);
     const at = locate(c.plan, spec.at);
     shot = seq.shots[at.index]!; local = at.localSeconds;
-  } else if (opt.hasLook && !opt.hasLook(shot!.look))
-    throw new SequenceRefused([`no such look: ${shot!.look}`]);
+  }
   const mime = spec.format === "png" ? "image/png" : "image/jpeg";
   const bytes = await src(shot!, setAt(shot!, local),
     (shot!.lookStart ?? 0) + local, width, height, mime);

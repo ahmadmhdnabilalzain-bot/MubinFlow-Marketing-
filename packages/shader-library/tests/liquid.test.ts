@@ -62,6 +62,23 @@ describe.skipIf(!has)("seamless 12 s loop", () => {
   }
 });
 
+describe.skipIf(!has)("the loop holds at both ends of its slider", () => {
+  for (const sh of LIQUID_SHADERS) {
+    it(`${sh.id}: seals the loop and draws a picture at min and max`,
+      async () => {
+        for (const v of [sh.extra.min, sh.extra.max]) {
+          const s = { [sh.extra.key]: v };
+          const first = await px(sh.id, 0, s);
+          expect(maxDiff(first, await px(sh.id, LOOP_SECONDS, s)))
+            .toBeLessThanOrEqual(3);
+          const mean = first.reduce((a, b) => a + b, 0) / first.length;
+          expect(mean).toBeGreaterThan(10);
+          expect(mean).toBeLessThan(250);
+        }
+      }, 30_000);
+  }
+});
+
 type Out = { mode: string; reason: string | null; early: number;
   late: number };
 const mount = (id: string, o: object, wait = 500) =>

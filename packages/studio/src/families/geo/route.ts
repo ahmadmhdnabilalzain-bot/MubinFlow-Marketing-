@@ -10,7 +10,7 @@ import { safeHeight, safeWidth } from '../../textkit';
 import { lengthOf, parsePath, pointAt } from '../graphics/pathkit';
 import { layer, strokeNodes } from '../graphics/strokekit';
 import {
-  bowed, CITY_IDS, cityOf, fitMercator, labelNode, type Xy,
+  bowed, boxFault, CITY_IDS, cityOf, fitMercator, labelNode, type Xy,
 } from './project';
 
 export interface Props {
@@ -93,6 +93,7 @@ export const geoRoute = defineComponent<Props>({
     if (pr.from === pr.to) {
       out.push('property "to": the route needs two different cities');
     }
+    out.push(...boxFault(pr));
     if (pr.delay + pr.duration > env.clipFrames) {
       out.push(`property "duration": the route ends at frame ${
         pr.delay + pr.duration}, but the clip is ${env.clipFrames}`);
