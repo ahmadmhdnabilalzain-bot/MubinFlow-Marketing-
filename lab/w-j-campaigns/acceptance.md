@@ -68,32 +68,62 @@ schedule-chain.test.ts` (real queue: unpaid holds the unit, paid sends once,
 the next tick takes the result in), live run on fakes:
 `lab/w-j-campaigns/live-run-ports.txt` (command in checks.txt).
 
+Round 4 (the lead's order: host assembly and the AI label):
+
+- **Host assembly** (`packages/host-prod/src/schedule-doors.ts`): doors
+  built from the host's own parts: records and queue in the database, the
+  key by the name of its secret through the vault (never code), the run
+  budget's spend rule (`spendGates(store).unit`, the worker's own gate),
+  the client's profile for who must release a piece. The configuration
+  entry is `vendors.zernio` in `config.ts` (`on`, `keySecret`, `live`
+  default false, `agencyAccountIds`); the secret is checked with the
+  others (`usedSecrets`). The queue kind `social-post` is in the default
+  kinds table. `registerSchedule` puts the handler on the queue (the
+  worker's start calls it) and `wiringOf` hands the ports to the runner,
+  where `jobsEnv` sets `JobPorts.scheduleOrders`.
+- **AI label**: `PostIn.aiGenerated`; the connector sends the label in the
+  entry's `platformSpecificData` for Instagram and Facebook
+  (`isAiGenerated`, in skills/zernio) and for TikTok (`is_aigc`) and
+  YouTube (`containsSyntheticMedia`). The last two names are the
+  platforms' own API names, not yet read in Zernio's live reference, so
+  `LABEL_FIELDS` marks them `verified: false` (a test says so). Content is
+  marked label-set only for platforms the connector sends a label to; any
+  other stays held by the gate.
+- **A regression caught by the tools suite and fixed**: `rules-u09b` loads
+  `connect-zernio/src/rules.ts` straight in Node; an import I added
+  (`./label`) did not resolve there. The label code now lives in
+  `rules.ts` itself.
+- `calendar()` no longer sets a weekly queue on the client's Zernio
+  profile (a write that was not needed: every post has its own time).
+- Proofs: `packages/host-prod/tests/schedule-doors.test.ts` (8) on the
+  host's real database and queue, `packages/connect-zernio/tests/
+  own-accounts.test.ts` (label), `host-run.txt` (verbose run).
+  `tests/queue.test.ts` lists the new kind.
+
 ## Open gaps (so: not done)
 
-1. **The host does not assemble the doors yet.** `schedulePorts(doors)`
-   exists and is tested, but no host file builds the doors from the real
-   store, the secret vault, the queue's database and the config, and sets
-   `JobPorts.scheduleOrders`. The config entry (`zernio.keySecret`,
-   `redirectUrl`, `live`, agency account ids) is a type here
-   (`ScheduleSettings`); it is not in `packages/host-prod/src/config.ts`.
-2. **Nothing writes the order record** (`schedule-order-config`) when the
+1. **Nothing writes the order record** (`schedule-order-config`) when the
    service is paid, and no screen calls `approveCampaign` or shows the
-   proposal. Both belong to the sign-up flow and the client app.
-3. **Content fingerprint** is a hash of the caption and the picture file
-   names, not of the picture bytes the client saw (the social order keeps
-   names only).
-4. **TikTok and YouTube pieces are held** ("label"): the AI label field is
-   not sent by the connector, so the gate holds them rather than post
-   unlabelled. Needs the field in `PostIn`.
-5. **Zernio ads paths are assumed** (`/ads/campaigns`, `/pause`, `/spend`);
-   not in `skills/zernio`, not checked live.
-6. **Real posting and spending are untried** (owner's call); `live` is off
-   by default in every test and run.
-7. **Rival gaps:** 142 rows: 0 closed, 107 building, 29 open, 6 exceptions
-   (UGC and influencers, 4so). No aspect row can close while judging is
-   held (4sm).
-8. **Report is per period, not per month** (4nr).
-9. **`tsc -p tsconfig.node.json` in worker-service fails** on
-   `tests/silence.test.ts:115`; present on keen, not touched.
-10. No code checker or door trace was run: nothing here is a screen, page
+   proposal. The `campaigns` machine hook of `RunnerWiring` is still not
+   joined. The client's Zernio profile (`profileId`) is not created by any
+   code: a write to Zernio that waits for `live`.
+2. **Posts carry text only.** The pieces' pictures and videos are not
+   uploaded or attached (`mediaItems`): TikTok and YouTube need media, and
+   an Instagram post needs a picture. Not built.
+3. **TikTok's required settings** (`tiktokSettings` consent, privacy,
+   creator-info) are not sent; a TikTok post would be refused by Zernio.
+4. **Label field names for TikTok and YouTube are unverified** against
+   Zernio's live reference (`verified: false`).
+5. **Content fingerprint** hashes the caption and picture file names, not
+   the picture bytes the client saw.
+6. **Zernio ads paths are assumed** (`/ads/campaigns`, `/pause`, `/spend`).
+7. **Real posting and spending are untried** (owner's call); `live` is off
+   by default in the config and in every test and run.
+8. **Rival gaps:** 142 rows: 0 closed, 107 building, 29 open, 6
+   exceptions. No aspect row can close while judging is held (4sm).
+9. **Report is per period, not per month** (4nr).
+10. `tsc -p tsconfig.node.json` in worker-service fails on
+    `tests/silence.test.ts:115`; and four host-prod tests
+    (order-machines x2, order-watch, search-doors) fail on keen too.
+11. No code checker or door trace was run: nothing here is a screen, page
     or picture (4ss).

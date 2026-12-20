@@ -1,39 +1,20 @@
-Tools suite 2026-12-20T07:59:49Z, after the real doors (round 3)
+Tools suite 2026-12-20T09:18:20Z, after the host assembly and the AI label (round 4)
 $ node --test tools/*.test.mjs   (this branch)
-# tests 4049
-# pass 4021
-# fail 27
-$ node --test tools/*.test.mjs   (keen 5e3fc8a59, detached)
-# tests 4049
-# pass 4021
-# fail 27
-New failures against keen: 0. Fixed: 0 (comm of the name lists is empty both ways).
+# tests 4283
+# pass 4275
+# fail 7
+$ node --test tools/*.test.mjs   (keen, detached, same hour)
+# tests 4283
+# pass 4275
+# fail 7
+New failures against keen: 0. Fixed: 0 (the name lists are the same).
+(An earlier run showed tools/rules-u09b.test.mjs failing: my import in connect-zernio/src/rules.ts; fixed and re-run here.)
 
 Failing on keen too:
-1a: every brief but the listed old ones carries the three
-4aw: no platform scraper tool, library or live use
 4dd: no course file, digest or long quotation is in the repo
-4fq: no pack or agent gains a mention of another country
 4ic: no TikTok data purchase or Meta set-up step in the org
 4me: no client-facing Arabic in code bypasses the gate
 4me: the queued list is the one the queue document names
-4pa, 4pc: no removed model is named in a generation path
-4qt: no client-facing path offers hosting by us
-4td: the cold cost of a reply is estimated within 1.5 times
-4td: the estimate is within 1.5 times of what was measured
-6 index links every file; one router item at the end
-6 index links every file; router has the line
-every Google call site is a picture, film or speech route
-every source that reaches a Gemini address uses the door
-no source calls a Gemini text route outside the allowed list
-planted: flow.json edited by hand is stale
-seo: the router names every playbook within 250 lines
-the flow map on disk is what the code gives, with no problem
-the real data is up to date
-the repository check passes with its named gaps only
-tools/logo-kit-marks.test.mjs
-tools/logo-kit.test.mjs
-tools/logo-pay.test.mjs
-tools/logo-routes.test.mjs
-tools/logo-stamp.test.mjs
-tools/social-order-pay.test.mjs
+4td: the list holds only drafting, each with a ledger and why
+planted: only claude-seat and ensure-references know seatWork
+the door text of every agent stays under 120000 bytes
