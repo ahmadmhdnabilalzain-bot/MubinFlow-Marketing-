@@ -48,7 +48,8 @@ async function review(o, pool, models, ctx, said, cost) {
 async function chat(inner, r, o) {
   const cfg = o.config ?? loopConfig();
   const ctx = { ...usageContext() };
-  const services = o.services ?? ctx.services ?? ["support"];
+  const services = o.services ?? ctx.services ?? ctx.service
+    ?? (cfg.stubPool ? ["support"] : []);
   const pool = openPool({ id: ctx.job ?? "chat", services }, undefined, cfg);
   const first = `${carried(pool.segments)}\n\n${r.first}`;
   const cost = { micros: 0, usd: 0 };

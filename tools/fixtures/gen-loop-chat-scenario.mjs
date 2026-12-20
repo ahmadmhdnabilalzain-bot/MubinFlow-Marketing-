@@ -89,8 +89,9 @@ async function run(title, config, jobName) {
 }
 
 say("PART A: the shipped hold (4ua): the chat reply is live");
-await run("held", loopConfig(), "INT-w-loop-chat-held");
+const stub = { ...loopConfig(), stubPool: loopConfig().testStubPool };
+await run("held", stub, "INT-w-loop-chat-held");
 say();
 say("PART B: hold flipped in a test config only");
-await run("open", { ...loopConfig(), reviewHold: { held: false } },
+await run("open", { ...stub, reviewHold: { held: false } },
   "INT-w-loop-chat-open");

@@ -202,6 +202,20 @@ export function segmentsFor(service, kind = "make", opts = {}) {
     ...opts, text: opts.text || TEXT_SEGMENTS.includes(seg) })));
 }
 
+/** What a call of these services carries whole, as a record: the rules
+ * and the order-steps segments, each with its sha (LEDGER 4tz). */
+export function poolRecord(services, opts = {}) {
+  const list = [].concat(services ?? []);
+  if (list.length === 0) throw new PoolRefusal("a call names no service");
+  const segments = ["rules", "order-steps"].flatMap((seg) => list.map(
+    (s) => {
+      const g = open(s, seg, opts);
+      return { id: g.segment,
+        sha: sha16(g.files.map((f) => f.sha).join("")) };
+    }));
+  return { services: list, segments };
+}
+
 /** The pool record of a call: services and the segments it carried
  * with their shas (of the file shas). */
 export function openPool(job, opts = {}) {

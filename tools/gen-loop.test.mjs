@@ -178,7 +178,9 @@ test("the loop opens W-POOL's real pool when no stub is named", () => {
   assert.deepEqual(p.services, ["logo"]);
   assert.equal(p.segments[0].id, "logo-and-identity/rules");
   assert.match(p.segments[0].sha, /^[0-9a-f]{16}$/);
-  assert.match(p.segments[0].text, /docs\/standards\/logo-bans\.md/);
+  assert.match(p.segments[0].text, /system text/);
+  assert.ok(p.segments.some((x) => x.id ===
+    "logo-and-identity/order-steps"));
 });
 
 test("a made picture's asset record names model, route and loop id",

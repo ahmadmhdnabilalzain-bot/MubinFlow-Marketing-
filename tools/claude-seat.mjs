@@ -112,7 +112,9 @@ async function oneCall(a, { model, system, task, cap, step, base }) {
  * While the review is held (4ts) the draft is not final. */
 async function generated(a, system, task, d = {}) {
   const cfg = loopConfig(d.root);
-  const service = a.service ?? cfg.workServices?.[a.work];
+  // the work's own word ("support") is no service: the call names one
+  const service = a.service ?? process.env.MF_USAGE_SERVICE
+    ?? cfg.workServices?.[a.work];
   const r = await generateWith({ id: `${a.job}:${a.step}`, kind: "text",
     service, task }, (c) => oneCall(a, { ...c,
     step: `${a.step}-${c.step}`, base: { system, task },
