@@ -98,9 +98,15 @@ describe("print pieces", () => {
       .toBe(t.paper);
   });
   it("clips the device to the bleed box so it never reaches the slug", () => {
-    for (const pc of [cardFace(identity, en, 0), letterhead(identity, en)]) {
-      expect(pc.page.deco!.length).toBeGreaterThan(0);
-      expect(pageOps(pc.page)).toContain(" re W n");
+    const pc = letterhead(identity, en);
+    expect(pc.page.deco!.length).toBeGreaterThan(0);
+    expect(pageOps(pc.page)).toContain(" re W n");
+  });
+  it("draws no pattern, band or rule on a card (LEDGER 4tb)", () => {
+    for (const face of ["front", "back"] as const) {
+      const pc = cardFace(identity, en, 0, { face });
+      expect(pc.page.deco).toBeUndefined();
+      expect(pc.rec!.boxes.map((b) => b.role)).toEqual(["logo"]);
     }
   });
   it("puts a paper plate behind the QR so it keeps its quiet zone", () => {

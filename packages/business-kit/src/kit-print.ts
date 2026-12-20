@@ -2,11 +2,13 @@
 import type { Check, Identity } from "@payroll/marketing-brand-kit";
 import { printCheck, qrCheck } from "./file-checks";
 import type { View } from "./gate";
-import { type Piece, cardFace, letterhead, printPdf } from "./print";
+import { type Piece, type Rec, cardFace, letterhead, printPdf } from
+  "./print";
 import { type Qr, encode, qrSvg, minSideMm } from "./qr";
 import { KitRefused } from "./types";
 
-export const MAX_CARD_QR_MM = 30;
+/** The owner's largest card QR (LEDGER 4tb, item 92). */
+export const MAX_CARD_QR_MM = 14;
 
 export type Made = { path: string; bytes: Buffer; checks: Check[] };
 
@@ -37,11 +39,11 @@ export async function letterheads(id: Identity, views: View[],
 
 export type QrPlan = { qr: Qr; sideMm: number; svg: Made };
 
-/** The card QR: the site address, 20 mm or more, read back. */
+/** The card QR: the site address, 10 to 14 mm, read back. */
 export function cardQr(v: View): QrPlan | null {
   if (!v.web) return null;
   const q = encode(v.web, "M");
-  const sideMm = Math.max(20, Math.ceil(minSideMm(q)));
+  const sideMm = Math.max(10, Math.ceil(minSideMm(q)));
   if (sideMm > MAX_CARD_QR_MM) {
     throw new KitRefused([`the web address needs a ${sideMm} mm QR, over ` +
       `${MAX_CARD_QR_MM} mm: ask the client for a shorter address`]);
@@ -49,6 +51,16 @@ export function cardQr(v: View): QrPlan | null {
   const svg = qrSvg(q, "#000000", "#FFFFFF");
   const check = qrCheck("site", q, svg, "#000000", "#FFFFFF", sideMm);
   return { qr: q, sideMm, svg: text("qr/site.svg", svg, [check]) };
+}
+
+/** What each card face is made of, for the card gates (LEDGER 4tb):
+ * per confirmed person, the front and the back. No file is written. */
+export function cardRecs(id: Identity, front: View, back: View,
+  plan: QrPlan | null): { front: Rec; back: Rec }[] {
+  return front.people.map((_, i) => ({
+    front: cardFace(id, front, i, { face: "front" }).rec!,
+    back: cardFace(id, back, i, plan ? { qr: plan.qr, qrSideMm: plan.sideMm,
+      face: "back" } : { face: "back" }).rec! }));
 }
 
 /** Card faces for each confirmed person: front in one language, back

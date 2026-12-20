@@ -20,6 +20,7 @@ function plant(fn) {
   for (const f of ["org/model-door.json", "org/mistakes-of-agents.json",
     "docs/standards/ui-bans.md", "docs/standards/ui-bans-2.md",
     "docs/standards/ui-bans-3.md", "docs/standards/logo-bans.md",
+    "docs/standards/card-bans.md",
     "tools/lib/ambition-gate.mjs"]) {
     fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true });
     fs.copyFileSync(path.join(REPO, f), path.join(d, f));

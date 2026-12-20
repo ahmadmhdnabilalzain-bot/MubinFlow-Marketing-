@@ -17,7 +17,9 @@ import { type Logo, letterheadDocx, profileDocx } from "./docx-out";
 import { docxCheck, pdfCheck, pptxCheck, signatureCheck, vcardCheck }
   from "./file-checks";
 import { type View, viewOf } from "./gate";
-import { type Made, cardQr, cards, letterheads } from "./kit-print";
+import { type Made, cardQr, cardRecs, cards, letterheads } from
+  "./kit-print";
+import type { Rec } from "./print";
 import { profilePages, profilePdf } from "./profile-pdf";
 import { installGuide, signature } from "./signature";
 import { KitRefused, type DataSheet, type Lang, parseSheet } from "./types";
@@ -137,6 +139,16 @@ async function cardFiles(id: Identity, en: View, ar: View, inp: Input,
   return [...(plan ? [plan.svg] : []), ...(html ?
     await htmlCards(id, front, back, plan, html.held, html.date) :
     await cards(id, front, back, plan, notes))];
+}
+
+/** The records of every card face of a signed sheet, front then back
+ * for each person (LEDGER 4tb): what the card gates read. */
+export function cardRecords(id: Identity, sheet: DataSheet):
+  { front: Rec; back: Rec }[] {
+  const vs = views(sheet, ["en", "ar"], []);
+  const en = vs.find((v) => v.lang === "en")!;
+  const ar = vs.find((v) => v.lang === "ar")!;
+  return cardRecs(id, en, ar, cardQr(en));
 }
 
 /** Every file of the kit, by the writer asked for. */
