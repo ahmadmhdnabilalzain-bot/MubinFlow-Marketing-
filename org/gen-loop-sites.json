@@ -51,109 +51,103 @@
  ],
  "open": [
   {
-   "needs": "chat reply: wire runChat",
+   "needs": "a runner step (tools, many turns): needs loopSession",
    "files": [
     "apps/web/scripts/w-c8-chat-run.ts"
    ]
   },
   {
-   "needs": "chat replies of the onboarding seats",
+   "needs": "a runner step: needs loopSession",
    "files": [
     "apps/web/src/server/chat-people.ts"
    ]
   },
   {
-   "needs": "the seats the host wires",
+   "needs": "wires runner sessions: needs loopSession",
    "files": [
     "packages/host-prod/src/build.ts"
    ]
   },
   {
-   "needs": "the seats the pilot host wires",
+   "needs": "wires runner sessions: needs loopSession",
    "files": [
     "packages/pilot/src/host.ts"
    ]
   },
   {
-   "needs": "the queue's SDK seat",
+   "needs": "the SDK seat under runner steps: needs loopSession",
    "files": [
     "packages/queue/src/metered-session.ts"
    ]
   },
   {
-   "needs": "Writer: hook, cover, beats",
+   "needs": "HTTP API call with retries: port its post to the loop",
    "files": [
     "packages/package-plan/src/live.ts"
    ]
   },
   {
-   "needs": "floor-guidelines seats",
+   "needs": "two seats that write guidelines: needs loopSession",
    "files": [
     "packages/runner/src/floor-seats.ts"
    ]
   },
   {
-   "needs": "source pictures",
+   "needs": "one-off art script, paused by 4tr: route on resume",
    "files": [
     "packages/image-effects/live/sources.mjs"
    ]
   },
   {
-   "needs": "demo screen pictures",
+   "needs": "one-off art script, paused by 4tr: route on resume",
    "files": [
     "tools/app-art.mjs"
    ]
   },
   {
-   "needs": "atlas card pictures",
+   "needs": "one-off art script, paused by 4tr: route on resume",
    "files": [
     "tools/card-art.mjs"
    ]
   },
   {
-   "needs": "template pictures",
+   "needs": "one-off art script, paused by 4tr: route on resume",
    "files": [
     "tools/template-art.mjs"
    ]
   },
   {
-   "needs": "effects imagery",
+   "needs": "one-off art script, paused by 4tr: route on resume",
    "files": [
     "tools/effects-imagery.mjs"
    ]
   },
   {
-   "needs": "3D models and environments",
-   "files": [
-    "tools/asset-3d.mjs"
-   ]
-  },
-  {
-   "needs": "website concept document",
+   "needs": "council runner steps: needs loopSession",
    "files": [
     "tools/lib/make-concept-run.mjs"
    ]
   },
   {
-   "needs": "concept preview prompt and picture",
+   "needs": "writer, image, judge rounds: lead decides review vs judge",
    "files": [
     "tools/lib/make-preview.mjs"
    ]
   },
   {
-   "needs": "file-order host seats",
+   "needs": "runStep: needs loopSession",
    "files": [
     "tools/lib/make-host.mjs"
    ]
   },
   {
-   "needs": "client questions and reminders",
+   "needs": "liveAsk: route like claude-seat --work",
    "files": [
     "tools/lib/client-flow-commands.mjs"
    ]
   },
   {
-   "needs": "concept preview picture",
+   "needs": "render of the preview rounds (see make-preview)",
    "files": [
     "tools/lib/preview-image.mjs"
    ]

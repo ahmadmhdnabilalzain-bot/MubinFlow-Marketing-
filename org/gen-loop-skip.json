@@ -238,6 +238,12 @@
    "files": [
     "packages/public-provider/src/http.ts"
    ]
+  },
+  {
+   "why": "procedural builder, refused by pre-make (4tn)",
+   "files": [
+    "tools/asset-3d.mjs"
+   ]
   }
  ]
 }

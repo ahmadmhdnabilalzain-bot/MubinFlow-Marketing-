@@ -78,7 +78,8 @@ async function render({ prompt, ratio, job, dir }) {
  * the full prompt from the art direction, Nano Banana 3 renders it,
  * Opus reviews the render against the social segments, Sonnet adjusts
  * the prompt, the final render is made from it. `d` replaces the seams
- * (tests): { ask, render, config }. Returns { ok, bytes, record } or
+ * (tests): { ask, render, config }; `order` is the order file whose
+ * context the seat is given (4px). Returns { ok, bytes, record } or
  * { ok: false, why } (also while the review is held, 4ts). */
 export async function makePicture({ prompt, ratio = '4:5', job, dir,
   ...d }) {
@@ -86,8 +87,11 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
     const { generateWith } = await import('./gen-loop-ports.mjs');
+    const { orderAsk } = await import('./order-context.mjs');
+    // the seat is given the order context first when the order is named
+    const seat = d.order ? orderAsk(claudeAsk, d.order) : claudeAsk;
     const ask = d.ask ?? ((c) => withUsage({ job, step: `social-picture-${
-      c.step}`, role: 'media-generation' }, () => claudeAsk(c)));
+      c.step}`, role: 'media-generation' }, () => seat(c)));
     const shot = (plan, stage) => (d.render ?? render)({ prompt: plan,
       stage, ratio, job, dir });
     const r = await generateWith({ id: `${job}:picture`, kind: 'picture',
