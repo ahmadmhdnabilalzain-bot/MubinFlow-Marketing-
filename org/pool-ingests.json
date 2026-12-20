@@ -92,6 +92,69 @@
     "logo-and-identity",
     "seo-geo"
    ]
+  },
+  {
+   "file": "docs/references/common/rv-k-roi-wording.md",
+   "sha": "edb3b8f8853e86c9",
+   "service": "common",
+   "segment": "craft",
+   "date": "2026-12-20",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "docs/references/social-content/rv-k-roi.md",
+   "sha": "8b09d9fc691f4d0a",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-20",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content"
+   ]
   }
  ]
 }

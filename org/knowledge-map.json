@@ -11698,6 +11698,25 @@
      "segment": "craft"
     }
    }
+  },
+  {
+   "match": "docs/references/common/rv-k-roi-wording.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "docs/references/social-content/rv-k-roi.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "social-content"
+   ],
+   "segment": "studies",
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }
