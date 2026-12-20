@@ -8,7 +8,7 @@ a budget or the hours are cut. These are the owners' rules (LEDGER 4ch,
 invention and is never made.
 
 <!-- generated owner terms. Source:
-OWNER_TERMS in tools/lib/build-role.mjs. Edit there. -->
+OWNER_TERMS in build-role.mjs. Edit there. -->
 
 ## The terms
 

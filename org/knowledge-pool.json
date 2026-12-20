@@ -3,31 +3,31 @@
  "segments": {
   "website/rules": {
    "files": 27,
-   "bytes": 704236
+   "bytes": 704905
   },
   "logo-and-identity/rules": {
    "files": 26,
-   "bytes": 708612
+   "bytes": 709061
   },
   "social-content/rules": {
    "files": 25,
-   "bytes": 677152
+   "bytes": 677601
   },
   "seo-geo/rules": {
    "files": 23,
-   "bytes": 664489
+   "bytes": 665158
   },
   "social-campaigns/rules": {
    "files": 25,
-   "bytes": 677619
+   "bytes": 678068
   },
   "ugc-photo-video/rules": {
    "files": 25,
-   "bytes": 677152
+   "bytes": 677601
   },
   "website/studies": {
    "files": 2121,
-   "bytes": 11947886
+   "bytes": 11947878
   },
   "logo-and-identity/studies": {
    "files": 1838,
@@ -47,55 +47,55 @@
   },
   "seo-geo/studies": {
    "files": 376,
-   "bytes": 2629688
+   "bytes": 2629680
   },
   "website/review-bar": {
    "files": 178,
-   "bytes": 1123640
+   "bytes": 1123630
   },
   "logo-and-identity/review-bar": {
    "files": 161,
-   "bytes": 1076385
+   "bytes": 1076375
   },
   "social-content/review-bar": {
    "files": 183,
-   "bytes": 1133802
+   "bytes": 1133792
   },
   "seo-geo/review-bar": {
    "files": 164,
-   "bytes": 1094439
+   "bytes": 1094429
   },
   "social-campaigns/review-bar": {
    "files": 201,
-   "bytes": 1190556
+   "bytes": 1190546
   },
   "ugc-photo-video/review-bar": {
    "files": 166,
-   "bytes": 1091148
+   "bytes": 1091138
   },
   "website/craft": {
-   "files": 1104,
-   "bytes": 8008679
+   "files": 1108,
+   "bytes": 8015944
   },
   "logo-and-identity/craft": {
-   "files": 713,
-   "bytes": 4869596
+   "files": 716,
+   "bytes": 4874977
   },
   "social-content/craft": {
-   "files": 1245,
-   "bytes": 8325586
+   "files": 1248,
+   "bytes": 8330957
   },
   "seo-geo/craft": {
-   "files": 584,
-   "bytes": 4531816
+   "files": 586,
+   "bytes": 4535435
   },
   "social-campaigns/craft": {
-   "files": 1216,
-   "bytes": 8029468
+   "files": 1220,
+   "bytes": 8036662
   },
   "ugc-photo-video/craft": {
-   "files": 1077,
-   "bytes": 7406083
+   "files": 1079,
+   "bytes": 7409719
   },
   "website/order-steps": {
    "files": 617,
@@ -150,9 +150,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The record of the owner's decisions, standing i...",
-   "a63dcc225e1651e4",
+   "8ab7300e8ad38063",
    "rules",
-   466257
+   466686
   ],
   "docs": {
    "benchmarks": {
@@ -10822,9 +10822,9 @@
     "product-policy-4.md": [
      "The product policy map, part 4",
      "Send a reply of a listed class",
-     "2121056f0a7ecdb1",
+     "fc85ddcd23a26089",
      "rules",
-     8420
+     8446
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
@@ -10850,9 +10850,9 @@
     "product-policy-8.md": [
      "The product policy map, part 8",
      "Service: always. Cadence: weekly.",
-     "86a8b0769f1d93e6",
+     "f8ab3d08c6e7e45c",
      "rules",
-     8691
+     8685
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
@@ -10878,9 +10878,9 @@
     "seo-geo-answer-blocks.md": [
      "The answer block under every heading (owner, LE...",
      "Binds the copywriter on every page, article and...",
-     "1bf56c78742d2bc6",
+     "fa537e81f39e641b",
      "rules",
-     1804
+     2024
     ],
     "seo-geo-bans.md": [
      "SEO and GEO: 100 things top brands never do (ow...",
@@ -13643,9 +13643,9 @@
     "SKILL.md": [
      "Business Kit Designer",
      "You design a company's profile and every printe...",
-     "ce06ee8b6d20f0da",
+     "155ac9e7e6c32052",
      "craft",
-     15431
+     15462
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -14277,6 +14277,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "build-the-data-sheet.md": [
       "Playbook: build the client data sheet",
@@ -15750,9 +15757,9 @@
     "SKILL.md": [
      "Community Manager",
      "You answer the client's audience: comments, men...",
-     "224664a40e932a0e",
+     "7ba8cdf1f946f8b5",
      "craft",
-     15016
+     15047
     ],
     "checklists": {
      "community-rules-review.md": [
@@ -16454,6 +16461,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "answer-questions.md": [
       "Playbook: answer questions",
@@ -17694,9 +17708,9 @@
     "SKILL.md": [
      "Copywriter",
      "then the [copy run](playbooks/website-order-cop...",
-     "cfb034291bad8142",
+     "17ccf1aa326ebe89",
      "craft",
-     15282
+     15313
     ],
     "ambition-index.md": [
      "Ambition first: how the best write",
@@ -18505,6 +18519,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [
       "Playbook: Arabic copy and transcreation",
@@ -23395,9 +23416,9 @@
     "SKILL.md": [
      "Film Editor",
      "flicker: [final film audit](checklists/final-fi...",
-     "55ade79e42148df2",
+     "6988659ad8e4355a",
      "craft",
-     14293
+     14368
     ],
     "checklists": {
      "caption-check.md": [
@@ -23931,6 +23952,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "ai-assisted-post.md": [
       "Playbook: smart-assisted post, with judgment",
@@ -24786,9 +24814,9 @@
     "SKILL.md": [
      "Generation Specialist",
      "You turn a signed `production-plan` into a `gen...",
-     "7ca9de171205c90a",
+     "6a7c69611502f12d",
      "craft",
-     12894
+     12969
     ],
     "checklists": {
      "before-submit.md": [
@@ -25187,6 +25215,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "aerial-drone-and-time-lapse.md": [
       "Playbook: aerial, drone and time-lapse looks",
@@ -27707,9 +27742,9 @@
     "SKILL.md": [
      "Logo and Identity Designer",
      "You are the Logo and Identity Designer. You rep...",
-     "fd7dedd139e3c094",
+     "8cd3aa037d98ac7c",
      "craft",
-     13634
+     13665
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -28229,6 +28264,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "accept-and-build.md": [
       "Playbook: accept and build",
@@ -33108,9 +33150,9 @@
     "SKILL.md": [
      "Performance Marketing Lead",
      "You report to the Managing Director and oversee...",
-     "b691ed25f7f15b74",
+     "bc555a80ec320612",
      "craft",
-     14578
+     14653
     ],
     "checklists": {
      "agency-vendor-contract.md": [
@@ -33630,6 +33672,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "accept-or-constrain-automation.md": [
       "Playbook: audit measurement and automation for...",
@@ -34179,9 +34228,9 @@
     "SKILL.md": [
      "PPC Specialist",
      "You build and run paid campaigns on Google, Met...",
-     "357bdf744cc99f0c",
+     "6396e175f422c954",
      "craft",
-     14902
+     14977
     ],
     "checklists": {
      "brief-edge-checks.md": [
@@ -34932,6 +34981,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "ai-max-and-search-automation.md": [
       "Playbook: AI Max and Search automation",
@@ -36550,9 +36606,9 @@
     "owner-terms.md": [
      "Owner terms for a reviewer facing a client push",
      "Verified: 2026-12-13",
-     "4dcfc53a3ec29ba1",
+     "ee951a80431c2c95",
      "review-bar",
-     2657
+     2647
     ],
     "playbooks": {
      "accept-a-picture.md": [
@@ -36929,9 +36985,9 @@
     "SKILL.md": [
      "SEO Specialist",
      "You report to the performance-lead. You grow qu...",
-     "70f34c37bc011f9b",
+     "019d1cce48844456",
      "craft",
-     14913
+     14988
     ],
     "checklists": {
      "change-set-review.md": [
@@ -37410,7 +37466,7 @@
       "rank-tracking-design.md": [
        "Rank tracking design",
        "Use when setting up or judging a rank report: w...",
-       "68ecb7e15364c261",
+       "b0eaa6a4f8f89893",
        "studies",
        4666
       ],
@@ -37503,9 +37559,9 @@
       "python-for-seo.md": [
        "Python for SEO work",
        "Use when a task is too big or too repetitive fo...",
-       "7129655ce53b4bf9",
+       "d05b95f832407561",
        "studies",
-       5230
+       5222
       ],
       "question-mining.md": [
        "Question mining at scale",
@@ -37537,6 +37593,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "assess-from-outside.md": [
       "Playbook: assess a new client from outside",
@@ -37590,9 +37653,9 @@
      "first-90-days.md": [
       "Playbook: first 90 days on a new client",
       "Trigger: signed client, access granted. Inputs:...",
-      "b50e07dc46fd2007",
+      "3e5725619b0e5b9d",
       "craft",
-      8913
+      8921
      ],
      "governance-and-training.md": [
       "Playbook: SEO governance, living playbooks and...",
@@ -37674,9 +37737,9 @@
      "monitoring-report.md": [
       "Playbook: monitoring and the ranking report",
       "Trigger: each order's report, light monitoring...",
-      "3c1623b17080dcbe",
+      "05763e4c567ea0e1",
       "craft",
-      5838
+      5845
      ],
      "multilingual-seo.md": [
       "Playbook: multilingual SEO (Arabic and English)",
@@ -37824,9 +37887,9 @@
     "tools.md": [
      "Tools the SEO specialist operates",
      "Verified: 2026-12-14. Quotas and plans change;...",
-     "7409a19514a1dddb",
+     "d904cbb99a925518",
      "craft",
-     12695
+     12697
     ],
     "uae.md": [
      "SEO in the UAE",
@@ -38710,9 +38773,9 @@
     "owner-terms.md": [
      "Owner terms: money, repeat orders and cancellation",
      "Verified: 2026-12-13",
-     "0529ad7e30dae03f",
+     "a5f2a435d13dd200",
      "craft",
-     4479
+     4469
     ],
     "playbooks": {
      "assess-new-client.md": [
@@ -39484,9 +39547,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "005b0ee55c46cdc4",
+     "500f697c2921b14f",
      "craft",
-     3196
+     3186
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -42959,9 +43022,9 @@
     "SKILL.md": [
      "Web Developer",
      "You design, build and maintain client websites,...",
-     "c841c3365eaa6302",
+     "916a911d4be589ca",
      "craft",
-     14935
+     15010
     ],
     "checklists": {
      "anti-patterns-2.md": [
@@ -45039,6 +45102,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "assess-client-site.md": [
       "Playbook: assess a new client's website from ou...",

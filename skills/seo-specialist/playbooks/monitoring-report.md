@@ -80,7 +80,8 @@ unexplained.
 
 ## Effort
 
-Monthly report 3 to 6 hours; weekly monitoring 30 minutes [judgment].
+A report for an order 3 to 6 hours; weekly monitoring 30 minutes
+[judgment].
 
 
 

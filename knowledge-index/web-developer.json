@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"27a46dab3c",
+   "hash":"cebe65d645",
    "tags":[
    "frameworks","playbooks","read","pages","checklists","library","never",
    "build"
@@ -10,11 +10,20 @@
    [13,1,"Web Developer"],
    [27,2,"Step one: the never list"],
    [33,2,"Start here: a client's words, then the entry (named as …"],
-   [52,2,"Operating principles"],
-   [77,2,"Definition of done"],
-   [86,2,"Escalate"],
-   [97,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
-   [112,2,"Router"]
+   [53,2,"Operating principles"],
+   [78,2,"Definition of done"],
+   [87,2,"Escalate"],
+   [98,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
+   [113,2,"Router"]
+  ]},
+  {"file":
+   "owner-terms.md",
+   "hash":"92687e5598",
+   "tags":[
+   "round","terms","client","hours","never","owner","leave","payment"
+  ],"sections":[
+   [1,1,"Owner terms for a client push"],
+   [12,2,"The terms"]
   ]},
   {"file":
    "repos-w4.md",

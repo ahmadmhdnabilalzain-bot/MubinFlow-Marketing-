@@ -331,7 +331,7 @@ const OWNER_TERMS = [
      + ' with a concession.'],
 ];
 
-export const OWNER_TERMS_NAME = 'OWNER_TERMS in tools/lib/build-role.mjs';
+export const OWNER_TERMS_NAME = 'OWNER_TERMS in build-role.mjs';
 export const TERMS_BEGIN = '<!-- generated owner terms. Source:\n'
   + OWNER_TERMS_NAME + '. Edit there. -->';
 export const TERMS_END = '<!-- end generated owner terms -->';
