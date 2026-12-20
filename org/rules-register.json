@@ -15246,26 +15246,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4g",
-   "source": {
-    "ledger": "4g",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-8.md`."
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Replaced by 4bh"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4h",
    "source": {
     "ledger": "4h",
@@ -15740,51 +15720,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4ab",
-   "source": {
-    "ledger": "4ab",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-28.md`. He ",
-    "scored the second sample 2 out of 10 and asked whether a ",
-    "leading coffee brand would publish it. It would not, and ",
-    "the lead's own score was wrong."
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Replaced by 4ad"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4ac",
-   "source": {
-    "ledger": "4ac",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-29.md`. The ",
-    "media agents are to have HyperFrames, Remotion and the ",
-    "other tools of that kind, and to master them."
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Replaced by 4ae"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4ad",
    "source": {
     "ledger": "4ad",
@@ -16155,26 +16090,6 @@
     "packages/edit/tests/film.test.ts",
     "packages/edit/tests/refuse-route.test.ts",
     "packages/edit/tests/time-tools.test.ts"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4av",
-   "source": {
-    "ledger": "4av",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-41.md`."
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Replaced by 4bv"
    ],
    "kinds": "all"
   },
@@ -17843,12 +17758,11 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "\"There is no cancellations. He gets one revision free that ",
-    "has to have clear feedback that is workable, not a full ",
-    "rework\""
+    "\"There is nothing called we cant deliver. Literally no ",
+    "excuse at all\""
    ],
    "applies": [
-    "copy"
+    "process"
    ],
    "check": "code",
    "evidence": [
@@ -17958,10 +17872,9 @@
     "process"
    ],
    "check": "n/a",
-   "reasonKey": "superseded",
+   "reasonKey": "fact",
    "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
+    "fact (ledger map): owner sources list; in force, see 4ef-c"
    ],
    "kinds": "all"
   },
@@ -19505,30 +19418,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4hd",
-   "source": {
-    "ledger": "4hd",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: an enquiry (for example a Dubai clinic) gets ",
-    "its quotation in 5 to 10 minutes, and 10 is already too ",
-    "long. The work runs in parallel: one agent reads the ",
-    "client's website and social accounts while others prepare; ",
-    "the team agree"
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4he",
    "source": {
     "ledger": "4he",
@@ -19638,30 +19527,6 @@
    "evidence": [
     "tools/prices.test.mjs",
     "packages/engine/tests/marketing/proposal.test.ts"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4hk",
-   "source": {
-    "ledger": "4hk",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: the quote stays on the worst case (Seedance ",
-    "2.5 at USD 1 a second, 4hi). For making the footage, a ",
-    "cheaper Alibaba model may match or beat Seedance. Before ",
-    "choosing, run the same prompt on both (a 15-second sample) ",
-    "and learn wh"
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
    ],
    "kinds": "all"
   },
@@ -19927,27 +19792,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4hx",
-   "source": {
-    "ledger": "4hx",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: the logo package covers business cards for ",
-    "three names."
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4hy",
    "source": {
     "ledger": "4hy",
@@ -19962,10 +19806,10 @@
     "process"
    ],
    "check": "n/a",
-   "reasonKey": "superseded",
+   "reasonKey": "fact",
    "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
+    "fact (ledger map): editable card template; in force, see ",
+    "4hz"
    ],
    "kinds": "all"
   },
@@ -19992,30 +19836,6 @@
     "packages/engine/tests/marketing/proposal.test.ts"
    ],
    "kinds": "logo-and-identity"
-  },
-  {
-   "id": "L-4ia",
-   "source": {
-    "ledger": "4ia",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: no new accounts for this product. All the ",
-    "owner's apps sit under the owner's existing company social ",
-    "accounts (Instagram, Facebook, TikTok, LinkedIn, YouTube). ",
-    "The owner opens a local session on the laptop and the lead ",
-    "drives t"
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
-   ],
-   "kinds": "all"
   },
   {
    "id": "L-4ib",
@@ -20083,30 +19903,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4ie",
-   "source": {
-    "ledger": "4ie",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: mubinflow.ae started as HR and payroll; an ",
-    "insurance app was then built on it. The brand stays ",
-    "MubinFlow, with one app per sector: MubinFlow - Insurance ",
-    "Broker, MubinFlow - Marketing, MubinFlow - Legal, and more ",
-    "sectors later."
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4if",
    "source": {
     "ledger": "4if",
@@ -20125,27 +19921,6 @@
     "packages/site-check/tests/never.test.ts"
    ],
    "kinds": "logo-and-identity"
-  },
-  {
-   "id": "L-4ig",
-   "source": {
-    "ledger": "4ig",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: the mubinflow.ae source is in the platform ",
-    "repository."
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
-   ],
-   "kinds": "all"
   },
   {
    "id": "L-4ih",
@@ -20185,26 +19960,6 @@
    "check": "code",
    "evidence": [
     "site-v2/tests/site.test.mjs"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4ij",
-   "source": {
-    "ledger": "4ij",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"the smartest agency in the UAE\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
    ],
    "kinds": "all"
   },
@@ -20436,10 +20191,10 @@
     "process"
    ],
    "check": "n/a",
-   "reasonKey": "superseded",
+   "reasonKey": "fact",
    "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
+    "fact (ledger map): no round limit; in force, restated by ",
+    "4iv"
    ],
    "kinds": "all"
   },
@@ -20812,10 +20567,9 @@
     "process"
    ],
    "check": "n/a",
-   "reasonKey": "superseded",
+   "reasonKey": "fact",
    "reason": [
-    "superseded (ledger map): Marked superseded in the audit; ",
-    "4ks retired site-v3"
+    "fact (ledger map): plan first; kept as process, see 4kz"
    ],
    "kinds": "all"
   },
@@ -20833,10 +20587,9 @@
     "process"
    ],
    "check": "n/a",
-   "reasonKey": "superseded",
+   "reasonKey": "fact",
    "reason": [
-    "superseded (ledger map): Marked superseded in the audit; ",
-    "4ks retired site-v3"
+    "fact (ledger map): concept first; kept as process, see 4kz"
    ],
    "kinds": "all"
   },
@@ -21221,27 +20974,6 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
-   "id": "L-4kn",
-   "source": {
-    "ledger": "4kn",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"i meant still the random pictures i shared from gemini ",
-    "look much better.\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the audit; ",
-    "4ks retired site-v3"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4ko",
    "source": {
     "ledger": "4ko",
@@ -21254,10 +20986,9 @@
     "process"
    ],
    "check": "n/a",
-   "reasonKey": "superseded",
+   "reasonKey": "fact",
    "reason": [
-    "superseded (ledger map): Marked superseded in the audit; ",
-    "4ks retired site-v3"
+    "fact (ledger map): R1 picture base; 4ks relies on it"
    ],
    "kinds": "all"
   },
@@ -21341,27 +21072,6 @@
    "reason": [
     "fact (ledger map): Records a retired design; nothing left ",
     "to test"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4kt",
-   "source": {
-    "ledger": "4kt",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"not only three. whatever is needed to have the perfect ",
-    "looking website\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the audit; ",
-    "4ks retired site-v3"
    ],
    "kinds": "all"
   },
@@ -24324,26 +24034,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4qe",
-   "source": {
-    "ledger": "4qe",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"The concepts should have a visual representation\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): coded preview page replaced by ",
-    "one image per concept (4qf)"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4qf",
    "source": {
     "ledger": "4qf",
@@ -25450,29 +25140,6 @@
     "design tokens and a judge test for the app look"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
-  },
-  {
-   "id": "L-4sb",
-   "source": {
-    "ledger": "4sb",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"you can generate pictures using nano banana using google ",
-    "api you have and animate them as well. and in terms of my ",
-    "logo and brand identity you have to follow\""
-   ],
-   "applies": [
-    "picture",
-    "logo"
-   ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "brand-token test: app colours and wordmark match the brand"
-   ],
-   "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "L-4sc",
