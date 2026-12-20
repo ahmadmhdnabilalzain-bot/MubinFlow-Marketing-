@@ -54,13 +54,13 @@ const outbox = (e: JobEnv): NonNullable<SearchPorts["tell"]> => async (
 
 /** The client's act on the preview: approve it, or send comments (the
  * client app calls this; one free revision, then a new set is offered). */
-export async function recordClientAct(e: JobEnv, p: SearchPorts,
+export async function recordClientAct(e: JobEnv,
   client: string, id: string, at: string, act: { kind: "approve" }
     | { kind: "comment"; text: string }):
   Promise<{ ok: true } | { ok: false; message: string }> {
   const o = await e.records.get<SearchOrder>(COLLECTION, keyOf(client, id));
   if (!o) return { ok: false, message: "no such order" };
-  const ports = { ...p, tell: outbox(e) };
+  const ports = { tell: outbox(e) };
   let r: { ok: true } | CommentAnswer | { ok: false; why: string };
   if (act.kind === "approve") r = clientApprove(o);
   else r = await clientComment(o, ports, act.text, at);
