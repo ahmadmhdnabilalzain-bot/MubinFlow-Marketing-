@@ -54,7 +54,10 @@ describe.each(LANGS)("seo-geo journey (%s)", (lang: Lang) => {
     const unit = await payAndStart(w, t, up as Required<typeof up>);
     if (unit.includes("no order machine")) {
       t.stop("making", "SEO-07", "the paid unit ended with no machine "
-        + `joined for the service (the search machine has no production doors for the audits and the senior seat): ${unit.slice(0, 160)}`);
+        + "joined for the service ("
+        + "the search machine has no production doors for the "
+        + "audits and the senior seat"
+        + `): ${unit.slice(0, 160)}`);
     }
     t.did("making");
     t.end();
