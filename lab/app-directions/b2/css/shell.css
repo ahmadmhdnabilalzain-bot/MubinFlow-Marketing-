@@ -1,0 +1,46 @@
+.bar{position:fixed;inset-inline:0;inset-block-start:0;z-index:20;
+  display:flex;align-items:center;gap:16px;padding:20px var(--gut)}
+.mark{block-size:16px;inline-size:auto;display:block}
+.sp{margin-inline-start:auto}
+.sw{position:relative;display:flex;border-radius:var(--r-p);padding:4px;
+  block-size:44px}
+.sw button{position:relative;z-index:1;padding-inline:16px;font-size:var(--fs-2);
+  color:var(--t2);min-inline-size:44px;border-radius:var(--r-p)}
+.sw button[aria-pressed=true]{color:var(--t1)}
+.sw .thumb{position:absolute;inset-block:4px;border-radius:var(--r-p);
+  background:radial-gradient(100% 140% at 50% 0%,rgba(244,246,248,.2),
+    transparent 70%),rgba(244,246,248,.07);
+  box-shadow:inset 0 .5px 0 rgba(244,246,248,.35)}
+.avatar{inline-size:44px;block-size:44px;border-radius:50%;display:grid;
+  place-items:center;font-size:var(--fs-2);font-weight:500;color:var(--ink);
+  background:radial-gradient(80% 80% at 35% 25%,#FBE3A0,var(--gold) 55%,
+  #C79A2A)}
+.view{position:fixed;inset:0;overflow-y:auto;overflow-x:clip;
+  padding:96px var(--gut) calc(148px + env(safe-area-inset-bottom))}
+.wrap{max-inline-size:1040px;margin-inline:auto;display:grid;gap:24px}
+.tabs{position:fixed;z-index:20;inset-inline:0;margin-inline:auto;
+  inset-block-end:24px;inline-size:min(560px,calc(100% - 32px));
+  display:grid;grid-template-columns:repeat(5,1fr);padding:8px;
+  border-radius:var(--r-p)}
+.tabs a{position:relative;display:grid;justify-items:center;gap:4px;
+  padding:8px 0 14px;font-size:var(--fs-1);line-height:16px;color:var(--t2);
+  min-block-size:56px;border-radius:var(--r-p)}
+.tabs a[aria-current=page]{color:var(--t1)}
+.tabs .ic{opacity:.7}
+.tabs .tdot{position:absolute;inset-inline-start:0;inset-block-end:6px;
+  inline-size:4px;
+  block-size:4px;border-radius:50%;background:var(--gold)}
+.tabs .tdot::after{content:"";position:absolute;inset:-8px;border-radius:50%;
+  background:radial-gradient(circle,rgba(247,201,72,.55),transparent 70%)}
+.toast{position:fixed;z-index:30;inset-inline:0;margin-inline:auto;
+  inset-block-start:76px;inline-size:max-content;max-inline-size:90%;
+  display:flex;align-items:center;gap:8px;padding:12px 24px;
+  border-radius:var(--r-p);font-size:var(--fs-2)}
+@media (max-width:700px){
+  .view{padding-block:80px 132px}.tabs{inset-block-end:16px}
+  .tabs a{font-size:var(--fs-1)}.bar{padding-block:12px}
+}
+
+.fade{position:fixed;inset-inline:0;inset-block-end:0;block-size:200px;
+  pointer-events:none;z-index:10;background:radial-gradient(90% 100% at 50%
+  100%,#08080A 35%,transparent 100%)}
