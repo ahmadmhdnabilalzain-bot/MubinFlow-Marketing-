@@ -6,8 +6,8 @@ Lead, 2026-12-20. Shared by every fix unit: each unit's own brief
 names its branch and its report to the lead.
 
 Every pack, standard and agent file says what the owner's rules say.
-Where a file disagrees, change the file. These rulings settle how. Each unit owns a file set named in its brief and
-edits nothing outside it.
+Where a file disagrees, change the file. These rulings settle how. Each
+unit owns a file set named in its brief and edits nothing outside it.
 
 ## R0 Order of authority
 
