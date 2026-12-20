@@ -15,6 +15,9 @@ import type {
   SearchOrder, SearchPorts, SearchRules,
 } from "@payroll/marketing-worker-service";
 import type { SearchWiring } from "./order-machines";
+import {
+  memoryFixLog, type FixDoor, type FixLog, type FixPorts,
+} from "../../worker-service/src/search-fixes";
 
 /** One model call by a seat, through the knowledge door. */
 export type Ask = (a: { role: string; system: string; task: string }) =>
@@ -135,4 +138,13 @@ export function searchDoors(o: DoorOpts): SearchPorts {
 export function searchWiring(o: DoorOpts & { rules: SearchRules }):
 SearchWiring {
   return { ports: searchDoors(o), rules: o.rules };
+}
+
+/** The fix door (LEDGER 4rw): the client's own connected WordPress
+ * connector, a log of every line written, and the clock. A fix is shown,
+ * approved, applied and rolled back through it, never any other way. */
+export function fixDoor(o: { wp: FixDoor; now: () => string;
+  log?: FixLog; id?: () => string }): FixPorts {
+  return { door: o.wp, log: o.log ?? memoryFixLog(), now: o.now,
+    id: o.id ?? (() => crypto.randomUUID()) };
 }

@@ -1,0 +1,54 @@
+rv-seo-fixes live proof (LEDGER 4kg), 20 December 2026.
+Real code path: packages/worker-service/src/search-fixes.ts over the
+real WordPress connector (packages/connect-wordpress) with its Secrets
+vault and its recorded door: a local WordPress server on 127.0.0.1 that
+keeps pages in memory and logs each request (tests/kit.ts). Audit set
+from the real changeSetOf. No live site, no real account or password.
+The Arabic line equals the English one: the client words' Arabic gate
+(LEDGER 4me) has not passed, so the English stands in.
+Command: FIX_PROOF=1 npx vitest run tests/search-fixes.test.ts \
+  --reporter=verbose --silent=false  (in packages/worker-service)
+
+SHOWN: [
+ {
+  "id": "c1",
+  "finding": "title-missing",
+  "en": "Pages with no title",
+  "ar": "Pages with no title",
+  "before": "About us",
+  "after": "Demo Bakery | Fresh bread in Dubai"
+ },
+ {
+  "id": "c2",
+  "finding": "desc-missing",
+  "en": "Pages with no meta description",
+  "ar": "Pages with no meta description",
+  "before": "Bakery in Dubai",
+  "after": "Fresh sourdough and Arabic bread baked daily in Dubai."
+ }
+]
+WRITES BEFORE YES: 0
+APPLY WITHOUT YES: {"ok":false,"code":"not-approved","message":"the client has not said yes to this set as it stands; show it and record their yes first"}
+APPLIED: [{"id":"c1","status":"applied"},{"id":"c2","status":"applied"}] done true
+SITE NOW: Demo Bakery | Fresh bread in Dubai
+ROLLBACK: [{"id":"c2","status":"reverted"},{"id":"c1","status":"reverted"}] site: About us
+FAILED RUN: {"done":false,"rolledBack":true,"steps":[{"id":"c1","status":"applied"},{"id":"c2","status":"refused","code":"changed-since","message":"title on page 2 is not what the client approved a change to; propose again"}],"rollback":[{"id":"c1","status":"reverted"}]}
+SITE AFTER FAILED RUN: About us | Edited by the owner
+LOG fix-1
+  2026-12-20T08:00:00.000Z proposed - 2 change(s) shown
+  2026-12-20T08:00:00.000Z declined - no approval for this set
+  2026-12-20T08:00:00.000Z approved - approved by Client owner
+  2026-12-20T08:00:00.000Z applied c1 applied
+  2026-12-20T08:00:00.000Z applied c2 applied
+  2026-12-20T08:00:00.000Z rolled-back c2 reverted
+  2026-12-20T08:00:00.000Z rolled-back c1 reverted
+LOG fix-2
+  2026-12-20T08:00:00.000Z proposed - 2 change(s) shown
+  2026-12-20T08:00:00.000Z approved - approved by Client owner
+  2026-12-20T08:00:00.000Z applied c1 applied
+  2026-12-20T08:00:00.000Z refused c2 title on page 2 is not what the client approved a change to; propose again
+  2026-12-20T08:00:00.000Z rolled-back - 1 applied change(s) put back
+MENTIONS: {"state":"held","ranking":null,"questions":1,"why":"mentions are read by asking the answer engines live; that waits for the recorded stand-in to be replaced, and no ranking is claimed meanwhile"}
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
