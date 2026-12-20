@@ -115,3 +115,5 @@ export {
   ORDERS as ADS_ORDERS, type AdsOrderRecord, type AdsState,
 } from "./ads-core";
 export type * from "./ads-ports";
+export { applyLook, isLook, lookOnPng, lookPort } from "./social-look";
+export type { PicturePipe } from "./social-look";

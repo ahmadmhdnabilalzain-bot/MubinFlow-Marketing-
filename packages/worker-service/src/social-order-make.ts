@@ -9,6 +9,7 @@ import {
   keepStory, save, show, slots, tell, type Ctx,
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
+import type { PicturePipe } from "./social-look";
 import type { PieceState, SocialPiece } from "./social-order-types";
 import type { JobResult } from "./types";
 
@@ -75,7 +76,12 @@ export async function makeFirstSet(c: Ctx, count: number):
     const made = await c.p.makeSet(c.client, c.order, count, c.at);
     if (!made.ok) return { ok: false, code: "failed",
       message: made.message };
-    c.rec.pieces = made.pieces.map((m): PieceState => ({ ...m,
+    // the picture pipe (4vy): two ports, off unless the ports carry them
+    const pipe = (c.p as { pipe?: PicturePipe }).pipe;
+    let set = made.pieces;
+    if (pipe?.people) set = await pipe.people(set);
+    if (pipe?.look) set = await pipe.look(set);
+    c.rec.pieces = set.map((m): PieceState => ({ ...m,
       status: "held", stage: "first", reminded: false, revised: 0,
       check: "todo" }));
     await save(c);
