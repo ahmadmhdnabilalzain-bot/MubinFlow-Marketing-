@@ -1,0 +1,48 @@
+cm-vb-puppet: layered 2D character rig (video-b map, closes t25)
+Date: 2026-12-20. Branch claude/w-cm-vb-puppet.
+
+Built: packages/studio/src/families/puppet/ (index, rig, pose, cases)
+and packages/studio/tests/families/puppet/ (rig.test.ts, pose.test.ts).
+One export line added at the end of packages/studio/src/index.ts.
+The family is not registered in families/index.ts (the lead's line).
+
+Tests (23 in 2 files)
+- before the change: both files fail to import the module, 0 tests ran.
+- after: 23 passed. They cover: a parent turn carries its children and
+  a root turn moves every joint; a joint turns about its own pivot and
+  the pivot stays put (a point 100 away turns to the exact place); joint
+  limits clamp (rig and track); the secondary spring lags the head while
+  it nods, is exactly 0 when nothing moves, settles under 0.25 degrees
+  after the nod stops, and is a pure function of the frame; rig JSON is
+  refused in words (unknown parent, cycle, duplicate joint, layer on a
+  missing joint, min above max, image without a source, spring under a
+  spring, text that is not JSON); tracks refused in words; the component
+  draws five layers, moves between frames, gives the same nodes twice,
+  needs an image layer's source from the composition, and refuses a
+  motion the rig has no joint for.
+
+Checks (run today on this branch)
+- tsc --noEmit (studio and tsconfig.node.json): pass.
+- node tools/check-lines.mjs: pass. node tools/pool.mjs ingest-check:
+  pass.
+- Studio package, all test files: 1452 passed, 1 failed, 2 skipped.
+  The failure is tests/families.test.ts "are the eight folders": the new
+  folder is not listed in src/families/index.ts (barred to a worker) and
+  the test hard-codes the eight names. The lead adds the family and the
+  ninth name. It passes on the base without this folder.
+
+Live proof (real renderer, real component)
+- Script: lab/cap-map/video-b/cm-vb-puppet/run.mts. The family was
+  listed in families/index.ts for the run only and the file restored.
+- A five-layer figure (body, head, cloth tail, upper arm, forearm), all
+  drawn from shapes, rig in cases.ts. Motion wave-nod: the arm lifts,
+  the forearm waves, the head nods, the cloth tail swings on a spring
+  and settles. 72 frames at 24 fps, 1080x1920, through renderFile.
+- Output (lab/cap-map/video-b/cm-vb-puppet/out/): figure.mp4 (72
+  frames, 87,226 bytes, 3.1 s render), stills f00, f14, f30, f44, f71,
+  sheet.png, figure.json (the composition).
+- Nano-banana layer split was not used: the optional input is read as
+  image layers by source id and is covered by the image-layer test.
+
+Spend: USD 0. No fal call; no model step.
+Rows closed (for the lead): t25.
