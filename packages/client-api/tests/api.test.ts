@@ -197,6 +197,32 @@ describe("concepts, pick and brief (LEDGER 4qp)", () => {
       expect(o.body).toMatchObject({ state: "more-asked",
         more: "asked" });
     });
+  it("concept chat: the owner says, the member only reads (4rq)",
+    async () => {
+      const ports = fakePorts();
+      const say = ROUTES.find((x) => x.id === "concepts-say")!;
+      const chat = ROUTES.find((x) => x.id === "concepts-chat")!;
+      const a = await say.run!(ports, A, { id: "ord-a",
+        body: { text: "none feels right" } });
+      expect(a).toMatchObject({ status: 200, body: { adjusted: false } });
+      const b = await say.run!(ports, A, { id: "ord-a",
+        body: { text: "yes, go ahead" } });
+      expect(b.body).toMatchObject({ adjusted: true });
+      const seen = await chat.run!(ports, seatOf("a", "client-member"),
+        { id: "ord-a" });
+      expect(seen.status).toBe(200);
+      expect((seen.body as any).turns).toHaveLength(2);
+      const member = await say.run!(ports, seatOf("a", "client-member"),
+        { id: "ord-a", body: { text: "hi" } });
+      expect(member.status).toBe(403);
+      const op = await say.run!(ports, seatOf(null, "operator"),
+        { id: "ord-a", body: { text: "hi" } });
+      expect(op.status).toBe(403);
+      expect((await say.run!(ports, A, { id: "ord-a",
+        body: { text: " " } })).status).toBe(400);
+      expect((await say.run!(ports, B, { id: "ord-a",
+        body: { text: "hi" } })).status).toBe(404);
+    });
   it("brief: read back and one click to approve", async () => {
     const b = await call("brief", A);
     expect(b.body).toMatchObject({ state: "ready",
