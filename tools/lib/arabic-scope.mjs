@@ -127,6 +127,7 @@ export const RULES = [
     'packages/captions/', 'packages/reader-panel/',
     'packages/media-gen/', 'packages/web-capture/',
     'packages/stranger-test/', 'packages/vector-kit/',
+    'packages/particle-form/',
     'packages/rival-find/', 'packages/ig-study/',
     'packages/shop-read/', 'packages/edit/',
     'packages/delivery-profiles/', 'packages/piece-make/',
