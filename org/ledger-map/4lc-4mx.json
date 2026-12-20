@@ -1761,5 +1761,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: nothing visual shown before checker, door and review"
+ },
+ {
+  "id": "4st",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: nothing is done until an acceptance record and gate prove it"
  }
 ]

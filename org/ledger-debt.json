@@ -1081,5 +1081,17 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4st",
+  "grade": "missing",
+  "unit": "W-Y",
+  "plan": "acceptance register and done gate",
+  "files": [
+   "tools/lib/done-gate.mjs",
+   "org/acceptance/"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

@@ -8049,3 +8049,15 @@ The owner's words are in
   door shows it carried every bound rule, and the lead has reviewed
   it against the full list; work made before a rule was added is
   re-checked against it.
+- **4st** (2026-12-20) Owner, after the two failing designs: "i dont
+  want similar issues to pop up later. i said dont consider something
+  is done unless its proven". Rule: no unit, rule, screen, page,
+  document or picture is called done, accepted, merged as done or
+  shown, in HANDOVER, a report to the owner or any status file,
+  unless an acceptance record names its proofs and a code gate
+  passes on it: every check command with its filed output from the
+  same day, the live run output (4kg), the rules checker pass and
+  the door trace for anything visual (4ss), the lead's review line,
+  and every known gap listed. A record with an open gap reads
+  "not done". A worker's "done" is a claim until then. Work already
+  called done without such a record is re-proved or re-opened.
