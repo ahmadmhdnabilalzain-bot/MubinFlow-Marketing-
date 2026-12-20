@@ -1,5 +1,6 @@
 // Camera and light paths: one sample per frame, frame -1 .. frames + 1,
 // shared by both engines (index 0 is frame -1).
+import { pathSampler } from "./camera-path";
 import { ease } from "./easing";
 import { boundPoints, solveFrame } from "./framing";
 import type { Shot } from "./schema";
@@ -32,7 +33,27 @@ function focusAt(shot: Shot, sec: number): V3 {
   return pts.at(-1)![1];
 }
 
+function lookKey(shot: Shot, v: V3 | string | undefined): V3 {
+  if (v === undefined) return shot.camera.lookAt;
+  return typeof v === "string" ? objectPoint(shot, v) : v;
+}
+
+function flyPath(shot: Shot, frames: number): CameraPath {
+  const p = shot.camera.path!, fps = shot.canvas.fps;
+  const at = pathSampler({ ends: p.ends, keys: p.keys.map((k) => ({
+    at: k.at, position: k.position, lookAt: lookKey(shot, k.lookAt) })) });
+  const out: CameraPath = { position: [], lookAt: [], focus: [] };
+  for (let f = -1; f <= frames + 1; f++) {
+    const s = at(f / fps);
+    out.position.push(s.position);
+    out.lookAt.push(s.lookAt);
+    out.focus.push(focusAt(shot, f / fps));
+  }
+  return out;
+}
+
 export function cameraPath(shot: Shot, frames: number): CameraPath {
+  if (shot.camera.path) return flyPath(shot, frames);
   const c = shot.camera, fps = shot.canvas.fps;
   const aspect = shot.canvas.width / shot.canvas.height;
   const out: CameraPath = { position: [], lookAt: [], focus: [] };

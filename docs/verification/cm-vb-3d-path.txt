@@ -1,0 +1,41 @@
+cm-vb-3d-path: spline camera path in a 3D shot (closes t22)
+Run on 2026-12-20, Three.js engine in headless Chromium (SwiftShader).
+
+What was run (real code, not a stand-in)
+- A procedural can (the pack shot: kind can, label texture, softbox
+  light) with camera.path of three keys, 3 s at 24 fps, 540x960:
+  key 1 at 0 s [32, 7, 6], key 2 at 1.5 s [-4, 13, 30], key 3 at 3 s
+  [-30, 6, -6], each looking at the can. Compiled by compileShot, drawn
+  by threeRenderer.render, encoded by encode. Script:
+  lab/cap-map/video-b/cm-vb-3d-path/proof.ts
+
+Output (lab/cap-map/video-b/cm-vb-3d-path/)
+- can-flight.mp4: 72 frames, 3.0 s, 540x960. Frames can-flight-0001,
+  -0037, -0072 (PNG). path-proof.json: the keys and the camera
+  position compiled at each key frame (equal to the keys).
+- Mean pixel change first to mid 0.186, mid to last 0.220 (the can is
+  seen from three sides); frame hashes differ at start, middle, end.
+- Render time about 3 min.
+- The proof script's last step asked for frame 73 of 72 and stopped
+  after the render; the encode and the frame copies were then run from
+  the same frames with the same code (mean change and hashes above come
+  from that second step). The script now asks for frame 72.
+
+Spend
+- fal: USD 0.00 (no picture, video or voice model was called).
+- No model step; no text stand-in used.
+
+Checks
+- tests/camera-path.test.ts: 18 tests. On the base (schema, validate
+  and camera.ts without the change): 17 fail, 1 pass. After: 18 pass.
+  Through every key (position at each key time; curve, not chord; holds
+  before first and after last); speed eased (starts and ends under a
+  tenth of peak, no frame-to-frame jump, constant ends start at speed);
+  look-at keys (aim at each key's time, centred in frame, falls back to
+  the shot's lookAt, follows an object by id); refusals in words (times
+  not increasing, key after the shot ends, one key, unknown object, path
+  with push, orbit or frame, camera on its own look-at point); same
+  samples and same rendered frames each run.
+- All three-d tests: 13 files, 117 pass, 9 skipped (as on the base:
+  Blender-only tests). tsc --noEmit clean. check-lines ok.
+  pool ingest-check ok.
