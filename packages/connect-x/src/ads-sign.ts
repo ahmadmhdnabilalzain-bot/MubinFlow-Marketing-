@@ -80,6 +80,11 @@ function answer(ctx: XCtx, client: string, res: { status: number;
   }
   if (res.status === 401) return marketingRefuse("token-lapsed",
     "X said: HTTP 401");
+  // A server error may follow a write that took: a repeat with the key
+  // may go, but a write is never sent blindly again.
+  if ([500, 502, 503, 504].includes(res.status)) return marketingRefuse(
+    "platform-error", scrub(`X answered, try again: HTTP ${res.status} `
+    + text.slice(0, 200), [...ctx.known]));
   if (res.status >= 400) return marketingRefuse("platform-error", scrub(
     `X said: HTTP ${res.status} ${text.slice(0, 200)}`, [...ctx.known]));
   try { return marketingOk({ json: (text ? JSON.parse(text) : {}) as

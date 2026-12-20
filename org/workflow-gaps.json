@@ -1332,19 +1332,15 @@
    "id": "CAM-03",
    "journey": "social-campaigns",
    "step": "ads order form: platforms, accounts, goal, budget, package",
-   "code": "packages/contract/src/marketing-intake-chat.ts:paid-social",
-   "test": null,
-   "live": null,
+   "code": "packages/host-prod/src/ads-form.ts",
+   "test": [
+    "apps/web/tests/ads-form.test.ts:writes the record and it reads bac",
+    "k, with no price"
+   ],
+   "live": "docs/verification/gu-ads-form.txt",
    "unit": "gu-ads-form",
-   "status": "open",
-   "blocker": "build",
-   "gap": [
-    "4uo: the ads service has its own order form and workflow. None",
-    "exists: sign-up lists the service id but the order is not a",
-    "form and no record of the ticked platforms, ad accounts, goal",
-    "and monthly ad budget is written. The package slot stays",
-    "unpriced (4ro)"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "CAM-04",
@@ -1398,20 +1394,21 @@
    "id": "CAM-08",
    "journey": "social-campaigns",
    "step": "campaign build on Meta: campaign, ad sets, creatives, ads (paused)",
-   "code": "packages/connect-meta/src/ads-build.ts:build",
+   "code": "packages/host-prod/src/ads-ports-meta.ts",
    "test": [
-    "packages/connect-meta/tests/ads.test.ts:is made paused, with o",
-    "ne ad set and two ads"
+    "packages/host-prod/tests/ads-ports-meta.test.ts:makes campaign, ad",
+    " set, creatives and ads, all paused"
    ],
-   "live": null,
+   "live": "docs/verification/gu-ads-meta.txt",
    "unit": "gu-ads-meta",
    "status": "open",
    "blocker": "build",
    "gap": [
-    "Meta has the campaign writer (starts paused, never raises a",
-    "limit) but no order step calls it for a paid ads order. A live",
-    "run on a real ad account waits (4uo): the recorded connector",
-    "stands in"
+    "Built and run on the recorded Meta door (gu-ads-meta): the",
+    "paid order builds the campaign paused, within the budget and",
+    "the account limit. The live wire (gu-ads-wire, not merged)",
+    "still has to give the host the Meta deps and the post id per",
+    "creative. A real account waits (4uo)"
    ]
   },
   {
@@ -1437,22 +1434,20 @@
    "id": "CAM-10",
    "journey": "social-campaigns",
    "step": "client previews the plan, creatives and budget before launch",
-   "code": [
-    "packages/worker-service/src/client-messages.ts:",
-    "queueClientMessage"
-   ],
+   "code": "packages/worker-service/src/ads-preview.ts",
    "test": [
-    "packages/signup/tests/parts.test.ts:finishes only ",
-    "with the proof that proved the address"
+    "packages/worker-service/tests/ads-preview.test.ts:queues one mail ",
+    "with the link, the budget and each ad"
    ],
-   "live": null,
+   "live": "docs/verification/gu-ads-preview.txt",
    "unit": "gu-ads-preview",
    "status": "open",
    "blocker": "build",
    "gap": [
-    "no ads step mails the plan or an ad with a preview link; the",
-    "mail door exists (queueClientMessage) but nothing calls it for",
-    "ads"
+    "Built and run on the mail queue (gu-ads-preview): the plan,",
+    "budget and each ad are mailed once with a preview link. The",
+    "live wire (gu-ads-wire, not merged) still has to add the",
+    "preview page and the signed-in door that reaches recordAdsAct"
    ]
   },
   {
@@ -1477,17 +1472,20 @@
    "id": "CAM-12",
    "journey": "social-campaigns",
    "step": "two revision rounds on ad creatives",
-   "code": "packages/engine/src/marketing/revisions.ts:decideRevision",
+   "code": "packages/worker-service/src/ads-preview.ts",
    "test": [
-    "packages/engine/tests/marketing/revisions.test.ts:",
-    "4qr: two revision rounds per piece"
+    "packages/worker-service/tests/ads-preview.test.ts:grants two round",
+    "s and refuses the third, politely"
    ],
-   "live": null,
+   "live": "docs/verification/gu-ads-preview.txt",
    "unit": "gu-ads-preview",
    "status": "open",
    "blocker": "build",
    "gap": [
-    "no ads step applies the revision rule to a creative"
+    "Built and run (gu-ads-preview): two rounds per creative, the",
+    "third is refused. The live wire (gu-ads-wire, not merged)",
+    "still has to reach it from the client's approve and change",
+    "buttons"
    ]
   },
   {
@@ -1596,21 +1594,22 @@
    "id": "CAM-17",
    "journey": "social-campaigns",
    "step": "ad accounts connected, one button per platform, no password",
-   "code": "packages/connect-zernio/src/accounts.ts",
+   "code": "packages/host-prod/src/ads-accounts.ts",
    "test": [
-    "packages/connect-zernio/tests/zernio.test.ts:asks for posting ",
-    "rights only by default"
+    "packages/host-prod/tests/ads-accounts.test.ts:gives one button for",
+    " each ticked platform"
    ],
-   "live": null,
+   "live": "docs/verification/gu-ads-accounts.txt",
    "unit": "gu-ads-accounts",
    "status": "open",
    "blocker": "build",
    "gap": [
-    "the connect page and the Zernio account reader exist, but they",
-    "ask for posting rights by default; ads, comments and messages",
-    "rights, the check that the account is the client's own, and",
-    "one button per ticked platform are missing. Real accounts wait",
-    "(4uo)"
+    "Built and run on the recorded door (gu-ads-accounts): one",
+    "button per ticked platform, ads, comments and messages rights,",
+    "no password. The live wire (gu-ads-wire, not merged) still has",
+    "to pass it to the machine, set ads on the saved account in the",
+    "return handler and add the consent wording (en, ar). Real",
+    "accounts wait (4uo)"
    ]
   },
   {
@@ -1628,70 +1627,81 @@
    "id": "CAM-19",
    "journey": "social-campaigns",
    "step": "daily spend watch: warn at 80 per cent, pause at the total",
-   "code": "packages/engine/src/marketing/spend-watch.ts",
+   "code": "packages/worker-service/src/ads-run.ts",
    "test": [
-    "packages/engine/tests/marketing/spend-watch.test.ts:is ahead a",
-    "nd behind outside it, with the figures"
+    "packages/worker-service/tests/ads-run.test.ts:reads what each star",
+    "ted campaign spent, for each Gulf day"
    ],
-   "live": null,
+   "live": "docs/verification/gu-ads-run.txt",
    "unit": "gu-ads-run",
    "status": "open",
    "blocker": "build",
    "gap": [
-    "the watch and the pause rule exist (engine, and the boost",
-    "monitor in schedule-campaign.ts); nothing runs them for an ads",
-    "order on every ticked platform"
+    "Built and run on a month of recorded days (gu-ads-run): the",
+    "daily read, the 80 per cent warning and the pause at the",
+    "total. The live wire (gu-ads-wire, not merged) still has to",
+    "add the jobs-table row that runs it for each ads order"
    ]
   },
   {
    "id": "CAM-20",
    "journey": "social-campaigns",
    "step": "tuning live campaigns: budgets, pauses, creative swaps",
-   "code": "packages/connect-meta/src/ads-update.ts",
-   "test": "packages/connect-meta/tests/ads-more.test.ts",
-   "live": null,
+   "code": "packages/worker-service/src/ads-run.ts",
+   "test": [
+    "packages/worker-service/tests/ads-run.test.ts:calls no door but sp",
+    "end and pause, and pauses only its own"
+   ],
+   "live": "docs/verification/gu-ads-run.txt",
    "unit": "gu-ads-run",
    "status": "open",
    "blocker": "build",
    "gap": [
-    "Meta can update and switch a campaign; no step decides a",
-    "change within the approved limits, and no other platform can",
-    "be changed"
+    "Only the pause is proven (gu-ads-run): it pauses a platform at",
+    "its total and raises nothing. No step yet decides a budget",
+    "change or a creative swap within the approved limits. The live",
+    "wire (gu-ads-wire, not merged) adds the jobs-table row"
    ]
   },
   {
    "id": "CAM-21",
    "journey": "social-campaigns",
    "step": "answers to comments and messages (moved here by 4uo)",
-   "code": "packages/connect-meta/src/comments.ts",
+   "code": "packages/worker-service/src/ads-replies.ts",
    "test": [
-    "packages/connect-meta/tests/comments.test.ts:replies once, to ",
-    "a listed conversation only"
+    "packages/worker-service/tests/ads-replies.test.ts:thanks, in the p",
+    "erson's language"
    ],
-   "live": null,
+   "live": "docs/verification/gu-ads-replies.txt",
    "unit": "gu-ads-replies",
    "status": "open",
    "blocker": "build",
    "gap": [
-    "the platform doors exist (Meta comments and messages, X and",
-    "LinkedIn comments); no step reads what came in, answers alone",
-    "within written limits and holds the sensitive ones for the",
-    "client"
+    "Built and run on recorded comments and messages",
+    "(gu-ads-replies, rules in ads-reply-rules.ts): thanks and",
+    "approved facts answered, sensitive ones held. The live wire",
+    "(gu-ads-wire, not merged) still has to supply the reply doors,",
+    "the facts reader and the held digest"
    ]
   },
   {
    "id": "CAM-22",
    "journey": "social-campaigns",
    "step": "monthly report: figures before us beside figures now",
-   "code": "packages/ad-report/src/join.ts",
-   "test": "packages/ad-report/tests/join.test.ts",
-   "live": null,
+   "code": "packages/worker-service/src/ads-report.ts",
+   "test": [
+    "packages/worker-service/tests/ads-report.test.ts:sets the figures ",
+    "from before beside the figures of the month"
+   ],
+   "live": "docs/verification/gu-ads-run.txt",
    "unit": "gu-ads-run",
    "status": "open",
    "blocker": "build",
    "gap": [
-    "the spend-to-revenue join exists; no step builds the month's",
-    "report for an ads order and sends it"
+    "Built and run (gu-ads-run): the month report sets the figures",
+    "from before beside now, made once, told once in both",
+    "languages. The live wire (gu-ads-wire, not merged) still has",
+    "to add the jobs-table row that builds it"
    ]
   },
   {

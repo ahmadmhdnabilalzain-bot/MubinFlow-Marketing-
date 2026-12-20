@@ -47,7 +47,7 @@ export function biz(path: string[], query: Record<string, string
 
 /** What one call is made of. A body is JSON, a form or raw bytes. */
 export type Send = {
-  method: "GET" | "POST" | "DELETE"; url: string; json?: unknown;
+  method: "GET" | "POST" | "PUT" | "DELETE"; url: string; json?: unknown;
   form?: Record<string, string>; bytes?: { data: Uint8Array; type: string };
 };
 

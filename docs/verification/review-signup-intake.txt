@@ -1,0 +1,54 @@
+review signup-intake (W-REVIEW, 2026-12-20)
+
+Scope: packages/signup/src, marketing month.ts, billing-renewal.ts and
+the intake-chat files, connect-google gsc-auth, gads-auth and the Ads
+read and plan files. Every fix has a test in a review-*.test.ts file
+that failed before the fix and passes after it.
+
+Fixed
+1 signup flow.ts choose: a payment page already made for the same sum
+  stays the order's, so a payment on it is still found
+  (tests/review-flow.test.ts).
+2 signup order.ts buildOrder: an order of no money is not an order
+  (tests/review-flow.test.ts).
+3 signup flow.ts choose: a social service is a month in full at the
+  gate, whatever days came with it (tests/review-flow.test.ts).
+4 connect-google gads-plan.ts: a bid, a budget, descriptions, callouts,
+  sitelinks and negatives are checked as sums and lengths before any
+  change is written (tests/review-ads-read.test.ts).
+5 connect-google gads-waste.ts: a word that a converting search of the
+  campaign holds is not proposed as a phrase negative
+  (tests/review-ads-read.test.ts).
+6 connect-google gsc-auth.ts, gads-auth.ts: the token address down
+  (HTTP 429 or 5xx) is a provider error, not a lapsed grant
+  (tests/review-ads-read.test.ts).
+7 connect-google gads-read.ts: a read cut at 50,000 rows says so in
+  notRead (tests/review-ads-read.test.ts).
+
+Intake chat split (core, turn, types): compared with the file before the
+split (5bb28ff4^): the gate order is the same (files' facts, owner terms,
+apply, social topics, survey, brief checks, reviewer's yes, keep), and
+every method after the loop is line for line the same. Nothing lost.
+
+Test counts before -> after
+  signup          89 -> 92
+  marketing     2846 -> 2846 (no change in the package)
+  connect-google 110 -> 124 (3 skipped, the live keys)
+
+Checks: tsc --noEmit clean in the three packages; vitest all files in
+each; node tools/check-lines.mjs ok (max 80).
+
+Live proof: node --import tsx packages/signup/scripts/live-period.ts
+1 signed up: {"client":"rimal-cafe-8f3a52","order":"rimal-cafe-8f3a52-2026-12-20-45d"}
+2 chosen period: {"period":{"start":"2026-12-20","end":"2027-02-02","days":45},"key":"2026-12-20-45d","days":45}
+2 order lines: ["content picture post on instagram x19","content reel on instagram, 15 seconds x12","boosting Boosting of published pieces x1","service SEO, GEO, AEO, AIO and SXO x1"]
+3 gate before payment: unpaid
+4 payment call-back: {"ok":true,"applied":true}
+5 gate on 2026-12-20: open by payment
+5 gate on 2027-01-15: open by payment
+5 gate on 2027-02-02: open by payment
+5 gate on 2027-02-03: no-order
+5 gate on 2026-12-19: no-order
+6 period of a day: 2026-12-20-45d
+7 sizing 45 days (the period): {"days":45,"askedPieces":395,"asked":["49 x short-video","280 x image","66 x carousel"],"oneWeekOfIt":{"days":7,"budget":"700.00","pieces":["7 x short-video","43 x image","10 x carousel"]}}
+7 sizing 30 days asked, for comparison: {"days":30,"askedPieces":395,"asked":["49 x short-video","280 x image","66 x carousel"],"oneWeekOfIt":{"days":7,"budget":"1050.00","pieces":["11 x short-video","65 x image","15 x carousel"]}}

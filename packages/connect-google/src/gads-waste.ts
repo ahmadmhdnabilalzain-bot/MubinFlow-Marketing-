@@ -41,8 +41,8 @@ function hit(term: string, list: string[]): string | null {
     : w.has(x)) ?? null;
 }
 
-function judge(r: TermRow, c: WasteContext): Omit<Proposal, "level"
-  | "campaignId" | "saves"> | null {
+function judge(r: TermRow, c: WasteContext, won: TermRow[]):
+Omit<Proposal, "level" | "campaignId" | "saves"> | null {
   if (r.conversions > 0) return null;
   const brand = hit(r.term, c.brand);
   if (brand && !c.brandCampaigns.includes(r.campaignId)) {
@@ -51,7 +51,10 @@ function judge(r: TermRow, c: WasteContext): Omit<Proposal, "level"
         + "brand campaign; the brand campaign should own it" };
   }
   const bad = hit(r.term, c.unwanted ?? UNWANTED_DEFAULT);
-  if (bad && !brand) {
+  // a word that a converting search of the campaign holds is not
+  // stopped: a phrase negative would stop that search as well
+  const safe = bad !== null && !won.some((w) => hit(w.term, [bad]));
+  if (bad && safe && !brand) {
     return { text: bad, match: "PHRASE", reason: "irrelevant-intent",
       because: `"${bad}" shows intent the offer does not meet` };
   }
@@ -66,8 +69,13 @@ export function wasteReport(rows: TermRow[], c: WasteContext):
 WasteReport {
   const cur = rows[0]?.currency ?? "";
   const by = new Map<string, Proposal>();
+  const won = new Map<string, TermRow[]>();
   for (const r of rows) {
-    const j = judge(r, c);
+    if (r.conversions > 0) won.set(r.campaignId,
+      [...(won.get(r.campaignId) ?? []), r]);
+  }
+  for (const r of rows) {
+    const j = judge(r, c, won.get(r.campaignId) ?? []);
     if (!j) continue;
     const key = `${r.campaignId}|${j.match}|${j.text}`;
     const old = by.get(key);

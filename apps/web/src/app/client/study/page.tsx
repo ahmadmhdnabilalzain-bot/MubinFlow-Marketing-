@@ -1,6 +1,8 @@
 import { getLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { Card, CardHeader } from "../../../components/app";
+import { num, pct } from "../../../lib/format";
+import { pageTitle } from "../../../lib/page-title";
 import { ordersOf, studyOf, type StudyView }
   from "../../../server/data/social-form-write";
 import { requireClientPerson } from "../../../server/seat";
@@ -30,9 +32,14 @@ const T = {
   perWeek: { en: "posts a week", ar: "منشورات في الأسبوع" },
   unreadable: { en: "Could not be read", ar: "تعذّرت قراءتها" },
 };
+/** Why a study failed, in Arabic by the host's code; English keeps
+ * the host's own words. */
+const WHY_AR: Record<string, string> = {
+  "no-form": "لم يُحفظ نموذج طلبك بعد.",
+  "no-handle": "لم نجد في نموذجك اسم صفحة إنستغرام صالحًا." };
 const CYCLE_S = 15;
 
-export const metadata = { title: "Studying your page" };
+export const generateMetadata = pageTitle("clientStudy");
 
 type L = "en" | "ar";
 type Q = Record<string, string | undefined>;
@@ -45,8 +52,24 @@ type Report = { made: { handle: string; total: number;
   unreadable: { handle: string; role: string; reason: string }[];
   limits: string[] };
 
-const n = (x: number | null, l: L) => x === null ? T.notRead[l]
-  : String(Math.round(x * 100) / 100);
+/** The report's metric words and limits, in Arabic; a word the host
+ * adds later keeps its own English. */
+const METRIC_AR: Record<string, string> = {
+  perWeek: "منشورات في الأسبوع", reelShare: "نسبة المقاطع",
+  medianLikes: "وسيط الإعجابات",
+  hookShare: "مقاطع تتغير في أول ثانيتين",
+  medianShots: "وسيط اللقطات في المقطع" };
+const LIMIT_AR: Record<string, string> = {
+  "Only the newest posts of a page are read.":
+    "نقرأ أحدث منشورات الصفحة فقط.",
+  "No reach and no comment text are read.":
+    "لا نقرأ الوصول ولا نصوص التعليقات.",
+  "Sound is as heard by the reading model and is unverified.":
+    "الصوت كما سمعه النموذج القارئ ولم يُتحقق منه." };
+const SHARES = new Set(["reelShare", "hookShare"]);
+
+const n = (x: number | null, l: L, share = false) => x === null
+  ? T.notRead[l] : share ? pct(l, x) : num(l, x);
 
 function Done({ r, lang }: { r: Report; lang: L }) {
   return <div className="mt-6 grid gap-4" data-testid="study-report">
@@ -56,8 +79,10 @@ function Done({ r, lang }: { r: Report; lang: L }) {
         T.perWeek[lang]}` : T.failed[lang]}</p></Card>
     <Card><CardHeader title={T.bar[lang]} />
       <ul className="m-0 list-none p-0" data-testid="study-bars">
-        {r.bars.map((b) => <li key={b.metric}>{b.words}: {n(b.client, lang)}
-          {" → "}{n(b.bar, lang)}</li>)}</ul></Card>
+        {r.bars.map((b) => { const sh = SHARES.has(b.metric);
+          return <li key={b.metric}>{lang === "ar"
+            ? METRIC_AR[b.metric] ?? b.words : b.words}: {n(b.client, lang,
+            sh)}{" → "}{n(b.bar, lang, sh)}</li>; })}</ul></Card>
     <Card><CardHeader title={T.opened[lang]} />
       <ul className="m-0 list-none p-0">{r.opened.map((o) =>
         <li key={o.handle} dir="ltr">@{o.handle} ({o.role}): {o.posts} +{" "}
@@ -65,7 +90,8 @@ function Done({ r, lang }: { r: Report; lang: L }) {
       {r.unreadable.map((u) => <li key={u.handle} dir="ltr">
         @{u.handle}: {T.unreadable[lang]}</li>)}</ul></Card>
     <ul className="app-t-small m-0 list-none p-0">{r.limits.map((x) =>
-      <li key={x}>{x}</li>)}</ul></div>;
+      <li key={x}>{lang === "ar" ? LIMIT_AR[x] ?? x : x}</li>)}</ul>
+  </div>;
 }
 
 function Waiting({ lang }: { lang: L }) {
@@ -84,7 +110,7 @@ function Waiting({ lang }: { lang: L }) {
     <p className="relative mt-6 h-8 text-lg">
       {words.map((w, i) => <span key={w}
         className="study-word absolute inset-x-0"
-        style={{ animationDelay: `${(i * step).toFixed(2)}s` }}>
+        style={{ animationDelay: `${Math.round(i * step * 100) / 100}s` }}>
         {w}</span>)}
     </p></div>;
 }
@@ -109,7 +135,8 @@ export default async function Study({ searchParams }:
       : rec?.state === "failed" ? <>
         <h1 className="app-t-h1">{T.failed[lang]}</h1>
         <p className="mt-4" role="alert" data-testid="study-failed">
-          {rec.message}</p></>
+          {lang === "ar" ? WHY_AR[rec.code] ?? T.failed.ar
+            : rec.message}</p></>
         : <Waiting lang={lang} />}
   </div>;
 }

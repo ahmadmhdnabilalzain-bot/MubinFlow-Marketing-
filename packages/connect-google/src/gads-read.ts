@@ -21,6 +21,10 @@ export type AdsRange = AdsTarget & Range & { pages?: number };
 const MORE: NotRead = { what: "later rows", why: "the answer had more "
   + `pages of ${ADS_SEARCH.pageRows} rows than were asked for` };
 
+const MAX_ROWS = 50000;
+const CUT: NotRead = { what: "later rows", why: `more than ${MAX_ROWS} `
+  + "rows came back and the rest were left out" };
+
 /** Why a day range is not one report may ask for, or null. */
 export function rangeWhy(r: Range): string | null {
   if (!dayOk(r.startDate) || !dayOk(r.endDate)) {
@@ -54,9 +58,10 @@ Promise<Reply | { ok: true; json?: undefined; rows: any[];
 export function adsRead(o: AdsOptions) {
   const reader = createAdsReader(o);
   const done = (rows: any[], more: boolean, map: (x: any) => object) =>
-    ({ items: rows.slice(0, 50000).map(map), readAt: at(o.now()),
+    ({ items: rows.slice(0, MAX_ROWS).map(map), readAt: at(o.now()),
       source: "google-ads" as const, version: ADS_VERSION.version,
-      notRead: more ? [MORE] : [] as NotRead[] });
+      notRead: [...(more ? [MORE] : []),
+        ...(rows.length > MAX_ROWS ? [CUT] : [])] as NotRead[] });
   const run = async (customer: string, query: string, n: number | undefined,
     map: (x: any) => object) => {
     if (!ID.test(customer)) return bad("an account number is digits "

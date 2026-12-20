@@ -25,15 +25,16 @@ import type { LiCtx } from "./ctx";
 import { once, type Steps } from "./ledger";
 import { openSession } from "./session";
 
+const UAE_GEO = "urn:li:geo:104305776";
 const MONEY = /^\d{1,9}\.\d{2}$/, MAX_SETS = 10, SCOPE = "rw_ads";
 const bad = (m: string) => marketingRefuse("invalid-input", m);
 const gone = (m: string) => marketingRefuse("operation-not-offered", m);
 
-/** `spec.platform.settings` of a LinkedIn plan. `uaeGeo` is the
- * location URN the caller's own facet lookup gave for the UAE. */
+/** `spec.platform.settings` of a LinkedIn plan. `uaeGeo` is the UAE's
+ * location URN alone: any other place is refused (4fq). */
 export const LiSettings = z.strictObject({
   adAccount: z.string().regex(/^\d{1,20}$/), limit: z.string()
-    .regex(MONEY), uaeGeo: z.string().regex(/^urn:li:geo:\d{1,12}$/),
+    .regex(MONEY), uaeGeo: z.literal(UAE_GEO),
   language: Lang.default("en"),
 });
 type Spec = ReturnType<typeof MarketingCampaignSpec.parse>;
@@ -129,18 +130,24 @@ async function sendOnce(st: Steps, name: string,
   return r;
 }
 
-const stopped = (what: string, status: unknown) => marketingRefuse(
-  "platform-error", `LinkedIn said: the ${what} is ${String(status)}, `
-  + "not paused; look at the account");
+const stopped = (what: string, status: unknown, again: boolean) =>
+  marketingRefuse("platform-error", `LinkedIn said: the ${what} is ${
+    String(status)}, not paused; ${again ? "it was paused again"
+    : "look at the account"}`);
 
-/** Reads a made item back; it must not be serving. */
+/** Reads a made item back; it must not be serving. One that is gets
+ * one write at once to pause it (nothing serves before phase 4). */
 async function seen(ctx: LiCtx, client: string, tok: string, path: string,
   want: string): Ans<object> {
   const r = await send(ctx, client, tok, { method: "GET", path });
   if (!r.ok) return r;
-  return r.json.status === want ? marketingOk()
-    : stopped(path.includes("Group") ? "campaign group" : "campaign",
-      r.json.status);
+  if (r.json.status === want) return marketingOk();
+  const live = r.json.status === "ACTIVE";
+  if (live) await send(ctx, client, tok, { method: "POST", path,
+    headers: { "x-restli-method": "PARTIAL_UPDATE" },
+    json: { patch: { $set: { status: "PAUSED" } } } });
+  return stopped(path.includes("Group") ? "campaign group" : "campaign",
+    r.json.status, live);
 }
 
 async function make(ctx: LiCtx, client: string, tok: string, st: Steps,

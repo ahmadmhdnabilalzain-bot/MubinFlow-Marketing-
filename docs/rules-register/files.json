@@ -16537,11 +16537,9 @@
     "// the input is kept, never the lead itself. ⏎ * host must ",
     "give a durable one, and `claim` must be atomic in it. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-crm/tests/review-once.test.ts"
    ]
   },
   {
@@ -16565,11 +16563,9 @@
     "// so a request whose answer was lost is never sent again: ",
     "the key then"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-crm/tests/review-once.test.ts"
    ]
   },
   {
@@ -16640,11 +16636,9 @@
     "in it. */ ⏎ /** An address as the ledger knows it: a hash, ",
     "never the address. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-email/tests/review-once.test.ts"
    ]
   },
   {
@@ -16670,11 +16664,9 @@
    "words": [
     "// a request whose answer was lost is never sent again."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-email/tests/review-once.test.ts"
    ]
   },
   {
@@ -16780,7 +16772,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/connect-gbp/tests/kit.ts"
+    "packages/connect-gbp/tests/kit.ts",
+    "packages/connect-gbp/tests/review-once.test.ts"
    ]
   },
   {
@@ -17254,7 +17247,8 @@
    "kinds": "all",
    "words": [
     "// named in the plan's settings and must already exist. ⏎ ",
-    "/** Reads a made item back; it must not be serving. */"
+    "/** Reads a made item back; it must not be serving. One ",
+    "that is gets"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17678,11 +17672,9 @@
     "make `claim` ⏎ * noted first. A repeat that finds it with ",
     "no answer noted refuses,"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-meta/tests/review-once.test.ts"
    ]
   },
   {
@@ -17762,11 +17754,11 @@
   },
   {
    "id": "packages/connect-pinterest/src/call.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "/** One call. Never repeated here: a write is sent once. ",
-    "*/ ⏎ * never put in a request. */"
+    "// may go, but a write is never sent blindly again. ⏎ /** ",
+    "One call. Never repeated here: a write is sent once. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17914,7 +17906,7 @@
    "words": [
     "// the squads never add up to more than the plan. Ads and ",
     "creatives ⏎ /** The one thing made, from the answer's ",
-    "first row; it must be paused. */"
+    "first row; it must be paused."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -18026,11 +18018,12 @@
   },
   {
    "id": "packages/connect-snapchat/src/session.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** Forgets a sealed credential; a failure is said, never ",
-    "ignored. */"
+    "ignored. */ ⏎ // expiry must not wait on a clock that may ",
+    "fail after it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -18110,11 +18103,9 @@
     "* taken over with its steps kept. A durable ledger must ",
     "make it"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-threads/tests/review-once.test.ts"
    ]
   },
   {
@@ -18240,12 +18231,12 @@
   },
   {
    "id": "packages/connect-tiktok/src/ads-write.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// schedule or audiences do not fit; then the account is ",
-    "read; then the ⏎ /** The account must be enabled; its ",
-    "currency is kept for the answer. */"
+    "read; then the ⏎ // may go, but a write is never sent ",
+    "blindly again."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -18294,11 +18285,9 @@
     "* taken over with its steps kept. A durable ledger must ",
     "make it"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-tiktok/tests/review-once.test.ts"
    ]
   },
   {
@@ -18432,11 +18421,9 @@
     "`claimed`: its ⏎ /** A durable host gives its own; every ",
     "method must be atomic where"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-whatsapp/tests/review-once.test.ts"
    ]
   },
   {
@@ -18447,11 +18434,9 @@
     "// Acts once: opens a key's entry, refuses a key used for ",
     "something"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-whatsapp/tests/review-once.test.ts"
    ]
   },
   {
@@ -18548,6 +18533,20 @@
    ]
   },
   {
+   "id": "packages/connect-x/src/ads-sign.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// may go, but a write is never sent blindly again."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/connect-x/src/ads-write.ts",
    "rules": 1,
    "kinds": "all",
@@ -18616,11 +18615,9 @@
     "* taken over with its steps kept. A durable ledger must ",
     "make it"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-x/tests/review-once.test.ts"
    ]
   },
   {
@@ -18740,11 +18737,9 @@
     "* taken over with its steps kept. A durable ledger must ",
     "make it"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-youtube/tests/review-once.test.ts"
    ]
   },
   {
@@ -24443,8 +24438,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/social-wire.test.ts",
-    "packages/host-prod/tests/study-order.test.ts"
+    "packages/host-prod/tests/review-social-host.test.ts",
+    "packages/host-prod/tests/social-wire.test.ts"
    ]
   },
   {
@@ -24473,6 +24468,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/review-social-host.test.ts",
     "packages/host-prod/tests/study-order.test.ts"
    ]
   },
@@ -24485,6 +24481,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/review-social-host.test.ts",
     "packages/host-prod/tests/social-wire.test.ts"
    ]
   },
@@ -31506,11 +31503,11 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
-    "finish must"
+    "finish must ⏎ // a payment on it must still find the order"
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T18:15Z
+Updated: 2026-12-20T18:12Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -80,6 +80,16 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   Rulings 18:10: 4tr leaves tool, component and library code free (no
   visual is made or judged); listening and crisis sit in the ads
   service (4uo); rival branches are claude/gu-rv-* (edit guard).
+- Merged 18:05: w-review-social-host (6 bugs), fix-once (8 ledgers),
+  w-review-signup-intake (7 bugs), fix-rows-2 (workflow open 36; rival
+  open 363), fix-ads-guard (AED, doubled audience, 5xx, ACTIVE paused;
+  LinkedIn UAE geo only), ledger maps 4va-4ve. Connectors and signup
+  re-run by the lead: all pass.
+- Owner 18:08: social package prices AED 5,000 and 8,000 (4vf, the
+  only lift of 4ro); approvals researched before any application
+  (4vg). Started: FIX-SOCIAL-PRICES, W-APPROVALS, FIX-FOLLOWUPS-1,
+  W-REVIEW ads-units, rv-mockup-video, W-FABLE-REVIEW (Fable, 4ve;
+  report to lab/private only).
 - Running now (18:15), cloud: W-REVIEW social-host, signup-intake,
   ads-host; FIX-ONCE; FIX-ADS-GUARD; gu-ads-wire (notes in
   docs/briefs/attachments/ads-wire-notes.md); FIX-EXAM; FIX-SOCIAL-

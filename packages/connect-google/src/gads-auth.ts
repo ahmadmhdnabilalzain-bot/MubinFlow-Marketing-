@@ -191,6 +191,10 @@ Promise<{ ok: true; token: string; expiresIn: number }
   } catch { res = null; }
   let j: any = {};
   try { j = JSON.parse(new TextDecoder().decode(res?.body)); } catch {}
+  // the token address being down is not a grant that was revoked
+  if (res && (res.status === 429 || res.status >= 500)) return refuse(
+    "provider-error", `google sign-in: the token address answered `
+    + `HTTP ${res.status}; try again later`);
   if (!res || res.status !== 200 || typeof j.access_token !== "string"
     || j.access_token.length < 8) return refuse("not-connected",
     `google sign-in ${/invalid_grant/.test(String(j.error))

@@ -138,9 +138,10 @@ async function sendOnce(st: Steps, name: string,
   return r;
 }
 
-/** The one thing made, from the answer's first row; it must be paused. */
+/** The one thing made, from the answer's first row; it must be paused.
+ * One that came back with another status is named by `live`. */
 function madeOf(r: Json, list: string, one: string):
-{ id: string } | { why: string } {
+{ id: string; live?: string } | { why: string } {
   const row = r[list]?.[0];
   if (!row || String(row.sub_request_status).toUpperCase() !== "SUCCESS") {
     return { why: `Snapchat said: ${row?.sub_request_error_reason
@@ -148,9 +149,8 @@ function madeOf(r: Json, list: string, one: string):
   }
   const e = row[one];
   if (!isUuid(e?.id)) return { why: "Snapchat gave no id" };
-  if (e.status !== "PAUSED") return { why: "Snapchat said: the item "
-    + `is ${String(e.status)}, not paused; look at the account` };
-  return { id: e.id };
+  return e.status === "PAUSED" ? { id: e.id }
+    : { id: e.id, live: String(e.status) };
 }
 
 async function make(ctx: SnapCtx, client: string, tok: string,
@@ -164,6 +164,14 @@ async function make(ctx: SnapCtx, client: string, tok: string,
   if (!r.ok) return r;
   const m = madeOf(r.json, list, one);
   if ("why" in m) return marketingRefuse("platform-error", m.why);
+  if (m.live !== undefined) {
+    // Nothing may serve before phase 4 (4lh): one write pauses it.
+    await send(ctx, { client, platform: "snapchat-ads" }, tok,
+      { method: "PUT", url, json: { [list]: [{ ...body, id: m.id,
+        status: "PAUSED" }] } });
+    return marketingRefuse("platform-error", "Snapchat said: the item "
+      + `was ${m.live}, not paused; it was paused again`);
+  }
   await st.set(name, m.id);
   return marketingOk({ id: m.id });
 }

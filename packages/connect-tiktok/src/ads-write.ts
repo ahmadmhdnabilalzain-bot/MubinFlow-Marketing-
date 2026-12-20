@@ -64,6 +64,11 @@ async function call(ctx: TtCtx, client: string, token: string,
   }
   if ([40102, 40104, 40105].includes(x.j.code)) return marketingRefuse(
     "token-lapsed", said);
+  // A server error may follow a write that took: a repeat with the key
+  // may go, but a write is never sent blindly again.
+  if ([500, 502, 503, 504].includes(x.status)) return marketingRefuse(
+    "platform-error", `TikTok answered, try again: ${said
+      .replace(/^TikTok said: /, "")}`);
   return x.status >= 400 || x.j.code !== 0 ? marketingRefuse(
     "platform-error", said) : marketingOk({ data: x.j.data ?? {} });
 }
@@ -77,7 +82,9 @@ async function sendOnce(st: Steps, name: string, f: () => Ans<{
     "outcome unknown: look at the account");
   await st.set(k, "1");
   const r = await f();
-  if (r.ok || r.message.startsWith("TikTok said:")) await st.set(k, "0");
+  const unsure = r.ok ? false : r.message.startsWith("TikTok gave no "
+    + "answer") || r.message.startsWith("TikTok answered, try again");
+  if (!unsure) await st.set(k, "0");
   return r;
 }
 
@@ -97,9 +104,10 @@ async function account(ctx: TtCtx, client: string, token: string,
   const a = r.data.list?.[0];
   if (a?.status !== "STATUS_ENABLE") return bad("the ad account is not "
     + `enabled (${a?.status ?? "not read"})`);
-  return /^[A-Z]{3}$/.test(a.currency) ? marketingOk({
-    currency: a.currency }) : marketingRefuse("platform-error",
-    "TikTok's account answer has no currency");
+  if (!/^[A-Z]{3}$/.test(a.currency)) return marketingRefuse(
+    "platform-error", "TikTok's account answer has no currency");
+  return a.currency === "AED" ? marketingOk({ currency: a.currency })
+    : bad("the plan's money is in dirhams; the ad account is not");
 }
 
 type Run = { ctx: TtCtx; client: string; token: string; key: string;
