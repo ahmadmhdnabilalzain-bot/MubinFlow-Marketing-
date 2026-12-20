@@ -3,6 +3,7 @@
 // model: the model only words an answer these rules already allow, and
 // its words are checked again (`unsafeReply`). Languages: English,
 // Modern Standard Arabic and Emirati Arabic only (4fq).
+import { numberWords } from "./ads-number-words";
 import type { AdsPlatform } from "./ads-ports";
 
 export type FactTopic = "hours" | "address" | "booking" | "delivery"
@@ -144,8 +145,11 @@ export function unsafeReply(text: string, f: ReplyFacts): boolean {
   if (!t.trim() || t.length > 600 || CLAIMS.test(t)) return true;
   if (f.never.some((n) => n.trim() && t.includes(plain(n)))) return true;
   const known = plain(f.approved.map((a) => `${a.en} ${a.ar}`).join(" "));
-  const figures = new Set(known.match(/\d+/g) ?? []);
-  if ((t.match(/\d+/g) ?? []).some((n) => !figures.has(n))) return true;
+  // Digits and number words are both figures: fifty is 50.
+  const figures = new Set([...(known.match(/\d+/g) ?? []),
+    ...numberWords(known)]);
+  const said = [...(t.match(/\d+/g) ?? []), ...numberWords(t)];
+  if (said.some((n) => !figures.has(n))) return true;
   // A sentence that offers something free must be the client's own.
   return t.split(/[.!?؟\n]+/u).some((x) => FREE.test(x)
     && !known.includes(x.trim()));
