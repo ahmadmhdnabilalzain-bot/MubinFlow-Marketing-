@@ -101,7 +101,7 @@ export function briefSeeds(ranking: Ranking, n = 3): BriefSeed[] {
   const used = new Set<string>();
   for (const w of wins) {
     if (seeds.length >= n) break;
-    const sig = JSON.stringify(w.row.traits);
+    const sig = JSON.stringify(TRAIT_NAMES.map((t) => w.row.traits[t]));
     if (used.has(sig) || Object.keys(w.row.traits).length === 0) continue;
     used.add(sig);
     const names = TRAIT_NAMES.filter((t) => w.row.traits[t] !== undefined);
