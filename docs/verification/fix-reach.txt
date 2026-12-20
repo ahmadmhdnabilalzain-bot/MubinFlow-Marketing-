@@ -13,3 +13,10 @@ Marks: record 10, reached 25 (full), trap 20, rules 10, applied 0,
   quality 0 (judge held): 65/100, held. The seat reached the file but its
   answer did not state the apply term "domain authority, one number", so
   the live case is not a pass; the offline dry-run passes 10 of 10.
+
+Measured cost of the larger passage limit (6 to 12), 20 cases of seo-geo
+and ugc-photo-video, offline: passages average 12553 characters at limit 6
+and 22662 at limit 12, about 2500 more tokens per call (4 characters a
+token). They sit after the cache boundary; the cached prefix is unchanged.
+After `node tools/build-pool.mjs` (twice) and `rules-register.mjs build`
+the knowledge-pool tests pass 35 of 35.
