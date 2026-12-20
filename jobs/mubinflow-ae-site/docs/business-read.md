@@ -1,42 +1,47 @@
-Business read: MubinFlow (mubinflow.ae), 18 December 2026. Source: the signed intake, client-brief v2.
+Ambition:
+MubinFlow (mubinflow.ae) is a massive, multi-sector software and technology company, the most advanced in its field. It builds complete systems for every sector, and the owner wants it to read as an international technology leader. The owner said: "we are a software solution company that is literally doing everything for different sectors." He also said: "the vision should be always really big and ambition. every client would like to have the best thing." Insurance Brokers is live. Marketing is next. Six more sectors follow: Projects Management, Legal, F&B, Event Management, Facilities Management and Factories. The site is the front door of that family of sector systems. It should look and read like the home of a global platform company, with Arabic and English given equal standing and a calm, ultra-luxury, minimal feel.
 
-1. Category: base technology-and-software (industry-playbooks/technology-and-software.md). Overlay: none. Insurance Brokers is sold to insurance brokers, but no regulator overlay has been chosen. Not known: whether an insurance overlay applies to the Insurance Brokers page. Asked: the account manager.
-2. What is sold: sector-specific CRM and ERP business systems for UAE companies, made by QuotesDone Technologies, Dubai. There are eight products. Insurance Brokers is live. Marketing is not yet live; its card's Start button opens Contact with Marketing preselected. Six products are "Coming soon" cards only. Price band: Not known. The client says no prices are shown on the site. Asked: the account manager, to ask the client whether any price may be stated.
-3. To whom: the buyer is an owner or manager of a small or mid-sized UAE business, who signs. The user who lives with the product is that business's staff. For Insurance Brokers, this is broker staff and their clients, as the demo screens show. Not known: the actual job titles of buyers and users. Asked: the account manager, to ask the client.
-4. Revenue event and decision time: the revenue event is a demo or enquiry request sent through the Contact form, answered by the team. The primary action is the Marketing "Start". The secondary is "Book a demo" for Insurance Brokers. Not known: decision time, and what happens to an enquiry after the form. Asked: the account manager, to ask the client. The playbook's range for a platform touching customer data or finance is two to six months with a pilot. That is a hypothesis only.
-5. Leaders: Not known: a rival scan has not been done for this read. Asked: the marketing strategist, scan three UAE CRM/ERP leaders' pages before concepts. The client's benchmarks are lusion.co, obys.agency and horizonx.so. These are admired for look and motion, not category rivals.
-6. What the work must make true: a UAE business owner can see in seconds that MubinFlow is one calm, premium system for their sector, in Arabic and English, where they approve every piece of work and see what was done and its cost, and can ask for a demo with one action.
-7. What would look wrong for the category:
-- an English-only or half-right-to-left site;
-- "AI" as a headline, or a robot or glowing-brain image (the site's own copy says "smart", not "AI");
-- pure white, a loud look, or placeholder pictures;
-- stock handshakes, or invented figures, customers or logos;
-- a Marketing "live" claim or Marketing screenshots before the client says it is live.
+Fields (signed intake, version 2, with Amendments 1 and 2; the latest statement wins):
+1. Category: Base: technology-and-software (industry-playbooks/technology-and-software.md). Overlay: none named. Not known: whether the Insurance Brokers product needs an insurance-sector overlay (ask the account manager to confirm with the owner).
+2. What is sold: sector-specific business systems (CRM and ERP) for UAE companies, eight products. Insurance Brokers is live. Marketing is next, and its "Start" opens Contact. Six more are coming soon. Price band: not shown; the maintainer updates no prices.
+3. To whom: owners and managers of small and mid-sized UAE businesses, who pay and decide. Users are their teams and their clients (the Insurance Brokers screens include a client portal). The company is built to read as a global technology leader; the audience size does not set the ambition.
+4. Revenue event: a request through the Contact form, either a Marketing "Start" or an Insurance Brokers demo request. The request goes by email to the team. Not known: decision time and demo-to-customer rate (ask the owner through the account manager).
+5. Leaders: Not known: no rival scan has been done today. The three benchmarks the client named for taste are lusion.co (real 3D scene, smooth scroll), obys.agency (confident type, generous space) and horizonx.so (premium product presentation). These are design references, not category rivals. Ask the account manager to commission a scan of three software leaders that UAE buyers see.
+6. The work must make true: a UAE business owner sees in seconds that MubinFlow is a world-class technology company with a system for their sector, and can ask for it in one step.
+7. Would look wrong: the voice of a small-business tool; loud or cluttered design; pure white; placeholder text; "AI" as the headline with no task; the six coming-soon cards presented as live products.
 8. Open fields:
-- Not known: price band (the account manager asks the client).
-- Not known: buyer titles and decision time (the account manager asks the client).
-- Not known: the form inbox address, which the client sets in the order account.
-- Not known: fonts, which we choose.
-- Not known: the live date of the Marketing app (the account manager asks the client).
-- Not known: whether the insurance overlay applies.
-- Not known: the rival scan (the strategist).
+ - Not known: the sector playbook scan of rivals (account manager).
+ - Not known: the fonts, which our team will choose.
+ - Not known: when the Marketing app goes live (owner, through the account manager). The link stays on Contact until then.
+ - Not known: the form inbox address, which the owner sets in the order account.
+ - Not known: the owner's two product descriptions and when they arrive (account manager).
+ - Fixed answers: contact is the MubinFlow team through this order's account; launch has no fixed date and follows approval of the final preview; the client's team points the domain; the licence is DET Dubai Trader Licence No. 1633275 with no TRN.
 
-Facts for later steps:
-- The footer carries the company lines and DET Dubai Trader Licence No. 1633275, with no TRN.
-- Privacy and Terms are carried over unchanged.
-- The client's own team updates text after launch.
-- The uploaded source copy says "AI specialists", so the agency's own copy must say "smart".
+S1
+A visitor who lands on mubinflow.ae understands within seconds that this is one of the most advanced technology companies in the region, with a complete system for every sector. They should feel they have arrived somewhere large, serious and ahead of its field.
 
-S1 The work must make true that MubinFlow is one calm, premium system built for UAE sectors, so a visitor knows within seconds what it does, who it is for, and that it works in Arabic and English.
+S2
+The family of eight products reads as one platform with one standard. Insurance Brokers stands in front as the proof of what the others will be. Marketing is the next step, and the six sectors still to come sit in the line-up as part of a visible roadmap.
 
-S2 The work must make true that the offer is honest about what is live: Insurance Brokers is live and shown with real demo screens, Marketing leads to a contact request until the client says it is live, and the six other products are plainly "Coming soon". Nothing implies more than exists.
+S3
+A UAE owner or manager sees their own sector in the work and can reach the team in one calm step: Start on Marketing, or Book a demo for Insurance Brokers. The form arrives already knowing which product they chose.
 
-S3 The work must make true that one action is always close: the Marketing "Start" and the Insurance Brokers "Book a demo" lead to a Contact form with the product preselected, and the team answers every request.
+S4
+The real Insurance Brokers screens, shown with demo data, make the platform feel engineered rather than decorated. Motion in the style of lusion.co, obys.agency and horizonx.so guides the eye. It never shouts, and the page stays ultra-luxury and minimal in the owner's colours.
 
-S4 The work must make true that the buyer is in control and can see the cost: the client approves every piece of work and sees what was done and what it cost. This trust message is shown in plain words, with no promised result or invented proof.
+S5
+English and Arabic carry equal weight, with full right-to-left design that feels native rather than translated. Every line of the finished copy speaks with the confidence of an international technology leader.
 
-S5 The work must make true that the Arabic site is a first-class version, written for UAE owners and managers in Modern Standard Arabic and fully right-to-left. It is not a translation laid over the English layout.
+S6
+The footer closes the page with the company's name, its Dubai licence and its maker, QuotesDone Technologies. This tells a buyer that a real, established company stands behind the platform.
 
-S6 The work must make true that the luxury feel is earned by restraint: generous space, the client's colours with no pure white, and motion that guides and never decorates. The pictures are finished, and the Marketing card uses a made picture rather than a screenshot.
-
-S7 The work must make true that the company is accountable and legitimate. The footer carries the maker, the DET Dubai Trader Licence number and the copyright line exactly as given, and Privacy and Terms are carried over unchanged, with no drafted legal terms or compliance claims.
+Checks after writing:
+- Say only what is live: Insurance Brokers is live, Marketing is not yet live, and six products are marked "Coming soon". Link the Marketing card to the app only once the client says it is live.
+- The client approves each step, and the final preview, before the domain is pointed.
+- Show cost where the client sees work and cost, as the brief promises. No prices appear on the site.
+- Privacy and Terms are carried over as they stand, in English and Arabic. We draft no legal terms.
+- On the agency's own copy, say "smart", not "AI". The old source copy that says "AI specialists" is the client's text. Check it before any reuse.
+- The licence line is as given, with no TRN.
+- Make no promise of results, and claim no compliance or certification.
+- Check the 32-pixel favicon PNG at build. It was unreadable, and the SVG covers it.
+- Tidy the brief's "Still to settle" line, which now conflicts with "Nothing open".

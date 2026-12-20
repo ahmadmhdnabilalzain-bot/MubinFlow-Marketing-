@@ -9,6 +9,7 @@ import {
 import { signupWorld } from "../../server/signup";
 import { checkCode, finish, sendCode } from "./actions";
 import { pageTitle } from "../../lib/page-title";
+import { signUpLanding } from "../../lib/start-route";
 
 export const generateMetadata = pageTitle("signUp");
 type Q = Record<string, string | undefined>;
@@ -22,15 +23,21 @@ export default async function SignUp({ searchParams }:
   const t = await getTranslations("signup");
   const a = await getTranslations("app.auth");
   const step = q.step === "code" && q.proof ? "code"
-    : q.step === "business" && q.email ? "business" : "email";
+    : q.step === "business" && q.email && q.proof ? "business" : "email";
   const { terms, privacy } = w.texts;
-  const scripted = w.proof.sent.find((s) => s.proof === q.proof);
+  const landing = signUpLanding(q.next);
+  const keepNext = landing ? <input type="hidden" name="next"
+    value={landing} /> : null;
+  // the scripted code is shown in development only, never live
+  const scripted = process.env.NODE_ENV === "production" ? undefined
+    : w.proof.sent.find((s) => s.proof === q.proof);
   const n = step === "email" ? 1 : step === "code" ? 2 : 3;
   return <Frame title={t("email.title")} lead={t("email.lead")}
     step={{ n, total: 3 }}>
     {q.error ? <Problem code={q.error} /> : null}
     {step === "email" ? <Card>
       <form action={sendCode} className="flex flex-col gap-4">
+        {keepNext}
         <Field id="email" label={t("email.field")} type="email" required
           autoComplete="email" dir="ltr" />
         <Submit size="lg" block>{t("email.send")}</Submit>
@@ -41,6 +48,7 @@ export default async function SignUp({ searchParams }:
           {a("goSignIn")}</Link></p></Card> : null}
     {step === "code" ? <Card>
       <form action={checkCode} className="flex flex-col gap-4">
+        {keepNext}
         <input type="hidden" name="proof" value={q.proof} />
         <Field id="code" label={t("code.field")} inputMode="numeric"
           required autoComplete="one-time-code" dir="ltr" />
@@ -55,7 +63,9 @@ export default async function SignUp({ searchParams }:
           {a("otherEmail")}</Link></p></Card> : null}
     {step === "business" ? <Card>
       <form action={finish} className="flex flex-col gap-4">
+        {keepNext}
         <input type="hidden" name="email" value={q.email} />
+        <input type="hidden" name="proof" value={q.proof} />
         <input type="hidden" name="terms" value={terms.version} />
         <input type="hidden" name="privacy" value={privacy.version} />
         <Field id="business" label={t("business.field")} required />

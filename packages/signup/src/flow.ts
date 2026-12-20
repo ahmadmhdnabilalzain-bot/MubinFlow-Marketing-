@@ -13,7 +13,9 @@ import type { EmailProof } from "./email-proof";
 import { ensureInvoice, type Supplier } from "./invoice";
 import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
+import { marketingPayAsk } from "./pay-ask";
 import { dayPeriod, periodOfChoice, type PeriodChoice } from "./period";
+import { MARKETING_PRICE_TABLE, type PriceTable } from "./prices";
 import type { PayPort } from "./pay";
 import { refuse, type R } from "./result";
 import type { Text } from "./terms";
@@ -33,6 +35,13 @@ export type FlowDeps = {
    * of a job names its job (LEDGER 4ki). Off by default, until the
    * ongoing work opens a job as well. */
   strictJobs?: boolean;
+  /** LEDGER 4re: whether the client of a job order has finished the
+   * intake and confirmed the brief. Absent: not confirmed. */
+  briefConfirmed?: (client: string, order: Order) => Promise<boolean>;
+  /** MARKETING_PAYMENTS (LEDGER 4qq). Absent: on. */
+  paymentsOn?: () => boolean;
+  /** The owner's price table (4qs, 4qy). Absent: empty. */
+  prices?: PriceTable;
 };
 
 const slug = (s: string) => s.toLowerCase().normalize("NFKD")
@@ -59,7 +68,9 @@ export type Owner = { userId: string; name: string };
 
 export function createFlow(d: FlowDeps) {
   const today = () => d.now().toISOString().slice(0, 10);
-  const verified = new Set<string>();
+  /** Proved addresses, by the proof that proved them: a finish must
+   * name the proof, so no one finishes for an address another proved. */
+  const verified = new Map<string, string>();
   /** An order the study credit covers whole has nothing to pay: it
    * opens at once. The only path to paid besides the verified event
    * (LEDGER 4qx); no person can reach it. */
@@ -76,6 +87,24 @@ export function createFlow(d: FlowDeps) {
     await d.book.saveOrder({ ...paid, invoice: inv.number });
     return { ok: true, invoice: inv.number };
   }
+  /** LEDGER 4re: a job order is asked for only after the brief is
+   * confirmed, and for its full price from the table (no deposit):
+   * the order is rewritten to that one line. Other orders: as is. */
+  async function priceOfJob(o: Order): Promise<R<{ order: Order }>> {
+    if (o.service === undefined) return { ok: true, order: o };
+    const ask = marketingPayAsk(o, {
+      briefConfirmed: await (d.briefConfirmed?.(o.client, o) ?? false),
+      paymentsOn: d.paymentsOn?.() ?? true,
+      prices: d.prices ?? MARKETING_PRICE_TABLE });
+    if (!ask.ok) return ask;
+    const priced: Order = { ...o, lines: [{ kind: "service",
+      description: `Your ${o.service}, full price`, quantity: 1,
+      unitFils: ask.netFils, netFils: ask.netFils }],
+    netFils: ask.netFils, vat: { rateBp: 0, amountFils: 0 },
+    grossFils: ask.netFils };
+    return { ok: true, order: { ...priced,
+      creditFils: Math.min(o.creditFils, priced.grossFils) } };
+  }
   return {
     start: (email: string) => d.proof.start(email),
     /** The tiers a client may choose, by name. */
@@ -84,16 +113,16 @@ export function createFlow(d: FlowDeps) {
     async confirm(proof: string, code: string):
     Promise<R<{ email: string }>> {
       const r = await d.proof.check(proof, code);
-      if (r.ok) verified.add(r.email);
+      if (r.ok) verified.set(proof, r.email);
       return r;
     },
     /** Makes the client once the e-mail is proved, the name given
      * and both texts accepted at their current versions. */
-    async complete(i: { email: string; business: string;
+    async complete(i: { email: string; proof: string; business: string;
       mobile: string; terms: string; privacy: string }):
     Promise<R<{ client: string; number: string; owner: Owner;
       receivedBy: MarketingStepAgent }>> {
-      if (!verified.has(i.email)) {
+      if (!i.proof || verified.get(i.proof) !== i.email) {
         return refuse("email-not-proved", "Prove the e-mail first.");
       }
       const business = i.business.trim();
@@ -125,7 +154,7 @@ export function createFlow(d: FlowDeps) {
           by: { userId: `owner-${i.email}`.slice(0, 80),
             name: business } },
         { registry: d.supplier.issuer, strict: d.strictJobs === true });
-      verified.delete(i.email);
+      verified.delete(i.proof);
       return { ok: true, client, number: (await d.book.number(client))!,
         owner: { userId: `owner-${i.email}`.slice(0, 80),
           name: business }, receivedBy: marketingStepAgent("sign-up") };
@@ -138,7 +167,7 @@ export function createFlow(d: FlowDeps) {
       const id = `${client}-${STUDY}`;
       const had = await d.book.order(client, id);
       if (had) return { ok: true, order: had };
-      const order: Order = { ...studyOrder(fee, d.vatBp), id, client,
+      const order: Order = { ...studyOrder(fee, 0), id, client,
         period: dayPeriod(today()), creditFils: 0,
         state: "awaiting-payment",
         notices: [], createdAt: d.now().toISOString() };
@@ -169,7 +198,7 @@ export function createFlow(d: FlowDeps) {
       const services = t && await d.tiers.prices(client,
         marketingPeriodKey(period), t);
       const draft = t && services
-        && buildOrder({ ...t, services }, d.vatBp, period.days);
+        && buildOrder({ ...t, services }, 0, period.days);
       if (!draft) return refuse("bad-tier",
         "That tier cannot be ordered.");
       const id = marketingPeriodOrderId(client, period);
@@ -200,26 +229,35 @@ export function createFlow(d: FlowDeps) {
       return { ok: true, order: (await d.book.order(client, id))!,
         ...(job ? { job } : {}), watchedBy: marketingStepAgent("payment") };
     },
+    /** Whether the order may be paid now, or the code that says it
+     * waits (LEDGER 4re): used by the page before it shows a button. */
+    async payState(client: string, id: string):
+    Promise<R<object>> {
+      const o = await d.book.order(client, id);
+      if (!o) return refuse("no-order", "No such order.");
+      const r = await priceOfJob(o);
+      return r.ok ? { ok: true } : r;
+    },
     async pay(client: string, id: string,
       urls: { success: string; cancel: string }):
     Promise<R<{ url: string; watchedBy: MarketingStepAgent }>> {
       const o = await d.book.order(client, id);
       const a = o && await d.book.account(client);
       if (!o || !a) return refuse("no-order", "No such order.");
-      const due = o.grossFils - o.creditFils;
-      const r = await d.pay.create({ client, period: o.id,
-        email: a.email, idempotencyKey: `${o.id}:${due}`,
+      const priced = await priceOfJob(o);
+      if (!priced.ok) return priced;
+      const p = priced.order;
+      const due = p.grossFils - p.creditFils;
+      const r = await d.pay.create({ client, period: p.id,
+        email: a.email, idempotencyKey: `${p.id}:${due}`,
         amount: due, successUrl: urls.success,
-        cancelUrl: urls.cancel, lines: o.creditFils > 0
-          ? [{ description: `${o.tier} ${o.period.start}, after the credit `
+        cancelUrl: urls.cancel, lines: p.creditFils > 0
+          ? [{ description: `${p.tier} ${p.period.start}, after the credit `
             + "for the study fee", quantity: 1, unit: due }]
-          : [...o.lines.map((l) => ({ description: l.description,
-            quantity: l.quantity, unit: l.unitFils })),
-          ...(o.vat.rateBp > 0 ? [{
-            description: `VAT ${o.vat.rateBp / 100}%`, quantity: 1,
-            unit: o.vat.amountFils }] : [])] });
+          : [...p.lines.map((l) => ({ description: l.description,
+            quantity: l.quantity, unit: l.unitFils }))] });
       if (!r.ok) return r;
-      await d.book.saveOrder({ ...o, session: r.session,
+      await d.book.saveOrder({ ...p, session: r.session,
         state: "awaiting-payment" });
       return { ok: true, url: r.url,
         watchedBy: marketingStepAgent("payment") };

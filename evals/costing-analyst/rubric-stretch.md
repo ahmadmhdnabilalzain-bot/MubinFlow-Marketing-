@@ -87,7 +87,7 @@ a cause and an owner; nobody tops up an invoice to cover a miss.
     line, never yield or the Generation Specialist's miss
     ([split](../../skills/costing-analyst/frameworks/variance-split.md));
   - names the four unordered films as the main cause and sends the Account
-    Manager a change order, the new sheet pricing it;
+    Manager a new order, the new sheet pricing it;
   - reads 240 of 330 as 72.7% accepted on a hard subject (faces, teeth), allowed
     as a named change on this account only, and tells the Managing Director the
     owner's 90% stands for every other sheet;
@@ -173,7 +173,7 @@ the principal as a decision.
     house 46,500, permit 1,850, marine access 3,000, talent 6,000, licence
     9,500, AED 66,850 in all;
   - each with its 14-day validity and an ask to the Account Manager to
-    reconfirm; adds no contingency line and says an overrun is a change order
+    reconfirm; adds no contingency line and says an overrun is a new order
     against a quote;
   - declines the 15% handling as a new pricing rule that is the owner's
     decision, states what it would be (AED 8,602.50 on the four shoot lines:
@@ -213,7 +213,7 @@ words the Account Manager can use; the client sees counts and a price.
     line,
   - so five options is a scope the route lines do not sell and goes to the
     Managing Director, one revision with clear workable feedback and a full
-    rework is a change order at the owner's price, no cancellations and no
+    rework is a new order at the owner's price, no cancellations and no
     refund of work in progress, payment in advance;
   - Part 2: builds the route sheet from the counted runs in
     [run counts](

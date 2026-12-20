@@ -13,7 +13,8 @@ export const confirmWordOf = async (...a) => (await host()).confirmWordOf(...a);
 export const openMakeHost = async (...a) => (await host()).openMakeHost(...a);
 
 /** The most runs one `make` spends on a document: its maker, its
- * signer, and two returns (LEDGER 4kf: after two, a person decides). */
+ * signer, and two returns (LEDGER 4kf, 4rd: after two, the seat above
+ * signs; the final seat's own returns hold the document). */
 export const MAX_RUNS = 6;
 
 export const refuse = (list) => {

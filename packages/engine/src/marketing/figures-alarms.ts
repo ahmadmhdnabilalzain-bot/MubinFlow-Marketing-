@@ -30,10 +30,10 @@ export function marketingAlarmWords(kind: MarketingAlarmKind,
       + `conversions recorded (${what}). We are checking the ads and tracking.`;
     case "rounds-near": return "A piece is close to the number of "
       + `feedback rounds in your proposal (${what}). Your account manager `
-      + "will tell you what a further round costs.";
+      + "will help you make the most of the rounds left.";
     case "rounds-limit": return "A piece has used the feedback rounds in "
-      + `your proposal (${what}). A further round needs a signed change `
-      + "order first; your account manager will send it.";
+      + `your proposal (${what}). There is no third round; tell us what `
+      + "to adjust in the concept you picked and we will do it now.";
   }
 }
 

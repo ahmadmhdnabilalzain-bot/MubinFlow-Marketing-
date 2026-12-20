@@ -1,0 +1,23 @@
+{
+  "unit": "W-T2",
+  "branch": "claude/w-t2-door",
+  "sha": "8261172e",
+  "date": "2026-12-20",
+  "ledger": [
+    "4sk",
+    "4sm"
+  ],
+  "checks": [
+    {
+      "cmd": "tsx test tools/model-door.test.mjs",
+      "output": "org/acceptance/runs/door-tests.txt"
+    }
+  ],
+  "live": "lab/w-t2-door/live-trace.jsonl",
+  "visual": false,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [
+    "Live run: output judge held (4oj); only the ambition rule ran"
+  ],
+  "status": "not done"
+}

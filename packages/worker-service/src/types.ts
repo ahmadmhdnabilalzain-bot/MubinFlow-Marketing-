@@ -74,6 +74,10 @@ export interface JobPorts {
   Promise<JobResult | null>;
   /** The website orders of a client; absent: none are run. */
   websiteOrders?: WebsiteOrderPorts;
+  /** The search orders' adapters and approval rules; absent: none run. */
+  searchOrders?: import("./search-jobs").SearchJobPorts;
+  /** The social content orders of a client; absent: none are run. */
+  socialOrders?: import("./social-order-types").SocialOrderPorts;
 }
 
 /** Where a website order stands, as the order's own records say. */
@@ -85,6 +89,9 @@ export type OrderState = {
   ahead?: string[];
   /** The order is finished. */
   done?: boolean;
+  /** The order waits for this time, not for the client (the five
+   * minutes in which a pick may be changed, LEDGER 4rn). */
+  until?: string;
 };
 
 /** The website flow's functions, as the job needs them. The real one

@@ -11,6 +11,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { orderIsPaid } from './order-wiring.mjs';
+import { payHolds } from './pay-first.mjs';
+import { readBackHolds } from './read-back.mjs';
+import { questionHolds } from './client-questions.mjs';
 import { limitsOf } from './spend-rule.mjs';
 import { stateOf } from './website-state.mjs';
 
@@ -22,7 +25,11 @@ const fail = (code, message) => ({ ok: false, code, message });
 
 /** The order's spend allowance: a recorded spend rule, a paid order,
  * or our own site. The same test the engine's guard applies. */
-export function allowance(order) {
+export function allowance(order, step) {
+  // the one list of holds (order-holds): pay-first, read-back, questions
+  const held = [...payHolds(order, step), ...readBackHolds(order, step),
+    ...questionHolds(order, step)];
+  if (held.length > 0) return { ok: false, reason: held.join('; ') };
   return order.spend || orderIsPaid(order) || order.ownSite
     ? { ok: true }
     : { ok: false, reason: 'no spend rule and no payment recorded' };
@@ -51,16 +58,17 @@ export async function runBound(step, ctx) {
     `no flow function is bound to ${step}`);
   const order = readJson(file);
   if (filed(order, step)) return { ok: true, note: `${step} already filed` };
+  const may = allowance(order, step);
+  if (!may.ok) return fail('not-connected', may.reason);
   const at = stateOf(order).step;
   if (at !== step) return fail('failed',
     `${step} is out of sequence: the order stands at ${at}`);
-  const may = allowance(order);
-  if (!may.ok) return fail('not-connected', may.reason);
   const make = makers[step];
   if (!make) return fail('not-connected',
     `no maker is connected for ${step}`);
   const made = await make({ step, order, file, jobNumber,
     limits: limitsOf(order) });
+  if (made?.ok === false) return made;
   if (step === 'floor-guidelines') return made?.ok === false ? made
     : { ok: true };
   return fileMade(step, made, ctx);

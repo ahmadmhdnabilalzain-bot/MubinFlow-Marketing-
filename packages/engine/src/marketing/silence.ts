@@ -15,7 +15,11 @@ import { marketingIsPieceDocument } from "./gates";
 export const MARKETING_PREVIEW_LEAD_HOURS = 120;
 export const MARKETING_FIRST_WINDOW_HOURS = 48;
 export const MARKETING_REVISION_HOURS = 24;
-export const MARKETING_FINAL_WINDOW_HOURS = 24;
+export const MARKETING_FINAL_WINDOW_HOURS = 48;
+/** LEDGER 4ry: one reminder goes out after this many hours of silence;
+ * 48 hours of silence approve the piece. The final preview's own 24 h
+ * window of 4ft is replaced by the same 48. */
+export const MARKETING_REMINDER_HOURS = 24;
 /** The preview a client is answering. */
 export type MarketingPreviewStage = "first" | "final";
 /** The shortest window a stage allows; a client may only lengthen. */

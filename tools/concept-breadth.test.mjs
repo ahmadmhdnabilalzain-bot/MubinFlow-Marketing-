@@ -175,7 +175,11 @@ test('a new site needs no study, strategy, brand or direction', () => {
 // --- the taste review (LEDGER 4kc) on the concept step ---
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GOOD = 'lab/w-claude-only/fixtures/review.md';
-const order = { signed: CHAIN, orderVersion: 1, job: 'client',
+const order = { approvals: [{ kind: 'approval', artifact:
+  'website-concept', seat: 'creative-director' }],
+  signed: CHAIN, orderVersion: 1, job: 'client',
+  // LEDGER 4re: concept steps are asked on a paid order
+  orderId: 'o-1', payments: [{ order: 'o-1', paid: true }],
   sector: 'food-drink',
   businessRead: { file: 'b.md', version: 1, writtenBy: 'strategist',
     signedBy: 'creative-director' } };
@@ -190,7 +194,7 @@ test('the concept step runs the review gate (planted: no review)', () => {
   assert.deepEqual(judged({ kind: 'sign-off' }), [none]);
   assert.deepEqual(judged({ verdict: 'approved' }), [none]);
   assert.deepEqual(judged({}), []);
-  const awaiting = { body: { conceptReview: { awaitingGo: true } } };
+  const awaiting = { body: { conceptReview: { job: 'agency-only' } } };
   assert.deepEqual(judged({}, awaiting), [none]);
 });
 
@@ -227,16 +231,16 @@ test('a stored round with none approved is not refused as a make', () => {
   assert.match(flow(none).join(), /0 approved, 5 needed/);
 });
 
-test('awaiting the owner\'s go needs the bench, and a whole five', () => {
+test('our own site\'s made concept needs the bench, and a whole five', () => {
   const own = { ...order, job: 'agency-only' };
-  const d = doc({ conceptReview: { job: 'agency-only', awaitingGo: true } });
+  const d = doc({ conceptReview: { job: 'agency-only' } });
   const out = refusals(own, rec({ reviewFile: GOOD }), d, [],
     'creative-director').join('\n');
   assert.match(out, /the blind bench is not recorded/);
   assert.doesNotMatch(out, /no owner go/);
   const four = doc({ landingConcepts: eight((i) => (i === 4
     ? { status: 'rejected' } : {})), conceptReview:
-    { job: 'agency-only', awaitingGo: true } });
+    { job: 'agency-only' } });
   assert.match(refusals(own, rec({ reviewFile: GOOD }), four, [],
     'creative-director').join(), /4 approved, 5 needed/);
 });

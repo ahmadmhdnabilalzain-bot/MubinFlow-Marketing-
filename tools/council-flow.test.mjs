@@ -2,6 +2,7 @@
 // order's council-record comes only from an accepted council run, and
 // website-concept cannot start without it. Members are scripted here
 // (nothing paid); the live run is filed under lab/w-council.
+import { receiveEvent } from './payment-event.fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -33,6 +34,7 @@ function openOrder(name, change = {}, noRead = false) {
   init(order, { intake, job: 'client', client: 'demo-bakery',
     signed: 'client-brief', ...(noRead ? {} : { read: 'b.md',
       'read-by': 'strategist', 'read-signed-by': 'creative-director' }) });
+  receiveEvent(order); // LEDGER 4re: concept work needs a paid order
   return order;
 }
 

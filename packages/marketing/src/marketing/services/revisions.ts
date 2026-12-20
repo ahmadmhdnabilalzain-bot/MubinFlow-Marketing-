@@ -2,7 +2,7 @@
 // sorted by rules, then the classifier, else sent back to the client
 // with the two choices. A minor change is one per piece; a full rework
 // is once per piece and within a quarter of the period's pieces. Past
-// that it is a change order, kept as an order for the operator with the
+// that it is a new order, kept as an order for the operator with the
 // piece and the reason. The kind is a field of the change record, and
 // the package size is the one stored on the period's approved plan, so
 // the count is read from what was kept, never from memory.
@@ -59,8 +59,8 @@ export type RevisionAnswer =
   | { ok: true; kind: RevisionKind }
   | { ok: false; code: "ask-client"; choices: ["minor", "full"];
     message: string }
-  | { ok: false; code: "change-order"; message: string;
-    order: string }
+  | { ok: false; code: "request-routing"; message: string;
+    order: string; offer?: "new-piece" }
   | { ok: false; code: "unreadable" | "refused"; message: string };
 
 /** Sorts, counts, and only then sends the piece back. */
@@ -95,7 +95,8 @@ async function orderFor(d: Deps, a: RevisionAsk,
     reason: v.reason, reasonData: v.message.slice(0, 300),
     wordsData: a.words.slice(0, 2000), state: "open",
     at: (d.now ?? (() => new Date().toISOString()))() });
-  return w.ok || w.code === "exists" ? { ok: false, code: "change-order",
-    message: v.message, order: a.id }
+  return w.ok || w.code === "exists" ? { ok: false, code: "request-routing",
+    message: v.message, order: a.id,
+    ...(v.offer ? { offer: v.offer } : {}) }
     : { ok: false, code: "refused", message: w.message };
 }

@@ -45,6 +45,29 @@ const SHOT: Record<string, L> = {
   "too-few": l("Too few to judge", "عدد قليل للحكم"),
 };
 
+const SERVICE: Record<string, L> = {
+  website: l("Website", "الموقع الإلكتروني"),
+  "organic-social": l("Organic social", "المحتوى الاجتماعي العضوي"),
+  "paid-social": l("Paid social", "الإعلانات الاجتماعية المدفوعة"),
+  "paid-search": l("Paid search", "إعلانات البحث المدفوعة"),
+  "search-keywords": l("Search keywords", "الكلمات المفتاحية للبحث"),
+};
+const SUPPORT_KIND: Record<string, L> = {
+  stuck: l("Needs help", "طلب مساعدة"),
+  complaint: l("Complaint", "شكوى"),
+};
+const SUPPORT_STATE: Record<string, L> = {
+  open: l("Open", "مفتوح"),
+  closed: l("Closed", "مغلق"),
+};
+
+const COST_KIND: Record<string, L> = {
+  models: l("Language models", "النماذج اللغوية"),
+  pictures: l("Pictures", "الصور"), video: l("Video", "الفيديو"),
+  voice: l("Voice", "الصوت"), hosting: l("Hosting", "الاستضافة"),
+  other: l("Other", "أخرى"),
+};
+
 const pick = (m: Record<string, L>, k: string): L => m[k] ?? l(k, k);
 export const stageL = (s: string): L => s === "" ? l("None yet",
   "لم يبدأ بعد") : pick(STAGE, s);
@@ -56,3 +79,9 @@ export const gradeL = (s: string) => pick(GRADE, s);
 export const shotL = (s: string) => pick(SHOT, s);
 export const yesNo = (b: boolean): L => b ? l("Yes", "نعم")
   : l("No", "لا");
+export const serviceL = (s: string | null): L => s === null
+  ? l("No service named", "دون خدمة محددة") : pick(SERVICE, s);
+export const supportKindL = (s: string) => pick(SUPPORT_KIND, s);
+export const supportStateL = (s: string) => pick(SUPPORT_STATE, s);
+export const costKindL = (s: string | null): L => s === null
+  ? l("Other", "أخرى") : pick(COST_KIND, s);

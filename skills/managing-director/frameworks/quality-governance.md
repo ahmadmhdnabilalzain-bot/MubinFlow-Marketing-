@@ -11,7 +11,7 @@ file explains how you apply it.
   check it.
 - You sign off: `budget-allocation` (from Performance Lead), `account-plan`
   (from the Account Manager), `ops-review` and `sop` (from Operations
-  Manager), and `change-order` (from the Account Manager).
+  Manager), and `request-routing` (from the Account Manager).
 - Major strategies: the Creative Director and Performance Lead review,
   the Account Manager signs off, you approve when the strategy is
   major, then the client approves.
@@ -40,7 +40,7 @@ of revenue here). [judgment on the last]
   action, and the workload figures match the time data in the
   `agency-scorecard`. Decide in three working days. [judgment]
 
-## Sign-off gate for `change-order`
+## Sign-off gate for `request-routing`
 
 The Account Manager produces it; you sign it off when it changes scope,
 price or dates. Pass only if all hold:

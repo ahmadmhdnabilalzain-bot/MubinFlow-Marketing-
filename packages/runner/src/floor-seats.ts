@@ -33,8 +33,10 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
     const r = await withUsage({ job: c.job, step: c.step, role: c.role },
       () => gatedCommand({ provider: inner.vendor, model: inner.model,
         estimateUsd: a.maxCostUsd ?? c.estimateOf?.(a)
-          ?? c.estimateUsd }, async () => {
-        const answer = await inner.ask(a);
+          ?? c.estimateUsd }, async (k) => {
+        // the door's knowledge and rules go into the seat's system
+        const answer = await inner.ask({ ...a,
+          system: `${a.system}\n\n${k.text}` });
         return { costUsd: answer.costUsd, units: {},
           requestId: randomUUID(), answer };
       }));

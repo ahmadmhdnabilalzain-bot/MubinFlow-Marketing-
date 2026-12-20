@@ -7,7 +7,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GOOGLE_HOSTS } from "./gemini-door.mjs";
-import { anthropicActual, anthropicEstimate } from "./usage-anthropic.mjs";
+import {
+  VENDOR_HOSTS, vendorEstimate, vendorRow,
+} from "./usage-vendors.mjs";
+import {
+  anthropicActual, anthropicBatchActual, anthropicEstimate, BATCH_RESULTS,
+} from "./usage-anthropic.mjs";
 import {
   interactionAnswer, interactionImage, interactionIn, interactionModel,
   isInteractionsCreate, tableModel,
@@ -27,11 +32,13 @@ export const PAID_HOSTS = {
   "api.runpod.ai": "runpod", "api.runpod.io": "runpod",
   "rest.runpod.io": "runpod",
   "api.anthropic.com": "anthropic",
+  ...VENDOR_HOSTS,
 };
 /** What a call with no price row is estimated at, in micros. */
 export const FALLBACK_MICROS = {
   google: 50_000, elevenlabs: 500_000, fal: 1_000_000,
   higgsfield: 500_000, runpod: 10_000, anthropic: 400_000 };
+const VENDOR_HOSTS_BY_NAME = { mailgun: 1, x: 1, scrapecreators: 1 };
 const GOOGLE_PAID = new RegExp(":(generateContent|streamGenerateContent"
   + "|predict|predictLongRunning|embedContent|batchEmbedContents)$");
 const ELEVEN_PAID = new RegExp("/(text-to-speech|text-to-dialogue|"
@@ -74,13 +81,19 @@ export function readRequest(url, method, body) {
 
 /** Whether the request spends money, by the provider's own routes. */
 export function isPaid(r) {
+  if (r.provider in { mailgun: 1, x: 1, scrapecreators: 1 }) {
+    return vendorRow(r) !== null;
+  }
+  if (r.provider === "anthropic") {
+    return r.method === "POST" ? r.path === "/v1/messages"
+      : r.method === "GET" && BATCH_RESULTS.test(r.path);
+  }
   if (r.method !== "POST") return false;
   switch (r.provider) {
     case "google": return isInteractionsCreate(r)
       || (GOOGLE_PAID.test(r.path) && !/\/upload\//.test(r.path));
     case "elevenlabs": return ELEVEN_PAID.test(r.path);
     case "higgsfield": return !/\/(cancel|estimate)\b/.test(r.path);
-    case "anthropic": return /^\/v1\/messages$/.test(r.path);
     case "runpod": return r.path.includes("graphql")
       ? JSON.stringify(r.json ?? "").includes("mutation")
       : !RUNPOD_FREE.test(r.path);
@@ -90,7 +103,9 @@ export function isPaid(r) {
 
 /** The model a request names. */
 export function modelOf(r) {
-  if (r.provider === "anthropic") return r.json?.model ?? "unknown";
+  if (r.provider === "anthropic") {
+    return BATCH_RESULTS.test(r.path) ? "batch" : r.json?.model ?? "unknown";
+  }
   if (r.provider === "google") {
     if (isInteractionsCreate(r)) return interactionModel(r);
     return /\/models\/([^/:]+)/.exec(r.path)?.[1] ?? "unknown";
@@ -100,6 +115,7 @@ export function modelOf(r) {
     return r.json?.model_id ?? r.path.split("/").filter(Boolean)[1]
       ?? "unknown";
   }
+  if (r.provider in VENDOR_HOSTS_BY_NAME) return r.provider;
   const parts = r.path.split("/").filter(Boolean);
   if (r.provider === "runpod") return parts.slice(-2, -1)[0] ?? "runpod";
   return parts.join("/").replace(/\/requests\/.*$/, "") || "unknown";
@@ -273,6 +289,8 @@ export function estimateCall(r) {
   else if (r.provider === "fal") e = falEstimate(r, model);
   else if (r.provider === "anthropic") {
     e = anthropicEstimate(r, model, priceRow);
+  } else if (r.provider in VENDOR_HOSTS_BY_NAME) {
+    e = vendorEstimate(r, priceRow);
   }
   else if (r.provider === "higgsfield") {
     e = perUnitEstimate(r, `higgsfield/${model}`, 5);
@@ -340,8 +358,10 @@ export function readAnswer(r, e, status, headers, body) {
     return { ...(a ?? { micros: null, units: e.units }), requestId };
   }
   if (r.provider === "anthropic") {
-    return { ...(anthropicActual(e, j, priceRow) ?? { micros: null,
-      units: e.units }), requestId };
+    const a = BATCH_RESULTS.test(r.path)
+      ? anthropicBatchActual(Buffer.from(body).toString("utf8"), priceRow)
+      : anthropicActual(e, j, priceRow);
+    return { ...(a ?? { micros: null, units: e.units }), requestId };
   }
   if (r.provider === "elevenlabs") {
     const secs = j?.audio_duration_secs;

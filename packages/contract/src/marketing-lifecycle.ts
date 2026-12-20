@@ -364,7 +364,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "on-event",
     clientApproval: "none",
     release: false,
-    feeds: ["proposal", "agency-recommendation", "change-order"],
+    feeds: ["proposal", "agency-recommendation", "request-routing"],
   },
   "logo-brief": {
     stage: "onboarding",
@@ -646,7 +646,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "monthly",
     clientApproval: "none",
     release: false,
-    feeds: ["agency-scorecard", "change-order"],
+    feeds: ["agency-scorecard", "request-routing"],
   },
   "agency-scorecard": {
     stage: "operations",
@@ -831,7 +831,7 @@ export const MARKETING_LIFECYCLE = {
     release: false,
     feeds: [],
   },
-  "change-order": {
+  "request-routing": {
     stage: "planning",
     needs: [
       { artifact: "proposal", status: "draft" },
@@ -865,6 +865,7 @@ export const MARKETING_LIFECYCLE = {
         holdsWhen: "client",
       },
     ],
+    needsPaid: true,
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -906,6 +907,7 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "brand-guidelines", status: "signed-off" },
       { artifact: "website-brief", status: "signed-off" },
     ],
+    needsPaid: true,
     needsBrandSource: true,
     cadence: "once",
     clientApproval: "always",
@@ -916,6 +918,7 @@ export const MARKETING_LIFECYCLE = {
   "concept-preview": {
     stage: "production",
     needs: [{ artifact: "council-record", status: "signed-off" }],
+    needsPaid: true,
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -945,6 +948,7 @@ export const MARKETING_LIFECYCLE = {
         holdsWhen: "client",
       },
     ],
+    needsPaid: true,
     needsBrandSource: true,
     cadence: "once",
     clientApproval: "none",
@@ -1840,7 +1844,7 @@ export const MARKETING_ORDER = {
     "task-log",
     "status-report",
     "work-request",
-    "change-order",
+    "request-routing",
   ],
   production: [
     "brand-guidelines",

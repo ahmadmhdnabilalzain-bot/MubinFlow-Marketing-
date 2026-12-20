@@ -18,12 +18,14 @@ export function marketingZipReadme(name: string,
   const list = files.map((f) => `  ${f.path}`).join("\n");
   const english = [`${name}`, "", EN_LINE, "", line("inside").en,
     `  ${line("index").en}`, `  ${line("assets").en}`,
-    `  ${line("readme").en}`, "", "Files:", list, "",
+    `  ${line("guide").en}`, `  ${line("readme").en}`, "", "Files:", list,
+    "",
     line("upload").en, ""];
   if (!marketingClientArabicShown("zip")) return english.join("\n");
   return [...english, "=".repeat(40), "", AR_LINE, "",
     line("inside").ar, `  ${line("index").ar}`,
-    `  ${line("assets").ar}`, `  ${line("readme").ar}`, "",
+    `  ${line("assets").ar}`, `  ${line("guide").ar}`,
+    `  ${line("readme").ar}`, "",
     line("upload").ar, ""].join("\n");
 }
 

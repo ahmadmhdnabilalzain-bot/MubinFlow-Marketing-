@@ -2,7 +2,8 @@
 // right to left, columns mirrored). Built by code, no tool between.
 import { deflateSync } from "node:zlib";
 import { say, show, type Dataset, type Lang, type Table } from "./model";
-import { Charset, drawText, fit, rect, toUnicode, widthOf, type Ink }
+import { Charset, drawText, fit, rect, toUnicode, widthOf, type Ink,
+  type Weight }
   from "./pdf-text";
 
 const W = 842, H = 595, M = 36, ROW = 17, SIZE = 8;
@@ -31,11 +32,11 @@ class Doc {
   }
   /** Text at the reading start (or end) of a box. */
   text(s: string, size: number, x0: number, x1: number, y: number,
-    ink: Ink, end = false) {
-    const t = fit(s, size, x1 - x0);
+    ink: Ink, end = false, w: Weight = "regular") {
+    const t = fit(s, size, x1 - x0, w);
     const right = this.rtl ? !end : end;
     (this.cur ?? this.page).ops.push(drawText(t, size, right ? x1 : x0,
-      y, ink, this.rtl, right ? "right" : "left", this.cs));
+      y, ink, this.rtl, right ? "right" : "left", this.cs, w));
   }
   room(h: number) { if (this.page.y + h > H - M - 18) this.add(); }
 }
@@ -55,7 +56,7 @@ function kpis(g: Doc) {
         : k.tone === "warn" ? [0.64, 0.34, 0.1] as Ink : INK;
       g.text(say(k.label, g.lang), 7, x + 8, x + w - 8, y + 14, GREY);
       g.text(show(g.lang, k.kind, k.value), 14, x + 8, x + w - 8,
-        y + 32, tone);
+        y + 32, tone, false, "bold");
     });
     g.page.y += 48;
   }
@@ -64,9 +65,9 @@ function kpis(g: Doc) {
 function widths(t: Table, g: Doc): number[] {
   const avail = W - 2 * M;
   const want = t.columns.map((c, i) => Math.min(190, Math.max(46,
-    widthOf(say(c.label, g.lang), SIZE) + 12, ...t.rows.slice(0, 40)
-      .map((r) => widthOf(show(g.lang, c.kind, r[i] ?? null), SIZE)
-        + 12))));
+    widthOf(say(c.label, g.lang), SIZE, "bold") + 12,
+    ...t.rows.slice(0, 40).map((r) => widthOf(show(g.lang, c.kind,
+      r[i] ?? null), SIZE, "regular") + 12))));
   const sum = want.reduce((a, b) => a + b, 0);
   return want.map((w) => w * Math.min(1.4, avail / sum));
 }
@@ -86,12 +87,13 @@ function table(g: Doc, t: Table) {
     t.columns.forEach((c, i) => {
       const [a, b] = edge(i);
       g.text(say(c.label, g.lang), SIZE, a! + 5, b! - 5,
-        g.page.y + 11.5, ACCENT);
+        g.page.y + 11.5, ACCENT, false, "bold");
     });
     g.page.y += ROW;
   };
   g.room(ROW * 4);
-  g.text(say(t.title, g.lang), 11, M, W - M, g.page.y + 12, INK);
+  g.text(say(t.title, g.lang), 11, M, W - M, g.page.y + 12, INK, false,
+    "bold");
   g.page.y += 20;
   if (t.rows.length === 0) {
     g.text(T[g.lang].none, SIZE, M, W - M, g.page.y + 11, GREY);
@@ -123,7 +125,7 @@ const hex = (s: string) => {
 export function toPdf(d: Dataset, lang: Lang): Buffer {
   const g = new Doc(lang, d);
   const words = T[lang];
-  g.text(say(d.title, lang), 20, M, W - M, M + 22, INK);
+  g.text(say(d.title, lang), 20, M, W - M, M + 22, INK, false, "bold");
   g.text(say(d.lead, lang), 9, M, W - M, M + 38, GREY);
   g.text(`${words.asOf} ${show(lang, "date", d.asOf)}`, 8, M, W - M,
     M + 52, GREY);

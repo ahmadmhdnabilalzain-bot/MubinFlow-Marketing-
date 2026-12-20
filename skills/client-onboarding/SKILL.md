@@ -133,7 +133,7 @@ The client's review switch sets the level: 1 by default, 2 when off.
 
 ## Router
 
-Playbooks:
+Playbooks (rounds, scope: account-manager `inside-an-order`):
 - [Triage and qualify](playbooks/triage-qualify-enquiry.md): read when
   an enquiry, form or booking arrives and you must qualify, redirect or
   decline.

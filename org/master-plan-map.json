@@ -167,7 +167,7 @@
    "title": "Customer-facing autonomy controls",
    "status": "partial",
    "where": [
-    "apps/web/src/app/client/setup", "apps/web/src/app/operator/standing",
+    "apps/web/src/app/client/setup", "apps/web/src/app/owner/standing",
     "org/release-policy/all.json"
    ],
    "gap": [
@@ -602,7 +602,7 @@
    "title": "Company operation: selling and running the business with",
    "status": "partial",
    "where": [
-    "packages/signup", "packages/pay-stripe", "packages/pay-telr",
+    "packages/signup", "packages/pay-stripe",
     "org/prices.json"
    ],
    "gap": [
@@ -646,7 +646,7 @@
    "status": "partial",
    "where": [
     "packages/signup/src/invoice.ts", "packages/pay-stripe",
-    "packages/pay-telr", "packages/engine/src/marketing/billing-rules.ts",
+    "packages/engine/src/marketing/billing-rules.ts",
     "packages/host-prod/src/terms.ts"
    ],
    "gap": [
@@ -971,7 +971,7 @@
    "where": [
     "tools/run-costs.mjs", "tools/usage-report.mjs",
     "packages/engine/src/marketing/health-score.ts",
-    "apps/web/src/app/operator/health"
+    "apps/web/src/app/owner/health"
    ],
    "gap": [
     "Cost, usage and health views exist. No activation, margin by",
@@ -1024,7 +1024,7 @@
    "status": "partial",
    "where": [
     "packages/signup", "packages/pay-stripe", "apps/web/src/app/checkout",
-    "apps/web/src/app/operator"
+    "apps/web/src/app/owner"
    ],
    "gap": [
     "Checkout, invoices and entitlements held. No qualification,",

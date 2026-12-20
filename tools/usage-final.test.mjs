@@ -33,7 +33,7 @@ const NOT_FINAL = {
   "website-concept": "input", "website-copy": "input",
   "website-brief": "input", "website-motion-choice": "input",
   "logo-brief": "input", "logo-routes": "input", "service-plan": "input",
-  "change-order": "commercial paper", "client-update": "status note",
+  "request-routing": "commercial paper", "client-update": "status note",
   "copy-deliverable": COVERED, "design-deliverable": COVERED,
   "video-deliverable": COVERED, "client-report": "report",
   "paid-report": "report", "ranking-report": "report",

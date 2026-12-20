@@ -7,14 +7,17 @@
 // history through the store, as `signoff` logs an approval. Everything
 // that reads the suite (`suiteRecordOf`) applies the amendments over
 // the signed brief. Refused input changes nothing.
+import { DEFAULT_LANGUAGES, inScope } from './scope-languages.mjs';
 import fs from 'node:fs';
 import {
   logEvent, openMakeHost, refuse, uae,
 } from './make-util.mjs';
-import { moreSetProblems, SET_KIND, SET_NAME } from './concept-more.mjs';
+import {
+  ADJUST_KIND, adjustProblems, moreSetProblems, SET_KIND, SET_NAME,
+} from './concept-more.mjs';
 
 export const KINDS = ['product', 'page', 'service', 'launch-date',
-  'language', 'brand', SET_KIND];
+  'language', 'brand', SET_KIND, ADJUST_KIND];
 export const LANGUAGES = ['en', 'ar', 'ur', 'hi', 'ru', 'zh'];
 export const BRAND_ITEMS = ['name', 'logo', 'colours', 'fonts', 'tone',
   'tagline', 'guidelines'];
@@ -103,7 +106,7 @@ export function amendProblems(said, by, changes, order) {
     out.push('one amendment carries one launch date');
   }
   changes.forEach((c, i) => out.push(...changeProblems(c, i + 1)));
-  out.push(...moreSetProblems(order, changes));
+  out.push(...moreSetProblems(order, changes), ...adjustProblems(changes));
   return out;
 }
 
@@ -146,9 +149,12 @@ export function languagesOf(order, base = ['en', 'ar']) {
   const set = new Set(base);
   for (const c of changesOfKind(order, 'language')) {
     if (c.action === 'add') set.add(c.name);
-    if (c.action === 'remove') set.delete(c.name);
+    // LEDGER 4rs: English and Arabic are never taken out of scope
+    if (c.action === 'remove' && !DEFAULT_LANGUAGES.includes(c.name)) {
+      set.delete(c.name);
+    }
   }
-  return [...set];
+  return inScope([...set]);
 }
 
 /** The brand changes the amendments carry, oldest first. */

@@ -1,0 +1,173 @@
+// The chat about the concepts (LEDGER 4rq): after the client sees the
+// five (and, once, a second five) there is no third set. When it
+// hesitates, rejects or asks for more, the agent acts as a senior
+// salesperson would: it asks what is missing, reads the answer, names
+// the closest concept and the exact change, and says it back. Only after
+// the client's yes in a later message is one `concept-adjust` filed. The
+// agent decides the words; the code holds the gates: the concept is one
+// of those shown, the change is said back word for word, a yes confirms
+// only what was said back, one filing for each yes, and a turn that
+// files nothing asks a question, so a client who wants more is never
+// answered with a flat refusal.
+import {
+  marketingChatClean,
+} from "./intake-chat-fields";
+import type {
+  MarketingConceptAdjustment, MarketingConceptChat,
+} from "@payroll/contract";
+import {
+  marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
+} from "../ports";
+
+/** One concept as the agent sees it. */
+export type MarketingConceptShown = { id: string; headline: string;
+  idea: string; set: 1 | 2 };
+
+/** What the agent is given at each turn. */
+export type MarketingConceptAgentInput = {
+  turns: { from: "client" | "agent"; text: string }[];
+  /** What it last said back and the client has not yet confirmed. */
+  pending?: { concept: string; change: string } | undefined;
+  concepts: readonly MarketingConceptShown[];
+  /** Sets of five made so far; there is no third (LEDGER 4rq). */
+  setsMade: number;
+  /** The concept the client picked and the five minutes have locked
+   * (LEDGER 4rn, 4rk): changes stay within it. */
+  lockedTo?: string | undefined;
+  notice?: string | undefined;
+};
+export type MarketingConceptAgentTurn = { say: string;
+  request?: { concept: string; change: string } | undefined;
+  confirmed?: boolean | undefined; withdrawn?: boolean | undefined };
+export type MarketingConceptAgent =
+  (i: MarketingConceptAgentInput) => Promise<MarketingConceptAgentTurn>;
+
+type Ports = Pick<MarketingPorts, "store" | "clock">;
+export type MarketingConceptChatDeps = { ports: Ports;
+  agent: MarketingConceptAgent; tries?: number };
+type Answer = MarketingAnswer<{ say: string; adjustment?: number },
+  string>;
+const MAX_CHANGE = 600;
+const ASKS = /[?؟]/;
+
+/** Why the code refuses a turn; null when it stands. */
+function judge(t: MarketingConceptAgentTurn,
+  pending: { concept: string; change: string } | undefined,
+  shown: readonly MarketingConceptShown[]): string | null {
+  const say = marketingChatClean(t.say, 4000);
+  if (say === "") return "say is empty";
+  if (t.request !== undefined) {
+    const change = marketingChatClean(t.request.change, MAX_CHANGE + 1);
+    if (change === "" || change.length > MAX_CHANGE) {
+      return `the change is 1 to ${MAX_CHANGE} characters`;
+    }
+    if (!shown.some((c) => c.id === t.request?.concept)) {
+      return "name the concept by one of the ids shown: an adjustment "
+        + "is of one concept the client has seen";
+    }
+    if (t.confirmed === true) return "one filing for each yes: say the "
+      + "new change back first, and file it after the client confirms";
+    if (!say.toLowerCase().includes(change.toLowerCase())) {
+      return "say the change back to the client in `say`, word for word, "
+        + "with the concept's headline, and ask whether to go ahead";
+    }
+    return ASKS.test(say) ? null : "ask the client whether to go ahead";
+  }
+  if (t.confirmed === true) {
+    return pending ? null : "nothing was said back to be confirmed";
+  }
+  if (t.withdrawn === true) return null;
+  return ASKS.test(say) ? null : "a turn that files nothing asks the "
+    + "client a question: what is missing, which concept is closest, or "
+    + "whether to go ahead; never answer a wish for more with a refusal";
+}
+
+export function marketingConceptChat(d: MarketingConceptChatDeps) {
+  const store = d.ports.store;
+  const stamp = async () => {
+    const n = await d.ports.clock.now();
+    return n.ok ? n.instant : null;
+  };
+  const save = async (c: MarketingConceptChat, had: number | null) => {
+    const w = had === null ? await store.create(c.client, "concept-chat", c)
+      : await store.replace(c.client, "concept-chat", c, had);
+    return w.ok ? null : marketingRefuse("store-failed", w.message);
+  };
+  const filed = async (client: string, job: string) => {
+    const l = await store.list(client, "concept-adjustment",
+      (r) => r.jobNumber === job);
+    return l.ok ? l.records.length : 0;
+  };
+
+  /** The client says something; the agent answers. An adjustment is
+   * filed here, on the client's yes, and nowhere else. */
+  async function reply(client: string, job: string, words: string,
+    by: { kind: "client"; id: string },
+    ctx: { concepts: readonly MarketingConceptShown[]; setsMade: number;
+      lockedTo?: string | undefined }):
+  Promise<Answer> {
+    const at = await stamp();
+    const said = marketingChatClean(words, 4000);
+    if (!at || said === "") return marketingRefuse("empty", "say something");
+    const had = await store.get(client, "concept-chat", job);
+    const base: MarketingConceptChat = had.ok ? had.record
+      : { client, jobNumber: job, turns: [] };
+    const st: MarketingConceptChat = { ...base, turns: [...base.turns,
+      { from: "client", text: said, at }] };
+    const version = had.ok ? had.version : null;
+    let notice: string | undefined;
+    for (let n = 0; n < (d.tries ?? 3); n++) {
+      const t = await d.agent({ turns: st.turns.map((x) => ({ from: x.from,
+        text: x.text })), pending: st.pending
+        ? { concept: st.pending.concept, change: st.pending.change }
+        : undefined, concepts: ctx.concepts, setsMade: ctx.setsMade,
+      ...(ctx.lockedTo ? { lockedTo: ctx.lockedTo } : {}),
+      notice }).catch((e: unknown) =>
+        e instanceof Error ? e : new Error(String(e)));
+      if (t instanceof Error) {
+        notice = `the agent failed: ${t.message}`.slice(0, 400);
+        break;
+      }
+      const j = judge(t, st.pending, ctx.concepts);
+      if (j !== null) { notice = j; continue; }
+      return conclude(st, version, t, by, at, said);
+    }
+    const held: MarketingConceptChat = { ...st,
+      notice: (notice ?? "no turn").slice(0, 1200) };
+    const w = await save(held, version);
+    return w ?? marketingRefuse("agent-refused", held.notice ?? "");
+  }
+
+  async function conclude(st: MarketingConceptChat, version: number | null,
+    t: MarketingConceptAgentTurn, by: { kind: "client"; id: string },
+    at: string, said: string): Promise<Answer> {
+    const say = marketingChatClean(t.say, 4000);
+    const next: MarketingConceptChat = { ...st,
+      turns: [...st.turns, { from: "agent", text: say, at }] };
+    delete (next as { notice?: string }).notice;
+    let n: number | undefined;
+    if (t.confirmed === true && st.pending) {
+      n = (await filed(st.client, st.jobNumber)) + 1;
+      const rec: MarketingConceptAdjustment = { client: st.client,
+        jobNumber: st.jobNumber, n, kind: "concept-adjust",
+        concept: st.pending.concept, change: st.pending.change, said, by,
+        at };
+      const w = await store.create(st.client, "concept-adjustment", rec);
+      if (!w.ok) return marketingRefuse("store-failed", w.message);
+      delete (next as { pending?: unknown }).pending;
+    } else if (t.withdrawn === true) {
+      delete (next as { pending?: unknown }).pending;
+    } else if (t.request !== undefined) {
+      next.pending = { concept: t.request.concept, at,
+        change: marketingChatClean(t.request.change, MAX_CHANGE) };
+    }
+    const w = await save(next, version);
+    return w ?? marketingOk({ say, ...(n ? { adjustment: n } : {}) });
+  }
+
+  return { reply, state: (client: string, job: string) =>
+    store.get(client, "concept-chat", job) };
+}
+
+export type MarketingConceptChatService =
+  ReturnType<typeof marketingConceptChat>;

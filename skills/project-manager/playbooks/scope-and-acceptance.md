@@ -5,7 +5,7 @@ is added; a client says "that was always included"; a deliverable is
 ready for acceptance.
 
 **Inputs:** `roadmap-90d`, `client-brief`, the signed scope or
-`change-order`, the plan. **Output:** a scope baseline (in the
+`request-routing`, the plan. **Output:** a scope baseline (in the
 `project-plan`), an assumptions and exclusions log, and acceptance
 criteria on every deliverable.
 

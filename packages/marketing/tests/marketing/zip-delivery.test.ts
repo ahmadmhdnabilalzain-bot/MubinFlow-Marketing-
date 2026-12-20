@@ -1,7 +1,7 @@
 // A client with no host (LEDGER 4qt): we never host, so the site goes
 // out as a zip, the order closes on our side, a follow-up "no host
 // yet" is raised, and our own client record holds the whole history.
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { marketingClientArabicShown } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
@@ -14,6 +14,10 @@ import {
   agent, C, client, ready, readZip, SITE, W, world,
 } from "./zip-kit";
 
+// 4rz: we guide; we never connect, host, sell or register for a client.
+const OFFER = new RegExp("we (?:will |can |also )?(?:connect|host|sell|"
+  + "register)|buy (?:it |them )?from us|\\bour hosting|connect it for you",
+"i");
 const keep = (store: Map<string, Buffer>) =>
   (name: string, bytes: Buffer) => { store.set(name, bytes);
     return `deliveries/${name}`; };
@@ -33,8 +37,11 @@ describe("4qt: delivery to a client with no host", () => {
     const d = await deliver(w, kept);
     expect(d.ok ? "" : d.message).toBe("");
     const zip = readZip(kept.get("C-0042-J001-v1.zip") as Buffer);
-    expect([...zip.keys()]).toEqual(["index.html", "assets/app.css",
-      "assets/logo.svg", "README.txt"]);
+    // 4rx: the set-up guide is part of every website zip.
+    expect([...zip.keys()].filter((k) => !k.startsWith("guide/")))
+      .toEqual(["index.html", "assets/app.css", "assets/logo.svg",
+        "README.txt"]);
+    expect(zip.has("guide/index.html")).toBe(true);
     const r = await marketingClientRecord(w.store, C);
     if (!r.ok) throw new Error(r.message);
     const o = r.record.orders[0];
@@ -61,8 +68,10 @@ describe("4qt: delivery to a client with no host", () => {
     await deliver(w, kept);
     const readme = readZip(kept.get("C-0042-J001-v1.zip") as Buffer)
       .get("README.txt") as string;
-    expect(readme).toContain("This is your website. When you get a host, "
-      + "tell us and we will connect it for you.");
+    expect(readme).toContain("This is your website. The guide folder "
+      + "shows, step by step, how to put it online with your own domain "
+      + "name and hosting. For any question, contact support.");
+    expect(readme).not.toMatch(OFFER);
     // 4me: the Arabic half is written only once its group has a record.
     expect(/[\u0600-\u06FF]/.test(readme)).toBe(
       marketingClientArabicShown("zip"));
@@ -179,6 +188,35 @@ describe("4qw: the phone is kept in the record only", () => {
       "directory.ts"]) {
       expect(readFileSync(path.join(dir, f), "utf8"))
         .not.toMatch(/sms|twilio|mobile|phone/i);
+    }
+  });
+});
+
+describe("4rz: the words a client reads offer guidance, not service", () => {
+  it("4rz: no line of the client store offers to connect, host or sell",
+    () => {
+      const dir = path.join(import.meta.dirname, "../../../../org/"
+        + "client-arabic");
+      const text = [readFileSync(path.join(dir, "en.json"), "utf8"),
+        ...readdirSync(path.join(dir, "groups")).map((f) => readFileSync(
+          path.join(dir, "groups", f), "utf8"))].join("\n")
+        .replace(/",\s*\n\s*"/g, "");
+      expect(text).not.toMatch(OFFER);
+      expect(text).toContain("contact support");
+    });
+  it("4rz: the delivery message and the reminders point to the guide "
+    + "and support", async () => {
+    const w = await world();
+    await ready(w); await deliver(w);
+    w.jump(31 * 86_400_000);
+    await marketingFollowUpTick(w.env, C);
+    const all = await w.store.list(C, "client-message");
+    if (!all.ok) throw new Error("no messages");
+    expect(all.records).toHaveLength(2);
+    for (const m of all.records) {
+      expect(m.record.text.en).not.toMatch(OFFER);
+      expect(m.record.text.en).toMatch(/guide/);
+      expect(m.record.text.en).toMatch(/support/);
     }
   });
 });

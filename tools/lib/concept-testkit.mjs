@@ -109,7 +109,7 @@ export function conceptInput(order, kept, bench, change = (b) => b) {
   landingConcepts: [corrected(kept[0]), ...kept.slice(1), ...extra]
     .map((c, i) => (i < 5 ? { ...c, distinct: distinctOf(c, i) } : c)),
   conceptComments: [],
-  conceptReview: { job: 'agency-only', awaitingGo: true, bench,
+  conceptReview: { job: 'agency-only', bench,
     distinct: bench.replace('-bench.json', '-distinct.json') } };
   return { as: 'for-review', document: { body: change(body),
     envelope: { artifact: 'website-concept', client: order.client,

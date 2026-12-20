@@ -11,7 +11,8 @@
 //     accepted. A fact correction (4rl) is not a round, so it does not
 //     move the seven days.
 import {
-  marketingLogIn, marketingOk, type MarketingJobEnv,
+  marketingCloseForSilence, marketingLogIn, marketingOk,
+  type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import type { SchedulerRecords } from "./scheduler";
 import { OWES_WORDS, NOTES } from "./scheduler-words";
@@ -21,10 +22,9 @@ export const REMIND_EVERY_MS = DAY;
 export const CLOSE_AFTER_MS = 30 * DAY;
 export const ISSUE_AFTER_MS = 7 * DAY;
 export const ROUNDS_INCLUDED = 2;
-/** The senior seat that reads the client's reply (LEDGER 4rd).
- * TODO: take the seat from the approvals chart once it is on this
- * base; until then one constant seat reads every reply. */
-export const SENIOR_SEAT = "account-director";
+/** The senior seat that reads the client's reply: the seat of the
+ * client-comms matter in org/approvals.json (LEDGER 4rd). */
+export const SENIOR_SEAT = "account-manager";
 const SYSTEM = { kind: "system", id: "scheduler" } as const;
 
 /** What the rules need to know of one order, said by the host. */
@@ -39,6 +39,9 @@ export interface OrderWatch {
   facts(client: string): Promise<OrderFacts[]>;
   /** Stops the order's work after the close; optional. */
   close?(client: string, order: string, at: string): Promise<void>;
+  /** The address of the support page, named in the note that asks
+   * what the issue is (LEDGER 4rm); absent: no link is named. */
+  supportLink?: string;
 }
 
 /** What the scheduler remembers of one order. */
@@ -87,6 +90,7 @@ async function closeIfSilent(env: MarketingJobEnv, f: OrderFacts,
     "order-closed", NOTES.closed, "Order closed: 30 days of silence "
     + "after payment, no refund");
   if (!r.ok) return s;
+  if (f.job && !await closeJob(env, client, f.job)) return s;
   await records.put("order-close", `${client}/${f.order}`, { client,
     order: f.order, at, by: SYSTEM, refund: false,
     reason: "30 days without the client after payment" });
@@ -94,15 +98,23 @@ async function closeIfSilent(env: MarketingJobEnv, f: OrderFacts,
   return { ...s, closedAt: at };
 }
 
+/** Files the job's close as the system's; closed already is done. */
+async function closeJob(env: MarketingJobEnv, client: string,
+  job: string): Promise<boolean> {
+  const r = await env.store.transaction(client, (tx) =>
+    marketingCloseForSilence(tx, env.now, { client, job, by: SYSTEM }));
+  return r.ok || r.code === "job-closed";
+}
+
 async function askIssue(env: MarketingJobEnv, f: OrderFacts,
   client: string, s: OrderRuleState, at: string,
-  records: SchedulerRecords): Promise<OrderRuleState> {
+  records: SchedulerRecords, link?: string): Promise<OrderRuleState> {
   if (s.issueAskedAt || f.approved || f.roundsUsed < ROUNDS_INCLUDED
     || !f.lastRoundAt || ms(at) - ms(f.lastRoundAt) < ISSUE_AFTER_MS) {
     return s;
   }
   const r = await note(env, f, client, `${f.order}/issue`, "ask-issue",
-    NOTES.issue, "Seven days after the last round, no approval: the "
+    NOTES.issue(link), "Seven days after the last round, no approval: the "
     + "client was asked what the issue is");
   if (!r.ok) return s;
   await records.put("senior-queue", `${client}/${f.order}/issue`,
@@ -122,7 +134,8 @@ export async function runOrderRules(env: MarketingJobEnv, client: string,
     if (was.closedAt) continue;
     let s = await closeIfSilent(env, f, client, was, at, w, records);
     if (!s.closedAt) s = await remind(env, f, client, s, at);
-    if (!s.closedAt) s = await askIssue(env, f, client, s, at, records);
+    if (!s.closedAt) s = await askIssue(env, f, client, s, at, records,
+      w.supportLink);
     if (JSON.stringify(s) !== JSON.stringify(was)) {
       await records.put(COLLECTION, key, s);
       done.push(`${f.order}: ${s.closedAt && !was.closedAt ? "closed"

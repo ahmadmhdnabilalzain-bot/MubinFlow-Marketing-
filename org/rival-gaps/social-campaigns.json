@@ -1,0 +1,1378 @@
+{
+ "note": "Rival gaps of social-campaigns (LEDGER 4sl, 4sn, 4so, 4sq).",
+ "service": "social-campaigns",
+ "rows": [
+  {
+   "id": "social-campaigns.feedbird.work",
+   "rival": "feedbird",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.feedbird.speed",
+   "rival": "feedbird",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.feedbird.experience",
+   "rival": "feedbird",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.feedbird.arabic",
+   "rival": "feedbird",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.feedbird.after-sale",
+   "rival": "feedbird",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.feedbird.delivery",
+   "rival": "feedbird",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.feedbird.price",
+   "rival": "feedbird",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.mixbloom.work",
+   "rival": "mixbloom",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.mixbloom.speed",
+   "rival": "mixbloom",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.mixbloom.experience",
+   "rival": "mixbloom",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.mixbloom.arabic",
+   "rival": "mixbloom",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.mixbloom.after-sale",
+   "rival": "mixbloom",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.mixbloom.delivery",
+   "rival": "mixbloom",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.mixbloom.price",
+   "rival": "mixbloom",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.work",
+   "rival": "lyfemarketing",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.speed",
+   "rival": "lyfemarketing",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.experience",
+   "rival": "lyfemarketing",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.arabic",
+   "rival": "lyfemarketing",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.after-sale",
+   "rival": "lyfemarketing",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.delivery",
+   "rival": "lyfemarketing",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.price",
+   "rival": "lyfemarketing",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.work",
+   "rival": "99dollarsocial",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.speed",
+   "rival": "99dollarsocial",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.experience",
+   "rival": "99dollarsocial",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.arabic",
+   "rival": "99dollarsocial",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.after-sale",
+   "rival": "99dollarsocial",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.delivery",
+   "rival": "99dollarsocial",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.price",
+   "rival": "99dollarsocial",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.superside.work",
+   "rival": "superside",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.superside.speed",
+   "rival": "superside",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.superside.experience",
+   "rival": "superside",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.superside.arabic",
+   "rival": "superside",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.superside.after-sale",
+   "rival": "superside",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.superside.delivery",
+   "rival": "superside",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.superside.price",
+   "rival": "superside",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.work",
+   "rival": "vaynermedia",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.speed",
+   "rival": "vaynermedia",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.experience",
+   "rival": "vaynermedia",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.arabic",
+   "rival": "vaynermedia",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.after-sale",
+   "rival": "vaynermedia",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.delivery",
+   "rival": "vaynermedia",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.price",
+   "rival": "vaynermedia",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.wearesocial.work",
+   "rival": "wearesocial",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.wearesocial.speed",
+   "rival": "wearesocial",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.wearesocial.experience",
+   "rival": "wearesocial",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.wearesocial.arabic",
+   "rival": "wearesocial",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.wearesocial.after-sale",
+   "rival": "wearesocial",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.wearesocial.delivery",
+   "rival": "wearesocial",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.wearesocial.price",
+   "rival": "wearesocial",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.jellyfish.work",
+   "rival": "jellyfish",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.jellyfish.speed",
+   "rival": "jellyfish",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.jellyfish.experience",
+   "rival": "jellyfish",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.jellyfish.arabic",
+   "rival": "jellyfish",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.jellyfish.after-sale",
+   "rival": "jellyfish",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.jellyfish.delivery",
+   "rival": "jellyfish",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.jellyfish.price",
+   "rival": "jellyfish",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.monks.work",
+   "rival": "monks",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.monks.speed",
+   "rival": "monks",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.monks.experience",
+   "rival": "monks",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.monks.arabic",
+   "rival": "monks",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.monks.after-sale",
+   "rival": "monks",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.monks.delivery",
+   "rival": "monks",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.monks.price",
+   "rival": "monks",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.whalar.work",
+   "rival": "whalar",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.whalar.speed",
+   "rival": "whalar",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.whalar.experience",
+   "rival": "whalar",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.whalar.arabic",
+   "rival": "whalar",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.whalar.after-sale",
+   "rival": "whalar",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.whalar.delivery",
+   "rival": "whalar",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.whalar.price",
+   "rival": "whalar",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.viralnation.work",
+   "rival": "viralnation",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.viralnation.speed",
+   "rival": "viralnation",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.viralnation.experience",
+   "rival": "viralnation",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.viralnation.arabic",
+   "rival": "viralnation",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.viralnation.after-sale",
+   "rival": "viralnation",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.viralnation.delivery",
+   "rival": "viralnation",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.viralnation.price",
+   "rival": "viralnation",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.work",
+   "rival": "ignitesocialmedia",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.speed",
+   "rival": "ignitesocialmedia",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.experience",
+   "rival": "ignitesocialmedia",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.arabic",
+   "rival": "ignitesocialmedia",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.after-sale",
+   "rival": "ignitesocialmedia",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.delivery",
+   "rival": "ignitesocialmedia",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.price",
+   "rival": "ignitesocialmedia",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ogilvy.work",
+   "rival": "ogilvy",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ogilvy.speed",
+   "rival": "ogilvy",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ogilvy.experience",
+   "rival": "ogilvy",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ogilvy.arabic",
+   "rival": "ogilvy",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ogilvy.after-sale",
+   "rival": "ogilvy",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ogilvy.delivery",
+   "rival": "ogilvy",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ogilvy.price",
+   "rival": "ogilvy",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.edelman.work",
+   "rival": "edelman",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.edelman.speed",
+   "rival": "edelman",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.edelman.experience",
+   "rival": "edelman",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.edelman.arabic",
+   "rival": "edelman",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.edelman.after-sale",
+   "rival": "edelman",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.edelman.delivery",
+   "rival": "edelman",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.edelman.price",
+   "rival": "edelman",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://edelman.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  }
+ ]
+}

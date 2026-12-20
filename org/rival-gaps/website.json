@@ -1,0 +1,3541 @@
+{
+ "note": [
+  "Rival gaps of the website service (LEDGER 4sl, 4sn, 4so, 4sq).",
+  "Studied 2026-12-20 with tools/web.mjs and tools/capture.mjs;",
+  "third-party media is held in the private references repo only.",
+  "Units are named in docs/plan/website-rival-study.md."
+ ],
+ "service": "website",
+ "rows": [
+  {
+   "id": "website.horizonx.work",
+   "rival": "horizonx",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Real-time WebGL cards, orbs, spirals, tunnels, glass and",
+     "glow, tuned for taste; 1000+ products."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Site runtime with 3D hero, shaders, scroll and smooth",
+    "scroll (packages/site-runtime, shader-library, scene-kit,",
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
+   ],
+   "gap": [
+    "No valid verdict. A fresh side by side on one brief is",
+    "needed (held, 4sm)."
+   ],
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.work",
+   "rival": "unicorn-studio",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Framed live scenes with glass, light and soft colour on",
+     "near-black."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/unicorn-studio/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Site runtime with 3D hero, shaders, scroll and smooth",
+    "scroll (packages/site-runtime, shader-library, scene-kit,",
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
+   ],
+   "gap": [
+    "No valid verdict. A fresh side by side is needed (held,",
+    "4sm)."
+   ],
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.work",
+   "rival": "lusion",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": [
+     "Glossy 3D objects, real lighting, hand-made interaction,",
+     "19 projects, site of the year awards."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lusion/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Site runtime with 3D hero, shaders, scroll and smooth",
+    "scroll (packages/site-runtime, shader-library, scene-kit,",
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
+   ],
+   "gap": [
+    "No valid verdict; a whole-site side by side against Lusion",
+    "work is not made. Bar is the 4iq showcase level."
+   ],
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.work",
+   "rival": "igloo",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": "Calm wireframe dome as a first screen, precise motion.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/igloo/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Site runtime with 3D hero, shaders, scroll and smooth",
+    "scroll (packages/site-runtime, shader-library, scene-kit,",
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
+   ],
+   "gap": "No pair filed against Igloo; one to make and judge.",
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.paper-shaders.work",
+   "rival": "paper-shaders",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "Shader filters on photographs: paper, fluted glass, water.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/paper-shaders/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Site runtime with 3D hero, shaders, scroll and smooth",
+    "scroll (packages/site-runtime, shader-library, scene-kit,",
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
+   ],
+   "gap": "No valid verdict; a fresh side by side is needed.",
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.react-bits.work",
+   "rival": "react-bits",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "239 animated components; gradient waves, text effects,",
+     "cursors."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/react-bits/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Site runtime with 3D hero, shaders, scroll and smooth",
+    "scroll (packages/site-runtime, shader-library, scene-kit,",
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
+   ],
+   "gap": "No pair filed against React Bits components.",
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.work",
+   "rival": "aceternity",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": [
+     "3D card, beams, marquee, wobble, carousel as copy-ready",
+     "blocks."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/aceternity/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Site runtime with 3D hero, shaders, scroll and smooth",
+    "scroll (packages/site-runtime, shader-library, scene-kit,",
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
+   ],
+   "gap": [
+    "No valid verdict; a fresh side by side is needed (held,",
+    "4sm)."
+   ],
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.work",
+   "rival": "obys-agency",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": [
+     "Typography, grid and motion led work; three-view case",
+     "index; clients include Dior (about page)."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/obys-agency/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Site runtime with 3D hero, shaders, scroll and smooth",
+    "scroll (packages/site-runtime, shader-library, scene-kit,",
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
+   ],
+   "gap": [
+    "No whole-site comparison against Obys studio work; needs a",
+    "built site of ours at that level."
+   ],
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.work",
+   "rival": "apple-siri",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "Scroll-led product storytelling with film-grade media.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/apple-siri/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Site runtime with 3D hero, shaders, scroll and smooth",
+    "scroll (packages/site-runtime, shader-library, scene-kit,",
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
+   ],
+   "gap": [
+    "No pair filed; needs a long-scroll story page of ours",
+    "judged beside it."
+   ],
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.work",
+   "rival": "overrrides",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "Script-drawn showcase site (4iq gallery pick).",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/overrrides/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Site runtime with 3D hero, shaders, scroll and smooth",
+    "scroll (packages/site-runtime, shader-library, scene-kit,",
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
+   ],
+   "gap": "Not yet read in depth; capture exists, no pair filed.",
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.work",
+   "rival": "lovable",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": [
+     "Generated sites and apps from a prompt; look is the",
+     "template's."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lovable/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Site runtime with 3D hero, shaders, scroll and smooth",
+    "scroll (packages/site-runtime, shader-library, scene-kit,",
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
+   ],
+   "gap": [
+    "Blind side by side on one brief against a Lovable site is",
+    "not made."
+   ],
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.work",
+   "rival": "figma",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "Design-led pages from the canvas with responsive frames.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/figma/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Site runtime with 3D hero, shaders, scroll and smooth",
+    "scroll (packages/site-runtime, shader-library, scene-kit,",
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
+   ],
+   "gap": [
+    "Blind side by side not made; the product ends 1 Feb 2027",
+    "(moves to Make)."
+   ],
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.work",
+   "rival": "wix",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": [
+     "Template and AI generated sites; broad, safe, standard",
+     "looks."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Site runtime with 3D hero, shaders, scroll and smooth",
+    "scroll (packages/site-runtime, shader-library, scene-kit,",
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
+   ],
+   "gap": "Blind side by side on one brief not made.",
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.speed",
+   "rival": "horizonx",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Download in minutes; export from the editor at once.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Order flow tells the client two days to concepts",
+    "(packages/worker-service/src/order-steps.ts AUTO_STEPS);",
+    "owner rule 4rp is minutes after payment."
+   ],
+   "gap": [
+    "First concepts must arrive in 2 to 3 minutes after",
+    "payment."
+   ],
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.speed",
+   "rival": "unicorn-studio",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": "Scene in the browser at once; export as code.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/unicorn-studio/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Order flow tells the client two days to concepts",
+    "(packages/worker-service/src/order-steps.ts AUTO_STEPS);",
+    "owner rule 4rp is minutes after payment."
+   ],
+   "gap": [
+    "First concepts must arrive in 2 to 3 minutes after",
+    "payment."
+   ],
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.speed",
+   "rival": "lusion",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "Studio project: weeks (no public turnaround read).",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lusion/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Order flow tells the client two days to concepts",
+    "(packages/worker-service/src/order-steps.ts AUTO_STEPS);",
+    "owner rule 4rp is minutes after payment."
+   ],
+   "gap": [
+    "We must be faster than studio turnaround; 4rp sets",
+    "minutes."
+   ],
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.speed",
+   "rival": "igloo",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": "Studio project; no public turnaround read.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/igloo/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Order flow tells the client two days to concepts",
+    "(packages/worker-service/src/order-steps.ts AUTO_STEPS);",
+    "owner rule 4rp is minutes after payment."
+   ],
+   "gap": [
+    "We must be faster than studio turnaround; 4rp sets",
+    "minutes."
+   ],
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.paper-shaders.speed",
+   "rival": "paper-shaders",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "Copy a shader at once.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/paper-shaders/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Order flow tells the client two days to concepts",
+    "(packages/worker-service/src/order-steps.ts AUTO_STEPS);",
+    "owner rule 4rp is minutes after payment."
+   ],
+   "gap": [
+    "First concepts must arrive in 2 to 3 minutes after",
+    "payment."
+   ],
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.react-bits.speed",
+   "rival": "react-bits",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": "Add a component by one command.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/react-bits/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Order flow tells the client two days to concepts",
+    "(packages/worker-service/src/order-steps.ts AUTO_STEPS);",
+    "owner rule 4rp is minutes after payment."
+   ],
+   "gap": [
+    "First concepts must arrive in 2 to 3 minutes after",
+    "payment."
+   ],
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.speed",
+   "rival": "aceternity",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": "Copy a block at once.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/aceternity/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Order flow tells the client two days to concepts",
+    "(packages/worker-service/src/order-steps.ts AUTO_STEPS);",
+    "owner rule 4rp is minutes after payment."
+   ],
+   "gap": [
+    "First concepts must arrive in 2 to 3 minutes after",
+    "payment."
+   ],
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.speed",
+   "rival": "obys-agency",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "Studio project; no public turnaround read.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/obys-agency/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Order flow tells the client two days to concepts",
+    "(packages/worker-service/src/order-steps.ts AUTO_STEPS);",
+    "owner rule 4rp is minutes after payment."
+   ],
+   "gap": [
+    "We must be faster than studio turnaround; 4rp sets",
+    "minutes."
+   ],
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.speed",
+   "rival": "apple-siri",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "In-house; not a service.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/apple-siri/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Order flow tells the client two days to concepts",
+    "(packages/worker-service/src/order-steps.ts AUTO_STEPS);",
+    "owner rule 4rp is minutes after payment."
+   ],
+   "gap": [
+    "We must be faster than studio turnaround; 4rp sets",
+    "minutes."
+   ],
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.speed",
+   "rival": "overrrides",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "Studio project; no public turnaround read.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/overrrides/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Order flow tells the client two days to concepts",
+    "(packages/worker-service/src/order-steps.ts AUTO_STEPS);",
+    "owner rule 4rp is minutes after payment."
+   ],
+   "gap": [
+    "We must be faster than studio turnaround; 4rp sets",
+    "minutes."
+   ],
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.speed",
+   "rival": "lovable",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "A working site from a prompt in minutes.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lovable/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Order flow tells the client two days to concepts",
+    "(packages/worker-service/src/order-steps.ts AUTO_STEPS);",
+    "owner rule 4rp is minutes after payment."
+   ],
+   "gap": [
+    "First concepts must arrive in 2 to 3 minutes after",
+    "payment."
+   ],
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.speed",
+   "rival": "figma",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": [
+     "Publish from the canvas; migration to Make 3 to 15",
+     "minutes."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/figma/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Order flow tells the client two days to concepts",
+    "(packages/worker-service/src/order-steps.ts AUTO_STEPS);",
+    "owner rule 4rp is minutes after payment."
+   ],
+   "gap": [
+    "First concepts must arrive in 2 to 3 minutes after",
+    "payment."
+   ],
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.speed",
+   "rival": "wix",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "A working site in seconds from a prompt (Harmony).",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Order flow tells the client two days to concepts",
+    "(packages/worker-service/src/order-steps.ts AUTO_STEPS);",
+    "owner rule 4rp is minutes after payment."
+   ],
+   "gap": [
+    "First concepts must arrive in 2 to 3 minutes after",
+    "payment."
+   ],
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.experience",
+   "rival": "horizonx",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Browse, preview, subscribe, download; copy prompt; apps",
+     "for Figma, Claude, ChatGPT, desktop."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Client app under apps/web: sign-up, chat intake, brief",
+    "read-back, picks, messages. Only the website service is",
+    "open."
+   ],
+   "gap": [
+    "Ordering and chat experience cover one service of five; no",
+    "live edit by chat after delivery; no preview of the site",
+    "while it builds."
+   ],
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.experience",
+   "rival": "unicorn-studio",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": "Browser editor with agent and credits.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/unicorn-studio/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Client app under apps/web: sign-up, chat intake, brief",
+    "read-back, picks, messages. Only the website service is",
+    "open."
+   ],
+   "gap": [
+    "Ordering and chat experience cover one service of five; no",
+    "live edit by chat after delivery; no preview of the site",
+    "while it builds."
+   ],
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.experience",
+   "rival": "lusion",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "Contact form and studio pages; no ordering flow.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lusion/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Client app under apps/web: sign-up, chat intake, brief",
+    "read-back, picks, messages. Only the website service is",
+    "open."
+   ],
+   "gap": [
+    "Ordering and chat experience cover one service of five; no",
+    "live edit by chat after delivery; no preview of the site",
+    "while it builds."
+   ],
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.experience",
+   "rival": "igloo",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": "No ordering flow.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/igloo/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Client app under apps/web: sign-up, chat intake, brief",
+    "read-back, picks, messages. Only the website service is",
+    "open."
+   ],
+   "gap": [
+    "Ordering and chat experience cover one service of five; no",
+    "live edit by chat after delivery; no preview of the site",
+    "while it builds."
+   ],
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.paper-shaders.experience",
+   "rival": "paper-shaders",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "Live playground in the browser.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/paper-shaders/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Client app under apps/web: sign-up, chat intake, brief",
+    "read-back, picks, messages. Only the website service is",
+    "open."
+   ],
+   "gap": [
+    "Ordering and chat experience cover one service of five; no",
+    "live edit by chat after delivery; no preview of the site",
+    "while it builds."
+   ],
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.react-bits.experience",
+   "rival": "react-bits",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": "Customise in the browser, copy or install.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/react-bits/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Client app under apps/web: sign-up, chat intake, brief",
+    "read-back, picks, messages. Only the website service is",
+    "open."
+   ],
+   "gap": [
+    "Ordering and chat experience cover one service of five; no",
+    "live edit by chat after delivery; no preview of the site",
+    "while it builds."
+   ],
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.experience",
+   "rival": "aceternity",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": "Browse blocks, preview, copy.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/aceternity/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Client app under apps/web: sign-up, chat intake, brief",
+    "read-back, picks, messages. Only the website service is",
+    "open."
+   ],
+   "gap": [
+    "Ordering and chat experience cover one service of five; no",
+    "live edit by chat after delivery; no preview of the site",
+    "while it builds."
+   ],
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.experience",
+   "rival": "obys-agency",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "Contact by email; case study index.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/obys-agency/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Client app under apps/web: sign-up, chat intake, brief",
+    "read-back, picks, messages. Only the website service is",
+    "open."
+   ],
+   "gap": [
+    "Ordering and chat experience cover one service of five; no",
+    "live edit by chat after delivery; no preview of the site",
+    "while it builds."
+   ],
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.experience",
+   "rival": "apple-siri",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "Not a service.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/apple-siri/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Client app under apps/web: sign-up, chat intake, brief",
+    "read-back, picks, messages. Only the website service is",
+    "open."
+   ],
+   "gap": [
+    "Ordering and chat experience cover one service of five; no",
+    "live edit by chat after delivery; no preview of the site",
+    "while it builds."
+   ],
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.experience",
+   "rival": "overrrides",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "No ordering flow.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/overrrides/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Client app under apps/web: sign-up, chat intake, brief",
+    "read-back, picks, messages. Only the website service is",
+    "open."
+   ],
+   "gap": [
+    "Ordering and chat experience cover one service of five; no",
+    "live edit by chat after delivery; no preview of the site",
+    "while it builds."
+   ],
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.experience",
+   "rival": "lovable",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "Chat to build; connectors; one-click publish.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lovable/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Client app under apps/web: sign-up, chat intake, brief",
+    "read-back, picks, messages. Only the website service is",
+    "open."
+   ],
+   "gap": [
+    "Ordering and chat experience cover one service of five; no",
+    "live edit by chat after delivery; no preview of the site",
+    "while it builds."
+   ],
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.experience",
+   "rival": "figma",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "Canvas, comments, publish; Make chat for edits.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/figma/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Client app under apps/web: sign-up, chat intake, brief",
+    "read-back, picks, messages. Only the website service is",
+    "open."
+   ],
+   "gap": [
+    "Ordering and chat experience cover one service of five; no",
+    "live edit by chat after delivery; no preview of the site",
+    "while it builds."
+   ],
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.experience",
+   "rival": "wix",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": [
+     "Describe, generate, edit by chat (Aria) or drag and drop,",
+     "launch; 4.4 of 5 on 10,760+ reviews."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Client app under apps/web: sign-up, chat intake, brief",
+    "read-back, picks, messages. Only the website service is",
+    "open."
+   ],
+   "gap": [
+    "Ordering and chat experience cover one service of five; no",
+    "live edit by chat after delivery; no preview of the site",
+    "while it builds."
+   ],
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.arabic",
+   "rival": "horizonx",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Public pages read in English only; no Arabic version seen.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Formal Modern Standard Arabic by rule (4rh); Arabic gate,",
+    "org/client-arabic, packages/arabic-gate, arabic-check."
+   ],
+   "gap": [
+    "Arabic proof on a built site judged beside each rival is",
+    "not made; held with judging (4sm)."
+   ],
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "building"
+  },
+  {
+   "id": "website.unicorn-studio.arabic",
+   "rival": "unicorn-studio",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": "Public pages read in English only; no Arabic version seen.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/unicorn-studio/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Formal Modern Standard Arabic by rule (4rh); Arabic gate,",
+    "org/client-arabic, packages/arabic-gate, arabic-check."
+   ],
+   "gap": [
+    "Arabic proof on a built site judged beside each rival is",
+    "not made; held with judging (4sm)."
+   ],
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "building"
+  },
+  {
+   "id": "website.lusion.arabic",
+   "rival": "lusion",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "Public pages read in English only; no Arabic version seen.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lusion/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Formal Modern Standard Arabic by rule (4rh); Arabic gate,",
+    "org/client-arabic, packages/arabic-gate, arabic-check."
+   ],
+   "gap": [
+    "Arabic proof on a built site judged beside each rival is",
+    "not made; held with judging (4sm)."
+   ],
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "building"
+  },
+  {
+   "id": "website.igloo.arabic",
+   "rival": "igloo",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": "Public pages read in English only; no Arabic version seen.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/igloo/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Formal Modern Standard Arabic by rule (4rh); Arabic gate,",
+    "org/client-arabic, packages/arabic-gate, arabic-check."
+   ],
+   "gap": [
+    "Arabic proof on a built site judged beside each rival is",
+    "not made; held with judging (4sm)."
+   ],
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "building"
+  },
+  {
+   "id": "website.paper-shaders.arabic",
+   "rival": "paper-shaders",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "Public pages read in English only; no Arabic version seen.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/paper-shaders/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Formal Modern Standard Arabic by rule (4rh); Arabic gate,",
+    "org/client-arabic, packages/arabic-gate, arabic-check."
+   ],
+   "gap": [
+    "Arabic proof on a built site judged beside each rival is",
+    "not made; held with judging (4sm)."
+   ],
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "building"
+  },
+  {
+   "id": "website.react-bits.arabic",
+   "rival": "react-bits",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": "Public pages read in English only; no Arabic version seen.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/react-bits/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Formal Modern Standard Arabic by rule (4rh); Arabic gate,",
+    "org/client-arabic, packages/arabic-gate, arabic-check."
+   ],
+   "gap": [
+    "Arabic proof on a built site judged beside each rival is",
+    "not made; held with judging (4sm)."
+   ],
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "building"
+  },
+  {
+   "id": "website.aceternity.arabic",
+   "rival": "aceternity",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": "Public pages read in English only; no Arabic version seen.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/aceternity/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Formal Modern Standard Arabic by rule (4rh); Arabic gate,",
+    "org/client-arabic, packages/arabic-gate, arabic-check."
+   ],
+   "gap": [
+    "Arabic proof on a built site judged beside each rival is",
+    "not made; held with judging (4sm)."
+   ],
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "building"
+  },
+  {
+   "id": "website.obys-agency.arabic",
+   "rival": "obys-agency",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "Public pages read in English only; no Arabic version seen.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/obys-agency/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Formal Modern Standard Arabic by rule (4rh); Arabic gate,",
+    "org/client-arabic, packages/arabic-gate, arabic-check."
+   ],
+   "gap": [
+    "Arabic proof on a built site judged beside each rival is",
+    "not made; held with judging (4sm)."
+   ],
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "building"
+  },
+  {
+   "id": "website.apple-siri.arabic",
+   "rival": "apple-siri",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "Public pages read in English only; no Arabic version seen.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/apple-siri/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Formal Modern Standard Arabic by rule (4rh); Arabic gate,",
+    "org/client-arabic, packages/arabic-gate, arabic-check."
+   ],
+   "gap": [
+    "Arabic proof on a built site judged beside each rival is",
+    "not made; held with judging (4sm)."
+   ],
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "building"
+  },
+  {
+   "id": "website.overrrides.arabic",
+   "rival": "overrrides",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "Public pages read in English only; no Arabic version seen.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/overrrides/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Formal Modern Standard Arabic by rule (4rh); Arabic gate,",
+    "org/client-arabic, packages/arabic-gate, arabic-check."
+   ],
+   "gap": [
+    "Arabic proof on a built site judged beside each rival is",
+    "not made; held with judging (4sm)."
+   ],
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "building"
+  },
+  {
+   "id": "website.lovable.arabic",
+   "rival": "lovable",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": [
+     "Site offered in 11 languages (alternates read 2026-12-20);",
+     "Arabic is not one of them."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lovable/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Formal Modern Standard Arabic by rule (4rh); Arabic gate,",
+    "org/client-arabic, packages/arabic-gate, arabic-check."
+   ],
+   "gap": [
+    "Arabic proof on a built site judged beside each rival is",
+    "not made; held with judging (4sm)."
+   ],
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "building"
+  },
+  {
+   "id": "website.figma.arabic",
+   "rival": "figma",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "Not read; Make output is as prompted.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/figma/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Formal Modern Standard Arabic by rule (4rh); Arabic gate,",
+    "org/client-arabic, packages/arabic-gate, arabic-check."
+   ],
+   "gap": [
+    "Arabic proof on a built site judged beside each rival is",
+    "not made; held with judging (4sm)."
+   ],
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "building"
+  },
+  {
+   "id": "website.wix.arabic",
+   "rival": "wix",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": [
+     "Wix offers many site languages; Arabic right-to-left",
+     "support not read on the pages studied."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Formal Modern Standard Arabic by rule (4rh); Arabic gate,",
+    "org/client-arabic, packages/arabic-gate, arabic-check."
+   ],
+   "gap": [
+    "Arabic proof on a built site judged beside each rival is",
+    "not made; held with judging (4sm)."
+   ],
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "building"
+  },
+  {
+   "id": "website.horizonx.after-sale",
+   "rival": "horizonx",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Standard support within 48 hours; licence kept.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Two revision rounds (rounds-meter.ts); help widget on",
+    "client pages. No public support page yet."
+   ],
+   "gap": [
+    "Support page with FAQ and form (4rm, 4rt) is missing;",
+    "no-refund terms need a public page."
+   ],
+   "unit": "U4 support page",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.after-sale",
+   "rival": "unicorn-studio",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": "Plans keep projects; FAQ on exports.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/unicorn-studio/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Two revision rounds (rounds-meter.ts); help widget on",
+    "client pages. No public support page yet."
+   ],
+   "gap": [
+    "Support page with FAQ and form (4rm, 4rt) is missing;",
+    "no-refund terms need a public page."
+   ],
+   "unit": "U4 support page",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.after-sale",
+   "rival": "lusion",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "Contact form or email only.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lusion/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Two revision rounds (rounds-meter.ts); help widget on",
+    "client pages. No public support page yet."
+   ],
+   "gap": [
+    "Support page with FAQ and form (4rm, 4rt) is missing;",
+    "no-refund terms need a public page."
+   ],
+   "unit": "U4 support page",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.after-sale",
+   "rival": "igloo",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": "Contact form or email only.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/igloo/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Two revision rounds (rounds-meter.ts); help widget on",
+    "client pages. No public support page yet."
+   ],
+   "gap": [
+    "Support page with FAQ and form (4rm, 4rt) is missing;",
+    "no-refund terms need a public page."
+   ],
+   "unit": "U4 support page",
+   "status": "open"
+  },
+  {
+   "id": "website.paper-shaders.after-sale",
+   "rival": "paper-shaders",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "Contact form or email only.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/paper-shaders/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Two revision rounds (rounds-meter.ts); help widget on",
+    "client pages. No public support page yet."
+   ],
+   "gap": [
+    "Support page with FAQ and form (4rm, 4rt) is missing;",
+    "no-refund terms need a public page."
+   ],
+   "unit": "U4 support page",
+   "status": "open"
+  },
+  {
+   "id": "website.react-bits.after-sale",
+   "rival": "react-bits",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": "Contact form or email only.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/react-bits/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Two revision rounds (rounds-meter.ts); help widget on",
+    "client pages. No public support page yet."
+   ],
+   "gap": [
+    "Support page with FAQ and form (4rm, 4rt) is missing;",
+    "no-refund terms need a public page."
+   ],
+   "unit": "U4 support page",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.after-sale",
+   "rival": "aceternity",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": "Contact form or email only.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/aceternity/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Two revision rounds (rounds-meter.ts); help widget on",
+    "client pages. No public support page yet."
+   ],
+   "gap": [
+    "Support page with FAQ and form (4rm, 4rt) is missing;",
+    "no-refund terms need a public page."
+   ],
+   "unit": "U4 support page",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.after-sale",
+   "rival": "obys-agency",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "Contact form or email only.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/obys-agency/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Two revision rounds (rounds-meter.ts); help widget on",
+    "client pages. No public support page yet."
+   ],
+   "gap": [
+    "Support page with FAQ and form (4rm, 4rt) is missing;",
+    "no-refund terms need a public page."
+   ],
+   "unit": "U4 support page",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.after-sale",
+   "rival": "apple-siri",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "Contact form or email only.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/apple-siri/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Two revision rounds (rounds-meter.ts); help widget on",
+    "client pages. No public support page yet."
+   ],
+   "gap": [
+    "Support page with FAQ and form (4rm, 4rt) is missing;",
+    "no-refund terms need a public page."
+   ],
+   "unit": "U4 support page",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.after-sale",
+   "rival": "overrrides",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "Contact form or email only.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/overrrides/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Two revision rounds (rounds-meter.ts); help widget on",
+    "client pages. No public support page yet."
+   ],
+   "gap": [
+    "Support page with FAQ and form (4rm, 4rt) is missing;",
+    "no-refund terms need a public page."
+   ],
+   "unit": "U4 support page",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.after-sale",
+   "rival": "lovable",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "Support page and sales contact in English.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lovable/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Two revision rounds (rounds-meter.ts); help widget on",
+    "client pages. No public support page yet."
+   ],
+   "gap": [
+    "Support page with FAQ and form (4rm, 4rt) is missing;",
+    "no-refund terms need a public page."
+   ],
+   "unit": "U4 support page",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.after-sale",
+   "rival": "figma",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "Help centre article and free migration tool.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/figma/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Two revision rounds (rounds-meter.ts); help widget on",
+    "client pages. No public support page yet."
+   ],
+   "gap": [
+    "Support page with FAQ and form (4rm, 4rt) is missing;",
+    "no-refund terms need a public page."
+   ],
+   "unit": "U4 support page",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.after-sale",
+   "rival": "wix",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": [
+     "24/7 customer care; 14-day money-back guarantee; hire a",
+     "pro."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Two revision rounds (rounds-meter.ts); help widget on",
+    "client pages. No public support page yet."
+   ],
+   "gap": [
+    "Support page with FAQ and form (4rm, 4rt) is missing;",
+    "no-refund terms need a public page."
+   ],
+   "unit": "U4 support page",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.delivery",
+   "rival": "horizonx",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Figma files or production code, 2K and 4K, commercial",
+     "licence."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Delivery as a zip with README (zip-deliver.ts); no",
+    "registrar or host guides inside (4rx)."
+   ],
+   "gap": [
+    "Zip must carry the set-up guide for every common registrar",
+    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+   ],
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.delivery",
+   "rival": "unicorn-studio",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": "Export as code; hosting for published projects.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/unicorn-studio/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Delivery as a zip with README (zip-deliver.ts); no",
+    "registrar or host guides inside (4rx)."
+   ],
+   "gap": [
+    "Zip must carry the set-up guide for every common registrar",
+    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+   ],
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.delivery",
+   "rival": "lusion",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "Files or a live site on their own platform.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lusion/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Delivery as a zip with README (zip-deliver.ts); no",
+    "registrar or host guides inside (4rx)."
+   ],
+   "gap": [
+    "Zip must carry the set-up guide for every common registrar",
+    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+   ],
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.delivery",
+   "rival": "igloo",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": "Files or a live site on their own platform.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/igloo/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Delivery as a zip with README (zip-deliver.ts); no",
+    "registrar or host guides inside (4rx)."
+   ],
+   "gap": [
+    "Zip must carry the set-up guide for every common registrar",
+    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+   ],
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.paper-shaders.delivery",
+   "rival": "paper-shaders",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "Files or a live site on their own platform.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/paper-shaders/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Delivery as a zip with README (zip-deliver.ts); no",
+    "registrar or host guides inside (4rx)."
+   ],
+   "gap": [
+    "Zip must carry the set-up guide for every common registrar",
+    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+   ],
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.react-bits.delivery",
+   "rival": "react-bits",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": "Files or a live site on their own platform.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/react-bits/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Delivery as a zip with README (zip-deliver.ts); no",
+    "registrar or host guides inside (4rx)."
+   ],
+   "gap": [
+    "Zip must carry the set-up guide for every common registrar",
+    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+   ],
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.delivery",
+   "rival": "aceternity",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": "Files or a live site on their own platform.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/aceternity/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Delivery as a zip with README (zip-deliver.ts); no",
+    "registrar or host guides inside (4rx)."
+   ],
+   "gap": [
+    "Zip must carry the set-up guide for every common registrar",
+    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+   ],
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.delivery",
+   "rival": "obys-agency",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "Files or a live site on their own platform.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/obys-agency/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Delivery as a zip with README (zip-deliver.ts); no",
+    "registrar or host guides inside (4rx)."
+   ],
+   "gap": [
+    "Zip must carry the set-up guide for every common registrar",
+    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+   ],
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.delivery",
+   "rival": "apple-siri",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "Files or a live site on their own platform.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/apple-siri/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Delivery as a zip with README (zip-deliver.ts); no",
+    "registrar or host guides inside (4rx)."
+   ],
+   "gap": [
+    "Zip must carry the set-up guide for every common registrar",
+    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+   ],
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.delivery",
+   "rival": "overrrides",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "Files or a live site on their own platform.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/overrrides/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Delivery as a zip with README (zip-deliver.ts); no",
+    "registrar or host guides inside (4rx)."
+   ],
+   "gap": [
+    "Zip must carry the set-up guide for every common registrar",
+    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+   ],
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.delivery",
+   "rival": "lovable",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": [
+     "Hosting, SSL and backend run by Lovable; code and data",
+     "stay the client's."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lovable/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Delivery as a zip with README (zip-deliver.ts); no",
+    "registrar or host guides inside (4rx)."
+   ],
+   "gap": [
+    "Zip must carry the set-up guide for every common registrar",
+    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+   ],
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.delivery",
+   "rival": "figma",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "Publish on Figma hosting; transfer domain.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/figma/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Delivery as a zip with README (zip-deliver.ts); no",
+    "registrar or host guides inside (4rx)."
+   ],
+   "gap": [
+    "Zip must carry the set-up guide for every common registrar",
+    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+   ],
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.delivery",
+   "rival": "wix",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Hosting and domain on Wix; free domain with plans.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Delivery as a zip with README (zip-deliver.ts); no",
+    "registrar or host guides inside (4rx)."
+   ],
+   "gap": [
+    "Zip must carry the set-up guide for every common registrar",
+    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+   ],
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.price",
+   "rival": "horizonx",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Starter 149.90 USD a year, Pro 239.90 USD a year; 24.99",
+     "USD a month on the home page."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Price list is parked (4ro); real cost per order is",
+    "measured first (tools/cost-report.mjs)."
+   ],
+   "gap": [
+    "No price to compare yet; the gate stays closed until the",
+    "list is set and shown below the rival where it must be."
+   ],
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.price",
+   "rival": "unicorn-studio",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": "Free; Legend 14 USD a month.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/unicorn-studio/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Price list is parked (4ro); real cost per order is",
+    "measured first (tools/cost-report.mjs)."
+   ],
+   "gap": [
+    "No price to compare yet; the gate stays closed until the",
+    "list is set and shown below the rival where it must be."
+   ],
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.price",
+   "rival": "lusion",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "Studio quote; no public price read.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lusion/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Price list is parked (4ro); real cost per order is",
+    "measured first (tools/cost-report.mjs)."
+   ],
+   "gap": [
+    "No price to compare yet; the gate stays closed until the",
+    "list is set and shown below the rival where it must be."
+   ],
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.price",
+   "rival": "igloo",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": "Studio quote; no public price read.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/igloo/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Price list is parked (4ro); real cost per order is",
+    "measured first (tools/cost-report.mjs)."
+   ],
+   "gap": [
+    "No price to compare yet; the gate stays closed until the",
+    "list is set and shown below the rival where it must be."
+   ],
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.paper-shaders.price",
+   "rival": "paper-shaders",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "Free.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/paper-shaders/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Price list is parked (4ro); real cost per order is",
+    "measured first (tools/cost-report.mjs)."
+   ],
+   "gap": [
+    "No price to compare yet; the gate stays closed until the",
+    "list is set and shown below the rival where it must be."
+   ],
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.react-bits.price",
+   "rival": "react-bits",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": "Free.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/react-bits/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Price list is parked (4ro); real cost per order is",
+    "measured first (tools/cost-report.mjs)."
+   ],
+   "gap": [
+    "No price to compare yet; the gate stays closed until the",
+    "list is set and shown below the rival where it must be."
+   ],
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.price",
+   "rival": "aceternity",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": "One-time payment for all blocks and templates.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/aceternity/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Price list is parked (4ro); real cost per order is",
+    "measured first (tools/cost-report.mjs)."
+   ],
+   "gap": [
+    "No price to compare yet; the gate stays closed until the",
+    "list is set and shown below the rival where it must be."
+   ],
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.price",
+   "rival": "obys-agency",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "Studio quote; no public price read.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/obys-agency/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Price list is parked (4ro); real cost per order is",
+    "measured first (tools/cost-report.mjs)."
+   ],
+   "gap": [
+    "No price to compare yet; the gate stays closed until the",
+    "list is set and shown below the rival where it must be."
+   ],
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.price",
+   "rival": "apple-siri",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "Studio quote; no public price read.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/apple-siri/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Price list is parked (4ro); real cost per order is",
+    "measured first (tools/cost-report.mjs)."
+   ],
+   "gap": [
+    "No price to compare yet; the gate stays closed until the",
+    "list is set and shown below the rival where it must be."
+   ],
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.price",
+   "rival": "overrrides",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "Studio quote; no public price read.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/overrrides/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Price list is parked (4ro); real cost per order is",
+    "measured first (tools/cost-report.mjs)."
+   ],
+   "gap": [
+    "No price to compare yet; the gate stays closed until the",
+    "list is set and shown below the rival where it must be."
+   ],
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.price",
+   "rival": "lovable",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "Free start; paid plans not read.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lovable/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Price list is parked (4ro); real cost per order is",
+    "measured first (tools/cost-report.mjs)."
+   ],
+   "gap": [
+    "No price to compare yet; the gate stays closed until the",
+    "list is set and shown below the rival where it must be."
+   ],
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.price",
+   "rival": "figma",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "Included in Figma plans; Make prompts use credits.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/figma/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Price list is parked (4ro); real cost per order is",
+    "measured first (tools/cost-report.mjs)."
+   ],
+   "gap": [
+    "No price to compare yet; the gate stays closed until the",
+    "list is set and shown below the rival where it must be."
+   ],
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.price",
+   "rival": "wix",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": [
+     "Free to Business Elite plans, billed yearly; domain and",
+     "hosting in the plan."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "Price list is parked (4ro); real cost per order is",
+    "measured first (tools/cost-report.mjs)."
+   ],
+   "gap": [
+    "No price to compare yet; the gate stays closed until the",
+    "list is set and shown below the rival where it must be."
+   ],
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap01",
+   "rival": "horizonx",
+   "capability": "library of 1000+ kits, templates, icons, 3D models",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Browse and download; Figma or code; reviewed by the team.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none sold: every design is made for its client (4tj).",
+   "gap": [
+    "Excluded as a thing sold: no ready-made kits or templates",
+    "(4tj); Figma file route too (4ti). Breadth for our makers:",
+    "cap47."
+   ],
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "exception",
+   "exception": {
+    "ledger": "4tj",
+    "kind": "templates",
+    "why": "4tj: no templates or ready-made sites are sold."
+   }
+  },
+  {
+   "id": "website.horizonx.cap02",
+   "rival": "horizonx",
+   "capability": "tools: configure components and export code",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Interactive components tuned in the browser then exported.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "packages/shader-library exports looks; no client-facing",
+    "tuner."
+   ],
+   "gap": "A client-side tuner with export is missing.",
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap03",
+   "rival": "horizonx",
+   "capability": "textures: online image effects editor",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Editable finishes for images, 2K and 4K export.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/image-effects (agent side).",
+   "gap": "Client-side image finish editor is missing.",
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap04",
+   "rival": "horizonx",
+   "capability": "mockups: devices and card, with MP4 mockup videos",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Phones, laptops, tablets, watches, cards; 20 videos a",
+     "month."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/mockup-studio, tools/mockup-beat.mjs.",
+   "gap": "Mockup videos in 1080p and client delivery to match.",
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap05",
+   "rival": "horizonx",
+   "capability": "cursors: tuned interactive cursors",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Tuned and copied into the site.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/cursor-library.",
+   "gap": "None known; keep in the built-site checklist.",
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap06",
+   "rival": "horizonx",
+   "capability": "3D environments: real-time three.js scenes",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Scenes for heroes and backgrounds with a live demo.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/scene-kit, site-runtime hero3d.",
+   "gap": "Scene breadth and a live demo per scene.",
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap07",
+   "rival": "horizonx",
+   "capability": "copy prompt for any component",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "A ready AI prompt per component.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none",
+   "gap": "Not offered to clients.",
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap08",
+   "rival": "horizonx",
+   "capability": "MCP, Claude, ChatGPT, Figma plugin, desktop app",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Agent access to the whole library.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none (client app only)",
+   "gap": [
+    "Excluded: no Figma or ChatGPT app or plug-in, no",
+    "connection to either (4ti)."
+   ],
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "exception",
+   "exception": {
+    "ledger": "4ti",
+    "kind": "figma-chatgpt-apps",
+    "why": "4ti: no Figma or ChatGPT app; Figma is a rival."
+   }
+  },
+  {
+   "id": "website.horizonx.cap09",
+   "rival": "horizonx",
+   "capability": "game assets: weapons, characters, sprites, UI",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Game art for developers.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none",
+   "gap": "Excluded: the owner skips game assets (4tk).",
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "exception",
+   "exception": {
+    "ledger": "4tk",
+    "kind": "game-assets",
+    "why": "4tk: the owner skips game assets."
+   }
+  },
+  {
+   "id": "website.horizonx.cap10",
+   "rival": "horizonx",
+   "capability": "commercial licence stated on every asset",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Commercial licence on all plans.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/marketing .../intake-licence.ts records licences.",
+   "gap": "Licence note must ship in the zip.",
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.cap11",
+   "rival": "unicorn-studio",
+   "capability": "WebGL scene editor in the browser",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Build and share scenes; its starter templates are excluded",
+     "(4tj)."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/unicorn-studio/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "shader-library, scene-kit (code side).",
+   "gap": "No client-facing scene editor.",
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.cap12",
+   "rival": "unicorn-studio",
+   "capability": "agent credits and AI scene edits",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Unicorn Agent credits; the FAQ covers Claude, Cursor,",
+     "Codex."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/unicorn-studio/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none",
+   "gap": "No chat edit of a built scene.",
+   "unit": "W-EDIT client editing and AI edits",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.cap13",
+   "rival": "unicorn-studio",
+   "capability": "upload own 3D models and fonts",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": "The FAQ covers uploading own 3D models and fonts.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/unicorn-studio/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "intake file upload (chat), brand fonts in brand-kit.",
+   "gap": "Client 3D model upload into a built scene.",
+   "unit": "W-EDIT client editing and AI edits",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.cap14",
+   "rival": "unicorn-studio",
+   "capability": "export project as code",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": "The FAQ covers export as code and commercial use.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/unicorn-studio/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "site delivered as files",
+   "gap": "None known.",
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.cap15",
+   "rival": "lusion",
+   "capability": "case study page for every project",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "19 projects each with a story page.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lusion/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "tools/case-study.mjs",
+   "gap": "Per-project story pages in a client's own site.",
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.cap16",
+   "rival": "lusion",
+   "capability": "labs: experiments site and newsletter",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "labs.lusion.co and a newsletter sign-up.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lusion/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none",
+   "gap": "Excluded: no labs page or own newsletter (4tk).",
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "exception",
+   "exception": {
+    "ledger": "4tk",
+    "kind": "labs",
+    "why": "4tk: the owner skips labs and our own newsletter."
+   }
+  },
+  {
+   "id": "website.lusion.cap17",
+   "rival": "lusion",
+   "capability": "showreel with sound",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "Play Reel on the home page.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lusion/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/motion-html, tools/walkthrough.mjs",
+   "gap": "Reel of the client's own work on the site.",
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.cap18",
+   "rival": "obys-agency",
+   "capability": "work index in vertical, horizontal and grid views",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "One index, three ways to view.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/obys-agency/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none",
+   "gap": "Three-view index component.",
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.cap19",
+   "rival": "obys-agency",
+   "capability": "identity and web designed as one job",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "Concept, identity and web together.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/obys-agency/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "logo service plus website service; no joint order.",
+   "gap": "A combined identity-and-website order with one concept.",
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.cap20",
+   "rival": "obys-agency",
+   "capability": "creative direction led by founders",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "Direction held by the studio heads.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/obys-agency/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "org/approvals.json creative seat.",
+   "gap": "None; ours is by seat.",
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.cap21",
+   "rival": "apple-siri",
+   "capability": "long-scroll product story with media per feature",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "Scroll sections with large media and icons.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/apple-siri/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/scroll-kit pacing, scroll-timeline.",
+   "gap": "Media at that level per feature.",
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.cap22",
+   "rival": "apple-siri",
+   "capability": "site offered in many languages",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "Regional versions of the page.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/apple-siri/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "EN and AR by default (4rs); a third language is an extra.",
+   "gap": "None.",
+   "unit": "W-ARABIC Arabic read of every rival bar",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.cap23",
+   "rival": "lovable",
+   "capability": "prompt to full-stack app with backend and database",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "Build apps, not only pages.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lovable/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none",
+   "gap": "Web apps are not a launch service; lead to confirm scope.",
+   "unit": "W-EDIT client editing and AI edits",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.cap24",
+   "rival": "lovable",
+   "capability": "connectors: GitHub, Slack, Notion, HubSpot",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "Connect tools without integration code.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lovable/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/connect-crm, connect-email, connect-wordpress ...",
+   "gap": "Forms and bookings to client tools from the built site.",
+   "unit": "W-COMMERCE shop, booking, forms, blog on the site",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.cap25",
+   "rival": "lovable",
+   "capability": "payments in 200+ countries on the built site",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "Payments, currency and tax compliance.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lovable/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "connect-shopify; pay-stripe is for our orders only.",
+   "gap": "Site checkout for the client's own sales (UAE only, 4fq).",
+   "unit": "W-COMMERCE shop, booking, forms, blog on the site",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.cap26",
+   "rival": "lovable",
+   "capability": "hosting, SSL and backend run for you",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "Hosting and security handled.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lovable/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "never (4qt, 4rz)",
+   "gap": "Excluded.",
+   "unit": "U5 zip guides",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "domains-hosting",
+    "why": "We never host client sites (4rz)."
+   }
+  },
+  {
+   "id": "website.lovable.cap27",
+   "rival": "lovable",
+   "capability": "security scans and audit logs",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "Automatic scans on builds.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lovable/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/site-check, site-audit.",
+   "gap": "Scan report in the delivery.",
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.cap28",
+   "rival": "lovable",
+   "capability": "customer stories with numbers",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "Case pages with measured outcomes.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/lovable/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none",
+   "gap": [
+    "No case studies yet (no client figures in the public",
+    "repo)."
+   ],
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.cap29",
+   "rival": "figma",
+   "capability": "design canvas to published site with CMS",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "Frames become responsive pages with a CMS.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/figma/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/site-editor.",
+   "gap": "Client CMS editing after delivery.",
+   "unit": "W-EDIT client editing and AI edits",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.cap30",
+   "rival": "figma",
+   "capability": "responsive breakpoints designed per frame",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "Desktop, tablet, phone frames.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/figma/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "tools/site-bar-check.mjs.",
+   "gap": "Breakpoint proof for tablet.",
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.cap31",
+   "rival": "figma",
+   "capability": "move a site to an app builder in minutes",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "Free migration tool, 3 to 15 minutes.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/figma/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none",
+   "gap": "Not needed; note the product is ending 1 Feb 2027.",
+   "unit": "W-SHOW whole-site bar of the showcase studios",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.cap32",
+   "rival": "wix",
+   "capability": "AI generates a working site from a description",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Harmony builds pages, content and tools.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "chat intake plus concept councils; slower.",
+   "gap": "Minutes after payment (4rp).",
+   "unit": "U10 concept timing and pick rules",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.cap33",
+   "rival": "wix",
+   "capability": "AI agent edits the site by chat (Aria)",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Chat edits on a live site.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "adjust-chat.ts (rounds only).",
+   "gap": "Chat edits after delivery within the rounds.",
+   "unit": "W-EDIT client editing and AI edits",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.cap34",
+   "rival": "wix",
+   "capability": "drag and drop editor, no code",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Client edits visually.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/site-editor (code side).",
+   "gap": "Client-facing visual editor.",
+   "unit": "W-EDIT client editing and AI edits",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.cap35",
+   "rival": "wix",
+   "capability": "2,000+ templates",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Template gallery to start from.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none sold: every design is made for its client (4tj).",
+   "gap": "Excluded: no templates are sold (4tj).",
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "exception",
+   "exception": {
+    "ledger": "4tj",
+    "kind": "templates",
+    "why": "4tj: no templates or ready-made sites are sold."
+   }
+  },
+  {
+   "id": "website.wix.cap36",
+   "rival": "wix",
+   "capability": "ecommerce store with checkout",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Products, memberships, payments.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "connect-shopify, shop-read (read only).",
+   "gap": "Selling on the built site.",
+   "unit": "W-COMMERCE shop, booking, forms, blog on the site",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.cap37",
+   "rival": "wix",
+   "capability": "bookings and scheduling hub",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Appointments, staff and memberships.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none",
+   "gap": "Booking on the built site.",
+   "unit": "W-COMMERCE shop, booking, forms, blog on the site",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.cap38",
+   "rival": "wix",
+   "capability": "lead capture and sales pipeline",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Forms, quotes, invoices, CRM.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/connect-crm; our own client CRM (4qt).",
+   "gap": "Forms wired to the client's CRM.",
+   "unit": "W-COMMERCE shop, booking, forms, blog on the site",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.cap39",
+   "rival": "wix",
+   "capability": "blog with AI writing",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Plan, write, publish posts.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "writing agents; no blog module.",
+   "gap": "Blog module with a post workflow.",
+   "unit": "W-COMMERCE shop, booking, forms, blog on the site",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.cap40",
+   "rival": "wix",
+   "capability": "online courses and memberships",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Sell courses.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none",
+   "gap": "Excluded: the owner skips courses (4tk).",
+   "unit": "W-COMMERCE shop, booking, forms, blog on the site",
+   "status": "exception",
+   "exception": {
+    "ledger": "4tk",
+    "kind": "courses",
+    "why": "4tk: the owner skips courses."
+   }
+  },
+  {
+   "id": "website.wix.cap41",
+   "rival": "wix",
+   "capability": "SEO and AI visibility tools",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Built-in tools, reports, recommendations.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/site-audit, ai-visibility, schema-ld.",
+   "gap": "Delivered with every site as a report.",
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.cap42",
+   "rival": "wix",
+   "capability": "marketing suite, email and social tools",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Marketing tools inside the platform.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "other four launch services.",
+   "gap": "Linked, not built in; offer the link (4rk).",
+   "unit": "U1 service map and chat entry",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.cap43",
+   "rival": "wix",
+   "capability": [
+    "vertical platforms: restaurants, hotels, events, fitness,",
+    "donations, rental"
+   ],
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Industry packages.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none",
+   "gap": "Not in 4so; lead to recommend an owner exception.",
+   "unit": "W-COMMERCE shop, booking, forms, blog on the site",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.cap44",
+   "rival": "wix",
+   "capability": "free domain and hosting",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Domain and hosting in the plan.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "never (4qt, 4rz)",
+   "gap": "Excluded.",
+   "unit": "U5 zip guides",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "domains-hosting",
+    "why": "We never sell domains or hosting (4rz)."
+   }
+  },
+  {
+   "id": "website.wix.cap45",
+   "rival": "wix",
+   "capability": "developer tools and code access",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Custom code on the platform.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "site delivered as files",
+   "gap": "None.",
+   "unit": "U5 zip guides",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.cap46",
+   "rival": "wix",
+   "capability": "agency and enterprise programme",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "Reseller and enterprise plans.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/wix/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "none",
+   "gap": "Not a client service; confirm not needed.",
+   "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap47",
+   "rival": "horizonx",
+   "capability": "element library for design breadth",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Over 1000 products: components, shaders, 3D models,",
+     "textures and icons, so a designer has many options for",
+     "each idea."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "About 15 UI components, 10 shaders and 18 looks, cursors,",
+    "scene kit textures and terrain, 34 logo-library files; no",
+    "one catalogue."
+   ],
+   "gap": [
+    "Breadth is far below theirs. Build the library for our",
+    "makers to draw on for every design; never sold as a pack",
+    "(4tj)."
+   ],
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap48",
+   "rival": "horizonx",
+   "capability": "3D models and props for hero scenes",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Many ready 3D models and three.js environments to start a",
+     "scene."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "tools/props-3d.mjs, scenes-3d.mjs, packages/scene-kit.",
+   "gap": "Far fewer models and scenes; grow the set our makers use.",
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap49",
+   "rival": "horizonx",
+   "capability": "icons and texture sets in many styles",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Icon sets and texture packs in many styles.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/ui-library icons.tsx, tools/texture-pack.mjs.",
+   "gap": "Few styles; add styles our makers can pick from per brief.",
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap50",
+   "rival": "horizonx",
+   "capability": "SVG to 3D: turn a flat logo or icon into a 3D object",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "A tab of its own: upload an SVG and get a lit 3D object.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "packages/vectorise; tools/props-3d.mjs and Blender engine;",
+    "no one-step client tool."
+   ],
+   "gap": [
+    "Needs a one-step maker that turns the client's mark into a",
+    "lit 3D hero object."
+   ],
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap51",
+   "rival": "horizonx",
+   "capability": [
+    "3D environments by family: landscapes, water, skies,",
+    "interiors, abstract"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Real-time three.js worlds such as cloud gate, ringed",
+     "planet, chrome and glass coin loops, abyssal signal; lit",
+     "like photography."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/scene-kit terrain and textures; hero3d.",
+   "gap": [
+    "Few worlds and families; the lighting and material finish",
+    "is the bar to reach."
+   ],
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap52",
+   "rival": "horizonx",
+   "capability": [
+    "mockup scenes: screens, packaging, brand and print,",
+    "apparel and merch, outdoor and events"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Phone, tablet, laptop, watch, business and credit cards,",
+     "boxes, apparel, signage, posed and lit; screenshot or",
+     "recording dropped on."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/mockup-studio, tools/mockup-beat.mjs.",
+   "gap": [
+    "Scene families and lighting breadth; business cards and",
+    "brand print also meet the logo service."
+   ],
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap53",
+   "rival": "horizonx",
+   "capability": [
+    "shader families: particles, gradients, lines, ripples,",
+    "waves, light"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Animated light, colour and motion; open one and tune it",
+     "live; families with named looks such as iridescent flow",
+     "and topographic flow."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/shader-library: 10 shaders and 18 looks.",
+   "gap": [
+    "Few families and looks; each needs to look as rich as",
+    "theirs."
+   ],
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap54",
+   "rival": "horizonx",
+   "capability": [
+    "UI element families: loaders, buttons, orbs, cards,",
+    "accordions, steppers, charts, assistants"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Filterable by element type, each shown live (plasma orb,",
+     "carousels, tunnel fold slider, assistant pill)."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/ui-library: about 15 components; cursor-library.",
+   "gap": [
+    "Far fewer element types; add families our makers can use",
+    "per brief."
+   ],
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  }
+ ]
+}

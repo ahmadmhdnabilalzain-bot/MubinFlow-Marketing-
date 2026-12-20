@@ -19,7 +19,9 @@ import {
 
 // The gates of LEDGER 4kh, 4jz, 4kc hold in these orders and records, so
 // each test shows the rule it is about (the gates have their own tests).
-const GATED = { sector: 'food-drink', orderVersion: 1,
+// LEDGER 4re: concept steps are asked on a paid order
+const GATED = { sector: 'food-drink', orderVersion: 1, orderId: 'o-1',
+  payments: [{ order: 'o-1', paid: true }],
   businessRead: { file: 'b.md', version: 1,
   writtenBy: 'strategist', signedBy: 'creative-director' } };
 const refusals = (order, rec, ...rest) => flowRefusals({ ...GATED, ...order },
@@ -128,8 +130,8 @@ test('the record defines the point and the loop', () => {
     assert.ok(record.point[f], `point ${f}`);
   }
   assert.equal(record.loop.returnsBeforeSigner, 2);
-  assert.deepEqual(record.loop.escalation,
-    ['signer', 'signer-lead', 'owner']);
+  assert.match(record.loop.escalation, /4rd: the matrix seat/);
+  assert.doesNotMatch(record.loop.escalation, /owner/);
 });
 
 test('a step with an open blocking point cannot be done', () => {
@@ -149,12 +151,14 @@ test('a note never blocks; a closed point needs answer and reviewer', () => {
     closedHow: 'fixed' })])), []);
 });
 
-test('after two returns the signer, then the lead, then the owner', () => {
-  assert.equal(decider(1), null);
-  assert.equal(decider(2), 'signer');
-  assert.equal(decider(3), 'signer-lead');
-  assert.equal(decider(4), 'owner');
-});
+test('4rd: after two returns the seat above decides, never a person',
+  () => {
+    assert.equal(decider('website-copy', 0), 'creative-director');
+    assert.equal(decider('website-copy', 1), 'creative-director');
+    assert.equal(decider('website-copy', 2), 'managing-director');
+    assert.equal(decider('website-copy', 9), 'managing-director');
+    assert.equal(decider('budget-allocation', 2), 'managing-director');
+  });
 
 test('a record without the order file version cannot be done', () => {
   const ok = [point({ status: 'closed', answer: 'Fixed',
@@ -234,10 +238,15 @@ test('no approval by anyone but the creative director', () => {
     assert.equal(approvalProblems({ ...DONE, artifact: id,
       decidedBy: 'owner' }).length, 1);
     assert.equal(approvalProblems({ ...DONE, artifact: id,
-      role: 'client' }).length, 2);
+      role: 'client' }).length, 1);
   }
   assert.deepEqual(approvalProblems({ artifact: 'website-copy',
-    role: 'client', kind: 'sign-off' }), []);
+    role: 'client', kind: 'sign-off', typed: 'yes' }), []);
+  assert.equal(approvalProblems({ artifact: 'website-copy',
+    role: 'client', kind: 'sign-off' }).length, 1);
+  assert.deepEqual(approvalProblems({ artifact: 'website-copy',
+    role: 'managing-director', kind: 'sign-off', decidedBy:
+    'managing-director' }), []);
 });
 
 test('fewer than five concepts, or shared ones, are refused', () => {
@@ -268,7 +277,9 @@ test('the flow tool refuses a step out of sequence', () => {
   const sign = { ...DONE, artifact: 'website-concept-pictures' };
   const doc = { body: { concepts: concepts(5), ...body() } };
   evidenceFile(fs.mkdtempSync(path.join(os.tmpdir(), 'wf-')), ['concept']);
-  const ok = { signed: FULL, floor: [passRow('pictures', 'c0')],
+  const ok = { signed: FULL, approvals: [{ kind: 'approval', artifact:
+    'website-concept-pictures', seat: 'creative-director' }],
+    floor: [passRow('pictures', 'c0')],
     visualFloor: [passVisualRow('concept', 'c0')] };
   assert.deepEqual(refusals(ok, sign, doc, ['website-concept'],
     'generation-specialist'), []);
@@ -443,33 +454,13 @@ test('a point of the creative director left unanswered blocks the next', () => {
 
 const five = () => written(8).slice(0, 5).map((c) => ({ ...c,
   status: 'approved' }));
-const goOf = (list, over = {}) => ({ set: list.map((c) => c.id),
-  fingerprint: conceptFingerprint(list), by: { role: 'owner' }, ...over });
-const own = (list, go) => ({ landingConcepts: list, conceptReview: {
-  job: 'agency-only', ...(go ? { ownerGo: go } : {}) } });
+const own = (list) => ({ landingConcepts: list, conceptReview: {
+  job: 'agency-only' } });
 const clientJob = (shown = false) => ({ landingConcepts: five(),
   conceptReview: { job: 'client', shownToClient: shown } });
 
-test('our own site: no picture call before the owner\'s go', () => {
-  const list = five();
-  assert.deepEqual(conceptReviewProblems(own(list), 'agency-only'),
-    ['website-concept: no owner go on the five concepts']);
-  assert.deepEqual(conceptReviewProblems(own(list, goOf(list)),
-    'agency-only'), []);
-});
-
-test('our own site: a go on another set or after a change is refused', () => {
-  const list = five();
-  const other = conceptReviewProblems(own(list, goOf(list, { set: ['w0',
-    'w1', 'w2', 'w3', 'zz'] })), 'agency-only');
-  assert.match(other[0], /set other than the five/);
-  const go = goOf(list);
-  const changed = list.map((c, i) => (i === 0 ? { ...c,
-    headline: 'a new headline' } : c));
-  assert.match(conceptReviewProblems(own(changed, go),
-    'agency-only')[0], /changed after the go/);
-  assert.match(conceptReviewProblems(own(list, goOf(list, { by: {
-    role: 'client' } })), 'agency-only')[0], /given by the owner/);
+test('our own site: no person\'s go is asked of the concepts (4qp)', () => {
+  assert.deepEqual(conceptReviewProblems(own(five()), 'agency-only'), []);
 });
 
 test('a client job shows no concept to the client', () => {
@@ -493,7 +484,7 @@ test('a client selection needs a client job and the five pictures', () => {
     /not on the creative director/);
 });
 
-test('the owner may give the go on concepts, never approve pictures', () => {
+test('no owner or client approves pictures; no go on concepts', () => {
   const sign = { ...DONE, artifact: 'website-concept' };
   const list = written(8);
   const doc = { body: { landingConcepts: list, conceptComments: [],
@@ -508,11 +499,12 @@ test('the owner may give the go on concepts, never approve pictures', () => {
     concepts: concepts(5), ...body() } }, ['website-concept'],
   'generation-specialist').some((p) =>
     /owner or the client is not an approver/.test(p)));
-  const own5 = { signed: FULL, job: 'agency-only', ownerGo: false };
+  const own5 = { signed: FULL.filter((x) => x !== 'website-concept'),
+    job: 'agency-only' };
   assert.ok(refusals(own5, { artifact: 'website-concept-pictures',
     role: 'generation-specialist', kind: 'make' }, undefined,
   ['website-concept'], 'generation-specialist').some((p) =>
-    /before the owner's go/.test(p)));
+    /before the creative director has signed off/.test(p)));
 });
 
 // --- U01 (LEDGER 4mx): the job folder, client zero, who gives the go ---
@@ -546,14 +538,7 @@ test('no concept without the signed chain, for each kind of job (4ky)', () => {
   }
 });
 
-test('the go on our own concepts is the owner\'s alone (4ld)', () => {
-  const list = five();
-  for (const role of ['client', 'creative-director', 'account-manager',
-    'managing-director']) {
-    const go = goOf(list, { by: { role } });
-    assert.match(conceptReviewProblems(own(list, go), 'agency-only')[0],
-      /given by the owner/, role);
-  }
+test('the selection of the pictures: client on a client job (4ld)', () => {
   const pick = { pick: 'a', order: ['a', 'b', 'c', 'd', 'e'],
     by: { role: 'client' } };
   assert.match(pickProblems(pick, 'agency-only', 5)[0], /owner picks/);

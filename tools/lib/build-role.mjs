@@ -252,7 +252,7 @@ const OWNER_RULES = [
   'Outside talent (UGC, photographers, shooters): book at their own'
     + ' cost; never show the client a price. [4qq]',
   'Two revision rounds per order, told up front and counted; refuse a'
-    + ' third plainly. No change orders, no price adjustments. [4qr, 4qy]',
+    + ' third plainly. No new orders, no price adjustments. [4qr, 4qy]',
   'We never host: a client with no host gets the site as a zip with'
     + ' plain EN/AR steps and the order closes; our client record keeps'
     + ' the history and raises follow-ups; we help link up later. [4qt]',

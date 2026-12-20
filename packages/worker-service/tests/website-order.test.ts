@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { JOBS } from "../src/jobs-table";
-import { orderJobs } from "../src/website-order";
+import { orderJobs, orderNow } from "../src/website-order";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
 import { plainProblems, queuedMessages } from "../src/client-messages";
@@ -51,7 +51,8 @@ function rig(order: ReturnType<typeof stubOrder>,
   const s = { tick: () => orderJobs(e, row, "demo-bakery",
     new Date(t).toISOString(), "Asia/Dubai") };
   const c = { hours: (h: number) => { t += h * 3_600_000; } };
-  return { s, rec, c, notified, p: { close: async () => {} } };
+  return { s, rec, c, notified, e, row, env: e,
+    p: { close: async () => {} } };
 }
 
 const LADDER = ["council-record", "website-concept", "concept-preview",
@@ -129,38 +130,32 @@ describe("the website order job", () => {
       await p.close();
     });
 
-  it("reminds after 3 and 7 days, parks after 14, each once",
-    async () => {
-      const o = stubOrder(["pick"]);
-      const { s, p, rec, c, notified } = rig(o);
-      const kinds = async () => (await queuedMessages(rec, "demo-bakery"))
-        .map((x) => x.kind);
-      await s.tick();
-      expect(await kinds()).toEqual(["stage"]);
-      c.hours(24 * 3 + 1); await s.tick(); await s.tick();
-      expect(await kinds()).toEqual(["stage", "reminder"]);
-      c.hours(24 * 4); await s.tick();
-      expect(await kinds()).toEqual(["stage", "reminder", "reminder"]);
-      c.hours(24 * 7); await s.tick(); await s.tick();
-      const k = await kinds();
-      expect(k).toEqual(["stage", "reminder", "reminder", "parked"]);
-      const r = await rec.get<{ parked: boolean }>("website-order",
-        "demo-bakery/o1");
-      expect(r?.parked).toBe(true);
-      await p.close();
-    });
-
-  it("a parked order wakes when the client acts", async () => {
+  it("4rg: the order job sends no reminder and parks nothing; the "
+    + "scheduler owns both", async () => {
     const o = stubOrder(["pick", "website-design"]);
-    const { s, p, rec, c, notified } = rig(o);
+    const { s, p, rec, c } = rig(o);
+    const kinds = async () => (await queuedMessages(rec, "demo-bakery"))
+      .map((x) => x.kind);
     await s.tick();
-    c.hours(24 * 15); await s.tick();
+    c.hours(24 * 20); await s.tick(); await s.tick();
+    expect(await kinds()).toEqual(["stage"]);
     o.client();
     await s.tick();
     expect(o.ran).toEqual(["website-design"]);
-    const r = await rec.get<{ parked: boolean }>("website-order",
+    await p.close();
+  });
+
+  it("4rg: a closed order's flow runs no further step", async () => {
+    const o = stubOrder(["pick", "website-design"]);
+    const { s, p, rec } = rig(o);
+    await s.tick();
+    const r = await rec.get<Record<string, unknown>>("website-order",
       "demo-bakery/o1");
-    expect(r?.parked).toBe(false);
+    await rec.put("website-order", "demo-bakery/o1",
+      { ...r, closed: true });
+    o.client();
+    await s.tick(); await s.tick();
+    expect(o.ran).toEqual([]);
     await p.close();
   });
 
@@ -194,4 +189,19 @@ describe("the website order job", () => {
         x.kind === "delay")).toBe(true);
       await p.close();
     });
+
+  it("4rp: a verified payment starts the concept run at once, with no "
+    + "tick between", async () => {
+    const o = stubOrder(["payment", ...LADDER.slice(0, 3), "pick"]);
+    const { s, p } = rig(o);
+    await s.tick();
+    expect(o.ran).toEqual([]); // waits on payment: nothing runs
+    o.client(); // the verified event
+    const r = rig(o);
+    await orderNow(r.env, r.row, "demo-bakery", "o1",
+      new Date().toISOString(), "Asia/Dubai");
+    expect(o.ran).toEqual(["council-record", "website-concept",
+      "concept-preview"]);
+    await p.close();
+  });
 });

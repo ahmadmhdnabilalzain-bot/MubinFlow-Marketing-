@@ -1,0 +1,361 @@
+{
+ "note": "Existing breaches by file and rule. It may only shrink.",
+ "files": {
+  "apps": {
+   "web": {
+    "public": {
+     "offline.html": {
+      "banned-fonts": 1
+     }
+    }
+   }
+  },
+  "lab": {
+   "cap-a11y": {
+    "src": {
+     "lib": {
+      "hero-3d.js": {
+       "decorative-3d": 4,
+       "webgl-budget": 3
+      },
+      "prefs.js": {
+       "webgl-budget": 2
+      }
+     }
+    }
+   },
+   "cap-aiux": {
+    "public": {
+     "grain.svg": {
+      "svg-art": 1
+     }
+    },
+    "src": {
+     "style.css": {
+      "arabic-body": 1
+     }
+    }
+   },
+   "cap-blender": {
+    "src": {
+     "lib": {
+      "stage.js": {
+       "webgl-budget": 3
+      },
+      "tier.js": {
+       "webgl-budget": 2
+      }
+     }
+    }
+   },
+   "cap-camera": {
+    "src": {
+     "lib": {
+      "hero.js": {
+       "decorative-3d": 2
+      },
+      "shapes.js": {
+       "decorative-3d": 2
+      },
+      "stage.js": {
+       "webgl-budget": 3
+      },
+      "tier.js": {
+       "webgl-budget": 2
+      }
+     }
+    }
+   },
+   "cap-depth": {
+    "src": {
+     "components": {
+      "DepthScene.tsx": {
+       "webgl-budget": 2
+      },
+      "Focus.tsx": {
+       "webgl-budget": 3
+      },
+      "Plane.tsx": {
+       "webgl-budget": 3
+      },
+      "Relight.tsx": {
+       "webgl-budget": 2
+      },
+      "Rig.tsx": {
+       "webgl-budget": 3
+      }
+     }
+    }
+   },
+   "cap-domgl": {
+    "src": {
+     "engines": {
+      "three.js": {
+       "webgl-budget": 3
+      }
+     },
+     "lib": {
+      "support.js": {
+       "webgl-budget": 2
+      }
+     }
+    }
+   },
+   "cap-gpgpu": {
+    "src": {
+     "assemble.css": {
+      "off-band-void": 1
+     },
+     "lib": {
+      "stage.js": {
+       "webgl-budget": 3
+      },
+      "tier.js": {
+       "webgl-budget": 2
+      }
+     }
+    },
+    "tools": {
+     "picture.js": {
+      "webgl-budget": 3
+     }
+    }
+   },
+   "cap-kinetic": {
+    "03-path.html": {
+     "svg-art": 1
+    },
+    "public": {
+     "grain.svg": {
+      "svg-art": 1
+     }
+    },
+    "src": {
+     "css": {
+      "arabic.css": {
+       "arabic-body": 1
+      },
+      "fonts.css": {
+       "banned-fonts": 1
+      }
+     }
+    }
+   },
+   "cap-layoutsys": {
+    "hero": {
+     "src": {
+      "hero.css": {
+       "arabic-body": 1
+      }
+     }
+    }
+   },
+   "cap-perf": {
+    "src": {
+     "lib": {
+      "shapes.js": {
+       "decorative-3d": 2
+      },
+      "stage.js": {
+       "webgl-budget": 3
+      },
+      "tier.js": {
+       "webgl-budget": 2
+      }
+     }
+    },
+    "tools": {
+     "gpu-frames.mjs": {
+      "webgl-budget": 3
+     }
+    }
+   },
+   "cap-physics": {
+    "public": {
+     "grain.svg": {
+      "svg-art": 1
+     }
+    },
+    "src": {
+     "lib": {
+      "items.js": {
+       "decorative-3d": 5
+      },
+      "stage.js": {
+       "webgl-budget": 3
+      },
+      "tier.js": {
+       "webgl-budget": 2
+      }
+     },
+     "magnetic.css": {
+      "neon-glow": 1
+     }
+    }
+   },
+   "cap-scrollseq": {
+    "src": {
+     "render": {
+      "boot.js": {
+       "webgl-budget": 3
+      },
+      "product.js": {
+       "decorative-3d": 7
+      }
+     }
+    }
+   },
+   "cap-shaders": {
+    "src": {
+     "lib": {
+      "stage.js": {
+       "webgl-budget": 2
+      },
+      "tier.js": {
+       "webgl-budget": 2
+      }
+     }
+    },
+    "tools": {
+     "screens": {
+      "overview.html": {
+       "svg-art": 1
+      }
+     }
+    }
+   },
+   "cap-transitions": {
+    "public": {
+     "grain.svg": {
+      "svg-art": 1
+     }
+    },
+    "shared": {
+     "scene.js": {
+      "webgl-budget": 3
+     },
+     "tier.js": {
+      "webgl-budget": 2
+     }
+    },
+    "tools": {
+     "sheet.mjs": {
+      "pure-black": 1
+     }
+    }
+   },
+   "claude-w-social-templates": {
+    "make-photos.mjs": {
+     "image-gateway": 1
+    }
+   },
+   "claude": {
+    "w-kit-visual": {
+     "make-pictures.mjs": {
+      "image-gateway": 1
+     }
+    },
+    "w-meter-interactions": {
+     "live.mjs": {
+      "image-gateway": 1
+     }
+    }
+   },
+   "craft-3d": {
+    "14-frost.html": {
+     "off-band-void": 1
+    },
+    "src": {
+     "demos": {
+      "06-post.js": {
+       "decorative-3d": 2
+      },
+      "13-wire-sphere.js": {
+       "webgl-budget": 3
+      },
+      "14-frost.js": {
+       "webgl-budget": 3
+      },
+      "clay-render.js": {
+       "decorative-3d": 2
+      }
+     },
+     "lib": {
+      "hero.js": {
+       "decorative-3d": 2
+      },
+      "shapes.js": {
+       "decorative-3d": 2
+      },
+      "stage.js": {
+       "webgl-budget": 3
+      },
+      "tier.js": {
+       "webgl-budget": 2
+      }
+     }
+    },
+    "tools": {
+     "screens": {
+      "dashboard.html": {
+       "svg-art": 1
+      }
+     }
+    }
+   },
+   "craft-layout": {
+    "1-type.html": {
+     "svg-art": 1
+    },
+    "src": {
+     "beats-b.css": {
+      "arabic-body": 3
+     }
+    }
+   },
+   "w-card-redesign": {
+    "gen-images.mjs": {
+     "image-gateway": 1
+    }
+   },
+   "w-editor": {
+    "beams-export.html": {
+     "webgl-budget": 1
+    },
+    "gallery-export.html": {
+     "webgl-budget": 1
+    },
+    "orb-export.html": {
+     "webgl-budget": 1
+    }
+   },
+   "w-effects-lift": {
+    "sheets.mjs": {
+     "pure-black": 1
+    }
+   },
+   "w-gap-shaders": {
+    "editor.html": {
+     "webgl-budget": 1
+    }
+   },
+   "w-intake-stages": {
+    "assets": {
+     "pearl-logo.svg": {
+      "svg-art": 1
+     }
+    }
+   },
+   "w-motion-email-visual": {
+    "make-images.mjs": {
+     "image-gateway": 1
+    }
+   },
+   "w-order-pay": {
+    "run.mjs": {
+     "image-gateway": 1
+    }
+   }
+  }
+ }
+}

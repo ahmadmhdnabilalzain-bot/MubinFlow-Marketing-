@@ -4,6 +4,7 @@
 // holds only gates: a tiny floor of facts the business cannot run
 // without, the site survey for an upgrade, a second agent's recorded
 // "enough" on the current brief, and the client's own confirmation.
+import { MarketingArabicVariety } from "./marketing-arabic-variety";
 import { z } from "zod";
 import { MarketingBrandSource } from "./marketing-brand-source";
 import {
@@ -88,6 +89,8 @@ export type MarketingIntakeReview = z.infer<typeof MarketingIntakeReview>;
 /** The chat of one order. Key: the client. */
 export const MarketingIntakeChatState = z.strictObject({
   client: MarketingClientId,
+  /** The Arabic the client asked for (LEDGER 4rh); absent: formal. */
+  arabicVariety: MarketingArabicVariety.optional(),
   order: marketingData(100),
   service: MarketingIntakeService,
   status: z.enum(["open", "confirmed", "handed-over"]),

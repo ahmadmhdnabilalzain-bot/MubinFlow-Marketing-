@@ -60,9 +60,11 @@ import {
   marketingRoundKey,
   MarketingHostGrant, MarketingDnsChange,
   MarketingFloorFiled, marketingFloorKey, MarketingVisualFiled,
+  MarketingSupportEntry, MarketingSupportReply,
   marketingVisualKey,
-  MarketingAdjustChat, MarketingGuideDraft, MarketingGuideTask,
-  MarketingJobChangeOrder, marketingChangeOrderKey, MarketingHelpTicket,
+  MarketingAdjustChat, MarketingConceptAdjustment, MarketingConceptChat,
+  marketingConceptAdjustKey, MarketingGuideDraft, MarketingGuideTask,
+  MarketingJobRequestRouting, marketingRequestRoutingKey, MarketingHelpTicket,
   MarketingJobDelivery, marketingDeliveryKey, MarketingClientMessage,
   MarketingFollowUp,
 } from "@payroll/contract";
@@ -265,12 +267,21 @@ export const MARKETING_COLLECTIONS = {
   // 4lo, 4mb). The guides kept for the next client sit under the
   // operator's own client, one per provider, only once checked.
   "adjust-chat": def(MarketingAdjustChat, (r) => r.jobNumber),
-  "job-change-order": def(MarketingJobChangeOrder, marketingChangeOrderKey),
+  // The concept chat and the one-concept adjustments it files (LEDGER
+  // 4rq): an adjustment is written once.
+  "concept-chat": def(MarketingConceptChat, (r) => r.jobNumber),
+  "concept-adjustment": def(MarketingConceptAdjustment,
+    marketingConceptAdjustKey, true),
+  "job-request-routing": def(MarketingJobRequestRouting,
+    marketingRequestRoutingKey),
   "guide-task": def(MarketingGuideTask,
     (r) => `${r.jobNumber}/${r.providerId}`),
   "provider-guide": def(MarketingGuideDraft, (r) => r.id),
   // The help widget's tickets (LEDGER 4np), written once.
   "help-ticket": def(MarketingHelpTicket, (r) => r.id, true),
+  // The support page's entries (LEDGER 4rm), written once.
+  "support-entry": def(MarketingSupportEntry, (r) => r.id, true),
+  "support-reply": def(MarketingSupportReply, (r) => r.id, true),
   // Our own client record (LEDGER 4qt): the zip handed over, every
   // message to or from the client, and the follow-ups the flow raises.
   "job-delivery": def(MarketingJobDelivery, marketingDeliveryKey, true),

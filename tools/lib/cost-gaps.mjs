@@ -5,40 +5,43 @@
 // by the command line must pass `gatedCommand` too.
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const RAW = /(?<![.\w])fetch\(/;
 const GATE = /gated(Fetch|Http|Command)\b/;
-const UNKNOWN = "price unknown";
 
-/** Seams to a vendor that charges: where the raw call is, and what is
- * charged. Anything not listed is a free or unpaid interface. */
+/** Seams to a vendor that charges: where the raw call is, what is
+ * charged, and the provider whose price rows (usage-prices.json) hold
+ * its price. A seam with none is unpriced. Anything not listed is a
+ * free or unpaid interface. Stripe is the only payment provider
+ * (LEDGER 4rj). */
 export const PAID_SEAMS = [
-  { file: "packages/queue/src/metered-session.ts", vendor: "Anthropic",
-    what: "Message Batches API (the batch seam)", price: UNKNOWN },
-  { file: "packages/public-provider/src/http.ts",
-    vendor: "ScrapeCreators", what: "public-figures data calls",
-    price: UNKNOWN },
-  { file: "packages/connect-email/src/http.ts", vendor: "Mailgun",
-    what: "email sending and domain calls", price: UNKNOWN },
   { file: "packages/connect-whatsapp/src/http.ts", vendor: "WhatsApp",
-    what: "business messages (billed per message)", price: UNKNOWN },
-  { file: "packages/connect-x/src/http.ts", vendor: "X",
-    what: "X API calls (billed per use)", price: UNKNOWN },
+    what: "business messages (billed per message)", priced: "whatsapp" },
   { file: "packages/connect-zernio/src/client.ts", vendor: "Zernio",
-    what: "scheduling and publishing API", price: UNKNOWN },
+    what: "scheduling and publishing API",
+    note: "price read 2026-12-20, kept out of the table (4lh)" },
   { file: "packages/pay-stripe/src/index.ts", vendor: "Stripe",
     what: "card fee per payment (a share of the sale)",
-    price: UNKNOWN },
-  { file: "packages/pay-telr/src/http.ts", vendor: "Telr",
-    what: "card fee per payment (a share of the sale)",
-    price: UNKNOWN },
+    priced: "stripe" },
   { file: "packages/site-deploy/src/http.ts",
-    vendor: "hosting and DNS providers", what: "deploy and DNS calls",
-    price: UNKNOWN },
+    vendor: "hosting and DNS providers", what: "deploy and DNS calls" },
   { file: "packages/host-pg/src/blobs-object.ts",
     vendor: "object storage (S3 compatible)", what: "file storage",
-    price: UNKNOWN },
+    priced: "s3" },
 ];
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROWS = Object.keys(JSON.parse(fs.readFileSync(path.join(HERE,
+  "usage-prices.json"), "utf8")).rows);
+
+/** What the price table holds for a seam. */
+export const priceText = (s) => {
+  if (s.note) return s.note;
+  const n = ROWS.filter((k) => k.startsWith(`${s.priced}/`)).length;
+  return s.priced && n ? `priced (${n} rows ${s.priced}/), not metered`
+    : "price unknown";
+};
 
 const read = (root, f) => {
   const p = path.join(root, f);
@@ -52,7 +55,7 @@ export function seamGaps(root, seams = PAID_SEAMS) {
     if (!lines) return [];
     return lines.flatMap((t, i) => RAW.test(t) && !/^\s*\/\//.test(t)
       ? [{ file: s.file, line: i + 1, vendor: s.vendor, what: s.what,
-        price: s.price }] : []);
+        price: priceText(s) }] : []);
   });
 }
 

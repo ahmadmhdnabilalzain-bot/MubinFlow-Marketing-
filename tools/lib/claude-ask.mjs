@@ -12,6 +12,7 @@ import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
+import { withKnowledge } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
 
 /** What one call is held at against the cap, by model (the first runs:
@@ -75,8 +76,8 @@ export async function claudeAsk({ model, system = "", task, files = [] }) {
   const alias = aliasOf(model);
   const content = contentOf(task, files);
   return gatedCommand({ provider: "anthropic", model,
-    estimateUsd: ESTIMATE_USD[alias] }, async () => {
-    const j = await run(alias, system, content);
+    estimateUsd: ESTIMATE_USD[alias] }, async (k) => {
+    const j = await run(alias, withKnowledge(system, k), content);
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));

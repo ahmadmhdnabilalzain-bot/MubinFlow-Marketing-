@@ -7,6 +7,7 @@
   },
   "scripts": {
     "lines": "node tools/check-lines.mjs",
+    "names": "node tools/check-product-names.mjs",
     "validate": "node tools/validate-pack.mjs --all --strict",
     "test:tools": "node --test tools/*.test.mjs",
     "test:packs": "node --test skills/*/scripts/*.test.mjs",
@@ -37,13 +38,18 @@
     "gen:chk2": "npm run gen:chks && npm run gen:chka && npm run gen:chkj",
     "gen:check": "npm run gen:chk && npm run gen:chkf && npm run gen:chk2",
     "visual": "node tools/check-visual-evidence.mjs",
-    "check:a": "npm run lines && npm run org && npm run ext && npm run visual",
+    "gate": "node tools/done-gate.mjs org/acceptance",
+    "check:n": "npm run lines && npm run names && npm run ui-bans",
+    "check:a": "npm run check:n && npm run org && npm run ext",
+    "check:a2": "npm run check:a && npm run check:v",
+    "check:v": "npm run visual && npm run gate",
     "check:b": "npm test && npm run validate",
     "check:ts": "npm run gen:check && npm run typecheck && npm run test:ts",
     "assets": "node tools/ensure-assets.mjs",
     "skips": "node tools/skip-line.mjs",
-    "check:all": "npm run check:a && npm run check:b && npm run check:ts",
-    "check": "npm run assets && npm run check:all && npm run skips"
+    "check:all": "npm run check:a2 && npm run check:b && npm run check:ts",
+    "check": "npm run assets && npm run check:all && npm run skips",
+    "ui-bans": "node tools/check-ui-bans.mjs"
   },
   "packageManager": "pnpm@10.28.0",
   "devDependencies": {

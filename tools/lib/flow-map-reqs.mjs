@@ -8,6 +8,8 @@ const MT = 'packages/marketing/tests/marketing/';
 const OW = 'tools/lib/order-wiring.mjs';
 const DC = 'packages/domain-connect/';
 const OWT = 'tools/order-wiring.test.mjs';
+const PF = 'tools/lib/pay-first.mjs';
+const PFT = 'tools/pay-first.test.mjs';
 const LOOP = 'tools/lib/step-loop.mjs';
 const BR = 'tools/lib/brand-source.mjs';
 const BRT = 'tools/brand-source.test.mjs';
@@ -143,9 +145,10 @@ export const REQS = {
       'is judged by the floor gate against the reference list and its ' +
       'concept; a fail goes back once, a second holds that concept only',
     probes: [fn('tools/lib/preview-run.mjs', 'previewOne', PT)] },
-    { id: 'previews-go', ledger: '4qe', text: 'no owner-go without a ' +
-      'standing preview, and only on a concept whose preview passed',
-    probes: [fn('tools/lib/preview-flow.mjs', 'goPreviewProblems', PT)] },
+    { id: 'previews-signoff', ledger: '4qe, 4qp', text: 'no creative ' +
+      'director sign-off without a standing preview, and one that passed',
+    probes: [fn('tools/lib/preview-flow.mjs', 'signoffPreviewProblems',
+      PT)] },
   ],
   pictures: [
     { id: 'pictures-prompts', ledger: '4lm 5', text: 'the picture ' +
@@ -176,6 +179,17 @@ export const REQS = {
       'marketing-art-website-motion-choice.test.ts')] },
   ],
   payment: [
+    { id: 'pay-first', ledger: '4re, 4qs', text: 'no concept work ' +
+      'starts on an unpaid order: every concept entry point refuses it ' +
+      'with unpaid-order, and the full amount is asked, no deposit',
+    probes: [fn(PF, 'payHolds', PFT), fn(PF, 'paymentOwed', PFT)] },
+    { id: 'pay-ask', ledger: '4re, 4qq, 4qx', text: 'payment is asked ' +
+      'only after the intake is complete and the brief confirmed; with ' +
+      'payments off or no price the order waits at payment; only the ' +
+      'signed Stripe event pays', probes: [fn(PF, 'askProblems', PFT), {
+      ...fn('packages/signup/src/pay-ask.ts', 'marketingPayAsk',
+        'packages/signup/tests/pay-first.test.ts'),
+      says: 'refuses while the brief is not confirmed' }] },
     { id: 'pay-gate', ledger: '4lo, 4lt', text: 'the build is ' +
       'refused until the job\'s own order is paid; another order\'s ' +
       'payment does not count', probes: [fn(OW, 'payProblems', OWT)] },

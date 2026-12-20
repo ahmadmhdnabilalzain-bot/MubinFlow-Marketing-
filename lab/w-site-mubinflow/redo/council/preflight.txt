@@ -1,0 +1,7 @@
+WORST CASE (no call is made):
+  claude-opus-creative-director: 1 brainstorm, 3 draft, 3 review, 3 distinct, 1 bench = USD 5.39
+  claude-sonnet: 1 brainstorm, 3 draft, 3 review, 1 bench = USD 2.00
+  claude-sonnet-web: 1 brainstorm, 3 draft, 3 review, 1 bench = USD 2.00
+  2 slips at the largest ask = USD 0.91
+  total USD 10.30 (of which both refill rounds USD 3.22)
+GATE: a live run may start

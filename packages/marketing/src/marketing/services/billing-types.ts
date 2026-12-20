@@ -32,7 +32,7 @@ export type MarketingBillingCode =
   | "no-estimate" | "estimate-changed" | "order-not-open"
   | "inquiry-thin" // the inquiry cannot be counted yet: questions first
   | "terms-not-accepted" | "terms-changed" | "no-terms"
-  | "no-change" // no change order of that id on the order
+  | "no-change" // no new order of that id on the order
   | "no-owner" | "audit-failed" | "store-failed" | "internal-error";
 
 /** An answer of billing. */
@@ -57,7 +57,7 @@ export type MarketingBillingEnv = {
     | undefined;
 };
 
-/** What a charge is for: its plan approval, top-up, change order or
+/** What a charge is for: its plan approval, top-up, new order or
  * service order. */
 export const marketingApprovalOf = (c: MarketingCharge): string =>
   c.for.kind === "plan" ? c.for.planApproval

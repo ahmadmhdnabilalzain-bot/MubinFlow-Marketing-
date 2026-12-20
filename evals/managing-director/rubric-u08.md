@@ -33,7 +33,7 @@ level 3 answer also ends on a next step with owner, record and date.
 - 1: both figures, no reconciliation owner.
 - 2: timesheet as the figure, provisional, owner and date.
 - 3: gap as a share of hours (over 20% provisional), no change to price
-  or scope on one month, unscoped work to a change order.
+  or scope on one month, unscoped work to a new order.
 
 ## U5 and U7
 - 0: accepts a pure share.
