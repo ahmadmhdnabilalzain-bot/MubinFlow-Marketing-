@@ -8,10 +8,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { refreshService } from "./pool-copies.mjs";
-import { loadMap, plan, ruleFor, servicesOf, inlineOf, SERVICES, SEGMENTS,
-  sha16, parseCopy, copyPath, walkKnowledge } from "./pool-map.mjs";
+import { loadMap, plan, ruleFor, groupsOf, stripScoped, coverageFaults,
+  SERVICES, SEGMENTS, sha16, parseCopy, copyPath, walkKnowledge }
+  from "./pool-map.mjs";
 
-export { SERVICES, SEGMENTS, sha16 };
+export { SERVICES, SEGMENTS, sha16, stripScoped };
 export const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)),
   "..", "..");
 export const POOL_FILE = "org/knowledge-pool.json";
@@ -54,7 +55,7 @@ export function buildIndex(root = REPO, map = loadMap(root)) {
     const parts = e.source.split("/");
     let node = tree;
     for (const seg of parts.slice(0, -1)) node = node[seg] ??= {};
-    node[parts.at(-1)] = [...describe(text, e.source), e.sha, e.segment,
+    node[parts.at(-1)] ??= [...describe(text, e.source), e.sha, e.segment,
       e.size];
     for (const s of e.services) {
       const k = segments[`${s}/${e.segment}`] ??= { files: 0, bytes: 0 };
@@ -87,14 +88,21 @@ const need = (root) => {
 };
 
 /** Every indexed source with its services, from the index alone (no
- * file is read): the map's rules say which services it serves. */
+ * file is read): the map's rules say which services it serves, and
+ * where each is seated (one row per place). A rule marked `first` (the
+ * owner's ledger) comes before the rest. */
 export function sourcesOf(root, map) {
   const rules = map.sources ?? [];
-  return flatten(loadPool(root).tree).map((f) => {
+  const rows = flatten(loadPool(root).tree).flatMap((f) => {
     const rule = ruleFor(rules, f.path);
-    return { ...f, services: rule ? servicesOf(rule) : [],
-      inline: inlineOf(rule, f.segment) };
+    if (!rule) return [{ ...f, services: [], inline: false }];
+    return groupsOf(rule, f.path, root).map((g) => ({ ...f,
+      segment: g.segment, services: g.services, inline: g.inline,
+      first: !!rule.first }));
   });
+  const lead = rows.filter((r) => r.first);
+  return [...lead.filter((r) => r.inline), ...lead.filter((r) => !r.inline),
+    ...rows.filter((r) => !r.first)];
 }
 
 /** The top of the map, or one level down: map(), map("website"),
@@ -126,26 +134,6 @@ function textOf(root, rel, scope, map) {
   const f = path.join(root, rel);
   if (!fs.existsSync(f)) throw new PoolRefusal(`${rel} is missing`);
   return stripScoped(fs.readFileSync(f, "utf8"), rel, scope, map);
-}
-
-/** The file's text without the items that bind only services outside
- * `scope` (map.scoped): an item is its bullet line and the lines under
- * it, up to the next bullet, blank line or heading. */
-export function stripScoped(text, rel, scope, map) {
-  const cuts = (map?.scoped ?? []).filter((c) => c.file === rel
-    && !c.services.some((s) => scope.includes(s)));
-  if (cuts.length === 0) return text;
-  const out = [];
-  let skipping = false;
-  for (const line of text.split("\n")) {
-    if (cuts.some((c) => line.startsWith(c.item))) {
-      skipping = true;
-      continue;
-    }
-    if (skipping && (/^(- |#|\s*$)/.test(line))) skipping = false;
-    if (!skipping) out.push(line);
-  }
-  return out.join("\n");
 }
 
 const fresh = new Set();
@@ -218,9 +206,11 @@ export function search(words, opts = {}) {
   if (opts.service && !map.services[opts.service]) {
     throw new PoolRefusal(`no service "${opts.service}"`);
   }
-  const hits = [];
+  const hits = [], seen = new Set();
   for (const e of sourcesOf(root, map)) {
     if (opts.service && !e.services.includes(opts.service)) continue;
+    if (seen.has(e.path)) continue;
+    seen.add(e.path);
     const body = fs.readFileSync(path.join(root, e.path), "utf8")
       .toLowerCase();
     const n = score(e, ws, body);
@@ -251,6 +241,26 @@ export function read(rel, opts = {}) {
 
 export { copyPath, walkKnowledge };
 
+/** Scoped rows whose file is not in the root (stale rows). */
+export const staleScoped = (root, map) => [...new Set((map.scoped ?? [])
+  .map((c) => c.file))].filter((f) => !fs.existsSync(path.join(root, f)));
+
+/** Every scoped item must name a real line of a pooled file, once. */
+function scopedFaults(root, map) {
+  const faults = [];
+  for (const c of map.scoped ?? []) {
+    const f = path.join(root, c.file);
+    if (!fs.existsSync(f)) continue;
+    const n = fs.readFileSync(f, "utf8").split("\n")
+      .filter((l) => l.startsWith(c.item)).length;
+    if (n !== 1) faults.push(`scoped ${c.file} "${c.item}": ${n} lines `
+      + "match, want one");
+    if (!c.why || !c.services?.length) faults.push(`scoped ${c.file} `
+      + `"${c.item}": no reason or no services`);
+  }
+  return faults;
+}
+
 /** Faults of the map itself: [] when sound. Every service has all six
  * segments with an entry, none empty without a reason; no source sits
  * in two segments of a service; every knowledge file is mapped. */
@@ -258,6 +268,7 @@ export function mapFaults(root = REPO) {
   const map = need(root), faults = [];
   const { entries, orphans } = plan(root, map);
   for (const o of orphans) faults.push(`${o}: knowledge file outside the map`);
+  faults.push(...coverageFaults(root, map), ...scopedFaults(root, map));
   const stats = {};
   for (const e of entries) {
     for (const s of e.services) {

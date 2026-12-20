@@ -2,124 +2,124 @@
  "version": 2,
  "segments": {
   "website/rules": {
-   "files": 27,
-   "bytes": 667053
+   "files": 30,
+   "bytes": 737697
   },
   "logo-and-identity/rules": {
-   "files": 26,
-   "bytes": 671138
+   "files": 30,
+   "bytes": 745812
   },
   "social-content/rules": {
-   "files": 25,
-   "bytes": 639678
+   "files": 29,
+   "bytes": 735673
   },
   "seo-geo/rules": {
-   "files": 23,
-   "bytes": 627306
+   "files": 26,
+   "bytes": 696945
   },
   "social-campaigns/rules": {
-   "files": 25,
-   "bytes": 640145
+   "files": 28,
+   "bytes": 710789
   },
   "ugc-photo-video/rules": {
-   "files": 25,
-   "bytes": 639678
+   "files": 28,
+   "bytes": 710789
   },
   "website/studies": {
-   "files": 2380,
-   "bytes": 12923237
+   "files": 2732,
+   "bytes": 14555803
   },
   "logo-and-identity/studies": {
-   "files": 2097,
-   "bytes": 10579602
+   "files": 2233,
+   "bytes": 11106657
   },
   "social-content/studies": {
-   "files": 2342,
-   "bytes": 11739358
+   "files": 2545,
+   "bytes": 12977214
   },
   "social-campaigns/studies": {
-   "files": 2443,
-   "bytes": 12336598
+   "files": 2537,
+   "bytes": 13124657
   },
   "ugc-photo-video/studies": {
-   "files": 708,
-   "bytes": 4205275
+   "files": 974,
+   "bytes": 5493673
   },
   "seo-geo/studies": {
-   "files": 635,
-   "bytes": 3605039
+   "files": 823,
+   "bytes": 4522114
   },
   "website/review-bar": {
-   "files": 219,
-   "bytes": 1223287
+   "files": 238,
+   "bytes": 1273143
   },
   "logo-and-identity/review-bar": {
-   "files": 202,
-   "bytes": 1176032
+   "files": 211,
+   "bytes": 1202215
   },
   "social-content/review-bar": {
-   "files": 224,
-   "bytes": 1233449
+   "files": 237,
+   "bytes": 1268276
   },
   "seo-geo/review-bar": {
-   "files": 205,
-   "bytes": 1194068
+   "files": 214,
+   "bytes": 1219205
   },
   "social-campaigns/review-bar": {
-   "files": 242,
-   "bytes": 1290203
+   "files": 243,
+   "bytes": 1299490
   },
   "ugc-photo-video/review-bar": {
-   "files": 207,
-   "bytes": 1190795
+   "files": 222,
+   "bytes": 1234034
   },
   "website/craft": {
-   "files": 1402,
-   "bytes": 9691974
+   "files": 2016,
+   "bytes": 13355165
   },
   "logo-and-identity/craft": {
-   "files": 1004,
-   "bytes": 6518615
+   "files": 1030,
+   "bytes": 6911623
   },
   "social-content/craft": {
-   "files": 1538,
-   "bytes": 9987786
+   "files": 1992,
+   "bytes": 12904308
   },
   "seo-geo/craft": {
-   "files": 885,
-   "bytes": 6250111
+   "files": 1166,
+   "bytes": 7813153
   },
   "social-campaigns/craft": {
-   "files": 1510,
-   "bytes": 9696084
+   "files": 1986,
+   "bytes": 12987714
   },
   "ugc-photo-video/craft": {
-   "files": 1367,
-   "bytes": 9049801
+   "files": 1678,
+   "bytes": 11151664
   },
   "website/order-steps": {
-   "files": 23,
-   "bytes": 174577
+   "files": 48,
+   "bytes": 327653
   },
   "logo-and-identity/order-steps": {
-   "files": 30,
-   "bytes": 198250
+   "files": 34,
+   "bytes": 212805
   },
   "social-content/order-steps": {
-   "files": 31,
-   "bytes": 207619
+   "files": 46,
+   "bytes": 302662
   },
   "seo-geo/order-steps": {
-   "files": 13,
-   "bytes": 105442
+   "files": 20,
+   "bytes": 128103
   },
   "social-campaigns/order-steps": {
-   "files": 30,
-   "bytes": 200911
+   "files": 43,
+   "bytes": 282180
   },
   "ugc-photo-video/order-steps": {
-   "files": 28,
-   "bytes": 202168
+   "files": 35,
+   "bytes": 227047
   },
   "website/taste": {
    "files": 93,
@@ -10166,6 +10166,15 @@
      5758
     ]
    },
+   "ledger": {
+    "rules-in-force.md": [
+     "Rules in force: the owner's ledger, one line each",
+     "Generated from LEDGER.md by tools/build-pool.mj...",
+     "6cefdc736770ef3b",
+     "rules",
+     65841
+    ]
+   },
    "references": {
     "owner-concepts": {
      "gemini-five.md": [
@@ -10739,7 +10748,7 @@
      "App design language",
      "The look and feel of the MubinFlow - Marketing...",
      "11573d3a8680195d",
-     "rules",
+     "studies",
      4030
     ],
     "automated-review.md": [
@@ -11145,12 +11154,33 @@
      "Source material: the owner's two video sheets (...",
      "Material for w-motion-notes and the later w-vid...",
      "359f4db5ff943f2a",
-     "rules",
+     "studies",
      3563
     ]
    }
   },
   "org": {
+   "cd-rubric.json": [
+    "cd-rubric.json",
+    "\"The creative director's rubric (LEDGER 4oh)....",
+    "802785fb3e5673ee",
+    "review-bar",
+    2769
+   ],
+   "copy-gate.json": [
+    "copy-gate.json",
+    "\"stopWords\": [\"a\", \"an\", \"the\", \"of\",...",
+    "aa7086ae23dddaa0",
+    "rules",
+    1865
+   ],
+   "gen-models.json": [
+    "gen-models.json",
+    "\"note\": \"The only picture and video models (...",
+    "5585d06ed23eb1cf",
+    "rules",
+    5035
+   ],
    "mistakes-of-agents.json": [
     "mistakes-of-agents.json",
     "\"Every mistake an agent makes is fixed in code...",
@@ -11158,12 +11188,26 @@
     "rules",
     22827
    ],
+   "pre-make.json": [
+    "pre-make.json",
+    "\"The pre-make gate (LEDGER 4tp, 4tr). Every ma...",
+    "ba8abc39b7a8c463",
+    "rules",
+    1933
+   ],
    "product-names.json": [
     "product-names.json",
     "\"ledger\": [\"4sv\", \"4sw\"],",
     "ac160b48924592e1",
     "rules",
     1079
+   ],
+   "service-scope.json": [
+    "service-scope.json",
+    "\"note\": \"Every priced service is costed at f...",
+    "1fb8def2afee478b",
+    "order-steps",
+    2596
    ]
   },
   "skills": {
@@ -22331,7 +22375,7 @@
       "Icons, shadows, radii and borders",
       "Use when choosing icon sizes and stroke, elevat...",
       "338c58a527813626",
-      "order-steps",
+      "craft",
       4913
      ],
      "modals-and-states.md": [
