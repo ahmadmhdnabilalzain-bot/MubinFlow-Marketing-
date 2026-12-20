@@ -124,7 +124,8 @@ test('4px: the council packet gets the order context, the study '
     + '\n\nS4 four.\n\nS5 five.'), version: 1 } };
   const i = await councilInput(o, { screens: put('s.json', { screens: [],
     screenOf: {} }), 'old-copy': put('oc.md', 'Old.') });
-  assert.equal(i.orderContext, orderContext(o, { rework: false }));
+  assert.ok(i.orderContext.endsWith(orderContext(o, { rework: false })),
+    'the leaders\' standard first, then the order context, whole');
   assert.ok(i.orderContext.includes('Amendment 1'));
   assert.doesNotMatch(contextParts(o, { rework: true }).study,
     /blue banner/);
