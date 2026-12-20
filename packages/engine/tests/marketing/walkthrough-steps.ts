@@ -1,7 +1,7 @@
 import { marketingApprovalRequired } from "../../src/marketing/common";
-import { applyMove } from "./helpers";
 import type { MarketingCatalogueEntry, MarketingLifecycleRow }
   from "../../src/marketing/common";
+import { marketingApplyMove } from "../../src/marketing/status";
 import type { MarketingMove, MarketingMoveFacts }
   from "../../src/marketing/status";
 import type { MarketingStep } from "../../src/marketing/lifecycle";
@@ -27,7 +27,10 @@ export function releaseMove(
   date: string,
   level: 0 | 1 | 2,
 ): MarketingMove {
-  const base = { kind: "release" as const, by: PERSON, date, level };
+  // 4qp: a row an agent seat releases is released by that seat
+  const by = r.releasedBy === "agent" && r.releaseSeat !== undefined
+    ? r.releaseSeat : PERSON;
+  const base = { kind: "release" as const, by, date, level };
   return carries(e, r) ? { ...base, clientApproval: clientWords(date) } : base;
 }
 
@@ -71,7 +74,7 @@ export function applyOrStop(
   move: MarketingMove,
   facts: MarketingMoveFacts,
 ): Doc {
-  const r = applyMove(doc.envelope, move, facts);
+  const r = marketingApplyMove(doc.envelope, move, facts);
   if (!r.ok) {
     throw new WalkRefusal(doc.envelope.artifact, move.kind, r.code,
       r.message);

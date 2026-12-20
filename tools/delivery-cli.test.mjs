@@ -60,7 +60,11 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
   const none = run(['hosting', order, put('h1.json',
     { host: 'none-yet', registrar: '', dnsHolder: 'unknown' })]);
   assert.match(none, /RECORDED hosting none-yet/);
-  assert.match(none, /STEP We deliver your finished website as a zip file/);
+  // 4rz, 4qt: no host or domain is chosen or sold by us; the client is
+  // pointed to the guides in the zip.
+  assert.match(none, /STEP Your zip holds a guide folder: open guide\/index/);
+  assert.match(none, /GUIDE guide\/index\.html in the zip/);
+  assert.doesNotMatch(none, /Pick a registrar|we host|buy from us/i);
   assert.match(run(['hosting', order, put('h2.json', { host: 'cloudflare',
     registrar: 'Cloudflare', dnsHolder: 'cloudflare' })]),
   /REFUSED name the domain/);
@@ -68,7 +72,9 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
   assert.match(run(['hosting', order, put('h3.json', { host: 'cloudflare',
     registrar: 'Cloudflare', domain: 'mubinflow.example',
     dnsHolder: 'cloudflare' })]),
-  /RECORDED hosting cloudflare\nNEXT no guide yet: give --ip and --cname/);
+  new RegExp('RECORDED hosting cloudflare\\nGUIDE guide/cloudflare\\.html '
+    + 'in the zip[^\\n]*\\nNEXT to fill the provider guide[^\\n]*'
+    + '--ip and --cname'));
   assert.doesNotMatch(run(['launch', order]), /no hosting|no domain/);
 });
 

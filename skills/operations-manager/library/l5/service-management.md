@@ -84,7 +84,7 @@ Request types for a package (starting set):
 - access (add or remove a user, ad account): see
   [access management](../../frameworks/access-management.md)
 - change to scope (a new channel): goes to a new order
-  ([scope and new orders](../../playbooks/scope-and-change-orders.md))
+  ([scope and new orders](../../playbooks/scope-and-new-orders.md))
 - incident (live error): severity rules, always first
 
 Clock rules: the clock starts when a complete request reaches the

@@ -18,8 +18,8 @@ import {
   MARKETING_ADJUSTMENT_ROUNDS,
 } from "./job-adjust";
 import {
-  marketingChangeOrderOpen, MARKETING_OUTSIDE_ORDER,
-} from "./job-change-order";
+  marketingRequestRoutingOpen, MARKETING_OUTSIDE_ORDER,
+} from "./job-request-routing";
 import { marketingAdjustmentAsked } from "./job-delivery";
 import { marketingChatClean } from "./intake-chat-fields";
 
@@ -56,7 +56,7 @@ export type MarketingAdjustChatDeps = { ports: Ports;
   /** The delivered items of the build a point may name. */
   delivered?: readonly string[] };
 type Answer = MarketingAnswer<{ say: string; round?: number;
-  changeOrder?: number }, string>;
+  requestRouting?: number }, string>;
 
 /** The parts of a website a change may name, unless the host gives the
  * build's own. */
@@ -67,11 +67,11 @@ export const MARKETING_WEBSITE_PARTS = ["website", "header", "footer",
 
 const MAX_REQUEST = 600;
 
-type Route = { route: "revision" | "change-order"; reason?: string };
+type Route = { route: "revision" | "request-routing"; reason?: string };
 
 /** The code's judgement of one turn: why it is refused, or the route
  * its request takes (LEDGER 4ea): the one free revision when the
- * feedback is clear and workable, else a paid change order. */
+ * feedback is clear and workable, else a paid new order. */
 function judge(t: MarketingAdjustAgentTurn, pending: string | undefined,
   delivered: readonly string[], left: number): string | Route | null {
   const say = marketingChatClean(t.say, 4000);
@@ -95,7 +95,7 @@ function judge(t: MarketingAdjustAgentTurn, pending: string | undefined,
     if (c.verdict === "no-round") return "the rounds are used: take no "
       + "request";
     return c.verdict === "start" ? { route: "revision" }
-      : { route: "change-order", reason: "not a revision" };
+      : { route: "request-routing", reason: "not a revision" };
   }
   if (t.confirmed === true && !pending) {
     return "nothing was said back to be confirmed";
@@ -187,16 +187,16 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
       turns: [...st.turns, { from: "agent", text: say, at }] };
     delete (next as { notice?: string }).notice;
     let round: number | undefined;
-    let changeOrder: number | undefined;
+    let requestRouting: number | undefined;
     const env = { store, now: () => at };
     if (t.confirmed === true && st.pending) {
-      if (st.pending.route === "change-order") {
-        const r = await marketingChangeOrderOpen(env, by, {
+      if (st.pending.route === "request-routing") {
+        const r = await marketingRequestRoutingOpen(env, by, {
           client: st.client, job: st.jobNumber,
           request: st.pending.request, reason: st.pending.reason
             === "not a revision" ? "not-a-revision" : "second-adjustment" });
         if (!r.ok) return r;
-        changeOrder = r.n;
+        requestRouting = r.n;
         next = { ...next, turns: [...next.turns, { from: "agent",
           text: marketingClientBoth(MARKETING_OUTSIDE_ORDER),
           at }] };
@@ -220,7 +220,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     }
     const w = await save(next, version);
     return w ?? marketingOk({ say, ...(round ? { round } : {}),
-      ...(changeOrder ? { changeOrder } : {}) });
+      ...(requestRouting ? { requestRouting } : {}) });
   }
 
   return { reply,

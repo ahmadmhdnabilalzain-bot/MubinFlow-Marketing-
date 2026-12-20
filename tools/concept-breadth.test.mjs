@@ -178,6 +178,8 @@ const GOOD = 'lab/w-claude-only/fixtures/review.md';
 const order = { approvals: [{ kind: 'approval', artifact:
   'website-concept', seat: 'creative-director' }],
   signed: CHAIN, orderVersion: 1, job: 'client',
+  // LEDGER 4re: concept steps are asked on a paid order
+  orderId: 'o-1', payments: [{ order: 'o-1', paid: true }],
   sector: 'food-drink',
   businessRead: { file: 'b.md', version: 1, writtenBy: 'strategist',
     signedBy: 'creative-director' } };

@@ -7956,3 +7956,170 @@ The owner's words are in
   phone and desktop) finds no breach. The lead reports a rule done to
   the owner only after all four, with the run filed; anything short
   of that is reported as not done, with the gap named.
+- **4sj** (2026-12-20) Owner, on testing on real phones (4sh item
+  180): "for phone test we will find a tool online later". Rule: no
+  paid device cloud for now; our checks run WebKit and mobile Chromium
+  with real device profiles, and every report names the real-phone
+  gap until the owner picks a tool.
+- **4sk** (2026-12-20) Owner: "you have to make sure the wiring in the
+  app is done correctly. so you wont tell me later that an agent made
+  a mistake because he couldn't access the knowledge or rules, or he
+  didnt use them or any excuse". Rule: every model call any agent
+  makes in the product goes through one door that assembles its
+  knowledge packs and the rules (4sd-4sh and every rule bound to its
+  role) and refuses the call if any is missing; each call records
+  which packs and rule versions it carried; a check fails if any call
+  site bypasses the door; each output is judged against the rules it
+  carried, and a breach sends it back before anyone sees it. "The
+  agent did not have or did not use the rule" is never an accepted
+  cause: if it happens, the wiring is the fault and is fixed with a
+  test.
+- **4sl** (2026-12-20) Owner: "you have seen the rivals i shared for
+  every service earlier? you understand that we have to beat them in
+  every aspect?" Rule: none of the five launch services (4rw) goes
+  live until it beats every rival filed for it (org/brand-rivals,
+  design-rivals with 4iq showcases and the Lovable, Figma and Wix bar
+  of 4ip, seo-rivals, social-rivals) on every aspect a client meets:
+  the work itself in a blind side-by-side on the same brief, speed to
+  first concepts, the app and ordering experience, Arabic as well as
+  English, revisions and support, delivery and hand-over, and price
+  once the price list is set (4ro). Each comparison is filed with its
+  sources; a single loss on any aspect blocks that service's launch
+  and is reported to the owner with the fix.
+- **4sm** (2026-12-20) Owner: "we will lift the judging once you
+  confirm that everything is built, tested, wiring is perfect, no
+  bugs, all test passed and merged". Rule: the judging hold (4oj,
+  4ok) stays until the lead reports all of that to the owner and the
+  owner lifts it. Until then every judge and comparison (machine-made
+  check, rival side-by-side 4sl, concept blind judge, Arabic gate) is
+  built and tested on fixtures to "ready to judge" and not run with a
+  paid model. The hold covers judging only: seats doing their work
+  (support replies, drafting, making) still run under 4kg caps.
+- **4sn** (2026-12-20) Owner, the most important part of 4sl: "there
+  isnt a thing that they can do and we cant". Rule: for each launch
+  service, every capability each filed rival offers (read from their
+  public pages, with the source) is listed and matched to ours; a
+  capability we lack blocks that service's launch until built and
+  proven, and is reported to the owner. Open with the owner: where a
+  rival's capability is one the owner has ruled out (selling domains
+  or hosting 4rz, UGC, photography and influencers later 4rw, markets
+  outside the UAE 4fq), the lead recommends those stay as owner
+  exceptions, listed by name.
+- **4so** (2026-12-20) Owner, on the exceptions to 4sn: "for domains
+  and market outside UAE i am fine as i have no plans for those. for
+  ugc and shoots, we will [need] time to register enough people thats
+  why i simply cant launch them at the same time". Rule: the only
+  exceptions to 4sn are selling domains or hosting (4rz), markets
+  outside the UAE (4fq), and UGC, influencer and photo or video
+  shoots until enough talent is registered (4rw). Everything else a
+  filed rival can do, each launch service must do too, and better.
+- **4sp** (2026-12-20) Owner, on the mubinflow.ae read-back: "we
+  serve all size. small, mid and big companies." Rule: MubinFlow's
+  audience is UAE businesses of every size, small, mid-sized and
+  large; no page, brief or pack for our own brand narrows it to small
+  or mid-sized. The site order takes this as amendment 3 through the
+  order's own amendment path, and the read-back is made again for the
+  owner's typed confirm.
+- **4sq** (2026-12-20) Owner, on 4sl and 4sn: "you see the quality
+  that horizonx.so can generate? we have to beat that. thats what i
+  meant. the same applies to everything else except what i confirmed
+  is excluded"; "for you not to miss a thing, you will need to
+  generate gaps list and start filling them otherwise you cant confirm
+  to me"; "you can raise the bar to 30 sub sessions". Rule: the bar
+  for each service is the best output of its strongest rival, studied
+  piece by piece (for websites, horizonx.so and the 4iq showcases).
+  A filed gap list (org/rival-gaps.json: rival, service, aspect or
+  capability, their best example with source, ours, gap, owner unit,
+  status) is kept and worked down; the lead cannot report "we beat
+  them" while any row is open. Up to 30 sub-sessions may run at once
+  (replaces 20 in 4fn).
+- **4sr** (2026-12-20) Owner, as client zero, on the mubinflow.ae
+  read-back with amendment 3: "its correct and feel free to upgrade
+  it". Rule: the read-back is confirmed with those words; our writers
+  and the concept council may raise the copy and ideas above the
+  summary, within its facts and every rule; no fact changes.
+- **4ss** (2026-12-20) Owner showed two designs (an app screen set and
+  a business-kit company profile) that broke 4sd-4sh and asked why.
+  Cause found by the lead: the rules reached the workers as briefs
+  before they reached the code; the rules module, the code checker
+  and the door binding for 4se-4sh were not yet merged, so nothing
+  stopped a breach, and the lead's own review did not catch them
+  first. Rule: no screen, page, document or picture is shown to the
+  owner or a client until the code checker passes on it, the agent
+  door shows it carried every bound rule, and the lead has reviewed
+  it against the full list; work made before a rule was added is
+  re-checked against it.
+- **4st** (2026-12-20) Owner, after the two failing designs: "i dont
+  want similar issues to pop up later. i said dont consider something
+  is done unless its proven". Rule: no unit, rule, screen, page,
+  document or picture is called done, accepted, merged as done or
+  shown, in HANDOVER, a report to the owner or any status file,
+  unless an acceptance record names its proofs and a code gate
+  passes on it: every check command with its filed output from the
+  same day, the live run output (4kg), the rules checker pass and
+  the door trace for anything visual (4ss), the lead's review line,
+  and every known gap listed. A record with an open gap reads
+  "not done". A worker's "done" is a claim until then. Work already
+  called done without such a record is re-proved or re-opened.
+- **4su** (2026-12-20) Owner: "its not just who makes the design.
+  everyone involved need to have the same guidelines and brief".
+  Rule: every agent that touches an order (intake, strategy, writing,
+  pictures, design, build, review, approval, judging, account and
+  support seats) carries the same full rule set (4sd-4st, the whole
+  standard, not a per-role slice) and the same signed brief with its
+  amendments. The agent door attaches both to every call on an order
+  and refuses the call if either is missing or stale; the trace logs
+  the rules version and the brief hash; a test fails if two calls on
+  one order show different rules versions or brief hashes.
+- **4sv** (2026-12-20) Owner, on the mubinflow.ae read-back: "summary
+  is fine, just make sure all apps are labeled this way: mubinflow -
+  insurance brookers, mubinflow - marketing, mubinflow - Event
+  Management, mubinflow - project Management ... and so on". Rule:
+  every product is named "MubinFlow - <Product>" in every client-
+  and public-facing text, in both languages (the name stays in Latin
+  letters in Arabic): MubinFlow - Insurance Brokers, MubinFlow -
+  Marketing, MubinFlow - Projects Management, MubinFlow - Legal,
+  MubinFlow - F&B, MubinFlow - Event Management, MubinFlow -
+  Facilities Management, MubinFlow - Factories. The lead keeps the
+  official wordmark case "MubinFlow", the spelling "Brokers" and the
+  names as filed in amendment 1. No other form ("MubinFlow for ...",
+  "MubinFlow Marketing") appears in such text; a check fails on one.
+  Filed on the mubinflow.ae order as an amendment; the owner's own
+  confirm of the corrected summary still comes through the client
+  path (4ss, the relay refusal).
+  Owner, on why: "because they all share the same logo. the
+  extension after the dash is difference". So every product uses the
+  one official MubinFlow logo; no product gets its own mark, colour
+  variant or icon in place of it. A product lockup is that logo with
+  " - <Product>" after it; only the suffix differs.
+- **4sw** (2026-12-20) Owner: "all those apps will be tailored
+  systems that will be sold for related companies. only the marketing
+  app is what lives on our website. the rest are directed to contact
+  page for demo booking or any inquiry". Rule: MubinFlow - Marketing
+  is the only product a visitor uses on our site (sign up and order
+  there once it launches; until launch its Start opens Contact with
+  Marketing preselected). Every other product (Insurance Brokers and
+  the six coming) is a tailored system sold to companies in its
+  sector: its page and card offer no sign-up, price or self-serve
+  start, only Contact for a demo booking or an inquiry, with the
+  product preselected. Filed on the mubinflow.ae order as an
+  amendment with 4sv.
+- **4sx** (2026-12-20) Owner: "marketing app should launch soon so
+  keep it "live" and its linked to the app you are building now".
+  Rule: on mubinflow.ae, MubinFlow - Marketing shows as Live, and its
+  Start links to the MubinFlow - Marketing client app built in this
+  repo (sign-in and start), not to Contact. Replaces the "until
+  launch, Start opens Contact" part of 4sw and the read-back line
+  "The Marketing app is not live". A check fails if the site marks
+  Marketing as not live or points its Start anywhere but the app.
+- **4sy** (2026-12-20) Owner: "make sure the workflow has no gaps
+  cause i am expecting 0 bugs". Rule: every service's journey (sign-up,
+  service chat, brief and read-back, payment, concepts, pick, making,
+  approval, previews, revision, delivery, after-sale and support, and
+  the owner's dashboard) is mapped step by step in a filed workflow
+  gap list: each step names its code, its test, its live run and its
+  owner unit. One end-to-end journey test per launch service runs the
+  real flow from sign-up to delivery in EN and AR. The lead reports
+  "no gaps" only when the list has no open row, the full
+  `npm run check` and every package suite are green with zero
+  failures and zero unexplained skips, and the done gate passes.

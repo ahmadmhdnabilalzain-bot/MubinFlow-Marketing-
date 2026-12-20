@@ -8,7 +8,8 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { chromium, signInAs, startApp } from "../tests/e2e/kit";
 import { jobWorld, CLIENT } from "../tests/job-world";
-import { payOrder, seedPreviews } from "../tests/concept-seed";
+import { payOrder, seedConceptDoc, seedPreviews } from
+  "../tests/concept-seed";
 import { seedBrief } from "../tests/brief-seed";
 
 const ROOT = path.resolve(import.meta.dirname, "../../..");
@@ -19,6 +20,7 @@ const SIZES = { phone: [360, 800], desktop: [1280, 900] } as const;
 const w = await jobWorld();
 await seedPreviews(w.kit, w.job);
 await seedBrief(w.kit, w.orderId);
+await seedConceptDoc(w.kit, w.job);
 await payOrder(w.kit, w.orderId);
 const folder = process.env["MARKETING_RUN_FOLDER"]!;
 say(`SEEDED client=${CLIENT} order=${w.orderId} job=${w.job}`);

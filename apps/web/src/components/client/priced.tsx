@@ -42,11 +42,6 @@ export async function PricedLines({ s }: { s: Sums }) {
       </li>)}
     </ul>
     <dl className="app-t-small mt-2 grid grid-cols-[1fr_auto] gap-x-3 gap-y-1">
-      {s.vatFils > 0 ? <>
-        <dt>{t("net")}</dt>
-        <dd dir="ltr">{m(s.netFils)}</dd>
-        <dt>{t("vat")}</dt>
-        <dd dir="ltr" data-testid="vat">{m(s.vatFils)}</dd></> : null}
       {credit > 0 ? <><dt>{t("credit")}</dt>
         <dd dir="ltr">−{m(credit)}</dd></> : null}
       <dt className="font-semibold text-app-ink">{t("total")}</dt>

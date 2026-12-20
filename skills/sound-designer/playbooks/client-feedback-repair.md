@@ -90,8 +90,8 @@ the class sets who pays.
   measured delivered value, the target and the gap (LU or dB).
 - **b. Clear, workable feedback inside the brief:** the two rounds, on the
   agency, with no line for it on the quote (4gg).
-- **c. A new direction, a second pass or a second version:** a new order, paid
-  first (4qr, 4ml).
+- **c. A new direction after the pick, or a third pass:** refused plainly (4qr,
+  4rk).
 - **d. A real-world licence:** charged as stated, at the licence's own
   price, not cost times a number.
 - **e. A refund or a stop:** no refund (4qr); name it as a risk to the

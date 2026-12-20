@@ -28,8 +28,5 @@ export const finished = (): Words => marketingClientLine("order.finished");
 
 
 /** The client picked; the five minutes to change it run until then. */
-export const locking = (until: string): Words => ({
-  en: "You picked your concept. You can change it for five minutes "
-    + `(until ${until.slice(11, 16)} UTC); then we start building.`,
-  ar: "اخترت تصميمك. يمكنك تغييره خلال خمس دقائق "
-    + `(حتى ${until.slice(11, 16)} بالتوقيت العالمي)، ثم نبدأ البناء.` });
+export const locking = (until: string): Words =>
+  marketingClientLine("order.pick-locked", { time: until.slice(11, 16) });

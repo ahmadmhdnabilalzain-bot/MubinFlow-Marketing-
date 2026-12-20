@@ -47,12 +47,11 @@ test('4rb: a read with no Ambition section is refused', () => {
   assert.match(ambitionOf(GOOD), /every UAE sector/);
 });
 
-test('4rb: the real mubinflow.ae business read fails today: no Ambition',
-  () => {
-    const t = fs.readFileSync(`${REAL}business-read.md`, 'utf8');
-    const f = readAmbitionFaults(t);
-    assert.ok(f.some((x) => /no Ambition section/.test(x)), f.join('\n'));
-  });
+test('4rb: the real mubinflow.ae business read, remade, passes', () => {
+  const t = fs.readFileSync(`${REAL}business-read.md`, 'utf8');
+  assert.match(ambitionOf(t), /massive, multi-sector/);
+  assert.deepEqual(readAmbitionFaults(t), []);
+});
 
 test('4rb: statements that are mostly guardrails are refused', () => {
   const g = 'Ambition: the best business system in the region, led by '

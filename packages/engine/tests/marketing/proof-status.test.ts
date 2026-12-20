@@ -1,15 +1,15 @@
 import { marketingLifecycleRow } from "../../src/marketing/common";
-import { applyMove } from "./helpers";
 import { afterAll, describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { z } from "zod";
 import { MarketingAgentId, marketingArtifact } from "@payroll/contract";
+import { marketingApplyMove } from "../../src/marketing/status";
 import type {
   MarketingMove,
   MarketingMoveFacts,
 } from "../../src/marketing/status";
 import {
-  approvalOf, DAY0, entries, envelope, releasable, TODAY,
+  approvalOf, DAY0, entries, envelope, releasable, releaserOf, TODAY,
 } from "./helpers";
 import type { Entry } from "./helpers";
 
@@ -94,7 +94,7 @@ describe.each(entries.map((e) => [e.id, e] as const))("%s", (_id, e) => {
       (facts, moves) => {
         let env = envelope(e);
         for (const m of moves) {
-          const r = applyMove(env, m, facts);
+          const r = marketingApplyMove(env, m, facts);
           if (!r.ok) continue;
           env = r.envelope;
           const doc = { envelope: env, body: null };
@@ -143,12 +143,12 @@ describe("the walk to release", () => {
         proof: "P" });
     }
     const own = e.signOff === null && approvalOf(e.id) !== "none";
-    moves.push({ kind: "release", by: "Layla", date: D, level: 1,
+    moves.push({ kind: "release", by: releaserOf(e), date: D, level: 1,
       ...(own ? { clientApproval: { name: "F", role: "R", date: D,
         proof: "P" } } : {}) });
     let env = envelope(e);
     for (const m of moves) {
-      const r = applyMove(env, m, f);
+      const r = marketingApplyMove(env, m, f);
       if (!r.ok) return r.code;
       env = r.envelope;
     }

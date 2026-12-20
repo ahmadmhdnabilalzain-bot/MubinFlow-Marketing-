@@ -118,7 +118,7 @@
       ],
       "about": "Money and scope: costs, budget, change of scope.",
       "artifacts": [
-        "budget-allocation", "change-order", "cost-model", "win-plan",
+        "budget-allocation", "request-routing", "cost-model", "win-plan",
         "agency-recommendation", "effectiveness-case", "account-plan"
       ]
     },

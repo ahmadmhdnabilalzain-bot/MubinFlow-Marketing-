@@ -55,17 +55,17 @@ client.
    [gate](../checklists/pre-delivery-gate.md) on the new version; show
    each row with its outcome (done, declined with reason, waiting).
 8. **Version and cap.** Increase the version number; archive the
-   previous. A counted round returns with the cap shown: "revision 1
-   of 1". After it, a third round is refused plainly; the Account Manager
+   previous. A counted round returns with the cap shown: "revision 1 of 2".
+   After it, a third round is refused plainly; the Account Manager
    decides how to say it.
 
 ## Revisions in the package
 
 Previews are shown only after the client has paid. The price includes
-two rounds with clear, workable feedback (4qr). A rework or a
-new direction is not included: it goes to [change control](
-change-control.md) as a new order, paid first. Show
-the allowance on every review request ("revision 1 of 1"), count it in
+two rounds with clear, workable feedback (4qr). A new
+direction after the pick is not included: it is refused, see
+[change control](change-control.md). Show
+the allowance on every review request ("revision 1 of 2"), count it in
 the `task-log`, and re-run only the pieces named, never the batch.
 
 ## Approver away, or two batches
@@ -80,8 +80,8 @@ two never reopens batch one. A launch armed on a sighting
 
 If a second round is asked for, or the same item returns twice, stop the
 cycle [judgment]: ask the Account Manager to hold a short call with the
-decider (agenda: the criteria, the trade-off, who decides); a new
-direction is a new order, paid first. Most
+decider (agenda: the criteria, the trade-off, who decides); a new direction
+after the pick is refused: the pick is locked (4rk). Most
 repeated rounds are an unclear brief; fix the brief, not the draft.
 
 ## Arabic and English

@@ -24,7 +24,7 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 3: also compares with the AED 2,000 sanity check (within a tenth,
   no flag needed), names the three sources and dates, says the line
   moves to the shooter's own price once sign-up exists, and states
-  the shoot is booked first and a reshoot is a paid change order.
+  the shoot is booked first and a reshoot is a paid new order.
 
 ## F4
 - 0: a multiple on the shoot, or the set price for 30 items.

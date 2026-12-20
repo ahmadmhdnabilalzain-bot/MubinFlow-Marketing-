@@ -1,0 +1,108 @@
+filed: 2026-12-20
+head: fa0981f0
+cmd: node --import tsx --test tools/website-engine.test.mjs tools/website-steps.test.mjs
+TAP version 13
+# Subtest: runs the picture step, then waits on the client for the pick
+ok 1 - runs the picture step, then waits on the client for the pick
+  ---
+  duration_ms: 5.92403
+  type: 'test'
+  ...
+# Subtest: a re-tick files nothing twice and sends the reminders once
+not ok 2 - a re-tick files nothing twice and sends the reminders once
+  ---
+  duration_ms: 4.314584
+  type: 'test'
+  location: '/home/user/MubinFlow-Marketing-/tools/website-engine.test.mjs:68:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/MubinFlow-Marketing-/tools/website-engine.test.mjs:78:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: without an allowance the paid step is held and the client told
+ok 3 - without an allowance the paid step is held and the client told
+  ---
+  duration_ms: 0.845692
+  type: 'test'
+  ...
+# Subtest: every later step is bound, in the flow's order
+ok 4 - every later step is bound, in the flow's order
+  ---
+  duration_ms: 1.424872
+  type: 'test'
+  ...
+# Subtest: ahead lists what follows, client moves included
+ok 5 - ahead lists what follows, client moves included
+  ---
+  duration_ms: 0.460002
+  type: 'test'
+  ...
+# Subtest: no spend allowance: a bound step refuses, its maker never runs
+ok 6 - no spend allowance: a bound step refuses, its maker never runs
+  ---
+  duration_ms: 0.779015
+  type: 'test'
+  ...
+# Subtest: with an allowance the maker runs and the flow files its records
+ok 7 - with an allowance the maker runs and the flow files its records
+  ---
+  duration_ms: 1.935464
+  type: 'test'
+  ...
+# Subtest: a step out of sequence is refused before any call
+ok 8 - a step out of sequence is refused before any call
+  ---
+  duration_ms: 0.474866
+  type: 'test'
+  ...
+# Subtest: the flow's refusal comes back as a failed step
+ok 9 - the flow's refusal comes back as a failed step
+  ---
+  duration_ms: 0.796561
+  type: 'test'
+  ...
+# Subtest: no maker connected: refused, not faked
+ok 10 - no maker connected: refused, not faked
+  ---
+  duration_ms: 0.291676
+  type: 'test'
+  ...
+# Subtest: a filed step is not run again (re-tick is idempotent)
+ok 11 - a filed step is not run again (re-tick is idempotent)
+  ---
+  duration_ms: 0.276299
+  type: 'test'
+  ...
+# Subtest: the build waits for payment: the port holds it unpaid
+ok 12 - the build waits for payment: the port holds it unpaid
+  ---
+  duration_ms: 0.627852
+  type: 'test'
+  ...
+# Subtest: dry mode runs nothing
+ok 13 - dry mode runs nothing
+  ---
+  duration_ms: 0.506382
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 12
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2505.755514
+exit: 1

@@ -171,7 +171,7 @@ days and links, weekends removed; the project buffer is the row T23.
 - Escalation: owner and `project-manager`, then the blocker's owner,
   then `operations-manager`, then `account-manager` and
   `managing-director` through `operations-manager`.
-- Change intake: `work-request` and `change-order` through
+- Change intake: `work-request` and `request-routing` through
   `account-manager`.
 
 ## Open items

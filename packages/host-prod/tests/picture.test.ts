@@ -10,7 +10,7 @@ import {
   marketingTodoOf,
 } from "@payroll/marketing/marketing";
 import { measureFile } from "@payroll/marketing-delivery-profiles";
-import { COMPOSITION } from "../../media-studio/tests/kit";
+import { COMPOSITION, skipReason } from "../../media-studio/tests/kit";
 import { document } from "../../marketing/tests/marketing/services/people-kit";
 import { workRound } from "@payroll/marketing-queue";
 import { freshDb, host } from "./kit";
@@ -89,7 +89,9 @@ async function designer(h: H, key: string) {
 }
 
 describe("film_finish export-picture on the built host", () => {
-  it("makes a file for each slot's platform and the posts wait",
+  // needs the studio assets (`pnpm assets` in packages/studio)
+  it.skipIf(skipReason() !== null)(
+    "makes a file for each slot's platform and the posts wait",
     async () => {
       const h = await host(await freshDb(), { shotDeps: { gateOpen: () => true,
         brief: () => "brief-1" } });

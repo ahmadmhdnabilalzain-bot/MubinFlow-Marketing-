@@ -32,7 +32,7 @@
       "cadence": "monthly",
       "clientApproval": "none",
       "release": false,
-      "feeds": ["agency-scorecard", "change-order"]
+      "feeds": ["agency-scorecard", "request-routing"]
     },
     "agency-scorecard": {
       "needs": [

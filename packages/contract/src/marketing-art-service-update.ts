@@ -39,7 +39,7 @@ export const MarketingServiceUpdateBody = z.strictObject({
     used: z.number().int().min(0).max(1),
     left: z.number().int().min(0).max(1),
   }),
-  changeOrdersOpen: z.number().int().min(0).max(20),
+  requestRoutingOpen: z.number().int().min(0).max(20),
 }).superRefine((b, ctx) => {
   if (b.rounds.used + b.rounds.left !== 1) {
     ctx.addIssue({ code: "custom", path: ["rounds", "left"],
@@ -62,7 +62,7 @@ export const MARKETING_SERVICE_UPDATE_SECTIONS = {
   "Needed from you": "neededFromClient",
   "Approvals waiting": "approvalsWaiting",
   "Rounds": "rounds",
-  "New orders": "changeOrdersOpen",
+  "New orders": "requestRoutingOpen",
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */

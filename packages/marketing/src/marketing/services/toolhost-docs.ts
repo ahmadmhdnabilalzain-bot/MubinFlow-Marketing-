@@ -68,7 +68,8 @@ export async function marketingToolReview(env: MarketingToolEnv,
 /** `signoff_decide`: the signer's or approver's pass or return. */
 export async function marketingToolDecide(env: MarketingToolEnv,
   i: MarketingSignoffDecideInput): Promise<MarketingToolAnswer> {
-  const kinds = i.kind === "sign-off" ? ["sign-off"] : ["approve"];
+  const kinds = i.kind === "sign-off" ? ["sign-off"]
+    : i.kind === "release" ? ["release"] : ["approve"];
   const early = stepDoor(env, i.client, i.ref, kinds);
   if (early) return early;
   const now = await env.ports.clock.localDate();
@@ -82,6 +83,7 @@ export async function marketingToolDecide(env: MarketingToolEnv,
     return marketingToolNo("bad-input", `the open item for ${undated.point}`
       + " needs an owner and a date");
   }
+  if (i.kind === "release") return seatRelease(env, i, now.date);
   const move = i.decision === "return"
     ? { kind: "return" as const, by, date: now.date,
       items: i.openItems.map((o) => o.item) }
@@ -102,4 +104,17 @@ export async function marketingToolDecide(env: MarketingToolEnv,
   await marketingLessonOnSignoff(env, i);
   const up = await marketingThirdReturn(env, i);
   return up ?? marketingOk({ output: { status: r.status } });
+}
+
+/** LEDGER 4qp: a document whose row names a releasing seat is released
+ * by that seat's agent, never by a person of ours. */
+async function seatRelease(env: MarketingToolEnv,
+  i: MarketingSignoffDecideInput, date: string):
+  Promise<MarketingToolAnswer> {
+  const sw = await env.ports.store.get(i.client, "switch", i.client);
+  if (!sw.ok) return marketingToolNo("facts-unreadable", "no switch");
+  const r = await marketingMoveStored(env, i.ref, { kind: "release",
+    by: env.run.agent, date, level: sw.record.level });
+  return r.ok ? marketingOk({ output: { status: r.status } })
+    : refusal(r.code, r.message);
 }

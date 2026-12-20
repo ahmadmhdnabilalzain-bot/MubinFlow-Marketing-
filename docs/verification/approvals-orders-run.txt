@@ -36,9 +36,9 @@ SIGNED-OFF qa-report by operations-manager
 FILED approval seo-audit by performance-lead (approve)
 SIGNED-OFF seo-audit by performance-lead
 
-== money-scope: change-order (seat managing-director)
-FILED approval change-order by managing-director (approve)
-SIGNED-OFF change-order by managing-director
+== money-scope: request-routing (seat managing-director)
+FILED approval request-routing by managing-director (approve)
+SIGNED-OFF request-routing by managing-director
 
 == governance: sop (seat managing-director)
 FILED approval sop by managing-director (approve)

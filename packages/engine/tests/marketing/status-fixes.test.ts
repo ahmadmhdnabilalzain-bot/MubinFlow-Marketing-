@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { applyMove } from "./helpers";
 import {
+  marketingApplyMove,
   marketingFactsAgree,
 } from "../../src/marketing/status";
 import type { MarketingMove } from "../../src/marketing/status";
 import {
-  approvalOf, approver, clientOwned, coveringKind, entries, envelope, facts,
+  approvalOf, approver, asReleaser, clientReleased, clientOwned,
+  ownApproval, coveringKind, entries, envelope, facts,
   noSigner,
   plain, reviewed, signer, unlessStanding, unreleasable, usedAsIs,
   withApprover,
@@ -21,8 +22,9 @@ const ca = { name: "Faisal", role: "Owner", date: D2, proof: "Email" };
 const rel = (o: object = {}): MarketingMove => ({ kind: "release",
   by: "Layla", date: D3, level: 1, ...o }) as MarketingMove;
 const run = (e: Entry, status: string, move: unknown, f: object = {},
-  patch: object = {}) => applyMove(
-  envelope(e, { status, ...patch }), move as MarketingMove, facts(e, f));
+  patch: object = {}) => marketingApplyMove(
+  envelope(e, { status, ...patch }), asReleaser(e, move as MarketingMove),
+  facts(e, f));
 const code = (r: ReturnType<typeof run>) => (r.ok ? "ok" : r.code);
 const sOff = (e: Entry, date = D1) => ({ signOff: { by: signer(e), date } });
 const rec = (over: object = {}) => recordOf(
@@ -127,17 +129,25 @@ describe("dates against every earlier step", () => {
   });
 });
 
-describe("a release is made by a person", () => {
+describe("a client's release is made by a person", () => {
   it("refuses an agent id", () => {
-    const e = clientOwned();
+    const e = clientReleased();
     const r = run(e, "signed-off", rel({ by: "account-manager" }), {},
-      sOff(e));
+      { ...sOff(e), clientApproval: ownApproval });
     expect(code(r)).toBe("not-a-person");
   });
   it("accepts a person's name", () => {
-    const e = clientOwned();
-    expect(code(run(e, "signed-off", rel(), {}, { ...sOff(e),
-      clientApproval: { ...ca, date: D1 } }))).toBe("ok");
+    const e = clientReleased();
+    expect(code(run(e, "signed-off", rel(), {},
+      { ...sOff(e), clientApproval: ownApproval }))).toBe("ok");
+  });
+  it("4qp: a human is refused where an agent seat releases", () => {
+    const e = plain();
+    expect(code(run(e, "signed-off", rel({ by: "Layla" }), {}, sOff(e))))
+      .toBe("ok");
+    expect(code(marketingApplyMove(envelope(e, { status: "signed-off",
+      ...sOff(e) }), rel({ by: "Layla" }) as MarketingMove, facts(e))))
+      .toBe("wrong-actor");
   });
 });
 
@@ -147,7 +157,7 @@ describe("required reviewers", () => {
   it("every catalogue reviewer when the facts omit them", () => {
     const { requiredReviewers: _x, ...bare } = facts(e);
     const env = envelope(e, { status: "in-review" });
-    const r = applyMove(env, m as MarketingMove, bare);
+    const r = marketingApplyMove(env, m as MarketingMove, bare);
     expect(r.ok ? "ok" : r.code).toBe("reviews-missing");
   });
   it("a subset of the catalogue's when given", () => {

@@ -9,11 +9,7 @@ import type {
 } from "@payroll/contract";
 import { marketingLifecycleRow } from "../../src/marketing/common";
 import type { MarketingCatalogueEntry } from "../../src/marketing/common";
-import { marketingApplyMove } from "../../src/marketing/status";
-import type {
-  MarketingMove,
-  MarketingMoveFacts,
-} from "../../src/marketing/status";
+import type { MarketingMoveFacts } from "../../src/marketing/status";
 
 export const TODAY = "2026-12-20";
 export const DAY0 = "2026-12-01";
@@ -96,19 +92,30 @@ export const coveringKind = (e: Entry) => MARKETING_ACTION_CLASSES.find(
   (c) => c.owner === e.producer && c.standing !== null
     && c.level2 === "standing")?.standing ?? null;
 
-/** `marketingApplyMove`, with a release made by the actor the row asks
- * for (LEDGER 4qp): the named seat of an agent row; a person's name is
- * kept for a client row. Older tests name a person for every row. */
-export function applyMove(
-  env: MarketingEnvelope,
-  move: MarketingMove,
-  f: MarketingMoveFacts,
-) {
-  let m = move;
-  try {
-    const row = marketingLifecycleRow(env.artifact);
-    if (move.kind === "release" && row?.releasedBy === "agent"
-      && row.releaseSeat !== undefined) m = { ...move, by: row.releaseSeat };
-  } catch { /* hostile input: the move is applied as it came */ }
-  return marketingApplyMove(env, m, f);
+/** LEDGER 4qp: who releases an entry's document. A row released by an
+ * agent names its seat; a client's row takes a person's name. */
+export function releaserOf(e: Entry, person = "Layla"): string {
+  const r = marketingLifecycleRow(e.id);
+  return r?.releasedBy === "agent" && r.releaseSeat !== undefined
+    ? r.releaseSeat : person;
 }
+
+/** A release move as the product makes it: by the seat where the row
+ * names one. Any other move is returned as it is. */
+export function asReleaser<M extends { kind: string; by?: unknown }>(
+  e: Entry, m: M): M {
+  return m && m.kind === "release" && m.by === "Layla"
+    ? { ...m, by: releaserOf(e) } : m;
+}
+
+/** A releasable document the client releases (4qp: `releasedBy`
+ * client), signed by its signer and needing no approval. */
+export const clientReleased = (): Entry => find((e) =>
+  marketingLifecycleRow(e.id)?.releasedBy === "client"
+  && marketingLifecycleRow(e.id)?.release === true
+  && e.signOff !== null && approvalOf(e.id) === "always"
+  && e.approval === null);
+
+/** The client's own approval, as a signed-off envelope carries it. */
+export const ownApproval = { name: "Faisal", role: "Owner",
+  date: DAY0, proof: "Email" };

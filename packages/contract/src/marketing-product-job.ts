@@ -276,6 +276,6 @@ export const MARKETING_JOB_COLLECTIONS = [
   "cost-entry", "step-record", "job-review", "job-test",
   "job-hosting", "job-adjustment", "job-approval", "job-live-check",
   "job-site-bar", "job-grant", "job-dns-change", "job-floor",
-  "adjust-chat", "guide-task", "job-change-order", "concept-chat",
+  "adjust-chat", "guide-task", "job-request-routing", "concept-chat",
   "concept-adjustment",
 ] as const;

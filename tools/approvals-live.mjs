@@ -29,7 +29,7 @@ const PLAN = [
   ['arabic', 'arabic-brand-sheet'], ['brand', 'brand-guidelines'],
   ['strategy', 'marketing-strategy'], ['client-comms', 'client-brief'],
   ['build-qa', 'qa-report'], ['performance', 'seo-audit'],
-  ['money-scope', 'change-order'], ['governance', 'sop'],
+  ['money-scope', 'request-routing'], ['governance', 'sop'],
   ['client-comms', 'issue-reply'], ['client-comms', 'support-entry'],
   ['build-qa', 'launch-live'], ['money-scope', 'refund-request'],
 ];

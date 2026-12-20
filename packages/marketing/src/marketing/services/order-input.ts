@@ -33,7 +33,7 @@ export const MarketingOrderPayIn = z.object({
   session: token, client, id, cardRef,
   expectedPrice: money, termsAccepted: z.boolean(), termsHash: hash,
 });
-/** A change order is quoted. Free: reason. */
+/** A new order is quoted. Free: reason. */
 export const MarketingOrderQuoteIn = z.object({
   session: token, client, order: id, id, reason: free(300),
   /** Our cost of the work: shown with the margin, never the price. */
@@ -42,7 +42,7 @@ export const MarketingOrderQuoteIn = z.object({
   priceFils: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
     .optional(),
 });
-/** A quoted change order is paid. Free: none. */
+/** A quoted new order is paid. Free: none. */
 export const MarketingOrderChangeIn = z.object({
   session: token, client, order: id, id, cardRef, expectedPrice: money,
 });

@@ -107,6 +107,32 @@ describe("4rm: seven days after the last round, ask for the issue", () => {
       const bys = ev.ok ? ev.records.map((e) => e.record.by.kind) : [];
       expect(bys.includes("person" as never)).toBe(false);
     });
+  it("names the support page in the note, once, when a link is set",
+    async () => {
+      const w = await orderWorld(true);
+      w.deps.orders!.supportLink = "https://placeholder.example/support";
+      w.act();
+      await w.round();
+      await w.round();
+      w.jump(8 * DAY);
+      await w.run();
+      await w.run();
+      const m = w.channel.sent.filter((x) => x.id.includes("issue"));
+      expect(m).toHaveLength(1);
+      expect(m[0]!.en).toContain("https://placeholder.example/support");
+      expect(m[0]!.ar).toContain("https://placeholder.example/support");
+      expect(m[0]!.en).toContain("What exactly is the issue");
+    });
+  it("names no link when none is set", async () => {
+    const w = await orderWorld(true);
+    w.act();
+    await w.round();
+    await w.round();
+    w.jump(8 * DAY);
+    await w.run();
+    const m = w.channel.sent.find((x) => x.id.includes("issue"));
+    expect(m?.en).not.toContain("http");
+  });
   it("one round only: nothing is asked", async () => {
     const w = await orderWorld(true);
     w.act();

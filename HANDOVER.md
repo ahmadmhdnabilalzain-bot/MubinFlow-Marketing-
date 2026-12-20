@@ -165,7 +165,8 @@ the keys with every later account.
   tools/app-art.mjs is stale (imports deleted files).
 - Older items: 4ox, 4ei, 4po (prices later), am-19 gates, 4py(b), 4pu.
 - Branch state: keen-hawking holds everything, including the order's
-  job folder merged from claude/w-site-mubinflow. PR 65 to main.
+  job folder brought in from claude/w-site-mubinflow (not proven
+  under 4st). PR 65 to main.
 
 ## Latest state (18 December 2026, 06:30 UTC)
 
@@ -249,7 +250,7 @@ squash-merged only (rival pictures sit in branch history, 4mg).
 - Relay `mf-gemini-relay` PAID binding switched on (4nv).
 - 4mg breach fixed: rival pictures untracked, `lab/*/*.sha256` lists
   read by check-visual-evidence, `tools/rival-pictures.test.mjs`.
-- Merged this afternoon: w-plan-gap, w-visual-evidence (first
+- Brought in, not proven under 4st: w-plan-gap, w-visual-evidence (first
   pass), w-social-beat, w-visual-audit, w-senior-bar, w-no-refunds,
   w-effects-beat, w-leftovers (FROZEN_DEBT 47), w-assisted-connect.
 - Card redesign round 3 rejected by eye (placeholder services,
@@ -283,7 +284,7 @@ not override them. Integration branch: `claude/keen-hawking-l3f8cw`.
   the ledger), 4no (no credits or refunds, ever; one minor revision;
   the paid order chat is the proof).
 - Rules units U01-U11 all merged: FROZEN_DEBT 173 -> 56.
-- Merged today also: chart 49 of 49 proven (w-chart-partials),
+- Brought in, not proven under 4st: chart 49 of 49 (w-chart-partials),
   masked plain domain guides (w-guide-pdf; PDFs built by
   `node tools/domain-connect.mjs guide-pdf`, not tracked, 4dd). Three
   screens still missing (Cloudflare CNAME form, Tasjeel Domains menu,

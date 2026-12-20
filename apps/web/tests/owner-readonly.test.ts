@@ -18,7 +18,7 @@ export function violations(file: string, text: string): string[] {
   const out: string[] = [];
   const bad: [RegExp, string][] = [
     [/["']use server["']/, "a server action"],
-    [new RegExp("\\b(markPaid|setPrice|changeOrder|saveOrder|"
+    [new RegExp("\\b(markPaid|setPrice|requestRouting|saveOrder|"
       + "recordPayment|openJob|newClient|approveOrder|cancelOrder)\\b"),
       "a function that changes an order, price, payment or client"],
     [/\.(put|append|delete|remove|update|insert|upsert|write)\(/,
