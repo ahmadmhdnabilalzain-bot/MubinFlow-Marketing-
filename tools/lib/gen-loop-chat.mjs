@@ -56,8 +56,8 @@ async function review(o, pool, models, ctx, said, cost) {
 async function chat(inner, r, o) {
   const cfg = o.config ?? loopConfig();
   const ctx = { ...usageContext() };
-  const services = o.services ?? ctx.services ?? ctx.service
-    ?? (cfg.stubPool ? ["support"] : []);
+  const services = [].concat(o.services ?? ctx.services ?? ctx.service
+    ?? (cfg.stubPool ? ["support"] : []));
   const pool = openPool({ id: ctx.job ?? "chat", services }, undefined, cfg);
   const first = `${carried(pool.segments)}\n\n${r.first}`;
   const cost = { micros: 0, usd: 0 };
@@ -105,4 +105,42 @@ async function chat(inner, r, o) {
  * ask, gate, onRecord }. */
 export function chatSession(inner, o = {}) {
   return { run: (r) => chat(inner, r, o) };
+}
+
+/** An `ask({ model, system, task })` of a seat that talks to the client
+ * (a question, a reminder, a translation), on the loop, not held: the
+ * pool segments ride in the message, Sonnet answers, the owner-terms
+ * gate reads the answer, the Opus review is wired and on only when the
+ * owner's hold lifts. A refused answer is asked again once. */
+export function chatAsk(ask, o = {}) {
+  return async (a) => {
+    const cfg = o.config ?? loopConfig();
+    // the review is metered under the caller's job (`o.usage`)
+    const ctx = { step: "client-talk", ...usageContext(), ...o.usage };
+    const services = o.services ?? ctx.services ?? ctx.service
+      ?? (cfg.stubPool ? ["support"] : []);
+    const pool = openPool({ id: "ask", services }, undefined, cfg);
+    const gate = o.gate ?? ownerTerms;
+    const base = `${carried(pool.segments)}\n\n${a.task}`;
+    const cost = { usd: 0 };
+    let r = await ask({ ...a, model: cfg.models.draft, task: base });
+    let adj = gate(r.text).map((f) => ({ what: f, where: "answer",
+      rule: "owner-terms gate" }));
+    if (!reviewHeld(cfg) && adj.length === 0) {
+      adj = (await review(o, pool, cfg.models, ctx, r.text,
+        cost)).adjustments;
+    }
+    if (adj.length > 0) {
+      r = await ask({ ...a, model: cfg.models.draft, task: `${base}\n\n`
+        + `--- your answer ---\n${r.text}\n\n--- adjustments ---\n`
+        + `${JSON.stringify(adj)}\nAnswer again, in the same form.` });
+      if (gate(r.text).length) throw new Error("the owner-terms gate "
+        + "refused the answer again");
+    }
+    o.onRecord?.({ version: 1, kind: "chat-ask", service:
+      services.join(","), pool: { segments: pool.segments.map((s) => ({
+        id: s.id, sha: s.sha })) }, adjustments: adj, finalHash:
+        sha(r.text), status: reviewHeld(cfg) ? "chat-draft" : "final" });
+    return { ...r, costUsd: (r.costUsd ?? 0) + cost.usd };
+  };
 }

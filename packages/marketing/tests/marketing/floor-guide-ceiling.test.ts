@@ -1,8 +1,7 @@
-// LEDGER 4nd: until the build is finished no Claude call of the floor
-// step carries a cost ceiling, and the job's cap does not stop a run
-// whose seats are all Claude. The switch back is one line
-// (org/claude-uncapped.json); with it off the old refusals return.
-import { describe, expect, it, vi } from "vitest";
+// LEDGER 4ui: no Claude call of the floor step carries a cost ceiling,
+// and the job's cap does not stop a run whose seats are all Claude. A
+// pair that is not all Claude (a Gemini seat) keeps its cap.
+import { describe, expect, it } from "vitest";
 import {
   marketingFloorGuidelines, marketingFloorPreflight,
   MARKETING_CLAUDE_UNCAPPED_DURING_BUILD, type MarketingCouncilMember,
@@ -17,7 +16,7 @@ const spy = (m: MarketingCouncilMember): MarketingCouncilMember => ({
   ...m, async ask(a) { ceilings.push(a.maxCostUsd); return m.ask(a); } });
 
 describe("no cost ceiling on a Claude floor call (4nd)", () => {
-  it("is switched on", () => {
+  it("is on for good", () => {
     expect(MARKETING_CLAUDE_UNCAPPED_DURING_BUILD).toBe(true);
   });
   const go = async (oneCallChars?: number) => {
@@ -59,20 +58,15 @@ describe("no cost ceiling on a Claude floor call (4nd)", () => {
   });
 });
 
-describe("the caps come back with the switch off", () => {
-  it("refuses a missing cap and one below the worst case", async () => {
-    vi.resetModules();
-    vi.doMock("../../src/marketing/services/claude-uncapped", () => ({
-      CLAUDE_UNCAPPED_DURING_BUILD: false, marketingUncapped: () => false }));
-    const m = await import("../../src/marketing/services/floor-guide-pre");
+describe("a pair with a seat that is not Claude keeps its cap", () => {
+  it("refuses a missing cap and one below the worst case", () => {
     const i = { root: floorRoot(), job: "INT-floor-test", live: true,
-      writer: { id: "w", vendor: "anthropic", model: WRITER_MODEL },
-      checker: { id: "c", vendor: "anthropic", model: CHECKER_MODEL },
+      writer: { id: "w", vendor: "google", model: WRITER_MODEL },
+      checker: { id: "c", vendor: "google", model: CHECKER_MODEL },
       prices: { inUsdPerToken: 2e-6, outUsdPerToken: 10e-6 } };
-    expect(m.marketingFloorPreflight({ ...i, cap: null }).problems.join())
+    expect(marketingFloorPreflight({ ...i, cap: null }).problems.join())
       .toMatch(/no cap/);
-    expect(m.marketingFloorPreflight({ ...i, cap: { capUsd: 1,
+    expect(marketingFloorPreflight({ ...i, cap: { capUsd: 1,
       spentUsd: 0 } }).problems.join()).toMatch(/does not cover/);
-    vi.doUnmock("../../src/marketing/services/claude-uncapped");
   });
 });

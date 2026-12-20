@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { Check } from "lucide-react";
 import { approveSearch, commentSearch } from
   "../../app/client/search-actions";
-import type { SearchView } from "../../server/search-doors";
+import type { SearchView } from "../../server/search-doors-node";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";

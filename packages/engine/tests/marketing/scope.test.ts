@@ -225,7 +225,7 @@ describe("4c: the scope uses the catalogue rule", () => {
 
 describe("4ri: a service on offer is in scope only when bought", () => {
   it("search optimisation and logo identity need a purchase", () => {
-    const none = run();
+    const none = run({ purchased: [] });
     for (const id of ["search-optimisation", "logo-identity"]) {
       expect(none.inScope).not.toContain(id);
       expect(reason(none, id)).toBe(MARKETING_NOT_BOUGHT);

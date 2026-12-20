@@ -1,0 +1,23 @@
+live run 2026-12-20T10:44:00.996Z on the real host code (buildHost, sign-up flow, signed call-back, queue, order machine, jobs table, flow port);
+fakes: the payment provider (scripted pay, no Stripe, no spend) and the makers (record the step, make nothing).
+
+== BUILD path (signed order up to the build step) ==
+order id demo-bakery-2026-12-20-45d (client demo-bakery); before payment: paid=false payments=0 signed=[website-concept,website-concept-pictures,website-visuals,website-design,website-motion]
+forged event: accepted=false; steps made=[] flow=0
+signed paid event (evt-1, AED): accepted=true
+after the worker round: paid=true payments=1 signed=[website-concept,website-concept-pictures,website-visuals,website-design,website-motion]
+build/maker steps run: ["website-build"]
+flow (concept) steps run: []
+
+== CONCEPT path (intake done, no concept yet) ==
+order id demo-bakery-2026-12-20-45d (client demo-bakery); before payment: paid=false payments=0 signed=[floor-guidelines,council-record]
+forged event: accepted=false; steps made=[] flow=0
+signed paid event (evt-1, AED): accepted=true
+after the worker round: paid=true payments=1 signed=[floor-guidelines,council-record]
+build/maker steps run: []
+flow (concept) steps run: ["website-concept"]
+
+note: the pre-make pause (LEDGER 4tr) stays on in the repository; this run
+opens it in code only, as the test kit does (tools/lib/gate-testkit.mjs).
+Unpaid, no step ran; the forged event moved nothing; the signed event paid
+the order, and the first made step ran in the same worker round (4re, 4rp).

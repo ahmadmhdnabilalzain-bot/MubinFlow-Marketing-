@@ -2146,10 +2146,16 @@
  {
   "id": "4ui",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/cost-watch.test.mjs",
+   "tools/claude-uncapped.test.mjs",
+   "tools/seat-cost.test.mjs",
+   "tools/run-budget.test.mjs",
+   "packages/runner/tests/budget.test.ts"
+  ],
   "why": "no spend cap stops a Claude call; cost logged and flagged",
-  "note": "test due: no cap aborts a Claude call; over-expected flagged"
+  "fix": "None needed"
  },
  {
   "id": "4uj",

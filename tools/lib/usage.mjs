@@ -23,6 +23,7 @@ import { geminiRefusal } from "./gemini-role.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
+import { withFlag } from "./cost-flag.mjs";
 import { heldReason } from "./usage-vendors.mjs";
 import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
@@ -199,7 +200,7 @@ export function recordCap(dir) {
 }
 
 /** What is held against the cap: Claude's spend is metered and
- * reported but not held while Claude runs uncapped (LEDGER 4nd). */
+ * reported but never held (LEDGER 4ui). */
 export const heldUsd = (lines) => spentUsd(lines.filter((l) =>
   !isUncapped(l.provider)));
 
@@ -221,16 +222,17 @@ function capOf(c, dir) {
 
 /** A run's own budget: a caller that sets one (`budgetUsd` in
  * `withUsage`, or MF_RUN_BUDGET_USD) asks the gateway to keep a live run
- * inside it, for every provider, Claude too. It is the caller's choice
- * for one run, not the owner's money cap (LEDGER 4nd, 4qb: none is set
- * on Claude by default). The call is refused before it starts when what
- * the job has spent, with this call's estimate, would cross it. */
-function budgetOf(c) {
+ * inside it, for every provider but Claude: no budget stops or refuses a
+ * Claude call (LEDGER 4ui; the spend is watched, not capped). The call
+ * is refused before it starts when what the job has spent, with this
+ * call's estimate, would cross it. */
+function budgetOf(c, provider) {
+  if (isUncapped(provider)) return null; // LEDGER 4ui: no budget on Claude
   const n = Number(c.budgetUsd ?? process.env.MF_RUN_BUDGET_USD);
   return Number.isFinite(n) && n > 0 ? n : null;
 }
-function budgetReason(c, dir, next) {
-  const budget = budgetOf(c);
+function budgetReason(c, dir, next, provider) {
+  const budget = budgetOf(c, provider);
   if (budget === null) return null;
   const spent = spentUsd(readUsage(dir));
   return spent + next > budget + 1e-9
@@ -242,9 +244,9 @@ function budgetReason(c, dir, next) {
 /** The reason a paid call to `provider` of up to `next` USD is refused
  * by the cap, or null. Sends nothing, writes nothing. */
 function capReason(c, dir, provider, next) {
-  const run = budgetReason(c, dir, next);
+  const run = budgetReason(c, dir, next, provider);
   if (run) return run;
-  if (isUncapped(provider)) return null; // LEDGER 4nd: no cap for Claude
+  if (isUncapped(provider)) return null; // LEDGER 4ui: no cap for Claude
   const cap = readCap(dir);
   const rec = recordCap(dir);
   if (rec !== null && rec !== cap) return `job ${c.job}: the order record `
@@ -287,6 +289,7 @@ function toLine(c, r, e, o) {
     priceTable: PRICE_FILE, priceRows: o.rows ?? e.rows,
     costUsd: o.micros == null ? "unknown" : usd(o.micros),
     estimateUsd: usd(capMicros(e, r.provider)), basis: o.basis ?? e.basis,
+    ...(e.expectTokensIn ? { expectedTokensIn: e.expectTokensIn } : {}),
     outcome: o.outcome, status: o.status ?? null, callId: o.callId,
     requestId: o.requestId ?? `local-${crypto.randomUUID()}`,
     ...(o.door ?? {}),
@@ -341,9 +344,17 @@ function lost(e, r, status) {
     basis: "likely-full" } : { micros: null };
 }
 
+/** Appends a line. A closing line of a Claude call over its expected
+ * cost carries a `flag` with the reasons (LEDGER 4ui); nothing refuses. */
 function append(dir, line) {
+  let out = line;
+  if (line.provider === "anthropic" && line.outcome !== "pending") {
+    const before = readUsage(dir).filter((l) => l.step === line.step
+      && l.job === line.job && l.callId !== line.callId).length;
+    out = withFlag(line, before);
+  }
   fs.appendFileSync(path.join(dir, USAGE_FILE),
-    `${JSON.stringify(line)}\n`);
+    `${JSON.stringify(out)}\n`);
 }
 
 /** The model a request names: in its path, or in its body. */
@@ -489,8 +500,11 @@ export async function gatedCommand(spec, run) {
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"
     ? spec.estimateUsd(k) : spec.estimateUsd;
+  const norm = typeof spec.expectTokensIn === "function"
+    ? spec.expectTokensIn(k) : spec.expectTokensIn;
   const e = { model: spec.model, units: {}, rows: [], basis: "estimate",
-    micros: Math.round(est * 1e6) };
+    micros: Math.round(est * 1e6),
+    ...(norm > 0 ? { expectTokensIn: Math.round(norm) } : {}) };
   const r = { provider: spec.provider };
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);

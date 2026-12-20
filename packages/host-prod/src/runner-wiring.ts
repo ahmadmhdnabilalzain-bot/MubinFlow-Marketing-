@@ -131,7 +131,7 @@ export async function askOf(env: Env): Promise<Ask | null> {
   // (4ts) it stops at the draft and throws, so nothing is final
   return async ({ role, system, task }) => {
     const r = await g.generateWith({ id: `${job}:${role}`, kind: "text",
-      service: "seo", task: `${system}\n\n${task}` }, (q) =>
+      service: "seo-geo", task: `${system}\n\n${task}` }, (q) =>
       u.withUsage({ job, step: `${role}-${q.step}`, role, root }, () =>
         c.claudeAsk({ ...q, model: q.model as string,
           system: q.system as string, task: q.task as string })));
