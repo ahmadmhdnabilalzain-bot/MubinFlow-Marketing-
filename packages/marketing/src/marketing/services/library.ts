@@ -10,7 +10,7 @@ import type {
 /** What the client may narrow the library by. */
 export type MarketingLibraryFilter = {
   /** YYYY-MM of the due time. */
-  month?: string;
+  dueMonth?: string;
   platform?: MarketingPlatformId;
   kind?: MarketingContentKind;
 };
@@ -40,7 +40,8 @@ function lineOf(a: MarketingMediaAsset, posts: readonly MarketingPost[]):
 }
 
 function matches(e: MarketingLibraryEntry, f: MarketingLibraryFilter) {
-  if (f.month !== undefined && !(e.due ?? "").startsWith(f.month)) {
+  if (f.dueMonth !== undefined
+    && !(e.due ?? "").startsWith(f.dueMonth)) {
     return false;
   }
   if (f.platform !== undefined
