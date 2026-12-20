@@ -2,25 +2,25 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ea9c0024d5",
+   "hash":"99d011258d",
    "tags":[
-   "frameworks","read","playbooks","replies","reviews","examples","rules",
-   "answering"
+   "frameworks","read","playbooks","replies","reviews","rules","examples",
+   "comments"
   ],"sections":[
    [15,1,"Community Manager"],
    [16,2,"Role"],
    [24,2,"Start here: task words that lead to a file"],
    [72,2,"Scope: UAE only"],
    [75,2,"Operating principles"],
-   [97,2,"Definition of done"],
-   [103,2,"Acting alone"],
-   [128,2,"Escalate"],
-   [141,2,"Playbooks"],
-   [167,2,"Frameworks"],
-   [213,2,"Templates"],
-   [217,2,"Examples"],
-   [234,2,"Checklists"],
-   [241,2,"Root files"]
+   [98,2,"Definition of done"],
+   [104,2,"Acting alone"],
+   [131,2,"Escalate"],
+   [144,2,"Playbooks"],
+   [169,2,"Frameworks"],
+   [215,2,"Templates"],
+   [219,2,"Examples"],
+   [236,2,"Checklists"],
+   [243,2,"Root files"]
   ]},
   {"file":
    "sources.md",
@@ -161,10 +161,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"d9e91feafe",
+   "hash":"356b28462b",
    "tags":[
-   "reply","comments","words","message","platform","tools","held",
-   "pitfalls"
+   "reply","comments","words","held","message","platform","read","tools"
   ],"sections":[
    [1,1,"Tools the role operates"],
    [10,2,"The connector (the host's tool for the client's account…"],
@@ -178,7 +177,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"81a949360e",
+   "hash":"be4c4508c8",
    "tags":[
    "reply","arabic","client","pack","answering","compliance","customers",
    "judgment"
@@ -439,21 +438,21 @@
   ]},
   {"file":
    "arabic-english-mixed.md",
-   "hash":"5957c99a34",
+   "hash":"6728101ee3",
    "tags":[
-   "arabic","replies","line","read","complaint","language","check",
-   "english"
+   "arabic","replies","line","read","complaint","language","english",
+   "name"
   ],"sections":[
    [1,1,"Arabic, English and mixed writing in replies"],
    [3,2,"When to use"],
    [9,2,"Choosing the language"],
-   [42,2,"Writing rules for the line"],
-   [80,2,"Who reads the Arabic"],
-   [98,2,"Machine and translated Arabic"],
-   [106,2,"When the automated check is not enough"],
-   [117,2,"When the standard move is wrong"],
-   [125,2,"Worked mini-example"],
-   [134,2,"Failure modes"]
+   [43,2,"Writing rules for the line"],
+   [81,2,"Who reads the Arabic"],
+   [99,2,"Machine and translated Arabic"],
+   [107,2,"When the automated check is not enough"],
+   [118,2,"When the standard move is wrong"],
+   [126,2,"Worked mini-example"],
+   [135,2,"Failure modes"]
   ]},
   {"file":
    "building-a-brand-community.md",
@@ -566,7 +565,7 @@
   ]},
   {"file":
    "holding-lines.md",
-   "hash":"03d932f6e4",
+   "hash":"dbefd75d6f",
    "tags":[
    "lines","time","person","contact","names","reply","message","thank"
   ],"sections":[
@@ -647,7 +646,7 @@
   ]},
   {"file":
    "incident-run-sheet.md",
-   "hash":"644061c353",
+   "hash":"66529b6299",
    "tags":[
    "line","post","time","owner","fact","reply","action","account"
   ],"sections":[
@@ -656,15 +655,15 @@
    [13,2,"Definitions"],
    [23,2,"The clock"],
    [56,2,"The rules that hold the whole sheet"],
-   [91,2,"Rating by the highest fact"],
-   [101,2,"Sorting a sample of nine comments"],
-   [118,2,"Machine, promo and paid checks at T+10"],
-   [127,2,"What the hand-up says"],
-   [133,2,"Quality gate"],
-   [139,2,"Failure modes"],
-   [152,2,"Advanced method: the drill"],
-   [160,2,"Traps"],
-   [168,2,"Choosing"]
+   [92,2,"Rating by the highest fact"],
+   [102,2,"Sorting a sample of nine comments"],
+   [119,2,"Machine, promo and paid checks at T+10"],
+   [128,2,"What the hand-up says"],
+   [134,2,"Quality gate"],
+   [140,2,"Failure modes"],
+   [153,2,"Advanced method: the drill"],
+   [161,2,"Traps"],
+   [169,2,"Choosing"]
   ]},
   {"file":
    "instagram-controls-and-spam-folder.md",
@@ -683,7 +682,7 @@
   ]},
   {"file":
    "intent-classes.md",
-   "hash":"ad48d4a942",
+   "hash":"3de323c8a0",
    "tags":[
    "client","class","hours","reply","rules","post","drafted","line"
   ],"sections":[
@@ -844,7 +843,7 @@
   ]},
   {"file":
    "platform-report-steps.md",
-   "hash":"554d197fd4",
+   "hash":"3de30c517d",
    "tags":[
    "comment","report","reply","hide","page","block","person","menus"
   ],"sections":[
@@ -940,22 +939,22 @@
   ]},
   {"file":
    "voice-by-brand.md",
-   "hash":"276658d324",
+   "hash":"2bcf0383d6",
    "tags":[
-   "voice","reply","brand","person","name","arabic","comment","complaint"
+   "voice","reply","person","arabic","name","brand","client","comment"
   ],"sections":[
    [1,1,"Voice by brand: sounding like the client, not like a se…"],
    [3,2,"When to use"],
    [11,2,"How to set a voice in four lines"],
-   [27,2,"What a reply sounds like, by sector"],
-   [37,2,"Rules that hold in every voice"],
-   [51,2,"Two people, one voice"],
-   [56,2,"Worked mini-example"],
-   [65,2,"Failure modes"],
-   [73,2,"Platform limits on voice (read 2026-12-14)"],
-   [83,2,"Advanced method: the voice test"],
-   [92,2,"Traps"],
-   [100,2,"Choosing"]
+   [25,2,"What a reply sounds like, by sector"],
+   [35,2,"Rules that hold in every voice"],
+   [49,2,"Two people, one voice"],
+   [54,2,"Worked mini-example"],
+   [63,2,"Failure modes"],
+   [71,2,"Platform limits on voice (read 2026-12-14)"],
+   [81,2,"Advanced method: the voice test"],
+   [90,2,"Traps"],
+   [98,2,"Choosing"]
   ]},
   {"file":
    "whatsapp-economics-and-policy.md",
@@ -1154,7 +1153,7 @@
   ]},
   {"file":
    "polls-and-prompts.md",
-   "hash":"8b05bd0568",
+   "hash":"3d23ce7805",
    "tags":[
    "polls","prompts","post","member","weekly","spotlight","answer",
    "month"
@@ -1866,7 +1865,7 @@
   ]},
   {"file":
    "run-dm-funnels-and-shop-questions.md",
-   "hash":"31de35e75c",
+   "hash":"f3c14afaf8",
    "tags":[
    "person","price","answered","funnels","keyword","comment","message",
    "list"
@@ -1874,29 +1873,29 @@
    [1,1,"Playbook: DM funnels, keyword triggers and shop questio…"],
    [3,2,"Trigger"],
    [13,2,"Live replies come first"],
-   [24,2,"Inputs"],
-   [32,2,"Steps"],
-   [73,2,"Decision points"],
-   [91,2,"Quality gate"],
-   [97,2,"Failure modes"],
-   [103,2,"Worked example"],
-   [111,2,"Effort"]
+   [25,2,"Inputs"],
+   [33,2,"Steps"],
+   [74,2,"Decision points"],
+   [92,2,"Quality gate"],
+   [98,2,"Failure modes"],
+   [104,2,"Worked example"],
+   [112,2,"Effort"]
   ]},
   {"file":
    "source-and-brief-ugc-creators.md",
-   "hash":"3e171d37c8",
+   "hash":"17fda24ee5",
    "tags":[
    "creators","post","brief","done","paid","permit","claims","rights"
   ],"sections":[
    [1,1,"Playbook: source, brief and manage UGC and creators"],
-   [3,2,"Trigger"],
-   [14,2,"Inputs"],
-   [21,2,"Steps"],
-   [65,2,"Decision points"],
-   [76,2,"Quality gate"],
-   [81,2,"Failure modes"],
-   [87,2,"Worked example"],
-   [97,2,"Effort"]
+   [6,2,"Trigger"],
+   [17,2,"Inputs"],
+   [24,2,"Steps"],
+   [68,2,"Decision points"],
+   [79,2,"Quality gate"],
+   [84,2,"Failure modes"],
+   [90,2,"Worked example"],
+   [100,2,"Effort"]
   ]},
   {"file":
    "test-a-keyword-filter.md",
@@ -1917,25 +1916,25 @@
   ]},
   {"file":
    "triage-the-shift.md",
-   "hash":"de8c2fa623",
+   "hash":"589d1e4121",
    "tags":[
-   "item","class","answer","read","replies","time","client","comments"
+   "item","class","replies","answer","read","client","time","windows"
   ],"sections":[
    [1,1,"Playbook: triage the shift"],
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [16,2,"The live flow (comments and direct messages)"],
-   [40,2,"Steps"],
-   [70,2,"Decision points"],
-   [84,2,"A surge after a fault"],
-   [91,2,"Hand-in check"],
-   [99,2,"Quality gate"],
-   [106,2,"Failure modes"],
-   [113,2,"Effort"],
-   [118,2,"Settings that change the queue (read 2026-12-14)"],
-   [128,2,"Advanced method: the aged-item sweep"],
-   [135,2,"Traps"],
-   [142,2,"Choosing"]
+   [42,2,"Steps"],
+   [72,2,"Decision points"],
+   [86,2,"A surge after a fault"],
+   [93,2,"Hand-in check"],
+   [101,2,"Quality gate"],
+   [108,2,"Failure modes"],
+   [115,2,"Effort"],
+   [120,2,"Settings that change the queue (read 2026-12-14)"],
+   [130,2,"Advanced method: the aged-item sweep"],
+   [137,2,"Traps"],
+   [144,2,"Choosing"]
   ]},
   {"file":
    "turn-comments-into-ideas.md",
@@ -1989,9 +1988,9 @@
   ]},
   {"file":
    "write-community-rules.md",
-   "hash":"699e187517",
+   "hash":"a25ba1bea9",
    "tags":[
-   "client","rules","hours","replies","class","done","list","review"
+   "client","rules","hours","replies","class","done","arabic","list"
   ],"sections":[
    [1,1,"Playbook: write the community rules"],
    [3,2,"Trigger"],
@@ -2009,18 +2008,18 @@
   ]},
   {"file":
    "write-reply-sets-and-holding-line.md",
-   "hash":"6a14e64054",
+   "hash":"f31c3a3b0e",
    "tags":[
    "reply","arabic","line","sets","write","holding","english","first"
   ],"sections":[
    [1,1,"Write every reply set, greeting and holding line"],
    [8,2,"Sets to write in full"],
-   [29,2,"The Arabic holding line"],
-   [40,2,"Record"],
-   [45,2,"Platform facts that bound the sets (read 2026-12-14)"],
-   [54,2,"Advanced method: coverage by comment sample"],
-   [61,2,"Traps"],
-   [68,2,"Choosing"]
+   [30,2,"The Arabic holding line"],
+   [41,2,"Record"],
+   [46,2,"Platform facts that bound the sets (read 2026-12-14)"],
+   [55,2,"Advanced method: coverage by comment sample"],
+   [62,2,"Traps"],
+   [69,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

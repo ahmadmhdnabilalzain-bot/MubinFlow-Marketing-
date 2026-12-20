@@ -26,7 +26,8 @@ follow this block heading for heading.
 ## Voice
 Rows, one per spoken line: id; line (the script line id and its
 words; for Arabic the text, a transliteration and a gloss); language
-and register (standard, white dialect, Gulf: quoted from the brand
+and register (formal Arabic (MSA), or the dialect the client asked for: quoted
+from the brand
 sheet); voice (id and how it was made: library, designed, cloned with
 consent); model; settings as pairs (stability, similarity, style,
 speed); seed; asset (the generation-plan asset id of the accepted
@@ -72,7 +73,7 @@ peak in dBFS; loudness; common to all language versions (yes or no).
 Risks, unverified items and decisions still open, one row each; owner
 is an agent id, `client` or a named person with their role; due is
 YYYY-MM-DD or a dash. Held as `not checked`: the phone and earphone
-listen, any low effect or swell. The Arabic reading is the reader panel.
+listen, any low effect or swell. The Arabic reading is the Arabic gate (4me).
 
 ## Hand-off
 | To | What they do next | By |

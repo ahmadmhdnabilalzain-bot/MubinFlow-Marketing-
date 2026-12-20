@@ -82,6 +82,14 @@
      "docs/standards/quality-bar.md"
     ]
    }
+  ],
+  "default": [
+   {
+    "id": "bar",
+    "files": [
+     "docs/standards/quality-bar.md"
+    ]
+   }
   ]
  },
  "workServices": {
@@ -92,5 +100,25 @@
  "stubNote": [
   "Stand-in for W-POOL's segments (LEDGER 4tt-4tx); retired",
   "when tools/lib/knowledge-pool.mjs lands."
+ ],
+ "sessionPassThrough": [
+  "^review-decision", "^council-record", "^qa-report", "^assessment-",
+  "^disclosure-record", "^request-routing", "log$", "^usage-report", "judg",
+  "score", "rank", "floor", "pair", "verdict", "picture-fit", "read-back",
+  "approval", "gate", "review"
+ ],
+ "sessionPassThroughNote": [
+  "Joined with | into one pattern, tested on the step."
+ ],
+ "sessionReadTools": [
+  "^(read|glob|grep|knowledge_search)$",
+  "_(read|list|get|search|survey|look|speed|check|capture|math)$"
+ ],
+ "sessionReadToolsNote": [
+  "Tools that only read go to the host while a run is",
+  "recorded; every other tool is held until the final."
+ ],
+ "sessionPassThroughKinds": [
+  "sign-off"
  ]
 }

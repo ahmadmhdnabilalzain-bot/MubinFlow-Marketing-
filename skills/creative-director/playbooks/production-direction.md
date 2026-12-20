@@ -1,4 +1,4 @@
-# Playbook: direct production (shoots, art direction, AI assets)
+# Playbook: direct production (shoots, art direction, smart assets)
 
 ## Trigger
 
@@ -41,8 +41,9 @@ the final check, [video-editing](../../video-editing/SKILL.md).
 9. **Post.** Direct the edit and grade; audit subtitles in Arabic
    and English; check safe zones ([platform
    native](../frameworks/platform-native-creative.md)).
-10. **Direct AI assets** by [AI assets](../frameworks/ai-asset-direction.md):
-    prompt as brief, human finishing, log.
+10. **Direct smart assets** by [smart
+    assets](../frameworks/ai-asset-direction.md): prompt as brief, human
+    finishing, log.
 11. **Check the crops.** For each cut-down from a wider master, run
     `scripts/crop-check.mjs`; soft cut-downs are named and fixed
     ([production quotes](../frameworks/production-quotes.md)). Place
@@ -108,7 +109,7 @@ One day of prep per shoot day; the same again for post.
 ## Choosing
 
 - Shoot: fits real people, places and product truth. Generate: fits
-  ideas and plates; see AI asset direction. CGI: fits impossible views
+  ideas and plates; see smart asset direction. CGI: fits impossible views
   and product launches; read the pipeline pages for colour and file
   formats [S7715][S7717].
 - Hero film spec for products that must be exact: fits watches,

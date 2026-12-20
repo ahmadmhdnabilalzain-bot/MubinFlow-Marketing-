@@ -12,7 +12,7 @@
 
 Piece c0207, a 15-second air-conditioning spot for Abu Dhabi and Al Ain
 households; destination Instagram Reels and Stories, Arabic. Register
-from the brand sheet: white dialect with one Gulf greeting, confirmed
+from the brand sheet: formal Arabic (MSA) with one Gulf greeting, confirmed
 by the client's own reader (Mariam, dispatcher).
 
 - V1. Line L1: "هلا والله… المكيّف ما يبرّد؟" (hala wallah, al-mukayyif
@@ -25,7 +25,7 @@ by the client's own reader (Mariam, dispatcher).
   real person's voice. `arabic-editor`: agree, 2027-05-10.
 - V2. Line L2: "ستون فنّياً في خدمتك في أبوظبي والعين" (sittun fanniyan
   fi khidmatik fi Abu Dhabi wal-Ain; sixty technicians at your service
-  in Abu Dhabi and Al Ain). White dialect. Same voice and settings;
+  in Abu Dhabi and Al Ain). Formal Arabic (MSA). Same voice and settings;
   seed 7711; previous text L1 sent. Asset A-v2 (second take: the first
   read "60" as English digits; the script now writes the number in
   words and the take was remade). Start frame 150 (5.00 s), end 255

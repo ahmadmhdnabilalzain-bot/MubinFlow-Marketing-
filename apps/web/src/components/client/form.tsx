@@ -35,13 +35,25 @@ export function Area({ className, ...p }:
 export function Tick({ name, value, label, checked, type = "checkbox",
   note }: { name: string; value: string; label: string; checked?: boolean;
   type?: "checkbox" | "radio"; note?: string }) {
+  // the input is the whole 44 px row (invisible, on top); the drawn
+  // box is a sibling that follows its state
+  const shape = type === "radio" ? "rounded-full" : "rounded-md";
   return <label className={
-    "flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border "
-    + "border-line bg-card px-3 py-2 has-[:checked]:border-accent "
+    "relative flex min-h-11 cursor-pointer items-center gap-3 rounded-xl "
+    + "border border-line bg-card px-3 py-2 has-[:checked]:border-accent "
     + "has-[:checked]:bg-accent-wash"
   }>
     <input type={type} name={name} value={value} defaultChecked={checked}
-      className="size-6 accent-[var(--color-accent)]" />
+      className="peer absolute inset-0 size-full cursor-pointer opacity-0" />
+    <span aria-hidden className={cn("grid size-6 shrink-0 place-items-center "
+      + "border border-line bg-card text-transparent peer-checked:"
+      + "border-accent peer-checked:bg-accent peer-checked:text-white "
+      + "peer-focus-visible:shadow-app-focus", shape)}>
+      <svg viewBox="0 0 16 16" className="size-4" fill="none"
+        stroke="currentColor" strokeWidth={type === "radio" ? 6 : 2}
+        strokeLinecap="round"
+        strokeLinejoin="round"><path d={type === "radio" ? "M8 8h.01"
+          : "M3 8.5l3.2 3L13 4.5"} /></svg></span>
     <span className="flex-1 text-sm">{label}</span>
     {note ? <span className="text-xs text-ink-3">{note}</span> : null}
   </label>;

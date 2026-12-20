@@ -155,9 +155,9 @@ compliance; a note about words to the `arabic-editor`.
 
 Layla (Rimal Roastery): "The voice sounds foreign." Restated: she
 wants a Dubai coffee voice that feels local and warm. Measured:
-white dialect voice; the number is read with the wrong case; the
+formal Arabic (MSA) voice; the number is read with the wrong case; the
 brand name is said in an English accent. Version B: number in words,
-dictionary fix, same voice. Gemini's transcript matches the script and the
+dictionary fix, same voice. The Scribe transcript matches the script and the
 voice-test sheet scores 4 or more. Reply names the air date.
 
 ## Failure modes

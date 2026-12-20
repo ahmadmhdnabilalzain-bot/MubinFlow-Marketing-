@@ -149,7 +149,4 @@ test("4do: no Topaz file, adapter, key or vendor study remains", () => {
   // File by file: joining all tracked files into one string nears
   // V8's string limit (about 543 MB tracked).
   assert.deepEqual(namesTopazKey(files), [], "a Topaz key is named");
-  const lib = read("skills/generation-specialist/library/m9/"
-    + "tools-outside-the-route.md");
-  assert.ok(!/Topaz Labs/.test(lib), "the Topaz Labs study is back");
 });

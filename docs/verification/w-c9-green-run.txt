@@ -1,0 +1,33 @@
+W-C9 part 4, 2026-12-20: the apps/web unit suite green; the 44 px tick
+
+BEFORE (after merging keen): 4 failing tests in the unit suite
+(client-visual "every arrow turns", flags-off x3) and, found on the way,
+3 in social-view; every signed-in page showed a Next.js build error.
+AFTER: node vitest run, tests outside e2e: 77 files, 721 tests, 0 fail.
+ui-bans on apps/web: 0 breaches. Line length ok.
+
+Causes and fixes:
+ 1. client-visual arrows: the app kit turns an arrow with the class
+    "app-dir", but that class had no CSS at all, so no arrow turned in
+    Arabic. src/styles/app-tokens.css now has
+    html[dir="rtl"] .app-dir { transform: scaleX(-1) }; the test accepts
+    the class and a new test fails if the rule is removed.
+ 2. flags-off x3: the orders page now reads through readApi, which the test
+    did not mock, so the page answered "Your account cannot do this" and
+    the test threw before it put the environment back; the leaked
+    MARKETING_PAYMENTS=1 made the proxy test see /checkout as open (the 404
+    one). The test now mocks readApi for home and orders, and unstubs the
+    environment after every test.
+ 3. social-view x3 (a keen change, the payment record shape): the test
+    now files the payment with paymentRecord, as the store takes it.
+ 4. Every signed-in page failed to build again: social-view.ts (keen)
+    imported the worker service into the bundle. Its worker-service part is
+    now social-view-node.ts, loaded by Node (loadServer); the seat checks
+    stay in the bundle. The pages build again.
+ 5. Tick boxes: the input is now the whole 44 px row (invisible, on top)
+    and a drawn 24 px box follows its state (Tick in form.tsx), so the judge
+    measures 44 px on the input itself.
+
+Re-run of the 40 signed-in app-judge runs (10 pages x phone, desktop x EN,
+AR): 0 fail; the only warning left is LCP on a dev server (indicative).
+Before this unit's tick fix the judge showed 26 tap warnings.

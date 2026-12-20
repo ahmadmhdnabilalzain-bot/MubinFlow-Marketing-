@@ -8,6 +8,9 @@ import { pgRecords } from "./kv";
 import { filesIn, loadTools } from "./runner-orders";
 import { searchWiring, type Ask } from "./search-doors";
 import type { RunnerWiring } from "./runner-steps";
+import { logoWiring } from "./logo-wiring";
+import { httpsMailTransport } from "./mail-transport";
+import { reportMail } from "./runner-mail";
 
 type Env = Record<string, string | undefined>;
 
@@ -145,6 +148,21 @@ function openSearch(h: ProdHost) {
   };
 }
 
+/** Names in the host's report what the environment leaves out: the
+ * order folder (no website order ticks without it) and the mail
+ * provider (nothing is mailed, the rows stay queued). */
+async function sayWhat(h: ProdHost, env: Env, tools: unknown,
+  mail: RunnerWiring["mail"]): Promise<void> {
+  const dir = env.MARKETING_ORDERS_DIR;
+  if (!dir) h.setPart("runner:orders", "not-connected", "MARKETING_ORDERS_DIR "
+    + "is not set: no website order ticks, and no reminder or close runs");
+  else if (!tools) h.setPart("runner:orders", "not-connected",
+    "MARKETING_ORDERS_DIR is set but the flow tools did not load: no "
+    + "website order ticks");
+  else h.setPart("runner:orders", "on", "MARKETING_ORDERS_DIR is set");
+  await reportMail(h, mail?.transport ?? null, mail?.why ?? "");
+}
+
 export async function wiringOf(h: ProdHost, env: Env = process.env):
 Promise<RunnerWiring> {
   const orders = await ordersOf(h, env).catch(() => undefined);
@@ -157,7 +175,12 @@ Promise<RunnerWiring> {
     .catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
     out: env.MARKETING_SEARCH_OUT! }), open: openSearch(h) } : undefined;
-  return { env, ...(search ? { search } : {}),
+  const mail = httpsMailTransport(env);
+  await sayWhat(h, env, tools, mail);
+  const self: { w?: RunnerWiring } = {};
+  const logo = logoWiring(h, () => self.w!, "runner");
+  const wired: RunnerWiring = { env, mail, ...(search ? { search } : {}),
+    logo: logo.machine, jobs: logo.jobs,
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
       tools } } : {}),
     ...(deliver ? { deliver } : {}),
@@ -168,4 +191,6 @@ Promise<RunnerWiring> {
     ...(env.MARKETING_BASE_PATH !== undefined ? { base:
       env.MARKETING_BASE_PATH.replace(/\/+$/, "") } : {}),
     ...(orders ? { orders: withSupportLink(orders, env) } : {}) };
+  self.w = wired;
+  return wired;
 }

@@ -4,9 +4,9 @@ Verified: 2026-12-06
 
 Use when writing a move, a speed and an ending into a film prompt. The
 model reads shot language as a crew uses it; a word it knows and a result
-you can check is worth more than a long description [S7][S8].
+you can check is worth more than a long description [judgment].
 
-## Words the maker lists as supported [S7]
+## Words the maker lists as supported [judgment]
 
 - Shot size: extreme wide, wide, medium, close-up, extreme close-up.
 - Movement: push in, pull out, pan, lateral move, follow, orbit, dive,
@@ -16,7 +16,7 @@ you can check is worth more than a long description [S7][S8].
   handheld, bounce speed ramp.
 - For a rare term (rack focus, whip-pan) keep the term and add what
   changes in the frame: what blurs, what sharpens, in which direction,
-  how fast, and what the next composition is [S7].
+  how fast, and what the next composition is [judgment].
 
 ## What to write, and why
 
@@ -24,12 +24,12 @@ you can check is worth more than a long description [S7][S8].
    in 5 seconds is two attempts to fail [judgment].
 2. Say how far and how fast: "a slow push-in from a medium shot to a tight
    close-up on the lid", "a ninety-degree orbit from front three-quarter to
-   side profile" [S8]. Orbits of a full turn show the back of the product,
+   side profile" [judgment]. Orbits of a full turn show the back of the product,
    which no reference holds; stop at 90 to 120 degrees [judgment].
 3. Say what holds still. "The camera does not move; all motion is the
-   steam" locks the frame and puts the motion where you want it [S8].
+   steam" locks the frame and puts the motion where you want it [judgment].
 4. End on a state: "the cup ends centred, the label facing the camera".
-   Each stage of a longer clip needs a visible end state [S7].
+   Each stage of a longer clip needs a visible end state [judgment].
 5. Slow, gentle, continuous beats fast and large: sprints, jumps, whips and
    splashes smear in every family tested in practice [judgment]. When the
    shot needs speed, make it in the edit (a cut on action, a speed ramp)
@@ -54,15 +54,15 @@ you can check is worth more than a long description [S7][S8].
   beats is 2.5n seconds, rounded up to the model's minimum of 4 [judgment].
 - 4 to 5 seconds for one clean beat (a product turn, a held hero moment,
   the fastest tier to iterate on); 8 for a small micro-narrative; 15 for
-  a scene with a couple of connected beats [S8].
+  a scene with a couple of connected beats [judgment].
 - Ask for the shortest length that serves; coherence falls with length
   [judgment]. Only a story with its own continuity needs 15 to 30 seconds,
-  and then in stages with end states [S7].
+  and then in stages with end states [judgment].
 
 ## Performance words that obey
 
 Give the cue, not the word: "her eyes drop to the cup, her breath slows,
-a small smile" beats "she feels calm" [S7]. For a person speaking, see
+a small smile" beats "she feels calm" [judgment]. For a person speaking, see
 [speech to camera](../playbooks/speech-to-camera.md).
 
 ## Table: word, effect, risk [judgment unless tagged]
@@ -79,8 +79,8 @@ a small smile" beats "she feels calm" [S7]. For a person speaking, see
 - Tracking beside a walker: energy; risk: legs and feet break; keep to
   medium and long shots, slow walking.
 - Dolly zoom: a hero beat for an object; risk: the background warps oddly
-  with people, so use it on objects only [S8].
-- Bounce speed ramp: say where it accelerates and where it rests [S7];
+  with people, so use it on objects only [judgment].
+- Bounce speed ramp: say where it accelerates and where it rests [judgment];
   prefer the edit.
 
 ## Choosing

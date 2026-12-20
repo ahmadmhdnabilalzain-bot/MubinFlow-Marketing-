@@ -8,7 +8,7 @@ import path from "node:path";
 
 const cat = (...r) => new RegExp(r.map((x) => x.source).join(""));
 const ROOT = path.resolve(import.meta.dirname, "..");
-const out = execFileSync("node", ["tools/gen-loop-scenario.mjs"],
+const out = execFileSync("node", ["tools/fixtures/gen-loop-scenario.mjs"],
   { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 24 });
 
 test("under the shipped hold the text job stops after the draft", () => {

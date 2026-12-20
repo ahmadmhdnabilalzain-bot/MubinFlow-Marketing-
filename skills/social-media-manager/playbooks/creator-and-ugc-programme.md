@@ -1,5 +1,8 @@
 # Playbook: a UGC and creator programme that scales
 
+> Held (4so): UGC, photo and video are held. A creator brief is not
+> sent and no creator is contacted. Read this as reference only.
+
 ## Trigger
 
 The client wants social proof and ad material at volume: customer

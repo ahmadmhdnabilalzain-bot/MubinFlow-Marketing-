@@ -9,7 +9,8 @@ reasons. Escalate any "yes" under Escalate to the managing director.
 - [ ] Arabic written in Arabic, not translated, and put through the
       attested-usage check, sheet on file.
 - [ ] No joke, idiom or pun translated from English.
-- [ ] Register fits the audience (Modern Standard or Khaleeji).
+- [ ] Register fits the audience (formal Arabic by default; a dialect only if
+      the client asked, 4rh).
 - [ ] English transliteration of the brand name is fixed and used
   consistently.
 
@@ -38,5 +39,5 @@ reasons. Escalate any "yes" under Escalate to the managing director.
 - [ ] The concept touches religion, a national symbol or a public
   figure.
 - [ ] The client insists on an element the reviewer flagged.
-- [ ] AI-generated imagery shows a real-looking person, a national
+- [ ] smart-made imagery shows a real-looking person, a national
   symbol or a public figure.

@@ -14,7 +14,7 @@ numbers are the makers' own and move monthly.
 Signed `production-plan`, `creative-brief`, `video-brief`, the client's
 own product pictures (their website or files: that is the real product,
 `LEDGER.md` 4da), place references, the casting line,
-[AI characters](ai-characters-across-shots.md),
+[Generated characters](ai-characters-across-shots.md),
 [references](references-and-consistency.md),
 [product and place fidelity](product-and-place-fidelity.md),
 [film from a still](film-from-a-still.md).
@@ -32,22 +32,19 @@ own product pictures (their website or files: that is the real product,
 3. Build references before any shot, in this order:
    - Characters: sheet and turnaround (front, three-quarter, profile,
      back), then a full-body picture; see the character steps in
-     [AI characters](ai-characters-across-shots.md).
+     [Generated characters](ai-characters-across-shots.md).
    - Products: the client's own pictures as the source; where they are
      missing, ask and stop ([stall plan](stall-plan-no-photographs.md)).
    - Places: one empty wide establishing picture per place with the
      light source clear and three or four easy-to-spot details; later
      angles are checked against it.
    Done when each reference is an asset with an id.
-4. Train identity for any character in more than one scene: Higgsfield
-   Soul ID (we use 10 to 30 pictures [judgment]; the maker allows 1 to
-   100; see `skills/higgsfield/soul-models.md`; 960 px or more, varied
-   angle and light) saved as an Element, or a character LoRA on RunPod when the
-   model or cost needs it. Retrofitting after shots exist costs more
-   than training first. A trained identity is a likeness: it is an AI
-   character's, never a real person's without the consent rows. Done
-   when the identity id is on the sheet and a three-picture test shows
-   the same person.
+4. Hold identity for any character in more than one scene with the sheet,
+   the anchor stills and the references repeated in every request;
+   retrofitting after shots exist costs more than setting it first. A
+   character made by a model is never a real person's likeness without the
+   consent rows. Done when the identity references are on the sheet and a
+   three-picture test shows the same person.
 5. Storyboard each scene as stills in one generation (4, 6 or 8
    frames) so face, room and light are one set. Fix blocking here, not
    in video. Done when the person who signs has approved the stills.
@@ -97,7 +94,7 @@ Source: `docs/research/ai-film-2.md` (BKFILM master guide, pp. 10 to 12).
   10-second generation may give one valuable second.
 - Make one proof scene first: two angles, a change of performance, a
   sound change, from reference to export, watched at speed. Count
-  hours, attempts and usable seconds, then price the rest from them
+  hours, attempts and usable seconds, then estimate the rest from them
   and keep a reserve for pickups.
 - Review time is a cost: sorting takes can cost more than making them.
 - Every shot uses the best model for its kind: see
@@ -133,7 +130,7 @@ Source: `docs/research/ai-film-2.md` (BKFILM master guide, pp. 10 to 12).
 
 ### Prompt templates by kind of piece
 
-Source: `docs/research/ai-film-2.md` (AI Video Creation Guide A-Z, pp. 1
+Source: `docs/research/ai-film-2.md` (a video creation guide, pp. 1
 to 3). Image prompts run in this order: subject, environment, style,
 lighting, camera angle, details. Use the template that fits the piece,
 for the still brief and then for the motion brief:
@@ -206,9 +203,9 @@ continuous room tone so angle changes feel continuous. One rule: the
 model's audio is off in the field; each shot prompt still names its
 own sound in a line and says "no music, no speech" as an exclusion;
 the bed is laid by the sound designer in finishing, never by the
-model. Why name it: clips whose prompt named the sound scored 5.6 on
-sound against 3.4 for those that did not (S89, 65 clips against 18,
-`../frameworks/sound-method.md`). Hand the editor a spotting list.
+model. Why name it: a prompt that names the sound gives a better
+sound than one that does not (`../frameworks/sound-method.md`). Hand the editor
+a spotting list.
 
 ## How long a film can run
 
@@ -224,7 +221,7 @@ sound against 3.4 for those that did not (S89, 65 clips against 18,
 
 ## Past 30 seconds, and one shot that fails
 
-- Seedance 2.5 stops at 30 s; Happy Wan runs to 45 s, but 45 s is a
+- Muse Video 2.0 stops at 30 s; Happy Wan runs to 45 s, but 45 s is a
   ceiling and never a target. Past 40 s a single clip is a proof,
   not the plan: when it fails an accept row, the fall-back is the
   chain. Split into shots of 4 to 8 s, each opening on its accepted

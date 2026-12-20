@@ -49,3 +49,14 @@ export function stepAsk(draftAsk, service = "website") {
     model: r.model };
   };
 }
+
+/** The review call of a test: nothing to adjust, a reason per segment
+ * named in the message the loop carried. */
+export const emptyReview = async (a) => ({ text: JSON.stringify({
+  adjustments: [], checked: [...String(a.carried ?? "").matchAll(
+    /## segment (\S+)/g)].map((m) => ({ segment: m[1], reason: "read" }))
+}), costUsd: 0, model: a.model });
+
+/** The loop open, as a test kit sets it for a whole test file. */
+export const openLoop = () => ({ config: config(false),
+  ask: emptyReview });

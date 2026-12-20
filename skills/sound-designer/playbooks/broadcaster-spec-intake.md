@@ -17,10 +17,10 @@ per row, each with its measured values.
 
 The agency's media buyer (see `uae-media-buying`) or the account
 manager asks the station's traffic desk or the platform for the
-file spec. The sound designer writes the questions below and reads
-the answer. The agent sends nothing to a station itself.
+file spec. The sound designer reads the spec against the lines below. The agent
+sends nothing to a station itself.
 
-## The sheet (send these questions)
+## The sheet: what the written spec must cover
 
 1. File type and wrapper: WAV, MP3, AAC; mono or stereo.
 2. Sample rate and bit depth (44.1 or 48 kHz; 16 or 24 bit).
@@ -44,27 +44,15 @@ the answer. The agent sends nothing to a station itself.
     delivery rate, and who confirms that in writing.
 
 Done when every line has an answer in writing, or `not given`; a
-`not given` row is held, not guessed. Questions 13 and 14 go through
+`not given` row is held, not guessed. Lines 13 and 14 go through
 the account manager to the venue; the method for the answers is
 "Refresh cadence on a venue screen" below.
 
 ## What is known (sources read 2026-12-10)
 
-- EBU R 128 s1, short-form content (adverts, promos): programme
-  loudness -23.0 LUFS, maximum short-term loudness -18.0 LUFS,
-  maximum true peak -1 dBTP, loudness range not applicable.
-  R 128 s1 b: "a tolerance of ±0.2 LU is allowed" for QC
-  measurement error; true peak ±0.3 dB. The V5 text of R 128 h gives
-  ±1.0 LU only where the target is not practically achievable; a ±0.5
-  LU tolerance is only in its history table, so take it from the
-  broadcaster's sheet, not from R 128 [S40203] [S38702]. Meter: BS.1770-5, LFE
-  not counted ([levels](../frameworks/levels-ducking-and-bands.md)).
-  Re-read today on the EBU pages: the same figures stand, and the
-  full R 128 (2023) adds the plus or minus 1.0 LU live allowance and
-  a lower target "on purpose" flagged. [S12800][S12801]
-  This is a European recommendation; a UAE station may use another
-  figure. Whether a given UAE broadcaster follows it is not
-  confirmed. [unverified]
+- A UAE broadcaster or platform: the delivery spec decides; measure
+  integrated loudness and true peak against it, and measure the
+  whole mix.
 - Spotify audio ads: -16 LUFS plus or minus 1.5, true peak -2 dBTP
   (see [radio and audio spot](radio-and-audio-spot.md)). Spotify's
   own music normalises to -14 LUFS in playback, which does not
@@ -76,9 +64,8 @@ the account manager to the venue; the method for the answers is
 - A UAE radio or television station: no public spec was found by
   the agency; take it from the traffic desk. [unverified]
 
-More EBU detail (radio and streaming ranges, dialogue loudness,
-dialnorm, re-encode peak) is in
-[broadcast loudness documents](../frameworks/broadcast-loudness-documents.md);
+Channel weights, dialnorm and the re-encode peak are in
+[broadcast loudness](../frameworks/broadcast-loudness-documents.md);
 a chain's sound-to-picture limits are in
 [beat grid and sync](../frameworks/beat-grid-and-sync.md).
 

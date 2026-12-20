@@ -87,9 +87,10 @@ describe("another machine adds its watch", () => {
       .toEqual(["l1"]);
     await x.h.close();
   });
-  it("no watch at all is no watch", async () => {
+  it("with nothing joined, only the logo watch is there, and it is "
+    + "empty", async () => {
     const x = await world({});
-    expect(x.watch()).toBeUndefined();
+    expect(await x.watch()?.facts("demo-bakery")).toEqual([]);
     await x.h.close();
   });
 });

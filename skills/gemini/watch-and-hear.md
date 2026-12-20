@@ -51,9 +51,6 @@ text, with a 1,048,576-token window (`platform-map.md`) [S9][S2].
   resolution, both layers. Cost is cents.
 - Check small print or a phone number: clip 3 to 5 s around it, `high`
   resolution, 2 fps.
-- Check a fast cut, a transition or a jump: clip the 2 s around it at
-  8 to 24 fps. At 1 fps the viewer cannot see a double frame, a flash
-  or a judder; measure those with ffmpeg and say so (`omni-faults.md`).
 - Check what is said: layer `transcript` first, then frames where the
   words matter [S4].
 - Long raw rushes (10 minutes or more): agentic, background execution
@@ -71,8 +68,6 @@ text, with a 1,048,576-token window (`platform-map.md`) [S9][S2].
   and process records stay the proof (`synthid.md`) [S1][S43].
 - Truth of claims in the film (a price, a regulation): the viewer reads
   what is on screen, it does not check it.
-- Arabic: a viewer is never given Arabic speech or lettering to judge
-  (`arabic-and-gulf.md`).
 
 ## Thinking on Gemini 4
 
@@ -89,15 +84,6 @@ text, with a 1,048,576-token window (`platform-map.md`) [S9][S2].
 For films over 5 minutes, audio-only jobs and cost sums per hour, read
 `long-media.md`; for the cost and limits of thinking, read
 `thinking-and-output.md`.
-
-## Cost control
-
-- One viewing answers every question: ask them all in one call.
-- Implicit caching needs a prefix of at least 4,096 tokens on Gemini 4
-  and gives 95 percent off cached input; a 60 s film is about 6,000
-  tokens, so put the film first and the questions after, and ask the
-  next questions of the same film soon after [S30][judgment].
-- Set `max_output_tokens`; thinking tokens bill as output [S3][S17].
 
 ## Pitfalls
 

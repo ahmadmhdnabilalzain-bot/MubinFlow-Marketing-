@@ -15,7 +15,7 @@ export type OwnerOrder = { order: string; client: string;
   next: "sign-brief" | "confirm-readback" | "readback-pending" | "none";
   brief: { version: number; since: string;
     changes: { n: number; said: string }[]; open: string[];
-    text: string } | null;
+    text: string; ar: { status: string; text: string } | null } | null;
   readBack: { status: string; lang: "en" | "ar"; en: string;
     ar: string } | null };
 type Out<T> = { ok: true; value: T } | { ok: false; code: string;

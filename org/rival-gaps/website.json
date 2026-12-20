@@ -3061,9 +3061,10 @@
    },
    "ours": [
     "Every website zip carries reports/LICENCE.txt: a licence line for",
-    "every asset, and delivery is refused for an asset without one",
-    "(zip-reports.ts, zip-deliver.ts). Test: zip-reports.test.ts,",
-    "with a planted missing line."
+    "every asset, read from the asset's record (made, client-supplied,",
+    "our font; asset-rights.ts, org/asset-rights.json), never typed.",
+    "An asset with no record, or a record with no line, refuses the",
+    "delivery. Test: zip-reports.test.ts with planted faults."
    ],
    "gap": "None: the licence note ships in every zip.",
    "unit": "U5 zip guides",

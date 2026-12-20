@@ -14,7 +14,7 @@ import {
   marketingRecordHosting, MARKETING_GUIDE_PATHS,
 } from "../../src/marketing";
 import {
-  agent, C, client, ready, readZip, reportsFor, world,
+  agent, C, client, ready, readZip, reportsFor, RIGHTS, world,
 } from "./zip-kit";
 
 function files(dir: string, rel = ""): { path: string; bytes: Buffer }[] {
@@ -47,7 +47,7 @@ it("4qt: live scenario: a stubbed client with no host gets a zip and "
   mkdirSync(out);
   const d = await marketingDeliverZip(w.env, agent, { client: C,
     job: w.job, version: 1, name: "Rimal Cafe", files: files(copy),
-    reports: reportsFor(files(copy)),
+    reports: reportsFor(), rights: RIGHTS,
     keep: (n, b) => { writeFileSync(path.join(out, n), b);
       return path.join("delivered", n); } });
   expect(d.ok ? "" : d.message).toBe("");

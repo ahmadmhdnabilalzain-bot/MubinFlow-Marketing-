@@ -4,7 +4,7 @@
   `st-george-plc-luxury-property-brochures`
 - Kind: 32-page property brochure, print. Printer's case
   study; the page names Totality as the design agency.
-- Business and audience: a London residential developer;
+- Business and audience: a residential developer;
   buyers of a new development and their agents.
 - Seen: 2026-12-11, printer's case-study page. The desktop
   load met a verification screen and was not studied; this

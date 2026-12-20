@@ -14,9 +14,9 @@
 - id: th-bg
 - purpose: T1, a quiet abstract background for the VAT-deadline post
 - kind: picture
-- model: GPT Image 2.6, Sunburst
+- model: Nano Banana 3
 - why: an abstract plate with layout held in zones; a series of sizes
-  from one prompt [S1][S24]
+  from one prompt [judgment]
 - promptData:
   - use: background for a LinkedIn post, 4:5
   - scene: layered paper in deep green and warm cream, soft light from the
@@ -42,12 +42,10 @@
 
 ## Alternatives rejected
 
-- th-bg: Chosen: GPT Image 2.6 because the plate is abstract and the
+- th-bg: Chosen: Nano Banana 3 because the plate is abstract and the
   layout zones hold across the sizes of the series.
   - Rejected 1: a flat colour field made by the designer. Why: the
     brief asks for depth behind the text. Tried: no.
-  - Rejected 2: Soul 2.0. Why: it adds a person-like focus the zones do
-    not leave room for. Tried: no.
   - Reopen when: the client drops the depth.
 
 ## Total

@@ -32,18 +32,18 @@ person builds anything outside the host and releases anything public.
    Queue: one request per asset, submitted in `after` order, in a
    pool no bigger than the account's concurrency, so the queue limit
    is never hit
-   [S32][S33]. Every request carries an idempotency key built from the plan
+   [judgment]. Every request carries an idempotency key built from the plan
    id, asset id and attempt number, so a retry makes no second charge
-   [S16]. Rate-limited (429) requests wait `Retry-After` and resubmit with
-   the same key [S32].
+   [judgment]. Rate-limited (429) requests wait `Retry-After` and resubmit with
+   the same key [judgment].
 3. Receive: by polling the status address, or a webhook set at submit with
    `hf_webhook`. A webhook endpoint must be public HTTPS, answer within ten
    seconds and be verified: check the `webhook-signature` against the raw
    body, reject a `webhook-timestamp` more than five minutes old, and
-   de-duplicate by `webhook-id` [S34][S35]. Terminal states: completed,
-   failed, nsfw, canceled [S15].
+   de-duplicate by `webhook-id` [judgment]. Terminal states: completed,
+   failed, nsfw, canceled [judgment].
 4. Store: copy accepted outputs to the client's storage inside seven days,
-   because the host deletes them after retention [S19]; keep the request id
+   because the host deletes them after retention [judgment]; keep the request id
    and the correlation id with the file.
 5. Accept: the reviewer's rows are checked per asset; an automated check
    (size, ratio, duration, a still frame sampled) may refuse, never accept
@@ -74,12 +74,9 @@ the client's own tool, not this agent's [judgment].
   fields; the client's own account builds and runs it [S31].
 - Remotion and FFmpeg: programmatic video (`video-production`,
   `programmatic-video.md`); the agent specifies, the render host runs.
-- The Higgsfield API itself: the agent writes the request body (see
+- The model request itself: the code writes the request body (see
   [tools](../tools.md)); keys are held by the host's secrets, never in the
-  plan [S21].
-- ComfyUI's server API has a `/prompt` route that takes a workflow and
-  returns a `prompt_id` [S38]; see [tools outside the route](
-  tools-outside-the-route.md).
+  plan [judgment].
 
 ## Failure modes
 

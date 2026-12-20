@@ -39,7 +39,7 @@ host's reader.
   safety page lists six.
 - No post in Arabic first; 2 of 58 captions are Arabic.
 - Cadence 1.1 posts a week; longest silence 27 days.
-- Rival 4: 7 of the last 12 posts share one layout (repetition).
+- Rival 4: 7 of the last 30 posts share one layout (repetition).
 - Rival 5: no still picture in 60 posts; reels only.
 
 ## The bar for a reel (extract)

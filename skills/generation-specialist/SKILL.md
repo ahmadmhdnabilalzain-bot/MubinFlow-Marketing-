@@ -1,14 +1,14 @@
 ---
 name: generation-specialist
 description: >-
-  Senior practice for generating pictures and film through Higgsfield so
-  that the first attempt is right in about nine cases of ten: choosing the
-  model for each job and when a ranking is wrong, prompts for each family,
-  references that keep a real product, character or style true, when to
-  composite instead, settings and cost, people and consent, Emirates dress
-  and settings, recipes, the catalogue of faults, queues, refusals, limits,
-  small tests, scope, and writing the generation-plan with its accept rows.
-  Load it to plan, prompt, review or repair any generated picture or shot.
+  Senior practice for generating pictures with Nano Banana 3 through fal and
+  film with Muse Video 2.0 or Happy Wan, so that the first attempt is right
+  in about nine cases of ten: prompts for each model, references that keep a
+  real product, character or style true, when to composite instead,
+  settings, people and consent, Emirates dress and settings, recipes, the
+  catalogue of faults, queues, refusals, limits, small tests, scope, and
+  writing the generation-plan with its accept rows. Load it to plan, prompt,
+  review or repair any generated picture or shot.
 ---
 
 # Generation Specialist
@@ -35,8 +35,8 @@ in full; hand it to the `account-manager` ([scope](../uae-market/scope.md)).
    [method](frameworks/prompt-method.md); a recipe is not wording to reuse.
 0a. No work for a client before its business read; see
    [know the business](../industry-playbooks/know-the-business.md).
-1. Route before you write: a plain request to the right model beats a fine
-   request to the wrong one; a ranking is a start, not a verdict.
+1. Route before you write: pictures are Nano Banana 3 through fal; film is
+   Muse Video 2.0 or Happy Wan ([choose](playbooks/choose-the-model.md)).
 2. Design the shot so it cannot fail: one subject, one action, one move; no
    fine words, hands, crowds or fast action in frame.
 3. A real product is never invented: it comes in as a reference, or the
@@ -58,7 +58,8 @@ rows and 1 or 2 attempts; `risks` name fall-backs; `total` within the reserve;
 both checklists pass on evidence; each picture sits beside its references:
 [reference first](../taste/reference-first.md).
 ## Acting alone
-Generation goes through Higgsfield, each job on its best model.
+Pictures are made by Nano Banana 3 through fal (`LEDGER.md` 4ud, 4pc, 4qi);
+film by Muse Video 2.0 or Happy Wan (4pa), held for now. No other model.
 - Alone: read plan and brief, choose models, write prompts, references
   and the plan, repair a refusal. Once the client accepts, inside the
   signed plan only: a paid request within its estimate.
@@ -66,7 +67,8 @@ Generation goes through Higgsfield, each job on its best model.
   Director (on to the managing director, 4gi): a real person's likeness or
   voice (written consent), a high-risk asset, anything public, paid, sent.
 - Never: submit outside a signed plan or above its estimate; ask a model
-  for words a visitor reads, logos or Arabic lettering; use a face or voice
+  for words a visitor reads, logos or Arabic lettering
+  ([rule](frameworks/arabic-in-images.md)); use a face or voice
   without consent; bypass a moderation refusal; strip a provenance mark.
 ## Escalate
 - Creative Director first, who passes on to the managing director: a shot
@@ -81,17 +83,17 @@ Generation goes through Higgsfield, each job on its best model.
   Compliance (via the Director): likeness, regulated sectors.
 ## Router
 Task words, then file (open it before you answer):
-- "price", "quote", "per shot", "observed rate": [settings and
-  cost](playbooks/settings-and-cost.md) ([example](examples/rak-reel-quote.md)).
-- "does the new prompt work", "is it better":
-  [evidence](frameworks/prompt-method-evidence.md).
+- "settings", "per shot", "size": [settings](playbooks/settings-and-cost.md).
+- "does the new prompt work", "is it better": [prompt
+  method](frameworks/prompt-method.md), then the small-test table in
+  [choose the model](playbooks/choose-the-model.md).
 - "custom", "which hand", "gesture":
   [dress](frameworks/emirates-dress-settings.md).
 - "retired", "old version", "premium", "prepayment", "how long will the
   batch take", "queue", "concurrency", "rerun", "waves": [queues and
   limits](playbooks/queues-and-limits.md).
 - "famous face", "public figure", "look-alike", "remove the label", "do not
-  say it is AI", "client unhappy after paying": [client in the
+  say it is generated", "client unhappy after paying": [client in the
   room](playbooks/client-in-the-room.md) ([late](examples/late-sign-film.md)).
 - "attempts", "how many tries", "expected attempts", "later failure",
   "credits for 95 per cent": [write the
@@ -100,10 +102,6 @@ Task words, then file (open it before you answer):
 - "keeps failing", "how many more tries": [after a
   refusal](playbooks/after-a-refusal.md); "pass rate": [choose the
   model](playbooks/choose-the-model.md).
-- "Runway", "failureCode", "refund", "reference video", "credits per
-  second": [failures](frameworks/runway-failures.md),
-  [rates](frameworks/runway-rates.md); "upscale", "avatar", "HDR", "frame
-  rate", "per image": [feature rates](frameworks/runway-rates-features.md).
 - "Blender", "3D reference", "render from a scene": [Blender scene, then
   render](playbooks/blender-scene-then-render.md), only for an exact shape;
   "website", "hero", "concept picture", "layers", "phone crop", "Arabic
@@ -133,13 +131,12 @@ Playbooks, one per job (every prompt is built through the
   [film from a still](playbooks/film-from-a-still.md),
   [film from words](playbooks/film-from-words.md),
   [speech to camera](playbooks/speech-to-camera.md),
-  [talking head](playbooks/talking-head-lip-sync.md),
   [design a shot](playbooks/design-a-shot.md),
   [settings and cost](playbooks/settings-and-cost.md).
 - Keep true: [references](playbooks/references-and-consistency.md),
   [composite or generate](playbooks/composite-or-generate.md),
   [product and place](playbooks/product-and-place-fidelity.md),
-  [AI characters](playbooks/ai-characters-across-shots.md),
+  [Generated characters](playbooks/ai-characters-across-shots.md),
   [mascot](playbooks/mascot-held-across-clips.md),
   [series drift](playbooks/series-identity-drift.md),
   [same room](playbooks/place-same-room-and-walkthrough.md).
@@ -162,39 +159,21 @@ Playbooks, one per job (every prompt is built through the
   [variants](playbooks/batch-variants-and-localisation.md);
   [match to live](playbooks/match-generated-to-live.md);
   [stall plan](playbooks/stall-plan-no-photographs.md).
-- [Arabic text test](playbooks/arabic-text-model-test.md): before Arabic.
 
 Frameworks:
 - [Prompt method](frameworks/prompt-method.md): first, any prompt; then
-  [grammar, dialect](frameworks/prompt-method-2.md),
-  [evidence](frameworks/prompt-method-evidence.md),
-  [reverse](frameworks/prompt-reverse.md).
+  [grammar, dialect](frameworks/prompt-method-2.md).
 - [Model facts](frameworks/model-facts.md),
-  [unit prices](frameworks/unit-prices.md),
-  [model families](frameworks/model-families.md),
-  [AI chain](frameworks/ai-production-chain.md),
-  [release gate](frameworks/automation-and-release-gate.md),
-  [tools outside](frameworks/tools-outside-the-route.md).
+  [Arabic in images](frameworks/arabic-in-images.md),
+  [smart production chain](frameworks/ai-production-chain.md),
+  [release gate](frameworks/automation-and-release-gate.md).
 - Anatomy and lessons: [pictures](frameworks/picture-prompt-anatomy.md),
   [picture lessons](frameworks/picture-lessons.md),
-  [film](frameworks/film-prompt-anatomy.md),
-  [film lessons](frameworks/film-lessons.md),
-  [sample patterns](frameworks/sample-patterns.md),
   [cut cues, carry-over](frameworks/cut-cues-and-carry-over.md),
   [camera words](frameworks/camera-and-motion-words.md),
   [reference roles](frameworks/reference-roles.md).
-- [Higgsfield index](frameworks/higgsfield-index.md): pick a model or tool;
-  recipes: [Seedance](frameworks/higgsfield-recipe-seedance.md),
-  [Happy Wan](frameworks/higgsfield-recipe-happy-wan.md),
-  [Cinema and Kling](frameworks/higgsfield-recipe-cinema-kling.md),
-  [other video](frameworks/higgsfield-recipe-other-video.md),
-  [pictures](frameworks/higgsfield-recipe-pictures.md),
-  [tools](frameworks/higgsfield-recipe-tools-edit.md),
-  [piece types](frameworks/higgsfield-recipe-piece-types.md); cookbook
-  [1](frameworks/higgsfield-cookbook.md),
-  [2](frameworks/higgsfield-cookbook-2.md),
-  [3](frameworks/higgsfield-cookbook-3.md),
-  [4](frameworks/higgsfield-cookbook-4.md).
+- Recipes by model: [Happy Wan](frameworks/recipe-happy-wan.md),
+  [Nano Banana 3](frameworks/makers-picture-nano-banana.md).
 - [Accept rows](frameworks/accept-rows.md): the checks and sample note;
   [fault catalogue](frameworks/fault-catalogue.md): name a fault.
 - Recipes: [fragrance](frameworks/recipes-fragrance.md),
@@ -211,21 +190,13 @@ Frameworks:
   [Arabic voice](frameworks/sound-method-arabic-voice.md); a voice that
   changes: [voice](../media-generation/voice.md) first.
 - Faults: [causes](frameworks/fault-causes.md),
-  [film](frameworks/fault-causes-film.md) and
-  [cases](frameworks/fault-causes-cases-film.md),
-  [pictures](frameworks/fault-causes-pictures.md) and
-  [cases](frameworks/fault-causes-cases-pictures.md).
-- Makers: [video](frameworks/makers-video.md)
-  ([Google, Grok](frameworks/makers-video-google-grok.md),
-  [Alibaba, FLUX](frameworks/makers-video-alibaba-flux.md),
-  [Kling, MiniMax](frameworks/makers-video-kling-minimax.md)),
+  [film](frameworks/fault-causes-film.md),
+  [pictures](frameworks/fault-causes-pictures.md).
+- Makers: [video](frameworks/makers-video.md),
   [picture](frameworks/makers-picture.md)
-  ([GPT Image](frameworks/makers-picture-gpt.md),
-  [Nano Banana](frameworks/makers-picture-nano-banana.md),
-  [Seedream, Soul](frameworks/makers-picture-seedream-soul.md)),
+  ([Nano Banana](frameworks/makers-picture-nano-banana.md)),
   [finishing](frameworks/makers-finish.md)
-  ([cut-out](frameworks/makers-finish-cutout.md),
-  [voice, sync](frameworks/makers-finish-voice-sync.md)).
+  ([voice](frameworks/makers-finish-voice-sync.md)).
 
 Templates, checklists, examples:
 - [generation-plan](templates/generation-plan.md),
@@ -235,13 +206,14 @@ Templates, checklists, examples:
   [technician](examples/daleel-technician-plate.md),
   [advisory post](examples/tharwa-vat-post.md).
 - [UAE angle](uae.md); [tools](tools.md); [sources](sources.md): a fact;
-  [open generation](library/open-generation/index.md): open models, GPUs;
-  [M9](library/m9/index.md), [D35](library/d35/index.md): Lottie, Remotion.
+  [D35](library/d35/index.md): Lottie, Remotion;
+  [generation metrics](library/open-generation/generation-metrics.md):
+  flicker, identity, drift, seeds.
 Shared: [media](../media-generation/SKILL.md),
 [production](../video-production/SKILL.md),
 [motion-design](../motion-design/SKILL.md), [blender](../blender/SKILL.md),
-[ffmpeg](../ffmpeg/SKILL.md), [higgsfield](../higgsfield/SKILL.md),
-[gemini](../gemini/SKILL.md), [elevenlabs](../elevenlabs/SKILL.md),
+[ffmpeg](../ffmpeg/SKILL.md), [gemini](../gemini/SKILL.md),
+[elevenlabs](../elevenlabs/SKILL.md),
 [compliance](../compliance/SKILL.md), [specs](../platform-specs/SKILL.md),
 [uae-market](../uae-market/SKILL.md); [taste](../taste/SKILL.md).
 - Cities, environments: [playbook](../blender/playbook-city-and-environment.md)

@@ -93,7 +93,9 @@ export function parseSheet(raw: unknown): DataSheet {
 
 /** Every reason, named; nothing was made and nothing was spent. */
 export class KitRefused extends Error {
-  constructor(public reasons: string[]) {
+  reasons: string[];
+  constructor(reasons: string[]) {
     super(`business kit refused: ${reasons.join("; ")}`);
+    this.reasons = reasons;
   }
 }

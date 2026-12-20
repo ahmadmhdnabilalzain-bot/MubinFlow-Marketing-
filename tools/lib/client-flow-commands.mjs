@@ -118,6 +118,7 @@ export function clientCommand(cmd, file, opts, deps) {
     remind: () => remindCmd(file, order, opts, deps),
     readback: () => readBackCmd(file, order, opts, deps),
     'readback-confirm': () => confirmCmd(file, order, opts, deps),
+    'brief-arabic': () => briefArabicCmd(file, order, opts, deps),
     questions: () => listCmd(order) };
   return table[cmd]();
 }
@@ -162,6 +163,28 @@ async function readBackCmd(file, order, opts, deps) {
   say(`READ-BACK ${r.readBack.status}: ${r.readBack.diff.length} fact(s) `
     + `differ, ${r.readBack.faults.length} fault(s)`);
   if (r.readBack.status === 'held') process.exitCode = 1;
+}
+
+async function briefArabicCmd(file, order, opts, deps) {
+  const bad = needJob(opts, deps);
+  if (bad.length > 0) return refuse(bad);
+  const wait = (order.awaiting ?? []).find((a) => a.artifact
+    === 'client-brief');
+  if (!wait) return refuse(['no client brief is waiting for the word']);
+  const { readFileSync } = await import('node:fs');
+  const { linesOfBody, briefArabic } = await import('./brief-arabic.mjs');
+  const { default: path } = await import('node:path');
+  const doc = JSON.parse(readFileSync(path.resolve(wait.doc), 'utf8'));
+  const names = JSON.parse(readFileSync(new URL(
+    '../../org/product-names.json', import.meta.url), 'utf8'));
+  const r = await briefArabic(order, linesOfBody(doc.body),
+    wait.version ?? 1, { ...withAsk(opts, deps), names });
+  if (r.problems) return refuse(r.problems);
+  await (deps.log ?? hostLog)(file, r.order, { kind: 'agent',
+    id: r.briefArabic.seat }, 'brief-arabic', 'brief-arabic-drafted',
+  'the Arabic draft of the brief is filed, awaiting the Arabic check');
+  deps.write(file, r.order);
+  say('BRIEF-ARABIC drafted: awaiting-arabic-check (the gate is held)');
 }
 
 async function confirmCmd(file, order, opts, deps) {

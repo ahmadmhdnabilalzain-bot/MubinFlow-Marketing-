@@ -21,23 +21,19 @@ the account manager"), then deliver the UAE clip plan complete.
 
 ## Language
 
-1. Arabic lettering is never asked of a model: Latin text can render well
-   while Arabic joining, direction and marks break, and no test of the
-   brand's own lettering has been read [judgment]. One maker (ByteDance,
-   for Seedream 5.0 Pro) claims native Arabic text rendering [S24]: a
-   maker's claim, untested here, so the policy stands. The renderer lays
+1. Arabic lettering is never asked of a model
+   ([Arabic in images](frameworks/arabic-in-images.md)). The renderer lays
    Arabic from the `arabic-brand-sheet`; the plan places clean areas on
    the right half of the frame where the eye starts [judgment].
    The font is named by role: the brand's Arabic text face from the
    `arabic-brand-sheet` (for example "Arabic body face, regular"),
-   never "any Arabic font". Before delivery the machine Arabic check and the
-   reader panel read the laid proof letter by letter (joining, direction, dots,
-   marks) and signs it with name and date; no signed proof, no
-   delivery [judgment].
+   never "any Arabic font". Before delivery the laid proof goes through the
+   Arabic gate
+   (`LEDGER.md` 4me), which reads it letter by letter (joining,
+   direction, dots, marks); no gate pass, no delivery [judgment].
 2. Arabic speech to camera takes Route A: the voice is made first and the
-   clip follows it (see speech to camera). The maker's guide gives a
-   default dialogue language that is not Arabic and shows no Arabic
-   examples [S7]: Gulf Arabic in the film pass is not found.
+   clip follows it (see speech to camera). No page read shows Arabic speech
+   in the film pass [judgment]: it is not found.
 3. Direction is an untested convention, not a rule. It is often said that
    in an Arabic version gaze, motion and walks lead right to left, with
    clean areas on the right; no source in this pack supports it
@@ -53,7 +49,7 @@ the account manager"), then deliver the UAE clip plan complete.
 Procedure [judgment]:
 
 1. Run the one-version cut and the mirrored cut of the same clip through
-   the reader panel: model readers, cold, with a threshold stated before
+   the Arabic gate (4me): model readers, cold, with a threshold stated before
    the run (for example, the mirrored cut is kept only if it beats the
    single cut by the stated margin on the same questions). Readers from
    one model family share errors: calibrate them on a known-bad set first.
@@ -87,7 +83,8 @@ Procedure [judgment]:
 
 ## People and law (guidance for the generator)
 
-- A person who exists needs written consent for face and voice, and for AI
+- A person who exists needs written consent for face and voice, and for
+  generated
   generation by name; an invented person is recorded for compliance review
   and marked in the plan (see people and consent).
 - Rulers, national figures, flags, emblems and religious subjects are not
@@ -101,10 +98,11 @@ Procedure [judgment]:
   the real photograph is the
   source and a visualisation is labelled [judgment].
 - Provenance: Google's models mark every output with C2PA and SynthID [S3];
-  keep every mark. Whether and how a piece is labelled as AI is decided by
+  keep every mark. Whether and how a piece is labelled as generated is decided
+  by
   `compliance` and the platform's rules.
 - The client's files are sent to an outside service: the training opt-out
-  setting is confirmed before any are sent [S22]; where the client's data
+  setting is confirmed before any are sent [judgment]; where the client's data
   may be held is the managing director's (4gi) and `compliance`'s
   decision, asked through the Creative Director; not found here.
 

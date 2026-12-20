@@ -6,9 +6,10 @@ Verified: 2026-12-13
 
 A platform or broadcaster re-encoded the delivered ad (lower bitrate,
 smaller size, new container) and someone asks to show that the file now
-live is the delivered master, that the AI label survived, or why a
+live is the delivered master, that the generated-content label survived, or why
+a
 partner's detector flagged it. Labels, credentials and the disclosure
-record are in [AI-generated content](../../compliance/ai-generated-content.md)
+record are in [generated content](../../compliance/ai-generated-content.md)
 (section "Provenance, labels and the agency's own record"); this file
 is the matching method.
 
@@ -69,13 +70,14 @@ obtained (platform download, ad library, screen capture; write which).
    source there. Write the frames. [judgment: no outside threshold is
    used because platform encoders differ.]
 7. Credentials and marks. Check whether the content credential and the
-   AI field survived the platform; their absence proves nothing about
+   generated-content field survived the platform; their absence proves nothing
+   about
    the picture, and the platform may strip them (compliance file). Read
    an invisible mark only with the reader that matches it, recording
    which reader, when, which file and the result; "not found" never
    proves a file is real. Test the master and the live file in the same
    reader and write both results.
-8. The partner's flag: a detector's flag on an ad that is labelled as AI
+8. The partner's flag: a detector's flag on an ad that is labelled as generated
    is expected and says the detector sees generated or edited material;
    it does not say the live file differs from the master. Answer the
    question asked (does the live file match the master, and is the label

@@ -73,7 +73,8 @@ Manager what you did. Never wait on one phone.
    nothing is said to either by you; the Account Manager answers.
 7. **Evidence first, then hide.** Hide only by a written rule; keep a
    copy of what you hide ([moderation ladder](moderation-ladder.md)).
-8. **Machine replies stay off** until a person releases the restart.
+8. **Machine replies stay off** until the senior agent for the matter (4qp, 4rd)
+   releases the restart.
    Check the ones that run without you: DM auto-replies, keyword
    triggers, Messenger greetings, "thanks" bots. These are the ones that
    send a cheerful line under a disaster.

@@ -9,7 +9,7 @@ pass" is a decline.
 - [ ] The asset delivers the brief's proposition; the one message can
   be restated in a sentence.
 - [ ] The source log lists every image, font, track, template and
-  AI-generated element with a licence line.
+  smart-made element with a licence line.
 - [ ] A signed consent form exists for every identifiable person.
 - [ ] No flag, emblem, ruler or religious imagery without written
   permission on file.

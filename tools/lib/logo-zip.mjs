@@ -1,6 +1,7 @@
 // The logo delivery zip: every file of the kit, the usage guide in
 // both languages and a README, made with the same zip writer as the
 // website's zip (packages/marketing zip-write.ts).
+import './logo-tsx.mjs';
 import { createHash } from 'node:crypto';
 import { guideFiles, readme } from './logo-guide.mjs';
 

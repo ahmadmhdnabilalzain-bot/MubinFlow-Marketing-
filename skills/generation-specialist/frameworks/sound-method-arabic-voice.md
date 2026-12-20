@@ -15,10 +15,9 @@ re-read before casting) and
 [sound method](sound-method.md). Timing: [beats and
 timing](sound-method-beats-and-timing.md).
 
-Sources: Higgsfield audio notes (`docs/benchmarks/higgsfield/audio-models.md`,
-read 2026-12-10); the ElevenLabs pack (read 2026-12-10); the sample study
-(2026-12-10). No sample file, no Higgsfield page and no maker page read
-shows an Arabic audio sample, and no page states a figure for Arabic
+Sources: the ElevenLabs pack (read 2026-12-10). No sample file and no
+maker page read shows an Arabic audio sample, and no page states a figure for
+Arabic
 quality [not found]. So every claim of quality is a measured result of
 our own test, never a promise.
 
@@ -26,23 +25,14 @@ our own test, never a promise.
 
 - Eleven v4 and v4 Turbo list Arabic (`ar`) among 90 or more languages;
   v3 among 70 or more. Multilingual v2 lists Arabic with a UAE
-  variant but takes no language field [elevenlabs pack, S1][S2][S10].
+  variant but takes no language field [elevenlabs pack, S1][judgment].
 - No page names a Gulf or Emirati form as a setting. On v4 the accent of
   an Arabic read comes from the voice's own training audio: a voice with
   an Arabic sample keeps that accent; one with a sample in another
-  language speaks Arabic without its original accent [S10].
-- Higgsfield: Text to Speech V2 (variants elevenlabs, minimax,
-  seed_speech, vibe_voice, cozy_voice) and Eleven v4 dialogue are open;
-  Arabic support per variant is not stated on the catalogue [not found].
-  Qwen Audio 3.0 TTS Flash has 13 languages and Arabic is not among
-  them. Seed Audio 1.5 `video_translation` lists 30 target languages
-  with Arabic (`ar`); video dubbing lists Arabic as `ara`. Inworld
-  Text to Speech lists Arabic voices (Nour, Omar) but sits in the game
-  pipeline only [audio-models file].
-- Native speech in video models (Seedance 2.5, Happy Wan, Wan, Kling,
-  Veo): "dialogue in several languages" is said of Happy Wan; whether
-  Arabic is among them is not stated and no sample shows it
-  [video-wan-and-happy file; not found].
+  language speaks Arabic without its original accent [judgment].
+- Native speech in Muse Video 2.0 and Happy Wan: "dialogue in several
+  languages" is said of Happy Wan; whether Arabic is among them is not
+  stated and no sample shows it [not found].
 
 ## Route for Arabic
 
@@ -52,37 +42,25 @@ our own test, never a promise.
 2. Several speakers in one pass: Eleven v4 dialogue, up to 10 voices
    and 10,000 characters in all; the adapter gap is listed in
    `../../elevenlabs/adapter-and-gaps.md`.
-3. An existing film into Arabic: dubbing (ElevenLabs or Seed Audio 1.5),
-   then a read-back by the `audio-check` package and the reader panel; see
-   `../../sound-designer/playbooks/dub-an-arabic-film.md`.
-   Direct route (2026-12-11): speech is ElevenLabs direct, from our
-   code, not a Higgsfield wrapper whose Arabic is not stated. Dubbing
-   of a finished film is ElevenLabs dubbing (`ar`), then a listen
-   (`../../elevenlabs/dubbing.md`); Seed Audio 1.5 is the fall-back.
-4. A spokesperson whose lips must match: make the voice first, then
-   Intone (a still and one to six recordings) or Sync lip-sync
-   (`sync_so`, modes bounce, loop, cut_off, silence, remap) on the clip
-   [video-tools file]. Lip-sync to Arabic phonemes is not stated by
-   either page [not found]; make no proof clip; read the delivery clip's mouth
-   on
-   the long vowels, the emphatic consonants and the pharyngeal sounds
-   (ayn and ha): the mouth is read on those, and no sample page
-   shows any of them settled [best-tools-2, 2026-12-10].
-5. A song or sung tagline: Music v2.5 takes custom lyrics; the platform
-   states no quality figure for Arabic singing, and slurred or invented
-   words are the known tell [music-craft]. Prefer an instrumental bed
-   and a spoken line.
+3. An existing film into Arabic: ElevenLabs dubbing (`ar`), then a read-back
+   by the `audio-check` package and the Arabic gate; see
+   `../../sound-designer/playbooks/dub-an-arabic-film.md` and
+   `../../elevenlabs/dubbing.md`.
+4. A spokesperson whose lips must match: make the voice first and keep the
+   mouth out of frame or closed on the cut ([speech to
+   camera](../playbooks/speech-to-camera.md)). Lip-sync to Arabic phonemes
+   is not stated by any page [not found]; read the delivery clip's mouth
+   on the long vowels, the emphatic consonants and the pharyngeal sounds
+   (ayn and ha).
 
 Done when each Arabic line in the plan names its route, model, voice id,
 register and the reviewer who will attest it.
 
 ## The script, in order
 
-1. Decide the register first: standard Arabic (safe for government,
-   finance, health, legal, news); Gulf colloquial (retail, food, social,
-   neighbourhood services); a standard frame with one colloquial
-   phrase. Default to standard unless the line passes the gulf-reader's
-   attested-usage check [arabic-and-gulf].
+1. Decide the register first: formal Arabic (MSA) by default; a dialect
+   only when the client asks for it (`LEDGER.md` 4rh), and then only
+   after the line passes the Arabic gate (4me).
 2. Write the line as spoken: numbers as Arabic words, "dirhams" after
    the number words, dates and times in full, URLs as said.
 3. Tashkeel only where a word reads two ways and on names.
@@ -151,10 +129,9 @@ run starts only then.
 - Label generated voice and music where the rules or the platform ask;
   see `../../compliance/SKILL.md`. No claim of compliance is made here.
 
-## Fall-backs, accent carry-over and Higgsfield dubbing
+## Fall-backs and accent carry-over
 
-Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md` and
-`docs/benchmarks/higgsfield/audio-models.md`.
+Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md`.
 
 - Fall-back when no stock voice speaks the dialect: the line is
   rewritten in standard Arabic the stock voice reads, or left out and
@@ -163,16 +140,13 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md` and
   A segment is at most 5 minutes; a file with copyrighted music is
   refused (`400 copyrighted_material_detected`).
 - A cloned brand voice stays in the client's own ElevenLabs account and
-  is called direct, not through Higgsfield [judgment].
+  is called direct [judgment].
 - Cloning strength (dubbing, 0 to 10, default 7): higher keeps more of
   the speaker and can carry the source accent into the new language, so
   an English accent can ride into the Arabic. Lower it, then listen.
 - Dubbing tags: v1 lists `ar` only; v2 lists `ar` and `ar-EG`
   (a non-Gulf locale). No Gulf tag exists; a Gulf dub is untested until a native
   listener passes it.
-- Higgsfield also offers video dubbing (ElevenLabs or Seed Audio 1.5,
-  30 languages including `ara`). Its credit cost: not found; get the
-  estimate before offering it as the cheaper route.
 
 ## When the standard method is wrong
 
@@ -194,10 +168,10 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md` and
 - A Gulf line read with a Levantine accent, noticed by the client first.
 - A dictionary entry in Arabic letters that silently does nothing.
 - Treating a clean transcript as a release: it is one input to the
-  reader panel, which decides.
+  Arabic gate (4me), which decides.
 
 Mini-example: a 12 s Ramadan evening piece for a coffee brand. Route:
-separate voice, standard Arabic with one colloquial closing phrase;
+separate voice, formal Arabic;
 price spoken as words after a test of one price; a 76 bpm instrumental
 bed with oud and soft percussion, set 16 dB under the voice; proof of 12
 s checked by transcript and accent rating; the Arabic editor attests the
@@ -212,8 +186,8 @@ Pick the Arabic voice route by the line and the stakes:
   this line; keep the accept rows.
 - A line with numbers, a price or a brand name: a recorded or
   verified voice and a transcript check; models misread numerals.
-- Gulf dialect required: name it in the script and test a sample
-  before the full run; accent carry-over from English is the
+- A dialect the client asks for: name it in the script and test a
+  sample before the full run; accent carry-over from English is the
   commonest fault.
 - A real person's voice: rights and a label, per the voices part.
 - Near alternative: dub with the host tool. Right for a fallback;
