@@ -7,6 +7,7 @@
 import {
   addDays, COLL, gulfDate, ORDERS, type AdsOrderRecord, type AdsState,
 } from "./ads-core";
+import { addRoi, type RoiBlock } from "./ads-roi";
 import { queueClientMessage } from "./client-messages";
 import type { Words } from "./ads-order-texts";
 import type { AdsPlatform, AdsPorts, AdsTotals } from "./ads-ports";
@@ -24,6 +25,8 @@ export type MonthReport = { client: string; order: string; from: string;
   to: string; before: { from: string; to: string }; rows: Row[];
   spentAed: number; approvedAed: number; pausedAt: string[];
   madeAt: string;
+  /** What the client's own records add: sales and enquiries, in words. */
+  roi?: RoiBlock;
   /** When the client was told; absent until then. */
   told?: string };
 
@@ -103,12 +106,13 @@ export function reportWords(r: MonthReport): Words {
       + `Spent AED ${n(r.spentAed)} of the AED ${n(r.approvedAed)} you `
       + `approved. This month beside the 30 days before we started: `
       + `${lines("en")}${gap ? " Where earlier figures are missing, we "
-        + "show none." : ""} These are the figures each platform reports.`,
+        + "show none." : ""} These are the figures each platform reports.`
+      + (r.roi?.words.en ?? ""),
     ar: `اكتمل شهركم الأول من الإعلانات (${r.from} إلى ${r.to}). صُرف `
       + `${n(r.spentAed)} درهماً من ${n(r.approvedAed)} درهماً التي `
       + `وافقتم عليها. هذا الشهر مقابل الثلاثين يوماً قبل أن نبدأ: `
       + `${lines("ar")}${gap ? " حيث تغيب أرقام سابقة لا نعرض شيئاً."
-        : ""} هذه الأرقام كما تعلنها كل منصة.` };
+        : ""} هذه الأرقام كما تعلنها كل منصة.` + (r.roi?.words.ar ?? "") };
 }
 
 /** Makes each due report once. It is due the day after the month ends;
@@ -150,6 +154,7 @@ async function due(e: JobEnv, p: AdsPorts, client: string, order: string,
         "ads-run", key);
       rep = await monthReport(p, client, order, s, period,
         Object.keys(run?.paused ?? {}), at);
+      rep = await addRoi(e, rep, at);
       await e.records.put(REPORT, key, rep);
     }
     await queueClientMessage(e, { client, key: `ads/${order}/report`,
