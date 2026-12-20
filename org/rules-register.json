@@ -26021,12 +26021,13 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "no money cap stops a Claude call; expected vs actual ",
-    "logged"
+   "check": "code",
+   "evidence": [
+    "tools/cost-watch.test.mjs",
+    "tools/claude-uncapped.test.mjs",
+    "tools/seat-cost.test.mjs",
+    "tools/run-budget.test.mjs",
+    "packages/runner/tests/budget.test.ts"
    ],
    "kinds": "all"
   },

@@ -1,0 +1,35 @@
+W-NOCAP live proof (LEDGER 4ui), 2026-12-20, branch claude/w-nocap.
+One real `claude-seat --work reply` call: the account manager's reply
+to a fictional bakery client's delivery question. No cap, no budget
+variable; MF_JOBS_ROOT is a temporary folder.
+
+$ node tools/claude-seat.mjs --model claude-sonnet-5-5 \
+    --system system.md --task task.md --out out.md \
+    --job INT-w-nocap --step support-account-manager-r1 \
+    --role account-manager --work reply
+wrote out.md; review held (4ts); cost USD 0.5903
+
+Task: "Hello, my bakery in Al Quoz paid for the website last week.
+Where is the zip and how do I put it on my domain? My cousin said I
+need to buy hosting first, is that right?"
+
+$ node tools/cost-watch.mjs <jobs-root>
+INT-w-nocap / support-account-manager-r1-draft: 1 call(s), expected USD
+  0.1285, actual USD 0.5903  <- OVER EXPECTED
+  FLAGGED 2026-12-20T14:30:25.087+04:00 claude-sonnet-5-5: expected USD
+    0.1285, actual USD 0.5903 (4.59x)
+    - cold cache write: 144,532 of 144,534 input tokens were written to the
+      cache, not read from it
+    - output longer than expected: 1,214 tokens, expected up to 600
+total: expected USD 0.1285, actual USD 0.5903, 1 flagged call(s)
+
+What it shows:
+- expected USD 0.1285 (the estimate took the door's cache as warm, an
+  earlier run had marked it so), actual USD 0.5903: 4.59 times.
+- the call was made, not refused: no cap holds a Claude call (4ui).
+- the flag names why, from the call's usage: the API's cache had
+  expired, so all 144,532 input tokens were written to it (cold), and
+  the reply ran to 1,214 tokens against an expected 600.
+- finding for the lead: the website door plus its passages now packs
+  about 146,000 tokens a call (the 4tz estimate was measured near
+  20,000); a cold call costs about USD 0.59, a warm one about 0.13.

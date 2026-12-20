@@ -1,0 +1,44 @@
+W-E5: the launch-services tree (4ri), 2026-12-20
+
+State: keen already carries the flip (packages/contract/src/marketing-
+product.ts has search-optimisation and logo-identity available; gen-
+policy writes no change). Merged keen 1609df345..03f3eade7. Keen's scope
+now adds a rule (d24c5958): the two services are in scope only when the
+client has bought them (purchased).
+
+Fixed on this tree
+  engine tests (e4-kit scopeInput): the base client has bought the two
+    launch services, so proof-e4, round5 and scope see them in scope;
+    scope.test "need a purchase" asks with purchased: [].
+  marketing rigs (as1-recommendation, m2a-proof): they sell social and
+    paid only; search and logo are in scope only when bought, so the
+    fixed pair is right; my earlier "search when offered" is removed.
+  (earlier, same unit) shown-options slugs a logo route's name into an
+    option id, so a logo route with spaces no longer fails its submit.
+
+COUNTS on the flipped tree
+  marketing     2816 passed (2816)         tsc clean
+  engine        2789 passed (2789)         tsc clean
+  contract      3746 passed (3746)         tsc clean
+  worker-service 207 passed, 1 skipped (208)  tsc clean
+  host-prod     4 failed, 151 passed, 2 skipped (157); tsc clean
+  apps/web      27 failed, 788 passed, 2 skipped (817)
+  tools         8 failed of 4421
+  check-lines   passes
+
+NOT CAUSED BY THE FLIP (fail the same with the two services unflipped)
+  host-prod (4): order-machines x2 (after payment the build and concept
+    steps do not run), order-watch x1 (a paid whole open order is read
+    as waiting), search-doors x1 ("client-approval" where null is
+    expected). Owner: the order-machine / search-order units.
+  apps/web non-e2e (5): bundle-imports x3 (the worker service is
+    imported by bundled code), sign-orders x1 ("Your account cannot do
+    this." where "wrong-role" is expected), stripe-only x1 (pay-telr
+    still exists beside pay-stripe: 4rj).
+  apps/web e2e (22): page waits time out (innerText 30 s, a click or a
+    fill 30 s; page compile takes 20 s or more here) and the sign-in
+    journeys no longer find the scripted code note; not caused by the
+    flip.
+  tools (8): arabic-bypass (4me), client-strings, landed-m7, no-gemini-
+    arabic, pre-make (4tr planted), rules-u10 (4ja), skill-matrix,
+    website-flow.

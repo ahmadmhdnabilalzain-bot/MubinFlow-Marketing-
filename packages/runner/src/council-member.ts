@@ -18,7 +18,6 @@ import {
   type MarketingClock,
   type MarketingCouncilAnswer, type MarketingCouncilAsk,
   type MarketingCouncilMember, type MarketingToolHost,
-  MARKETING_CLAUDE_UNCAPPED_DURING_BUILD as CLAUDE_UNCAPPED_DURING_BUILD,
 } from "@payroll/marketing/marketing";
 import ceilings from
   "../../../org/council-claude-limits.json" with { type: "json" };
@@ -49,13 +48,13 @@ export const askCeilingUsd = (c: { maxCostUsd: number; model?: string },
   phase: string, own?: number) => own ?? (perPhase[phase]?.ceilingUsd
   ?? c.maxCostUsd) * (/opus/i.test(c.model ?? "") ? ceilings.opusFactor : 1);
 
-/** The cost limit of a Claude ask: none while Claude runs uncapped
- * (LEDGER 4nd, one switch in org/claude-uncapped.json), else the
- * ceiling above. The turns and the time stay limited. */
+/** What a Claude ask is expected to cost, in micro-dollars: the figure
+ * above, kept as an expectation only (LEDGER 4ui): no cost limit stops
+ * the ask; one over its expectation by half is flagged. The turns and
+ * the time stay limited. */
 const askLimitMicros = (c: { maxCostUsd: number; model?: string },
-  phase: string, own?: number): number => CLAUDE_UNCAPPED_DURING_BUILD
-  ? Number.POSITIVE_INFINITY
-  : Math.round(askCeilingUsd(c, phase, own) * 1e6);
+  phase: string, own?: number): number =>
+  Math.round(askCeilingUsd(c, phase, own) * 1e6);
 
 
 /** The wall-clock and turn limits of an ask: by phase and model from
@@ -144,8 +143,6 @@ async function plain(c: MarketingClaudeMemberConfig,
     askLimits(c, a.phase).maxSeconds * 1000);
   try {
     const q = query({ prompt: a.prompt, options: { model: c.model,
-      ...(CLAUDE_UNCAPPED_DURING_BUILD ? {}
-        : { maxBudgetUsd: askCeilingUsd(c, a.phase, a.maxCostUsd) }),
       systemPrompt: a.system, tools: [], maxTurns: 1,
       permissionMode: "dontAsk", settingSources: [],
       persistSession: false, skills: [], agents: {}, cwd: home,

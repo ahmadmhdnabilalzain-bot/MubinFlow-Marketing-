@@ -4,7 +4,7 @@
 // any.
 import fs from "node:fs";
 import path from "node:path";
-import { plan, loadMap } from "./pool-map.mjs";
+import { plan, loadMap, staleLeftOut } from "./pool-map.mjs";
 import { SERVICES, UGC_PACKS, resolve, dirOf } from "./pool-packs.mjs";
 import { WEB_ORDER, FILE_OWNERS, OWNERS } from "./pool-steps.mjs";
 
@@ -128,7 +128,8 @@ export function repoFaults(root) {
   const map = loadMap(root);
   if (!map || !has(root, "org/pack-services.json")) return [];
   const out = [...packFaults(root, map), ...stepFaults(root, map),
-    ...stepPackFaults(map)];
+    ...stepPackFaults(map), ...staleLeftOut(root, map).map((f) =>
+      `leftOut ${f}: no such file`)];
   if (has(root, "org/pack-file-services.json")) {
     out.push(...fileFaults(root, map));
   }

@@ -1031,10 +1031,6 @@
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
-   "match": "org/claude-uncapped.json",
-   "why": "a gate or hold of the checker, not guidance for making"
-  },
-  {
    "match": "org/council-claude-limits.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },

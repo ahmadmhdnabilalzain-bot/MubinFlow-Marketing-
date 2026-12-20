@@ -888,9 +888,9 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   screen, the briefing...
 - 4ul: Owner, correcting 4uk: "the package will include scheduling as well, and
   that's why we... | the social package schedules and publishes through the
-  connected accounts (one-click connect, no passwords); after the form, the
-  question round is an open model-led conversation like a real agency briefing,
-  not a fixed list;...
+  connected accounts (one-click connect buttons, the owner's choice if smooth);
+  after the form, the question round is an open model-led conversation like a
+  real agency...
 - 4um: Owner, correcting 4ul: "it's not just Egyptian. You will just ask him. He
   might say, I... | voiceover in any Arabic dialect the client asks for; the
   briefing agent is ready for any scenario beyond the owner's examples; the

@@ -10,7 +10,8 @@ import path from "node:path";
 import { open, REPO, SERVICES, staleScoped } from "./lib/knowledge-pool.mjs";
 import { loadMap, coverageFaults, staleLeftOut, KNOWLEDGE_FILES }
   from "./lib/pool-map.mjs";
-import { doorFaults, packFaults, fileFaults } from "./lib/pool-checks.mjs";
+import { doorFaults, packFaults, fileFaults, repoFaults }
+  from "./lib/pool-checks.mjs";
 import { assemble } from "./lib/model-door.mjs";
 
 const map = () => structuredClone(loadMap(REPO));
@@ -86,6 +87,15 @@ test("planted: a rule file dropped from the map is a fault of the build",
     m.leftOut = m.leftOut.filter((o) => o.match !== "org/prices.json");
     assert.match(coverageFaults(REPO, m).join("\n"), /org\/prices.json/);
   });
+
+test("planted: a left-out row for a file that is gone is a fault", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pool3-"));
+  put(root, "org/pack-services.json", JSON.stringify({ packs: {} }));
+  put(root, "org/knowledge-map.json", JSON.stringify({ sources: [],
+    leftOut: [{ match: "org/gone.json", why: "was a gate, now removed" }] }));
+  assert.deepEqual(repoFaults(root).filter((f) => /leftOut/.test(f)),
+    ["leftOut org/gone.json: no such file"]);
+});
 
 // ---- 2. the door's module list and the rules segments agree ----
 

@@ -11,11 +11,13 @@ export type ReaderLimits = {
   maxBytes: number;
   /** Seconds one file may take, model included. */
   maxSeconds: number;
-  /** Cost of seeing one file, in millionths of a dollar. */
+  /** What seeing one file is expected to cost, in millionths of a
+   * dollar; an expectation only, no cost limit stops the read (4ui). */
   maxCostMicros: number;
   /** Most pages seen by the model in one intake. */
   maxSeenPagesPerIntake: number;
-  /** Most cost of one intake, in millionths of a dollar. */
+  /** What one intake is expected to cost, in millionths of a dollar;
+   * an expectation only (LEDGER 4ui). */
   maxCostMicrosPerIntake: number;
   /** Most spreadsheet rows read from one sheet. */
   maxRows: number;

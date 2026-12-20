@@ -1,0 +1,104 @@
+W-BRIEFS logo-identity filed run, 2026-12-20 (LEDGER 4kg, 4lc, 4ui, 4ua, 4fq, 4rz).
+Live: the real runChat (order, intake stages, pool opened by the door),
+Sonnet drafting through doorSession, scripted client. Held: the Opus
+review step (4ua) and judging (4sm); neither ran and none is counted as
+passed. The in-chat cold reviewer (account-manager, Sonnet) did run.
+COST: 8 calls, USD 1.114. Expected (W-POOL-2 estimate, logo-and-identity): cold
+opening about 0.59, warm 0.07 to 0.08. Actual: call 8: USD 0.589.
+The cold call near the end is the reviewer: another role, another door
+prefix, so a fresh cache write. Turn costs rise from 0.05 to 0.09 as
+the transcript grows. Where the first call is warm, an earlier run of
+the same service had written the cache within the hour.
+EARLIER ATTEMPT (not filed as a run): 38 calls, USD 3.559; Arabic punctuation gate judged an English reply that quoted the Arabic business name as an Arabic reply, so every English comma was refused (packages/marketing intake-chat-apply.ts, fixed: arabicShare); and the scripted client named brands with no handle, which the reference recorder cannot hold. I stopped it by process id.
+Its usage lines are left out below.
+==================================================================
+W-BRIEFS logo-identity, 2026-12-20; cap none (4ui)
+SCRIPTED ANSWERS (tools/fixtures/w-briefs-answers.mjs):
+  opening: Hello, I am Noor, owner of Kestrel Bakery in Sharjah, and I approve the logo myself: +971 50 000 0000 (WhatsApp), owner@kestrel.example. We bake date-and-cardamom loaves, pastries and celebration cakes for families and small offices. The mark must look warm and trusted on our shop sign and still read small on a phone. Our rivals are Dune Ovens and Marina Crumb; people choose us because everything is baked the same morning in our own kitchen with local dates.
+  when /name|number|reach|contact|approv/i: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example.
+  when /sell|buyer|offer|what do you/i: We bake date-and-cardamom loaves, pastries and celebration cakes in Sharjah; our buyers are families and small offices ordering for gatherings.
+  when /competitor|choose you|different|why/i: Our rivals are Dune Ovens and Marina Crumb. People pick us because everything is baked the same morning in our own kitchen with local dates.
+  when /language|arabic/i: Arabic and English, Arabic first.
+  when /logo|brand|love|reference|admire/i: I love the logos of @flourandfig and @cardamomclub on Instagram: calm, simple wordmarks, round friendly letters and one small symbol.
+  when /feel|walked|room/i: Warm and welcoming, a little proud, never loud.
+  when /old mark|tagline|have|scratch|starting/i: We have an old hand-drawn mark we want to leave behind, cream and deep green colours, and the tagline 'Baked this morning'.
+  when /name|english and in arabic|appear/i: Kestrel Bakery, and in Arabic: مخبز الباز.
+  when /appear|where|usage|sign|cards|vehicle|stamp/i: On the shop sign, boxes, business cards, our delivery van, the Instagram avatar and invoices.
+  when /avoid|dislike/i: Please avoid red and any bird drawn in detail; I dislike gold gradients.
+  when /anyone|besides|see the routes|answer/i: My sister Hessa sees the routes too; we both answer within a day.
+  when /file|types|print|screen|signage/i: Print, screen and signage files, plus one for a rubber stamp.
+  when /date|need the final|when/i: We need the final logo by Sunday 31 January 2027.
+  when /licen|permit|trade licence|register/i: The name matches our trade licence; I have not checked it as a mark and I understand you give no legal advice.
+  when /yes|approve|deliver|list|confirm/i: Yes, that list is right. I approve it.
+
+START: {"ok":true}
+
+CLIENT 1: Hello, I am Noor, owner of Kestrel Bakery in Sharjah, and I approve the logo myself: +971 50 000 0000 (WhatsApp), owner@kestrel.example. We bake date-and-cardamom loaves, pastries and celebration cakes for families and small offices. The mark must look warm and trusted on our shop sign and still read small on a phone. Our rivals are Dune Ovens and Marina Crumb; people choose us because everything is baked the same morning in our own kitchen with local dates.
+AGENT: Thank you, Noor, that already tells me a lot. I have you as the one who approves the logo, on +971 50 000 0000 (WhatsApp) and owner@kestrel.example. Is that right? Next, a few questions about taste. Which two or three logos or brands do you love, even outside baking, and what do you like about each? If none come to mind, say "show me three directions" and I'll show you three. Do you have an old mark, brand colours, a tagline or photos of your sign, or are we starting from scratch?
+[ok=true ready=false spent=3.743]
+
+CLIENT 2: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. We bake date-and-cardamom loaves, pastries and celebration cakes in Sharjah; our buyers are families and small offices ordering for gatherings. I love the logos of @flourandfig and @cardamomclub on Instagram: calm, simple wordmarks, round friendly letters and one small symbol. We have an old hand-drawn mark we want to leave behind, cream and deep green colours, and the tagline 'Baked this morning'. On the shop sign, boxes, business cards, our delivery van, the Instagram avatar and invoices. Yes, that list is right. I approve it.
+AGENT: Thank you, Noor. Calm wordmarks with round friendly letters and one small symbol is a clear direction. I have your sign, boxes, cards, van, Instagram avatar and invoices as the places the logo will appear. I'll read the full delivery list back at the end, and that's when you approve it. Three questions: 1. How should your business name be written in English and in Arabic, exactly as you want it to appear? 2. Should the work be in English, Arabic or both? The Arabic is written in Modern Standard Arabic. 3. By what date do you need the final logo?
+[ok=true ready=false spent=3.823]
+
+CLIENT 3: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. Arabic and English, Arabic first. I love the logos of @flourandfig and @cardamomclub on Instagram: calm, simple wordmarks, round friendly letters and one small symbol. We have an old hand-drawn mark we want to leave behind, cream and deep green colours, and the tagline 'Baked this morning'. Kestrel Bakery, and in Arabic: مخبز الباز. On the shop sign, boxes, business cards, our delivery van, the Instagram avatar and invoices. We need the final logo by Sunday 31 January 2027. Yes, that list is right. I approve it.
+AGENT: Thank you, Noor. I have the name as Kestrel Bakery and مخبز الباز, the work in Arabic and English with Arabic first, and the final logo needed by Sunday 31 January 2027. Three more questions. 1. Does anyone besides you need to see the routes, and how quickly do you usually answer? 2. Which files do you need at the end: print, screen, signage, stamp? 3. Does the name on your trade licence match Kestrel Bakery / مخبز الباز, and have you checked that it can be registered as a mark? We don't give legal advice and never claim a mark is registrable.
+[ok=true ready=false spent=3.902]
+
+CLIENT 4: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. Arabic and English, Arabic first. I love the logos of @flourandfig and @cardamomclub on Instagram: calm, simple wordmarks, round friendly letters and one small symbol. We have an old hand-drawn mark we want to leave behind, cream and deep green colours, and the tagline 'Baked this morning'. Kestrel Bakery, and in Arabic: مخبز الباز. On the shop sign, boxes, business cards, our delivery van, the Instagram avatar and invoices. My sister Hessa sees the routes too; we both answer within a day. Print, screen and signage files, plus one for a rubber stamp. The name matches our trade licence; I have not checked it as a mark and I understand you give no legal advice.
+AGENT: Thank you, Noor, and Hessa too. Here is the exact list of what we will deliver for Kestrel Bakery / مخبز الباز. Please read it, then press Approve or say yes. 1. Five logo routes for Kestrel Bakery and مخبز الباز, Arabic first, recommendation first, shown to Noor and Hessa. 2. Two revision rounds on clear, workable feedback, then the signed route. 3. Final logo files: vector, PNG, print PDF, and a small form for the Instagram avatar and phone, with the signage, shop sign, boxes, van and invoice versions. 4. A short guide: colours (cream and deep green, exact values to confirm), fonts, clear space and usage. 5. Three business card drafts, one chosen, and email signatures. 6. Stamp artwork as vector files in blue and black. We do not make the physical stamp, and we need a copy of your trade licence for it. 7. A note on trade mark steps for you to take. We give no legal advice and never say the mark is registrable. Printing is not included. The final logo is due by Sunday 31 January 2027.
+[ok=true ready=true spent=4.674]
+
+CONFIRM: {"ok":true}
+HAND-OVER: {"ok":true,"machine":"logo-order"}
+
+THE DOOR'S USAGE LINES (/tmp/claude-0/s/806851832365/scratchpad/jobs-logo-identity-2/internal/INT-intake-kestrel-bakery)
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.065161,"rulesVersion":"482f012fbbc2","pool":{"services":["logo-and-identity"],"segments":[{"id":"logo-and-identity/rules","sha":"eccde529c3ad9da6"},{"id":"logo-and-identity/order-steps","sha":"b60c979b0d83f783"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.049076,"rulesVersion":"482f012fbbc2","pool":{"services":["logo-and-identity"],"segments":[{"id":"logo-and-identity/rules","sha":"eccde529c3ad9da6"},{"id":"logo-and-identity/order-steps","sha":"b60c979b0d83f783"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.069503,"rulesVersion":"482f012fbbc2","pool":{"services":["logo-and-identity"],"segments":[{"id":"logo-and-identity/rules","sha":"eccde529c3ad9da6"},{"id":"logo-and-identity/order-steps","sha":"b60c979b0d83f783"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.080054,"rulesVersion":"482f012fbbc2","pool":{"services":["logo-and-identity"],"segments":[{"id":"logo-and-identity/rules","sha":"eccde529c3ad9da6"},{"id":"logo-and-identity/order-steps","sha":"b60c979b0d83f783"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.079236,"rulesVersion":"482f012fbbc2","pool":{"services":["logo-and-identity"],"segments":[{"id":"logo-and-identity/rules","sha":"eccde529c3ad9da6"},{"id":"logo-and-identity/order-steps","sha":"b60c979b0d83f783"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.093974,"rulesVersion":"482f012fbbc2","pool":{"services":["logo-and-identity"],"segments":[{"id":"logo-and-identity/rules","sha":"eccde529c3ad9da6"},{"id":"logo-and-identity/order-steps","sha":"b60c979b0d83f783"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.088758,"rulesVersion":"482f012fbbc2","pool":{"services":["logo-and-identity"],"segments":[{"id":"logo-and-identity/rules","sha":"eccde529c3ad9da6"},{"id":"logo-and-identity/order-steps","sha":"b60c979b0d83f783"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.588543,"rulesVersion":"482f012fbbc2","pool":{"services":["logo-and-identity"],"segments":[{"id":"logo-and-identity/rules","sha":"eccde529c3ad9da6"},{"id":"logo-and-identity/order-steps","sha":"b60c979b0d83f783"}]}}
+
+model calls 8, total USD 1.114 (no cap, 4ui)
+OPUS REVIEW STEP: held (4ua); judging: held (4sm); not run, not counted as passed.
+
+THE BRIEF (state.brief of the signed chat):
+## Business
+Kestrel Bakery, Sharjah. Date-and-cardamom loaves, pastries and celebration cakes for families and small offices.
+## Approver
+Noor, owner. +971 50 000 0000 (WhatsApp), owner@kestrel.example. Hessa (sister) also sees the routes; both answer within a day.
+## Goal
+A warm, trusted mark that works on the shop sign and stays readable small on a phone.
+## Why customers choose them
+Baked the same morning in their own kitchen with local dates. Rivals: Dune Ovens, Marina Crumb.
+## Feel
+Warm, trustworthy and approachable.
+## References
+@flourandfig and @cardamomclub on Instagram: calm, simple wordmarks, round friendly letters, one small symbol.
+## Existing assets
+Old hand-drawn mark to leave behind. Cream and deep green (exact values to confirm). Tagline 'Baked this morning'.
+## Usages
+Shop sign, boxes, business cards, delivery van, Instagram avatar, invoices.
+## Still to settle
+Who else sees the routes and how fast Noor answers, file types, licence name check, things to avoid, photos of the sign, then the delivery list read-back.
+## Names
+English: Kestrel Bakery. Arabic: مخبز الباز. Arabic wording to be read by the automated readers before drawing.
+## Language
+Arabic and English, Arabic first.
+## Launch
+Final logo by Sunday 31 January 2027.
+## Goal and feel
+Warm, trusted, approachable; works on the shop sign and small on a phone.
+## Names and language
+Kestrel Bakery / مخبز الباز. Arabic and English, Arabic first (Modern Standard Arabic). Arabic read by automated readers before drawing.
+## Usages and files
+Shop sign, boxes, business cards, delivery van, Instagram avatar, invoices. Print, screen, signage and stamp files.
+## Licence
+Name matches trade licence; not checked as a mark; no legal advice given.
+
+GATE gateClientText(brief): pass (sections: ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok)
+QUESTION SET COMPLETENESS: missing=[] problems=[] ready=true review={"enough":true,"gaps":[],"later":["Exact cream and deep green values to confirm; the brief doesn't say who confirms them or by when.","The 'Still to settle' list (file types, things to avoid, sign photos, licence name check) has no owner or date.","The tagline 'Baked this morning' is held as an existing asset. Say whether it stays beside the logo; a locked-under tagline is banned (logo item 82), and writing taglines isn't sold here.","Get a copy of the trade licence for the stamp artwork.","Settle which Arabic spelling is final. The automated readers check it before drawing."],"by":"account-manager","briefVersion":4,"scenario":"new","at":"2026-12-20T10:28:31.141Z"}
+

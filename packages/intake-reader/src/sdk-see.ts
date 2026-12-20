@@ -62,7 +62,6 @@ export function sdkSee(model = "claude-sonnet-5-5", exe?: string): See {
         systemPrompt: r.system, tools: [], maxTurns: 1,
         permissionMode: "dontAsk", settingSources: [],
         persistSession: false, skills: [], agents: {}, cwd: home,
-        maxBudgetUsd: r.maxCostMicros / 1_000_000,
         abortController: abort,
         settings: { disableBundledSkills: true },
         env: cleanEnv(process.env, { HOME: home,
