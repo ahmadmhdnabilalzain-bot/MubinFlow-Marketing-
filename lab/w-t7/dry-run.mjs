@@ -27,11 +27,7 @@ globalThis.fetch = async () => { network++; return new Response("{}"); };
 const show = (name, e) => console.log(`${name}: ${String(e?.message ?? e)
   .slice(0, 150)}`);
 
-try {
-  await withUsage(ctx, () => gatedFetch("https://queue.fal.run/google/"
-    + "nano-banana-3", { method: "POST", body: JSON.stringify({ prompt:
-      "a ceramic vase" }) }));
-} catch (e) { show("1 picture through the gateway", e); }
+// the picture path runs through runFalOp: see dry-run-fal.mts
 try {
   await withUsage({ ...ctx, role: "copywriter" }, () => gatedCommand({
     provider: "anthropic", model: "claude-sonnet-5-5", estimateUsd: 0.1,
