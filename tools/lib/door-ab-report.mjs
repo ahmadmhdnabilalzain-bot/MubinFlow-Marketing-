@@ -36,7 +36,8 @@ export function totalsOf(rs) {
   totalUsd: sum(rs.map((r) => r.A.costUsd + r.B.costUsd + r.judge.costUsd)) };
 }
 
-export function reportOf(rs) {
+export function reportOf(list) {
+  const rs = [...list].sort((a, b) => a.id.localeCompare(b.id));
   const t = totalsOf(rs);
   const arm = (k) => `arm ${k}: gate faults ${t[k].gate}, judge-seen `
     + `faults ${t[k].judge}, mean prefix tokens ${Math.round(t[k].tokens)}`
