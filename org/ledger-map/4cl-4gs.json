@@ -450,9 +450,9 @@
  },
  {
   "id": "4ef",
-  "class": "superseded",
+  "class": "fact",
   "grade": "n/a",
-  "why": "Marked superseded in the 4lc audit; later entries govern",
+  "why": "owner sources list; in force, see 4ef-c",
   "evidence": [],
   "fix": "none"
  },
@@ -533,7 +533,7 @@
    "HANDOVER.md"
   ],
   "fix": "none",
-  "why": "Overtaken by 4ky (client zero opened) and 4pq (judging lifted)"
+  "why": "replaced by 4ky"
  },
  {
   "id": "4en",
@@ -588,7 +588,7 @@
   "id": "4es",
   "class": "superseded",
   "grade": "n/a",
-  "why": "Marked superseded in the 4lc audit; later entries govern",
+  "why": "replaced by 4hg",
   "evidence": [
    "org/runtime.json",
    "packages/host-prod/src/config.ts"
@@ -629,7 +629,7 @@
   "id": "4ew",
   "class": "superseded",
   "grade": "n/a",
-  "why": "Marked superseded in the 4lc audit; later entries govern",
+  "why": "replaced by 4hg",
   "evidence": [
    "org/runtime.json"
   ],
@@ -810,7 +810,7 @@
   "id": "4fp",
   "class": "superseded",
   "grade": "n/a",
-  "why": "Marked superseded in the 4lc audit; later entries govern",
+  "why": "replaced by 4gp",
   "evidence": [
    "HANDOVER.md"
   ],

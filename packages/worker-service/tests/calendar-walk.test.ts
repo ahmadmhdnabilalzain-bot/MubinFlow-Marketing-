@@ -27,7 +27,7 @@ describe("one client, intake to an approved content calendar", () => {
     const counters: Counters = { runs: [], inside: 0, peak: 0, twice: [] };
     const session = standIn(clock, () => 2, counters);
     const h = await host(await freshDb(), { session: session as never,
-      now: clock.ms }, { queue: { slots: 4, idleMs: 100,
+      now: clock.ms }, { queue: { slots: 4, idleMs: 50,
       leaseMs: 120_000, dailyBudgetMicros: 1_000_000_000,
       runCeilingMicros: 5_000_000 } } as never);
     knowTask(h);
@@ -43,12 +43,12 @@ describe("one client, intake to an approved content calendar", () => {
       records: memoryRecords(), owner: "proc-0",
       settings: { idleSeconds: 1 }, log: () => undefined });
     const loops = [runWorker({ db: h.db, now: h.time.ms,
-      handlers: h.queue.handlers, id: "worker-0", slots: 4, idleMs: 100,
+      handlers: h.queue.handlers, id: "worker-0", slots: 4, idleMs: 50,
       budgetFallback: h.config.queue.dailyBudgetMicros,
       settings: h.queue.settings }, stop.signal),
     (async () => { while (!stop.signal.aborted) {
       await svc.tick();
-      await new Promise((f) => setTimeout(f, 500)); } })()];
+      await new Promise((f) => setTimeout(f, 25)); } })()];
     const calendar = async () => {
       const l = await h.ports.store.list(CLIENT, "document");
       if (!l.ok) return null;
@@ -62,7 +62,7 @@ describe("one client, intake to an approved content calendar", () => {
       answers += await answerPeople(h, svcs as never, CLIENT, period, sid);
       const now = counters.runs.length + answers;
       if (now !== seen) { seen = now; seenAt = Date.now(); }
-      await new Promise((f) => setTimeout(f, 400));
+      await new Promise((f) => setTimeout(f, 25));
       made = await calendar();
     }
     stop.abort();
@@ -73,5 +73,5 @@ describe("one client, intake to an approved content calendar", () => {
         .slice(0, 3).join(" | ")}`).not.toBeNull();
     expect(counters.twice).toEqual([]);
     await h.close();
-  }, 15 * 60_000);
+  }, 180_000);
 });

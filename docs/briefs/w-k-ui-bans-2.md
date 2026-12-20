@@ -202,3 +202,6 @@ Self-audit before any UI ships (code-checked)
    backdrop blur, 0.5 px hairlines). A client's own site keeps the
    palette of the concept the client chose, but never flat template
    cards. #08080A is the deepest void; the brand inks sit above it.
+
+Branch: claude/w-k-ui-bans-2. Report the sha and the checks to the lead with
+send_message when done.
