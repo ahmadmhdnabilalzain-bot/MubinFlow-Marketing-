@@ -3,7 +3,8 @@
 // translates the brief's lines; the result is filed on the order as
 // `briefArabic`, queued for the Arabic gate and marked "awaiting
 // Arabic check". The gate itself is held under 4sm: this step drafts,
-// it never judges. The Arabic card shows this text only; with none (or
+// it never judges. The card shows this text only after the gate has
+// passed it (gate: 'passed'); with none (or
 // one made for an older English brief) it says the translation is
 // being made, never the English as if it were final.
 import crypto from 'node:crypto';
