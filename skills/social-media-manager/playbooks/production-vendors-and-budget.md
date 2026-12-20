@@ -44,7 +44,7 @@ role contracts and pays; spending is the client's release.
 - Rental or purchase: rent for one-offs; the client buys a kit when
   the plan has 3 or more shoots a quarter [judgment].
 - Generated or filmed: see
-  [AI-accelerated production](../frameworks/ai-production.md).
+  [smart production](../frameworks/ai-production.md).
 
 ## Failure modes
 

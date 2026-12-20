@@ -14,8 +14,8 @@ source and note the date read before acting.
   its own slots, not a translation laid over English timing. Plan Arabic
   lines for the time they take.
 - The register is decided in the `arabic-brand-sheet`. Where it is
-  silent, use standard Arabic or the white dialect; a Gulf line only
-  with the sheet's word and the client's own reader.
+  silent, use formal Arabic (MSA); a dialect only when the client
+  asked for it (4rh).
   ([registers](frameworks/gulf-and-standard-arabic.md))
 - An accent chosen for one emirate is tested for the audience of the
   next: run the voice test (read-back and automated rating) for the
@@ -107,10 +107,10 @@ source and note the date read before acting.
   sounds out of commercial sound unless a rule or right allows it.
   [unverified]
 
-## What to ask a client
+## What the intake must cover
 
-- Which register may the Arabic use, as set in the client sheet?
-- Where will the film play (feed, store, lobby, broadcast)?
-- Which of the founder's, staff or presenter's voices may be used, with
-  written consent?
-- Which tracks does the client already hold a licence for, and for what?
+The intake chat is free conversation (4lq), not a script. It must
+reach: the Arabic register (formal Arabic unless the client asked for a
+dialect, 4rh), where the film will play, which voices may be used with
+written consent, and which tracks the client already holds a licence
+for.

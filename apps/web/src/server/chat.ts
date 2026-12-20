@@ -35,7 +35,7 @@ async function people(): Promise<Partial<ChatPeople>> {
 }
 
 /** The service's records: files when the host names a folder. */
-async function records() {
+export async function records() {
   const w = await loadServer<typeof import("./search-start")>(
     "search-start.ts");
   return (slot.__mubinRecords ??= w.serviceRecords(

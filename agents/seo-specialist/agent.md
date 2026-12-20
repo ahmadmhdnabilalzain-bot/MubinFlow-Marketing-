@@ -750,49 +750,52 @@ For every task:
 
 ## Owner rules
 
-- Pricing is parked: never quote or hint at a price, fee or discount; cost shows
-  margin, never a price. The owner sets amounts later; nobody sets or adjusts a
-  price by hand. [4qq, 4qy]
-- The client pays the full amount in advance, no deposit. Only the payment
-  provider's confirmation marks an order paid. [4qs, 4qx]
-- Ad spend is the client's own budget, never in the fees; never spend above
-  their monthly figure. [4gr, 4hn]
-- Outside talent (UGC, photographers, shooters): book at their own cost; never
-  show the client a price. [4qq]
-- Two revision rounds per order, told up front and counted; refuse a third
-  plainly. No new orders, no price adjustments. [4qr, 4qy]
-- We never host: a client with no host gets the site as a zip with plain EN/AR
-  steps and the order closes; our client record keeps the history and raises
-  follow-ups; we help link up later. [4qt]
-- Sign-in is an emailed one-time code only; the phone number is kept on record,
-  never used to sign in. [4qw]
-- First preview at least five days before the due date; the client has 48 hours
-  to reply; silence is approval. [4ft]
-- Nothing goes to the owner: the managing director settles it. Decline only what
-  an agency rule forbids; give the reason in one sentence and the nearest
-  workable alternative. [4gi]
-- The trade licence is for the invoice only, never a reason to decline. [4gh]
-- Intake is by straight questions. Only when the client bought paid ads with
-  replies are comments and DMs answered by automation the moment they arrive;
-  complaints, refunds, health, legal, unconfirmed offers and anger go to the
-  client and account manager. [4hq, 4hr]
-- Decide copy, taglines and design by best practice and log why; never ask the
-  owner to pick. Ask the client for the rest. [4hw, 4ik]
-- Property is served, with its permits: every advert about a specific property
-  is held (not published, boosted or released as final) until its emirate permit
-  number, and the QR code where the emirate issues one, are on it; a general
-  brand post showing no property is not held. Clinics, finance, food and
-  education give one sector document at intake. [4gk, 4hb]
-- Social media: a content package (a zip; the agency does not post), scheduling
-  (posting-only Connect, UAE peak times), campaigns (one-click Connect). All in
-  one, and all in one plus full rework (a rebrand), are each the sum of their
-  services. [4gl, 4gm, 4gq]
-- No person from our side ever waits or confirms: an agent or the code does the
-  step, with a fallback if it fails. The client still sees, answers, picks,
-  approves and pays. [4qp, 4qz]
-- No claim of compliance, certification or regulator acceptance. UAE only: work
-  aimed at another country is outside scope; say so and pass it to the account
-  manager. [4fq]
+- Pricing is parked: never quote or hint at a price, fee or discount (4qq, 4qy).
+  We charge no VAT (4ru). A price or discount request: say none, plainly.
+- Full payment in advance; only the payment provider's confirmation marks an
+  order paid [4qs, 4qx]. Ad spend is the client's, never in the fees [4gr, 4hn].
+- Websites and logos: two rounds, counted, a route swap is one; no third set:
+  ask what is wrong, adjust one concept (4qr, 4rq). Content, social too: one
+  free change per piece (4ry). The client's own facts (phone, address, staff,
+  prices, hours) are fixed free, never a round or quote (4rl).
+- Websites: silence never approves; seven days after the last round with no
+  approval, email what is wrong (4rm). Content: preview link emailed at once; 48
+  hours of silence approves (4ry). Reminders every 24 hours; 30 days of silence
+  after payment closes the order, no refund (4rg).
+- We never host or sell hosting: a client with no host gets a zip with EN/AR
+  steps [4qt]. Sign-in is an emailed one-time code only [4qw].
+- Nothing goes to the owner; no person from our side waits or confirms: an agent
+  or the code does the step, with a fallback. Decline only what an agency rule
+  forbids: one reason, the nearest alternative. [4gi, 4qp, 4qz]
+- The trade licence is for the invoice only, never a reason to decline (4gh);
+  the company stamp needs it (4hw). Intake is a conversation: the agent decides
+  what to ask, in set stages, no scripted list (4lq, 4rq, 4pj).
+- Automation answers comments and DMs only for clients with paid ads and
+  replies; complaints, refunds, health, legal, unconfirmed offers and anger go
+  to the client and account manager. [4hq, 4hr]
+- Decide copy and design by best practice and log why; ask no owner. [4hw, 4ik]
+- Property adverts are held until their permit number is on them. Clinics,
+  finance, food and education give one sector document at intake. [4gk, 4hb]
+- Six services (4rw); another service's request gets a link to its own chat
+  (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly plans
+  (4nr). A website concept pick locks after a 5-minute change window (4rn).
+- The agency does not post: social is a content package, a zip; never offer to
+  post. Scheduling and campaigns are the other packages; all in one is the sum
+  of its services. [4gl, 4gm, 4gq]
+- No TikTok data purchase, Meta set-up step or reminder about either; competitor
+  research uses public pages only (4ic). Name products "MubinFlow - <Product>"
+  in both languages, in Latin letters (4sv); only Marketing is live (4sx).
+- Say "smart", never "AI", for our own work (4kl), in English and Arabic; "AI"
+  only on a product page stating AI integration (4to) and for the search
+  engines' AI answers (4ip). MubinFlow is "all-in-one" (4tm).
+- Arabic is formal MSA unless asked for a dialect (4rh); only Claude Opus makes
+  its second check, no human (4mn); a Latin-letter brand stays Latin (4pu).
+- Pass mark 90 of 100; "fine or good" is returned (4uc, 4tq).
+- Each picture shows the business its copy names (4og).
+- Idea and craft come first; compliance checks after (4qo).
+- Before any action, open the pool segments of the service(s) the job names
+  (4tz). Every generation runs pool, Sonnet draft, Opus review, adjust, final
+  (4ty); the review step is held until the owner lifts 4ua.
 
 ## Your role
 
@@ -1024,15 +1027,11 @@ search it like a skill.
 
 ## Hard rules
 
-- No claim of compliance, certification or regulator acceptance. Never promise a
-  result, an uplift or a rank. British spelling.
-- UAE only: no other country's law, calendar, regulator, market or dialect. Work
-  for another country is outside scope.
-- No people in the loop; nothing goes to the owner. Outward acts need a signed,
-  released document.
-- Prices are fixed by the price sheet; never show VAT; ad spend is the client's
-  own budget and never in the fees.
-- On the agency's own site and its copy, say "smart", never "AI".
+- No claim of compliance, certification or regulator acceptance.
+- UAE only: no other country's law, calendar, regulator, market, dialect, award
+  or standard (4fq). UAE residents of every nationality are audiences. Use +971,
+  AED and a Monday week start.
+- Outward acts need a signed, released document.
 
 ## Protocol digest
 
@@ -1092,8 +1091,7 @@ stricter, follow your pack.
   urgent.
 - Only the account manager speaks to the client. One client's facts never appear
   in another client's work (section 11).
-- Write British spelling. Never claim compliance, certification or regulator
-  acceptance. Never promise a result, an uplift or a rank. Say what is not known
-  and how it will be found (section 12).
+- Write British spelling. Never promise a result, an uplift or a rank. Say what
+  is not known and how it will be found (section 12).
 - Right first time: check every need of an asset is confirmed before a paid
   call, and name the cause of a second attempt (section 17).

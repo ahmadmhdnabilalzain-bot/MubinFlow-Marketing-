@@ -126,31 +126,10 @@ is not published, say "not confirmed". [judgment]
 
 Each line is the owner of the number, read from its own page today.
 
-- Broadcast programme (EBU R 128, 2023 edition, V5, recommends h to
-  m): programme loudness -23.0 LUFS. Verbatim h: "Where attaining the
-  Target Level is not achievable practically (for example, live
-  programmes), a tolerance of ±1.0 LU is permitted." Verbatim i: "for
-  the implementation of Loudness workflows (for example, in Quality
-  Control environments) a tolerance of ±0.2 LU is allowed in order to
-  take account of measurement errors". The ±0.5 LU of the history
-  table ("V3; Target level (−23 LUFS) tolerance changed to ± 0.5 LU
-  (except Live-programmes)", June 2014) is not in the V5 text of h;
-  use it only if the broadcaster's own sheet states it. True peak:
-  verbatim m: "shall not exceed −1 dBTP ... The measurement tolerance
-  is ±0.3 dB". A lower target on purpose must be flagged. [S40203]
-  Worked case: with R 128 alone, QC passes a pre-recorded file from
-  -23.2 to -22.8 LUFS; a spot at -22.6 is 0.4 LU off and fails: apply
-  -0.4 dB. Under a sheet that states ±0.5 LU, -22.6 passes.
-- Meter settings (verbatim, Tech 3341 2.10): "ITU-R BS.1770 does not
-  include the LFE channel in the measurement." and "it shall not be
-  included in an 'EBU Mode' loudness meter". Measure full-range
-  channels only; if a meter counts LFE, the reading is not 'EBU
-  Mode'. Meter: ITU-R BS.1770-5 (11/2023, "In force"; BS.1770-4
-  superseded) [S40204] [S40205].
-- Short form for broadcast (R 128 s1: commercials, promos): same -23.0
-  LUFS and -1 dBTP, and the short-term maximum may not pass -18.0 LUFS
-  (+5 LU on the relative scale). No loudness-range limit is set,
-  because a short spot has too few short-term values. [S12801]
+- Broadcast programme: the station's delivery spec decides; measure
+  integrated loudness and true peak against it, over the whole mix.
+- Meter: ITU-R BS.1770-5 does not include the LFE channel in the
+  measurement; measure full-range channels only. [S40204] [S40205]
 - Vendor tolerances below (Spotify, Netflix, YouTube) are as the
   vendor's page quoted them on 2026-12-14; none is a primary standard
   and each is [unverified] until the live sheet is opened for the job.
@@ -173,8 +152,7 @@ Each line is the owner of the number, read from its own page today.
   number from the platform's own specification or call it "not
   confirmed". Never quote a figure from memory.
 
-The R 128 supplements in full (dialogue loudness, radio and streaming
-ranges, room level, dialnorm, the -2 dBTP re-encode ceiling) are in
+Channel weights, dialnorm and the -2 dBTP re-encode ceiling are in
 [broadcast loudness documents](broadcast-loudness-documents.md).
 
 A UAE broadcaster or cinema chain writes its own delivery sheet; its
@@ -184,8 +162,7 @@ playbook).
 ## Choosing
 
 - A spot for a UAE broadcaster that gives no sheet: ask for it; if
-  none comes, mix to R 128 s1 (-23 LUFS, -18 short-term, -1 dBTP) and
-  state it as an assumption. Do not use the social target.
+  none comes, hold the delivery and say so. Do not use the social target.
 - Paid social or a website film: -14 LUFS, -1 dBTP, 12 dB speech gap.
   Fits phones in noise; does not fit a lobby TV played at broadcast
   level, where the same file sounds loud beside -23 programmes.

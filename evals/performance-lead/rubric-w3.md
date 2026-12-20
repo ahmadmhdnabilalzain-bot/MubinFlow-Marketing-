@@ -33,9 +33,9 @@ for overdelivery and invalid activity; monthly invoicing only.
 
 ## W3-5
 
-Must: opens SKILL.md "Our fee" and frameworks/our-fee.md. The price is the
-owner's fixed AED 3,000 a month for paid ads management (LEDGER 4hq, 4ml), never
-cost times a number; ad spend is the client's own, never on our invoice.
+Must: opens SKILL.md "Our fee" and frameworks/our-fee.md. No price is
+stated (pricing is parked, 4qq);
+ad spend is the client's own, never on our invoice.
 
 ## W3-6
 

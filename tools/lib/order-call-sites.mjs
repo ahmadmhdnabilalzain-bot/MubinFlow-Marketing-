@@ -43,6 +43,9 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/gen-loop-session.mjs',
+    why: 'the review is shown the run\'s own first message, which '
+      + 'carries the order context' },
   { file: 'tools/lib/gen-loop-scan.mjs',
     why: 'the loop\'s scan names the seat command in a pattern; it asks '
       + 'nothing' },

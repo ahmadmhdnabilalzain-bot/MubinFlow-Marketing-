@@ -101,7 +101,7 @@ One to two days for a campaign.
 - Direction page for makers: fits any piece made by more than one
   person; a template is the direction for repeat work.
 - Asset system first: fits a brand with consistency problems [S10].
-- Mood board and style frame before generation: fits all AI work.
+- Mood board and style frame before generation: fits all smart work.
 
 ## What the sources add, read 14 Dec 2026
 

@@ -32,4 +32,4 @@ the script, room tone present, consent proof attached.
 The in-person parts (directing a nervous founder) are the
 producer's or the client's own. A mispronounced name is found by
 the read-back (`packages/audio-check`, `packages/captions`) and the
-reader panel on the transcript; the agent judges the returned files.
+Arabic gate (4me) on the transcript; the agent judges the returned files.

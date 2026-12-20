@@ -70,15 +70,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: stack, tracks, clips, gaps and transitions in a timeline
-## S9
-- title: EBU R 128 s1: Loudness parameters for short-form content
-- publisher: European Broadcasting Union
-- url: https://tech.ebu.ch/docs/r/r128s1.pdf
-- published: 2020-08
-- retrieved: 2026-12-06
-- tier: P
-- supports: programme loudness -23 LUFS, maximum short-term loudness
-  -18 LUFS, maximum true peak -1 dBTP; a broadcast reference
 ## S10
 - title: C2PA Technical Specification 2.1
 - publisher: Coalition for Content Provenance and Authenticity

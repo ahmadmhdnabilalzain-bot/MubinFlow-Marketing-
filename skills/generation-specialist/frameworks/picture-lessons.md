@@ -113,7 +113,7 @@ words; it does not typeset. Write the words as a contract.
    the model's, and the client approves the typeset result.
 
 The model-side tips for each picture model sit in
-[model families](model-families.md) and the maker files.
+[model families](model-facts.md) and the maker files.
 
 ## 5. Phase-grid sheet for a mascot loop
 
@@ -136,7 +136,7 @@ it once at delivery size on the client's own character.
    draws them. Keep one such line per model, only where that model
    fails [judgment].
 6. Cut the cells and remove the ground after, with a cut-out tool
-   (see [cut-out](makers-finish-cutout.md)), not by asking for a
+   (see [finishing](makers-finish.md)), not by asking for a
    transparent picture.
 7. Check that the four cells are the same character, same scale and
    same colour; a sheet is a layout, not proof of a smooth loop.
@@ -174,7 +174,7 @@ with ten lines and cut those never failing after five pieces.
 - Draft-then-final routes and any low-resolution pass: against 4db.
 - Marketplace image thresholds from the repositories: unproven; read
   each marketplace's own image page, with a date, first.
-- The "AI look" word and tell lists as rules: kept as to-test until
+- The "generated look" word and tell lists as rules: kept as to-test until
   they are tried on our samples (RP4 gives no proof they help).
 - Any prompt text, code or gallery entry from the repositories.
 

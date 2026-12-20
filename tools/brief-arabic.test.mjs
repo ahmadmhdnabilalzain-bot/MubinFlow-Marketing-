@@ -59,8 +59,13 @@ test('the step drafts through the Arabic seat and queues it', async () => {
   assert.equal(r.order.arabicQueue.at(-1).status, 'queued');
   assert.ok(currentArabic(r.order, lines));
   fs.writeFileSync(f, JSON.stringify(r.order, null, 2));
+  // ungated Arabic is not shown (4me): nothing in Arabic, no stand-in
+  assert.equal(ownerView(f).brief.ar, null);
+  // only after the Arabic gate has passed it
+  const passed = { ...r.order, briefArabic: { ...r.order.briefArabic,
+    gate: 'passed' } };
+  fs.writeFileSync(f, JSON.stringify(passed, null, 2));
   const v = ownerView(f);
-  assert.equal(v.brief.ar.status, 'awaiting-arabic-check');
   assert.ok(/[\u0600-\u06FF]/.test(v.brief.ar.text));
 });
 
@@ -68,7 +73,7 @@ test('an Arabic draft for an older English brief is not shown', async () => {
   const f = copyOrder();
   const o = JSON.parse(fs.readFileSync(f, 'utf8'));
   o.briefArabic = { status: BRIEF_ARABIC_STATUS, sha: 'old', ar: 'x',
-    version: 1 };
+    version: 1, gate: 'passed' };
   fs.writeFileSync(f, JSON.stringify(o, null, 2));
   assert.equal(ownerView(f).brief.ar, null);
 });

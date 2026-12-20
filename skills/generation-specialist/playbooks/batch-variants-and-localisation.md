@@ -37,7 +37,7 @@ they test nothing.
 3. Cap the count by money, not ambition. Variants per anchor = the reserve
    divided by the per-variant estimate from the host, minus a 15 per cent
    hold [judgment]. Size the first wave at 3 to 5 variants; the rest only
-   after the first wave is accepted and read [S32].
+   after the first wave is accepted and read [judgment].
 4. Name every asset the same way: `client-concept-anchorid-axisA-axisB-
    lang-ratio-v01`. The name carries the anchor, the axes, the language and
    the ratio, so a result in a platform report maps back to the row.
@@ -53,11 +53,12 @@ they test nothing.
    that the key area still sits in each placement's safe zone
    (`platform-specs`).
 7. Language is a separate asset, not a swap. Arabic is right-to-left: the
-   layout, the clean area and the voice change. The model never draws the Arabic
-   lettering; the Graphic Designer or editor places it. For voice, make the
+   layout, the clean area and the voice change. The Arabic is laid by the
+   renderer ([rule](../frameworks/arabic-in-images.md)). For voice, make the
    Arabic voice-over its own asset, paced 2.5 to 3 words a second, and re-run
    lip sync per language (the host's dubbing lists Arabic `ara`; its quality is
-   not proven here) [S31][S23]. The Arabic passes the attested-usage voice step.
+   not proven here) [S31][judgment]. The Arabic passes the attested-usage voice
+   step.
 8. Run a sample check, not a skim. Check 100 per cent of anchors, and a
    named sample of the variants (at least one in five, and every one that
    carries a person, a product label or a price). Done when the sheet shows
@@ -86,10 +87,8 @@ checked sample; Arabic copy has passed the Arabic Editor.
 Anchor: the accepted 9:16 still of the box. Matrix: hook (gift vs
 suhoor ritual) by offer (free delivery vs free scoop) is four variants;
 two languages make eight; one extra ratio (1:1) for the feed makes
-sixteen stills. At an estimate of USD 0.40 a still the set costs
-USD 6.40 before a 15 per cent hold; against a USD 9.00 reserve the
-first wave is four stills, and the rest wait for the first reads.
-(Estimates are placeholders; the host quotes the real figure.)
+sixteen stills. Against the reserve the first wave is four stills, and
+the rest wait for the first reads. (The code gives the estimate.)
 
 ## Failure modes
 

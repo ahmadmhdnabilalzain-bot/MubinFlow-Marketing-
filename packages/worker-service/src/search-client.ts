@@ -8,12 +8,15 @@
 // reading. Pure over the order and the `tell` door.
 import { marketingClientLine } from "@payroll/contract";
 import {
-  classifyByRules, decideRevision, MARKETING_FIRST_WINDOW_HOURS,
-  MARKETING_REMINDER_HOURS,
+  classifyByRules, decideRevision, marketingSilenceVerdict,
+  MARKETING_FIRST_WINDOW_HOURS, MARKETING_REMINDER_HOURS,
 } from "@payroll/engine/marketing";
 import { marketingGuideFiles, marketingZip }
   from "@payroll/marketing/marketing";
 import type { SearchOrder, SearchPorts } from "./search-order";
+
+/** What the client steps need of the doors: the outbox. */
+export type Outbox = Pick<SearchPorts, "tell">;
 
 export const WINDOW_HOURS = MARKETING_FIRST_WINDOW_HOURS;
 /** The id-free path of the change set's preview (sign-in is needed). */
@@ -29,14 +32,14 @@ export const searchLine = (id: Line, vars = {}) =>
   marketingClientLine(`search.msg.${id}`, vars);
 
 /** Says a line once (the key keeps it from being said twice). */
-export async function say(o: SearchOrder, p: SearchPorts, key: string,
+export async function say(o: SearchOrder, p: Outbox, key: string,
   kind: string, id: Line, at: string, link?: string) {
   await p.tell?.(o, `search/${o.id}/${key}`, kind, searchLine(id,
     { hours: WINDOW_HOURS }), at, link);
 }
 
 /** The change set goes in front of the client. */
-export async function show(o: SearchOrder, p: SearchPorts, at: string) {
+export async function show(o: SearchOrder, p: Outbox, at: string) {
   o.shownAt = at; o.reminded = false;
   await say(o, p, `preview/${o.stage}`, "preview", "preview", at,
     searchPreviewLink(o));
@@ -60,7 +63,7 @@ export type CommentAnswer = { ok: true; kind: "minor" | "full" }
 /** The client's comments: one free revision of the change set, of
  * either kind (4ry); a second is declined and a new set offered. The
  * set goes back to be written again, judged again and shown again. */
-export async function clientComment(o: SearchOrder, p: SearchPorts,
+export async function clientComment(o: SearchOrder, p: Outbox,
   request: string, at: string): Promise<CommentAnswer> {
   if (!waiting(o)) return { ok: false, message: "nothing waits for you" };
   const kind = classifyByRules(request) === "full" ? "full" : "minor";
@@ -78,15 +81,20 @@ export async function clientComment(o: SearchOrder, p: SearchPorts,
 }
 
 /** The reminder after 24 hours, and approval by silence after 48 (the
- * window passed, not just reached). A regulated client's is never. */
-export async function watchSilence(o: SearchOrder, p: SearchPorts,
+ * engine decides; a regulated client's is never approved). */
+export async function watchSilence(o: SearchOrder, p: Outbox,
   at: string, regulated = false) {
   if (!waiting(o) || o.shownAt === undefined) return;
-  const h = hoursSince(o.shownAt, at);
-  if (!regulated && h > WINDOW_HOURS) {
+  // the engine's own verdict: one source for the window and for who
+  // silence never approves (a regulated client's pieces)
+  const v = marketingSilenceVerdict({ artifact: "seo-change-set",
+    step: "client-approve", shownAt: o.shownAt, now: at, regulated,
+    stage: o.stage });
+  if (v.approved) {
     o.approvedBy = "silence"; o.done.push("client-approval");
     await say(o, p, `silence/${o.stage}`, "stage", "silence", at);
-  } else if (!o.reminded && h >= MARKETING_REMINDER_HOURS) {
+  } else if (!o.reminded && hoursSince(o.shownAt, at)
+    >= MARKETING_REMINDER_HOURS) {
     o.reminded = true;
     await say(o, p, `reminder/${o.stage}`, "reminder", "reminder", at,
       searchPreviewLink(o));

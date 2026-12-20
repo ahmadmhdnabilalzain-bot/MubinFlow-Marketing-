@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use when turning `content-pillars` into a month of posts, or when a
+Use when turning `content-pillars` into the posts of an order, or when a
 calendar feels repetitive or lopsided. Do not use it to invent
 pillars; if the pillars are missing or vague, send the Marketing
 Strategist a request before you plan (a pillar a client cannot name
@@ -19,14 +19,14 @@ in one line is not a pillar).
 3. Set the mix. Starting point: 50% reach, 30% trust, 20% action for a
    brand under 20,000 followers; shift toward action only when the
    audience already knows the brand [judgment]. Re-set the mix after
-   the first full month using the account's own data.
+   the first full order using the account's own data.
 4. For each pillar, list three formats that suit its job (see the
    table below) and pick the one the account can produce on time.
 5. Turn the best two combinations into series: a named, repeating
    slot with a fixed format, a fixed first line and a fixed day.
    A series earns its place after four episodes if each beats the
    account median on its job metric; otherwise retire or rebuild it.
-6. Cap production load: no more than one new format a month per
+6. Cap production load: no more than one new format an order per
    client, because every new format costs two or three posts of
    learning [judgment].
 
@@ -48,7 +48,7 @@ Format choice by job and the promotion ceiling are in
 
 Rimal Roastery, 22,400 Instagram followers, goal AED 400,000 a month.
 Pillars: brewing craft (reach), the roastery (trust), the
-subscription (action). Mix 50/30/20 over 12 posts a month: 6 craft,
+subscription (action). Mix 50/30/20 over 12 posts in the order: 6 craft,
 4 roastery, 2 subscription. Series: "60-second brew" on Tuesdays
 (reel, first line "Your V60 is bitter because...") and "Roast day" on
 the first Thursday (carousel with the batch number and roast date,
@@ -60,7 +60,7 @@ stories and the carousel slot goes to a reach format.
 ## Failure modes
 
 - Everything is a reach post: followers grow, enquiries do not.
-  Detect: action share below 10% of posts for two months.
+  Detect: action share below 10% of posts for two orders.
 - Everything is an offer: reach falls. Detect: three offers in a row
   with falling views.
 - Series without an owner stall. Name the owner in the calendar.
@@ -72,12 +72,12 @@ stories and the carousel slot goes to a reach format.
   of originality [S15003], so a month made mostly of reshares fails
   the matrix whatever the pillars say.
 - Read every cell with the platform's own insights, kept to 90 days
-  [S157], so audit monthly. A reach cell that reaches only followers
+  [S157], so audit at each order. A reach cell that reaches only followers
   is a trust cell.
 
 ## Advanced method: the cell audit
 
-After each month, lay out pillar by format as a grid. For each cell
+After each order, lay out pillar by format as a grid. For each cell
 with at least three posts, record median reach to non-followers and
 saves per reach. Keep cells above the account median on their job,
 rebuild one below, and leave empty cells empty unless the pillar needs
@@ -93,9 +93,9 @@ them. Three posts is the floor; one post is a story, not a result.
 
 ## Choosing
 
-- Under 10,000 followers: three pillars, one new format a month. Not
+- Under 10,000 followers: three pillars, one new format an order. Not
   five pillars.
-- A team that films once a month: batch two pillars from one shoot.
+- A team that films once per order: batch two pillars from one shoot.
   Not weekly new formats.
 - A trust-heavy purchase: shift to trust cells early. Not 50 per cent
   reach by default.

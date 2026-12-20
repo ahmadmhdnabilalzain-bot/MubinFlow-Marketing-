@@ -77,7 +77,7 @@ performance-fee request goes to the account manager unchanged
   the UAE is named.
 - Security: who holds logins, two-step verification on, access
   removed on exit within a stated time.
-- Use of AI tools: what is allowed, what client data may enter,
+- Use of smart tools: what is allowed, what client data may enter,
   checked by automated readers before anything public (compliance
   pack: AI generated content and third-party tools).
 - Subcontractors named, with the same terms.

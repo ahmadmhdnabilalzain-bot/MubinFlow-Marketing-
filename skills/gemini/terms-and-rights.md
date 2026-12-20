@@ -17,10 +17,6 @@ Pages: [S12][S3][S6][S1][S10].
   and annotate input and output after it is detached from the account.
   The terms say not to send sensitive, confidential or personal
   information to them [S12].
-- Omni and Nano Banana 3 list no free-tier calls, but the Omni pricing
-  row still shows the free-tier data use as "Yes". Rule: never use a key
-  on the free tier for client material; check the project is billed
-  before the first call [S3][judgment].
 
 ## Ownership and use of output
 
@@ -32,15 +28,13 @@ Pages: [S12][S3][S6][S1][S10].
 - "Same or similar for others" means no exclusivity: never promise a
   client that a generated face, mascot or scene is unique [S12]
   [judgment].
-- Whether a client holds copyright in an AI-made film is a legal
+- Whether a client holds copyright in a generated film is a legal
   question this pack does not answer; send it to counsel.
 
 ## Watermarking and labelling
 
-- Every Omni film and every Nano Banana picture carries SynthID,
-  invisible to viewers and detectable programmatically [S1][S13].
 - SynthID is not a public label. Where a platform, a client contract or
-  the law requires a visible or declared "AI-generated" label, add it
+  the law requires a visible or declared "generated" label, add it
   yourself; the UAE and platform rules sit in `../compliance/SKILL.md`.
 - What the mark proves, who can check it and what it survives:
   `synthid.md`. Speech and music carry an audio mark too.
@@ -71,8 +65,6 @@ Pages: [S12][S3][S6][S1][S10].
 - Anywhere: a real person's face or voice in a generated film needs
   their written consent and the client's release before generation; the
   agent prepares the request and waits [judgment].
-- Do not generate a named real person, a politician, a ruler or a
-  public figure; do not ask Omni to mimic a living artist [judgment].
 
 ## Client material leaving for Google
 

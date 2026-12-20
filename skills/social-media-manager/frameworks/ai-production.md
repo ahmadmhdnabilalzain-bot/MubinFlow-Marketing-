@@ -1,4 +1,4 @@
-# AI-accelerated production: what to use, what to refuse
+# Smart production: what to use, what to refuse
 
 ## When to use
 
@@ -8,7 +8,7 @@ in the [media-generation pack](../../media-generation/SKILL.md), which
 governs; this file says what a senior social manager asks for and
 checks. Disclosure rules are in [brand safety](brand-safety.md).
 
-## What the agent does with AI tools
+## What the agent does with smart tools
 
 The app gives the agent these (see its product policy and operating
 protocol): generated pictures, clips, voice lines and music through the
@@ -47,7 +47,7 @@ and brief a person.
    flag [S82][S89]; YouTube's altered or synthetic setting [S43];
    Pinterest [S102]. Log the tool and the prompt.
 5. Run the automated checks the standard requires (OCR read-back,
-   shaping check, reader panel); the client sees pieces carrying Arabic
+   shaping check, Arabic gate (4me)); the client sees pieces carrying Arabic
    before they go public.
 
 ## The clip check before use
@@ -70,7 +70,7 @@ automated readers and the film editor's log, before any use:
    letterforms fail. Re-letter as live text by the Graphic Designer
    over a clean plate, never a generated glyph.
 5. Truth: realistic footage is never presented as the event, the
-   place or the product it is not. Label it as AI-made, on the post
+   place or the product it is not. Label it as generated, on the post
    and in the log.
 
 Verdicts are keep, regenerate (at most two attempts, within the cost

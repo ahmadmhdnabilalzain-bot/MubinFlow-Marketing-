@@ -139,7 +139,7 @@ less hosting, support and payment fees; here assumed at 70 per cent.
   vendor's marketing of data features, and its own lists, fall under
   it: see [compliance](../compliance/SKILL.md), file
   `data-protection.md`.
-- AI claims and AI-made content: files `ai-generated-content.md` and
+- AI claims and smart-made content: files `ai-generated-content.md` and
   `third-party-services-and-ai-tools.md`. Never claim accuracy,
   safety or an approval the vendor cannot show.
 - Comparison with a rival, and customer endorsements: file

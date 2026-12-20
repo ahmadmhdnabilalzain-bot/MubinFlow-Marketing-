@@ -1,0 +1,30 @@
+W-G6 (LEDGER 4ry, 4sy): the client app doors for the search order.
+Commit base: ad76172f plus the working tree of this unit.
+
+$ signed-in app-judge run, EN and AR, phone and desktop (apps/web/scripts/search-judge-run.ts)
+client_messages-phone-en: 0 fail, 1 warn
+client_messages-phone-ar: 0 fail, 0 warn
+client_messages-desktop-en: 0 fail, 0 warn
+client_messages-desktop-ar: 0 fail, 0 warn
+client_messages_piece_search_S1-phone-en: 0 fail, 0 warn
+client_messages_piece_search_S1-phone-ar: 0 fail, 0 warn
+client_messages_piece_search_S1-desktop-en: 0 fail, 0 warn
+client_messages_piece_search_S1-desktop-ar: 0 fail, 0 warn
+34 of 34 pairs reach AA
+(the one warn is the dev server's first-load LCP, indicative; no pictures filed)
+
+$ vitest run tests/search-doors.test.ts
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+
+$ vitest run tests/e2e/search.test.ts (real browser, signed in)
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+
+$ worker-service search tests
+      Tests  31 passed (31)
+$ engine silence tests
+      Tests  18 passed (18)
+
+Not mine, same with and without this change (checked by stash): apps/web tests/flags-off.test.tsx (3), tests/e2e/client.test.ts (several), journeys, signup, concepts e2e; the apps/web typecheck errors in packages/host-prod (missing workspace packages).
+Gap: the page is reached from the preview mail link /client/messages?piece=search/<id>; there is no tab for Messages in the client's navigation yet.

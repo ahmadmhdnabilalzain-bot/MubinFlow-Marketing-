@@ -9,14 +9,8 @@ creator or effectiveness category, and when the client wants a case
 note a sceptic would believe. Most work is not entered; the craft is
 the same for work that is not.
 
-The shows publish their own rules each year. Read the year's entry kit
-before any entry: Cannes Lions issues one kit of category material
-requirements and one of rules, updated every year [S185]; D&AD describes
-its awards as deliberately tough to win and easy to enter [S186]. The
-Effie pages [S187] did not give
-the scoring; the judging page was read (below) [S15012]. What follows is
-judgment from how strong cases are built, not a statement of any
-show's current rules.
+What follows is judgment from how strong cases are built. It names no
+foreign award or standard (UAE only, 4fq).
 
 ## The five tests
 
@@ -75,15 +69,10 @@ The reconstruction in episode three is labelled as one."
 - A note written after the work, from memory, with no data.
 - Counting views as the result.
 
-## What Effie says about judging (read 2026-12-14)
+## Judging a case
 
-Effie judges every case in three rounds (first, final, grand). Each
-juror gives four scores from the Effie Framework, weighted toward
-results, and the jury judges both the written case and the creative
-work. A category can have zero winners or several [S15012]. So a
-strong creative with no measured result is weak, and a case note's
-results section must carry the numbers and their source. The year's
-entry kit decides the rest.
+A strong creative with no measured result is weak, so a case note's
+results section must carry the numbers and their source.
 
 ## Advanced method: the result-first case
 

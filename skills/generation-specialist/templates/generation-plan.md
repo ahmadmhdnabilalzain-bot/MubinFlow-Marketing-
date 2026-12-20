@@ -72,7 +72,7 @@ One block per asset, named with the asset id. Fields, in order:
 - Reopen when: what would change the choice (a price, a date, a test).
 Where only one route exists (a client-named model), write "Not
 applicable:" and say so. Method: [alternatives in the
-plan](../library/m9/alternatives-in-the-plan.md).
+plan](../playbooks/choose-the-model.md).
 
 ## Total
 - Total: USD micros, the sum of the estimates; at or under the reserve.

@@ -15,7 +15,7 @@ exist; film from words leaves all the look to the model [judgment].
 `production-plan` row, `video-brief`, `brand-guidelines`, a style board
 (see [reference roles](../frameworks/reference-roles.md)), the film
 editor's note on length and cut. Structure: [film prompt
-anatomy](../frameworks/film-prompt-anatomy.md).
+anatomy](../frameworks/prompt-method.md).
 
 ## Steps
 
@@ -23,22 +23,22 @@ anatomy](../frameworks/film-prompt-anatomy.md).
    and accepted in one attempt, make it and use [film from a
    still](film-from-a-still.md). Done when the answer is written in `why`.
 2. Count the beats the clip must hold. One beat is 2 to 3 seconds; keep to
-   one dominant action arc [S8][judgment]. Done when beats × 2.5 gives the
+   one dominant action arc [judgment]. Done when beats × 2.5 gives the
    duration, at least 4 and at most 15 unless stages are used.
 3. Write the five layers: shot, subject, action, light, audio; the shot
-   first [S8]. Done when each layer is one clause with no word the models
+   first [judgment]. Done when each layer is one clause with no word the models
    mishandle (see [fault catalogue](../frameworks/fault-catalogue.md)).
 4. For more than 15 seconds or more than two beats, use stages: initial
    state, one primary event, end state for each, then the consistency block
-   [S7]. Done when each stage's end state is something a reviewer can see.
+   [judgment]. Done when each stage's end state is something a reviewer can see.
 5. If the subject recurs in other shots, do not generate it from words
-   again: attach it by reference (reference to video) [S7][S12]. Done when
+   again: attach it by reference (reference to video) [judgment]. Done when
    no recurring subject is described afresh in two assets.
 6. Set the aspect ratio as a field (text to video has one; default 16:9, so
-   set 9:16) [S10]. Done when the field is set; a vertical piece with a
+   set 9:16) [judgment]. Done when the field is set; a vertical piece with a
    16:9 default is the commonest first-attempt loss.
 7. Add the audio line and the exclusions: no subtitles, no text, no music
-   when a music bed is added later [S8][S23].
+   when a music bed is added later [judgment].
 8. No draft or Flash pass on client work (`LEDGER.md` 4db): settle the
    camera move and the composition in the prompt and the storyboard
    still, then render once with the chosen model.
@@ -79,10 +79,10 @@ stages, `settings` including the ratio and the audio flag.
 
 ## Failure modes
 
-- The default 16:9 left in place for a 9:16 piece [S10].
+- The default 16:9 left in place for a 9:16 piece [judgment].
 - A prompt that stacks three arcs: the model compresses one; the reviewer
   sees a missing beat.
-- Time ranges treated as cut points: they are budgets, not frames [S7].
+- Time ranges treated as cut points: they are budgets, not frames [judgment].
 - A recurring character described twice: two different people appear.
 - Brand colours and names in the prompt: colours drift, names are not
   rendered; fix in the grade and the renderer [judgment].

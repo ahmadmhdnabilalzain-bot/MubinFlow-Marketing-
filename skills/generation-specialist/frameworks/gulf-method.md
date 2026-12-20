@@ -4,7 +4,7 @@ Verified: 2026-12-11
 
 Use when a piece is for a UAE or Gulf audience, whatever the media or
 model. The shared method is brief, intent, beats, spec, grammar, dialect
-(see [film prompt anatomy](film-prompt-anatomy.md) and
+(see [film prompt anatomy](prompt-method.md) and
 [picture prompt anatomy](picture-prompt-anatomy.md)). This file says what
 the Gulf does at each layer, so a prompt is derived, never copied. Detail:
 [Arabic in pictures](gulf-method-pictures.md) and
@@ -34,7 +34,8 @@ Scope: no other country's dialect, dress or law (see
    which month. A Gulf audience reads both scripts and often both on one
    screen; "Arabic version" and "English version" are two intents with
    one brand, not a translation step at the end [judgment]. Write the
-   register (formal MSA, Gulf colloquial, or mixed) into the intent
+   register (formal MSA, or a dialect only where the client asked) into the
+   intent
    before any beat, because it fixes the voice, the type and the words
    (see `arabic-editor`, registers).
 2. **Beats.** Reading direction and the calendar change the order.
@@ -54,16 +55,15 @@ Scope: no other country's dialect, dress or law (see
    `register`. Plus the people line written as plain description (garment,
    age, skin, setting), never a nationality label.
 4. **Grammar.** The shared grammar puts the shot, subject, action, light
-   and audio in a fixed order [S7][S8]. For the Gulf, add two clauses
+   and audio in a fixed order [judgment]. For the Gulf, add two clauses
    when needed and nowhere else: a clean area clause ("a plain empty
    third on the right for the line") and a mirror clause for an Arabic
    cut. Do not add "Arabic style" words; they steer to costume.
 5. **Dialect.** Every model family has a dialect, its wording and
-   limits (see [model families](model-families.md)). The Gulf rule on
-   top: no model family is trusted for Arabic text until the test in the
-   [Arabic text playbook](../playbooks/arabic-text-model-test.md) has
-   passed for that model, version and setting. Until then the answer is
-   composite. For voice the same: no Gulf accent is claimed from a model
+   limits (see [model families](model-facts.md)). The Gulf rule on
+   top: Arabic is never asked of a model ([rule](arabic-in-images.md)); the
+   answer is composite. For voice the same: no Gulf accent is claimed from a
+   model
    page; it is heard and confirmed (see voice file).
 
 ## Decision rule for any word, number or mark
@@ -77,7 +77,7 @@ Ask in this order and stop at the first yes:
    model for "no legible text" and accept soft, unreadable marks only if
    the accept row allows it; do not accept Latin-looking nonsense that
    would pass for real writing in a Gulf street.
-4. Otherwise composite. Never ask a model for Arabic words as a shortcut.
+4. Otherwise composite ([rule](arabic-in-images.md)).
 
 ## What models get wrong for the region (and the layer that fixes it)
 

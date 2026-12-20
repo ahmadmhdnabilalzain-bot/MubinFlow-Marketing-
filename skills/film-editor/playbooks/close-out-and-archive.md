@@ -30,7 +30,7 @@ repeat does not repeat a failed idea.
    - every locked timeline, as the suite's file and as OTIO, EDL or
      FCPXML [S19][S7], one per version, plus the lock list;
    - the accepted source assets with their generation records and Content
-     Credentials where the host holds them ([AI-assisted post](
+     Credentials where the host holds them ([smart-assisted post](
      ai-assisted-post.md));
    - the grade pass (a CDL or `.cube` table with its version), the sound
      pass (stems at the film's length), the composite pass;

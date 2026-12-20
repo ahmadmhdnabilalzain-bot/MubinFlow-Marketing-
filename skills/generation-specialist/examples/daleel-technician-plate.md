@@ -16,9 +16,9 @@
 - purpose: A1, an empty villa doorway at 4 pm, the plate for the real
   technician
 - kind: picture
-- model: GPT Image 2.6, Sunburst
+- model: Nano Banana 3
 - why: a plate with no real thing; the space for the real person is left
-  empty so the composite needs no tracking [S1][S24]
+  empty so the composite needs no tracking [judgment]
 - promptData:
   - use: background plate for a composite, vertical
   - scene: the front door of a two-storey villa in Abu Dhabi, cream
@@ -41,9 +41,9 @@
 - id: dl-est
 - purpose: A2, the street at 4 pm, the heat visible
 - kind: film-from-words
-- model: Seedance 2.5, text to video
+- model: Happy Wan, text to video
 - why: no still of the client holds this street; no person, one slow
-  move, so the risk is low [S10][S8]
+  move, so the risk is low [judgment]
 - promptData:
   - shot: locked camera, a wide shot of a quiet villa street
   - subject: cream villas, palms, parked cars out of focus, no people
@@ -79,14 +79,12 @@ change, 2027-05-05.
 
 ## Alternatives rejected
 
-- dl-plate-1: Chosen: GPT Image 2.6 because the plate has no real
+- dl-plate-1: Chosen: Nano Banana 3 because the plate has no real
   thing to keep and the zone for the person is held by the layout.
-  - Rejected 1: a stock photograph. Why: no stock frame fits the
-    street and the van together. Tried: no.
-  - Rejected 2: Soul 2.0. Why: its strength is a new person, and the
-    plate holds none. Tried: no.
+  - Rejected 1: a found photograph. Why: no frame fits the street and
+    the van together. Tried: no.
   - Reopen when: the client supplies a street photograph.
-- dl-est: Chosen: Seedance 2.5 text to video because no still of the
+- dl-est: Chosen: Happy Wan text to video because no still of the
   client holds this street.
   - Rejected 1: a held-frame film from a still. Why: the stills have no
     street to start from. Tried: no.

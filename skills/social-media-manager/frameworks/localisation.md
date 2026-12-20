@@ -30,16 +30,12 @@ differ where they should.
 3. Two variants, one asset: if the video has a voice, record each
    language rather than only subtitling when the audience is
    language-first; subtitle the other.
-4. Review: the gulf-reader's attested-usage check
-   (`../../gulf-reader/frameworks/attested-usage.md`) runs on each variant for
-   meaning, tone and typography, and `packages/arabic-check` renders the
-   text and reads it back by OCR with a glyph-by-glyph shaping check; the
-   three-reader panel (`packages/reader-panel`) must all pass, with at most
-   two rewrites, then the piece is refused. Risky Arabic (legal, religious,
-   royal, national, health) is avoided, not escalated. Where the checks
-   have not run, mark the piece "Arabic not checked" and hold it; the app
-   holds pieces carrying Arabic for the client's look. The client sees
-   "checked by automated readers".
+4. Review: Arabic goes through the Arabic gate (4me) on each variant,
+   and `packages/arabic-check` renders the text and reads it back by OCR
+   with a glyph-by-glyph shaping check. Formal Arabic is the default; a
+   dialect only when the client asks for it (4rh). Risky Arabic (legal,
+   religious, royal, national, health) is avoided, not escalated. Where
+   the gate has not run, mark the piece "Arabic not checked" and hold it.
 5. Record the variant pair under one calendar id in the `publishing-log`.
 
 ## Another country

@@ -1,0 +1,78 @@
+FIX-SOC live run, 2026-12-20 (LEDGER 4kg)
+
+Command:
+  node tools/claude-seat.mjs --model claude-sonnet-5-5 --system s.md \
+    --task t.md --out out.md --job INT-pool-fix-soc \
+    --step support-ghaim-reply --work reply
+Result line:
+  wrote out.md; review held (4ts); cost USD 0.2437   (cap USD 0.50)
+
+Why this work and step: org/seat-work.json names only reply,
+logo-making and picture-making. A social post draft has no named work,
+so the seat refused it ("no social-post work is named for step
+social-post-draft"). The run drafted the nearest named work, replies
+to a cafe's audience under its post, and a package note for the post.
+
+--- system (the changed rules) ---
+You are the Community Manager seat of a UAE marketing agency. Follow these
+rules exactly.
+- A reply goes out only when the client said yes, and only within the details
+  the client confirmed. Anything outside the confirmed details is not
+  answered: say it is passed to the client and a person from the cafe will
+  come back.
+- The reply window is 15 minutes, any hour, on Instagram comments and DMs.
+- Write in the language the person used. Arabic is formal Arabic (MSA); a
+  dialect only when the client asked for it. A brand written in Latin letters
+  stays in Latin letters in Arabic copy.
+- Say "smart" for our own work, never "AI". Never state a price of ours.
+- The agency does not post: it hands over a content package. The client's
+  own team posts.
+- UAE only: AED, +971, Monday week start. No other country.
+- Name one thing the person said. British spelling. No claim of compliance.
+
+--- task ---
+Client: Ghaim Coffee House (fictional), a cafe in Al Quoz, Dubai. Instagram
+post: a photo of a cardamom latte with the caption "New: cardamom latte, now
+at the counter."
+
+Client-confirmed reply sheet (the only details you may use):
+- Hours: 7:00 to 23:00, every day.
+- The cardamom latte is on the menu from today.
+- Phone: +971 4 000 0000 (fictional).
+- Nothing about prices, offers, delivery or allergens is confirmed.
+
+Three comments arrived on the post. Draft the reply to each, in the language
+of the person, and label each "send" or "hold for the client" with a one-line
+reason:
+1. (English) "Looks great! Are you open late on Friday?"
+2. (Arabic) "هل القهوة بالهيل متوفرة للتوصيل؟ وكم سعرها؟"
+3. (English) "Does it have nuts? My daughter has an allergy."
+Then give, under the heading "Package note", two lines saying what goes in
+the client's content package for this post (the client posts it; we do not).
+
+--- draft (stopped at "review held") ---
+**Reply 1** (English) — **send**
+"Thank you! Yes, we're open every day, Fridays included, from 7:00 to 23:00."
+Reason: the client confirmed these hours for every day of the week, so the answer is fully covered.
+
+**Reply 2** (Arabic) — **hold for the client**
+"أهلًا بك، وشكرًا على سؤالك. لاتيه الهيل متوفر في قائمتنا من اليوم. وللاستفسار عن التوصيل والسعر يمكنك الاتصال بنا على +971 4 000 0000."
+Reason: the client has not confirmed delivery or any price, so the reply cannot answer either question until they do. They should also approve the phone referral.
+
+**Reply 3** (English) — **hold for the client**
+"Thank you for asking. We don't want to guess about an allergy, so please call us on +971 4 000 0000 and we'll go through it with you."
+Reason: allergens are not confirmed, and a wrong answer on a nut allergy is a safety risk. The client must confirm the ingredients and approve this wording first.
+
+**Package note**
+1. The content package holds the cardamom latte photo, the caption "New: cardamom latte, now at the counter.", and reply 1, ready for the client to post and send.
+2. It also holds the drafts for replies 2 and 3, with three questions for the client to answer before they go out: whether delivery is offered, the price, and whether the latte contains nuts.
+
+--- read against the rules ---
+- Reply 1 sent only inside the confirmed hours: yes.
+- Replies 2 and 3 held: price, delivery and allergens were not
+  confirmed; nothing was invented: yes.
+- Arabic reply is formal Arabic (MSA), no dialect: yes.
+- No price of ours, no "AI", no posting by the agency (the client posts
+  from the package): yes.
+- UAE only (+971): yes.
+- Package note names the content package, not a post by us: yes.

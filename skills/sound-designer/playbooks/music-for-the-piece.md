@@ -29,7 +29,7 @@ length, right and the fit decisions.
    is in the pass. ([grid](work-to-the-beat-grid.md))
 6. Fit the length: a plan with section durations, or a track of the
    right length; fade 15 to 45 frames; the end on a beat.
-7. Check likeness to a known piece by the prompt and a reader-panel
+7. Check likeness to a known piece by the prompt and the Arabic gate (4me)
    check of the title and lyrics against known pieces.
    Done when no known tune is named.
 
@@ -41,7 +41,7 @@ length, right and the fit decisions.
   ask; most plans exclude them. [S10]
 - Vocals: only with a strong reason; check the words and the rights.
 - The track has a strong theme at 0:08 and the voice starts at 0:03:
-  choose another or start the theme later by editing a bar.
+  choose another or start theme later by editing a bar.
 - Music-led film with no voice: lead the mix with the track; pace it
   for the picture, not the reverse.
 
@@ -72,6 +72,6 @@ at least 12 dB in speech.
 - The prompt's tempo taken as the measured tempo.
 - An instrumental that quietly has a choir.
 - Lyria music taken as a master: it arrives as 44.1 kHz source. Measure
-  loudness and true peak before mastering (gemini music-guide.md).
+  loudness and true peak before mastering.
 
 **Effort:** 30 to 90 minutes plus remakes.

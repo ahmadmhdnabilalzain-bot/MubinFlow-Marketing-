@@ -16,11 +16,9 @@ replies.
 2. Three words to use and three to avoid. Avoid list comes from the
    client's sector: "cure", "guaranteed" (clinic); "best", "cheapest"
    (comparative claims; see the compliance pack).
-3. Arabic register from the brand sheet: Modern Standard Arabic with a Gulf
-   warmth, or Khaleeji for a youth brand. A Khaleeji line passes the
-   gulf-reader's attested-usage check
-   (`../../gulf-reader/frameworks/attested-usage.md`) before it goes. Done when
-   the Arabic Editor has confirmed.
+3. Arabic register: formal Arabic (MSA) by default; a dialect only when
+   the client asks for it (4rh). Arabic goes through the Arabic gate
+   (4me) before it goes.
 4. Sign-off rule: first name or initials for a named human, the brand
    name for a machine class; never a person's name on a machine reply.
 

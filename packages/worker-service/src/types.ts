@@ -76,6 +76,9 @@ export interface JobPorts {
   websiteOrders?: WebsiteOrderPorts;
   /** The logo orders of a client (logo-ports.ts); absent: none. */
   logoOrders?: WebsiteOrderPorts;
+  /** The logo order's events, for the client's own steps (mails,
+   * reminder, silence, delivery); absent: none are told. */
+  logoClient?: { events: import("./logo-ports").LogoEvents };
   /** The search orders' adapters and approval rules; absent: none run. */
   searchOrders?: import("./search-jobs").SearchJobPorts;
   /** The social content orders of a client; absent: none are run. */

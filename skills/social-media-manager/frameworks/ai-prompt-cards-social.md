@@ -52,7 +52,7 @@ language checked.
   synthetic content; unrealistic content and minor edits need none.
   Repeated non-disclosure can lead to a label added by YouTube,
   removal or loss of partner programme access [S15006].
-- TikTok requires a label on realistic AI images, audio and video,
+- TikTok requires a label on realistic generated images, audio and video,
   by the creator toggle or text, and reads C2PA content credentials
   from files made elsewhere [S15007].
 - Practical rule: a card that drafts words needs no label; a card that
@@ -72,7 +72,7 @@ a report can say which version produced it.
   a ratio the account may not need.
 - The model volunteers "best times" and hashtag counts that are
   invented; strip them.
-- A realistic AI voice-over for a doctor: a regulated person's voice
+- A realistic generated voice-over for a doctor: a regulated person's voice
   is not synthesised, labelled or not.
 
 ## Choosing

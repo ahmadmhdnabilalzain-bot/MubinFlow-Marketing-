@@ -40,9 +40,9 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
   - South Asian communities: English plus the community language on
     WhatsApp and video, only if the client can support replies in it.
 - The register for each channel is decided in the client's
-  `arabic-brand-sheet`. Until it says otherwise, use standard Arabic or
-  the white dialect; a Gulf line only where the sheet confirms it and
-  the client's own Arabic reader has agreed.
+  `arabic-brand-sheet`. Until it says otherwise, use formal Arabic
+  (Modern Standard, 4rh); a dialect only where the client asked for it.
+  Arabic goes through the Arabic gate (4me).
 - Arabic is set right to left; numerals, English words and brand names
   inside Arabic text need bidi checks.
 - Translate meaning, not words: machine output often fails on tone and

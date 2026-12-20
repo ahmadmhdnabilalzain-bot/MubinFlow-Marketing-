@@ -29,8 +29,7 @@ test('F1 brief: Latin run, budget, question order, route reasons', () => {
   const p = 'playbooks/creative-brief.md';
   has(p, 'Latin run', 'isolate step for Latin in Arabic');
   has(p, 'left-to-right isolate', 'isolate wording');
-  has(p, "the owner's price", 'budget read as media plus agency price');
-  has(p, 'share is left for media', 'media share stated');
+  has(p, 'no price of ours', 'pricing parked (4qq)');
   has(p, 'scope and what is being made come first', 'question order');
   has(p, 'with its reason', 'format recommended with reason');
   router(['the client gives a budget', 'questions for the client',
@@ -99,7 +98,7 @@ test('F7 refuse or route', () => {
   has(p, 'refuse or route', 'phrase');
   has(p, 'revision log', 'log first');
   has(p, 'never test a founder', 'translation rule');
-  has(p, 'silence is approval', '48 hours');
+  has(p, "silence approves", "social silence (4ry)");
 });
 
 test('F8 cap of two rewrites', () => {

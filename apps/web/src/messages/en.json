@@ -75,6 +75,7 @@
     "unpaid": "This order is not paid yet.",
     "closed": "This is closed.",
     "exists": "This is already there.",
+    "revision-used": "Your free revision is used. Ask us for a new set.",
     "internal-error": "Something went wrong on our side. Please try again soon."
   },
   "operator": {
@@ -949,6 +950,47 @@
       "sendAdjust": "Ask for a change to {job}",
       "noReply": "Nothing takes a reply now. We write when you are needed.",
       "thread": "Your messages"
+    },
+    "messages": {
+      "title": "Your messages",
+      "empty": "No messages yet.",
+      "open": "Read it",
+      "back": "All messages",
+      "previewTitle": "Your change set",
+      "intro": "What we found on {site}, most important first.",
+      "preparing": "We are still preparing it. We will message you soon.",
+      "approvedByClient": "You approved it.",
+      "approvedBySilence": "Approved after {hours} hours of silence.",
+      "silence": "No reply in {hours} hours: we approve it.",
+      "approve": "Approve the change set",
+      "comment": "Your comment",
+      "commentHint": "What should we change?",
+      "send": "Send for the free revision",
+      "commentsOpen": "Send comments (one free revision)",
+      "revisionUsed": "Your free revision is used.",
+      "where": "Seen at",
+      "none": "Nothing found here.",
+      "level": {
+        "high": "High impact",
+        "medium": "Medium impact",
+        "low": "Low impact"
+      },
+      "section": {
+        "technical": "Technical",
+        "onpage": "On the page",
+        "local": "Local search",
+        "geo": "Answers from AI assistants"
+      },
+      "kinds": {
+        "preview": "Ready to read",
+        "reminder": "Reminder",
+        "stage": "Update"
+      },
+      "state": {
+        "preparing": "Preparing",
+        "waiting": "Waiting for you",
+        "approved": "Approved"
+      }
     }
   },
   "services": {
@@ -1295,7 +1337,8 @@
     "clientQuestions": "Questions",
     "clientSetup": "Set-up",
     "clientAccount": "Your account",
-    "support": "Support"
+    "support": "Support",
+    "clientMessages": "Your messages"
   },
   "firstShot": {
     "title": "First shot",
@@ -1648,9 +1691,7 @@
       "none": "Nothing to do"
     },
     "fullBrief": "The whole brief",
-    "inEnglish": "The brief is written in English.",
-    "awaitingArabicCheck": "Awaiting the Arabic check: not final yet.",
-    "arabicPending": "The Arabic brief is being made. It will show here."
+    "inEnglish": "The brief is written in English."
   },
   "decide": {
     "title": "Decisions for the owner",

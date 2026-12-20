@@ -25,9 +25,8 @@ tool before relying on a detail.
 
 ## Asset libraries
 
-- **Stock libraries.** Choose by licence tier, not by price
-  ([rights](playbooks/rights-clearance.md)). Record the licence id in
-  the source log.
+- **No stock libraries (4sg).** Pictures are made, never bought
+  ([rights](playbooks/rights-clearance.md)); keep the source log.
 - **Open-licence fonts.** SIL OFL fonts permit use, embedding and
   bundling but not selling the font alone [S18].
 - **Brand asset manager** (or a shared drive with rules): one
@@ -42,7 +41,7 @@ tool before relying on a detail.
   where offered, may need an enterprise contract and has exclusions
   [S22].
 - Keep the prompt, seed, version and edits in the log
-  ([AI assets](frameworks/ai-asset-direction.md)).
+  ([smart assets](frameworks/ai-asset-direction.md)).
 - Pitfalls: broken Arabic text, hands, product details, look-alikes.
   Set all type yourself.
 - Platform labelling: TikTok requires labelling of realistic AI
@@ -99,8 +98,8 @@ every line of Arabic you wrote before sending. Zero flags to pass.
   Excalidraw are open source [S11428][S11429]; Miro is paid [S11426].
 - Frame.io: fits video review with timecoded notes [S11427].
 - Are.na: fits reference collection [S11430].
-- Asset libraries: read the licence page before use [S17][S11432]
-  [S11433].
+- Stock and free-library pictures: never used (4sg); pictures are
+  made through fal.
 - Paid tools are named and marked as needing the managing director
   agent; nothing is bought.
 

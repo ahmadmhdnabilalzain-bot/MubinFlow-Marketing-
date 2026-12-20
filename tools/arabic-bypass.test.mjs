@@ -67,7 +67,7 @@ test('4me: every rule covers a file, so none is left stale', () => {
 test('4me: the queued list is the one the queue document names', () => {
   const doc = fs.readFileSync(path.join(ROOT,
     'docs/verification/arabic-gate-queue.md'), 'utf8');
-  const queued = found.filter((f) => ruleOf(f).kind === 'queued');
+  const queued = found.filter((f) => ruleOf(f)?.kind === 'queued');
   assert.ok(queued.length > 0);
   for (const f of queued) {
     assert.ok(doc.includes(`\`${f}\``), `${f} is not in the queue document`);

@@ -27,9 +27,9 @@ Designer's renderer; you plan it and generate the plate.
       reflection). Use whenever the label must read, the colour must be
       exact, or a print must be true.
    2. Image to video from the client's photograph, short and slow, the label
-      area out of motion [S11].
+      area out of motion [judgment].
    3. Reference-based generation with several views, when the product moves
-      or is held; the label may drift, so the accept rows judge it [S7][S12].
+      or is held; the label may drift, so the accept rows judge it [judgment].
    4. A product from words: never.
 3. Prepare the plate: ask for the scene with "an empty space where a
    product will be placed, a flat surface at the right height, light from
@@ -74,8 +74,8 @@ and a shoot day exists.
   product separately and composite, or choose a shot without the hand.
 - A screen or interface: never generated; it is laid on from a capture
   (`motion-design`) [judgment].
-- A pack with Arabic print: composite; no model holds Arabic letters
-  reliably [judgment].
+- A pack with Arabic print: composite
+  ([rule](../frameworks/arabic-in-images.md)).
 - Lead time: a composite needs the compositor's pass; the plan must give it
   time. If the piece needs compositing the production plan says so
   (`piece-needs-compositing`).
