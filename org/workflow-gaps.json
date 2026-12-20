@@ -758,18 +758,15 @@
       "id": "SEO-07",
       "journey": "seo-geo",
       "step": "order machine runs in production",
-      "code": "packages/worker-service/src/jobs-table.ts:JOBS",
-      "test": "packages/worker-service/tests/search-order.test.ts:",
-      "live": null,
+      "code": "packages/worker-service/src/search-order.ts:tick",
+      "test": [
+        "tests/journeys/seo-geo.test.ts:runs from sign-up ",
+        "to the hand-over pack"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
       "unit": "W-F2",
-      "status": "open",
-      "gap": [
-        "the search order machine is pure: it has no entry in the",
-        "jobs table and no production port, so no clock takes an",
-        "order forward",
-        "who writes the audit findings (site read, AI-answer",
-        "checks) for a paid order is not wired"
-      ]
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-08",

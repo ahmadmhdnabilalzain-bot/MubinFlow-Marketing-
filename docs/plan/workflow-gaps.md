@@ -3,7 +3,7 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 49 open, 57 proven.
+All journeys: 48 open, 58 proven.
 
 ## Website (website): 7 open, 12 proven
 
@@ -337,7 +337,7 @@ All journeys: 49 open, 57 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## SEO, GEO and related services (seo-geo): 8 open, 10 proven
+## SEO, GEO and related services (seo-geo): 7 open, 11 proven
 
 - **SEO-01** sign-up: proven, unit W-Z3
   - code:
@@ -372,12 +372,11 @@ All journeys: 49 open, 57 proven.
   - test: packages/worker-service/tests/search-order.test.ts:runs from
     payment to the hand-over with no one else
   - live: docs/verification/w-z-journeys.txt
-- **SEO-07** order machine runs in production: open, unit W-F2
-  - code: packages/worker-service/src/jobs-table.ts:JOBS
-  - test: packages/worker-service/tests/search-order.test.ts:
-  - gap: the search order machine is pure: it has no entry in the jobs table
-    and no production port, so no clock takes an order forward who writes the
-    audit findings (site read, AI-answer checks) for a paid order is not wired
+- **SEO-07** order machine runs in production: proven, unit W-F2
+  - code: packages/worker-service/src/search-order.ts:tick
+  - test: tests/journeys/seo-geo.test.ts:runs from sign-up to the hand-over
+    pack
+  - live: docs/verification/w-z-journeys.txt
 - **SEO-08** making: audit, change set, hand-over pack: proven, unit w-seo-beat
   - code: packages/worker-service/src/search-set.ts:packFiles
   - test: packages/worker-service/tests/search-set.test.ts:
@@ -668,7 +667,7 @@ All journeys: 49 open, 57 proven.
 
 - W-N2: 8
 - W-J2: 8
-- W-F2: 7
+- W-F2: 6
 - W-M2: 6
 - w-seo-beat: 5
 - w-senior-bar: 4
