@@ -1,0 +1,47 @@
+ROLE: WORKER
+
+# W-REACH-POOL (R4): the catalogues enter each service's pool
+
+Read `docs/briefs/attachments/lean-rules.md` and
+`docs/briefs/attachments/cap-reach.md` first. Two generated
+catalogues now exist: org/web-blocks.json with skills/web-blocks/
+(web) and skills/studio-catalogue/ (video). The maker, the reviewer
+and the judge of an order must read the same list (4vc), and the
+cached prefix must stay stable (4vb). New knowledge enters only
+through the single knowledge lane (4uv).
+
+Do:
+1. Read the reports of R2 and R3 (docs/verification/
+   w-reach-web-assemble.txt and w-reach-social-video.txt): each names
+   what its maker needs from the pool.
+2. Through the lane: `node tools/pool.mjs search` first, then
+   `ingest ... --dry-run`, live ingest only when the dry run adds no
+   finding. The website service's pool carries the web-blocks summary
+   (ids, one-line what, props names, budget, rtl), not the whole
+   schema; social-content and social-campaigns carry the studio
+   catalogue summary for reel and story makers. The generators stay
+   the source: a rebuild after a new block changes the pool through
+   the same lane, and `npm run check` fails if the pool's copy is
+   stale.
+3. Prove the door packs it: for a website job and a social job, the
+   system text of the maker call (tools/lib/model-door.mjs
+   withKnowledge) contains the summary, the reviewer's and judge's
+   calls carry the identical segment (same sha), and the cache test
+   (W-CACHE, docs/verification/w-cache-run.txt) still holds: the
+   prefix of two orders of a service is byte-identical.
+4. Audit: `node tools/pool.mjs audit --full` stays at 0 on every
+   check.
+
+Out of scope: maker code, block or family code, org/rival-gaps,
+LEDGER.md, HANDOVER.md.
+
+Checks: `node --test tools/pool*.test.mjs tools/knowledge*.test.mjs
+tools/model-door*.test.mjs`, `node tools/pool.mjs ingest-check`, the
+audit, `node tools/check-lines.mjs`. Live proof (4kg): one website and
+one social maker call on the session with the new pool, recording the
+call's cache read and write counts. No fal spend.
+
+Branch: claude/w-reach-pool, from origin/claude/magical-wright-yhgtbn
+(after R1, R2 and R3 merged). Push there only; no pull request. Time
+limit 120 minutes. Report: segments changed with sizes in tokens,
+shas, audit result, cache numbers, spend.

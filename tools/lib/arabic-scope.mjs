@@ -168,6 +168,22 @@ export const RULES = [
     'packages/marketing/src/marketing/services/survey-map.ts',
     'apps/web/src/client/figures.ts', 'apps/web/src/lib/change-rules.ts',
     'apps/web/src/server/data/mine-brief.ts'], 'detectors and word lists'),
+  // the night merges (FIX-INTEG-1): ads, site kits, the Arabic tools
+  Q(['packages/host-prod/src/ads-replies-door.ts',
+    'packages/worker-service/src/ads-close.ts',
+    'packages/worker-service/src/ads-commerce.ts',
+    'packages/worker-service/src/ads-core.ts',
+    'packages/worker-service/src/ads-crisis.ts',
+    'packages/worker-service/src/ads-listen.ts',
+    'packages/worker-service/src/ads-order-texts.ts',
+    'packages/worker-service/src/ads-preflight.ts',
+    'packages/worker-service/src/ads-preview.ts',
+    'packages/worker-service/src/ads-replies.ts',
+    'packages/worker-service/src/ads-report.ts',
+    'packages/worker-service/src/ads-roi.ts',
+    'packages/worker-service/src/ads-run.ts',
+    'packages/worker-service/src/social-report-roi.ts'],
+  'notices and reminders to clients'),
 ];
 
 /** The rule that covers a repository path, or undefined. */

@@ -31,7 +31,11 @@ function form(order: string) {
   const f = new FormData();
   for (const [k, v] of Object.entries({ order, platform: "meta",
     goal: "sales", emirate: "dubai", language: "english",
-    budget: "5000", tier: "" })) f.append(k, v);
+    budget: "5000", tier: "",
+    // the destination the goal needs (the page, its form, the pixel)
+    "lead-page": "100200300", "lead-form": "400500600",
+    "lead-link": "https://bakery.example/enquire",
+    "pixel-id": "700800900", "pixel-event": "PURCHASE" })) f.append(k, v);
   return f;
 }
 async function run(f: FormData) {

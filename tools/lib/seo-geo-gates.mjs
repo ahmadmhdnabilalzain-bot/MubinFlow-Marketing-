@@ -110,6 +110,16 @@ export const GATES = [
   ...MORE.map((m) => g(m.id, [m.item], m.title, m.run)),
 ];
 
+/** WL-17: some gates ask a whole site of the pages built so far: an
+ * About page, a glossary, the Bing check, and the facts that fill the
+ * Organization, the offers and the llms files (they come from the
+ * site's other pages). A one-page build passes the page level only; the
+ * site level runs at site delivery, when every page is built. */
+export const SITE_LEVEL = ['brand-hub', 'glossary', 'bing-verify',
+  'org-complete', 'offer-schema', 'llms-present'];
+export const gatesAt = (level = 'site') => level === 'page'
+  ? GATES.filter((x) => !SITE_LEVEL.includes(x.id)) : GATES;
+
 /** Every item number a gate covers. */
 export const COVERED = [...new Set(GATES.flatMap((x) => x.items)
   .concat([9]))].sort((a, b) => a - b);
@@ -118,12 +128,14 @@ const NO_ORIGIN = (where) => ({ ok: false, gates: 0, gaps: [],
   problems: [{ gate: 'load', items: [], where, message: 'no origin: pass '
     + '--origin or give the pages a canonical link' }] });
 
-/** Runs every gate over a built folder, without any waiting. */
+/** Runs the gates over a built folder, without any waiting. `opts.level`
+ * 'page' runs the page-level gates (a one-page build); 'site' (the
+ * default) runs all, at site delivery. */
 export function checkSeoGeoDir(dir, opts = {}) {
   const config = { ...(opts.config ?? {}) };
   const site = loadDir(dir, { ...opts, config });
   if (!site.origin) return NO_ORIGIN(dir);
-  return runGates(site, opts.lighthouse ?? config.lighthouse);
+  return runGates(site, opts.lighthouse ?? config.lighthouse, opts.level);
 }
 
 /** Runs every gate. `source`: a folder path or an http(s) address.
@@ -132,7 +144,7 @@ export async function checkSeoGeo(source, opts = {}) {
   if (!/^https?:\/\//.test(source)) return checkSeoGeoDir(source, opts);
   const config = { ...(opts.config ?? {}) };
   const site = await loadUrl(source, { ...opts, config });
-  return runGates(site, opts.lighthouse ?? config.lighthouse);
+  return runGates(site, opts.lighthouse ?? config.lighthouse, opts.level);
 }
 
 /** The deploy step's pre-launch check (item "seo-geo"): pass only when
@@ -146,9 +158,10 @@ export function seoGeoPreLaunch(dir, opts = {}) {
   report: r };
 }
 
-export function runGates(site, lighthouse) {
+export function runGates(site, lighthouse, level = 'site') {
   const problems = [];
-  for (const gate of GATES) {
+  const run = gatesAt(level);
+  for (const gate of run) {
     for (const m of gate.run(site)) problems.push({ gate: gate.id,
       items: gate.items, where: m.where, message: m.message });
   }
@@ -162,7 +175,7 @@ export function runGates(site, lighthouse) {
   if (site.mode === 'dir') gaps.push({ gate: 'live-only', items: [7, 19],
     note: 'folder mode cannot see http to https, www, the 404 status '
       + 'or bot answers: run the checker on the live address' });
-  return { ok: problems.length === 0, gates: GATES.length + 1, gaps,
+  return { ok: problems.length === 0, gates: run.length + 1, gaps,
     problems };
 }
 

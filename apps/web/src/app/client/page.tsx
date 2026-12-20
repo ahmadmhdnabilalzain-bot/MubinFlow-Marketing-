@@ -15,6 +15,7 @@ import { requireClientPerson } from "../../server/seat";
 import { paymentsOn } from "../../server/flags";
 import { count } from "../../lib/format";
 import { isLocale } from "../../i18n/config";
+import { adsShownFor } from "../../server/ads-figures";
 
 const TONE: Record<string, Tone> = { ahead: "ok", "on-the-path": "ok",
   behind: "warn", "not-read": "neutral" };
@@ -35,6 +36,7 @@ export default async function ClientHome() {
   const n = (x: number) => count(locale, x);
   const first = r.value.firstName;
   const needs = waiting + open > 0;
+  const adsShown = await adsShownFor(seat, seat.client);
   const os = await readApi<Orders>(ordersRoute, seat);
   const latest = os.ok ? os.value.orders[os.value.orders.length - 1] : null;
   const ao = await getTranslations("app.orders");
@@ -100,6 +102,8 @@ export default async function ClientHome() {
                   {f(`standing.${c.standing}` as never)}</Status></li>;
             })}</ul> : null}
       </Tile>
+      {adsShown ? <Tile href="/client/ads-figures" Icon={BarChart3}
+        title={t("adsFigures")} /> : null}
       <Tile href="/client/plan" Icon={Tags}
         title={t(pay ? "plan" : "planFree")} />
       <Tile href="/client/orders" Icon={Receipt}
