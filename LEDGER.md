@@ -160,11 +160,6 @@ video editor that the content agents must hold.
 The owner's words are in
 `docs/direction/2026-12-06-owner-direction-7.md`.
 
-### 4g. Boosting money and the margin (owner, 2026-12-06)
-
-The owner's words are in
-`docs/direction/2026-12-06-owner-direction-8.md`.
-
 ### 4h. What the client is shown to expect (owner, 2026-12-06)
 
 The owner's words are in
@@ -295,20 +290,6 @@ work must meet, and decides:
 
 ### 4aa. Rules the second round of reviews settled (lead, 2026-12-06)
 
-### 4ab. Publishable by the leader of the category (owner, 2026-12-06)
-
-The owner's words are in
-`docs/direction/2026-12-06-owner-direction-28.md`. He scored the
-second sample 2 out of 10 and asked whether a leading coffee brand
-would publish it. It would not, and the lead's own score was wrong.
-
-### 4ac. A full toolbox for making video (owner, 2026-12-06)
-
-The owner's words are in
-`docs/direction/2026-12-06-owner-direction-29.md`. The media agents
-are to have HyperFrames, Remotion and the other tools of that kind,
-and to master them.
-
 ### 4ad. The studio inside the product, and the top five (owner, 2026-12-06)
 
 The owner's words are in
@@ -389,11 +370,6 @@ The owner's words are in
 
 The owner's words are in
 `docs/direction/2026-12-06-owner-direction-40.md`.
-
-### 4av. More agents, and editing software of the first rank (owner, 2026-12-06)
-
-The owner's words are in
-`docs/direction/2026-12-06-owner-direction-41.md`.
 
 ### 4aw. A client's papers; a study of rivals (owner and lead, 2026-12-06)
 
@@ -911,10 +887,7 @@ The owner's words are in
 
   - **Owner, also**: "Logo & Brand Identity"
 
-### 4ea. No cancellations; one free revision (owner, 2026-12-11)
-
-- **Owner's words**: "There is no cancellations. He gets one revision free that
-  has to have clear feedback that is workable, not a full rework"
+### 4ea. No cancellations (owner, 2026-12-11)
 
 - **Owner, same day**: "There is nothing called we cant deliver. Literally no
   excuse at all"
@@ -1590,14 +1563,6 @@ The owner's words are in
   own website; then the owner shares material and tests the product
   as a normal customer with his own apps, which is the real test.
 
-### 4hd. A quotation within minutes, work in parallel (owner, 14 Dec)
-
-- **Owner**: an enquiry (for example a Dubai clinic) gets its
-  quotation in 5 to 10 minutes, and 10 is already too long. The work
-  runs in parallel: one agent reads the client's website and social
-  accounts while others prepare; the team agrees and the quote goes
-  out. With 50 clinics the agency cannot answer a week later.
-
 ### 4he. The flow to a quotation, restated (owner, 14 Dec)
 
 - **Owner** (restating 4q direction-43, 4ci, 4fu, 4gj): any business comes in
@@ -1652,14 +1617,6 @@ The owner's words are in
 
 - **Owner**: package 1 is AED 5,000 a month; package 2 is AED 8,000
   a month.
-
-### 4hk. Quote on the worst case; test a cheaper footage model (owner, 14 Dec)
-
-- **Owner**: the quote stays on the worst case (Seedance 2.5 at USD 1
-  a second, 4hi). For making the footage, a cheaper Alibaba model may
-  match or beat Seedance. Before choosing, run the same prompt on both
-  (a 15-second sample) and learn where each is stronger; the agency
-  may use a mix.
 
 ### 4hl. A stored rivals study for every sector; a case study (owner, 14 Dec)
 
@@ -1793,11 +1750,6 @@ The owner's words are in
 
   - **Owner, also**: "what the client must give"
 
-### 4hx. Three names on the cards (owner, 14 Dec)
-
-- **Owner**: the logo package covers business cards for three
-  names.
-
 ### 4hy. Editable card template for more names (owner, 14 Dec)
 
 - **Owner**: the agency readies cards for three names and shares the
@@ -1818,14 +1770,6 @@ The owner's words are in
 
 - **Owner**: there is no native Gulf Arabic reviewer. The lead finds
   a tool or method to verify Gulf Arabic without one.
-
-### 4ia. Meta data through the owner's company accounts (owner, 14 Dec)
-
-- **Owner**: no new accounts for this product. All the owner's apps
-  sit under the owner's existing company social accounts (Instagram,
-  Facebook, TikTok, LinkedIn, YouTube). The owner opens a local
-  session on the laptop and the lead drives the browser there to
-  finish the Meta set-up.
 
 ### 4ib. The website is the web-developer agent's test (owner, 14 Dec)
 
@@ -1850,21 +1794,10 @@ The owner's words are in
   looks. The agent also upgrades the owner's own website
   (mubinflow.ae), not the HR app.
 
-### 4ie. MubinFlow becomes a brand of sector products (owner, 14 Dec)
-
-- **Owner**: mubinflow.ae started as HR and payroll; an insurance
-  app was then built on it. The brand stays MubinFlow, with one app
-  per sector: MubinFlow - Insurance Broker, MubinFlow - Marketing,
-  MubinFlow - Legal, and more sectors later.
-
 ### 4if. Logo and colour palette stay the same (owner, 14 Dec)
 
 - **Owner**: the MubinFlow logo and colour palette remain as they
   are.
-
-### 4ig. Where mubinflow.ae lives (owner, 14 Dec)
-
-- **Owner**: the mubinflow.ae source is in the platform repository.
 
 ### 4ih. mubinflow.ae is a full rework: the product family (owner, 14 Dec)
 
@@ -1881,20 +1814,6 @@ The owner's words are in
   recommendations.
 
   - **Owner, also**: "smartest agency in the UAE"
-
-### 4ij. A tagline in place of "smartest"; sector descriptions (owner, 14 Dec)
-
-- **Owner**: replace "the smartest agency in the UAE" with a catchy,
-  professional line, written by us. Every product gets a description
-  for its sector, and each product is the all-in-one system for that
-  sector:
-  - F&B: everything a venue needs, from ERP and CRM to table
-    bookings, customer service and purchasing.
-  - Legal: everything a law office needs: cases, follow-up with the
-    courts, CRM.
-  - Projects: construction projects, every part of a project; being
-    built in its own repository, due about a week from now.
-  - Event Management and later sectors: the same concept.
 
 ### 4ik. Agents decide copy and design by best practice (owner, 14 Dec)
 
@@ -2246,11 +2165,6 @@ The owner's words are in
   director judging against premium references before page use; three picture
   calls, about 0.21 USD.
 
-### 4kn. The owner's own Gemini heroes are the bar (owner, 16 Dec)
-
-- **Owner**: "i meant still the random pictures i shared from gemini look much
-  better."
-
 ### 4ko. The owner's R1 picture is the base (owner, 16 Dec)
 
 - **Owner**: ran the lead's R1 prompt in Gemini and shared the result ("thats
@@ -2277,11 +2191,6 @@ The owner's words are in
 
 - **Owner**: "what is the agent building. we already said what is done already
   is bad".
-
-### 4kt. As many pictures as the site needs (owner, 16 Dec)
-
-- **Owner**: "not only three. whatever is needed to have the perfect looking
-  website".
 
 ### 4ku. Five concepts, five pictures, then the set (owner, 16 Dec)
 
@@ -2951,8 +2860,6 @@ The owner's words are in
 - **4qd** (2026-12-18) Owner: "Yea of course", to the lead's plan to run the
   mubinflow.ae concept step again after the am-25 fix (one run, stop at the
   owner's pick).
-- **4qe** (2026-12-19) Owner: "The concepts should have a visual
-  representation".
 - **4qf** (2026-12-19) Owner, on the lead's plan for coded preview pages:
   "Previews are not codes. Basically each concept need to be transformed into an
   image generation prompt that exactly represents the concept. Thats it. So 5
@@ -3166,9 +3073,6 @@ The owner's words are in
   unchanged.
   Owner, also: "the app visuals and pictures you shared with me earlier are 100%
   rejected and no where near my vision"
-- **4sb** (2026-12-20) Owner: "you can generate pictures using nano banana using
-  google api you have and animate them as well. and in terms of my logo and
-  brand identity you have to follow".
 - **4sc** (2026-12-20) Owner sent two app mock-ups: "at least something like
   this".
 - **4sd** (2026-12-20) Owner: "all our agents should have this as a rule: BANNED

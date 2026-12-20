@@ -1207,7 +1207,7 @@
    "tools/lib/brand-source.mjs",
    "test: 4qf: a judge fail remakes once with the whole verdict, then holds"
   ],
-  "why": "coded preview page replaced by one image per concept (4qf)"
+  "why": "replaced by 4qf"
  },
  {
   "id": "4qf",
@@ -1690,10 +1690,10 @@
  },
  {
   "id": "4sb",
-  "class": "rule",
-  "grade": "missing",
+  "class": "superseded",
+  "grade": "n/a",
   "evidence": [],
-  "why": "owner: Nano Banana imagery, follow the brand"
+  "why": "replaced by 4ud"
  },
  {
   "id": "4sc",
