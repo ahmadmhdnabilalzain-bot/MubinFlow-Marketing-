@@ -13,6 +13,7 @@ import { FONTS, LAYOUTS, makeRoutes, one as routeOne } from
   './logo-routes.mjs';
 import { makeKit, slugOf } from './logo-kit.mjs';
 import { kitBanFaults, libraryOf } from './logo-ban-adapter.mjs';
+import { cardRubric } from './card-ban-rubric.mjs';
 import { OFFERED } from './logo-routes.mjs';
 import { buildLogoZip } from './logo-zip.mjs';
 import { drawRoute } from './logo-routes.mjs';
@@ -216,7 +217,8 @@ async function gates(st, readBack) {
 async function approveKit(st, seatAsk) {
   const r = await approve({ artifact: 'business-kit',
     matrix: loadApprovals(ROOT), agents: AGENTS,
-    ask: (q) => seatAsk(q, st), rework: async () => {}, });
+    ask: (q) => seatAsk(`${q}\n\n${cardRubric()}`, st),
+    rework: async () => {}, });
   st.put('approval.json', r);
   return r.status === 'signed-off' ? { ok: true } : { ok: false,
     code: 'failed', message: `held at ${r.by}` };
