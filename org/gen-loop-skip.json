@@ -113,6 +113,18 @@
    "files": [
     "packages/media-gen/src/http.ts"
    ]
+  },
+  {
+   "why": "HTTP session under the runner; loopSession wraps it",
+   "files": [
+    "packages/queue/src/metered-session.ts"
+   ]
+  },
+  {
+   "why": "the loop's session port and its types",
+   "files": [
+    "tools/lib/gen-loop-session.mjs", "packages/runner/src/loop-session.ts"
+   ]
   }
  ],
  "notGeneration": [

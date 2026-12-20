@@ -122,8 +122,9 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
         return marketingRefuse("unavailable", "the agent's file cannot "
           + "be read");
       }
+      let services: readonly string[] = [];
       try {
-        const services = typeof cfg.services === "function"
+        services = typeof cfg.services === "function"
           ? await cfg.services(t) : cfg.services ?? [];
         agent = { ...agent, packs: packsInScope(cfg.root, agent.id,
           agent.packs, services) };
@@ -132,7 +133,8 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
           + `give the agent its packs: ${e instanceof Error ? e.message
             : "failed"}`);
       }
-      return marketingOk({ run: await one(cfg, stamp, agent, t, tools) });
+      return marketingOk({ run: await one(cfg, stamp, agent, t, tools,
+        services) });
     },
   };
   return marketingGuard(port, "unavailable");
@@ -140,8 +142,8 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
 
 async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   agent: AgentFile, t: MarketingTask,
-  host: Parameters<MarketingRunner["run"]>[1]["tools"]):
-  Promise<MarketingAgentRun> {
+  host: Parameters<MarketingRunner["run"]>[1]["tools"],
+  services: readonly string[] = []): Promise<MarketingAgentRun> {
   const startedAt = await stamp();
   const t0 = Date.now();
   let chain: Promise<unknown> = Promise.resolve();
@@ -186,7 +188,8 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     }
     const session = sessionFor(agent.model, cfg);
     end = await withUsage({ job: t.jobNumber, step: t.artifact,
-      role: t.agent, root: cfg.jobsRoot }, () => session.run({
+      role: t.agent, root: cfg.jobsRoot,
+      services: [...services] }, () => session.run({
       system, first, model: agent.model,
       tools, native, limits: cfg.limits, signal: ctl.signal, dispatch,
       ...(marketingBatchable(t.artifact, tools.length, native.length)

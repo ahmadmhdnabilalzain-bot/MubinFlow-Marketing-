@@ -1,0 +1,23 @@
+W-LOOP loopSession live scenario (LEDGER 4ty, 4kg), 2026-12-20, USD 0.
+Command: node --import tsx tools/gen-loop-session-scenario.mjs
+Real: createRunner, the agent file/packs/tool list of client-onboarding
+on access-checklist, the usage gateway, loopSession, the loop. Fake: the
+model session and the Opus review call (no model is called).
+Part B flips the review hold in a test config only; org/gen-loop.json
+still says held.
+----------------------------------------------------------------------
+PART A: the shipped hold (4ts)
+held
+  runner result: run failed (model session: review held (4ts): the draft is not filed)
+  model runs: claude-sonnet-5-5; segments in the first message: true
+  Opus reviews: none
+  host tool calls (the filing tool is artefact_submit): none
+  answer said to the sink: []
+
+PART B: hold flipped in a test config only
+open
+  runner result: run done
+  model runs: claude-sonnet-5-5, claude-sonnet-5-5; segments in the first message: true
+  Opus reviews: claude-opus-5-5
+  host tool calls (the filing tool is artefact_submit): artifact_submit:checklist v2
+  answer said to the sink: ["answer v2"]

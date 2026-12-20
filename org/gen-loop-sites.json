@@ -47,37 +47,40 @@
    ],
    "kind": "picture",
    "why": "website picture makers"
+  },
+  {
+   "files": [
+    "packages/host-prod/src/build.ts"
+   ],
+   "kind": "text",
+   "why": "the agents' runner session (queue)"
+  },
+  {
+   "files": [
+    "packages/pilot/src/host.ts"
+   ],
+   "kind": "text",
+   "why": "the pilot host's runner session"
+  },
+  {
+   "files": [
+    "tools/lib/make-host.mjs"
+   ],
+   "kind": "text",
+   "why": "runStep of the file orders"
   }
  ],
  "open": [
   {
-   "needs": "a runner step (tools, many turns): needs loopSession",
+   "needs": "client chat: lead rules the client Q&A must not stop",
    "files": [
     "apps/web/scripts/w-c8-chat-run.ts"
    ]
   },
   {
-   "needs": "a runner step: needs loopSession",
+   "needs": "client chat: lead rules the client Q&A must not stop",
    "files": [
     "apps/web/src/server/chat-people.ts"
-   ]
-  },
-  {
-   "needs": "wires runner sessions: needs loopSession",
-   "files": [
-    "packages/host-prod/src/build.ts"
-   ]
-  },
-  {
-   "needs": "wires runner sessions: needs loopSession",
-   "files": [
-    "packages/pilot/src/host.ts"
-   ]
-  },
-  {
-   "needs": "the SDK seat under runner steps: needs loopSession",
-   "files": [
-    "packages/queue/src/metered-session.ts"
    ]
   },
   {
@@ -87,7 +90,7 @@
    ]
   },
   {
-   "needs": "two seats that write guidelines: needs loopSession",
+   "needs": "council seats: loop for the pair, not a session",
    "files": [
     "packages/runner/src/floor-seats.ts"
    ]
@@ -123,21 +126,15 @@
    ]
   },
   {
-   "needs": "council runner steps: needs loopSession",
+   "needs": "text asks of the council packet: route like claude-seat",
    "files": [
     "tools/lib/make-concept-run.mjs"
    ]
   },
   {
-   "needs": "writer, image, judge rounds: lead decides review vs judge",
+   "needs": "own judged rounds, 40 tests: lead decides",
    "files": [
     "tools/lib/make-preview.mjs"
-   ]
-  },
-  {
-   "needs": "runStep: needs loopSession",
-   "files": [
-    "tools/lib/make-host.mjs"
    ]
   },
   {
@@ -153,7 +150,7 @@
    ]
   },
   {
-   "needs": "runner wiring: needs loopSession",
+   "needs": "writer and seat share one session: split first",
    "files": [
     "packages/host-prod/src/runner-wiring.ts",
     "tools/lib/social-order-wiring.mjs"
