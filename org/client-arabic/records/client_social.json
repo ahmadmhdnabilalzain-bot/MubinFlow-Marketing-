@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:social",
  "textHash": [
-  "f9adaee436a7329c83f3e3f15d2b3e69861ec514d72030e30ee6",
-  "5303c0a3e557"
+  "926513a7476769eb718b450d3c2289f8f495133fa4d5d23b0218",
+  "2197c8cd90ce"
  ],
  "lines": [
   {
@@ -82,8 +82,8 @@
    "id": "client.social.lines.revising",
    "ar": [
     "شكرًا لك. نعدّل الآن منشورك ليوم {day} على ",
-    "{platform} كما طلبت. هذه إحدى جولتَي تعديل مشمولتين ",
-    "لهذا المنشور."
+    "{platform} كما طلبت. هذه إحدى جولتَي التعديل ",
+    "المشمولتين لهذا المنشور."
    ],
    "en": [
     "Thank you. We are changing your post for {day} on ",
@@ -107,8 +107,8 @@
   {
    "id": "client.social.lines.revision-used",
    "ar": [
-    "استُخدمت جولتا تعديل مشمولتان لهذا المنشور. يسعدنا ",
-    "أن نصنع لك منشورًا جديدًا بدلًا منه."
+    "استُخدمت جولتا التعديل المشمولتان على هذا المنشور. ",
+    "يسعدنا أن نصنع لك منشورًا جديدًا بدلًا منه."
    ],
    "en": [
     "This post has had its two revision rounds. We would ",
@@ -366,9 +366,9 @@
    "en": "Your order"
   }
  ],
- "date": "2026-12-20T22:47:02.726Z",
+ "date": "2026-12-20T23:50:43.743Z",
  "verdict": "held",
- "heldBecause": "6 fault(s) stand after 2 rewrites",
+ "heldBecause": "1 fault(s) stand after 2 rewrites",
  "rounds": [
   {
    "n": 0,
@@ -570,8 +570,8 @@
   {
    "n": 1,
    "textHash": [
-    "c4a277d54fc871d2f865559ec5903397020ac1912e88d8f3bccd",
-    "10ec3e83301f"
+    "d2e73d40934995ce373a6ac3dd648d602f8c67e08d16805361a2",
+    "8de86bf8b197"
    ],
    "engineFaults": [],
    "tools": [
@@ -709,24 +709,38 @@
      "findings": [
       {
        "source": "camel",
+       "line": "client.social.lines.revising",
+       "excerpt": "التعديل المشمولتين",
+       "message": "agreement: number does not agree",
+       "ref": "F10"
+      },
+      {
+       "source": "camel",
+       "line": "client.social.lines.revision-used",
+       "excerpt": "التعديل المشمولتان",
+       "message": "agreement: number does not agree",
+       "ref": "F11"
+      },
+      {
+       "source": "camel",
        "line": "client.social.guide.folders",
        "excerpt": "النص بالإنجليزية",
        "message": "agreement: gender does not agree",
-       "ref": "F10"
+       "ref": "F12"
       },
       {
        "source": "camel",
        "line": "client.social.ui.captionEn",
        "excerpt": "النص بالإنجليزية",
        "message": "agreement: gender does not agree",
-       "ref": "F11"
+       "ref": "F13"
       },
       {
        "source": "camel",
        "line": "client.social.ui.captionAr",
        "excerpt": "النص بالعربية",
        "message": "agreement: gender does not agree",
-       "ref": "F12"
+       "ref": "F14"
       }
      ]
     }
@@ -742,80 +756,86 @@
       {
        "ref": "F1",
        "because": [
-        "\"جاهز\" is correct, standard modern usage in the ",
-        "sense of \"ready\". The checker's objection is a ",
-        "pedantic purist rule."
+        "\"جاهز\" is standard, correct Arabic for \"ready\", and ",
+        "the checker's suggestion of \"مُعدّ\" is a style ",
+        "preference."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "\"منشورك ليوم {day}\" means \"your post for {day}\", a ",
-        "purpose or assignment use of ل. The checker's ",
-        "temporal-accusative rule does not apply, and ",
-        "changing it would alter the meaning."
+        "\"ليوم {day}\" names a specific day, so the لام is ",
+        "correct. The rule applies to durations such as ",
+        "\"ساعتين\", not to a named day."
        ]
       },
       {
        "ref": "F3",
-       "because": "Same as F2: \"for {day}\" is the correct sense."
+       "because": "Same as F2, since the phrase names a specific day."
       },
       {
        "ref": "F4",
-       "because": "\"جاهز\" is correct, as in F1."
+       "because": "Same as F1, since \"جاهز\" is correct."
       },
       {
        "ref": "F5",
-       "because": "Same as F2: \"for {day}\" is the correct sense."
+       "because": "Same as F2, since \"ليوم {day}\" names a specific day."
       },
       {
        "ref": "F6",
-       "because": [
-        "Same as F2. \"بالفعل\" here means \"already\", which ",
-        "\"فعلًا\" does not convey, and it is accepted in MSA."
-       ]
+       "because": "Same as F2, since \"ليوم {day}\" names a specific day."
       },
       {
        "ref": "F7",
        "because": [
-        "Same as F2. \"تم اعتماد\" is acceptable MSA in this ",
-        "notice register."
+        "Same as F2, since \"ليوم {day}\" names a specific ",
+        "day. \"تم اعتماد\" is acceptable in this register."
        ]
       },
       {
        "ref": "F8",
        "because": [
-        "\"بالفعل\" means \"already\", which is the intended ",
-        "sense. The suggested \"فعلًا\" would change the ",
-        "meaning."
+        "\"بالفعل\" is correct standard usage meaning ",
+        "\"already\", and \"فعلًا\" is only an alternative."
        ]
       },
       {
        "ref": "F9",
-       "because": [
-        "\"بحسب\" is accepted modern usage meaning \"according ",
-        "to\"; the checker's preference is only a style ",
-        "choice."
-       ]
+       "because": "\"بحسب\" is in standard use and correct here."
       },
       {
        "ref": "F10",
        "because": [
-        "\"النص بالإنجليزية\" is correct. \"بالإنجليزية\" is a ",
-        "prepositional phrase meaning \"in English\", not an ",
-        "adjective, so gender agreement does not apply."
+        "\"جولتَي التعديل المشمولتين\" is a feminine dual in ",
+        "the genitive, and the adjective agrees with it in ",
+        "number, gender and case."
        ]
       },
       {
        "ref": "F11",
-       "because": "Same as F10: false positive."
+       "because": [
+        "\"جولتا التعديل المشمولتان\" is a feminine dual in ",
+        "the nominative, and the adjective agrees with it."
+       ]
       },
       {
        "ref": "F12",
-       "because": "Same as F10: false positive."
+       "because": [
+        "\"بالإنجليزية\" is a prepositional phrase that ",
+        "modifies \"النص\", not an adjective, so no gender ",
+        "agreement is needed."
+       ]
+      },
+      {
+       "ref": "F13",
+       "because": "Same as F12."
+      },
+      {
+       "ref": "F14",
+       "because": "Same as F12."
       }
      ],
-     "at": "2026-12-20T22:43:43.221Z"
+     "at": "2026-12-20T23:48:25.528Z"
     },
     {
      "role": "second",
@@ -826,30 +846,13 @@
       {
        "line": "client.social.guide.standin",
        "fault": [
-        "الملفات التي ينتهي اسمها بالمقطع ‎-standin‎ تضم ",
-        "صورة مؤقتة معلَّمة لا صورة نهائية؛ اطلب منا صنعها ",
-        "من جديد. CLEAR F1 [client.social.lines.preview] ",
-        "«جاهز» meaning \"ready\" is standard Modern Standard ",
-        "Arabic. The checker's objection rests on a rare ",
-        "root sense, so this is a preference, not a fault. ",
-        "CLEAR F2 [client.social.lines.silence] «ليوم {day}» ",
-        "means \"for the day of {day}\" and names the post's ",
-        "date, not a length of time. The lām is correct, and ",
-        "the checker's suggestion «يومًا» would change the ",
-        "meaning."
-       ]
-      },
-      {
-       "line": "client.social.guide.standin",
-       "fault": [
-        "Two problems. First, the subject is plural ",
-        "(\"الملفات\", the files) but the predicate is ",
-        "singular (\"صورة مؤقتة\"), so the line says the files ",
-        "*are* a picture. The English says they *hold* one. ",
-        "Second, the suffix is typed in logical order as ",
-        "\"standin-\", which matches the real name \"-standin\" ",
-        "only by a quirk of how the line displays. Copying ",
-        "it or searching for it gives the wrong string."
+        "The sentence has no verb. \"الملفات … صورة مؤقتة\" ",
+        "makes the plural \"files\" equal to a singular ",
+        "\"picture\", where the English says the files hold a ",
+        "stand-in. The file-name ending is also typed as ",
+        "\"standin-\" with the hyphen at the end. The real ",
+        "ending is \"-standin\", so a reader who copies or ",
+        "searches it gets the wrong string."
        ],
        "fix": [
         "الملفات التي ينتهي اسمها بالرمز ‎-standin‎ تحمل ",
@@ -860,121 +863,104 @@
      ],
      "clears": [
       {
-       "ref": "F3",
-       "because": [
-        "«منشورك ليوم {day}» is \"your post for {day}\", not a ",
-        "duration."
-       ]
-      },
-      {
-       "ref": "F4",
-       "because": "«جاهز» is correct standard usage."
-      },
-      {
-       "ref": "F5",
-       "because": [
-        "the lām marks the post's date, not a duration. ",
-        "CLEAR F6 [client.social.lines.busy-revising] Same ",
-        "as F2. CLEAR F7 [client.social.lines.busy-approved] ",
-        "Same as F2. CLEAR F8 [client.social.lines.busy-appro",
-        "ved] «بالفعل» meaning \"already\" is established ",
-        "Modern Standard Arabic. Preferring «فعلًا» is a ",
-        "style choice. CLEAR F9 [client.social.guide.step2] ",
-        "«بحسب ترتيب أسمائها» is correct. Classical usage ",
-        "itself attests «بحسَب» meaning \"according to\", so ",
-        "the checker's alternative is only a preference. ",
-        "CLEAR F10 [client.social.guide.folders] «النص ",
-        "بالإنجليزية» is a masculine noun followed by a ",
-        "prepositional phrase, which has no gender to agree ",
-        "with. The checker misparsed it. CLEAR F11 ",
-        "[client.social.ui.captionEn] Same as F10."
-       ]
-      },
-      {
-       "ref": "F12",
-       "because": "«النص بالعربية» has no agreement fault."
-      },
-      {
        "ref": "F1",
        "because": [
-        "This is standard Modern Standard Arabic for \"ready\" ",
-        "and is attested in current Arabic dictionaries. The ",
-        "tool's objection comes from an old purist rule, and ",
-        "no reader is misled."
+        "\"جاهز\" meaning \"ready\" is standard, established ",
+        "Modern Standard Arabic. The tool's root objection ",
+        "does not apply."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "The lām means \"for\" (the post intended for that ",
-        "date). It is not a duration, so the rule's case ",
-        "does not apply. The tool's suggestion \"يومًا\" would ",
-        "change the meaning."
+        "In \"منشورك ليوم {day}\" the لام means \"for\" (the ",
+        "post intended for that day). It is not a time ",
+        "adverb, so the suggested \"يومًا\" would change the ",
+        "meaning."
        ]
       },
       {
        "ref": "F3",
        "because": [
-        "Same as F2. The lām means \"for a date\", not a span ",
-        "of time."
+        "The same as F2. \"ليوم {day}\" means \"for the day ",
+        "of\", which is correct."
        ]
       },
       {
        "ref": "F4",
-       "because": "Same as F1. It is correct, standard usage."
+       "because": "The same as F1. \"جاهز\" is correct."
       },
       {
        "ref": "F5",
-       "because": "Same as F2. The lām means \"for a date\"."
+       "because": [
+        "The same as F2. \"ليوم {day}\" means \"for the day ",
+        "of\", which is correct."
+       ]
       },
       {
        "ref": "F6",
-       "because": "Same as F2. The lām means \"for a date\"."
+       "because": [
+        "The same as F2. \"ليوم {day}\" means \"for the day ",
+        "of\", which is correct."
+       ]
       },
       {
        "ref": "F7",
-       "because": "Same as F2. The lām means \"for a date\"."
+       "because": [
+        "The same as F2. \"ليوم {day}\" means \"for the day ",
+        "of\", which is correct."
+       ]
       },
       {
        "ref": "F8",
        "because": [
-        "This is accepted Modern Standard Arabic for ",
-        "\"already\" and is common in formal writing. ",
-        "Preferring \"فعلًا\" is a style choice, not an error."
+        "\"بالفعل\" meaning \"already\" is accepted Modern ",
+        "Standard Arabic. Writing \"فعلًا\" instead is a ",
+        "preference."
        ]
       },
       {
        "ref": "F9",
        "because": [
-        "\"بِحَسَب\" is attested and correct; the tool's own ",
-        "note gives \"بحسب ذلك\" as correct. Choosing \"حسب\" ",
-        "instead is a preference."
+        "\"بحسب ترتيب أسمائها\" is correct and widely used. ",
+        "\"حسب\" is a stylistic alternative."
        ]
       },
       {
        "ref": "F10",
        "because": [
-        "\"بالإنجليزية\" is a prepositional phrase meaning \"in ",
-        "English\", not an adjective of \"النص\". No gender ",
-        "agreement is required, so this is a false positive."
+        "\"المشمولتين\" agrees with \"جولتَي\": both are ",
+        "feminine dual and genitive after \"إحدى\". \"التعديل\" ",
+        "is the second term of the construct and does not ",
+        "take the agreement."
        ]
       },
       {
        "ref": "F11",
        "because": [
-        "Same as F10. It is a prepositional phrase, and no ",
-        "agreement is due."
+        "\"المشمولتان\" agrees with \"جولتا\": both are feminine ",
+        "dual and nominative. \"التعديل\" is the second term ",
+        "of the construct."
        ]
       },
       {
        "ref": "F12",
        "because": [
-        "Same as F10. It is a prepositional phrase, and no ",
-        "agreement is due."
+        "\"بالإنجليزية\" is a prepositional phrase, not an ",
+        "adjective of \"النص\", so it takes no gender ",
+        "agreement."
        ]
+      },
+      {
+       "ref": "F13",
+       "because": "The same as F12. \"النص بالإنجليزية\" is correct."
+      },
+      {
+       "ref": "F14",
+       "because": "The same as F12. \"النص بالعربية\" is correct."
       }
      ],
-     "at": "2026-12-20T22:45:02.082Z"
+     "at": "2026-12-20T23:49:10.233Z"
     }
    ],
    "rewrittenBy": {
@@ -985,8 +971,8 @@
   {
    "n": 2,
    "textHash": [
-    "f9adaee436a7329c83f3e3f15d2b3e69861ec514d72030e30ee6",
-    "5303c0a3e557"
+    "926513a7476769eb718b450d3c2289f8f495133fa4d5d23b0218",
+    "2197c8cd90ce"
    ],
    "engineFaults": [],
    "tools": [
@@ -1124,24 +1110,38 @@
      "findings": [
       {
        "source": "camel",
+       "line": "client.social.lines.revising",
+       "excerpt": "التعديل المشمولتين",
+       "message": "agreement: number does not agree",
+       "ref": "F10"
+      },
+      {
+       "source": "camel",
+       "line": "client.social.lines.revision-used",
+       "excerpt": "التعديل المشمولتان",
+       "message": "agreement: number does not agree",
+       "ref": "F11"
+      },
+      {
+       "source": "camel",
        "line": "client.social.guide.folders",
        "excerpt": "النص بالإنجليزية",
        "message": "agreement: gender does not agree",
-       "ref": "F10"
+       "ref": "F12"
       },
       {
        "source": "camel",
        "line": "client.social.ui.captionEn",
        "excerpt": "النص بالإنجليزية",
        "message": "agreement: gender does not agree",
-       "ref": "F11"
+       "ref": "F13"
       },
       {
        "source": "camel",
        "line": "client.social.ui.captionAr",
        "excerpt": "النص بالعربية",
        "message": "agreement: gender does not agree",
-       "ref": "F12"
+       "ref": "F14"
       }
      ]
     }
@@ -1157,73 +1157,96 @@
       {
        "ref": "F1",
        "because": [
-        "\"جاهز\" is standard, correct MSA for \"ready\"; the ",
-        "suggestion is a pedantic preference, not an error."
+        "\"جاهز\" is standard, correct MSA for \"ready\". The ",
+        "checker's objection is a purist etymology note and ",
+        "is not a reader-noticeable error."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "\"منشورك ليوم {day}\" means \"your post for {day}\"; ",
-        "the lam is correct here, and the suggested \"يومًا\" ",
-        "would change the meaning."
+        "\"منشورك ليوم {day}\" is correct. The \"ليوم\" phrase ",
+        "names the post's scheduled day and is not a ",
+        "duration adverb, so the suggested \"يومًا\" would ",
+        "change the meaning."
        ]
       },
       {
        "ref": "F3",
-       "because": "same as F2; \"ليوم {day}\" is correct."
+       "because": [
+        "same as F2. \"ليوم {day}\" is a correct genitive ",
+        "phrase naming the post's day."
+       ]
       },
       {
        "ref": "F4",
-       "because": "\"جاهز\" is correct, as in F1."
+       "because": "same as F1. \"جاهز\" is correct."
       },
       {
        "ref": "F5",
-       "because": "\"ليوم {day}\" is correct, as in F2."
+       "because": "same as F2. \"ليوم {day}\" is correct."
       },
       {
        "ref": "F6",
-       "because": "\"ليوم {day}\" is correct, as in F2."
+       "because": "same as F2. \"ليوم {day}\" is correct."
       },
       {
        "ref": "F7",
        "because": [
-        "\"ليوم {day}\" is correct, and \"تم اعتماد\" is an ",
-        "acceptable, readable construction."
+        "same as F2. \"تم اعتماد\" with a verbal noun is ",
+        "accepted usage and the sentence is correct."
        ]
       },
       {
        "ref": "F8",
        "because": [
-        "\"بالفعل\" meaning \"already\" is correct, established ",
-        "MSA."
+        "\"بالفعل\" is correct MSA for \"already\". \"فعلًا\" is a ",
+        "preference, not a correction."
        ]
       },
       {
        "ref": "F9",
        "because": [
-        "\"بحسب\" is correct, established MSA usage, and the ",
-        "checker's objection is a style preference."
+        "\"بحسب\" is accepted modern usage, and \"بحسب ترتيب ",
+        "أسمائها\" is clear and correct. The suggested ",
+        "alternatives are preferences."
        ]
       },
       {
        "ref": "F10",
        "because": [
-        "\"النص\" is masculine and \"بالإنجليزية\" is a ",
-        "prepositional phrase, not an adjective that must ",
-        "agree; the checker is wrong."
+        "\"إحدى جولتَي التعديل المشمولتين\" is correct. ",
+        "\"جولتَي\" is the dual in the genitive after \"إحدى\", ",
+        "and \"المشمولتين\" agrees with it in number, gender ",
+        "and case."
        ]
       },
       {
        "ref": "F11",
-       "because": "same as F10; no agreement error."
+       "because": [
+        "\"استُخدمت جولتا التعديل المشمولتان\" is correct. ",
+        "Subject and adjective are both feminine dual ",
+        "nominative. The checker's flag is wrong."
+       ]
       },
       {
        "ref": "F12",
-       "because": "same as F10; no agreement error."
+       "because": [
+        "\"النص بالإنجليزية\" has no agreement problem. ",
+        "\"بالإنجليزية\" is a prepositional phrase, not an ",
+        "adjective of \"النص\"."
+       ]
+      },
+      {
+       "ref": "F13",
+       "because": "same as F12. No agreement is required."
+      },
+      {
+       "ref": "F14",
+       "because": "same as F12. No agreement is required."
       }
      ],
-     "at": "2026-12-20T22:45:38.167Z"
+     "at": "2026-12-20T23:49:58.230Z"
     },
     {
      "role": "second",
@@ -1236,160 +1259,105 @@
        "fault": [
         "تذكير: منشورك ليوم {day} على {platform} بانتظارك. ",
         "إن لم يصلنا ردّ فسنعتمده نيابةً عنك عند انتهاء ",
-        "المهلة المتبقية، ومدتها بالساعات: {left}. CLEAR F1 ",
-        "[client.social.lines.preview] «جاهز» means \"ready\" ",
-        "and is standard Modern Standard Arabic in this ",
-        "sense. The checker's reading as \"hastening a ",
-        "killing\" does not apply here. CLEAR F2 ",
-        "[client.social.lines.silence] In «ليوم {day}», the ",
-        "lām means \"for the day {day}\". It names the post's ",
-        "date and is not a duration, so dropping the lām or ",
-        "using «يومًا» would change the meaning. CLEAR F3 ",
-        "[client.social.lines.revising] «منشورك ليوم {day}» ",
-        "means \"your post for the day\". It is not a duration ",
-        "phrase, so the lām is correct. CLEAR F4 ",
-        "[client.social.lines.revised] «جاهز» is correct ",
-        "standard usage for \"ready\". CLEAR F5 ",
-        "[client.social.lines.hold] «منشورك ليوم {day}» ",
-        "means \"for the day\". It is not a duration phrase. ",
-        "CLEAR F6 [client.social.lines.busy-revising] ",
-        "«منشورك ليوم {day}» means \"for the day\". It is not ",
-        "a duration phrase. CLEAR F7 ",
-        "[client.social.lines.busy-approved] «منشورك ليوم ",
-        "{day}» means \"for the day\". It is not a duration ",
-        "phrase. CLEAR F8 [client.social.lines.busy-approved]",
-        " «بالفعل» meaning \"already\" is correct and widely ",
-        "used standard Arabic. «فعلًا» is an alternative, ",
-        "not a correction. CLEAR F9 [client.social.guide.step",
-        "2] «بحسب» is attested classical and modern usage ",
-        "meaning \"according to\". «حسب» is a preference, not ",
-        "a correction. CLEAR F10 [client.social.guide.folders",
-        "] «بالإنجليزية» is a prepositional phrase, not an ",
-        "adjective of «النص», so gender agreement does not ",
-        "apply. CLEAR F11 [client.social.ui.captionEn] ",
-        "«بالإنجليزية» is a prepositional phrase, not an ",
-        "adjective, so it needs no agreement. CLEAR F12 ",
-        "[client.social.ui.captionAr] «بالعربية» is a ",
-        "prepositional phrase, not an adjective, so it needs ",
-        "no agreement."
-       ]
-      },
-      {
-       "line": "client.social.lines.preview",
-       "fault": [
-        "F1 was neither cleared nor put right: ",
-        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
-        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
-        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
-        "أي ذو جهاز"
-       ],
-       "fix": "مُعدّ"
-      },
-      {
-       "line": "client.social.lines.silence",
-       "fault": [
-        "F2 was neither cleared nor put right: ",
-        "syntax_1492_L_modda_2: \n            التعبير ",
-        "بالظرفية \"ساعتين، ثلاث ساعات\" هو المراد، وليس ",
-        "بالجار والمجرور\"\nاللام تحذف فلا ضرورة لها، قبل ",
-        "الظرف\n            : \"فاعتمدنا منشورك يومًا\"\n\n      "
-       ],
-       "fix": "فاعتمدنا منشورك يومًا"
-      },
-      {
-       "line": "client.social.lines.busy-approved",
-       "fault": [
-        "F8 was neither cleared nor put right: ",
-        "AR_SIMPLE_REPLACE: ما أريده فعلًا، ذلك الاستخدام ",
-        "الصواب"
-       ],
-       "fix": "فعلًا"
-      },
-      {
-       "line": "client.social.guide.step2",
-       "fault": [
-        "F9 was neither cleared nor put right: ",
-        "worduse_0067_bihasabi: \n        ويفضل أن يقال:\n     ",
-        "   \"حَسَبَ\"\n        \"تَبَعاً لـِ\"\n        \"طِبْقاً ",
-        "لـِ\"\n        \"وَفْقاً لـِ\"\n        \"بمقتضى\"\n        ",
-        "\"بمُوْجب\"\n        \"بناءً على\"\n        \"استناداً ",
-        "إلى\"\n        \"عملاً بـ\"\n        \"انطلاقاً من\"\n      ",
-        "  (ترجمة غير صحيحة لـ According to)\n        حَسَبُ ",
-        "الشيءِ: قَدْرُه وعددُه، فيقال على الصواب:حَسَبَ ما ",
-        "ذُكر. وليكن عملك بحَسَبِ ذلك: أي على وفاقه وعدده.\n  ",
-        "    "
-       ],
-       "fix": "حَسَبَ"
-      },
-      {
-       "line": "client.social.guide.folders",
-       "fault": [
-        "F10 was neither cleared nor put right: agreement: ",
-        "gender does not agree"
+        "المهلة، والمتبقي منها بالساعات: {left}."
        ]
       }
      ],
      "clears": [
       {
+       "ref": "F1",
+       "because": [
+        "\"جاهز\" is the standard Modern Standard Arabic word ",
+        "for \"ready\". The rare root sense the checker cites ",
+        "does not apply here."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"ليوم {day}\" means \"for the day of {day}\". It names ",
+        "the post's date, not a length of time, so the lam ",
+        "is required."
+       ]
+      },
+      {
        "ref": "F3",
        "because": [
-        "\"ليوم {day}\" names the post's day, not a duration. ",
-        "The suggested \"يومًا\" would change the meaning."
+        "Same as F2. \"ليوم {day}\" is the post's date, not a ",
+        "duration."
        ]
       },
       {
        "ref": "F4",
-       "because": "\"جاهز\" is correct, standard usage for \"ready\"."
+       "because": "Same as F1. \"جاهز\" is correct."
       },
       {
        "ref": "F5",
-       "because": [
-        "\"ليوم {day}\" names the post's day, not a duration. ",
-        "The suggestion would change the meaning."
-       ]
+       "because": "Same as F2. \"ليوم {day}\" is the post's date."
       },
       {
        "ref": "F6",
-       "because": [
-        "\"ليوم {day}\" names the post's day, not a duration. ",
-        "The suggestion would change the meaning."
-       ]
+       "because": "Same as F2. \"ليوم {day}\" is the post's date."
       },
       {
        "ref": "F7",
+       "because": "Same as F2. \"ليوم {day}\" is the post's date."
+      },
+      {
+       "ref": "F8",
        "because": [
-        "\"ليوم {day}\" names the post's day, not a duration. ",
-        "The suggestion would change the meaning. CLEAR F8 ",
-        "[client.social.lines.busy-approved] \"بالفعل\" for ",
-        "\"already\" is established, correct Modern Standard ",
-        "Arabic. \"فعلًا\" is an alternative, not a ",
-        "correction, so this is a style choice. CLEAR F9 ",
-        "[client.social.guide.step2] \"بِحَسَب\" (according ",
-        "to) is correct classical and modern usage, and the ",
-        "tool's own note confirms the form \"بحَسَبِ ذلك\". ",
-        "\"حَسَبَ\" is only an alternative. CLEAR F10 ",
-        "[client.social.guide.folders] \"بالإنجليزية\" is a ",
-        "prepositional phrase (\"in English\"), not an ",
-        "adjective of \"النص\". It needs no gender agreement ",
-        "with \"النص\", so the tool misread the structure."
+        "\"بالفعل\" meaning \"already\" is established Modern ",
+        "Standard Arabic usage. \"فعلًا\" is a style ",
+        "preference, not a correction."
+       ]
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"بحسب\" (بِحَسَب) is attested and correct. \"حَسَبَ\" ",
+        "is only a preference."
+       ]
+      },
+      {
+       "ref": "F10",
+       "because": [
+        "\"إحدى جولتَي التعديل المشمولتين\" is correct. ",
+        "\"المشمولتين\" is genitive dual feminine and agrees ",
+        "with \"جولتَي\", not with \"التعديل\"."
        ]
       },
       {
        "ref": "F11",
        "because": [
-        "\"النص بالإنجليزية\" is a noun followed by a ",
-        "prepositional phrase, so no agreement is needed."
+        "\"جولتا التعديل المشمولتان\" is correct. \"المشمولتان\" ",
+        "is nominative dual and agrees with \"جولتا\"."
        ]
       },
       {
        "ref": "F12",
        "because": [
-        "\"النص بالعربية\" is a noun followed by a ",
-        "prepositional phrase, so no agreement is needed."
+        "In \"النص بالإنجليزية\", \"الإنجليزية\" is the noun for ",
+        "the language, after a preposition. It is not an ",
+        "adjective of \"النص\", so gender agreement does not ",
+        "apply."
+       ]
+      },
+      {
+       "ref": "F13",
+       "because": [
+        "Same as F12. \"بالإنجليزية\" is a prepositional ",
+        "phrase, not an adjective."
+       ]
+      },
+      {
+       "ref": "F14",
+       "because": [
+        "Same as F12. \"بالعربية\" is a prepositional phrase, ",
+        "not an adjective."
        ]
       }
      ],
-     "at": "2026-12-20T22:47:02.726Z"
+     "at": "2026-12-20T23:50:43.743Z"
     }
    ]
   }
