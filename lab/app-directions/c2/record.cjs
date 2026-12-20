@@ -49,9 +49,26 @@ const PLAN = {
     });
   }
   await b.close();
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", "60", "-i",
-    `${frames}/%04d.jpg`, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24",
-    "-preset", "medium", "-r", "60", `${dir}/video/orbit-flow.mp4`]);
+  execFileSync("ffmpeg", [
+    "-y",
+    "-loglevel",
+    "error",
+    "-framerate",
+    "60",
+    "-i",
+    `${frames}/%04d.jpg`,
+    "-c:v",
+    "libx264",
+    "-pix_fmt",
+    "yuv420p",
+    "-crf",
+    "24",
+    "-preset",
+    "medium",
+    "-r",
+    "60",
+    `${dir}/video/orbit-flow.mp4`,
+  ]);
   fs.rmSync(frames, { recursive: true, force: true });
   console.log("done", fs.statSync(dir + "/video/orbit-flow.mp4").size);
 })();

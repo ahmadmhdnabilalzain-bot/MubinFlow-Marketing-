@@ -32,10 +32,18 @@ to any screen. Three.js is bundled in `vendor/`; no build step.
   content approval (approve, comment, one free revision, 48 h
   clock), delivery with the host guide picker, support (FAQ, form).
   States: empty, loading, error, offline.
-- Stills (`stills/`): concept previews are real renders, made in
-  three.js (glass, stone, softbox light), composed into finished page
-  designs. The owner's Google image key was not present, so Nano Banana
-  stills were not made; `stills/render.cjs` remakes these renders.
+- Stills (`stills/`): the five concept pictures are Nano Banana 3
+  photographs (fal, `google/nano-banana-3/edit`) made through the repo's
+  metered path (`tools/lib/preview-image.mjs`), English prompts, no text,
+  no people, no faces. `img/nb3-N.jpg` are the full pictures;
+  `img/still-N-1..3.jpg` are crops of them used in the concept pages and
+  posts. The composition references are three.js renders
+  (`stills/render.cjs`). The usage lines are in `perf/nb3-usage.jsonl`.
+  To remake: from a checkout of the main branch with `pnpm install`, run
+  `NODE_USE_ENV_PROXY=1 MF_USAGE_JOB=INT-c2-orbit MF_USAGE_STEP=nb3-stills
+MF_USAGE_ROLE=designer MF_JOBS_ROOT=<jobs> KEEN=<checkout>
+node --import tsx stills/nb3.mjs <1..5>` (Node's fetch needs
+  `NODE_USE_ENV_PROXY=1` to go through the proxy that adds the fal key).
 
 ## Files
 

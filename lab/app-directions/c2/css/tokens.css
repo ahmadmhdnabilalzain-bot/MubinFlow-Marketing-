@@ -40,11 +40,15 @@
   --panel-w: 480px;
 }
 :root[dir="rtl"] {
-  --lh3: 32px;
+  /* Arabic: body at least 16 px, line height 1.6 to 1.8 (4sh) */
+  --fs1: 14px;
+  --fs2: 16px;
+  --lh1: 24px;
+  --lh2: 28px;
+  --lh3: 28px;
   --lh4: 32px;
   --lh5: 48px;
   --lh6: 72px;
-  --lh2: 24px;
 }
 @media (max-width: 720px) {
   :root {

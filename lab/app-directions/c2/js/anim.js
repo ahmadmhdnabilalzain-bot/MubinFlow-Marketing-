@@ -1,7 +1,12 @@
 /* One clock for every motion. Springs: stiffness 300, damping 28,
    mass 0.8. In manual mode (video capture) the clock is stepped by
    hand so every frame is exact. */
-export const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LOW =
+  (navigator.deviceMemory || 8) <= 2 ||
+  (navigator.hardwareConcurrency || 8) <= 2;
+/** Reduced motion or a low-power device: a still scene, fades only. */
+export const REDUCED =
+  matchMedia("(prefers-reduced-motion: reduce)").matches || LOW;
 const subs = new Set();
 export const clock = { t: 0, manual: false };
 
@@ -55,6 +60,11 @@ export function afterFrame(fn) {
 }
 export function start(render) {
   function frame(now) {
+    if (document.hidden) {
+      last = now;
+      requestAnimationFrame(frame);
+      return;
+    }
     if (!clock.manual) {
       const dt = Math.min(0.05, (now - last) / 1000);
       tick(dt);

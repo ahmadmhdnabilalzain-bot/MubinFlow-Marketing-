@@ -16,8 +16,9 @@
 6. "60fps": `perf.cjs` records frame timing; see `perf/summary.md`.
 7. "ultra-clean big tech product reveal style": one panel, one lead
    decision per screen, 95 / 50 / 30 type steps, no card in card.
-8. "Octane render": the stills are physically based three.js renders
-   (transmission glass, softbox environment), not Octane.
+8. "Octane render": the concept pictures are Nano Banana 3 studio
+   photographs, not Octane; the base compositions are physically
+   based three.js renders.
 
 ## UI bans: how each is met
 

@@ -183,7 +183,7 @@ export function project(i, ang = 0.5) {
 
 function update(dt) {
   const t = clock.t;
-  if (pushT < 1) pushT = Math.min(1, pushT + dt / 0.42);
+  if (pushT < 1) pushT = Math.min(1, pushT + dt / 0.3);
   const k = 1 + (1 - easeOut(pushT)) * 0.16;
   const az = azim.x + (REDUCED ? 0 : pointer.x * 0.1);
   const el = elev.x + (REDUCED ? 0 : pointer.y * 0.04);
