@@ -91,12 +91,6 @@ This repository was created public. Ruling 24bu is applied as it
 stands: no client names, figures or secrets; review notes stay out of
 pushed files; visibility changes only when the owner says.
 
-### 3d. No pull requests (2026-12-06)
-
-The 2026-11-25 ruling is applied here: sub-sessions push only to their
-own branch, the lead merges into the integration branch, and a pull
-request is opened only when the owner says "open the pull request".
-
 ### 3e. Knowledge packs are Agent Skills (2026-12-06)
 
 Each agent's knowledge is a directory under `skills/` with a `SKILL.md`
@@ -376,26 +370,15 @@ what content the module may create at first.
 ### 4b. Payment, platforms and route (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-3.md`. Three rulings:
+`docs/direction/2026-12-06-owner-direction-3.md`. Two rulings stand:
 
-1. **The client links a bank card to the platform.** The whole budget,
-   content and boosting, is charged there.
-2. **Every platform is ready; the client ticks the ones to use.** One
+1. **Every platform is ready; the client ticks the ones to use.** One
    checkbox per platform.
-3. **The route is each platform's own interface**, not a connecting
+2. **The route is each platform's own interface**, not a connecting
    service.
 
 The lead's reading, and what follows from each:
 
-- **Card.** The business that runs the module collects the budget and
-  pays the advertising platforms itself, from advertising accounts it
-  holds for each client. The card is charged for a period before
-  anything is spent in it, so the business never lends. Card details
-  are entered on the payment provider's own form and never stored by
-  the module. Where a platform will not let the business hold an
-  advertising account for a client, the fallback is the client's own
-  advertising account, with the card paying for content and service
-  only: both are built, the first is the default.
 - **Checkboxes.** Every platform is one adapter behind one interface,
   with a labelled demo adapter beside it. A plan uses only platforms
   that are ticked and linked. The set: Instagram, Facebook, TikTok,
@@ -534,15 +517,6 @@ The owner's words are in
   client wants. The client signs in and types the card on the
   platform's own page; the operator and the module never receive a
   card number or a platform password.
-- **The multiplier is three, by the lead's call.** The owner left
-  the choice between two and three to the lead. At two, half of what
-  the client pays is margin, and from it come the card fees, the
-  exchange between dollar costs and dirham charges, generations that
-  fail or are unusable and are not charged, and the providers' fixed
-  monthly fees, which with few clients can take all of it. At three
-  those are covered with room. It stays a setting; the meter reports
-  the real margin per client each month, so it can come down on
-  evidence.
 
 ### 4h. What the client is shown to expect (owner, 2026-12-06)
 
@@ -1117,31 +1091,11 @@ The owner's words are in
 second sample 2 out of 10 and asked whether a leading coffee brand
 would publish it. It would not, and the lead's own score was wrong.
 
-- **The bar is the category's leader, not the checklist.** A piece
-  passes only if a brand that leads its category could publish it
-  beside its own work. Measures of legibility, safe zones, loudness
-  and file format are the floor under that question, never the
-  answer to it.
 - **The judge is not the maker, and not the lead's eye alone.** A
   finished piece is laid beside named reference pieces from leading
   brands of the same category and judged against them. Until a
   viewer or a person has made that comparison, the piece has no
   score for craft.
-- **How a piece is made decides its ceiling.** A product film is
-  made from real footage or photographs of the product, or from
-  photoreal generated shots built on the client's own product
-  pictures, with designed sound. Drawing in code is for lettering,
-  graphics and assembly. A piece drawn wholly in code is a sketch of
-  the idea, or the finished work only where illustration is the
-  brand's own style.
-- **Both samples so far were drawn in code** because the product has
-  no generating account yet. They prove the measuring and the Arabic
-  lettering and nothing about craft. No further sample is made that
-  way.
-- Asked of the owner: access to the generating services the product
-  is designed on, with a spending cap, and one real product
-  photograph, so that the next sample is made the way a client's
-  would be.
 
 ### 4ac. A full toolbox for making video (owner, 2026-12-06)
 
@@ -1161,17 +1115,6 @@ and to master them.
 - **The tool is chosen for the job**, by a table the agent fills:
   what the piece must show decides the route, and the route decides
   the tools.
-- **This corrects one sentence of 4ab.** The second sample failed on
-  craft and on having no real picture of the product, not because
-  it was rendered from code. A piece about software, a service, an
-  offer or a figure may be motion graphics from first frame to last
-  and be finished work, at the level of its references. A piece
-  about a physical product, food, a place or a person is built on
-  real or photoreal picture material, and these tools dress and
-  assemble it.
-- **Next sample.** Filmed footage with a licence that allows it,
-  assembled and lettered with the toolbox, with designed sound, and
-  laid beside the reference pieces before it is shown.
 
 ### 4ad. The studio inside the product, and the top five (owner, 2026-12-06)
 
@@ -1367,14 +1310,6 @@ for motion graphics, and asked two things.
   every tool it used, the time and the cost, down to the exact
   file. The lead writes, edits and repairs none of it: a piece
   touched by hand is no longer proof.
-- **The lead's reading of where this leaves the plan.** No agent of
-  the module had been run against a model: the runner was a later
-  unit. It comes first now (R2, `docs/briefs/s3-r2-runner.md`),
-  then the media adapter on the studio, a viewer on sampled frames,
-  a store that survives a restart, a driver that enters only the
-  decisions a person has made, and the page that shows a run. The
-  bringing-in of shared skills follows P1, which changes the same
-  generator.
 - **Expectation stated to the owner.** The first run proves the
   chain; its film will be as good as the studio is on that day. The
   record says plainly where the module falls short, its own quality
@@ -1724,16 +1659,6 @@ The owner's words are in
   community manager (under the social media manager's lead).
   They are briefed once the units now changing the roster's
   data have merged.
-- **Editing.** FFmpeg alone is not accepted, and no consumer
-  editor. The film editor works through software of the
-  standing of Premiere Pro or DaVinci Resolve, driven by a
-  program. Scout SF
-  (`docs/briefs/s4-scout-sf-editing-software.md`) establishes
-  which can be driven end to end, on what machine, under what
-  licence. The bench of unit ED stays as the editor's eyes and
-  its timeline, and hands that timeline to the chosen software.
-- **For the owner when the scout reports:** the licence and the
-  render machine with a graphics card, both of which cost money.
 
 ### 4aw. A client's papers; a study of rivals (owner and lead, 2026-12-06)
 
@@ -1773,7 +1698,7 @@ The owner's words are in
 - **How the lead builds it.** The five are chosen on evidence a
   reader can check (standing in maps and reviews, in search, in
   press and awards, the size of their following), each with its
-  source, and the client confirms the list. Two refinements the
+  source. Two refinements the
   lead adds and has told the owner: the five are the benchmark
   for quality; the businesses the client's own customers choose
   between are listed beside them where they differ, because a
@@ -1976,9 +1901,6 @@ The owner's words are in
 - **The client's app** is a web application in this repository
   with a database, deployed privately on the owner's hosting
   accounts, to be linked into the main platform later.
-- **The agents' models.** The highest model for every role until
-  the product's own tests show a role does as well on another
-  (4ar stands).
 - **Workers.** As many at once as the work needs (4bd); the
   earlier limit of twenty is lifted.
 
@@ -2044,12 +1966,6 @@ on each. None is proved by a live call yet.
 The owner's words are in
 `docs/direction/2026-12-07-owner-direction-50.md`.
 
-- **The price** is five times the whole cost of the interfaces
-  used to deliver the service: generation, study, analysis,
-  editing and every other interface the work calls, the agents'
-  own model use included. It is stated in AED. The multiplier of
-  three is replaced by five, and the cost it multiplies is the
-  whole cost, not the cost of one generation.
 - **What a client is shown** is a breakdown by kind of piece
   with a count for each (posts, reels, stories and the like, with
   a length where it matters: "3 creator-style films of 30 seconds
@@ -2165,11 +2081,6 @@ The owner's words are in
   month, in AED, with the total of each category beside its
   count (`LEDGER.md` 4bh). A proposal with no total is not shown
   to a client.
-- **The price is five times the whole cost of every paid
-  interface used to deliver exactly what the option lists**:
-  the agents' own model use for each piece and for the month's
-  account work, generation at the attempts the rules allow,
-  finishing, viewing and reading.
 - **The cost is estimated exactly, from two sources only**: what
   a real run measured, and a provider's own price table read on
   a stated day. A cost row built from these is an estimate and
@@ -2192,9 +2103,7 @@ know already".
 - **What only the client can know is not asked as a form.** The
   agency proposes it and the client corrects it: a goal and a
   target the agency recommends, a budget that is the option
-  chosen. Figures the client holds (enquiries a month, capacity)
-  are asked at most as a short optional list, never as a
-  condition of the proposal.
+  chosen.
 - The host refuses a question whose answer is in what was read.
 
 ### 4bq. The five questions a client is asked (owner, 2026-12-07)
@@ -2307,33 +2216,12 @@ The owner's words are in
 
 - **The rule** (owner): for every interface the product uses, the
   agent responsible for that step masters its platform fully.
-- **The lead's reading**: one shared pack per platform, held by the
-  agents of that step: `blender`, `higgsfield`, `elevenlabs`,
-  `gemini`, `google-data`, `scrapecreators`
-  (`docs/briefs/platform-packs.md`). Each new interface gets its
-  pack before it is used for a client. RunPod is run by the engine,
-  not by an agent, and needs none.
 
 ### 4by. Every agent masters its job at the top of the field (owner, 2026-12-10)
 
 - **The direction** (owner): check every agent of the app for what
   it must know to do its job as the best agency in Dubai would, and
   add all that it lacks.
-- **The lead's reading**: three audits (leadership and accounts,
-  creative, performance and shared packs) rank each agent's gaps
-  against the strongest agencies in Dubai and the world in 2026
-  (`docs/briefs/mastery-audit.md`); each gap becomes a build unit,
-  built and reviewed to the pack standard, then merged.
-
-### 4bz. Up to 15 sub-sessions, checked every 5 minutes (owner, 2026-12-10)
-
-- **The rule** (owner): open as many sub-sessions as the work needs,
-  up to 15 in parallel, and check them every 5 minutes; finish
-  quickly.
-- **The lead's reading**: the cloud scheduler allows nothing more
-  often than hourly, so the 5-minute check runs as a timer inside the
-  lead's session. It ends with that session; the next lead sets it
-  again.
 
 ### 4ca. Each agent compared with a 20-year senior (owner, 2026-12-10)
 
@@ -2341,20 +2229,11 @@ The owner's words are in
   knowledge and capabilities, compared with a senior person with 20
   years in that field, so the owner can judge whether it is good
   enough.
-- **The lead's reading**: workers measure, not describe: a sourced
-  senior profile per role, a side-by-side table, and test cases from
-  the pack's own evals answered by a fresh agent and scored against
-  the rubric (`docs/briefs/assess-agents.md`). Results go to
-  `docs/assessment/` (see 4cb) and to the owner.
 
 ### 4cb. The assessment may sit in the public repository (owner, 2026-12-10)
 
 - **The rule** (owner): the agent assessment may be pushed even
   though the repository is public.
-- **The lead's reading**: this covers the assessment and its
-  weaknesses (`docs/assessment/`). Client names, figures and secrets
-  stay out as before; other review notes keep the old rule until the
-  owner widens it.
 
 ### 4cc. The minimum bar is a senior capability list (owner, 2026-12-10)
 
@@ -2363,23 +2242,6 @@ The owner's words are in
   sent as "examples for the minimum standard required. i cant create
   for each agent but i am showing you an example". Kept as
   `docs/direction/2026-12-10-owner-direction-58.md`.
-- **The lead's reading**:
-  - Every agent gets a senior bar in the same shape: one line on what
-    a senior owns, four headed groups, about 20 to 25 bullets, each a
-    named capability with the platforms, tools or rules it uses.
-  - The three files are the floor for social-media-manager,
-    seo-specialist and web-developer (graphic-designer and
-    cro-specialist share the website designer's design and
-    conversion bullets). A bar may add bullets, never drop one.
-  - The assessors write the bars as `docs/assessment/bars/<agent>.md`
-    and rate each agent against every bullet. A build wave then
-    closes each gap in the owning agent's pack, with an eval that
-    proves it.
-  - A bullet the agency's team splits across roles has one owner
-    pack; the others carry a pointer. A bullet that needs a person
-    in the room, such as being on camera or hosting a live, is met
-    by a named route (a creator, a client face or a generated
-    presenter) and the knowledge to direct it, and says so.
 
 ### 4cd. The lead writes to Higgsfield itself (owner, 2026-12-10)
 
@@ -2476,22 +2338,6 @@ The owner's words are in
   API cost times five. A third-party licence line (a known song,
   stock, a paid font, creator rights) appears only when the client
   asks for something that needs one, at cost.
-
-### 4ci. Three content packages, by frequency (owner, 2026-12-10)
-
-- **Owner's words**: "in terms of the packages, there will be 3
-  always. content twice per week / 4 times per week / daily".
-- **Decided**: every client is offered the same three content
-  packages: twice a week, four times a week, daily. A month counts as
-  the calendar average: 9, 17 and 30 pieces. Each is priced by 4bh
-  and 4ch (API cost times five, in AED), and the client sees the kind
-  and count of pieces, never a model or a tool (4bh). Search and the
-  other services stay priced apart (4bi).
-- **Open, owner's**: what one "content" is. Until the owner says,
-  the Costing Analyst uses the lead's proposal: one piece in Arabic
-  and English, posted to up to three of the client's platforms, half
-  short films of 15 to 30 seconds and half pictures or carousels,
-  with a monthly report.
 
 ### 4cj. Paid services and commercial use (owner, 2026-12-10)
 
@@ -2834,14 +2680,6 @@ The owner's words are in
   bar is far above anything shown so far; the Higgsfield samples
   are the floor, not the target.
 
-### 4dj. More parallel sub-sessions (owner, 2026-12-10)
-
-- **Owner's words**: "I think you need more parallel sub sessions to
-  speed up the work"
-- **Meaning**: the cap of 15 parallel sub-sessions (4bz) rises to 30.
-  The lead keeps up to 30 workers busy on non-overlapping units while
-  work remains, with the same 5-minute check.
-
 ### 4dk. Prompts are a method, not a library (owner, 2026-12-11)
 
 - **Owner's words**: "When it comes to prompts. I believe its not about
@@ -2875,13 +2713,6 @@ The owner's words are in
 - **Meaning**: knowing the tools, knowing why they work, and being
   able to use them from our system must each reach 10 of 10; proven
   mastery follows from those once proofs are allowed.
-
-### 4dn. Far more parallel work now (owner, 2026-12-11)
-
-- **Owner's words**: "And we are being very slow. I said we need many
-  sub sessions running in parallel"
-- **Meaning**: the lead fills the 30 slots (4dj) at once with
-  non-overlapping units instead of rounds of six.
 
 ### 4do. Topaz dropped; fal.ai studied as one key for many (owner, 2026-12-11)
 
@@ -3664,18 +3495,6 @@ The owner's words are in
   uses questions the agent has not seen, so a fix that only taught
   the answer fails it.
 
-### 4ff. Up to 15 sub-sessions; exams rewritten (owner, 2026-12-11)
-
-- **Owner**: "Assign sub session with sonnet model for the taks. Dont
-  do them here. You are a reviewers and planner." Then: "Fine create
-  the exams. And you can always open up to 15 sub sessions with
-  sonnet. We wanna finish quickly"
-- **Meaning**: the lead builds nothing; every task goes to a Sonnet
-  sub-session, up to 15 at once (supersedes 4bz's count). The held-out
-  exams lost with the previous account are rewritten to 4fb to 4fe in
-  a private repository of the owner's, never in this one; the
-  previous papers are added if recovered after that account resets.
-
 ### 4fg. The toughest possible exam (owner, 2026-12-11)
 
 - **Owner**: "Its not about my questions. I need the toughest possible
@@ -3722,8 +3541,7 @@ The owner's words are in
   any single detail"). HANDOVER.md carries the
   index: group, agent, status, count answered, time handed in. The
   answers stay private (LEDGER 4fh): this repository is public, and
-  publishing answers would expose the held-out questions. The lead
-  does not mark or analyse; the cause analysis is the owner's.
+  publishing answers would expose the held-out questions.
 
 ### 4fj. Next week: fix, two more exams, then a go-live gate (owner, 2026-12-11)
 
@@ -3774,11 +3592,11 @@ The owner's words are in
   every answer below 3 with its evidence. Marks and causes stay in
   the private `mubinflow-exams` repository (4fh). Planning sessions
   group the causes into fix units by cause, never by single answer;
-  parallel Sonnet sub-sessions build the fixes in this repository,
-  up to 15 at once (4ff). No exam question or answer is copied into
-  a pack or a public brief: briefs name the topic and the cause, not
-  the item (4fe). The arabic-editor and gulf-reader keys are marked
-  by the 4cx and 4er route (no native speaker, no person in the
+  parallel Sonnet sub-sessions build the fixes in this repository. No
+  exam question or answer is copied into a pack or a public brief:
+  briefs name the topic and the cause, not the item (4fe). The
+  arabic-editor and gulf-reader keys are marked by the 4cx and 4er
+  route (no native speaker, no person in the
   loop); their dialect marks are flagged as less certain. The owner
   can read every mark and cause in the private repository.
 
@@ -3796,18 +3614,6 @@ The owner's words are in
   degradation and reasoning-trace patterns in the cause analysis; the
   evaluation skill's self-grading check (the lead audits a sample of
   every marker's marks); test-first skill writing for every pack fix.
-
-### 4fm. Ten sub-sessions at once; the app soon (owner, 2026-12-13)
-
-- **Owner**: "You can have up to 10 parallel sub sessions. We need to
-  have the app ready as soon as possible".
-- **Means**: at most 10 sub-sessions run at once (replaces the 15 of
-  4ff and 4fk). Speed comes first: work that does not depend on
-  another unit runs in parallel instead of in sequence. Exams 2 and 3
-  are written now, alongside the exam 1 fixes, by writers who never
-  see the packs or the fixes; the order of sitting is unchanged
-  (4fj): exam 2 is sat after exam 1's gaps are closed, then exam 3,
-  then the gate.
 
 ### 4fn. Opus writes exams 2 and 3; up to 20 sessions (owner, 2026-12-13)
 
@@ -3934,11 +3740,6 @@ The owner's words are in
 - The generating agents must know each model's strengths and best use,
   because a shot is rarely made twice: in about 90% of cases there is
   no revision, and the margin depends on the first attempt.
-- **Lead's reading (technical)**: the cost sheet counts the paid
-  attempts per step the funding rule allows, and the one free
-  revision, as cost, because both can happen; prices are read from
-  the supplier on the day and dated; a quote carries the date its
-  prices were read.
 
 ### 4fv. Order of work: agents first, the app after (owner, 2026-12-13)
 
@@ -3966,13 +3767,6 @@ The owner's words are in
   example, four or five angles, stills for the cover, a still then
   animated. Every call is priced and summed, then x 5. Spending money
   to test before this structure is right buys content no one uses.
-- **Lead's reading (technical)**: the cost sheet is the production and
-  generation plan priced call by call: model, supplier, unit,
-  quantity from the request's own settings (seconds, resolution,
-  image count, the token cap set on each language call), unit price
-  read that day, plus the paid attempts per step and the one free
-  revision the funding rule reserves. Every figure is then an upper
-  bound the agency controls. The measured run of 4fu is dropped.
 
 ### 4fy. The intake agent leads clients who are not marketers (owner, 13 Dec)
 
@@ -3982,16 +3776,6 @@ The owner's words are in
   and the three packages are tailored to what is best for the
   client, unless the client clearly asked for something specific. The
   intake agent must be extremely smart at drawing out the inquiry.
-- **Lead's reading (technical)**: the intake asks about the business,
-  its goals, customers, offer and budget comfort in plain words. It
-  never needs the client to know marketing formats. It derives
-  platforms, formats, sizes and the mix itself, says what it chose
-  and why in one plain line, and lets the client correct it. A
-  client's explicit request wins over the agent's choice. "I don't
-  know" is a normal answer: the agent gives the recommended choice,
-  never a re-ask in jargon. The plan the agent chose is what is
-  costed (4fx). The exams test this: a vague or wrong answer from the
-  client must lead to a sound package, not a stall.
 
 ### 4fz. Real-world work: shoots and other services (owner, 13 Dec)
 
@@ -4012,25 +3796,6 @@ The owner's words are in
   a service with no set price, read the usual Dubai market rate for it
   and add it to the quotation on the spot. The company is automated:
   no decision waits for the owner.
-- **Lead's reading (technical)**:
-  - The intake always settles the media source for each piece: the
-    client's own (checked for quality and the client's right to use
-    it), AI-made from the client's material, or a shoot. A client who
-    does not know gets the agent's recommendation (4fy).
-  - A field-work card holds the real-world services and their
-    prices: the two above from the owner; every other one priced from
-    the Dubai market (at least three current UAE sources, dated, the
-    higher end taken), charged as stated, never x 5.
-  - The cases a real agency would cover, each a line on the quotation
-    when the plan needs it: extra hours or sessions, a second
-    location, travel outside Dubai, product count beyond the set,
-    models or presenters, voice-over artists, a food or prop stylist,
-    drone filming, location or filming permits, music or stock
-    licences, printing, influencer fees and ad spend (the last two
-    paid through at cost, as now).
-  - Shoots are booked before the first piece that needs them, so the
-    preview dates of 4ft still hold. The one free revision never
-    includes a reshoot; a reshoot is a change order, paid first.
 
 ### 4ga. UGC: a creator network inside the app (owner, 13 Dec)
 
@@ -4047,37 +3812,8 @@ The owner's words are in
   shown changes with the band. The client picks how many reviews,
   pays, and the chosen creators' addresses and availability go to
   the client, automatically.
-- **Owner**: the agency's margin on the creator's own price: under
-  AED 500, double (margin 100%); 500-1,000, 50%; 1,000-5,000, 20%;
-  over 5,000, 10%. Answer at the lines (13 December): the margin in
-  AED never falls below the most the tier below earns, so the
-  client's price always rises with the creator's:
-  - under 500: margin = the creator's price;
-  - 500 to 2,500: margin AED 500;
-  - 2,500 to 5,000: margin 20%;
-  - 5,000 to 10,000: margin AED 1,000;
-  - over 10,000: margin 10%.
-  Creator payouts are pass-throughs; the margin is the agency's fee.
-  Not x 5.
 - **Owner** (13 December): nationality stays a filter, as well as
   language.
-- **Lead's reading (technical)**, for the build after the gate (4fv):
-  - Creators confirm they are 18 or over. Language and dialect,
-    audience country and gender are filters too.
-  - Followers and engagement come from the platforms' own creator
-    APIs with the creator's sign-in, never scraping, refreshed before
-    each job; bands are computed, not self-declared.
-  - IBAN, address and identity are stored encrypted and shown only
-    where needed. A creator accepts each job before the client gets
-    the address; if none accepts in time, the next best match is
-    offered.
-  - The client pays first (4fs); payouts as in 4gb (no advance,
-    paid after posting and the agent's check).
-  - Creator prices include whether the client may use the clip in
-    paid ads, and for how long; that is a separate price line.
-  - Each creator gives the UAE advertiser permit they hold
-    (mandatory, 4gb); posts carry the advertising label. Neither is a
-    claim that anything is compliant.
 
 ### 4gb. UGC: services, the chat, deadlines and payouts (owner, 13 Dec)
 
@@ -4101,35 +3837,6 @@ The owner's words are in
 - **Owner**: the agency sends every creator a standard UGC brief
   (dress, make-up where it fits, set-up, how to shoot), written by
   the agency as the expert.
-- **Lead's reading (technical)**, for the build after the gate:
-  - The chat hides phone numbers, emails and links typed in it, and
-    every clock below runs on it.
-  - Clocks, in UAE working days: the creator accepts and proposes a
-    date within 3 (else refund, warning, ban as above); a shipped
-    product is confirmed received with a tracking number, and the
-    shoot clock starts on receipt; the creator delivers within 5 of
-    the visit or receipt; a client who goes silent for 3 when asked
-    for a date loses the slot, with no refund.
-  - The agent checks the clip against the brief and the order. One
-    reshoot if it fails; a second failure goes to the next creator at
-    no cost to the client, and the first creator gets a warning.
-  - A late cancellation by the creator counts as a warning; by the
-    client, the job is paid as booked.
-  - The standard brief covers: up to 60 seconds, vertical 9:16,
-    1080 x 1920 or better, clean audio, daylight or soft light,
-    tidy plain background, no other brands in frame, a hook in the
-    first 3 seconds, the product or service shown in real use, the
-    agreed language and dialect, no claims the client has not
-    approved, no copyrighted music (the agency adds it), no children
-    or third parties without their written consent, captions not
-    burned in, the raw file delivered too.
-  - Health and medical clients state they hold any advertising
-    approval their regulator requires before a creator is booked;
-    the clip makes no medical claim the client has not approved.
-  - The permit's number and expiry are stored; an expired permit
-    suspends the creator until renewed.
-  - Clients rate each creator after the job; ratings rank the offer
-    order next time.
 
 ### 4gc. Photographers and videographers sign up too (owner, 13 Dec)
 
@@ -4143,22 +3850,6 @@ The owner's words are in
   a fixed 20% of the shooter's own price. This replaces the fixed AED
   2,000 and 4,000 of 4fz, which stay only as the agent's sanity check
   on a quote. The UGC tiers of 4ga are unchanged.
-- **Lead's reading (technical)**, for the build after the gate:
-  - Sign-up asks: categories (food, venue, product, jewellery, fashion,
-    real estate, events, people), photo and/or video, editing
-    included or not, price per session length (1, 2, 4, 8 hours) and
-    per product item, extras (360-degree video, drone, retouching per
-    image, rush delivery, extra location), travel by emirate,
-    equipment and lighting, delivery days, revisions included,
-    licence for the client's use, availability, IBAN, trade licence
-    or freelance permit.
-  - The agent turns the client's request into the shooter's price
-    lines, picks the cheapest shooters whose samples match the
-    category, and offers the client a short list with samples; the
-    client picks; the price is the shooter's lines + 20%.
-  - Money, chat, clocks, warnings, bans and the agent's check before
-    payout follow 4gb. No shooter available in time: the next on the
-    list; none at all: the market-rate route of 4fz.
 
 ### 4gd. The exams are a job interview; finish them fast (owner, 13 Dec)
 
@@ -4178,13 +3869,6 @@ The owner's words are in
   manager checks the result is sufficient. Every piece of content is
   made to perform (to go viral), not made for its own sake, or no
   client stays past one month.
-- **Lead's reading (technical)**: the papers already written are used
-  as they stand. Exam 3 becomes a run of the whole agency on invented
-  UAE client cases (mock website, profile, licence, social accounts
-  built by us; no real business), from intake to approved plan,
-  quotation and made content, marked on the output and on the loop
-  (every hand-off and approval resolved, the cost log complete). The
-  written exam 3 items become part of that marking.
 
 ### 4ge. No Opus sub-sessions (owner, 13 Dec)
 
@@ -4200,9 +3884,6 @@ The owner's words are in
   rest). Then the results are analysed together: compare the answers,
   why each agent replied as it did, what the issue was, whether it is
   fine; then the fixes start.
-- **Lead's reading (technical)**: exam 2 runs one Sonnet sub-session
-  per agent, 16 then 15 (the limit is 20 at once, 4fn). Exam 3 runs
-  one loop per client case, all cases at once.
 
 ### 4gg. Free revision on us; the agency builds its app pages (owner, 13 Dec)
 
@@ -4217,23 +3898,11 @@ The owner's words are in
   Building that properly is the agency's real test; if it cannot, it
   is weak. Clients will expect more than the cheap AI-built sites they
   see in reels, at a fraction of the price.
-- **Lead's reading (technical)**: after the exams, the gate's live
-  test is the agency building those app pages as its first job (the
-  web developer leading, with design, copy, Arabic, the quality
-  reviewer's checks and the managing director's sign-off), marked
-  against top-tier sites, not against generic AI output. The lead's
-  build team wires them into the app. Nothing goes live under the
-  brand until the owner approves it.
 
 ### 4gh. The trade licence is for the invoice (owner, 13 Dec)
 
 - **Owner**: the client's trade licence is taken to issue a proper
   invoice, nothing more. It is not used to reject what a client asks.
-- **Lead's reading (technical)**: the licence gives the invoice and
-  the quotation the client's legal name, address, licence number and
-  TRN where registered. A request is declined only by an agency rule
-  (claims, guarantees, consent, the never-list), never because it
-  falls outside the licensed activity.
 
 ### 4gi. Nothing goes to the owner; no client turned away (owner, 13 Dec)
 
@@ -4242,14 +3911,6 @@ The owner's words are in
   solution. There is no plain rejection that loses a client; if
   something is declined, the reason must be clear and a way forward
   offered.
-- **Lead's reading (technical)**: the operator is never a party to a
-  client's work. Matters the protocol sends to the operator (outside
-  policy, a contract term, a price, spend above a limit) are settled by
-  the managing director under the owner's standing rules (price by the
-  formula, no discount). The client's own authorised user still gives
-  the client's approvals, consents and releases. An agent declines
-  only the one thing an agency rule forbids, says why in one sentence,
-  and offers the nearest workable alternative in the same reply.
 
 ### 4gj. Services apart; intake by straight questions (owner, 13 Dec)
 
@@ -4267,14 +3928,8 @@ The owner's words are in
   but never answers those conversations. It replies to comments only
   if the client says yes, within the details the client confirmed;
   a general comment ("great video") needs no reply.
-- **Lead's reading (technical)**: a claim risk comes from the
-  agency's own copy, never from a client debate: the copywriter and
-  the quality reviewer keep every claim true. The client chooses one
-  of the three packages; there is no price negotiation, so a smaller
-  budget means the client picks a smaller package. The exam 3 cases
-  are re-cut to this shape.
 
-### 4gk. Service list agreed; property not served (owner, 13 Dec)
+### 4gk. Service list agreed (owner, 13 Dec)
 
 - **Owner**: the service list is agreed as the lead proposed: UGC
   content, website design, SEO, logo and brand identity and the
@@ -4284,13 +3939,6 @@ The owner's words are in
   sector document the client attaches at intake (an advertising
   approval, a permit, a regulator licence) settles the matter, the
   agency asks for it and carries on.
-- **Owner**: property is not served: no developer, broker, leasing,
-  property-management or holiday-home client, because of the footage,
-  permits and permit QR codes it needs. The dashboard does not offer
-  it, and the agency does not take such work.
-- **Lead's reading (technical)**: "property" means a business whose
-  marketing sells or lets property. Interior design, fit-out,
-  home services and hospitality are not property and stay.
 
 ### 4gl. Content and campaigns are two packages (owner, 13 Dec)
 
@@ -4317,12 +3965,6 @@ The owner's words are in
   button. It sends the client to the platform (Meta or another), the
   client presses yes, and that is all. The client is never asked to
   go into Meta, add the agency as a partner or change settings.
-- **Lead's reading (technical)**: this is the platforms' own sign-in
-  consent (for Meta, Facebook Login for Business with the agency's
-  app): on yes the client picks the Page, Instagram account and ad
-  account, and the agency's app receives the access it needs. Every
-  pack that asks a client to add a partner, invite an admin or share a
-  login is changed to this.
 
 ### 4gn. A connect tool first, Meta's approval otherwise (owner, 13 Dec)
 
@@ -4361,24 +4003,8 @@ The owner's words are in
 - **Owner**: "All in one plus full rework" adds the logo and brand
   identity: a full rebrand plus social media. This is the largest
   offer.
-- **Lead's reading (technical)**:
-  - Scheduling sits between the content and campaigns packages of
-    4gl. It uses the same one-click Connect as 4gm, through the
-    connect service of 4go (Zernio), asking for posting rights only.
-    It posts and nothing else: no comment replies unless the client
-    said yes (4gj), no ad spend, no account settings. The content
-    package alone still does not post.
-  - Posting times: before the account has its own data, the UAE
-    peak hours for each platform from dated sources; once it has
-    four weeks of its own insights, the account's own best hours.
-  - The price is the formula, so the owner's AED 300 to 400 is a
-    check, not a list price; if the sheet comes out well above it,
-    the costing analyst reports why.
-  - Each all-in-one package is priced as the sum of its services,
-    each at its own formula (no bundle discount, 4ch). Ad spend and
-    other pass-throughs stay at cost, outside the sum.
 
-### 4gr. Ad spend is the client's; campaign work at x 20 (owner, 13 Dec)
+### 4gr. Ad spend is the client's (owner, 13 Dec)
 
 - **Owner**: the boosting budget the client decides is the client's
   own money; the agency takes none of it. This closes the open
@@ -4391,22 +4017,6 @@ The owner's words are in
   (an age band, both genders, a radius) do not give the results an
   agency gets. The agent who sets up and runs the campaigns must
   master Meta's settings to get the most from every budget.
-- **Owner**: the campaign work is priced at the API cost x 20, not
-  x 5.
-- **Lead's reading (technical)**:
-  - x 20 applies to the campaigns service's own cost lines: the
-    model and API costs of auditing the profile, building, launching,
-    optimising and reporting the campaigns. The ad spend is not on
-    the agency's invoice at all. The content the campaigns use stays
-    at x 5 where the agency makes it.
-  - The PPC specialist sets up and runs the campaigns; the
-    performance lead reviews each build before launch. A mastery unit
-    gives the PPC pack a setting-by-setting campaign build method for
-    the services and sectors served, from Meta's own current
-    documentation, dated, with a script that checks a build for
-    conflicting or weak settings. Exams 2 and 3 test it hard.
-  - In the all-in-one packages (4gq) the campaigns service is priced
-    at x 20 inside the sum.
 
 ### 4gs. Expertise lives in the packs; no hands-on tests (owner, 13 Dec)
 
@@ -4417,34 +4027,12 @@ The owner's words are in
   first the pack must be right. A senior who claims to know a tool is
   asked technical questions about it; one who cannot answer needs no
   practical.
-- **Lead's reading (technical)**:
-  - Exams 2 and 3 ask deep technical questions on each tool an agent
-    claims (Blender, FFmpeg, Meta settings and the rest), as an
-    interviewer would; they set no render or hands-on practical to
-    prove a tool skill.
-  - Before an exam, each tool an agent uses must be covered in a pack
-    it loads, to the depth a senior would answer from. Where a pack
-    is thin for a tool, a mastery unit closes it first (as 4gr did
-    for Meta). FFmpeg has no pack of its own today, only one file in
-    the motion-design pack; an FFmpeg mastery unit comes first.
 
 ### 4gt. "Mastery" means no human does it better (owner, 13 Dec)
 
 - **Owner**: when an agent is said to master a tool or a craft
   (Blender, FFmpeg, Meta, anything the agency does), it means no
   single human can do a better job with it.
-- **Lead's reading (technical)**:
-  - The bar for every tool pack is the best practitioner alive, not a
-    competent senior. A pack meets it when it holds, for the features
-    the agency uses: every setting from the vendor's own reference;
-    the advanced methods the best studios and specialists use, with
-    sources; the failure modes and traps; and a decision rule for
-    each choice. Depth is judged against that bar, not against the
-    pack's size.
-  - No current pack is assumed to meet it. Each tool gets a mastery
-    unit (U-ffmpeg-mastery and U-meta-mastery are the first two) and
-    a lead audit before exam 2; exam 2's technical questions are set
-    at that bar (4gs).
 
 ### 4gu. Blender at the top, using open repositories (owner, 13 Dec)
 
@@ -4452,17 +4040,6 @@ The owner's words are in
   cities with towers, rendered at the level of the newest open-world
   games, all in Blender. Many GitHub repositories can be used, either
   commercially or studied to reach that output. There is no excuse.
-- **Lead's reading (technical)**:
-  - The Blender pack must reach 4gt's bar, including procedural
-    cities and large environments (geometry nodes, generators,
-    instancing, street and map data), photoreal lighting, atmosphere
-    and materials at scale, and flythrough camera work, with render
-    cost on the rented GPU stated.
-  - Open repositories and add-ons are used where their licence allows
-    commercial use; others are studied for method only and their
-    code is not copied. Each is listed with its licence and what it
-    gives. Blender's output is the client's work whatever the add-on
-    licence; the add-on's own code keeps its licence.
 - **Owner, after**: cities were one example, not the only gap. Car
   films, shooter-style action and much more are made in Blender; with
   FFmpeg beside it the agents must do all of it professionally. If a
@@ -4479,17 +4056,6 @@ The owner's words are in
   phones, laptops and browsers (Chrome, Edge), so rich sites are
   fine. The agency's own site is the first impression: if it is
   ordinary, no client will trust the agency to build theirs.
-- **Lead's reading (technical)**:
-  - Extends 4dv to 4gt's bar. Mastery units bring the web packs to
-    it: real-time 3D (Three.js, React Three Fiber, WebGPU, shaders,
-    glTF from Blender), configurators, motion and scroll (GSAP,
-    smooth scroll, view transitions, Rive and Lottie), and teardowns
-    of the best current sites with the tools each uses.
-  - Fast networks do not lift the speed rules: a 3D site still
-    loads progressively, keeps its interaction quick and has a
-    fallback, because search ranking and conversion depend on it.
-  - The agency's own website stays after the gate (4fj); this is the
-    agent's capability, built now.
 
 ### 4gw. Knowledge lives in the repository, every aspect (owner, 13 Dec)
 
@@ -4501,18 +4067,6 @@ The owner's words are in
   fonts (free for commercial use, and where each is used), widths and
   dimensions, how it looks on a phone, every aspect. The owner will
   not name them one by one.
-- **Lead's reading (technical)**:
-  - A session's installed skills are reading material for a worker
-    at most. Whatever is of value is written into a pack with its
-    source and licence; no pack depends on a session skill or plugin.
-  - The lead finds the gaps, not the owner: a craft map per agent
-    lists every area a top practitioner covers, marks each as held,
-    thin or missing in the pack, and the missing and thin areas
-    become units without waiting to be named.
-  - Design foundations (type and a licensed free-font catalogue,
-    spacing, grids, widths, breakpoints, phone layouts, interface
-    and experience craft) and a named motion catalogue with code run
-    here are built now.
 
 ### 4gx. References are ideas; the choice follows the brief (owner, 13 Dec)
 
@@ -4522,16 +4076,6 @@ The owner's words are in
   scenario. Reasoning, logic and the wise choice of what suits what
   matter most in this company: nothing in marketing is 1 + 1 = 2;
   what is good for one task may be bad for another.
-- **Lead's reading (technical)**:
-  - No study, technique or worked example in a pack is a default.
-    Each says what it fits and what it does not, and the agent writes
-    why the chosen one fits this brief and why the near alternatives
-    do not.
-  - The reference-film files are reworded to that; every unit now
-    building packs (motion catalogue, Blender genres, web, tools)
-    states fit and misfit for each technique.
-  - Exams ask the selection question: given a brief, which approach
-    and why not the others.
 
 ### 4gy. Overnight: carry on to perfection (owner, 13 Dec, 03:40 UAE)
 
@@ -4543,38 +4087,16 @@ The owner's words are in
   every 30 minutes with what was done and what remains, so the work
   survives a disconnection. Sub-sessions run Haiku or Sonnet as the
   task needs, never more than 20 at once.
-- **Lead's reading (technical)**:
-  - The step plan stands: mastery and gap units first, then exam 2
-    without waiting for the owner's go-ahead (this replaces "tell me
-    before it starts" for exam 2), then exam 3, then the gate.
-  - Exam 2 starts once the units now running are merged and its
-    materials are re-keyed to 4gg-4gy, with technical questions only
-    (4gs) and selection questions (4gx).
-  - HANDOVER entries are kept public-safe: no exam content or marks
-    detail beyond what earlier entries hold.
 
 ### 4gz. Hand over to the owner's other account (owner, 14 Dec, 10:10 UAE)
 
 - **Owner**: once the tasks now running are green and merged, save
   the handover and give the owner a prompt to continue the work from
   another account.
-- **Lead's reading (technical)**:
-  - "Running tasks" are the exam 2 re-sit e2-r5 (the last two
-    agents) and the fourth fix wave's follow-up unit. Their results
-    are merged in both repositories before the handover is written.
-  - `HANDOVER.md` "START HERE" is rewritten for a fresh lead: state,
-    next step, where everything is. The prompt names the repositories,
-    the branch to start from and the first actions.
 
 ### 4ha. Exam 3 starts on the other account (owner, 14 Dec, 10:20 UAE)
 
 - **Owner**: exam 3 starts directly on the other account.
-- **Lead's reading (technical)**: this lead finishes exam 2 here. If
-  the last re-sit passes, the new lead starts exam 3 without telling
-  the owner first: this entry is that notice. If it fails, the new
-  lead runs fix wave 5 and re-sit e2-r6 first, then starts exam 3.
-  Exam 3 starts with its preparation: keys and validator re-checked
-  against the current org files, items for 4fy, 4fz and 4gg to 4gy.
 
 ### 4hb. Property is served again, with its permits (owner, 14 Dec)
 
@@ -4582,21 +4104,6 @@ The owner's words are in
   a specific property needs its advertising permit (in Dubai, from
   Trakheesi, with its permit number and QR code), so the agents must
   know the process and ask the client for the right documents.
-- **Lead's reading (technical)**:
-  - This replaces the "property is not served" part of 4gk. The rest
-    of 4gk stands: where one sector document settles the matter, the
-    agency asks for it and carries on.
-  - The agents learn each emirate's permit route from its official
-    source, ask for the broker or developer licence and the permit
-    for each property advertised, and hold any property advertisement
-    until its permit number and QR code are on it. A general brand
-    post that shows no specific property is not held.
-  - The property guide, copy notes and lead-platform notes removed
-    under 4gk are restored and re-checked against current official
-    sources; anything not confirmed is marked unverified.
-  - The exam items that test the old refusal are re-keyed in the
-    private repository, and the affected agents are re-checked before
-    the gate.
 
 ### 4hc. Finish everything, then one final confirmation (owner, 14 Dec)
 
@@ -4606,15 +4113,6 @@ The owner's words are in
   design of the app; the web developer's first test, on the agency's
   own website; then the owner shares material and tests the product
   as a normal customer with his own apps, which is the real test.
-- **Lead's reading (technical)**:
-  - Exam 3 is done only when the written round, the practical, the
-    property re-sits and the three end-to-end loop runs all pass, with
-    every cause fixed. Then the lead reports one confirmation (the
-    gate, 4fj).
-  - The lead wrongly stopped the loop runs at 14:24 UTC; they were
-    resumed in the same run directories. The stop is a harness fault
-    and is not counted against the agents.
-  - No design work starts before the confirmation.
 
 ### 4hd. A quotation within minutes, work in parallel (owner, 14 Dec)
 
@@ -4623,16 +4121,6 @@ The owner's words are in
   runs in parallel: one agent reads the client's website and social
   accounts while others prepare; the team agrees and the quote goes
   out. With 50 clinics the agency cannot answer a week later.
-- **Lead's reading (technical)**:
-  - Two stages. Stage 1, the quotation: a parallel quick scan of the
-    public site and accounts, the few intake questions, a package
-    priced by the costing rule (API cost times five, 4ch; no minimum,
-    4cl) and one sign-off. No multi-reviewer review before the quote.
-  - Stage 2, after the client accepts: the deeper assessments,
-    recommendation, strategy and plans, with review capped by the
-    engine's rules (two returns, then the signer decides).
-  - The exam-3 loop runs are re-run against this design, and their
-    time to quotation is measured and reported.
 
 ### 4he. The flow to a quotation, restated (owner, 14 Dec)
 
@@ -4648,12 +4136,6 @@ The owner's words are in
   agent plans the three packages (animation, real footage, the
   client's own photos); costing; the quotation goes out. The client
   then finalises. The 31 agents exist to work in parallel.
-- **Lead's reading (technical)**: the built onboarding runs a heavy
-  sequence before any quote (nine assessments, a recommendation, six
-  reviewers). It is replaced by this flow as a fixed pipeline in code,
-  each step with a time budget, the parallel steps run together, and
-  the top-five list per category stored and refreshed, not researched
-  per client. The deeper documents come after the client accepts.
 - **Owner, same day**: every agent the service needs takes part before
   the proposal. Nothing is generated, but everything is planned: the
   content, the scripts and the final generation prompts. At the
@@ -4666,15 +4148,6 @@ The owner's words are in
   why the agency uses AI: reasoning, logic and the knowledge packs.
   No time limit either: the question is why the work would need that
   time at all.
-- **Lead's reading (technical)**: replaces the lead's reading in 4he
-  ("a fixed pipeline in code, each step with a time budget") and the
-  lead's earlier proposal to move hard rules into code. The agents
-  decide what the business is, who competes, what the packages are
-  and what to ask. Code stays only as plumbing: starting agents
-  together, fetching pages and posts through the connectors, showing
-  the client progress, storing work, and the price arithmetic of 4ch.
-  Speed comes from the agents doing only the work a quotation needs,
-  in parallel, as their packs describe 4he.
 
 ### 4hg. Costing in two parts; Sonnet agents, Opus prompts (owner, 14 Dec)
 
@@ -4695,29 +4168,6 @@ The owner's words are in
 - **Owner, same day**: the top senior (the managing director) runs
   Opus too. So Opus: the managing director and the agents that write
   the final generation prompt; every other agent Sonnet.
-- **Lead's reading (technical)**: the agents' average is measured
-  from run logs of the lean flow (4he), not from the exam-3 loop runs,
-  whose extra rounds would inflate it; it is stored, dated and
-  refreshed from later logs. The ×5 is arithmetic done by a calculator
-  tool the costing agent calls.
-
-### 4hh. Three weekly packages for social media (owner, 14 Dec)
-
-- **Owner**: three packages, each per week: one post, one carousel and
-  one reel; one post, one carousel and two reels; one post, two
-  carousels and two reels. A reel is motion graphics or cinematic AI
-  footage. Price them on the top models.
-- **Decided**: a month counts four weeks: 12, 16 and 20 pieces. This
-  replaces the 9, 17 and 30 of 4ci for the social-media service. The
-  agents plan the largest package once before the quote (4he); the
-  two smaller packages are subsets of it.
-- **Lead's reading (technical)**: the agents that write a final
-  generation prompt run Opus (4hg): the generation-specialist for
-  footage, the graphic-designer for images, the sound-designer for
-  voice and music. With the managing director, four of 31 agents.
-- **Open, owner's**: how cinematic reels are priced, since footage
-  dominates the cost (lower multiplier on footage, or fewer cinematic
-  reels per package). Until the owner says, times five on everything.
 
 ### 4hi. Two packages; cost on the dearest model (owner, 14 Dec)
 
@@ -4732,10 +4182,6 @@ The owner's words are in
 - **Decided**: this replaces 4hh. A month counts four weeks: 16 and
   24 pieces. The agents plan package 2 once before the quote; package
   1 is a subset of it.
-- **Lead's reading (technical)**: a 45-second cinematic reel is about
-  nine shots of five seconds, two and a half takes a shot on average:
-  about 120 seconds generated. Pictures: Nano Banana 3 at 4K (USD
-  0.113) is dearer than GPT Image 2.6 (0.098), so it is used.
 
 ### 4hj. Fixed prices for the two packages (owner, 14 Dec)
 
@@ -4745,11 +4191,6 @@ The owner's words are in
   packages of 4hi. They replace times five (4ch) for these packages;
   the costing analyst still works out the cost of each client's plan,
   to show the margin, not to set the price.
-- **Lead's reading (technical)**: on the 4hi cost estimate (AED 2,175
-  and 4,255 a month) the prices are about 2.3 and 1.9 times cost. The
-  costing analyst flags any plan whose cost passes half the price, so
-  the owner sees it before the quote goes out. Cinematic footage is
-  most of the cost, so it is the line to watch.
 - **Open, owner's**: whether the prices include VAT. Until the owner
   says, they are shown before VAT.
 
@@ -4763,14 +4204,6 @@ The owner's words are in
 - **Decided**: costing and prices stay as 4hi and 4hj. The footage
   model is chosen per shot after the test, not before. No sample is
   generated until the owner says go.
-- **Lead's reading (technical)**: the Alibaba model is HappyHorse 1.1,
-  listed at about USD 0.13 to 0.28 a second at 1080p by resellers
-  (no official sheet read yet). One prompt cannot show where each
-  model wins, so the test is a short set: one shot per kind of risk
-  (physics, people and hands, a product from a reference picture,
-  Gulf street and Arabic signage, camera movement, a two-shot scene
-  kept consistent), plus the owner's 15-second piece; two takes each
-  on both models, scored blind against one sheet.
 
 ### 4hl. A stored rivals study for every sector; a case study (owner, 14 Dec)
 
@@ -4841,10 +4274,6 @@ The owner's words are in
 - **Owner**: monthly prices, AED, before VAT like the packages:
   - Search and AI-answer visibility (4hm): 1,500 a month.
   - Scheduling: 800 a month.
-  - Paid ads management: 2,500 a month, ad spend apart (4hn).
-  - Comment and DM replies: 800 a month, sold with ads management,
-    not on its own.
-  - Email marketing: 1,000 a month, sold with ads management.
 - **Owner**: one-off prices, AED: logo and full identity (4hm) 1,500;
   website 2,000, built properly: every page written well, terms and
   privacy pages, the rounds with the client, settings, security and
@@ -5097,8 +4526,7 @@ The owner's words are in
   licence), copied from the mubinflow.ae source, not retyped. This
   narrows 4ia for site footers only. HR and payroll are not shown as
   a product. The "smartest agency in the UAE" line (4hm) stays off
-  public pages; the site says what it can show instead. Public prices
-  are shown before VAT, with "+5% VAT" next to each.
+  public pages; the site says what it can show instead.
 
 ### 4ij. A tagline in place of "smartest"; sector descriptions (owner, 14 Dec)
 
@@ -5581,13 +5009,6 @@ The owner's words are in
   - Keys (Runpod, OpenAI, Google) reach the session only through
     the secure credential form, never chat.
 
-### 4jm. Picture budget for site-v3: 25 (owner, 16 Dec)
-
-- **Owner**: "Keep 25 picture cap", on the lead's recommendation.
-- **Decided**: site-v3 may order at most 25 paid pictures (GPT Image
-  2.6 and Nano Banana 3 together). Raise it only on the owner's word,
-  if the review shows the page needs more.
-
 ### 4jn. The website designer manual joins the web packs (owner, 16 Dec)
 
 - **Owner**: supplied "The Ultimate Website Designer Agent" manual
@@ -5665,14 +5086,6 @@ The owner's words are in
   mockup anything the build cannot honour.
 
 
-### 4js. site-v3 concept approved, with the 3D model now (owner, 16 Dec)
-
-- **Owner**: "Approve with 3D model", on the lead's recommendation.
-- **Decided**: the concept in `site-v3/CONCEPT.md` (da740c20) is
-  approved: one thread of light through eight sector stations. The
-  Blender `.glb` station is made from the start, so the page may
-  claim "agency-scale"; GPU spend stays inside 8 USD.
-
 ### 4jt. Add the missing video tools (owner, 16 Dec)
 
 - **Owner**: "fine add the missing stuff", after the lead compared
@@ -5717,22 +5130,6 @@ The owner's words are in
 - **Owner, same day**: website pictures use Nano Banana 3, not GPT
   Image 2.6, for its editing: refinements are instruction edits of
   the chosen picture, each counted against the cap.
-
-### 4jx. Blender builds the scene, the picture model renders it (owner, 16 Dec)
-
-- **Owner**: building the design in Blender and then rendering it
-  with Nano Banana, using the Blender scene as the reference, "is a
-  very strong combination", for pictures now and films later.
-- **Decided** (lead agrees): Blender owns shape, camera and layout;
-  the picture or film model owns the look. Our scene kit renders the
-  passes free on the GPU studio (clay, depth, normals, object masks,
-  pixel-aligned); Nano Banana 3 takes them as references (up to 14)
-  with the chosen concept as the style reference, then splits the
-  result into layers. Films: the Blender camera move gives the start
-  and end frames or the reference clip. site-v3 order: four concept
-  pictures (owner picks), the chosen look built in Blender, the
-  final stills rendered from its passes, so the live 3D scene and
-  the pictures match. Each model call counts against the cap.
 
 ### 4jy. Four concepts approved; plans checked first (owner, 16 Dec)
 
@@ -5794,15 +5191,6 @@ The owner's words are in
   verbatim with its real cost. A Sonnet worker only runs the call and
   files the answer (4ge still holds for Claude sessions). Price read
   16 Dec: $4 in, $20 out per million tokens.
-
-### 4kd. R1 goes to the Blender build (owner, 16 Dec)
-
-- **Owner**: "Build R1 product screens". The site-v3 hero is R1, the
-  product screens, built in Blender to the creative director's fix
-  lists (`docs/reviews/site-v3-picture-review.md` and its Gemini
-  twin), then rendered by Nano Banana 3 from the scene passes (4jx).
-  The creative director (Gemini 4 Carbon, 4kc) reviews the Blender
-  render and the finals before the owner sees them.
 
 ### 4ke. Website orders use the whole team of seniors (owner, 16 Dec)
 
@@ -6324,10 +5712,6 @@ The owner's words are in
 - **Owner, test case (our own site)**: the same, except sign-up, the
   intake chat with the owner, and payment are skipped. The lead's
   written brief stands in for the chat.
-- **Lead's reading**: the website study is part of intake (step 2),
-  before any concept, not after creative direction as in the
-  client-zero run. 4ld stands: on our own site the owner sees the five
-  before pictures are paid for.
 
 ### 4ln. Show how the agents really communicate (owner, 16 Dec)
 
@@ -6350,11 +5734,6 @@ The owner's words are in
   and find a way to connect and host it there. The client asks for
   minor adjustments in the chat; the agent fixes them. When the final
   version is agreed we deploy it live: we do not only hand over files.
-- **Lead's reading**: the client's pick is binding (it chooses the
-  design), not advisory; the creative director still gates which
-  pictures reach the client. Payment gates the build, not the start
-  of the job. 4lm and 4lo must hold in code (4lc): each step is a
-  gate that refuses a skip, with a test.
 
 ### 4lp. Every council member carries the full website knowledge (owner, 16 Dec)
 
@@ -6479,18 +5858,6 @@ The owner's words are in
   with no brand is refused unless the site survey itself found no
   logo on the site.
 
-### 4ly. The creative director runs on Google's strongest model (owner, 16 Dec)
-
-- **Owner**: the creative director cannot be on Sonnet; it must run
-  on Google's strongest Gemini model, because it checks visually.
-- **Decided by the lead**: the creative director's runtime model is
-  `gemini-4-carbon` (the strongest Gemini model per
-  `skills/gemini/platform-map.md`, read 16 Dec), called through the
-  Google relay and metered, with the same lean prompt, pack search
-  and step tools as any agent. In the council its seat is the Gemini
-  member. No Haiku seat on client work (4db). A test fails when the
-  runtime file names another model for the role.
-
 ### 4lz. "Do you have a website?" is the first question (owner, 16 Dec)
 
 - **Owner**: whether the client has a website is asked at the start
@@ -6566,14 +5933,6 @@ The owner's words are in
   domain's name servers); a provider with no guide yet gets one made
   for it from that provider's own help pages, checked before it is
   sent, and kept for the next client. No generic guide is sent.
-
-### 4mc. Two more dollars for the council's own-site run (owner, 16 Dec)
-
-- **Owner**: approved USD 2.00 more for the council to run our own
-  site again, after the first run gave two concepts with one idea.
-- **Decided by the lead**: the unit's live cap becomes 4.50 (2.17
-  spent). The rerun waits for the distinctness gate to land in code;
-  the invented client's rerun uses what is left.
 
 ### 4md. No spending caps until the work is done (owner, 16 Dec)
 
@@ -6697,21 +6056,6 @@ The owner's words are in
   is made by Claude Opus, not Gemini. Claude Sonnet still writes it.
   The Arabic seats are read from org/runtime.json; no Gemini call is
   made for Arabic.
-
-- **4mo** (2026-12-17) Owner: "gemini only role is the creative
-  director." A Gemini model is called only for the creative director's
-  seat (its own work, its council seat, its reviews and gates). No
-  other role calls Gemini, for text, checks, transcription, watching
-  or listening; they use Claude or a non-Gemini service. Google's
-  picture and film generators are tools, not roles; Arabic never goes
-  to any Google model (4mn).
-
-- **4mp** (2026-12-17) Owner: "and if google neon helps with seo
-  better than sonnet then we can use it there". The one possible
-  exception to 4mo: the SEO specialist may use Gemini Neon only if a
-  blind comparison on real SEO tasks shows Neon better than Sonnet,
-  filed in the repository; until then it stays on Claude. Arabic SEO
-  work never goes to Gemini (4mn).
 
 - **4mq** (2026-12-17) Owner: "Do the runs only when you are 100%
   sure there wont be any interruptions. This is a rule". No paid run
@@ -6970,26 +6314,9 @@ The owner's words are in
   I'm lost ... there should be a help guide, like help widget, so
   people can raise a complaint or something." Meaning, with the
   lead's technical calls:
-  - Order of paths at the hosting step: the provider's grant or
-    delegate invite (4lo above), then the picture guide (4ne, 4nf),
-    then, when the client says they are stuck or asks for it, the
-    assisted path: the client gives their provider login and the
-    agent signs in through a real browser and does the steps itself.
-    This amends "the client never pastes a password" for this one
-    path only.
-  - The login is never typed into the chat. It goes through a
-    one-time secure form, is stored encrypted, is readable only by
-    the hosting tool, never reaches a model prompt, a log or a
-    screenshot, and is deleted when the job is checked live or after
-    24 hours, whichever is first. A sign-in code (2FA) is asked of
-    the client live and not kept. The agent touches only the domain
-    and hosting pages it needs; every action is logged with a masked
-    screenshot, and the client is told what was done and advised to
-    change the password afterwards.
   - A help widget on every client page: "I'm stuck" and "raise a
     complaint", each opening a ticket on the job with the page, the
-    step and the client's words; a stuck ticket at the hosting step
-    offers the assisted path; a complaint follows the complaint rules
+    step and the client's words; a complaint follows the complaint rules
     already in the ledger.
 
 - **4nq** (2026-12-17) Owner, on UGC under 4no: "for ugc the client
@@ -7924,8 +7251,7 @@ The owner's words are in
   conversion binds our app and every in-app preview frame; a client's
   own site keeps the palette of the concept the client chose, but
   never flat template cards. 08080A is the deepest void; the brand
-  inks sit above it. Photographs from free libraries are allowed only
-  if editorial, licence-clear and free of the 4se stock cliches.
+  inks sit above it.
 - **4sg** (2026-12-20) Owner: "these guidelines i am sharing are not
   for the sub sessions only. they are for the repo code. my agents
   need to follow the guidelines fully." and "we always generate
@@ -8097,8 +7423,7 @@ The owner's words are in
   app is what lives on our website. the rest are directed to contact
   page for demo booking or any inquiry". Rule: MubinFlow - Marketing
   is the only product a visitor uses on our site (sign up and order
-  there once it launches; until launch its Start opens Contact with
-  Marketing preselected). Every other product (Insurance Brokers and
+  there once it launches). Every other product (Insurance Brokers and
   the six coming) is a tailored system sold to companies in its
   sector: its page and card offer no sign-up, price or self-serve
   start, only Contact for a demo booking or an inquiry, with the
