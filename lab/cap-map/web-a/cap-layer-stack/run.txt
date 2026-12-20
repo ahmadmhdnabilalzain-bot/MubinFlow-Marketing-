@@ -1,0 +1,19 @@
+cap-layer-stack live proof, 20 December 2026 (LEDGER 4vy)
+Real stack, headless Chromium, software WebGL2. No fal, no model call, no spend. Nothing judged (4tr).
+The base is a dusk street scene drawn in the page (a stand-in for a photograph; fal was not used: its pre-make gate, 4tn, asks for answers to the UI guideline files, which a layer proof does not need).
+
+The photo with three layers over it, bottom to top, 1280 x 720:
+  photo   image, cover (the base)
+  glow    solid #ff7a1a, screen, 0.85, masked by a soft spot
+  haze    text DUBAI / دبي, screen, two-pass blur radius 28
+  crisp   text DUBAI / دبي, normal, 0.95
+The blur is the built-in two-pass effect (ping-pong buffers).
+
+source (photo alone):   source.png        215661 bytes
+stack on WebGL2:        stack.png         495975 bytes, mode webgl, 11 passes, 563 ms for two frames
+stack without WebGL:    stack-still.png   351238 bytes, mode still
+  reason: WebGL2 is not available; effects are not drawn in a still
+
+mean channel difference from the source: WebGL2 16.80 of 255, still 14.93 of 255
+frame differs from the source: yes
+still fallback differs from the source: yes
