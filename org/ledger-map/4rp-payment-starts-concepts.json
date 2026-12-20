@@ -1,0 +1,15 @@
+[
+  {
+    "id": "4rp",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/signup/tests/pay-first.test.ts",
+      "packages/worker-service/tests/website-order.test.ts",
+      "packages/signup/src/callback.ts",
+      "lab/w-q-pay-first/planted-faults.txt",
+      "docs/verification/pay-first-run.txt"
+    ],
+    "fix": "Host glue: hand onPaid to the worker orderNow in the app"
+  }
+]

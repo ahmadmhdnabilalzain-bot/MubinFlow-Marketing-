@@ -97,14 +97,6 @@ export default async function Checkout({ params, searchParams }: {
             {num(locale, l.quantity)} × {aed(l.unitFils)}
           </td>
           <td className="text-end" dir="ltr">{aed(l.netFils)}</td></tr>)}
-        {order.vat.rateBp > 0 ? <>
-          <tr className="border-t border-line"><td colSpan={2}>
-            {t("net")}</td><td className="text-end" dir="ltr">
-            {aed(order.netFils)}</td></tr>
-          <tr><td colSpan={2}>
-            {t("vat", { rate: num(locale, order.vat.rateBp / 100) })}</td>
-          <td className="text-end" dir="ltr" data-testid="vat">
-            {aed(order.vat.amountFils)}</td></tr></> : null}
         <tr className="border-t border-line font-semibold">
           <td colSpan={2}>{t("total")}</td>
           <td className="text-end" dir="ltr" data-testid="gross">

@@ -16,7 +16,6 @@ import { buildOrder, studyOrder } from "./order";
 import { marketingPayAsk } from "./pay-ask";
 import { dayPeriod, periodOfChoice, type PeriodChoice } from "./period";
 import { MARKETING_PRICE_TABLE, type PriceTable } from "./prices";
-import { taxOn } from "./money";
 import type { PayPort } from "./pay";
 import { refuse, type R } from "./result";
 import type { Text } from "./terms";
@@ -96,12 +95,11 @@ export function createFlow(d: FlowDeps) {
       paymentsOn: d.paymentsOn?.() ?? true,
       prices: d.prices ?? MARKETING_PRICE_TABLE });
     if (!ask.ok) return ask;
-    const vat = taxOn(ask.netFils, d.vatBp);
     const priced: Order = { ...o, lines: [{ kind: "service",
       description: `Your ${o.service}, full price`, quantity: 1,
       unitFils: ask.netFils, netFils: ask.netFils }],
-    netFils: ask.netFils, vat: { rateBp: d.vatBp, amountFils: vat },
-    grossFils: ask.netFils + vat };
+    netFils: ask.netFils, vat: { rateBp: 0, amountFils: 0 },
+    grossFils: ask.netFils };
     return { ok: true, order: { ...priced,
       creditFils: Math.min(o.creditFils, priced.grossFils) } };
   }
@@ -167,7 +165,7 @@ export function createFlow(d: FlowDeps) {
       const id = `${client}-${STUDY}`;
       const had = await d.book.order(client, id);
       if (had) return { ok: true, order: had };
-      const order: Order = { ...studyOrder(fee, d.vatBp), id, client,
+      const order: Order = { ...studyOrder(fee, 0), id, client,
         period: dayPeriod(today()), creditFils: 0,
         state: "awaiting-payment",
         notices: [], createdAt: d.now().toISOString() };
@@ -198,7 +196,7 @@ export function createFlow(d: FlowDeps) {
       const services = t && await d.tiers.prices(client,
         marketingPeriodKey(period), t);
       const draft = t && services
-        && buildOrder({ ...t, services }, d.vatBp, period.days);
+        && buildOrder({ ...t, services }, 0, period.days);
       if (!draft) return refuse("bad-tier",
         "That tier cannot be ordered.");
       const id = marketingPeriodOrderId(client, period);
@@ -255,10 +253,7 @@ export function createFlow(d: FlowDeps) {
           ? [{ description: `${p.tier} ${p.period.start}, after the credit `
             + "for the study fee", quantity: 1, unit: due }]
           : [...p.lines.map((l) => ({ description: l.description,
-            quantity: l.quantity, unit: l.unitFils })),
-          ...(p.vat.rateBp > 0 ? [{
-            description: `VAT ${p.vat.rateBp / 100}%`, quantity: 1,
-            unit: p.vat.amountFils }] : [])] });
+            quantity: l.quantity, unit: l.unitFils }))] });
       if (!r.ok) return r;
       await d.book.saveOrder({ ...p, session: r.session,
         state: "awaiting-payment" });

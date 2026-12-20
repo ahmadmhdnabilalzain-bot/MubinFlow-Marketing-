@@ -16,7 +16,7 @@ import { makeProblems } from './lib/make-rules.mjs';
 import { confirmReadBack, factsOf, readBack } from './lib/read-back.mjs';
 import { stateOf, websiteOrderPort } from './lib/website-order-port.mjs';
 import {
-  askProblems, CONCEPT_STEPS, mustAskPayment, payHolds,
+  askProblems, CONCEPT_STEPS, mustAskPayment, payHolds, paymentOwed,
 } from './lib/pay-first.mjs';
 import { openOrder } from './lib/make-testkit.mjs';
 
@@ -50,6 +50,7 @@ test('4re: no concept work starts on an unpaid order', async () => {
   const file = openOrder(fs.mkdtempSync(path.join(dir, 'a-')), {},
     { unpaid: true });
   assert.equal(read(file).payments.length, 0);
+  assert.equal(paymentOwed(read(file)), true);
   // each concept entry point, in process
   const want = CONCEPT_STEPS.flatMap((s) => [`hold:${s}`, `record:${s}`,
     `port:${s}`]);
@@ -115,7 +116,7 @@ test('4re planted: an entry point without the pay hold is caught', () => {
   const src = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   const guards = { 'tools/lib/order-holds.mjs': /payHolds\(order, step\)/,
     'tools/visual-flow.mjs': /payHolds\(order, rec\.artifact\)/,
-    'tools/lib/website-order-port.mjs': /payHolds\(o, step\)/ };
+    'tools/lib/website-steps.mjs': /payHolds\(order, step\)/ };
   const missing = (read) => Object.entries(guards).filter(([f, re]) =>
     !re.test(read(f))).map(([f]) => f);
   assert.deepEqual(missing(src), []);

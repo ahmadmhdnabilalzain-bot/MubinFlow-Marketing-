@@ -580,8 +580,6 @@
     },
     "money": {
       "each": "{n} at {price} each",
-      "net": "Before VAT",
-      "vat": "VAT",
       "credit": "Study fee already paid",
       "total": "Total",
       "seoNote": "SEO: Ranking in",
@@ -919,8 +917,6 @@
       "paid": "Paid. Your work has opened.",
       "invoices": "Invoices",
       "total": "Total (AED)",
-      "vat": "VAT {rate}%",
-      "net": "Net (AED)",
       "held": "Work that spends is on hold until this package is paid.",
       "start": "The day your plan starts",
       "days": "How many days it runs",

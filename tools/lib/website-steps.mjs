@@ -54,11 +54,11 @@ export async function runBound(step, ctx) {
     `no flow function is bound to ${step}`);
   const order = readJson(file);
   if (filed(order, step)) return { ok: true, note: `${step} already filed` };
+  const may = allowance(order, step);
+  if (!may.ok) return fail('not-connected', may.reason);
   const at = stateOf(order).step;
   if (at !== step) return fail('failed',
     `${step} is out of sequence: the order stands at ${at}`);
-  const may = allowance(order, step);
-  if (!may.ok) return fail('not-connected', may.reason);
   const make = makers[step];
   if (!make) return fail('not-connected',
     `no maker is connected for ${step}`);

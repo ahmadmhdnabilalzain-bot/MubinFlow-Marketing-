@@ -118,3 +118,15 @@ export async function orderJobs(e: JobEnv, row: JobRow, client: string,
   }
   return out;
 }
+
+/** LEDGER 4rp: one order, taken forward as far as it goes right now.
+ * A verified payment calls this at once, so the concept run does not
+ * wait for the next tick or for a person. */
+export async function orderNow(e: JobEnv, row: JobRow, client: string,
+  order: string, at: string, zone: string): Promise<JobRan[]> {
+  const out: JobRan[] = [];
+  if (e.ports.websiteOrders) {
+    await one(e, row, client, order, at, zone, out);
+  }
+  return out;
+}

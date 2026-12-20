@@ -106,3 +106,43 @@ describe("4qx: paid only by the signed event", () => {
       .toBe("awaiting-payment");
   });
 });
+
+describe("4rp: a verified payment starts the concept run at once", () => {
+  it("calls onPaid once, for the signed paid event only", async () => {
+    const w = world({ prices: PRICES });
+    const { client, order } = await signedUp(w, "website");
+    w.brief.confirmed = true;
+    await pay(w, client, order.id);
+    const o = (await w.book.order(client, order.id))!;
+    const started: string[] = [];
+    const deps = { book: w.book, pay: w.pay.port, supplier: w.supplier,
+      now: w.now, onPaid: async (x: { id: string }) => {
+        started.push(x.id); } };
+    const ev = (kind: "paid" | "failed", id: string) => w.pay.call({ id,
+      kind, session: o.session!, client, period: o.id, amount: 250_000,
+      currency: "AED" });
+    const forged = ev("paid", "evt-1");
+    await handleCallback(deps, forged.body, "0".repeat(64));
+    expect(started).toEqual([]);
+    const ok = ev("paid", "evt-1");
+    await handleCallback(deps, ok.body, ok.signature);
+    expect(started).toEqual([order.id]);
+    await handleCallback(deps, ok.body, ok.signature); // a repeat
+    expect(started).toEqual([order.id]);
+  });
+  it("is not called for a failed payment", async () => {
+    const w = world({ prices: PRICES });
+    const { client, order } = await signedUp(w, "website");
+    w.brief.confirmed = true;
+    await pay(w, client, order.id);
+    const o = (await w.book.order(client, order.id))!;
+    const started: string[] = [];
+    const bad = w.pay.call({ id: "evt-f", kind: "failed",
+      session: o.session!, client, period: o.id, amount: 250_000,
+      currency: "AED" });
+    await handleCallback({ book: w.book, pay: w.pay.port,
+      supplier: w.supplier, now: w.now, onPaid: async (x) => {
+        started.push(x.id); } }, bad.body, bad.signature);
+    expect(started).toEqual([]);
+  });
+});

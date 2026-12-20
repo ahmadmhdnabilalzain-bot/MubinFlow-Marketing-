@@ -29,9 +29,9 @@ describe("what a change request is", () => {
       expect(classifyChange(t).kind).toBe("concept");
     }
     expect(classifyChange("Can you make me a logo?")).toEqual({
-      kind: "service", service: "logo-identity" });
+      kind: "service", service: "logo" });
     expect(classifyChange("Add Instagram posts")).toEqual({
-      kind: "service", service: "organic-social" });
+      kind: "service", service: "social-content" });
     for (const t of ["My phone number changed", "رقم الهاتف تغيّر",
       "Opening hours are now 9 to 6"]) {
       expect(classifyChange(t).kind).toBe("fact");

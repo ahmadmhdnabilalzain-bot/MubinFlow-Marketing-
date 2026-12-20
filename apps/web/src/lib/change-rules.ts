@@ -8,10 +8,12 @@ export type ChangeKind = "concept" | "service" | "fact" | "ordinary";
 
 /** Where each other service's own chat is (a placeholder until the
  * service-link map exists). */
-export const SERVICE_CHAT_LINKS: Record<string, string> = {
-  "logo-identity": "/client/chat?service=logo-identity",
-  "organic-social": "/client/chat?service=organic-social",
-};
+export const SERVICE_IDS = ["website", "logo", "social-content",
+  "seo-geo", "social-campaigns"] as const;
+export type ServiceId = (typeof SERVICE_IDS)[number];
+export const SERVICE_CHAT_LINKS: Record<ServiceId, string> =
+  Object.fromEntries(SERVICE_IDS.map((s) =>
+    [s, `/client/chat?service=${s}`])) as Record<ServiceId, string>;
 
 const re = (...parts: string[]) => new RegExp(parts.join("|"), "iu");
 const V = "(?:chang|switch|replac|swap|redo|different|another|new)\\w*";
@@ -22,6 +24,12 @@ const CONCEPT = re(`${V}[^.]{0,40}${N}`, `${N}[^.]{0,40}${V}`,
 const LOGO = re("\\blogo\\b", "شعار", "لوجو");
 const SOCIAL = re("\\b(?:social|instagram|facebook|tiktok|snapchat)\\b",
   "\\b(?:reels?|posts?)\\b", "منشورات|انستغرام|إنستغرام|سوشيال");
+const CAMPAIGN = re("\\b(?:ads?|advert\\w*|campaigns?|boost\\w*|"
+  + "sponsored)\\b", "إعلان|إعلانات|حملة|حملات|ترويج");
+const SEO = re("\\b(?:seo|geo|keywords?|search (?:ranking|engine|"
+  + "visibility)|google ranking)\\b", "تحسين محركات البحث|كلمات مفتاحية");
+const WEBSITE = re("\\b(?:website|web site|landing page)\\b",
+  "موقع إلكتروني|موقع ويب");
 const FACT = re("\\b(?:phone|mobile|address|prices?|hours|staff|email)\\b",
   "رقم (?:الهاتف|الجوال)|هاتف|عنوان|الأسعار|سعر|ساعات|الموظف");
 /** The words of a request to start another service. */
@@ -35,15 +43,17 @@ const FIXES = re("\\b(?:is|are|now|new|wrong|correct|update|moved|"
   + "changed|from)\\b", "تغيّ?ر|الجديد|أصبح|خطأ|صحّ?حوا");
 
 /** Which kind of change these words ask for. */
-export function classifyChange(words: string):
-{ kind: ChangeKind; service?: string } {
+export function classifyChange(words: string, current: ServiceId =
+  "website"): { kind: ChangeKind; service?: ServiceId } {
   if (CONCEPT.test(words)) return { kind: "concept" };
   const look = LOOK.test(words);
   if (!look && WANTS.test(words)) {
-    if (LOGO.test(words)) return { kind: "service",
-      service: "logo-identity" };
-    if (SOCIAL.test(words)) return { kind: "service",
-      service: "organic-social" };
+    // another service's work is never taken inside this order (4rk)
+    const other = ([["logo", LOGO], ["social-campaigns", CAMPAIGN],
+      ["seo-geo", SEO], ["social-content", SOCIAL],
+      ["website", WEBSITE]] as [ServiceId, RegExp][])
+      .find(([id, rx]) => id !== current && rx.test(words));
+    if (other) return { kind: "service", service: other[0] };
   }
   return FACT.test(words) && FIXES.test(words) && !look
     ? { kind: "fact" } : { kind: "ordinary" };
