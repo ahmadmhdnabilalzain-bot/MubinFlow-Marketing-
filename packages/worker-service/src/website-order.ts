@@ -32,6 +32,10 @@ const tell = (e: JobEnv, client: string, key: string, at: string,
 async function announce(e: JobEnv, client: string, order: string,
   st: OrderState, at: string) {
   const key = `order/${order}/${st.step}`;
+  if (st.until !== undefined) {
+    await tell(e, client, key, at, "stage", say.locking(st.until));
+    return;
+  }
   if (isClientStep(st.step)) {
     const by = dateAfter(at, 1 + daysFor(stretch(st.ahead ?? [])));
     await tell(e, client, key, at, "stage", say.needsYou(st.step, by));
@@ -91,6 +95,12 @@ async function one(e: JobEnv, row: JobRow, client: string, order: string,
     if (rec === undefined || rec.step !== st.step) {
       await announce(e, client, order, st, at);
       rec = { step: st.step, since: at, level: 0, parked: false };
+    }
+    if (st.until !== undefined) {
+      await e.records.put("website-order", rk, rec);
+      out.push({ job: `website-order:${order}`, slot: st.step,
+        state: "waiting-time" });
+      return;
     }
     if (isClientStep(st.step)) {
       const s = await wait(e, client, order, rec, at);

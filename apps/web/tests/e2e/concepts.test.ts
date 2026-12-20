@@ -20,6 +20,20 @@ beforeAll(async () => {
 }, 240_000);
 afterAll(async () => { await browser?.close(); app?.stop(); });
 
+describe("another service's chat link", () => {
+  it("says plainly that a service not open to order is not open",
+    async () => {
+      const ctx = await browser.newContext();
+      const p = await ctx.newPage();
+      await signInAs(p, app.url, "owner");
+      await p.goto(`${app.url}/client/chat?service=logo-identity`);
+      await p.waitForSelector('[data-testid="service-soon"]',
+        { timeout: 90_000 });
+      expect(await p.locator("h1").innerText()).toBe("Logo and identity");
+      await ctx.close();
+    }, 120_000);
+});
+
 describe("the pick screen, through the page", () => {
   it("none of these: asked once, then waits and hides the path",
     async () => {

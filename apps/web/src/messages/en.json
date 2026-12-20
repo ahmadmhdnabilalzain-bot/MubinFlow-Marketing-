@@ -1377,5 +1377,9 @@
       "goSignIn": "Sign in",
       "choose": "Choose a person"
     }
+  },
+  "appServiceChat": {
+    "soonTitle": "Not open to order yet",
+    "soon": "{name} is not open to order yet. We will tell you when it is."
   }
 }
