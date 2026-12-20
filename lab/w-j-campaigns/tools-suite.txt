@@ -1,12 +1,16 @@
-Tools suite 2026-12-20T10:30:20Z, round 6 (media route)
-$ node --test tools/*.test.mjs
-# tests 4497
-# pass 4492
-# fail 4
-Failing: 4. Two of them (4px order-context, the knowledge pool copies) concern files this unit does not touch: 4px names tools/lib/gen-loop-chat.mjs (keen's), fixed by merging keen 0880ffc60 (re-run: order-context passes); the knowledge pool test lists pool/ copies from keen and fails with no pool file changed on this branch (git diff against keen: empty for pool).
-
-Failing in this run:
-4ja: every never-list item reaches the web agent file
-4px: every file that asks Claude is an order call site that builds its input from the order context, or says w
-the Arabic rule is in the role notes and the playbook
+Tools suite 2026-12-20T11:11:58Z, W-J3 (split, files door, scheduling in the content service, ads journeys parked)
+$ node --test tools/*.test.mjs   (before merging keen 01e35ad6f and regenerating the rules register)
+# tests 4799
+# pass 4795
+# fail 3
+Failing there: 3.
+every file with a rule line has a row, and every row is true
 the real map, index and copies are current and sound
+the sweep files are current
+
+Then: merged keen 01e35ad6f; ran node tools/rules-register.mjs build (the register's two sweep files list this branch's new test file and files); re-ran:
+$ node --test tools/rules-register-sweep.test.mjs tools/rules-register.test.mjs tools/parked-journeys.test.mjs tools/rival-gaps.test.mjs
+# pass 46
+# fail 0
+The knowledge pool test (the real map, index and copies) fails on keen's own tip too: pool/ copies, no pool file changed here.
+host-prod walk test times out on keen's own tip too.

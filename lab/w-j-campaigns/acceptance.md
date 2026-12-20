@@ -142,31 +142,57 @@ Round 6 (the lead's order: media attach and upload first):
   the host tests with a files door, live-run-ports.txt (one upload for two
   posts, storage sent no key).
 
+Round 7 (W-J3, the lead's order after LEDGER 4un, 4uo):
+
+- **Files source plugged in**: `socialFiles(base)` (host-prod) reads
+  `<MARKETING_SOCIAL_DIR>/pieces/<client>/<order>/<name>`, the folder the
+  social content order writes its pictures to (tools/lib/social-order-
+  seams.mjs), by the file's own name only: a path, `..` or an unknown file
+  is never read. The host test sends a piece whose file is read from that
+  folder (one upload, 32 bytes, one post). W-SOCPROD's branch is not on
+  origin yet; I read the current layout and told it what I read.
+- **Split**: `schedule-order.ts` is 212 lines; the shared types and
+  helpers are in `schedule-core.ts` (99), the campaign, monitor and report
+  in `schedule-campaign.ts` (78, parked with the ads service), the send in
+  `schedule-send.ts` (87).
+- **Scheduling is part of the content service** (4ul, 4un): the order has
+  the content order's id; `openScheduling` is called by the social
+  machine when the content order is paid; the scheduling order closes
+  with the content order (`config` reads the social record); the
+  separate `paid-social` machine and my watch are removed (the social
+  watch already carries the reminders and the close). `org/packages.json`
+  names the service `social-content-scheduling`; the rival rows' `unit`
+  says which service each belongs to.
+- **Journeys**: the ads (`paid-social`) journeys are parked with their
+  ledger ids in the title (`PARKED (LEDGER 4un, 4uo)`), shown in every
+  run as skipped-with-reason; `tools/parked-journeys.test.mjs` fails on
+  any skip without ledger ids that exist, and has a planted fault.
+  CAM-08, CAM-10, CAM-11, CAM-12 are parked with them, as ordered.
+  Journeys run: 21 pass, 4 parked (social-campaigns, social-content,
+  order-steps).
+
 ## Open gaps (so: not done)
 
-1. **No real source of files on the host.** `scheduleWiringOf` takes a
-   `files` door as a seam; nothing on the host reads the social order's
-   files (the social order's own doors are not built on the host), so a
-   piece with files is held there ("media") until one is.
-2. **The paid machine's order record is written with defaults** (platforms,
-   30 days, no campaign) and no screen calls `approveCampaign`.
-3. **CAM-10, CAM-08, CAM-11, CAM-12 are not done** (preview mail, delivery
-   message and `postPiece`, pieces in the store, `decideRevision`).
-4. **TikTok and YouTube label names are unverified**; TikTok's creator-info
-   answer is read by the shape the pack describes, not by a live call;
-   YouTube's title and thumbnail, Instagram Story and Reel options and
-   carousel handling are not sent.
-5. **Zernio ads paths are assumed.**
-6. **Nothing real was posted, uploaded or spent**; `live` is off by default
-   (a POST and a PUT to storage go through the same guard).
-7. **Rival gaps:** 142 rows: 0 closed, 107 building, 29 open, 6 exceptions
-   (judging held, 4sm).
-8. **Report is per period, not per month** (4nr).
-9. tsc errors: only `packages/runner/src/runner.ts(192)` (from keen) in the
-   packages that import it; `tsc -p tsconfig.node.json` in worker-service
-   also fails on `tests/silence.test.ts:115`; four host-prod tests fail on
-   keen too.
-10. `schedule-order.ts` is over 400 lines (guide: about 300); a split is
-    due.
+1. **Platforms are defaults** (Instagram, Facebook) until the content
+   intake names the client's own; no field carries them yet.
+2. **No screen calls `approveCampaign`** and the ads code (campaign,
+   monitor, report, the proposal) is parked: no form, no machine.
+3. **Replies to comments and DMs** are the ads service's (4uo): not built.
+4. **TikTok and YouTube label field names are unverified** against
+   Zernio's live reference; TikTok's creator-info is read as the pack
+   describes. YouTube title and thumbnail, Instagram Story and Reel
+   options (4ul: every piece also as a story) are not sent.
+5. **W-SOCPROD's store is not on origin**: if it moves the files or the
+   record, the door must follow.
+6. **Zernio ads paths are assumed.**
+7. **Nothing real was posted, uploaded or spent**; `live` is off by
+   default, and the guard covers POST, PUT and every write.
+8. **Rival gaps:** 142 rows: 0 closed, 107 building, 29 open, 6
+   exceptions (judging held, 4sm); the scheduling rows should move to
+   `org/rival-gaps/social-content.json` (not my file).
+9. **Report is per period, not per month** (4nr).
+10. host-prod: 5 tests fail, all on keen's own tip too (order-machines x2,
+    order-watch, search-doors, walk); tsc errors are in other packages
+    (intake-reader, runner), none in this unit's files.
 11. No code checker or door trace was run: nothing here is a screen, page
     or picture (4ss).
