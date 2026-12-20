@@ -1,7 +1,11 @@
 // Compares the SDK with a route table: every route must be in the
 // generated table (same method, path, body, query, statuses) and have
 // an SDK function; every SDK function must serve a route.
-import type { RouteLike } from "./table-source";
+export type RouteLike = {
+  id: string; method: string; path: string; auth: string;
+  body?: unknown; query?: readonly string[];
+  statuses: readonly number[];
+};
 
 export type Drift = { kind: "missing-from-table" | "stale-in-table"
   | "changed" | "no-function" | "orphan-function"; id: string;
