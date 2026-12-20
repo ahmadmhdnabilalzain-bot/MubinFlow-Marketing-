@@ -1,6 +1,6 @@
 # Live run, 2026-12-17: the Interactions route and the alias
 
-`live.mjs` makes one nano-banana-3 still life (1K, no people, no text)
+The removed `live.mjs` made one nano-banana-3 still life (1K, no people, no text)
 through `gatedFetch` in job INT-meter-ix (cap USD 2), first on
 `/v1beta/interactions`, then on `:generateContent`. `usage.jsonl` is the
 job's whole log, nothing removed.
