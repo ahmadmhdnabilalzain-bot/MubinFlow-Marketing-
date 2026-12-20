@@ -1,0 +1,156 @@
+{
+  "fog": {
+    "off": [
+      128,
+      128,
+      128
+    ],
+    "on": [
+      164,
+      154,
+      144
+    ],
+    "cpuReference": [
+      164,
+      154,
+      144
+    ],
+    "amount": 0.38000006885224
+  },
+  "shafts": {
+    "off": {
+      "plan": {
+        "rays": false,
+        "dropped": []
+      },
+      "all": 203.97291666666666,
+      "nearSun": 210.66666666666666,
+      "corner": 210.66666666666666
+    },
+    "on": {
+      "plan": {
+        "rays": true,
+        "dropped": []
+      },
+      "all": 218.67496744791666,
+      "nearSun": 234.75291666666666,
+      "corner": 218.44213333333335
+    },
+    "addedNearSun": 24.086250000000007,
+    "addedCorner": 7.775466666666688
+  },
+  "shaftsWall": {
+    "off": {
+      "plan": {
+        "rays": false,
+        "dropped": []
+      },
+      "all": 52.12473958333333,
+      "nearSun": 53.333333333333336,
+      "corner": 53.333333333333336
+    },
+    "on": {
+      "plan": {
+        "rays": true,
+        "dropped": []
+      },
+      "all": 52.12473958333333,
+      "nearSun": 53.333333333333336,
+      "corner": 53.333333333333336
+    }
+  },
+  "shaftsPhone": {
+    "off": {
+      "plan": {
+        "rays": false,
+        "dropped": []
+      },
+      "all": 203.97291666666666,
+      "nearSun": 210.66666666666666,
+      "corner": 210.66666666666666
+    },
+    "on": {
+      "plan": {
+        "rays": false,
+        "dropped": [
+          "rays"
+        ]
+      },
+      "all": 203.97291666666666,
+      "nearSun": 210.66666666666666,
+      "corner": 210.66666666666666
+    }
+  },
+  "ribbons": {
+    "coverageA": 16893,
+    "coverageB": 18077,
+    "hashA": 3106545847,
+    "hashB": 3860635241,
+    "t0": 0,
+    "t1": 3,
+    "count": 5
+  },
+  "ribbonsStill": {
+    "coverageA": 16893,
+    "coverageB": 16893,
+    "hashA": 3106545847,
+    "hashB": 3106545847,
+    "t0": 0,
+    "t1": 0,
+    "count": 5
+  },
+  "ribbonsPhone": {
+    "coverageA": 12318,
+    "coverageB": 12524,
+    "hashA": 2020365243,
+    "hashB": 4090711663,
+    "t0": 0,
+    "t1": 3,
+    "count": 3
+  },
+  "renders": {
+    "fogOnly": 1,
+    "withRays": 1,
+    "all": 1,
+    "frames": 2
+  },
+  "tiers": {
+    "full": {
+      "plan": {
+        "tier": "full",
+        "rays": 40,
+        "ribbons": 6,
+        "segments": 96,
+        "dropped": []
+      },
+      "report": {
+        "tier": "full",
+        "frames": 40,
+        "meanMs": 8.923,
+        "medianMs": 8.4,
+        "p95Ms": 12.3,
+        "maxMs": 12.4
+      }
+    },
+    "phone": {
+      "plan": {
+        "tier": "phone",
+        "rays": null,
+        "ribbons": 3,
+        "segments": 40,
+        "dropped": [
+          "rays"
+        ]
+      },
+      "report": {
+        "tier": "phone",
+        "frames": 40,
+        "meanMs": 5.673,
+        "medianMs": 5.2,
+        "p95Ms": 10.7,
+        "maxMs": 10.9
+      }
+    },
+    "note": "software GL (SwiftShader), 480x300, GPU waited each frame"
+  }
+}

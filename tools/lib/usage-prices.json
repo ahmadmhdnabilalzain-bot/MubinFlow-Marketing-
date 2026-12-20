@@ -212,6 +212,12 @@
    "readAt": "2026-12-18",
    "source": "https://fal.ai/models/alibaba/happy-wan/text-to-video"
   },
+  "fal/fal-ai/elevenlabs/dubbing": {
+   "micros": 10000,
+   "unit": "second of film",
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/fal-ai/elevenlabs/dubbing"
+  },
   "fal/fal-ai/elevenlabs/speech-to-text/scribe-v2": {
    "micros": 134,
    "unit": "second",
@@ -220,6 +226,12 @@
     "https://fal.ai/models/fal-ai/elevenlabs/speech-to-text/scrib",
     "e-v2"
    ]
+  },
+  "fal/fal-ai/elevenlabs/tts/eleven-v3": {
+   "micros": 100,
+   "unit": "character",
+   "readAt": "2026-12-18",
+   "source": "https://fal.ai/models/fal-ai/elevenlabs/tts/eleven-v3"
   },
   "fal/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d": {
    "micros": 375000,

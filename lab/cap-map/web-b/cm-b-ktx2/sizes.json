@@ -1,0 +1,61 @@
+{
+  "toktx": true,
+  "architectural-block-webp-desktop": {
+    "fileBytes": 374916,
+    "textureBytes": 5592405,
+    "steps": [
+      "dedup, instance repeats, prune, weld",
+      "textures: webp, at most 2048px",
+      "geometry: meshopt"
+    ]
+  },
+  "architectural-block-webp-phone": {
+    "fileBytes": 374916,
+    "textureBytes": 5592405,
+    "steps": [
+      "dedup, instance repeats, prune, weld",
+      "textures: webp, at most 1024px",
+      "geometry: meshopt"
+    ]
+  },
+  "architectural-block-ktx2-desktop": {
+    "fileBytes": 147832,
+    "textureBytes": 1398101,
+    "steps": [
+      "dedup, instance repeats, prune, weld",
+      "ktx2 concrete-grain: colour, etc1s, 1024x1024, 1046.9 KB -> 138.3 KB",
+      "textures: ktx2, at most 2048px",
+      "geometry: meshopt"
+    ]
+  },
+  "architectural-block-ktx2-phone": {
+    "fileBytes": 147832,
+    "textureBytes": 1398101,
+    "steps": [
+      "dedup, instance repeats, prune, weld",
+      "ktx2 concrete-grain: colour, etc1s, 1024x1024, 1046.9 KB -> 138.3 KB",
+      "textures: ktx2, at most 1024px",
+      "geometry: meshopt"
+    ]
+  },
+  "ktx2-run": {
+    "asked": true,
+    "textures": [
+      {
+        "name": "concrete-grain",
+        "kind": "colour",
+        "mode": "etc1s",
+        "srgb": true,
+        "width": 1024,
+        "height": 1024,
+        "fromBytes": 1071999,
+        "toBytes": 141662
+      }
+    ],
+    "encoder": {
+      "available": true,
+      "version": "toktx v4.3.0~28",
+      "tool": "toktx"
+    }
+  }
+}

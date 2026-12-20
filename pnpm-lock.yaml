@@ -278,9 +278,15 @@ importers:
       draco3dgltf:
         specifier: 1.5.9
         version: 1.5.9
+      harfbuzzjs:
+        specifier: 1.6.4
+        version: 1.6.4
       meshoptimizer:
         specifier: 1.1.1
         version: 1.1.1
+      opentype.js:
+        specifier: 2.0.1
+        version: 2.0.1
       sharp:
         specifier: 0.35.6
         version: 0.35.6(@types/node@22.20.7)
@@ -799,6 +805,28 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/depth-relight:
+    dependencies:
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../image-effects
+      '@payroll/marketing-media-gen':
+        specifier: workspace:*
+        version: link:../media-gen
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/domain-connect:
     dependencies:
       '@payroll/contract':
@@ -879,6 +907,19 @@ importers:
       '@payroll/marketing-edit':
         specifier: workspace:*
         version: link:../edit
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/effects-stylise:
+    dependencies:
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../image-effects
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -1579,6 +1620,25 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/particle-form:
+    dependencies:
+      '@payroll/marketing-vector-kit':
+        specifier: workspace:*
+        version: link:../vector-kit
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/pay-stripe:
     dependencies:
       '@payroll/marketing':
@@ -2012,6 +2072,21 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
+
+  packages/sdf-solids:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
 
   packages/shader-extra:
     dependencies:
@@ -2466,6 +2541,22 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/text-presets:
+    dependencies:
+      '@payroll/marketing-motion-html':
+        specifier: workspace:*
+        version: link:../motion-html
+      '@payroll/marketing-site-runtime':
+        specifier: workspace:*
+        version: link:../site-runtime
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/topics:
     dependencies:
       zod:
@@ -2500,6 +2591,46 @@ importers:
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/ui-micro:
+    dependencies:
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      '@types/react':
+        specifier: 19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/ui-motion:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
       playwright-core:
         specifier: 1.63.0
         version: 1.63.0
@@ -2556,6 +2687,16 @@ importers:
       tsx:
         specifier: 4.23.15
         version: 4.23.15
+
+  packages/video-fx:
+    dependencies:
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../image-effects
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
 
   packages/video-tools:
     dependencies:

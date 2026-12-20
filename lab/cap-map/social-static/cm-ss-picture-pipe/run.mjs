@@ -12,14 +12,15 @@ import { lookPort } from
 const out = new URL("./", import.meta.url).pathname;
 const jobs = process.env.MF_JOBS_ROOT
   ?? fs.mkdtempSync(path.join(os.tmpdir(), "pipe-"));
-const job = "INT-cm-ss-picture-pipe";
+const job = process.env.MF_USAGE_JOB ?? "INT-cm-ss-picture-pipe";
 const dir = path.join(jobs, "internal", job);
 fs.mkdirSync(dir, { recursive: true });
 const log = [];
 const say = (s) => { log.push(s); console.log(s); };
 const c = characterOf({ business: "Kestrel Bakery", order: "demo-o1" });
 say(`character ${c.character.id}: ${c.character.sheet}`);
-const door = falDoor({ job, dir, capUsd: 1 });
+const door = falDoor({ job, dir, capUsd: 1,
+  planId: process.env.MF_PLAN_ID });
 const SCENES = [
   "Baker lifts a tray of golden loaves in a bright Dubai neighbourhood"
   + " bakery, waist-up, warm morning light.",

@@ -49,6 +49,14 @@ export async function openCombo(r: ServiceRecords, o: { client: string;
   id: string; orders: Partial<Record<Half, string>>; at: string }):
 Promise<{ ok: true; combo: ComboOrder } | Refusal> {
   const held = Object.values(o.orders).filter((x) => x !== undefined);
+  // keys join with "/": a client or id holding one would reach another
+  // client's records (`c/x` + `k` and `c` + `x/k` are the same key)
+  if ([o.client, o.id].some((x) => !x.trim() || x.includes("/"))) {
+    return no("bad-id", "a client and an order id are plain names");
+  }
+  if (held.some((x) => !x.trim()) || new Set(held).size !== held.length) {
+    return no("bad-order", "each service has an order of its own");
+  }
   if (held.length === 0) return no("no-order", "a combined order holds at "
     + "least one service's order");
   if (await r.get(KIND, key(o.client, o.id))) {

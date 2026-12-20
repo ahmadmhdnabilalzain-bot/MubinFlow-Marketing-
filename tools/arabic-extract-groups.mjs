@@ -52,6 +52,13 @@ export async function extract(group) {
   if (group === "social") return socialGroup();
   const mod = await import(pathToFileURL(path.join(ROOT, SOURCES[group]))
     .href);
+  return extractModule(mod);
+}
+
+/** The Words functions of a module. A function that cannot be read (it
+ * throws, or takes a destructured argument that a slot cannot fill) is
+ * listed in `skipped`, never written with "undefined" in its text. */
+export function extractModule(mod) {
   const file = { en: {}, ar: {} }; const skipped = [];
   for (const [name, fn] of Object.entries(mod)) {
     if (typeof fn !== "function") continue;
@@ -59,6 +66,7 @@ export async function extract(group) {
     const params = head.replace(/^(async\s*)?\(?|\)?$/g, "")
       .split(",").map((p) => p.trim().split(/[:=\s]/)[0]).filter(Boolean);
     try {
+      if (params.some((p) => /^[{[]/.test(p))) throw new Error("pattern");
       const w = fn(...params.map(argFor));
       if (typeof w?.en !== "string" || typeof w?.ar !== "string") {
         throw new Error("not words");
@@ -81,7 +89,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { file, skipped } = await extract(g);
     const text = `${JSON.stringify(file, null, 2)}\n`;
     if (process.argv.includes("--check")) {
-      if (!fs.existsSync(groupFile(g))
+      // a message left out of its group is never gated: that fails too
+      if (skipped.length > 0 || !fs.existsSync(groupFile(g))
         || fs.readFileSync(groupFile(g), "utf8") !== text) bad++;
     } else fs.writeFileSync(groupFile(g), text);
     console.log(`${g}: ${Object.keys(file.en).length} message(s)`

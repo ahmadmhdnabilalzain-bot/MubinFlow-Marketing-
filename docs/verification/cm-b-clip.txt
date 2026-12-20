@@ -1,0 +1,45 @@
+cm-b-clip: scroll- and click-driven clips on a loaded model (closes L06)
+Run: 20 December 2026, headless Chromium (software GL), real three.js,
+the real mountClip on a tall page. The test model is made in code
+(scripts/make-clip-glb.ts): one box, a morph target that widens it and
+a 4 s node clip that turns it and drives the morph weight 0, 1, 0.25.
+No model step, no fal call: spend USD 0.00 (no spend lines to file).
+
+Code: packages/site-runtime/src/web-b/clip/{index,mixer,scrub}.ts,
+scripts/make-clip-glb.ts, one export line in src/index.ts.
+Tests: tests/web-b-clip.test.ts (18, node), tests/web-b-clip.browser.
+test.ts (5, Chromium; page script tests/web-b-clip-entry.ts).
+Outputs: lab/cap-map/web-b/cm-b-clip/ (numbers.json, five pictures
+stop-0, 25, 50, 75, 100).
+
+Before: both test files fail on the base (module ../src/web-b/clip not
+found, 0 tests ran). After: 18 of 18 and 5 of 5 pass; whole package
+24 files, 275 tests pass; tsc --noEmit passes (both configs);
+check-lines and pool ingest-check pass.
+
+1. Scroll progress is exactly clip time: seek(p) gives p x length for
+   0, 0.2, 0.55, 1, 0.3, 0 on the 4 s clip; out of range and NaN clamp.
+2. Morph weight at progress 0, 0.25, 0.5, 0.75, 1 reads 0, 0.5, 1,
+   0.625, 0.25 (same value coming back). A skinned bone scrubs the same
+   way (quaternion y 0 -> sin(pi/4) at the end).
+3. Triggers: scroll and click only. "load", "autoplay", "mount" are
+   refused with "a clip never starts on <x>"; a click clip rests at
+   frame zero while time passes, then walks at real speed after a click.
+4. One mixer per model: same model, same mixer; two clips share it and
+   the last dispose frees it.
+5. A 12 s clip is refused in the page: block falls back to its poster
+   with the reason "failed: open runs 12.0 s, over the 10 s limit".
+   10 s exactly is allowed.
+6. Still form (reduced motion) stays on frame zero under scroll and
+   click; no WebGL, data saver and low memory keep the poster.
+7. Live: scroll stops 0, 25, 50, 75, 100 per cent of the section, 800
+   x 600. Pixels differing from the background, widest ink span in px:
+   stop 0: 103710 / 324   25: 175695 / 542   50: 184899 / 436
+   75: 190688 / 582       100: 142536 / 446
+   Every pair of the five frames differs by 39307 to 210313 pixels.
+   Scrolling back to the first stop reproduces its frame (0 differing).
+
+Rows closed: L06 (named for the lead to close; no row file edited).
+Left open: skinned clips are proved on a made bone, not on a skinned
+glTF file from a tool; DOM click needs the block itself to take the
+click. No picture is judged.
