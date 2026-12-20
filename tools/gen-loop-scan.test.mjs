@@ -9,7 +9,7 @@ import { callSites, loopProblems, loopSites } from
 
 const REPO = path.resolve(import.meta.dirname, "..");
 // the open list may only shrink: lower this as sites are routed
-const OPEN_MAX = 9;
+const OPEN_MAX = 5;
 
 function repo(files, sites = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gen-loop-"));

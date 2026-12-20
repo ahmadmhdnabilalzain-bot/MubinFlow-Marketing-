@@ -24,6 +24,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
+import { floorLoopRecord } from './lib/gen-loop-floor.mjs';
 
 register();
 const here = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -140,6 +141,10 @@ async function live(m, { root, job, seats, o }) {
   const run = await m.marketingFloorGuidelines({ root, ...seats,
     partsDir: parts });
   if (o.out) fs.writeFileSync(o.out, `${JSON.stringify(run, null, 1)}\n`);
+  // the run is the five steps in its own form: file its loop record
+  fs.writeFileSync(path.join(parts, 'loop.json'), JSON.stringify(
+    floorLoopRecord(job, run, { writer: m.MARKETING_FLOOR_WRITER_MODEL,
+      checker: m.MARKETING_FLOOR_CHECKER_MODEL }), null, 1));
   if (run.status !== 'accepted') {
     console.log(`HELD for the operator: ${run.why}`);
     process.exitCode = 1;

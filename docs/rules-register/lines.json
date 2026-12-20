@@ -38692,9 +38692,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:176",
+   "id": "org/gen-loop-skip.json:182",
    "file": "org/gen-loop-skip.json",
-   "line": 176,
+   "line": 182,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -41014,24 +41014,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:401",
+   "id": "org/workflow-gaps.json:472",
    "file": "org/workflow-gaps.json",
-   "line": 401,
-   "words": [
-    "\"packages/signup/tests/parts.test.ts:refuses a \","
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/workflow-gaps.json:473",
-   "file": "org/workflow-gaps.json",
-   "line": 473,
+   "line": 472,
    "words": [
     "\"facts() (brief confirmed, paid) must read the sign-up ",
     "book\","
@@ -41045,24 +41030,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:694",
+   "id": "org/workflow-gaps.json:895",
    "file": "org/workflow-gaps.json",
-   "line": 694,
-   "words": [
-    "\"packages/signup/tests/parts.test.ts:refuses a \","
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/workflow-gaps.json:899",
-   "file": "org/workflow-gaps.json",
-   "line": 899,
+   "line": 895,
    "words": [
     "\"runs the monthly report only when it was sold\""
    ],
@@ -41075,25 +41045,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:965",
+   "id": "org/workflow-gaps.json:975",
    "file": "org/workflow-gaps.json",
-   "line": 965,
-   "words": [
-    "\"packages/signup/tests/parts.test.ts:refuses a service ",
-    "th\","
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/workflow-gaps.json:982",
-   "file": "org/workflow-gaps.json",
-   "line": 982,
+   "line": 975,
    "words": [
     "\"packages/signup/tests/pay-first.test.ts:refuses while ",
     "th\","
@@ -41107,24 +41061,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1220",
+   "id": "org/workflow-gaps.json:1227",
    "file": "org/workflow-gaps.json",
-   "line": 1220,
-   "words": [
-    "\"packages/signup/tests/parts.test.ts:refuses a \","
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/workflow-gaps.json:1237",
-   "file": "org/workflow-gaps.json",
-   "line": 1237,
+   "line": 1227,
    "words": [
     "\"packages/signup/tests/pay-first.test.ts:refuses \","
    ],
@@ -41137,9 +41076,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1265",
+   "id": "org/workflow-gaps.json:1255",
    "file": "org/workflow-gaps.json",
-   "line": 1265,
+   "line": 1255,
    "words": [
     "\"packages/signup/tests/parts.test.ts:refuses a \","
    ],
@@ -41152,9 +41091,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1286",
+   "id": "org/workflow-gaps.json:1276",
    "file": "org/workflow-gaps.json",
-   "line": 1286,
+   "line": 1276,
    "words": [
     "\"packages/signup/tests/parts.test.ts:refuses a \","
    ],
@@ -41167,9 +41106,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1581",
+   "id": "org/workflow-gaps.json:1571",
    "file": "org/workflow-gaps.json",
-   "line": 1581,
+   "line": 1571,
    "words": [
     "\"step\": \"owner sign-in only, never shown to clients\","
    ],
