@@ -1,3 +1,9 @@
+STATUS (lead's decision, LEDGER 4oj/4ok/4sm): this run is MAKING proof
+only. Its judge steps are NOT judging proof and stand at "ready to judge":
+  - the creative director and managing director approval of the kit
+  - the name read-back of the stranger test
+The driver now refuses paid judge calls while the hold stands.
+
 LOGO ORDER, LIVE RUN (LEDGER 4kg), 2026-12-20
 Client: Zaytoon Cafe, a made-up Dubai cafe (licence, phones and
 addresses are invented). Command:
