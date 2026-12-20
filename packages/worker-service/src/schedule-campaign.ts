@@ -9,6 +9,7 @@ import {
   HOUR, tell, type Run,
 } from "./schedule-core";
 import * as say from "./schedule-order-texts";
+import { readReported, roiReport } from "./social-report-roi";
 
 export const wants = (r: Run) => r.cfg.campaign;
 
@@ -68,11 +69,11 @@ export async function report(r: Run): Promise<void> {
   const range = periodRange(start, days);
   const now = await r.p.zernio.totals({ profileId: r.cfg.profileId,
     ...range });
-  const d = change(r.s.baseline, now).reach;
+  const d = change(r.s.baseline, now);
+  const told = await readReported(r.e.records, r.client, r.order, start);
   r.s.reports.push(start);
   await r.e.records.put("schedule-report", `${r.client}/${r.order}/${start}`,
-    { ...range, before: r.s.baseline, after: now, change: d, at: r.at });
-  await tell(r, `report/${start}`, say.report(range,
-    { reach: now.reach, engagements: now.engagements, posts: now.posts,
-      reachChange: d }));
+    { ...range, before: r.s.baseline, after: now, change: d.reach,
+      reported: told, at: r.at });
+  await tell(r, `report/${start}`, roiReport(range, now, d, told));
 }
