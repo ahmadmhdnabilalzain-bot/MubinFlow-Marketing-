@@ -32,6 +32,7 @@ export {
 } from './sound/pack-sound';
 export { pathMorph as marketingStudioPathMorph } from './families/path-morph';
 export { family as MARKETING_STUDIO_TEXT_WARP } from './families/text-warp';
+export * as marketingStudioAlpha from './alpha-encode';
 export { family as MARKETING_STUDIO_STYLISE } from './families/stylise';
 export {
   geoGlobe as marketingStudioGeoGlobe,
