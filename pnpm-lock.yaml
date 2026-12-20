@@ -59,12 +59,18 @@ importers:
       '@payroll/marketing-domain-connect':
         specifier: workspace:*
         version: link:../../packages/domain-connect
+      '@payroll/marketing-finish-editor':
+        specifier: workspace:*
+        version: link:../../packages/finish-editor
       '@payroll/marketing-host-file':
         specifier: workspace:*
         version: link:../../packages/host-file
       '@payroll/marketing-host-prod':
         specifier: workspace:*
         version: link:../../packages/host-prod
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../../packages/image-effects
       '@payroll/marketing-intake-reader':
         specifier: workspace:*
         version: link:../../packages/intake-reader
@@ -1009,6 +1015,19 @@ importers:
       tsx:
         specifier: 4.23.15
         version: 4.23.15
+
+  packages/finish-editor:
+    dependencies:
+      '@payroll/marketing-finish':
+        specifier: workspace:*
+        version: link:../finish
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../image-effects
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
 
   packages/host-file:
     dependencies:
