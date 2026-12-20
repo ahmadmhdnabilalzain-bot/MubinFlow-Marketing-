@@ -11,7 +11,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { orderIsPaid } from './order-wiring.mjs';
-import { holdProblems } from './order-holds.mjs';
+import { payHolds } from './pay-first.mjs';
+import { readBackHolds } from './read-back.mjs';
+import { questionHolds } from './client-questions.mjs';
 import { limitsOf } from './spend-rule.mjs';
 import { stateOf } from './website-state.mjs';
 
@@ -24,7 +26,9 @@ const fail = (code, message) => ({ ok: false, code, message });
 /** The order's spend allowance: a recorded spend rule, a paid order,
  * or our own site. The same test the engine's guard applies. */
 export function allowance(order, step) {
-  const held = holdProblems(order, step);
+  // the one list of holds (order-holds): pay-first, read-back, questions
+  const held = [...payHolds(order, step), ...readBackHolds(order, step),
+    ...questionHolds(order, step)];
   if (held.length > 0) return { ok: false, reason: held.join('; ') };
   return order.spend || orderIsPaid(order) || order.ownSite
     ? { ok: true }
