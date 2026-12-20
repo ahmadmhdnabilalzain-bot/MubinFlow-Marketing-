@@ -86,6 +86,9 @@ export interface JobPorts {
   /** The scheduling and campaigns orders of a client (LEDGER 4rw);
    * absent: none are run. */
   scheduleOrders?: import("./schedule-order").SchedulePorts;
+  /** The ads management orders (LEDGER 4un): the machine, the daily
+   * run and the month's report read these doors; absent: none run. */
+  adsOrders?: import("./ads-ports").AdsPorts;
 }
 
 /** Where a website order stands, as the order's own records say. */

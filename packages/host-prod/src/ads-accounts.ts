@@ -12,6 +12,10 @@ import {
 } from "@payroll/marketing-connect-zernio";
 import type { ProdHost } from "./build";
 import { adsFormStore } from "./ads-form";
+import { pgRecords } from "./kv";
+
+/** Where the marks of ads accounts are kept, by profile. */
+const MARKS = "ads-linked";
 
 /** The two Zernio calls this door uses; a test or a recorded run
  * stands in for each one. */
@@ -30,6 +34,13 @@ export type AdsAccountsDeps = {
   redirectUrl(order: string, platform: AdsPlatform): string;
   /** The agency's own accounts: never the client's. */
   agencyAccountIds?: readonly string[];
+  /** The accounts the client came back from the ads connect with, by
+   * the client's profile: the return page marks them, so that an
+   * account is seen as an ads account (`ads: true`) once linked. */
+  marks?: { get(profileId: string): Promise<string[]>;
+    add(profileId: string, accountId: string): Promise<void> };
+  /** The client's own ads orders, to check a return against. */
+  ordersOf?(client: string): Promise<string[]>;
 };
 
 /** The order's record, only when it is this client's own. */
@@ -43,10 +54,17 @@ async function ownForm(d: AdsAccountsDeps, client: string,
 
 export type AdsConnectButton = { platform: AdsPlatform; url: string };
 
+/** What the platform's return brings: the profile and the account. */
+export type AdsReturn = { profileId: string; accountId: string };
+
 /** The accounts door over the host's Zernio client and form record. */
 export function adsAccountsPort(d: AdsAccountsDeps): AdsAccountsPort & {
   /** One button for each ticked platform, in the form's order. */
   buttons(client: string, order: string): Promise<AdsConnectButton[]>;
+  /** The client came back from an ads connect: the account is marked
+   * as an ads account, only when the profile is the client's own for
+   * one of the client's ads orders. */
+  returned(client: string, r: AdsReturn): Promise<boolean>;
 } {
   const agency = d.agencyAccountIds ?? [];
   const connectUrl = async (client: string, order: string,
@@ -64,13 +82,23 @@ export function adsAccountsPort(d: AdsAccountsDeps): AdsAccountsPort & {
     async linked(client, order): Promise<AdsLinked[]> {
       await ownForm(d, client, order);
       const profileId = await d.profileOf(client, order);
-      const rows = await d.zernio.accounts(profileId);
+      const marked = await d.marks?.get(profileId) ?? [];
+      const rows = (await d.zernio.accounts(profileId)).map((a) =>
+        marked.includes(a.accountId) ? { ...a, ads: true } : a);
       return rows.flatMap((a) => {
         const platform = adsPlatformOf(a) as AdsPlatform | null;
         return platform ? [{ platform, accountId: a.accountId,
           username: a.username,
           owned: ownsAds(a, profileId, agency) }] : [];
       });
+    },
+    async returned(client, r) {
+      for (const order of await d.ordersOf?.(client) ?? []) {
+        if (await d.profileOf(client, order) !== r.profileId) continue;
+        await d.marks?.add(r.profileId, r.accountId);
+        return true;
+      }
+      return false;
     },
     async buttons(client, order) {
       const f = await ownForm(d, client, order);
@@ -96,7 +124,16 @@ Promise<ReturnType<typeof adsAccountsPort> | { off: string }> {
   const zernio = createZernio({ apiKey: key,
     ...(o.http ? { http: o.http } : {}) });
   const forms = adsFormStore(h.db, h.time.iso);
+  const rec = pgRecords(h.db, h.time.iso);
   return adsAccountsPort({ zernio, form: (order) => forms.read(order),
+    marks: { get: async (p) => await rec.get<string[]>(MARKS, p) ?? [],
+      add: async (p, a) => {
+        const now = await rec.get<string[]>(MARKS, p) ?? [];
+        if (!now.includes(a)) await rec.put(MARKS, p, [...now, a]);
+      } },
+    ordersOf: async (client) => (await Promise.all((await forms.orders())
+      .map(async (o) => [o, await forms.read(o)] as const)))
+      .filter(([, f]) => f?.client === client).map(([o]) => o),
     profileOf: (client, order) => zernio.createProfile({ name: client,
       externalId: `${client}/${order}` }),
     redirectUrl: () => `${origin}/client/connect/zernio/return`,

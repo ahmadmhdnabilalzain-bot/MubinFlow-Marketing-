@@ -15,12 +15,7 @@ import {
   logoEvents, logoAct, runJobs, type JobEnv,
 } from "../../packages/worker-service/src";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
-
-/** A journey parked by the owner's ruling, named with its ledger ids so
- * that it is seen in every run and never skipped silently. */
-const PARKED_ADS = "the ads management service has its own form and "
-  + "workflow, not yet designed; scheduling is part of the content "
-  + "service (4ul)";
+import { launchAds, paidAdsClient, recordedPlatform } from "./ads-drive";
 
 type Svc = { name: string; service: string; prefix: string;
   parked?: string; rows: {
@@ -31,7 +26,7 @@ const SERVICES: Svc[] = [
     machine: "LOGO-06", pick: "LOGO-07", preview: "LOGO-10",
     delivery: "LOGO-13", reminders: "LOGO-15", close: "LOGO-16" } },
   { name: "social-campaigns", service: "paid-social", prefix: "CAM",
-    parked: PARKED_ADS, rows: { machine: "CAM-06", preview: "CAM-10",
+    rows: { machine: "CAM-06", preview: "CAM-10",
       delivery: "CAM-08",
       reminders: "CAM-15", close: "CAM-16" } },
 ];
@@ -74,10 +69,13 @@ describe.each(SERVICES)("$name: the steps after payment", (s) => {
         Object.values(s.rows).join(", ")}`, () => {});
       return;
     }
+    const ads = s.service === "paid-social";
     const setup = async () => {
       const t = new Trail(s.name, lang, `${s.prefix}-AR`);
-      const w = await world();
-      const p = await paid(w, t, s.service);
+      // the ads service: the platform is RECORDED doors only (4uo)
+      const w = await world(ads ? { ads: recordedPlatform().seams } : {});
+      const p = ads ? await paidAdsClient(w, t)
+        : await paid(w, t, s.service);
       const records = pgRecords(w.db, w.h.time.iso);
       const msgs = await queuedMessages(records, p.up.client);
       return { t, w, p, records, msgs };
@@ -104,7 +102,8 @@ describe.each(SERVICES)("$name: the steps after payment", (s) => {
     it(`${s.rows.preview}: a preview is mailed at once, its link opens `
       + "a page of the app", async () => {
       const x = await setup();
-      const previews = x.msgs.filter((m) => m.kind === "preview");
+      const previews = x.msgs.filter((m) => m.kind === "preview"
+        || (ads && m.key.startsWith("ads-preview/")));
       if (previews.length === 0) {
         x.t.stop("previews-by-email", s.rows.preview, "no preview mail "
           + "is queued for the client after payment");
@@ -121,6 +120,13 @@ describe.each(SERVICES)("$name: the steps after payment", (s) => {
     it(`${s.rows.delivery}: the delivery is told to the client with a `
       + "link that opens", async () => {
       const x = await setup();
+      if (ads) {
+        await launchAds(x.p as never, 10);
+        const k = (await queuedMessages(x.records, x.p.up.client))
+          .map((m) => m.key);
+        expect(k.some((m) => m.includes("/launched/"))).toBe(true);
+        return;
+      }
       const ran = s.name === "logo" ? await driveLogo(x.w,
         x.p.up.client, x.p.up.order.id) : null;
       if (ran) {
@@ -144,7 +150,8 @@ describe.each(SERVICES)("$name: the steps after payment", (s) => {
     it(`${s.rows.reminders}, ${s.rows.close}: the scheduler's order `
       + "rules see the order", async () => {
       const x = await setup();
-      const watch = allOrderWatch(x.w.h, { env: {} } as never);
+      const watch = allOrderWatch(x.w.h, ads ? x.w.wiring
+        : { env: {} } as never);
       const facts = watch ? await watch.facts(x.p.up.client) : [];
       if (!facts.some((f) => f.order === x.p.up.order.id)) {
         x.t.stop("reminders-and-close", s.rows.reminders, "the "

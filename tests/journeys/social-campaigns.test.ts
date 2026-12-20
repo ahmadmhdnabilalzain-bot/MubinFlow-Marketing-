@@ -10,8 +10,13 @@ import { confirmPublished, fingerprint, memoryLog, periodSlots,
   postPiece, recordedConnector, type Approval, type Network, type Piece,
   type Recorded, type Seams } from "../../packages/piece-post/src";
 import { serviceJobs } from "../../packages/host-prod/src";
+import { runJobs } from "../../packages/worker-service/src";
 import { LANGS, Trail, wired, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
+import { launchAds, paidAdsClient, recordedPlatform } from "./ads-drive";
+import {
+  adsDoorsOf, allOrderWatch,
+} from "../../packages/host-prod/src";
 
 const PERIOD = "2027-01-01-31d";
 const NOW = new Date("2026-12-20T08:00:00Z");
@@ -102,4 +107,120 @@ describe("scheduling that exists", () => {
     expect((await postPiece(p, other, slot, bad.seams)).ok).toBe(false);
     expect(bad.c.instagram.sent).toHaveLength(0);
   });
+});
+
+/** The ads management order, from sign-up to the first month's report
+ * (LEDGER 4un, 4sy, 4uo): the production door and the jobs table, with
+ * the platform on RECORDED doors only. */
+describe("ads management: sign-up to the first month's report", () => {
+  it("CAM-06, CAM-11, CAM-13: paid, shown, two rounds, money, start",
+    async () => {
+      const p = recordedPlatform();
+      const w = await world({ ads: p.seams });
+      const c = await paidAdsClient(w, new Trail("ads", "en", "CAM-AR"));
+      expect(await c.keys()).toEqual(expect.arrayContaining([
+        `ads/${c.order}/paid`,
+        `ads-preview/${c.order}/${c.order}-plan1/shown`]));
+      expect(p.log).toEqual([]);
+      const ask = (min: number, note: string) => c.act(min, {
+        kind: "revise", creative: "cr-meta", note });
+      await ask(1, "make the colour warmer");
+      await ask(2, "a shorter line please");
+      await ask(3, "now make it blue");
+      await c.tick(4);
+      const k = await c.keys();
+      expect(k).toContain(`ads-preview/${c.order}/cr-meta/round-2`);
+      expect(k).toContain(`ads-preview/${c.order}/cr-meta/no-more`);
+      expect(k.some((x) => x.includes("/money/"))).toBe(false);
+      await launchAds(c, 10);
+      expect(p.log).toEqual(["build", "start"]);
+      expect((await c.keys()).some((x) => x.includes("/launched/")))
+        .toBe(true);
+    });
+  it("CAM-15: the order is on the scheduler's watch from payment",
+    async () => {
+      const w = await world({ ads: recordedPlatform().seams });
+      const c = await paidAdsClient(w, new Trail("ads", "en", "CAM-AR"));
+      const watch = allOrderWatch(w.h, w.wiring)!;
+      const f = (await watch.facts(c.client)).find((x) =>
+        x.order === c.order);
+      expect(f).toMatchObject({ paid: true, waiting: true });
+      expect((await adsDoorsOf(w.h)).watch).toBe(w.wiring.watches![0]);
+    });
+});
+
+const DAY = 864e5, D0 = Date.UTC(2026, 11, 21);
+/** AED 100 spent on each Gulf day from day `a` to day `b` after the
+ * start (day 0 is the launch day: nothing was spent before it ran). */
+const spendDays = (p: ReturnType<typeof recordedPlatform>, a: number,
+  b: number) => {
+  for (let i = a; i <= b; i++) p.spend.set(
+    new Date(D0 + i * DAY).toISOString().slice(0, 10), 100);
+};
+
+async function running() {
+  const p = recordedPlatform();
+  const w = await world({ ads: p.seams });
+  const c = await paidAdsClient(w, new Trail("ads", "en", "CAM-AR"));
+  await launchAds(c, 10);
+  return { p, w, c, ads: await adsDoorsOf(w.h) };
+}
+
+describe("ads management: the run, the report and the close", () => {
+  it("CAM-13: warns at 80 per cent, pauses at the approved total",
+    async () => {
+      const { p, w, c } = await running();
+      expect(p.log).toEqual(["build", "start"]);
+      spendDays(p, 1, 24);
+      w.clock.set(D0 + 24 * DAY + 12 * 36e5);
+      await runJobs(c.env, c.client, w.h.time.iso());
+      const k = await c.keys();
+      expect(k).toContain(`ads/${c.order}/warn80/${c.order}-plan1`);
+      expect(k).not.toContain(`ads/${c.order}/paused/meta`);
+      spendDays(p, 25, 30);
+      w.clock.set(D0 + 30 * DAY + 12 * 36e5);
+      await runJobs(c.env, c.client, w.h.time.iso());
+      expect(await c.keys()).toContain(`ads/${c.order}/paused/meta`);
+      expect(p.log.filter((x) => x === "pause")).toHaveLength(1);
+    });
+  it("CAM-21: a message that needs the client is held and told, "
+    + "within the hour; a thank-you is answered", async () => {
+    const { p, w, c, ads } = await running();
+    const at = w.h.time.iso();
+    p.inbox.push({ id: "m1", platform: "meta", kind: "comment",
+      from: "Sam", text: "Thank you, lovely bread", at },
+    { id: "m2", platform: "meta", kind: "comment", from: "Lee", at,
+      text: "This is terrible, I want my money back" });
+    const r = await ads.step.run() as { sent: number; held: unknown[];
+      told: number }[];
+    expect(r[0]).toMatchObject({ sent: 1, told: 1 });
+    expect(r[0]!.held).toHaveLength(1);
+    expect(p.sent).toHaveLength(1);
+    expect((await c.keys()).some((x) => x.startsWith(
+      `ads/${c.order}/held/`))).toBe(true);
+    expect(ads.step.everyMs).toBeLessThanOrEqual(36e5);
+  });
+  it("CAM-16: the first month's report, once, after the month",
+    async () => {
+      const { w, c } = await running();
+      w.clock.set(Date.UTC(2027, 1, 4, 6));
+      await runJobs(c.env, c.client, w.h.time.iso());
+      await runJobs(c.env, c.client, w.h.time.iso());
+      const k = await c.keys();
+      expect(k.filter((x) => x === `ads/${c.order}/report`)).toHaveLength(1);
+    });
+  it("CAM-16: a closed order is paused at once, and told, once",
+    async () => {
+      const { p, w, c } = await running();
+      const watch = allOrderWatch(w.h, w.wiring)!;
+      w.clock.set(D0 + 3 * DAY);
+      await watch.facts(c.client);
+      await watch.close!(c.client, c.order, w.h.time.iso());
+      expect(p.log.filter((x) => x === "pause")).toHaveLength(1);
+      expect(await c.keys()).toContain(`ads/${c.order}/closed`);
+      await runJobs(c.env, c.client, w.h.time.iso());
+      expect(p.log.filter((x) => x === "pause")).toHaveLength(1);
+      const f = await watch.facts(c.client);
+      expect(f.some((x) => x.order === c.order)).toBe(false);
+    });
 });

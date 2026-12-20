@@ -75,6 +75,24 @@ export { openScheduling } from "./schedule-machine";
 export {
   adsOrderJobs, openAdsOrder,
 } from "./ads-order";
+export { adsRunJobs, RUN as ADS_RUN, type RunState as AdsRunState }
+  from "./ads-run";
+export { adsReportJobs, REPORT as ADS_REPORT, type MonthReport as
+  AdsMonthReport } from "./ads-report";
+export { adsCloseJobs, pauseClosed, CLOSED as ADS_CLOSED }
+  from "./ads-close";
+export { ADS_JOBS } from "./ads-jobs";
+export {
+  ACTS as ADS_ACTS, adsPreviewLink, adsPreviewOver, recordAdsAct,
+  SHOWN as ADS_SHOWN, standInCreatives, type CreativeMaker,
+} from "./ads-preview";
+export {
+  adsReplies, recordedReplyModel, runReplies, type ReplyDoor,
+  type ReplyModel, type RepliesRun,
+} from "./ads-replies";
+export type { ApprovedFact, ReplyFacts } from "./ads-reply-rules";
+export { queueClientMessage } from "./client-messages";
+export { rulesOf } from "./silence";
 export {
   adsOrderWatch, COLL as ADS_ORDER_STATE, makePlan as makeAdsPlan,
   ORDERS as ADS_ORDERS, type AdsOrderRecord, type AdsState,
