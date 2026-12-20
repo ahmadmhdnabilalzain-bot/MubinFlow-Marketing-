@@ -1,0 +1,186 @@
+{
+ "title": "video-b proof: kinetic type, drawn path, chart, join, finish",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 150
+ },
+ "render": {
+  "blurSamples": 4,
+  "shutter": 0.5
+ },
+ "safe": {
+  "top": 269,
+  "bottom": 672,
+  "left": 65,
+  "right": 65
+ },
+ "fonts": [
+  {
+   "id": "plex",
+   "lang": "en",
+   "weight": 400,
+   "file": "../../../packages/studio/assets/fonts/IBMPlexSans-Regular.woff2"
+  },
+  {
+   "id": "plex",
+   "lang": "en",
+   "weight": 700,
+   "file": "../../../packages/studio/assets/fonts/IBMPlexSans-Bold.woff2"
+  },
+  {
+   "id": "plex-ar",
+   "lang": "ar",
+   "weight": 400,
+   "file": "../../../packages/studio/assets/fonts/IBMPlexSansArabic-Regular.woff2",
+   "scale": 1.17
+  },
+  {
+   "id": "plex-ar",
+   "lang": "ar",
+   "weight": 700,
+   "file": "../../../packages/studio/assets/fonts/IBMPlexSansArabic-Bold.woff2",
+   "scale": 1.17
+  }
+ ],
+ "sources": [
+  {
+   "id": "plate",
+   "kind": "photograph",
+   "path": "../../../packages/studio/assets/media/skyline.jpg"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "bg",
+   "clips": [
+    {
+     "id": "bg-a",
+     "component": "picture",
+     "from": 0,
+     "to": 149,
+     "props": {
+      "source": "plate",
+      "push": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "type",
+   "clips": [
+    {
+     "id": "letters",
+     "component": "text-range",
+     "from": 0,
+     "to": 74,
+     "props": {
+      "text": {
+       "text": "Move\nwith intent",
+       "lang": "en"
+      },
+      "size": 170,
+      "unit": "letter",
+      "fromY": 90,
+      "fromBlur": 10,
+      "fromTurn": 8,
+      "frames": 40,
+      "y": 0.3
+     }
+    },
+    {
+     "id": "line",
+     "component": "kinetic-line",
+     "from": 75,
+     "to": 149,
+     "props": {
+      "text": {
+       "text": "Draw. Count. Land.",
+       "lang": "en"
+      },
+      "size": 130,
+      "y": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "id": "gfx",
+   "clips": [
+    {
+     "id": "swash",
+     "component": "gfx-stroke",
+     "from": 20,
+     "to": 74,
+     "props": {
+      "shape": "path",
+      "path": "M 0 60 C 200 -20 400 140 600 40 C 800 90 900 10 1000 50",
+      "x": 0.05,
+      "y": 0.5,
+      "w": 0.9,
+      "h": 0.1,
+      "copies": 4,
+      "mode": "draw",
+      "duration": 40
+     }
+    },
+    {
+     "id": "chart",
+     "component": "gfx-chart",
+     "from": 75,
+     "to": 149,
+     "props": {
+      "type": "bar",
+      "values": "12,28,45,71",
+      "labels": [
+       {
+        "text": "Q1",
+        "lang": "en"
+       },
+       {
+        "text": "Q2",
+        "lang": "en"
+       },
+       {
+        "text": "Q3",
+        "lang": "en"
+       },
+       {
+        "text": "Q4",
+        "lang": "en"
+       }
+      ],
+      "highlight": 3,
+      "y": 0.62,
+      "unit": "%"
+     }
+    }
+   ]
+  }
+ ],
+ "joins": [],
+ "camera": {
+  "moves": [
+   {
+    "id": "handheld",
+    "kind": "handheld",
+    "from": 0,
+    "to": 149,
+    "props": {}
+   }
+  ]
+ },
+ "finish": [
+  {
+   "id": "g",
+   "kind": "grain",
+   "props": {}
+  },
+  {
+   "id": "v",
+   "kind": "vignette",
+   "props": {}
+  }
+ ]
+}
