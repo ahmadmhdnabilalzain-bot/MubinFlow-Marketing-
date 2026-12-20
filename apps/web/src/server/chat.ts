@@ -13,7 +13,9 @@ import {
 } from "./chat-run";
 import { withUsage } from "../../../../tools/lib/usage.mjs";
 
-const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople> };
+const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
+  __mubinRecords?: import("@payroll/marketing-worker-service")
+    .ServiceRecords };
 
 /** The host sets who holds the chats. */
 export function setChatPeople(p: { agent: MarketingIntakeAgent;
@@ -32,6 +34,14 @@ async function people(): Promise<Partial<ChatPeople>> {
   return (slot.__mubinChat = { agent, reviewer, reader });
 }
 
+/** The service's records: files when the host names a folder. */
+async function records() {
+  const w = await import("@payroll/marketing-worker-service");
+  const f = process.env.MARKETING_SERVICE_FOLDER;
+  return (slot.__mubinRecords ??= f ? w.fileRecords(f)
+    : w.memoryRecords());
+}
+
 export async function runChat(a: ChatAct) {
   const p = await people();
   // the call names its job, step and role: the door (4sk) needs them
@@ -41,9 +51,10 @@ export async function runChat(a: ChatAct) {
       preBrief: true },
     async () => chatAct((await kit()).ports, { agent: p.agent
       ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
-    ...(p.reader ? { reader: p.reader } : {}) }, a));
+    ...(p.reader ? { reader: p.reader } : {}),
+      records: await records() }, a));
 }
 
-export async function viewChat(client: string) {
-  return chatView((await kit()).ports, client);
+export async function viewChat(client: string, service?: string) {
+  return chatView((await kit()).ports, client, service);
 }

@@ -27,17 +27,15 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. Latest rounds: we win 5 of 12",
-    "pieces, lose 7."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
-    "Lose: spiral flux, glow, glass, plasma orb, star, sculpt,",
-    "tunnel fold. Whole-site blind run is held (4sm)."
+    "No valid verdict. A fresh side by side on one brief is",
+    "needed (held, 4sm)."
    ],
    "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
-   "status": "building",
-   "proof": "org/effects-verdicts.json"
+   "status": "open"
   },
   {
    "id": "website.unicorn-studio.work",
@@ -59,14 +57,15 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. Latest rounds: 0 of 3 pieces",
-    "won (film, orb, star)."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
-   "gap": "Lose all three pieces on layout, colour and originality.",
+   "gap": [
+    "No valid verdict. A fresh side by side is needed (held,",
+    "4sm)."
+   ],
    "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
-   "status": "building",
-   "proof": "org/effects-verdicts.json"
+   "status": "open"
   },
   {
    "id": "website.lusion.work",
@@ -88,17 +87,15 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. Blob piece beat Lusion hero",
-    "objects (round 13)."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
-    "One piece won; a whole-site side by side against Lusion",
+    "No valid verdict; a whole-site side by side against Lusion",
     "work is not made. Bar is the 4iq showcase level."
    ],
    "unit": "W-SHOW whole-site bar of the showcase studios",
-   "status": "building",
-   "proof": "org/effects-verdicts.json"
+   "status": "open"
   },
   {
    "id": "website.igloo.work",
@@ -117,8 +114,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": "No pair filed against Igloo; one to make and judge.",
    "unit": "W-SHOW whole-site bar of the showcase studios",
@@ -141,17 +138,12 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. Glass piece beat the",
-    "image-filters pair (round 10)."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
-   "gap": [
-    "One win; paper texture, fluted glass and water filters not",
-    "all matched."
-   ],
+   "gap": "No valid verdict; a fresh side by side is needed.",
    "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
-   "status": "building",
-   "proof": "org/effects-verdicts.json"
+   "status": "open"
   },
   {
    "id": "website.react-bits.work",
@@ -173,9 +165,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. packages/cursor-library,",
-    "ui-library."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": "No pair filed against React Bits components.",
    "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
@@ -201,17 +192,15 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. Won 5 of 5 pieces (beams,",
-    "carousel, marquee, tilt, wobble) at their latest rounds."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
-    "Pieces won; site-level run is held (4sm). Not closed until",
-    "judging lifts."
+    "No valid verdict; a fresh side by side is needed (held,",
+    "4sm)."
    ],
    "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
-   "status": "building",
-   "proof": "org/effects-verdicts.json"
+   "status": "open"
   },
   {
    "id": "website.obys-agency.work",
@@ -233,8 +222,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
     "No whole-site comparison against Obys studio work; needs a",
@@ -260,8 +249,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json. packages/scroll-kit pacing."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
     "No pair filed; needs a long-scroll story page of ours",
@@ -287,8 +276,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": "Not yet read in depth; capture exists, no pair filed.",
    "unit": "W-SHOW whole-site bar of the showcase studios",
@@ -314,8 +303,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
     "Blind side by side on one brief against a Lovable site is",
@@ -341,8 +330,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": [
     "Blind side by side not made; the product ends 1 Feb 2027",
@@ -371,8 +360,8 @@
    "ours": [
     "Site runtime with 3D hero, shaders, scroll and smooth",
     "scroll (packages/site-runtime, shader-library, scene-kit,",
-    "scroll-kit). Each effect is judged beside a rival piece:",
-    "org/effects-verdicts.json."
+    "scroll-kit). No standing verdict: earlier piece judgements",
+    "are withdrawn."
    ],
    "gap": "Blind side by side on one brief not made.",
    "unit": "W-SHOW whole-site bar of the showcase studios",
@@ -2411,16 +2400,19 @@
      "read 2026-12-20"
     ]
    },
-   "ours": [
-    "library/ and packages/page-templates, ui-library,",
-    "logo-library."
-   ],
+   "ours": "none sold: every design is made for its client (4tj).",
    "gap": [
-    "Catalogue size and download surface for clients not",
-    "matched."
+    "Excluded as a thing sold: no ready-made kits or templates",
+    "(4tj); Figma file route too (4ti). Breadth for our makers:",
+    "cap47."
    ],
    "unit": "W-LIBRARY library, kits, exports, agent access",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4tj",
+    "kind": "templates",
+    "why": "4tj: no templates or ready-made sites are sold."
+   }
   },
   {
    "id": "website.horizonx.cap02",
@@ -2557,9 +2549,17 @@
     ]
    },
    "ours": "none (client app only)",
-   "gap": "Not in 4so; lead to recommend an owner exception or build.",
+   "gap": [
+    "Excluded: no Figma or ChatGPT app or plug-in, no",
+    "connection to either (4ti)."
+   ],
    "unit": "W-LIBRARY library, kits, exports, agent access",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4ti",
+    "kind": "figma-chatgpt-apps",
+    "why": "4ti: no Figma or ChatGPT app; Figma is a rival."
+   }
   },
   {
    "id": "website.horizonx.cap09",
@@ -2576,9 +2576,14 @@
     ]
    },
    "ours": "none",
-   "gap": "Not in 4so; lead to recommend an owner exception.",
+   "gap": "Excluded: the owner skips game assets (4tk).",
    "unit": "W-LIBRARY library, kits, exports, agent access",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4tk",
+    "kind": "game-assets",
+    "why": "4tk: the owner skips game assets."
+   }
   },
   {
    "id": "website.horizonx.cap10",
@@ -2602,10 +2607,13 @@
   {
    "id": "website.unicorn-studio.cap11",
    "rival": "unicorn-studio",
-   "capability": "WebGL scene editor with templates",
+   "capability": "WebGL scene editor in the browser",
    "theirBest": {
     "url": "https://www.unicorn.studio",
-    "what": "Build and share scenes in the browser.",
+    "what": [
+     "Build and share scenes; its starter templates are excluded",
+     "(4tj)."
+    ],
     "evidence": [
      "private:mubinflow-references/rival-captures/website/unicorn-studio/",
      "refs branch w-w2-website-captures",
@@ -2712,9 +2720,14 @@
     ]
    },
    "ours": "none",
-   "gap": "Not a client service; confirm as not needed or build.",
+   "gap": "Excluded: no labs page or own newsletter (4tk).",
    "unit": "W-SHOW whole-site bar of the showcase studios",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4tk",
+    "kind": "labs",
+    "why": "4tk: the owner skips labs and our own newsletter."
+   }
   },
   {
    "id": "website.lusion.cap17",
@@ -3080,10 +3093,15 @@
      "read 2026-12-20"
     ]
    },
-   "ours": "packages/page-templates, apps/web gallery.",
-   "gap": "Template breadth.",
+   "ours": "none sold: every design is made for its client (4tj).",
+   "gap": "Excluded: no templates are sold (4tj).",
    "unit": "W-LIBRARY library, kits, exports, agent access",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4tj",
+    "kind": "templates",
+    "why": "4tj: no templates or ready-made sites are sold."
+   }
   },
   {
    "id": "website.wix.cap36",
@@ -3176,9 +3194,14 @@
     ]
    },
    "ours": "none",
-   "gap": "Not in 4so; lead to recommend an owner exception.",
+   "gap": "Excluded: the owner skips courses (4tk).",
    "unit": "W-COMMERCE shop, booking, forms, blog on the site",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4tk",
+    "kind": "courses",
+    "why": "4tk: the owner skips courses."
+   }
   },
   {
    "id": "website.wix.cap41",
@@ -3300,6 +3323,218 @@
    "ours": "none",
    "gap": "Not a client service; confirm not needed.",
    "unit": "lead: price list (4ro)",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap47",
+   "rival": "horizonx",
+   "capability": "element library for design breadth",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Over 1000 products: components, shaders, 3D models,",
+     "textures and icons, so a designer has many options for",
+     "each idea."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "About 15 UI components, 10 shaders and 18 looks, cursors,",
+    "scene kit textures and terrain, 34 logo-library files; no",
+    "one catalogue."
+   ],
+   "gap": [
+    "Breadth is far below theirs. Build the library for our",
+    "makers to draw on for every design; never sold as a pack",
+    "(4tj)."
+   ],
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap48",
+   "rival": "horizonx",
+   "capability": "3D models and props for hero scenes",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Many ready 3D models and three.js environments to start a",
+     "scene."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "tools/props-3d.mjs, scenes-3d.mjs, packages/scene-kit.",
+   "gap": "Far fewer models and scenes; grow the set our makers use.",
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap49",
+   "rival": "horizonx",
+   "capability": "icons and texture sets in many styles",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "Icon sets and texture packs in many styles.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/ui-library icons.tsx, tools/texture-pack.mjs.",
+   "gap": "Few styles; add styles our makers can pick from per brief.",
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap50",
+   "rival": "horizonx",
+   "capability": "SVG to 3D: turn a flat logo or icon into a 3D object",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "A tab of its own: upload an SVG and get a lit 3D object.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "packages/vectorise; tools/props-3d.mjs and Blender engine;",
+    "no one-step client tool."
+   ],
+   "gap": [
+    "Needs a one-step maker that turns the client's mark into a",
+    "lit 3D hero object."
+   ],
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap51",
+   "rival": "horizonx",
+   "capability": [
+    "3D environments by family: landscapes, water, skies,",
+    "interiors, abstract"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Real-time three.js worlds such as cloud gate, ringed",
+     "planet, chrome and glass coin loops, abyssal signal; lit",
+     "like photography."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/scene-kit terrain and textures; hero3d.",
+   "gap": [
+    "Few worlds and families; the lighting and material finish",
+    "is the bar to reach."
+   ],
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap52",
+   "rival": "horizonx",
+   "capability": [
+    "mockup scenes: screens, packaging, brand and print,",
+    "apparel and merch, outdoor and events"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Phone, tablet, laptop, watch, business and credit cards,",
+     "boxes, apparel, signage, posed and lit; screenshot or",
+     "recording dropped on."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/mockup-studio, tools/mockup-beat.mjs.",
+   "gap": [
+    "Scene families and lighting breadth; business cards and",
+    "brand print also meet the logo service."
+   ],
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap53",
+   "rival": "horizonx",
+   "capability": [
+    "shader families: particles, gradients, lines, ripples,",
+    "waves, light"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Animated light, colour and motion; open one and tune it",
+     "live; families with named looks such as iridescent flow",
+     "and topographic flow."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/shader-library: 10 shaders and 18 looks.",
+   "gap": [
+    "Few families and looks; each needs to look as rich as",
+    "theirs."
+   ],
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap54",
+   "rival": "horizonx",
+   "capability": [
+    "UI element families: loaders, buttons, orbs, cards,",
+    "accordions, steppers, charts, assistants"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Filterable by element type, each shown live (plasma orb,",
+     "carousels, tunnel fold slider, assistant pill)."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/ui-library: about 15 components; cursor-library.",
+   "gap": [
+    "Far fewer element types; add families our makers can use",
+    "per brief."
+   ],
+   "unit": "W-LIBRARY library, kits, exports, agent access",
    "status": "open"
   }
  ]

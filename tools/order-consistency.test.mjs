@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { consistency } from "./lib/order-consistency.mjs";
-import { registry, REPO } from "./lib/agent-door.mjs";
+import { registry, REPO } from "./lib/model-door.mjs";
 
 const MODS = registry(REPO).modules.map((m) => ({ id: m.id,
   sha256: "x" }));

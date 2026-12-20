@@ -1,0 +1,8 @@
+W-T5 live run, 2026-12-20
+
+reader: I don't see a client paper in this message, so I can't tell what the business is yet; please send the file or paste its 
+sorter: Wish
+
+TRACE
+client-onboarding intake-chat claude-sonnet-5-5 USD 0.067812 rules 67cba0fc46e1 (mistakes-of-agents, ui-bans, ui-bans-2, ui-bans-3, ambition-copy) brief undefined packs 11 delivered true
+client-onboarding intake-chat claude-haiku-5-5 USD 0.003479 rules 67cba0fc46e1 (mistakes-of-agents, ui-bans, ui-bans-2, ui-bans-3, ambition-copy) brief undefined packs 11 delivered true

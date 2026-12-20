@@ -24,6 +24,8 @@ import { briefFaults, producedFaults } from './make-facts.mjs';
 import { makeConcept } from './make-concept-run.mjs';
 import { councilOf } from './make-concept-council.mjs';
 import { makePreview } from './make-preview.mjs';
+import { escalation, heldWhy } from './make-escalate.mjs';
+import { trailOf } from './approval-gate.mjs';
 
 /** The row, needs, producer and signer of an artifact (the roster and
  * the lifecycle); null when the lifecycle has no such artifact. */
@@ -73,8 +75,7 @@ export async function runOne(w, artifact, life, next, doc, base, deps) {
 }
 
 const stood = (artifact, at, life, runs) => ({ runs, why: at
-  === 'changes-requested' ? `make-returned: ${life.signer} returned `
-  + `${artifact} after ${runs.length} runs; the senior seat decides now (4rd)`
+  === 'changes-requested' ? heldWhy(artifact, life.signer, runs.length)
   : `make-not-signed: ${artifact} stands at ${at} in the product store`
   + (at === 'draft' ? ' (kept as a draft, not put in review)' : '') });
 
@@ -88,14 +89,25 @@ export const currentOf = (doc, life) => doc && doc.record.envelope.version
  * store's own state decides each (a made document is not made again,
  * so a run that stopped early is carried on, and a document the signer
  * returned is revised by its maker and signed again). */
-async function makeDoc(w, artifact, life, base, deps) {
+async function makeDoc(w, artifact, first, base, deps) {
   const runs = [];
+  const escalations = [];
+  let life = { ...first, artifact };
   let revised = false;
+  let returns = 0;
   for (;;) {
     const doc = currentOf(await docOf(w, artifact), life);
     const at = doc?.record.envelope.status;
-    if (at === 'signed-off') return { doc, runs };
+    if (at === 'signed-off') return { doc, runs, escalations };
     let next = nextOf(doc, life);
+    const up = next?.kind === 'sign-off'
+      && escalation(deps.root, life, returns);
+    if (up?.signer) {
+      life = { ...life, signer: up.signer };
+      escalations.push(up.filed);
+      returns = 0;
+      next = nextOf(doc, life);
+    }
     if (next?.kind === 'sign-off') {
       // LEDGER 4pt (am-4, am-5): the signer sees no document that is
       // out of step with the record or speaks of the agent's tools
@@ -113,6 +125,9 @@ async function makeDoc(w, artifact, life, base, deps) {
     }
     const r = await runOne(w, artifact, life, next, doc, base, deps);
     runs.push(r);
+    if (next.kind === 'sign-off' && r.status === 'changes-requested') {
+      returns += 1;
+    }
     if (!r.ok) return { runs, why: `make-run-failed: ${next.agent}: `
       + `${r.why}` };
   }
@@ -129,7 +144,7 @@ function recordsOf(order, artifact, runs, files) {
     const back = sign && r.status !== 'signed-off';
     const rec = { artifact, role: r.role, kind: sign ? 'sign-off' : 'make',
       model: r.model ?? 'unknown', round, files, findings: 0,
-      points: [], returns, decidedBy: null, done: true,
+      points: [], returns, decidedBy: sign ? r.role : null, done: true,
       started: uae(Date.parse(r.run?.startedAt ?? Date.now())),
       finished: uae(Date.parse(r.run?.endedAt ?? Date.now())),
       costUsd: r.costUsd ?? 0, orderFileVersion: order.orderVersion ?? 1,
@@ -150,6 +165,10 @@ export function recordProblems(order, recs, agents) {
  * approval, where the row asks for it, leaves the artifact awaiting. */
 function filed(order, artifact, made, life, recs, docFile) {
   order.records.push(...recs);
+  const at = uae(Date.now());
+  order.approvals = [...(order.approvals ?? []), ...(made.escalations ?? [])
+    .map((e) => ({ ...e, at })), ...recs.filter((r) => r.kind === 'sign-off'
+    && r.verdict === 'approved').map((r) => trailOf(artifact, r.role, at))];
   if (life.row.clientApproval === 'none') {
     order.signed.push(artifact);
     return 'signed';
@@ -190,6 +209,7 @@ export async function supersede(w, fileName, order, artifact, docFile) {
   order.records = order.records.filter((r) => r.artifact !== artifact);
   order.awaiting = (order.awaiting ?? []).filter((a) =>
     a.artifact !== artifact);
+  order.signed = (order.signed ?? []).filter((a) => a !== artifact);
   order.remakes = [...(order.remakes ?? []), { at, artifact,
     version: wait?.version ?? 1, doc: rel(`${stem}.doc.json`),
     records: rel(`${stem}.records.json`) }];

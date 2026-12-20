@@ -14,7 +14,7 @@ const hosts = Object.entries(PAID_HOSTS).filter(([, p]) =>
 const MODEL_HOST = new RegExp(hosts.join("|"));
 const RAW_FETCH = /(?<![.\w])fetch\(/;
 const DOOR = /gated(Fetch|Http)\b/;
-const CARRIES = /withKnowledge\(|\bk\.text\b|\.\.\.k\b/;
+const CARRIES = /withKnowledge\(|knowledgeSystem\(|\bk\.text\b|\.\.\.k\b/;
 const CMD = /(?<![.\w])gatedCommand\(/;
 const SPAWN = /(?<![.\w])spawnClaude\(/;
 
@@ -23,6 +23,12 @@ export const NOT_CALLS = {
   "tools/lib/concept-testkit.mjs": "scripted answers for tests",
   "tools/lib/usage.mjs": "the gateway itself",
   "tools/lib/claude-spawn.mjs": "starts the process; callers carry",
+};
+
+/** SDK files whose callers wrap them (and where). */
+export const SDK_WRAPPED = {
+  "packages/runner/src/sdk-session.ts": "doorSession at every caller",
+  "packages/runner/src/council-member.ts": "marketingMeteredSeat",
 };
 
 const code = (t) => t.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/
@@ -38,6 +44,10 @@ export function fileProblems(name, text) {
   }
   if (SPAWN.test(t) && !CMD.test(t)) {
     out.push(`${name}: starts the Claude command outside gatedCommand`);
+  }
+  if (/claude-agent-sdk/.test(t) && /(?<![.\w])query\(/.test(t)
+    && !CMD.test(t) && !SDK_WRAPPED[name]) {
+    out.push(`${name}: queries the Claude SDK outside the door`);
   }
   const bare = [...t.matchAll(/sdkSession\(/g)].filter((m) =>
     !/doorSession\(\s*$/.test(t.slice(Math.max(0, m.index - 14),

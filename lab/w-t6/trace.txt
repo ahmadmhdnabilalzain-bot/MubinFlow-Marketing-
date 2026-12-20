@@ -1,0 +1,6 @@
+W-T6 live run, 2026-12-20: three real Sonnet calls
+
+step agent costUsd tokensIn cacheRead cacheWrite rules
+call-1 copywriter 0.082004 20492 0 20490 67cba0fc46e1
+call-2 copywriter 0.016605 20493 16770 3721 67cba0fc46e1
+call-3 web-developer 0.082 20491 0 20489 67cba0fc46e1

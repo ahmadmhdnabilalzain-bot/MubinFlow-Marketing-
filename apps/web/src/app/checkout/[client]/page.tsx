@@ -2,6 +2,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { isLocale } from "../../../i18n/config";
 import { num } from "../../../lib/format";
 import { MARKETING_SIGNUP_COMING } from "@payroll/contract";
+import { SERVICE_CHATS, serviceChat } from
+  "../../../lib/service-chats";
 import Link from "next/link";
 import {
   Card, Frame, Problem,
@@ -44,6 +46,8 @@ export default async function Checkout({ params, searchParams }: {
     : { ok: false as const, code: "no-order" };
   const aed = (f: number) => w.fromFils(f);
   const raw = await getLocale();
+  const chosen = serviceChat(q["service"] ?? "website")?.intake
+    ?? "website";
   const locale = isLocale(raw) ? raw : "en";
   const name = await lineNamer();
   return <Frame title={a?.business ? t("title", { business: a.business })
@@ -72,9 +76,14 @@ export default async function Checkout({ params, searchParams }: {
           step={1} inputMode="numeric" dir="ltr"
           className="min-h-11 rounded-xl border border-line px-3" />
       </label>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" name="service" value="website" />
-        {t("service.website")}</label>
+      <fieldset className="grid gap-1 text-sm" data-testid="services">
+        <legend>{t("service.pick")}</legend>
+        {SERVICE_CHATS.filter((x) => x.launch && x.intake).map((x) =>
+          <label key={x.id} className="flex min-h-11 items-center gap-2">
+            <input type="radio" name="service" value={x.intake!}
+              defaultChecked={x.intake === chosen} />
+            {x.name[locale === "ar" ? "ar" : "en"]}</label>)}
+      </fieldset>
       {MARKETING_SIGNUP_COMING.map((s) => <p key={s} data-testid="coming"
         className="text-sm text-ink-3">{t(`service.coming.${s}` as never)}
       </p>)}

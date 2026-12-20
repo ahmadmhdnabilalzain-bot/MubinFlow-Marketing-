@@ -1,5 +1,8 @@
 // LEDGER 4rm, 4qp: the service's tick gives open support entries to
 // their seats, and a failing drafter never stops the tick.
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   marketingAnswerSupport, marketingFileSupport,
@@ -7,7 +10,8 @@ import {
 import { createService } from "../src/service";
 import { memoryRecords } from "../src/records";
 import { pilotHost } from "../src/pilot-host";
-import { readDraft, SUPPORT_SYSTEM } from "../src/support-draft";
+import { claudeSeatDrafter, readDraft, SUPPORT_SYSTEM } from
+  "../src/support-draft";
 import { addClient, fakeJobs, open } from "./kit";
 
 describe("support answers by the clock", () => {
@@ -67,4 +71,29 @@ describe("the seat's draft", () => {
       expect(s).toContain("thirty days of silence");
       expect(s).toContain("Never write the letters AI");
     });
+});
+
+describe("the seat's drafter names a refusal for cost", () => {
+  const rootWith = (script: string) => {
+    const root = mkdtempSync(path.join(tmpdir(), "draft-root-"));
+    mkdirSync(path.join(root, "tools"));
+    writeFileSync(path.join(root, "tools/claude-seat.mjs"), script);
+    return root;
+  };
+  const ask = { seat: "managing-director", round: 1, matter: "money-scope",
+    topic: "payment", lang: "en" as const, email: "a@placeholder.example",
+    message: "hello" };
+  it("says over-cap when the gateway refused the reply for its spend",
+    async () => {
+      const root = rootWith('console.error("seat spend refused: this call '
+        + 'may cost up to USD 0.40; the cap is USD 0.25");process.exit(1)');
+      const d = await claudeSeatDrafter(root, root)(ask);
+      expect(d).toMatchObject({ ok: false, code: "over-cap" });
+    });
+  it("says nothing special for any other failure", async () => {
+    const root = rootWith('console.error("boom");process.exit(1)');
+    const d = await claudeSeatDrafter(root, root)(ask);
+    expect(d.ok).toBe(false);
+    expect("code" in d).toBe(false);
+  });
 });
