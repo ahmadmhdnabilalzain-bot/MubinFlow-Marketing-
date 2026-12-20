@@ -9,20 +9,19 @@
         "outcome": "held",
         "rounds": 1,
         "reasons": [
-          "the call failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold)"
+          "the call failed: floor judge: fewer than three floor sites could be captured; https://granola.ai was not captured and was replaced: capture of https://granola.ai: failed: page.evaluate: ReferenceError: __name22 is not defined; https://sierra.ai was not captured and was replaced: capture of https://sierra.ai: failed:"
         ],
         "costUsd": 0
       },
       {
         "concept": "council-2",
         "headline": "Live means live",
-        "prompt": "docs/concept-preview/council-2/prompt.txt",
         "outcome": "held",
-        "reasons": [
-          "the prompt is 4031 characters; the limit is 4000"
-        ],
         "rounds": 1,
-        "costUsd": 0.7917
+        "reasons": [
+          "the call failed: floor judge: fewer than three floor sites could be captured; https://relevanceai.com was not captured and was replaced: capture of https://relevanceai.com: failed: page.evaluate: ReferenceError: __name22 is not defined; https://granola.ai was not captured and was replaced: capture of https://granola"
+        ],
+        "costUsd": 0
       },
       {
         "concept": "council-3",
@@ -30,7 +29,7 @@
         "outcome": "held",
         "rounds": 1,
         "reasons": [
-          "the call failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold)"
+          "the call failed: floor judge: fewer than three floor sites could be captured; https://raycast.com was not captured and was replaced: capture of https://raycast.com: failed: page.evaluate: ReferenceError: __name22 is not defined; https://baseten.co was not captured and was replaced: capture of https://baseten.co: fai"
         ],
         "costUsd": 0
       },
@@ -40,7 +39,7 @@
         "outcome": "held",
         "rounds": 1,
         "reasons": [
-          "the call failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold)"
+          "the call failed: floor judge: fewer than three floor sites could be captured; https://granola.ai was not captured and was replaced: capture of https://granola.ai: failed: page.evaluate: ReferenceError: __name22 is not defined; https://langchain.com was not captured and was replaced: capture of https://langchain.com:"
         ],
         "costUsd": 0
       },
@@ -50,11 +49,11 @@
         "outcome": "held",
         "rounds": 1,
         "reasons": [
-          "the call failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold)"
+          "the call failed: floor judge: fewer than three floor sites could be captured; https://sierra.ai was not captured and was replaced: capture of https://sierra.ai: failed: page.evaluate: ReferenceError: __name22 is not defined; https://raycast.com was not captured and was replaced: capture of https://raycast.com: faile"
         ],
         "costUsd": 0
       }
     ],
-    "costUsd": 2.5268
+    "costUsd": 2.4493
   }
 }

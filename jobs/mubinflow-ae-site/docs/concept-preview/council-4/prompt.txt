@@ -1,31 +1,46 @@
 === round 1, attempt 1 ===
-Landscape 16:9 desktop studio shot of the first screen of one website concept: header and hero only, with no later section and no footer. A browser window floats slightly angled on a quiet, deep ink #10151C ground. Soft studio light comes from the left, with real depth, a gentle shadow under the window and a faint warm #F7C948 glow behind the centrepiece. The browser frame is #10151C with three small traffic-light dots in #5B6471, #AEB7C4 and #F7C948. The address bar is #232B36 and reads mubinflow.ae in #AEB7C4 on #232B36. English, left-to-right page.
+A landscape 16:9 studio shot of a desktop monitor on a calm matt desk. The ground is a quiet deep ink #10151C, with soft studio light from the left, shallow depth and a faint warm glow of accent #F7C948 behind the screen. The monitor shows a browser window with three traffic-light dots and an address bar reading mubinflow.ae. The page in the window is English, left to right. Show only its first screen: the header and the hero, with no later section and no footer.
 
-Mood: one dark room with one lit object. The look is ultra-luxury and minimal, calm and never loud, with much empty space and restraint as the statement. The page ground is matt slate #232B36 with fine grain and a single #434C59 hairline under the header. No pure white anywhere.
+Palette: page ground matt slate #232B36 with fine grain; deep ink #10151C; hairline #434C59; muted slate #5B6471 for glass tints and edges; soft grey #AEB7C4; paper #F4F6F8; accent yellow #F7C948. Never pure white.
 
-Palette: #232B36 page ground; #10151C ink for frame and tags; #F4F6F8 headlines; #AEB7C4 small text and outlines; #5B6471 plate edges, shadows and card frames, never text; #434C59 hairlines; #F7C948 only on the main button and the faint glow.
+Mood: ultra-luxury, minimal, calm. It is one dark room with one lit object, with generous empty space and restraint as the statement.
 
-Text colours: headline and lead #F4F6F8 on #232B36; menu, proof line and small text #AEB7C4 on #232B36; label pill #F4F6F8 on #10151C; main button #10151C on #F7C948; outlined button #F4F6F8 on #232B36 with a 2px #AEB7C4 border. All of these pass WCAG AA contrast.
+Type: display in a light, high-contrast Garamond-style serif with tall elegant letterforms and an italic accent. Text in a clean, open sans-serif with even strokes.
 
-Type: the headline is a very large, light, high-contrast old-style serif with fine hairline strokes, open counters and one word set in its slender italic, in the manner of Cormorant Garamond Light. All other text is a clean, neutral sans with even strokes and generous spacing, in the manner of Inter.
+Text colours:
+- Headline and main text: #F4F6F8 on #232B36.
+- Lead, menu links and proof line: #AEB7C4 on #232B36.
+- Pill: #F4F6F8 on #10151C.
+- Filled buttons: #10151C on #F7C948.
+- Outlined button: #F4F6F8 on #232B36 with a 2px #AEB7C4 border.
 
-Header, left to right: at the left, the brand wordmark exactly as the first reference image shows it, placed as supplied and never redrawn. Then a row of menu items in #AEB7C4: Home, Insurance Brokers, Products, About, Contact. At the right, a small language switch reading EN | AR, then one small yellow button reading Start · MubinFlow Marketing.
+Header, in one row:
+- Left: the brand wordmark, light version, placed exactly as the first reference image, never redrawn.
+- Centre: five quiet links: Home, Products, Insurance Brokers, About, Contact.
+- Right: a small language switch reading 'EN · AR' and one small yellow button, 'Start MubinFlow Marketing'.
+- Below the header: a thin #434C59 hairline.
 
-Hero, in this order:
-1. Centrepiece, on the right half: one large floating matt slate plate of stone and brushed metal in #232B36 and #5B6471, lit from the left with a soft #F7C948 rim glow. On its face is an inset screen panel holding the second reference image, the company-fleet app screen. It is placed exactly as supplied, unaltered and showing its vehicles list. Draw nothing else inside that panel: no invented interface, numbers or text. Three small floating frosted-glass cards sit around the plate, each joined to it by a thin #AEB7C4 line. Their labels:
-   - Live · MubinFlow for Insurance Brokers
-   - Example data
-   - Coming soon · six more products
-2. Left column, from top to bottom:
-   - A small label pill reading Live · MubinFlow for Insurance Brokers.
-   - The headline, set over two lines, word for word: Quiet by design.
-   - One lead sentence: MubinFlow: business systems for UAE companies, in Arabic and English.
-   - A filled yellow main button reading Start · MubinFlow Marketing.
-   - Beside it, an outlined button reading Book a demo, MubinFlow for Insurance Brokers.
-   - Under the buttons, one short proof line in #AEB7C4: MubinFlow Marketing is not live yet, so Start opens a request to our team.
+Hero, left column, top to bottom:
+1. A small pill reading 'Live · MubinFlow for Insurance Brokers'.
+2. The headline, huge and light in the serif across two lines, word for word: 'Quiet by design.'
+3. One lead sentence: 'MubinFlow: business systems for UAE companies, in Arabic and English.'
+4. A filled yellow button, 'Start MubinFlow Marketing', beside an outlined button, 'Book a demo · MubinFlow for Insurance Brokers'.
+5. Under them, one short proof line: 'MubinFlow Marketing: not live yet, opens a request to our team. Six more products coming soon.'
+
+Hero, right side:
+- The centrepiece is one large rendered 3D plate of matt slate stone in #232B36 and #434C59. It floats at a slight tilt, lit from the left, with a soft yellow rim glow and a long, soft shadow.
+- On its face sits a clean screen panel holding the second reference image, the company-fleet app screen. Place it exactly as supplied, cropped to its vehicles list, unaltered, never redrawn and never invented. Draw no interface of your own.
+- Three floating frosted-glass cards with #5B6471 edges sit around the plate, each joined to it by a thin #AEB7C4 line. Their labels read:
+  - 'Live · MubinFlow for Insurance Brokers'
+  - 'Example data'
+  - 'MubinFlow Marketing · Not live yet'
+- The cards carry no figures.
 
 Reference images, in order:
-1. The brand wordmark: used at the top left of the header, placed exactly as supplied and never redrawn.
-2. The company-fleet app screen: used inside the screen panel on the slate plate, placed as supplied and never redrawn or invented.
+1. The brand wordmark, used in the header at left, placed exactly as supplied.
+2. The company-fleet app screen, used on the plate's screen panel, placed as supplied.
 
-All text in the image is English only and limited to the words given here. No other words, no figures, no logos other than the supplied wordmark, no people, no robots, no glowing brains, no claims of any kind.
+Exclusions:
+- No people, robots, logos other than the wordmark, or stock imagery.
+- No other words, numbers, badges or seals.
+- Text only as quoted, in English.

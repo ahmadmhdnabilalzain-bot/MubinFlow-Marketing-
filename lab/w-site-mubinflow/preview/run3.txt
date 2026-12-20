@@ -1,0 +1,11 @@
+(node:15525) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ESTIMATE concept-preview (USD, from tools/lib/usage-prices.json): a prompt 0.13, an image 0.08, a judgement 0.11; 5 concepts at worst (two rounds each, a prompt written twice a round): 4.52
+(node:15525) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  council-1: held (the call failed: floor judge: fewer than three floor sites could be captured; https://granola.ai was not captured and was replaced: capture of https://granola.ai: failed: page.evaluate: ReferenceError)
+  council-2: held (the call failed: floor judge: fewer than three floor sites could be captured; https://relevanceai.com was not captured and was replaced: capture of https://relevanceai.com: failed: page.evaluate: Refe)
+  council-3: held (the call failed: floor judge: fewer than three floor sites could be captured; https://raycast.com was not captured and was replaced: capture of https://raycast.com: failed: page.evaluate: ReferenceErr)
+  council-4: held (the call failed: floor judge: fewer than three floor sites could be captured; https://granola.ai was not captured and was replaced: capture of https://granola.ai: failed: page.evaluate: ReferenceError)
+  council-5: held (the call failed: floor judge: fewer than three floor sites could be captured; https://sierra.ai was not captured and was replaced: capture of https://sierra.ai: failed: page.evaluate: ReferenceError: )
+RECORDED concept-preview make by generation-specialist: 0 of 5 passed (USD 2.4493); jobs/mubinflow-ae-site/docs/concept-preview.json
