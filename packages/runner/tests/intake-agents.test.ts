@@ -27,7 +27,7 @@ const state = { turns: [], floor: {}, brief: {}, uploads: [],
 const input = { state, floorMissing: ["contact"], prefilled: [],
   open: ["no brief"],
   sectors: ["health"],
-  siteFacts: [], prefilled: [], turnFiles: [] };
+  siteFacts: [], turnFiles: [] };
 
 describe("the intake agent over the runner", () => {
   it("reads its pack, answers with reply and is counted", async () => {
