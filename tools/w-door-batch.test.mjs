@@ -1,0 +1,143 @@
+// W-DOOR items 2 and 5 (LEDGER 4tz): the batch POST is a paid call that
+// carries the pool in EACH request's params; a call that cannot carry
+// the pool is refused, not sent.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { plantBrief } from "./lib/brief-fixture.mjs";
+import { inject, assemble } from "./lib/model-door.mjs";
+import { gatedFetch, readUsageRaw, withUsage, writeCap } from
+  "./lib/usage.mjs";
+import { isPaid, readRequest } from "./lib/usage-meter.mjs";
+
+const BATCH = "https://api.anthropic.com/v1/messages/batches";
+const params = (system) => ({ model: "claude-sonnet-5-5", max_tokens: 50,
+  ...(system ? { system } : {}),
+  messages: [{ role: "user", content: "hi" }] });
+const batchBody = (system) => JSON.stringify({ requests: [
+  { custom_id: "step", params: params(system) }] });
+
+function job(service = "social-content") {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "wdoor-"));
+  const dir = path.join(root, "internal", "INT-wdoor");
+  fs.mkdirSync(dir, { recursive: true });
+  plantBrief(root, "o-wdoor");
+  writeCap(dir, 5);
+  const ctx = { job: "INT-wdoor", step: "s", role: "copywriter", root,
+    order: "o-wdoor", service };
+  return { dir, run: (fn) => withUsage(ctx, fn) };
+}
+
+function stub(answer) {
+  const real = globalThis.fetch;
+  const sent = [];
+  globalThis.fetch = async (u, init) => {
+    sent.push({ url: String(u), init });
+    return new Response(JSON.stringify(answer(String(u))), { status: 200,
+      headers: { "content-type": "application/json" } });
+  };
+  return { sent, restore: () => { globalThis.fetch = real; } };
+}
+
+test("a batch submission is a paid call, reading its results too", () => {
+  const post = readRequest(BATCH, "POST", batchBody());
+  assert.equal(isPaid(post), true);
+  assert.equal(isPaid(readRequest(`${BATCH}/msgbatch_x/results`, "GET")),
+    true);
+  assert.equal(isPaid(readRequest(`${BATCH}/msgbatch_x`, "GET")), false);
+});
+
+test("the batch carries the pool in each request's params", async () => {
+  const j = job();
+  const s = stub(() => ({ id: "msgbatch_a1", processing_status:
+    "in_progress" }));
+  try {
+    await j.run(() => gatedFetch(BATCH, { method: "POST",
+      body: batchBody("You write.") }));
+  } finally { s.restore(); }
+  const body = JSON.parse(s.sent[0].init.body);
+  assert.equal(body.system, undefined, "nothing at the envelope's top");
+  const sys = JSON.stringify(body.requests[0].params.system);
+  assert.match(sys, /You write\./);
+  assert.match(sys, /Banned UI, UX and visual patterns/);
+  assert.match(sys, /The knowledge pool: a map/);
+  const lines = readUsageRaw(j.dir);
+  assert.equal(lines.at(-1).delivered, true);
+  assert.ok(lines.at(-1).pool.segments.length > 0);
+  assert.equal(lines.at(-1).provider, "anthropic");
+});
+
+test("a batch of two requests carries the pool in both", async () => {
+  const j = job();
+  const s = stub(() => ({ id: "msgbatch_a2" }));
+  try {
+    await j.run(() => gatedFetch(BATCH, { method: "POST",
+      body: JSON.stringify({ requests: [
+        { custom_id: "a", params: params() },
+        { custom_id: "b", params: params("Own.") }] }) }));
+  } finally { s.restore(); }
+  for (const r of JSON.parse(s.sent[0].init.body).requests) {
+    assert.match(JSON.stringify(r.params.system), /knowledge pool/);
+  }
+});
+
+test("a batch with no service is refused, nothing sent", async () => {
+  const j = job(null);
+  const s = stub(() => ({}));
+  try {
+    await assert.rejects(j.run(() => gatedFetch(BATCH, { method: "POST",
+      body: batchBody() })), /names no service/);
+  } finally { s.restore(); }
+  assert.equal(s.sent.length, 0);
+});
+
+test("reading a batch's results files no pool: none was carried",
+  async () => {
+    const j = job();
+    const line = JSON.stringify({ custom_id: "step", result: { type:
+      "succeeded", message: { model: "claude-sonnet-5-5", content: [],
+        usage: { input_tokens: 100, output_tokens: 10 } } } });
+    const real = globalThis.fetch;
+    globalThis.fetch = async () => new Response(line, { status: 200,
+      headers: { "content-type": "application/x-jsonl" } });
+    try {
+      await j.run(() => gatedFetch(`${BATCH}/msgbatch_a1/results`));
+    } finally { globalThis.fetch = real; }
+    const l = readUsageRaw(j.dir).at(-1);
+    assert.equal(l.pool, undefined);
+    assert.equal(l.delivered, undefined);
+    assert.equal(typeof l.costUsd, "number");
+  });
+
+test("inject says why a body cannot carry the pool (item 5)", () => {
+  const k = assemble("copywriter", undefined, { service: "social-content" });
+  const a = inject("anthropic", new Uint8Array([1]), k);
+  assert.equal(a.delivered, false);
+  assert.match(a.why, /not text/);
+  const b = inject("anthropic", "{not json", k);
+  assert.equal(b.delivered, false);
+  assert.match(b.why, /not JSON/);
+  const c = inject("anthropic", JSON.stringify({ requests: [{}] }), k);
+  assert.equal(c.delivered, false);
+  assert.match(c.why, /no params/);
+  const d = inject("anthropic", JSON.stringify({ model: "gemini-image-x" }),
+    k);
+  assert.equal(d.delivered, false);
+  assert.equal(d.exempt, "image-model");
+});
+
+test("a text call whose body cannot carry the pool is refused (item 5)",
+  async () => {
+    for (const body of ["{broken", new Uint8Array([123, 125])]) {
+      const j = job();
+      const s = stub(() => ({}));
+      try {
+        await assert.rejects(j.run(() => gatedFetch(
+          "https://api.anthropic.com/v1/messages", { method: "POST",
+            body })), /cannot carry the pool/);
+      } finally { s.restore(); }
+      assert.equal(s.sent.length, 0, "the call was not sent");
+    }
+  });

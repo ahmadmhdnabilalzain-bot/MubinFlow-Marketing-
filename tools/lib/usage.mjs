@@ -424,13 +424,24 @@ export async function gatedFetch(url, init = {}) {
   const noProxy = proxyProblem(r.provider);
   if (noProxy) fail(noProxy);
   const dir = folder(c);
-  const k = DOOR_PROVIDERS.has(r.provider) ? doorOf(c, dir) : null;
+  // only a call that SENDS text can carry the pool: reading a batch's
+  // results sends none, and its line files no pool (W-DOOR)
+  const sends = r.method === "POST";
+  const k = DOOR_PROVIDERS.has(r.provider) && sends ? doorOf(c, dir)
+    : null;
   const put = k ? inject(r.provider, bodyOf(init), k)
     : { delivered: false };
+  // a call that cannot carry the pool is refused, never sent; a picture
+  // or film model is the one listed exception (LEDGER 4tz)
+  if (k && !put.delivered && !put.exempt) {
+    fail(`job ${c.job ?? "none"}: the call cannot carry the pool: `
+      + `${put.why ?? "it was not delivered"}`);
+  }
   // the cap is held on the request as made, before the door's text
   if (put.delivered) init = { ...init, body: put.body };
-  const door = k ? { ...recordOf(k), delivered: put.delivered }
-    : undefined;
+  const door = !k ? undefined : put.delivered
+    ? { ...recordOf(k), delivered: true }
+    : { delivered: false, exempt: put.exempt };
   const e = estimateCall(r);
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
