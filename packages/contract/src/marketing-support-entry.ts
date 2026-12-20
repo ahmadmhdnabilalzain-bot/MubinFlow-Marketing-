@@ -45,6 +45,9 @@ export type MarketingSupportEntry = z.infer<typeof MarketingSupportEntry>;
  * round. Written once. `answered`: the reply is queued for the client.
  * `escalated`: the seat could not settle it and the next one has it.
  * `held`: the last seat could not settle it; a holding line is queued.
+ * `owner`: the last seat could not settle it, so it needs a decision of
+ * the owner (money or an exception): the client got the seat's draft and
+ * the line about management; the matter is in the owner's queue.
  * `deferred`: the reply was refused over its spend cap (try later). */
 export const MarketingSupportReply = z.strictObject({
   id: z.string().regex(/^sp-[a-z0-9][a-z0-9-]{0,60}\/[rc][1-9]$/),
@@ -52,7 +55,7 @@ export const MarketingSupportReply = z.strictObject({
   client: MarketingClientId,
   round: z.number().int().min(1).max(9),
   seat: Seat,
-  outcome: z.enum(["answered", "escalated", "held", "deferred"]),
+  outcome: z.enum(["answered", "escalated", "held", "deferred", "owner"]),
   /** `deferred`: the reply was refused over its spend cap; not tried
    * again before this instant. Its id ends in `/c<n>`, not `/r<n>`. */
   until: Timestamp.optional(),
@@ -66,3 +69,21 @@ export const MarketingSupportReply = z.strictObject({
   }
 });
 export type MarketingSupportReply = z.infer<typeof MarketingSupportReply>;
+
+/** A matter that needs the owner's decision (LEDGER 4td, 4rm): a
+ * refund, a change of price or an exception. Filed by the last seat;
+ * the client has been told it needs management. Key: its id. */
+export const MarketingOwnerDecision = z.strictObject({
+  id: z.string().regex(/^od-sp-[a-z0-9][a-z0-9-]{0,60}$/),
+  entry: z.string().regex(/^sp-[a-z0-9][a-z0-9-]{0,60}$/),
+  client: MarketingClientId,
+  topic: MarketingSupportTopic,
+  /** What the client wrote, and the seat's draft as the client read it. */
+  message: text(1, 2000),
+  draft: z.strictObject({ en: text(1, 1200), ar: text(1, 1200) }),
+  /** The working days the client was told to wait for an answer. */
+  promisedDays: z.number().int().min(1).max(30),
+  at: Timestamp,
+  state: z.enum(["open", "decided"]),
+});
+export type MarketingOwnerDecision = z.infer<typeof MarketingOwnerDecision>;

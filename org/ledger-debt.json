@@ -1276,5 +1276,38 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4tm",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "brief v7 and a read-back fact: all-in-one, never only CRM/ERP",
+  "files": [
+   "tools/lib/read-back-facts.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tn",
+  "grade": "missing",
+  "unit": "W-LIB",
+  "plan": "made-by path refused per kind, ground contact test, brief checklist",
+  "files": [
+   "tools/lib/element-library.mjs"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4to",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "copy check allows AI only in product integration lines",
+  "files": [
+   "tools/lib/read-back-facts.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

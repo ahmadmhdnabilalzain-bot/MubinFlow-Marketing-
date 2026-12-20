@@ -210,7 +210,9 @@ export function assemble(role, root = REPO, opts = {}) {
 
 /** What the usage line records of a call's knowledge. */
 export const recordOf = (k) => ({ agent: k.agent, packs: k.packs,
-  rules: k.rules, ...(k.brief ? { brief: k.brief } : {}) });
+  rules: k.rules, rulesVersion: k.rules.version,
+  briefHash: k.brief?.sha256 ?? null,
+  ...(k.brief ? { brief: k.brief } : {}) });
 
 /** The system prompt with the door's text appended. */
 export const withKnowledge = (system, k) => [k.prefix, "", system ?? "",
