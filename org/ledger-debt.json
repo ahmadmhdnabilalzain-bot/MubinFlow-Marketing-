@@ -1276,5 +1276,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4tm",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "brief v7 and a read-back fact: all-in-one, never only CRM/ERP",
+  "files": [
+   "tools/lib/read-back-facts.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

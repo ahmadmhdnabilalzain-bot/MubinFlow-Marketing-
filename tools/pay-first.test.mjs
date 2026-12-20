@@ -147,9 +147,10 @@ const GOOD = { languages: ['en', 'ar'], colours: ['10151C', 'F7C948'],
   brandKind: 'existing', deliverableCount: 2, launchDate: null, live: [],
   coming: [] };
 const PAGE = { en: 'Your site has a Home page and a Contact page in English '
-  + 'and Arabic, using the colours 10151C and F7C948 from your own logo.',
-ar: 'موقعكم يضم صفحة رئيسية وصفحة تواصل بالعربية والإنجليزية بالألوان '
-  + '10151C و F7C948 من شعاركم.' };
+  + 'and Arabic, full right-to-left, using the colours 10151C and '
+  + 'F7C948 from your own logo.',
+ar: 'موقعكم يضم صفحة رئيسية وصفحة تواصل بالعربية والإنجليزية من '
+  + 'اليمين إلى اليسار بالألوان 10151C و F7C948 من شعاركم.' };
 const asking = (a) => ({ ask: async () => ({ text: JSON.stringify(a) }) });
 
 test('4re: payment is asked only after the brief is confirmed',

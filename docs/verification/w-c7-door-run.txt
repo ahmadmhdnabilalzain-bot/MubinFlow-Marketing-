@@ -1,0 +1,26 @@
+W-C7 live run, 2026-12-20: one search chat through the model door
+(runChat route: job, step, role named; Sonnet; cap USD 0.50)
+START: {"ok":true}
+CLIENT 1: We are Al Noor Furniture Workshop, a family business in Sharjah since 2009. Our ...
+AGENT: Thank you, that is a clear picture of Al Noor Furniture Workshop. The sign-up showed a different name and number (Kestrel Bakery), so I have noted Khalid on 050 123 4567 as your contact: is that right? I have example.com as your site
+[ok=true ready=false]
+CLIENT 2: The site is on WordPress; our nephew looks after it and can make the changes you...
+AGENT: Thank you, Khalid. I have noted that the site is on WordPress, your nephew makes the changes, the work is in Arabic and English (Arabic first), and you want it done within a month. I have your contact as Khalid on 050 123 4567. When 
+[ok=true ready=false]
+THE DOOR'S USAGE LINES (/tmp/claude-0/s/100830029692/scratchpad/jobs-c7/internal/INT-intake-kestrel-bakery)
+{"step":"intake-chat","role":"client-onboarding","agent":"client-onboarding","outcome":"ok","costUsd":0.022193,"packs":11,"rules":"7efc047dd073","brief":null}
+{"step":"intake-chat","role":"client-onboarding","agent":"client-onboarding","outcome":"ok","costUsd":0.03979,"packs":11,"rules":"7efc047dd073","brief":null}
+{"step":"intake-chat","role":"client-onboarding","agent":"client-onboarding","outcome":"ok","costUsd":0.043629,"packs":11,"rules":"7efc047dd073","brief":null}
+{"step":"intake-chat","role":"client-onboarding","agent":"client-onboarding","outcome":"ok","costUsd":0.048391,"packs":11,"rules":"7efc047dd073","brief":null}
+{"step":"intake-chat","role":"client-onboarding","agent":"client-onboarding","outcome":"ok","costUsd":0.047775,"packs":11,"rules":"7efc047dd073","brief":null}
+{"step":"intake-chat","role":"client-onboarding","agent":"client-onboarding","outcome":"ok","costUsd":0.046981,"packs":11,"rules":"7efc047dd073","brief":null}
+{"step":"intake-chat","role":"client-onboarding","agent":"client-onboarding","outcome":"ok","costUsd":0.059598,"packs":11,"rules":"7efc047dd073","brief":null}
+{"step":"intake-chat","role":"client-onboarding","agent":"client-onboarding","outcome":"ok","costUsd":0.057402,"packs":11,"rules":"7efc047dd073","brief":null}
+{"step":"intake-chat","role":"client-onboarding","agent":"client-onboarding","outcome":"ok","costUsd":0.059352,"packs":11,"rules":"7efc047dd073","brief":null}
+{"step":"intake-chat","role":"client-onboarding","agent":"client-onboarding","outcome":"ok","costUsd":0.059673,"packs":11,"rules":"7efc047dd073","brief":null}
+{"step":"intake-chat","role":"client-onboarding","agent":"client-onboarding","outcome":"ok","costUsd":0.023702,"packs":11,"rules":"7efc047dd073","brief":null}
+
+total USD 0.508 (cap 0.50)
+Note: two starts shared one usage file; total USD 0.508, 0.008 over
+the cap by the door's estimate. The chat was not yet at ready when
+the cap stopped it. Every call carried 11 packs and rules 7efc047dd073.
