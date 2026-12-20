@@ -140,7 +140,7 @@ describe("revisions of a period", () => {
     const r = await revRig(9);
     await keep(r, 1, 0, "minor");
     expect(await ask(r, 0, "use a female voice")).toMatchObject(
-      { ok: false, code: "change-order" });
+      { ok: false, code: "request-routing" });
     expect(await ask(r, 1, "use a female voice")).toMatchObject(
       { ok: true, kind: "minor" });
   });
@@ -152,7 +152,7 @@ describe("revisions of a period", () => {
         { ok: true, kind: "full" });
       await keep(r, 2, 1, "full");
       expect(await ask(r, 2, "a new idea please")).toMatchObject(
-        { ok: false, code: "change-order" });
+        { ok: false, code: "request-routing" });
     });
   it("sends an unclear request back, and writes nothing", async () => {
     const r = await revRig(9);
@@ -174,12 +174,12 @@ describe("revisions of a period", () => {
     expect(await ask(r, 3, "a new idea please")).toMatchObject(
       { ok: true, kind: "full" });
   });
-  it("creates a change order when a request goes past the allowance",
+  it("creates a new order when a request goes past the allowance",
     async () => {
       const r = await revRig(9);
       await keep(r, 1, 0, "minor");
       const a = await ask(r, 0, "use a female voice");
-      expect(a).toMatchObject({ ok: false, code: "change-order",
+      expect(a).toMatchObject({ ok: false, code: "request-routing",
         order: uid(400) });
       const o = await r.store.get(r.client, "revision-order", uid(400));
       expect(o.ok && o.record).toMatchObject({ piece: uid(700),
@@ -187,7 +187,7 @@ describe("revisions of a period", () => {
         wordsData: "use a female voice" });
       // asking again keeps the one order
       expect(await ask(r, 0, "use a female voice")).toMatchObject(
-        { code: "change-order" });
+        { code: "request-routing" });
       const all = await r.store.list(r.client, "revision-order");
       expect(all.ok && all.records).toHaveLength(1);
     });
@@ -211,6 +211,6 @@ describe("revisions of a period", () => {
       expect(c.ok && c.records[0]!.record).toMatchObject({
         revision: "minor", wordsData: "female voice" });
       expect(await go(501)).toMatchObject({ ok: false,
-        code: "change-order" });
+        code: "request-routing" });
     });
 });

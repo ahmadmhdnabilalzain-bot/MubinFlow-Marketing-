@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3d29cad0b9",
+   "hash":"60f9edd4ff",
    "tags":[
    "read","client","playbooks","frameworks","checklist","work","review",
    "briefs"
@@ -31,7 +31,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"b2757bf39b",
+   "hash":"325c5fae9b",
    "tags":[
    "support","title","https","publisher","retrieved","published","tier",
    "google"
@@ -347,22 +347,6 @@
    [200,2,"Hand-off"]
   ]},
   {"file":
-   "change-order-tharwa.md",
-   "hash":"6718b8c039",
-   "tags":[
-   "video","hessa","hours","subtitles","dates","november","scope",
-   "arabic"
-  ],"sections":[
-   [1,1,"Change to scope, price or dates (change-order)"],
-   [12,2,"Request"],
-   [20,2,"Change"],
-   [27,2,"Effect"],
-   [36,2,"Options"],
-   [43,2,"Recommendation"],
-   [53,2,"Open items"],
-   [61,2,"Hand-off"]
-  ]},
-  {"file":
    "client-update-sahaab.md",
    "hash":"a35acc77f1",
    "tags":[
@@ -447,6 +431,21 @@
    [69,2,"The booking"],
    [76,2,"The memo to the founder (copy the marketing director)"],
    [83,2,"Escalation note"]
+  ]},
+  {"file":
+   "request-routing-tharwa.md",
+   "hash":"2cc6f1ea91",
+   "tags":[
+   "hessa","order","video","chat","scope","inside","november","posts"
+  ],"sections":[
+   [1,1,"Where a request goes: scope and dates (request-routing)"],
+   [12,2,"Request"],
+   [21,2,"Routing"],
+   [30,2,"Effect"],
+   [36,2,"Options"],
+   [43,2,"Recommendation"],
+   [51,2,"Open items"],
+   [58,2,"Hand-off"]
   ]},
   {"file":
    "roster-review-basma.md",
@@ -691,6 +690,19 @@
    [98,2,"Traps"]
   ]},
   {"file":
+   "inside-an-order.md",
+   "hash":"fa21476a06",
+   "tags":[
+   "concepts","chat","client","never","pick","text","third","change"
+  ],"sections":[
+   [1,1,"Framework: what is inside an order, and how the chat st…"],
+   [9,2,"Inside every order"],
+   [23,2,"Outside this chat"],
+   [30,2,"The pick"],
+   [38,2,"After the second set: reason like a senior salesperson …"],
+   [55,2,"Traps"]
+  ]},
+  {"file":
    "negotiation-scope.md",
    "hash":"67302e036e",
    "tags":[
@@ -741,7 +753,7 @@
   ]},
   {"file":
    "shown-document.md",
-   "hash":"b55593b6a5",
+   "hash":"87c50361af",
    "tags":[
    "shown","document","client","message","send","calendar","january",
    "note"
@@ -1392,7 +1404,7 @@
   ]},
   {"file":
    "feedback-rounds.md",
-   "hash":"087338dd00",
+   "hash":"4cfb18c037",
    "tags":[
    "rounds","brief","feedback","approval","client","counted","items",
    "client's"
@@ -1412,7 +1424,7 @@
   ]},
   {"file":
    "inherited-account-and-billing.md",
-   "hash":"4c32359c47",
+   "hash":"927a855915",
    "tags":[
    "client","card","account","agency","billing","list","logins","primary"
   ],"sections":[
@@ -1458,7 +1470,7 @@
   ]},
   {"file":
    "offboarding.md",
-   "hash":"cc7dd22ac2",
+   "hash":"d858803f09",
    "tags":[
    "client","date","data","list","close","access","done","account"
   ],"sections":[
@@ -1526,7 +1538,7 @@
   ]},
   {"file":
    "present-the-plan-and-field-work.md",
-   "hash":"1b512dd09e",
+   "hash":"b639206556",
    "tags":[
    "lines","client","done","date","work","reshoot","shoot","words"
   ],"sections":[
@@ -1543,17 +1555,17 @@
   ]},
   {"file":
    "preview-clock.md",
-   "hash":"81de0da476",
+   "hash":"d97e4453c9",
    "tags":[
-   "piece","client","order","window","final","first","hour","preview"
+   "piece","client","window","final","first","hour","preview","approval"
   ],"sections":[
    [1,1,"Playbook: the preview clock"],
    [3,2,"Trigger"],
    [9,2,"The clock (read first)"],
    [24,2,"Numbered checks (run in order)"],
-   [68,2,"Worked case"],
-   [86,2,"Refunds and credits"],
-   [104,2,"Linked facts"]
+   [69,2,"Worked case"],
+   [87,2,"Refunds and credits"],
+   [105,2,"Linked facts"]
   ]},
   {"file":
    "production-handover.md",
@@ -1639,7 +1651,7 @@
   ]},
   {"file":
    "scope-change.md",
-   "hash":"214d12889b",
+   "hash":"6cf38d6908",
    "tags":[
    "scope","client","orders","request","signed","swap","date","price"
   ],"sections":[
@@ -1648,31 +1660,31 @@
    [9,2,"The rules that bind this playbook"],
    [23,2,"Inputs"],
    [33,2,"Steps"],
-   [71,2,"Decision points"],
-   [92,2,"Quality gate"],
-   [98,2,"Output"],
-   [103,2,"Failure modes"],
-   [116,2,"Effort"],
-   [120,2,"Choosing"]
+   [72,2,"Decision points"],
+   [93,2,"Quality gate"],
+   [99,2,"Output"],
+   [104,2,"Failure modes"],
+   [117,2,"Effort"],
+   [121,2,"Choosing"]
   ]},
   {"file":
    "standalone-service-orders.md",
-   "hash":"09e3e0b50f",
+   "hash":"ef5aa96d69",
    "tags":[
-   "client","rounds","orders","revision","asks","content","brief",
-   "costing"
+   "client","rounds","orders","revision","asks","content","service",
+   "done"
   ],"sections":[
    [1,1,"Playbook: standalone service orders"],
    [3,2,"Trigger"],
    [7,2,"The service list the client is offered (LEDGER 4gk, 4gq)"],
    [18,2,"Inputs"],
    [22,2,"Steps"],
-   [44,2,"Decision points"],
-   [53,2,"Quality gate"],
-   [57,2,"Output"],
-   [60,2,"Failure modes"],
-   [65,2,"Effort"],
-   [68,2,"Choosing"]
+   [43,2,"Decision points"],
+   [52,2,"Quality gate"],
+   [56,2,"Output"],
+   [59,2,"Failure modes"],
+   [64,2,"Effort"],
+   [67,2,"Choosing"]
   ]},
   {"file":
    "team-leadership.md",
@@ -1712,7 +1724,7 @@
  {"dir":"templates","files":[
   {"file":
    "account-plan.md",
-   "hash":"1c94ce52ed",
+   "hash":"d5e418ba3b",
    "tags":[
    "yyyy-mm-dd","date","account","health","months","client","goals",
    "growth"
@@ -1726,16 +1738,6 @@
    "client","line","tier","period","choice","name","reads","saying"
   ],"sections":[
    [1,1,"Template: agency-recommendation"]
-  ]},
-  {"file":
-   "change-order.md",
-   "hash":"26f63f918e",
-   "tags":[
-   "client","dates","change","yyyy-mm-dd","scope","signed","outside",
-   "price"
-  ],"sections":[
-   [1,1,"Template: change-order"],
-   [62,2,"Client wording: a request for another country"]
   ]},
   {"file":
    "client-update.md",
@@ -1758,6 +1760,16 @@
    [1,1,"Template: escalation"]
   ]},
   {"file":
+   "request-routing.md",
+   "hash":"5506d189d6",
+   "tags":[
+   "client","dates","yyyy-mm-dd","request","change","line","scope",
+   "signed"
+  ],"sections":[
+   [1,1,"Template: request-routing"],
+   [63,2,"Client wording: a request for another country"]
+  ]},
+  {"file":
    "website-brief.md",
    "hash":"fc7b571e00",
    "tags":[
@@ -1776,7 +1788,7 @@
   ]},
   {"file":
    "work-request.md",
-   "hash":"9661d5c4cc",
+   "hash":"fb418441e1",
    "tags":[
    "date","client","request","scope","name","role","yyyy-mm-dd","assets"
   ],"sections":[

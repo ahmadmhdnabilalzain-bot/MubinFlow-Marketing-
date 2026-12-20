@@ -1,7 +1,7 @@
 {
-  "_from": "skills/account-manager/examples/change-order-tharwa.md",
+  "_from": "skills/account-manager/examples/request-routing-tharwa.md",
   "envelope": {
-    "artifact": "change-order",
+    "artifact": "request-routing",
     "client": "Tharwa Advisory",
     "version": 2,
     "date": "2026-10-13",

@@ -89,7 +89,7 @@ Person: managing director (host queue `operator`).
 ### account-manager
 
 #### `move-client-date-or-scope`
-Send the signed change order that moves a date or scope
+Send the signed new order that moves a date or scope
 Agent: account-manager. Kind: sent-to-client. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
@@ -123,8 +123,8 @@ Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
 Person: none.
 
-#### `send-change-order-to-client`
-Send a change order to the client
+#### `send-request-routing-to-client`
+Send a new order to the client
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.

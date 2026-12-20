@@ -25,7 +25,7 @@ import {
 } from "@payroll/marketing-domain-connect";
 import {
   marketingDayPeriodKey, type MarketingHostGrant,
-  type MarketingJobChangeOrder,
+  type MarketingJobRequestRouting,
 } from "@payroll/contract";
 import {
   expectedOn, stageOf, stagingOf, timelineOf, type StageFacts,
@@ -159,8 +159,8 @@ export async function jobView(k: HostKit, client: string, job: string,
   approval: ap.ok ? ap.records.map((r) => r.record).at(-1) ?? null : null,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
   grant: grantView(gr.ok ? gr.records.map((r) => r.record).at(-1) : null),
-  // LEDGER 4qy: no change order is shown, priced or paid
-  changeOrders: [] as MarketingJobChangeOrder[],
+  // LEDGER 4qy: no new order is shown, priced or paid
+  requestRoutings: [] as MarketingJobRequestRouting[],
   chat: chat.ok ? chat.record.turns.slice(-20) : [],
   built, stage: { rows: timelineOf(facts), now: stageOf(facts),
     expected: expectedOn(orderPeriod, facts) },

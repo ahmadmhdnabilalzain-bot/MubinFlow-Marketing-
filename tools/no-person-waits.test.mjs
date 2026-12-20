@@ -1,5 +1,5 @@
 // LEDGER 4qp: no step of an order waits on a person of ours. Parked
-// by LEDGER 4qq, and so not scanned: pricing, change-order pricing and
+// by LEDGER 4qq, and so not scanned: pricing, request-routing pricing and
 // payment (see PARKED_4QQ in lib/no-person-waits.mjs).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

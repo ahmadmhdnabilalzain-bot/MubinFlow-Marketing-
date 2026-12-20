@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4ffe481963",
+   "hash":"9284a0c12a",
    "tags":[
    "frameworks","reads","playbooks","briefs","client","review","signing",
    "creative"
@@ -749,7 +749,7 @@
   ]},
   {"file":
    "creative-operations.md",
-   "hash":"eac52478ca",
+   "hash":"ccf757d4f1",
    "tags":[
    "rounds","client","asset","note","review","file","approval","creative"
   ],"sections":[
@@ -824,10 +824,10 @@
   ]},
   {"file":
    "first-time-right.md",
-   "hash":"0c6b2ce193",
+   "hash":"9c7a9db960",
    "tags":[
-   "client","brief","direction","preview","step","piece","revision",
-   "practice"
+   "client","brief","direction","preview","step","piece","practice",
+   "approval"
   ],"sections":[
    [1,1,"First time right: stop the revision before anything is …"],
    [3,2,"When to use it"],
@@ -862,9 +862,9 @@
   ]},
   {"file":
    "handling-client-notes.md",
-   "hash":"df949f6d3f",
+   "hash":"d85441232e",
    "tags":[
-   "notes","brief","move","line","change","date","work","answers"
+   "notes","brief","move","rounds","client","date","line","work"
   ],"sections":[
    [1,1,"Framework: handling client notes"],
    [9,2,"When to use it, and when not"],
@@ -877,13 +877,13 @@
    [125,2,"Weak notes and what to do"],
    [154,2,"Protect the idea in three places"],
    [163,2,"Control the number of rounds"],
-   [173,3,"A change order priced after the free revision"],
-   [187,2,"Worked example: Sahaab Skin Clinic (fictional)"],
-   [200,2,"What to check first when notes keep coming back"],
-   [209,2,"Failure modes"],
-   [216,2,"Choosing"],
-   [230,2,"What the sources add, read 14 Dec 2026"],
-   [237,2,"More traps"]
+   [176,3,"After the counted rounds"],
+   [190,2,"Worked example: Sahaab Skin Clinic (fictional)"],
+   [203,2,"What to check first when notes keep coming back"],
+   [212,2,"Failure modes"],
+   [219,2,"Choosing"],
+   [233,2,"What the sources add, read 14 Dec 2026"],
+   [240,2,"More traps"]
   ]},
   {"file":
    "hero-film-craft.md",
@@ -1082,9 +1082,10 @@
   ]},
   {"file":
    "production-budgets.md",
-   "hash":"7419ac705d",
+   "hash":"b4c1f2f70a",
    "tags":[
-   "budgets","line","client","costly","location","real","talent","quote"
+   "budgets","line","client","costly","location","real","refused",
+   "talent"
   ],"sections":[
    [1,1,"Production budgets: where money shows on screen"],
    [3,2,"When to use it"],
@@ -1105,7 +1106,7 @@
   ]},
   {"file":
    "production-quotes.md",
-   "hash":"5c34dcada3",
+   "hash":"c2bf0c4261",
    "tags":[
    "line","contingency","open","quote","total","cropped","film","reserve"
   ],"sections":[
@@ -1533,7 +1534,7 @@
  {"dir":"library/j1","files":[
   {"file":
    "brief-a-craft-direction.md",
-   "hash":"3b36e2e230",
+   "hash":"2a3d3a2477",
    "tags":[
    "craft","brief","studio","never","check","delivery","legal","loudness"
   ],"sections":[
@@ -1553,9 +1554,9 @@
   ]},
   {"file":
    "cgi-vfx-direction.md",
-   "hash":"7ecad87966",
+   "hash":"869097f0e4",
    "tags":[
-   "render","frame","product","change","fits","judgment","light","look"
+   "render","frame","product","fits","judgment","light","look","change"
   ],"sections":[
    [1,1,"Framework: 3D, CGI and VFX direction"],
    [5,2,"When to use"],
@@ -2421,9 +2422,9 @@
   ]},
   {"file":
    "pitch-and-defend-an-idea.md",
-   "hash":"51da735ef6",
+   "hash":"4c670faa62",
    "tags":[
-   "idea","client","note","work","done","price","show","first"
+   "idea","client","note","work","done","price","show","frameworks"
   ],"sections":[
    [1,1,"Playbook: pitch and defend an idea"],
    [5,2,"Trigger"],
@@ -2434,14 +2435,14 @@
    [93,2,"Defend an idea against a weak note"],
    [113,2,"Present AI-made work honestly"],
    [130,2,"Pricing creative"],
-   [166,2,"Quality gate"],
-   [172,2,"Output"],
-   [178,2,"Failure modes"],
-   [188,2,"Effort"],
-   [193,2,"Worked example: Daleel Home Care (fictional)"],
-   [203,2,"Choosing"],
-   [217,2,"What the sources add, read 14 Dec 2026"],
-   [224,2,"More traps"]
+   [167,2,"Quality gate"],
+   [173,2,"Output"],
+   [179,2,"Failure modes"],
+   [189,2,"Effort"],
+   [194,2,"Worked example: Daleel Home Care (fictional)"],
+   [204,2,"Choosing"],
+   [218,2,"What the sources add, read 14 Dec 2026"],
+   [225,2,"More traps"]
   ]},
   {"file":
    "production-direction.md",
@@ -2620,9 +2621,9 @@
   ]},
   {"file":
    "website-concept.md",
-   "hash":"0128afad7e",
+   "hash":"773b4a80c2",
    "tags":[
-   "concept","five","page","approves","yyyy-mm-dd","client","shown",
+   "concept","five","page","approves","client","shown","yyyy-mm-dd",
    "idea"
   ],"sections":[
    [1,1,"Template: website-concept"]

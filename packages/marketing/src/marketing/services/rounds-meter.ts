@@ -2,7 +2,7 @@
 // signed proposal. Used: the returns the host already counts on each
 // document's envelope, for each piece (artifact and key). On a return
 // the account manager gets an alarm at 80 per cent and at the limit;
-// past the limit the next maker task waits on a signed change order,
+// past the limit the next maker task waits on a signed new order,
 // each of which pays for one further round. Nothing here is written by
 // an agent: the host raises the alarms and holds the step.
 import {
@@ -15,12 +15,12 @@ import type { MarketingPorts, MarketingStoreOps } from "../ports";
 
 type Doc = MarketingStoredDocument;
 const SIGNED = ["signed-off", "released"];
-const NOT_PIECES = ["proposal", "change-order"];
+const NOT_PIECES = ["proposal", "request-routing"];
 
 /** One piece's rounds. */
 export type MarketingRoundsRow = {
   artifact: string; key?: string; used: number; sold: number;
-  /** Signed change orders that each pay for one further round. */
+  /** Signed new orders that each pay for one further round. */
   extra: number;
   state: "ok" | "near" | "limit" | "held";
 };
@@ -42,7 +42,7 @@ export function marketingRoundsRows(docs: readonly Doc[]):
   MarketingRoundsRow[] {
   const sold = marketingRoundsSold(docs);
   if (sold === null) return [];
-  const extra = docs.filter((d) => d.envelope.artifact === "change-order"
+  const extra = docs.filter((d) => d.envelope.artifact === "request-routing"
     && SIGNED.includes(d.envelope.status)).length;
   const top = new Map<string, Doc>();
   for (const d of docs) {
@@ -82,7 +82,7 @@ function alarmFor(r: MarketingRoundsRow):
   { kind: MarketingAlarmKind; figures: string; what: string } | null {
   if (r.state === "ok") return null;
   const figures = `${subjectOf(r)}: ${r.used} of ${r.sold + r.extra} `
-    + "rounds used. A further round needs a signed change-order; the "
+    + "rounds used. A further round needs a signed request-routing; the "
     + "operations manager gives the evidence for it.";
   const what = `${r.used} of ${r.sold + r.extra} rounds used`;
   return { kind: r.state === "near" ? "rounds-near" : "rounds-limit",

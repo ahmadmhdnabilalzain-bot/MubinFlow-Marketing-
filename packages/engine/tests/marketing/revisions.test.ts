@@ -23,7 +23,7 @@ describe("minor revisions", () => {
     expect(decideRevision(s, "p2", "minor").ok).toBe(true);
     const r = decideRevision(s, "p1", "minor");
     expect(r).toMatchObject({ ok: false, reason: "minor-used",
-      changeOrder: true });
+      requestRouting: true });
   });
 });
 

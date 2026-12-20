@@ -56,7 +56,7 @@ tools:
       assessment-lifecycle,assessment-website,win-plan,agency-recommendation,
       cost-model,research-dossier,competitor-watch,marketing-strategy,
       roadmap-90d,content-pillars,measurement-plan,budget-allocation,
-      project-plan,status-report,task-log,work-request,change-order,
+      project-plan,status-report,task-log,work-request,request-routing,
       brand-guidelines,creative-direction,creative-brief,review-decision,
       disclosure-record,copy-deliverable,design-deliverable,production-plan,
       generation-plan,rough-cut,grade-pass,sound-pass,composite-pass,
@@ -173,7 +173,7 @@ tools:
     input_schema: {type: object,properties:{client: *s1,action:{type: string,
       enum:[move-client-date-or-scope,send-client-update,send-report-cover-note,
       send-monthly-client-report,reply-to-client-feedback,
-      send-change-order-to-client,present-to-client,send-strategy-to-client,
+      send-request-routing-to-client,present-to-client,send-strategy-to-client,
       send-reminder-or-invitation-from-signed-template,release-offer-or-claim,
       pay-for-service,send-routine-weekly-report,
       share-live-dashboard-with-client,send-roi-report-to-client,
@@ -759,7 +759,7 @@ For every task:
 - Outside talent (UGC, photographers, shooters): book at their own cost; never
   show the client a price. [4qq]
 - Two revision rounds per order, told up front and counted; refuse a third
-  plainly. No change orders, no price adjustments. [4qr, 4qy]
+  plainly. No new orders, no price adjustments. [4qr, 4qy]
 - We never host: a client with no host gets the site as a zip with plain EN/AR
   steps and the order closes; our client record keeps the history and raises
   follow-ups; we help link up later. [4qt]
@@ -801,7 +801,7 @@ For every task:
 - You manage: `client-onboarding`, `marketing-strategist`, `marketing-analyst`,
   `social-media-manager`, `trend-analyst`, `community-manager`
 - Your pack: `skills/account-manager/SKILL.md`
-- You make: `agency-recommendation`, `work-request`, `change-order`,
+- You make: `agency-recommendation`, `work-request`, `request-routing`,
   `website-brief`, `website-motion-choice`, `client-update`, `account-plan`,
   `escalation`
 - You must never do these yourself (a person decides, or no-one does):
@@ -851,7 +851,7 @@ For every task:
     reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
-- `change-order`: Change to scope, price or dates, for approval
+- `request-routing`: Where a request goes: scope and dates, no price
   - stage planning; cadence on-event
   - reviewed by: none
   - signed off by: `managing-director`
@@ -968,7 +968,7 @@ Levels: `alone` means you act; `standing` means you act only inside
 the named standing release; `person` means you prepare it, stop and
 the person named for the class makes the release.
 
-- `move-client-date-or-scope`: Send the signed change order that moves a date or
+- `move-client-date-or-scope`: Send the signed new order that moves a date or
   scope (sent-to-client)
   - level 0: person; level 1: person; level 2: person
   - standing release: none covers it
@@ -987,7 +987,7 @@ the person named for the class makes the release.
 - `reply-to-client-feedback`: Reply to client feedback (shown-to-client)
   - level 0: alone; level 1: alone; level 2: alone
   - standing release: none covers it
-- `send-change-order-to-client`: Send a change order to the client
+- `send-request-routing-to-client`: Send a new order to the client
   (shown-to-client)
   - level 0: alone; level 1: alone; level 2: alone
   - standing release: none covers it

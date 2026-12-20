@@ -59,10 +59,10 @@ test('F2 safe names, frame-rate loop choice, weak shot line', () => {
     ['file names', 'frame rate', 'loop', 'screen']);
 });
 
-test('F3 change order is priced call by call', () => {
+test('F3 new order is priced call by call', () => {
   const f = 'playbooks/change-after-lock.md';
   has(f, 'call by call', 'the F3 steps');
-  has(f, 'change-order.mjs', 'the script');
+  has(f, 'new-order-cost.mjs', 'the script');
   has(f, 'singles and as the pack', 'the pack rule');
   has(f, 'managing director', 'where a labour gap goes');
   has(f, 'Worked example: call by call', 'the bakery example');
@@ -148,7 +148,7 @@ test('corrected lines say the new rule', () => {
 const S = '../skills/film-editor/scripts/';
 const caption = await import(`${S}caption-digits.mjs`);
 const names = await import(`${S}safe-names.mjs`);
-const order = await import(`${S}change-order.mjs`);
+const order = await import(`${S}new-order-cost.mjs`);
 const fitter = await import(`${S}archive-fit.mjs`);
 
 test('caption-digits: mixed file fails, clean file passes', () => {
@@ -184,7 +184,7 @@ test('safe-names: Arabic letters, long names and clashes', () => {
   assert.ok(rows[2].delivered.endsWith('.mov'));
 });
 
-test('change-order: the owner\'s price, 1/0.9 on generation cost, '
+test('request-routing: the owner\'s price, 1/0.9 on generation cost, '
   + 'pass-through at cost', () => {
   const r = order.order({ due: '2026-12-24', today: '2026-12-14',
     prepDays: 3, price: 120, lines: [
@@ -203,7 +203,7 @@ test('change-order: the owner\'s price, 1/0.9 on generation cost, '
   assert.equal(r.date.met, true);
 });
 
-test('change-order: pack beats singles only when cheaper; late date', () => {
+test('request-routing: pack beats singles only when cheaper; late date', () => {
   const l = (qty) => order.priceLine({ name: 's', unit: 2, qty,
     packs: [{ size: 10, price: 17 }] });
   assert.equal(l(8).how, '8 singles', 'a bigger pack is no saving');

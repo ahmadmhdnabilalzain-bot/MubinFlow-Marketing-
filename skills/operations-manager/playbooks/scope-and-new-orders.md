@@ -18,7 +18,7 @@ refused plainly (4qr). No person from our side waits or confirms
 measure only; they never set or discount a price.
 
 **Who owns what.** The account manager owns the client conversation and
-the `change-order` artifact, a scope and dates record with no price
+the `request-routing` artifact, a scope and dates record with no price
 (method: the account-manager pack's scope-change playbook; the Managing
 Director agent signs). Operations owns the evidence: hours, approvals,
 load and the cost of the change to us. This playbook is that evidence

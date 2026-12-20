@@ -10,7 +10,7 @@ import { JobProgress } from "../../../../components/client/job-progress";
 import { JobQuality } from "../../../../components/client/job-quality";
 import { JobStaging } from "../../../../components/client/job-staging";
 import { JobHosting } from "../../../../components/client/job-hosting";
-import { JobAdjust, JobChangeOrders } from
+import { JobAdjust, JobRequestRoutings } from
   "../../../../components/client/job-adjust";
 import { JobApproval, JobChanges, JobPay } from
   "../../../../components/client/job-cards";
@@ -20,7 +20,7 @@ export const generateMetadata = pageTitle("clientJob");
 
 /** A website job: payment of its own order (where payments are on),
  * then hosting, changes and the final approval (LEDGER 4lo). With
- * payments off no pay card and no change order shows (LEDGER 4qq). */
+ * payments off no pay card and no new order shows (LEDGER 4qq). */
 export default async function JobPage({ params, searchParams }: {
   params: Promise<{ job: string }>;
   searchParams: Promise<Record<string, string | undefined>> }) {
@@ -60,7 +60,7 @@ export default async function JobPage({ params, searchParams }: {
     <JobHosting v={v} job={job} />
     <JobChanges {...p} />
     {v.built > 0 ? <JobAdjust v={v} job={job} orders={pay
-      ? <JobChangeOrders v={v} job={job} /> : null} /> : null}
+      ? <JobRequestRoutings v={v} job={job} /> : null} /> : null}
     <JobApproval {...p} />
   </div>;
 }

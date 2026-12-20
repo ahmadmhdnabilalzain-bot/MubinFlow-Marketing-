@@ -4,7 +4,7 @@
 // order and can be added as a new order, and no round opens. There is
 // no quote, no price and no payment here.
 import { marketingClientLine, type MarketingJobBy,
-  type MarketingJobChangeOrder } from "@payroll/contract";
+  type MarketingJobRequestRouting } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingJobEnv } from "./job";
@@ -18,22 +18,22 @@ export const MARKETING_OUTSIDE_ORDER =
 
 /** Records the request as outside the order (state kept as it was
  * written; nothing waits for a price). */
-export function marketingChangeOrderOpen(env: MarketingJobEnv,
+export function marketingRequestRoutingOpen(env: MarketingJobEnv,
   by: MarketingJobBy, o: { client: string; job: string; request: string;
-    reason: MarketingJobChangeOrder["reason"] }): A<{ n: number }> {
+    reason: MarketingJobRequestRouting["reason"] }): A<{ n: number }> {
   return env.store.transaction(o.client, async (tx) => {
-    const all = await tx.list(o.client, "job-change-order",
+    const all = await tx.list(o.client, "job-request-routing",
       (x) => x.jobNumber === o.job);
     if (!all.ok) return all;
     const n = all.records.length + 1;
-    const rec: MarketingJobChangeOrder = { client: o.client,
+    const rec: MarketingJobRequestRouting = { client: o.client,
       jobNumber: o.job, n, request: o.request, reason: o.reason,
       state: "awaiting-quote", askedAt: env.now() };
-    const put = await tx.create(o.client, "job-change-order", rec);
+    const put = await tx.create(o.client, "job-request-routing", rec);
     if (!put.ok) return put;
     const ev = await marketingLogIn(tx, env.now, { client: o.client,
-      job: o.job, by, kind: "adjustment", ref: `change order ${n}`,
-      what: `Change order ${n} opened (${o.reason}): ${o.request}`
+      job: o.job, by, kind: "adjustment", ref: `new order ${n}`,
+      what: `New order ${n} opened (${o.reason}): ${o.request}`
         .slice(0, 300) });
     return ev.ok ? marketingOk({ n }) : ev;
   });

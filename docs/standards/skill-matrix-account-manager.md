@@ -72,23 +72,23 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   packages/engine/tests/marketing/expectation.test.ts,
   skills/account-manager/frameworks/expectation-management.md
 
-### AM03. Scope change and change orders
+### AM03. Scope change and request routing
 
 - Mastery: prices added work, nets credits, holds the line on rounds,
   and keeps the client's goodwill.
-- Proof task: take the tharwa change order and run one that adds a
+- Proof task: take the tharwa request-routing record and run one that adds a
   platform after sign-off, and one that cuts a piece.
-- Measured by: engine proposal-change tests; the change order template.
+- Measured by: engine proposal-change tests; the request-routing template.
 - Pass line: added work is netted against the credit to the fil; a
   change under the floor is refused; every change has a signed order.
 - State: partly built
 - Backed by: packages/engine/src/marketing/proposal-change.ts,
   packages/engine/tests/marketing/proposal.test.ts,
   skills/account-manager/playbooks/scope-change.md,
-  skills/account-manager/templates/change-order.md
+  skills/account-manager/templates/request-routing.md
 - Taught in: the order of steps in `scope-change.md`; trades in
-  `negotiation-scope.md`; the document in `change-order.md` and the
-  `change-order-tharwa.md` example.
+  `negotiation-scope.md`; the document in `request-routing.md` and the
+  `request-routing-tharwa.md` example.
 - Gap: the sums are proven; the conversation has no scored run.
   `marketingChangeOrderPrice` is called by no service or agent tool,
   only by tests, so a client change cannot reach it yet.

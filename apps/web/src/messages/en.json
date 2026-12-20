@@ -163,10 +163,10 @@
       "firstShot": "First shot",
       "changes": "Changes"
     },
-    "changeOrders": {
-      "title": "Change orders",
+    "requestRoutings": {
+      "title": "New orders",
       "lead": "Each waits for your price, then the client's payment.",
-      "none": "No change order is waiting.",
+      "none": "No new order is waiting.",
       "state": {
         "awaiting-quote": "Waiting for your price",
         "quoted": "Quoted: waiting for the client's payment"
@@ -661,13 +661,13 @@
       "box": "What to change",
       "boxHint": "What part should we change?",
       "sendMinor": "Send the change",
-      "minorUsed": "The small change is used. More needs a change order.",
+      "minorUsed": "The small change is used. More needs a new order.",
       "full": "Ask for a full rework",
       "fullLeft": "{n} left of {of} pieces in this package",
       "fullBox": "What is the new idea?",
       "fullHint": "Say the new idea, or what new footage you want.",
       "sendFull": "Ask for a full rework",
-      "fullUsed": "No full rework is left here. More needs a change order."
+      "fullUsed": "No full rework is left here. More needs a new order."
     },
     "job": {
       "saved": "Saved.",
@@ -746,7 +746,7 @@
         "agent": "Account manager"
       },
       "change": {
-        "title": "Change order {n}",
+        "title": "New order {n}",
         "awaiting-quote": "Waiting for the price of this change.",
         "quoted": "The price is AED {price}. Pay it and your change starts.",
         "paid": "Paid. Start your change below.",
@@ -928,7 +928,7 @@
         "lean": "Lean",
         "standard": "Standard",
         "ambitious": "Ambitious",
-        "change": "Change order"
+        "change": "New order"
       },
       "line": {
         "content": "Content",
@@ -1055,7 +1055,7 @@
       "record_3": "We check our delivery against it.",
       "revision_1": "The price includes one minor revision.",
       "revision_2": "Your feedback must be clear: name the points to change.",
-      "change_1": "Anything more is a paid change order.",
+      "change_1": "Anything more is a paid new order.",
       "change_2": "You pay for it before the work starts.",
       "money_1": "Payments are not refunded.",
       "money_2": "We give no credits.",

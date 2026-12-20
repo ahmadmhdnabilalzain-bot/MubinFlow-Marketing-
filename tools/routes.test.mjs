@@ -84,7 +84,7 @@ test('a logo-only client goes from brief to signed acceptance', () => {
   assert.ok(at('logo-routes') < at('brand-guidelines'));
   assert.ok(at('brand-guidelines') < at('design-deliverable'));
   assert.ok(at('service-plan') < at('service-update'));
-  assert.ok(at('service-plan') < at('change-order'));
+  assert.ok(at('service-plan') < at('request-routing'));
   at('review-decision');
 });
 

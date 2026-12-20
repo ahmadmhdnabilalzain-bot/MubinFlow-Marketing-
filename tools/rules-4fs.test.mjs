@@ -58,7 +58,7 @@ test('4fs: operator pages only read, and sit behind their switch', () => {
   const flags = read(FLAGS);
   assert.match(flags, /operatorUi[^;]*MARKETING_OPERATOR_UI/s);
   assert.match(flags, /under\(pathname, "\/operator"\)/);
-  // no action page: change orders and manual prices are gone (4qy)
+  // no action page: new orders and manual prices are gone (4qy)
   assert.ok(!fs.existsSync(`${WEB}/operator/changes`));
   const dir = `${WEB}/operator`;
   const files = fs.readdirSync(dir, { recursive: true })

@@ -62,7 +62,7 @@ import {
   MarketingFloorFiled, marketingFloorKey, MarketingVisualFiled,
   marketingVisualKey,
   MarketingAdjustChat, MarketingGuideDraft, MarketingGuideTask,
-  MarketingJobChangeOrder, marketingChangeOrderKey, MarketingHelpTicket,
+  MarketingJobRequestRouting, marketingRequestRoutingKey, MarketingHelpTicket,
   MarketingJobDelivery, marketingDeliveryKey, MarketingClientMessage,
   MarketingFollowUp,
 } from "@payroll/contract";
@@ -265,7 +265,8 @@ export const MARKETING_COLLECTIONS = {
   // 4lo, 4mb). The guides kept for the next client sit under the
   // operator's own client, one per provider, only once checked.
   "adjust-chat": def(MarketingAdjustChat, (r) => r.jobNumber),
-  "job-change-order": def(MarketingJobChangeOrder, marketingChangeOrderKey),
+  "job-request-routing": def(MarketingJobRequestRouting,
+    marketingRequestRoutingKey),
   "guide-task": def(MarketingGuideTask,
     (r) => `${r.jobNumber}/${r.providerId}`),
   "provider-guide": def(MarketingGuideDraft, (r) => r.id),

@@ -12,7 +12,7 @@ const proposal = (rounds: unknown) => doc("proposal", 1, "signed-off", {},
   { assumptions: { approvals: { feedbackRounds: rounds } } });
 const piece = (returns: number, version = returns + 1) =>
   doc("copy-deliverable", version, "changes-requested", { returns });
-const order = (status = "signed-off") => doc("change-order", 1, status);
+const order = (status = "signed-off") => doc("request-routing", 1, status);
 const submit = { kind: "submit", artifact: "copy-deliverable", version: 3,
   by: "copywriter" } as Record<string, unknown>;
 const steps = (...s: Record<string, unknown>[]) => s as never;
@@ -79,7 +79,7 @@ function fake(docs: unknown[]) {
 }
 
 describe("the alarm on a return", () => {
-  it("raises at the second return of two, naming the change order",
+  it("raises at the second return of two, naming the new order",
     async () => {
       const f = fake([proposal(2), piece(1)]);
       expect(await f.raise(1)).toEqual([]);
@@ -88,8 +88,8 @@ describe("the alarm on a return", () => {
       const [a] = g.alarms;
       expect(a).toMatchObject({ owner: "account-manager",
         subject: "copy-deliverable" });
-      expect(String(a!.figures)).toMatch(/change-order/);
-      expect(String(a!.clientWords)).toMatch(/change order/);
+      expect(String(a!.figures)).toMatch(/request-routing/);
+      expect(String(a!.clientWords)).toMatch(/new order/);
     });
   it("raises at 80 per cent, and each kind only once", async () => {
     const f = fake([proposal(5), piece(4)]);

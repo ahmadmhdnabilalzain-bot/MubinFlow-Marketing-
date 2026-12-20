@@ -1,5 +1,5 @@
 // The talk about the build, and (where payments are on) the paid
-// change orders. The change orders, and the actions that quote and pay
+// new orders. The new orders, and the actions that quote and pay
 // for them, are read only when payments are on: with payments off the
 // page never imports them and no price can show (LEDGER 4qq).
 import { getLocale, getTranslations } from "next-intl/server";
@@ -39,15 +39,15 @@ export async function JobAdjust({ v, job, orders }: { v: JobView;
   </Card>;
 }
 
-/** The change orders with a price: loaded only when payments are on. */
-export async function JobChangeOrders({ v, job }: { v: JobView;
+/** The new orders with a price: loaded only when payments are on. */
+export async function JobRequestRoutings({ v, job }: { v: JobView;
   job: string }) {
   const { payChange, quoteChange, startChange } = await import(
     "../../app/client/job/[job]/actions");
   const t = await getTranslations("me.job");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
-  return <>{v.changeOrders.map((c) => <div key={c.n}
-    data-testid="change-order" data-state={c.state}
+  return <>{v.requestRoutings.map((c) => <div key={c.n}
+    data-testid="request-routing" data-state={c.state}
     className="mt-4 rounded-app-control bg-app-sunken p-4">
     <p className="app-t-label">{t("change.title", { n: c.n })}</p>
     <p className="app-t-body mt-1" dir="auto">{c.request}</p>

@@ -33,7 +33,7 @@ price.
 
 - [Pricing strategy](pricing-strategy-methods.md): cost-plus, value,
   competitor; ladder by client size.
-- [Quote validity and new orders](quote-validity-and-change-orders.md).
+- [Quote validity and new orders](quote-validity-and-new-orders.md).
 
 ## Control and reporting
 

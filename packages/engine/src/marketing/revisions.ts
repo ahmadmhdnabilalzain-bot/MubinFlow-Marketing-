@@ -78,24 +78,24 @@ export async function classifyRequest(request: string,
 export type RevisionDecision =
   | { ok: true; kind: RevisionKind }
   | { ok: false; reason: "minor-used" | "rework-used"
-    | "rework-quota"; message: string; changeOrder: true };
+    | "rework-quota"; message: string; requestRouting: true };
 
-/** May this request be granted free, or is it a change order? */
+/** May this request be granted free, or is it a new order? */
 export function decideRevision(s: RevisionState, piece: string,
   kind: RevisionKind): RevisionDecision {
   const left = revisionsLeft(s, piece);
   if (kind === "minor") return left.minor > 0 ? { ok: true, kind }
-    : { ok: false, reason: "minor-used", changeOrder: true,
+    : { ok: false, reason: "minor-used", requestRouting: true,
       message: "the piece's minor revision is used; a further change "
-        + "needs a change order" };
+        + "needs a new order" };
   if (s.used.some((u) => u.piece === piece && u.kind === "full")) {
-    return { ok: false, reason: "rework-used", changeOrder: true,
+    return { ok: false, reason: "rework-used", requestRouting: true,
       message: "this piece has had its full rework; a further one "
-        + "needs a change order" };
+        + "needs a new order" };
   }
   return left.fullForPeriod > 0 ? { ok: true, kind }
-    : { ok: false, reason: "rework-quota", changeOrder: true,
+    : { ok: false, reason: "rework-quota", requestRouting: true,
       message: `full reworks are used up for the period (${
         reworkAllowance(s.pieces)} of ${s.pieces} pieces); a further `
-        + "one needs a change order" };
+        + "one needs a new order" };
 }

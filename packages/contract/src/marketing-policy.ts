@@ -10,7 +10,7 @@ export const MarketingActionClassId = z.enum([
   "send-report-cover-note",
   "send-monthly-client-report",
   "reply-to-client-feedback",
-  "send-change-order-to-client",
+  "send-request-routing-to-client",
   "present-to-client",
   "send-strategy-to-client",
   "send-reminder-or-invitation-from-signed-template",
@@ -151,7 +151,7 @@ export type MarketingReleasePerson = z.infer<typeof MarketingReleasePerson>;
 export const MARKETING_ACTION_CLASSES = [
   {
     id: "move-client-date-or-scope",
-    what: "Send the signed change order that moves a date or scope",
+    what: "Send the signed new order that moves a date or scope",
     owner: "account-manager",
     kind: "sent-to-client",
     level0: "person",
@@ -210,8 +210,8 @@ export const MARKETING_ACTION_CLASSES = [
     inProduct: true,
   },
   {
-    id: "send-change-order-to-client",
-    what: "Send a change order to the client",
+    id: "send-request-routing-to-client",
+    what: "Send a new order to the client",
     owner: "account-manager",
     kind: "shown-to-client",
     level0: "alone",
