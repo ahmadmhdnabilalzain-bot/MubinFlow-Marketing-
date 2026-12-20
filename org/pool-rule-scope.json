@@ -22,6 +22,22 @@
     {
       "id": "4oj",
       "why": "owner ruling 4oj: judging is on hold"
+    },
+    {
+      "id": "4po",
+      "why": "owner ruling 4po: package prices are reviewed later"
+    },
+    {
+      "id": "4ri",
+      "why": "owner ruling 4ri: no partial launch of the module"
+    },
+    {
+      "id": "4pe",
+      "why": "owner ruling 4pe: paid generation waits for a real job"
+    },
+    {
+      "id": "4om",
+      "why": "owner ruling 4om: no more judging till the owner says"
     }
   ]
 }

@@ -27,7 +27,7 @@ export function cutOf(row, classes, scope = new Map(),
   const cls = classOf(row, classes);
   if (cls && cls !== "rule" && !carry.has(row.id)) return { services: [LEAD],
     why: `a ${cls} entry, not a rule: for the lead (4ut)` };
-  if (isLeadRule(`${row.title} ${row.rule}`)) return {
+  if (!carry.has(row.id) && isLeadRule(`${row.title} ${row.rule}`)) return {
     services: [LEAD],
     why: "the lead's conduct or the repository (4ut)" };
   const s = scope.get(row.id);

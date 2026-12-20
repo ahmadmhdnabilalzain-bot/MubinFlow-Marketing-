@@ -22,7 +22,8 @@ test("4qq, 4un, 4uo and 4fq reach all six service copies", () => {
   const cut = new Set(ledgerCuts(REPO).map((c) => c.item));
   for (const s of SERVICES) {
     const text = copy(s);
-    for (const id of ["4qq", "4un", "4uo", "4fq"]) {
+    for (const id of ["4qq", "4un", "4uo", "4fq", "4po", "4ri", "4pe",
+      "4om", "4qs", "4oj"]) {
       assert.ok(!cut.has(`- ${id}:`), `${id} is cut`);
       assert.ok(text.includes(`\n- ${id}: `), `${s} lacks ${id}`);
     }
