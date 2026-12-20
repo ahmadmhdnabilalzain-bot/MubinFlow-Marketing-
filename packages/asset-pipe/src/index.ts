@@ -19,3 +19,4 @@ export {
   buildMsdfAtlas, decodeGrey, defaultCorpus, hbShaper, shapeIds,
   type AtlasJson, type MsdfAtlas,
 } from "./msdf-atlas";
+export * as fracture from "./fracture";
