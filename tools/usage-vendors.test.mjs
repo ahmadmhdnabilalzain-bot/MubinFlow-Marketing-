@@ -1,4 +1,5 @@
 import test from "node:test";
+import { plantBrief } from "./lib/brief-fixture.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -33,6 +34,7 @@ test("the gateway files a vendor call under its order", async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "vend-"));
   const dir = path.join(root, "internal", "INT-vend");
   fs.mkdirSync(dir, { recursive: true });
+  plantBrief(root, "o-vend");
   writeCap(dir, 1);
   const real = globalThis.fetch;
   globalThis.fetch = async () => new Response("{}", { status: 200,

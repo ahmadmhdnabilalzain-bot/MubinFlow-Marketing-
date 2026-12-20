@@ -6,6 +6,7 @@ import { triage } from "./triage";
 import { logoJobs } from "./logo-ports";
 import { socialOrderJobs } from "./social-order";
 import { orderJobs } from "./website-order";
+import { searchJobs } from "./search-jobs";
 import {
   dueSlot, JOBS, postReadyAt, yesterdayOf, type JobRow,
 } from "./jobs-table";
@@ -160,9 +161,10 @@ export async function runJobs(e: JobEnv, client: string, at: string):
   for (const row of JOBS) {
     if (row.every === "tick") continue;
     if (row.every === "order") {
-      out.push(...await (row.id === "logo-order" ? logoJobs
-        : row.id === "social-order" ? socialOrderJobs : orderJobs)(
-        e, row, client, at, zone));
+      const run = row.id === "logo-order" ? logoJobs
+        : row.id === "search-order" ? searchJobs
+        : row.id === "social-order" ? socialOrderJobs : orderJobs;
+      out.push(...await run(e, row, client, at, zone));
       continue;
     }
     if (row.every === "after-post") {

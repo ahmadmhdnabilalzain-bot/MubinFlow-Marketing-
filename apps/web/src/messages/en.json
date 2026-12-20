@@ -1009,7 +1009,8 @@
           "email-and-messaging": "Email and messaging: coming soon",
           "conversion": "Conversion: coming soon",
           "logo-identity": "Logo and identity: coming soon"
-        }
+        },
+        "pick": "Which service is this order for?"
       },
       "noTiers": "Your tiers are being prepared. They appear here when ready.",
       "study": {
@@ -1469,7 +1470,8 @@
   },
   "appServiceChat": {
     "soonTitle": "Not open to order yet",
-    "soon": "{name} is not open to order yet. We will tell you when it is."
+    "soon": "{name} is not open to order yet. We will tell you when it is.",
+    "nav": "Your services"
   },
   "appConceptChat": {
     "title": "Talk to us about the ideas",
@@ -1591,13 +1593,6 @@
         "a1": "With a one-time code that we send to your email.",
         "a2": "There are no passwords."
       }
-    },
-    "services": {
-      "website": "Website",
-      "logo": "Logo",
-      "social-content": "Social content",
-      "seo-geo": "Search and answer-engine visibility",
-      "social-campaigns": "Social campaigns"
     }
   }
 }

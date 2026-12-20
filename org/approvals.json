@@ -134,6 +134,15 @@
       ]
     }
   },
+  "decisions": {
+    "concept-go": "creative",
+    "support-entry": "client-comms",
+    "issue-reply": "client-comms",
+    "delivery-ready": "build-qa",
+    "launch-live": "build-qa",
+    "scope-change": "money-scope",
+    "refund-request": "money-scope"
+  },
   "noApproval": [
         "proposal", "resource-confirmation", "status-report", "task-log",
         "work-request", "creative-brief", "review-decision",

@@ -35,7 +35,10 @@ export function clientOf(seat: ApiSeat | null): string | Out {
   return seat.client;
 }
 
-export type In = { id?: string; body?: unknown; span?: string };
+/** `service`: the intake service of a service's own chat (LEDGER
+ * 4rw, 4rk); absent, the website's. */
+export type In = { id?: string; body?: unknown; span?: string;
+  service?: string };
 export type RunFor = (p: ClientApiPorts, seat: ApiSeat | null,
   input: In) => Promise<Out>;
 type H = RunFor;
@@ -164,9 +167,10 @@ export const accounts: H = (p, seat) => asClient(p, seat,
       lapsesOn: a.lapsesOn ?? null })), links: r.value.links });
   });
 
-export const messages: H = (p, seat) => asClient(p, seat,
+export const messages: H = (p, seat, input) => asClient(p, seat,
   async (s, c) => {
-    const [t, chat] = await Promise.all([p.thread(s, c), p.chat(s, c)]);
+    const [t, chat] = await Promise.all([p.thread(s, c, input.service),
+      p.chat(s, c, input.service)]);
     if (!t.ok) return refuse(t);
     const { entries, unread, reply } = t.value;
     return give(Messages, { entries, unread, reply, chat: chat && {
@@ -179,7 +183,7 @@ export const say = (kind: "reply" | "confirm"): H =>
   (p, seat, input) => asClient(p, seat, async (s, c) => {
     const b = MessageBody.safeParse(input.body);
     if (!b.success) return fail(400, "bad-input", "say something");
-    const r = await p.say(s, c, kind, b.data.text);
+    const r = await p.say(s, c, kind, b.data.text, input.service);
     return r.ok ? give(Done, { ok: true }) : fail(409,
       r.code ?? "refused", r.message ?? "that was not accepted");
   });
@@ -190,14 +194,14 @@ export const reply: H = (p, seat, input) => asClient(p, seat,
   async (s, c) => {
     const b = ReplyBody.safeParse(input.body);
     if (!b.success) return fail(400, "bad-input", "say something");
-    const t = await p.thread(s, c);
+    const t = await p.thread(s, c, input.service);
     if (!t.ok) return refuse(t);
     const to = b.data.chat ? { chat: b.data.chat, job: b.data.job }
       : t.value.reply && { chat: t.value.reply.chat,
         job: t.value.reply.job ?? undefined };
     if (!to) return fail(409, "not-open",
       "no chat takes a reply just now");
-    const r = await p.reply(s, c, to, b.data.text);
+    const r = await p.reply(s, c, to, b.data.text, input.service);
     return r.ok ? give(Done, { ok: true }) : fail(409, r.code,
       r.message);
   });
@@ -271,14 +275,15 @@ export const pickConcept: H = (p, seat, input) => asClient(p, seat,
   });
 
 /** The confirmed brief read back, and the one click to approve it. */
-export const brief: H = (p, seat) => asClient(p, seat, async (s, c) => {
-  const r = await p.brief(s, c);
+export const brief: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+  const r = await p.brief(s, c, input.service);
   return r.ok ? give(Brief, r.value) : refuse(r);
 });
 
-export const approveBrief: H = (p, seat) => asClient(p, seat,
+export const approveBrief: H = (p, seat, input) => asClient(p, seat,
   async (s, c) => {
-    const r = await p.say(s, c, "approve", "");
+    const r = await p.say(s, c, "approve", "", input.service);
     return r.ok ? give(Done, { ok: true }) : fail(409,
       r.code ?? "refused", r.message ?? "that was not accepted");
   });

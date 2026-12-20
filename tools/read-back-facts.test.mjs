@@ -3,7 +3,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { FACTS, missingFacts, requiredFacts } from './lib/read-back-facts.mjs';
+import {
+  FACTS, ORDER_FACTS, missingFacts, requiredFacts,
+} from './lib/read-back-facts.mjs';
 
 const intake = JSON.parse(fs.readFileSync(new URL(
   '../lab/w-site-mubinflow/intake/signed-intake.json', import.meta.url),
@@ -57,4 +59,49 @@ test('every fact has both pages', () => {
     assert.equal(typeof f.en, 'function');
     assert.equal(typeof f.ar, 'function');
   }
+});
+
+test('planted: Arabic script on the English page is a fault', () => {
+  const bad = missingFacts({ en: `${EN}\nButtons: ابدأ`, ar: AR }, req, 2);
+  assert.ok(bad.some((b) => /Arabic script/.test(b)), bad.join());
+  const quoted = missingFacts({ en: `${EN}\nOwner: "ابدأ"`, ar: AR }, req, 2);
+  assert.deepEqual(quoted, []);
+});
+
+const AMEND = JSON.stringify([{ changes: [{ kind: 'page', name:
+  'Products' }, { name: 'MubinFlow - Legal (product page)' }, { name:
+  'All site copy is rewritten and upgraded by the copy agents, never '
+  + 'carried over; Privacy and Terms keep their legal substance but are '
+  + 're-edited' }] }]);
+const SEVEN = 'Insurance Brokers, Projects Management, Legal, F&B, Event '
+  + 'Management, Facilities Management, Factories';
+const EN2 = `${EN.replace('Privacy and Terms carried over unchanged. ',
+  'Privacy and Terms are re-edited, legal substance kept. ')}\nProducts: `
+  + `${SEVEN}, each with its own detailed product page. All copy is `
+  + 'rewritten and upgraded, never carried over.';
+const AR2 = `${AR}\nالمنتجات: ${SEVEN}، لكل منها صفحة مفصلة. تُكتب كل `
+  + 'النصوص من جديد ولا تُنقل. تحرير الخصوصية والشروط مع جوهرها.';
+
+test('amendments 6 and 7 add the products, pages and upgrade facts', () => {
+  const r = requiredFacts(text, AMEND);
+  const ids = r.map((f) => f.id);
+  for (const id of ['products-list', 'product-pages', 'copy-upgrade-rule',
+    'privacy-terms-reedited']) assert.ok(ids.includes(id), id);
+  assert.ok(!ids.includes('privacy-terms-carried'));
+  assert.deepEqual(missingFacts({ en: EN2, ar: AR2 }, r, 2), []);
+});
+
+test('planted: the products list, pages and upgrade rule each missing', () => {
+  const r = requiredFacts(text, AMEND);
+  const cuts = [[', Factories', 'products-list'], ['each with its own '
+    + 'detailed product page', 'product-pages'], ['All copy is rewritten '
+    + 'and upgraded, never carried over.', 'copy-upgrade-rule']];
+  for (const [cut, id] of cuts) {
+    const bad = missingFacts({ en: EN2.replace(cut, ''), ar: AR2 }, r, 2);
+    assert.ok(bad.some((b) => b.includes(id)), `${id}: ${bad.join()}`);
+  }
+  const noAr = missingFacts({ en: EN2, ar: AR2.replace('المنتجات:', 'x:') },
+    r, 2);
+  assert.ok(noAr.some((b) => /ar summary drops.*products-list/.test(b)));
+  assert.equal(ORDER_FACTS.length, 4);
 });

@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
 import { randomUUID } from 'node:crypto';
-import { withKnowledge } from './agent-door.mjs';
+import { withKnowledge } from './model-door.mjs';
 import { gatedCommand, withUsage } from './usage.mjs';
 import { intakeRecordOf } from './make-text.mjs';
 import { uaeToday } from './uae-today.mjs';
@@ -134,7 +134,7 @@ function metered(inner, spec, deps) {
   const limits = deps.limits ?? LIMITS;
   return { run: (r) => withUsage({ job: spec.jobNumber,
     step: spec.name ?? spec.artifact, role: spec.agent,
-    root: deps.jobsRoot },
+    root: deps.jobsRoot, preBrief: spec.artifact === 'client-brief' },
   async () => {
     const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,

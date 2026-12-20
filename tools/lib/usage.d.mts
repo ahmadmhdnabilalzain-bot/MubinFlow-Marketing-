@@ -4,6 +4,8 @@ export type UsageCaller = {
   job?: string | undefined; step?: string | undefined;
   role?: string | undefined; root?: string | undefined;
   dir?: string | undefined; order?: string | undefined;
+  /** The call makes the brief, so it may go without one (4su). */
+  preBrief?: boolean | undefined;
 };
 export type UsageLine = {
   at: string; job: string; order: string | null; kind: string;
@@ -49,3 +51,4 @@ export function gatedCommand<T extends { costUsd: number; units?: object;
 export type DoorKnowledge = { agent: string; text: string;
   packs: { id: string; sha256: string }[];
   rules: { version: string; modules: { id: string; sha256: string }[] } };
+export function proxyProblem(provider: string, env?: Record<string, string | undefined>, f?: unknown): string | null;

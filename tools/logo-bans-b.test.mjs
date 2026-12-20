@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { assemble, REPO } from './lib/agent-door.mjs';
+import { assemble, REPO } from './lib/model-door.mjs';
 import { bannedFor, clicheFaults, clicheItems, clicheRubric,
   routeSectorFaults, vocabulary } from './lib/logo-ban-cliche.mjs';
 import { logoPairTask } from './lib/logo-pair.mjs';
@@ -151,7 +151,7 @@ test('every library ban tag is in the vocabulary', () => {
   for (const tag of tags) assert.ok(vocabulary()[tag], `${tag} unknown`);
 });
 
-/** The seats of a logo order that carry the standard (4su). */
+/** The seats of a logo order, named for the prompt-coverage test (4su). */
 export const LOGO_SEATS = ['logo-designer', 'creative-director',
   'graphic-designer', 'marketing-strategist', 'copywriter',
   'quality-reviewer', 'colourist', 'business-kit-designer',
@@ -166,13 +166,14 @@ test('every logo seat carries the whole standard through the door', () => {
     assert.ok(k.text.includes(std), `${seat} lacks the whole file`);
   }
 });
-const gaps = (roles) => LOGO_SEATS.filter((x) => !roles.includes(x));
-
-test('planted: a seat dropped from the module is named', () => {
+test('the logo bans bind every agent, a slice is refused (4su)', () => {
   const reg = JSON.parse(fs.readFileSync(path.join(REPO,
-    'org/agent-door.json'), 'utf8'));
-  const roles = reg.modules.find((m) => m.id === 'logo-bans').roles;
-  assert.deepEqual(gaps(roles), []);
-  assert.deepEqual(gaps(roles.filter((r) => r !== 'copywriter')),
-    ['copywriter']);
+    'org/model-door.json'), 'utf8'));
+  const mod = reg.modules.find((m) => m.id === 'logo-bans');
+  assert.equal(mod.roles, '*');
+  assert.ok(reg.expectedStandards.includes('docs/standards/logo-bans.md'));
+  const roster = fs.readdirSync(path.join(REPO, 'agents'));
+  const std = fs.readFileSync(path.join(REPO,
+    'docs/standards/logo-bans.md'), 'utf8');
+  for (const a of roster) assert.ok(assemble(a).text.includes(std), a);
 });

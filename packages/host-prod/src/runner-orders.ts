@@ -73,6 +73,24 @@ Promise<boolean> {
   return r.rows.length > 0;
 }
 
+const idIn = (f: string): string | undefined => {
+  try { return JSON.parse(fs.readFileSync(f, "utf8")).orderId; }
+  catch { return undefined; }
+};
+
+/** The order's file among a client's: by its key, else by the order id
+ * the file carries (a real order id is never the client's id), else the
+ * client's one file that names no order yet. Never another's. */
+export function fileOfOrder(all: Record<string, string>, order: string):
+string | undefined {
+  if (all[order]) return all[order];
+  const files = Object.values(all);
+  const named = files.find((f) => idIn(f) === order);
+  if (named) return named;
+  const bare = files.filter((f) => idIn(f) === undefined);
+  return bare.length === 1 && files.length === 1 ? bare[0] : undefined;
+}
+
 /** Puts every recorded payment on its order file; the clients whose
  * order it moved. */
 export async function applyPayments(db: SqlRunner, files: Files):
@@ -83,7 +101,8 @@ Promise<string[]> {
   for (const r of rows) {
     const e = JSON.parse(String(r.value)) as { client: string;
       order: string; event: string; at: string };
-    const file = files(e.client)[e.order];
+    const all = files(e.client);
+    const file = fileOfOrder(all, e.order);
     if (file) {
       const o = JSON.parse(fs.readFileSync(file, "utf8")) as {
         orderId?: string; payments?: { order: string; event?: string }[] };

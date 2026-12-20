@@ -5,7 +5,8 @@
     "agent's packs (agents/<id>/agent.md 'skills') and the rule modules",
     "bound to it, and refuses the call if any is missing or empty.",
     "A module with 'check' also judges the agent's output before it is",
-    "stored or shown. 'inline' modules are put into the call whole."
+    "'inline' modules are put into the call whole.",
+    "Every module goes to every agent (LEDGER 4su)."
   ],
   "version": 1,
   "aliases": {
@@ -22,28 +23,30 @@
         "org/mistakes-of-agents.json"
       ],
       "roles": "*",
-      "inline": "own-mistakes"
+      "inline": "all-mistakes"
     },
     {
       "id": "ui-bans",
       "files": [
         "docs/standards/ui-bans.md"
       ],
-      "roles": [
-        "creative-director",
-        "graphic-designer",
-        "web-developer",
-        "logo-designer",
-        "colourist",
-        "compositor",
-        "film-editor",
-        "film-producer",
-        "generation-specialist",
-        "business-kit-designer",
-        "quality-reviewer",
-        "cro-specialist",
-        "social-media-manager"
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "ui-bans-2",
+      "files": [
+        "docs/standards/ui-bans-2.md"
       ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "ui-bans-3",
+      "files": [
+        "docs/standards/ui-bans-3.md"
+      ],
+      "roles": "*",
       "inline": "whole"
     },
     {
@@ -51,20 +54,7 @@
       "files": [
         "docs/standards/logo-bans.md"
       ],
-      "roles": [
-        "logo-designer",
-        "creative-director",
-        "graphic-designer",
-        "marketing-strategist",
-        "copywriter",
-        "quality-reviewer",
-        "colourist",
-        "business-kit-designer",
-        "arabic-editor",
-        "gulf-reader",
-        "generation-specialist",
-        "compositor"
-      ],
+      "roles": "*",
       "inline": "whole"
     },
     {
@@ -72,16 +62,23 @@
       "files": [
         "tools/lib/ambition-gate.mjs"
       ],
-      "roles": [
+      "roles": "*",
+      "check": {
+        "file": "tools/lib/ambition-gate.mjs",
+        "fn": "copyAmbitionFaults"
+      },
+      "checkRoles": [
         "copywriter",
         "creative-director",
         "marketing-strategist",
         "social-media-manager"
-      ],
-      "check": {
-        "file": "tools/lib/ambition-gate.mjs",
-        "fn": "copyAmbitionFaults"
-      }
+      ]
     }
+  ],
+  "expectedStandards": [
+    "docs/standards/ui-bans.md",
+    "docs/standards/ui-bans-2.md",
+    "docs/standards/ui-bans-3.md",
+    "docs/standards/logo-bans.md"
   ]
 }

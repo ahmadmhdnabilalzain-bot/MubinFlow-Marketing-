@@ -138,3 +138,48 @@ AR
 3. الجمهور شركات الإمارات من كل الأحجام.
 4. تُسمّى المنتجات "MubinFlow - <Name>" وتشترك في شعار واحد؛ MubinFlow - Marketing وحده ذاتي الخدمة.
 5. يبقى MubinFlow - Marketing متاحاً، وابدأ يفتح تطبيق العملاء لدينا لا صفحة اتصل بنا.
+
+# Round 4 (one language per page), 2026-12-20T06:17Z
+status: awaiting-client | diff: [] | faults: []
+
+EN
+Signed brief: MubinFlow, upgrade of mubinflow.ae.
+Maker: MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.
+Licence: DET Dubai Trader Licence No. 1633275. No TRN.
+Pages: Home, Insurance Brokers, About, Contact, Privacy, Terms, in English and Modern Standard Arabic, full right-to-left.
+Privacy and Terms: carried over as they are.
+Copy and pictures: written and made by us, finished, no placeholders.
+Logos: the official logos. Fonts: ours. Never pure white.
+Colours: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, #F7C948.
+Live: MubinFlow - Insurance Brokers, MubinFlow - Marketing.
+Coming soon: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.
+Buttons: Start on MubinFlow - Marketing opens our client app; only Marketing is self-serve. Every other product leads to Contact with the product preselected, and Book a demo sits on MubinFlow - Insurance Brokers.
+Form: email only.
+Launch: no fixed date; the client team points mubinflow.ae after approving the final preview.
+Amendments:
+1. The site covers all eight products.
+2. The tone is big, ambitious and international, never a small-business tool.
+3. The audience is every size of business: small, mid-sized and large.
+4. Products are named MubinFlow - <Name> and share one logo; all but Marketing lead to Contact.
+5. Marketing stays live, and Start opens our client app.
+
+AR
+العقد الموقّع: MubinFlow، ترقية mubinflow.ae.
+الصانع: MubinFlow من صنع QuotesDone Technologies، دبي، الإمارات العربية المتحدة.
+الرخصة: DET Dubai Trader Licence No. 1633275. بلا TRN.
+الصفحات: الرئيسية، Insurance Brokers، من نحن، اتصل بنا، الخصوصية، الشروط، بالإنجليزية والعربية الفصحى، مع اتجاه كامل من اليمين إلى اليسار.
+الخصوصية والشروط: منقولتان كما هما.
+النصوص والصور: نكتبها ونصنعها نحن، جاهزة، بلا نصوص مؤقتة.
+الشعارات: الشعارات الرسمية. الخطوط: من عندنا. لا أبيض صرفاً أبداً.
+الألوان: #10151C، #232B36، #F4F6F8، #434C59، #5B6471، #AEB7C4، #F7C948.
+متاح الآن: MubinFlow - Insurance Brokers، MubinFlow - Marketing.
+قريباً: MubinFlow - Projects Management، MubinFlow - Legal، MubinFlow - F&B، MubinFlow - Event Management، MubinFlow - Facilities Management، MubinFlow - Factories.
+الأزرار: زر ابدأ في MubinFlow - Marketing يفتح تطبيق العميل، وMarketing وحده بخدمة ذاتية. كل منتج آخر يقود إلى صفحة اتصل بنا مع تحديد المنتج مسبقاً، وزر احجز عرضاً في MubinFlow - Insurance Brokers.
+النموذج: بريد إلكتروني فقط.
+الإطلاق: بلا تاريخ ثابت؛ فريق العميل يوجّه mubinflow.ae بعد اعتماد المعاينة النهائية.
+التعديلات:
+1. يغطي الموقع المنتجات الثمانية كلها.
+2. النبرة كبيرة وطموحة ودولية، وليست صوت أداة للأعمال الصغيرة.
+3. الجمهور أعمال بكل الأحجام: صغيرة ومتوسطة وكبيرة.
+4. تُسمّى المنتجات MubinFlow - <Name> بشعار واحد، وكلها غير Marketing تقود إلى اتصل بنا.
+5. يبقى Marketing متاحاً، وزر ابدأ يفتح تطبيق العميل.

@@ -5,18 +5,34 @@ Read on 20 December 2026 with `tools/web.mjs read --render` and
 private references repo, branch `w-w2-website-captures`, under
 `rival-captures/website/<rival>/`; nothing of theirs is in this repo.
 The rows are in `org/rival-gaps/website.json`. Judging is held (4sm):
-no row is closed on a paid judge; the effect pairs in
-`org/effects-verdicts.json` come from earlier rounds.
+no row is closed on a paid judge.
 
 ## Where we stand on the work itself
 
-- HorizonX: 12 pieces judged, 5 won, 7 lost (spiral flux, glow, glass,
-  plasma orb, star, sculpt, tunnel fold).
-- Unicorn Studio: 3 of 3 lost (film, orb, star).
-- Aceternity 5 of 5, Lusion 1 of 1, Paper Shaders 1 of 1 won at piece
-  level. No whole-site side by side exists for any rival.
-- Igloo, React Bits, Obys, Apple, Overrrides, Lovable, Figma, Wix: no
-  pair filed yet.
+The earlier piece judgements (`org/effects-verdicts.json`) are
+withdrawn by the owner: none is cited and no row relies on them. No
+valid verdict exists for any rival; a fresh side by side on one brief
+is needed for each, and judging stays held (4sm).
+
+## HorizonX, looked at page by page (20 December 2026)
+
+Captured: home, tools, 3D environments, shaders, mockups, explore,
+cursors, textures. What the pages show, in our words:
+
+- The library is a filterable shop of element families: UI and UX
+  (loaders, buttons, orbs, cards, accordions, steppers, charts,
+  assistants), 3D and perspective, SVG to 3D, game assets, textures,
+  shaders, mockups, cursors and 3D environments.
+- Visual finish is high: studio-style light and material on 3D
+  pieces, photographic skies and planets, glass and chrome loops,
+  liquid-metal shader looks. Each piece opens live and is tunable.
+- Shader families: particles, gradients, lines, ripples, waves,
+  light. Mockups: screens, packaging, brand and print, apparel and
+  merch, outdoor and events (business and credit cards included).
+- 3D environments: landscapes, water and coasts, skies and space,
+  interiors, abstract.
+- Their strength is breadth with a high finish on every piece. Ours
+  must be a library of elements for our makers, never sold as packs.
 
 ## What each rival does, in our words
 

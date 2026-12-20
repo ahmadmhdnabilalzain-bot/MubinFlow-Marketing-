@@ -25,6 +25,12 @@ export const NOT_CALLS = {
   "tools/lib/claude-spawn.mjs": "starts the process; callers carry",
 };
 
+/** SDK files whose callers wrap them (and where). */
+export const SDK_WRAPPED = {
+  "packages/runner/src/sdk-session.ts": "doorSession at every caller",
+  "packages/runner/src/council-member.ts": "marketingMeteredSeat",
+};
+
 const code = (t) => t.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/
   .test(l)).join("\n");
 
@@ -38,6 +44,18 @@ export function fileProblems(name, text) {
   }
   if (SPAWN.test(t) && !CMD.test(t)) {
     out.push(`${name}: starts the Claude command outside gatedCommand`);
+  }
+  if (/claude-agent-sdk/.test(t) && /(?<![.\w])query\(/.test(t)
+    && !CMD.test(t) && !SDK_WRAPPED[name]) {
+    out.push(`${name}: queries the Claude SDK outside the door`);
+  }
+  const bare = [...t.matchAll(/sdkSession\(/g)].filter((m) =>
+    !/doorSession\(\s*$/.test(t.slice(Math.max(0, m.index - 14),
+      m.index)));
+  const door = CMD.test(t) && CARRIES.test(t);
+  if (bare.length && !door && !/^packages\/runner\/src\//.test(name)) {
+    out.push(`${name}: runs a model session with sdkSession outside `
+      + "doorSession");
   }
   if (CMD.test(t) && !CARRIES.test(t)) {
     out.push(`${name}: calls through gatedCommand but never puts the `
@@ -64,4 +82,49 @@ export function scan(root) {
   return ["tools", "packages", "engines", "apps"].flatMap((d) =>
     walk(path.join(root, d))).flatMap((f) => fileProblems(
     path.relative(root, f), fs.readFileSync(f, "utf8")));
+}
+
+// ---- raw calls to the picture and model hosts, lab/ and scripts/ too ----
+
+const FAL_HOSTS = ["queue.fal.run", "queue.falrun.com", "fal.run"];
+const RAW_HOST = new RegExp([...FAL_HOSTS.map((h) => h.replace(/\./g,
+  "\\.")), MODEL_HOST.source].map((x) => `(?<![\\w.])${x}`)
+  .join("|"));
+const RAW_CALL = /(?<![.\w])fetch\(|https?\.request\(|\bcurl\b/;
+
+/** Files that only name a host (planted fault text, the meter). */
+export const NOT_RAW = {
+  "lab/w-rules-u06/faults.mjs": "text of a planted fault",
+  "lab/w-arabic-fix/plant.py": "plants raw fetches, to prove tests",
+};
+
+/** The problem of one file that calls a fal or model host itself,
+ * outside the usage gateway; [] when it goes through `gatedFetch`. */
+export function rawHostProblems(name, text) {
+  if (NOT_RAW[name] || NOT_CALLS[name]) return [];
+  const t = code(text);
+  return RAW_HOST.test(t) && RAW_CALL.test(t) && !DOOR.test(t)
+    ? [`${name}: calls a fal or model host outside the usage gateway`]
+    : [];
+}
+
+function walkAll(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (/^(node_modules|dist|\.)/.test(e.name)) continue;
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walkAll(p, out);
+    else if (/\.(mjs|js|ts|sh|py)$/.test(e.name)
+      && !/\.(test|d)\./.test(e.name)) out.push(p);
+  }
+  return out;
+}
+
+/** Every raw host call anywhere in the repository: tools, packages,
+ * apps, engines, lab and scripts. */
+export function scanRaw(root) {
+  return fs.readdirSync(root, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && !/^(node_modules|dist|\.)/
+      .test(e.name)).flatMap((e) => walkAll(path.join(root, e.name)))
+    .flatMap((f) => rawHostProblems(path.relative(root, f),
+      fs.readFileSync(f, "utf8")));
 }
