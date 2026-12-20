@@ -1,6 +1,8 @@
 // A client amends an open order (LEDGER 4py): after steps have begun
 // the client adds, removes, renames or changes the status of products,
-// pages or services. The change is recorded on the order as an
+// pages or services, and may also move the launch date, add or drop a
+// language, or change a brand item (name, logo, colours, fonts, tone,
+// tagline, guidelines). The change is recorded on the order as an
 // amendment, with the client's words verbatim, and logged in the job's
 // history through the store, as `signoff` logs an approval. Everything
 // that reads the suite (`suiteRecordOf`) applies the amendments over
@@ -10,12 +12,56 @@ import {
   logEvent, openMakeHost, refuse, uae,
 } from './make-util.mjs';
 
-export const KINDS = ['product', 'page', 'service'];
+export const KINDS = ['product', 'page', 'service', 'launch-date',
+  'language', 'brand'];
+export const LANGUAGES = ['en', 'ar', 'ur', 'hi', 'ru', 'zh'];
+export const BRAND_ITEMS = ['name', 'logo', 'colours', 'fonts', 'tone',
+  'tagline', 'guidelines'];
+const LAUNCH = 'launch date';
 export const ACTIONS = ['keep', 'change', 'remove', 'add'];
 export const STATUSES = ['live', 'next', 'coming'];
-const KEYS = ['kind', 'action', 'name', 'was', 'status'];
+const KEYS = ['kind', 'action', 'name', 'was', 'status', 'to'];
 
 const word = (v) => typeof v === 'string' && v.trim().length > 0;
+
+const realDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v)
+  && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v;
+
+/** The rules of the three wider kinds: a launch date is a real date
+ * not in the past, a language is one the agency writes, a brand item
+ * is one of the list and a change to it says what it becomes. */
+function widerProblems(c, at) {
+  const out = [];
+  const to = c.to;
+  if (to !== undefined && !word(to)) out.push(`${at}: "to" is empty`);
+  if (c.kind === 'launch-date') {
+    if (c.action !== 'change' && c.action !== 'add') {
+      out.push(`${at}: a launch date is added or changed`);
+    }
+    if (!word(to) || !realDate(to.trim())) {
+      out.push(`${at}: "to" must be a real date, YYYY-MM-DD`);
+    } else if (to.trim() < uae(Date.now()).slice(0, 10)) {
+      out.push(`${at}: the launch date is in the past`);
+    }
+  }
+  if (c.kind === 'language') {
+    if (!LANGUAGES.includes(c.name)) {
+      out.push(`${at}: language must be one of ${LANGUAGES.join(', ')}`);
+    }
+    if (!['add', 'remove', 'keep'].includes(c.action)) {
+      out.push(`${at}: a language is added, removed or kept`);
+    }
+  }
+  if (c.kind === 'brand') {
+    if (!BRAND_ITEMS.includes(c.name)) {
+      out.push(`${at}: brand item must be one of ${BRAND_ITEMS.join(', ')}`);
+    }
+    if (['change', 'add'].includes(c.action) && !word(to)) {
+      out.push(`${at}: a brand ${c.action} says what it becomes ("to")`);
+    }
+  }
+  return out;
+}
 
 /** Why one change is refused; [] when it stands. */
 function changeProblems(c, n) {
@@ -25,7 +71,10 @@ function changeProblems(c, n) {
   }
   const out = Object.keys(c).filter((k) => !KEYS.includes(k)).map((k) =>
     `${at} has an unknown field "${k}"`);
-  if (!word(c.name)) out.push(`${at} names no item`);
+  if (!word(c.name) && c.kind !== 'launch-date') {
+    out.push(`${at} names no item`);
+  }
+  out.push(...widerProblems(c, at));
   if (!KINDS.includes(c.kind)) {
     out.push(`${at}: kind must be one of ${KINDS.join(', ')}`);
   }
@@ -49,14 +98,18 @@ export function amendProblems(said, by, changes) {
       + '"changes" list');
     return out;
   }
+  if (changes.filter((c) => c?.kind === 'launch-date').length > 1) {
+    out.push('one amendment carries one launch date');
+  }
   changes.forEach((c, i) => out.push(...changeProblems(c, i + 1)));
   return out;
 }
 
 /** The change as it is kept: only its known fields, trimmed. */
-const kept = (c) => Object.fromEntries(KEYS.filter((k) => c[k] !== undefined)
-  .map((k) => [k, k === 'kind' || k === 'action' || k === 'status'
-    ? c[k] : c[k].trim()]));
+const kept = (c) => Object.fromEntries(KEYS.filter((k) => c[k] !== undefined
+  || (k === 'name' && c.kind === 'launch-date')).map((k) => [k,
+  k === 'kind' || k === 'action' || k === 'status' ? c[k]
+    : k === 'name' ? (c.name ?? LAUNCH).trim() : c[k].trim()]));
 
 function changesFrom(file) {
   if (!word(file)) return { why: 'amend needs --changes <changes.json>' };
@@ -74,7 +127,28 @@ export const amendmentsOf = (order) => (Array.isArray(order?.amendments)
   ? order.amendments : []);
 
 const describe = (c) => `${c.action} ${c.kind} "${c.name}"${c.was
-  ? ` (was "${c.was}")` : ''}${c.status ? ` [${c.status}]` : ''}`;
+  ? ` (was "${c.was}")` : ''}${c.to ? ` (to "${c.to}")` : ''}${c.status
+  ? ` [${c.status}]` : ''}`;
+
+const changesOfKind = (order, kind) => amendmentsOf(order).flatMap((a) =>
+  a.changes).filter((c) => c.kind === kind);
+
+/** The launch date the client last set by amendment, or undefined. */
+export const launchDateOf = (order) => changesOfKind(order, 'launch-date')
+  .at(-1)?.to;
+
+/** The languages after the amendments over `base` (the brief's). */
+export function languagesOf(order, base = ['en', 'ar']) {
+  const set = new Set(base);
+  for (const c of changesOfKind(order, 'language')) {
+    if (c.action === 'add') set.add(c.name);
+    if (c.action === 'remove') set.delete(c.name);
+  }
+  return [...set];
+}
+
+/** The brand changes the amendments carry, oldest first. */
+export const brandChangesOf = (order) => changesOfKind(order, 'brand');
 
 /** The product changes the order's amendments carry, oldest first. */
 export const productChanges = (order) => amendmentsOf(order).flatMap((a) =>

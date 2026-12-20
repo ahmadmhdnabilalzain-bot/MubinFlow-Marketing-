@@ -3,6 +3,7 @@
 // must hold before the agent runs, and what the client's sign-off is.
 // Pure: each rule returns coded reasons for a refusal, [] when it
 // stands. Nothing here runs a model and nothing here writes.
+import { holdProblems } from './order-holds.mjs';
 import { businessReadProblems } from './business-read.mjs';
 import { staleReadProblems } from './read-brief.mjs';
 import { startProblems } from './step-loop.mjs';
@@ -131,7 +132,8 @@ export function makeProblems(order, artifact, ctx) {
     out.push(`make-no-job-folder: job ${ctx.jobNumber} has no folder `
       + 'under MF_JOBS_ROOT; its usage cannot be metered');
   }
-  out.push(...nameProblems(order, ctx.opts ?? {}),
+  out.push(...holdProblems(order, artifact),
+    ...nameProblems(order, ctx.opts ?? {}),
     ...modelProblems(ctx.opts?.model));
   if (artifact === READ) return [...out, ...readExistsProblems(order)];
   const read = businessReadProblems(artifact, order.businessRead,
