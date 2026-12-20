@@ -79,8 +79,12 @@ export async function makeFirstSet(c: Ctx, count: number):
     // the picture pipe (4vy): two ports, off unless the ports carry them
     const pipe = (c.p as { pipe?: PicturePipe }).pipe;
     let set = made.pieces;
-    if (pipe?.people) set = await pipe.people(set);
-    if (pipe?.look) set = await pipe.look(set);
+    // a port that fails leaves the set as made: the pieces are paid for
+    // and a retry must not make them again
+    for (const port of [pipe?.people, pipe?.look]) {
+      if (!port) continue;
+      try { set = await port(set); } catch { /* the set stays as made */ }
+    }
     c.rec.pieces = set.map((m): PieceState => ({ ...m,
       status: "held", stage: "first", reminded: false, revised: 0,
       check: "todo" }));

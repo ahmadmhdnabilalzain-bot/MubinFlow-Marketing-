@@ -5,9 +5,10 @@
 // named and left out. No price, no claim: only plans, ready for
 // `renderSet`.
 import { createHash } from "node:crypto";
-import { MARKETING_LIMITS, type MarketingLang, type MarketingSetKind,
-  type MarketingSetPlan, type MarketingShape, type MarketingSlideCopy,
-  type MarketingSocialBrand } from "@payroll/marketing-social-templates";
+import { MARKETING_LIMITS, marketingVisibleOf, type MarketingLang,
+  type MarketingSetKind, type MarketingSetPlan, type MarketingShape,
+  type MarketingSlideCopy, type MarketingSocialBrand }
+  from "@payroll/marketing-social-templates";
 
 export const VARIANT_CAP = 24;
 
@@ -68,8 +69,10 @@ function fitting(xs: string[], axis: "hook" | "cta",
   const max = axis === "hook" ? MARKETING_LIMITS.headline
     : MARKETING_LIMITS.cta;
   const kept = norm_all(xs).filter((x) => {
-    const bad = x.length === 0 ? "empty" : x.length > max
-      ? `${x.length} characters, the limit is ${max}` : "";
+    // a hook is counted as a reader sees it: run marks are not letters
+    const n = axis === "hook" ? marketingVisibleOf(x).length : x.length;
+    const bad = x.length === 0 ? "empty" : n > max
+      ? `${n} characters, the limit is ${max}` : "";
     if (bad) dropped.push({ axis, value: x, why: bad });
     return !bad;
   });
@@ -104,20 +107,22 @@ function planOf(b: VariantBrief, l: VariantLabels,
 
 /** Every combination, coverage first: the first pass walks the axes
  * side by side so each hook, call to action, picture and family shows up
- * early; the rest follow in a fixed order of their id. */
-function ordered(h: string[], c: string[], p: (string | null)[],
-  f: string[]): [number, number, number, number][] {
-  const all: [number, number, number, number][] = [];
-  for (let a = 0; a < h.length; a++) for (let b = 0; b < c.length; b++)
-    for (let d = 0; d < p.length; d++) for (let e = 0; e < f.length; e++)
-      all.push([a, b, d, e]);
+ * early; the rest follow in a fixed nested order. Lazy: a caller that
+ * stops at the cap never builds the other combinations. */
+function* ordered(h: string[], c: string[], p: (string | null)[],
+  f: string[]): Generator<[number, number, number, number]> {
   const n = Math.max(h.length, c.length, p.length, f.length);
-  const walk = Array.from({ length: n }, (_, i) =>
-    [i % h.length, i % c.length, i % p.length, i % f.length] as
-      [number, number, number, number]);
-  const same = (x: number[], y: number[]) => x.join() === y.join();
-  const rest = all.filter((x) => !walk.some((w) => same(w, x)));
-  return [...walk, ...rest];
+  const walked = new Set<string>();
+  for (let i = 0; i < n; i++) {
+    const w: [number, number, number, number] =
+      [i % h.length, i % c.length, i % p.length, i % f.length];
+    walked.add(w.join());
+    yield w;
+  }
+  for (let a = 0; a < h.length; a++) for (let b = 0; b < c.length; b++)
+    for (let d = 0; d < p.length; d++) for (let e = 0; e < f.length; e++) {
+      if (!walked.has([a, b, d, e].join())) yield [a, b, d, e];
+    }
 }
 
 /** Up to `cap` (never over 24) variants of one brief. An empty axis is
@@ -133,7 +138,8 @@ export function variantsOf(b: VariantBrief): VariantSet {
     throw new Error("variants need a hook, a call to action, a picture "
       + "slot and a family, each at least once");
   }
-  const cap = Math.max(1, Math.min(b.cap ?? VARIANT_CAP, VARIANT_CAP));
+  const want = Number.isFinite(b.cap) ? Math.floor(b.cap!) : VARIANT_CAP;
+  const cap = Math.max(1, Math.min(want, VARIANT_CAP));
   const out: Variant[] = [];
   const ids = new Set<string>();
   for (const [a, e, d, g] of ordered(h, c, p, f)) {

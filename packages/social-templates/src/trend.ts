@@ -60,15 +60,16 @@ const CAP_RUN = /(?:\p{Lu}\p{Ll}+)(?:\s+\p{Lu}\p{Ll}+)+/gu;
  * words (unless the line is in Title Case throughout, or allowed). */
 export function realNameIn(text: string, o: { brand: SocialBrand;
   allowNames?: string[]; avoidNames?: string[] }): string | null {
-  let t = text.replace(/@\w[\w.]*/g, (m) => m.toLowerCase()
+  let t = text.replace(/@[\p{L}\p{N}_][\p{L}\p{N}_.]*/gu, (m) => m.toLowerCase()
     === (o.brand.handle ?? "").toLowerCase() ? "" : m);
-  if (/@\w/.test(t)) return "a handle (@name)";
+  if (/@[\p{L}\p{N}_]/u.test(t)) return "a handle (@name)";
   for (const n of o.avoidNames ?? []) {
     if (n && t.toLowerCase().includes(n.toLowerCase())) return n;
   }
   const m = TITLES_EN.exec(t) ?? TITLES_AR.exec(t);
   if (m) return `the title "${m[0]}"`;
   for (const a of [o.brand.name, ...(o.allowNames ?? [])]) {
+    if (!a.trim()) continue;       // "" would split the text at every letter
     t = t.split(new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"))
       .join(" ");
   }
@@ -252,15 +253,16 @@ export async function renderTrend(inp: TrendInput, out: string,
   const b = browser ?? await launch();
   try {
     const page = await b.newPage({ viewport: { width: 1080, height: h } });
-    await page.setContent(html, { waitUntil: "load" });
-    await page.evaluate(() => document.fonts.ready);
-    const audit = trendAudit(FEED_CROP[inp.shape]);
-    const overflow = await page.evaluate(audit) as string[];
-    const jpg = /\.jpe?g$/i.test(out);
-    await page.screenshot({ path: out, type: jpg ? "jpeg" : "png",
-      ...(jpg ? { quality: 93 } : {}) });
-    await page.close();
-    return { file: out, width: 1080, height: h, overflow };
+    try {
+      await page.setContent(html, { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      const audit = trendAudit(FEED_CROP[inp.shape]);
+      const overflow = await page.evaluate(audit) as string[];
+      const jpg = /\.jpe?g$/i.test(out);
+      await page.screenshot({ path: out, type: jpg ? "jpeg" : "png",
+        ...(jpg ? { quality: 93 } : {}) });
+      return { file: out, width: 1080, height: h, overflow };
+    } finally { await page.close(); }
   } finally {
     if (!browser) await b.close();
   }

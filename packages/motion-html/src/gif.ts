@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, statSync } from "node:fs";
+import { mkdirSync, rmSync, statSync } from "node:fs";
 import { dirname } from "node:path";
 
 /** Our own cap for a loop file, in bytes. Instagram publishes no cap for
@@ -56,6 +56,7 @@ export function makeGif(src: string, out: string, o: GifOptions = {}):
       return { out, bytes, width: w, fps, colours: step.colours, attempts };
     }
   }
+  rmSync(out, { force: true });   // the last try is over the cap: no file
   throw new RangeError(`no GIF setting fits ${cap} bytes for ${src}`);
 }
 
@@ -87,5 +88,6 @@ export function makeLoopMp4(src: string, out: string, o: LoopMp4Options = {}):
     const bytes = statSync(out).size;
     if (bytes <= (o.maxBytes ?? LOOP_CAP_BYTES)) return { out, bytes, plays };
   }
+  rmSync(out, { force: true });
   throw new RangeError(`no MP4 setting fits the cap for ${src}`);
 }
