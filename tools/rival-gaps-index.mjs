@@ -25,7 +25,9 @@ export function indexText() {
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const text = indexText();
   if (process.argv.includes('--check')) {
-    const same = fs.existsSync(OUT) && fs.readFileSync(OUT, 'utf8') === text;
-    if (!same) { console.error('rival-gaps.md is out of date'); process.exit(1); }
+    const have = fs.existsSync(OUT) && fs.readFileSync(OUT, 'utf8');
+    if (have !== text) {
+      console.error('rival-gaps.md is out of date'); process.exit(1);
+    }
   } else fs.writeFileSync(OUT, text);
 }
