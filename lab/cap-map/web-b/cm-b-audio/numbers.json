@@ -1,0 +1,121 @@
+{
+  "before-toggle": {
+    "contexts": 0,
+    "files": 0,
+    "played": 0,
+    "starts": 0
+  },
+  "events": {
+    "context": {
+      "state": "running",
+      "rate": 44100
+    },
+    "report": {
+      "form": "full",
+      "enabled": true,
+      "loaded": [
+        "bed",
+        "chapter",
+        "click",
+        "file",
+        "hover"
+      ],
+      "failed": [],
+      "bed": "playing",
+      "played": 4
+    },
+    "starts": [
+      {
+        "loop": true,
+        "seconds": 4,
+        "at": 0.040634920634920635
+      },
+      {
+        "loop": false,
+        "seconds": 0.07,
+        "at": 0.7807709750566894
+      },
+      {
+        "loop": false,
+        "seconds": 0.16,
+        "at": 0.9520181405895691
+      },
+      {
+        "loop": false,
+        "seconds": 0.26,
+        "at": 1.1000453514739228
+      },
+      {
+        "loop": false,
+        "seconds": 0.25,
+        "at": 1.1319727891156464
+      }
+    ],
+    "edges": [
+      "GainNode > GainNode",
+      "GainNode > AudioDestinationNode",
+      "AudioBufferSourceNode > GainNode"
+    ],
+    "bed": {
+      "rest": 0.2199999988079071,
+      "low": 0.04399999976158142,
+      "samples": 132
+    }
+  },
+  "toggled-off": {
+    "form": "full",
+    "enabled": false,
+    "loaded": [
+      "chapter",
+      "hover",
+      "click",
+      "bed",
+      "file"
+    ],
+    "failed": [],
+    "bed": "off",
+    "played": 0
+  },
+  "decode-failure": {
+    "report": {
+      "form": "full",
+      "enabled": true,
+      "loaded": [
+        "chapter",
+        "hover",
+        "click",
+        "bed"
+      ],
+      "failed": [
+        {
+          "id": "file",
+          "why": "Unable to decode audio data"
+        }
+      ],
+      "bed": "playing",
+      "played": 0
+    },
+    "pageErrors": []
+  },
+  "reduced": {
+    "form": "still",
+    "enabled": true,
+    "loaded": [
+      "chapter",
+      "hover",
+      "click",
+      "bed",
+      "file"
+    ],
+    "failed": [],
+    "bed": "none",
+    "played": 1
+  },
+  "arabic": {
+    "dir": "rtl",
+    "text": "الصوت متوقف",
+    "left": 16,
+    "right": 1110.875,
+    "pressed": "false"
+  }
+}
