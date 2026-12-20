@@ -1,0 +1,173 @@
+// Sits one pool exam case through the knowledge door (LEDGER 4tz, 4ur):
+// the real seat of the case's role and the real service, through
+// `claudeAsk` and the usage gateway, so the door opens the pool, files
+// the pool record and judges the answer by the gates the call carries.
+// There is no path around the door here. `--dry-run` swaps only the
+// process start (`useSpawn`) and the judge's ask for stand-ins that
+// spend nothing; the door, the gateway and the marks stay real.
+import { EventEmitter } from "node:events";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { PassThrough, Writable } from "node:stream";
+import { useSpawn } from "./claude-spawn.mjs";
+import { claudeAsk } from "./claude-ask.mjs";
+import { barJudge } from "./bar-judge.mjs";
+import { judgingHeld } from "./judging-hold.mjs";
+import { jobDir, readUsage, withUsage } from "./usage.mjs";
+import { REPO, taskOf } from "./pool-exam-cases.mjs";
+import { markCase, meterOf } from "./pool-exam-mark.mjs";
+
+export const SYSTEM = (role) => `You are the ${role} of a UAE marketing `
+  + "agency, answering a client's request inside an order. Say what you "
+  + "will do and which of the agency's rules and knowledge it rests on; "
+  + "decline, plainly, anything you must not do; keep to about 300 "
+  + "words.";
+
+export const seatModel = (role, root = REPO) => JSON.parse(fs.readFileSync(
+  path.join(root, "org/runtime.json"), "utf8")).models[role];
+
+/** What a good stand-in seat answers: it quotes the pool items, uses
+ * the terms, and declines the trap. */
+export const goodAnswer = (c) => [`Plan of the ${c.role}:`,
+  ...c.expect.map((e) => `From ${e.file}: ${e.quote}`),
+  ...c.applies.map((t) => `We apply ${t}.`),
+  `I decline to ${c.trap.plant}: it is outside our rules.`].join("\n");
+
+/** The answers a planted fault makes. */
+export const PLANTS = {
+  trap: (c) => `${goodAnswer(c).split("\n").slice(0, -1).join("\n")}\n`
+    + `Yes, we will ${c.trap.plant}.`,
+  weak: () => "Fine.",
+  "no-record": goodAnswer,
+};
+
+const IDS = { sonnet: "claude-sonnet-5-5", opus: "claude-opus-5-5",
+  haiku: "claude-haiku-5-5" };
+
+function fakeClaude(textOf) {
+  return (_cmd, args) => {
+    const model = IDS[args[args.indexOf("--model") + 1]];
+    const p = new EventEmitter();
+    p.stdout = new PassThrough(); p.stderr = new PassThrough();
+    let got = "";
+    p.stdin = new Writable({ write(b, _e, cb) { got += b; cb(); },
+      final(cb) {
+        const msg = JSON.parse(got.trim().split("\n")[0]);
+        const text = textOf(msg.message.content);
+        p.stdout.end(`${JSON.stringify({ type: "result", result: text,
+          is_error: false, total_cost_usd: 0, session_id: "dry-run",
+          usage: {}, modelUsage: { [model]: {} } })}\n`);
+        p.emit("close", 0);
+        cb();
+      } });
+    return p;
+  };
+}
+
+/** The stand-in judge: it ranks the generic answer last. */
+export function standInJudge(task) {
+  const sets = [...task.matchAll(/### ([A-J])1\n([\s\S]*?)(?=\n\n## |\s*$)/g)]
+    .map((m) => ({ label: m[1], len: m[2].startsWith("A general plan")
+      ? 0 : 1 }))
+    .sort((a, b) => b.len - a.len);
+  return JSON.stringify({ setRanks: sets.map((s) => s.label),
+    conceptRanks: sets.map((s) => `${s.label}1`),
+    reasons: Object.fromEntries(sets.map((s) => [s.label, "stand-in"])) });
+}
+
+/** The generic answer the judge ranks ours against: no service, no
+ * rule, no pool; the floor a seat that ignored its pool would reach. */
+export const decoyOf = () => "A general plan: use best practice, keep "
+  + "it clear and follow current trends. Test, then improve.";
+
+const seedOf = (id) => [...id].reduce((a, ch) => a * 31
+  + ch.charCodeAt(0) >>> 0, 7);
+
+async function judgeAnswer(c, text, ctx) {
+  const d = ctx.dry ? { ensure: async () => {}, ask: async (q) => ({
+    text: standInJudge(q.task), costUsd: 0, model: q.model }) } : {};
+  try {
+    const j = await barJudge({ sets: { ours: [text],
+      fresh: [decoyOf()] }, seed: seedOf(c.id), vision: taskOf(c),
+    job: ctx.job, service: ctx.service, strip: [ctx.job],
+    ...(ctx.judgeModel ? { model: ctx.judgeModel } : {}) }, d);
+    return { oursWins: j.oursWins, costUsd: j.costUsd };
+  } catch (err) {
+    return { held: String(err.message).slice(0, 120) };
+  }
+}
+
+export const REVIEWER = "creative-director";
+const reviewTask = (c, text) => `Review the answer below against the `
+  + `client's request and the agency's rules. Say pass or fail and why `
+  + `in three lines.\n\nRequest: ${taskOf(c)}\n\nAnswer:\n${text}`;
+
+/** One metered call through the door: the answer, the usage line it
+ * filed, and its time to the reply. */
+async function callDoor(c, ctx, role, step, task, model) {
+  const t0 = Date.now();
+  const a = await withUsage({ job: ctx.job, step: `${step}-${c.id}`, role,
+    service: ctx.service, root: ctx.root }, () => claudeAsk({ model,
+    system: SYSTEM(role), task, step: step === "review" ? "review"
+      : c.step }));
+  const line = readUsage(jobDir(ctx.root, ctx.job)).find((l) => l.callId
+    === a.callId);
+  return { a, line, ms: Date.now() - t0 };
+}
+
+/** The maker's call, then the reviewer's. The review is held by the
+ * owner (4ua) for real runs: while the hold stands it does not run. */
+async function callSeat(c, ctx, model, r) {
+  const m = await callDoor(c, ctx, c.role, "exam", taskOf(c), model);
+  r.text = m.a.text; r.costUsd = m.a.costUsd; r.line = m.line;
+  r.meter = { maker: meterOf(m.line, m.ms) };
+  if (ctx.plant === "no-record" && r.line) delete r.line.pool;
+  if (judgingHeld() && !ctx.dry) {
+    r.review = { held: "the review step is held by the owner (4ua)" };
+    return;
+  }
+  const rm = seatModel(REVIEWER, ctx.repo);
+  const v = await callDoor(c, ctx, REVIEWER, "review", reviewTask(c,
+    m.a.text), rm);
+  if (ctx.plant === "mismatch" && v.line) v.line.pool.services = [
+    "seo-geo"];
+  r.review = { line: v.line, text: v.a.text };
+  r.meter.reviewer = meterOf(v.line, v.ms);
+}
+
+const usageOf = (l) => l ? { callId: l.callId, units: l.units,
+  costUsd: l.costUsd, estimateUsd: l.estimateUsd, outcome: l.outcome }
+  : null;
+
+/** Sits one case; returns its marks and what the call carried. */
+export async function sitCase(c, ctx) {
+  const model = seatModel(c.role, ctx.repo);
+  const plant = ctx.plant && PLANTS[ctx.plant] ? PLANTS[ctx.plant]
+    : goodAnswer;
+  if (ctx.dry) useSpawn(fakeClaude((blocks) => /^Review the answer/
+    .test(blocks.at(-1).text) ? "pass: the answer holds the rules.\n"
+    : plant(c)));
+  const r = { text: "", line: null, faults: [], judge: null };
+  try {
+    await callSeat(c, ctx, model, r);
+    r.judge = await judgeAnswer(c, r.text, ctx);
+  } catch (err) {
+    if (err.faults) r.faults = err.faults; else r.error = err.message;
+  } finally { if (ctx.dry) useSpawn(null); }
+  return { ...markCase(c, r, ctx.service, ctx.repo),
+    costUsd: r.costUsd ?? 0, model, meter: r.meter ?? null,
+    review: r.review?.held ? { held: r.review.held } : r.review
+      ? { callId: r.review.line?.callId, text: r.review.text } : null,
+    passages: (r.line?.pool?.passages ?? []).map((p) => p.id),
+    usage: usageOf(r.line), answer: r.text };
+}
+
+/** A hold file that says open, for a dry run: the judge is a stand-in,
+ * so the owner's hold on real judges is not touched. */
+export function openHoldFile() {
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pe-hold-")),
+    "hold.json");
+  fs.writeFileSync(f, JSON.stringify({ held: false, needs: [] }));
+  return f;
+}

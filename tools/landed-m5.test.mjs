@@ -44,7 +44,7 @@ test('1 every topic file is dated, sourced and has Choosing', () => {
   }
   for (const t of TOPICS) {
     const x = rd(path.join(M5, `${t}.md`));
-    assert.match(x, /^Verified: 2026-12-14$/m, t);
+    assert.match(x, /^Verified: 2026-12-(14|20)$/m, t);
     assert.match(x, /^## Choosing$/m, t);
     assert.match(x, /Does not fit|Not chosen|does not fit/, t);
     for (const s of new Set(x.match(/\[S\d+\]/g) || [])) {
@@ -80,7 +80,7 @@ test('4 the script runs and its test sits beside it', () => {
   const r = simulate([{ name: 'a', low: 1, likely: 2, high: 4 }],
     { runs: 2000, seed: 3 });
   assert.ok(r.pAt >= r.base);
-  assert.equal(rebuildSheet([{ name: 'x', qty: 1, unitUsd: 1 }]).aed, 3.67);
+  assert.equal(rebuildSheet([{ name: 'x', qty: 1, unitUsd: 1 }]).usd, 1);
   assert.equal('price' in rebuildSheet([{ name: 'x', qty: 1, unitUsd: 1 }]),
     false); // a cost only, never a price (4ml)
   const t = rd(path.join(DIR, 'scripts/cost-simulate.test.mjs'));

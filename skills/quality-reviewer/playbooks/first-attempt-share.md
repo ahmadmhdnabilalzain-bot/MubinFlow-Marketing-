@@ -11,7 +11,7 @@ when the share falls.
   or a usable range.
 - **Not counted**: assets whose first attempt was held and never
   decided (list them separately); a request that ended `failed` or
-  `nsfw` (not charged [S15][S16]; count it as "no result" and report
+  `nsfw` (not charged; count it as "no result" and report
   the number); attempts the host cancelled.
 - The share is of the plan and the maker, not of you: an
   attempt accepted with a point for its owner counts as accepted.

@@ -21,12 +21,11 @@ const VIS = [W, L, S, C, U];
 
 /** The owner's rule files and the ledger, carried in every service. */
 const OWNER = [
-  // the ledger first, whole while it is small enough, else its digest
-  { match: "LEDGER.md", services: ALL, segment: "rules", first: true,
-    inline: "if-under", max: 120 * 1024 },
+  // the ledger is read through the map, not carried (4ut); its digest
+  // carries each rule's text, cut per service, in the order steps
+  { match: "LEDGER.md", services: [], segment: "rules" },
   { match: "docs/ledger/rules-in-force.md", services: ALL,
-    segment: "rules", first: true, inline: "if-over", of: "LEDGER.md",
-    max: 120 * 1024 },
+    segment: "order-steps", first: true, inline: true },
   { match: "org/mistakes-of-agents.json", services: ALL,
     segment: "rules", inline: false },
   { match: "org/product-names.json", services: ALL, segment: "rules" },
@@ -54,7 +53,7 @@ const STANDARDS = [
   std("seo-geo-answer-blocks", [G, W], "rules"),
   std("product-policy", ALL, "rules"), std("quality-bar", ALL, "rules"),
   // our own app's look (4qu) leaves the website and campaigns rules
-  std("app-design", [W, C], "studies"),
+  std("app-design", [W], "studies"),
   std("creative-director-matrix-part-2", ALL, "rules"),
   // a sheet of how videos are studied, not a rule of the services
   std("video-sheets", [U, S], "studies"),
@@ -89,7 +88,7 @@ const STANDARDS = [
   std("judge-standards.md", ALL, "review-bar"),
   std("knowledge-pack", ALL, "craft"), std("external-skills", ALL, "craft"),
   std("fixture-clients", ALL, "studies"),
-  std("app-design-study", [W, C], "studies"),
+  std("app-design-study", [W], "studies"),
 ];
 
 const LIBRARY = [

@@ -16,29 +16,27 @@ client revision rounds are sold. Change the mix here only.
 
 ## Cost lines
 
-- Text for a post (`social-package-1`): 12 at AED 0.90 = AED 10.80. Rate
+- Text for a post (`social-package-1`): 12 at USD 0.25 = USD 3.00. Rate
   card read 2027-01-15. Source: dated rate card (fictional).
-- A generated picture, retries counted (`social-package-1`): 8 at AED
-  4.20 = AED 33.60. Rate card read 2027-01-15. Source: dated rate card
+- A generated picture, retries counted (`social-package-1`): 8 at USD
+  1.14 = USD 9.12. Rate card read 2027-01-15. Source: dated rate card
   (fictional).
-- A short film, retries counted (`social-package-1`): 4 at AED 38.50 =
-  AED 154.00. Rate card read 2027-01-15. Source: dated rate card
+- A short film, retries counted (`social-package-1`): 4 at USD 10.48 =
+  USD 41.92. Rate card read 2027-01-15. Source: dated rate card
   (fictional).
 
 ## Priced items
 
-- `social-package-1`: 1 for the period at the owner's fixed price, AED 5,000.00.
-  Our cost: AED 198.40. Cost above half the price: no.
+- `social-package-1`: 1 for the period. Our cost: USD 54.04. No price
+  here: pricing is parked (4qq, 4qy) and the owner sets it.
 
 ## Total and price
 
-- Cost total: AED 198.40 for the period.
-- Price: AED 5,000.00 for the period, the owner's fixed price, no VAT charged.
-- Margin: AED 4,801.60 (price less cost).
+- Cost total: USD 54.04 for the period. No price, no margin.
 
 ## Listed apart
 
-- Ad spend: the client's own, none in this package: AED 0.00.
+- Ad spend: the client's own, none in this package: USD 0.00.
 
 ## Open items
 
@@ -50,6 +48,6 @@ client revision rounds are sold. Change the mix here only.
 
 | To | What they do next | By |
 |----|-------------------|----|
-| `account-manager` | Use the price in the recommendation | 2027-01-23 |
+| `account-manager` | Use the cost in the recommendation | 2027-01-23 |
 | `managing-director` | Sign off the model | 2027-01-23 |
 | `project-manager` | Read the mix before the plan is set | 2027-01-23 |

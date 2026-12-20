@@ -6,17 +6,16 @@ A real product stays the real product, a character stays the same
 across pieces, and the look stays the client's. References are how a
 request does that. Inputs are public HTTPS URLs supplied by the host
 for files it stores; the agent never uploads a client's file itself
-[S40] (model-parameters.md).
+(model-parameters.md).
 
 ## What a reference can do, by model
 
-- Seedance 2.0 reference to video: 1 to 9 images, 1 to 3 videos, 1
-  to 3 audio files; audio alone is not enough; do not mix with
-  `image_url` [S17][S17602].
-- Kling 3.0: `elements` are Kling element ids the account owns
-  [S18].
-- Cinema Studio 4.0: up to 30 images, 10 videos, 10 audio files, 50
-  items in all [S35][S17608].
+- Muse Video 2.0: up to 20 pictures, 5 videos and 5 audio files as
+  references; no start or end frame.
+- Happy Wan: up to 50 pictures, 10 videos and 10 audio files; first
+  and last frame.
+- Nano Banana 3: up to 14 references with an optional hard mask.
+  Fields: `generation-specialist`, `frameworks/model-facts.md`.
 
 ## Counting
 
@@ -38,19 +37,17 @@ to reuse; an image cannot be added to it later.
    have it accepted (by the viewer's report if sure, otherwise a
    person), and attach it to every later piece. Do not describe the
    character afresh each time. The agent cannot accept it alone.
-4. Reference by position or label, consistently. The Seedance guide
-   binds each subject to an asset with a label and says to use the
-   same label every time [S23]; bind several assets of one subject
-   to one label [S23].
-5. For a character, the Seedance guide recommends a headshot plus a
-   full-body photo, and warns that multi-view character sheets can
-   be read as several people and worsen identity drift [S23].
-6. Put the assets needing the most precise reference first [S23].
+4. Reference by position or label, consistently: bind each subject
+   to an asset with a label and use the same label every time; bind
+   several assets of one subject to one label.
+5. For a character, use a headshot plus a full-body photo; multi-view
+   character sheets can be read as several people and worsen identity
+   drift.
+6. Put the assets needing the most precise reference first.
 7. Express spatial relations through a reference image rather than
-   long text where possible [S23].
+   long text where possible.
 8. Remove text from reference images first when it is not essential:
-   the Seedance guide says text in references can reappear as
-   subtitles [S23].
+   text in references can reappear as subtitles.
 9. One style reference per request. [judgment]
 
 ## Quality of a reference (check before attaching)
@@ -74,9 +71,8 @@ All of these are craft thresholds [judgment]:
   changes.
 - Seeds, by model: speech has one, best
   effort and not guaranteed [S9]; music has one on the composition-plan route
-  only: it cannot be used with a prompt [S38]; Seedance 2.0, Kling 3.0, Kling
-  O3 have none in their schemas
-  [S15][S18][S20][S17600][S17603]. A seed narrows variation;
+  only: it cannot be used with a prompt [S38]; take a film model's seed
+  only where the host's list gives one. A seed narrows variation;
   never promise an identical
   result.
 - Keep the same model between pieces of one series: a different
@@ -98,7 +94,7 @@ craft practice [judgment].
    environment (the plate or still the shots share), each prop and
    where it sits at the start of each shot.
 2. Hold it with references, not words alone: one accepted still of the
-   environment, the character set (headshot plus full body [S23]),
+   environment, the character set (headshot plus full body),
    and a still of the props in place. Reuse the same files in every
    shot of the sequence.
 3. Shots that share a scene start from one accepted still or from the
@@ -136,7 +132,8 @@ apply to the shot; the sequence is not retried as a whole.
   person's consent on file.
 - A place or prop that must repeat: a real photograph composited, not
   a reference; references hold a look, not an exact object.
-- Choose the reference route by what the model accepts: Seedance for
-  mixed image, video and audio; Kling elements only for ids the account owns.
+- Choose the reference route by what the model accepts: Muse Video 2.0
+  or Happy Wan for mixed image, video and audio; Happy Wan when a
+  first or last frame is also needed.
 - Never promise identical results from a seed or a reference; promise a
   set judged against the sheet.

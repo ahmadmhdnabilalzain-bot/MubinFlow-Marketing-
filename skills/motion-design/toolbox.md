@@ -183,8 +183,8 @@ Do not install it from here; read that guide first. Not proved here.
   charts, shapes and images, with no video-generation model, so no
   generated footage or people; words, numbers and timing stay editable;
   it exports MP4 and counts against plan usage [S68][S69][S70].
-- Hand-off: open in Adobe, Descript, HeyGen, Higgsfield, invideo, Luma AI
-  or Runway (Canva and Captions "coming soon") [S70]; a design tool's
+- Hand-off: open in Adobe, Descript, HeyGen, invideo or Luma AI (Canva and
+  Captions "coming soon") [S70]; a design tool's
   connector imports its MP4 from a short-lived `claudeusercontent.com`
   link tied to a Claude Design project id [S71].
 - **Not verified**: the code format or framework underneath; whether an

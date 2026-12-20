@@ -26386,6 +26386,57 @@
    "kinds": "all"
   },
   {
+   "id": "L-4uy",
+   "source": {
+    "ledger": "4uy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I'm hoping it's solved once and for all, so we don't open ",
+    "the subject again ... the agents use it perfectly. It's ",
+    "not like just they have access to it, no, but they ",
+    "actually use it and they follow the rules, the standard ",
+    "skills ... whoever is reviewing that task or working on ",
+    "the same job ... they all share the same knowledge. So ",
+    "when a model like the reviewer is using Opus and who ",
+    "designed the element itself or created the content is ",
+    "using Sonnet, then at that point we actually benefit from ",
+    "th"
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "owner rule on the pool; unit W-POOL-EXAM"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4uz",
+   "source": {
+    "ledger": "4uz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"if there is an extra work you can do in parallel as ",
+    "sub-sessions, you can open up to 20 ... open those ",
+    "sub-sessions in a smart way so that they don't keep on ",
+    "burning tokens randomly. Efficiency is very important. I'm ",
+    "not compromising on the quality\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

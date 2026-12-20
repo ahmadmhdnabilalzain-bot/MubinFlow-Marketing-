@@ -19,10 +19,10 @@ platforms). Done when each run has a token budget
   for a moving story; cost it as what it is.
 - **Short film, 15 to 30 seconds**: Generation Specialist, Film
   Editor, Sound Designer and Compositor runs; start stills (one per
-  shot of 5 seconds, so four for 20 seconds); Seedance 2.5 seconds at
+  shot of 5 seconds, so four for 20 seconds); Happy Wan seconds at
   1080p; one Gemini 4 Carbon read of the cut; ElevenLabs voice in each
   language at a minute per 1,000 characters; one music track.
-  Seconds of Seedance are seconds generated: shots by class and
+  Generated film seconds are seconds generated: shots by class and
   takes ([coverage](coverage-and-film-seconds.md)); the 4 shots of
   5 seconds above are the first-pass line.
 - **Long film**, over 30 seconds: as a short film at its seconds, plus

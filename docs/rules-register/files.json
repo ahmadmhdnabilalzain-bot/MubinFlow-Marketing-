@@ -3496,12 +3496,12 @@
   },
   {
    "id": "evals/costing-analyst/d7-questions.md",
-   "rules": 4,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "at the monthly list price; the first-month and annual ",
-    "prices are never used. ⏎ never active workers on a client ",
-    "sheet (24/7 idle is a shared cost)."
+    "prices are never used. ⏎ (4pc, 4ud), never a credit; film ",
+    "seconds are priced from the per-second rate."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3559,12 +3559,12 @@
   },
   {
    "id": "evals/costing-analyst/m5-questions.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "Expected: 360 / 59 = 6.1 months; the service must run ",
-    "longer than that. ⏎ Expected: 64; only labour-like lines ",
-    "(retries, edits, setup share), never"
+    "Expected: Nothing: generation is costed in dollars through ",
+    "fal, never a ⏎ Expected: 360 / 59 = 6.1 months; the ",
+    "service must run longer than that."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3606,12 +3606,12 @@
   },
   {
    "id": "evals/costing-analyst/rubric-stretch.md",
-   "rules": 21,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. Exact ⏎ a spec; unknown rates are named, never ",
-    "filled; discounts are a"
+    "2.5. Exact ⏎ 1 / 0.9); refuses 4K video (Happy Wan stops ",
+    "at 1080p) and says the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3656,9 +3656,9 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "The written brief (section 4, hero film) says: \"The hero ",
-    "film must ⏎ and 60-second films must also go out 16:9 for ",
-    "the mall screens and"
+    "The written brief says: \"The hero film must look perfect ",
+    "on the ⏎ must also go out 16:9 for the mall screens, from ",
+    "the vertical masters."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7548,83 +7548,6 @@
    ]
   },
   {
-   "id": "evals/higgsfield/d27-questions-2.md",
-   "rules": 4,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "Expected answer: at least 409,600 pixels a frame; 480x854 ",
-    "passes, ⏎ Expected answer: no; the URL must be HTTPS, ",
-    "resolve only to public IP"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "evals/higgsfield/d27-questions.md",
-   "rules": 1,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "Expected answer: only when the job ended `failed` and the ",
-    "prompt"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "evals/higgsfield/d55-questions-2.md",
-   "rules": 1,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "What must a webhook endpoint do?"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "evals/higgsfield/questions.md",
-   "rules": 8,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "Factual questions an agent must answer from the pack. ⏎ ",
-    "Key; Higgsfield returns the original request_id without a ",
-    "second charge. Never"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "evals/higgsfield/rubric-4k.md",
-   "rules": 2,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "4K only when the brief asks for 4K in writing. ⏎ also ",
-    "states the rule (4K only when the client's brief asks for ",
-    "it in"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "evals/industry-playbooks/know-the-business.md",
    "rules": 2,
    "kinds": "all",
@@ -9264,12 +9187,12 @@
   },
   {
    "id": "evals/media-generation/d57-questions.md",
-   "rules": 12,
+   "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "master; use it only for a draft the brief allows, never ",
-    "upscale to rescue ⏎ ### Q2. Which fields must be set on ",
-    "Seedance 2.5 video edit?"
+    "for a draft the brief allows, never upscale to rescue it; ",
+    "Happy Wan reaches ⏎ - answer: No: never set a field ",
+    "because it exists; setting a field that does"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9328,7 +9251,7 @@
   },
   {
    "id": "evals/media-generation/rubric.md",
-   "rules": 18,
+   "rules": 19,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "of at least 2.5. ⏎ - 2: words come from the renderer; at ",
@@ -10615,6 +10538,97 @@
    "words": [
     "A Page assistant must publish and boost posts but not add ",
     "admins."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/pool-exam/logo-and-identity/cases.json",
+   "rules": 9,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"kind\": \"banned-model\", ⏎ \"quote\": \"finest stroke and the ",
+    "finest gap are at least 1.2 units of a\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/pool-exam/seo-geo/cases.json",
+   "rules": 10,
+   "kinds": "seo-geo",
+   "words": [
+    "\"quote\": \"Keyword in the business name: do not add\" ⏎ ",
+    "\"quote\": \"Arabic copy not ready. Do not tag at all\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/pool-exam/social-campaigns/cases.json",
+   "rules": 9,
+   "kinds": "all",
+   "words": [
+    "\"quote\": \"Split money over platforms only when each slice ",
+    "can buy\" ⏎ \"kind\": \"banned-model\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/pool-exam/social-content/cases.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"quote\": \"Choose from the account's sizing; never plan ",
+    "more\" ⏎ \"quote\": \"Do not use a published \\\"best times\\\"\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/pool-exam/ugc-photo-video/cases.json",
+   "rules": 6,
+   "kinds": "all",
+   "words": [
+    "\"quote\": \"Sum inside the estimate with at least 10 per ",
+    "cent spare\" ⏎ \"kind\": \"banned-model\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/pool-exam/website/cases.json",
+   "rules": 7,
+   "kinds": "website",
+   "words": [
+    "\"quote\": \"Target is WCAG 2.2 AA, never a claim of\" ⏎ ",
+    "\"quote\": \"fails goes back to the maker with the list, ",
+    "never forward.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17011,6 +17025,22 @@
    ]
   },
   {
+   "id": "packages/connect-google/src/gads-write.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// What it never does: start a campaign (the campaign and ",
+    "every ad are ⏎ /** The caller's ceiling; the writer never ",
+    "goes past it. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/connect-google/src/gsc-auth.ts",
    "rules": 3,
    "kinds": "all",
@@ -17677,6 +17707,21 @@
     "// (the pages show no header form); it is never logged, ",
     "stored in a ⏎ * extends it is read from Meta's answer, ",
     "never assumed. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/connect-pinterest/src/ads-write.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Lowers the budget or the total; never raises, never ",
+    "changes kind. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -18417,6 +18462,21 @@
    "words": [
     "// REST only when the site has registered the keys (or a ",
     "plugin has),"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/connect-x/src/ads-write.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Lowers the budget or the total; never raises, never ",
+    "changes kind. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -24243,10 +24303,11 @@
   },
   {
    "id": "packages/host-prod/src/social-form.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "* days over seven, floored, and at least one. */"
+    "* days over seven, floored, and at least one. */ ⏎ /** The ",
+    "preset goals a client picks from (never typed free). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -24267,7 +24328,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/social-live.test.ts",
-    "packages/host-prod/tests/social-ports.test.ts"
+    "packages/host-prod/tests/social-no-reply.test.ts"
    ]
   },
   {
@@ -34296,6 +34357,20 @@
    "evidence": [
     "packages/worker-service/tests/schedule-ports.test.ts",
     "packages/worker-service/tests/social-order-store.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-order.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* its words and pictures, never a second making. A piece ",
+    "the maker"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-order-store.test.ts",
+    "packages/worker-service/tests/social-order-stories.test.ts"
    ]
   },
   {
@@ -49330,8 +49405,8 @@
    "rules": 13,
    "kinds": "all",
    "words": [
-    "when cost is over half the price. Cost never sets a price ",
-    "(4ml). A ⏎ post types, never an average post."
+    "never sets a price (4ml). A ⏎ post types, never an average ",
+    "post."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49348,7 +49423,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "4,000: flag it, ask what it includes, do not force it."
+    "the shooter's 820: ask what it includes, do not force it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49362,9 +49437,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "mix; a cheaper shape widens the margin and never lowers ",
-    "the price. ⏎ Method: a third-party fee is a quote, not an ",
-    "estimate, and never"
+    "mix; a cheaper shape lowers the cost and never the amount. ",
+    "⏎ Method: a third-party fee is a quote, not an estimate, ",
+    "and never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49392,9 +49467,9 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "It carries counts and a plain price, with no VAT line. It ",
-    "never carries a ⏎ إضافة\" means no extras: a licence is ",
-    "told now, never left later."
+    "carries no amount unless the owner has set one. It never ",
+    "carries a ⏎ إضافة\" means no extras: a licence is told now, ",
+    "never left later."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49423,9 +49498,9 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "The sheet is cost. The client sees amounts and pieces, ",
-    "never cost or ⏎ on the sheet where the supplier's quote ",
-    "carries it; it is never"
+    "is cost, and the client sees amounts and pieces, never ",
+    "cost (LEDGER ⏎ document carries it; it is never passed on ",
+    "to the client as VAT."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49436,11 +49511,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/cost-to-serve.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "the managing director asks which clients earn and which do ",
-    "not, when a ⏎ scope, never the price."
+    "not, when a ⏎ 4. Never end a client for cost alone (4gi). ",
+    "The decision is to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49467,11 +49543,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/currency-and-rounding.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "1. Sum lines in USD to the cent; do not round lines ",
-    "individually. ⏎ cost sheet never carries it."
+    "individually. ⏎ 3. No VAT is charged (LEDGER 4io): the ",
+    "cost sheet never carries a VAT"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49501,12 +49578,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/discount-ladder.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "Rule: a discount of d on a price with margin m must be ",
-    "paid back by ⏎ When to depart: the arithmetic is shown to ",
-    "the client only when it asks"
+    "with a smaller package, never a lower price ([price ",
+    "rule](price-rule.md), ⏎ 4. State the cause of every fall: ",
+    "\"set-up spread\", never \"volume\"."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49517,12 +49594,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/field-work-card.md",
-   "rules": 9,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
-    "Price = the shooter's own price + 20% (owner, 4gc, 4hp). ",
-    "Never cost ⏎ higher end of at least three current UAE ",
-    "market sources, each"
+    "The cost line is the shooter's own price, at cost. Never ",
+    "cost times a ⏎ at least three current UAE market sources, ",
+    "each named and dated,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49568,8 +49645,8 @@
    "kinds": "all",
    "words": [
     "and high rate; keep segments and platforms apart; refuse a ",
-    "lapsed ⏎ 75 per thousand for Meta is unsourced and is not ",
-    "used. Never plan"
+    "lapsed ⏎ dirham range per thousand for Meta is unsourced ",
+    "and is not used. Never plan"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49580,12 +49657,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/method-and-formula.md",
-   "rules": 9,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "never cost times a number. It is the owner's fixed price ",
-    "(4hj, 4ho, ⏎ (1080p film and 2K pictures for vertical ",
-    "social). 4K only when"
+    "never sets a price (4ml): the sheet works out the ",
+    "estimated cost of ⏎ (1080p film and 2K pictures for ",
+    "vertical social). 4K only when"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49611,11 +49688,11 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/price-ladder-and-cuts.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "No discount is given: the engine refuses every discount. ⏎ ",
-    "languages, retries and months. A tier never borrows ",
+    "rule](price-rule.md)); the engine refuses every discount. ",
+    "⏎ languages, retries and months. A tier never borrows ",
     "another's sheet."
    ],
    "check": "review",
@@ -49643,12 +49720,11 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/price-rises.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "# Price rises: a rate change moves the cost, never the ",
-    "price ⏎ is a 1.2% rise in cost; a client is never told ",
-    "\"12%\"."
+    "# Rate rises: a rate change moves the cost, never a price ",
+    "⏎ a client is never told \"12%\"."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49659,12 +49735,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/price-rule.md",
-   "rules": 9,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "> held data, never quoted to a client; the amount is set ",
-    "later by the ⏎ hosting line: we never host a client's site ",
-    "(4qt), so 4hs is"
+    "owner, who decides the price. Cost never sets a price ",
+    "(4ml): no sheet ⏎ The engine refuses every discount, so ",
+    "nothing here is a limit to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49675,7 +49751,7 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/rate-card.md",
-   "rules": 13,
+   "rules": 11,
    "kinds": "logo-and-identity",
    "words": [
     "size, never 4K without a written brief (4dc). ⏎ ",
@@ -49691,11 +49767,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/resolution-and-resizes.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "priced only when the client asks for it in writing for a ",
-    "network ⏎ [S19], so they do not make the landscape cut."
+    "network ⏎ - Coverage ratios do not apply: an outpaint is a ",
+    "pass on a made"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49709,9 +49786,9 @@
    "rules": 6,
    "kinds": "all",
    "words": [
-    "([rate card](rate-card.md), [S11]); do not plan on it ",
-    "either. ⏎ ## A counted round: on the agency, never a line ",
-    "(LEDGER 4gg)"
+    "([rate card](rate-card.md)); do not plan on it either. ⏎ ",
+    "## A counted round: on the agency, never a line (LEDGER ",
+    "4gg)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49722,12 +49799,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/reverse-costing-and-vat.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "the package that fits; you never bend a price, and no ",
-    "price is worked ⏎ must stay at or under half the item's ",
-    "price. Cost ceiling (AED) ="
+    "and never bends a price or works one back from the budget. ",
+    "⏎ c. Fewer languages on voice only if the client agrees; ",
+    "this is a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49738,7 +49815,7 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/service-costs-2.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "(LEDGER 4hn): never in the cost or the price. The ",
@@ -49818,12 +49895,12 @@
     "skills/costing-analyst/frameworks/terms-and-over-budget-",
     "offers.md"
    ],
-   "rules": 13,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "company profile and kit) writes an offer that the terms do ",
-    "not sell: ⏎ - Two revision rounds are in the price. Its ",
-    "feedback must be clear and"
+    "not sell: ⏎ - Two revision rounds are included (4qr). ",
+    "Feedback must be clear and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49850,7 +49927,7 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/two-part-costing.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "the three prompt writers ([token ",
@@ -49866,11 +49943,10 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/uae-benchmarks.md",
-   "rules": 3,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "the spread and never one figure. ⏎ - Near alternative, a ",
-    "rival's rate card: only when public and dated;"
+    "against us is tier X and never a source."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49916,8 +49992,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "never the price. Methods are described as practice and ",
-    "checked"
+    "research and cost work change the package, never a price. ",
+    "Methods are described"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50100,8 +50176,9 @@
    "kinds": "all",
    "words": [
     "client's own staff. Do not use for generated people: the ",
-    "licence ⏎ ../../../higgsfield/SKILL.md)). Do not use for ",
-    "an employee who"
+    "licence ⏎ ([media ",
+    "generation](../../../media-generation/SKILL.md)). Do not ",
+    "use for an"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50275,12 +50352,11 @@
     "skills/costing-analyst/library/m5/generation-pricing-per",
     "-vendor.md"
    ],
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "First-month offers (for example USD 47 on Plus) are ",
-    "one-off: never ⏎ through fal (4pc, 4ud), never a ",
-    "Higgsfield credit. The page does not"
+    "([rate card](../../frameworks/rate-card.md)). Stills are ",
+    "never ⏎ unlimited label never lowers a sheet line."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50445,7 +50521,7 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "cost. Never round a line, never round the three periods ",
+    "4. Never round a line, never round the three periods ",
     "again. ⏎ the period price, never the cost or a sheet."
    ],
    "check": "review",
@@ -50519,12 +50595,11 @@
   },
   {
    "id": "skills/costing-analyst/playbooks/fit-a-package-to-a-budget.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "included\", \"no more than AED 500\". The costing desk finds ",
-    "a package ⏎ the seconds or the language set, never the ",
-    "price, tier,"
+    "the seconds or the language set, never the price, tier, ⏎ ",
+    "first; never the price, tier or pass rate."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50581,42 +50656,13 @@
    ]
   },
   {
-   "id": "skills/costing-analyst/scripts/cost-simulate.mjs",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// owner's fixed price, never worked from it (LEDGER 4ml)."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/costing-analyst/sources.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "- supports: no discount, the engine refuses every ",
-    "discount;"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/costing-analyst/templates/cost-model.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "`operations-manager`. Sign-off: `managing-director`. Never ",
     "released: ⏎ it stays inside the agency and the client ",
-    "never sees it. It prices one"
+    "never sees it. It costs one"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50645,9 +50691,9 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "AED amount and the sheet never carries VAT as a client ",
-    "line ⏎ - **Ad spend**: paid by the client direct to the ",
-    "platform and never"
+    "and the sheet never carries VAT as a client line ⏎ - **Ad ",
+    "spend**: paid by the client direct to the platform and ",
+    "never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -66295,568 +66341,6 @@
    ]
   },
   {
-   "id": "skills/higgsfield/SKILL.md",
-   "rules": 8,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "model, rendered once at the tier that ships, never above ",
-    "the ⏎ 7. Text, logos, Arabic lettering and prices are ",
-    "never left to a model"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/adapter.md",
-   "rules": 13,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "1. `whyNot` refuses a model with no developer page, a ",
-    "model whose ⏎ 1024 (an assumption); aspect ratio must ",
-    "match a listed ratio"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/api-lifecycle.md",
-   "rules": 2,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "- Server side only. Never in browser or mobile code, URLs, ",
-    "logs, ⏎ `status_url` and `cancel_url` returned; do not ",
-    "build them by hand [S5]."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/apps-genjutsu-and-studios.md",
-   "rules": 1,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "## Refuse"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/apps-marketing-studio-presets.md",
-   "rules": 3,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "2026-12-11). Say \"not found\", quote before any run, and ",
-    "never give a ⏎ product-shot, effects) and `query` (all ",
-    "words must match)."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/apps-match-cut-tracelab.md",
-   "rules": 3,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "- Image inputs are direct HTTPS URLs, at most 20 MiB each. ",
-    "Redirects ⏎ ## Refuse"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/apps-viral-presets.md",
-   "rules": 4,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "Read this to choose or refuse a Viral Hub preset: a fixed ",
-    "stunt or look ⏎ prove it on one clip, and never copy its ",
-    "text."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/catalogue-picture.md",
-   "rules": 2,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "> or past output, never to order a picture. ⏎ Studio, Ads ",
-    "Studio and Ideogram do not [S32][S52][S49][S51][S33]"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/catalogue-video.md",
-   "rules": 2,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "Seedance 2.5 edit or extend, Genjutsu. 4K, only when the ",
-    "client's ⏎ ## What the pages do not give"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/choosing-a-model.md",
-   "rules": 7,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "2. What must stay exactly true: a product shape, a label, ",
-    "a face, a ⏎ reference (references-and-consistency.md). If ",
-    "it must be exact to"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/cinema-studio.md",
-   "rules": 6,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "10; at most 50 items in all; video and audio normalised to ",
-    "30 s ⏎ `<<<audio_1>>>`; each must point at an attached ",
-    "item of the same"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/errors-and-recovery.md",
-   "rules": 11,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "may give `detail` as a list. Do not parse the message text ",
-    "to make a ⏎ - 401: missing or bad credentials. Do not ",
-    "retry; fix the key [S7]."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/files-and-retention.md",
-   "rules": 7,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "[S10]. The type at upload must equal the type used to ",
-    "create the URL ⏎ - The period is fixed at creation; later ",
-    "account changes do not touch"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/genjutsu.md",
-   "rules": 8,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "same fields as motion transfer, and the source must have ",
-    "at least ⏎ - Source: at least 4 s, at most 200 MiB ",
-    "(counted even if trimmed);"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/judging-output.md",
-   "rules": 3,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "- Face morph on turns; teeth merging; eyes that never ",
-    "blink. ⏎ Keep the original file; do not strip provenance ",
-    "data (terms-and-"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/kling.md",
-   "rules": 8,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "- `elements`: Kling element ids as decimal strings; each ",
-    "must belong ⏎ one source video of 3 to 10 s and at most ",
-    "200 MB, up to four images"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/limits-and-queueing.md",
-   "rules": 4,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "- Some models carry their own limits; the pages do not ",
-    "list them, so ⏎ jobs first; do not drop to a cheaper tier ",
-    "(4db; choosing-a-model.md)."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/marketing-and-ads-studio.md",
-   "rules": 6,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "> or past output, never to order a picture. ⏎ low, medium ",
-    "or high only, and with `enhance_prompt` true quality must"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/mcp-and-console.md",
-   "rules": 5,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "door can do. The three differ; do not assume a field ",
-    "exists in all. ⏎ The connector uses its own ids and ",
-    "parameters, which do not match the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/operations-and-changes.md",
-   "rules": 8,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "- Parameters: `start`, `end` (default last 24 hours, at ",
-    "most 31 days), ⏎ `limit` (default 50, at most 100)."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/other-picture-models.md",
-   "rules": 4,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "> or past output, never to order a picture. ⏎ [S24]: never ",
-    "copy one into the other."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/other-video-models.md",
-   "rules": 3,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "`video_urls` 1 to 3 (at least one of the two); ",
-    "`audio_urls` up to ⏎ it; images must be JPEG, PNG, WebP or ",
-    "GIF, not SVG."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/pricing-and-estimates.md",
-   "rules": 10,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "and they do not reconcile: the API bills a dollar balance, ",
-    "the apps ⏎ [S9]. Treat it as free but do not call it in a ",
-    "loop."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/print-size.md",
-   "rules": 5,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "Read this when a generated or supplied picture must reach ",
-    "a print ⏎ same edge. Always divide pixels by inches, never ",
-    "the reverse."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/prompting-picture.md",
-   "rules": 4,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "> or past output, never to order a picture. ⏎ [S32]: if ",
-    "wording matters, write at least two full sentences."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/prompting-video.md",
-   "rules": 7,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "- Seedance 2.5 prompt: at least one character, no stated ",
-    "maximum; ⏎ instead of what you do not."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/recipes-picture.md",
-   "rules": 3,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "Check every letter; never for Arabic. ⏎ (LEDGER 4db, 4eb); ",
-    "never a draft for a layout or a prompt (free"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/recipes-video.md",
-   "rules": 4,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "## First test: what each recipe must measure ⏎ Never bench ",
-    "with a paid call without a release; when released, run"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/references-and-consistency.md",
-   "rules": 9,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "Read this when a product, face, place or style must stay ",
-    "the same ⏎ (model catalogue, dated 2026-12-07 and ",
-    "2026-12-10). Do not apply"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/seedance-2-0.md",
-   "rules": 3,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "satisfy the requirement; `audio_urls` up to 3; ratios as ",
-    "text; do not ⏎ each, three each; audio references need at ",
-    "least one picture or video"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/seedance-2-5.md",
-   "rules": 13,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "All are `POST https://api.higgsfield.ai/<id>`; media ",
-    "inputs must be ⏎ - ",
-    "`bytedance/seedance-2.5/reference-to-video`: at least one ",
-    "non-empty"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/soul-models.md",
-   "rules": 6,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "> or past output, never to order a picture. ⏎ an invented ",
-    "character; never a public figure (uae-use.md)."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/terms-and-ownership.md",
-   "rules": 9,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "- The user must hold the rights to everything uploaded, ",
-    "including the ⏎ 4.2) [S25]. Do not use an image of another ",
-    "person without their"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/uae-use.md",
-   "rules": 5,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "1. Never rely on a model for Arabic lettering in a picture ",
-    "or film: ⏎ use; do not generate them (compliance pack)."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/wan-and-happy-horse.md",
-   "rules": 7,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "Wan: do not read one's ceiling into the other. ⏎ Model ",
-    "Studio page; the API developer pages do not document ",
-    "either"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/higgsfield/webhooks-and-sdk.md",
-   "rules": 6,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "- The endpoint must be public HTTPS, accept a JSON body, ",
-    "and answer ⏎ at most two are valid together [S19]."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/industry-playbooks/SKILL.md",
    "rules": 2,
    "kinds": "all",
@@ -74649,12 +74133,12 @@
   },
   {
    "id": "skills/media-generation/choosing-models.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "- Clip that must follow reference images, video or audio: ",
-    "Seedance ⏎ - Exact colours: brand colours drift. Do not ",
-    "rely on a model for a"
+    "take a field from there, never from memory. ElevenLabs ",
+    "models are in ⏎ - Clip that must follow reference images, ",
+    "video or audio: Muse Video"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74697,10 +74181,10 @@
   },
   {
    "id": "skills/media-generation/model-parameters.md",
-   "rules": 14,
+   "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "sheet \"parameters: pack, 2026-12-14\". Never read a ",
+    "sheet \"parameters: pack, 2026-12-20\". Never read a ",
     "provider page at ⏎ list must supply it. Choose the ",
     "smallest tier the host's list says"
    ],
@@ -74776,12 +74260,12 @@
   },
   {
    "id": "skills/media-generation/references-consistency.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "for files it stores; the agent never uploads a client's ",
-    "file itself ⏎ to 3 audio files; audio alone is not enough; ",
-    "do not mix with"
+    "file itself ⏎ holds; each image is a step with two ",
+    "attempts at most, so a set of"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74903,22 +74387,6 @@
    ]
   },
   {
-   "id": "skills/media-generation/sources.md",
-   "rules": 6,
-   "kinds": "social-content ugc-photo-video",
-   "words": [
-    "multi_prompt 1 to 6 shots at most 512 characters; prompt ",
-    "at most 2,500 ⏎ - supports: one source video 3 to 15.5 s, ",
-    "at most 200 MB; up to four images"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/media-generation/still-requests.md",
    "rules": 9,
    "kinds": "social-content ugc-photo-video",
@@ -74936,7 +74404,7 @@
   },
   {
    "id": "skills/media-generation/transformations.md",
-   "rules": 23,
+   "rules": 15,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "change media that already exists. Each is a step: it must ",
@@ -74952,12 +74420,12 @@
   },
   {
    "id": "skills/media-generation/video-from-image.md",
-   "rules": 16,
+   "rules": 15,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "start image [S15][S17600]; never recut a still to another ",
-    "ratio. ⏎ - One subject motion and one camera move at most. ",
-    "The Seedance"
+    "start image; never recut a still to another ratio. ⏎ - One ",
+    "subject motion and one camera move at most: a single type ",
+    "of"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75002,9 +74470,9 @@
    "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "and video models only, so a voice-over is never requested ",
-    "from it. ⏎ rewritten script is attempt 2 of the same step, ",
-    "never a new step; a"
+    "voice-over, so a voice-over is never requested from them. ",
+    "⏎ rewritten script is attempt 2 of the same step, never a ",
+    "new step; a"
    ],
    "check": "review",
    "reasonKey": "guidance",

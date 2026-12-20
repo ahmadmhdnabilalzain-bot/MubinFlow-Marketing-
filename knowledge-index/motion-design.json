@@ -389,29 +389,29 @@
   ]},
   {"file":
    "method-routes-and-faults.md",
-   "hash":"ee4a7051e3",
+   "hash":"45033aa7ca",
    "tags":[
    "layer","faults","frame","seen","beats","code","spec","cause"
   ],"sections":[
    [1,1,"Routes per element, and faults traced to their cause"],
-   [20,2,"Routes per element, not per piece"],
-   [42,2,"The tracing procedure"],
-   [60,2,"Faults, causes and fixes (from the samples and the pack)"],
-   [64,3,"Texture warp, flicker or morph on a moving edge"],
-   [74,3,"Sliding flat overlay over a still, reading as dead"],
-   [80,3,"Cluttered letter dispersal"],
-   [86,3,"An abrupt shift on background type"],
-   [91,3,"Blank or unrendered first frame, or a flash to white be…"],
-   [99,3,"Ghost trails behind a product"],
-   [106,3,"Loop seam on a scroll"],
-   [111,3,"Text overlapping the face on a split presenter"],
-   [117,3,"Mouth jitter, hands and limbs"],
-   [124,3,"Floaty, weightless movement"],
-   [130,3,"Judder, strobing, a fringe, a slipping track"],
-   [136,2,"Faults the samples cannot show"],
-   [145,2,"When to redo one beat"],
-   [153,2,"Failure modes"],
-   [161,2,"Choosing"]
+   [19,2,"Routes per element, not per piece"],
+   [41,2,"The tracing procedure"],
+   [59,2,"Faults, causes and fixes (from the samples and the pack)"],
+   [63,3,"Texture warp, flicker or morph on a moving edge"],
+   [73,3,"Sliding flat overlay over a still, reading as dead"],
+   [79,3,"Cluttered letter dispersal"],
+   [85,3,"An abrupt shift on background type"],
+   [90,3,"Blank or unrendered first frame, or a flash to white be…"],
+   [98,3,"Ghost trails behind a product"],
+   [105,3,"Loop seam on a scroll"],
+   [110,3,"Text overlapping the face on a split presenter"],
+   [116,3,"Mouth jitter, hands and limbs"],
+   [123,3,"Floaty, weightless movement"],
+   [129,3,"Judder, strobing, a fringe, a slipping track"],
+   [135,2,"Faults the samples cannot show"],
+   [144,2,"When to redo one beat"],
+   [152,2,"Failure modes"],
+   [160,2,"Choosing"]
   ]},
   {"file":
    "method-type.md",
@@ -435,7 +435,7 @@
   ]},
   {"file":
    "method.md",
-   "hash":"3c055f7042",
+   "hash":"97da8ef317",
    "tags":[
    "layers","frame","beats","faults","piece","numbers","read","viewer"
   ],"sections":[
@@ -655,9 +655,9 @@
   ]},
   {"file":
    "sample-patterns.md",
-   "hash":"83c41ac10b",
+   "hash":"1e502e4799",
    "tags":[
-   "model","motion","film","sound","animation","beat","lines","patterns"
+   "model","motion","animation","film","sound","beat","lines","patterns"
   ],"sections":[
    [1,1,"Sample patterns: animation and motion graphics"],
    [13,2,"The anchor and what carries over"],
@@ -1053,7 +1053,7 @@
   ]},
   {"file":
    "toolbox.md",
-   "hash":"91088684ea",
+   "hash":"3f9eea901f",
    "tags":[
    "tool","hyperframes","proved","arabic","motion","piece","canvas",
    "licence"

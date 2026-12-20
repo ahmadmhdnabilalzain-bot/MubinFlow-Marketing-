@@ -11,8 +11,7 @@ adds the per-element decision and the trace from a fault back through
 the five layers (intent, beats, spec, grammar, dialect).
 
 Evidence: 18 motion-graphics and 18 animation samples, dated
-2026-12-10 (`docs/benchmarks/higgsfield-samples-motion-graphics.md`,
-`higgsfield-samples-animation.md`), as summarised in
+2026-12-10 (the sample benchmarks in `docs/benchmarks/`), as summarised in
 [sample-patterns.md](sample-patterns.md). Faults there were logged by a
 viewer model from public clips; a cause below is our reading and is
 marked so. A generation request is never made here: no paid call.

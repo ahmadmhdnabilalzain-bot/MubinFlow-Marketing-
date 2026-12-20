@@ -1,7 +1,6 @@
 # Cost sheet: Package C, daily, 30 posts in the period (30 days)
 
 Client: Sahaab Skin Clinic (fictional). Rate card read 2026-12-10.
-USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7].
 
 ## Assumed mix (change here only)
 - 30 posts in the period: 8 pictures, 7 carousels (5 slides),
@@ -17,7 +16,7 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7].
 - Claude films x15: 111.88 (counted runs)
 - Claude month: plan, report, direction: 4.55 (counted runs)
 - Nano Banana 3 stills x103 at 0.133 on fal, x1/0.9: 15.22
-- Higgsfield film 300 s at 0.6518, x1/0.9: 217.27 (Seedance 2.5 1080p)
+- Film 300 s on Happy Wan at 1080p, 0.20 a second, x1/0.9: 66.67
 - Gemini film reads x15: 0.48 (Gemini 4 Carbon)
 - ElevenLabs voice 10005 chars at 0.08/1,000, x1/0.9: 0.89 (Eleven v4)
 - ElevenLabs music 300 s at 0.15/min, x1/0.9: 0.83
@@ -27,16 +26,14 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7].
   (one generation a piece)
 - RunPod GPU time: none in this mix
 
-Total: USD 419.92. In AED: 1542.16.
-Price: none. This mix is not in the owner's price table, so it has no
-price: the owner sets it (4ml). The sheet shows the cost; set against
-social package 1 at AED 5,000 for the period, the margin is AED 3,457.84, and
-the flag line is half that price, AED 2,500.
+Total: USD 267.61.
+Price: none. Pricing is parked (4qq, 4qy): the owner sets it once the
+actual cost is known. The sheet shows the cost only.
 
 ## How the cost moves
-- All pictures and carousels (15 and 15): AED 563.
-- As assumed: AED 1,542.16.
-- All 30 films: AED 2,525.
+- All pictures and carousels (15 and 15): USD 151.08.
+- As assumed: USD 267.61.
+- All 30 films: USD 384.66.
 
 ## Apart, at cost, not multiplied
 - Ad spend: client's own. Permits, licences, printing: none.
@@ -52,4 +49,4 @@ the flag line is half that price, AED 2,500.
 
 ## Re-estimate when
 The mix, a rate, a playbook or the client count changes. Flag a
-month more than 20% over [judgment]: actual above USD 503.90.
+month more than 20% over [judgment]: actual above USD 321.13

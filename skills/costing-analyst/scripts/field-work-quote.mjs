@@ -1,13 +1,15 @@
-// LEDGER 4fz: checks one real-world line on a quotation against the
-// field-work card. Usage: node field-work-quote.mjs <lines.json>
-// A line: { kind, price, sources: [{ name, date, aed }], cost, note,
-//   sanity }. kinds: service | shoot | statutory.
+// LEDGER 4fz: checks one real-world cost line against the field-work
+// card. Usage: node field-work-quote.mjs <lines.json>
+// A line: { kind, cost, sources: [{ name, date, usd }], note }.
+// kinds: service | shoot | statutory. The cost is what the supplier
+// charges us, in USD; pricing is parked (4qq, 4qy), so no price, no
+// uplift and no multiple of cost is checked or allowed.
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
 
 export const MIN_SOURCES = 3;
 const dated = (s) => s && s.name && /^\d{4}-\d{2}-\d{2}$/.test(s.date)
-  && s.aed > 0;
+  && s.usd > 0;
 const close = (a, b) => Math.abs(a - b) < 0.01;
 
 function sourceProblems(line) {
@@ -19,30 +21,16 @@ function sourceProblems(line) {
   return [];
 }
 
-function priceProblems(line) {
-  const aeds = (line.sources || []).filter(dated).map((s) => s.aed);
-  if (!aeds.length) return [];
-  const top = Math.max(...aeds);
-  const want = line.kind === "shoot" ? top * 1.2 : top;
-  const out = [];
-  if (!close(line.price, want)) {
-    out.push(`price ${line.price}, the card gives ${want}`);
-  }
-  if (line.cost > 0 && line.price / line.cost >= 5 - 1e-9) {
-    out.push("price is x 5 on cost");
-  }
-  return out;
-}
-
-function sanityProblems(line) {
-  if (line.kind !== "shoot" || !(line.sanity > 0)) return [];
-  const far = Math.abs(line.price - line.sanity) / line.sanity > 0.25;
-  return far && !line.note ? ["far from the sanity check, no note"] : [];
+function costProblems(line) {
+  const usds = (line.sources || []).filter(dated).map((s) => s.usd);
+  if (!usds.length) return [];
+  const top = Math.max(...usds);
+  return close(line.cost, top)
+    ? [] : [`cost ${line.cost}, the card gives ${top}`];
 }
 
 export function lineProblems(line) {
-  return [...sourceProblems(line), ...priceProblems(line),
-    ...sanityProblems(line)];
+  return [...sourceProblems(line), ...costProblems(line)];
 }
 
 export function quotationProblems(q) {

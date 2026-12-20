@@ -1,0 +1,23 @@
+gu-soc-guard live proof (SOC-22), 2026-12-20T16:26:52Z
+== 1. real run: packages/host-prod/tests/social-no-reply.test.ts
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+
+== 2. planted break A: a reply door added to the ports (SOC_GUARD_PLANT=1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/social-no-reply.test.ts > SOC-22: no reply door on the content order > the ports the order is given hold the allowed doors only
+ FAIL  tests/social-no-reply.test.ts > SOC-22: a whole order never reads or answers the public > from the first set to delivery, no connector call is made and only the allowed doors are used
+"Error: the content order has doors it must not: reply"
+      Tests  2 failed | 6 passed (8)
+
+== 3. planted break B: a connector reply step appended to social-order.ts (reverted after)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/social-no-reply.test.ts > SOC-22: the order's own sources have no reply step > none reads comments or messages, replies, or reaches a platform connector
+AssertionError: expected [ 'social-order.ts' ] to deeply equal []
++   "social-order.ts",
+      Tests  1 failed | 7 passed (8)
+
+== 4. package suite after revert
+ Test Files  37 passed | 3 skipped (40)
+      Tests  185 passed | 3 skipped (188)
+typecheck exit 0; check-lines: line length ok (max 80)

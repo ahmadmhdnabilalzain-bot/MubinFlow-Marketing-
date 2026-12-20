@@ -7,6 +7,10 @@
 //   node tools/pool.mjs search <words> [--service s] [--limit n]
 //   node tools/pool.mjs audit [--limit n]   candidates for the lead
 //   node tools/pool.mjs audit --full        the 7 checks and door size
+//   node tools/pool.mjs ingest <file> --service <id|common> --segment <s>
+//     [--dry-run]                           new knowledge, cleanly (4uv)
+//   node tools/pool.mjs baseline            write the baseline once
+//   node tools/pool.mjs ingest-check        files changed outside ingest
 import { search, read, open, mapAt } from "./lib/knowledge-pool.mjs";
 
 const [cmd, ...rest] = process.argv.slice(2);
@@ -43,6 +47,8 @@ async function run() {
       console.log(`${h.path}  [${h.services.join(",")}] ${h.segment}`);
       console.log(`  ${h.title} - ${h.summary}`);
     }
+  } else if (["ingest", "baseline", "ingest-check"].includes(cmd)) {
+    await (await import("./lib/pool-ingest-cli.mjs")).run(cmd, rest);
   } else if (cmd === "audit" && rest.includes("--full")) {
     const m = await import("./lib/pool-audit-full.mjs");
     const results = m.runFull();

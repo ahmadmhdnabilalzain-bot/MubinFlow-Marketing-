@@ -1,0 +1,12 @@
+[
+  {
+    "id": "4uz",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-4up.test.mjs",
+      "CLAUDE.md"
+    ],
+    "fix": "Replaces the count of 4up: up to 20 workers at once"
+  }
+]

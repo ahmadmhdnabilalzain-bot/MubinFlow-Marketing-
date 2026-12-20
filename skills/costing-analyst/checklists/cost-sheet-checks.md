@@ -56,8 +56,8 @@ Each item passes or fails on evidence in the sheet.
       the plan costed is the one the agent chose or the client asked.
 - [ ] A shoot is the shooter's price + 20%, never cost times a number; before
       the sign-up the shooter's price is the higher end of three named,
-      dated UAE sources. A quote far from AED 2,000 (venue) or AED
-      4,000 (product set) is flagged and explained, not forced.
+      dated UAE sources. A quote far from the two earlier ones is
+      flagged and explained, not forced.
 - [ ] Every other real-world service is its own line at the higher
       end of three named, dated sources: no cost times a number, no margin.
 - [ ] A price that cannot be read leaves the quotation waiting, with

@@ -13,13 +13,11 @@ worst: joined letters break and dots move. [judgment]
   afterwards from the client's real files.
 - Leave clean space, in positive terms: "keep the upper third plain
   and empty".
-- Exclusion wording is the model family's own, never a general rule:
-  Seedance's guide gives "keep it subtitle-free", "do not generate a
-  logo", "do not generate a watermark" for use in the prompt [S23].
-  Kling 3.0 and Kling O3 have no
-  exclusion field in their schemas [S19][S20]: state the
-  wanted scene positively, because naming an unwanted object in the
-  request itself invites it. [judgment]
+- Exclusion wording goes inside the prompt, never in a field the
+  host's list does not show: "keep it subtitle-free", "do not
+  generate a logo", "do not generate a watermark". State the wanted
+  scene positively, because naming an unwanted object in the request
+  itself invites it. [judgment]
 - Speech inside a video prompt: Google advises a colon after the
   speaker's action, not quotation marks, so words are not rendered
   as text [S25]. That model cannot be called by the operator; the
@@ -38,8 +36,8 @@ face or voice without consent on file. Rules, consent forms and
 minors: `video-production/permits-and-consent.md` and `ai-video.md`,
 and [compliance](../compliance/SKILL.md). The providers say the same:
 ElevenLabs bars cloning or impersonating a living individual without
-explicit and informed consent [S8]; Higgsfield makes you warrant
-consents for any face or voice you submit [S29]. No consent in the
+explicit and informed consent [S8]; every generation provider
+asks you to warrant consent for any face or voice you submit. No consent in the
 assets held: the request is not written.
 
 ## 3. Trade marks and others' works
@@ -61,9 +59,9 @@ client's own photos cannot show goes to the creative director.
 
 ## 5. What the provider refuses
 
-- Higgsfield ends a call as `nsfw` when moderation rejects the input
-  or the result, and rules vary by model [S12]. Circumventing
-  filters breaks its terms [S29].
+- A provider ends a call as `nsfw` when moderation rejects the input
+  or the result, and rules vary by model. Circumventing filters
+  breaks its terms.
 - ElevenLabs bars deceptive advertising and false endorsement [S8].
 - On an edge topic, stop and ask your manager; never probe the
   filter with variants. Probing spends attempts.
@@ -89,9 +87,9 @@ date read before acting.
 
 - A brief wants words in the picture: the renderer lays them from the
   client's files; the request asks only for clean space, stated positively.
-- A model family with an exclusion line in its guide (Seedance): use that
-  wording; a family with no exclusion field: describe the wanted scene and
-  nothing unwanted, because naming an unwanted object invites it.
+- A model with an exclusion field in the host's list: use it; with none:
+  describe the wanted scene and nothing unwanted, because naming an unwanted
+  object invites it.
 - A real person's likeness or voice requested: stop for consent on file; no
   rewording or "inspired by" route makes it acceptable.
 - A rule that blocks a good idea: change the idea's carrier (a label becomes

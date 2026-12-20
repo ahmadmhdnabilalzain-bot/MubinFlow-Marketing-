@@ -5,9 +5,9 @@ the managing director asks which clients earn and which do not, when a
 new service or tool needs a break-even, or when a sheet seems to miss
 cost lines every month. The sheet estimates the direct cost of a package
 before it is sold; cost to serve is what the client actually costs the
-agency to serve, month by month. The price rule is untouched: the owner's fixed
-price, no discount (4ch). A gap between the two changes the next sheet or the
-scope, never the price.
+agency to serve, month by month. Pricing is parked (4qq): this file
+measures cost only. A gap between the two changes the next sheet or
+the scope.
 
 Map: "Three measures" first; "Capacity rate and time equations" for the
 method; "Client profitability"; "Break-even"; "What to do with a loss";
@@ -20,15 +20,11 @@ method; "Client profitability"; "Break-even"; "What to do with a loss";
    package used, plus unbilled change work, plus the client's equal
    share of fixed and shared lines ([shared and fixed costs](
    shared-and-fixed-costs.md)).
-3. **Contribution** P - C, where P is the price (the owner's fixed
-   price). Contribution margin = (P - C) / P.
+3. **Overrun** C - S, shown as a share of S.
 
-The price does not move with cost, so every overrun comes off the
-margin whole. Example: social package 1 at AED 5,000 with a sheet S of
-AED 2,000 and an actual C of AED 2,600 leaves contribution 2,400
-(48%), against 3,000 (60%) on the sheet: the overrun is 30% of the
-sheet and 12 points of margin. A cost over half the price (AED 2,500)
-is flagged to the Managing Director.
+Example: a social package with a sheet S of USD 545 and an actual C
+of USD 709 has an overrun of USD 164, 30% of the sheet. An overrun
+over 20% of the sheet is flagged to the Managing Director.
 
 ## Capacity rate and time equations
 
@@ -87,22 +83,22 @@ Method, once the agency has 10 or more clients `[judgment]`:
 
 Run the managing director's cost-to-serve sum for one package: the
 agency-sums script's `cost-to-serve` command takes the sheet, checks,
-reruns and pieces and prints the gap against the rule price.
+reruns and pieces and prints the gap against the sheet.
 
 ## Break-even
 
 **For a package line.** Packages needed to cover fixed monthly cost F =
-F / (P - S) per package. P - S is the margin on the sheet (before
-overruns). Example: fixed monthly lines of AED 42,000 (shared tools
-and a share of the operator's cost), an average price of AED 8,000 and
-an average sheet of AED 2,400 give 42,000 / 5,600 = 7.5, so eight
-packages cover them.
+F / (P - S) per package, where P is whatever the owner sets (parked
+here) and S the sheet; this file holds no figure for P. The cost side
+is shown on its own: fixed monthly lines of USD 11,400 (shared tools
+and a share of the operator's cost) are spread over the packages
+actually run, and the sheet shows each package's share.
 
 **For a new tool or service.** Months to recover = outlay / monthly
-contribution it adds. A tool that costs AED 3,600 a year and lets the
-agency sell one more AED 5,000 package a month at 80% contribution
-returns 4,000 a month and pays back in under a month; a tool that adds
-no sold package does not pay back at any volume.
+contribution it adds. A tool that costs USD 980 a year
+and saves two sheet hours a month is judged on those hours; a tool
+that adds no sold package and saves no hours does not pay back at any
+volume.
 
 **For a discount.** See [discounts and ladders](discount-ladder.md): the
 volume increase to repay a discount d at margin m is d / (m - d).
@@ -113,8 +109,8 @@ volume increase to repay a discount d at margin m is d / (m - d).
    wrong, correct it for all clients.
 2. If the client's behaviour made the cost (more rounds, changes), bill
    new orders from now; log the past ones.
-3. If the package shape is wrong, offer a variant at the next renewal at
-   its own fixed price ([price ladder and cuts](price-ladder-and-cuts.md)).
+3. If the package shape is wrong, offer a variant at the next renewal
+   ([price ladder and cuts](price-ladder-and-cuts.md)).
 4. Never end a client for cost alone (4gi). The decision is to
    re-scope and to fix the rule that let the overrun happen.
 

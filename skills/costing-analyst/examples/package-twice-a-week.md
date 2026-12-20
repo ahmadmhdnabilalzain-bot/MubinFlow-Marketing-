@@ -1,7 +1,6 @@
 # Cost sheet: Package A, twice a week, 9 posts in the period (30 days)
 
 Client: Rimal Roastery (fictional). Rate card read 2026-12-10.
-USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7].
 
 ## Assumed mix (change here only)
 - 9 posts in the period: 3 pictures, 2 carousels (5 slides),
@@ -17,7 +16,7 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7].
 - Claude films x4: 29.83 (counted runs)
 - Claude month: plan, report, direction: 4.55 (counted runs)
 - Nano Banana 3 stills x29 at 0.133 on fal, x1/0.9: 4.29
-- Higgsfield film 80 s at 0.6518, x1/0.9: 57.94 (Seedance 2.5 1080p)
+- Film 80 s on Happy Wan at 1080p, 0.20 a second, x1/0.9: 17.78
 - Gemini film reads x4: 0.13 (Gemini 4 Carbon)
 - ElevenLabs voice 2668 chars at 0.08/1,000, x1/0.9: 0.24 (Eleven v4)
 - ElevenLabs music 80 s at 0.15/min, x1/0.9: 0.22
@@ -27,16 +26,14 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7].
   (one generation a piece)
 - RunPod GPU time: none in this mix
 
-Total: USD 120.90. In AED: 444.01.
-Price: none. This mix is not in the owner's price table, so it has no
-price: the owner sets it (4ml). The sheet shows the cost; set against
-social package 1 at AED 5,000 for the period, the margin is AED 4,555.99, and
-the flag line is half that price, AED 2,500.
+Total: USD 80.01.
+Price: none. Pricing is parked (4qq, 4qy): the owner sets it once the
+actual cost is known. The sheet shows the cost only.
 
 ## How the cost moves
-- All pictures and carousels (5 and 4): AED 184.
-- As assumed: AED 444.01.
-- All 9 films: AED 773.
+- All pictures and carousels (5 and 4): USD 48.86.
+- As assumed: USD 80.01.
+- All 9 films: USD 119.20.
 
 ## Apart, at cost, not multiplied
 - Ad spend: client's own. Permits, licences, printing: none.
@@ -52,4 +49,4 @@ the flag line is half that price, AED 2,500.
 
 ## Re-estimate when
 The mix, a rate, a playbook or the client count changes. Flag a
-month more than 20% over [judgment]: actual above USD 145.08.
+month more than 20% over [judgment]: actual above USD 96.01

@@ -17,7 +17,7 @@
   and a small debossed gold plaque repeating the cover.
 - Spreads: a fine front-on line drawing of a jet across two
   white pages; a black-and-white hangar photograph with the
-  aircraft under a row of lights; a jet on a mountain runway.
+  aircraft under a row of lights; a jet on a mountain airstrip.
 - One page is gloss laminated to imitate polished wood veneer,
   with an inlaid pattern band across it.
 - Chapter openers are full-bleed colour: a deep teal spread

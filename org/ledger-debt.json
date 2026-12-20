@@ -1522,5 +1522,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4uy",
+  "grade": "missing",
+  "unit": "W-POOL-EXAM",
+  "plan": "owner rule on the pool; unit W-POOL-EXAM",
+  "files": [
+   "docs/plan/phases.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

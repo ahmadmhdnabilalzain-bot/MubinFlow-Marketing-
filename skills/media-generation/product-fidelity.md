@@ -32,38 +32,28 @@ label or colour is wrong is a failed attempt, however good the rest is
   design, proportions, label position (`must_remain` on the sheet).
 - Do not attach a reference that contains other text unless it is the
   client's own pack: text in a reference can come back as
-  subtitles [S23].
+  subtitles.
 - Colour: models drift on exact colours. The grade and the renderer
   fix brand colour; never judge brand colour on a generated frame.
 
 ## What each listed model does with a reference image
 
-The pages give what each field accepts. How faithfully a label
-survives is not stated by any page: judge it in the frames [judgment].
+How faithfully a label survives is not stated by any page: judge it in
+the frames [judgment].
 
-- Seedance 2.0 image to video: `image_url` is the first frame and
-  framing follows it; `end_image_url` is an optional last frame
-  [S15][S17600]. The strongest hold on the pack's look, because the first
-  frame is the photograph itself. [judgment]
-- Seedance 2.0 reference to video: 1 to 9 images, 1 to 3 videos, 1 to
-  3 audio files; assets are named by label in the prompt; put the one
-  needing the most precise reference first
-  [S17][S23][S17602][S17630]. It re-draws
-  the subject from the references, so the label may drift.
-- Seedance 2.5: text, image, reference, video-edit and extend workflows
-  [S32][S17609];
-  the host's list gives fields.
-- Kling 3.0 image to video: `image_url` first frame, optional
-  `last_image_url`; `elements` are Kling element ids the account owns
-  [S19][S18][S17604]. First-frame hold as with Seedance.
-- Kling O3: first and last frame, image reference and video edit; a
-  video edit takes up to four images and four elements
-  [S20][S44][S34][S17612].
-- Cinema Studio 4.0: up to 30 images, 10 videos, 10 audio files
-  [S35]; references are named by tokens in the prompt.
-- Genjutsu object swap: replaces an object in a source video using
-  1 to 8 images [S42]; it redraws the object, so a real pack is
-  judged as for any generation.
+- Happy Wan image to video: the photograph is the first frame and
+  framing follows it; an optional last frame is allowed. The
+  strongest hold on the pack's look, because the first frame is the
+  photograph itself. [judgment]
+- Reference to video (Muse Video 2.0: up to 20 pictures, 5 videos, 5
+  audio files; Happy Wan: up to 50, 10 and 10): assets are named by
+  label in the prompt; put the one needing the most precise reference
+  first. It re-draws the subject from the references, so the label
+  may drift.
+- Muse Video 2.0 has no start or end frame: a real pack held as a
+  first frame goes to Happy Wan.
+- Video edit on either model redraws what it touches, so a real pack
+  is judged as for any generation.
 
 ## Pre-flight for a product shot
 

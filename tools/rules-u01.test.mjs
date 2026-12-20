@@ -289,7 +289,7 @@ test('4bx: each cleared provider adapter has a pack an agent holds', () => {
     ['adapter-newco.ts: unknown']);
   assert.deepEqual(adapterProblems(['sync-x.ts'], {}, []),
     ['sync: adapter with no clearance record']);
-  for (const p of ['blender', 'higgsfield', 'elevenlabs', 'gemini',
+  for (const p of ['blender', 'elevenlabs', 'gemini',
     'google-data', 'scrapecreators']) {
     assert.ok(holders(p).length > 0, `${p} held by an agent`);
   }

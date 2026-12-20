@@ -1,0 +1,16 @@
+gu-monthly-billing: live run, 2026-12-20 (LEDGER 4kg)
+Real flow, real recorded payment callback (the Stripe stand-in), real
+renewal notice on the same store. Test price 1200.00 AED (prices stay
+empty, 4ro). Business name masked as <client>.
+
+1 ordered: <client>-2026-12-20-31d period 2026-12-20..2027-01-19 (31 days) state awaiting-payment credit 0
+2 paid by the recorded payment event: state paid, gross 120000 fils (test price), invoice INV-operator-own-2026-00001
+3 notice on 2026-12-07 (before the window): {"ok":true,"sent":false}
+4 notice on 2027-01-16: {"ok":true,"sent":true}
+4b inbox: [["to-approve",["renewal-2027-01-20-31d"]]]
+5 notice again: {"ok":true,"sent":false}
+6 renewal order: <client>-2027-01-20-31d 2027-01-20..2027-02-19 state awaiting-payment credit 0
+7 first order left whole: state paid, credit 0, no refund call exists: true
+
+Tests: packages/signup 13 files, 89 passed; packages/marketing 240
+files, 2836 passed; typecheck of both packages clean; line check ok.

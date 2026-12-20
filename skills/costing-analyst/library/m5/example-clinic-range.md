@@ -16,39 +16,35 @@ Class 4's wider band ([analogy](analogy-and-parametric.md)).
 ## Counted films
 
 Two 8-second films. Text runs 2 x 7.46 = USD 14.92 (token budgets).
-Generation: 8 s x 0.6518 / 0.9 = USD 5.79 each; two: 11.59. Sum of
-likely values: 242 + 14.92 + 11.59 = USD 268.51.
+Generation: 8 s x 0.20 / 0.9 = USD 1.78 each; two: 3.56. Sum of
+likely values: 242 + 14.92 + 3.56 = USD 260.48.
 
 ## Range
 
 Three lines (low / likely / high): posts 200 / 242 / 320; film text
-12 / 14.92 / 22; film generation 9 / 11.59 / 25 (rejects up to a second
+12 / 14.92 / 22; film generation 3 / 3.56 / 8 (rejects up to a second
 retry). Simulation, 20,000 runs, seed 11 (ran here):
-P50 USD 282.89; P80 308.32; spread above the likely sum 39.81, 14.8%.
+P50 USD 272.43; P80 297.69; spread above the likely sum 37.21, 14.3%.
 
-## Price and margin at risk
+## Cost at risk
 
-`rebuildSheet` on 268.51: AED 986.10 of cost; the price is the owner's
-AED 5,000, no VAT. P80 cost 308.32 x 3.6725 = AED 1,132.29. Margin at
-risk = (5,000 - 1,132.29) / 5,000 = 77.4%, against 80.3% planned.
-Above the 70% gate and under the flag line of AED 2,500: the estimate
-may go.
+`rebuildSheet` on 260.48: USD 260.48 of cost, no VAT line. P80 cost
+297.69 is 14.3% above the sheet, under the
+flag line of 20%: the estimate may go.
 
 ## Reply (what the client sees)
 
-"For two languages, 20 posts and two 8-second films a month, a
-budget of AED 4,900 to 5,000, no VAT. This is an outline
-estimate, valid 14 days; a brief fixes the figure." No cost, no
-multiple. Languages are an open assumption: one language prices
-lower, as a package change.
+"For two languages, 20 posts and two 8-second films a month, the
+outline is valid 14 days; a brief fixes the scope." No cost, no
+multiple, no figure. Languages are an open assumption: one language
+costs less, as a package change.
 
 ## Non-expert version
 
 The agency guessed from three similar past jobs, then counted the
-films, and checked how wrong it could be. The price is the owner's
-fixed price and nothing is added for luck.
+films, and checked how wrong it could be. Nothing is added for luck.
 
 ## Choosing
-Use to see a range and margin at risk worked on a ranged sheet; for a
+Use to see a range and cost at risk worked on a ranged sheet; for a
 fully quoted sheet no range is needed. Trap: reading the P80 as a
-line to add; the price stays the owner's fixed price.
+line to add.
