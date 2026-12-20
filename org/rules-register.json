@@ -26112,8 +26112,12 @@
    "check": "review",
    "reasonKey": "open",
    "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
+    "no code check fails on a breach yet (ledger map: partial). ",
     "open briefing chat, visual profile study, story per piece"
+   ],
+   "also": [
+    "tools/briefing-gate.test.mjs",
+    "tools/social-briefing.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -26141,8 +26145,12 @@
    "check": "review",
    "reasonKey": "open",
    "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
+    "no code check fails on a breach yet (ledger map: partial). ",
     "profile study model bake-off, access probe, scenario bank"
+   ],
+   "also": [
+    "tools/social-briefing.test.mjs",
+    "tools/briefing-gate.test.mjs"
    ],
    "kinds": "all"
   },

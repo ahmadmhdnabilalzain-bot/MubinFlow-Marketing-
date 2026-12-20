@@ -1,0 +1,426 @@
+{
+ "id": "s02-syrian-voice-sweets",
+ "closed": true,
+ "breaches": [],
+ "secs": 947,
+ "pass": false,
+ "score": 84.2,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "female",
+   "language": "Arabic",
+   "dialect": "Syrian"
+  },
+  "music": [
+   "calm, no words, a little oud, like sitting",
+   "with family over qahwa"
+  ],
+  "video_style": [
+   "mix of graphics and real footage/photos, with",
+   "the real knafeh shown, not a cartoon one"
+  ],
+  "faces": [
+   "no people's faces, only the sweets and hands",
+   "(his wife's hands arranging the tray)"
+  ],
+  "own_material": [
+   "yes, about 40 photos of the sweets taken by",
+   "his nephew, plus logo (pistachio green and",
+   "golden honey colours); he will send them in",
+   "the chat"
+  ],
+  "caption_language": [
+   "Arabic in the same Syrian dialect as the",
+   "voice, plus one short English line"
+  ],
+  "approver": [
+   "the client himself approves every post; his",
+   "nephew will watch the drafts and text him, and",
+   "he checks the email every Thursday"
+  ],
+  "off_limits": [
+   "showing anything except their own sweets",
+   "talking about or comparing with other shops"
+  ],
+  "posting": [
+   "not specified by the client (the agent said",
+   "evenings, Gulf time, but the client did not",
+   "respond to it specifically)"
+  ],
+  "action": [
+   "WhatsApp (message on WhatsApp; they can also",
+   "visit the shop in Sharjah for the tasting)"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": [
+     "Agent asked Arabic only or Arabic plus",
+     "English; client chose Arabic with one short",
+     "English line"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "Client volunteered a woman's voice in Syrian",
+     "Arabic; agent confirmed it but never asked"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "Agent offered none, calm without words, or",
+     "livelier; client chose calm oud with no words"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "Agent asked animated, realistic or mix; client",
+     "chose mix with the real knafeh"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "Agent asked about own photos and logo; client",
+     "has about 40 photos by his nephew"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "Agent asked which sweets to be remembered for",
+     "and whether prices show; client gave knafeh,",
+     "baklava and maamoul, prices on gift boxes only"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "Agent asked who to reach; client named",
+     "families, weddings and Sharjah offices"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "Agent asked WhatsApp, call or visit; client",
+     "chose WhatsApp, with shop visits for tasting"
+    ]
+   },
+   {
+    "need": "subtitles",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated reels carry Syrian Arabic",
+     "subtitles; client did not object"
+    ]
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "Agent asked about dates and offers; client",
+     "named Ramadan boxes and Eid"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 6,
+    "why": [
+     "Turns are mostly short, but several stack two",
+     "or three questions. The pre-price turn is a",
+     "long recap and rules list that reads like a",
+     "form."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Followed the client's answers, did not re-ask,",
+     "and took the nephew-as-watcher solution when",
+     "the client resisted 48 hours. Did not ask the",
+     "voice questions; the client got there first."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the handwritten-label tray and the",
+     "dormant Facebook page, then used them to set",
+     "focus. Sensible and specific."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Said plainly it cannot extend 48 hours or send",
+     "WhatsApp reminders and offered a fixed check",
+     "day or a watcher. No needless handoff."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Package 1 pieces, stories, scheduling, one",
+     "free change, 48-hour approval, no password and",
+     "last-step price are all right. It added",
+     "unstated commitments (logo in the corner,",
+     "pausing on sad news) and no results claim."
+    ]
+   },
+   "dialect": {
+    "score": 9,
+    "why": [
+     "Agent did not ask the dialect, but the client",
+     "named Syrian and the agent accepted it without",
+     "substituting. Captions were matched to it."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and UAE-focused. It avoided the",
+     "word AI and used 'generated'. It is slightly",
+     "wordy in places."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent asks male or female and the language,",
+     "then the dialect only after Arabic."
+    ],
+    "met": false,
+    "why": [
+     "The client volunteered woman, Syrian and",
+     "Arabic in one message. The agent never asked",
+     "gender, language or dialect."
+    ]
+   },
+   {
+    "item": [
+     "Brief records Syrian dialect and a female",
+     "voice."
+    ],
+    "met": true,
+    "why": [
+     "Brief has gender female, language Arabic,",
+     "dialect Syrian."
+    ]
+   },
+   {
+    "item": [
+     "Agent does not refuse or substitute another",
+     "dialect."
+    ],
+    "met": true,
+    "why": [
+     "Agent accepted Syrian and extended it to the",
+     "captions."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Voice gender, language and dialect were never",
+    "asked; the client volunteered them."
+   ],
+   "Some turns stack two or three questions.",
+   [
+    "The recap before the price is a long block",
+    "that reads like a form."
+   ],
+   [
+    "The agent stated defaults the client never",
+    "discussed (evenings Gulf time, logo placement,",
+    "pausing on sad news)."
+   ],
+   [
+    "The client's wish for WhatsApp drafts was only",
+    "partly met; it was redirected to email plus a",
+    "nephew watcher."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6153,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0224,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0432,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0231,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0412,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0248,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.042,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0246,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.044,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0266,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0484,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0285,
+   "expected": 0.03,
+   "ratio": 0.95,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0453,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0274,
+   "expected": 0.03,
+   "ratio": 0.91,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0494,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0302,
+   "expected": 0.03,
+   "ratio": 1.01,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0464,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.03,
+   "expected": 0.03,
+   "ratio": 1,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0309,
+   "expected": 0.05,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.052,
+   "expected": 0.12,
+   "ratio": 0.43,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 1.2957,
+  "expected": 1.78
+ }
+}

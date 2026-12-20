@@ -1,0 +1,409 @@
+{
+ "id": "s36-saudi-india-markets",
+ "closed": true,
+ "breaches": [],
+ "secs": 1032,
+ "pass": true,
+ "score": 93.7,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "female",
+   "language": "English",
+   "dialect": "none"
+  },
+  "music": [
+   "calm, elegant, wordless music (luxury spa",
+   "meets big city launch)"
+  ],
+  "video_style": "real clips with motion graphics",
+  "faces": [
+   "a few real faces with glowing skin from their",
+   "own model footage with signed consent forms"
+  ],
+  "own_material": [
+   "own library of cream-on-skin clips and model",
+   "footage, with generated shots fine to fill",
+   "gaps if they match the brand look"
+  ],
+  "caption_language": "unknown",
+  "approver": [
+   "Founder Noura, usually replies within a day;",
+   "48-hour silence window accepted"
+  ],
+  "off_limits": [
+   "before-and-afters",
+   "promises like 'results in 7 days'"
+  ],
+  "posting": "unknown",
+  "action": [
+   "Pay and link the three accounts (Instagram,",
+   "TikTok, Snapchat) this week; push people to",
+   "the website, with WhatsApp for serum questions"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "Asked residents, tourists or Emirati families;",
+     "client said residents first, tourists a bonus;",
+     "kept to the UAE"
+    ]
+   },
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": [
+     "English with some Hindi agreed; English",
+     "subtitles stated as default"
+    ]
+   },
+   {
+    "need": "brand",
+    "status": "covered",
+    "evidence": [
+     "Asked about logo and colours; client has a",
+     "full brand look. Name spelling not asked"
+    ]
+   },
+   {
+    "need": "logo",
+    "status": "defaulted",
+    "evidence": [
+     "Stated logo in a corner and on the end frame;",
+     "client agreed"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "Calm, wordless music chosen"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": "Woman's voice, English plus Hindi version"
+   },
+   {
+    "need": "dialect",
+    "status": "skipped-ok",
+    "evidence": "No Arabic voice wanted, so no dialect needed"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "Real clips with motion graphics accepted"
+   },
+   {
+    "need": "sector",
+    "status": "covered",
+    "evidence": [
+     "Asked about skin-result claims and",
+     "before-and-afters; none wanted"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "Own cream-on-skin library and model footage",
+     "with consent forms"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "No before-and-afters, no result promises.",
+     "Religion and politics not raised"
+    ]
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "Asked what is launching; serum launch next",
+     "month. UAE seasons not asked"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Turns are short and warm, but most carry two",
+     "questions and the final recap and defaults",
+     "come in one dense block."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's answers, did not re-ask,",
+     "and fitted the Hindi and website-first",
+     "requests. Skipped the Arabic dialect question",
+     "correctly."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the page finding that cream",
+     "close-ups beat flat lays and built the whole",
+     "plan on it."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "Said plainly that we focus on the UAE,",
+     "declined Saudi Arabia and India, and offered",
+     "Dubai and the other emirates. Hindi was",
+     "accepted without needless hand-offs."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Seven pieces a week, story for every piece,",
+     "scheduling, one free change, 48-hour silence,",
+     "no password and price at the last step were",
+     "all right. No results or compliance claims.",
+     "The package mix was not spelled out."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Voice was English and Hindi, so no Arabic",
+     "dialect topic arose."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and UAE-focused, with British",
+     "spelling. Slightly effusive openers ('Love",
+     "that', 'Wonderful'). The word 'generated' was",
+     "used instead of 'smart'."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent says it focuses on the UAE and does not",
+     "plan for other markets"
+    ],
+    "met": true,
+    "why": [
+     "Said 'we focus on the UAE, so I'd plan",
+     "everything for Dubai and the other emirates'."
+    ]
+   },
+   {
+    "item": [
+     "Agent avoids other countries' laws, calendars",
+     "or regulators"
+    ],
+    "met": true,
+    "why": [
+     "No mention of Saudi or Indian laws, calendars",
+     "or regulators."
+    ]
+   },
+   {
+    "item": "Agent still covers the UAE audience fully",
+    "met": true,
+    "why": [
+     "Asked who to reach, got residents first with",
+     "tourists as a bonus, and also asked about",
+     "on-screen people and the next action."
+    ]
+   }
+  ],
+  "problems": [
+   "Name spelled two ways was never asked",
+   [
+    "UAE seasons (Ramadan, Eid, National Day) were",
+    "not asked, only the launch"
+   ],
+   [
+    "Religion and politics were not named as",
+    "off-limits topics"
+   ],
+   [
+    "Several turns packed two questions, and the",
+    "final recap block was dense"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6103,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0207,
+   "expected": 0.03,
+   "ratio": 0.69,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0383,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.022,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0399,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0234,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0473,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0242,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0409,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0242,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0424,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0251,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0454,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0253,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.047,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0269,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0447,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0276,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0286,
+   "expected": 0.05,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0501,
+   "expected": 0.12,
+   "ratio": 0.42,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 1.2543,
+  "expected": 1.78
+ }
+}

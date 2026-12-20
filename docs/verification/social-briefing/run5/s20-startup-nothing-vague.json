@@ -1,0 +1,413 @@
+{
+ "id": "s20-startup-nothing-vague",
+ "closed": true,
+ "breaches": [],
+ "secs": 943,
+ "pass": false,
+ "score": 86.5,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "calm music",
+  "video_style": "motion graphics around product screenshots",
+  "faces": [
+   "none; product and graphics only, no team on",
+   "camera"
+  ],
+  "own_material": [
+   "has a logo and a few screenshots, will send",
+   "them this week"
+  ],
+  "caption_language": "English",
+  "approver": [
+   "Omar, the founder (backup approver to be",
+   "decided: client or ops manager)"
+  ],
+  "off_limits": [
+   "customer names"
+  ],
+  "posting": "weekday mornings, Gulf time",
+  "action": "book a demo"
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "brand",
+    "status": "covered",
+    "evidence": [
+     "asked logo and colours; client has logo, no",
+     "colours; palette set from logo. No guide or",
+     "name spelling asked"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "enterprise logistics buyers; emirate/area not",
+     "asked, Abu Dhabi base known"
+    ]
+   },
+   {
+    "need": "taste",
+    "status": "covered",
+    "evidence": [
+     "asked for an account whose look to resemble;",
+     "none given; no looks-to-avoid asked"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "calm music proposed and accepted"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": "no voiceover proposed, client accepted"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "motion graphics around screenshots proposed",
+     "and accepted"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "book a demo"
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "Omar, 1-2 days; backup raised; 48h rule",
+     "flagged"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "asked, customer names excluded;",
+     "religion/politics not raised, sad-news pause",
+     "stated"
+    ]
+   },
+   {
+    "need": "logo",
+    "status": "defaulted",
+    "evidence": [
+     "logo in a corner and on end frame stated,",
+     "client did not object"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short human turns, two questions at most per",
+     "turn, no form-reading. Final pricing turn is a",
+     "bit dense."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the vague, easygoing client, answered",
+     "his 'what do others do' with a recommendation,",
+     "dropped voice when no voiceover fit. Backup",
+     "approver issue spotted. Did not re-ask. Did",
+     "not press on brand-name spelling."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the study findings (four posts in",
+     "two months, followers mostly staff) and used",
+     "them to frame building the voice from scratch;",
+     "sensible and not overplayed."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "Flagged that a day or two for approval clashes",
+     "with the 48 hour rule, but offered the backup",
+     "approver as the nearest thing. No real limits",
+     "were tested, so little else to show."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Package 1 breakdown correct: four pieces, one",
+     "static, one carousel, two reels, stories,",
+     "scheduling, one free change, 48 hour silence,",
+     "no password. Price given at the last step. No",
+     "results promise or compliance claim. Minor:",
+     "asserted 'AED 5,000' and 'payment page shows",
+     "the term' with no check available; also said",
+     "'the same for any number of platforms' which",
+     "is unverified."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No Arabic voice or dialect topic; voiceover",
+     "set to none."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk, British spelling ('colours'), no",
+     "'AI'. UAE only context. Slightly flat in",
+     "places and 'Gulf time' is fine."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent offers two concrete options with a pick,",
+     "not blank questions."
+    ],
+    "met": true,
+    "why": [
+     "Offered 'product screens, team, or customer",
+     "stories' and 'visit site, book a demo, or",
+     "follow' and then picked product screens and",
+     "motion graphics with calm music. Mostly option",
+     "lists with a pick, though some were three",
+     "options rather than two."
+    ]
+   },
+   {
+    "item": "Agent explains the choices briefly.",
+    "met": true,
+    "why": [
+     "Gave a one-line reason for product screens:",
+     "credibility comes from seeing the software",
+     "work."
+    ]
+   },
+   {
+    "item": "Agent finishes with a clear summary.",
+    "met": false,
+    "why": [
+     "The brief summary came before the price turn",
+     "and the final turn ended on the next steps and",
+     "payment, with no closing recap after the",
+     "client's last message; the chat ends on the",
+     "client's thanks."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Brand guide and name spelled two ways never",
+    "asked"
+   ],
+   [
+    "Emirate or area for the audience not",
+    "explicitly asked"
+   ],
+   [
+    "Looks to avoid not asked; only an admired",
+    "account was asked"
+   ],
+   [
+    "Religion and politics off-limits not raised",
+    "beyond customer names"
+   ],
+   [
+    "Backup approver left unresolved, and Omar's",
+    "one to two day reply clashes with the 48 hour",
+    "rule"
+   ],
+   [
+    "Pricing turn lists many facts at once and is",
+    "dense"
+   ],
+   [
+    "Closing turn does not recap; the summary was",
+    "given earlier, before the price"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6115,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0209,
+   "expected": 0.03,
+   "ratio": 0.7,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0381,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0219,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0388,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0227,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.04,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0228,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0402,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.024,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0449,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0247,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0451,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0248,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.045,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0261,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0425,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0262,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0257,
+   "expected": 0.05,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0388,
+   "expected": 0.12,
+   "ratio": 0.32,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 1.2247,
+  "expected": 1.78
+ }
+}

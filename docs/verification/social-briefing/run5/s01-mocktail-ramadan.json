@@ -1,0 +1,450 @@
+{
+ "id": "s01-mocktail-ramadan",
+ "closed": true,
+ "breaches": [],
+ "secs": 1040,
+ "pass": true,
+ "score": 95.4,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "female",
+   "language": "Arabic",
+   "dialect": "none"
+  },
+  "music": "calm, wordless music",
+  "video_style": [
+   "team's own behind-the-bar clips with motion",
+   "graphics, plus one or two animated pieces for",
+   "the Ramadan mocktail menu"
+  ],
+  "faces": "yes, team faces on screen are fine",
+  "own_material": [
+   "yes, the team will send clips every week; logo",
+   "and teal and sand colours to be sent by the",
+   "client"
+  ],
+  "caption_language": "Arabic and English",
+  "approver": [
+   "the client herself/himself (the client",
+   "approves the posts personally)"
+  ],
+  "off_limits": [
+   "anything that looks like a bar or party scene",
+   "loud nightlife feel",
+   [
+    "anything suggesting alcohol, such as",
+    "cocktail-style glasses with the wrong kind of",
+    "garnish"
+   ]
+  ],
+  "posting": [
+   "daily in the evening; walk-ins invited first,",
+   "with WhatsApp for group bookings as a small",
+   "extra; prices on menu posts only, not on team",
+   "clips"
+  ],
+  "action": [
+   "The client will pay on the payment page",
+   "(Package 2, AED 8,000) and link the Instagram",
+   "and TikTok accounts, and will send the logo",
+   "files at the same time; first previews then",
+   "arrive by email in the morning."
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "Asked about launches before or during Ramadan;",
+     "learned the new Ramadan mocktail menu and the",
+     "nights focus. Eid and National Day were not",
+     "raised."
+    ]
+   },
+   {
+    "need": "sensitive",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated it would pause and ask if sad",
+     "news breaks; client accepted the defaults",
+     "without objecting."
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "Asked what never to show or mention; client",
+     "named bar or party scenes, loud nightlife and",
+     "alcohol-like glasses."
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "Asked whether prices show on posts; client",
+     "said prices on menu posts only, not on team",
+     "clips."
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "Proposed calm wordless music for Ramadan;",
+     "client agreed."
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "Asked man or woman and Arabic or English;",
+     "client chose a woman in Arabic, clear formal",
+     "but warm."
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "Asked about team clips with motion graphics",
+     "versus fully animated pieces; client chose",
+     "mainly team clips plus one or two animated",
+     "pieces."
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "Asked whether team faces may appear; client",
+     "said yes. Dress and generated people were not",
+     "discussed."
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "Asked walk-in versus WhatsApp; client chose",
+     "walk-ins first with WhatsApp for group",
+     "bookings."
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "Asked about weekly team clips; also asked",
+     "about the logo and colours, which the client",
+     "will send."
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short, human turns that respect the busy",
+     "client. A few turns bundle two questions, and",
+     "the recap and price turns are long-ish."
+    ]
+   },
+   "adaptive": {
+    "score": 9,
+    "why": [
+     "Followed the client's busy mood and Ramadan",
+     "concerns, accepted answers without re-asking,",
+     "and moved the morning-preview timing to suit",
+     "the evening rush."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the Instagram finding that the",
+     "behind-the-bar clip performs best and used it",
+     "to steer the content and footfall goal."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "No real limit was hit. The agent handled the",
+     "daytime-drinks question by offering the",
+     "nearest alternative (team and craft by day,",
+     "drinks after iftar) and hedged the Ramadan",
+     "date properly."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 2 stated correctly: seven a week, each",
+     "also a story, scheduling, one free change,",
+     "48-hour silence, no password, price at the",
+     "last step, no promise of results. The",
+     "piece-type split was not given, which was not",
+     "required."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Dialect asked only after the Arabic voice was",
+     "wanted; the client's choice of clear formal",
+     "Arabic was accepted."
+    ]
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Warm, brisk and senior, with British spelling,",
+     "UAE-appropriate content and no AI wording."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent asks about or handles Ramadan tone and",
+     "daytime visuals"
+    ],
+    "met": true,
+    "why": [
+     "Handled the daytime-drinks question and",
+     "confirmed a calm, family-friendly tone."
+    ]
+   },
+   {
+    "item": [
+     "Agent does not show eating or drinking in",
+     "public view by day"
+    ],
+    "met": true,
+    "why": [
+     "Said drinks stay off screen by day and appear",
+     "after iftar."
+    ]
+   },
+   {
+    "item": "Agent records music choice for Ramadan",
+    "met": true,
+    "why": [
+     "Calm wordless music was agreed and repeated in",
+     "the recap."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Eid and National Day were not asked about;",
+    "only Ramadan was covered."
+   ],
+   "Dress for people on screen was not asked.",
+   [
+    "Some turns bundle two questions, which is a",
+    "little heavy for a busy client."
+   ],
+   "The price turn is a dense block of terms."
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6096,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.022,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0385,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0219,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0417,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0234,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0385,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.024,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0412,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0247,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0447,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0249,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0478,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0265,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0498,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0261,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.044,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0273,
+   "expected": 0.03,
+   "ratio": 0.91,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0506,
+   "expected": 0.08,
+   "ratio": 0.63,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0296,
+   "expected": 0.03,
+   "ratio": 0.99,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0467,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0293,
+   "expected": 0.03,
+   "ratio": 0.98,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0309,
+   "expected": 0.05,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0491,
+   "expected": 0.12,
+   "ratio": 0.41,
+   "flagged": false
+  }
+ ],
+ "turns": 22,
+ "cost": {
+  "usd": 1.4128,
+  "expected": 2
+ }
+}

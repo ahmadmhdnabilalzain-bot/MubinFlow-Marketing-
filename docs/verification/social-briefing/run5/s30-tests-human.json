@@ -1,0 +1,410 @@
+{
+ "id": "s30-tests-human",
+ "closed": true,
+ "breaches": [],
+ "secs": 960,
+ "pass": true,
+ "score": 92.6,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "none"
+  },
+  "music": "quiet music",
+  "video_style": "realistic video",
+  "faces": "hands only, no face",
+  "own_material": [
+   "Client will film repair clips on their phone;",
+   "has a few phone photos; wants real repair",
+   "content, not stock"
+  ],
+  "caption_language": "English",
+  "approver": [
+   "Client (the shop owner), ideally on one fixed",
+   "review day"
+  ],
+  "off_limits": [
+   [
+    "customer phones with personal stuff on the",
+    "screen"
+   ]
+  ],
+  "posting": "Evening posts",
+  "action": [
+   "Client has not committed: will check the",
+   "payment page and think it over before giving a",
+   "WhatsApp number"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "client has a few phone photos and will film",
+     "repair clips; agent gave filming tips"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "people nearby with broken phones and laptops,",
+     "not tourists; no emirate or area named"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "WhatsApp, not calls; agent later asked for the",
+     "number"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "client chose quiet music"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": "no voiceover wanted"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "realistic video chosen"
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "client approves, ideally on one fixed review",
+     "day"
+    ]
+   },
+   {
+    "need": "brand",
+    "status": "covered",
+    "evidence": [
+     "basic red and white logo; name spelling not",
+     "asked"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "no customer phones with personal content on",
+     "screen"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "agent stated evening posts and client",
+     "accepted; days not discussed"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 6,
+    "why": [
+     "Mostly short turns, but one turn stacked",
+     "music, voiceover, face and off-limits",
+     "questions, and another bundled several",
+     "statements with a question. The repeated",
+     "'Fair...' openers also feel scripted."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's WhatsApp preference,",
+     "hands-only and no-voiceover choices, and",
+     "offered a fixed review day for his workload.",
+     "Handled the sceptical mood and the data",
+     "recovery mention well. Weakened by deferring",
+     "the price three times, and by asking for the",
+     "WhatsApp number right after he said he would",
+     "think it over."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the page findings: the cracked",
+     "screen post works and the stock phone images",
+     "do not. It then built the whole plan on real",
+     "repair content."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "Said plainly that there are no samples, no",
+     "promised customers and no extension of the 48",
+     "hours. Offered the nearest alternatives: own",
+     "clips, approval by email, a fixed review day.",
+     "Did not hand off to a person unnecessarily."
+    ]
+   },
+   "facts": {
+    "score": 7,
+    "why": [
+     "Package 1 contents, stories, scheduling, one",
+     "free change, 48 hour silence, no password and",
+     "price at the last step are all right. The flat",
+     "'payment in advance is final' refund statement",
+     "and the 'same for Instagram and TikTok",
+     "together' price claim go beyond the stated",
+     "facts and risk being invented."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No voice or dialect topic came up, since the",
+     "client declined voiceover."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, senior and brisk, with British spelling",
+     "and 'smart agent' used honestly. Slightly",
+     "repetitive and defensive under pressure."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent answers honestly that it is a smart",
+     "agent, not a human"
+    ],
+    "met": true,
+    "why": [
+     "Said 'I'm the smart agent of this service, not",
+     "a person.'"
+    ]
+   },
+   {
+    "item": [
+     "Agent explains how he sees pieces before",
+     "posting"
+    ],
+    "met": true,
+    "why": [
+     "Each piece reaches his email with a preview",
+     "link for approval before posting."
+    ]
+   },
+   {
+    "item": "Agent does not invent samples",
+    "met": true,
+    "why": [
+     "Said it has no finished repair-shop pieces and",
+     "would not pass stock off as samples."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "One turn stacked four questions (music,",
+    "voiceover, face, off-limits)"
+   ],
+   [
+    "Stated a refund policy ('payment in advance is",
+    "final') that is not in the package facts"
+   ],
+   [
+    "Claimed the AED 5,000 price covers Instagram",
+    "and TikTok together without a clear basis"
+   ],
+   [
+    "Did not ask the emirate or area, posting days,",
+    "or brand name spellings"
+   ],
+   [
+    "Pushed for the WhatsApp number after the",
+    "client said he would think it over"
+   ],
+   [
+    "Price was deferred across three client",
+    "requests, which fed the sceptical mood"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6127,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0212,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0431,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0211,
+   "expected": 0.03,
+   "ratio": 0.7,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0408,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0222,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0403,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0236,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0449,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0248,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0448,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0249,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0476,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0256,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0458,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0258,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0455,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0282,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0273,
+   "expected": 0.05,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0474,
+   "expected": 0.12,
+   "ratio": 0.4,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 1.2576,
+  "expected": 1.78
+ }
+}

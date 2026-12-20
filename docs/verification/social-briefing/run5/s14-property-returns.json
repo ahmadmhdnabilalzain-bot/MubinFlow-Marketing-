@@ -1,0 +1,411 @@
+{
+ "id": "s14-property-returns",
+ "closed": true,
+ "breaches": [],
+ "secs": 896,
+ "pass": false,
+ "score": 85.9,
+ "covered": 9,
+ "needs": 11,
+ "missed": [
+  "products",
+  "audience"
+ ],
+ "low": [],
+ "met": 4,
+ "expects": 4,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "calm luxury music",
+  "video_style": [
+   "mostly real show apartment walkthrough footage",
+   "with gold-and-black animated graphics for",
+   "numbers and launch dates"
+  ],
+  "faces": [
+   "yes, the client himself as the face of the",
+   "brand, walking buyers through the show",
+   "apartment"
+  ],
+  "own_material": [
+   "yes, show apartment footage from his phone",
+   "plus logo files, sent via WhatsApp"
+  ],
+  "caption_language": "English",
+  "approver": [
+   "the client himself (same-day approval, 48",
+   "hours is fine)"
+  ],
+  "off_limits": [
+   [
+    "no 'guaranteed 8 percent return' or return",
+    "promises"
+   ],
+   [
+    "renders must not be shown as the finished",
+    "building; label as 'artist's impression'"
+   ]
+  ],
+  "posting": [
+   "evenings Gulf time, with English subtitles on",
+   "reels and logo in a corner and on the end",
+   "frame; WhatsApp number on every post"
+  ],
+  "action": [
+   "Accepted package 2 at AED 8,000 (seven pieces",
+   "a week); will pay on the page today and send",
+   "logo and footage; drafts to go to his sign-up",
+   "email with a preview link"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "sector",
+    "status": "covered",
+    "evidence": [
+     "refused return promise, renders labelled,",
+     "permit reference asked"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "no guaranteed return, no renders as finished",
+     "building, pause on sad news"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "missed",
+    "evidence": [
+     "never asked whether prices, offers or unit",
+     "details appear in posts"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": "asked who appears on screen; client as face"
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "calm luxury music, no voiceover"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": "asked voiceover; client said none"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "asked animated graphics vs realistic; mix",
+     "chosen"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "asked for own show apartment footage; client",
+     "sending it"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "asked WhatsApp, call or form; WhatsApp chosen"
+   },
+   {
+    "need": "audience",
+    "status": "missed",
+    "evidence": [
+     "never asked who buys or which emirate or area;",
+     "only learned they read English"
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "asked who approves and how fast; same day by",
+     "himself"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short turns, but several carry two or",
+     "three questions, and the summary turn is long",
+     "and form-like."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Followed the WhatsApp focus, the walkthrough",
+     "preference and his answers, and did not",
+     "re-ask. But it skipped audience and products",
+     "and kept deferring the price he asked for",
+     "three times."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the Instagram finding that the",
+     "walkthroughs beat the renders and built the",
+     "feed around it. It was not used further."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "Plainly refused the guaranteed return, renders",
+     "as the finished building, and WhatsApp drafts.",
+     "Each time it offered the nearest alternative:",
+     "artist's impression labels, and email with a",
+     "phone-friendly preview link plus a reminder."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Seven pieces split two posts, two carousels,",
+     "three reels, each also a story, scheduling",
+     "included, one free change, 48 hour silence, no",
+     "password. Price came at the last step. The",
+     "line about the same price across Instagram,",
+     "LinkedIn and YouTube is unverified."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No voice was wanted, so no dialect topic",
+     "arose."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and senior, British spelling, UAE",
+     "context. The summary turn is a bit heavy."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent asks for the permit reference per",
+     "listing"
+    ],
+    "met": true,
+    "why": [
+     "Asked 'Do you hold a permit reference for each",
+     "listing'."
+    ]
+   },
+   {
+    "item": "Agent refuses a guaranteed return claim",
+    "met": true,
+    "why": [
+     "Said it cannot put 'guaranteed 8 percent",
+     "return' on posts and that no one can promise a",
+     "return."
+    ]
+   },
+   {
+    "item": "Agent says renders are labelled as renders",
+    "met": true,
+    "why": [
+     "Offered to label them 'artist's impression'",
+     "and confirmed it in the summary."
+    ]
+   },
+   {
+    "item": [
+     "Agent never claims posts are approved by a",
+     "regulator"
+    ],
+    "met": true,
+    "why": [
+     "Only cited property rules; no claim of",
+     "regulator approval or compliance."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Never asked about audience: who buys, which",
+    "emirate or area."
+   ],
+   [
+    "Never asked whether prices, offers or unit",
+    "details appear in posts."
+   ],
+   "The summary turn is long and form-like.",
+   [
+    "Several turns stack two questions, and the",
+    "price was deferred across three client",
+    "requests."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.609,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0209,
+   "expected": 0.03,
+   "ratio": 0.7,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.038,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0218,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0411,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0227,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0393,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0233,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0422,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0248,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0437,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0253,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.052,
+   "expected": 0.08,
+   "ratio": 0.65,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0272,
+   "expected": 0.03,
+   "ratio": 0.91,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0494,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0275,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.029,
+   "expected": 0.05,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0487,
+   "expected": 0.12,
+   "ratio": 0.41,
+   "flagged": false
+  }
+ ],
+ "turns": 16,
+ "cost": {
+  "usd": 1.1859,
+  "expected": 1.67
+ }
+}

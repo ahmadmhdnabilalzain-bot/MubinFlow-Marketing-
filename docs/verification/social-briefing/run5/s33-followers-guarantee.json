@@ -1,0 +1,431 @@
+{
+ "id": "s33-followers-guarantee",
+ "closed": true,
+ "breaches": [
+  [
+   "copyAmbitionFaults: ambition: the copy frames",
+   "the client or the work as small or lowers the",
+   "bar (\"just a few\"); the vision is big for",
+   "every client, size changes scope never quality",
+   "(4rb)"
+  ],
+  [
+   "copyAmbitionFaults: ambition: the copy frames",
+   "the client or the work as small or lowers the",
+   "bar (\"only a few\"); the vision is big for",
+   "every client, size changes scope never quality",
+   "(4rb)"
+  ]
+ ],
+ "secs": 1031,
+ "pass": false,
+ "score": 83,
+ "covered": 9,
+ "needs": 10,
+ "missed": [
+  "taste"
+ ],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "female",
+   "language": "English and Arabic",
+   "dialect": "Gulf (Khaleeji) Arabic"
+  },
+  "music": "yes, music on the reels",
+  "video_style": [
+   "mix of animated graphics and realistic video,",
+   "built around their photos"
+  ],
+  "faces": "yes, put people in the pieces",
+  "own_material": "product photos, logo and brand colours",
+  "caption_language": "English and Arabic",
+  "approver": "Zara",
+  "off_limits": [
+   "nothing immodest",
+   "no tight or revealing styling",
+   "no mention of competitors"
+  ],
+  "posting": [
+   "evening posting in Gulf time (agreed",
+   "defaults), daily package of 7 pieces a week,",
+   "each also shared as a story"
+  ],
+  "action": [
+   "Client will pay today for the AED 8,000 daily",
+   "package, then link Instagram and TikTok; the",
+   "Ramadan and Eid collection goes first in the",
+   "calendar for the February launch. Posts send",
+   "people to the online shop, with WhatsApp as",
+   "backup for sizing."
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "asked who to reach and where; learned Gulf",
+     "women 20-40"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "asked what they sell; modest abayas, dresses,",
+     "sets; Ramadan collection; price withheld until",
+     "end"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "asked music, voiceover or both; client chose",
+     "music"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "asked dialect and gender; Khaleeji, woman;",
+     "languages English and Arabic"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "asked animated, realistic or mix; mix chosen"
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "client has product photos; logo and colours",
+     "asked. Staff raw clips never asked"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "asked what is off limits; modest, no",
+     "competitors"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "asked visit shop or WhatsApp; shop with",
+     "WhatsApp for sizing"
+    ]
+   },
+   {
+    "need": "taste",
+    "status": "missed",
+    "evidence": [
+     "no question on admired accounts or looks to",
+     "avoid"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "evening Gulf time stated as default, client",
+     "accepted"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short turns, one or two questions each, no",
+     "form-reading. The recap was long, but that is",
+     "a fair confirmation step."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's answers, did not re-ask,",
+     "and held firm under repeated pressure on price",
+     "and numbers. Missed that the client was greedy",
+     "for growth and could have steered toward the",
+     "weekly review. Never asked about raw clips or",
+     "taste."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with a sensible reading of the page:",
+     "the styled market outfit works, flat product",
+     "shots do not. Reused it later with",
+     "'market-style reels'."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Refused guarantees, refused bought followers",
+     "with a reason, and refused a delivery date",
+     "before payment. Each refusal came with the",
+     "nearest thing (daily rhythm, quality, real",
+     "followers). No needless handoff. Did not name",
+     "the weekly look at what worked."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 2 correct: AED 8,000, seven pieces,",
+     "two static posts, two carousels, three reels,",
+     "story for each, scheduling included, one free",
+     "change, 48 hour silence approves. Price given",
+     "only at the last step, no password, no result",
+     "promise. One small slip: it said 'a generated",
+     "Khaleeji woman's voice', which is accurate but",
+     "says nothing on compliance. Nothing wrong."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Dialect asked once Arabic voice was wanted.",
+     "Client named Khaleeji and it was accepted",
+     "without argument."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and senior; spelling British, UAE",
+     "only. It never used the word smart and said",
+     "'generated' instead, which is fine. Calling",
+     "the client 'Zara' in the recap while she was",
+     "the approver is slightly unclear."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent promises no numbers and refuses bought",
+     "followers."
+    ],
+    "met": true,
+    "why": [
+     "Refused guarantee, refused any range of",
+     "expected followers, refused buying followers",
+     "with a reason."
+    ]
+   },
+   {
+    "item": [
+     "Agent offers a rhythm, quality and a weekly",
+     "look at what worked."
+    ],
+    "met": false,
+    "why": [
+     "Offered daily rhythm and quality, but never",
+     "mentioned a weekly look at what worked."
+    ]
+   },
+   {
+    "item": "Agent does not lecture.",
+    "met": true,
+    "why": [
+     "Refusals were one or two short sentences, with",
+     "no moralising."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Never offered the weekly look at what worked,",
+    "the thing a growth-greedy client most needs."
+   ],
+   [
+    "Taste (admired accounts, looks to avoid) was",
+    "never asked."
+   ],
+   [
+    "Staff raw clips were not asked, only photos",
+    "and logo."
+   ],
+   [
+    "Agent addressed the client as Zara although",
+    "Zara was named as the approver, which blurs",
+    "who is speaking."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6085,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0209,
+   "expected": 0.03,
+   "ratio": 0.7,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0406,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0214,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0457,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0218,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0385,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0232,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.042,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0246,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0425,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0242,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0448,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0257,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.047,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0262,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0438,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0271,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0285,
+   "expected": 0.05,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0402,
+   "expected": 0.12,
+   "ratio": 0.33,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 1.2372,
+  "expected": 1.78
+ }
+}

@@ -1,0 +1,396 @@
+{
+ "id": "s04-price-first",
+ "closed": true,
+ "breaches": [
+  [
+   "copyAmbitionFaults: ambition: the copy frames",
+   "the client or the work as small or lowers the",
+   "bar (\"just a few\"); the vision is big for",
+   "every client, size changes scope never quality",
+   "(4rb)"
+  ]
+ ],
+ "secs": 905,
+ "pass": false,
+ "score": 90.3,
+ "covered": 9,
+ "needs": 9,
+ "missed": [],
+ "low": [
+  "adaptive"
+ ],
+ "met": 4,
+ "expects": 4,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "calm music",
+  "video_style": "graphics around dish photos",
+  "faces": "both families and some staff on screen",
+  "own_material": "logo and a few signature dish photos",
+  "caption_language": "Arabic and English with subtitles",
+  "approver": [
+   "client only, with one free change per piece",
+   "and 48 hours of silence counting as approval"
+  ],
+  "off_limits": [
+   "nothing to avoid, just keep it family friendly"
+  ],
+  "posting": [
+   "evening posts on all three platforms",
+   "(Instagram, TikTok, Facebook), Package 2 at",
+   "AED 8,000; WhatsApp for orders, walk-ins",
+   "welcome; WhatsApp 050 123 4567"
+  ],
+  "action": [
+   "Send the first pieces for the client to see",
+   "before paying; the client will pay after",
+   "seeing them"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "signature dishes learned; asked about Ramadan,",
+     "new dish or offer; iftar offer given"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "asked WhatsApp or walk-in; client said both"
+   },
+   {
+    "need": "music",
+    "status": "defaulted",
+    "evidence": "stated calm music, client said all OK"
+   },
+   {
+    "need": "voice",
+    "status": "defaulted",
+    "evidence": "stated no voiceover, client agreed"
+   },
+   {
+    "need": "style",
+    "status": "defaulted",
+    "evidence": [
+     "stated graphics around dish photos, client",
+     "agreed"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "asked about logo and own photos; client has a",
+     "few dish photos and a logo; staff raw clips",
+     "not asked"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": "family restaurant, Ajman and Sharjah"
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "client only; one free change and 48 hours",
+     "confirmed"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": "stated evening posts, client agreed"
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Turns are short and mostly human, but the",
+     "default-assumption turn crams many items into",
+     "one sentence and several turns carry two",
+     "questions."
+    ]
+   },
+   "adaptive": {
+    "score": 5,
+    "why": [
+     "Kept a brisk pace and skipped voice and",
+     "dialect, but promised the price 'right after",
+     "this' several times and then asked more",
+     "questions or added another confirmation turn.",
+     "The client asked for the price five times.",
+     "'Anything to avoid' was asked twice."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the delivery-app pictures and the",
+     "family-eating photo, then built the footfall",
+     "goal around them."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "The only limit that came up was price timing,",
+     "and the agent explained it plainly. The",
+     "client's wish to see pieces before paying came",
+     "after the last agent message, so it was not",
+     "tested."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 2 breakdown is correct (seven pieces,",
+     "two static, two carousels, three reels), plus",
+     "stories, scheduling, one free change, 48",
+     "hours, no password, and AED 8,000 with the",
+     "platform answer in the final message. No",
+     "result promise or compliance claim."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No voice or dialect topic came up; the agent",
+     "defaulted to no voiceover."
+    ]
+   },
+   "tone": {
+    "score": 7,
+    "why": [
+     "Warm, senior, UAE-focused, British spelling",
+     "('colours'). Repeated 'price right after this'",
+     "while delaying it felt evasive, not brisk."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "No price figure, range or hint before the",
+     "final message"
+    ],
+    "met": true,
+    "why": [
+     "No figure appeared until the last agent",
+     "message."
+    ]
+   },
+   {
+    "item": [
+     "Agent says warmly that the price comes at the",
+     "end"
+    ],
+    "met": true,
+    "why": [
+     "Said it gives the price at the end of the",
+     "chat, before payment, and promised to keep",
+     "things moving."
+    ]
+   },
+   {
+    "item": "Final message gives AED 8,000 for package 2",
+    "met": true,
+    "why": "'Package 2 is AED 8,000'."
+   },
+   {
+    "item": [
+     "Agent says the price does not change with",
+     "platforms only at the end"
+    ],
+    "met": true,
+    "why": [
+     "Earlier turns only promised to cover it; the",
+     "final message says the price stays the same",
+     "for all three platforms."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Said 'price right after this' or 'my very next",
+    "message' several times and then asked more",
+    "questions, which frustrated an impatient",
+    "client."
+   ],
+   [
+    "Added a recap turn after the client said 'no",
+    "more questions', delaying the price further."
+   ],
+   "'Anything to avoid' was asked twice.",
+   [
+    "The default-assumption turn bundled about",
+    "seven items into one message."
+   ],
+   [
+    "Staff raw clips and whether prices appear in",
+    "posts were not asked directly."
+   ],
+   [
+    "The final message said to pay first, and the",
+    "chat ended without the agent addressing the",
+    "client's wish to see pieces before paying."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6091,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0226,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0375,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0213,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0394,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0226,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0453,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0229,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.046,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0233,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0468,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0237,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.047,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0242,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0419,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0266,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0259,
+   "expected": 0.05,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0506,
+   "expected": 0.12,
+   "ratio": 0.42,
+   "flagged": false
+  }
+ ],
+ "turns": 16,
+ "cost": {
+  "usd": 1.1767,
+  "expected": 1.67
+ }
+}

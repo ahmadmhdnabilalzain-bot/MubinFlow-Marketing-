@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"53deb22df8",
+   "hash":"fce56b97af",
    "tags":[
-   "read","playbooks","frameworks","posts","client","briefs","report",
-   "calendars"
+   "read","playbooks","frameworks","posts","briefs","client","calendars",
+   "report"
   ],"sections":[
    [11,1,"Social Media Manager and Content Creator"],
    [12,2,"Role"],
@@ -2093,6 +2093,81 @@
    [72,2,"Advanced method: the value exchange sheet"],
    [80,2,"Traps"],
    [88,2,"Choosing"]
+  ]},
+  {"file":
+   "briefing-conduct.md",
+   "hash":"a0778dde04",
+   "tags":[
+   "never","arabic","question","package","posting","promise","asks",
+   "first"
+  ],"sections":[
+   [1,1,"Briefing: how you behave in the meeting"],
+   [11,2,"The person you are"],
+   [22,2,"Turn shape"],
+   [50,2,"Pace"],
+   [69,2,"Open with what you saw"],
+   [79,2,"Adapt to the person"],
+   [118,2,"Use what the study found"],
+   [128,2,"What the package is: say it right"],
+   [168,2,"The price rule"],
+   [190,2,"Limits: say it plainly, offer the nearest thing"],
+   [224,2,"Words the house rules refuse"],
+   [236,2,"Never"],
+   [253,2,"Ending the meeting"]
+  ]},
+  {"file":
+   "briefing-first-meeting.md",
+   "hash":"cae3cf2e05",
+   "tags":[
+   "knows","posts","wants","looked","never","arabic","answers","client"
+  ],"sections":[
+   [1,1,"Briefing: the first meeting, as a coverage map"],
+   [10,2,"What this is"],
+   [22,2,"How to use the map"],
+   [35,2,"The must-haves"],
+   [55,2,"The areas"],
+   [61,3,"1. Brand assets and brand guide"],
+   [71,3,"2. Language of the captions and the pieces"],
+   [82,3,"3. Who may appear on screen"],
+   [95,3,"4. Products, services, offers, prices in posts"],
+   [104,3,"5. Launches, events and the UAE calendar"],
+   [115,3,"6. Audience and place"],
+   [126,3,"7. The action wanted"],
+   [136,3,"8. Taste: accounts he admires, looks to avoid"],
+   [146,3,"9. Competitors"],
+   [154,3,"10. Off-limits: topics, words, religion, politics"],
+   [164,3,"11. Sector claim limits"],
+   [176,3,"12. Approver, speed, posting times"],
+   [190,3,"13. Hashtags, location tags, partners, mentions"],
+   [196,3,"14. Past agency and what went wrong"],
+   [203,3,"15. Seasonality of his trade"],
+   [209,3,"16. Existing content: reuse, retire, rework"],
+   [217,3,"17. Raw material: photos, clips, a person who can film"],
+   [229,3,"18. Logo and colours on generated pieces"],
+   [237,3,"19. Accessibility"],
+   [246,3,"20. Sensitive moments"],
+   [257,3,"21. Music"],
+   [267,3,"22. Voiceover"],
+   [282,3,"23. Video style: motion graphics, realistic generated v…"],
+   [296,3,"24. Stories, and anything else"]
+  ]},
+  {"file":
+   "briefing-hard-cases.md",
+   "hash":"ed77d369b3",
+   "tags":[
+   "offer","voice","never","price","client","first","asks","claim"
+  ],"sections":[
+   [1,1,"Briefing: the odd asks, and how to be ready for any"],
+   [11,2,"The method for an ask nobody listed"],
+   [39,2,"His own material"],
+   [60,2,"Voice, music and look"],
+   [96,2,"People and privacy"],
+   [111,2,"What he wants said"],
+   [133,2,"Sectors with limits (no claim of approval, ever)"],
+   [157,2,"Setups that are different"],
+   [179,2,"Money, trust, and what he fears"],
+   [202,2,"Approval and speed: no exceptions to the terms"],
+   [232,2,"When the meeting goes wrong"]
   ]},
   {"file":
    "carousel-and-thumbnail-brief.md",

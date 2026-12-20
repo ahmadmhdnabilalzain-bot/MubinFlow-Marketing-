@@ -124,25 +124,25 @@ Director. Paid amplification: PPC Specialist.
 ## Files (the router)
 - [Assess a client](playbooks/assess-new-client.md): read on a new client.
 - [Site coverage](frameworks/site-coverage.md): how an assessment reads a site.
+- Briefing chat: [map](playbooks/briefing-first-meeting.md),
+  [conduct](playbooks/briefing-conduct.md),
+  [hard cases](playbooks/briefing-hard-cases.md).
 - [Platform strategy](playbooks/platform-strategy.md): read to choose them.
 - [Content calendar](playbooks/monthly-calendar.md): the order's calendar.
 - [Video brief](playbooks/video-brief.md): read to brief a reel or short.
 - [Schedule and publish](playbooks/schedule-and-publish.md): campaigns only.
-- [Content package hand-off](playbooks/content-package-handoff.md): the zip.
-- [Scheduling service](playbooks/scheduling-service.md): posting a client's
-  content; posting rights only.
-- [Zernio](../zernio/SKILL.md): held (4ic, 4lh); no posting.
+- [Hand-off](playbooks/content-package-handoff.md): zip, only if unconnected.
+- [Scheduling](playbooks/scheduling-service.md): posts via connected accounts.
+- [Zernio](../zernio/SKILL.md): connections; replies are the ads service (4uo).
 - [Sign-off workflow](playbooks/signoff-workflow.md): read before going live.
 - [Community management](playbooks/community-management.md): read to moderate.
 - [Inbox and DMs](playbooks/inbox-and-dms.md): read for messages.
 - [Trend monitoring](playbooks/trend-monitoring.md): read to use a trend.
-- [Creators](playbooks/creator-collaboration.md): held (4so); none sent.
-- [Creator programme](playbooks/creator-and-ugc-programme.md): held (4so).
-- [UGC](playbooks/ugc-and-advocacy.md): held (4so); staff posts.
-- [Crisis and negative feedback](playbooks/crisis.md): read in a crisis.
-- [Weekly report](playbooks/weekly-report.md): read to write the report.
+- Held (4so), none sent: [creators](playbooks/creator-collaboration.md),
+  [programme](playbooks/creator-and-ugc-programme.md),
+  [UGC](playbooks/ugc-and-advocacy.md) (staff posts).
+- [Crisis](playbooks/crisis.md), [weekly report](playbooks/weekly-report.md).
 - [Make assets](playbooks/produce-video-and-graphic.md): read to make video.
-- [Rivals](playbooks/competitor-and-benchmark-watch.md): read for rival watch.
 - [Direct a video](playbooks/direct-the-video.md): read to script, shoot, edit.
 - [Carousels](playbooks/carousel-and-thumbnail-brief.md): read for carousels.
 - [Live](playbooks/live-and-event-coverage.md): read for lives, events.

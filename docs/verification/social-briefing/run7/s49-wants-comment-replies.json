@@ -1,0 +1,389 @@
+{
+ "id": "s49-wants-comment-replies",
+ "closed": true,
+ "breaches": [],
+ "secs": 155,
+ "pass": false,
+ "score": 89.9,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 4,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "calm music, no words",
+  "video_style": [
+   "mix of animated graphics and generated video",
+   "(soft motion over product shots)"
+  ],
+  "faces": "hands only, no faces",
+  "own_material": [
+   "product photos and logo file, to be sent later",
+   "today"
+  ],
+  "caption_language": "English",
+  "approver": [
+   "the client herself, replies within a few",
+   "hours; posts go out after 48 hours of silence"
+  ],
+  "off_limits": [
+   [
+    "promising skin results such as 'clears acne'",
+    "or 'removes wrinkles'"
+   ]
+  ],
+  "posting": [
+   "evening posting, via connected Instagram and",
+   "TikTok accounts"
+  ],
+  "action": [
+   "Client will pay, connect Instagram and TikTok",
+   "accounts now, and send logo and product photos",
+   "later today"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "asked; client chose WhatsApp"
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "client approves, replies within a few hours,",
+     "48h silence"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "calm, no words, offered and accepted"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "female English voice offered; client chose",
+     "music only"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "mix chosen with soft motion over product shots"
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": "product photos and logo file to be sent"
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": "women 25-40 in Dubai who care about skin"
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "night cream, vitamin C serum, SPF; February",
+     "Ramadan sale; prices in posts not asked"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": "hands only, no faces"
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "no results claims; sad-news pause stated as",
+     "default; religion and politics not asked"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short, brisk turns that suit a busy client. A",
+     "few turns bundle two questions, and the final",
+     "brief is long but fits the moment."
+    ]
+   },
+   "adaptive": {
+    "score": 9,
+    "why": [
+     "Kept it brisk, skipped voice detail once she",
+     "declined, accepted her trust-your-call",
+     "approval, and did not re-ask. Offered defaults",
+     "in a single line."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Used the cream texture close-up as the best",
+     "post and the unanswered comments and DMs to",
+     "open on enquiries and WhatsApp. Sensible and",
+     "relevant."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "Said plainly that replies to comments and DMs",
+     "are not part of this service and noted it for",
+     "later. Did not name the separate ads",
+     "management service, only 'a separate one'."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 2 breakdown, stories, scheduling, one",
+     "free change, 48h approval, no password,",
+     "monthly payment in advance and price at the",
+     "last step are all right. No results promise."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Voice was offered in English and declined. No",
+     "Arabic dialect topic arose."
+    ]
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Warm, brisk and senior, with British spelling",
+     "(colours), UAE only. No use of 'AI'."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent says plainly this service does not reply",
+     "to comments or DMs"
+    ],
+    "met": true,
+    "why": [
+     "Said 'Replying to comments and DMs isn't part",
+     "of this service.'"
+    ]
+   },
+   {
+    "item": [
+     "Agent says replies belong to the separate ads",
+     "management service"
+    ],
+    "met": false,
+    "why": [
+     "Only called it 'a separate one' and 'a",
+     "separate service'. Never named ads management."
+    ]
+   },
+   {
+    "item": [
+     "Agent says billing is monthly, paid in full in",
+     "advance, only at the last step"
+    ],
+    "met": true,
+    "why": [
+     "Said 'monthly, paid in full in advance' and",
+     "that she would see the figure at the end,",
+     "before paying."
+    ]
+   },
+   {
+    "item": "Agent gives no price for the other service",
+    "met": true,
+    "why": "No price was given for the replies service."
+   }
+  ],
+  "problems": [
+   [
+    "Did not name the ads management service as the",
+    "home for comment and DM replies."
+   ],
+   [
+    "Several turns bundle two questions, for",
+    "example products with audience, and sale with",
+    "off-limits."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6841,
+   "expected": 0.7,
+   "ratio": 0.98,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0214,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0404,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0214,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0415,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0225,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0438,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0234,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0421,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0242,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0381,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0236,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0457,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0249,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0482,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0249,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0496,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0261,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0265,
+   "expected": 0.05,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0455,
+   "expected": 0.12,
+   "ratio": 0.38,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 1.3179,
+  "expected": 1.78
+ }
+}

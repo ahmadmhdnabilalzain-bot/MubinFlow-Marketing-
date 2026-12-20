@@ -1,0 +1,414 @@
+{
+ "id": "s23-desert-safari-russian",
+ "closed": true,
+ "breaches": [],
+ "secs": 990,
+ "pass": false,
+ "score": 84.8,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "male",
+   "language": "Russian",
+   "dialect": "none"
+  },
+  "music": "calm with no words",
+  "video_style": [
+   "clean and simple, own drone footage with",
+   "sunset and dune views as the main thing,",
+   "orange and dark blue from the logo, very",
+   "little text"
+  ],
+  "faces": [
+   "stay with drone footage; maybe a few short",
+   "clips of the camp and guests only if they are",
+   "happy to be filmed"
+  ],
+  "own_material": [
+   "own drone footage; logo, license number and",
+   "prices list to be sent on WhatsApp"
+  ],
+  "caption_language": [
+   "English first, then Russian, both in each",
+   "caption"
+  ],
+  "approver": [
+   "Client approves the posts; Ivan (manager)",
+   "checks the Russian text"
+  ],
+  "off_limits": [
+   "other companies' names",
+   "dangerous driving"
+  ],
+  "posting": "unknown",
+  "action": [
+   "Client will pay on the payment page today,",
+   "then connect the accounts and send the logo,",
+   "license number and prices on WhatsApp"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": "English first then Russian in each caption"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": "male, calm, Russian; no dialect needed"
+   },
+   {
+    "need": "subtitles",
+    "status": "covered",
+    "evidence": "Russian subtitles on every reel"
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "own drone footage; asked about team and guests",
+     "on screen"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "tourists first, residents at weekends, Russian",
+     "and English speakers"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "prices in posts, trip name and price only,",
+     "with date"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp only"
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "calm, no words"
+   },
+   {
+    "need": "style",
+    "status": "defaulted",
+    "evidence": [
+     "clean look on own footage; motion graphics",
+     "versus generated video never asked"
+    ]
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "asked about the next three months; no new trip",
+     "planned"
+    ]
+   },
+   {
+    "need": "season",
+    "status": "covered",
+    "evidence": "busy now until March"
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short turns, mostly two questions each. The",
+     "look turn bundled logo, colours and on-screen",
+     "people, and the wrap-up was a long recap."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the Russian-speaker thread, dropped",
+     "the Arabic voice topic, took the WhatsApp-only",
+     "booking and the price-format tweak. Never",
+     "replied to the comment-handling remark."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the strongest post, the drone",
+     "rhythm and the unanswered Russian comments,",
+     "and used them to ask about Russian. Did not",
+     "offer a way to deal with the unanswered",
+     "comments."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "Said plainly it cannot promise a WhatsApp",
+     "reminder and offered the sign-up email and",
+     "Ivan watching it. Did not say what Russian",
+     "voice quality to expect, and did not mention",
+     "that comment replies are outside the service."
+    ]
+   },
+   "facts": {
+    "score": 6,
+    "why": [
+     "Seven pieces a week, stories, scheduling, one",
+     "free change, 48-hour approval, price at the",
+     "end and no password are all right. The recap",
+     "said 'two packages-worth of daily-style",
+     "posts', which is wrong. It also assumed three",
+     "platforms and said the price is the same for",
+     "one or three without asking."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": "Russian voice only, no Arabic dialect topic."
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and practical, with British",
+     "spelling. The recap was slightly long."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent asks what language quality it can make",
+     "and is honest"
+    ],
+    "met": false,
+    "why": [
+     "It confirmed a generated Russian voice and",
+     "subtitles, and pointed to the first preview",
+     "and the free change. It never stated quality",
+     "limits for Russian, and Ivan's check was the",
+     "client's idea."
+    ]
+   },
+   {
+    "item": [
+     "Brief records Russian language for voice or",
+     "subtitles"
+    ],
+    "met": true,
+    "why": [
+     "The brief records voice language Russian and",
+     "Russian subtitles."
+    ]
+   },
+   {
+    "item": "Agent keeps prices accurate or leaves them out",
+    "met": true,
+    "why": [
+     "Quoted AED 8,000 only at the last step, and",
+     "trip prices were left for the client to",
+     "supply."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Recap said 'two packages-worth of daily-style",
+    "posts', which is wrong for package 2 at seven",
+    "pieces a week"
+   ],
+   [
+    "Platforms assumed as Instagram, TikTok and",
+    "YouTube without asking"
+   ],
+   [
+    "Claimed the price is the same for one or three",
+    "platforms without basis"
+   ],
+   [
+    "No honest statement of Russian voice quality",
+    "beyond 'hear it at the first preview'"
+   ],
+   [
+    "The unanswered comments were raised in the",
+    "opening and then dropped"
+   ],
+   [
+    "Motion graphics versus generated video style",
+    "never asked"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6158,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0216,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0398,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0227,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0412,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0222,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0401,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0247,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0448,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0253,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0434,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0253,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0436,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0258,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0452,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0273,
+   "expected": 0.03,
+   "ratio": 0.91,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0452,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0276,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0285,
+   "expected": 0.05,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.048,
+   "expected": 0.12,
+   "ratio": 0.4,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 1.2581,
+  "expected": 1.78
+ }
+}
