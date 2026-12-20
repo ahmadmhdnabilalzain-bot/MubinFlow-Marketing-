@@ -24,7 +24,7 @@ import { buildConnectors, type Built } from "./connectors";
 import { profileCheck } from "./check";
 import { DEFAULT_KINDS, type HostConfig } from "./config";
 import { healthPort } from "./health";
-import { pgKeyValue } from "./kv";
+import { pgKeyValue, pgRecords } from "./kv";
 import { operatorService, type OperatorService } from "./operator";
 import { ledgerService } from "./ledger";
 import { migrateAll } from "./migrate";
@@ -47,6 +47,7 @@ import { termsCell, type TermsCell } from "./terms";
 import { buildEngines, type Finishing, type FinishingDeps }
   from "./finishing";
 import { buildQueue, kindTable, type HostQueue } from "./queue";
+import { studyStep } from "./study-record";
 import { PAY, TOKEN, sealVault, type Vault } from "./vault";
 
 /** What a caller may hand in besides the configuration: tests give
@@ -74,6 +75,10 @@ export type HostDeps = {
   /** The one clock of the host, in milliseconds (the machine's if
    * unset): every part takes its time from it and from nothing else. */
   now?: () => number;
+  /** The ports that read a client's Instagram page and make the
+   * report (the host's own reader behind `igStudyPorts`); without
+   * them the order's study step ends as "not connected". */
+  study?: import("./study-order").StudyPorts<any, any>;
 };
 
 export type ProdHost = Omit<PgHost, "close"> & {
@@ -317,6 +322,8 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     alerts, settings: operator.read, session: model.session,
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.time.ms, time: d.time,
+    ...(d.study ? { study: studyStep(pgRecords(db, d.time.iso), d.study,
+      d.time.iso) } : {}),
     startOrder: (c, o) => so.fn ? so.fn(c, o) : Promise.resolve({
       ok: true, message: "no order runner is joined: the next tick "
         + "takes the order" }),

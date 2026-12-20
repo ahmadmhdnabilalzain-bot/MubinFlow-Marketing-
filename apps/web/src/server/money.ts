@@ -37,7 +37,9 @@ export function pricedTiers(rows: unknown, days: number = QUOTE_DAYS):
 }
 
 export type OrderView = { id: string; period: MarketingPlanPeriod;
-  tier: string;
+  /** The service the order is for (sign-up's service id), where it
+   * names one: the content order is `organic-social`. */
+  service?: string; tier: string;
   state: string; lines: PricedLine[]; netFils: number;
   grossFils: number; creditFils: number; invoice?: string;
   paidAt?: string; cardInvoiceUrl?: string };
@@ -52,7 +54,8 @@ Promise<{ orders: OrderView[]; invoices: InvoiceView[] }> {
     book.invoices(client)]);
   return {
     orders: orders.map((o) => ({ id: o.id, period: o.period, tier: o.tier,
-      state: o.state, netFils: o.netFils,
+      ...(o.service ? { service: o.service } : {}), state: o.state,
+      netFils: o.netFils,
       grossFils: o.grossFils, creditFils: o.creditFils,
       ...(o.invoice ? { invoice: o.invoice } : {}),
       ...(o.paidAt ? { paidAt: o.paidAt } : {}),

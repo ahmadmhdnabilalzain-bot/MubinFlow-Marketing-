@@ -1107,6 +1107,9 @@ importers:
       '@payroll/marketing-host-pg':
         specifier: workspace:*
         version: link:../host-pg
+      '@payroll/marketing-ig-study':
+        specifier: workspace:*
+        version: link:../ig-study
       '@payroll/marketing-intake-reader':
         specifier: workspace:*
         version: link:../intake-reader

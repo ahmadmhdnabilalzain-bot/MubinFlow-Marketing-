@@ -1,10 +1,15 @@
 import { getLocale } from "next-intl/server";
+import { redirect } from "next/navigation";
+import { Card, CardHeader } from "../../../components/app";
+import { ordersOf, studyOf, type StudyView }
+  from "../../../server/data/social-form-write";
 import { requireClientPerson } from "../../../server/seat";
 
-// The loading screen of the profile study (LEDGER 4um): a few words
-// that turn while the client's page and the rivals' pages are read.
-// Plain words in English and Modern Standard Arabic; no figure is
-// shown, since none exists until the report is made.
+// The profile study of a content order (LEDGER 4um): while the step
+// reads the client's page and the rivals', a few words turn; when it
+// is done, the report is shown: what the client made, the pages opened
+// and the bar to beat. Plain words in English and Modern Standard
+// Arabic. It names no price (4ro) and offers no reply or ad (4uo).
 const WORDS = {
   en: ["Opening your page", "Reading your latest posts and reels",
     "Looking at what your neighbours post", "Finding the bar to beat",
@@ -14,13 +19,56 @@ const WORDS = {
     "نكتب تقريرك"],
 };
 const TITLE = { en: "Studying your page", ar: "ندرس صفحتك" };
+const DONE = { en: "Your page study", ar: "دراسة صفحتك" };
+const T = {
+  made: { en: "What you made", ar: "ما نشرتَه" },
+  bar: { en: "The bar to beat", ar: "المستوى الذي نتفوق عليه" },
+  opened: { en: "Pages read", ar: "الصفحات التي قرأناها" },
+  failed: { en: "We could not read your page", ar: "تعذّرت قراءة صفحتك" },
+  notRead: { en: "not read", ar: "غير متاح" },
+  pieces: { en: "pieces read", ar: "منشورًا تمت قراءته" },
+  perWeek: { en: "posts a week", ar: "منشورات في الأسبوع" },
+  unreadable: { en: "Could not be read", ar: "تعذّرت قراءتها" },
+};
 const CYCLE_S = 15;
 
 export const metadata = { title: "Studying your page" };
 
-export default async function Study() {
-  await requireClientPerson();
-  const lang = (await getLocale()) === "ar" ? "ar" : "en";
+type L = "en" | "ar";
+type Q = Record<string, string | undefined>;
+type Report = { made: { handle: string; total: number;
+  perWeek: number | null } | null;
+  opened: { handle: string; role: string; posts: number;
+    reels: number }[];
+  bars: { metric: string; words: string; client: number | null;
+    rivalBest: number | null; bar: number }[];
+  unreadable: { handle: string; role: string; reason: string }[];
+  limits: string[] };
+
+const n = (x: number | null, l: L) => x === null ? T.notRead[l]
+  : String(Math.round(x * 100) / 100);
+
+function Done({ r, lang }: { r: Report; lang: L }) {
+  return <div className="mt-6 grid gap-4" data-testid="study-report">
+    <Card><CardHeader title={T.made[lang]} />
+      <p data-testid="study-made">{r.made ? `@${r.made.handle}: ${
+        r.made.total} ${T.pieces[lang]}, ${n(r.made.perWeek, lang)} ${
+        T.perWeek[lang]}` : T.failed[lang]}</p></Card>
+    <Card><CardHeader title={T.bar[lang]} />
+      <ul className="m-0 list-none p-0" data-testid="study-bars">
+        {r.bars.map((b) => <li key={b.metric}>{b.words}: {n(b.client, lang)}
+          {" → "}{n(b.bar, lang)}</li>)}</ul></Card>
+    <Card><CardHeader title={T.opened[lang]} />
+      <ul className="m-0 list-none p-0">{r.opened.map((o) =>
+        <li key={o.handle} dir="ltr">@{o.handle} ({o.role}): {o.posts} +{" "}
+          {o.reels}</li>)}
+      {r.unreadable.map((u) => <li key={u.handle} dir="ltr">
+        @{u.handle}: {T.unreadable[lang]}</li>)}</ul></Card>
+    <ul className="app-t-small m-0 list-none p-0">{r.limits.map((x) =>
+      <li key={x}>{x}</li>)}</ul></div>;
+}
+
+function Waiting({ lang }: { lang: L }) {
   const words = WORDS[lang];
   const step = CYCLE_S / words.length;
   const share = 100 / words.length;
@@ -30,7 +78,7 @@ export default async function Study() {
     + `.study-word{opacity:0;animation:study-word ${CYCLE_S}s infinite}`
     + `@media (prefers-reduced-motion:reduce){.study-word{animation:none;`
     + `opacity:1;display:none}.study-word:first-child{display:block}}`;
-  return <div className="rise" role="status" aria-live="polite">
+  return <div role="status" aria-live="polite" data-testid="study-wait">
     <style>{css}</style>
     <h1 className="app-t-h1">{TITLE[lang]}</h1>
     <p className="relative mt-6 h-8 text-lg">
@@ -38,6 +86,30 @@ export default async function Study() {
         className="study-word absolute inset-x-0"
         style={{ animationDelay: `${(i * step).toFixed(2)}s` }}>
         {w}</span>)}
-    </p>
+    </p></div>;
+}
+
+/** The study of the client's own content order: the order named in
+ * the address when it is theirs, else their first content order. */
+export default async function Study({ searchParams }:
+  { searchParams: Promise<Q> }) {
+  const q = await searchParams;
+  const seat = await requireClientPerson();
+  const lang: L = (await getLocale()) === "ar" ? "ar" : "en";
+  const orders = await ordersOf(seat);
+  const order = q["order"] && orders.includes(q["order"]) ? q["order"]
+    : orders[0];
+  if (!order) redirect("/client/orders");
+  const s = await studyOf(seat, order);
+  const rec: StudyView | undefined = s.ok ? s.value : undefined;
+  return <div className="rise">
+    {rec?.state === "done" ? <>
+      <h1 className="app-t-h1">{DONE[lang]}</h1>
+      <Done r={rec.report as Report} lang={lang} /></>
+      : rec?.state === "failed" ? <>
+        <h1 className="app-t-h1">{T.failed[lang]}</h1>
+        <p className="mt-4" role="alert" data-testid="study-failed">
+          {rec.message}</p></>
+        : <Waiting lang={lang} />}
   </div>;
 }

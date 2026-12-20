@@ -8,6 +8,7 @@ import { marketingChatKey, marketingChatRef,
   type MarketingIntakeService } from "@payroll/contract";
 import {
   marketingIntakeChat, type MarketingIntakeAgent,
+  type MarketingIntakeChatDeps,
   type MarketingIntakeReader, type MarketingIntakeReviewer,
   type MarketingPorts,
 } from "@payroll/marketing/marketing";
@@ -44,7 +45,10 @@ export const noChatReviewer: MarketingIntakeReviewer = async () => {
 export type ChatPeople = { agent: MarketingIntakeAgent;
   reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader;
   /** The service's records: the search order is filed here. */
-  records?: ServiceRecords };
+  records?: ServiceRecords;
+  /** The social form record's answers (the content order's chat is
+   * gated by its topics only when the host gives this). */
+  social?: NonNullable<MarketingIntakeChatDeps["social"]> };
 
 async function run(chat: ReturnType<typeof marketingIntakeChat>,
   a: ChatAct) {

@@ -33,6 +33,11 @@ import {
   appHasRoute, LANGS, signedPaid, Trail, wired, type Lang,
 } from "./kit";
 import { payAndStart, signUp, world } from "./world";
+import {
+  briefByChat, fileForm, studyByStep, useBookBrief,
+} from "./social-wire";
+import { piecesForPackage }
+  from "../../packages/host-prod/src/social-form";
 
 const AR = /[\u0600-\u06FF]/;
 const HOUR = 3_600_000;
@@ -57,6 +62,22 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
       business: "Demo Bakery", count: 2, regulated: false });
     await confirmSocialBrief(rec, client, order.id, { business: "Demo Bakery",
       sector: "food", goals: "orders", tone: "warm", days: [] });
+    // the joined front: the form filed once, the briefing chat over
+    // the form record, the profile study as the order's step (4um)
+    const f = await fileForm(w, client, order.id);
+    expect(f.first.ok).toBe(true);
+    expect(f.again).toMatchObject({ ok: false, code: "already-filed" });
+    const chat = await briefByChat(w, client, order.id);
+    expect(chat.said.every((r) => r.ok)).toBe(true);
+    expect(chat.answers).toMatchObject({ music: "calm", voiceover: {
+      dialect: "Emirati Arabic" } });
+    t.did("form-and-chat");
+    const study = await studyByStep(w, client, order.id);
+    expect(study.done.ok).toBe(true);
+    expect(study.record).toMatchObject({ state: "done" });
+    expect((study.record as { report: { made: { total: number } } })
+      .report.made.total).toBe(4);
+    t.did("profile-study");
     const unit = await payAndStart(w, t, { client, order, job });
     if (unit.includes("no order machine")) {
       t.stop("making", "SOC-07", `no machine joined: ${unit.slice(0, 160)}`);
@@ -239,4 +260,48 @@ describe.each(LANGS)("social content: the links it mails lead somewhere "
           + `page of the app: ${dead.join(", ")}`);
       }
     });
+});
+
+describe("social content: one paid order from the form to the first set, "
+  + "through the production route (GU_PROOF_FILE files the run)", () => {
+  it("sizes the first set from the form, reads the brief from the "
+    + "signed document, and keeps no price", async () => {
+    const L: string[] = [];
+    const say = (x: string) => { L.push(x); };
+    process.env["MARKETING_ZIPS_DIR"] = fs.mkdtempSync(path.join(
+      os.tmpdir(), "sj-zips-"));
+    const w = await world({ social: true });
+    await useBookBrief(w);
+    const up = await signUp(w, "organic-social");
+    const { client, order, job } = up as Required<typeof up>;
+    const rec = pgRecords(w.db, w.h.time.iso);
+    say("door: production records on an in-process PostgreSQL; sign-up, "
+      + "queue and order machine of the host (model steps recorded, 4sm)");
+    const f = await fileForm(w, client, order.id);
+    say(`form: first filing ok=${f.first.ok}; second ok=${f.again.ok} `
+      + `(${(f.again as { code?: string }).code})`);
+    const chat = await briefByChat(w, client, order.id);
+    say(`chat: ${chat.said.length} turns ok=${chat.said.every((r) =>
+      r.ok)}; answers ${JSON.stringify(chat.answers)}`);
+    const st = await studyByStep(w, client, order.id);
+    const rep = (st.record as { report: { made: object; bars: object[];
+      opened: object[] } }).report;
+    say(`study: ${st.record?.state}; made ${JSON.stringify(rep.made)
+      .slice(0, 160)}; ${rep.bars.length} bar lines`);
+    say(`pay and start: ${await payAndStart(w, { did: () => undefined },
+      { client, order, job })}`);
+    await runJobs(jobsEnv(w.h, w.wiring, "journey"), client,
+      new Date(w.h.time.ms() + HOUR).toISOString());
+    const previews = (await queuedMessages(rec, client))
+      .filter((m) => m.kind === "preview");
+    say(`first set: ${previews.length} previews for the client; the form's `
+      + `package 1 over 45 days gives ${piecesForPackage(1, 45)}`);
+    const kept = JSON.stringify([chat.answers, st.record]);
+    say(`no price in the form answers or the study: ${
+      !/price|fils|aed/i.test(kept)}`);
+    expect(previews).toHaveLength(piecesForPackage(1, 45));
+    expect(kept).not.toMatch(/price|fils|aed/i);
+    const out = process.env["GU_PROOF_FILE"];
+    if (out) fs.writeFileSync(out, `${L.join("\n")}\n`);
+  }, 300_000);
 });

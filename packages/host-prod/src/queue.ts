@@ -64,6 +64,9 @@ export type QueueDeps = { config: HostConfig; db: SqlRunner;
   callback?: (body: string, sig: string) => Promise<{ ok: boolean }>;
   startOrder?: (client: string, order: string) =>
   Promise<{ ok: boolean; message?: string }>;
+  /** The profile study step of a content order (see `Work.study`). */
+  study?: (client: string, order: string) =>
+  Promise<{ ok: boolean; message?: string }>;
   /** The real parts the tools reach: brand kit, senders, finishing,
    * the speed test. */
   tools?: Pick<Parameters<typeof marketingToolHost>[2], "parts" | "finish"
@@ -170,7 +173,8 @@ export function buildQueue(d: QueueDeps) {
       d.ports.connector.read(c, i), now: async () => iso() },
     ...(finish ? { finish: finish.act } : {}),
     ...(d.callback ? { callback: d.callback } : {}),
-    ...(d.startOrder ? { startOrder: d.startOrder } : {}) });
+    ...(d.startOrder ? { startOrder: d.startOrder } : {}),
+    ...(d.study ? { study: d.study } : {}) });
   const model = d.config.vendors.model;
   return { settings, kinds, bounds, handlers, enqueue: push, tools,
     runner: queuedRunner(d.db, push, d.now, { tools: RUN,

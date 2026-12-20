@@ -6,6 +6,8 @@ import type {
   MarketingIntakeAgent, MarketingIntakeReader, MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
 import { kit } from "./host";
+import { chatSocialPort, SOCIAL_SERVICE }
+  from "./data/social-form-write";
 import { loadServer } from "./load";
 import {
   chatAct, chatView, noChatAgent, noChatReviewer, type ChatAct,
@@ -50,10 +52,16 @@ export async function runChat(a: ChatAct) {
   return withUsage({ job, step: "intake-chat", role: "client-onboarding",
       service: (a as { service?: string }).service,
       preBrief: true },
-    async () => chatAct((await kit()).ports, { agent: p.agent
-      ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
-    ...(p.reader ? { reader: p.reader } : {}),
-      records: await records() }, a));
+    async () => {
+      const k = await kit();
+      const social = (a as { service?: string }).service
+        === SOCIAL_SERVICE ? await chatSocialPort(k.prod) : undefined;
+      return chatAct(k.ports, { agent: p.agent
+        ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
+      ...(p.reader ? { reader: p.reader } : {}),
+      ...(social ? { social } : {}),
+      records: await records() }, a);
+    });
 }
 
 export async function viewChat(client: string, service?: string) {

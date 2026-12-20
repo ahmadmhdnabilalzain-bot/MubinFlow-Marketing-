@@ -1,0 +1,10 @@
+gu-soc-wire live proof, 2026-12-20 (real host over in-process PostgreSQL: production records door, sign-up, queue, order machine, real briefing chat, real ig-study package; model steps and Instagram pages are recorded stand-ins, 4sm; no price, no real account)
+scenario: one paid organic-social order, package 1, 45-day period; run by tests/journeys/social-content.test.ts (GU_PROOF_FILE)
+door: production records on an in-process PostgreSQL; sign-up, queue and order machine of the host (model steps recorded, 4sm)
+form: first filing ok=true; second ok=false (already-filed)
+chat: 3 turns ok=true; answers {"material":["shop photos"],"music":"calm","voiceover":{"voice":"female","language":"Arabic","dialect":"Emirati Arabic"},"notes":"Anything else: nothing."}
+study: done; made {"handle":"rivala","total":4,"byKind":{"reel":2,"motion":0,"carousel":1,"picture":1},"recent":[{"id":"rivala_00","kind":"reel","lead":"New oak cot, hand finishe; 5 bar lines
+pay and start: {"state":"done","result":{"started":"demo-bakery-6937d1-2026-12-20-45d"}}
+first set: 25 previews for the client; the form's package 1 over 45 days gives 25
+no price in the form answers or the study: true
+note: the study ran as the order's step function the queue handler calls (kind profile-study); the queue unit run is proven in packages/host-prod/tests/social-wire.test.ts

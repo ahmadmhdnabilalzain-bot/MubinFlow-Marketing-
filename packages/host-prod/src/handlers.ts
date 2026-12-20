@@ -32,6 +32,11 @@ export type Work = {
    * the clock's tick takes the order on. */
   startOrder?: (client: string, order: string) =>
   Promise<{ ok: boolean; message?: string }>;
+  /** The content order's profile study (LEDGER 4um): reads the pages
+   * of an order and keeps the report; absent, the kind ends as "not
+   * connected" (the host has no reader for pages). */
+  study?: (client: string, order: string) =>
+  Promise<{ ok: boolean; message?: string }>;
 };
 
 const nothing = { needs: [], costCeilingMicros: 0 };
@@ -105,6 +110,14 @@ export function kindHandlers(w: Work): Record<string, Handler> {
         result: { notConnected: r.message } };
       return r.ok ? { ok: true, result: { started: pay(u).order } }
         : { ok: false, retryable: true, cause: `start: ${r.message}` };
+    }),
+    "profile-study": job(async (u) => {
+      if (!w.study) return { ok: true, result: { notConnected:
+        "no page reader on this host: the study waits" } };
+      const r = await w.study(u.client, pay(u).order!);
+      return r.ok ? { ok: true, result: r.message
+        ? { notConnected: r.message } : { studied: pay(u).order } }
+        : { ok: false, retryable: true, cause: `study: ${r.message}` };
     }),
     "payment-callback": job(async (u) => {
       if (!w.callback) return { ok: true,
