@@ -8391,3 +8391,7 @@ The owner's words are in
   evidence (full checks green, live runs filed). Until then seats may
   draft (steps 1-2) and nothing becomes final; the lead flips the
   review switch in org/gen-loop.json only after the owner's word.
+- **4ub** (2026-12-20) Owner, on the pace of the build: "use more sub
+  sessions". Rule: the lead runs more workers in parallel, up to the
+  30 cap (4fn, 4sq), splitting work into units whose files do not
+  overlap; read-only audit workers report by message only.
