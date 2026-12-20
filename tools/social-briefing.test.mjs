@@ -217,7 +217,7 @@ test("the playbooks keep the house words and the package facts", () => {
 test("the agent's instruction carries the format rules", () => {
   return import("./social-briefing-prompts.mjs").then(({ AGENT_SYSTEM }) => {
     assert.match(AGENT_SYSTEM, /sixty words or fewer/);
-    assert.match(AGENT_SYSTEM, /usually one question/);
+    assert.match(AGENT_SYSTEM, /two question marks at most/);
   });
 });
 
@@ -229,4 +229,8 @@ test("a result keeps the cost of every call, agent and client", async () => {
   for (const k of ["agent", "client", "extract", "grade"]) {
     assert.ok(kinds.has(k), `no ${k} cost`);
   }
+});
+
+test("jsonOf takes the first object when more text follows", () => {
+  assert.deepEqual(jsonOf('{"a":{"b":"}"}} {"c":1} tail'), { a: { b: "}" } });
 });

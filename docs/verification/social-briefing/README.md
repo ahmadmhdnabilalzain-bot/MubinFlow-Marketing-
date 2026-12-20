@@ -42,6 +42,28 @@ personas; the tally above (31 of 48) is for the first 48, plus s50
 passing: 32 of 50 pass, s49 near miss. Runs 5 and 6 used the playbook
 before this addendum.
 
+## Second cycle (stopped by the lead)
+
+Added: a door output check (tools/lib/briefing-gate.mjs, module
+briefing-gate in org/model-door.json, tests in tools/briefing-gate.test.mjs):
+a reply of the briefing seat that asks for a password, a code or a login,
+or shows the price before the price step, is refused and sent back; ledger
+map rows 4ul and 4um updated to partial. Playbook: monthly billing in
+advance, no refunds (4no); silence approves nothing for a regulated trade
+(4ry carve-out: the playbook had told every client the 48 hour rule).
+SKILL.md router fixed to 4ul/4un/4uo.
+
+Cache probe (W-POOL's fix, query = the whole chat, probe/): turn 1 USD
+0.685, turns 2 to 6 USD 0.038 to 0.048 each.
+
+Run 10 (all 50, graded, not filed): 16 of 49 passed, one grader reply
+failed to parse (fixed). It was worse than run 6 because "usually one
+question" lengthened chats to 10 to 15 messages and recaps ran past 200
+words; the instruction was reverted and the recap capped at 120 words.
+Run 11 was started with that fix and stopped by the lead before any
+result. The 2-of-3 rule was therefore not applied, and 48 of 48 was not
+reached: the last filed tally stands (run5, run6, run7, run8).
+
 ## How the runs went (the gaps found, and what fixed each)
 
 Runs 1 to 4 were exploratory and their files are not kept; this table

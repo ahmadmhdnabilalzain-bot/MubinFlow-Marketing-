@@ -15,9 +15,17 @@ const OK = new Set(["covered", "defaulted", "skipped-ok"]);
 /** The first JSON object in a model's answer. */
 export function jsonOf(text) {
   const t = String(text).replace(/```(json)?/g, "");
-  const a = t.indexOf("{"); const b = t.lastIndexOf("}");
-  if (a < 0 || b < a) throw new Error("no JSON in the answer");
-  return JSON.parse(t.slice(a, b + 1));
+  const a = t.indexOf("{");
+  if (a < 0) throw new Error("no JSON in the answer");
+  let depth = 0; let str = false;
+  for (let i = a; i < t.length; i += 1) {
+    const ch = t[i];
+    if (str) { if (ch === "\\") i += 1; else if (ch === '"') str = false; }
+    else if (ch === '"') str = true;
+    else if (ch === "{") depth += 1;
+    else if (ch === "}" && --depth === 0) return JSON.parse(t.slice(a, i + 1));
+  }
+  throw new Error("no JSON in the answer");
 }
 
 const said = (chat) => chat.map((m) => `${m.who === "client" ? "CLIENT"
