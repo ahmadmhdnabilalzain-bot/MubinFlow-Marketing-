@@ -201,8 +201,11 @@ the service and needs one.
 
 ## Approval and speed: no exceptions to the terms
 
+- A regulated trade (clinic, property, finance, charity): silence never
+  approves a piece; a named person releases each one. Say so first.
 - A reviewer who needs longer than 48 hours (a compliance officer, a
-  doctor, a lawyer, two family members): the terms stand. Silence for
+  doctor, a lawyer, two family members) outside a regulated trade: the
+  terms stand. Silence for
   48 hours counts as approval and each piece has one free change; you
   cannot extend, hold or waive either, and you never say or imply that
   you can. Offer what is in your gift: he names one person who can reply

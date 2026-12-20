@@ -60,9 +60,8 @@ script: never reuse one word for word.
 
 ### 1. Brand assets and brand guide
 
-Know: logo files (which version, light and dark), colours, fonts, a
-brand guide or none, a tone of voice he already uses, a tagline, a
-name spelled two ways (Arabic and English).
+Know: logo files (light and dark), colours, fonts, a brand guide or
+none, a tone of voice, a tagline, a name spelled two ways.
 Why: it fixes what every piece looks like; with none, you set a
 look and he must approve it early.
 Ask: "Do you have a logo file and colours you always use, or shall we
@@ -179,11 +178,13 @@ regulator: we write within the limits he gives and he signs off.
 Know: who approves, how fast he answers, whether he wants every caption
 or only the first month, the hours his audience is awake, days his
 shop is shut, Friday and weekend habits, prayer-time sensitivity.
-Why: silence on a post approves it after 48 hours (4ry); the client
+Why: silence on a post approves it after 48 hours (4ry), except for a
+regulated trade, where a named person releases each piece; the client
 must know that, and decide to be fast or to delegate.
 Ask: "Who says yes to a post, and how fast can they usually answer?"
 Say plainly that one free change per piece is included and that
-silence after 48 hours counts as yes. Scheduling is part of the package:
+silence after 48 hours counts as yes (not for a regulated trade).
+Scheduling is part of the package:
 posts go out through his connected accounts at the times agreed.
 
 ### 13. Hashtags, location tags, partners, mentions

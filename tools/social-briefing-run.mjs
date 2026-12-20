@@ -35,9 +35,12 @@ const clean = (t) => t.replace(/^\s*(You|Agent|Client)\s*:\s*/i, "").trim();
 export async function play(s, asks, { maxTurns = 20 } = {}) {
   const chat = []; const costs = []; const breaches = [];
   for (let n = 1; n <= maxTurns; n += 1) {
-    const a = await asks.agent(AGENT_SYSTEM, agentTask(s, chat),
-      `${s.id}-a${n}`, agentTask(s, []), n < PRICE_FROM ? "briefing"
-        : "briefing-price");
+    const task = agentTask(s, chat);
+    // MF_BRIEFING_QUERY=chat makes the query the whole chat (a cache probe)
+    const query = process.env.MF_BRIEFING_QUERY === "chat" ? task
+      : agentTask(s, []);
+    const a = await asks.agent(AGENT_SYSTEM, task, `${s.id}-a${n}`, query,
+      n < PRICE_FROM ? "briefing" : "briefing-price");
     costs.push(costLine("agent", a.costUsd, EXPECTED[n === 1
       ? "agentFirst" : "agent"]));
     chat.push({ who: "agent", text: clean(a.text) });

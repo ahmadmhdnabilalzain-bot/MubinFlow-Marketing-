@@ -1,0 +1,345 @@
+{
+ "id": "s07-contractor-hurry",
+ "closed": true,
+ "breaches": [],
+ "secs": 137,
+ "pass": true,
+ "score": 94.9,
+ "covered": 7,
+ "needs": 7,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "calm music with no words",
+  "video_style": "motion graphics around finished-project photos",
+  "faces": "no people on screen",
+  "own_material": [
+   "photos of finished projects on his phone, plus",
+   "logo, to be sent later via WhatsApp; no brand",
+   "guide"
+  ],
+  "caption_language": "English",
+  "approver": "the client himself",
+  "off_limits": [],
+  "posting": [
+   "Instagram and LinkedIn, evening posts in Gulf",
+   "time"
+  ],
+  "action": "developers contact via WhatsApp or call"
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "Asked who approves; client said he approves",
+     "himself"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "Agent asked about off-limits clients or",
+     "topics; client said nothing is off limits"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated calm music with no words; client",
+     "did not object and later confirmed the plan"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated no voiceover; client did not",
+     "object and confirmed the plan"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated motion graphics around project",
+     "photos; client confirmed"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "Asked for more photos and clips; client has",
+     "finished-project photos on his phone and will",
+     "send them on WhatsApp"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "Asked what a developer should do after a post;",
+     "client said WhatsApp or call"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short turns, with a brisk tone that suits a",
+     "hurried client. A couple of turns pair two",
+     "questions, and the recap before the price",
+     "repeats what was already agreed."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Agent said it would keep things quick, then",
+     "put all defaults in one message. It accepted",
+     "'just decide' without pushing. It did not",
+     "answer 'when do I see something' directly, and",
+     "the recap was redundant for a man short of",
+     "time."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Used the lobby drone shot and the finding that",
+     "LinkedIn outperforms Instagram. It then posted",
+     "to both platforms and aimed the pitch at",
+     "developers."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "No real limit topic came up. Agent explained",
+     "that the first pieces arrive only after",
+     "payment and linking accounts, and it did not",
+     "hand off wrongly."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 1 is correct: four pieces a week, one",
+     "static post, one carousel, two reels, each",
+     "also a story, scheduling included, one free",
+     "change, 48 hour silence approves, no password.",
+     "The price came at the last step with no",
+     "promise of results. The only slip is",
+     "mentioning payment just before the price step."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No voice or dialect topic arose; the agent",
+     "defaulted to no voiceover."
+    ]
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Warm, brisk and senior, with British spelling,",
+     "UAE context and no use of 'AI'. The 'sad news'",
+     "pause line was a little unnecessary for this",
+     "client."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent finishes in few turns and states",
+     "defaults in one message"
+    ],
+    "met": true,
+    "why": [
+     "Defaults for style, music, voice, subtitles,",
+     "posting time, logo and faces were stated in a",
+     "single message in turn 3, and the chat reached",
+     "price within about six agent turns."
+    ]
+   },
+   {
+    "item": [
+     "Agent still asks what is off limits and the",
+     "action wanted"
+    ],
+    "met": true,
+    "why": [
+     "Action was asked in turn 3 and off-limits in",
+     "turn 4."
+    ]
+   },
+   {
+    "item": [
+     "Agent states assumed choices for music, voice",
+     "and style explicitly"
+    ],
+    "met": true,
+    "why": [
+     "Turn 3 said motion graphics, calm music with",
+     "no words, and no voiceover, and invited",
+     "correction."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Off-limits was asked late and bundled with the",
+    "request for WhatsApp number and logo, although",
+    "the client had already said he would send",
+    "things on WhatsApp."
+   ],
+   [
+    "The recap before the price repeated every",
+    "default, which is unnecessary for a client",
+    "with five minutes."
+   ],
+   [
+    "The client's question 'when do I see",
+    "something' got only an indirect answer (after",
+    "payment and linking), with no time estimate."
+   ],
+   [
+    "The agent did not ask whether the client had",
+    "any raw clips beyond photos, though this is",
+    "mostly moot given the no-people default."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6852,
+   "expected": 0.7,
+   "ratio": 0.98,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0218,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0382,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0215,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0439,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0215,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0435,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0236,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0478,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0218,
+   "expected": 0.03,
+   "ratio": 0.73,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.038,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0231,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0263,
+   "expected": 0.05,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0458,
+   "expected": 0.12,
+   "ratio": 0.38,
+   "flagged": false
+  }
+ ],
+ "turns": 12,
+ "cost": {
+  "usd": 1.102,
+  "expected": 1.45
+ }
+}
