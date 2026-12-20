@@ -13,7 +13,7 @@ r.outputColorSpace = SRGBColorSpace;
 r.setPixelRatio(Math.min(1.25, pickDpr(tier, innerWidth, innerHeight)));
 r.setSize(innerWidth, innerHeight, false);
 const scene = new Scene();
-scene.background = new Color('#0b0d14');
+scene.background = new Color('#08080a');
 const aspect = innerWidth / innerHeight;
 const cam = new OrthographicCamera(-5 * aspect, 5 * aspect, 5, -5, 0, 10);
 cam.position.z = 5;
