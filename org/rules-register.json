@@ -14788,25 +14788,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-3d",
-   "source": {
-    "ledger": "3d",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"open the pull request\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Replaced by 4bb"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-3e",
    "source": {
     "ledger": "3e",
@@ -15249,13 +15230,12 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-3.md`. Three ",
-    "rulings: 1. **The client links a bank card to the ",
-    "platform.** The whole budget, content and boosting, is ",
-    "charged there. 2. **Every platform is ready; the clien"
+    "`docs/direction/2026-12-06-owner-direction-3.md`. Two ",
+    "rulings stand: 1. **Every platform is ready; the client ",
+    "ticks the ones to use.** One checkbox per platform. 2. ",
+    "**The route is each platform's own interface**, no"
    ],
    "applies": [
-    "card",
     "copy"
    ],
    "check": "code",
@@ -15265,7 +15245,7 @@
     "packages/engine/tests/marketing/scope.test.ts",
     "packages/marketing/tests/marketing/capabilities-demo.test.ts"
    ],
-   "kinds": "logo-and-identity"
+   "kinds": "all"
   },
   {
    "id": "L-4c",
@@ -15925,7 +15905,7 @@
     "`docs/direction/2026-12-06-owner-direction-28.md`. He ",
     "scored the second sample 2 out of 10 and asked whether a ",
     "leading coffee brand would publish it. It would not, and ",
-    "the lead's own score was wrong. - **The bar is"
+    "the lead's own score was wrong. - **The judge i"
    ],
    "applies": [
     "process"
@@ -16683,7 +16663,6 @@
     "\"3 creator-style films of 30 seconds each\""
    ],
    "applies": [
-    "flow",
     "copy"
    ],
    "check": "code",
@@ -16838,7 +16817,6 @@
     "\"prices to follow\""
    ],
    "applies": [
-    "flow",
     "copy"
    ],
    "check": "code",
@@ -17050,19 +17028,16 @@
    "words": [
     "- **The rule** (owner): for every interface the product ",
     "uses, the agent responsible for that step masters its ",
-    "platform fully. - **The lead's reading**: one shared pack ",
-    "per platform, held by the agents of that step: `blender`, ",
-    "`higgsfield`,"
+    "platform fully."
    ],
    "applies": [
-    "3D",
     "flow"
    ],
    "check": "code",
    "evidence": [
     "tools/rules-u01.test.mjs"
    ],
-   "kinds": "social-content social-campaigns ugc-photo-video"
+   "kinds": "all"
   },
   {
    "id": "L-4by",
@@ -17073,9 +17048,7 @@
    "words": [
     "- **The direction** (owner): check every agent of the app ",
     "for what it must know to do its job as the best agency in ",
-    "Dubai would, and add all that it lacks. - **The lead's ",
-    "reading**: three audits (leadership and accounts, ",
-    "creative, performan"
+    "Dubai would, and add all that it lacks."
    ],
    "applies": [
     "flow"
@@ -17094,29 +17067,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4bz",
-   "source": {
-    "ledger": "4bz",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **The rule** (owner): open as many sub-sessions as the ",
-    "work needs, up to 15 in parallel, and check them every 5 ",
-    "minutes; finish quickly. - **The lead's reading**: the ",
-    "cloud scheduler allows nothing more often than hourly, so ",
-    "the 5-minute"
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Replaced by 4fn"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4ca",
    "source": {
     "ledger": "4ca",
@@ -17126,8 +17076,7 @@
     "- **The direction** (owner): a breakdown of every agent, ",
     "its updated knowledge and capabilities, compared with a ",
     "senior person with 20 years in that field, so the owner ",
-    "can judge whether it is good enough. - **The lead's ",
-    "reading**: workers"
+    "can judge whether it is good enough."
    ],
    "applies": [
     "process"
@@ -17148,10 +17097,7 @@
    },
    "words": [
     "- **The rule** (owner): the agent assessment may be pushed ",
-    "even though the repository is public. - **The lead's ",
-    "reading**: this covers the assessment and its weaknesses ",
-    "(`docs/assessment/`). Client names, figures and secrets ",
-    "stay out as bef"
+    "even though the repository is public."
    ],
    "applies": [
     "process"
@@ -17304,27 +17250,6 @@
     "packages/contract/tests/marketing-product-ids.test.ts"
    ],
    "kinds": "seo-geo"
-  },
-  {
-   "id": "L-4ci",
-   "source": {
-    "ledger": "4ci",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"in terms of the packages, there will be 3 always. content ",
-    "twice per week / 4 times per week / daily\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Replaced by 4hh and 4hi (two ",
-    "packages, 16 and 24 pieces)"
-   ],
-   "kinds": "all"
   },
   {
    "id": "L-4cj",
@@ -17871,27 +17796,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4dj",
-   "source": {
-    "ledger": "4dj",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"I think you need more parallel sub sessions to speed up ",
-    "the work\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4dk",
    "source": {
     "ledger": "4dk",
@@ -17951,27 +17855,6 @@
    "check": "code",
    "evidence": [
     "tools/landed-g1.test.mjs"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4dn",
-   "source": {
-    "ledger": "4dn",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"And we are being very slow. I said we need many sub ",
-    "sessions running in parallel\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
    ],
    "kinds": "all"
   },
@@ -18937,27 +18820,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4ff",
-   "source": {
-    "ledger": "4ff",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"Assign sub session with sonnet model for the taks. Dont ",
-    "do them here. You are a reviewers and planner.\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4fg",
    "source": {
     "ledger": "4fg",
@@ -19084,27 +18946,6 @@
    "check": "code",
    "evidence": [
     "tools/rules-u08.test.mjs"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4fm",
-   "source": {
-    "ledger": "4fm",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"You can have up to 10 parallel sub sessions. We need to ",
-    "have the app ready as soon as possible\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
    ],
    "kinds": "all"
   },
@@ -19343,13 +19184,13 @@
     "then broken in"
    ],
    "applies": [
-    "picture"
+    "process"
    ],
    "check": "code",
    "evidence": [
     "packages/spec-cost/tests/quote.test.ts"
    ],
-   "kinds": "social-content social-campaigns ugc-photo-video"
+   "kinds": "all"
   },
   {
    "id": "L-4fy",
@@ -19362,8 +19203,7 @@
    ],
    "applies": [
     "picture",
-    "flow",
-    "copy"
+    "flow"
    ],
    "check": "review",
    "reasonKey": "open",
@@ -19388,8 +19228,7 @@
     "\"I cannot keep on mentioning case by case\""
    ],
    "applies": [
-    "picture",
-    "flow"
+    "picture"
    ],
    "check": "code",
    "evidence": [
@@ -19412,7 +19251,7 @@
     "and so on), age"
    ],
    "applies": [
-    "flow"
+    "process"
    ],
    "check": "review",
    "reasonKey": "open",
@@ -19555,9 +19394,7 @@
     "\"MubinFlow Marketing\""
    ],
    "applies": [
-    "arabic",
-    "picture",
-    "copy"
+    "picture"
    ],
    "check": "code",
    "evidence": [
@@ -19576,9 +19413,7 @@
    "words": [
     "- **Owner**: the client's trade licence is taken to issue ",
     "a proper invoice, nothing more. It is not used to reject ",
-    "what a client asks. - **Lead's reading (technical)**: the ",
-    "licence gives the invoice and the quotation the client's ",
-    "legal name"
+    "what a client asks."
    ],
    "applies": [
     "process"
@@ -19627,8 +19462,7 @@
    ],
    "applies": [
     "seo",
-    "flow",
-    "copy"
+    "flow"
    ],
    "check": "code",
    "evidence": [
@@ -19852,9 +19686,7 @@
    "words": [
     "- **Owner**: when an agent is said to master a tool or a ",
     "craft (Blender, FFmpeg, Meta, anything the agency does), ",
-    "it means no single human can do a better job with it. - ",
-    "**Lead's reading (technical)**: - The bar for every tool ",
-    "pack is the b"
+    "it means no single human can do a better job with it."
    ],
    "applies": [
     "3D",
@@ -19954,7 +19786,6 @@
     "logic and the wise c"
    ],
    "applies": [
-    "3D",
     "flow"
    ],
    "check": "review",
@@ -19964,7 +19795,7 @@
     "Fit and misfit lines: motion catalogue 17 and Blender 46 ",
     "files still lack them; the numbers may only fall."
    ],
-   "kinds": "social-content social-campaigns ugc-photo-video"
+   "kinds": "all"
   },
   {
    "id": "L-4gy",
@@ -19973,7 +19804,11 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "\"tell me before it starts\""
+    "- **Owner**: the lead carries on without the owner as ",
+    "agreed: build the gaps found, keep finding the gaps that ",
+    "improve the work, and proceed with the exam too. The aim ",
+    "is perfection, not something merely operational; the owner ",
+    "will not keep"
    ],
    "applies": [
     "process"
@@ -19993,7 +19828,9 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "\"Running tasks\""
+    "- **Owner**: once the tasks now running are green and ",
+    "merged, save the handover and give the owner a prompt to ",
+    "continue the work from another account."
    ],
    "applies": [
     "process"
@@ -20013,11 +19850,7 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "- **Owner**: exam 3 starts directly on the other account. ",
-    "- **Lead's reading (technical)**: this lead finishes exam ",
-    "2 here. If the last re-sit passes, the new lead starts ",
-    "exam 3 without telling the owner first: this entry is that ",
-    "notice. If"
+    "- **Owner**: exam 3 starts directly on the other account."
    ],
    "applies": [
     "process"
@@ -20037,11 +19870,14 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "\"property is not served\""
+    "- **Owner**: real estate is included again. Every ",
+    "advertisement about a specific property needs its ",
+    "advertising permit (in Dubai, from Trakheesi, with its ",
+    "permit number and QR code), so the agents must know the ",
+    "process and ask the client fo"
    ],
    "applies": [
-    "flow",
-    "copy"
+    "flow"
    ],
    "check": "code",
    "evidence": [
@@ -20134,7 +19970,10 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "\"a fixed pipeline in code, each step with a time budget\""
+    "- **Owner**: nothing in the agents' work is fixed in code; ",
+    "that is why the agency uses AI: reasoning, logic and the ",
+    "knowledge packs. No time limit either: the question is why ",
+    "the work would need that time at all."
    ],
    "applies": [
     "flow"
@@ -20164,30 +20003,6 @@
     "tools/runtime-models.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
-  },
-  {
-   "id": "L-4hh",
-   "source": {
-    "ledger": "4hh",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: three packages, each per week: one post, one ",
-    "carousel and one reel; one post, one carousel and two ",
-    "reels; one post, two carousels and two reels. A reel is ",
-    "motion graphics or cinematic AI footage. Price them on the ",
-    "top models. -"
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the 4lc ",
-    "audit; later entries govern"
-   ],
-   "kinds": "all"
   },
   {
    "id": "L-4hi",
@@ -20336,9 +20151,9 @@
    "words": [
     "- **Owner**: monthly prices, AED, before VAT like the ",
     "packages: - Search and AI-answer visibility (4hm): 1,500 a ",
-    "month. - Scheduling: 800 a month. - Paid ads management: ",
-    "2,500 a month, ad spend apart (4hn). - Comment and DM ",
-    "replies: 800 a m"
+    "month. - Scheduling: 800 a month. - **Owner**: one-off ",
+    "prices, AED: logo and full identity (4hm) 1,500; website ",
+    "2,000, built pr"
    ],
    "applies": [
     "logo"
@@ -21424,26 +21239,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4jm",
-   "source": {
-    "ledger": "4jm",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"Keep 25 picture cap\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the audit; ",
-    "4ks retired site-v3"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4jn",
    "source": {
     "ledger": "4jn",
@@ -21546,26 +21341,6 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
-   "id": "L-4js",
-   "source": {
-    "ledger": "4js",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"Approve with 3D model\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the audit; ",
-    "4ks retired site-v3"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4jt",
    "source": {
     "ledger": "4jt",
@@ -21645,26 +21420,6 @@
     "packages/marketing/tests/marketing/services/site-imagery-route.test.ts"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
-  },
-  {
-   "id": "L-4jx",
-   "source": {
-    "ledger": "4jx",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"is a very strong combination\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the audit; ",
-    "4ks retired site-v3"
-   ],
-   "kinds": "all"
   },
   {
    "id": "L-4jy",
@@ -21769,26 +21524,6 @@
     "tools/flow-gates.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
-  },
-  {
-   "id": "L-4kd",
-   "source": {
-    "ledger": "4kd",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"Build R1 product screens\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Marked superseded in the audit; ",
-    "4ks retired site-v3"
-   ],
-   "kinds": "all"
   },
   {
    "id": "L-4ke",
@@ -22771,30 +22506,6 @@
    "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
   },
   {
-   "id": "L-4ly",
-   "source": {
-    "ledger": "4ly",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: the creative director cannot be on Sonnet; it ",
-    "must run on Google's strongest Gemini model, because it ",
-    "checks visually. - **Decided by the lead**: the creative ",
-    "director's runtime model is `gemini-4-carbon` (the ",
-    "strongest Gemini"
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Replaced by 4nb: the director ",
-    "runs Opus"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4lz",
    "source": {
     "ledger": "4lz",
@@ -22885,30 +22596,6 @@
     "packages/domain-connect/tests/site-rule.test.ts"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
-  },
-  {
-   "id": "L-4mc",
-   "source": {
-    "ledger": "4mc",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: approved USD 2.00 more for the council to run ",
-    "our own site again, after the first run gave two concepts ",
-    "with one idea. - **Decided by the lead**: the unit's live ",
-    "cap becomes 4.50 (2.17 spent). The rerun waits for the ",
-    "distinctne"
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): One-off USD 2 raise; 4md lifted ",
-    "the caps"
-   ],
-   "kinds": "all"
   },
   {
    "id": "L-4md",
@@ -23127,45 +22814,6 @@
     "tools/rules-u11.test.mjs",
     "tools/usage-command.test.mjs",
     "tools/usage-command.test.mjs"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4mo",
-   "source": {
-    "ledger": "4mo",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"gemini only role is the creative director.\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): 4nb"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4mp",
-   "source": {
-    "ledger": "4mp",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"and if google neon helps with seo better than sonnet then ",
-    "we can use it there\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): 4nb"
    ],
    "kinds": "all"
   },
@@ -23750,7 +23398,6 @@
     "widget, so people can raise a complaint or something.\""
    ],
    "applies": [
-    "picture",
     "flow",
     "copy"
    ],
@@ -23762,7 +23409,7 @@
     "packages/domain-connect/tests/assisted-mock.test.ts",
     "apps/web/tests/help-assisted.test.ts"
    ],
-   "kinds": "social-content social-campaigns ugc-photo-video"
+   "kinds": "all"
   },
   {
    "id": "L-4nq",
@@ -27227,6 +26874,79 @@
    "evidence": [
     "packages/host-prod/tests/runner-mail.test.ts",
     "tools/no-email-marketing.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4uh",
+   "source": {
+    "ledger": "4uh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"if there are contradicting stuff that we updated them ",
+    "later, then you can remove the old version of it.\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/ledger-current.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4ui",
+   "source": {
+    "ledger": "4ui",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Don't put any cap on anything now. Anything we're doing ",
+    "now here in Claude sessions ... Don't put caps, because in ",
+    "many cases I've realized that an interruption happened ",
+    "because of a cap, and then we repeat the same thing, so we ",
+    "burn the money twice. So instead, you don't put a cap, you ",
+    "monitor how much it costed, and you just logically ",
+    "estimate, is it normal, is it more than what's expected, ",
+    "why, if it's more, what happened.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "remove call-stopping caps on Claude calls; log expected vs ",
+    "actual; flag over-expected with reason"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4uj",
+   "source": {
+    "ledger": "4uj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"our app is purely chat ... what I want people to feel ",
+    "when they use our app, the same way I feel when I talk to ",
+    "you here ... I talk, I share attachment, I get feedback, ",
+    "it's interactive communication ... for social media, you ",
+    "will need to propose to me what is the most suitable ",
+    "workflow.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "owner approves the social chat workflow; then a unit ",
+    "builds it with a journey test"
    ],
    "kinds": "all"
   },
