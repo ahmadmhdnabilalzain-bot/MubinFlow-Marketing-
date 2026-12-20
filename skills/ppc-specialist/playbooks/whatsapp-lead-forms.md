@@ -7,6 +7,16 @@ Verified: 2026-12-14
 The client's funnel runs through WhatsApp, phone or an instant form
 (clinics, home services, property, most UAE small businesses).
 
+## Reply templates: Arabic and dialect
+
+Write the reply templates in formal Modern Standard Arabic (4rh). A
+request for another country's dialect (Egyptian, Levantine, Najdi,
+Moroccan) is declined on UAE only (4fq), whoever asks, the client's
+own manager included: that country's dialect is outside the agency.
+4rh lets a client ask for a dialect only where it is a UAE dialect,
+and it then goes through the Gulf reader's attested-usage check.
+Offer the templates in formal Arabic for UAE readers instead.
+
 ## Inputs
 
 `paid-media-plan`, `copy-deliverable`, `access-checklist` (consent

@@ -657,23 +657,23 @@
   },
   "website/craft": {
    "files": 1653,
-   "bytes": 10868750
+   "bytes": 10869179
   },
   "logo-and-identity/craft": {
    "files": 886,
-   "bytes": 6084855
+   "bytes": 6085879
   },
   "social-content/craft": {
    "files": 1545,
-   "bytes": 10224657
+   "bytes": 10225182
   },
   "seo-geo/craft": {
    "files": 948,
-   "bytes": 6588655
+   "bytes": 6588927
   },
   "social-campaigns/craft": {
    "files": 1628,
-   "bytes": 10800577
+   "bytes": 10801992
   },
   "ugc-photo-video/craft": {
    "files": 1469,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "348c37011ae6bf9b",
+   "085694a55ef574ad",
    "rules",
-   202333
+   202739
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "9672ce92e59f8841",
+     "5383f6eb3ba584e1",
      "order-steps",
      79651
     ]
@@ -19350,9 +19350,9 @@
      "paid-ad-copy.md": [
       "Playbook: paid ad copy with a variant matrix",
       "Verified: 2026-12-06",
-      "03a32e3cadba40fd",
+      "65ef79737b6bb7e6",
       "craft",
-      10691
+      11163
      ],
      "press-and-announcements.md": [
       "Playbook: press releases and announcements",
@@ -22762,9 +22762,9 @@
      "forms-and-lead-flows.md": [
       "Playbook: optimise forms and lead flows",
       "Verified: 2026-12-14 (GOV.UK question-page patt...",
-      "bb75d91f78bb2ff7",
+      "85909c83269bc8fd",
       "craft",
-      7620
+      8049
      ],
      "funnel-analysis.md": [
       "Playbook: analyse a funnel",
@@ -28292,9 +28292,9 @@
      "bilingual-lockup-small.md": [
       "Framework: the bilingual lockup that holds at 8...",
       "Verified: 2026-12-14",
-      "cadd84eb610439c1",
+      "514d508b7988cb64",
       "craft",
-      6375
+      7261
      ],
      "brand-architecture.md": [
       "Framework: master brand and endorsement grammar",
@@ -28411,9 +28411,9 @@
      "rights-and-fonts.md": [
       "Framework: rights, fonts and generated images",
       "Verified: 2026-12-14",
-      "64c8640277e3082d",
+      "4a51f2411ee02b3a",
       "craft",
-      4416
+      4554
      ],
      "stakeholders-and-sponsors.md": [
       "Framework: stakeholders, sponsors and the one a...",
@@ -35642,9 +35642,9 @@
      "small-budget.md": [
       "Playbook: a very small monthly budget",
       "Verified: 2026-12-14",
-      "38c9f02d8683445d",
+      "c35e4ab2d4e9de73",
       "craft",
-      4978
+      5414
      ],
      "snapchat-campaign-build.md": [
       "Playbook: Snapchat campaign build, setting by s...",
@@ -35705,9 +35705,9 @@
      "whatsapp-lead-forms.md": [
       "Playbook: click-to-WhatsApp and lead-form campa...",
       "Verified: 2026-12-14",
-      "14a74f1d521df9c3",
+      "94a2f2bb99b31bce",
       "craft",
-      5335
+      5842
      ]
     },
     "sources.md": [
@@ -37605,9 +37605,9 @@
      "kpis-share-of-search.md": [
       "Framework: KPIs and share of search",
       "Verified: 2026-12-14.",
-      "964c7b8a983c0adb",
+      "368b8ce8dcb5241d",
       "craft",
-      6876
+      7148
      ],
      "link-quality-spam.md": [
       "Framework: link quality and the spam policies",
@@ -39312,9 +39312,9 @@
      "creator-collaboration.md": [
       "Playbook: creator and influencer collaboration",
       "A campaign needs reach or trust beyond the clie...",
-      "c9ebad5ba46a33aa",
+      "4e6e1057e7738ee0",
       "craft",
-      6245
+      6291
      ],
      "crisis.md": [
       "Playbook: negative feedback and social crisis",
@@ -39508,9 +39508,9 @@
      "scheduling-service.md": [
       "Playbook: scheduling and publishing (part of th...",
       "The agency schedules and publishes each signed-...",
-      "9a6e51de3d38a6a7",
+      "022a971ca2b1a983",
       "craft",
-      7329
+      7808
      ],
      "signoff-workflow.md": [
       "Playbook: sign-off, client approval and release...",

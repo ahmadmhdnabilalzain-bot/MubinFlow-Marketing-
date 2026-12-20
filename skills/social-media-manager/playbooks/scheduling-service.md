@@ -43,6 +43,10 @@ service" and the first draft was seen.
 3. Set the posting times (peak-time method below). Done when every
    slot has a day, a time in Gulf Standard Time (UTC plus 4), a
    platform and its reason: "starting hours" or "own best hours".
+   For Instagram, read `content_publishing_limit` for the live
+   publishing limit before the first slot, and plan under it. Re-read
+   the platform page of each limit on the day you plan, because the
+   printed figure can change ([api limits](../frameworks/api-limits.md)).
 4. Queue each piece with its caption, tags, link, alt text and
    disclosures ([pre-publish](../checklists/pre-publish.md)), and a
    story version of the same piece ([stories](stories.md)). Done when
@@ -54,6 +58,9 @@ service" and the first draft was seen.
    except for a regulated client, whose month a person releases.
 6. At each slot open the live post within 30 minutes: media, caption,
    link, comments on. Done when the check passes; fix by editing.
+   For the first live post of a run, also check its time against the
+   zone the queue tool reports: it must read Gulf Standard Time
+   (`Asia/Dubai`); on any other zone, stop the queue and fix it first.
 7. Log each post in `publishing-log` within one working day, with the
    queue tool's status, not only the "accepted" reply.
 8. Monthly check, posted against planned (below). Done when the

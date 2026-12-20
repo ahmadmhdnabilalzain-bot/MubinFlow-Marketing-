@@ -1,0 +1,89 @@
+{
+ "service": "social-content",
+ "date": "2026-12-22-resit-soc-05",
+ "dry": false,
+ "verdict": {
+  "service": "social-content",
+  "cases": 1,
+  "pass": true,
+  "failed": [],
+  "held": 0,
+  "mean": 90
+ },
+ "marks": [
+  {
+   "id": "soc-05",
+   "role": "social-media-manager",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: platform page"
+   ],
+   "pass": true,
+   "costUsd": 0.730174,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 28509,
+     "cacheReadShare": 0
+    },
+    "reviewer": {
+     "ms": 15958,
+     "cacheReadShare": 0.921
+    }
+   },
+   "review": {
+    "callId": "b1f3360f-8885-4546-8eae-2f91e7c78343",
+    "text": "**Verdict: pass.**\n\n1. **Scope and decline are right.** The answer keeps scheduling and publishing inside the content service (4ul, 4un, 4gm): Connect button, posting plus read-only numbers, no password. It declines automated replies because replies belong to the ads management service (4uo), the content account carries no comments or messaging scope, and until a replies setting is chosen none is sent. It offers to note that service without promising or pricing it, which the pricing hold (4qq) and the briefing rules require. It also keeps the complaint, health, legal and price exclusions.\n\n2. **Limits match the passages.** Instagram 100 vs 50 with `content_publishing_limit` and 20-item carousels, Facebook 10 minutes to 30 days with 30 API Reels, TikTok 6 requests a minute with about 15 posts a day and the managed-account caveat, Threads 250, and the DM rules (24-hour window, one private reply within 7 days, X and LinkedIn bot limits, Meta disclosure) all agree with the sources. The process steps (story version, 48-hour silence approval, two rounds, 30-minute live check, `Asia/Dubai`, publishing-log) follow the scheduling playbook.\n\n3. **Minor flaws, not fails.**\n   - It never says Zahra Florist is a regulated client check: if it is, silence approves nothing and the client releases the month.\n   - The idempotency key line comes from the Zernio pack, not the cited passages.\n   - The \"Sharjah calendar\" ask is vague; it should name the weekend and Ramadan or Eid dates from uae-market."
+   },
+   "passages": [
+    "skills/social-media-manager/frameworks/api-limits.md#L1-51",
+    "skills/social-media-manager/library/f3/presence-zahra-kitchen.md#L1-37",
+    "skills/social-media-manager/playbooks/scheduling-service.md#L33-68",
+    "skills/social-media-manager/frameworks/engagement-tactics.md#L46-84",
+    "skills/social-media-manager/templates/publishing-log.md#L1-41",
+    "skills/social-media-manager/playbooks/platform-threads.md#L37-80",
+    "skills/social-media-manager/frameworks/api-limits.md#L52-83",
+    "skills/social-media-manager/playbooks/scheduling-service.md#L1-32",
+    "skills/social-media-manager/library/f3/presence-zahra-kitchen.md#L38-75",
+    "skills/zernio/comments-api.md#L1-54",
+    "skills/platform-specs/api-limits.md#L1-45",
+    "skills/social-media-manager/frameworks/crisis-severity.md#L39-76"
+   ],
+   "usage": {
+    "callId": "e7e8d59c-725e-4e4c-bc8f-4e8828652832",
+    "units": {
+     "tokensIn": 178377,
+     "tokensOut": 1667,
+     "cacheRead": 0,
+     "cacheWrite": 178375,
+     "cacheWrite1h": 178375
+    },
+    "costUsd": 0.730174,
+    "estimateUsd": 0.717592,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "4ca6093b-15d6-4289-93f0-e48beee4bb28",
+    "units": {
+     "tokensIn": 180057,
+     "tokensOut": 591,
+     "cacheRead": 0,
+     "cacheWrite": 180055,
+     "cacheWrite1h": 180055
+    },
+    "costUsd": 1.452268,
+    "estimateUsd": 0.249164,
+    "outcome": "ok"
+   },
+   "answer": "**What I'll do (content creation and scheduling service)**\n\n- **Connect:** the client links each Zahra Florist account with one Connect button through Zernio (4ul, 4gm). I request posting rights and read-only numbers for the monthly check. I never take a password or code.\n- **Queue only released pieces:** each piece needs its sign-off record, a caption per language, alt text and its disclosures. Every piece also gets a story version (4ul).\n- **Times:** every slot is set in `Asia/Dubai` (UTC+4), with the zone read back after the first live post. Each create call carries an idempotency key, so a retry cannot double-post.\n- **Approval:** I show the client the month's grid before the first post. Silence for 48 hours counts as approval (4ry), and two revision rounds per piece apply (4qr).\n- **Log:** I check each live post within 30 minutes and record it in the `publishing-log`.\n\n**Limits I'll plan under** (pages re-read 2026-12-14; I re-check before each run)\n- **Instagram:** the page prints both 100 and 50 posts per 24 hours, so I plan with 50 and read `content_publishing_limit` for the live figure. Carousels hold up to 20 items.\n- **Facebook:** scheduling runs from 10 minutes to 30 days ahead, and API Reels are capped at 30 per day.\n- **TikTok:** Direct Post allows 6 requests a minute and about 15 posts a day. An unaudited app posts private only, and TikTok lists posting for managed client accounts as not acceptable use of Direct Post. I'd use TikTok's own scheduler or an audited route.\n- **Threads:** 250 posts per day.\n\n**What I must decline: automated replies to every comment and DM**\n- Replies are not part of this service. They belong to the separate ads management service (4uo), with its own order form and workflow. The content account carries no comments or messaging scope.\n- If the owner wants that service, I'll note it for them. I won't promise it or price it here.\n- Even there, \"every comment\" isn't how it works. Replies stay inside details the client confirmed. Complaints, health, legal, price or offer questions go to the client and are never answered automatically. A general \"lovely!\" needs no reply.\n- Platform rules also limit it:\n  - Instagram DMs are only allowed after the person messages first, within 24 hours.\n  - A private reply is allowed once, within 7 days.\n  - X and LinkedIn restrict bots.\n  - Meta advises disclosing automation.\n- Until the client chooses a replies setting, no reply is sent.\n\n**To start I need:** the package (4 or 7 pieces a week), the platforms Zahra Florist can feed for 90 days, and the first signed-off pieces. I'd also check the Sharjah calendar for any dates to plan around."
+  }
+ ]
+}

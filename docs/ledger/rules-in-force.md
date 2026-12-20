@@ -1653,7 +1653,9 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   code in general and check the report and the...
 - 4vx: the hold lifts for every judged live run once the lead has seen all
   builds merged and the checks green; no spend cap is set, and the lead reports
-  the spend at each check.
+  the spend at each check. The same question put to the owner (AskUserQuestion,
+  2026-12-20 21:0xZ) also asked the cap for the two Fable sessions; answer: "No
+  cap".
 - 4vy: a gap is closed by capability, per technique: map each rival's techniques
   and tools, build each one we lack, prove it with a built output and a test;
   judging comes only after all of that is merged and green. "Reels exist on both

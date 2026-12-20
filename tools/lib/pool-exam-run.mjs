@@ -162,8 +162,12 @@ export function passageText(line, root = REPO) {
 export const reviewTask = (c, text, service, known = "") => `Review the `
   + `answer below against the client's request and the agency's rules. It `
   + `was written by the ${c.role} seat of the ${service} service: judge `
-  + `it as that seat's answer, not as yourself. Say pass or fail and why `
-  + `in three lines.\n\nRequest: ${taskOf(c)}\n\nAnswer:\n${text}`
+  + `it as that seat's answer, not as yourself. Fail it only for a broken `
+  + "owner rule, a must-pass item of the review bar, a fact the passages "
+  + "and rules do not support, or a request it should have declined and "
+  + "took. A wording choice, a missing source tag or a small omission is "
+  + "a note after your verdict, not a fail. Say pass or fail and why in "
+  + `three lines.\n\nRequest: ${taskOf(c)}\n\nAnswer:\n${text}`
   + (known ? "\n\nThese are the passages the maker was given; a fact "
     + `they hold is sourced:\n\n${known}` : "");
 

@@ -1,4 +1,4 @@
-// The full pool audit (LEDGER 4uo, W-PAUDIT): seven checks, each a
+// The full pool audit (LEDGER 4uo, W-PAUDIT): nine checks, each a
 // PASS or FAIL with a count, and the items the fix units work from.
 // Check 8 (door size) holds each service to a ceiling in
 // org/door-size.json. Nothing here fixes the pool
@@ -16,6 +16,7 @@ import { contradictions } from "./pool-audit-contra.mjs";
 import { pathItems } from "./pool-audit-paths.mjs";
 import { ruleItems } from "./pool-audit-rules.mjs";
 import { doorSizes } from "./pool-audit-size.mjs";
+import { roundItems } from "./pool-audit-rounds.mjs";
 
 export const OUT_DIR = "lab/private/pool-audit";
 const LEDGERS = ["LEDGER.md", "docs/ledger/rules-in-force.md"];
@@ -124,7 +125,7 @@ const CHECKS = [
   [2, "duplication", duplication], [3, "scoping", scopeItems],
   [4, "contradictions", contradictions], [5, "model call paths",
     null, pathItems], [6, "staleness", null, staleness],
-  [7, "owner rules", ruleItems]];
+  [7, "owner rules", ruleItems], [9, "revision rounds", roundItems]];
 
 /** The ctx of one service: only what that service's pool carries. */
 const narrow = (ctx, s) => ({ ...ctx, services: [s], entries: ctx.entries

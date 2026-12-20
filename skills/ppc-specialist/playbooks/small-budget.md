@@ -16,6 +16,15 @@ results a month; AED 625 at AED 2.60 a click buys about 240 clicks, which
 is no data on any one platform. Say it in plain words: "four small bets
 teach you nothing; one real bet teaches you something."
 
+## The plan's first lines
+
+Open the plan with the verdict line: enough budget, tight, or short,
+and what follows (the paid-media-plan template). Write the day-30
+rules before launch, from the client's own figures (section 7). Use
+only the service area, hours and thresholds the client gave; ask for
+what is missing. The areas and figures in the Rakan example are his
+and are never borrowed for another client.
+
 ## 2. Spend and reserve
 
 Spend the lesser of two numbers: about 90% of the budget, and the
@@ -25,9 +34,10 @@ release.
 
 ## 3. Build
 
-Search only. Location: radius around the service area (Ajman and Umm Al Quwain),
-not whole emirates. Arabic and English as two ad groups. Phrase and exact match;
-negatives from day one. A call asset set to the owner's answering hours (9 to 6)
+Search only. Location: radius around the client's own service area
+(Rakan's was Ajman and Umm Al Quwain), not whole emirates. Arabic and
+English as two ad groups. Phrase and exact match; negatives from day
+one. A call asset set to the owner's answering hours (9 to 6)
 and a WhatsApp click, both counted as conversions. Never Performance Max, Smart
 campaigns or Advantage+ at this size: "AED 100 a day" is the whole budget, and
 automation with no history learns from your first waste.

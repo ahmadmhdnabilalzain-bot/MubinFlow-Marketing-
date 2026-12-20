@@ -7,6 +7,16 @@ Verified: 2026-12-06
 A `creative-brief` or `paid-media-plan` asks for ad text for search,
 social or video placements.
 
+## Before the copy leaves you
+
+- Write from the Ambition first (LEDGER 4rb): the headline and the
+  first line of the primary text carry the client's big Ambition for
+  the product, before any offer, price or cost line.
+- Every Arabic line goes out with its English gloss and its Arabic
+  gate record (4me), in formal Modern Standard Arabic (4rh). A line
+  with no gloss or no record is not handed off.
+- Never invent a price or a discount: pricing is parked (4qq, 4qy).
+
 ## Inputs
 
 `creative-brief`, `creative-direction`, `paid-media-plan`
