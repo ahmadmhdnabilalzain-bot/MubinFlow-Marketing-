@@ -1,0 +1,8 @@
+{
+ "note": [
+  "Every file that entered the knowledge pool after its baseline:",
+  "where, when, and the audit counts before and after (LEDGER 4uv).",
+  "Written by node tools/pool.mjs ingest."
+ ],
+ "ingests": []
+}

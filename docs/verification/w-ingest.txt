@@ -1,0 +1,86 @@
+W-INGEST live proof (LEDGER 4kg), 2026-12-20, real repo, built pool
+note file: two lines, a test note placed then removed with its record
+
+== 1. dry run (changes nothing)
+git changes before: 15
+$ node tools/pool.mjs ingest ingest-test-note.md --service website --segment craft --dry-run
+cache: website prefix changes at byte 395904 (396576 -> 396576 bytes)
+cache: logo-and-identity prefix changes at byte 414227 (414625 -> 414625 bytes)
+served: logo-and-identity, website
+cache kept for: social-content, seo-geo, social-campaigns, ugc-photo-video
+dry run: accepted: docs/references/website/ingest-test-note.md -> website/craft
+audit before: {"1":0,"2":6,"3":2579,"4":1982,"5":0,"6":0,"7":2107}
+audit after:  {"1":0,"2":6,"3":2579,"4":1982,"5":0,"6":0,"7":2107}
+
+== 2. real ingest
+$ node tools/pool.mjs ingest ingest-test-note.md --service website --segment craft
+cache: website prefix changes at byte 395904 (396576 -> 396576 bytes)
+cache: logo-and-identity prefix changes at byte 414227 (414625 -> 414625 bytes)
+served: logo-and-identity, website
+cache kept for: social-content, seo-geo, social-campaigns, ugc-photo-video
+accepted: docs/references/website/ingest-test-note.md -> website/craft
+audit before: {"1":0,"2":6,"3":2579,"4":1982,"5":0,"6":0,"7":2107}
+audit after:  {"1":0,"2":6,"3":2579,"4":1982,"5":0,"6":0,"7":2107}
+recorded in org/pool-ingests.json
+
+== 3. the record
+{"file": "docs/references/website/ingest-test-note.md", "sha": "f73d1c93385300ff", "service": "website", "segment": "craft", "date": "2026-12-20", "before": {"1": 0, "2": 6, "3": 2579, "4": 1982, "5": 0, "6": 0, "7": 2107}, "after": {"1": 0, "2": 6, "3": 2579, "4": 1982, "5": 0, "6": 0, "7": 2107}, "prefixChanged": ["website", "logo-and-identity"]}
+
+== 4. the check on the real repo (baseline written to a clean pool)
+$ node tools/pool.mjs ingest-check   (no baseline yet)
+no baseline: nothing to check
+$ node tools/pool.mjs baseline
+wrote org/pool-baseline.json: 6454 source files
+baseline lines over 80: 1
+$ node tools/pool.mjs ingest-check
+pool ingests: every source is at the baseline or ingested
+-- the note put in by hand (a file added outside an ingest)
+docs/references/website/ingest-test-note.md: added outside an ingest
+1 pool file(s) changed outside an ingest: node tools/pool.mjs ingest <file> --service ... 
+exit: 1
+-- the same note through the ingest
+cache: website prefix changes at byte 395904 (396576 -> 396576 bytes)
+cache: logo-and-identity prefix changes at byte 414227 (414625 -> 414625 bytes)
+served: logo-and-identity, website
+cache kept for: social-content, seo-geo, social-campaigns, ugc-photo-video
+accepted: docs/references/website/ingest-test-note.md -> website/craft
+audit before: {"1":0,"2":6,"3":2579,"4":1982,"5":0,"6":0,"7":2107}
+audit after:  {"1":0,"2":6,"3":2579,"4":1982,"5":0,"6":0,"7":2107}
+recorded in org/pool-ingests.json
+$ node tools/pool.mjs ingest-check
+pool ingests: every source is at the baseline or ingested
+-- the note then edited by hand
+docs/references/website/ingest-test-note.md: changed outside an ingest
+1 pool file(s) changed outside an ingest: node tools/pool.mjs ingest <file> --service ... 
+exit: 1
+
+== 5. cleanup: the note, its record and the test baseline removed
+$ node tools/build-pool.mjs --check
+knowledge pool is current
+$ node tools/pool.mjs ingest-check
+no baseline: nothing to check
+(the baseline itself is the lead's to write once the pool is green)
+
+== 6. a refused ingest on the real repo (planted conflict)
+$ node tools/pool.mjs ingest refuse-note.md --service website --segment craft
+check 3 scoping (website): 461 -> 462
+  new: docs/references/website/refuse-note.md:3 [website] replies to comments and DMs (4uo: the ads service only): Our team will reply to comments and
+cache: website prefix changes at byte 395904 (396576 -> 396576 bytes)
+cache: logo-and-identity prefix changes at byte 414227 (414625 -> 414625 bytes)
+served: logo-and-identity, website
+cache kept for: social-content, seo-geo, social-campaigns, ugc-photo-video
+REFUSED and rolled back: docs/references/website/refuse-note.md -> website/craft
+audit before: {"1":0,"2":6,"3":2579,"4":1982,"5":0,"6":0,"7":2107}
+audit after:  {"1":0,"2":6,"3":2580,"4":1982,"5":0,"6":0,"7":2107}
+exit: 1
+$ node tools/build-pool.mjs --check
+knowledge pool is current
+0
+
+== 7. notes
+- the first real baseline had one line over 80 characters (a long file
+  name); the writer now breaks such a line after the colon (test added).
+- node --test tools/pool-ingest.test.mjs: 12 pass, 0 fail.
+- 452 pool, map, door and ledger tests: 447 pass; the 5 failures
+  (pool-map-3b "5:", rules-register, rules-register-sweep) fail the same
+  on the base commit 71732d4be, so they are not from this unit.
