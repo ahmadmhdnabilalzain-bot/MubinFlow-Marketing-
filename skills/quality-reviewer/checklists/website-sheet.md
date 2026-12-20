@@ -57,7 +57,8 @@ overflow or clipped text at any of the eight widths goes under line 10.
 ## Totals
 
 - Gates passed: ___ of 5 (all five, or no score).
-- Scored lines: ___ Mean: ___ (pass line 3.0, no line under 2).
+- Scored lines: ___ Mean: ___ (pass line:
+  `skills/creative-director/checklists/review-bar.md`).
 - Lines 1, 2, 3 each 3 or more: yes / no.
 - Lines 7, 8, 9, 10 each 3 or more: yes / no.
 - Stops hit (list each): ___

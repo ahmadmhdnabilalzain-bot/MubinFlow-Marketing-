@@ -6,7 +6,8 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingAssetLines, marketingBuildZip, marketingDeliverZip,
-  marketingLicenceMissing, marketingRecordAsset, marketingRecordHosting,
+  marketingFontTextsMissing, marketingLicenceMissing, marketingRecordAsset,
+  marketingRecordHosting,
   MARKETING_REPORT_PATHS,
 } from "../../src/marketing";
 import {
@@ -144,5 +145,43 @@ describe("WU-6: licence lines come from asset records", () => {
       const got = await marketingAssetLines(w.store, C, w.job, SITE,
         RIGHTS);
       expect(got.problems).toEqual(["assets/logo.svg: no asset record"]);
+    });
+});
+
+describe("WU-6: the OFL text travels with our fonts", () => {
+  const FONT_SITE = [...SITE.filter((f) => f.path !== "assets/logo.svg"),
+    { path: "assets/fonts/Inter-Regular.woff2", bytes: Buffer.from("f") },
+    { path: "assets/fonts/Inter-Bold.woff2", bytes: Buffer.from("g") }];
+  const fonts = (w: W) => Promise.all(FONT_SITE.filter((f) =>
+    f.path.endsWith(".woff2")).map((f) => marketingRecordAsset(w.store, {
+    client: C, jobNumber: w.job, path: f.path, origin: "our-font",
+    font: "Inter", at: w.now() })));
+  it("the zip holds the licence text beside the fonts, once for a "
+    + "folder, and it is the licence file of the repository", async () => {
+    const { d, kept, w } = await send(reportsFor(), { assets: false,
+      files: FONT_SITE, before: fonts });
+    expect(why(d)).toBe("");
+    const zip = readZip(kept.get(`${w.job}-v1.zip`) as Buffer);
+    const names = [...zip.keys()].filter((k) => k.endsWith("-OFL.txt"));
+    expect(names).toEqual(["assets/fonts/Inter-OFL.txt"]);
+    expect(zip.get(names[0] as string)).toBe(RIGHTS.fontText("Inter"));
+    expect(zip.get("reports/LICENCE.txt")).toContain("SIL Open Font");
+  });
+  it("planted: a font whose licence text is missing refuses the "
+    + "delivery", async () => {
+    const no = { ...RIGHTS, fontText: () => null };
+    const { d } = await send(reportsFor(), { assets: false,
+      files: FONT_SITE, before: fonts, rights: no });
+    expect(why(d)).toContain("asset-unrecorded");
+    expect(why(d)).toContain("font Inter has no licence file");
+  });
+  it("planted: a zip with a font and no text beside it is refused",
+    () => {
+      expect(marketingFontTextsMissing(["assets/fonts/a.woff2",
+        "assets/b/Inter-OFL.txt"], ["assets/fonts/a.woff2"]))
+        .toEqual(["assets/fonts/a.woff2"]);
+      expect(marketingFontTextsMissing(["assets/fonts/a.woff2",
+        "assets/fonts/Inter-OFL.txt"], ["assets/fonts/a.woff2"]))
+        .toEqual([]);
     });
 });

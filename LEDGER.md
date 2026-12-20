@@ -8427,3 +8427,8 @@ The owner's words are in
   placed the order (confirmations, sign-off links, delivery, support
   replies). Which mailbox sends it is the owner's existing one; the
   lead's Mailgun recommendation is withdrawn.
+- **4ug** (2026-12-20) Owner, on the sending mailbox: "It's a Microsoft
+  email ... I can link it to you later." Rule: the order service mail
+  of 4uf is sent from the owner's existing Microsoft mailbox, linked
+  by the owner himself later; its address is never written in the
+  repository. Until it is linked, mail stays queued in the outbox.

@@ -35,11 +35,8 @@ current entry kit before any entry.
   site). The judging criteria page was not readable; criteria are
   [unverified]. Open the current brief for the category before use.
 - **Dubai Lynx** (regional creative festival, since 2007) [S74]: the
-  nearest regional yardstick for MENA work; its 2026 ceremony was on 8
+  nearest yardstick for UAE work; its 2026 ceremony was on 8
   October 2026. Categories and criteria not read [unverified].
-- **IPA Effectiveness Awards** (UK effectiveness papers) [S75]: the
-  source of the long-and-short evidence this pack uses
-  ([long and short](long-and-short.md)); entry rules not read.
 
 Use the bodies' language for the questions below, not for a promise.
 
@@ -71,17 +68,6 @@ anyone [S92] [S93] [S94].
   the turn is the contrast between ages. Reported views and shifts
   (tens of millions of views; a 1.4 point share gain) are agency
   claims and sources disagree on dates.
-- **MENA Effie.** A post (undated) credits a biscuit and a chocolate
-  brand with 42M+ views, a 60% rise in family appeal and a 33% sales
-  uplift in Ramadan; not split by brand, method not shown.
-- **Pattern across the documented work:** one mechanism (a contrast, a
-  ritual, a rule, a calendar) a viewer retells in a sentence, tied to
-  the product or the occasion. Use it as the hero test's second test
-  ([hero story](ownable-idea-and-hero-story.md)).
-- **Not found:** story descriptions for two other Grands Prix cases.
-  Watch the work before citing any of these. Arabic copy from these
-  cases is not quoted here (attested-usage check, 4cx).
-
 ## The three standards as questions you ask of a piece
 
 Ask in this order; stop at the first "no" and fix it.
@@ -201,16 +187,15 @@ client name is used. No award is claimed anywhere.
 ## Choosing
 
 - Dubai Lynx: fits regional creative work and a UAE client with a local
-  case; the nearest yardstick for MENA [S74]. Near alternative, Cannes:
+  case; the nearest yardstick for UAE work [S74]. Near alternative, Cannes:
   why not first, its bar and fees need a case already proven in market.
-- Effie (and MENA Effie): fits work with a measured result; judging is
+- Effie: fits work with a measured result; judging is
   weighted to results and a category can have no winner [S71]. Not for
   a new idea with no result yet.
 - Cannes Lions: fits an idea with craft and a published integrity
   record; read the entry kit and Integrity Standards first [S72].
 - D&AD Pencils: fits craft disciplines (animation, sound, photography)
   [S73]; criteria unread here, so open the brief of the year.
-- IPA Effectiveness: fits a long-run effectiveness paper [S75].
 - No entry: fits a client who forbids it or work with no documented
   result; hold the standard anyway.
 

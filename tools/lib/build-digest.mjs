@@ -60,8 +60,7 @@ const POINTS = [
   + ' manager, reason `outside-policy`, not urgent.',
   'Only the account manager speaks to the client. One client\'s facts'
   + ' never appear in another client\'s work (section 11).',
-  'Write British spelling. Never claim compliance, certification or'
-  + ' regulator acceptance. Never promise a result, an uplift or a rank.'
+  'Write British spelling. Never promise a result, an uplift or a rank.'
   + ' Say what is not known and how it will be found (section 12).',
   'Right first time: check every need of an asset is confirmed before'
   + ' a paid call, and name the cause of a second attempt (section 17).',
@@ -108,15 +107,11 @@ export function coreLines() {
 
 // The rules that never bend, as short as they can be said.
 const HARD = [
-  'No claim of compliance, certification or regulator acceptance. Never'
-  + ' promise a result, an uplift or a rank. British spelling.',
-  'UAE only: no other country\'s law, calendar, regulator, market or'
-  + ' dialect. Work for another country is outside scope.',
-  'No people in the loop; nothing goes to the owner. Outward acts need a'
-  + ' signed, released document.',
-  'Prices are fixed by the price sheet; never show VAT; ad spend is the'
-  + ' client\'s own budget and never in the fees.',
-  'On the agency\'s own site and its copy, say "smart", never "AI".',
+  'No claim of compliance, certification or regulator acceptance.',
+  'UAE only: no other country\'s law, calendar, regulator, market, dialect,'
+    + ' award or standard (4fq). UAE residents of every nationality are'
+    + ' audiences. Use +971, AED and a Monday week start.',
+  'Outward acts need a signed, released document.',
 ];
 
 /** The hard rules of the prompt (bans and limits). */

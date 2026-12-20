@@ -2116,5 +2116,16 @@
    "tools/no-email-marketing.test.mjs"
   ],
   "why": "no email marketing; only order service mail is sent"
+ },
+ {
+  "id": "4ug",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/host-prod/tests/runner-mail.test.ts",
+   "tools/no-email-marketing.test.mjs"
+  ],
+  "why": "service mail from the owner's Microsoft mailbox, linked later",
+  "note": "queued and reported until MICROSOFT_MAIL_LINKED; no address held"
  }
 ]

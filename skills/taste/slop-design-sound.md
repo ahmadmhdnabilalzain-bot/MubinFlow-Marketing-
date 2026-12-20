@@ -1,5 +1,8 @@
 # Design and sound slop
 
+The owner's list is in `docs/standards/ui-bans-2.md`, part C; this
+file keeps the method. A yes on any item fails the piece (4se).
+
 ## Design
 
 - Tell: default purple, blue-cyan or rainbow gradients on buttons

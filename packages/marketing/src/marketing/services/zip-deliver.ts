@@ -21,8 +21,8 @@ import {
   marketingAssetLines, type AssetRightsContext,
 } from "./asset-rights";
 import {
-  marketingReportFiles, marketingReportProblems, marketingReportsMissing,
-  type ZipReports,
+  marketingFontTextsMissing, marketingReportFiles, marketingReportProblems,
+  marketingReportsMissing, type ZipReports,
 } from "./zip-reports";
 import { marketingZip, type ZipEntry } from "./zip-write";
 import { marketingDeliveryText, marketingZipReadme }
@@ -102,7 +102,8 @@ export async function marketingDeliverZip(env: MarketingJobEnv,
     return marketingRefuse("asset-unrecorded", "an asset has no usable "
       + `record, so no licence line: ${got.problems.join("; ")}`);
   }
-  const reports: ZipReports = { licences: got.lines, ...i.reports };
+  const reports: ZipReports = { licences: got.lines, ...i.reports,
+    licenceTexts: got.texts };
   const bad = marketingReportProblems(i.files, reports);
   if (bad.length) {
     return marketingRefuse("reports-missing", "the zip is not sent "
@@ -115,6 +116,11 @@ export async function marketingDeliverZip(env: MarketingJobEnv,
   if (lacks.length) {
     return marketingRefuse("guide-missing", "the zip lacks the set-up "
       + `guide pages: ${lacks.join(", ")}`);
+  }
+  const noText = marketingFontTextsMissing(paths, got.fonts);
+  if (noText.length) {
+    return marketingRefuse("licence-text-missing", "a font ships with "
+      + `no licence text beside it: ${noText.join(", ")}`);
   }
   const noReport = marketingReportsMissing(paths);
   if (noReport.length) {

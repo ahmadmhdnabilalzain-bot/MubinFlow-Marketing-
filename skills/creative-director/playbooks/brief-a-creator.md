@@ -131,7 +131,7 @@ or the client's own account). It adds to the steps above.
 
 ## Synthetic "creator" film
 
-A film where an AI-made person plays the creator, a spokesperson or a
+A film where an smart-made person plays the creator, a spokesperson or a
 customer is allowed only inside the compliance rules; read
 `ai-generated-content.md` and `people-consent-in-media.md` first.
 
@@ -145,7 +145,7 @@ customer is allowed only inside the compliance rules; read
   character. [judgment]
 - A synthetic presenter that is plainly a character (animated, stylised
   mascot) is a brand asset, not a creator: brief it as animation
-  ([AI assets](../frameworks/ai-asset-direction.md)).
+  ([smart assets](../frameworks/ai-asset-direction.md)).
 - The permit applies to a natural person; a synthetic spokesperson
   fronting an account run by a person is a question for the client
   to put to the regulator. Stop and ask the client.

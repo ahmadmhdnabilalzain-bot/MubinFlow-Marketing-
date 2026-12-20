@@ -61,9 +61,9 @@ no reason.
 proof it is genuine and typical misleads [judgment]. Replace with a
 labelled typical result and the sector's own rule.
 
-**AI faces as real customers.** A generated person shown as a satisfied
+**smart faces as real customers.** A generated person shown as a satisfied
 customer or a doctor. Replace with real, consented people or an openly
-illustrated character; see [AI assets](ai-asset-direction.md).
+illustrated character; see [smart assets](ai-asset-direction.md).
 
 **Undisclosed paid voices.** An investor, owner or paid creator shown
 in a quote as if neutral. Such an ad misleads when the link is not
@@ -123,7 +123,7 @@ The "breach platform terms" lines above rested on judgment. Read today:
   it also bars services that artificially inflate traffic
   [S13411]. That covers fake scarcity and bought views.
 - Not found on those pages: a rule on engagement pods by name, on
-  before and after photographs in general, or on AI faces. Those rows
+  before and after photographs in general, or on smart faces. Those rows
   stay [judgment]; read the sector policy page when the client sits in
   health or beauty.
 
