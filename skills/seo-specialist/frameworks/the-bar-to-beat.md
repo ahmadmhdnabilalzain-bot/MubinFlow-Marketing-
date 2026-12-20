@@ -18,5 +18,6 @@ digitalgravity.ae, seotechexperts.ae and mutant.ae.
 4. Think as a senior, never as a beginner (4nt): reject plain lists,
    default layouts and generic advice before hand-off. Never copy a
    rival's layout, wording or method as a template (4mt).
-5. Rival rows for monthly plans, domains, hosting, templates and other
-   markets are declined by the owner, not gaps (4nr, 4rz, 4tj, 4fq).
+5. Rival rows for domains, hosting, templates and other markets are
+   declined by the owner, not gaps; so are rows for a per-month plan
+   (4nr, 4rz, 4tj, 4fq).

@@ -75,9 +75,9 @@ Each step needs the one before it signed off. Nothing starts early.
    five are shown they are judged blind beside the owner's own five and
    must not be beaten (`tools/concept-bench.mjs`), and beside the floor
    references (4mw). Reviewer: marketing-strategist. Sign-off:
-   creative-director. No third set (4rq): if the client likes none, one
-   more set of five is made and is not a revision round; after it the
-   chat agent asks for feedback and adjusts one concept. On our own
+   creative-director. No third set (4rq): if the client likes none, a
+   second set of five is made, is not a revision round and is the last;
+   then the chat agent asks for feedback and adjusts one concept. On our own
    site the five are shown to the owner with a recorded go (4ld).
 3. **Concept pictures** (LEDGER 4kp, 4qf, 4qj). No picture call before
    five concepts are approved. The generation-specialist, who makes
@@ -242,8 +242,8 @@ in USD, and the number of findings a reviewer raised (0 for a maker).
 - Showing the client, for approval, anything but the five concept
   pictures; the set, the motion and the build are the creative
   director's to approve.
-- Making a concept before the order is paid (4re), or a third set of
-  concepts (4rq).
+- Making a concept before the order is paid (4re), or going past the
+  second set (4rq).
 - Counting a correction of the client's phone, address or hours as a
   revision round (4rl), or letting silence approve a website (4rm).
 - Quoting or hinting at a price, or adding a VAT line (4qq, 4ru).

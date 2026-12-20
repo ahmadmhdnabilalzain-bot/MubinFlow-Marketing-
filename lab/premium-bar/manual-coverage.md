@@ -43,7 +43,7 @@ G32 | master-guide-2.md | Seamless page transitions
 G33 | master-guide-2.md | Interactive lerp cursor
 G34 | master-guide-2.md | Magnetic controls
 G35 | master-guide-2.md | Audio: Web Audio, muted by default
-G36 | master-guide-2.md | Intentional preloader
+G36 | master-guide-2.md | No preloader curtain
 G37 | master-guide-2.md | Visual pacing
 G38 | master-guide-2.md | The 60 fps GPU budget
 G39 | master-guide-2.md | Mobile gets lighter work

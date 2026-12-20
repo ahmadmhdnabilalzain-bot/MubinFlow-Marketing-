@@ -198,8 +198,6 @@ const LEGACY = {
   'skills/marketing-strategist/uae.md': 1, 'skills/ppc-specialist/SKILL.md': 2,
   'skills/trend-analyst/SKILL.md': 2, 'skills/uae-market/SKILL.md': 6,
   'skills/uae-market/scope.md': 1,
-  'skills/web-developer/library/floor/construction.md': 1,
-  'skills/web-developer/playbooks/domains-dns-hosting.md': 1,
 };
 export function countryGrowth(counts, legacy) {
   return Object.entries(counts).filter(([f, n]) => n > (legacy[f] ?? 0))

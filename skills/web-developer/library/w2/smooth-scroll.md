@@ -13,6 +13,9 @@ Verified: 2026-12-20.
 
 ## What we do instead
 
+Default: native scroll, read and followed. Depart when: never to a
+scroll takeover; a scene that needs eased motion smooths its own number.
+
 - Read the position: `scrollY` over `scrollHeight - innerHeight` gives
   progress 0..1 on a `scroll` listener (passive) or once per frame in
   the render loop. Position, sticky, anchors, find-in-page and the
@@ -71,6 +74,8 @@ Name why this choice fits the brief; no technique here is a default
 (LEDGER 4gx).
 
 ## Failure modes
+
+Trap: a smoothing source on the page itself (see below).
 
 - Two smoothing sources: a damped follow and `scroll-behavior: smooth`
   on the same movement. Smooth only anchors in CSS.
