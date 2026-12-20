@@ -1503,7 +1503,23 @@ importers:
         version: 22.20.7
 
   packages/page-templates:
+    dependencies:
+      '@payroll/marketing-site-blog':
+        specifier: workspace:*
+        version: link:../site-blog
+      '@payroll/marketing-site-booking':
+        specifier: workspace:*
+        version: link:../site-booking
+      '@payroll/marketing-site-forms':
+        specifier: workspace:*
+        version: link:../site-forms
+      '@payroll/marketing-site-shop':
+        specifier: workspace:*
+        version: link:../site-shop
     devDependencies:
+      '@payroll/marketing-site-check':
+        specifier: workspace:*
+        version: link:../site-check
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7

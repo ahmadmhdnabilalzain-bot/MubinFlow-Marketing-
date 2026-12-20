@@ -82,6 +82,22 @@ grid-template-columns:2fr repeat(3,1fr)}
 .mt-foot small{display:block;margin-top:28px;opacity:.7}
 .mt-foot.min .mt-wrap{display:flex;flex-wrap:wrap;
 justify-content:space-between;align-items:center}
+.mt-site fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+.mt-slot{display:flex!important;grid-template-columns:none;gap:10px;
+align-items:center;font-weight:500!important}
+.mt-site-blog{list-style:none;padding:0;display:grid;gap:var(--g)}
+.mf-form{display:grid;gap:14px;max-width:520px;position:relative}
+.mf-trap{left:auto!important;inset-inline-start:0!important;
+clip-path:inset(50%);white-space:nowrap}
+.mf-row{display:grid;gap:6px;font-weight:600}
+.mf-form input:not([type=checkbox]):not([type=hidden]),.mf-form textarea{
+font:inherit;padding:12px 14px;border-radius:calc(var(--r)*.6);
+border:1.5px solid color-mix(in srgb,var(--ink) 35%,var(--paper));
+background:var(--surface);color:var(--ink);min-height:46px}
+.mf-form button{font:inherit;font-weight:650;padding:12px 22px;
+border-radius:999px;border:0;background:var(--accent);
+color:var(--on-accent);min-height:46px;cursor:pointer}
+.mf-consent{display:flex;gap:10px;align-items:start;font-size:.9em}
 @media (max-width:820px){
 .mt-grid,.mt-steps,.mt-contact{grid-template-columns:1fr}
 .mt-stats{grid-template-columns:repeat(2,1fr)}
