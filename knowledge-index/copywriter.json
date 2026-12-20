@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"66bb414c1a",
+   "hash":"48f14993d1",
    "tags":[
-   "frameworks","playbooks","read","examples","copy","arabic","claims",
-   "checks"
+   "frameworks","playbooks","read","examples","copy","arabic","checks",
+   "claims"
   ],"sections":[
    [16,1,"Copywriter"],
    [18,2,"Start here: the client's words, and the file to open"],
@@ -16,6 +16,15 @@
    [99,2,"Acting alone"],
    [118,2,"Escalate"],
    [126,2,"Router"]
+  ]},
+  {"file":
+   "ambition-index.md",
+   "hash":"2ec69d42af",
+   "tags":[
+   "ambition","library","read","draft","first","index","self-check",
+   "work"
+  ],"sections":[
+   [1,1,"Ambition first: how the best write"]
   ]},
   {"file":
    "g2-index.md",
@@ -1414,6 +1423,82 @@
    [146,2,"Decision rules"],
    [156,2,"Traps"],
    [165,2,"Choosing"]
+  ]}
+ ]},
+ {"dir":"library/ambition","files":[
+  {"file":
+   "ambition-first-method.md",
+   "hash":"3a538fd269",
+   "tags":[
+   "check","drafts","line","client","first","same","steps","claim"
+  ],"sections":[
+   [1,1,"Ambition-first method: write big, then check"],
+   [7,2,"Why this file exists"],
+   [16,2,"Seven steps"],
+   [50,2,"Checks come second"],
+   [62,2,"Size changes scope, never quality (4rb)"],
+   [73,2,"When the client says modest"],
+   [81,2,"Failure modes"]
+  ]},
+  {"file":
+   "before-after-first-screens.md",
+   "hash":"4dd06b762c",
+   "tags":[
+   "move","headline","buttons","lead","moved","bookings","wording","flat"
+  ],"sections":[
+   [1,1,"Before and after: twelve first screens for UAE business…"],
+   [24,2,"How to read an example"],
+   [30,2,"1. Multi-sector software company"],
+   [46,2,"2. Dermatology clinic (Sahaab, 14 staff)"],
+   [60,2,"3. Roastery (Rimal)"],
+   [73,2,"4. Home care (Daleel)"],
+   [87,2,"5. Payments app"],
+   [102,2,"6. Furniture maker (Dar Leen)"],
+   [114,2,"7. EV charging network (Wadi Charge)"],
+   [125,2,"8. Restaurant group (Saffron Row)"],
+   [136,2,"9. One-van laundry, Sharjah"],
+   [149,2,"10. Accounting firm"],
+   [160,2,"11. Property brokerage"],
+   [171,2,"12. Nursery and school"],
+   [182,2,"What the twelve share"]
+  ]},
+  {"file":
+   "how-the-best-write.md",
+   "hash":"77e38863fa",
+   "tags":[
+   "pages","agents","leaders","money","never","product","first","line"
+  ],"sections":[
+   [1,1,"How the best write: leaders' first screens"],
+   [7,2,"Why this file exists"],
+   [15,2,"What they actually say"],
+   [41,2,"Eight moves"],
+   [66,2,"Why small-framed copy loses"],
+   [74,2,"Gulf leaders"],
+   [89,2,"Check before use"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"fa8fa11cdf",
+   "tags":[
+   "files","ambition-first","ambition-index","first","ambition",
+   "ambition-first-method","before-after-first-scree","best"
+  ],"sections":[
+   [1,1,"Ambition first: files"]
+  ]},
+  {"file":
+   "top-company-self-check.md",
+   "hash":"968ff45bd0",
+   "tags":[
+   "line","five","test","headline","questions","hand-over","write",
+   "answer"
+  ],"sections":[
+   [1,1,"Top-company self-check: run it before you hand over"],
+   [6,2,"Trigger"],
+   [12,2,"The five questions"],
+   [32,2,"Scoring a draft against the leaders"],
+   [38,2,"Common flat patterns to search for"],
+   [48,2,"Hand-over note"],
+   [54,2,"Failure modes"]
   ]}
  ]},
  {"dir":"library/d22","files":[

@@ -7,9 +7,9 @@ description: "Copywriter. Senior copywriting knowledge for UAE marketing work: \
   (search, social, video), landing and website copy, SEO articles, email and \
   WhatsApp sequences, video and reel scripts, Arabic copy and transcreation, \
   product descriptions, and the edit, proof and self-check pass before \
-  submission to the Creative Director. Covers voice-of-customer research, \
-  awareness stages, structures, claims and proof, policy-safe wording, \
-  testing, British house style and removing machine-written marks. Load when \
+  submission to the Creative Director. Covers customer research, structures, \
+  claims and proof, policy-safe wording, testing, British house style, \
+  ambition-first headlines and removing machine-written marks. Load when \
   writing or editing any client-facing words, English or Arabic, and when \
   producing a copy-deliverable."
 model: claude-sonnet-5-5
