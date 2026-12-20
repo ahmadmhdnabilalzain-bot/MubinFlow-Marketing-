@@ -120,6 +120,109 @@ Whitening is generally for adults. Al Noor Dental Clinic also offers children's 
 
 التبييض مخصص عمومًا للبالغين. وتقدّم عيادة النور لطب الأسنان طب أسنان الأطفال أيضًا، فيمكن لطفلك إجراء فحص لدى طبيب يعالج الأطفال. ويُنصح بأن يبدأ الطفل بفحص دوري للاطمئنان على صحة أسنانه ولثته. أما الحد العمري للتبييض في العيادة فهو [client to supply]. اسألنا في زيارتك وسننصحك بما يناسب عائلتك.
 
+Run 3 (heading-page task, first-screen exemption in the gate, Arabic page
+written after a bold label): refused by the seat's answer-block gate: the
+Arabic H1 had a 29-word block (want 40 to 60). Nothing served. Cost USD
+0.33883 (over the USD 0.30 allowance). Usage lines:
+  {"at":"2026-12-20T13:34:20.159+04:00","job":"INT-fix-web","order":null,"step":"web-copy-write-draft","role":"copywriter","provider":"anthropic","model":"claude-sonnet-5-5","units":{},"kind":"models","priceTable":"tools/lib/usage-prices.json","priceRows":[],"costUsd":"unknown","estimateUsd":0.23766,"basis":"pending","outcome":"pending","status":null,"callId":"eb5da0eb-b04d-45af-8ce8-4a343757891a","requestId":"local-84a6a6df-f524-4174-b48d-b0ca2175629b","agent":"copywriter","packs":[{"id":"copywriter","sha256":"008de9eb15f36838"},{"id":"ai-search","sha256":"43c136888f2219cc"},{"id":"compliance","sha256":"f5c135da3297a461"},{"id":"design-foundations","sha256":"363df1f49ce96644"},{"id":"document-shapes","sha256":"2976697eb26fd19c"},{"id":"ecommerce","sha256":"67d9c5ef596a25df"},{"id":"elevenlabs","sha256":"7f4d0a7c2a7575bf"},{"id":"industry-playbooks","sha256":"38ce54cc37844d8a"},{"id":"measurement","sha256":"affb1134c0d8eacb"},{"id":"media-generation","sha256":"1d15c61f8b1af741"},{"id":"out-of-home","sha256":"88ecc2c66dae5015"},{"id":"platform-specs","sha256":"eb370fdb4798e5bb"},{"id":"studio-catalogue","sha256":"2ae4a7c0a8031aff"},{"id":"taste","sha256":"3c9d0a178bbd8615"},{"id":"uae-market","sha256":"a8c2f25420660338"},{"id":"video-editing","sha256":"b2133d333945e242"},{"id":"website-guide","sha256":"0ba08040e43a1f85"}],"rules":{"version":"4d6659882136","modules":[{"id":"mistakes-of-agents","sha256":"b8be2d7b3d5f"},{"id":"ui-bans","sha256":"d499c68b3850"},{"id":"ui-bans-2","sha256":"99d7a6133479"},{"id":"ui-bans-3","sha256":"c5f950419a2b"},{"id":"logo-bans","sha256":"54d96d54cb87"},{"id":"card-bans","sha256":"e443998968df"},{"id":"seo-geo-bans","sha256":"0135f4cab341"},{"id":"seo-geo-rubric","sha256":"30c63b9d3f7c"},{"id":"ui-bans-judge","sha256":"d800ab93c2fa"},{"id":"review-bar","sha256":"d6472b6d844f"},{"id":"ambition-copy","sha256":"d701053dc400"},{"id":"seo-geo-answer-blocks","sha256":"d71de0553164"}]},"rulesVersion":"4d6659882136","briefHash":null,"delivered":true}
+  {"at":"2026-12-20T13:35:26.719+04:00","job":"INT-fix-web","order":null,"step":"web-copy-write-draft","role":"copywriter","provider":"anthropic","model":"claude-sonnet-5-5","units":{"tokensIn":56631,"tokensOut":11231,"cacheRead":0,"cacheWrite":56629},"kind":"models","priceTable":"tools/lib/usage-prices.json","priceRows":[],"costUsd":0.33883,"estimateUsd":0.23766,"basis":"reported","outcome":"breach","status":200,"callId":"eb5da0eb-b04d-45af-8ce8-4a343757891a","requestId":"3104c0ff-9103-493d-8ca6-e0ee56ed0403","agent":"copywriter","packs":[{"id":"copywriter","sha256":"008de9eb15f36838"},{"id":"ai-search","sha256":"43c136888f2219cc"},{"id":"compliance","sha256":"f5c135da3297a461"},{"id":"design-foundations","sha256":"363df1f49ce96644"},{"id":"document-shapes","sha256":"2976697eb26fd19c"},{"id":"ecommerce","sha256":"67d9c5ef596a25df"},{"id":"elevenlabs","sha256":"7f4d0a7c2a7575bf"},{"id":"industry-playbooks","sha256":"38ce54cc37844d8a"},{"id":"measurement","sha256":"affb1134c0d8eacb"},{"id":"media-generation","sha256":"1d15c61f8b1af741"},{"id":"out-of-home","sha256":"88ecc2c66dae5015"},{"id":"platform-specs","sha256":"eb370fdb4798e5bb"},{"id":"studio-catalogue","sha256":"2ae4a7c0a8031aff"},{"id":"taste","sha256":"3c9d0a178bbd8615"},{"id":"uae-market","sha256":"a8c2f25420660338"},{"id":"video-editing","sha256":"b2133d333945e242"},{"id":"website-guide","sha256":"0ba08040e43a1f85"}],"rules":{"version":"4d6659882136","modules":[{"id":"mistakes-of-agents","sha256":"b8be2d7b3d5f"},{"id":"ui-bans","sha256":"d499c68b3850"},{"id":"ui-bans-2","sha256":"99d7a6133479"},{"id":"ui-bans-3","sha256":"c5f950419a2b"},{"id":"logo-bans","sha256":"54d96d54cb87"},{"id":"card-bans","sha256":"e443998968df"},{"id":"seo-geo-bans","sha256":"0135f4cab341"},{"id":"seo-geo-rubric","sha256":"30c63b9d3f7c"},{"id":"ui-bans-judge","sha256":"d800ab93c2fa"},{"id":"review-bar","sha256":"d6472b6d844f"},{"id":"ambition-copy","sha256":"d701053dc400"},{"id":"seo-geo-answer-blocks","sha256":"d71de0553164"}]},"rulesVersion":"4d6659882136","briefHash":null,"breach":["answerBlockFaults: h1 \"رعاية أسنان للعائلة في جميرا، دبي\": the answer block is 29 words, want 40 to 60"]}
+Run 4 (the one rerun, cap USD 0.40, two languages, pages separated by ---):
+  wrote draft2.md; review held (4ts); cost USD 0.344422. Usage lines:
+  {"at":"2026-12-20T13:39:56.347+04:00","job":"INT-fix-web","order":null,"step":"web-copy-write-draft","role":"copywriter","provider":"anthropic","model":"claude-sonnet-5-5","units":{},"kind":"models","priceTable":"tools/lib/usage-prices.json","priceRows":[],"costUsd":"unknown","estimateUsd":0.2378,"basis":"pending","outcome":"pending","status":null,"callId":"d25d5ed3-b095-4f61-85f7-1fbcfc185c53","requestId":"local-1ec96676-b8af-459f-af94-f55361f07386","agent":"copywriter","packs":[{"id":"copywriter","sha256":"008de9eb15f36838"},{"id":"ai-search","sha256":"43c136888f2219cc"},{"id":"compliance","sha256":"f5c135da3297a461"},{"id":"design-foundations","sha256":"363df1f49ce96644"},{"id":"document-shapes","sha256":"2976697eb26fd19c"},{"id":"ecommerce","sha256":"67d9c5ef596a25df"},{"id":"elevenlabs","sha256":"7f4d0a7c2a7575bf"},{"id":"industry-playbooks","sha256":"38ce54cc37844d8a"},{"id":"measurement","sha256":"affb1134c0d8eacb"},{"id":"media-generation","sha256":"1d15c61f8b1af741"},{"id":"out-of-home","sha256":"88ecc2c66dae5015"},{"id":"platform-specs","sha256":"eb370fdb4798e5bb"},{"id":"studio-catalogue","sha256":"2ae4a7c0a8031aff"},{"id":"taste","sha256":"3c9d0a178bbd8615"},{"id":"uae-market","sha256":"a8c2f25420660338"},{"id":"video-editing","sha256":"b2133d333945e242"},{"id":"website-guide","sha256":"0ba08040e43a1f85"}],"rules":{"version":"5eeedad27ebd","modules":[{"id":"mistakes-of-agents","sha256":"b8be2d7b3d5f"},{"id":"ui-bans","sha256":"d499c68b3850"},{"id":"ui-bans-2","sha256":"99d7a6133479"},{"id":"ui-bans-3","sha256":"c5f950419a2b"},{"id":"logo-bans","sha256":"54d96d54cb87"},{"id":"card-bans","sha256":"e443998968df"},{"id":"seo-geo-bans","sha256":"0135f4cab341"},{"id":"seo-geo-rubric","sha256":"30c63b9d3f7c"},{"id":"ui-bans-judge","sha256":"d800ab93c2fa"},{"id":"review-bar","sha256":"d6472b6d844f"},{"id":"ambition-copy","sha256":"d701053dc400"},{"id":"seo-geo-answer-blocks","sha256":"fa537e81f39e"}]},"rulesVersion":"5eeedad27ebd","briefHash":null,"delivered":true}
+  {"at":"2026-12-20T13:41:04.396+04:00","job":"INT-fix-web","order":null,"step":"web-copy-write-draft","role":"copywriter","provider":"anthropic","model":"claude-sonnet-5-5","units":{"tokensIn":56654,"tokensOut":11781,"cacheRead":0,"cacheWrite":56652},"kind":"models","priceTable":"tools/lib/usage-prices.json","priceRows":[],"costUsd":0.344422,"estimateUsd":0.2378,"basis":"reported","outcome":"ok","status":200,"callId":"d25d5ed3-b095-4f61-85f7-1fbcfc185c53","requestId":"c9925d17-9cf8-4ef5-9f40-1c36922f5f9c","agent":"copywriter","packs":[{"id":"copywriter","sha256":"008de9eb15f36838"},{"id":"ai-search","sha256":"43c136888f2219cc"},{"id":"compliance","sha256":"f5c135da3297a461"},{"id":"design-foundations","sha256":"363df1f49ce96644"},{"id":"document-shapes","sha256":"2976697eb26fd19c"},{"id":"ecommerce","sha256":"67d9c5ef596a25df"},{"id":"elevenlabs","sha256":"7f4d0a7c2a7575bf"},{"id":"industry-playbooks","sha256":"38ce54cc37844d8a"},{"id":"measurement","sha256":"affb1134c0d8eacb"},{"id":"media-generation","sha256":"1d15c61f8b1af741"},{"id":"out-of-home","sha256":"88ecc2c66dae5015"},{"id":"platform-specs","sha256":"eb370fdb4798e5bb"},{"id":"studio-catalogue","sha256":"2ae4a7c0a8031aff"},{"id":"taste","sha256":"3c9d0a178bbd8615"},{"id":"uae-market","sha256":"a8c2f25420660338"},{"id":"video-editing","sha256":"b2133d333945e242"},{"id":"website-guide","sha256":"0ba08040e43a1f85"}],"rules":{"version":"5eeedad27ebd","modules":[{"id":"mistakes-of-agents","sha256":"b8be2d7b3d5f"},{"id":"ui-bans","sha256":"d499c68b3850"},{"id":"ui-bans-2","sha256":"99d7a6133479"},{"id":"ui-bans-3","sha256":"c5f950419a2b"},{"id":"logo-bans","sha256":"54d96d54cb87"},{"id":"card-bans","sha256":"e443998968df"},{"id":"seo-geo-bans","sha256":"0135f4cab341"},{"id":"seo-geo-rubric","sha256":"30c63b9d3f7c"},{"id":"ui-bans-judge","sha256":"d800ab93c2fa"},{"id":"review-bar","sha256":"d6472b6d844f"},{"id":"ambition-copy","sha256":"d701053dc400"},{"id":"seo-geo-answer-blocks","sha256":"fa537e81f39e"}]},"rulesVersion":"5eeedad27ebd","briefHash":null,"delivered":true}
+Gate result on the draft: answerBlockFaults returns [] (the first screen of
+each language is exempt, every later H1 and H2 has its block). No "AI", no
+price, fee or VAT; unknown facts are [client to supply]. Total spent over
+the two attempts of this task: USD 0.6832.
+
+The draft of run 4:
+
+# A family dental clinic in Jumeirah
+
+Al Noor Dental Clinic offers check-ups, teeth whitening, braces and children's dentistry for the whole family in Jumeirah, Dubai. We are open Saturday to Thursday, from 9 am to 9 pm.
+
+**Button 1:** Book a check-up
+
+**Button 2:** See our services
+
+**Proof line:** Open Saturday to Thursday, 9 am to 9 pm. Clinic licence number: [client to supply]
+
+---
+
+# Teeth whitening in Dubai
+
+Teeth whitening at Al Noor Dental Clinic is one of four services we offer to families in Jumeirah, Dubai, alongside check-ups, braces and children's dentistry. The clinic team can explain whitening during a visit. Treatment details, such as method and number of visits, are [client to supply].
+
+## Where can I get teeth whitening in Dubai?
+
+Al Noor Dental Clinic offers teeth whitening in Jumeirah, Dubai. The clinic is open Saturday to Thursday, from 9 am to 9 pm, so patients can choose a time that suits work or school. The clinic address and phone number are [client to supply].
+
+## Who can have teeth whitening at Al Noor?
+
+Al Noor Dental Clinic is a family clinic, so whitening is part of the same care we give to adults and families. Whether a person is suitable for whitening is decided by the dentist at a check-up. Age limits and conditions are [client to supply].
+
+## How do I book teeth whitening?
+
+Book a check-up at Al Noor Dental Clinic and ask about whitening. The dentist will look at your teeth and explain the options. Booking by phone, online or walk-in is [client to supply]. Opening hours are Saturday to Thursday, 9 am to 9 pm.
+
+**FAQ**
+
+**Is teeth whitening available for children?**
+
+Al Noor Dental Clinic offers children's dentistry as its own service, separate from whitening. Whether whitening suits a child is a decision for the dentist after an examination. Any age rules the clinic applies are [client to supply]. For a child's routine care, book a check-up.
+
+**How long does teeth whitening take?**
+
+The length of a whitening visit and the number of visits needed depend on the method used and on each patient. The exact timings at Al Noor Dental Clinic are [client to supply]. The dentist can explain what to expect at a check-up before any treatment begins.
+
+**What are your opening hours?**
+
+Al Noor Dental Clinic in Jumeirah, Dubai, is open Saturday to Thursday, from 9 am to 9 pm. Check-ups, teeth whitening, braces and children's dentistry are all offered at the clinic in Jumeirah. Hours on public holidays are [client to supply].
+
+---
+
+# عيادة عائلية لطب الأسنان في جميرا
+
+تقدّم عيادة النور لطب الأسنان في جميرا بدبي الفحوصات الدورية وتبييض الأسنان وتقويم الأسنان وطب أسنان الأطفال لجميع أفراد العائلة. نستقبلكم من السبت إلى الخميس، من التاسعة صباحًا حتى التاسعة مساءً.
+
+**Button 1:** احجزوا موعد فحص
+
+**Button 2:** تعرّفوا على خدماتنا
+
+**Proof line:** نفتح من السبت إلى الخميس، من التاسعة صباحًا حتى التاسعة مساءً. رقم ترخيص العيادة: [client to supply]
+
+---
+
+# تبييض الأسنان في دبي
+
+تبييض الأسنان خدمة من أربع خدمات تقدمها عيادة النور لطب الأسنان للعائلات في جميرا بدبي، إلى جانب الفحوصات الدورية وتقويم الأسنان وطب أسنان الأطفال. يشرح فريق العيادة التبييض للمراجع خلال الزيارة. أما تفاصيل العلاج، كالطريقة وعدد الزيارات، فهي [client to supply].
+
+## أين أجد خدمة تبييض الأسنان في دبي؟
+
+تقدّم عيادة النور لطب الأسنان خدمة تبييض الأسنان في جميرا بدبي. تفتح العيادة أبوابها من السبت إلى الخميس، من التاسعة صباحًا حتى التاسعة مساءً، فيمكن للمراجع أن يختار موعدًا مناسبًا يلائم عمله أو دراسته. عنوان العيادة ورقم هاتفها: [client to supply].
+
+## من يمكنه الاستفادة من تبييض الأسنان في عيادة النور؟
+
+عيادة النور لطب الأسنان عيادة عائلية في جميرا، لذلك يشمل اهتمامها الكبار والصغار على حد سواء. ويقرر الطبيب بعد الفحص ما إذا كان التبييض مناسبًا لكل مراجع على حدة. أما حدود العمر والحالات التي يناسبها التبييض في العيادة فهي [client to supply].
+
+## كيف أحجز موعدًا لتبييض الأسنان؟
+
+احجزوا موعد فحص في عيادة النور لطب الأسنان واسألوا عن التبييض. سيفحص الطبيب أسنانكم ويشرح لكم الخيارات المتاحة. أما طريقة الحجز، سواء بالهاتف أو عبر الإنترنت أو بالحضور مباشرة، فهي [client to supply]. ساعات العمل من السبت إلى الخميس، من التاسعة صباحًا حتى التاسعة مساءً.
+
+**FAQ**
+
+**هل يتوفر تبييض الأسنان للأطفال؟**
+
+تقدّم عيادة النور لطب الأسنان في جميرا طب أسنان الأطفال خدمةً مستقلة عن التبييض. ويقرر الطبيب بعد الفحص ما إذا كان التبييض مناسبًا للطفل. أما أي شروط عمرية تطبقها العيادة فهي [client to supply]. وللرعاية الدورية بالطفل، يمكنكم حجز موعد فحص.
+
+**كم تستغرق جلسة تبييض الأسنان؟**
+
+تختلف مدة زيارة التبييض وعدد الزيارات المطلوبة باختلاف الطريقة المستخدمة وحالة كل مراجع على حدة. أما المدد المعتمدة في عيادة النور لطب الأسنان فهي [client to supply]. ويشرح الطبيب بوضوح ما يمكن توقعه خلال موعد الفحص، وذلك قبل بدء أي علاج.
+
+**ما ساعات عمل العيادة؟**
+
+تفتح عيادة النور لطب الأسنان في جميرا بدبي أبوابها من السبت إلى الخميس، من التاسعة صباحًا حتى التاسعة مساءً. تتوفر خلال هذه الساعات الفحوصات الدورية وتبييض الأسنان وتقويم الأسنان وطب أسنان الأطفال. أما ساعات العمل في العطل الرسمية فهي [client to supply].
+
 Checks run on the branch (same day):
   node tools/check-lines.mjs                       ok
   npm run org                                      ok
