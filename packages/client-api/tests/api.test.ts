@@ -92,3 +92,57 @@ describe("no price in any response (LEDGER 4qq, 4qp)", () => {
       .map((r) => r.id)).toEqual([]);
   });
 });
+
+describe("notifications and devices", () => {
+  const web = { kind: "web", endpoint: "https://push.example/abc",
+    keys: { p256dh: "p".repeat(20), auth: "a".repeat(20) }, lang: "ar" };
+  const phone = { kind: "mobile", platform: "ios", token: "t".repeat(40) };
+  it("a web device and a phone token are kept (200 with an id)",
+    async () => {
+      for (const body of [web, phone]) {
+        const o = await call("push-save", A, { body });
+        expect(o.status).toBe(200);
+        expect(o.body).toMatchObject({ ok: true });
+      }
+    });
+  it("a device with the wrong fields is refused (400)", async () => {
+    for (const body of [{ kind: "web" }, { ...web, token: "x".repeat(20) },
+      { kind: "mobile", platform: "ios" }, { ...web, endpoint: "http://x" },
+      { ...web, client: "b" }]) {
+      expect((await call("push-save", A, { body })).status).toBe(400);
+    }
+  });
+  it("is kept only for the seat's own client", async () => {
+    const ports = fakePorts();
+    const save = ROUTES.find((r) => r.id === "push-save")!;
+    await save.run!(ports, A, { body: web });
+    await save.run!(ports, B, { body: web });
+    expect(ports.devices.map((d) => d.client)).toEqual(["a", "b"]);
+  });
+  it("one client cannot remove another's device (404)", async () => {
+    const ports = fakePorts();
+    const run = (id: string, s: typeof A | null, i = {}) =>
+      ROUTES.find((r) => r.id === id)!.run!(ports, s, i);
+    const saved = await run("push-save", A, { body: web });
+    const id = (saved.body as { id: string }).id;
+    expect((await run("push-remove", B, { id })).status).toBe(404);
+    expect(ports.devices).toHaveLength(1);
+    expect((await run("push-remove", A, { id })).status).toBe(200);
+    expect(ports.devices).toHaveLength(0);
+  });
+  it("401 with no seat, 403 for the operator", async () => {
+    for (const id of ["push-save", "push-remove", "push-key"]) {
+      expect((await call(id, null, { body: web, id: "x" })).status)
+        .toBe(401);
+      expect((await call(id, seatOf(null, "operator"),
+        { body: web, id: "x" })).status).toBe(403);
+    }
+  });
+  it("lists what I was told, with the unread count", async () => {
+    const o = await call("notifications", A);
+    expect(o.body).toMatchObject({ unread: 1 });
+    expect(JSON.stringify(o.body)).toContain("n-a");
+    expect(JSON.stringify(o.body)).not.toContain("n-b");
+    expect((await call("notifications-read", A)).status).toBe(200);
+  });
+});
