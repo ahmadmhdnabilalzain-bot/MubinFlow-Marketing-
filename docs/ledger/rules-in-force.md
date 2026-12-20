@@ -928,3 +928,12 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   the rival comparison (4sq, `org/workflow-gaps.json`) is closed. - Clean
   injection: once the pool passes, new knowledge enters only through one ingest
   command that...
+- 4uw: Owner: "Update the handover in the repo every 30 minutes so that if
+  anything happens,... | - While work runs, the lead commits and pushes
+  `HANDOVER.md` at least every 30 minutes: at every worker check (every 15 to 20
+  minutes, 4up) and at once after any merge or owner instruction. -
+  `HANDOVER.md` carries a line...
+- 4ux: Owner: "And if the machine is loaded, add more tasks on sub sessions". |
+  - Before starting a unit the lead reads this machine's load. When the 1-minute
+  load average is at or above the number of cores, the unit runs as a full cloud
+  sub-session (its own machine, Sonnet, the same brief and branch...
