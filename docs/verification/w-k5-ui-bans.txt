@@ -4,10 +4,10 @@ Run 1: lab/app-directions is not on this branch, so the real folder
 is absent; the run covers apps/ (old breaches, baselined).
 Run 2: a stand-in C2 folder (a sphere orb, black void, drawn SVG,
 neon glow) at lab/app-directions/c2 in a scratch copy is flagged.
-Run 3: the npm run check scope, lab/ and apps/, against the baseline
-after step 2 (39 gates; new-gate breaches adopted into the baseline).
+Run 3: lab/ and apps/ against the baseline, 39 gates; minified
+files are now scanned (10 files that were skipped before).
 
-== Run 1: lab/app-directions and apps/ ==
+== Run 1 ==
 apps/web/public/offline.html:8 banned-fonts unstyled font system-ui
 apps/web/public/offline.html:6 viewport-100vh 100vh without dvh
 apps/web/scripts/add-plan-chat.ts:48 console-log console.log left in
@@ -61,7 +61,7 @@ apps/web/src/components/shell.tsx:68 outline-none focus indicator removed with
     no replacement
 ui-bans: 315 files, 46 breaches, 0 new, 0 stale
 
-== Run 2: stand-in c2 folder ==
+== Run 2 ==
 lab/app-directions/c2/index.html:1 svg-art <svg> of 400 px (4sf)
 lab/app-directions/c2/index.html:1 pure-black pure black background (#000)
 lab/app-directions/c2/index.html:2 neon-glow neon glow (coloured, blur 30px)
@@ -85,7 +85,7 @@ NEW lab/app-directions/c2/scene.js [webgl-budget] 0 -> 3 2: WebGL not paused
     2: WebGL without a reduced-motion fallback
 ui-bans: 2 files, 7 breaches, 5 new, 0 stale
 
-== Run 3: lab/ and apps/ against the baseline ==
+== Run 3 ==
 apps/web/public/offline.html:8 banned-fonts unstyled font system-ui
 apps/web/public/offline.html:6 viewport-100vh 100vh without dvh
 apps/web/scripts/add-plan-chat.ts:48 console-log console.log left in
@@ -281,6 +281,28 @@ lab/cap-kinetic/src/css/shop.css:17 no-reduced-motion motion without a
     reduced-motion rule
 lab/cap-layoutsys/hero/src/hero.css:31 arabic-body Arabic line-height 1.12,
     under 1.6
+lab/cap-layoutsys/static/assets/index-BSHqxZpG.css:49 arabic-body Arabic
+    line-height 1.12, under 1.6
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:10719 decorative-3d
+    code-drawn decorative 3D object (CapsuleGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:10941 decorative-3d
+    code-drawn decorative 3D object (DodecahedronGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12110 decorative-3d
+    code-drawn decorative 3D object (IcosahedronGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12160 decorative-3d
+    code-drawn decorative 3D object (OctahedronGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12298 decorative-3d
+    code-drawn decorative 3D object (SphereGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12335 decorative-3d
+    code-drawn decorative 3D object (TetrahedronGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12343 decorative-3d
+    code-drawn decorative 3D object (TorusGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12374 decorative-3d
+    code-drawn decorative 3D object (TorusKnotGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:12529 decorative-3d
+    code-drawn decorative 3D object (CapsuleGeometry) (4sz)
+lab/cap-layoutsys/static/assets/index-g9CO-0Mr.js:25355 decorative-3d
+    code-drawn decorative 3D object (CapsuleGeometry) (4sz)
 lab/cap-perf/src/lib/shapes.js:4 decorative-3d code-drawn decorative 3D object
     (CapsuleGeometry) (4sz)
 lab/cap-perf/src/lib/shapes.js:47 decorative-3d code-drawn decorative 3D
@@ -461,8 +483,38 @@ lab/craft-layout/src/states.css:33 black-shadow muddy black drop shadow
 lab/craft-layout/src/states.css:39 black-shadow muddy black drop shadow
 lab/craft-layout/src/states.css:25 no-reduced-motion motion without a
     reduced-motion rule
+lab/w-brand-beat/sample/1-ar.html:127 svg-art <svg> of 294.59 px (4sf)
+lab/w-brand-beat/sample/1-ar.html:185 svg-art <svg> of 109 px (4sf)
+lab/w-brand-beat/sample/1-ar.html:57 arabic-body Arabic line-height 1.4, under
+    1.6
+lab/w-brand-beat/sample/1-ar.html:85 arabic-body Arabic body at 15 px, under
+    16
+lab/w-brand-beat/sample/1-ar.html:97 arabic-body Arabic body at 13 px, under
+    16
+lab/w-brand-beat/sample/1-ar.html:117 arabic-body Arabic body at 14 px, under
+    16
+lab/w-brand-beat/sample/1-ar.html:20 viewport-100vh 100vh without dvh
+lab/w-brand-beat/sample/1-en.html:127 svg-art <svg> of 391.73 px (4sf)
+lab/w-brand-beat/sample/1-en.html:185 svg-art <svg> of 109 px (4sf)
+lab/w-brand-beat/sample/1-en.html:20 viewport-100vh 100vh without dvh
+lab/w-brand-beat/shots/card-ar.html:127 svg-art <svg> of 294.59 px (4sf)
+lab/w-brand-beat/shots/card-ar.html:185 svg-art <svg> of 109 px (4sf)
+lab/w-brand-beat/shots/card-ar.html:57 arabic-body Arabic line-height 1.4,
+    under 1.6
+lab/w-brand-beat/shots/card-ar.html:85 arabic-body Arabic body at 15 px, under
+    16
+lab/w-brand-beat/shots/card-ar.html:97 arabic-body Arabic body at 13 px, under
+    16
+lab/w-brand-beat/shots/card-ar.html:117 arabic-body Arabic body at 14 px,
+    under 16
+lab/w-brand-beat/shots/card-ar.html:20 viewport-100vh 100vh without dvh
+lab/w-brand-beat/shots/card-en.html:127 svg-art <svg> of 391.73 px (4sf)
+lab/w-brand-beat/shots/card-en.html:185 svg-art <svg> of 109 px (4sf)
+lab/w-brand-beat/shots/card-en.html:20 viewport-100vh 100vh without dvh
 lab/w-card-redesign/gen-images.mjs:13 image-gateway direct Google image-model
     call outside the gateway (4sg)
+lab/w-component-library/gallery.html:5804 machine-words machine-sounding word
+    "seamless" (4se C)
 lab/w-editor/beams-export.html:70 webgl-budget WebGL without a device pixel
     ratio cap of 2
 lab/w-editor/gallery-export.html:167 webgl-budget WebGL without a device pixel
@@ -470,6 +522,35 @@ lab/w-editor/gallery-export.html:167 webgl-budget WebGL without a device pixel
 lab/w-editor/orb-export.html:86 webgl-budget WebGL without a device pixel
     ratio cap of 2
 lab/w-effects-lift/sheets.mjs:80 pure-black pure black background (#000)
+lab/w-gap-mockups/laptop-embed.html:4450 decorative-3d code-drawn decorative
+    3D object (SphereGeometry) (4sz)
+lab/w-gap-mockups/laptop-embed.html:4484 decorative-3d code-drawn decorative
+    3D object (TorusGeometry) (4sz)
+lab/w-gap-mockups/laptop-embed.html:56 console-log console.log left in
+lab/w-gap-props/index.html:759 img-dims <img> without width and height
+lab/w-gap-props/index.html:788 img-dims <img> without width and height
+lab/w-gap-props/index.html:60 physical-direction physical direction (use
+    logical properties)
+lab/w-gap-props/scenes/index.html:45 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:50 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:55 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:60 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:65 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:70 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:75 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:80 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:85 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:90 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:95 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:100 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:105 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:110 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:115 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:120 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:125 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:130 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:135 img-dims <img> without width and height
+lab/w-gap-props/scenes/index.html:140 img-dims <img> without width and height
 lab/w-gap-shaders/editor.html:16009 webgl-budget WebGL without a device pixel
     ratio cap of 2
 lab/w-gap-shaders/editor.html:7 viewport-100vh 100vh without dvh
@@ -478,8 +559,152 @@ lab/w-gap-shaders/editor.html:26 physical-direction physical direction (use
 lab/w-gap-shaders/editor.html:14152 machine-words machine-sounding word
     "tapestry" (4se C)
 lab/w-intake-stages/assets/pearl-logo.svg:1 svg-art <svg> of 120 px (4sf)
+lab/w-motion-email-visual/emails/campaign-ar.html:15 off-band-void dark void
+    outside #070709-#0D0D11; use #08080A
+lab/w-motion-email-visual/emails/campaign-ar.html:17 off-band-void dark void
+    outside #070709-#0D0D11; use #08080A
+lab/w-motion-email-visual/emails/campaign-ar.html:26 off-band-void dark void
+    outside #070709-#0D0D11; use #08080A
+lab/w-motion-email-visual/emails/campaign-ar.html:81 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:148 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:156 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:164 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:175 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:200 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:207 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:216 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:223 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:232 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:239 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:266 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:274 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:281 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:305 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:313 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:320 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:359 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:365 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:381 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:386 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:422 banned-fonts unstyled
+    font tahoma
+lab/w-motion-email-visual/emails/campaign-ar.html:141 outline-none focus
+    indicator removed with no replacement
+lab/w-motion-email-visual/emails/campaign-ar.html:109 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-ar.html:114 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-ar.html:136 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-ar.html:255 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-ar.html:335 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-ar.html:55 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:56 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:106 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:119 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:146 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:263 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:302 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:351 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-ar.html:379 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:15 off-band-void dark void
+    outside #070709-#0D0D11; use #08080A
+lab/w-motion-email-visual/emails/campaign-en.html:17 off-band-void dark void
+    outside #070709-#0D0D11; use #08080A
+lab/w-motion-email-visual/emails/campaign-en.html:26 off-band-void dark void
+    outside #070709-#0D0D11; use #08080A
+lab/w-motion-email-visual/emails/campaign-en.html:81 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:144 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:163 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:174 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:206 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:222 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:238 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:265 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:282 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:306 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:323 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:369 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:390 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:426 banned-fonts unstyled
+    font helvetica
+lab/w-motion-email-visual/emails/campaign-en.html:137 outline-none focus
+    indicator removed with no replacement
+lab/w-motion-email-visual/emails/campaign-en.html:105 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-en.html:110 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-en.html:132 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-en.html:254 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-en.html:338 img-dims <img> without
+    width and height
+lab/w-motion-email-visual/emails/campaign-en.html:55 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:56 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:102 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:115 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:142 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:262 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:303 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:354 physical-direction
+    physical direction (use logical properties)
+lab/w-motion-email-visual/emails/campaign-en.html:383 physical-direction
+    physical direction (use logical properties)
 lab/w-motion-email-visual/make-images.mjs:14 image-gateway direct Google
     image-model call outside the gateway (4sg)
 lab/w-order-pay/run.mjs:102 image-gateway direct Google image-model call
     outside the gateway (4sg)
-ui-bans: 981 files, 241 breaches, 0 new, 0 stale
+ui-bans: 981 files, 371 breaches, 0 new, 0 stale

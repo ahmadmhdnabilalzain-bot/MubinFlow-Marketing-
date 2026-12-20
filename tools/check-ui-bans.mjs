@@ -38,8 +38,15 @@ export function listTargets(paths) {
 
 const rel = (abs) => path.relative(ROOT, abs).split(path.sep).join('/');
 
+// A minified file is not a way past the scan: long lines are broken
+// after tags, braces and semicolons so every detector sees short lines.
+export function unminify(text) {
+  if (!text.split('\n').some((l) => l.length > 2000)) return text;
+  return text.replace(/([>;{}])(?=[^\n])/g, '$1\n');
+}
+
 export function scanText(relPath, text) {
-  if (text.split('\n').some((l) => l.length > 2000)) return [];
+  text = unminify(text);
   const ext = path.extname(relPath);
   const lines = text.split('\n');
   const out = [];

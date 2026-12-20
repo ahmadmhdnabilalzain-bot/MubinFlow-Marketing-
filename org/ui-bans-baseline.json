@@ -296,6 +296,16 @@
        "arabic-body": 1
       }
      }
+    },
+    "static": {
+     "assets": {
+      "index-BSHqxZpG.css": {
+       "arabic-body": 1
+      },
+      "index-g9CO-0Mr.js": {
+       "decorative-3d": 10
+      }
+     }
     }
    },
    "cap-perf": {
@@ -545,11 +555,73 @@
    "w-motion-email-visual": {
     "make-images.mjs": {
      "image-gateway": 1
+    },
+    "emails": {
+     "campaign-ar.html": {
+      "off-band-void": 3,
+      "banned-fonts": 22,
+      "outline-none": 1,
+      "img-dims": 5,
+      "physical-direction": 9
+     },
+     "campaign-en.html": {
+      "off-band-void": 3,
+      "banned-fonts": 14,
+      "outline-none": 1,
+      "img-dims": 5,
+      "physical-direction": 9
+     }
     }
    },
    "w-order-pay": {
     "run.mjs": {
      "image-gateway": 1
+    }
+   },
+   "w-brand-beat": {
+    "sample": {
+     "1-ar.html": {
+      "svg-art": 2,
+      "arabic-body": 4,
+      "viewport-100vh": 1
+     },
+     "1-en.html": {
+      "svg-art": 2,
+      "viewport-100vh": 1
+     }
+    },
+    "shots": {
+     "card-ar.html": {
+      "svg-art": 2,
+      "arabic-body": 4,
+      "viewport-100vh": 1
+     },
+     "card-en.html": {
+      "svg-art": 2,
+      "viewport-100vh": 1
+     }
+    }
+   },
+   "w-component-library": {
+    "gallery.html": {
+     "machine-words": 1
+    }
+   },
+   "w-gap-mockups": {
+    "laptop-embed.html": {
+     "decorative-3d": 2,
+     "console-log": 1
+    }
+   },
+   "w-gap-props": {
+    "index.html": {
+     "img-dims": 2,
+     "physical-direction": 1
+    },
+    "scenes": {
+     "index.html": {
+      "img-dims": 20
+     }
     }
    }
   }
