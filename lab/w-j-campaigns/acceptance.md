@@ -100,30 +100,52 @@ Round 4 (the lead's order: host assembly and the AI label):
   own-accounts.test.ts` (label), `host-run.txt` (verbose run).
   `tests/queue.test.ts` lists the new kind.
 
+Round 5 (the lead's rows from the journeys' gap list, tests/journeys):
+
+- **CAM-06 closed**: `scheduleMachine` (worker-service) is joined at
+  `machinesOf` (host-prod) for the service `paid-social`: a paid order
+  writes its record once, tells the client in both languages and, when
+  the connector is joined, runs the clock at once (plan and calendar).
+  With no connector it says the order is paid and waits. The client's
+  Zernio profile is made once, by the order, behind `live`.
+- **CAM-15, CAM-16 closed**: `scheduleWatch` in `allOrderWatch`: the
+  scheduler's rules see the order; its close marks the record.
+- Journeys, both languages: `social-campaigns` ("runs from sign-up on")
+  and the CAM-06 and CAM-15/16 steps of `order-steps` pass (command in
+  checks.txt: 6 pass, 4 fail; the 4 are CAM-10 and CAM-08 in en and ar).
+- A fault found: a failed read of an order's record threw out of the
+  order job and would have stopped the client's other jobs. It is now a
+  "retrying" result, with a record of the fault.
+
 ## Open gaps (so: not done)
 
-1. **Nothing writes the order record** (`schedule-order-config`) when the
-   service is paid, and no screen calls `approveCampaign` or shows the
-   proposal. The `campaigns` machine hook of `RunnerWiring` is still not
-   joined. The client's Zernio profile (`profileId`) is not created by any
-   code: a write to Zernio that waits for `live`.
-2. **Posts carry text only.** The pieces' pictures and videos are not
-   uploaded or attached (`mediaItems`): TikTok and YouTube need media, and
-   an Instagram post needs a picture. Not built.
-3. **TikTok's required settings** (`tiktokSettings` consent, privacy,
-   creator-info) are not sent; a TikTok post would be refused by Zernio.
-4. **Label field names for TikTok and YouTube are unverified** against
-   Zernio's live reference (`verified: false`).
-5. **Content fingerprint** hashes the caption and picture file names, not
-   the picture bytes the client saw.
-6. **Zernio ads paths are assumed** (`/ads/campaigns`, `/pause`, `/spend`).
-7. **Real posting and spending are untried** (owner's call); `live` is off
-   by default in the config and in every test and run.
-8. **Rival gaps:** 142 rows: 0 closed, 107 building, 29 open, 6
-   exceptions. No aspect row can close while judging is held (4sm).
-9. **Report is per period, not per month** (4nr).
-10. `tsc -p tsconfig.node.json` in worker-service fails on
-    `tests/silence.test.ts:115`; and four host-prod tests
-    (order-machines x2, order-watch, search-doors) fail on keen too.
-11. No code checker or door trace was run: nothing here is a screen, page
-    or picture (4ss).
+1. **CAM-10 not done**: no preview mail with a link to
+   `/client/chat?piece=` is made for this service (the previews belong to
+   the content order's pieces; nothing links them to this order).
+2. **CAM-08 not done**: the order has no step that calls create, pause or
+   the budget cap and `postPiece` and then tells the client of the
+   delivery (a message whose key ends `/delivery`). My order posts through
+   the connector and the queue; it does not use `piece-post`'s
+   `postPiece`, and no delivery message is written.
+3. **CAM-11 not done**: the pieces are not put in the store for the
+   silence rule (`marketingSilenceVerdict` is used on the social order's
+   own record instead).
+4. **CAM-12 not done**: the one free revision (`decideRevision`) is not
+   called by this order.
+5. **The platforms and the budget are defaults**: Instagram and Facebook,
+   30 days, no campaign, until the intake (U1) names the client's own.
+6. **Posts carry text only**: no picture or video is attached
+   (`mediaItems`); TikTok's required settings are not sent.
+7. **TikTok and YouTube label field names are unverified** against
+   Zernio's live reference.
+8. **Zernio ads paths are assumed.**
+9. **Nothing real was posted or spent**; `live` is off by default.
+10. **Rival gaps:** 142 rows: 0 closed, 107 building, 29 open, 6
+    exceptions (judging held, 4sm).
+11. **Report is per period, not per month** (4nr).
+12. tsc errors: only `packages/runner/src/runner.ts(192)` (from keen) in
+    the packages that import it; `tsc -p tsconfig.node.json` in
+    worker-service also fails on `tests/silence.test.ts:115`; four
+    host-prod tests fail on keen too.
+13. No code checker or door trace was run: nothing here is a screen,
+    page or picture (4ss).
