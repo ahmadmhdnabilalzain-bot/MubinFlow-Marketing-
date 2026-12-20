@@ -1,10 +1,9 @@
 {
  "version": 1,
- "tier": "tools",
  "subject": "client:refusal",
  "textHash": [
-  "f6aac6b947e530458858bfc441780f13501429b5e3435196f738",
-  "99bbce2ac30a"
+  "9567c7a2957b305f9499ef5219625f383d57f2f8887cc6ec5eb9",
+  "6ea0d92ce5b2"
  ],
  "lines": [
   {
@@ -30,7 +29,7 @@
   },
   {
    "id": "client.refusal.council.scope",
-   "ar": "يحتاج جزء من الطلب إلى تعديل بسيط، وسنتولى الأمر.",
+   "ar": "يحتاج جزء من الطلب إلى تعديل سريع، وسنتولى الأمر.",
    "en": [
     "One part of the brief needs a small fix. We will ",
     "sort it."
@@ -38,7 +37,7 @@
   },
   {
    "id": "client.refusal.council.members-few",
-   "ar": "يتطلب عملكم اكتمال الفريق، وسيبدأ قريبًا.",
+   "ar": "ينتظر عملكم اكتمال الفريق، وسيبدأ قريبًا.",
    "en": [
     "Your work is waiting for the full team. It starts ",
     "shortly."
@@ -83,12 +82,12 @@
   },
   {
    "id": "client.refusal.signoff.signed",
-   "ar": "تم اعتماده من قبل. شكرًا لكم.",
+   "ar": "سبق اعتماده. شكرًا لكم.",
    "en": "This is already approved. Thank you."
   },
   {
    "id": "client.refusal.signoff.not-awaiting",
-   "ar": "هذا ما ينتظر اعتمادكم حاليًا.",
+   "ar": "هذا لا ينتظر اعتمادكم حاليًا.",
    "en": "This is not waiting for your approval right now."
   },
   {
@@ -107,68 +106,458 @@
    "en": "Only you can approve this."
   }
  ],
- "date": "2026-12-20",
- "tools": [
+ "date": "2026-12-20T20:32:38.785Z",
+ "verdict": "approved",
+ "rounds": [
   {
-   "tool": "hunspell",
-   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "languagetool",
-   "version": "LanguageTool 6.6",
-   "ran": true,
-   "findings": 2
-  },
-  {
-   "tool": "camel",
-   "version": [
-    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
-    "disambig-mle-calima-msa-r13 0.2.5, ",
-    "dialectid-model26 1.1.2"
+   "n": 0,
+   "textHash": [
+    "f6984beb920f639af4f7b1154a727f6b12ea054cc8a1ea72a0a4",
+    "3228cb911946"
    ],
-   "ran": true,
-   "findings": 1
-  }
- ],
- "findings": [
-  {
-   "tool": "languagetool",
-   "line": "client.refusal.signoff.no-word",
-   "excerpt": "اكتبوا كلمة",
-   "message": [
-    "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
-    "أجنبي أدخله المترجمون، إذ يستعملون \"as\" بمعنى ",
-    "الكاف، فالأَوْلَى النصب على الحالية مثل \" أعمل ",
-    "مديرًا \" أو على الاختصاص في: \"نحن المسلمين\". ",
-    "\"اكتبوا كلمة\", \"اكتبوا كلمتة\", \"اكتبوا لمة\", ",
-    "\"اكتبوا لمتة\" \"اكتبوا بصفة لمة\""
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.refusal.signoff.no-word",
+       "excerpt": "اكتبوا كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"اكتبوا كلمة\", \"اكتبوا ",
+        "كلمتة\", \"اكتبوا لمة\", \"اكتبوا لمتة\"\n        \"اكتبوا ",
+        "بصفة لمة\"\n\n      "
+       ],
+       "fix": "اكتبوا كلمة",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.refusal.signoff.wrong-word",
+       "excerpt": "هذه ليست كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"هذه ليست كلمة\", \"هذه ليست ",
+        "كلمتة\", \"هذه ليست لمة\", \"هذه ليست لمتة\"\n        ",
+        "\"هذه ليست بصفة لمة\"\n\n      "
+       ],
+       "fix": "هذه ليست كلمة",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.refusal.send.not-approved",
+       "excerpt": "الصورة أولًا",
+       "message": "agreement: gender does not agree",
+       "ref": "F3"
+      }
+     ]
+    }
    ],
-   "fix": "اكتبوا كلمة",
-   "clearedBecause": "misfire: كلمة begins with kaf; no as-ka use"
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"اكتبوا كلمة\" is correct. The checker's \"as/ka\" ",
+        "rule is a false positive, because \"كلمة\" is the ",
+        "object of the verb and not a predicate in the sense ",
+        "of \"as\"."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"هذه ليست كلمة التأكيد\" is correct. \"كلمة\" is the ",
+        "predicate of \"ليست\" in the construct \"كلمة ",
+        "التأكيد\", so the checker's rule does not apply."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"اعتماد الصورة أولًا\" has no agreement fault. ",
+        "\"أولًا\" is an adverb, not an adjective of \"الصورة\", ",
+        "so no gender agreement is required."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:29:40.337Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.refusal.signoff.signed",
+       "fault": [
+        "«مِن قَبْل» means \"already\", while «مِن قِبَل» ",
+        "means \"by …\", which leaves the sentence hanging ",
+        "with no agent. The reader may stop at it."
+       ],
+       "fix": [
+        "سبق اعتماده. شكرًا لكم. CLEAR F1 ",
+        "[client.refusal.signoff.no-word] \"كلمة\" is the noun ",
+        "\"word\", not the preposition ك followed by \"لمة\". ",
+        "The checker misread it."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F2",
+       "because": [
+        "\"كلمة\" is the noun \"word\", not ك plus \"لمة\". CLEAR ",
+        "F3 [client.refusal.send.not-approved] \"أولًا\" is an ",
+        "adverb that does not take gender, so it needs no ",
+        "agreement with \"الصورة\"."
+       ]
+      },
+      {
+       "ref": "F1",
+       "because": [
+        "the checker split «كلمة» into the particle ك and ",
+        "«لمة». Here «كلمة» is the noun \"word\", not the ",
+        "comparative kaf, so the line is correct as written."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "this is the same false split. «كلمة» is the noun ",
+        "\"word\", and «هذه ليست كلمة التأكيد» is correct in ",
+        "grammar and meaning."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«أولًا» is an adverb of order (ظرف/مفعول مطلق) and ",
+        "does not agree in gender with «الصورة». «يُرجى ",
+        "اعتماد الصورة أولًا» is correct Modern Standard ",
+        "Arabic."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:30:27.292Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
   },
   {
-   "tool": "languagetool",
-   "line": "client.refusal.signoff.wrong-word",
-   "excerpt": "هذه ليست كلمة",
-   "message": [
-    "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
-    "أجنبي أدخله المترجمون، إذ يستعملون \"as\" بمعنى ",
-    "الكاف، فالأَوْلَى النصب على الحالية مثل \" أعمل ",
-    "مديرًا \" أو على الاختصاص في: \"نحن المسلمين\". \"هذه ",
-    "ليست كلمة\", \"هذه ليست كلمتة\", \"هذه ليست لمة\", \"هذه ",
-    "ليست لمتة\" \"هذه ليست بصفة لمة\""
+   "n": 1,
+   "textHash": [
+    "5d4cc8adf0538c38e4f12ea8d15aab54ccc2e7af8002e41a4874",
+    "b7f04c90fe0d"
    ],
-   "fix": "هذه ليست كلمة",
-   "clearedBecause": "misfire: كلمة begins with kaf; no as-ka use"
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.refusal.signoff.no-word",
+       "excerpt": "اكتبوا كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"اكتبوا كلمة\", \"اكتبوا ",
+        "كلمتة\", \"اكتبوا لمة\", \"اكتبوا لمتة\"\n        \"اكتبوا ",
+        "بصفة لمة\"\n\n      "
+       ],
+       "fix": "اكتبوا كلمة",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.refusal.signoff.wrong-word",
+       "excerpt": "هذه ليست كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"هذه ليست كلمة\", \"هذه ليست ",
+        "كلمتة\", \"هذه ليست لمة\", \"هذه ليست لمتة\"\n        ",
+        "\"هذه ليست بصفة لمة\"\n\n      "
+       ],
+       "fix": "هذه ليست كلمة",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.refusal.send.not-approved",
+       "excerpt": "الصورة أولًا",
+       "message": "agreement: gender does not agree",
+       "ref": "F3"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "false alarm. \"كلمة التأكيد\" is a plain noun phrase, ",
+        "\"the confirming word\". The checker mistook the ",
+        "letters \"كـ\" for the foreign-style \"as\" ",
+        "construction, and nothing there needs fixing."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "the same false alarm. \"ليست كلمة التأكيد\" is ",
+        "correct, with \"كلمة\" as the noun and predicate."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"أولًا\" is an adverb in the accusative with tanwin, ",
+        "so there is no gender agreement with \"الصورة\" to ",
+        "check. The sentence is correct."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:31:05.594Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.refusal.council.scope",
+       "fault": [
+        "«تعديل بسيط» is a noun followed by a size word, ",
+        "which the ambition rule (4rb) refuses in Arabic ",
+        "copy."
+       ],
+       "fix": "يحتاج جزء من الطلب إلى تعديل سريع، وسنتولى الأمر."
+      },
+      {
+       "line": "client.refusal.council.members-few",
+       "fault": [
+        "«يتطلب» means \"requires\", but the English says the ",
+        "work \"is waiting for\" the full team. The client ",
+        "could read it as a demand that they complete the ",
+        "team."
+       ],
+       "fix": "ينتظر عملكم اكتمال الفريق، وسيبدأ قريبًا."
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "there is no comparative kāf here. «كلمة» is the ",
+        "noun object of «اكتبوا», so the rule was triggered ",
+        "by the letters ك-ل-م-ة and the line is correct as ",
+        "written."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "the same false trigger. «كلمة» is the predicate of ",
+        "«ليست» in the accusative, and no kāf of likeness is ",
+        "present."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«أولًا» is an adverb and does not agree in gender ",
+        "with «الصورة». The phrase «اعتماد الصورة أولًا» is ",
+        "correct."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:31:37.196Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
   },
   {
-   "tool": "camel",
-   "line": "client.refusal.send.not-approved",
-   "excerpt": "الصورة أولًا",
-   "message": "agreement: gender does not agree",
-   "clearedBecause": "misread: the word belongs to another word"
+   "n": 2,
+   "textHash": [
+    "9567c7a2957b305f9499ef5219625f383d57f2f8887cc6ec5eb9",
+    "6ea0d92ce5b2"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.refusal.signoff.no-word",
+       "excerpt": "اكتبوا كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"اكتبوا كلمة\", \"اكتبوا ",
+        "كلمتة\", \"اكتبوا لمة\", \"اكتبوا لمتة\"\n        \"اكتبوا ",
+        "بصفة لمة\"\n\n      "
+       ],
+       "fix": "اكتبوا كلمة",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.refusal.signoff.wrong-word",
+       "excerpt": "هذه ليست كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"هذه ليست كلمة\", \"هذه ليست ",
+        "كلمتة\", \"هذه ليست لمة\", \"هذه ليست لمتة\"\n        ",
+        "\"هذه ليست بصفة لمة\"\n\n      "
+       ],
+       "fix": "هذه ليست كلمة",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.refusal.send.not-approved",
+       "excerpt": "الصورة أولًا",
+       "message": "agreement: gender does not agree",
+       "ref": "F3"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "The checker's \"as\" calque warning does not apply. ",
+        "«اكتبوا كلمة التأكيد» is an ordinary imperative ",
+        "with an object, and no Arabic letter stands for ",
+        "\"as\"."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "The same false positive. «هذه ليست كلمة التأكيد» is ",
+        "a plain negated nominal sentence, and its ",
+        "suggestion is identical to the original."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«أولًا» is an adverb in the accusative and does not ",
+        "agree with «الصورة». «اعتماد الصورة» is a correct ",
+        "construct, so there is no gender fault."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:32:14.862Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "false alarm. The rule targets the preposition كـ ",
+        "used for \"as\", but here the ك is the first root ",
+        "letter of the noun كلمة. \"اكتبوا كلمة التأكيد\" is ",
+        "correct MSA."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "false alarm for the same reason. كلمة is a noun and ",
+        "contains no كـ preposition. \"هذه ليست كلمة التأكيد\" ",
+        "is correct."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "false alarm. \"أولًا\" is an indeclinable adverb with ",
+        "no gender, so it does not have to agree with ",
+        "\"الصورة\". The line is correct."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:32:38.784Z"
+    }
+   ]
   }
  ]
 }

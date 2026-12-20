@@ -1,16 +1,15 @@
 {
  "version": 1,
- "tier": "tools",
  "subject": "client:guide-squarespace",
  "textHash": [
-  "dfa88211d75d7daf0c864bd7a42298431d04ff4466f2c38ff184",
-  "da65541786db"
+  "2d6cf20d409103833eb5b6a25ebac49eedd95905286a3baa7eae",
+  "5e9f266c63b9"
  ],
  "lines": [
   {
    "id": "client.guide-squarespace.title",
    "ar": [
-    "Squarespace Domains: توجيه اسم النطاق إلى موقعك ",
+    "‏Squarespace Domains: توجيه اسم النطاق إلى موقعك ",
     "الإلكتروني"
    ],
    "en": [
@@ -45,7 +44,7 @@
   },
   {
    "id": "client.guide-squarespace.s2",
-   "ar": "انقر `DNS` في اللوحة الجانبية.",
+   "ar": "انقر «DNS» في اللوحة الجانبية.",
    "en": "Click `DNS` in the side panel."
   },
   {
@@ -78,7 +77,7 @@
    "id": "client.guide-squarespace.s5",
    "ar": [
     "تطلب Squarespace كلمة المرور، أو طريقة المصادقة ",
-    "الثنائية، قبل حفظ أي تغيير. أدخلها وانقر `Continue`."
+    "الثنائية، قبل حفظ أي تغيير. أدخلها وانقر «Continue»."
    ],
    "en": [
     "Squarespace asks for your password, or for your ",
@@ -135,76 +134,491 @@
    ]
   }
  ],
- "date": "2026-12-20",
- "tools": [
+ "date": "2026-12-20T20:32:55.434Z",
+ "verdict": "approved",
+ "rounds": [
   {
-   "tool": "hunspell",
-   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "languagetool",
-   "version": "LanguageTool 6.6",
-   "ran": true,
-   "findings": 3
-  },
-  {
-   "tool": "camel",
-   "version": [
-    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
-    "disambig-mle-calima-msa-r13 0.2.5, ",
-    "dialectid-model26 1.1.2"
+   "n": 0,
+   "textHash": [
+    "dfa88211d75d7daf0c864bd7a42298431d04ff4466f2c38ff184",
+    "da65541786db"
    ],
-   "ran": true,
-   "findings": 2
-  }
- ],
- "findings": [
-  {
-   "tool": "languagetool",
-   "line": "client.guide-squarespace.s1",
-   "excerpt": "النطاقات",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "fix": "النطافات",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-squarespace.s5",
-   "excerpt": "تطلب Squarespace كلمة",
-   "message": [
-    "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
-    "أجنبي أدخله المترجمون، إذ يستعملون \"as\" بمعنى ",
-    "الكاف، فالأَوْلَى النصب على الحالية مثل \" أعمل ",
-    "مديرًا \" أو على الاختصاص في: \"نحن المسلمين\". \"تطلب ",
-    "Squarespace كلمة\", \"تطلب Squarespace كلمتة\", \"تطلب ",
-    "Squarespace لمة\", \"تطلب Squarespace "
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.guide-squarespace.title",
+     "excerpt": "Squarespace Domains:",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏Squarespace Domains:",
+     "ref": "F1"
+    }
    ],
-   "fix": "تطلب Squarespace كلمة",
-   "clearedBecause": "misfire: كلمة begins with kaf; no as-ka use"
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-squarespace.s1",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-squarespace.s5",
+       "excerpt": "تطلب Squarespace كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"تطلب Squarespace كلمة\", ",
+        "\"تطلب Squarespace كلمتة\", \"تطلب Squarespace لمة\", ",
+        "\"تطلب Squarespace لمتة\"\n        \"تطلب Squarespace ",
+        "بصفة لمة\"\n\n      "
+       ],
+       "fix": "تطلب Squarespace كلمة",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-squarespace.s6",
+       "excerpt": "بالقيم التي",
+       "message": "gender_0010_alladhi: هل تقصد \"بالقيم الذي\"?\n      ",
+       "fix": "بالقيم الذي",
+       "ref": "F4"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-squarespace.intro",
+       "excerpt": "ذلك الأسماء",
+       "message": "agreement: number does not agree",
+       "ref": "F5"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-squarespace.s1",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
   },
   {
-   "tool": "languagetool",
-   "line": "client.guide-squarespace.s6",
-   "excerpt": "بالقيم التي",
-   "message": "gender_0010_alladhi: هل تقصد \"بالقيم الذي\"?",
-   "fix": "بالقيم الذي",
-   "clearedBecause": "correct: التي follows a non-human plural"
+   "n": 1,
+   "textHash": [
+    "0af5c5284f16339b14f5de947538cb864a1fc559ebf1b5977809",
+    "7ae9a0c13c8e"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-squarespace.s1",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-squarespace.s5",
+       "excerpt": "تطلب Squarespace كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"تطلب Squarespace كلمة\", ",
+        "\"تطلب Squarespace كلمتة\", \"تطلب Squarespace لمة\", ",
+        "\"تطلب Squarespace لمتة\"\n        \"تطلب Squarespace ",
+        "بصفة لمة\"\n\n      "
+       ],
+       "fix": "تطلب Squarespace كلمة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-squarespace.s6",
+       "excerpt": "بالقيم التي",
+       "message": "gender_0010_alladhi: هل تقصد \"بالقيم الذي\"?\n      ",
+       "fix": "بالقيم الذي",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-squarespace.intro",
+       "excerpt": "ذلك الأسماء",
+       "message": "agreement: number does not agree",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-squarespace.s1",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"النطاقات\" is the correct plural of \"نطاق\", spelled ",
+        "correctly. The spell checker simply lacks the word."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"كلمة\" is a plain noun in \"كلمة المرور\". The \"as\" ",
+        "rule misfired, and there is no adjectival use or ",
+        "calque here."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"القيم التي\" is correct, because \"القيم\" is a ",
+        "non-human plural and takes the feminine singular ",
+        "relative \"التي\". The suggestion \"الذي\" would be ",
+        "wrong."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"بما في ذلك الأسماء\" uses a fixed idiom in which ",
+        "\"ذلك\" is invariable. No agreement is required."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"النطاقات\" is valid Modern Standard Arabic. The ",
+        "lexicon is incomplete."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:30:51.623Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-squarespace.s2",
+       "fault": "a screen label goes in Latin letters inside « ».",
+       "fix": "انقر «DNS» في اللوحة الجانبية."
+      },
+      {
+       "line": "client.guide-squarespace.s5",
+       "fault": "a screen label goes in Latin letters inside « ».",
+       "fix": [
+        "تطلب Squarespace كلمة المرور، أو طريقة المصادقة ",
+        "الثنائية، قبل حفظ أي تغيير. أدخلها وانقر ",
+        "«Continue». CLEAR F1 [client.guide-squarespace.s1] ",
+        "\"النطاقات\" is the correct plural of نطاق. The ",
+        "suggested \"النطافات\" is a misspelling. CLEAR F2 ",
+        "[client.guide-squarespace.s5] There is no ",
+        "comparative kaf here. \"كلمة المرور\" is the noun ",
+        "\"password\", and the rule misread the first letter ",
+        "of the word as a preposition. CLEAR F3 ",
+        "[client.guide-squarespace.s6] \"القيم\" is a feminine ",
+        "broken plural, so \"التي\" agrees with it. \"الذي\" ",
+        "would be wrong. CLEAR F4 [client.guide-squarespace.i",
+        "ntro] \"بما في ذلك الأسماء\" is the set phrase for ",
+        "\"including\". \"ذلك\" refers back to the whole ",
+        "preceding statement, not to \"الأسماء\", so no number ",
+        "agreement applies. CLEAR F5 ",
+        "[client.guide-squarespace.s1] \"النطاقات\" is ",
+        "standard Modern Standard Arabic, the regular plural ",
+        "of نطاق. It is missing from the lexicon, not wrong."
+       ]
+      },
+      {
+       "line": "client.guide-squarespace.s2",
+       "fault": [
+        "the side-panel label is set in backticks, not ",
+        "inside « » as the house rule requires for a screen ",
+        "label."
+       ],
+       "fix": "انقر «DNS» في اللوحة الجانبية."
+      },
+      {
+       "line": "client.guide-squarespace.s5",
+       "fault": [
+        "the button label is set in backticks, not inside « ",
+        "» as the house rule requires for a screen label."
+       ],
+       "fix": [
+        "تطلب Squarespace كلمة المرور، أو طريقة المصادقة ",
+        "الثنائية، قبل حفظ أي تغيير. أدخلها وانقر «Continue»."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«النطاقات» is the correct plural of «نطاق», as in ",
+        "«اسم النطاق». The checker's suggestion «النطافات» ",
+        "is not a word, so the spelling flag is false."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«كلمة» here is the noun in «كلمة المرور» ",
+        "(password). It is not the comparative كاف before ",
+        "«لمة», so the rule about the foreign «as» does not ",
+        "apply."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«القيم» is a plural of a non-human noun. It ",
+        "correctly takes the feminine singular relative ",
+        "pronoun «التي», and «الذي» would be wrong."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«بما في ذلك» is a fixed expression. Its «ذلك» ",
+        "points back to the preceding statement, not to ",
+        "«الأسماء», so no number agreement is required."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«النطاقات» is a standard Modern Standard Arabic ",
+        "plural. The gap is in the lexicon, not in the text."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:31:47.567Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
   },
   {
-   "tool": "camel",
-   "line": "client.guide-squarespace.intro",
-   "excerpt": "ذلك الأسماء",
-   "message": "agreement: number does not agree",
-   "clearedBecause": "misread: the word belongs to another word"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-squarespace.s1",
-   "excerpt": "النطاقات",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+   "n": 2,
+   "textHash": [
+    "2d6cf20d409103833eb5b6a25ebac49eedd95905286a3baa7eae",
+    "5e9f266c63b9"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-squarespace.s1",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-squarespace.s5",
+       "excerpt": "تطلب Squarespace كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"تطلب Squarespace كلمة\", ",
+        "\"تطلب Squarespace كلمتة\", \"تطلب Squarespace لمة\", ",
+        "\"تطلب Squarespace لمتة\"\n        \"تطلب Squarespace ",
+        "بصفة لمة\"\n\n      "
+       ],
+       "fix": "تطلب Squarespace كلمة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-squarespace.s6",
+       "excerpt": "بالقيم التي",
+       "message": "gender_0010_alladhi: هل تقصد \"بالقيم الذي\"?\n      ",
+       "fix": "بالقيم الذي",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-squarespace.intro",
+       "excerpt": "ذلك الأسماء",
+       "message": "agreement: number does not agree",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-squarespace.s1",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"النطاقات\" is the correct plural of \"نطاق\" and is ",
+        "correctly spelled. The suggested \"النطافات\" is ",
+        "wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"كلمة المرور\" means \"password\", so the checker's ",
+        "\"as\" (كـ) rule does not apply here. The syntax is ",
+        "correct."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"القيم\" is a non-human plural and takes the ",
+        "feminine singular \"التي\". The suggested \"الذي\" ",
+        "would be wrong."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"بما في ذلك\" is a fixed idiom in which \"ذلك\" is ",
+        "invariable, so there is no agreement fault."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"نطاق\" and \"النطاقات\" are standard Modern Standard ",
+        "Arabic, and the lexicon simply lacks the word."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:32:29.836Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«النطاقات» is spelled correctly. It is the regular ",
+        "plural of «نطاق», and the suggested «النطافات» is ",
+        "not a word."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«تطلب Squarespace كلمة المرور» has no comparative ",
+        "kaf. The «ك» belongs to the word «كلمة» itself, and ",
+        "the checker's own suggestion repeats the original ",
+        "line."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«القيم التي» is correct. A non-human plural takes a ",
+        "feminine singular relative pronoun, so «الذي» would ",
+        "be the error."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«بما في ذلك الأسماء» is the fixed expression «بما ",
+        "في ذلك». «ذلك» points to the whole preceding ",
+        "statement, not to «الأسماء», so no agreement is ",
+        "needed."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«النطاقات» is a standard Modern Standard Arabic ",
+        "plural, used widely for domain names. Its absence ",
+        "from the lexicon is a gap in the lexicon, not an ",
+        "error in the text."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:32:55.434Z"
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,174 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:refusal",
+ "textHash": [
+  "9567c7a2957b305f9499ef5219625f383d57f2f8887cc6ec5eb9",
+  "6ea0d92ce5b2"
+ ],
+ "lines": [
+  {
+   "id": "client.refusal.council.core-hash",
+   "ar": "نراجع ملخص مشروعكم مرة أخرى قبل أن نبدأ.",
+   "en": [
+    "We are checking your brief once more before we ",
+    "begin."
+   ]
+  },
+  {
+   "id": "client.refusal.council.statements-few",
+   "ar": "نحتاج إلى بضع أفكار إضافية قبل أن نبدأ العمل.",
+   "en": "We need a few more ideas before we start."
+  },
+  {
+   "id": "client.refusal.council.cheap-seat",
+   "ar": "نعدّ أقوى فريق لدينا، وسيبدأ العمل قريبًا.",
+   "en": [
+    "We are lining up our strongest team. It starts ",
+    "shortly."
+   ]
+  },
+  {
+   "id": "client.refusal.council.scope",
+   "ar": "يحتاج جزء من الطلب إلى تعديل سريع، وسنتولى الأمر.",
+   "en": [
+    "One part of the brief needs a small fix. We will ",
+    "sort it."
+   ]
+  },
+  {
+   "id": "client.refusal.council.members-few",
+   "ar": "ينتظر عملكم اكتمال الفريق، وسيبدأ قريبًا.",
+   "en": [
+    "Your work is waiting for the full team. It starts ",
+    "shortly."
+   ]
+  },
+  {
+   "id": "client.refusal.council.models-few",
+   "ar": "نعدّ الخبراء المناسبين، وسيبدأ العمل قريبًا.",
+   "en": [
+    "We are lining up the right experts. It starts ",
+    "shortly."
+   ]
+  },
+  {
+   "id": "client.refusal.council.brand",
+   "ar": "نحتاج أولًا إلى تأكيد الشعار والألوان لديكم.",
+   "en": "We need to confirm your logo and colours first."
+  },
+  {
+   "id": "client.refusal.send.clean-original",
+   "ar": [
+    "قبل السداد والاعتماد، ستشاهدون نسخة معاينة عليها ",
+    "علامتنا."
+   ],
+   "en": "Until you pay and approve, you see a marked preview."
+  },
+  {
+   "id": "client.refusal.send.not-paid",
+   "ar": [
+    "لم يتم سداد الطلب بعد، وسيصلكم الملف النهائي بعد ",
+    "ذلك."
+   ],
+   "en": "Your order is not paid yet. The final file follows."
+  },
+  {
+   "id": "client.refusal.send.not-approved",
+   "ar": "يُرجى اعتماد الصورة أولًا، ثم يصلكم الملف.",
+   "en": [
+    "Please approve the picture first. Then you get the ",
+    "file."
+   ]
+  },
+  {
+   "id": "client.refusal.signoff.signed",
+   "ar": "سبق اعتماده. شكرًا لكم.",
+   "en": "This is already approved. Thank you."
+  },
+  {
+   "id": "client.refusal.signoff.not-awaiting",
+   "ar": "هذا لا ينتظر اعتمادكم حاليًا.",
+   "en": "This is not waiting for your approval right now."
+  },
+  {
+   "id": "client.refusal.signoff.no-word",
+   "ar": "للاعتماد، اكتبوا كلمة التأكيد.",
+   "en": "To approve, please type the confirming word."
+  },
+  {
+   "id": "client.refusal.signoff.wrong-word",
+   "ar": "هذه ليست كلمة التأكيد، يُرجى المحاولة مرة أخرى.",
+   "en": "That is not the confirming word. Please try again."
+  },
+  {
+   "id": "client.refusal.signoff.self-signed",
+   "ar": "الاعتماد منكم أنتم فقط.",
+   "en": "Only you can approve this."
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 2
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 1
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.refusal.signoff.no-word",
+   "excerpt": "اكتبوا كلمة",
+   "message": [
+    "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+    "أجنبي أدخله المترجمون، إذ يستعملون \"as\" بمعنى ",
+    "الكاف، فالأَوْلَى النصب على الحالية مثل \" أعمل ",
+    "مديرًا \" أو على الاختصاص في: \"نحن المسلمين\". ",
+    "\"اكتبوا كلمة\", \"اكتبوا كلمتة\", \"اكتبوا لمة\", ",
+    "\"اكتبوا لمتة\" \"اكتبوا بصفة لمة\""
+   ],
+   "fix": "اكتبوا كلمة",
+   "clearedBecause": "misfire: كلمة begins with kaf; no as-ka use"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.refusal.signoff.wrong-word",
+   "excerpt": "هذه ليست كلمة",
+   "message": [
+    "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+    "أجنبي أدخله المترجمون، إذ يستعملون \"as\" بمعنى ",
+    "الكاف، فالأَوْلَى النصب على الحالية مثل \" أعمل ",
+    "مديرًا \" أو على الاختصاص في: \"نحن المسلمين\". \"هذه ",
+    "ليست كلمة\", \"هذه ليست كلمتة\", \"هذه ليست لمة\", \"هذه ",
+    "ليست لمتة\" \"هذه ليست بصفة لمة\""
+   ],
+   "fix": "هذه ليست كلمة",
+   "clearedBecause": "misfire: كلمة begins with kaf; no as-ka use"
+  },
+  {
+   "tool": "camel",
+   "line": "client.refusal.send.not-approved",
+   "excerpt": "الصورة أولًا",
+   "message": "agreement: gender does not agree",
+   "clearedBecause": "misread: the word belongs to another word"
+  }
+ ]
+}

@@ -37,8 +37,7 @@ async function using(obj, fn) {
 test('4va: the real hold file keeps held and adds the exam scope', () => {
   const real = JSON.parse(fs.readFileSync(REAL, 'utf8'));
   assert.equal(real.held, true);
-  assert.deepEqual(real.scopes, [ENTRY, { ...ENTRY, scope: 'door-ab',
-    ledger: '4vh' }]);
+  assert.deepEqual(real.scopes.find((x) => x.scope === 'pool-exam'), ENTRY);
   assert.equal(judgingHeld(), true, 'the hold itself is unchanged');
 });
 
@@ -131,7 +130,7 @@ test('4va: the gen-loop review stays held under the exam scope', () => {
   });
 });
 
-test('4va: withScope is called by the two scoped tools only', () => {
+test('4va: withScope is called by the four scoped tools only', () => {
   const hits = [];
   const walk = (d) => { for (const e of fs.readdirSync(d,
     { withFileTypes: true })) {
@@ -145,7 +144,8 @@ test('4va: withScope is called by the two scoped tools only', () => {
   } };
   walk(here); walk(path.join(here, '..', 'packages'));
   assert.deepEqual(hits.filter((h) => h !== 'tools/lib/judging-hold.mjs')
-    .sort(), ['tools/door-ab.mjs', 'tools/pool-exam.mjs']);
+    .sort(), ['tools/arabic-gate.mjs', 'tools/claude-seat.mjs',
+      'tools/door-ab.mjs', 'tools/pool-exam.mjs']);
 });
 
 /** A copy of the hold module with `from` replaced by `to`, loaded

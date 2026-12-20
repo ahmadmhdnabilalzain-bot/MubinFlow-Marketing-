@@ -1,10 +1,9 @@
 {
  "version": 1,
- "tier": "tools",
  "subject": "client:order",
  "textHash": [
-  "86ca7d2806aa80d2316524d08902765727ec47c5199e2ea295fd",
-  "c6b3141901b7"
+  "2ed1f8ca009b8a2a70303ec95a6901c865ce17aa5b21b4ad2ea3",
+  "4c20aef8c448"
  ],
  "lines": [
   {
@@ -44,8 +43,11 @@
   },
   {
    "id": "client.order.step.hosting",
-   "ar": "شاركنا تفاصيل الاستضافة لننشر الموقع",
-   "en": "share your hosting details so we can publish"
+   "ar": "أخبرنا أين يجب أن يوضع الموقع لنسلّمه إليك",
+   "en": [
+    "tell us where the site should go, so we can hand it ",
+    "over"
+   ]
   },
   {
    "id": "client.order.step.launch",
@@ -163,7 +165,7 @@
    "id": "client.order.pick-locked",
    "ar": [
     "اخترت تصميمك. يمكنك تغييره خلال خمس دقائق (حتى ",
-    "{time} بالتوقيت العالمي)، ثم نبدأ البناء."
+    "{time} بالتوقيت العالمي UTC)، ثم نبدأ البناء."
    ],
    "en": [
     "You picked your concept. You can change it for five ",
@@ -171,43 +173,127 @@
    ]
   }
  ],
- "date": "2026-12-20",
- "tools": [
+ "date": "2026-12-20T20:27:36.788Z",
+ "verdict": "approved",
+ "rounds": [
   {
-   "tool": "hunspell",
-   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
-   "ran": true,
-   "findings": 0
+   "n": 0,
+   "textHash": [
+    "554b54cfd63acb907423c0227afa69496e2ab79ec2fb5a87306a",
+    "74cf42d209c4"
+   ],
+   "engineFaults": [
+    {
+     "source": "bilingual",
+     "line": "client.order.pick-locked",
+     "excerpt": "UTC",
+     "message": "\"UTC\" is in the English source and not in the Arabic",
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.order.pick-locked",
+       "excerpt": "خمس",
+       "message": [
+        "number_under_10_masculine: أتقصد \"خمسة\"؟\nالأعداد ",
+        "المفردة من ثلاثة إلى تسعة، تكون مؤنثة قبل الأسماء ",
+        "المذكرة.  قل ثلاثة رجال، ولا تقل ثلاث رجال.\n      "
+       ],
+       "fix": "خمسة",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
   },
   {
-   "tool": "languagetool",
-   "version": "LanguageTool 6.6",
-   "ran": true,
-   "findings": 1
-  },
-  {
-   "tool": "camel",
-   "version": [
-    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
-    "disambig-mle-calima-msa-r13 0.2.5, ",
-    "dialectid-model26 1.1.2"
+   "n": 1,
+   "textHash": [
+    "2ed1f8ca009b8a2a70303ec95a6901c865ce17aa5b21b4ad2ea3",
+    "4c20aef8c448"
    ],
-   "ran": true,
-   "findings": 0
-  }
- ],
- "findings": [
-  {
-   "tool": "languagetool",
-   "line": "client.order.pick-locked",
-   "excerpt": "خمس",
-   "message": [
-    "number_under_10_masculine: أتقصد \"خمسة\"؟ الأعداد ",
-    "المفردة من ثلاثة إلى تسعة، تكون مؤنثة قبل الأسماء ",
-    "المذكرة. قل ثلاثة رجال، ولا تقل ثلاث رجال."
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.order.pick-locked",
+       "excerpt": "خمس",
+       "message": [
+        "number_under_10_masculine: أتقصد \"خمسة\"؟\nالأعداد ",
+        "المفردة من ثلاثة إلى تسعة، تكون مؤنثة قبل الأسماء ",
+        "المذكرة.  قل ثلاثة رجال، ولا تقل ثلاث رجال.\n      "
+       ],
+       "fix": "خمسة",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
    ],
-   "fix": "خمسة",
-   "clearedBecause": "correct: دقائق is feminine, so خمس is right"
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"خمس دقائق\" is correct. \"دقائق\" is the plural of ",
+        "the feminine \"دقيقة\", so the numeral from three to ",
+        "ten takes the masculine-form (no ta marbuta) \"خمس\". ",
+        "The suggested \"خمسة\" would be wrong."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:27:15.728Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«دقيقة» is a feminine noun, so the number before it ",
+        "takes the masculine form, and «خمس دقائق» is ",
+        "correct. «خمسة» would be the error. The checker's ",
+        "rule applies only to masculine counted nouns."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:27:36.787Z"
+    }
+   ]
   }
  ]
 }

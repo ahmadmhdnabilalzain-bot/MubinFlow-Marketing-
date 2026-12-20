@@ -1,6 +1,5 @@
 {
  "version": 1,
- "tier": "tools",
  "subject": "client:guide-check",
  "textHash": [
   "5eb771f57a56d1a28b7d63fe0c4abb7ab89f52a161ba33135877",
@@ -130,102 +129,254 @@
    ]
   }
  ],
- "date": "2026-12-20",
- "tools": [
+ "date": "2026-12-20T20:37:16.094Z",
+ "verdict": "approved",
+ "rounds": [
   {
-   "tool": "hunspell",
-   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "languagetool",
-   "version": "LanguageTool 6.6",
-   "ran": true,
-   "findings": 3
-  },
-  {
-   "tool": "camel",
-   "version": [
-    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
-    "disambig-mle-calima-msa-r13 0.2.5, ",
-    "dialectid-model26 1.1.2"
+   "n": 0,
+   "textHash": [
+    "5eb771f57a56d1a28b7d63fe0c4abb7ab89f52a161ba33135877",
+    "ba026f56a51b"
    ],
-   "ran": true,
-   "findings": 6
-  }
- ],
- "findings": [
-  {
-   "tool": "languagetool",
-   "line": "client.guide-check.s4",
-   "excerpt": "جرّب على هاتفك",
-   "message": [
-    "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
-    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب في البيت\" ",
-    "تصبح \"في البيت كتاب\" : \"على هاتفك جرّب\""
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-check.s4",
+       "excerpt": "جرّب على هاتفك",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"على هاتفك جرّب\"\n\n   ",
+        "   "
+       ],
+       "fix": "على هاتفك جرّب",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-check.s4",
+       "excerpt": "الواي",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ألواي",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-check.s6",
+       "excerpt": "نماذج",
+       "message": "AR_SIMPLE_REPLACE: قل \"نموذجات\" أو  \"أنموذجات\"",
+       "fix": "نموذجات",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-check.s2",
+       "excerpt": "متصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-check.s3",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-check.s4",
+       "excerpt": "الواي",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-check.s4",
+       "excerpt": "فاي",
+       "message": "spelling: the lexicon writes this word as فأي",
+       "fix": "فأي",
+       "ref": "F7"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-check.s6",
+       "excerpt": "النسختين الإنجليزية",
+       "message": "agreement: number does not agree",
+       "ref": "F8"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-check.n1",
+       "excerpt": "متصفحك",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F9"
+      }
+     ]
+    }
    ],
-   "fix": "على هاتفك جرّب",
-   "clearedBecause": "misfire: an imperative verb, not a subject"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-check.s4",
-   "excerpt": "الواي",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "fix": "ألواي",
-   "clearedBecause": "a Latin name or loan word, not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-check.s6",
-   "excerpt": "نماذج",
-   "message": "AR_SIMPLE_REPLACE: قل \"نموذجات\" أو \"أنموذجات\"",
-   "fix": "نموذجات",
-   "clearedBecause": "correct, current Arabic; a purist rule"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-check.s2",
-   "excerpt": "متصفح",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct form; not in the CAMeL lexicon"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-check.s3",
-   "excerpt": "المتصفح",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct form; not in the CAMeL lexicon"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-check.s4",
-   "excerpt": "الواي",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "a Latin name or loan word, not in the dictionary"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-check.s4",
-   "excerpt": "فاي",
-   "message": "spelling: the lexicon writes this word as فأي",
-   "fix": "فأي",
-   "clearedBecause": "correct, standard spelling"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-check.s6",
-   "excerpt": "النسختين الإنجليزية",
-   "message": "agreement: number does not agree",
-   "clearedBecause": "misread: the word belongs to another word"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-check.n1",
-   "excerpt": "متصفحك",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct form; not in the CAMeL lexicon"
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "The sentence is verbal and starts with the ",
+        "imperative \"جرّب\", so the rule against starting ",
+        "with an indefinite noun does not apply. The ",
+        "suggested reordering is wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"الواي فاي\" is the usual Arabic rendering of Wi-Fi. ",
+        "It is correctly spelled, and it is not a provider ",
+        "screen label, so the house rule does not apply."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"نماذج\" is the correct, standard plural of \"نموذج\". ",
+        "The suggestion \"نموذجات\" is not better."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"متصفح\" is a standard word for a browser, and the ",
+        "lexicon simply lacks it."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"المتصفح\" is correct. This is the same lexicon gap ",
+        "as F4."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": "\"الواي\" is a correct transliteration. See F2."
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "\"فاي\" is the standard transliteration of \"Fi\". The ",
+        "suggested \"فأي\" would change the word."
+       ]
+      },
+      {
+       "ref": "F8",
+       "because": [
+        "\"النسختين الإنجليزية والعربية\" agrees correctly. ",
+        "The dual noun is followed by two singular ",
+        "adjectives, each describing one of the two versions."
+       ]
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"متصفحك\" is a correct word with a possessive ",
+        "suffix. This is the same lexicon gap as F4."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:36:51.601Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جرّب\" is an imperative verb that opens a verbal ",
+        "sentence. There is no indefinite subject here, so ",
+        "the rule does not apply."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"الواي فاي\" is the standard Arabic spelling of ",
+        "Wi-Fi. \"ألواي\" means nothing."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"نماذج\" is the correct broken plural of \"نموذج\". ",
+        "\"نموذجات\" is the wrong form."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"متصفح\" is the established Modern Standard Arabic ",
+        "word for a web browser. It is correctly spelled."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"المتصفح\" is the established term for \"the ",
+        "browser\". It is correctly spelled."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "\"الواي\" is the first part of the accepted ",
+        "transliteration \"الواي فاي\" (Wi-Fi). It is not a ",
+        "misspelling."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "\"فاي\" is the second syllable of \"واي فاي\". Changing ",
+        "it to \"فأي\" (\"so which\") would break the word."
+       ]
+      },
+      {
+       "ref": "F8",
+       "because": [
+        "A dual noun can correctly take two singular ",
+        "adjectives joined by \"و\", one for each item. So ",
+        "\"النسختين الإنجليزية والعربية\" is correct agreement."
+       ]
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"متصفحك\" is \"متصفح\" with the possessive suffix. It ",
+        "is correct Modern Standard Arabic."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:37:16.093Z"
+    }
+   ]
   }
  ]
 }

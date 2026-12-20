@@ -3,13 +3,13 @@
  "tier": "tools",
  "subject": "client:guide-github-pages",
  "textHash": [
-  "70442cedc7b15e8e4b680b285286568d7b292631de1e393aa8d4",
-  "9249f6cb1463"
+  "eb3a314cbd2178ecb3055a4336d7638a8786d7a1a9c1afdf8ff1",
+  "117e364b0859"
  ],
  "lines": [
   {
    "id": "client.guide-github-pages.title",
-   "ar": "GitHub Pages: نشر موقعك وإضافة اسم نطاقك",
+   "ar": "‏GitHub Pages: نشر موقعك وإضافة اسم نطاقك",
    "en": [
     "GitHub Pages: publish your website and add your ",
     "domain"
@@ -34,8 +34,8 @@
    "id": "client.guide-github-pages.s1",
    "ar": [
     "أنشئ حسابًا على GitHub، واختر أيقونة الزائد، ثم ",
-    "`New repository`، واكتب اسمًا، واختر مستودعًا ",
-    "عامًا، ثم اختر `Create repository`."
+    "«New repository»، واكتب اسمًا، واختر مستودعًا ",
+    "عامًا، ثم اختر «Create repository»."
    ],
    "en": [
     "Create a GitHub account, select the plus icon, ",
@@ -46,9 +46,9 @@
   {
    "id": "client.guide-github-pages.s2",
    "ar": [
-    "في المستودع اختر `Add file` ثم `Upload files`، ",
+    "في المستودع اختر «Add file» ثم «Upload files»، ",
     "واسحب ملفات موقعك ومجلداته دون `guide` ",
-    "و`README.txt`. ثم اختر `Commit changes`."
+    "و`README.txt`. ثم اختر «Commit changes»."
    ],
    "en": [
     "In the repository select `Add file`, then `Upload ",
@@ -60,7 +60,7 @@
   {
    "id": "client.guide-github-pages.s3",
    "ar": [
-    "افتح `Settings` للمستودع ثم `Pages`، واختر مصدر ",
+    "افتح «Settings» للمستودع ثم «Pages»، واختر مصدر ",
     "النشر: الفرع الذي يضم ملفاتك."
    ],
    "en": [
@@ -72,7 +72,7 @@
   {
    "id": "client.guide-github-pages.s4",
    "ar": [
-    "ضمن `Custom domain` اكتب اسم نطاقك واختر `Save`. ",
+    "ضمن «Custom domain» اكتب اسم نطاقك واختر «Save». ",
     "افعل ذلك قبل تغيير أي شيء لدى مزوّد DNS."
    ],
    "en": [
@@ -108,8 +108,8 @@
   {
    "id": "client.guide-github-pages.s7",
    "ar": [
-    "انتظر حتى 24 ساعة. ثم اختر `Enforce HTTPS` ضمن ",
-    "`Pages`."
+    "انتظر حتى 24 ساعة. ثم اختر «Enforce HTTPS» ضمن ",
+    "«Pages»."
    ],
    "en": [
     "Wait up to 24 hours. Then, under `Pages`, select ",

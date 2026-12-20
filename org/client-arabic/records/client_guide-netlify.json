@@ -1,15 +1,14 @@
 {
  "version": 1,
- "tier": "tools",
  "subject": "client:guide-netlify",
  "textHash": [
-  "2b5d0cc630a22cb11a30d1712cf7841cad8cb5991b28889da444",
-  "b42da635a4a7"
+  "b10b3dbca5edd6543afab00dececd82c1d13756d13a6ea1dd32c",
+  "0efd2d4abf8d"
  ],
  "lines": [
   {
    "id": "client.guide-netlify.title",
-   "ar": "Netlify: نشر موقعك وإضافة اسم نطاقك",
+   "ar": "‏Netlify: نشر موقعك وإضافة اسم نطاقك",
    "en": [
     "Netlify: publish your website and add your domain ",
     "name"
@@ -45,8 +44,8 @@
   {
    "id": "client.guide-netlify.s2",
    "ar": [
-    "سجّل الدخول إلى Netlify وافتح صفحة النشر `Drag and ",
-    "Drop`. اسحب مجلدك الجديد وأفلته في منطقة `Deploy`."
+    "سجّل الدخول إلى Netlify وافتح صفحة النشر «Drag and ",
+    "Drop». اسحب مجلدك الجديد وأفلته في منطقة «Deploy»."
    ],
    "en": [
     "Sign in to Netlify and open its `Drag and Drop` ",
@@ -67,7 +66,7 @@
   },
   {
    "id": "client.guide-netlify.s4",
-   "ar": "افتح `Domain management` وأضف اسم نطاقك إلى الموقع.",
+   "ar": "افتح «Domain management» وأضف اسم نطاقك إلى الموقع.",
    "en": [
     "Open `Domain management` and add your domain name ",
     "to the site."
@@ -92,9 +91,9 @@
    "ar": [
     "للاسم الرئيس أضف سجل `ALIAS` أو `ANAME` أو `CNAME` ",
     "المسطّح يشير إلى `apex-loadbalancer.netlify.com`. ",
-    "وإن لم يوفّر مزوّد DNS لديك أيًا منها فاستخدم ",
-    "تفاصيل سجل `A` التي تعرضها Netlify ضمن `Pending DNS ",
-    "verification`."
+    "وإن لم يوفّر مزوّد DNS لديك أيًّا منها فاستخدم ",
+    "تفاصيل سجل `A` التي تعرضها Netlify ضمن «Pending DNS ",
+    "verification»."
    ],
    "en": [
     "For the main name, add an `ALIAS`, `ANAME` or ",
@@ -117,7 +116,7 @@
    "id": "client.guide-netlify.n1",
    "ar": [
     "لنشر تحديث لاحقًا اسحب المجلد الجديد وأفلته في ",
-    "منطقة `Deploy` مرة أخرى."
+    "منطقة «Deploy» مرة أخرى."
    ],
    "en": [
     "To publish an update later, drag the new folder ",
@@ -136,30 +135,165 @@
    ]
   }
  ],
- "date": "2026-12-20",
- "tools": [
+ "date": "2026-12-20T20:33:28.452Z",
+ "verdict": "approved",
+ "rounds": [
   {
-   "tool": "hunspell",
-   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "languagetool",
-   "version": "LanguageTool 6.6",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "camel",
-   "version": [
-    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
-    "disambig-mle-calima-msa-r13 0.2.5, ",
-    "dialectid-model26 1.1.2"
+   "n": 0,
+   "textHash": [
+    "2b5d0cc630a22cb11a30d1712cf7841cad8cb5991b28889da444",
+    "b42da635a4a7"
    ],
-   "ran": true,
-   "findings": 0
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.guide-netlify.title",
+     "excerpt": "Netlify:",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏Netlify:",
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "d471e5004efad12110591e5ed26e57a0179262ab7f80114a486f",
+    "d909dde41bf4"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-netlify.s2",
+       "fault": [
+        "the screen labels `Drag and Drop` and `Deploy` are ",
+        "in backticks, not « » as the house rule requires."
+       ],
+       "fix": [
+        "سجّل الدخول إلى Netlify وافتح صفحة النشر «Drag and ",
+        "Drop». اسحب مجلدك الجديد وأفلته في منطقة «Deploy»."
+       ]
+      },
+      {
+       "line": "client.guide-netlify.s4",
+       "fault": [
+        "the screen label `Domain management` is in ",
+        "backticks, not « »."
+       ],
+       "fix": "افتح «Domain management» وأضف اسم نطاقك إلى الموقع."
+      },
+      {
+       "line": "client.guide-netlify.s6",
+       "fault": [
+        "the screen label `Pending DNS verification` is in ",
+        "backticks, not « ». The record types and the ",
+        "address stay in backticks, as they are code and not ",
+        "screen labels."
+       ],
+       "fix": [
+        "للاسم الرئيس أضف سجل `ALIAS` أو `ANAME` أو `CNAME` ",
+        "المسطّح يشير إلى `apex-loadbalancer.netlify.com`. ",
+        "وإن لم يوفّر مزوّد DNS لديك أيًّا منها فاستخدم ",
+        "تفاصيل سجل `A` التي تعرضها Netlify ضمن «Pending DNS ",
+        "verification»."
+       ]
+      },
+      {
+       "line": "client.guide-netlify.n1",
+       "fault": "the screen label `Deploy` is in backticks, not « ».",
+       "fix": [
+        "لنشر تحديث لاحقًا اسحب المجلد الجديد وأفلته في ",
+        "منطقة «Deploy» مرة أخرى."
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-20T20:32:24.919Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "b10b3dbca5edd6543afab00dececd82c1d13756d13a6ea1dd32c",
+    "0efd2d4abf8d"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:33:06.072Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:33:28.452Z"
+    }
+   ]
   }
- ],
- "findings": []
+ ]
 }

@@ -3,13 +3,13 @@
  "tier": "tools",
  "subject": "client:guide-porkbun",
  "textHash": [
-  "e60516f556143ab0b9f556c1ede4a43964a40983ec4ddd607ec1",
-  "0857b195a677"
+  "a0437986660716c0028c39cc2c8af87f62163f55049628b43871",
+  "81d5626aa065"
  ],
  "lines": [
   {
    "id": "client.guide-porkbun.title",
-   "ar": "Porkbun: توجيه اسم النطاق إلى موقعك الإلكتروني",
+   "ar": "‏Porkbun: توجيه اسم النطاق إلى موقعك الإلكتروني",
    "en": "Porkbun: point your domain name to your website"
   },
   {
@@ -28,7 +28,7 @@
    "id": "client.guide-porkbun.s1",
    "ar": [
     "سجّل الدخول إلى Porkbun، واختر `ACCOUNT` في الزاوية ",
-    "العلوية اليمنى ثم اختر `Domain Management`."
+    "العلوية اليمنى ثم اختر «Domain Management»."
    ],
    "en": [
     "Log in to Porkbun, choose `ACCOUNT` in the ",
@@ -38,7 +38,7 @@
   {
    "id": "client.guide-porkbun.s2",
    "ar": [
-    "ابحث عن اسم نطاقك وافتح القائمة المنسدلة `Details` ",
+    "ابحث عن اسم نطاقك وافتح القائمة المنسدلة «Details» ",
     "الخاصة به ثم انقر أيقونة التعديل بجانب `DNS ",
     "Records`."
    ],
@@ -50,7 +50,7 @@
   {
    "id": "client.guide-porkbun.s3",
    "ar": [
-    "في القسم `Current Records` احذف أي سجل `ALIAS` أو ",
+    "في القسم «Current Records» احذف أي سجل `ALIAS` أو ",
     "`CNAME` أو `A` يشير إلى جهة أخرى، بالنقر على أيقونة ",
     "سلة المهملات."
    ],
@@ -64,8 +64,8 @@
    "id": "client.guide-porkbun.s4",
    "ar": [
     "في الأعلى أضف سجلًا: النوع `A - Address record`، ",
-    "واترك خانة `Host` فارغة، وأدخل العنوان الذي زوّدتك ",
-    "به جهة الاستضافة في خانة `Answer`. ثم انقر `Add`."
+    "واترك خانة «Host» فارغة، وأدخل العنوان الذي زوّدتك ",
+    "به جهة الاستضافة في خانة «Answer». ثم انقر «Add»."
    ],
    "en": [
     "At the top, add a record: `Type` is `A - Address ",
@@ -77,8 +77,8 @@
    "id": "client.guide-porkbun.s5",
    "ar": [
     "أضف سجلًا ثانيًا: النوع نفسه، و`www` في خانة ",
-    "`Host`، والعنوان نفسه في خانة `Answer`. ثم انقر ",
-    "`Add`."
+    "«Host»، والعنوان نفسه في خانة «Answer». ثم انقر ",
+    "«Add»."
    ],
    "en": [
     "Add a second record: the same type, `www` as the ",
@@ -89,7 +89,7 @@
   {
    "id": "client.guide-porkbun.s6",
    "ar": [
-    "أغلق نافذة `Manage DNS Records` بالنقر على أيقونة ",
+    "أغلق نافذة «Manage DNS Records» بالنقر على أيقونة ",
     "`X`."
    ],
    "en": [

@@ -1,0 +1,171 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:zip",
+ "textHash": [
+  "35ac2c031431d9e12a8d0e6f7920aeebab494ed0cf841a9ee1cd",
+  "13ac00377e56"
+ ],
+ "lines": [
+  {
+   "id": "client.zip.line",
+   "ar": [
+    "هذا هو موقعك. يبيّن لك مجلد الدليل خطوة بعد خطوة ",
+    "كيف تنشره على الإنترنت باسم نطاقك واستضافتك الخاصين ",
+    "بك. ولأي سؤال تواصل مع الدعم."
+   ],
+   "en": [
+    "This is your website. The guide folder shows, step ",
+    "by step, how to put it online with your own domain ",
+    "name and hosting. For any question, contact support."
+   ]
+  },
+  {
+   "id": "client.zip.inside",
+   "ar": "محتويات الملف:",
+   "en": "What is inside:"
+  },
+  {
+   "id": "client.zip.index",
+   "ar": "‏index.html وبقية الصفحات: موقعك جاهز للرفع",
+   "en": [
+    "index.html and the pages: your website, ready to ",
+    "upload"
+   ]
+  },
+  {
+   "id": "client.zip.assets",
+   "ar": [
+    "‏assets/: الصور والخطوط والملفات التي تستخدمها ",
+    "الصفحات"
+   ],
+   "en": [
+    "assets/: the pictures, fonts and scripts the pages ",
+    "use"
+   ]
+  },
+  {
+   "id": "client.zip.readme",
+   "ar": "‏README.txt: هذه الملاحظة",
+   "en": "README.txt: this note"
+  },
+  {
+   "id": "client.zip.guide",
+   "ar": [
+    "‏guide/index.html: كيف تنشر موقعك على الإنترنت خطوة ",
+    "بعد خطوة، مع أي مزوّد لأسماء النطاقات والاستضافة"
+   ],
+   "en": [
+    "guide/index.html: how to put your website online, ",
+    "step by step, with any domain name provider and host"
+   ]
+  },
+  {
+   "id": "client.zip.upload",
+   "ar": [
+    "لنشره على الإنترنت، ارفع كل الملفات إلى استضافتك ",
+    "باستثناء المجلد guide وهذه الملاحظة، مع الإبقاء على ",
+    "المجلدات كما هي. افتح guide/index.html أولًا؛ فهو ",
+    "يبيّن لك الطريقة."
+   ],
+   "en": [
+    "To put it online, upload every file except the ",
+    "guide folder and this note to your host, keeping ",
+    "the folders as they are. Open guide/index.html ",
+    "first: it shows you how."
+   ]
+  },
+  {
+   "id": "client.zip.delivery",
+   "ar": "موقعك {name} جاهز. حمّله من صفحة طلبك. {line}",
+   "en": [
+    "Your website {name} is finished. Download it from ",
+    "your order page. {line}"
+   ]
+  },
+  {
+   "id": "client.zip.reminder",
+   "ar": [
+    "عدد الأيام منذ تسليم موقعك ({name}) هو {days}. متى ",
+    "أصبح لديك اسم نطاق واستضافة خاصان بك، فإن الدليل في ",
+    "الملف المضغوط يبيّن كل خطوة. ولأي سؤال تواصل مع ",
+    "الدعم. لا شيء مطلوب منك قبل ذلك."
+   ],
+   "en": [
+    "It has been {days} days since we delivered your ",
+    "website ({name}). When you have your own domain ",
+    "name and hosting, the guide in your zip shows every ",
+    "step. For any question, contact support. There is ",
+    "nothing else to do until then."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 3
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 1
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.zip.index",
+   "excerpt": "جاهز",
+   "message": [
+    "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+    "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+    "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+    "أي ذو جهاز"
+   ],
+   "fix": "مُعدّ",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.zip.guide",
+   "excerpt": "النطاقات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "النطافات",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.zip.delivery",
+   "excerpt": "جاهز",
+   "message": [
+    "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+    "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+    "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+    "أي ذو جهاز"
+   ],
+   "fix": "مُعدّ",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "camel",
+   "line": "client.zip.guide",
+   "excerpt": "النطاقات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  }
+ ]
+}

@@ -3,13 +3,13 @@
  "tier": "tools",
  "subject": "client:guide-hostinger",
  "textHash": [
-  "eab1deb7209f2f81754a6a0f6496361dbc1719eeed40c6ac68c8",
-  "16354fe238bd"
+  "584b12189a2d71baf2d03a01d5f61a6551bb400a7bc4fcac1a2d",
+  "f7be4b264a1e"
  ],
  "lines": [
   {
    "id": "client.guide-hostinger.title",
-   "ar": "Hostinger: رفع موقعك وتوجيه اسم نطاقك",
+   "ar": "‏Hostinger: رفع موقعك وتوجيه اسم نطاقك",
    "en": [
     "Hostinger: upload your website and point your ",
     "domain name"
@@ -18,7 +18,7 @@
   {
    "id": "client.guide-hostinger.intro",
    "ar": [
-    "Hostinger شركة تسجيل نطاقات وجهة استضافة في آن ",
+    "‏Hostinger شركة تسجيل نطاقات وجهة استضافة في آن ",
     "واحد. تغطي هذه الصفحة رفع الموقع إلى خطة استضافة ",
     "لدى Hostinger وتوجيه اسم نطاق مسجَّل لديها."
    ],
@@ -43,8 +43,8 @@
   {
    "id": "client.guide-hostinger.s2",
    "ar": [
-    "سجّل الدخول إلى لوحة تحكم Hostinger وافتح `File ",
-    "Manager` ضمن القسم `Files`."
+    "سجّل الدخول إلى لوحة تحكم Hostinger وافتح «File ",
+    "Manager» ضمن القسم «Files»."
    ],
    "en": [
     "Sign in to the Hostinger dashboard and open `File ",
@@ -59,7 +59,7 @@
   {
    "id": "client.guide-hostinger.s4",
    "ar": [
-    "اختر أيقونة `Upload Files` في القائمة العلوية ",
+    "اختر أيقونة «Upload Files» في القائمة العلوية ",
     "اليمنى وارفع ملف الضغط."
    ],
    "en": [
@@ -71,7 +71,7 @@
    "id": "client.guide-hostinger.s5",
    "ar": [
     "انقر الملف المرفوع بزر الفأرة الأيمن واختر ",
-    "`Extract` لتستقر الملفات مباشرة داخل `public_html`."
+    "«Extract» لتستقر الملفات مباشرة داخل `public_html`."
    ],
    "en": [
     "Right-click the uploaded file and choose `Extract`, ",
@@ -82,7 +82,7 @@
    "id": "client.guide-hostinger.s6",
    "ar": [
     "لتوجيه اسم نطاق مسجَّل لدى Hostinger افتح الصفحة ",
-    "`Domain portfolio`، واختر `Manage` بجانبه، ثم اختر ",
+    "«Domain portfolio»، واختر «Manage» بجانبه، ثم اختر ",
     "`DNS / Nameservers`."
    ],
    "en": [
@@ -120,7 +120,7 @@
    "ar": [
     "وللرفع ببرنامج FTP مثل FileZilla بدلًا من ذلك، ستجد ",
     "اسم مضيف FTP واسم المستخدم وكلمة المرور ضمن `FTP ",
-    "Accounts` في القسم `Files`، ثم ارفع الملفات إلى ",
+    "Accounts` في القسم «Files»، ثم ارفع الملفات إلى ",
     "`public_html`."
    ],
    "en": [
@@ -133,9 +133,9 @@
   {
    "id": "client.guide-hostinger.n2",
    "ar": [
-    "تقبل أداة `Import Website` في لوحة التحكم ملفات ",
-    "`.zip` و`.tar` و`.tar.gz` حتى 256 ميغابايت، ",
-    "وتستخرجها داخل `public_html`."
+    "تقبل أداة «Import Website» في لوحة التحكم ملفات ",
+    "`.zip` و`.tar` و`.tar.gz` حتى 256 MB، وتستخرجها ",
+    "داخل `public_html`."
    ],
    "en": [
     "The `Import Website` tool in the dashboard accepts ",
