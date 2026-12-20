@@ -2448,10 +2448,10 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-160 lines sit in gated parts; 1250 lines sit in parts with no gate record at
+160 lines sit in gated parts; 1281 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
-- app: 53
+- app: 61
 - appBrief: 15
 - appConceptChat: 7
 - appConcepts: 28
@@ -2463,6 +2463,7 @@ all and are served as they are. Lines per part:
 - firstShot: 24
 - health: 73
 - me.account: 6
+- me.adsFigures: 22
 - me.adsPreview: 23
 - me.agent: 2
 - me.ask: 6
@@ -2495,7 +2496,7 @@ all and are served as they are. Lines per part:
 - standing: 12
 - states: 8
 - support: 84
-- titles: 20
+- titles: 21
 - unsubscribe: 8
 
 ### B1. Named in apps/web/arabic-attest.md as awaiting the gate
@@ -2710,6 +2711,9 @@ all and are served as they are. Lines per part:
 - `titles.clientFigures`
   EN: My figures
   AR: أرقامي
+- `titles.clientAdsFigures`
+  EN: Your ads figures
+  AR: أرقام إعلاناتكم
 - `titles.clientWaiting`
   EN: What waits for me
   AR: ما ينتظرني
