@@ -131,9 +131,9 @@ test('4gn: the route puts a connect service first, own Meta app after',
     assert.match(t, /What the client sees on Meta's consent screen/);
   });
 
-test('4gn: the Zernio pack asks for posting rights only by default', () => {
+test('4gn: the Zernio pack asks for posting rights by default (4ul)', () => {
   const t = flat(read('skills/zernio/scopes-and-access.md'));
-  assert.match(t, /posting rights only \(ledger 4gq\)/);
+  assert.match(t, /posting rights and read-only numbers \(ledger 4ul\)/);
   assert.match(t, /scopes=posting/);
 });
 

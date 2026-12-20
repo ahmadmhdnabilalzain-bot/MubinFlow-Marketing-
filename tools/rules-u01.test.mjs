@@ -362,12 +362,13 @@ test('4gm: packs pin the one-click Connect route', () => {
     /Connect button/);
 });
 
-// 4gl: the content package is a zip, the agency says plainly it does
-// not post, and no account is connected for it.
-test('4gl: the content package is a zip the agency does not post', () => {
+// 4gl, replaced by 4ul and 4un in the packs: the content service posts
+// through the client's connected accounts; the zip is the fallback for an
+// item that cannot be connected. The agent text still follows 4gl.
+test('4gl: the content hand-off is a fallback zip (packs, 4ul)', () => {
   const play = rd('skills/social-media-manager/playbooks/'
     + 'content-package-handoff.md').replace(/\s+/g, ' ');
-  assert.match(play, /does not post/);
+  assert.match(play, /connected accounts/);
   assert.match(play, /Zip it as one file and attach it to the client's/);
   assert.match(rd('agents/social-media-manager/agent.md').replace(/\s+/g,
     ' '), /The agency does not post: social is a content package, a zip/);

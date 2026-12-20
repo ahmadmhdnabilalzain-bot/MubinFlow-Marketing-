@@ -99,7 +99,7 @@ export function costFlags(plan) {
   for (let i = 1; i <= c.clientAccounts; i += 1) {
     usd += band(c.workspaceBefore + i);
   }
-  // The smaller package price is AED 5,000 a month (4uk); cost is only
+  // The smaller package price is AED 5,000 (4uk); cost is only
   // shown, and flagged when it passes half of it.
   const aed = Math.round(usd * 3.6725);
   const sev = aed > 2500 ? 'error' : null;
