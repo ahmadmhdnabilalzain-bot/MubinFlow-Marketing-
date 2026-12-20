@@ -77,3 +77,7 @@ export type { SmartCutResult as MarketingEditSmartCut } from "./smart-cut";
 export { makeAudiogram as marketingEditAudiogram } from "./audiogram";
 export type { AudiogramOptions as MarketingEditAudiogramOptions,
   AudiogramResult as MarketingEditAudiogramMade } from "./audiogram";
+export { packHls as marketingEditPackHls, ladderFor as
+  marketingEditHlsLadder } from "./hls-pack";
+export type { HlsManifest as MarketingEditHlsManifest, PackResult as
+  MarketingEditHlsPacked } from "./hls-pack";
