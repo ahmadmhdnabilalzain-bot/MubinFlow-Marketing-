@@ -70,7 +70,6 @@ export default async function SignIn({ searchParams }:
               inputMode="email" dir="ltr" /></Field>
           <Submit size="lg" block>{t("send")}</Submit>
         </form>}
-      <p className="app-t-caption mt-4">{t("googleNote")}</p>
     </Card> : null}
     {dev.length > 0 ? <Card>
       <h2 className="app-t-h3">{t("devTitle")}</h2>

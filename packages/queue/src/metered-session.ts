@@ -26,8 +26,8 @@ import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest,
 } from "@payroll/marketing-runner";
 import { batchRun, type BatchHttp } from "./batch-session";
-import { costOf, priceOf, type ModelPrice, type PriceTable } from
 import { gatedFetch } from "../../../tools/lib/usage.mjs";
+import { costOf, priceOf, type ModelPrice, type PriceTable } from
   "./vendor-data";
 
 export const API_URL = "https://api.anthropic.com/v1/messages";
