@@ -130,3 +130,33 @@ export const Devices = z.strictObject({ devices: z.array(
   z.strictObject({ id: z.string(), name: z.string(),
     createdAt: Stamp, lastUsedAt: Stamp, current: z.boolean() })) });
 export type Devices = z.infer<typeof Devices>;
+
+/** The concept previews of an order, for the client to look at and
+ * pick from (LEDGER 4qp: the client picks, nobody on our side). The
+ * pictures carry no words; each concept's headline is text, in both
+ * languages. `image` is a path served with the same sign-in. */
+export const Concept = z.strictObject({
+  id: z.string(), headline: z.strictObject({ en: z.string(),
+    ar: z.string() }), image: z.string() });
+export const ConceptState = z.enum(["none", "ready", "picked"]);
+export const Concepts = z.strictObject({
+  order: z.string(), job: z.string().nullable(), state: ConceptState,
+  concepts: z.array(Concept),
+  pick: z.nullable(z.strictObject({ concept: z.string(),
+    comments: z.string(), at: Stamp, by: z.string() })),
+});
+export type Concepts = z.infer<typeof Concepts>;
+export const PickBody = z.strictObject({
+  concept: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/),
+  comments: z.string().trim().max(600).optional(),
+});
+
+/** The confirmed brief, read back in plain words (LEDGER 4qp). */
+export const Brief = z.strictObject({
+  state: z.enum(["none", "drafting", "ready", "approved"]),
+  /** What we make, one plain line each. */
+  make: z.array(z.string()), pages: z.array(z.string()),
+  languages: z.array(z.string()), vision: z.string(),
+  approvedAt: Stamp.nullable(),
+});
+export type Brief = z.infer<typeof Brief>;

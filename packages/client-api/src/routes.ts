@@ -3,7 +3,8 @@
 import type { z } from "zod";
 import * as h from "./handlers";
 import {
-  Accounts, AnswerBody, CodeBody, CodeSent, Devices, Done, Home, Me,
+  Accounts, AnswerBody, Brief, CodeBody, CodeSent, Concepts, Devices,
+  Done, Home, Me, PickBody,
   MessageBody, Messages, Notes, OrderDetail, Orders, Questions,
   RefreshBody, Reports, TokenBody, Tokens,
 } from "./schemas";
@@ -55,6 +56,20 @@ export const ROUTES: Route[] = [
     summary: "Confirm the brief with the confirming word",
     body: MessageBody, response: Done,
     statuses: [200, 400, 401, 403, 409], run: h.say("confirm") }),
+  seat({ id: "concepts", method: "GET", path: "/orders/{id}/concepts",
+    summary: "The concept previews of an order and my pick",
+    response: Concepts, statuses: [200, 401, 403, 404],
+    run: h.concepts }),
+  seat({ id: "pick", method: "POST", path: "/orders/{id}/concepts/pick",
+    summary: "Pick one concept (the client's own choice)",
+    body: PickBody, response: Done,
+    statuses: [200, 400, 401, 403, 404, 409], run: h.pickConcept }),
+  seat({ id: "brief", method: "GET", path: "/brief",
+    summary: "My confirmed brief, read back", response: Brief,
+    run: h.brief }),
+  seat({ id: "brief-approve", method: "POST", path: "/brief/approve",
+    summary: "Approve the brief (one click)", response: Done,
+    statuses: [200, 401, 403, 409], run: h.approveBrief }),
   seat({ id: "notes", method: "GET", path: "/notes",
     summary: "My notes and where I work", response: Notes,
     run: h.notes }),

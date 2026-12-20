@@ -20,6 +20,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(`--${k}`);
   return i >= 0 ? argv[i + 1] : d; };
+/** `--cookie name=value`, for routes behind a sign-in. */
+const cookies = argv.flatMap((a, i) => a === '--cookie'
+  ? [argv[i + 1].split(/=(.*)/s).slice(0, 2)] : []);
 const flag = (k) => argv.includes(`--${k}`);
 
 async function main() {
@@ -39,7 +42,8 @@ async function main() {
   const results = [];
   for (const route of routes) for (const size of sizes) {
     for (const lang of ['en', 'ar']) {
-      const r = await judgeRetry(browser, { base, route, size, lang, out });
+      const r = await judgeRetry(browser, { base, route, size, lang, out,
+        cookies });
       console.log(`${r.name}: ${r.fail} fail, ${r.warn} warn`);
       results.push(r);
     }

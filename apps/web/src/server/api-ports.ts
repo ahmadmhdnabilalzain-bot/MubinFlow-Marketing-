@@ -4,6 +4,8 @@ import { asksOf } from "./data/mine-ask";
 import { saveAnswersOf } from "./data/mine-answers";
 import { figuresOf } from "./data/mine-figures";
 import { accountOf, historyOf, jobsOf, notesOf } from "./data/mine-api";
+import { briefOf } from "./data/mine-brief";
+import { conceptsOf, pickConcept } from "./data/mine-concepts";
 import { moneyOf } from "./data/mine-money";
 import { questionsOf } from "./data/mine-questions";
 import { setupOf } from "./data/mine-setup";
@@ -38,11 +40,13 @@ export const apiPorts: ClientApiPorts = {
   chat: async (_s, c) => viewChat(c),
   say: async (_s, c, kind, text) => {
     try {
-      return await runChat({ kind, client: c, text });
+      return await runChat(kind === "approve"
+        ? { kind, client: c } : { kind, client: c, text });
     } catch {
       return { ok: false, code: "unavailable",
         message: "the agency's chat is not available just now" };
     }
   },
-  notes: w(notesOf),
+  notes: w(notesOf), concepts: w(conceptsOf), pickConcept: w(pickConcept),
+  brief: w(briefOf),
 };

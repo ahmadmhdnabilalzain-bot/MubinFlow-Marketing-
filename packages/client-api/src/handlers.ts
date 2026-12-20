@@ -3,8 +3,8 @@
 // the web pages call the same ones (LEDGER 4qu).
 import type { z } from "zod";
 import {
-  Accounts, AnswerBody, Done, Home, Me, MessageBody, Messages, Notes,
-  OrderDetail, Orders, Questions, Reports,
+  Accounts, AnswerBody, Brief, Concepts, Done, Home, Me, MessageBody,
+  Messages, Notes, OrderDetail, Orders, PickBody, Questions, Reports,
 } from "./schemas";
 import type { ApiSeat, ClientApiPorts, HistoryRow, Res } from "./ports";
 
@@ -15,7 +15,7 @@ const fail = (status: number, code: string, message: string): Out =>
 
 const STATUS: Record<string, number> = { "wrong-role": 403,
   "not-permitted": 403, "not-found": 404, "no-job": 404,
-  "bad-input": 400 };
+  "bad-input": 400, "already-picked": 409, "not-shown": 400 };
 const refuse = (r: { code: string; message: string }): Out =>
   fail(STATUS[r.code] ?? 403, r.code, r.message);
 
@@ -175,3 +175,38 @@ export const notes: H = (p, seat) => asClient(p, seat, async (s, c) => {
   const r = await p.notes(s, c);
   return r.ok ? give(Notes, r.value) : refuse(r);
 });
+
+/** The concept previews of one order of the seat's own client. */
+export const concepts: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const r = await p.concepts(s, c, String(input.id ?? ""));
+    if (!r.ok) return refuse(r);
+    const v = r.value;
+    const state = v.pick ? "picked" as const
+      : v.concepts.length > 0 ? "ready" as const : "none" as const;
+    return give(Concepts, { ...v, state });
+  });
+
+/** The client's own pick. The port refuses anyone but the client's
+ * owner; the filed record names the client as the actor. */
+export const pickConcept: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const b = PickBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "pick one concept");
+    const r = await p.pickConcept(s, c, String(input.id ?? ""),
+      { concept: b.data.concept, comments: b.data.comments ?? "" });
+    return r.ok ? give(Done, { ok: true }) : refuse(r);
+  });
+
+/** The confirmed brief read back, and the one click to approve it. */
+export const brief: H = (p, seat) => asClient(p, seat, async (s, c) => {
+  const r = await p.brief(s, c);
+  return r.ok ? give(Brief, r.value) : refuse(r);
+});
+
+export const approveBrief: H = (p, seat) => asClient(p, seat,
+  async (s, c) => {
+    const r = await p.say(s, c, "approve", "");
+    return r.ok ? give(Done, { ok: true }) : fail(409,
+      r.code ?? "refused", r.message ?? "that was not accepted");
+  });

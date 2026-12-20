@@ -17,11 +17,47 @@ const data = (c: string) => ({
   job: { number: `J-${c}`, order: `ord-${c}`, title: "Website",
     openedAt: "2026-12-02T08:00:00Z" } });
 
-export const fakePorts = (): ClientApiPorts & { said: string[] } => {
+const five = (c: string) => ["c1", "c2", "c3", "c4", "c5"].map((id) => ({
+  id, headline: { en: `Idea ${id}`, ar: "فكرة" },
+  image: `/client/job/J-${c}/concepts/image/${id}` }));
+
+export const fakePorts = (): ClientApiPorts & { said: string[];
+  picks: { client: string; actor: string; concept: string }[] } => {
   const said: string[] = [];
+  const picks: { client: string; actor: string; concept: string }[] = [];
   const guard = <T>(f: (c: string) => T) =>
     async (seat: ApiSeat, c: string) => mine(seat, c) ? ok(f(c)) : deny;
-  return { said,
+  return { said, picks,
+    concepts: async (seat, c, order) => !mine(seat, c) ? deny
+      : order !== `ord-${c}` ? { ok: false as const, code: "not-found",
+        message: "no such order" }
+        : ok({ order, job: `J-${c}`, concepts: five(c),
+          pick: picks.find((p) => p.client === c) ? { concept:
+            picks.find((p) => p.client === c)!.concept, comments: "",
+          at: "2026-12-20T08:00:00Z", by: "Noor" } : null }),
+    pickConcept: async (seat, c, order, i) => {
+      if (!mine(seat, c) || seat.signer.role !== "client-owner") {
+        return deny;
+      }
+      if (order !== `ord-${c}`) {
+        return { ok: false as const, code: "not-found",
+          message: "no such order" };
+      }
+      if (!five(c).some((x) => x.id === i.concept)) {
+        return { ok: false as const, code: "not-shown",
+          message: "not shown" };
+      }
+      if (picks.some((p) => p.client === c)) {
+        return { ok: false as const, code: "already-picked",
+          message: "already" };
+      }
+      picks.push({ client: c, actor: "client", concept: i.concept });
+      return ok(true as const);
+    },
+    brief: guard(() => ({ state: "ready" as const,
+      make: ["A website of five pages"], pages: ["Home", "About"],
+      languages: ["English", "Arabic"], vision: "A leader in its city",
+      approvedAt: null })),
     account: guard((c) => ({ business: `Biz ${c}`,
       email: `${c}@x.test`, mobile: "+971500000001" })),
     setup: guard(() => ({ steps: { business: true, files: false },

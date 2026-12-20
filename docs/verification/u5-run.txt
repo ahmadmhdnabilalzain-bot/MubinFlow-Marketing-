@@ -1,0 +1,105 @@
+U5 live run, 2026-12-20 (LEDGER 4kg). Real app (next dev), real store,
+real chat service, real API; browser: Chromium, 2x.
+
+SEEDED client=kestrel-bakery order=kestrel-bakery-2026-12-20-45d job=C-0012-J001
+SEEDED five passed concept previews, one held, a ready brief
+SHOT concepts and brief, phone and desktop, EN and AR, 2x
+APP-JUDGE
+client_job_C_0012_J001_concepts-phone-en: 0 fail, 1 warn
+client_job_C_0012_J001_concepts-phone-ar: 0 fail, 7 warn
+client_job_C_0012_J001_concepts-desktop-en: 0 fail, 0 warn
+client_job_C_0012_J001_concepts-desktop-ar: 0 fail, 3 warn
+client_brief-phone-en: 0 fail, 2 warn
+client_brief-phone-ar: 0 fail, 8 warn
+client_brief-desktop-en: 0 fail, 1 warn
+client_brief-desktop-ar: 0 fail, 4 warn
+report: /tmp/u5-judge/report.md
+CLIENT PICKED idea-3 in the browser (phone, EN)
+CLIENT APPROVED the brief in the browser
+API GET concepts after the pick:
+{
+  "concept": "idea-3",
+  "comments": "The light and the colours feel like us",
+  "at": "2026-12-20T03:44:59.494Z",
+  "by": "Noor Owner"
+}
+API GET brief after the approval: approved
+FOLDER <run folder>
+
+FILED concept-pick:
+{
+  "client": "kestrel-bakery",
+  "jobNumber": "C-0012-J001",
+  "pick": "idea-3",
+  "order": [
+    "idea-3",
+    "idea-1",
+    "idea-2",
+    "idea-4",
+    "idea-5"
+  ],
+  "comments": "The light and the colours feel like us",
+  "by": {
+    "name": "Noor Owner",
+    "role": "client"
+  },
+  "at": "2026-12-20T03:44:59.494Z"
+}
+FILED shown-options: [{"client":"kestrel-bakery","order":"kestrel-bakery-2026-12-20-45d","step":"website-concept-pictures","shown":["idea-1","idea-2","idea-3","idea-4","idea-5"],"picked":"idea-3","at":"2026-12-20T03:44:59.494Z"}]
+FILED intake-chat status: confirmed
+
+JUDGE REPORT
+# App judge
+
+## client_job_C_0012_J001_concepts-phone-en: 0 fail, 1 warn
+cls 0.000, lcp 220ms
+- warn tap a.flex: 189x32px, 44 is the app standard
+
+## client_job_C_0012_J001_concepts-phone-ar: 0 fail, 7 warn
+cls 0.000, lcp 236ms
+- warn tap a.flex: 146x32px, 44 is the app standard
+- warn rtl a.flex: Arabic at 11px is small
+- warn rtl a.flex: Arabic at 11px is small
+- warn rtl a.flex: Arabic at 11px is small
+- warn rtl span.truncate: Arabic line height 1.43 is tight
+- warn rtl summary.flex: Arabic line height 1.43 is tight
+- warn rtl span.text-sm: Arabic line height 1.43 is tight
+
+## client_job_C_0012_J001_concepts-desktop-en: 0 fail, 0 warn
+cls 0.000, lcp 164ms
+
+## client_job_C_0012_J001_concepts-desktop-ar: 0 fail, 3 warn
+cls 0.000, lcp 344ms
+- warn rtl a.inline-flex: Arabic line height 1.43 is tight
+- warn rtl a.inline-flex: Arabic line height 1.43 is tight
+- warn rtl a.inline-flex: Arabic line height 1.43 is tight
+
+## client_brief-phone-en: 0 fail, 2 warn
+cls 0.000, lcp 176ms
+- warn tap a.flex: 189x32px, 44 is the app standard
+- warn a11y headings: h1 to h3 skips a level
+
+## client_brief-phone-ar: 0 fail, 8 warn
+cls 0.000, lcp 152ms
+- warn tap a.flex: 146x32px, 44 is the app standard
+- warn a11y headings: h1 to h3 skips a level
+- warn rtl a.flex: Arabic at 11px is small
+- warn rtl a.flex: Arabic at 11px is small
+- warn rtl a.flex: Arabic at 11px is small
+- warn rtl span.truncate: Arabic line height 1.43 is tight
+- warn rtl summary.flex: Arabic line height 1.43 is tight
+- warn rtl span.text-sm: Arabic line height 1.43 is tight
+
+## client_brief-desktop-en: 0 fail, 1 warn
+cls 0.000, lcp 172ms
+- warn a11y headings: h1 to h3 skips a level
+
+## client_brief-desktop-ar: 0 fail, 4 warn
+cls 0.000, lcp 188ms
+- warn a11y headings: h1 to h3 skips a level
+- warn rtl a.inline-flex: Arabic line height 1.43 is tight
+- warn rtl a.inline-flex: Arabic line height 1.43 is tight
+- warn rtl a.inline-flex: Arabic line height 1.43 is tight
+
+## Token contrast
+34 of 34 pairs reach AA

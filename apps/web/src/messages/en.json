@@ -1245,5 +1245,38 @@
       "lead": "The link may be old. Your work is one tap away.",
       "home": "Back to my work"
     }
+  },
+  "appConcepts": {
+    "title": "Choose your direction",
+    "lead": "Five ideas for your website, each drawn as a full page.",
+    "concept": "Idea {n}",
+    "likeLabel": "What do you like about it? (optional)",
+    "likeHint": "The colours, the feeling, the layout...",
+    "pick": "Pick this one",
+    "rounds": "Two rounds of changes are included after you choose.",
+    "picked": "Your pick",
+    "yourWords": "You said",
+    "next": "We are building your website from this idea.",
+    "noneTitle": "Your ideas are not ready yet",
+    "none": "We are still drawing your ideas. They appear here soon.",
+    "errAlready": "You already picked an idea for this order.",
+    "errOther": "That pick was not saved. Choose one idea and try again."
+  },
+  "appBrief": {
+    "title": "Your brief",
+    "lead": "This is what we understood. Check it, then approve.",
+    "make": "What we will make",
+    "pages": "Pages",
+    "languages": "Languages",
+    "vision": "Your vision",
+    "drafting": "Still being written",
+    "ready": "Ready for you to approve",
+    "approved": "Approved",
+    "approve": "Approve",
+    "change": "Change something",
+    "toChat": "Go to the chat",
+    "noneTitle": "No brief yet",
+    "none": "Start the chat and we will write your brief together.",
+    "err": "That could not be approved now. Open the chat and try again."
   }
 }

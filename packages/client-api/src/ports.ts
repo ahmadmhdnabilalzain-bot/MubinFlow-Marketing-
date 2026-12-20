@@ -55,9 +55,27 @@ export type ClientApiPorts = {
     ready: boolean; notice: string | null;
     turns: { from: string; text: string }[] } | null>;
   /** Sends one word of the chat: a reply, or the confirming word. */
-  say(seat: ApiSeat, client: string, kind: "reply" | "confirm",
-    text: string): Promise<{ ok: boolean; code?: string | undefined;
+  say(seat: ApiSeat, client: string,
+    kind: "reply" | "confirm" | "approve", text: string):
+    Promise<{ ok: boolean; code?: string | undefined;
     message?: string | undefined }>;
   notes(seat: ApiSeat, client: string): Rd<{ where: string;
     notes: string }>;
+  /** The concept previews of an order and the client's pick. */
+  concepts(seat: ApiSeat, client: string, order: string):
+  Rd<ConceptsRead>;
+  /** Files the client's own pick; refused for anyone else. */
+  pickConcept(seat: ApiSeat, client: string, order: string,
+    pick: { concept: string; comments: string }): Rd<true>;
+  /** The brief as the chat holds it, in plain words. */
+  brief(seat: ApiSeat, client: string): Rd<BriefRead>;
 };
+
+export type ConceptsRead = { order: string; job: string | null;
+  concepts: { id: string; headline: { en: string; ar: string };
+    image: string }[];
+  pick: { concept: string; comments: string; at: string;
+    by: string } | null };
+export type BriefRead = { state: "none" | "drafting" | "ready"
+  | "approved"; make: string[]; pages: string[]; languages: string[];
+  vision: string; approvedAt: string | null };
