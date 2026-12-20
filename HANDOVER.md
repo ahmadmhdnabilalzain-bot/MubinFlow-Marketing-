@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T20:32Z
+Updated: 2026-12-20T20:38Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,14 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+### Capability maps (LEDGER 4vy), launched 20:37Z
+Six W-CAP-MAP sessions (brief docs/briefs/w-cap-map.md), branches
+claude/cap-{web-a,web-b,web-c,video-a,video-b,social-static}. Each
+maps rival techniques, marks ours or MISSING, and specs build units.
+Next: merge their pending rows, fan out the build units, and only
+when all are merged and green lift judging (4vx). ROWS website and
+ROWS logo are archived (no change; logo by-design rows go to owner).
 
 ## State (lead, 20 December 2026, 08:37 UTC)
 
