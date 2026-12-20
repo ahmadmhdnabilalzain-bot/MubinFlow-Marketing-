@@ -73,6 +73,12 @@ async function bodyOf(req: Request): Promise<unknown | Response> {
 const tooMany = () => fail(429, "too-many",
   "too many tries, wait a few minutes");
 
+/** The seat of a request from a bearer token or the web cookie, for
+ * the routes beside the API (a download); null when neither is good. */
+export async function seatOfRequest(req: Request): Promise<Seat | null> {
+  return (await whoIs(req))?.seat ?? null;
+}
+
 /** Sign-in routes: e-mailed code in, tokens out. */
 async function authRoute(r: Route, req: Request, body: any, ip: string):
 Promise<Response> {
