@@ -1,0 +1,47 @@
+RV-ADS-CRISIS live run: a recorded spike of comments through the real ads order (paid, linked, approved, built paused, started), the engine's spike alarm, the order's doors, the client's outbox. Platform doors are recorded stand-ins (4uo); the sentiment test is a recorded stand-in (4sm). No real account, person or money.
+
+order step: [{"job":"ads-order:o1","slot":"running","state":"done"}]; approved total AED 3000; campaigns started on meta and tiktok
+
+== a normal day: three quiet reads, four ordinary comments ==
+2026-12-02 09:00 Gulf  quiet read: job=done  open alarms=none  replies=open
+2026-12-02 13:00 Gulf  quiet read: job=done  open alarms=none  replies=open
+2026-12-02 17:00 Gulf  quiet read: job=done  open alarms=none  replies=open
+campaign calls so far (the two starts are the order machine launching): start meta, start tiktok
+
+== the spike: a bakery post quoted back, 60 comments in one hour, English and Arabic, one claim of food poisoning ==
+2026-12-02 19:00 Gulf  spike read: job=waiting-client  open alarms=meta:L2  replies=HELD
+campaign calls: start meta, start tiktok, pause meta, pause tiktok
+
+the client's message (English):
+  Comments on your Facebook and Instagram ads have risen sharply, and many are unhappy or make serious claims. Nothing new is spent and no automatic reply goes out. Our plan now: one calm voice and one clear line; honest criticism is never hidden (only abuse, spam and personal details); the evidence is saved with its times. Please read the comments and tell us the line you want. Nothing restarts by itself: when it is calm, tell us in the app and your ads and replies start again. Silence never restarts them.
+the client's message (Arabic):
+  ارتفعت التعليقات على إعلانات فيسبوك وإنستغرام ارتفاعاً حاداً، وكثير منها غاضب أو يتضمن ادعاءات جدية. لا يُصرف شيء جديد ولا يخرج أي رد تلقائي. خطتنا الآن: صوت هادئ واحد وعبارة واضحة واحدة؛ لا نخفي النقد الصادق (نخفي فقط الإساءة والرسائل المزعجة والبيانات الشخصية)؛ ونحفظ الأدلة مع أوقاتها. نرجو أن تقرؤوا التعليقات وتخبرونا بالعبارة التي تريدونها. لا يعود شيء من تلقاء نفسه: حين يهدأ الوضع أخبرونا من التطبيق فتعود إعلاناتكم وردودكم. الصمت لا يعيدها أبداً.
+
+the log, with times:
+  2026-12-02 19:00 Gulf  paused meta: spend stopped, replies held
+  2026-12-02 19:00 Gulf  paused tiktok: spend stopped, replies held
+  2026-12-02 19:00 Gulf  alarm comment-spike/meta level 2; playbook skills/community-manager/playbooks/run-a-comment-crisis.md
+
+== the replies door, behind the hold: two new comments arrive ==
+runReplies during the hold: sent=0, held=[{"id":"n1","why":"crisis"},{"id":"n2","why":"crisis"}], actually sent: 0
+a new start asked for: {"ok":false,"reason":"a comment alarm is open: new spend waits for the client"}
+
+== silence: the comments stop; about 1, 8 and 31 days pass with no word from the client ==
+2026-12-03 19:00 Gulf  silent read: job=waiting-client  open alarms=meta:L2  replies=HELD
+2026-12-09 13:00 Gulf  silent read: job=waiting-client  open alarms=meta:L2  replies=HELD
+2027-01-01 13:00 Gulf  silent read: job=waiting-client  open alarms=meta:L2  replies=HELD
+campaign calls: start meta, start tiktok, pause meta, pause tiktok (nothing started)
+
+== a lift that does not count: another client's sign-in; an act from before the alarm ==
+2027-01-01 15:00 Gulf  after two wrong lifts: job=waiting-client  open alarms=meta:L2  replies=HELD
+
+== the client's own signed-in lift ==
+2027-01-01 17:00 Gulf  after the client lifts: job=done  open alarms=none  replies=open
+campaign calls: start meta, start tiktok, pause meta, pause tiktok, start meta, start tiktok
+replies after the lift: new comment answered=1, held=0
+
+the client's message after the lift:
+  Thank you: you lifted the hold. Your ads start again within the amount you approved, and automatic replies resume.
+  شكراً لكم: رفعتم الإيقاف. تعود إعلاناتكم ضمن المبلغ الذي وافقتم عليه وتُستأنف الردود التلقائية.
+
+messages queued in all: 5
