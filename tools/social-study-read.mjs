@@ -8,36 +8,36 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { claudeAsk } from './lib/claude-ask.mjs';
+export { askClaude } from './lib/study-claude.mjs';
 import { describeVideo } from './lib/motion-gemini.mjs';
-import { gatedFetch, withUsage } from './lib/usage.mjs';
+import { gatedFetch, jobDir, withUsage, writeCap } from './lib/usage.mjs';
 import { parseAnswer } from './lib/motion-gemini.mjs';
 
 export const JOB = 'INT-social-study';
 export const SERVICE = 'social-content';
-const FAL = 'https://queue.fal.run/fal-ai/video-understanding';
+const FAL = 'https://queue.fal.run/openrouter/router/video';
+export const WATCH_MODEL = 'google/gemini-3-flash-preview';
 /** The proxy replaces this header; the value is never a real key. */
 const AUTH = { authorization: 'Key x', 'content-type': 'application/json' };
 
 export const usageOf = (role, root) => ({ job: JOB, step: 'social-study',
   role, service: SERVICE, ...(root ? { root } : {}) });
 
-/** One Claude call on still pictures and text: { text, costUsd }. */
-export function askClaude({ task, stills = [], system = '', root,
-  model = 'claude-sonnet-5-5' }) {
-  const files = stills.map((f) => ({ name: path.basename(f),
-    bytes: new Uint8Array(fs.readFileSync(f)) }));
-  return withUsage(usageOf('social-study', root), () => claudeAsk({
-    model, system, task, files }));
-}
-
 /** The seam for a session that holds no Google key: Gemini Flash is
  * reached through fal's video-understanding (LEDGER 4ud names Gemini;
  * fal holds the credential here). Answers like motion-gemini's `ask`:
  * { answer, model }. The film goes as a data URI. */
-export async function falAsk(bytes, mime, prompt) {
-  const body = JSON.stringify({ prompt, video_url: `data:${mime};base64,`
-    + Buffer.from(bytes).toString('base64'), detailed_analysis: true });
+/** What fal reported each Gemini pass cost, in dollars (4ui: logged). */
+export const FAL_COSTS = [];
+
+export const falAsk = (bytes, mime, prompt, usage) => withUsage(usage,
+  () => falRun(bytes, mime, prompt));
+
+async function falRun(bytes, mime, prompt) {
+  const film = `data:${mime};base64,${Buffer.from(bytes)
+    .toString('base64')}`;
+  const body = JSON.stringify({ model: WATCH_MODEL, prompt,
+    video_urls: [film] });
   const q = await (await gatedFetch(FAL, { method: 'POST', headers: AUTH,
     body })).json();
   if (!q.status_url) throw new Error(`fal: ${JSON.stringify(q).slice(0, 200)}`);
@@ -48,7 +48,8 @@ export async function falAsk(bytes, mime, prompt) {
   }
   const out = await (await gatedFetch(q.response_url,
     { headers: AUTH })).json();
-  return { answer: parseAnswer(out.output ?? ''), model: 'gemini-flash-fal' };
+  FAL_COSTS.push(out.usage?.cost ?? null);
+  return { answer: parseAnswer(out.output ?? ''), model: WATCH_MODEL };
 }
 
 /** One film's sheet by Gemini: { note, problems }. The note is kept in
@@ -59,4 +60,12 @@ export async function watchReel(film, { askFn, root, date } = {}) {
     root), date: date ?? new Date().toISOString().slice(0, 10),
   root: store, askFn, withVoice: false });
   return { note: r.note, problems: r.problems ?? [] };
+}
+
+/** Opens the internal job folder under `root` (the order flow's own
+ * root when it sets MF_JOBS_ROOT). The file holds a ceiling no study
+ * comes near; no cap stops a call (LEDGER 4ui), the cost is logged. */
+export function openJob(root) {
+  process.env.MF_JOBS_ROOT ??= root;
+  writeCap(jobDir(process.env.MF_JOBS_ROOT, JOB), 1000);
 }

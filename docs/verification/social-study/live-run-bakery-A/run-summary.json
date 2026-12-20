@@ -1,0 +1,34 @@
+{
+ "profile": "bakery-A",
+ "followers": 194000,
+ "posts": 6,
+ "sonnet": {
+  "costUsd": 0.144124,
+  "estimateUsd": 0.728936,
+  "tokensIn": 172358
+ },
+ "gemini": {
+  "model": "google/gemini-3-flash-preview (fal router)",
+  "calls": 11,
+  "reportedCostUsd": 0.0575
+ },
+ "watch": [
+  {
+   "step": "watch reel0",
+   "problems": []
+  },
+  {
+   "step": "watch reel2",
+   "problems": []
+  },
+  {
+   "step": "watch reel3",
+   "problems": []
+  },
+  {
+   "step": "watch reel5",
+   "problems": []
+  }
+ ],
+ "gatewayLines": 24
+}

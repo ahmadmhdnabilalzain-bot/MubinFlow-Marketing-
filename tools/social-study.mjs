@@ -15,7 +15,8 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { collectInstagram, collectFacebook } from
   './social-study-collect.mjs';
-import { askClaude, falAsk, watchReel } from './social-study-read.mjs';
+import { askClaude, FAL_COSTS, falAsk, openJob, watchReel } from
+  './social-study-read.mjs';
 import { agree, sheetText } from './social-study-agree.mjs';
 
 const require = createRequire(import.meta.url);
@@ -72,6 +73,7 @@ async function reels(dir, posts, ask, log) {
 export async function main(argv, ask) {
   const a = parseArgs(argv);
   fs.mkdirSync(a.out, { recursive: true });
+  openJob(path.join(a.out, 'jobs'));
   const b = await require('playwright').chromium.launch();
   const log = [];
   const ig = await collectInstagram(b, a.ig, a.out);
@@ -84,7 +86,8 @@ export async function main(argv, ask) {
   parts.push(...await reels(a.out, ig.posts, ask, log));
   if (fb) parts.push({ title: 'Facebook page plugin', text: fb.text });
   const r = await askClaude({ task: reportTask(parts), stills });
-  log.push({ step: 'report', model: r.model, costUsd: r.costUsd });
+  log.push({ step: 'report', model: r.model, costUsd: r.costUsd },
+    { step: 'gemini passes', costUsd: FAL_COSTS });
   fs.writeFileSync(path.join(a.out, 'study-report.md'), r.text);
   fs.writeFileSync(path.join(a.out, 'run-log.json'), JSON.stringify(
     { followers: ig.followers, posts: ig.posts.length, log }, null, 1));

@@ -45,6 +45,9 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/study-claude.mjs',
+    why: 'the study reads a public profile before any order exists (the '
+      + 'form step of 4uk); its input is the profile, not the order' },
   { file: 'tools/lib/social-order-wiring.mjs',
     why: 'the writer is given the order\'s confirmed brief (business, '
       + 'sector, goals, tone) from its records, not the order context' },

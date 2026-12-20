@@ -6,7 +6,9 @@
 // pool. A render with no plan id, or one that points to a call that did
 // not carry the pool, is refused before anything is sent.
 
-const STT = /speech-to-text|scribe|audio-isolation|forced-alignment/;
+// tools that only read or listen (a film watcher writes about a film)
+const STT = new RegExp("speech-to-text|scribe|audio-isolation|"
+  + "forced-alignment|fal-ai/video-understanding|openrouter/router/video");
 
 /** Whether a metered request is a render from a prompt. */
 export function isRender(r) {

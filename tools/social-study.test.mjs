@@ -37,6 +37,11 @@ test('quoted strings and years are the claims of a sheet', () => {
   assert.ok(c.includes('new year 2027') && c.includes('2027'));
 });
 
+test('single quotes count, apostrophes do not', () => {
+  assert.deepEqual(quoted("text 'Make your' at 3s; it's the guests' day"),
+    ['make your']);
+});
+
 test('a claim is kept when two passes agree, else unverified', () => {
   const a = note('"Celebrate" and "NEW YEAR 2024"');
   const b = note('"Celebrate" and "NEW YEAR 2027"');

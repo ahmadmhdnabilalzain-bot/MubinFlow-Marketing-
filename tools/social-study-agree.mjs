@@ -7,13 +7,15 @@
 const norm = (s) => String(s).toLowerCase().normalize('NFKD')
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
-/** The quoted strings of a text ("..." and curly quotes), at least
- * two characters, normalised. */
+/** The quoted strings of a text (double, curly and single quotes; a
+ * single quote only where no letter touches it, so apostrophes stay),
+ * at least two characters, normalised. */
 export function quoted(text) {
   const out = [];
-  const re = /"([^"]{2,160})"|\u201c([^\u201d]{2,160})\u201d/g;
+  const re = new RegExp('"([^"]{2,160})"|\\u201c([^\\u201d]{2,160})\\u201d|'
+    + "(?<![\\p{L}\\p{N}])'([^']{2,160})'(?![\\p{L}\\p{N}])", 'gu');
   for (const m of String(text ?? '').matchAll(re)) {
-    const n = norm(m[1] ?? m[2]);
+    const n = norm(m[1] ?? m[2] ?? m[3]);
     if (n) out.push(n);
   }
   return out;

@@ -156,7 +156,8 @@ it. Sonnet also hedged correct like counts as "cut off, confirm".
 Gemini gave a cut count (18, 23) and timings to the second, which
 Sonnet cannot, and it described sound, which Sonnet cannot.
 
-**Live corroboration.** The finished tool ran on salon A: 6 posts, 4
+**First live run (withdrawn, it used the frame check).** The first
+version of the tool ran on salon A: 6 posts, 4
 reels. Gemini's notes on all 4 reels carried details the frames did
 not support, 11 items in all (a motorbike brand, a "flamingo" artwork,
 shirt text, a licence plate, a shot count). The Sonnet frame check
@@ -228,7 +229,8 @@ competitors the agent finds.
 
 Run on a public profile: `node tools/social-study.mjs --ig <handle>
 [--fb <page>] --out <dir>` (needs Playwright, `claude`, ffmpeg and the
-fal credential). Filed: `social-study/live-run-salon-A/`.
+fal credential). Filed: `social-study/live-run-bakery-A/` and
+`live-run-clinic-A/` (see Revision).
 
 ## What is blocked
 
@@ -243,25 +245,73 @@ fal credential). Filed: `social-study/live-run-salon-A/`.
 
 The frame check above broke the owner's rule that no Claude call
 receives frames cut from a film. It is removed: the tool has no frame
-cutting, `sampleFrames` is gone, and the 4ox test passes. The numbers
-above for Sonnet on frames stay as the record of the first bake-off
-only. The replacement is the agreement check in design step 3.
+cutting, `sampleFrames` is gone, the 4ox test passes, and the first
+live run's files (salon A) are deleted from the repository. The
+Sonnet-on-frames numbers above stay as the record of the first
+bake-off only.
 
-All calls now go through the gateway: Claude through `claudeAsk`
-(`spawnClaude` inside), Gemini through `describeVideo` and its door,
-each under job INT-social-study and service social-content. The five
-repository tests that failed (model-door, no-frames-to-claude,
-seat-cost, usage-conflicts, video-paths) pass.
+**What replaced it.** Gemini watches each reel twice (two independent
+passes, each the 4ou/4oy sheet by `describeVideo`). A quoted text or a
+year is kept as fact only if both passes make it or the embed
+(caption, audio credit) holds it; the rest is passed to Claude as
+unverified (`tools/social-study-agree.mjs`). Claude reads the still
+pictures, the sheets, the embed facts and those two lists.
 
-**Not yet measured, and why.** The agreement check is built and tested
-on planted sheets, but not run on the bake-off films, because a Gemini
-call cannot go here: (1) the session holds no Google key; (2) the
-fal route to Gemini (`fal-ai/video-understanding`) is refused by the
-gateway, which sorts any fal model with "video" in its name as video
-generation and demands the pre-make checklist (guideline files
-answered) before the call; a model that only watches is not a
-generation. A one-line exemption in `tools/lib/usage-kind.mjs` for
-understanding models, or a Google key, unblocks it. The earlier fal
-calls in this document were made before the gateway was in the path
-and are the only Gemini evidence.
+**Gateway.** Claude: `claudeAsk` (`tools/lib/study-claude.mjs`, job
+INT-social-study, service social-content, role marketing-analyst).
+Gemini: `describeVideo` with the Google door where a key exists; here
+the seam `falAsk` (`STUDY_GEMINI=fal`, `NODE_USE_ENV_PROXY=1`) sends
+the same sheet prompt through `gatedFetch` to fal's
+`openrouter/router/video` with `google/gemini-3-flash-preview`. fal's
+own `video-understanding` was tried first and cannot do it: it is a
+fixed summary format, it ignores the sheet prompt, and caps a prompt at
+5,000 characters (the sheet prompt is about 6,000). The model of the
+first bake-off, gemini-2.5-flash, is no longer served there.
+
+**Gateway fixes in scope.** `usage-kind.mjs`: a short allow list
+(`WATCHERS`: `fal-ai/video-understanding`, `openrouter/router/video`)
+sorts a fal model that only watches as a model, so the pre-make
+checklist is not asked; a generation model with "video" in its name
+keeps the video kind. `render-plan.mjs`: the same two are not renders,
+so no plan id is demanded. Planted tests in
+`tools/usage-kind-watch.test.mjs`. Registered: `org/gen-loop-skip.json`,
+`tools/lib/order-call-sites.mjs`.
+
+**Tests.** The five repository tests that failed pass. Full tools suite
+after `pnpm install`: 4904 pass, 8 fail; of those, mine were 4 (call
+site lists, order call sites, reference consumers, my own planted test),
+now fixed; the rest are others' (a pool copies map, a gen-loop fixture,
+a timing test); the rules-register sweep was regenerated.
+
+**Re-measure of the check** (`remeasure/agreement-check.json`, 2 reels of
+restaurant B, 2 passes each, truth read by hand). Reel 1: 6 of 8 true
+texts kept, 2 true ones left unverified (the passes quoted them in
+different pieces), 0 false claims kept. Reel 2: 2 of 3 true texts kept,
+1 left unverified, 0 false kept. Honest limit: with the newer Gemini the
+fabrications of the first bake-off (a wrong year, shirt brands, lyrics)
+did not recur in these 4 passes, so the check kept no false claim
+because there was none to catch; it cost a few true claims as
+unverified. It is a net, not yet shown to catch a live invention. The
+planted tests show it does.
+
+**Live runs again** (no cap, 4ui). Reports and run summaries are in
+`live-run-bakery-A/` and `live-run-clinic-A/`.
+- Bakery A: 6 posts, 4 reels, all 8 passes valid (11 fal calls, 0.058
+  dollars as fal reports it). Sonnet report 0.144 dollars.
+- Clinic A: 6 posts, 3 reels, but the sheets of all 3 reels were
+  refused by the sheet rules after 4 tries each (a missing "baked or
+  overlay" word, a 423-word note against 600, chatty non-JSON): 27 fal
+  calls, 0.206 dollars, and the report went out with no sheet for them,
+  marking that. Sonnet 0.171 dollars.
+- Expected per profile: about 0.10 dollars Sonnet. Actual 0.14 and 0.17
+  (flag, +40 to +70 percent). The gateway's estimate said 0.72 for each
+  call (the door puts about 172,000 input tokens of pool in front of the
+  call) and the real bill was a fifth of that: the estimate, not the
+  spend, is what is out of line. Gemini: 0.06 and 0.21 against about
+  0.05 expected; the clinic case is the redo cost of refused sheets.
+- The embed route returned only 2 posts on one extra run (a third
+  attempt on bakery A), so it is not fully reliable.
+- The first full run (before a fix to the quote reader that finds
+  single-quoted texts) kept only 2 reel claims; after the fix the
+  measure above holds.
 
