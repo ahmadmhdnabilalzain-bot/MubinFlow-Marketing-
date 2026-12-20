@@ -10,6 +10,7 @@ import { figuresOf } from "../../server/data/mine-figures";
 import { questionsOf } from "../../server/data/mine-questions";
 import { setupOf } from "../../server/data/mine-setup";
 import { requireClientPerson } from "../../server/seat";
+import { paymentsOn } from "../../server/flags";
 import { count } from "../../lib/format";
 import { isLocale } from "../../i18n/config";
 
@@ -19,6 +20,7 @@ const TONE = { ahead: "accent", "on-the-path": "accent", behind: "warn",
 export default async function ClientHome() {
   const seat = await requireClientPerson();
   const t = await getTranslations("me.home");
+  const pay = paymentsOn();
   const f = await getTranslations("me.figures");
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
@@ -64,8 +66,10 @@ export default async function ClientHome() {
                   {f(`standing.${c.standing}`)}</Badge></li>;
             })}</ul> : null}
       </Tile>
-      <Tile href="/client/plan" Icon={Tags} title={t("plan")} />
-      <Tile href="/client/orders" Icon={Receipt} title={t("orders")} />
+      <Tile href="/client/plan" Icon={Tags}
+        title={t(pay ? "plan" : "planFree")} />
+      <Tile href="/client/orders" Icon={Receipt}
+        title={t(pay ? "orders" : "ordersFree")} />
     </div>
   </div>;
 }

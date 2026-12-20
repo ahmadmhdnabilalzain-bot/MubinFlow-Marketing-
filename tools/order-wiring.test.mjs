@@ -2,6 +2,7 @@
 // before the concept, a binding pick, the client's choice of motion, and
 // payment before the build. Each rule here fails when it is broken.
 import './lib/open-hold-for-tests.mjs';
+import { receiveEvent } from './payment-event.fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -167,10 +168,10 @@ test('the flow tool refuses the build until paid, then records it', () => {
     '--intake', intake]);
   assert.match(flow(['build', order, rec]),
     /REFUSED website-build: order o-1 is not paid/);
-  flow(['paid', order, '--order', 'bolt-site']);
+  receiveEvent(order, 'bolt-site');
   assert.match(flow(['build', order, rec]), /REFUSED website-build: order/,
     'another order paid does not release this build');
-  flow(['paid', order]);
+  receiveEvent(order);
   assert.match(flow(['build', order, rec]), /RECORDED website-build/);
   flow(['init', order, '--signed', signed.join(','), '--job',
     'agency-only', '--stand-in', brief, '--sector', 'consultancy']);

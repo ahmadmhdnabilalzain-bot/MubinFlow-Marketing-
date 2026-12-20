@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { buildPdf, ensureInvoice, invoiceRows } from "../src";
-import { signedUp, supplier, world } from "./kit";
+import { payByEvent, signedUp, supplier, world } from "./kit";
 
 describe("the invoice PDF", () => {
   it("holds English and Arabic rows as vector outlines", async () => {
     const w = world();
     const { client, order } = await signedUp(w);
-    await w.flow.markPaid(client, order.id, "op");
+    await payByEvent(w, client, order.id);
     const paid = (await w.book.order(client, order.id))!;
     const inv = (await ensureInvoice({ book: w.book, supplier,
       order: paid, at: "2026-12-07T09:00:00Z" }))!;

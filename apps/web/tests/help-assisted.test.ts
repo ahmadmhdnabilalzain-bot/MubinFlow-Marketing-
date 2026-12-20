@@ -13,6 +13,7 @@ import { helpRaise } from "../src/server/data/help";
 import { servedArabic } from "../src/i18n/arabic-gate";
 import ar from "../src/messages/ar.json";
 import en from "../src/messages/en.json";
+import { payByEvent } from "./pay-by-event";
 import { CLIENT, jobWorld } from "./job-world";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/client/plan",
@@ -93,7 +94,7 @@ describe("a ticket is opened on the job with page, step and words", () => {
     });
   it("a stuck ticket at the hosting step offers the assisted path",
     async () => {
-      await w.w.flow.markPaid(CLIENT, w.orderId, "operator-own");
+      await payByEvent(w.w, CLIENT, w.orderId);
       await jobAct(w.owner, CLIENT, w.job, "saveHosting", form({
         host: "godaddy", registrar: "GoDaddy", domain: "kestrel.example" }));
       const r = await ask({ kind: "stuck", words: "I am lost here",

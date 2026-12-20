@@ -17,6 +17,7 @@ import {
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
 import { jobAct, jobLiveCheck, jobOf } from "../src/server/data/mine-job";
+import { payByEvent } from "../tests/pay-by-event";
 import { CLIENT, jobWorld } from "../tests/job-world";
 
 const domain = process.argv[2] ?? "www.visitdubai.com";
@@ -43,7 +44,7 @@ async function main() {
   await w.w.book.saveOrder({ ...(await w.w.book.order(CLIENT, w.orderId))!,
     id: `${CLIENT}-study`, tier: "study", state: "paid" });
   log("2 another order paid: still refused", gate(await view()));
-  await w.w.flow.markPaid(CLIENT, w.orderId, "operator-own");
+  await payByEvent(w.w, CLIENT, w.orderId);
   log("3 its own order paid: the build may start", gate(await view()));
   const b = loadFixture("website-build");
   const built = await w.kit.ports.store.create(CLIENT, "document", {

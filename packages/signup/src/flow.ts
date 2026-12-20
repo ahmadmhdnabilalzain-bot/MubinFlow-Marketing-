@@ -60,14 +60,15 @@ export type Owner = { userId: string; name: string };
 export function createFlow(d: FlowDeps) {
   const today = () => d.now().toISOString().slice(0, 10);
   const verified = new Set<string>();
-  /** The operator says an order is paid by other means. */
-  async function markPaid(client: string, id: string, operator: string):
+  /** An order the study credit covers whole has nothing to pay: it
+   * opens at once. The only path to paid besides the verified event
+   * (LEDGER 4qx); no person can reach it. */
+  async function settleByCredit(client: string, id: string):
   Promise<R<{ invoice: string }>> {
     const o = await d.book.order(client, id);
     if (!o) return refuse("no-order", "No such order.");
     const at = d.now().toISOString();
-    const paid: Order = { ...o, state: "paid", markedBy: operator,
-      paidAt: at };
+    const paid: Order = { ...o, state: "paid", paidAt: at };
     await d.book.saveOrder(paid);
     const inv = await ensureInvoice({ book: d.book,
       supplier: d.supplier, order: paid, at });
@@ -191,7 +192,7 @@ export function createFlow(d: FlowDeps) {
         await d.book.saveOrder({ ...study, creditedTo: id });
       }
       if (creditFils === order.grossFils) {
-        await markPaid(client, id, "study-credit");
+        await settleByCredit(client, id);
       }
       // the pick opens the matching job, named by this order (4lm)
       const job = picked ? await d.book.openJob(client, id, picked,
@@ -223,6 +224,5 @@ export function createFlow(d: FlowDeps) {
       return { ok: true, url: r.url,
         watchedBy: marketingStepAgent("payment") };
     },
-    markPaid,
   };
 }

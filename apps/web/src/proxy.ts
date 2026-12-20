@@ -3,6 +3,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_COOKIE } from "./i18n/config";
 import { cookiePath } from "./lib/base-path";
+import { switchedOff } from "./server/flags";
 import { langOf, withLocaleCookie } from "./lib/lang-param";
 
 export function policy(nonce: string, dev: boolean): string {
@@ -24,6 +25,9 @@ export function policy(nonce: string, dev: boolean): string {
 }
 
 export function proxy(req: NextRequest) {
+  if (switchedOff(req.nextUrl.pathname)) {
+    return new NextResponse("Not found", { status: 404 });
+  }
   const nonce = btoa(crypto.randomUUID());
   const csp = policy(nonce, process.env.NODE_ENV !== "production");
   const headers = new Headers(req.headers);

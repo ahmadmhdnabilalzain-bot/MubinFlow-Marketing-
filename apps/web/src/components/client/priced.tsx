@@ -6,6 +6,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { aed } from "../../lib/format";
 import { lineNamer } from "../../lib/line-text";
+import { paymentsOn } from "../../server/flags";
 import { SeoGeoNote } from "./seo-geo-note";
 import { isLocale } from "../../i18n/config";
 import type { PricedLine } from "../../server/data/mine-money";
@@ -14,6 +15,7 @@ type Sums = { lines: PricedLine[]; netFils: number; vatFils: number;
   grossFils: number; creditFils?: number };
 
 export async function PricedLines({ s }: { s: Sums }) {
+  if (!paymentsOn()) return null;
   const t = await getTranslations("me.money");
   const name = await lineNamer();
   const raw = await getLocale();

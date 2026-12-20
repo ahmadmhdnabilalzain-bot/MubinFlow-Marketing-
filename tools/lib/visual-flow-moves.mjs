@@ -63,13 +63,3 @@ export function motion(file, choiceFile) {
   write(file, kept);
   console.log(`RECORDED the motion choice ${c.motion} by ${c.by.role}`);
 }
-
-/** Records a payment: of the job's own order, or with --order of the
- * order named (which does not pay this job's build). */
-export function pay(file, opts) {
-  const o = read(file);
-  const id = opts.order ?? o.orderId;
-  write(file, { ...o, payments: [...(o.payments ?? []),
-    { order: id, paid: true }] });
-  console.log(`PAID order ${id}`);
-}

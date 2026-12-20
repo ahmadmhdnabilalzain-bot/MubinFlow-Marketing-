@@ -50,7 +50,6 @@ export const MarketingSignupOrder = z.strictObject({
   creditedTo: text(1, 100).optional(),
   state: z.enum(["awaiting-payment", "payment-failed", "paid"]),
   session: text(1, 200).optional(),
-  markedBy: text(1, 80).optional(),
   paidAt: Timestamp.optional(),
   invoice: text(1, 60).optional(),
   /** The payment provider's invoice, kept after a paid event so the

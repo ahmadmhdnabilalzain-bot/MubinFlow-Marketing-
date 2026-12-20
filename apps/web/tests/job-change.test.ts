@@ -1,19 +1,24 @@
-// The adjustment chat and the change order, driven through the job
-// page's own route (LEDGER 4lo, 4ea, 4mm): chat text -> the free round
-// -> a second ask becomes a change order -> no owner price: it waits
-// -> the owner's price -> the order -> fake payment -> the paid round.
+// The adjustment chat, driven through the job page's own route
+// (LEDGER 4lo, 4ea, 4qy): chat text -> the free round -> a further ask
+// is outside the order: nobody prices it, the client is told it can be
+// added as a new order, and no round opens.
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   marketingAdjustmentMade, marketingAdjustmentReviewed,
   type MarketingAdjustAgent, type MarketingAdjustAgentTurn,
 } from "@payroll/marketing/marketing";
 import { jobAct, jobOf } from "../src/server/data/mine-job";
-import {
-  setChangeOrderPrice, waitingChanges,
-} from "../src/server/data/change-orders";
+import { OUTSIDE_ORDER } from "../src/lib/outside-order";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
 import { CLIENT, jobWorld } from "./job-world";
+
+const walk = (d: string): string[] => readdirSync(d).flatMap((n) => {
+  const p = join(d, n);
+  return statSync(p).isDirectory() ? walk(p) : [p];
+});
 
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
@@ -88,107 +93,35 @@ describe("the adjustment chat on the job page", () => {
   });
 });
 
-describe("a second change is a paid change order", () => {
-  it("opens a change order, not a round, and waits for the owner's "
-    + "price", async () => {
+
+describe("a further change is outside the order (4qy)", () => {
+  it("opens no round and answers with the plain line", async () => {
     script([ASK("make the logo larger", "logo"), YES]);
     await say("now the logo");
     expect((await say("yes")).ok).toBe(true);
     const v = await view();
     expect(v.rounds).toHaveLength(1);
-    expect(v.changeOrders).toHaveLength(1);
-    expect(v.changeOrders[0]).toMatchObject({ n: 1,
-      state: "awaiting-quote", reason: "second-adjustment" });
+    const st = await w.kit.ports.store.get(CLIENT, "adjust-chat", w.job);
+    expect(st.ok && st.record.turns.at(-1)?.text)
+      .toContain(OUTSIDE_ORDER.en);
   });
-  it("with no owner price the quote refuses and the job waits",
-    async () => {
-      const r = await jobAct(w.owner, CLIENT, w.job, "quoteChange",
+  it("4qy: no screen, action or command sets or adjusts a price on an "
+    + "order", async () => {
+    for (const act of ["quoteChange", "payChange", "startChange"] as const) {
+      const r = await jobAct(w.owner, CLIENT, w.job, act,
         form({ n: "1" }));
-      expect(r).toMatchObject({ ok: false, code: "no-price",
-        message: "no price: the owner sets it" });
-      expect((await view()).changeOrders[0]?.state)
-        .toBe("awaiting-quote");
-      const s = await jobAct(w.owner, CLIENT, w.job, "startChange",
-        form({ n: "1" }));
-      expect(s.ok).toBe(false);
-    });
-  it("a member may not act for the client", async () => {
-    const r = await jobAct(w.member, CLIENT, w.job, "quoteChange",
-      form({ n: "1" }));
-    expect(r.ok).toBe(false);
-  });
-  it("the owner's page lists it as waiting for a price", async () => {
-    const r = await waitingChanges(w.operator);
-    expect(r.ok && r.value.map((c) => [c.client, c.n, c.state]))
-      .toEqual([[CLIENT, 1, "awaiting-quote"]]);
-  });
-  it("a client may not read the page or set a price", async () => {
-    const r = await waitingChanges(w.owner);
-    expect(!r.ok && r.code).toBe("wrong-role");
-    const s = await setChangeOrderPrice(w.owner, CLIENT, w.job, 1, "50");
-    expect(s).toMatchObject({ ok: false, code: "wrong-role" });
-    expect((await view()).changeOrders[0]?.ownerPriceFils).toBeUndefined();
-  });
-  it("a price must be AED with at most two decimals", async () => {
-    for (const bad of ["", "0", "0.00", "-5", "12.345", "abc", "1e3"]) {
-      const r = await setChangeOrderPrice(w.operator, CLIENT, w.job, 1,
-        bad);
-      expect(r.ok).toBe(false);
+      expect(r).toMatchObject({ ok: false, code: "outside-order",
+        message: OUTSIDE_ORDER.en });
     }
-    expect((await view()).changeOrders[0]?.state).toBe("awaiting-quote");
-  });
-  it("the owner sets the price: it is quoted and its order is made",
-    async () => {
-      const r = await setChangeOrderPrice(w.operator, CLIENT, w.job, 1,
-        "50");
-      expect(r.ok ? "" : r.message).toBe("");
-      const co = (await view()).changeOrders[0];
-      expect(co).toMatchObject({ state: "quoted", priceFils: 5000,
-        ownerPriceFils: 5000 });
-      const o = await w.w.book.order(CLIENT,
-        `change-${w.job.toLowerCase()}-1`);
-      expect(o).toMatchObject({ netFils: 5000, tier: "change",
-        state: "awaiting-payment" });
-    });
-  it("a quoted price cannot be set again", async () => {
-    const r = await setChangeOrderPrice(w.operator, CLIENT, w.job, 1,
-      "1");
-    expect(r.ok).toBe(false);
-    expect((await view()).changeOrders[0]?.priceFils).toBe(5000);
-  });
-  it("an unpaid order starts no round", async () => {
-    const r = await jobAct(w.owner, CLIENT, w.job, "startChange",
-      form({ n: "1" }));
-    expect(r.ok).toBe(false);
-    expect((await view()).rounds).toHaveLength(1);
-  });
-  it("pays through the checkout path (fake payment), then the round "
-    + "runs", async () => {
-    const p = await jobAct(w.owner, CLIENT, w.job, "payChange",
-      form({ n: "1" }));
-    expect(p.ok && p.url).toMatch(/^\/checkout\/hosted\/scripted-session/);
-    const session = String(p.url).split("/").pop() as string;
-    const input = w.w.pending.get(session);
-    if (!input) throw new Error("no pending payment");
-    const c = w.w.callPending({ id: `evt-${session}`, kind: "paid",
-      session, client: CLIENT, period: input.period,
-      amount: input.amount, currency: "AED" });
-    await w.w.callback(c.body, c.signature);
-    const s = await jobAct(w.owner, CLIENT, w.job, "startChange",
-      form({ n: "1" }));
-    expect(s.ok ? "" : s.message).toBe("");
-    const v = await view();
-    expect(v.rounds).toHaveLength(2);
-    expect(v.changeOrders[0]?.state).toBe("used");
-    const steps = await w.kit.ports.store.list(CLIENT, "step-record",
-      (x) => x.jobNumber === w.job && x.round === 2);
-    expect(steps.ok && steps.records.map((x) => x.record.kind))
-      .toEqual(["make"]);
-  });
-  it("the same payment starts no second round", async () => {
-    const s = await jobAct(w.owner, CLIENT, w.job, "startChange",
-      form({ n: "1" }));
-    expect(s.ok).toBe(false);
-    expect((await view()).rounds).toHaveLength(2);
+    expect((await view()).changeOrders).toEqual([]);
+    for (const gone of ["src/app/operator/changes",
+      "src/server/data/change-orders.ts"]) {
+      expect(existsSync(gone), gone).toBe(false);
+    }
+    const src = [...walk("src"), ...walk("../../packages/marketing/src")]
+      .filter((f) => /\.(ts|tsx)$/.test(f))
+      .filter((f) => new RegExp("setPrice|setChangePrice|ChangeOrderSetPrice|"
+        + "ChangeOrderQuote").test(readFileSync(f, "utf8")));
+    expect(src).toEqual([]);
   });
 });

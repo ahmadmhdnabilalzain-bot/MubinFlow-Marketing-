@@ -1,15 +1,18 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { operatorUi } from "../../server/flags";
 import { Shell } from "../../components/shell";
 import { requireOperator } from "../../server/seat";
 
 const LINKS = [["/operator", "clients"], ["/operator/standing", "standing"],
   ["/operator/health", "health"], ["/operator/costs", "costs"],
-  ["/operator/first-shot", "firstShot"], ["/operator/changes", "changes"],
+  ["/operator/first-shot", "firstShot"],
 ] as const;
 
 export default async function OperatorLayout({ children }:
   { children: React.ReactNode }) {
+  if (!operatorUi()) notFound();
   const seat = await requireOperator();
   const t = await getTranslations("operator.nav");
   return <Shell seat={seat} home="/operator" wide>
