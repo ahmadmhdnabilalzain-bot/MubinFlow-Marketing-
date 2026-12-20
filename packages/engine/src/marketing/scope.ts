@@ -8,10 +8,12 @@ import {
   MarketingBudgets,
   MarketingClientId,
   MarketingContentChoice,
+  MarketingContentKind,
   MarketingPeriod,
   MarketingPlatformId,
   MarketingScope,
   MarketingServiceId,
+  marketingKindsWithoutCatalogue,
 } from "@payroll/contract";
 import { marketingPaidReason, marketingParse, marketingRefuse }
   from "./common";
@@ -45,6 +47,8 @@ const Input = z.object({
   /** The client bought a website. Nothing stores a purchase yet, so the
    * host sets it; unset, the website service is out. */
   website: z.boolean().default(false),
+  /** The client's own product catalogue is linked (4c). Unset: not. */
+  catalogueLinked: z.boolean().default(false),
 }).superRefine((f, ctx) => {
   const seen = new Set<string>();
   f.connections.forEach((c, i) => {
@@ -80,12 +84,21 @@ function linked(f: Facts): Set<string> {
     && ticked.has(c.platform)).map((c) => c.platform));
 }
 
+/** The ticked kinds a plan may use: a kind that needs a catalogue is
+ * left out until one is linked (4c). */
+function usableKinds(kinds: readonly MarketingContentKind[],
+  catalogue: boolean): MarketingContentKind[] {
+  const out = marketingKindsWithoutCatalogue(kinds, catalogue);
+  return kinds.filter((k) => !out.includes(k));
+}
+
 /** True when a linked publishing platform offers a kind of content the
  * client's choice allows: advertising and measurement accounts carry
  * none. */
 function carries(f: Facts): boolean {
   const on = linked(f);
-  const kinds = f.choice.mode === "boxes" ? f.choice.kinds : null;
+  const kinds = f.choice.mode === "boxes"
+    ? usableKinds(f.choice.kinds, f.catalogueLinked) : null;
   return f.capabilities.some((c) => c.offered && on.has(c.platform)
     && MARKETING_PLATFORM_KIND[c.platform] === "publishing"
     && c.contentKind !== undefined
@@ -119,6 +132,10 @@ function paidWhy(s: Service, f: Facts): string | null {
 function contentWhy(f: Facts): string | null {
   if (marketingFilsOf(f.budgets?.contentCreating ?? "0.00") <= 0) {
     return "The content creating budget is zero.";
+  }
+  if (f.choice.mode === "boxes"
+    && usableKinds(f.choice.kinds, f.catalogueLinked).length === 0) {
+    return "The ticked kinds need a linked product catalogue.";
   }
   return carries(f) ? null
     : "No linked platform carries the content the client chose.";

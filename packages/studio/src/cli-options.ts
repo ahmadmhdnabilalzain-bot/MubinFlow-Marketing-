@@ -10,6 +10,7 @@ export function optionsOf(args: string[]): RenderOptions {
     o.draft = Number.isFinite(n) && n >= 0.25 && n <= 1 ? n : 0.5;
   }
   if (args.includes('--no-measure')) o.skipMeasure = true;
+  if (args.includes('--finished')) o.finished = true;
   const w = args.indexOf('--workers');
   if (w >= 0) o.workers = Math.max(1, Number(args[w + 1]) || 1);
   return o;

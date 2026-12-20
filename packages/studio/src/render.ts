@@ -21,9 +21,10 @@ export interface RenderReport {
   loudness: Loudness | null;
 }
 
-export function readComposition(file: string): Composition {
+export function readComposition(file: string,
+  finished = false): Composition {
   const raw = expandSoundEvents(JSON.parse(fs.readFileSync(file, 'utf8')));
-  const v = validateComposition(raw);
+  const v = validateComposition(raw, { finished });
   if (!v.ok) {
     throw new Error(`composition refused:\n${v.refusals.map(format)
       .map((l) => `  ${l}`).join('\n')}`);
@@ -84,6 +85,8 @@ export interface RenderOptions {
   draft?: number;
   /** Skip the measuring pass. Only for measuring the render itself. */
   skipMeasure?: boolean;
+  /** Refuse a piece with no motion blur or no depth of field (4ae). */
+  finished?: boolean;
   measure?: MeasureOptions;
   /** Writes the time of each step, in ms, when given. */
   timings?: Record<string, number>;
@@ -118,7 +121,7 @@ export async function renderFile(
   const lap = (name: string, from: number) => {
     if (o.timings) o.timings[name] = Date.now() - from;
   };
-  const c = readComposition(compositionFile);
+  const c = readComposition(compositionFile, o.finished === true);
   const base = path.dirname(path.resolve(compositionFile));
   const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-'));
   let t = Date.now();

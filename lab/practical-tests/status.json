@@ -1,0 +1,5 @@
+{
+  "ledger": "4x",
+  "mediaReady": false,
+  "note": "Set true only when all six tests have a run file that passes."
+}
