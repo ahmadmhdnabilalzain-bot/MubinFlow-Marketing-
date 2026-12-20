@@ -8,6 +8,7 @@ export {
 } from "./settings";
 export type {
   JobPorts, JobResult, ServiceHost, ServicePorts, WalkRequest,
+  WebsiteOrderPorts,
 } from "./types";
 export { JOBS, dueSlot, type JobRow } from "./jobs-table";
 export { heartbeatLost, type Heartbeat } from "./status";
@@ -19,3 +20,4 @@ export { writeLearningNote, hourToPost } from "./figures-learn";
 export type { FigureDeps } from "./figures-deps";
 export { gulfDay, spendGates, type SpendAnswer, type UnitGate,
   type WalkGate } from "./spend-gate";
+export { runJobs, type JobEnv, type JobRan } from "./jobs";
