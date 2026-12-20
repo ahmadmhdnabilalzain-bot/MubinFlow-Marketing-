@@ -68,7 +68,7 @@ no booking. Nothing is briefed on a guessed number.
 When two sources disagree (the signed brief names one deliverable
 count, a later email another), rank them; the full list stays in
 [change control](change-control.md), "which document wins", and is not
-copied here. Short form: signed change order, signed proposal, signed
+copied here. Short form: signed new order, signed proposal, signed
 brief, accepted minutes, kick-off deck, emails and chat [judgment].
 
 - A later source wins only if it is a signed change. An email or chat
@@ -79,11 +79,11 @@ brief, accepted minutes, kick-off deck, emails and chat [judgment].
 - Hold the unsigned conflicting instruction: write it down in the
   task record, do not act on it, and send it to the Account Manager
   with both figures and sources, asking the client for a signed
-  change order if it should win.
+  new order if it should win.
 - Worked case (invented): the signed brief says 12 pieces; a client
   email later says 15. Brief 12 to the agent, naming the brief. Hold
   the email. Ask the Account Manager: "email of 9 March says 15, the
-  signed brief says 12; confirm and send a change order for 3 more."
+  signed brief says 12; confirm and send a new order for 3 more."
 
 ## Decision points
 

@@ -35,7 +35,7 @@ Two logo routes are ready and waiting for your choice.
 
 - Used 0, left 1.
 
-## Change orders
+## New orders
 
 - 0 open.
 

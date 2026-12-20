@@ -80,7 +80,7 @@ hold. Tie the cap to fees, and to cover only if cover is held.
 
 - A late-delivery penalty is declined; the agency offers dated
   milestones and re-planning, because the court may reduce a penalty
-  and the agency's payment in advance is final (4ea) [S5801].
+  and the agency's payment in advance is final (4qr) [S5801].
 - A service credit (a refund in effect) is declined for the same
   reason; the nearest alternative is re-performance of the deficient
   work within 5 working days.

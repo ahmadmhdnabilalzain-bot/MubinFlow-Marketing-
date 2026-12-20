@@ -98,8 +98,8 @@ platform page. They can disagree. The method [judgment]:
 2. Measure the file (integrated loudness and true peak, BS.1770 [S3]).
 3. A file inside every window passes. A file outside one is
    re-mastered to the centre of the overlap of the windows: a small
-   job, a small job; the one free revision is on the agency, with
-   no revision line, and the agency works to avoid it
+   job, a small job; the two rounds are part of every order, and the agency
+   works to avoid a re-master
    ([owner terms](../owner-terms.md)).
 4. A contract figure is the client's own target. Record it; never
    defend it as a platform rule.

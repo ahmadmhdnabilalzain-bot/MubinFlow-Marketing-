@@ -36,7 +36,7 @@ project tool 105 h, AED 120 an hour, AI bill AED 3,100. Timesheet:
 15,700, margin 62.6%. Report 52.6% provisional (35 hours, 25% of
 timesheet hours, unreconciled); best case 62.6%. Next step: Operations
 reconciles the 35 hours by Thursday, in the account's time export; any
-unscoped work goes to the Account Manager for a change order.
+unscoped work goes to the Account Manager for a new order.
 
 ## 2. A risk portfolio under a hard budget
 

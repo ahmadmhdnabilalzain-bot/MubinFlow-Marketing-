@@ -53,8 +53,8 @@ client's licence documents and logo files, if any.
    [print hand-off](hand-off-to-print.md) says. Done when each printed
    item has a sheet or a recorded "client has no printer; we use the
    starting spec and say so".
-7. Count revision rounds: the sale includes one free revision of clear,
-   workable feedback; more is a change order through the account manager.
+7. Count revision rounds: the sale includes two rounds of clear,
+   workable feedback; more is a new order through the account manager.
    Done when the client has seen this in the terms they accepted.
 8. List what is the client's own step: printing, ordering a stamp,
    signage approval, sending to their customers, registering anything.
@@ -78,7 +78,7 @@ client's licence documents and logo files, if any.
   need a mark. Do not draw one here; route to the logo service and tell
   the client plainly that the kit starts when the identity is signed.
 - Kit list names more than the plan priced: tell the account manager
-  now; a change order is a second charge by the same path.
+  now; a new order is a second charge by the same path.
 - Client wants an item this pack has no playbook for (a calendar, a
   menu): it is a design job, not a kit item; ask the Creative Director
   whether the graphic designer takes it.
@@ -134,7 +134,7 @@ signage or a roll-up.
 
 - Open from the kit list line by line: every kit sale. Misfit: a job
   with no signed identity, which waits for the logo service.
-- Change order for extras: items beyond the priced plan. Misfit: a
+- New order for extras: items beyond the priced plan. Misfit: a
   client who drops an item; swap, never add free.
 - PDF, SVG, DOCX, PPTX, fonts and licences: the promised sources.
   Misfit: IDML or INDD, which are not promised.

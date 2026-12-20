@@ -50,7 +50,7 @@ and the finished UAE deliverable.
 - A UAE dispute with a foreign option. A client's UAE reseller is
   unhappy and the client asks whether a cheaper supplier abroad would
   settle it. Strike the foreign supplier and its price. Resolve the
-  dispute inside the UAE: terms, replacement, one free revision. Add the
+  dispute inside the UAE: terms, replacement, two rounds. Add the
   one line naming the supplier option as passed on.
 - A two-country brief with a count per country. A launch plan asks for
   post counts and budgets for the UAE and a neighbour. Strike the

@@ -207,11 +207,11 @@ owner approves go-live; the client releases (release level, LEDGER 4a); then
 
 ## Revision
 
-The price includes one revision round. Feedback must be specific
+The price includes two revision rounds. Feedback must be specific
 points on the delivered work, inside the signed brief. The account
 manager checks it before the round starts and asks for any vague
 point to be made exact. A new direction or a changed brief is a
-change order, paid before work starts. [judgment on the check; the
+new order, paid before work starts. [judgment on the check; the
 terms are the owner's]
 
 ## Worked example: Wadi Falcon Tours (fictional)

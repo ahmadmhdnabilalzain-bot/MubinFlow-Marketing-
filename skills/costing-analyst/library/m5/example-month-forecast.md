@@ -25,10 +25,10 @@ into the month as a one-off.
 ## Close and bridge
 
 Actual cost AED 520.00: 80.11 over the sheet. Parts: volume 30.00 (two
-posts the client added without a change order), yield 25.00, rate
+posts the client added without a new order), yield 25.00, rate
 15.11 (a vendor price rose), usage 10.00, one-offs 0. Margin 76.4%
 against 80.0% planned ([bridge](margin-bridge-and-dashboards.md)).
-Next: a change order for added posts; the rate move logged; nothing
+Next: a new order for added posts; the rate move logged; nothing
 else.
 
 ## Non-expert version

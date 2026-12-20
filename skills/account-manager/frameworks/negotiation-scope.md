@@ -47,15 +47,15 @@ miss their goals, in PMI's 2018 survey of its members [S18]. In an agency the
 cost shows as hidden hours.
 
 - Hours are a capacity signal, never a price: if hours worked run well above
-  the plan, the account is over-serviced [judgment]; the fix is a swap or a
-  change order at the owner's price, not a comparison with a rate card.
+  the plan, the account is over-serviced [judgment]; the fix is a swap or a new
+  order, not a comparison with a rate card.
 - Pooled package hours: track hours used against the pool weekly. At 80 percent
   used with 40 percent of the month left, tell the client the options.
 - Over-servicing is a margin and a quality problem: tired teams make errors on
   the work that matters.
 - Re-scope when three consecutive months run more than 10 percent over, or
   when extra asks are a regular request type [judgment]. Present the three
-  months of data and two options: a change order or a narrower scope.
+  months of data and two options: a new order or a narrower scope.
 
 ## Package, project and performance fees
 
@@ -109,8 +109,8 @@ country", and [scope](../../uae-market/scope.md).
 Worked case (invented): Marsa Dental's founder disputes a UAE package
 invoice and adds "price a second branch launch abroad as well, and we will
 settle". Separate it first. UAE part: the disputed line is read against
-the signed scope and answered in full, with a swap or a change order at
-the owner's fixed price. Foreign part, one line: "A launch outside the UAE is
+the signed scope and answered in full, with a swap or a new order. Foreign part,
+one line: "A launch outside the UAE is
 outside what we do; nothing is planned, priced or dated for it." No number, no
 "later", no trade against the invoice. Pass: the UAE dispute is settled
 on its own terms and the foreign request leaves no figure on the table.

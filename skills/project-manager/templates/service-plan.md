@@ -23,8 +23,8 @@ one figure and counts of pieces.
 ## Scope
 - Languages: ar, en or both
 - Deliverables: kind, count, note; counts only
-- Rounds sold: 1 (one free revision of clear, workable feedback)
-- Exclusions: what is not sold; more rounds or routes are a change order
+- Rounds sold: 1 (two rounds of clear, workable feedback)
+- Exclusions: what is not sold; more rounds or routes are a new order
 
 ## Milestones
 - Milestone and date (YYYY-MM-DD), in date order; at least two

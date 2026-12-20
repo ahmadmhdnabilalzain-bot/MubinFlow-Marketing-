@@ -22,7 +22,7 @@ is a row under Open items with owner and date; the work is returned.
       material, or a shoot.
 - [ ] A shoot is booked before the first piece that needs it, with a
       date; the preview dates still hold.
-- [ ] The one free revision is stated as never including a reshoot.
+- [ ] The two rounds are stated as never including a reshoot.
 
 ## Field-work lines (the rules set)
 - [ ] A shoot is the shooter's price + 20%, never cost times a number; before
@@ -40,7 +40,7 @@ is a row under Open items with owner and date; the work is returned.
       price x 1.2, flat (LEDGER 4hp).
 - [ ] A price that could not be read leaves the quotation waiting and
       names what is missing; nothing is guessed.
-- [ ] A reshoot is a change order, paid first.
+- [ ] A reshoot is a new order, paid first.
 - [ ] The client page shows one total per line: no shooter price, no
       20%, no cost.
 - [ ] No decision waits: the rules above decide it.

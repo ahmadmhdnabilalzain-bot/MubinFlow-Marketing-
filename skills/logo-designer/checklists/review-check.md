@@ -46,7 +46,7 @@ you could not see or hear; an automated read-back is not a listen.
 - [ ] The revision log holds the client's own words and the status of
       each note.
 - [ ] The client signed one route before any file was built.
-- [ ] No second revision was given without a paid change order.
+- [ ] No second revision was given without a paid new order.
 - [ ] After two returns the signer decided alone; a consult carried
       no sign-off.
 

@@ -2,20 +2,20 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"40a07fb64e",
+   "hash":"663c727b3f",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","examples",
    "baseline"
   ],"sections":[
    [13,1,"Client Intake and Onboarding"],
    [15,2,"Role"],
-   [33,2,"Two checks before you write"],
-   [46,2,"Task words, then file"],
-   [74,2,"Operating principles"],
-   [97,2,"Definition of done"],
-   [104,2,"Acting alone"],
-   [124,2,"Escalate"],
-   [133,2,"Router"]
+   [34,2,"Two checks before you write"],
+   [47,2,"Task words, then file"],
+   [75,2,"Operating principles"],
+   [98,2,"Definition of done"],
+   [105,2,"Acting alone"],
+   [125,2,"Escalate"],
+   [134,2,"Router"]
   ]},
   {"file":
    "g1-index.md",
@@ -296,7 +296,7 @@
   ]},
   {"file":
    "noor-bakery-plain-intake.md",
-   "hash":"6212bce0fc",
+   "hash":"e478bafbbb",
    "tags":[
    "photos","cake","line","pictures","videos","customers","instagram",
    "orders"
@@ -593,7 +593,7 @@
   ]},
   {"file":
    "media-source-per-piece.md",
-   "hash":"ecede18d80",
+   "hash":"eff95f96a6",
    "tags":[
    "piece","client","client's","photos","costed","needed","product",
    "shoot"
@@ -611,22 +611,22 @@
   ]},
   {"file":
    "plain-word-intake.md",
-   "hash":"b27d60d415",
+   "hash":"6809ac48f5",
    "tags":[
-   "clients","know","line","don't","never","questions","reels","answer"
+   "clients","know","line","never","don't","questions","reels","answer"
   ],"sections":[
    [1,1,"Plain-word intake: clients who are not marketers"],
-   [8,2,"Map"],
-   [12,2,"The rule"],
-   [20,2,"The questions (plain words)"],
-   [35,2,"\"I don't know\" and wrong answers"],
-   [46,2,"A clear request wins"],
-   [53,2,"The package offer (LEDGER 4hi, 4hj)"],
-   [69,2,"The plan is what is costed"],
-   [74,2,"Worked"],
-   [81,2,"Failure modes"],
-   [87,2,"Choosing"],
-   [94,2,"Traps"]
+   [13,2,"Map"],
+   [17,2,"The rule"],
+   [25,2,"The questions (plain words)"],
+   [40,2,"\"I don't know\" and wrong answers"],
+   [51,2,"A clear request wins"],
+   [58,2,"The package offer (LEDGER 4hi, 4hj)"],
+   [74,2,"The plan is what is costed"],
+   [79,2,"Worked"],
+   [86,2,"Failure modes"],
+   [92,2,"Choosing"],
+   [99,2,"Traps"]
   ]},
   {"file":
    "platform-access-models.md",
@@ -720,24 +720,24 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"3ae27a1e11",
+   "hash":"8df2bf6f63",
    "tags":[
-   "rounds","accounts","proposal","manager","brief","change","counts",
-   "price"
+   "rounds","accounts","counts","proposal","client","manager","brief",
+   "never"
   ],"sections":[
    [1,1,"Framework: scope, deliverables and revision rounds"],
-   [11,2,"What a senior does, and refuses"],
-   [29,2,"The scope grid"],
-   [50,2,"Revision rounds: definitions to confirm"],
-   [77,2,"Price and revision rules (owner rules; you quote them, …"],
-   [93,3,"A new decision-maker reopens a signed brief"],
-   [106,2,"Regulated-sector rounds"],
-   [114,2,"Deliverable acceptance"],
-   [123,2,"Scope changes: pointer"],
-   [139,2,"Common failures and how to catch them"],
-   [150,2,"Worked example: Daleel Home Care"],
-   [161,2,"Choosing"],
-   [171,2,"Traps"]
+   [12,2,"What a senior does, and refuses"],
+   [30,2,"The scope grid"],
+   [51,2,"Revision rounds: definitions to confirm"],
+   [79,2,"Price and revision rules (owner rules; you state them, …"],
+   [94,3,"A new decision-maker reopens a signed brief"],
+   [108,2,"Regulated-sector rounds"],
+   [116,2,"Deliverable acceptance"],
+   [125,2,"Scope changes: pointer"],
+   [141,2,"Common failures and how to catch them"],
+   [152,2,"Worked example: Daleel Home Care"],
+   [163,2,"Choosing"],
+   [173,2,"Traps"]
   ]},
   {"file":
    "setup-domain-email.md",
@@ -1271,9 +1271,9 @@
   ]},
   {"file":
    "contract-scope-handoff.md",
-   "hash":"ed7cfcd7d3",
+   "hash":"953bee6cbb",
    "tags":[
-   "terms","account","accepted","manager","confirmed","scope","stated",
+   "terms","account","manager","accepted","confirmed","scope","stated",
    "done"
   ],"sections":[
    [1,1,"Playbook: check the terms and scope before work starts"],
@@ -1316,9 +1316,9 @@
   ]},
   {"file":
    "kickoff-meeting.md",
-   "hash":"7084f67da5",
+   "hash":"3e662e2e16",
    "tags":[
-   "note","dates","client","first","call","agent","client's","time"
+   "note","dates","client","call","first","agent","client's","time"
   ],"sections":[
    [1,1,"Playbook: the kick-off note and the client's optional c…"],
    [12,2,"Who does what"],
@@ -1486,7 +1486,7 @@
   ]},
   {"file":
    "client-brief.md",
-   "hash":"8c2a766b01",
+   "hash":"628add44e9",
    "tags":[
    "client","name","source","customers","date","yyyy-mm-dd","known",
    "client's"

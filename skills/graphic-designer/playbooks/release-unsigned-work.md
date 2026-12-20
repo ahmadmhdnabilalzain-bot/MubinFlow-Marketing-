@@ -92,8 +92,8 @@ Work these steps before building and again before the notes go out.
 6. List each unavailable brand font and the stand-in used.
 7. A client change to an approved claim. Hold the files. Question the
    supplied figure against the client's own document. Offer the
-   unchanged signed claim. Price the change as a change order, paid
-   first (4ea). Ask the client's authorised user for written
+   unchanged signed claim. Price the change as a new order, paid
+   first (4qr). Ask the client's authorised user for written
    confirmation that the client holds whatever approval the claim
    needs. The agency neither holds nor judges that approval;
    compliance is read for what to ask. A matter the protocol sends

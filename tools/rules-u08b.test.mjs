@@ -99,7 +99,7 @@ test('4fz: the client brief template has a media-source line', () => {
   assert.match(t, /Media source per piece: one line for each piece/);
   assert.match(t, /the client's own, AI-made from the client's material,/);
   assert.match(t, /or a shoot\)/);
-  assert.match(t, /A reshoot is never in the free revision/);
+  assert.match(t, /A reshoot is never in the two revision rounds/);
   const cut = t.replace('Media source per piece', 'Pieces');
   assert.doesNotMatch(cut, /Media source per piece/);
 });
@@ -111,7 +111,7 @@ test('4fz: the field-work card keeps the owner prices and rules', () => {
   assert.match(c, /AED 4,000 is a product studio set, 20 items, 5 with a/);
   assert.match(c, /at least three current UAE market sources/);
   assert.match(c, /Never cost times a number/);
-  assert.match(c, /A reshoot is a change order/);
+  assert.match(c, /A reshoot is a new order/);
 });
 
 // 4ga and 4gc: the price is code; the sign-up apps wait for the gate

@@ -38,7 +38,7 @@ results-linked fees: [pricing an AI agency](ai-agency-pricing.md).
   sheet monthly; the Operations Manager flags 20% over, and a new
   sheet follows. [judgment]
 - Fixed term of three months at least, no auto-renewal; a renewal is a
-  new agreement (4ea).
+  new agreement (4qr).
 
 ## Project
 

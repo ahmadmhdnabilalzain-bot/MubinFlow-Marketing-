@@ -44,16 +44,16 @@ reviewer, the client, a pass's maker, a claim change. Read
 
 ## Pricing a change
 
-The editor never sets a price. State the class, name the cost lines and
-hand the numbers to the Creative Director, who takes the price to the
-`account-manager` and any labour gap to the managing director; say
-"prepared, stopped". [judgment] Price = the `costing-analyst`'s cost
-the owner's fixed price, in AED, no discount (LEDGER 4ml). One free revision is
-on the agency, on clear feedback inside the signed brief, with no revision line
-on the quote (4ea, 4gg); vague feedback goes back for clarification
-first and does not use it. A different direction, or a reorder of locked
-shots, is a change order, paid first, no cancellation (4ea). Price it
-call by call:
+The editor never sets or quotes a price (pricing is parked, 4qq; no change
+orders and no price adjustment, 4qy). State the class, name the cost lines and
+hand the numbers to the Creative Director, who takes them to the
+`account-manager` and any labour gap to the managing director; say "prepared,
+stopped". [judgment] Two rounds are included in every order, on clear feedback
+inside the signed brief (4qr); vague feedback goes back for clarification first
+and does not use a round. A third round is refused plainly. A different
+direction, or a reorder of locked shots, is a new order from the client, paid in
+full in advance with no deposit (4qs), no cancellation. Cost it call by call,
+for us only; the figure is never shown to the client:
 
 1. List every call the change makes: one generation line per kept shot
    (unit cost / 0.9, 4de); voice and music lines; still and
@@ -75,9 +75,9 @@ call by call:
    date cannot be met, say so and give the earliest. Done when the
    script's output is in the note to the Creative Director.
 5. A labour gap goes to the Creative Director, who takes it to the
-   `managing-director`, not to the client or the owners (4gi). The change
-   order is paid first (4ea, 4gg). Say which of three the request is:
-   - Free revision: clear feedback, inside the brief, first round; no
+   `managing-director`, not to the client or the owners (4gi). The new order is
+   paid in full first (4qs). Say which of three the request is:
+   - Counted rounds: clear feedback, inside the brief, one of the two rounds; no
      line.
    - Reinstating an earlier version: no generation cost if its source
      files were kept ([keep generated sources](keep-generated-sources.md));
@@ -96,8 +96,9 @@ pack of 5 at 3.50: the pack is lower, 3.50); end card stills 6 (singles
 no saving); end card animation 2 x 0.90, generation; grade, sound and
 composite re-runs 3.00, 2.50, 4.00; edit time 1.5 hours at 12.00; an
 Arabic typeface day, pass-through at 15.00. The end card rows are the
-ones a shortcut would drop. The script gives cost 54.40 and a change
-order of AED 212.00, paid first. Due 23 December, today 14 December, two
+ones a shortcut would drop. The script gives a cost to us of 54.40 (no price is
+quoted, 4qq); the client's new order is paid in full first. Due 23 December,
+today 14 December, two
 days of work: the latest first preview is 18 December and the earliest
 is 16 December, so the date holds; silence approves 48 hours after the
 preview. Had the earliest been 19 December, the note would say so and

@@ -60,7 +60,7 @@ gulf-reader's attested-usage check
 Access and assets: LinkedIn, CRM and website access within five working
 days of signature.
 Approvals: Hessa, for the client, approves tax content within two
-working days; one round of changes included.
+working days; two rounds of changes included.
 Third parties: LinkedIn ad policies and costs as at signature.
 
 ## Exclusions
@@ -91,7 +91,7 @@ Valid until: 2026-12-18.
 
 ## Change control
 Extra work is raised in writing by `account-manager`, quoted as a
-change order from a new sheet (the owner's price), approved by Arjun, business
+new order from a new sheet (the owner's price), approved by Arjun, business
 development, and paid first, before it starts.
 
 ## Governance and AI use

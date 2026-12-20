@@ -21,7 +21,7 @@ reached for a decision.
      in one line and ask what has changed
      ([scope change](../../playbooks/scope-change.md)).
    - Bullying on scope: "it was always included". Method: quote the
-     scope clause or the approved estimate; offer a change order with
+     scope clause or the approved estimate; offer a new order with
      two priced options. Do not do the work first "to be nice".
    - Payment pressure: Method: separate the dispute from the invoice;
      pay what is undisputed; see [chase payment](chase-payment.md).

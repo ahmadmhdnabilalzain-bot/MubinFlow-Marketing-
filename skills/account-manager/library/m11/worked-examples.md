@@ -34,8 +34,8 @@ report for the brand leads.
 ## Najm Gym: choosing the scope option
 
 The client asks for a second language on all posts mid-month. Options:
-change order, swap with the video, defer to next month. The client
-defers; the record notes the change order was declined for budget.
+new order, swap with the video, defer to next month. The client
+defers; the record notes the new order was declined for budget.
 
 ## Choosing
 
@@ -50,6 +50,6 @@ defers; the record notes the change order was declined for budget.
 ## Traps
 
 - A promise made before the hours check.
-- A change order declined and not recorded.
+- A new order declined and not recorded.
 - Same-day yes demanded from a family head who consults first.
 - A holding line without the next update time.
