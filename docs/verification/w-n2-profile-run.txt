@@ -1,0 +1,107 @@
+U6 PROFILE REDESIGN AND MAKING-ONLY LOGO RUN, 2026-12-20
+(LEDGER 4sd, 4sf, 4sg, 4sh, 4rs, 4sk, 4sm, 4sq, 4sv)
+
+Client: Zaytoon Cafe, a made-up Dubai cafe (its licence, phones and
+addresses are invented; none is a placeholder pattern such as
+"Example Street", "000123" or ".example").
+Commands: node --import tsx tools/logo-live-run.mjs --out <dir>
+          node --import tsx tools/profile-pictures.mjs --order <order>
+            --out <dir> --jobs-root <jobs> --cap 1
+          node --import tsx tools/logo-remake.mjs <order>   (kit + zip)
+
+JUDGING HOLD (4oj, 4ok, 4sm): this run is MAKING proof only. The
+approval seats and the name read-back are not called in any mode; they
+answer "ready to judge (4oj): not judged by an agent". The pictures were
+made, not judged: I looked at them myself and nobody else has judged
+them ("ready to judge").
+
+ITEMS OF THE LEAD'S REVIEW, EACH FIXED IN THE KIT'S GENERATOR
+(packages/business-kit/src/takumi-profile.ts, used by profile-en.pdf,
+profile-ar.pdf and profile-bilingual.pdf alike):
+1. Flat beige page with solid colour blocks: the page now opens with
+   the client's own photograph edge to edge and closes with a second
+   picture strip; the brand's colour appears in type and in the
+   pictures' objects. The solid green header block is gone.
+2. Swirl pattern and dashes before headings: removed (no background
+   image, no accent bar, no dash). tests/profile-layout.test.ts fails
+   if background-image, gradient, border-radius, a bar or a heavy
+   line comes back.
+3. Contact panel as a filled rounded box with an accent bar: replaced
+   by type, space and 0.5 px hairlines only.
+4. Half-empty page with no picture: two Nano Banana 3 photographs
+   (below), art-directed by the graphic designer's agent from the
+   order, never stock; kit input `photo` (cover) and `detail` (strip).
+5. Placeholder data: the sample takes the order's own facts (address
+   "Warehouse 4, Street 8, Al Quoz Industrial Area 3", licence
+   1184357, phones +971 4 555 0190 and +971 50 555 0147, the cafe's
+   own web and e-mail). Fixtures stay in tests.
+6. English only: every file is made in English and Arabic
+   (profile-en/ar, bilingual, cards, letterheads, signature, stamps,
+   guide), the Arabic set by the kit's kashida justification; the
+   formal-Arabic gate for the guide text is the repo's own (not
+   re-run here).
+
+NOT FIXED, found while looking (report): the business CARD still
+draws a large arc device behind the text (the same ornament family as
+the profile's swirl; takumi cards / card art). The client's logo
+lockup is an inline svg larger than 28 px: it is the client's own
+artwork, not decoration, so I read self-audit item 1 as not applying;
+the lead decides.
+
+CODE CHECKER
+  node tools/check-ui-bans.mjs packages/business-kit/src
+    tools/lib/logo-guide.mjs tools/lib/logo-stamp.mjs
+  -> ui-bans: 63 files, 0 breaches, 0 new, 0 stale
+  node tools/check-ui-bans.mjs (whole repo)
+  -> ui-bans: 1108 files, 139 breaches, 0 new, 0 stale
+Self-audit (docs/standards/ui-bans-2.md): no decoration svg or solid
+fill (the profile has none); no flat light cards (no cards: type and
+hairlines); pictures made with Nano Banana 3, no stock.
+
+AGENTS AND THE KNOWLEDGE DOOR (4sk): every model call named a role and
+passed the door; the order's client brief is signed by the client's
+typed approval before any call (tools/lib/logo-run.mjs
+writeSignedBrief).
+
+SPEND, from usage.jsonl (node tools/cost-report.mjs --root <run>/jobs):
+# Cost report
+
+Read from `/tmp/claude-0/s/468785075782/scratchpad/live/run7/jobs`: 9 metered calls. Cost in USD.
+Reported: the provider's own figure. Estimated: tokens or
+seconds times a dated price row. A call with an unknown cost is
+counted in Calls and Unknown, and adds nothing to Cost.
+
+### All orders
+
+| Name | Calls | Cost USD | Reported | Estimated | Unknown |
+
+pictures (cap USD 1.00, job C-9001-J002):
+  profile-picture-brief anthropic claude-sonnet-5-5 pending unknown
+  profile-picture-brief anthropic claude-sonnet-5-5 ok 0.12502
+  profile-picture-hero fal google/nano-banana-3 pending unknown
+  profile-picture-hero fal google/nano-banana-3 ok 0.03953
+  profile-picture-detail fal google/nano-banana-3 pending unknown
+  profile-picture-detail fal google/nano-banana-3 ok 0.03953
+  total USD 0.2041
+
+ART DIRECTION written by the graphic designer's agent:
+{"hero":"Wide, eye-level interior of a small Al Quoz roastery cafe at 7:30 in 
+the morning, shot on a 35mm lens at f/4. Low amber sun comes through a tall 
+warehouse window and rakes across a worn oak counter. One hand-thrown 
+olive-glazed cup sits in the foreground, its steam rising in clear backlit 
+curls. Cream lime-plaster walls, a brushed brass dallah and a sack of green 
+beans sit softly out of focus behind. A barista seen only from behind pours 
+from a kettle. Deep olive and cream dominate, with amber light as the single 
+warm accent. Natural grain, no haze, no text.","detail":"Close macro at 
+100mm, f/2.8, of a freshly pulled espresso in a hand-thrown olive-glazed cup, 
+shot at a low three-quarter angle. The amber crema is marbled and glossy, 
+with a few roasted beans scattered on a rumpled cream linen cloth beside it. 
+Soft window light from the left makes a gentle gradient across the glaze and 
+leaves the linen texture crisp. Steam drifts up out of frame. The subject 
+sits in the lower third and the upper area is calm cream, so it crops cleanly 
+to a wide strip. Warm, true colour, fine grain, no text."}
+
+LOGO ORDER (making only):  model calls: 6; cost USD 0.2748 (cap 3); models: claude-sonnet-5-5 LIVE RUN COMPLETE 
+
+ZIP: 125 files, sha256 b32512829a9123fcd49741e515b7f72b4011d6c1fa508118bcf8aa22a439100c
+Shots in docs/verification/w-n2-profile/: profile-1.png (English), profile-2.png (Arabic), card-front-en-1.png, card-back-ar-1.png, signature-and-stamps.png.

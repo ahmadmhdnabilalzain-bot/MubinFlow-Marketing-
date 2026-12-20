@@ -5,14 +5,13 @@
 // to the column stays ragged and is counted, never faked.
 import { PDFDocument } from "pdf-lib";
 import type { Identity } from "@payroll/marketing-brand-kit";
-import { type Tokens, onGround, tokensOf } from "./design";
+import { type Tokens, tokensOf } from "./design";
 import { contactRows } from "./content";
 import type { View } from "./gate";
 import { label } from "./labels";
 import { justifyParagraph } from "./kashida";
 import { lockupItems } from "./page";
 import { fontsFor, htmlToPdf, pxOfMm, svgOf } from "./takumi";
-import { dataUri, devicePng } from "./look";
 import { width } from "./typeset";
 
 const W = 210, H = 297;
@@ -27,17 +26,21 @@ function lockup(id: Identity, v: View, hPx: number,
   return svgOf(k.items, k.width, hPx);
 }
 
-const HERO = 400, PAD = 54, SIDE = 250, GAP = 36;
+const PAD = 54, SIDE = 232, GAP = 44, COVER = 400, STRIP = 110;
+/** With no picture yet the cover is shorter: the lockup, large. */
+const BARE = 300;
 const rgba = (hex: string, a: number): string => {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
 };
+/** The one divider: a faint half-point hairline (docs/standards/ui-bans). */
+const hair = (t: Tokens): string => `0.5px solid ${rgba(t.ink, 0.22)}`;
 
 function body(t: Tokens, v: View, text: string, size: number,
   stats: Justified, colW: number): string {
   const measure = (s: string): number => width(t.body, s, size);
   if (v.dir !== "rtl") {
-    return `<div style="font-size:${size}px;line-height:1.6">` +
+    return `<div style="font-size:${size}px;line-height:1.5">` +
       `${esc(text)}</div>`;
   }
   const fits = justifyParagraph(text, colW - 1, measure);
@@ -45,73 +48,86 @@ function body(t: Tokens, v: View, text: string, size: number,
   stats.bars += fits.reduce((a, f) => a + f.bars, 0);
   stats.short += fits.filter((f) => f.short).length;
   return fits.map((f) => `<div style="white-space:nowrap;` +
-    `font-size:${size}px;line-height:1.7">${esc(f.text)}</div>`).join("");
+    `font-size:${size}px;line-height:1.65">${esc(f.text)}</div>`).join("");
 }
 
-function kicker(t: Tokens, text: string): string {
-  return `<div style="display:flex;align-items:center;gap:10px;` +
-    `margin:26px 0 12px"><div style="width:26px;height:4px;` +
-    `background:${t.accent}"></div><div style="font-size:15px;` +
-    `color:${t.primary}">${esc(text)}</div></div>`;
+/** A section label: small type over a hairline, no ornament. */
+function label2(t: Tokens, text: string): string {
+  return `<div style="display:flex;border-top:${hair(t)};padding-top:10px;` +
+    `margin:34px 0 12px;font-size:13px;color:${t.primary}">` +
+    `${esc(text)}</div>`;
 }
 
 function services(t: Tokens, v: View): string {
-  return v.services.map((s, i) => `<div style="display:flex;gap:14px;` +
-    `padding:9px 0;border-bottom:1px solid ${rgba(t.ink, 0.15)};` +
-    `font-size:15px;line-height:1.45"><div style="color:${t.accent};` +
-    `width:26px">${String(i + 1).padStart(2, "0")}</div>` +
+  return v.services.map((s, i) => `<div style="display:flex;gap:16px;` +
+    `padding:10px 0;border-bottom:${hair(t)};font-size:16px;` +
+    `line-height:1.4"><div style="color:${t.primary};width:24px">` +
+    `${String(i + 1).padStart(2, "0")}</div>` +
     `<div style="flex:1">${esc(s)}</div></div>`).join("");
 }
 
+/** The contact facts as type and space: label over value, hairlines. */
 function facts(t: Tokens, v: View): string {
   const items = contactRows(v).map(([k, val]) =>
-    `<div style="display:flex;flex-direction:column;margin-bottom:13px">` +
-    `<div style="font-size:11px;color:${t.primary}">${esc(k)}</div>` +
+    `<div style="display:flex;flex-direction:column;padding:6px 0;` +
+    `border-bottom:${hair(t)}"><div style="font-size:11px;` +
+    `color:${t.primary}">${esc(k)}</div>` +
     `<div dir="${/[؀-ۿ]/.test(val) ? "rtl" : "ltr"}" ` +
     `style="font-size:13px;line-height:1.4;text-align:` +
     `${v.dir === "rtl" ? "right" : "left"}">${esc(val)}</div></div>`)
     .join("");
-  return `<div style="display:flex;flex-direction:column;width:${SIDE}px;` +
-    `padding:24px;background:${rgba(t.primary, 0.08)};` +
-    `border-radius:14px;border-top:5px solid ${t.accent}">` +
-    `<div style="font-size:17px;color:${t.primary};margin-bottom:16px">` +
-    `${esc(label("contact", v.lang))}</div>${items}</div>`;
+  return `<div style="display:flex;flex-direction:column;width:${SIDE}px">` +
+    `<div style="font-size:13px;color:${t.primary};padding-bottom:10px;` +
+    `border-bottom:${hair(t)}">${esc(label("contact", v.lang))}</div>` +
+    `${items}</div>`;
 }
 
-export type Look = { hero?: string };
+export type Look = { hero?: string; detail?: string };
+
+const photoBox = (src: string, w: number, h: number): string =>
+  `<img src="${src}" style="width:${w}px;height:${h}px;` +
+  `object-fit:cover;object-position:50% 58%"/>`;
+
+/** The top of the page: the client's picture edge to edge, or, with no
+ * picture yet, the lockup set large on the paper. */
+function cover(id: Identity, v: View, t: Tokens, pw: number,
+  look: Look): string {
+  if (look.hero) return photoBox(look.hero, pw, COVER);
+  return `<div style="display:flex;width:${pw}px;height:${BARE}px;` +
+    `padding:${PAD}px;align-items:flex-end">` +
+    `<div style="display:flex">${lockup(id, v, 120)}</div></div>`;
+}
+
+function masthead(id: Identity, v: View, t: Tokens): string {
+  return `<div style="display:flex;justify-content:space-between;` +
+    `align-items:center;padding:24px ${PAD}px 0">` +
+    `<div style="display:flex">${lockup(id, v, 40)}</div>` +
+    `<div style="font-size:13px;color:${t.primary}">` +
+    `${esc(label("profile", v.lang))}</div></div>`;
+}
+
+function foot(t: Tokens, v: View, pw: number, look: Look): string {
+  if (look.detail) return photoBox(look.detail, pw, STRIP);
+  return `<div style="display:flex;padding:0 ${PAD}px 34px;font-size:11px;` +
+    `color:${rgba(t.ink, 0.7)}">${esc(v.name)}</div>`;
+}
 
 /** One A4 page of the profile as HTML. */
 export function pageHtml(id: Identity, v: View, stats: Justified,
   look: Look = {}): string {
-  const t = tokensOf(id), pw = pxOfMm(W), band = onGround(t, t.primary);
-  const dev = dataUri("image/png", devicePng(id, "orbit",
-    Math.round(pw), HERO, t.primary, 0.22));
+  const t = tokensOf(id), pw = Math.round(pxOfMm(W));
   const colW = pw - 2 * PAD - GAP - SIDE;
-  const photo = look.hero ? `<img src="${look.hero}" style="width:` +
-    `${Math.round(pw * 0.4)}px;height:${HERO}px;object-fit:cover"/>` : "";
   return `<div dir="${v.dir}" lang="${v.lang}" style="display:flex;` +
     `flex-direction:column;width:${pw}px;height:${pxOfMm(H)}px;` +
     `background:${t.paper};color:${t.ink}">` +
-    `<div style="display:flex;width:100%;height:${HERO}px;` +
-    `background-color:${t.primary};background-image:url(${dev});` +
-    `background-size:${Math.round(pw)}px ${HERO}px;color:${band}">` +
-    `<div style="display:flex;flex:1;flex-direction:column;` +
-    `justify-content:space-between;padding:${PAD}px">` +
-    `<div style="display:flex">${lockup(id, v, 46, band)}</div><div ` +
-    `style="display:flex;flex-direction:column"><div style="width:54px;` +
-    `height:5px;background:${t.accent};margin-bottom:22px"></div>` +
-    `<div style="font-size:50px;line-height:1.05">` +
-    `${esc(label("profile", v.lang))}</div><div style="font-size:23px;` +
-    `margin-top:14px">${esc(v.name)}</div></div></div>${photo}</div>` +
-    `<div style="width:100%;height:7px;background:${t.accent}"></div>` +
-    `<div style="display:flex;flex:1;gap:${GAP}px;padding:6px ${PAD}px ` +
-    `${PAD}px">` +
+    cover(id, v, t, pw, look) + masthead(id, v, t) +
+    `<div style="display:flex;flex:1;gap:${GAP}px;padding:6px ${PAD}px 0">` +
     `<div style="display:flex;flex:1;flex-direction:column">` +
-    kicker(t, label("about", v.lang)) +
-    body(t, v, v.about, 15, stats, colW) +
-    kicker(t, label("services", v.lang)) + services(t, v) + `</div>` +
-    `<div style="display:flex;padding-top:26px">${facts(t, v)}</div>` +
-    `</div></div>`;
+    label2(t, label("about", v.lang)) +
+    body(t, v, v.about, 21, stats, colW) +
+    label2(t, label("services", v.lang)) + services(t, v) + `</div>` +
+    `<div style="display:flex;padding-top:34px">${facts(t, v)}</div>` +
+    `</div>${foot(t, v, pw, look)}</div>`;
 }
 
 export type Profile = { pdf: Buffer; pages: number;
