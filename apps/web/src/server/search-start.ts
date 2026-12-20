@@ -40,5 +40,8 @@ export async function startSearchFromChat(ports: ChatPorts,
   if (!site) return { started: false, why: "no-site" };
   const o = await startSearchOrder(records, client, s.order, site, false);
   await recordSearchStep(records, client, o.id, "brief");
+  // a signed hand-over is the client's own confirmation of the read-back
+  await recordSearchStep(records, client, o.id, "readback",
+    "the chat was handed over");
   return { started: true, order: o.id, site };
 }
