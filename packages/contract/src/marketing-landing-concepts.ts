@@ -61,6 +61,30 @@ export const MarketingConceptCorrection = z.strictObject({
   rule: text(1, 400),
 });
 
+/** What makes a concept totally different from the other four (LEDGER
+ * 4rf): its idea, story, structure, visual world, hero device and
+ * palette family. The values are checked by the flow's distinctness gate
+ * (tools/lib/concept-distinct.mjs). */
+export const MarketingConceptDistinct = z.strictObject({
+  name: text(1, 80),
+  idea: text(1, 300),
+  story: text(1, 400),
+  structure: text(1, 40),
+  visualWorld: text(1, 40),
+  heroDevice: text(1, 40),
+  paletteFamily: text(1, 40),
+  differsFrom: text(1, 300),
+});
+
+/** A concept of a set the client turned down, kept to compare the next
+ * set with it (LEDGER 4rf: one more set of five). */
+export const MarketingEarlierConcept = z.strictObject({
+  id: MarketingStepId,
+  headline: text(1, 200),
+  centralIdea: text(1, 300),
+  distinct: MarketingConceptDistinct,
+});
+
 /** A concept as written, reviewed and judged for fit. On our own site a
  * concept the owner drops after seeing the five is `dropped` and is
  * replaced through the loop; it stays in the record like a rejected one
@@ -88,6 +112,8 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   fitBy: z.literal("creative-director"),
   /** Listed by the maker for each field it changed (am-14). */
   corrections: z.array(MarketingConceptCorrection).max(20).optional(),
+  /** How it differs from the other four (LEDGER 4rf). */
+  distinct: MarketingConceptDistinct.optional(),
 });
 export type MarketingWrittenConcept = z.infer<typeof MarketingWrittenConcept>;
 
@@ -290,9 +316,12 @@ export const MarketingConceptReview = z.discriminatedUnion("job", [
   z.strictObject({ job: z.literal("agency-only"),
     awaitingGo: z.boolean().optional(),
     bench: text(1, 200).optional(),
+    /** The blind pairwise distinctness judge's file (LEDGER 4rf). */
+    distinct: text(1, 200).optional(),
     ownerGo: MarketingOwnerGo.optional() }),
   z.strictObject({ job: z.literal("client"),
-    shownToClient: z.literal(false) }),
+    shownToClient: z.literal(false),
+    distinct: text(1, 200).optional() }),
 ]);
 export type MarketingConceptReview = z.infer<typeof MarketingConceptReview>;
 

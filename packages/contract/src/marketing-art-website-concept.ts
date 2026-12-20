@@ -9,7 +9,7 @@ import { marketingArtifact } from "./marketing-envelope";
 import { MarketingBrandKept } from "./marketing-brand-source";
 import { requireBuiltFrom } from "./marketing-attention-case";
 import {
-  MarketingConceptComment,
+  MarketingConceptComment, MarketingEarlierConcept,
   MarketingWrittenConcept,
   MarketingConceptReview,
   checkConceptReview,
@@ -79,6 +79,10 @@ export const MarketingWebsiteConceptBody = z.strictObject({
   brand: MarketingBrandKept.optional(),
   landingConcepts: marketingTable(MarketingWrittenConcept, { min: 1 }),
   conceptComments: marketingTable(MarketingConceptComment),
+  /** The set the client turned down, when it asked for another five
+   * (LEDGER 4rf); the new five must differ from it. */
+  earlierSets: z.array(z.array(MarketingEarlierConcept).max(8)).max(1)
+    .optional(),
   conceptReview: MarketingConceptReview,
   // The site-wide sections come from the chosen concept, after it is
   // chosen (LEDGER 4ll): they are written when the concept is signed.
