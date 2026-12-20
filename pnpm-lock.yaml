@@ -2005,6 +2005,9 @@ importers:
 
   packages/site-deploy:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing

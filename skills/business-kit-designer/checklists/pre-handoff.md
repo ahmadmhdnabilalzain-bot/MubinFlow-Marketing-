@@ -54,5 +54,5 @@ person who checked it.
   client's own steps (printing, stamp, signage approval, sending).
 - [ ] The print spec per item is in the note; quantity and price are the
   printer's.
-- [ ] Revision count and any change order are recorded.
+- [ ] Revision count and any new order are recorded.
 - [ ] No file is addressed to the client's customers or sent by us.

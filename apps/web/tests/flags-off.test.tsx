@@ -112,8 +112,7 @@ import { NextRequest } from "next/server";
 import en from "../src/messages/en.json";
 import ar from "../src/messages/ar.json";
 import { proxy } from "../src/proxy";
-import { operatorUi, paymentsOn, switchedOff } from "../src/server/flags";
-import OperatorLayout from "../src/app/operator/layout";
+import { paymentsOn, switchedOff } from "../src/server/flags";
 import CheckoutLayout from "../src/app/checkout/layout";
 import InvoicesLayout from "../src/app/invoices/layout";
 import { POST as callback } from "../src/app/api/pay/callback/route";
@@ -153,11 +152,10 @@ const FORBIDDEN_HTML = [/\/checkout/, /\/invoices/, /\/operator/,
 const FORBIDDEN_WORDS = new RegExp("\\b(our team|a person will|"
   + "someone from|operator|invoices?|design team)\\b", "i");
 
-describe("with payments and the operator UI off", () => {
+describe("with payments off", () => {
   beforeEach(() => {
     hoisted.lang.value = "en";
     vi.stubEnv("MARKETING_PAYMENTS", "0");
-    vi.stubEnv("MARKETING_OPERATOR_UI", "0");
   });
   afterEach(() => { vi.unstubAllEnvs(); });
   it.each(Object.keys(screens))("%s shows no price, pay, invoice or"
@@ -201,20 +199,15 @@ describe("with the switches on (development) the money shows", () => {
 describe("the switches decide the routes", () => {
   const E = (o: Record<string, string>) => ({ NODE_ENV: "production", ...o });
   it("production is off unless set, development is on unless set", () => {
-    expect(operatorUi(E({}))).toBe(false);
     expect(paymentsOn(E({}))).toBe(false);
-    expect(operatorUi(E({ MARKETING_OPERATOR_UI: "1" }))).toBe(true);
     expect(paymentsOn(E({ MARKETING_PAYMENTS: "1" }))).toBe(true);
-    expect(operatorUi({ NODE_ENV: "development" })).toBe(true);
     expect(paymentsOn({ NODE_ENV: "development",
       MARKETING_PAYMENTS: "0" })).toBe(false);
   });
-  it.each(["/operator", "/operator/orders", "/operator/job/x",
-    "/checkout/C-0042", "/checkout/hosted/s1", "/invoices/C-0042/INV-1",
+  it.each(["/checkout/C-0042", "/checkout/hosted/s1", "/invoices/C-0042/INV-1",
     "/api/pay/callback"])("%s is off in production", (p) => {
     expect(switchedOff(p, E({}))).toBe(true);
-    expect(switchedOff(p, E({ MARKETING_OPERATOR_UI: "1",
-      MARKETING_PAYMENTS: "1" }))).toBe(false);
+    expect(switchedOff(p, E({ MARKETING_PAYMENTS: "1" }))).toBe(false);
   });
   it.each(["/client", "/client/orders", "/sign-in", "/api/file/C-1/x",
     "/operators-note"])("%s stays open", (p) => {
@@ -223,15 +216,13 @@ describe("the switches decide the routes", () => {
   it("the proxy answers 404 for them and passes the rest", () => {
     vi.stubEnv("NODE_ENV", "production");
     const go = (p: string) => proxy(new NextRequest(`http://x${p}`));
-    for (const p of ["/operator", "/checkout/C-1", "/invoices/C-1/N",
+    for (const p of ["/checkout/C-1", "/invoices/C-1/N",
       "/api/pay/callback"]) expect(go(p).status, p).toBe(404);
     expect(go("/client").status).toBe(200);
     vi.unstubAllEnvs();
   });
-  it("the operator layout and the two route handlers refuse", async () => {
+  it("the two layouts and the two route handlers refuse", async () => {
     vi.stubEnv("MARKETING_PAYMENTS", "0");
-    vi.stubEnv("MARKETING_OPERATOR_UI", "0");
-    await expect(OperatorLayout({ children: null })).rejects.toThrow();
     expect(() => CheckoutLayout({ children: null })).toThrow();
     expect(() => InvoicesLayout({ children: null })).toThrow();
     const cb = await callback(new Request("http://x/api/pay/callback",

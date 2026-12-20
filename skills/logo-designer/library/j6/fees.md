@@ -1,5 +1,10 @@
 # Framework: fee models, scope and value for a logo job
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Verified: 2026-12-14
 
 ## When to use
@@ -16,7 +21,7 @@ the client hears a reason.
 
 Price follows scope, and scope is written before price: the number of
 routes shown, rounds of revision, applications built, files
-delivered and rights granted. A change to any is a change order.
+delivered and rights granted. A change to any is a new order.
 
 ## The models
 
@@ -44,9 +49,9 @@ not to bypass it.
 3. Quote in AED with VAT on its own line; VAT is 5 per cent in the
    UAE [S8217]; confirm the client's registration on the day. Use
    `scripts/logo-checks.mjs fee <hours> <rate> [expenses]`
-   to check the arithmetic and the deposit.
-4. Deposit: half on signature is the working rule here
-   [judgment]; the agency terms rule if they say otherwise.
+   to check the arithmetic.
+4. Payment: a freelance studio often takes a deposit; the agency takes none: the
+   full amount is paid in advance (LEDGER 4qs).
 5. State what the price excludes: fonts bought, trade mark filing,
    printing, signage, stock images, a third round.
 
@@ -83,6 +88,6 @@ first. Another: forgetting rights and fonts in the price
 Mirsaal courier brief. Estimate: read 8 h, concepts 20 h, build 14 h,
 test 6 h, hand-over 4 h; 52 hours. At the agency's internal rate of
 AED 300 an hour [invented] and AED 200 expenses: net 15,800, VAT 790,
-gross 16,590, deposit 8,295. Excludes: font licence, filing. The
+gross 16,590, paid in full in advance. Excludes: font licence, filing. The
 agency price is still set from the cost sheet by the Costing
 Analyst; this note is the scope behind it. Sources S8216, S8217.

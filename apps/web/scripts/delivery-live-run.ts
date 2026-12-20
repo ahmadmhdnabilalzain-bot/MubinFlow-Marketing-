@@ -16,7 +16,8 @@ import {
 } from "@payroll/marketing-site-deploy";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
-import { jobAct, jobLiveCheck, jobOf } from "../src/server/data/mine-job";
+import { jobAct, jobOf } from "../src/server/data/mine-job";
+import { autoLiveCheck } from "../src/server/job-delivery";
 import { payByEvent } from "../tests/pay-by-event";
 import { CLIENT, jobWorld } from "../tests/job-world";
 
@@ -79,8 +80,7 @@ async function main() {
   const ips = await systemResolver.a(domain);
   log("11 stand-in site read (GET only)", { domain, status: page.status,
     bytes: page.body.length, a: ips });
-  const live = await jobLiveCheck(w.operator, CLIENT, w.job, form({
-    build: "site", domain, "points-at": ips[0] ?? "", version: "30" }));
+  const live = await autoLiveCheck(w.kit, CLIENT, w.job);
   log("12 live check run and filed", live);
   const k = { client: CLIENT, job: w.job, artifact: "website-launch",
     kind: "sign-off" as const, role: "operations-manager", round: 1 };

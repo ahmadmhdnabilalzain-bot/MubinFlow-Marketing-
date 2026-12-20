@@ -3,13 +3,14 @@
 // names what to create, where, for how long and how to take it away.
 // A secret is never an input here: the form seals it under the purpose
 // `site-host` and hands back only a reference.
+import { marketingClientLine } from "@payroll/contract";
 import { HOSTS, type HostType } from "./hosts";
 
 export type AccessRequest = {
   hostType: HostType; purpose: "site-host";
   titleEn: string; bodyEn: string;
-  /** Arabic wording: goes through the attested-usage check (4cx)
-   * before it is shown; never shown unchecked. */
+  /** Arabic wording: read from the gated store (4me); English while
+   * its record is not filed. */
   titleAr: string; arStatus: "needs-attested-usage-check";
   fields: readonly string[]; expiresBy: string;
   ownerTick: string; secretVia: "secure-form-only";
@@ -31,7 +32,7 @@ export function buildAccessRequest(
       + `set your site up; we never change who owns your domain, its `
       + `contacts, or transfer it. At hand-over we tell you exactly what `
       + `to delete.${broad}`,
-    titleAr: "امنحنا صلاحية الوصول إلى الاستضافة",
+    titleAr: marketingClientLine("hosting.access-title").ar,
     arStatus: "needs-attested-usage-check",
     fields: h.fields, expiresBy,
     ownerTick: "I own this account or I am authorised to give this access",

@@ -6,7 +6,7 @@ description: >-
   bottleneck diagnosis, workload and capacity, SOPs, tool and access
   governance, automation guardrails, quality gates, vendor and
   freelancer management, incident handling, cost control and AI-agent
-  operations, agency margin and forecast, change orders, client
+  operations, agency margin and forecast, new orders, client
   service levels, offboarding, team leadership and UAE administration
   dates. Load it when reviewing operations, fixing a stuck workflow,
   writing an SOP, signing off a project plan, landing page build or QA
@@ -159,7 +159,7 @@ read client assurance.
   [website order](../industry-playbooks/website-order.md).
 - [Hiring](playbooks/hiring-onboarding.md): read on joiners, leavers,
   probation, notice, gratuity, wages and visas.
-- [Scope and change orders](playbooks/scope-and-change-orders.md): read
+- [Scope and new orders](playbooks/scope-and-change-orders.md): read
   when hours pass hours sold or a request is outside scope.
 - [Client service levels](playbooks/client-service-levels.md): read to
   set response times, triage tiers, escalation and breach reports.

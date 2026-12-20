@@ -59,7 +59,9 @@ export type Owner = { userId: string; name: string };
 
 export function createFlow(d: FlowDeps) {
   const today = () => d.now().toISOString().slice(0, 10);
-  const verified = new Set<string>();
+  /** Proved addresses, by the proof that proved them: a finish must
+   * name the proof, so no one finishes for an address another proved. */
+  const verified = new Map<string, string>();
   /** An order the study credit covers whole has nothing to pay: it
    * opens at once. The only path to paid besides the verified event
    * (LEDGER 4qx); no person can reach it. */
@@ -84,16 +86,16 @@ export function createFlow(d: FlowDeps) {
     async confirm(proof: string, code: string):
     Promise<R<{ email: string }>> {
       const r = await d.proof.check(proof, code);
-      if (r.ok) verified.add(r.email);
+      if (r.ok) verified.set(proof, r.email);
       return r;
     },
     /** Makes the client once the e-mail is proved, the name given
      * and both texts accepted at their current versions. */
-    async complete(i: { email: string; business: string;
+    async complete(i: { email: string; proof: string; business: string;
       mobile: string; terms: string; privacy: string }):
     Promise<R<{ client: string; number: string; owner: Owner;
       receivedBy: MarketingStepAgent }>> {
-      if (!verified.has(i.email)) {
+      if (!i.proof || verified.get(i.proof) !== i.email) {
         return refuse("email-not-proved", "Prove the e-mail first.");
       }
       const business = i.business.trim();
@@ -125,7 +127,7 @@ export function createFlow(d: FlowDeps) {
           by: { userId: `owner-${i.email}`.slice(0, 80),
             name: business } },
         { registry: d.supplier.issuer, strict: d.strictJobs === true });
-      verified.delete(i.email);
+      verified.delete(i.proof);
       return { ok: true, client, number: (await d.book.number(client))!,
         owner: { userId: `owner-${i.email}`.slice(0, 80),
           name: business }, receivedBy: marketingStepAgent("sign-up") };

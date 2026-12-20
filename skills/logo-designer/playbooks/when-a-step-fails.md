@@ -4,7 +4,7 @@
 
 Any step in this pack cannot finish: a check fails twice, a tool
 refuses, a client does not reply, a route will not pass. No failure
-ends in "cannot deliver" (`LEDGER.md` 4ea).
+ends in "cannot deliver" (`LEDGER.md` 4qr).
 
 ## Inputs
 

@@ -58,7 +58,7 @@ own: P1 8 x 0.59 + 8 x 1.47 = 16.48; P2 8 x 0.59 + 16 x 1.47 =
 ## Not counted
 - Web fetch and search results re-read each turn: the real one-off
   may be higher. The first log decides.
-- Cache hits (0.025 x input), a change order, the exam-3 loop runs.
+- Cache hits (0.025 x input), a new order, the exam-3 loop runs.
 - Opus has no counted run of its own; the Fable run is repriced.
 
 ## Refresh from run logs

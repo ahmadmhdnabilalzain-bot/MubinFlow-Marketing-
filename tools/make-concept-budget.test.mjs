@@ -84,7 +84,7 @@ test('4mq: a refusal writes every reason in full to the run folder',
     assert.equal(hits.length, 5, 'all five reasons are in the file');
     assert.match(r.out, /website-concept-refusal\.txt/);
     const long = scriptedAsk(['changes-asked']);
-    const ask = (a) => long.ask(a).then((x) => (a.task.startsWith('Ten')
+    const ask = (a) => long.ask(a).then((x) => (/^(Ten|\[DATA)/.test(a.task)
       ? x : { ...x, text: `${x.text}\n${'Reason. '.repeat(400)}END` }));
     const w2 = await prepare('b-long2');
     const one = planted(w2, kept, []);

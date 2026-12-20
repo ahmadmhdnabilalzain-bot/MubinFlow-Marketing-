@@ -1,5 +1,10 @@
 # Pricing under pressure
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Verified: 2026-12-13
 
 Use when a client or rival pushes the price, when a fee is tied to a

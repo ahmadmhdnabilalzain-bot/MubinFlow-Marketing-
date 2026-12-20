@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
+import { orderAsk } from './order-context.mjs';
 
 const REVIEW = 'Reply with JSON only: {"verdict":"approve"|"return"|'
   + '"doubt"|"consult","reasons":["..."],"consult":{"seat":"<id>",'
@@ -38,11 +39,13 @@ export function parseAnswer(text) {
   return JSON.parse(m[0]);
 }
 
-/** An `ask` for `approve()`: `docOf(artifact)` gives the text shown. */
-export function seatAsk({ root, docOf, call = claudeAsk }) {
+/** An `ask` for `approve()`: `docOf(artifact)` gives the text shown.
+ * `order` (an order file) puts the shared order context first (4px). */
+export function seatAsk({ root, docOf, call = claudeAsk, order }) {
+  const ask = orderAsk(call, order);
   return async (i) => {
     const model = seatModelOf(root, i.seat);
-    const r = await call({ model, system: `You are the ${i.seat} of a `
+    const r = await ask({ model, system: `You are the ${i.seat} of a `
       + 'UAE marketing agency.', task: taskOf(i, docOf(i.artifact)) });
     if (!r.model.startsWith(model.replace(/\[.*$/, ''))) {
       throw new Error(`the ${i.seat} seat is ${model}; answered by `

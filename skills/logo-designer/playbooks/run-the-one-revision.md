@@ -1,9 +1,9 @@
-# Playbook: run the one revision
+# Playbook: run the two revision rounds
 
 ## Trigger
 
-The client replies to the routes with notes. One revision is included
-(`LEDGER.md` 4ea).
+The client replies to the routes with notes. Two revision rounds are included
+(`LEDGER.md` 4qr).
 
 ## Inputs
 
@@ -30,15 +30,15 @@ framework.
    Done when the revised sheet passes both.
 6. Show the revised route with a list of what changed, note by note,
    and what was not applied and why. Done when the client has both.
-7. Mark the revision used in the job record. Further changes are a
-   change order, priced by the Costing Analyst and paid in advance;
-   asking for more scope is the client's decision.
+7. Mark the round used in the job record. After the second round, further
+   changes to the same work are refused plainly; new scope is a new order, paid
+   in advance, and the client's decision.
    Done when the record shows the revision used.
 
 ## Decision points
 
 - A note changes the brief (new name, new sector): send it back as a
-  change of brief; the price is quoted again.
+  change of brief, handled as a new order.
 - A note contradicts an earlier one: quote the earlier note and ask
   which stands.
 - A note says "make it pop" or "something more modern": it is not
@@ -59,7 +59,7 @@ Revised `logo-routes` entry and the change list.
 
 - Silent extra rounds: each costs real calls and breaks the terms.
 - Applying a note that breaks the 24 px test: refuse it and show why.
-- Treating a refusal as a dead end: offer the change order route.
+- Treating a refusal as a dead end: offer the new order route.
 
 ## Effort
 
@@ -87,5 +87,5 @@ Half a day.
 
 ## Note on sources
 
-No outside source sets the number of rounds; the one free revision is
-the owner's rule (`LEDGER.md` 4ea). Say it as a rule in the brief.
+No outside source sets the number of rounds; the two rounds are
+the owner's rule (`LEDGER.md` 4qr). Say it as a rule in the brief.

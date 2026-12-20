@@ -28,7 +28,8 @@ describe("4qt: reminders queue once and reach the channel once", () => {
     expect(s.channel.sent).toHaveLength(1);
     expect(s.channel.sent[0]?.to).toBe("owner@demobakery.example");
     expect(s.channel.sent[0]?.en).not.toBe("");
-    expect(s.channel.sent[0]?.ar).toMatch(/[\u0600-\u06FF]/);
+    // 4me: Arabic is shown only once its group has a gate record.
+    expect(s.channel.sent[0]?.ar).not.toMatch(/[\u0600-\u06FF]/);
     w.jump(60 * DAY);
     await s.run();
     await s.run();
@@ -86,7 +87,8 @@ describe("4qz: the live check runs by itself on its schedule", () => {
     }
     expect(s.channel.sent).toHaveLength(1);
     expect(s.channel.sent[0]?.en).toContain(D);
-    expect(s.channel.sent[0]?.ar).toMatch(/[\u0600-\u06FF]/);
+    // 4me: Arabic is shown only once its group has a gate record.
+    expect(s.channel.sent[0]?.ar).not.toMatch(/[\u0600-\u06FF]/);
   });
   it("a spent schedule tells the client once that we still wait",
     async () => {

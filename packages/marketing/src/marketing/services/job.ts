@@ -28,7 +28,10 @@ type Key = MarketingStepKey;
 type A<T extends object> = Promise<MarketingAnswer<T, string>>;
 type Event = { client: string; job: string; by: By;
   kind: MarketingJobEventKind; step?: string; ref?: string;
-  what: string };
+  what: string;
+  /** An order closed for the client's silence (LEDGER 4rg): no launch
+   * is needed, as the site was never made live. */
+  silence?: true };
 
 /** What may still be written to a closed job: a delivered site whose
  * client later names a host (LEDGER 4qt). Nothing else. */
@@ -36,6 +39,16 @@ const AFTER_CLOSE: readonly MarketingJobEventKind[] = ["hosting-recorded",
   "follow-up"];
 
 const pad = (n: number) => String(n).padStart(6, "0");
+
+/** Closes a job whose client went silent after paying (LEDGER 4rg),
+ * inside a transaction the caller holds. The client's app reads the
+ * order as closed from this event. */
+export const marketingCloseForSilence = (tx: MarketingStoreOps,
+  now: () => string, i: { client: string; job: string; by: By }) =>
+  appendIn(tx, now, { client: i.client, job: i.job, by: i.by,
+    kind: "closed", ref: "silence", silence: true,
+    what: "Order closed: 30 days without the client after payment, "
+      + "no refund. A new order is needed." });
 
 /** Writes one event inside a transaction the caller holds. */
 export const marketingLogIn = (tx: MarketingStoreOps, now: () => string,
@@ -68,7 +81,8 @@ async function appendIn(ops: MarketingStoreOps, now: () => string,
   if (l.last?.kind === "closed" && !AFTER_CLOSE.includes(e.kind)) {
     return marketingRefuse("job-closed", "the job is closed");
   }
-  if (e.kind === "closed" && job.record.kind === "website") {
+  if (e.kind === "closed" && job.record.kind === "website"
+    && !e.silence) {
     const p = await marketingLaunchProblems(ops, e.client, e.job);
     if (p.length) return marketingRefuse("not-live", p.join("; "));
   }

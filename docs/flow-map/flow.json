@@ -729,9 +729,12 @@
           "fn": "chainProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approvals.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/approvals-scenario.mjs",
+            "tools/check-org.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1101,9 +1104,12 @@
           "fn": "chainProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approvals.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/approvals-scenario.mjs",
+            "tools/check-org.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1171,13 +1177,15 @@
           "found": true,
           "calledBy": [
             "tools/lib/brand-source.mjs",
-            "tools/lib/concept-show.mjs",
+            "tools/lib/concept-distinct-paid.mjs",
+            "tools/lib/concept-gates.mjs",
             "tools/lib/make-concept-run.mjs",
             "tools/lib/make-preview.mjs",
-            "tools/lib/preview-flow.mjs",
-            "tools/lib/step-loop.mjs"
+            "tools/lib/preview-flow.mjs"
           ],
           "runners": [
+            "tools/concept-distinct.mjs",
+            "tools/concept-gates.mjs",
             "tools/visual-flow.mjs"
           ]
         }
@@ -1231,19 +1239,22 @@
           ]
         },
         {
-          "id": "previews-go",
-          "ledger": "4qe",
+          "id": "previews-signoff",
+          "ledger": "4qe, 4qp",
           "text": [
-            "no owner-go without a standing preview, and only",
-            "on a concept whose preview passed"
+            "no creative director sign-off without a standing",
+            "preview, and one that passed"
           ],
           "proven": true,
           "probes": [
             {
               "file": "tools/lib/preview-flow.mjs",
-              "fn": "goPreviewProblems",
+              "fn": "signoffPreviewProblems",
               "test": "tools/concept-preview.test.mjs",
-              "label": "tools/lib/preview-flow.mjs goPreviewProblems",
+              "label": [
+                "tools/lib/preview-flow.mjs",
+                "signoffPreviewProblems"
+              ],
               "problems": []
             }
           ]
@@ -1316,10 +1327,10 @@
         },
         {
           "file": "tools/lib/preview-flow.mjs",
-          "fn": "goPreviewProblems",
+          "fn": "signoffPreviewProblems",
           "found": true,
           "calledBy": [
-            "tools/lib/concept-show.mjs"
+            "tools/visual-flow.mjs"
           ],
           "runners": [
             "tools/visual-flow.mjs"
@@ -3993,16 +4004,19 @@
             ]
           },
           {
-            "id": "previews-go",
-            "ledger": "4qe",
+            "id": "previews-signoff",
+            "ledger": "4qe, 4qp",
             "text": [
-              "no owner-go without a standing preview, and only",
-              "on a concept whose preview passed"
+              "no creative director sign-off without a standing",
+              "preview, and one that passed"
             ],
             "proven": true,
             "probes": [
               {
-                "label": "tools/lib/preview-flow.mjs goPreviewProblems",
+                "label": [
+                  "tools/lib/preview-flow.mjs",
+                  "signoffPreviewProblems"
+                ],
                 "test": "tools/concept-preview.test.mjs",
                 "problems": []
               }

@@ -19,7 +19,7 @@
 - Rounds sold: 1.
 - Exclusions: a tagline, trade mark search or registration, printing,
   and any use of the mark beyond the file set. More routes or a second
-  revision round are sold as a change order.
+  revision round are sold as a new order.
 
 ## Milestones
 

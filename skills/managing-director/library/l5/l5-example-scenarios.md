@@ -36,8 +36,8 @@ only when collections catch up. A 40 percent rise in model cost does
 not move the floor: model cost is small here.
 
 Actions agreed: cap any client at 30 percent of billings (A is 37, so
-two new packages are the priority); invoice 50 percent on signing
-for new work; open an overdraft line of one month's fixed cost before
+two new packages are the priority); invoice the full amount in advance for new
+work (no deposit); open an overdraft line of one month's fixed cost before
 it is needed; scorecard line "receivables over 45 days". The model
 price case needs a vendor-switch rule only if model cost passes 10
 percent of fixed cost.

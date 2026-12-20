@@ -13,7 +13,7 @@ import {
   reworkStatementProblems,
 } from "./council-family";
 import type { MarketingCouncilMember } from "./council-types";
-import lines from "../../../../../org/client-lines.json";
+import { marketingClientLine } from "@payroll/contract";
 
 /** A refusal in two voices: the precise reason for the record, and
  * the plain line the client may read, in both languages. */
@@ -21,8 +21,11 @@ export type MarketingSplit = { readonly id: string;
   readonly internal: string;
   readonly client: { readonly en: string; readonly ar: string } };
 
-const say = (id: keyof typeof lines.council, internal: string):
-MarketingSplit => ({ id, internal, client: lines.council[id] });
+type CouncilLine = "core-hash" | "statements-few" | "cheap-seat" | "scope"
+  | "members-few" | "models-few" | "brand";
+/** The client line is read from the gated store (LEDGER 4me). */
+const say = (id: CouncilLine, internal: string): MarketingSplit =>
+  ({ id, internal, client: marketingClientLine(`refusal.council.${id}`) });
 
 /** Models that are a cheap seat: not allowed on a client job (LEDGER 4db). */
 const CHEAP = /haiku|flash|[-_]lite|[-_]mini\b|nano/i;

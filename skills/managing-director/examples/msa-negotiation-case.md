@@ -33,7 +33,7 @@ civil law applies [S5800][S5801].
 
 - Payment: monthly advance invoice raised 30 days before the month, so
   the clinic's own payment run has time. Payment in advance stays final
-  (4ea); there is no net 75.
+  (4qr); there is no net 75.
 - Liability: cap AED 385,200 (12 x 32,100); data cap AED 770,400 (2x);
   indirect loss waived; carve-out for fraud and gross fault [S5801]
   [S5802]. The clinic confirms every medical claim, and the agency's

@@ -108,11 +108,17 @@ export function shape(fontId: string, text: string): Shaped {
     cmds.push(...mapPoints(raw, (x, y) => [x + gx, -(y + p.yOffset)]));
     pen += p.xAdvance;
   });
+  // read through the shape fontkit really has (the typings differ by
+  // the app that compiles this file)
+  const fx = font as unknown as { unitsPerEm: number; capHeight: number;
+    glyphForCodePoint(c: number): { id: number } };
+  const rx = run as unknown as { direction?: string;
+    glyphs: { id: number; codePoints: number[] }[] };
   const nominalIds = [...text].map(
-    (ch) => font.glyphForCodePoint(ch.codePointAt(0)!).id);
-  return { cmds, advance: pen, upm: font.unitsPerEm,
-    capHeight: font.capHeight || font.unitsPerEm * 0.7,
-    direction: run.direction === "rtl" ? "rtl" : "ltr",
-    glyphIds: run.glyphs.map((g) => g.id), nominalIds,
-    codePoints: run.glyphs.map((g) => g.codePoints), glyphX };
+    (ch) => fx.glyphForCodePoint(ch.codePointAt(0)!).id);
+  return { cmds, advance: pen, upm: fx.unitsPerEm,
+    capHeight: fx.capHeight || fx.unitsPerEm * 0.7,
+    direction: rx.direction === "rtl" ? "rtl" : "ltr",
+    glyphIds: rx.glyphs.map((g) => g.id), nominalIds,
+    codePoints: rx.glyphs.map((g) => g.codePoints), glyphX };
 }

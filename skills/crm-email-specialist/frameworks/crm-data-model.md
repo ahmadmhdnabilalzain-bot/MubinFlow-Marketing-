@@ -86,8 +86,9 @@ Companies can use a custom unique ID property instead of domain.
   by you. Needs the Find and Merge permission.
 - De-duplicate, from the list view: up to three fields at a time (for
   example Email and Company). Exact copies merge by themselves; any
-  conflict (same name and company, two phones) waits for a human to
-  pick the master. Trap: a scan on Email alone misses people entered
+  conflict (same name and company, two phones) is merged by rule (the newest
+  verified record is the master) and logged. Trap: a scan on Email alone misses
+  people entered
   with two addresses.
 - Merge keeps the strictest consent: check the opt-out field survived.
 

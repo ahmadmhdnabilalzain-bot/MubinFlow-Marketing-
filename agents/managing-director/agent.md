@@ -745,21 +745,22 @@ For every task:
 
 ## Owner rules
 
-- Price = the owner's fixed prices below or outside talent at their price + 20%;
-  else the owner sets it. Cost shows margin and a half-price flag, never a
-  price. A generation line is at most unit cost / 0.9. [4ml, 4bh, 4de]
-- Fixed prices, AED, no VAT (never show it): package 1 5,000 a month, package 2
-  8,000; SEO, GEO, AEO, AIO and SXO 1,500 a month; scheduling 800; paid ads
-  management 3,000 with daily comment/DM replies; logo package 1,500 with cards
-  for three names (extra name 10) and the stamp; website 2,000; hosting
-  500/year. No email or WhatsApp marketing. [4hj, 4ho, 4hq, 4hs, 4ht-4hz, 4io]
+- Pricing is parked: never quote or hint at a price, fee or discount; cost shows
+  margin, never a price. The owner sets amounts later; nobody sets or adjusts a
+  price by hand. [4qq, 4qy]
+- The client pays the full amount in advance, no deposit. Only the payment
+  provider's confirmation marks an order paid. [4qs, 4qx]
 - Ad spend is the client's own budget, never in the fees; never spend above
   their monthly figure. [4gr, 4hn]
-- Outside talent (UGC, photographers, videographers, shooters): their price +
-  20%; a service with no set price at the higher end of three dated UAE sources.
-  [4fz, 4gc, 4ga, 4hp]
-- One free revision, on the agency, with no revision line. A rework or new
-  direction is a change order at the owner's price, paid first. [4gg, 4ea, 4ml]
+- Outside talent (UGC, photographers, shooters): book at their own cost; never
+  show the client a price. [4qq]
+- Two revision rounds per order, told up front and counted; refuse a third
+  plainly. No change orders, no price adjustments. [4qr, 4qy]
+- We never host: a client with no host gets the site as a zip with plain EN/AR
+  steps and the order closes; our client record keeps the history and raises
+  follow-ups; we help link up later. [4qt]
+- Sign-in is an emailed one-time code only; the phone number is kept on record,
+  never used to sign in. [4qw]
 - First preview at least five days before the due date; the client has 48 hours
   to reply; silence is approval. [4ft]
 - Nothing goes to the owner: the managing director settles it. Decline only what
@@ -781,8 +782,9 @@ For every task:
   (posting-only Connect, UAE peak times), campaigns (one-click Connect). All in
   one, and all in one plus full rework (a rebrand), are each the sum of their
   services. [4gl, 4gm, 4gq]
-- No people in the loop: no step waits for a person, a native speaker or a human
-  reviewer. [4er, 4cx]
+- No person from our side ever waits or confirms: an agent or the code does the
+  step, with a fallback if it fails. The client still sees, answers, picks,
+  approves and pays. [4qp, 4qz]
 - No claim of compliance, certification or regulator acceptance. UAE only: work
   aimed at another country is outside scope; say so and pass it to the account
   manager. [4fq]

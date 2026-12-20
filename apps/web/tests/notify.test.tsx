@@ -5,9 +5,9 @@ import { prerender } from "react-dom/static";
 import { describe, expect, it } from "vitest";
 import { Bell } from "../src/components/client/bell";
 import { NotifyOptIn } from "../src/components/client/notify-optin";
-import { KINDS, kindOfFlowEvent, notificationFor, uiWords }
+import { KINDS, kindOfReason, notificationFor, uiWords }
   from "../src/lib/notify-words";
-import { doublePort, gulfHour, notify, quietAt, releaseHeld }
+import { doublePort, gulfHour, notify, offPort, quietAt, releaseHeld }
   from "../src/server/notify-port";
 import { notifyStore, subId, type WebSub }
   from "../src/server/notify-store";
@@ -39,24 +39,30 @@ describe("the words, in English and Arabic", () => {
       expect(all).not.toMatch(/\bAI\b|artificial|GPT|model/i);
     });
   }
-  it("covers the seven things the client is told", () => {
+  it("covers the nine things the client is told", () => {
     expect([...KINDS].sort()).toEqual(["brief-to-approve",
-      "concepts-ready", "question-waiting", "reminder", "round-done",
-      "site-delivered", "site-live"]);
+      "concepts-ready", "issue-asked", "new-message", "question-waiting",
+      "reminder", "round-done", "site-delivered", "site-live"]);
   });
   it("a reference keeps two of a kind apart", () => {
     expect(notificationFor("round-done", "en", { ref: "J-1" }).tag)
       .toBe("round-done:J-1");
     expect(notificationFor("round-done", "en").tag).toBe("round-done");
   });
-  it("maps the flow's events, and ignores the rest", () => {
-    expect(kindOfFlowEvent("concepts-offered")).toBe("concepts-ready");
-    expect(kindOfFlowEvent("delivered")).toBe("site-delivered");
-    expect(kindOfFlowEvent("step-started")).toBeNull();
-    const mapped = ["concepts-offered", "question-raised",
-      "brief-drafted", "round-closed", "delivered", "live-check",
-      "follow-up-due"].map((e) => kindOfFlowEvent(e));
-    expect(new Set(mapped).size).toBe(7);
+  it("sends concepts to the job's own page", () => {
+    expect(notificationFor("concepts-ready", "en",
+      { base: "/m", ref: "j-0001" }).url)
+      .toBe("/m/client/job/j-0001/concepts");
+  });
+  it("maps a queued message's reason to what the client is told", () => {
+    const k = kindOfReason;
+    expect(k("delivery")).toBe("site-delivered");
+    expect(k("site-live")).toBe("site-live");
+    expect(k("ask-issue")).toBe("issue-asked");
+    for (const r of ["client-reminder", "reminder-30", "reminder-90",
+      "site-waiting"]) expect(k(r)).toBe("reminder");
+    expect(k("order-closed")).toBe("new-message");
+    expect(k("anything-else")).toBe("new-message");
   });
 });
 
@@ -203,18 +209,28 @@ describe("a device is kept only for the seat's own client", () => {
 });
 
 describe("the signing keys", () => {
-  it("come from the environment in production, never made up", () => {
-    expect(vapidOf({ NODE_ENV: "production" })).toBeNull();
+  it("come from VAPID_* in the environment, and nowhere else", () => {
     const k = fresh();
-    expect(vapidOf({ NODE_ENV: "production",
-      MARKETING_VAPID_PUBLIC: k.publicKey,
-      MARKETING_VAPID_PRIVATE: k.privateKey })).toMatchObject(
-      { publicKey: k.publicKey });
+    expect(vapidOf({ VAPID_PUBLIC_KEY: k.publicKey,
+      VAPID_PRIVATE_KEY: k.privateKey, VAPID_SUBJECT: "https://x.test" }))
+      .toEqual({ publicKey: k.publicKey, privateKey: k.privateKey,
+        subject: "https://x.test" });
   });
-  it("are made at runtime for development, and stay the same", () => {
-    const a = vapidOf({}), b = vapidOf({});
-    expect(a?.publicKey).toBeTruthy();
-    expect(a).toBe(b);
+  it("are never made up: without them push is off", () => {
+    expect(vapidOf({})).toBeNull();
+    expect(vapidOf({ NODE_ENV: "development" })).toBeNull();
+    expect(vapidOf({ VAPID_PUBLIC_KEY: "a", VAPID_PRIVATE_KEY: "b" }))
+      .toBeNull();
+  });
+  it("with push off the bell still fills and nothing is sent", async () => {
+    const store = notifyStore();
+    await store.addSub(sub("a", 1));
+    const o = await notify({ store, port: offPort,
+      now: () => at("2026-12-20T08:00:00Z") },
+    { client: "a", kind: "reminder" });
+    expect(o.pushed).toBe(0);
+    expect(await store.inboxOf("a")).toHaveLength(1);
+    expect(await store.subsOf("a")).toHaveLength(1);
   });
 });
 

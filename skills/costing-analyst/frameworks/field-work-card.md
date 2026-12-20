@@ -58,8 +58,8 @@ the shoot must be booked.
 ## Timing and revisions
 - The shoot is booked before the first piece that needs it; put its
   date on the sheet.
-- The one free revision never includes a reshoot. A reshoot is a
-  change order, priced from this card and paid first.
+- The two rounds never include a reshoot. A reshoot is a
+  new order, priced from this card and paid first.
 
 ## Worked (invented figures)
 Mina Grill, one 2-hour Dubai Marina session, photo and video. Three

@@ -18,7 +18,6 @@ export async function sendSignInCode(form: FormData) {
   if (r === "limited") redirect("/sign-in?error=too-many");
   if (r === "no-provider") redirect("/sign-in?error=no-provider");
   if (r === "bad-email") redirect("/sign-in?error=bad-email");
-  if (r === "failed") redirect("/sign-in?error=code-failed");
   redirect(`/sign-in?${new URLSearchParams({ sent: "1", for: email })}`);
 }
 

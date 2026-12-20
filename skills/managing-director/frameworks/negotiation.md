@@ -132,7 +132,7 @@ agency". The managing director asks what would make it an easy yes; the
 answer is the board's approval limit of AED 14,000 a month. The
 costing analyst issues a sheet for the same strategy and posts without
 the monthly film: AED 2,760, price AED 13,800. The reply offers that
-package at AED 13,800, with the film back as a change order at its own
+package at AED 13,800, with the film back as a new order at its own
 the owner's fixed price when the board raises the limit, and asks for a
 six-month term in return. No discount was given: the package changed, and each
 price is its own fixed price.

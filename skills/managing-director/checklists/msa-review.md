@@ -2,7 +2,7 @@
 
 Verified: 2026-12-13. Read before the managing director signs, or sends
 for signature, any master services agreement, statement of work, buyer
-paper or change order. Each item passes or fails on evidence in the
+paper or new order. Each item passes or fails on evidence in the
 document. A fail is fixed or declined with the reason and the nearest
 workable alternative in the same reply (4gi). The method is in
 [contract terms](../frameworks/contract-terms.md).
@@ -21,9 +21,9 @@ workable alternative in the same reply (4gi). The method is in
 - [ ] Fees are the owner's fixed price on a dated sheet, VAT on its own line, in
       AED.
 - [ ] Payment in advance is final; no cancellation; no refund of work in
-      progress; fixed term; no auto-renewal (4ea).
-- [ ] One revision round with clear, workable feedback; anything else is
-      a change order, paid before work starts.
+      progress; fixed term; no auto-renewal (4qr).
+- [ ] Two revision rounds with clear, workable feedback; anything else is
+      a new order, paid before work starts.
 - [ ] Media spend sits outside the fee and is never held by the agency.
 - [ ] No discount, finance charge or minimum fee written in anywhere.
 

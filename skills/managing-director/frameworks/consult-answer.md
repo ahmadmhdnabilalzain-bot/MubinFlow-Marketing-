@@ -29,7 +29,7 @@ changes on its brochure without charge.
 
 Long draft, 896 characters: "The question is whether Khalij Joinery can
 have a third round of changes on its brochure at no cost. The contract
-gives one free revision and the client has already had it. In my view we
+gives two rounds and the client has already had it. In my view we
 should hold the line because the scope was clear, but I understand the
 account manager wants to keep the relationship warm, and the client has
 been with us for two years and pays on time, so a one-off goodwill
@@ -44,7 +44,7 @@ plan."
 
 Cut answer, 355 characters: "Decision: no third free round; offer one
 paid round at the owner's price, shown on the change screen.
-Reason: the contract gives one free revision and it is used; a gift
+Reason: the contract gives two rounds and it is used; a gift
 becomes the norm and the designer is over hours. Next owner: account
 manager sends the paid-round offer to the client by 17:00 Thursday
 and logs the decision in the account plan."

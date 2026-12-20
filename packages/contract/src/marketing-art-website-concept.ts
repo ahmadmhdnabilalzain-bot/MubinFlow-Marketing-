@@ -9,10 +9,9 @@ import { marketingArtifact } from "./marketing-envelope";
 import { MarketingBrandKept } from "./marketing-brand-source";
 import { requireBuiltFrom } from "./marketing-attention-case";
 import {
-  MarketingConceptComment,
+  MarketingConceptComment, MarketingEarlierConcept,
   MarketingWrittenConcept,
   MarketingConceptReview,
-  checkConceptReview,
   checkConceptLoop,
 } from "./marketing-landing-concepts";
 
@@ -79,6 +78,10 @@ export const MarketingWebsiteConceptBody = z.strictObject({
   brand: MarketingBrandKept.optional(),
   landingConcepts: marketingTable(MarketingWrittenConcept, { min: 1 }),
   conceptComments: marketingTable(MarketingConceptComment),
+  /** The set the client turned down, when it asked for another five
+   * (LEDGER 4rf); the new five must differ from it. */
+  earlierSets: z.array(z.array(MarketingEarlierConcept).max(8)).max(1)
+    .optional(),
   conceptReview: MarketingConceptReview,
   // The site-wide sections come from the chosen concept, after it is
   // chosen (LEDGER 4ll): they are written when the concept is signed.
@@ -96,16 +99,13 @@ export const MarketingWebsiteConcept = marketingArtifact(
 ).superRefine((doc, ctx) => {
   const signed = ["signed-off", "released"].includes(doc.envelope.status);
   const rv = doc.body.conceptReview;
-  const whole = signed || (rv.job === "agency-only"
-    && rv.awaitingGo === true);
+  const whole = signed;
   checkConceptLoop(doc.body.landingConcepts, doc.body.conceptComments,
     whole, ["landingConcepts"], ctx, doc.body.brand);
-  checkConceptReview(doc.body.landingConcepts, rv, signed,
-    ["conceptReview"], ctx);
   if (whole && rv.job === "agency-only" && rv.bench === undefined) {
     ctx.addIssue({ code: "custom", path: ["body", "conceptReview", "bench"],
       message: "the five are judged blind beside the owner's five before "
-        + "the owner sees them" });
+        + "the creative director signs them off" });
   }
   if (signed) {
     for (const k of ["pageMap", "lookAndMotion", "toneAndArabic",
@@ -145,4 +145,5 @@ export const MARKETING_WEBSITE_CONCEPT_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_CONCEPT_HEADER = ["brand"] as const;
+export const MARKETING_WEBSITE_CONCEPT_HEADER = ["brand",
+  "earlierSets"] as const;

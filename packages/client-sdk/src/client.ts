@@ -7,8 +7,9 @@ import { fail, failure, ok, type Result } from "./result";
 import { Session } from "./session";
 import { memoryStore, type TokenStore } from "./store";
 import type {
-  Accounts, AuthEvent, CodeAnswer, Devices, Home, Language, Me, Messages,
-  Notes, Ok, OrderDetail, Orders, Questions, Reports, SignedIn, Tokens,
+  Accounts, AuthEvent, Brief, CodeAnswer, Concepts, Devices, Home, Inbox,
+  Language, Marked, Me, Notes, Ok, OrderDetail, Orders, PushBody, PushKey,
+  PushSaved, Questions, Reports, SignedIn, Thread, Tokens,
 } from "./types";
 
 export type ClientOptions = {
@@ -89,6 +90,9 @@ export function createClient(o: ClientOptions) {
     isSignedIn: async () => (await session.current()) !== null,
     onAuthChange: (f: (e: AuthEvent) => void) => session.on(f),
 
+    /** Changes the language of later requests ("en" or "ar"). */
+    setLanguage: (l: Language) => { wire.language = l; },
+
     // — the client's own data —
     me: () => authed<Me>("me"),
     home: () => authed<Home>("home"),
@@ -100,11 +104,36 @@ export function createClient(o: ClientOptions) {
     reports: (span?: 30 | 90) => authed<Reports>("reports",
       span ? { query: { span } } : {}),
     accounts: () => authed<Accounts>("accounts"),
-    messages: () => authed<Messages>("messages"),
-    say: (text: string) => authed<Ok>("say", { body: { text } }),
+    notes: () => authed<Notes>("notes"),
+
+    // — the message thread (chats, deliveries, reminders, notices) —
+    thread: () => authed<Thread>("messages"),
+    reply: (text: string, to: { chat?: "intake" | "adjust";
+      job?: string } = {}) => authed<Ok>("say", { body: { text, ...to } }),
+    markThreadRead: () => authed<Marked>("read", { body: {} }),
     confirmBrief: (text: string) =>
       authed<Ok>("confirm", { body: { text } }),
-    notes: () => authed<Notes>("notes"),
+
+    // — concepts and the brief —
+    concepts: (order: string) =>
+      authed<Concepts>("concepts", { id: order }),
+    pick: (order: string, concept: string, comments?: string) =>
+      authed<Ok>("pick", { id: order, body: { concept,
+        ...(comments ? { comments } : {}) } }),
+    more: (order: string, why?: string) =>
+      authed<Ok>("concepts-more", { id: order,
+        body: why ? { why } : {} }),
+    brief: () => authed<Brief>("brief"),
+    approveBrief: () => authed<Ok>("brief-approve", { body: {} }),
+
+    // — notifications and this phone —
+    pushKey: () => authed<PushKey>("push-key"),
+    pushSave: (b: PushBody) => authed<PushSaved>("push-save", { body: b }),
+    pushRemove: (id: string) => authed<Ok>("push-remove", { id }),
+    inbox: () => authed<Inbox>("notifications"),
+    inboxMarkRead: () => authed<Ok>("notifications-read", { body: {} }),
+
+    // — my devices —
     devices: () => authed<Devices>("devices"),
     endDevice: (id: string) => authed<Ok>("device-end", { id }),
   };
@@ -121,8 +150,13 @@ const unexpected = (e: unknown): Result<never> => fail(failure(null,
 export const OPERATIONS: Record<RouteId, keyof Client> = {
   me: "me", home: "home", orders: "orders", order: "order",
   questions: "questions", answer: "answer", reports: "reports",
-  accounts: "accounts", messages: "messages", say: "say",
-  confirm: "confirmBrief", notes: "notes", code: "requestCode",
+  accounts: "accounts", messages: "thread", say: "reply",
+  read: "markThreadRead", confirm: "confirmBrief",
+  concepts: "concepts", pick: "pick", "concepts-more": "more",
+  brief: "brief", "brief-approve": "approveBrief", notes: "notes",
+  "push-key": "pushKey", "push-save": "pushSave",
+  "push-remove": "pushRemove", notifications: "inbox",
+  "notifications-read": "inboxMarkRead", code: "requestCode",
   token: "verifyCode", refresh: "refresh", revoke: "signOut",
   devices: "devices", "device-end": "endDevice",
 };

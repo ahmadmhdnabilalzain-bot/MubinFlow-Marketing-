@@ -35,7 +35,7 @@
   ]},
   {"file":
    "g3-index.md",
-   "hash":"1960d857c4",
+   "hash":"8ca02d4931",
    "tags":[
    "frameworks","negotiation","contracts","costing","price","agency's",
    "buyers","checked"
@@ -247,7 +247,7 @@
   ]},
   {"file":
    "msa-review.md",
-   "hash":"bcecf4a6d3",
+   "hash":"5389fef9ac",
    "tags":[
    "named","terms","work","rights","agency","data","fixed","held"
   ],"sections":[
@@ -262,7 +262,7 @@
   ]},
   {"file":
    "plan-and-field-work-checks.md",
-   "hash":"b535603032",
+   "hash":"31232086bc",
    "tags":[
    "line","client","costed","price","shoot","business","client's","date"
   ],"sections":[
@@ -273,7 +273,7 @@
   ]},
   {"file":
    "proposal-checks.md",
-   "hash":"982830fa46",
+   "hash":"d68607e848",
    "tags":[
    "client","terms","checks","fixed","claim","date","payment","price"
   ],"sections":[
@@ -288,7 +288,7 @@
   ]},
   {"file":
    "proposal-pre-release.md",
-   "hash":"6a6a99c9f5",
+   "hash":"e93f883b59",
    "tags":[
    "check","line","film","date","done","proposal","price","seconds"
   ],"sections":[
@@ -301,7 +301,7 @@
   ]},
   {"file":
    "sign-off-checks.md",
-   "hash":"f2224e5b05",
+   "hash":"3113960088",
    "tags":[
    "date","checks","client","owner","release","terms","budget","channel"
   ],"sections":[
@@ -380,7 +380,7 @@
   ]},
   {"file":
    "msa-negotiation-case.md",
-   "hash":"9246045c0e",
+   "hash":"370daee2e8",
    "tags":[
    "months","payment","days","clinics","step","clinic's","data","decline"
   ],"sections":[
@@ -393,7 +393,7 @@
   ]},
   {"file":
    "positioning-and-catalogue-case.md",
-   "hash":"d17ddd6950",
+   "hash":"60dc4b636d",
    "tags":[
    "clients","brand","builds","line","catalogue","content","paid","four"
   ],"sections":[
@@ -406,7 +406,7 @@
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
-   "hash":"41c3648be9",
+   "hash":"4803c89a35",
    "tags":[
    "month","client","leads","linkedin","work","emailed","days","hessa"
   ],"sections":[
@@ -426,7 +426,7 @@
   ]},
   {"file":
    "scorecard-example.md",
-   "hash":"a6210225f4",
+   "hash":"b50f86c924",
    "tags":[
    "client","managing-director","daleel","days","delivery","margin",
    "months","none"
@@ -458,7 +458,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "agency-economics.md",
-   "hash":"ab5d40f6f6",
+   "hash":"0787ee6917",
    "tags":[
    "margin","cost","agency","revenue","targets","price","profit",
    "delivery"
@@ -479,20 +479,20 @@
   ]},
   {"file":
    "ai-agency-pricing.md",
-   "hash":"00fdc7e5a0",
+   "hash":"280a344bb0",
    "tags":[
-   "price","cost","sheet","client","package","never","pricing","period"
+   "price","cost","sheet","client","never","package","pricing","period"
   ],"sections":[
    [1,1,"Pricing an agency run by agents"],
-   [11,2,"1. Sort services by repeatability and measurability"],
-   [30,2,"2. The price rule and the output packages"],
-   [77,2,"2b. When a brief gives other costs"],
-   [116,2,"3. Actual spend against the sheet"],
-   [134,2,"3b. Cost to serve against the rule price"],
-   [164,2,"4. The reply to \"AI made it cheaper, so discount it\""],
-   [179,2,"5. Hybrid fee with a base"],
-   [206,2,"6. Context: the holding companies and outcome pricing"],
-   [225,2,"Failure modes"]
+   [16,2,"1. Sort services by repeatability and measurability"],
+   [35,2,"2. The price rule and the output packages"],
+   [82,2,"2b. When a brief gives other costs"],
+   [121,2,"3. Actual spend against the sheet"],
+   [139,2,"3b. Cost to serve against the rule price"],
+   [169,2,"4. The reply to \"AI made it cheaper, so discount it\""],
+   [184,2,"5. Hybrid fee with a base"],
+   [211,2,"6. Context: the holding companies and outcome pricing"],
+   [230,2,"Failure modes"]
   ]},
   {"file":
    "ai-operated-agency.md",
@@ -545,7 +545,7 @@
   ]},
   {"file":
    "client-ai-policy-template.md",
-   "hash":"3599357f9a",
+   "hash":"03c3a725eb",
    "tags":[
    "tool","data","client","register","checked","claim","days","answered"
   ],"sections":[
@@ -582,7 +582,7 @@
   ]},
   {"file":
    "collections-and-disputes.md",
-   "hash":"b455f51112",
+   "hash":"0ad00f86e4",
    "tags":[
    "s5804","court","payment","work","clause","days","interest","orders"
   ],"sections":[
@@ -596,9 +596,9 @@
   ]},
   {"file":
    "consult-answer.md",
-   "hash":"40de53ef9b",
+   "hash":"1f94a8f19e",
    "tags":[
-   "answering","account","characters","client","decision","round","send",
+   "answering","round","account","characters","client","decision","send",
    "third"
   ],"sections":[
    [1,1,"Answering a consult in 600 characters"],
@@ -607,15 +607,15 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"1aafd5ed19",
+   "hash":"aa75cc57d6",
    "tags":[
-   "work","change","orders","terms","client","contract","s5801","article"
+   "work","orders","terms","client","contract","s5801","article","change"
   ],"sections":[
-   [1,1,"Contract terms: MSA structure, change orders, terminati…"],
+   [1,1,"Contract terms: MSA structure, new orders, termination"],
    [16,2,"What the 2026 civil law changes for drafting"],
    [56,2,"Structure"],
    [90,2,"Choosing a contract structure for a brief"],
-   [118,2,"Change orders"],
+   [118,2,"New orders"],
    [150,2,"Termination and handover"]
   ]},
   {"file":
@@ -667,7 +667,7 @@
   ]},
   {"file":
    "ip-and-ai-output-rights.md",
-   "hash":"dc0db48c1b",
+   "hash":"7fefd94030",
    "tags":[
    "client","agency","licence","rights","output","work","assign","clause"
   ],"sections":[
@@ -680,7 +680,7 @@
   ]},
   {"file":
    "liability-and-insurance.md",
-   "hash":"c13f3939c3",
+   "hash":"6c309c2d32",
    "tags":[
    "cover","agency","agency's","claim","client","fees","working",
    "liability"
@@ -695,7 +695,7 @@
   ]},
   {"file":
    "margin-and-risk-budgets.md",
-   "hash":"62aa6353d5",
+   "hash":"b4d78e7e96",
    "tags":[
    "work","hours","margin","cost","records","risk","loss","mitigations"
   ],"sections":[
@@ -726,7 +726,7 @@
   ]},
   {"file":
    "negotiation.md",
-   "hash":"b0d805e2bb",
+   "hash":"58f3a4647e",
    "tags":[
    "price","sheet","terms","fixed","package","agency","client","fits"
   ],"sections":[
@@ -796,7 +796,7 @@
   ]},
   {"file":
    "pricing-models.md",
-   "hash":"b7e149516f",
+   "hash":"8d64bfd914",
    "tags":[
    "price","fixed","package","scope","models","monthly","owner's",
    "project"
@@ -814,24 +814,24 @@
   ]},
   {"file":
    "pricing-under-pressure.md",
-   "hash":"04593b7235",
+   "hash":"ee276a36c1",
    "tags":[
    "price","cost","tiers","sheet","client","hold","months","package"
   ],"sections":[
    [1,1,"Pricing under pressure"],
-   [15,2,"1. A cheaper rival, run by bots or not"],
-   [34,2,"1b. When the brief carries other numbers"],
-   [56,2,"2. Hold or concede, against a churn threat"],
-   [101,2,"3. A fee tied to a revenue share, with a seasonal base"],
-   [125,2,"4. Coherence of a tiered price ladder"],
-   [150,2,"Choosing"]
+   [20,2,"1. A cheaper rival, run by bots or not"],
+   [39,2,"1b. When the brief carries other numbers"],
+   [61,2,"2. Hold or concede, against a churn threat"],
+   [106,2,"3. A fee tied to a revenue share, with a seasonal base"],
+   [130,2,"4. Coherence of a tiered price ladder"],
+   [155,2,"Choosing"]
   ]},
   {"file":
    "procurement-and-spec-work.md",
-   "hash":"508a94e23f",
+   "hash":"30a069278b",
    "tags":[
-   "buyer","certificate","paid","supplier","decline","free","pitch",
-   "working"
+   "buyer","certificate","paid","supplier","decline","pitch","working",
+   "agency"
   ],"sections":[
    [1,1,"Procurement forms, vendor onboarding and the spec-work …"],
    [13,2,"Supplier pack"],
@@ -842,7 +842,7 @@
   ]},
   {"file":
    "proposal-and-sow-anatomy.md",
-   "hash":"5de1057488",
+   "hash":"8e624da3ed",
    "tags":[
    "work","client","terms","month","price","agency","position",
    "fall-backs"
@@ -865,7 +865,7 @@
   ]},
   {"file":
    "quality-governance.md",
-   "hash":"5985feeb06",
+   "hash":"43fbea508b",
    "tags":[
    "gates","date","signs","changes","client","first","account","briefs"
   ],"sections":[
@@ -1133,9 +1133,9 @@
   ]},
   {"file":
    "l5-example-scenarios.md",
-   "hash":"95458dc7d7",
+   "hash":"abd417dc22",
    "tags":[
-   "month","cost","model","clients","percent","fixed","floor","never"
+   "month","cost","model","clients","fixed","floor","never","percent"
   ],"sections":[
    [1,1,"Example: scenario stress for Al Reem Creative"]
   ]},
@@ -1287,9 +1287,9 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-package-pricing.md",
-   "hash":"6260c15b99",
+   "hash":"3aa0401fd1",
    "tags":[
-   "price","sheet","costing","package","done","check","client","pricing"
+   "price","sheet","package","costing","done","check","client","pricing"
   ],"sections":[
    [1,1,"Playbook: price an output package or hybrid fee"],
    [14,2,"Steps"],
@@ -1376,7 +1376,7 @@
   ]},
   {"file":
    "inherited-account-and-billing.md",
-   "hash":"ac341f755c",
+   "hash":"88ede99a6a",
    "tags":[
    "client","agency","account","card","record","date","runs","asset"
   ],"sections":[
@@ -1389,7 +1389,7 @@
   ]},
   {"file":
    "lead-senior-team.md",
-   "hash":"a7d0318f4d",
+   "hash":"c30624e35f",
    "tags":[
    "manager","goals","monthly","review","days","change","decision",
    "limits"
@@ -1508,26 +1508,26 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"a2e19a9812",
+   "hash":"d73ea74739",
    "tags":[
-   "price","sheet","package","costing","periods","fixed","owner's",
-   "prices"
+   "price","sheet","package","costing","periods","pricing","client",
+   "fixed"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
-   [22,2,"Steps"],
-   [63,2,"Decision points"],
-   [80,2,"Services and the two all-in-one packages (4gq, 4gr)"],
-   [112,2,"Internal sheet"],
-   [119,2,"Sign off a change-order"],
-   [130,2,"The small-client ladder"],
-   [164,3,"Equity for fees"],
-   [172,3,"Food and health claims at small scale"],
-   [183,3,"The reply"],
-   [189,2,"Quality gate"],
-   [196,2,"Output"],
-   [201,2,"Failure modes"],
-   [210,2,"Effort"],
-   [214,2,"Choosing"]
+   [27,2,"Steps"],
+   [68,2,"Decision points"],
+   [85,2,"Services and the two all-in-one packages (4gq, 4gr)"],
+   [117,2,"Internal sheet"],
+   [124,2,"Sign off a change-order"],
+   [135,2,"The small-client ladder"],
+   [169,3,"Equity for fees"],
+   [177,3,"Food and health claims at small scale"],
+   [188,3,"The reply"],
+   [194,2,"Quality gate"],
+   [201,2,"Output"],
+   [206,2,"Failure modes"],
+   [215,2,"Effort"],
+   [219,2,"Choosing"]
   ]},
   {"file":
    "process-and-tooling.md",
@@ -1639,9 +1639,9 @@
   ]},
   {"file":
    "proposal.md",
-   "hash":"99a00bfce6",
+   "hash":"5d5817071a",
    "tags":[
-   "client","date","yyyy-mm-dd","never","work","costing","days","price"
+   "client","date","yyyy-mm-dd","never","work","costing","days","named"
   ],"sections":[
    [1,1,"Template: proposal"]
   ]}

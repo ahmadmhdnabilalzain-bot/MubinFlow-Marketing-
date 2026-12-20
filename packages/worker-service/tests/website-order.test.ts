@@ -129,38 +129,32 @@ describe("the website order job", () => {
       await p.close();
     });
 
-  it("reminds after 3 and 7 days, parks after 14, each once",
-    async () => {
-      const o = stubOrder(["pick"]);
-      const { s, p, rec, c, notified } = rig(o);
-      const kinds = async () => (await queuedMessages(rec, "demo-bakery"))
-        .map((x) => x.kind);
-      await s.tick();
-      expect(await kinds()).toEqual(["stage"]);
-      c.hours(24 * 3 + 1); await s.tick(); await s.tick();
-      expect(await kinds()).toEqual(["stage", "reminder"]);
-      c.hours(24 * 4); await s.tick();
-      expect(await kinds()).toEqual(["stage", "reminder", "reminder"]);
-      c.hours(24 * 7); await s.tick(); await s.tick();
-      const k = await kinds();
-      expect(k).toEqual(["stage", "reminder", "reminder", "parked"]);
-      const r = await rec.get<{ parked: boolean }>("website-order",
-        "demo-bakery/o1");
-      expect(r?.parked).toBe(true);
-      await p.close();
-    });
-
-  it("a parked order wakes when the client acts", async () => {
+  it("4rg: the order job sends no reminder and parks nothing; the "
+    + "scheduler owns both", async () => {
     const o = stubOrder(["pick", "website-design"]);
-    const { s, p, rec, c, notified } = rig(o);
+    const { s, p, rec, c } = rig(o);
+    const kinds = async () => (await queuedMessages(rec, "demo-bakery"))
+      .map((x) => x.kind);
     await s.tick();
-    c.hours(24 * 15); await s.tick();
+    c.hours(24 * 20); await s.tick(); await s.tick();
+    expect(await kinds()).toEqual(["stage"]);
     o.client();
     await s.tick();
     expect(o.ran).toEqual(["website-design"]);
-    const r = await rec.get<{ parked: boolean }>("website-order",
+    await p.close();
+  });
+
+  it("4rg: a closed order's flow runs no further step", async () => {
+    const o = stubOrder(["pick", "website-design"]);
+    const { s, p, rec } = rig(o);
+    await s.tick();
+    const r = await rec.get<Record<string, unknown>>("website-order",
       "demo-bakery/o1");
-    expect(r?.parked).toBe(false);
+    await rec.put("website-order", "demo-bakery/o1",
+      { ...r, closed: true });
+    o.client();
+    await s.tick(); await s.tick();
+    expect(o.ran).toEqual([]);
     await p.close();
   });
 

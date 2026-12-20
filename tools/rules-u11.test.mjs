@@ -166,22 +166,21 @@ test('am-26: an alias of the global fetch counts as a send', () => {
     'import { gatedFetch } from "./usage.mjs"; const f = fetch;'), []);
 });
 
-// 4li: generation of our own site's five pictures waits for the
-// owner's go (the 3 USD cap is proved in usage.test.mjs).
-test('4li: no picture call on our own site without the owner go',
+// 4li, 4qp: generation of our own site's five pictures waits for the
+// creative director's sign-off (no person of ours gives a go; the 3 USD
+// cap is proved in usage.test.mjs).
+test('4li: no picture call on our own site before the director signs',
   async () => {
     const { conceptReviewProblems } = await import('./lib/step-loop.mjs');
-    const set = [1, 2, 3, 4, 5].map((n) => ({ id: `c${n}`,
-      status: 'approved' }));
-    const body = (go) => ({ landingConcepts: set, conceptReview: {
-      job: 'agency-only', ...(go ? { ownerGo: go } : {}) } });
-    assert.match(conceptReviewProblems(body(null), 'agency-only')[0],
-      /no owner go/);
-    assert.deepEqual(conceptReviewProblems(body(null), 'agency-only',
-      true), []);
-    const bad = { set: ['c1'], fingerprint: 'x', by: { role: 'owner' } };
-    assert.match(conceptReviewProblems(body(bad), 'agency-only').join(),
-      /other than the five approved/);
+    const { refusals } = await import('./visual-flow.mjs');
+    const order = { job: 'agency-only', signed: [], records: [] };
+    const pictures = { artifact: 'website-concept-pictures',
+      role: 'generation-specialist', kind: 'make', orderFileVersion: 1 };
+    assert.ok(refusals(order, pictures, undefined, [],
+      'generation-specialist').some((p) =>
+      /no picture call before the creative director/.test(p)));
+    assert.deepEqual(conceptReviewProblems({ conceptReview:
+      { job: 'agency-only' } }, 'agency-only'), []);
   });
 
 // 4mf: one legal name on every bill, set in one place.

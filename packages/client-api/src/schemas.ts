@@ -110,7 +110,10 @@ export const ThreadEntry = z.strictObject({
   unread: z.boolean(),
   download: z.nullable(z.strictObject({ job: z.string(),
     version: z.number().int(), name: z.string(),
-    bytes: z.number().int(), sha256: z.string(), url: z.string() })),
+    bytes: z.number().int(), sha256: z.string(),
+    /** Fetch it with the same bearer token (or the web cookie); only
+     * the client the zip was delivered to is given it. */
+    url: z.string() })),
 });
 export type ThreadEntry = z.infer<typeof ThreadEntry>;
 export const ReplyTo = z.strictObject({

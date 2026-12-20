@@ -396,21 +396,6 @@
   "redatedBy": "4ql"
  },
  {
-  "id": "4px",
-  "grade": "partial",
-  "unit": "shared-order-context",
-  "plan": [
-   "tools/order-context.test.mjs 4px fails: tools/lib/bar-fresh.mjs",
-   "is in neither ORDER_CALL_SITES nor NOT_ON_AN_ORDER."
-  ],
-  "files": [
-   "tools/order-context.test.mjs",
-   "tools/lib/order-call-sites.mjs"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
- },
- {
   "id": "4qh",
   "grade": "missing",
   "unit": "concept-binds-build",
@@ -724,18 +709,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4ol",
-  "grade": "partial",
-  "unit": "shared-order-context",
-  "plan": "closes with 4px: the per-order brief and study reach every call",
-  "files": [
-   "tools/lib/order-context.mjs",
-   "tools/order-context.test.mjs"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
- },
- {
   "id": "4rd",
   "grade": "missing",
   "unit": "senior-approvals",
@@ -822,6 +795,231 @@
   "unit": "W-C",
   "plan": "build the rule and a failing test; due on the lead's plan",
   "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ro",
+  "grade": "missing",
+  "unit": "service-costs",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rp",
+  "grade": "missing",
+  "unit": "concepts-after-pay",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rq",
+  "grade": "missing",
+  "unit": "no-third-set",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rr",
+  "grade": "missing",
+  "unit": "site-text",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rs",
+  "grade": "missing",
+  "unit": "en-ar-default",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rt",
+  "grade": "missing",
+  "unit": "support-email",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ru",
+  "grade": "missing",
+  "unit": "no-vat",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rv",
+  "grade": "missing",
+  "unit": "done-means-done",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rw",
+  "grade": "missing",
+  "unit": "launch-services",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rx",
+  "grade": "missing",
+  "unit": "zip-guides",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ry",
+  "grade": "missing",
+  "unit": "content-preview",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rz",
+  "grade": "missing",
+  "unit": "zip-guides",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sa",
+  "grade": "missing",
+  "unit": "app-directions",
+  "plan": "design tokens and a judge test for the app look",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sb",
+  "grade": "missing",
+  "unit": "app-directions",
+  "plan": "brand-token test: app colours and wordmark match the brand",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sc",
+  "grade": "missing",
+  "unit": "app-directions",
+  "plan": "judge shots against the owner's two mock-ups",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sd",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "pack rule for every visual agent, a code checker, judge criteria",
+  "files": [
+   "docs/standards/ui-bans.md"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4se",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "file ui-bans-2, wire packs, checker items, machine-made judge",
+  "files": [
+   "docs/standards/ui-bans-2.md"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sf",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "svg size, decorative div, light-card checks; preview judges",
+  "files": [
+   "docs/standards/ui-bans-2.md",
+   "tools/check-ui-bans.mjs"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sg",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "rules in every agent prompt, test; picture maker pinned to NB3",
+  "files": [
+   "docs/standards/ui-bans-2.md"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sh",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "200 items in the rules module, checker or judge each",
+  "files": [
+   "docs/standards/ui-bans-3.md"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4si",
+  "grade": "missing",
+  "unit": "acceptance",
+  "plan": "owner-path acceptance run per rule; done gate in ledger-map",
+  "files": [
+   "org/ledger-map"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sj",
+  "grade": "missing",
+  "unit": "acceptance",
+  "plan": "reports name the real-phone gap; WebKit and mobile Chromium runs",
+  "files": [
+   "org/ledger-map"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sk",
+  "grade": "missing",
+  "unit": "wiring",
+  "plan": "one call door, refusal on missing packs, call trace, bypass scan",
+  "files": [
+   "tools/lib",
+   "packages"
+  ],
   "due": "2026-12-22",
   "added": "2026-12-20"
  }

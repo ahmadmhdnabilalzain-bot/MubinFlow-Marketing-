@@ -75,7 +75,7 @@ a language, a shoot day, a report):
 3. Show the dropped element as an option the client can add, with its
    price, what it adds and what the package lacks without it. Done when
    the client can choose in one sentence.
-4. Record the choice and the date; a later add is a change order paid
+4. Record the choice and the date; a later add is a new order paid
    first.
 Worked: budget AED 6,000, package AED 7,200 with one film at AED 1,800.
 The reduced package is AED 5,400 for pictures and carousels; the film
