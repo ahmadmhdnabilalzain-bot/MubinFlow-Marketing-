@@ -185,7 +185,6 @@ const OTHER = new RegExp('\\b(Saudi|KSA|Riyadh|Jeddah|Oman|Muscat|Qatar|Doha'
 const LEGACY = {
   // A studied site's footer; frozen until the floor step reruns (4ua).
   'skills/web-developer/library/floor/construction.md': 1,
-  'skills/arabic-editor/SKILL.md': 3, 'skills/copywriter/SKILL.md': 2,
   'skills/costing-analyst/library/g5/example-surf-club-film.md': 1,
   'skills/costing-analyst/library/g5/talent-usage-and-buyouts.md': 2,
   'skills/creative-director/SKILL.md': 1,
