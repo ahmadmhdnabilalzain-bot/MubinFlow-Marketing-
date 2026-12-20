@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { dirOf, isLocale } from "../i18n/config";
+import { fontVariables } from "../lib/app-fonts";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,7 +23,8 @@ export default async function RootLayout({ children }:
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const messages = await getMessages();
-  return <html lang={locale} dir={dirOf(locale)}>
+  return <html lang={locale} dir={dirOf(locale)}
+    className={fontVariables}>
     <body>
       <NextIntlClientProvider locale={locale} messages={messages}>
         {children}
