@@ -33,6 +33,13 @@
    ],
    "kind": "picture",
    "why": "profile pictures"
+  },
+  {
+   "files": [
+    "tools/logo-live-run.mjs"
+   ],
+   "kind": "logo",
+   "why": "logo routes (text plan)"
   }
  ],
  "open": [
@@ -148,12 +155,6 @@
    "needs": "concept preview picture",
    "files": [
     "tools/lib/preview-image.mjs"
-   ]
-  },
-  {
-   "needs": "logo routes",
-   "files": [
-    "tools/logo-live-run.mjs"
    ]
   }
  ]

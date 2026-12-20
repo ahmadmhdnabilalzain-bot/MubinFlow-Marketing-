@@ -24,7 +24,7 @@
   "social", "seo", "campaign"
  ],
  "mediaKinds": [
-  "picture", "film", "voice", "sound", "3d", "logo"
+  "picture", "film", "voice", "sound", "3d"
  ],
  "stubPool": {
   "support": [
