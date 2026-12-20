@@ -43,6 +43,8 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/social-order-wiring.mjs',
+    why: 'the writer is given the order\'s confirmed brief as data' },
   { file: 'tools/lib/gen-loop-chat.mjs',
     why: 'the review is shown the reply and the pool; the run it reviews '
       + 'already carried the order context' },
