@@ -7956,3 +7956,8 @@ The owner's words are in
   phone and desktop) finds no breach. The lead reports a rule done to
   the owner only after all four, with the run filed; anything short
   of that is reported as not done, with the gap named.
+- **4sj** (2026-12-20) Owner, on testing on real phones (4sh item
+  180): "for phone test we will find a tool online later". Rule: no
+  paid device cloud for now; our checks run WebKit and mobile Chromium
+  with real device profiles, and every report names the real-phone
+  gap until the owner picks a tool.

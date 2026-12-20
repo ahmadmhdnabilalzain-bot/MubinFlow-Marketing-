@@ -1685,5 +1685,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: a rule is done only after prompt, check, live and owner run"
+ },
+ {
+  "id": "4sj",
+  "class": "decision",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: real-phone testing tool chosen later"
  }
 ]
