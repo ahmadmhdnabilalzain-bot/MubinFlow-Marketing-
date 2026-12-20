@@ -8,8 +8,9 @@ import {
   marketingPeriodKey, type MarketingPlanPeriod,
 } from "@payroll/contract";
 import {
-  AGENCY_VAT_BP, createFlow, loadTexts, scriptedPay, scriptedProof, storeBook,
-  storeStudyFee, storeTiers, tierLinesFrom, type Supplier,
+  AGENCY_VAT_BP, createFlow, handleCallback, loadTexts, scriptedPay,
+  scriptedProof, storeBook, storeStudyFee, storeTiers, tierLinesFrom,
+  type Supplier,
 } from "../src";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -95,4 +96,19 @@ export async function giveRecommendation(w: ReturnType<typeof world>,
   const r = await w.host.ports.store.create(client, "document", { client,
     envelope: { ...f.envelope, client }, body: f.body });
   if (!r.ok) throw new Error(r.message);
+}
+
+/** Pays an order the way the product does (LEDGER 4qx): a session
+ * from the provider, then its signed event to the call-back. */
+export async function payByEvent(w: ReturnType<typeof world>,
+  client: string, id: string) {
+  const r = await w.flow.pay(client, id, { success: "/ok", cancel: "/no" });
+  if (!r.ok) throw new Error(r.message);
+  const p = (await w.book.order(client, id))!;
+  const c = w.pay.call({ id: `evt-${id}`, kind: "paid",
+    session: p.session!, client, period: p.id,
+    amount: p.grossFils - p.creditFils, currency: "AED" });
+  const done = await handleCallback({ book: w.book, pay: w.pay.port,
+    supplier: w.supplier, now: w.now }, c.body, c.signature);
+  if (!done.ok) throw new Error(done.code);
 }

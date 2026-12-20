@@ -11,6 +11,7 @@ import { moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
 import { aed, day } from "../../../lib/format";
+import { paymentsOn } from "../../../server/flags";
 import { pageTitle } from "../../../lib/page-title";
 
 export const generateMetadata = pageTitle("clientOrders");
@@ -27,10 +28,12 @@ export default async function Orders() {
   const r = await moneyOf(seat, seat.client);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const { orders, invoices } = r.value;
+  const pay = paymentsOn();
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="rise">
-    <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
-    <p className="mt-1 text-ink-2">{t("lead")}</p>
+    <h1 className="text-3xl font-semibold tracking-tight">
+      {t(pay ? "title" : "titleFree")}</h1>
+    <p className="mt-1 text-ink-2">{t(pay ? "lead" : "leadFree")}</p>
     <h2 className="mb-2 mt-5 text-lg font-semibold">{t("orders")}</h2>
     {orders.length === 0 ? <Empty Icon={ReceiptText} testId="no-orders"
       title={t("none")} lead={t("noneLead")}>
@@ -43,21 +46,23 @@ export default async function Orders() {
           <span className="text-lg font-semibold">{name(o.tier)}</span>
           <span className="text-sm text-ink-2" dir="ltr">
             {day(locale, o.period.start)} → {day(locale, o.period.end)}</span>
-          <Badge tone={o.state === "paid" ? "accent" : "warn"}>
-            {s(o.state as never)}</Badge></div>
-        <details className="mt-2"><summary className={
+          {pay ? <Badge tone={o.state === "paid" ? "accent" : "warn"}>
+            {s(o.state as never)}</Badge> : null}</div>
+        {pay ? <details className="mt-2"><summary className={
           "min-h-11 cursor-pointer py-2 text-sm font-medium"}>
-          {t("open")}</summary><PricedLines s={o} /></details>
-        {o.state !== "paid" ? <Link href={`/checkout/${seat.client}`}
+          {t("open")}</summary><PricedLines s={o} /></details> : null}
+        {pay && o.state !== "paid" ? <Link href={`/checkout/${seat.client}`}
           className="mt-2 flex min-h-11 items-center font-medium text-accent">
           {t("pay")}</Link> : null}
-        {o.cardInvoiceUrl ? <a href={o.cardInvoiceUrl}
+        {pay && o.cardInvoiceUrl ? <a href={o.cardInvoiceUrl}
           rel="noopener noreferrer" target="_blank" data-testid="card-invoice"
           className="mt-2 flex min-h-11 items-center font-medium text-accent">
           {t("cardInvoice")}</a> : null}
       </Card>)}</div>}
-    <h2 className="mb-2 mt-6 text-lg font-semibold">{t("invoices")}</h2>
-    {invoices.length === 0 ? <Empty Icon={FileText} testId="no-invoices"
+    {pay ? <h2 className="mb-2 mt-6 text-lg font-semibold">
+      {t("invoices")}</h2> : null}
+    {!pay ? null : invoices.length === 0 ? <Empty Icon={FileText}
+      testId="no-invoices"
       title={t("noInvoice")} lead={t("noInvoiceLead")} />
       : <Card className="p-0"><ul>{invoices.map((i) => <li key={i.number}
         data-testid="invoice" className={"flex flex-wrap items-center "

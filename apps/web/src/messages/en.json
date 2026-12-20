@@ -197,6 +197,8 @@
       "setup": "Set-up steps done",
       "figures": "My figures",
       "questions": "Questions for me",
+      "planFree": "My plan",
+      "ordersFree": "My orders",
       "plan": "My plan and prices",
       "orders": "Orders and invoices",
       "hello": "Welcome, {name}",
@@ -549,8 +551,8 @@
       "attach": "Attach photos or files",
       "confirm": "Yes, this is right: confirm",
       "confirmWord": "Type Confirmed to confirm the list above",
-      "handOver": "Send to the design team",
-      "done": "Thank you. Your answers are with the design team.",
+      "handOver": "Send my answers",
+      "done": "Thank you. Your answers are in; the agents have them.",
       "noOrderTitle": "Your website chat opens here"
     },
     "questions": {
@@ -621,6 +623,8 @@
       }
     },
     "orders": {
+      "titleFree": "Your orders",
+      "leadFree": "Your own orders and what each one covers.",
       "title": "Orders and invoices",
       "lead": "Your own orders, what is paid, and the invoice for each.",
       "orders": "Orders",
@@ -757,6 +761,10 @@
       "sent": "Thank you. We have your message and a person will answer.",
       "assisted": "You can also ask us to connect it: see hosting.",
       "failed": "We could not send that. Please try again."
+    },
+    "agent": {
+      "sent": "Thank you. The help agent will answer you here.",
+      "stopped": "Stopped: the help agent is checking. Login kept 24 hours."
     },
     "assisted": {
       "title": "Three ways to connect your domain",
@@ -903,14 +911,12 @@
       "title": "New clients' orders",
       "lead": "Orders from sign-up, newest period first.",
       "none": "No orders yet.",
-      "markPaid": "Mark paid",
       "state": {
         "awaiting-payment": "Awaiting payment",
         "payment-failed": "Payment failed",
         "paid": "Paid"
       },
       "taxNote": "Passed on at cost: tax treatment to be confirmed.",
-      "by": "Marked paid by the operator",
       "studyFee": "Study fee: {fee} before the study starts.",
       "studyFeeNone": "No study fee: the study starts at sign-up.",
       "margin": {
@@ -1138,8 +1144,7 @@
     "clientChat": "Chat about your website",
     "clientQuestions": "Questions",
     "clientSetup": "Set-up",
-    "operatorFirstShot": "First shot",
-    "operatorChanges": "Orders for change"
+    "operatorFirstShot": "First shot"
   },
   "firstShot": {
     "title": "First shot",

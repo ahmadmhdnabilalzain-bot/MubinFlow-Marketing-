@@ -14,7 +14,9 @@ import {
   marketingAdjustmentRefusal, marketingFreeRoundsLeft,
   MARKETING_ADJUSTMENT_ROUNDS,
 } from "./job-adjust";
-import { marketingChangeOrderOpen } from "./job-change-order";
+import {
+  marketingChangeOrderOpen, MARKETING_OUTSIDE_ORDER,
+} from "./job-change-order";
 import { marketingAdjustmentAsked } from "./job-delivery";
 import { marketingChatClean } from "./intake-chat-fields";
 
@@ -175,6 +177,9 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
             === "not a revision" ? "not-a-revision" : "second-adjustment" });
         if (!r.ok) return r;
         changeOrder = r.n;
+        next = { ...next, turns: [...next.turns, { from: "agent",
+          text: `${MARKETING_OUTSIDE_ORDER.en} ${MARKETING_OUTSIDE_ORDER.ar}`,
+          at }] };
       } else {
         const r = await marketingAdjustmentAsked(env, st.client,
           st.jobNumber, by, st.pending.request, d.rounds);

@@ -8,6 +8,7 @@ import { offeredTiers, moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
 import { aedFils, day } from "../../../lib/format";
+import { paymentsOn } from "../../../server/flags";
 import { pageTitle } from "../../../lib/page-title";
 
 export const generateMetadata = pageTitle("clientPlan");
@@ -34,8 +35,9 @@ export default async function Plan() {
       {order ? <>
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-lg font-semibold">{name(order.tier)}</h2>
-          <Badge tone={order.state === "paid" ? "accent" : "warn"}>
-            {t(`orderState.${order.state}` as never)}</Badge>
+          {paymentsOn() ? <Badge tone={order.state === "paid" ? "accent"
+            : "warn"}>{t(`orderState.${order.state}` as never)}</Badge>
+            : null}
         </div>
         <p className="mb-3 text-sm text-ink-2">
           {t("chosen", { period: `${day(locale, order.period.start)} → `
@@ -62,13 +64,13 @@ export default async function Plan() {
                 </h3>
                 {mine ? <Badge tone="accent">{t("yours")}</Badge> : null}
               </div>
-              <p className="mb-3 flex flex-wrap items-baseline gap-x-1.5
-                border-b border-line pb-3">
+              {paymentsOn() ? <p className="mb-3 flex flex-wrap items-baseline
+                gap-x-1.5 border-b border-line pb-3">
                 <span dir="ltr" className="whitespace-nowrap text-xl
                   font-semibold tracking-tight">
                   {aedFils(locale, x.grossFils)}</span>
                 <span className="whitespace-nowrap text-sm text-ink-2">
-                  {t("perPackage")}</span></p>
+                  {t("perPackage")}</span></p> : null}
               <PricedLines s={x} /></Card>;
           })}
         </div></div>}

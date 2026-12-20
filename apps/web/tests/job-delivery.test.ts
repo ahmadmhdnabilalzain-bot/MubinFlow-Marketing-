@@ -5,6 +5,7 @@ import { jobAct, jobLiveCheck, jobOf } from "../src/server/data/mine-job";
 import { connectCloudflare, runLiveCheck } from "../src/server/job-delivery";
 import { cfWorld } from "../../../packages/domain-connect/tests/cf-kit";
 import type { HostingDeps } from "@payroll/marketing-domain-connect";
+import { payByEvent } from "./pay-by-event";
 import { CLIENT, jobWorld } from "./job-world";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
@@ -46,7 +47,7 @@ describe("payment releases the build of its own order", () => {
     expect((await view()).gate.ok).toBe(false);
   });
   it("is released when its own order is paid", async () => {
-    await w.w.flow.markPaid(CLIENT, w.orderId, "operator-own");
+    await payByEvent(w.w, CLIENT, w.orderId);
     const v = await view();
     expect(v.paid).toBe(true);
     expect(v.gate.ok).toBe(true);

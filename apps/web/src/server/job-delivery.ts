@@ -24,6 +24,7 @@ import {
 } from "@payroll/marketing-domain-connect";
 import {
   marketingDayPeriodKey, type MarketingHostGrant,
+  type MarketingJobChangeOrder,
 } from "@payroll/contract";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
@@ -97,13 +98,12 @@ export async function jobView(k: HostKit, client: string, job: string,
   const gate = await marketingMayBuild(s, client, job,
     await marketingBuildFactsOf(s, client, job, period));
   const pay = await marketingOrderFacts(s, client, job);
-  const [h, rounds, ap, lc, gr, cos, chat] = await Promise.all([
+  const [h, rounds, ap, lc, gr, chat] = await Promise.all([
     s.get(client, "job-hosting", job),
     s.list(client, "job-adjustment", (x) => x.jobNumber === job),
     s.list(client, "job-approval", (x) => x.jobNumber === job),
     s.list(client, "job-live-check", (x) => x.jobNumber === job),
     s.list(client, "job-grant", (x) => x.jobNumber === job),
-    s.list(client, "job-change-order", (x) => x.jobNumber === job),
     s.get(client, "adjust-chat", job)]);
   const paid = pay.orders.find((o) => o.id === pay.order)?.paid === true;
   const next = await nextOf(k, h.ok ? h.record : null, job, deps, lang);
@@ -116,7 +116,8 @@ export async function jobView(k: HostKit, client: string, job: string,
   approval: ap.ok ? ap.records.map((r) => r.record).at(-1) ?? null : null,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
   grant: grantView(gr.ok ? gr.records.map((r) => r.record).at(-1) : null),
-  changeOrders: cos.ok ? cos.records.map((r) => r.record) : [],
+  // LEDGER 4qy: no change order is shown, priced or paid
+  changeOrders: [] as MarketingJobChangeOrder[],
   chat: chat.ok ? chat.record.turns.slice(-20) : [],
   built: await builtVersion(s, client, job),
   steps: MARKETING_BUY_STEPS.map((x) => x.id),

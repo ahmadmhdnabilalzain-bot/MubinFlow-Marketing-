@@ -96,7 +96,7 @@ import { reintake } from './lib/visual-flow-reintake.mjs';
 import { amendCommand } from './lib/visual-flow-amend.mjs';
 import { spendCommand } from './lib/spend-rule.mjs';
 import {
-  logo, motion, pay, pick,
+  logo, motion, pick,
 } from './lib/visual-flow-moves.mjs';
 import {
   councilCommand, floorReady, suiteRecordOf,
@@ -323,7 +323,6 @@ export async function main(argv) {
       await deliveryCommand('file-build', file, opts.doc, opts);
     }
   }
-  else if (cmd === 'paid') pay(file, opts);
   else if (cmd === 'send') await send(file, rec, opts);
   else if (cmd === 'floor') await floorCommand(file, rec, opts);
   else if (cmd === 'visual-floor') await visualFloorCommand(file, rec, opts);

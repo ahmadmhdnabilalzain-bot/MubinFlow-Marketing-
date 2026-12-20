@@ -3,6 +3,7 @@
 import { loadServer } from "../load";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
+import { OUTSIDE_ORDER } from "../../lib/outside-order";
 import { no, seatFor, yes, type Result } from "./common";
 
 type HostingDeps = import("@payroll/marketing-domain-connect")
@@ -36,7 +37,6 @@ type Done = { ok: boolean; code?: string; message?: string;
   url?: string };
 type Change = typeof import("../job-change");
 const change = () => loadServer<Change>("job-change.ts");
-const nOf = (f: FormData) => Number(f.get("n"));
 type Assist = typeof import("../assisted");
 const assisted = () => loadServer<Assist>("assisted.ts");
 
@@ -65,16 +65,15 @@ export async function jobAct(seat: Seat, client: string, job: string,
     || act === "sendCode") {
     return assistedAct(s.value, client, job, act, f);
   }
-  if (act === "adjustSay" || act === "quoteChange" || act === "payChange"
+  if (act === "quoteChange" || act === "payChange"
     || act === "startChange") {
-    const c = await change();
-    const r = act === "adjustSay" ? await c.adjustSay(s.value, seat,
-      client, job, f) : act === "quoteChange"
-      ? await c.quoteChange(s.value, client, job, nOf(f))
-      : act === "payChange" ? await c.payChange(seat, client, job, nOf(f))
-        : await c.startChange(s.value, seat, client, job, nOf(f));
-    return r.ok ? { ok: true, ...("url" in r && typeof r.url === "string"
-      ? { url: r.url } : {}) } : r;
+    // LEDGER 4qy: no change order is priced, paid or started
+    return { ok: false, code: "outside-order",
+      message: OUTSIDE_ORDER.en };
+  }
+  if (act === "adjustSay") {
+    const r = await (await change()).adjustSay(s.value, seat, client, job, f);
+    return r.ok ? { ok: true } : r;
   }
   const r = act === "approveFinal"
     ? await d.approveFinal(s.value, seat, client, job)
