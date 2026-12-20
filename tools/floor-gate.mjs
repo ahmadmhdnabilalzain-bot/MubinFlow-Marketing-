@@ -23,6 +23,7 @@ import {
 } from './lib/floor-run.mjs';
 import { layoutGate } from './lib/floor-layout-gate.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
+import { cachedCaptureDir, pruneCache } from './lib/capture-cache.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -63,13 +64,25 @@ async function oursOf(a, tmp, cap) {
   return { ours: await cap(a['ours-url'], dir, true), dir };
 }
 
-/** Captures a page into `out`, with a film, and reads it. */
-async function capturePage(url, out, local) {
+/** Captures a page into `out` (with a film unless `video` is false),
+ * and reads it. */
+async function capturePage(url, out, local, video = true) {
   const { capture } = await import('../packages/web-capture/src/index.ts');
-  const r = await capture(url, { out, video: true,
+  const r = await capture(url, { out, video,
     ...(local ? { allowLocal: true } : {}) });
   if (!r.ok) throw new Error(`capture of ${url}: ${r.status}: ${r.why}`);
   return captureFiles(out);
+}
+
+/** A floor site's capture, once a day however many judgements ask: a
+ * film only for a kind whose judge reads frames (not 'pictures'). */
+async function referenceCapture(url, kind, cap, at) {
+  const video = kind !== 'pictures';
+  const day = at.slice(0, 10);
+  pruneCache(root, day);
+  const dir = await cachedCaptureDir({ root, url, video, day,
+    make: (out) => cap(url, out, false, video) });
+  return captureFiles(dir);
 }
 
 /** Writes the verdict and says what it is; exit code 3 unless it passed. */
@@ -117,7 +130,6 @@ export async function floorVerdict(a, d = {}) {
       if (g.verdict) return g.verdict;
       ours.notes = [...(ours.notes ?? []), g.note];
     }
-    let n = 0;
     const judge = d.judge ?? (async ({ task, files }) => {
       const r = await withUsage({ job: a.job, step: 'floor-gate',
         role: 'creative-director' }, () => claudeAsk({ model: seat,
@@ -129,7 +141,7 @@ export async function floorVerdict(a, d = {}) {
     });
     const deps = { shuffle: shuffler(a.seed === undefined ? undefined
       : Number(a.seed)), now,
-    capture: (url) => cap(url, path.join(tmp, `site-${n++}`)),
+    capture: (url) => referenceCapture(url, a.kind, cap, now()),
     judge: checkedSeat(judge, seat) };
     return await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
       subject: a.subject, round, sector: a.sector, ours,
