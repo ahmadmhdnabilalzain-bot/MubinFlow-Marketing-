@@ -92,8 +92,8 @@ lifecycle control; webhooks plus polling for production [S61].
 
 - 2026-12-10 Musical Cards (web and MCP).
 - 2026-12-09 FLUX 3.1 Video (5 to 20 s, to 4K, references mentioned
-  with @, edit mode); FLUX 3.1 Image 2026-12-03; Nano Banana 3
-  (to 8K, thinking, SVG) 2026-12-08. These ship on web and MCP; the
+  with @, edit mode); picture models also shipped on web and MCP
+  (2026-12-03, 2026-12-08), not routes here (4pc). These ship there; the
   developer index does not list them, so the API route cannot be
   assumed.
 - 2026-12-07 "Happy Wan" and "Happy Wan Prime" (Alibaba): up to 45 s

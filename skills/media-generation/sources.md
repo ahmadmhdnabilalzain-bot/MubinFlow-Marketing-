@@ -182,15 +182,6 @@ Every source below was opened on the retrieval date.
 - tier: P
 - supports: frame field names, sound default off
 
-## S21
-- title: SOUL V2 text to image
-- publisher: Higgsfield API Docs
-- url: https://docs.higgsfield.ai/docs/models/soul-2/generate
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: seed, batch, character reference
-
 ## S22
 - title: Marketing Studio Image
 - publisher: Higgsfield API Docs
@@ -244,15 +235,6 @@ Every source below was opened on the retrieval date.
 - retrieved: 2026-12-06
 - tier: P
 - supports: photographic prompt template
-
-## S28
-- title: FLUX prompting guide
-- publisher: Black Forest Labs Docs
-- url: https://docs.bfl.ai/guides/prompting_summary
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: describe subject, setting, style, light, composition
 
 ## S29
 - title: Terms of service
@@ -416,15 +398,6 @@ Every source below was opened on the retrieval date.
 - tier: P
 - supports: extend a clip by 4 to 30 seconds
 
-## S47
-- title: Grok Image 2.0 generate and edit
-- publisher: Higgsfield API Docs
-- url: https://docs.higgsfield.ai/docs/models/grok-image-2/generate-and-edit
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: image editing with up to ten references, no mask field
-
 ## S48
 - title: Image and video playground
 - publisher: ElevenLabs Docs
@@ -523,27 +496,6 @@ Every source below was opened on the retrieval date.
 - supports: first_frame_url, last_frame_url; mode std, pro, 4k default pro;
   sound default off; aspect_ratio has no default
 
-## S17606
-- title: Soul 2 generate (Higgsfield API Docs)
-- publisher: Higgsfield
-- url: https://docs.higgsfield.ai/docs/models/soul-2/generate
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: seven aspect ratios; 720p or 1080p; batch_size 1 or 4; seed 1 to
-  1,000,000; enhance_prompt; style_id; style_strength has no effect; character
-  strength above 0
-
-## S17607
-- title: Marketing Studio Image generate and edit (Higgsfield API Docs)
-- publisher: Higgsfield
-- url: https://docs.higgsfield.ai/docs/models/marketing-studio-image/generate-and-edit
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: prompt 1 to 5,000; quality; 1k, 2k, 4k; image_urls up to 16;
-  enhancement needs preset_id and quality high
-
 ## S17608
 - title: Cinema Studio 4.0 generate (Higgsfield API Docs)
 - publisher: Higgsfield
@@ -620,16 +572,6 @@ Every source below was opened on the retrieval date.
 - retrieved: 2026-12-14
 - tier: P
 - supports: source at least 4 s and 409,600 pixels per frame; 1 to 8 images
-
-## S17616
-- title: Grok Image 2.0 generate and edit (Higgsfield API Docs)
-- publisher: Higgsfield
-- url: https://docs.higgsfield.ai/docs/models/grok-image-2/generate-and-edit
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: up to 10 references; quality low or medium; resolution 1k or 2k;
-  one image per request
 
 ## S17617
 - title: Rate limits (Higgsfield API Docs)

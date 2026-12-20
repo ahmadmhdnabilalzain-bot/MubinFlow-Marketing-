@@ -361,13 +361,14 @@ test("retrieval: top passages of the service for the task, with ids", () => {
   assert.match(passageBlock(got), /### skills\//);
 });
 
-test("the passages ride the tail and the record, never the prefix", () => {
+test("the passages ride the message and the record, never the system", () => {
   const base = assemble("logo-designer", REPO,
     { service: "logo-and-identity" });
   const k = assemble("logo-designer", REPO, { service: "logo-and-identity",
     query: "five routes for a bakery logo wordmark sign avatar" });
   assert.equal(k.prefix, base.prefix);
-  assert.ok(k.tail.includes("## Passages of your service's pool"));
+  assert.ok(k.passageBlock.includes("## Passages of your service's pool"));
+  assert.ok(!k.tail.includes("## Passages"));
   assert.equal(k.pool.passages.length, k.passages.length);
   assert.ok(k.pool.passages.every((p) => p.id && p.sha));
   assert.equal(base.pool.passages, undefined);

@@ -110,8 +110,8 @@ rule:
   days about 2.2%. Payment in advance stays final, so decline and offer
   an advance for each period, raised 30 days ahead.
 - **A third round**: the cost of a round on the sheet; at
-  a round of 20% of the sheet it is a 20% discount. One round is
-  included (4qr); more is a new order.
+  a round of 20% of the sheet it is a 20% discount. Two rounds are
+  included (4qr); a third is a new order.
 - **Free new orders** ("small tweaks"): each is a discount of its own
   sheet; log and bill.
 - **Price lock for a year**: a lock on a sheet whose rates may rise

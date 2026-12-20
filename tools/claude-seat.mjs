@@ -16,7 +16,7 @@ import { seatWorkProblem } from "./lib/seat-work.mjs";
 import { isWarm, markWarm } from "./lib/prefix-warmth.mjs";
 import { estimateSeatTokens, estimateSeatUsd } from
   "./lib/seat-cost.mjs";
-import { withKnowledge } from "./lib/model-door.mjs";
+import { withKnowledge, withPassages } from "./lib/model-door.mjs";
 import { gatedCommand, jobDir, withUsage } from "./lib/usage.mjs";
 import { loopConfig } from "./lib/gen-loop-config.mjs";
 import {
@@ -84,7 +84,8 @@ async function oneCall(a, { model, system, task, step }) {
     expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
       task) }, async (k) => {
     const full = withKnowledge(system, k);
-    const j = JSON.parse(await claude(alias, full, task));
+    const j = JSON.parse(await claude(alias, full,
+      withPassages(task, k)));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix);
     const served = Object.keys(j.modelUsage ?? {});

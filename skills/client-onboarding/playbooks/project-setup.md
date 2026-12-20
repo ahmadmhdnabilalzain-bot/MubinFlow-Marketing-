@@ -49,7 +49,9 @@ the intake screen.
    operations-manager: languages, design hours, video, developer time.
    Done when needs are written as hours per week by role.
 7. Set the approval workflow: who approves what, in how many working
-   days, what happens at silence (escalation, not auto-approval).
+   days, what happens at silence (a content piece is approved after 48 hours,
+   4ry, never for a regulated client; anything else escalates, never
+   auto-approved).
    Done when the client has confirmed it on the set-up screen.
 8. Date the first four decision points: day 14, 30, 60, 90. Done when
    the dates are in Part E and the client's inbox shows them.

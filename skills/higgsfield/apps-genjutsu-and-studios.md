@@ -1,9 +1,9 @@
-# Genjutsu presets, Isekai, Soul styles and studio tools
+# Genjutsu presets, Isekai and studio tools
 
 Verified: 2026-12-11
 
-Read this to choose a Genjutsu preset, an Isekai template, a Soul 2.0
-style or a studio and finishing tool, and to know each tool's inputs.
+Read this to choose a Genjutsu preset, an Isekai template, or a studio
+and finishing tool, and to know each tool's inputs.
 Source: connector `get_presets` listings (one detail each) and the
 published tool schemas, read 2026-12-11. Nothing run or generated.
 Prices are not found unless a line gives one. For the Genjutsu API
@@ -37,14 +37,6 @@ workflows see genjutsu.md.
   slot counts for couple, family and friends templates: not read.
 - Price: template seconds times the MAGI-2 per-second credit rate.
   Template voice and song language: not found.
-
-## Soul 2.0 styles
-
-- 33 curated styles, plus the user's own moodboards. Each style id is
-  the `style_id` for `generate_image` with model soul_2; do not call
-  `execute_preset` for them. A style can combine with a Soul ID but
-  not with image references. Detail gives name and preview only.
-- Recraft saved styles are personal; ours are empty until created.
 
 ## Studios and tools (schemas read)
 

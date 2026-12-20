@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
 import { randomUUID } from 'node:crypto';
-import { withKnowledge } from './model-door.mjs';
+import { withKnowledge, withPassages } from './model-door.mjs';
 import { gatedCommand, withUsage } from './usage.mjs';
 import { intakeRecordOf } from './make-text.mjs';
 import { uaeToday } from './uae-today.mjs';
@@ -143,13 +143,20 @@ function metered(inner, spec, deps, lc) {
       query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits) },
     async (k) => {
       const end = await inner.run({ ...r, model,
-        system: withKnowledge(r.system, k) });
-      return { costUsd: end.costMicros / 1e6, units: {},
+        system: withKnowledge(r.system, k),
+        first: withPassages(r.first, k) });
+      return { costUsd: end.costMicros / 1e6, units: unitsOf(end),
         requestId: randomUUID(), answer: end };
     });
     return got.answer;
   }) };
 }
+
+/** What a run's usage line records, with the cache figures. */
+const unitsOf = (end) => ({ tokensIn: (end.usage?.inputTokens ?? 0)
+  + (end.usage?.cachedTokens ?? 0), tokensOut: end.usage?.outputTokens ?? 0,
+cacheRead: end.usage?.cachedTokens ?? 0,
+cacheWrite: end.usage?.cacheWriteTokens ?? 0 });
 
 /** Runs one agent step: `spec` { agent, kind ('start'|'sign-off'|
  * 'submit'), artifact, version, name, todo, builtFrom, period, shared,

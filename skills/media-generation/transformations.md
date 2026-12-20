@@ -90,9 +90,8 @@ Cheaper routes: crop; extend the background by the renderer's fill
 colour or plate; composite the real product over a new plate.
 
 Providers: image editing takes reference images and a prompt.
-Marketing Studio Image takes up to 16 images for editing [S22];
-Grok Image 2.0 takes up to ten and returns one image [S47][S17616]. No mask
-field appears in either schema as read, so the region is described in
+Nano Banana 3 through fal takes reference images and a prompt; no mask
+field is documented here, so the region is described in
 words and the model may change more than asked. [judgment] Outpainting
 has no named endpoint: a new aspect ratio on an edit is a re-draw.
 For video, object replacement is Genjutsu object swap [S42]. For

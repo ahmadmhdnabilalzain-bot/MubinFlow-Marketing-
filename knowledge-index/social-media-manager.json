@@ -2756,26 +2756,26 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"b824f93fb5",
+   "hash":"8d0abdba0b",
    "tags":[
-   "posts","times","client","hours","accounts","check","platforms",
-   "weeks"
+   "posts","times","client","hours","accounts","check","month",
+   "platforms"
   ],"sections":[
    [1,1,"Playbook: scheduling service"],
    [7,2,"Trigger"],
    [15,2,"Inputs"],
    [22,2,"Access: posting only"],
    [31,2,"Steps"],
-   [58,2,"The peak-time method"],
-   [79,2,"Monthly check: posted against planned"],
-   [85,2,"Decision points"],
-   [98,2,"Quality gate"],
-   [104,2,"Failure modes"],
-   [112,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
+   [59,2,"The peak-time method"],
+   [80,2,"Monthly check: posted against planned"],
+   [86,2,"Decision points"],
+   [99,2,"Quality gate"],
+   [105,2,"Failure modes"],
+   [113,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
   ]},
   {"file":
    "signoff-workflow.md",
-   "hash":"7aa078e76c",
+   "hash":"9945830ee1",
    "tags":[
    "release","approval","client","post","standing","claims","rule",
    "approver"
@@ -2787,15 +2787,15 @@
    [40,2,"Standing releases"],
    [54,2,"Event and weekend releases"],
    [64,2,"Rules"],
-   [77,2,"Escalation"],
-   [84,2,"Quality gate"],
-   [90,2,"Output"],
-   [94,2,"Failure modes"],
-   [101,2,"Effort"],
-   [105,2,"Platform steps that sit inside the chain (read 2026-12-…"],
-   [116,2,"Advanced method: the sign-off ledger"],
-   [123,2,"Traps"],
-   [131,2,"Choosing (additional)"]
+   [78,2,"Escalation"],
+   [85,2,"Quality gate"],
+   [91,2,"Output"],
+   [95,2,"Failure modes"],
+   [102,2,"Effort"],
+   [106,2,"Platform steps that sit inside the chain (read 2026-12-…"],
+   [117,2,"Advanced method: the sign-off ledger"],
+   [124,2,"Traps"],
+   [132,2,"Choosing (additional)"]
   ]},
   {"file":
    "social-commerce-and-dm-funnels.md",

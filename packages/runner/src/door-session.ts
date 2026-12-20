@@ -11,8 +11,15 @@ import type { ModelSession } from "./types";
  * rules first (so a call can cache them), the call's own system, then
  * the agent's pack list. */
 export const knowledgeSystem = (system: string,
-  k: { prefix: string; tail: string }): string =>
+  k: { prefix: string; tail: string; passageBlock?: string }): string =>
   `${k.prefix}\n\n${system}\n\n${k.tail}`;
+
+/** The call's own message with this call's passages in front: the only
+ * per-call part of the door's text, so it rides after the cached system
+ * (LEDGER 4tz). */
+export const knowledgeMessage = (text: string,
+  k: { passageBlock?: string }): string =>
+  k.passageBlock ? `${k.passageBlock}\n\n${text}` : text;
 
 export type DoorSessionSpec = { model?: string; estimateUsd: number };
 
@@ -24,10 +31,13 @@ export function doorSession(inner: ModelSession,
     await gatedCommand({ provider: "anthropic", model: spec.model ?? r.model,
       query: r.first, estimateUsd: spec.estimateUsd }, async (k) => {
       end = await inner.run({ ...r,
-        system: knowledgeSystem(r.system, k) });
+        system: knowledgeSystem(r.system, k),
+        first: knowledgeMessage(r.first, k) });
       return { costUsd: end.costMicros / 1e6, units: {
         tokensIn: end.usage.inputTokens + end.usage.cachedTokens,
-        tokensOut: end.usage.outputTokens } };
+        tokensOut: end.usage.outputTokens,
+        cacheRead: end.usage.cachedTokens,
+        cacheWrite: end.usage.cacheWriteTokens ?? 0 } };
     });
     return end;
   } };

@@ -86,7 +86,7 @@ recorded score is the creative director's, in the `review-decision`.
 - Manifest: one list item per licence, consent or release, by id, with
   its kind, what it covers, its holder and its limits; one for each
   music track, font, stock clip, person, place and client-supplied file.
-- AI use: Markdown table, Part | Provider | Model | Step; or "Not
+- Smart-tool use: Markdown table, Part | Provider | Model | Step; or "Not
   applicable:" and why. Step is the declared step id.
 - Disclosure: Markdown table, Destination id | Disclosure. What each
   destination needs, or "none needed". Content Credentials are kept.

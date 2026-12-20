@@ -3,10 +3,9 @@ name: higgsfield
 description: >-
   Shared mastery pack for the Higgsfield platform: its REST API (auth,
   queue lifecycle, polling, webhooks, idempotency, uploads, retention,
-  errors, limits, estimates), every documented video and picture model
-  and workflow (Seedance 2.5 and 2.0, Kling, Wan, Happy Horse, Cinema
-  Studio, Genjutsu, LTX, MiniMax, PixVerse, Grok, Soul, Marketing and
-  Ads Studio, Recraft, Qwen, Ideogram, Z-Image) with parameters,
+  errors, limits, estimates), every documented video model and workflow
+  (Seedance 2.5 and 2.0, Kling, Wan, Happy Horse, Cinema Studio,
+  Genjutsu, LTX, MiniMax, PixVerse, Grok) with parameters,
   ranges, prices and failure modes; prompting and reference craft,
   recipes per kind of piece, how to judge output and spot cheap tells;
   terms on training, ownership and marks; how the product's adapter
@@ -25,6 +24,8 @@ marked so.
 ## What this pack is
 
 Higgsfield is a hosted front for many third-party and house models.
+Pictures are not made here: Nano Banana 3 through fal only (LEDGER 4pc,
+4ud, 4sg); this pack serves film.
 One REST interface submits to an endpoint id (for example
 `bytedance/seedance-2.5/text-to-video`), the request queues, then
 completes with output URLs that expire. The product reaches it by
@@ -86,8 +87,8 @@ Platform and API
 Models
 - [Video catalogue](catalogue-video.md): read when picking a video
   family or checking whether an endpoint id exists.
-- [Picture catalogue](catalogue-picture.md): read when picking a
-  picture model or checking whether an endpoint id exists.
+- [Picture catalogue](catalogue-picture.md): reference only, not a
+  route; read to identify a model behind a supplied output.
 - [Seedance 2.5](seedance-2-5.md): read when using any of its five
   workflows, the house default for film.
 - [Seedance 2.0](seedance-2-0.md): read when 4K, 21:9 or an older
@@ -102,12 +103,12 @@ Models
   camera and style controls with mixed media references.
 - [Genjutsu](genjutsu.md): read when transferring motion, swapping
   an object or restyling an existing film.
-- [Soul models](soul-models.md): read when making portrait, fashion or
-  editorial stills, or training a Soul ID.
-- [Marketing Studio and Ads Studio](marketing-and-ads-studio.md): read
-  when making campaign, product or ad-concept pictures.
-- [Other picture models](other-picture-models.md): read when using
-  Recraft, Qwen Image, Ideogram, Z-Image or Grok Image.
+- [Soul models](soul-models.md): reference only, not a route; read to
+  understand a supplied output.
+- [Marketing Studio and Ads Studio](marketing-and-ads-studio.md):
+  reference only, not a route.
+- [Other picture models](other-picture-models.md): reference only, not
+  a route.
 - [Print size](print-size.md): read when a picture must reach a print
   size and the pixels need checking.
 
@@ -119,7 +120,7 @@ Apps, presets and studios
 - [Match Cut and Tracelab app](apps-match-cut-tracelab.md): read when
   a short kinetic-word or styled-image clip is needed.
 - [Genjutsu presets and studio tools](apps-genjutsu-and-studios.md):
-  read when using Genjutsu presets, Isekai, Soul styles, Reframe,
+  read when using Genjutsu presets, Isekai, Reframe,
   Outpaint, Upscale or the studios.
 
 Craft
@@ -127,14 +128,14 @@ Craft
   mapped to a model, a tier and a length.
 - [Prompting film](prompting-video.md): read when writing or fixing a
   film prompt.
-- [Prompting pictures](prompting-picture.md): read when writing or
-  fixing a picture prompt.
+- [Prompting pictures](prompting-picture.md): reference only, not a
+  route.
 - [References and consistency](references-and-consistency.md): read
   when a product, face or place must stay the same across outputs.
 - [Film recipes](recipes-video.md): read when making a known kind of
   film piece.
-- [Picture recipes](recipes-picture.md): read when making a known
-  kind of picture.
+- [Picture recipes](recipes-picture.md): read for the kinds of still
+  and what to judge on each (Nano Banana 3 makes them).
 - [Judging output](judging-output.md): read when reviewing results,
   naming faults or deciding to re-run.
 - [Higgsfield in the UAE](uae-use.md): read when the piece carries

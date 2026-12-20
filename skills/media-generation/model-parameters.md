@@ -14,8 +14,7 @@ run time as a step of the job; an agent cannot always do so.
 The vertical master is 1080 x 1920, 9:16
 (`skills/platform-specs/delivery-ceilings.md`, vertical short). The
 pages read give tier names (480p, 720p, 1080p, 4k; 1k, 2k, 4k), and
-Marketing Studio says only that exact pixels depend on the aspect
-ratio [S22]; no page read states the pixel size of a tier. The host's
+no page read states the pixel size of a tier. The host's
 list must supply it. Choose the smallest tier the host's list says
 reaches the master; a 4k tier needs the client's brief to ask for 4K in
 writing. If the host gives no sizes, take the tier named
@@ -25,10 +24,10 @@ the ceilings file requires it.
 
 ## Exclusion fields
 
-Seedance 2.0, Kling 3.0, Kling O3, Soul 2 and Marketing Studio
-Image: no exclusion or negative field in the schemas read; Seedance
-takes constraint wording inside the prompt [S23]. Seedance 2.5, Grok
-Image, Cinema Studio and every family only named in this pack: no
+Seedance 2.0, Kling 3.0 and Kling O3: no exclusion or negative field in
+the schemas read; Seedance takes constraint wording inside the prompt
+[S23]. Seedance 2.5,
+Cinema Studio and every family only named in this pack: no
 statement was found; the host's list decides. ElevenLabs: see the
 entries below.
 
@@ -112,37 +111,7 @@ video; at most 30 images, 10 videos, 10 audio files, 50 items total;
 references in the prompt as `<<<image_1>>>` style tokens. Editing
 and extension use Seedance 2.5 endpoints.
 
-## Higgsfield image
-
-Soul 2 (`/higgsfield-ai/soul/v2/standard`) [S21][S17606]:
-- `aspect_ratio` default 1:1 (9:16, 16:9, 4:3, 3:4, 2:3, 3:2).
-  `resolution` 720p or 1080p, default 720p. `batch_size` 1 or 4,
-  default 1: always 1. `seed` 1 to 1,000,000, random by default.
-- `enhance_prompt` default false, yet the page says short prompts
-  using the general style can be enhanced automatically anyway: write
-  a full request so nothing is rewritten for you.
-- `custom_reference_id` needs a completed character the account
-  owns; strength above 0 and up to 1 (0 fails at runtime).
-  Training a character is a paid step and counts.
-- `style_id` has a default style; `style_strength` is accepted but has
-  no effect today: do not set it and do not report it as a lever.
-  `seed` may not be sent as null.
-- Costly defaults to set: `resolution`, `batch_size`.
-
-Marketing Studio Image (`/marketing-studio/image`) [S22][S17607]:
-- Prompt 1 to 5,000 characters. `quality` low, medium, high; default
-  high. `resolution` 1k, 2k, 4k; default 2k (pixel size depends on
-  aspect). `aspect_ratio` auto, 1:1, 3:2, 2:3, 4:3, 3:4, 16:9, 9:16,
-  21:9; default auto, which is square when enhancement is off.
-  `moderation` auto or low. `enhance_prompt` default false.
-- `image_urls` up to 16 for editing (JPEG, PNG, WebP). Enhancement
-  needs a `preset_id`, 1 or 2 images and `quality` high.
-- Seed: none in its schema. Costly defaults to set: `quality`,
-  `resolution`, `aspect_ratio`.
-
-Grok Image 2.0 [S17616]: `quality` low or medium (default medium),
-`resolution` 1k or 2k (default 1k), `aspect_ratio` default auto, up to 10
-`image_urls`, one image per request, no batch field.
+## Film restyle
 
 Genjutsu (restyle, motion transfer, object swap) take `resolution` 480p,
 720p or 1080p, default 720p [S17613][S17614][S17615]: set it.

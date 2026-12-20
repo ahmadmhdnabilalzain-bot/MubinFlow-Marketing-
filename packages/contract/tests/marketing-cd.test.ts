@@ -184,8 +184,8 @@ describe("the verdict holds the critique, the math and three notes", () => {
     expect(v.math.deductions).toEqual([{ id: "template", points: 15,
       why: "a template look" }]);
     expect(v.pass).toBe(false);
-    expect(verdict({ score: 8 }).pass).toBe(true);
-    expect(verdict({ score: 7.9 }).pass).toBe(false);
+    expect(verdict({ score: 9 }).pass).toBe(true);
+    expect(verdict({ score: 8.9 }).pass).toBe(false);
   });
 });
 
@@ -197,7 +197,7 @@ describe("the gate: the rubric beside the floor (4oh 6)", () => {
     expect(marketingCdGateProblems({ kind: "page",
       at: "2026-12-17T09:00:00.000Z" })).toEqual([]);
   });
-  it("a rubric below 80 does not pass", () => {
+  it("a rubric below 90 does not pass", () => {
     expect(marketingCdGateProblems({ kind: "page", at,
       cd: { pass: false } })).toHaveLength(1);
     expect(marketingCdGateProblems({ kind: "page", at,

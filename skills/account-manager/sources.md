@@ -564,15 +564,6 @@ Every source used in this pack, retrieved on the date shown.
 - retrieved: 2026-12-13
 - tier: P
 - supports: UAE government AI tools and the policies that support them
-## S6323
-- title: Adjustment on account of bad debt relief
-- publisher: Federal Tax Authority
-- url: https://tax.gov.ae/en/content/adjustment.on.account.of.bad.debt.relief.aspx
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: the FTA lists this VAT adjustment (page body not read; navigation
-  only)
 ## S6324
 - title: DIFC Small Claims Tribunal: fees, limits and legal costs
 - publisher: FRM Legal Counsels

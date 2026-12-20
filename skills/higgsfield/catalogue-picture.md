@@ -1,5 +1,9 @@
 # Picture catalogue
 
+> Reference only. Not a route: pictures are made only by Nano Banana 3
+> through fal (LEDGER 4pc, 4ud, 4sg). Read this to understand a supplied
+> or past output, never to order a picture.
+
 Verified: 2026-12-10
 
 Read this to pick a picture model or check an endpoint id. The
@@ -21,17 +25,6 @@ page read on 2026-12-10, cited in the family files.
   ...`, `.../utility/pro/...`), Qwen Image 3 (`alibaba/qwen-image-3/
   text-to-image` and `/edit`), Ideogram 4.0 (`ideogram/v4.0`),
   Z-Image Turbo (`z-image/turbo`): other-picture-models.md.
-
-## Not on the developer pages
-
-The connector offers more: GPT Image 2.6 (and Flare) with GIF and SVG
-output and up to 4k, Nano Banana 2.1 (cartoon characters only), 3 (to
-8k, by name) and Pro, Seedream 5.5, Soul Cast, Soul Location, Cinema
-Studio Image 2.5, DTC Ads
-[S24]. They are not callable through the API as documented; the
-product's adapter refuses any model without a developer page
-(adapter.md). Never promise one of them to a client from the API
-route.
 
 ## Side by side
 

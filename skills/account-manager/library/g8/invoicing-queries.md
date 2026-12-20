@@ -2,7 +2,7 @@
 
 Verified: 2026-12-13
 
-Read when a client questions an invoice: amount, VAT, scope, purchase
+Read when a client questions an invoice: amount, scope, purchase
 order, currency or timing. A fast, clear answer protects cash and the
 relationship. Tax invoice particulars are in
 [account financials](../../frameworks/account-financials.md).
@@ -12,7 +12,7 @@ relationship. Tax invoice particulars are in
 1. Acknowledge within a working day; say who will answer and when.
 2. Classify the query: (a) data: wrong name, address, tax registration
    number, purchase order; (b) price: not what was agreed; (c) scope:
-   work they say was not ordered; (d) tax: VAT treatment; (e) timing:
+   work they say was not ordered; (d) tax: we charge none (4ru); (e) timing:
    payment terms; (f) a pretext for delay.
 3. Check the record: the signed estimate or order, new orders,
    approvals trail ([approvals](../../frameworks/approvals-trail.md)),
@@ -50,4 +50,4 @@ relationship. Tax invoice particulars are in
 The trap: answering a pretext as if it were a real question, at length.
 Answer once, set a date.
 
-Not legal advice or tax advice; the agency's tax adviser confirms VAT.
+Not legal advice or tax advice; the agency's tax adviser confirms.

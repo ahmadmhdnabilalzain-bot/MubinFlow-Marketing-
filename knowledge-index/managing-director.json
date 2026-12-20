@@ -203,7 +203,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"b35823e2ae",
+   "hash":"859235422c",
    "tags":[
    "access","dates","pitfalls","proposal","settings","tools","used",
    "account"
@@ -247,7 +247,7 @@
   ]},
   {"file":
    "msa-review.md",
-   "hash":"5389fef9ac",
+   "hash":"2de136c7a4",
    "tags":[
    "named","terms","work","rights","agency","data","fixed","held"
   ],"sections":[
@@ -273,7 +273,7 @@
   ]},
   {"file":
    "proposal-checks.md",
-   "hash":"52d9130aeb",
+   "hash":"8cb5f1caa6",
    "tags":[
    "client","terms","checks","fixed","claim","date","payment","price"
   ],"sections":[
@@ -406,7 +406,7 @@
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
-   "hash":"4803c89a35",
+   "hash":"80e8f6531d",
    "tags":[
    "month","client","leads","linkedin","work","emailed","days","hessa"
   ],"sections":[
@@ -419,7 +419,7 @@
    [71,2,"Timeline"],
    [79,2,"Fees and billing"],
    [92,2,"Change control"],
-   [97,2,"Governance and AI use"],
+   [97,2,"Governance and smart-tool use"],
    [109,2,"Terms"],
    [122,2,"Open items"],
    [129,2,"Hand-off"]
@@ -607,7 +607,7 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"aa75cc57d6",
+   "hash":"0cf6f47478",
    "tags":[
    "work","orders","terms","client","contract","s5801","article","change"
   ],"sections":[
@@ -842,7 +842,7 @@
   ]},
   {"file":
    "proposal-and-sow-anatomy.md",
-   "hash":"65af17d0c6",
+   "hash":"945fe0eeed",
    "tags":[
    "work","client","terms","month","price","agency","position",
    "fall-backs"
@@ -1508,10 +1508,10 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"515591bf3b",
+   "hash":"5f1328be80",
    "tags":[
-   "price","sheet","package","costing","periods","pricing","client",
-   "fixed"
+   "price","sheet","package","costing","periods","pricing","fixed",
+   "owner's"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
    [27,2,"Steps"],
@@ -1520,14 +1520,14 @@
    [117,2,"Internal sheet"],
    [124,2,"Sign off a request-routing"],
    [135,2,"The small-client ladder"],
-   [169,3,"Equity for fees"],
-   [177,3,"Food and health claims at small scale"],
-   [188,3,"The reply"],
-   [194,2,"Quality gate"],
-   [201,2,"Output"],
-   [206,2,"Failure modes"],
-   [215,2,"Effort"],
-   [219,2,"Choosing"]
+   [167,3,"Equity for fees"],
+   [175,3,"Food and health claims at small scale"],
+   [186,3,"The reply"],
+   [192,2,"Quality gate"],
+   [199,2,"Output"],
+   [204,2,"Failure modes"],
+   [213,2,"Effort"],
+   [217,2,"Choosing"]
   ]},
   {"file":
    "process-and-tooling.md",
@@ -1639,7 +1639,7 @@
   ]},
   {"file":
    "proposal.md",
-   "hash":"5d5817071a",
+   "hash":"b4699e2d0a",
    "tags":[
    "client","date","yyyy-mm-dd","never","work","costing","days","named"
   ],"sections":[

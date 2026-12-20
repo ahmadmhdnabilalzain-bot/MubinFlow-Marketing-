@@ -147,9 +147,7 @@ the agency cannot stand behind.
 3. **Cash by period**: fee plus media plus anything at cost, for each
    of the first three periods, against the budget. Show what remains
    for creators or extras at cost.
-4. **Round**: the owner's fixed price. Show VAT at 5% on its
-   own line only if the client is registered or has asked; do not
-   assume it.
+4. **Round**: the owner's fixed price, with no tax line (4ru).
 5. **Media**: ads run from an account in the client's name and are
    paid direct. Never the agency's card.
 6. **Start**: hold the start until a signed contract and any licence

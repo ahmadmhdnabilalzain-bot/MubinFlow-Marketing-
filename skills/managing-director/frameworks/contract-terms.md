@@ -66,7 +66,7 @@ does. Starting point, in this order:
    terms; otherwise MSA wins. Silence breeds disputes.
 3. Services and deliverables as counted nouns ([proposal anatomy](
    proposal-and-sow-anatomy.md)). Uncounted work is unlimited.
-4. Fees, payment in advance, VAT shown apart, currency AED.
+4. Fees, payment in advance, no tax line (4ru), currency AED.
 5. Client duties: access, approvals within stated days, one named
    approver, a single feedback round that is clear and workable (4qr).
    Late client input moves dates one for one and does not stop fees.
@@ -129,7 +129,7 @@ Starting point, six steps:
    inside the brief), or change (rework, new direction, new deliverable,
    new language, new platform, a deadline cut).
 3. Re-cost: the costing analyst issues a new sheet for the change only.
-4. Send: scope, price with VAT apart, effect on dates, the payment
+4. Send: scope, price with no tax line, effect on dates, the payment
    instruction, a one-line "work starts on payment".
 5. Approval: the named approver replies in writing; a missing reply is not
    approval, though the new civil law lets conduct and custom show

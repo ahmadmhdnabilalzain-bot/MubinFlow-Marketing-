@@ -319,7 +319,7 @@
   ]},
   {"file":
    "rimal-video-deliverable.md",
-   "hash":"0f860d79fc",
+   "hash":"40f069d061",
    "tags":[
    "item","frame","frames","line","evidence","input","arabic","c0171"
   ],"sections":[
@@ -338,7 +338,7 @@
   ]},
   {"file":
    "sahaab-video-deliverable.md",
-   "hash":"c4c7f4ab0a",
+   "hash":"288185dee2",
    "tags":[
    "item","evidence","input","claimed","pass","director","first",
    "medical"
@@ -1375,20 +1375,20 @@
   ]},
   {"file":
    "change-after-lock.md",
-   "hash":"6aadf95888",
+   "hash":"3f1c62e0d0",
    "tags":[
-   "change","shot","version","line","lock","first","cards","re-run"
+   "change","shot","version","line","lock","first","cards","client"
   ],"sections":[
    [1,1,"Playbook: change after lock"],
    [5,2,"Trigger"],
    [11,2,"Steps"],
    [45,2,"Costing a change"],
-   [76,2,"Worked example: call by call"],
-   [89,2,"Decision points"],
-   [101,2,"Quality gate"],
-   [105,2,"Failure modes"],
-   [112,2,"Effort"],
-   [116,2,"Choosing"]
+   [77,2,"Worked example: call by call"],
+   [91,2,"Decision points"],
+   [103,2,"Quality gate"],
+   [107,2,"Failure modes"],
+   [114,2,"Effort"],
+   [118,2,"Choosing"]
   ]},
   {"file":
    "choose-takes.md",
@@ -1864,7 +1864,7 @@
   ]},
   {"file":
    "video-deliverable.md",
-   "hash":"c632fbacb8",
+   "hash":"fbfdc14d73",
    "tags":[
    "files","items","name","yyyy-mm-dd","check","piece","client",
    "destination"

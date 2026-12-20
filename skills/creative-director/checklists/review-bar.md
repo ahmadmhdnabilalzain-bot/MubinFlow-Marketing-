@@ -7,7 +7,7 @@ signoff-review.md and pre-handoff.md; edit those, not this.
 
 ## How the director scores a piece
 
-Pass mark 80 of 100. A headline of 8 words or more fails. At most 3 focal
+Pass mark 90 of 100. A headline of 8 words or more fails. At most 3 focal
   points above the fold.
 
 Weights (out of 100): hook 25, arc 20, brand 20, copy 15, proof 10, restraint

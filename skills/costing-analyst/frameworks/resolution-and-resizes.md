@@ -66,9 +66,8 @@ master needs a model to extend the picture sideways.
   and name the Account Manager who will confirm the host's price.
 
 ## Still pictures
-A 2K still is the card's picture (2 credits). A 4K still is not on
-the card for GPT Image 2.6; price a still the client asks for at 4K
-by the same rule, tagged, and ask the account for its estimate.
+A still is Nano Banana 3 through fal, priced at 4K on the card (USD
+0.133). A still at another size is priced by the same rule, tagged.
 
 ## Failure modes
 - Pricing 4K from a phone call, then discovering no written line.

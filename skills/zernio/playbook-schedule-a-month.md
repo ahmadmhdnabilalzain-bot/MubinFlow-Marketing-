@@ -44,7 +44,8 @@ analytics; the workspace's account count (for cost).
    approved artwork and the client has seen the first draft.
 7. **Client sees the month.** Send the grid: day, time (Gulf), platform,
    piece. Done when the client released it, changed it, or 48 hours
-   passed with no reply, which counts as approval (4ft).
+   passed with no reply, which counts as approval (4ry), except for a
+   regulated client: a person releases it.
 8. **Queue.** Create each post with `scheduledFor`, `timezone:
    "Asia/Dubai"`, an `Idempotency-Key` and per-entry captions
    ([posting](posting-request.md),

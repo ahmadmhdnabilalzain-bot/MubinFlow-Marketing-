@@ -2,14 +2,15 @@
 
 Fictional client. A foundation launches an 80-page two-way annual book
 (English from the front, Arabic from the back) at an evening on
-Wednesday 24 November 2027. 250 copies. Budget AED 58,000 with VAT.
+Wednesday 24 November 2027. 250 copies. Budget AED 52,000, on the
+printer's basis.
 Method at each step is in the line that starts "Method".
 
 ## Printer's sheet (invented)
 
 16-page signatures, 0.10 mm per leaf, files by noon day 0, proof next
 working day, 7 working days from approved proof, delivery by 17:00 on
-day 7, Monday to Friday. Per copy, before VAT: base AED 96; foil AED
+day 7, Monday to Friday. Per copy: base AED 96; foil AED
 19 plus a die AED 2,100; ribbon AED 4; slipcase AED 58; edges AED 27.
 
 ## Pages and spine
@@ -36,17 +37,15 @@ proof are not skipped.
 
 ## Spend
 
-Method: budget / 1.05 = before VAT; base = copies x per-copy; room =
-before VAT less base; each finish = copies x per-copy plus one-off;
-hold 4 per cent of before-VAT as a reprint reserve; test every
-combination.
-Before VAT: 58,000 / 1.05 = AED 55,238.10; base 250 x 96 = 24,000;
-room AED 31,238.10. Foil 250 x 19 + 2,100 = 6,850; ribbon 1,000;
-slipcase 14,500; edges 6,750. All finishes: 53,100; with the reserve
-(AED 2,209.52) 55,309.52, which fails by AED 71.42. Foil, slipcase and
-ribbon: 46,350 (AED 48,667.50 with VAT), passes. Slipcase and ribbon:
-39,500 (AED 41,475 with VAT), leaving AED 15,738.10 including the
-reserve. Chosen: slipcase and ribbon, because the book sits on a
+Method: base = copies x per-copy; room = budget less base; each finish
+= copies x per-copy plus one-off; hold 4 per cent of the budget as a
+reprint reserve; test every combination.
+Base 250 x 96 = 24,000; room AED 28,000. Foil 250 x 19 + 2,100 =
+6,850; ribbon 1,000; slipcase 14,500; edges 6,750. All finishes:
+53,100; with the reserve (AED 2,080) 55,180, which fails by AED
+3,180. Foil, slipcase and ribbon: 46,350, with the reserve 48,430,
+passes. Slipcase and ribbon: 39,500, leaving AED 12,500 including
+the reserve. Chosen: slipcase and ribbon, because the book sits on a
 shelf; the owner confirms the money.
 
 ## Proof and foil
