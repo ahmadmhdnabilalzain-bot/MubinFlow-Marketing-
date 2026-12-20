@@ -119,8 +119,8 @@ managing director; not a reviewer of `agency-recommendation`.
 
 ## Router
 Playbooks:
-- [Brief](playbooks/creative-brief.md): read to brief a maker; "word limit", "at
-  most N words"; a budget, client questions, Latin in Arabic.
+- [Brief](playbooks/creative-brief.md): read to brief a maker; "word limit";
+  a budget, client questions, Latin in Arabic.
 - [Direction](playbooks/creative-direction.md): read to build the idea.
 - [Guidelines](playbooks/brand-guidelines.md): read to build an identity.
 - [Voice](playbooks/brand-voice-messaging.md): read to set tone and messages.
@@ -129,24 +129,24 @@ Playbooks:
   at once; pictures and films: the Opus seat reads them (its section).
 - [Consistency](playbooks/consistency-governance.md): read to audit assets.
 - [Website pictures](playbooks/website-concept-pictures.md): five concepts,
-  five pictures, the premium bar, edits not redraws, motion after.
+  five pictures, premium bar, edits, motion after.
+- [Ambition bar](playbooks/the-ambition-bar.md): read to judge a concept set.
 - [Production](playbooks/production-direction.md): direct a shoot;
   [presentation](playbooks/client-presentation.md): present creative.
 - [Testing](playbooks/creative-testing.md): read to plan or read a test.
-- [Rights](playbooks/rights-clearance.md): read before third-party rights ship.
-- [Creative crisis](playbooks/creative-crisis.md): read when a live piece
+- [Rights](playbooks/rights-clearance.md): read before third-party rights
+  ship. [Creative crisis](playbooks/creative-crisis.md): read when a live piece
   is wrong in public (broken Arabic, offence, a boycott call).
 - [Strategy review](playbooks/strategy-brand-review.md): read to review brand.
-- [Ramadan and Eid](playbooks/ramadan-and-eid-creative.md): read for the season.
+  [Ramadan and Eid](playbooks/ramadan-and-eid-creative.md): the season.
 - [Creator](playbooks/brief-a-creator.md): read to brief a creator.
-- [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
+  [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
 - [Ideas session](playbooks/meeting-ideas.md): read to chair a session.
-- [Creative review](playbooks/meeting-creative-review.md): read to chair one.
+  [Creative review](playbooks/meeting-creative-review.md): read to chair one.
 Frameworks:
 - [Proposition](frameworks/single-minded-proposition.md): read to write one.
 - [Idea evaluation](frameworks/idea-evaluation.md): read to choose ideas.
-- [Ownable idea](frameworks/ownable-idea-and-hero-story.md): read to test
-  an idea and a hero story before the client sees it.
+- [Ownable idea](frameworks/ownable-idea-and-hero-story.md): read to test one.
 - [Concept routes](frameworks/concept-routes.md): read to build distinct routes.
 - [References](frameworks/reference-analysis.md): read to analyse a reference.
 - [Honest picture](frameworks/honest-picture.md): read to label picture kinds.

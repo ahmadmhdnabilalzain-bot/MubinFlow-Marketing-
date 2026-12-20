@@ -131,16 +131,17 @@ Playbooks, one per job:
 - [Situation](playbooks/situation-analysis.md): read to start, reach test.
 - [Audience](playbooks/audience-segmentation.md): read for targets, odds.
 - [Competitors](playbooks/competitor-analysis.md): read to map rivals.
-- [Competitor watch](playbooks/competitor-watch.md): read monthly, on alert.
+  [Competitor watch](playbooks/competitor-watch.md): read monthly, on alert.
 - [Positioning](playbooks/positioning-messaging.md): read to write messages.
+- [Client vision](playbooks/capture-the-client-vision.md): read to record it.
 - [KPI tree](playbooks/objectives-kpi-tree.md): read to set targets.
-- [Channels](playbooks/journey-channel-plan.md): read to plan channels and
-  a split; a ratio from a study gets its borrowed ratio check.
+- [Channels](playbooks/journey-channel-plan.md): read to plan channels, a
+  split; a study's ratio gets its borrowed ratio check.
 - [Forecast](playbooks/budget-forecast.md): read to model budget: low, base,
   high, ceiling from life value, gates, effect dates.
 - [90-day roadmap](playbooks/roadmap-90d.md): read to sequence phases.
-- [Pillars](playbooks/content-pillars-campaigns.md): read to build pillars.
-- [How we win](playbooks/win-plan.md): read after the assessments; not social.
+  [Pillars](playbooks/content-pillars-campaigns.md): read to build pillars.
+  [How we win](playbooks/win-plan.md): read after the assessments; not social.
 - [Research steps](playbooks/gulf-audience-research.md): read to field it.
 - [Non-marketer](playbooks/choose-for-a-non-marketer.md): read when the
   client names no formats or says "you decide" (8b: Arabic lines).
@@ -149,8 +150,7 @@ Playbooks, one per job:
 - [Hand-off](playbooks/team-briefing.md): read to write hand-offs.
 - [Annual plan and 360](playbooks/annual-plan-360.md): read for the year.
 - [Market read](playbooks/market-read-traffic.md): read for rivals' size.
-- [Effectiveness case](playbooks/effectiveness-case.md): read to prove it
-  and before any test (sums before the test).
+- [Effectiveness case](playbooks/effectiveness-case.md): read to prove it.
 - [Coaching note](playbooks/coaching-note.md): read to equip coaching.
 - [Product concept](playbooks/product-concept.md): read to test a product.
 - [Naming](playbooks/naming.md): read to name a brand or product.
