@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  drainOutbox, hashOf, httpsMailTransport, outboxChannel,
+  drainOutbox, hashOf, httpsMailTransport, mailTransportOf,
+  microsoftTransport, outboxChannel,
   recorderTransport, runnerTick, runnerSteps, wiringOf, type RunnerStep,
 } from "../src";
 import { freshDb, hand, host } from "./kit";
@@ -202,5 +203,54 @@ describe("the HTTPS adapter", () => {
     async () => new Response("no", { status: 503 }));
     expect(await transport!.send(msg)).toEqual({ ok: false,
       error: "provider answered 503" });
+  });
+});
+
+describe("the Microsoft mailbox transport (4ug)", () => {
+  const msg = { id: "m1", to: ADDR, subject: "S", html: "<p>x</p>",
+    text: "x" };
+  const env = { MAIL_PROVIDER: "microsoft", MAIL_FROM: "box@owner.example",
+    MICROSOFT_MAIL_LINKED: "yes" };
+  it("posts Graph sendMail for the from-address, holding no token",
+    async () => {
+      let seen: { url: string; init: RequestInit } | undefined;
+      const { transport } = microsoftTransport(env, async (url, init) => {
+        seen = { url, init };
+        return new Response(null, { status: 202,
+          headers: { "request-id": "req-7" } }); });
+      expect(await transport!.send(msg)).toEqual({ ok: true,
+        providerId: "req-7" });
+      expect(seen!.url).toBe("https://graph.microsoft.com/v1.0/users/"
+        + "box%40owner.example/sendMail");
+      const b = JSON.parse(String(seen!.init.body));
+      expect(b.message.toRecipients).toEqual([{ emailAddress: {
+        address: ADDR } }]);
+      expect(b.message.body.contentType).toBe("HTML");
+      expect(JSON.stringify(seen!.init.headers)).not.toMatch(
+        /authorization|bearer/i);
+    });
+  it("is not made until the owner links it; the mail stays queued and "
+    + "the report says so", async () => {
+    const w = await world();
+    await w.queue("m1");
+    const none = mailTransportOf({ MAIL_PROVIDER: "microsoft",
+      MAIL_FROM: "box@owner.example" });
+    expect(none.transport).toBeNull();
+    const steps = runnerSteps(w.a, { mail: none });
+    await runnerTick(w.a, steps, "r");
+    expect(await tries(w.db)).toHaveLength(0);
+    const said = JSON.stringify(w.a.report());
+    expect(said).toContain("mail not sent: no provider configured");
+    expect(said).toContain("Microsoft mailbox is not linked yet");
+    expect(said).toContain("1 queued");
+  });
+  it("needs its from-address; a refusal is a failed send", async () => {
+    expect(microsoftTransport({ ...env, MAIL_FROM: "" }).why)
+      .toContain("MAIL_FROM");
+    const { transport } = microsoftTransport(env, async () =>
+      new Response("x", { status: 403 }));
+    expect(await transport!.send(msg)).toEqual({ ok: false,
+      error: "Microsoft Graph answered 403" });
+    expect(mailTransportOf(env).transport!.name).toBe("microsoft graph");
   });
 });
