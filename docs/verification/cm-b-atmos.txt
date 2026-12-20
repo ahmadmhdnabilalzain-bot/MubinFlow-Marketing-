@@ -1,0 +1,54 @@
+cm-b-atmos: height fog, light shafts and smoke ribbons (closes I05,
+part of I16)
+Run: 20 December 2026, headless Chromium (software GL, SwiftShader), real
+three.js through our own mountAtmos. No model step, no fal call: spend
+USD 0.00 (no spend lines to file).
+
+Code: packages/site-runtime/src/web-b/atmos/{index,fog,rays,ribbons}.ts
+Tests: tests/web-b-atmos.test.ts (23, node), tests/web-b-atmos.browser.
+test.ts (10, Chromium; page script tests/web-b-atmos-entry.ts).
+Outputs: lab/cap-map/web-b/cm-b-atmos/ (numbers.json and pictures: bare,
+fog-only, rays-only, ribbons-only, all-on, scene-full, scene-phone).
+
+Before: both test files fail on the base (module ../src/web-b/atmos not
+found, 0 tests ran). After: 23 of 23 and 10 of 10 pass; whole package
+24 files, 285 tests pass; tsc --noEmit passes (both configs);
+check-lines and pool ingest-check pass.
+
+1. Height fog, flat wall 10 units away, eye 2 units up, density 0.08:
+   fog off -> [128, 128, 128]
+   fog on  -> [164, 154, 144]   (CPU closed form: [164, 154, 144],
+   fog amount 0.38). The unit test also holds the closed
+   form to a numerical sum of the density along the ray.
+
+2. Light shafts, sky with a sun, a dark block in front (mean level):
+   off: whole frame 204.0
+   on : whole frame 218.7; added near the sun
+        24.1, added in a far corner 7.8
+   wall hides the sky: off 52.1, on 52.1 (no change)
+   phone: pass dropped (dropped = ['rays']), frame equal
+        to the off frame (204.0 both).
+
+3. Smoke ribbons on one GPU strip (count 5, desktop):
+   coverage 16893 px at t=0, 18077 px at t=3;
+   the two frames differ (hash 3106545847 vs 3860635241).
+   Reduced motion: clock 0 -> 0, hash 3106545847 both times
+   (frozen). Phone: 3 ribbons, 12318 px covered.
+
+4. One render of the scene per frame with fog, with fog and shafts, and
+   with all three: 1, 1, 1 (counted over 2 frames).
+
+5. Frame time per tier, 480x300 skyline with fog, shafts and ribbons,
+   40 frames after 3 warm-up, GPU waited each frame (software GL, so
+   only the ratio means anything):
+   full : rays 40 samples, 6 ribbons x 96 points
+          median 8.4 ms, p95 12.3 ms, worst 12.4 ms
+   phone: no shafts, 3 ribbons x 40 points
+          median 5.2 ms, p95 10.7 ms, worst 10.9 ms
+
+Rows closed: I05 (fog, god rays, smoke ribbons); I16 is closed in part
+only (smoke here is ribbons on a strip, not an advected field: that part
+stays with cm-b-fluid). Named for the lead; no row file edited.
+Left open: shafts use the sky as the light source, so a scene whose
+background is fully covered shows none (shown in item 2); the scene
+target has no multisampling (the depth texture needs a plain target).
