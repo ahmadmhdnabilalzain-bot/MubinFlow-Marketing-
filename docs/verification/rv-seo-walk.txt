@@ -1,0 +1,32 @@
+rv-seo-walk: a simulated month and the month after, 2026-12-20
+Run (4kg): production door, recorded model stand-in (4sm), no price,
+no real account. The audits read a small public site on this machine.
+Command: MF_PROOF=1 npx vitest run -c vitest.journeys.config.ts \
+  tests/journeys/seo-report-revise.test.ts --silent=false
+
+[proof] month 1 paid; steps: brief > readback > payment > audit-technical >
+    audit-onpage > audit-local > audit-geo > change-set > approval > preview
+[proof] first set: 3 changes; seat calls: 1
+[proof] revision asked: rounds used 1; steps again: brief > readback > payment
+    > audit-technical > audit-onpage > audit-local > audit-geo > change-set >
+    approval > preview
+[proof] seat calls 2; previews mailed: 2
+[proof] the client's words in the new set: false
+[proof] month 1 whole: brief > readback > payment > audit-technical > audit-
+    onpage > audit-local > audit-geo > change-set > approval > preview >
+    client-approval > handover > monthly-report; approved b
+[proof] month 1 report: Month report. تقرير الشهر.
+[proof] month 2 whole: brief > readback > payment > audit-technical > audit-
+    onpage > audit-local > audit-geo > change-set > approval > preview >
+    client-approval > handover > monthly-report
+[proof] month 2 report: Month report. تقرير الشهر.; analyst calls: 2
+
+Result: 1 test passed. Findings the run shows:
+- The production door has no revise port, so a client's wording is
+  not applied to the set: the set is written again from the audit
+  (the line 'the client's words in the new set: false').
+- The chat's start sells no monthly report (monthly false); the run
+  files the order with startSearchOrder(..., true) to sell it.
+- The chat is kept once per client and service, so a second month's
+  order has no chat; it was filed with the steps the chat start
+  records (brief, readback).
