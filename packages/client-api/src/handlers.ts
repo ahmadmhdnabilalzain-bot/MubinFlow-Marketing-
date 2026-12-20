@@ -16,7 +16,8 @@ const fail = (status: number, code: string, message: string): Out =>
 
 const STATUS: Record<string, number> = { "wrong-role": 403,
   "not-permitted": 403, "not-found": 404, "no-job": 404,
-  "bad-input": 400, "already-picked": 409, "not-shown": 400, "unpaid": 409,
+  "bad-input": 400, "already-picked": 409, "locked": 409,
+  "not-shown": 400, "unpaid": 409,
   "already-asked": 409, "nothing-to-refuse": 409 };
 const refuse = (r: { code: string; message: string }): Out =>
   fail(STATUS[r.code] ?? 403, r.code, r.message);

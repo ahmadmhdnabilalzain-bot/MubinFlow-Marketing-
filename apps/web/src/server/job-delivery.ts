@@ -33,6 +33,7 @@ import {
 import { qualityOf, type BuildBody, type QaBody }
   from "../lib/job-quality";
 import type { HostKit } from "./kit";
+import { guardChange } from "./change-guard";
 import type { Seat } from "./seat";
 
 const envOf = (k: HostKit): MarketingJobEnv => ({ store: k.ports.store,
@@ -212,9 +213,13 @@ export async function saveHosting(k: HostKit, seat: Seat, client: string,
 }
 
 /** A change the client asks for: one round, one patch step. */
-export const askChange = (k: HostKit, seat: Seat, client: string,
-  job: string, f: FormData) => marketingAdjustmentAsked(envOf(k), client,
-  job, byClient(seat), text(f, "request"));
+export async function askChange(k: HostKit, seat: Seat, client: string,
+  job: string, f: FormData) {
+  const g = await guardChange(k, seat, client, job, text(f, "request"));
+  if (g) return g;
+  return marketingAdjustmentAsked(envOf(k), client, job, byClient(seat),
+    text(f, "request"));
+}
 
 /** The client's approval of the final version. */
 export async function approveFinal(k: HostKit, seat: Seat, client: string,

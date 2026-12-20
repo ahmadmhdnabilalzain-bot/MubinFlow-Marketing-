@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ROUTES } from "../src";
-import { fakePorts, seatOf } from "./fake";
+import { clock, fakePorts, seatOf } from "./fake";
 
 const A = seatOf("a"), B = seatOf("b");
 const call = (id: string, seat: typeof A | null, input = {}) => {
@@ -62,17 +62,39 @@ describe("concepts, pick and brief (LEDGER 4qp)", () => {
     expect((await call("concepts", null, { id: "ord-a" })).status)
       .toBe(401);
   });
-  it("pick: 200 once, then 409; the actor is the client", async () => {
+  it("pick: 200 once; the actor is the client", async () => {
     const ports = fakePorts();
     const r = ROUTES.find((x) => x.id === "pick")!;
     const body = { concept: "c3", comments: "the colours" };
     const one = await r.run!(ports, A, { id: "ord-a", body });
     expect(one.status).toBe(200);
-    expect(ports.picks).toEqual([{ client: "a", actor: "client",
-      concept: "c3" }]);
-    const two = await r.run!(ports, A, { id: "ord-a", body });
-    expect(two.status).toBe(409);
+    expect(ports.picks).toMatchObject([{ client: "a",
+      actor: "client", concept: "c3" }]);
   });
+  it("pick: change at 4:59 accepted, at 5:01 refused (LEDGER 4rn)",
+    async () => {
+      const r = ROUTES.find((x) => x.id === "pick")!;
+      const get = ROUTES.find((x) => x.id === "concepts")!;
+      const ports = fakePorts();
+      const t0 = clock.now;
+      await r.run!(ports, A, { id: "ord-a", body: { concept: "c3" } });
+      clock.now = t0 + 299_000;
+      const seen = await get.run!(ports, A, { id: "ord-a" });
+      expect((seen.body as any).pick).toMatchObject({ secondsLeft: 1 });
+      const ok = await r.run!(ports, A, { id: "ord-a",
+        body: { concept: "c4" } });
+      expect(ok.status).toBe(200);
+      expect(ports.picks[0]!.concept).toBe("c4");
+      clock.now = t0 + 301_000;
+      const no = await r.run!(ports, A, { id: "ord-a",
+        body: { concept: "c1" } });
+      expect(no.status).toBe(409);
+      expect((no.body as any).error.code).toBe("locked");
+      const after = await get.run!(ports, A, { id: "ord-a" });
+      expect((after.body as any).pick).toMatchObject({ concept: "c4",
+        secondsLeft: 0 });
+      clock.now = t0;
+    });
   it("pick: operator, member and other clients cannot pick",
     async () => {
     const ports = fakePorts();

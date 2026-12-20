@@ -178,7 +178,11 @@ export const Concepts = z.strictObject({
   more: ConceptMore,
   concepts: z.array(Concept),
   pick: z.nullable(z.strictObject({ concept: z.string(),
-    comments: z.string(), at: Stamp, by: z.string() })),
+    comments: z.string(), at: Stamp, by: z.string(),
+    /** The client may change the pick until then (LEDGER 4rn). */
+    changeUntil: Stamp,
+    /** Seconds left to change it, by the store's clock; 0 = locked. */
+    secondsLeft: z.number().int() })),
 });
 export type Concepts = z.infer<typeof Concepts>;
 export const PickBody = z.strictObject({
