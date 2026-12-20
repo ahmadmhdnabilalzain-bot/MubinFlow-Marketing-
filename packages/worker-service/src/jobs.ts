@@ -23,7 +23,7 @@ export type JobState = {
 
 /** What a pass over the jobs did, for the heartbeat. */
 export type JobRan = { job: string; slot: string;
-  state: JobState["state"] | "waiting-client" | "waiting-time"
+  state: JobState["state"] | "waiting-client" | "waiting-time" | "held"
     | "parked" };
 
 export type JobEnv = {
