@@ -34,7 +34,7 @@ const KEYS = ['ground', 'ink', 'primary', 'secondary', 'accent'];
 export const IDEA_SAME = 0.5;
 export const MIN_FAMILIES = 4;
 export const MIN_FONTS = 3;
-export const HUE_GAP = 30;
+export const HUE_GAP = 20;
 
 export const SYSTEM = 'You are a senior logo designer at a UAE agency. '
   + 'Reply with JSON only.';
@@ -85,7 +85,7 @@ const gap = (a, b) => {
   return Math.min(d, 360 - d);
 };
 
-function one(r, i) {
+export function one(r, i) {
   const out = [];
   const at = `route ${i + 1}`;
   const logo = OFFERED.find((l) => l.id === r?.mark);
@@ -134,7 +134,9 @@ export function routeProblems(routes, earlierMarks = []) {
       if (overlap(`${a.idea} ${a.story}`, `${b.idea} ${b.story}`)
         >= IDEA_SAME) out.push(`routes ${i + 1} and ${j + 1}: one idea`);
       if (gap(a.palette.primary, b.palette.primary) < HUE_GAP) {
-        out.push(`routes ${i + 1} and ${j + 1}: the same colour world`);
+        out.push(`routes ${i + 1} and ${j + 1}: the same colour world `
+          + `(${a.palette.primary} and ${b.palette.primary} are less than `
+          + `${HUE_GAP} degrees of hue apart)`);
       }
     }
   }

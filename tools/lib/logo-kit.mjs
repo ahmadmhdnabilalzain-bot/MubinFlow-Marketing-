@@ -33,8 +33,20 @@ export function fitIdentity(route, sheet) {
 const norm = (h) => h.toLowerCase();
 
 /** The identity of a route and the sheet's names. */
+const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
+  .reduce((n, v, k) => n + v * [0.2126, 0.7152, 0.0722][k], 0);
+
+/** The kit sets dark ink on a light paper whatever the route's own
+ * ground: a route on a dark ground gives the kit its two the other
+ * way round, and its reversed lockups carry the dark look. */
+export function kitPalette(p) {
+  const [dark, light] = lum(p.ink) <= lum(p.ground)
+    ? [p.ink, p.ground] : [p.ground, p.ink];
+  return { ...p, ink: dark, ground: light };
+}
+
 export function identityOf(route, sheet) {
-  const p = route.palette;
+  const p = kitPalette(route.palette);
   const roles = [['primary', p.primary, 'primary'],
     ['secondary', p.secondary, 'secondary'], ['accent', p.accent, 'accent'],
     ['ink', p.ink, 'neutral'], ['paper', p.ground, 'neutral']];

@@ -44,3 +44,16 @@ test('a short sheet is refused with every gap named, nothing made',
     await assert.rejects(makeKit(withSvg(), s), (e) => e instanceof KitRefused
       || /signed|sheet/i.test(e.message));
   });
+
+test('a route on a dark ground still makes a kit (dark ink, light paper)',
+  { timeout: 240_000 }, async () => {
+    const r = withSvg();
+    r.palette = { ground: '#3a3d1f', ink: '#f5ebd3', primary: '#7d8040',
+      secondary: '#c2ac6e', accent: '#d98b4a' };
+    const id = identityOf(r, cafeSheet());
+    const hex = (k) => id.palette.find((c) => c.id === k).hex;
+    assert.equal(hex('ink'), '#3a3d1f');
+    assert.equal(hex('paper'), '#f5ebd3');
+    const kit = await makeKit(r, cafeSheet());
+    assert.ok(kit.checks.every((c) => c.ok));
+  });
