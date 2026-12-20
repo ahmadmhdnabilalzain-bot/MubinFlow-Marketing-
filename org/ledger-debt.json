@@ -450,19 +450,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4fz",
-  "grade": "partial",
-  "unit": "U08",
-  "plan": [
-   "Left: skills/client-onboarding/templates/client-brief.md has no",
-   "media-source line per piece; out of U08 files."
-  ],
-  "files": [
-   "skills/quality-reviewer/scripts/creator-price.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4ga",
   "grade": "missing",
   "unit": "U08",

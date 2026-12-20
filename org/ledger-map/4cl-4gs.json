@@ -462,13 +462,13 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-     "packages/web-read/tests/read.test.ts",
-     "org/external-deny.json",
-     "tools/rules-u03.test.mjs: 4ef-c"
+      "packages/web-read/tests/read.test.ts",
+      "org/external-deny.json",
+      "tools/rules-u03.test.mjs: 4ef-c"
     ],
     "fix": [
-     "Shut-out sites are recorded tier X. web-read has no host deny",
-     "list; packages/web-read/src is not in U03."
+      "Shut-out sites are recorded tier X. web-read has no host deny",
+      "list; packages/web-read/src is not in U03."
     ]
   },
   {
@@ -540,8 +540,8 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-     "tools/skill-matrix.test.mjs: 4en",
-     "docs/standards/skill-matrix-web.md"
+      "tools/skill-matrix.test.mjs: 4en",
+      "docs/standards/skill-matrix-web.md"
     ],
     "fix": "a matrix cannot be all built without the owner stamp"
   },
@@ -550,8 +550,8 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-     "docs/standards/skill-matrix-web.md",
-     "tools/skill-matrix.test.mjs: 4eo"
+      "docs/standards/skill-matrix-web.md",
+      "tools/skill-matrix.test.mjs: 4eo"
     ],
     "fix": "Lovable, Figma and Wix rows exist; no app rows"
   },
@@ -600,10 +600,10 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-     "packages/web-capture/tests/capture.test.ts",
-     "packages/web-read/tests/read.test.ts",
-     "skills/taste/SKILL.md",
-     "tools/rules-u03.test.mjs: 4ef-c"
+      "packages/web-capture/tests/capture.test.ts",
+      "packages/web-read/tests/read.test.ts",
+      "skills/taste/SKILL.md",
+      "tools/rules-u03.test.mjs: 4ef-c"
     ],
     "fix": "See 4ef-c: the same deny list is needed in web-capture/src."
   },
@@ -909,32 +909,30 @@
   {
     "id": "4fy",
     "class": "rule",
-    "grade": "text only",
+    "grade": "partial",
     "evidence": [
-      "evals/client-onboarding/rubric-4fy.md",
-      "evals/account-manager/rubric-4fy.md",
-      "tools/rules-u08.test.mjs"
+      "tools/lib/intake-plain.mjs",
+      "tools/rules-u08b.test.mjs"
     ],
     "fix": "recorded intake eval"
   },
   {
     "id": "4fz",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "skills/quality-reviewer/scripts/creator-price.test.mjs",
-      "evals/client-onboarding/rubric-4fy.md",
-      "tools/rules-u08.test.mjs"
+      "tools/rules-u08b.test.mjs",
+      "skills/costing-analyst/scripts/field-work-quote.test.mjs",
+      "skills/client-onboarding/templates/client-brief.md"
     ],
     "fix": "test media source field"
   },
   {
     "id": "4ga",
     "class": "rule",
-    "grade": "missing",
+    "grade": "partial",
     "evidence": [
-      "skills/quality-reviewer/scripts/creator-price.mjs",
-      "tools/rules-u08.test.mjs"
+      "tools/rules-u08b.test.mjs"
     ],
     "fix": "build creator sign-up"
   },
@@ -948,10 +946,9 @@
   {
     "id": "4gc",
     "class": "rule",
-    "grade": "missing",
+    "grade": "partial",
     "evidence": [
-      "skills/quality-reviewer/scripts/creator-price.mjs",
-      "tools/rules-u08.test.mjs"
+      "tools/rules-u08b.test.mjs"
     ],
     "fix": "build shooter sign-up"
   },
