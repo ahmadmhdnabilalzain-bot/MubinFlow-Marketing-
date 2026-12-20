@@ -81,3 +81,11 @@ is an owner decision, and tools/ledger-current.test.mjs reads it.
   cut: Photographs from free libraries are allowed only if editoria
 - 4sw | 2026-12-20 | part | 4sx | Marketing is live; Start opens the app
   cut: ; until launch its Start opens Contact with Marketing presel
+- 4es | 2026-12-11 | whole | 4hg | Fable for client work; Sonnet, Opus prompts
+- 4ew | 2026-12-11 | whole | 4hg | Fable only for visual work; Sonnet
+- 4am | 2026-12-06 | whole | 4hg | graphic designer on Fable 5.2; Sonnet
+- 4em | 2026-12-11 | whole | 4ky | client zero waits; client zero opened
+- 4fp | 2026-12-13 | whole | 4gp | exam 2 waits for fixes; 4gp sets the order
+- 4jk | 2026-12-15 | whole | 4sg | picture models routed; Nano Banana 3 only
+- 4ch | 2026-12-10 | part | 4ml | price is five times API cost
+  cut: - **Owner's words**: "for pricing, their should be an agent

@@ -11,7 +11,7 @@ export const job = (over = {}) => ({ id: "job-1", kind: "text",
 
 /** The loop's config with the hold set as the test needs. */
 export const config = (held, over = {}) => ({ ...loopConfig(),
-  reviewHold: { held }, ...over });
+  stubPool: loopConfig().testStubPool, reviewHold: { held }, ...over });
 
 /** What the fake seat answers per step; `over` replaces a step. */
 export function fakeModel(over = {}, log = []) {
@@ -39,7 +39,7 @@ export const fakeRender = (log = []) => async (c) => {
  * to `draftAsk`, the review answers "nothing to adjust" with a reason
  * per segment, so the loop's final is the draft. */
 export function stepAsk(draftAsk, service = "website") {
-  const ids = loopConfig().stubPool[service].map((s) =>
+  const ids = loopConfig().testStubPool[service].map((s) =>
     `${service}/${s.id}`);
   return async (r) => {
     const step = stepOf(r.system);
