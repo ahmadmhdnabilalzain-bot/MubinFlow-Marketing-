@@ -61,7 +61,7 @@ Ask "which of these packages loses money?" and run all three.
 | Starter, 12 | 420 | 2,100 | 310 | 730 | 0 |
 | Growth, 20 | 960 | 4,800 | 700 | 1,660 | 0 |
 | Bilingual, 20 | 1,350 | 6,750 | 7,100 | 8,450 | 1,700 |
-The Bilingual package is review-heavy: gap AED 1,700 a month, AED 85 a
+The Bilingual package is review-heavy: gap AED 1,700 per period, AED 85 a
 piece. Reply: Starter and Growth hold at their prices; for Bilingual
 ask the Costing Analyst for a new sheet at 14 pieces (a smaller
 package), priced at its own fixed price. No fee for checks, no higher

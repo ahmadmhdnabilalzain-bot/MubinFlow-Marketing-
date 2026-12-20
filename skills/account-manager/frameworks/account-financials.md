@@ -30,7 +30,7 @@ extras above 10 per cent of fee; any invoice over 30 days late
 
 ## Revenue forecast (next three months)
 
-1. List contracted fees by month (retainers, project milestones).
+1. List contracted fees by month (packages, project milestones).
 2. Add change orders signed; add pending ones at a stated probability
    (signed 100 per cent, sent 50, discussed 25) [judgment].
 3. Subtract known cuts: a pause or a scope reduction.
@@ -57,7 +57,7 @@ extras above 10 per cent of fee; any invoice over 30 days late
    needs it; chase these in week one, not at the due date.
 5. Put the due date in the client update; follow the staged chase in
    commercial basics when late.
-5. Retainers in advance on the first working day; milestones tied to an
+5. Packages in advance on the first working day; milestones tied to an
    acceptance, not a date, unless the contract says so [judgment].
 
 ## Media pacing

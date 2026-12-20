@@ -39,7 +39,7 @@ your own. Models and failure modes:
    incremental contribution, expect resistance and offer fewer pieces
    (a new sheet), not a lower price. [judgment]
 6. **Choose the model.** Use the table in [pricing models](
-   ../frameworks/pricing-models.md); default to a retainer with a
+   ../frameworks/pricing-models.md); default to a package with a
    three-period minimum.
 7. **Offer the two social-media packages** at their fixed prices
    (LEDGER 4hi, 4hj): package 1, 16 pieces in the period, AED 5,000; package
@@ -48,7 +48,7 @@ your own. Models and failure modes:
    the owner's. Done when the
    client sees pieces and counts only, never a model, provider or
    tool.
-8. **Set payment terms.** Monthly in advance for retainers; 50% at start
+8. **Set payment terms.** Monthly in advance for packages; 50% at start
    for projects under AED 60,000; milestones above. [judgment]
 9. **Add the change clause.** A new sheet when a rate or the package
    changes, priced at the owner's fixed price and paid in advance. [judgment]

@@ -31,7 +31,7 @@ agencies. Our own fee is not negotiated here (4ch); a client's
 performance-fee request goes to the account manager unchanged
 ([our fee](../SKILL.md#our-fee)).
 
-- [M] The other party's fee model written: retainer, percentage of
+- [M] The other party's fee model written: package, percentage of
   media, project fee, performance fee. A percentage of spend gives
   an incentive to raise spend; pair it with caps and the guardrails
   in this pack. A performance fee names the counted outcome (qualified leads or

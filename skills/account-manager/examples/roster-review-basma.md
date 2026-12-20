@@ -6,7 +6,7 @@ agencies will pitch in eight weeks; by Thursday 2027-09-23 he wants
 20 per cent off the fee from November; 30 per cent of the fee at risk
 against 900 showroom appointments a month; a notice period for the
 client; all intellectual property assigned; a live dashboard plus a
-weekly meeting. We bill AED 48,000 a month, the owner's fixed price, for 170
+weekly meeting. We bill AED 48,000 per period, the owner's fixed price, for 170
 hours; sheet cost AED 9,600. The account is 24 per
 cent of agency revenue. Method: [roster review](../playbooks/roster-review.md).
 

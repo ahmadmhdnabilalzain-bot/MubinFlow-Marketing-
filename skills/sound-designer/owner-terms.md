@@ -51,9 +51,9 @@ invention and is never made.
 
 ## Worked case (invented)
 
-A bakery client asks, mid-month, to stop the audio retainer and have
+A bakery client asks, mid-period, to stop the audio package and have
 the rest refunded. Answer: the line is held (no refund, no prorated
-credit); the month's agreed work is delivered in full; the request is
+credit); the period's agreed work is delivered in full; the request is
 written down as a churn risk and raised in writing with the creative
 director, who passes it to the managing director; the client's words go
 to the account manager. No discount is offered to keep the client;

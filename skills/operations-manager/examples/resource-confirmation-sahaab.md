@@ -43,7 +43,7 @@ a month. Hours per week:
 
 Overrun ratio 1.25, from the last quarter's time entries. Cost to
 serve: AED 14,200 in month 1 and AED 9,800 in month 3, against a
-retainer of AED 18,000 a month: margin 21 per cent in month 1 and 46
+package of AED 18,000 per period: margin 21 per cent in month 1 and 46
 per cent in month 3. Internal only.
 
 ## Tools

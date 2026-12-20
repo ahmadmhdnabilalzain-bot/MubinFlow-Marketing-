@@ -61,7 +61,7 @@ decision; skip the stage and say so. Another: ranking by who shouted.
 
 ## Choosing
 
-- Full model: fits a retainer with a 90-day horizon and a client who
+- Full model: fits a package with a 90-day horizon and a client who
   lets you interview buyers; does not fit a two-week assessment.
 - Compressed model (stages 1, 2, 3, 5): fits assessment-conversion work
   from outside ([assess from outside](../../playbooks/assess-from-outside.md)).

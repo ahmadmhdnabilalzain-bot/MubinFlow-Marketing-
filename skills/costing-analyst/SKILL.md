@@ -100,7 +100,7 @@ Default level 1 until the owner sets a wider one.
 
 ## Task words, then file
 Open the file the words point to, and read it to its end:
-- "relay", "hosting", "monthly fee on a short project", "shared cost",
+- "relay", "hosting", "recurring fee on a short project", "shared cost",
   "weeks not months": [shared and fixed costs](
   frameworks/shared-and-fixed-costs.md)
 - "one number", "all-in", "everything included", "total with ad

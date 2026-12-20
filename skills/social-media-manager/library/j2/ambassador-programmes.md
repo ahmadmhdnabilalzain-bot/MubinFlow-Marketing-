@@ -19,9 +19,9 @@ brand that cannot supply product or time monthly.
    staff and partners. Vet each with the [creator
    scoring](../../frameworks/creator-scoring.md).
 2. **Tiers**: for example 10 to 25 entry members on product and a code; 3 to 5
-   core members on a retainer. State the criteria to rise or fall.
+   core members on a package. State the criteria to rise or fall.
 3. **Reward**: product, a commission on a unique code or link, a fixed
-   retainer, early access, or a mix. Commission needs the referral and
+   package, early access, or a mix. Commission needs the referral and
    affiliate file (ecommerce pack) rules; any payment makes the member an
    advertiser under the permit rules, so check the permit [S111].
 4. **Rhythm**: one brief a month, one live call a quarter, a private channel;
@@ -47,7 +47,7 @@ brand that cannot supply product or time monthly.
   margin on product; not a service with no giftable product.
 - **Commission code** fits trackable online sales; not a showroom sale where
   the code is lost.
-- **Retainer for 3 to 5 core members** fits a brand needing steady content;
+- **Package for 3 to 5 core members** fits a brand needing steady content;
   not one that cannot brief monthly.
 
 State in the brief why the choice fits and why the nearest does not.

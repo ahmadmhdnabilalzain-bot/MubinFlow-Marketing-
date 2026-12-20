@@ -88,7 +88,7 @@ Roadmap item: "Cut the quote form to five fields" for Daleel Home Care.
 Pick the breakdown by what you will control [judgment].
 
 - By deliverable fits work billed per piece (a film, a site). It does
-  not fit a retainer: break that by month and service.
+  not fit a package: break that by month and service.
 - By phase fits a stage-gate project. It does not fit flow work.
 - Stop splitting when a task has one owner, one output and an
   estimate of one to three days.

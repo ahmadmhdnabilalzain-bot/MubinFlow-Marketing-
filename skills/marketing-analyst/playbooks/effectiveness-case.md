@@ -133,7 +133,7 @@ case: 1 to 2 days, mostly step 5 and the client's release.
 - Lift or geo evidence: fits a case where a test ran and met its floor;
   before and after with a control fits a case with a clean comparison
   group; before and after alone is a last resort.
-- Short case (one page): fits a retainer review; the full chain fits an
+- Short case (one page): fits a package review; the full chain fits an
   award, a pitch or a renewal.
 - Brand objectives: need a survey or search-share read over 8 weeks;
   sales objectives can read in 4.

@@ -33,7 +33,7 @@ growth section of [the account plan](../../templates/account-plan.md).
 - Cross-sell: a different service to the same client.
 - Expansion: a new brand, branch or market in the same group
   ([group clients](group-clients.md)).
-- Retainer step-up: scope moves from project to monthly.
+- Package step-up: scope moves from a single job to a package.
 
 ## Rules
 

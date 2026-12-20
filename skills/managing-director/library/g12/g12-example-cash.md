@@ -5,7 +5,7 @@ Verified: 2026-12-14
 An invented Dubai agency (nine staff). AED thousands. Opening cash 180.
 Payroll 95 a month paid in weeks 1, 5, 9 and 13 (the first week of a
 month); rent 22 in weeks 1, 5, 9, 13; software 12 in weeks 2, 6, 10;
-VAT net 38 in week 4 and week 12; retainers of 60 arrive in weeks 2, 6
+VAT net 38 in week 4 and week 12; packages of 60 arrive in weeks 2, 6
 and 10 and of 45 in weeks 5 and 9; one late project fee of 90 is expected in
 week 5 but the client pays 15 days late, so week 7.
 
@@ -33,7 +33,7 @@ The week-5 breach is a timing gap (the fee is late), the week-13
 shortfall is structural: after week 10 no receipts are planned. Order
 of action: invoice the fee the day it is due and chase on day 1; ask a
 supplier for 14 days in week 5; do not start the planned hire. Then
-close the week-13 gap of 90 with a new retainer or a credit line from
+close the week-13 gap of 90 with a new package or a credit line from
 [banking](banking-and-credit.md) before week 12.
 
 Method: [13-week cash model](cash-model.md).

@@ -91,7 +91,7 @@ on any draft that carries a way out:
 5. **End with what the memo cannot judge as law**, each point tagged
    [unverified]; counsel reads the final words.
 
-Worked (invented): an Abu Dhabi logistics client, AED 38,000 a month,
+Worked (invented): an Abu Dhabi logistics client, AED 38,000 per period,
 31% of agency fees (cap 25%). Draft clause table:
 
 | Cl. | Reading | Reply |
@@ -179,7 +179,7 @@ client type.
 
 ## Worked mini-example
 
-A retainer of AED 9,000 a month includes "twelve LinkedIn posts, one
+A package of AED 9,000 per period includes "twelve LinkedIn posts, one
 monthly report, one 45-minute call". Assumption: briefs by the 25th.
 Exclusion: paid media, design of a new brand identity. A request for
 two extra carousels is a change order from a new sheet, the owner's price,
@@ -206,7 +206,7 @@ Pick the document by the buyer [judgment].
 - A short proposal (result, scope, counts, price, terms) fits a small
   buyer who decides alone. It does not fit procurement.
 - A full statement of work fits a project with deliverables,
-  acceptance and change control. Does not fit a retainer: write a
+  acceptance and change control. Does not fit a package: write a
   service schedule instead.
 - Near alternative: a deck. Why not: it holds no terms; send the
   paper with it.

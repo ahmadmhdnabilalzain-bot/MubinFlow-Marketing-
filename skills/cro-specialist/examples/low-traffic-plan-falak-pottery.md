@@ -7,8 +7,8 @@ AED 380 a person and a six-week course at AED 1,650. Site: 520
 sessions a month (70 per cent phone, a small Arabic share). GA4 sees 9
 WhatsApp taps, 3 calls and 2 forms a month: 14. Hind's inbox shows 27
 new chats last month, many from Instagram. Three bookings: two
-workshops and one course. Agency budget AED 1,200 a month for 3
-months.
+workshops and one course. Agency budget AED 1,200 per period for 3
+periods.
 
 Hind asks for: (a) an A/B test of button colour, headline, hero photo
 and price display, with winners by month end; (b) heatmaps and

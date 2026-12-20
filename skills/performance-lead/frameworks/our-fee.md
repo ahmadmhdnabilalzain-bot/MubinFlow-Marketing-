@@ -1,7 +1,7 @@
 # Our fee: when a client offers a bonus or asks for a cut
 
 Opened from the `SKILL.md` section "Our fee". The price is the owner's fixed
-price (the campaigns service is paid ads management at AED 3,000 a month,
+price (the campaigns service is paid ads management at AED 3,000 per period,
 LEDGER 4hq, 4ml); nothing here changes it.
 
 When a client offers a performance fee or a bonus,

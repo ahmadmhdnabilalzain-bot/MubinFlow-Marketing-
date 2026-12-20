@@ -181,7 +181,7 @@ The chance the customer is still active, from the same model, was
   the range from the file above; no model.
 - Retail or food with repeat purchase, 12 months of orders: BG/NBD
   for expected purchases, times margin per order, discounted.
-- Contract clients (retainers, memberships): survival by start
+- Contract clients (packages, memberships): survival by start
   month; LTV is margin times expected months.
 - Always show LTV to CAC as a range; payback in months is the
   figure a client can check against cash.

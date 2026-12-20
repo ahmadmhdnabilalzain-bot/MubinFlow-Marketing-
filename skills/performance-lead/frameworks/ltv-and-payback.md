@@ -150,7 +150,7 @@ diary is full, more spend buys nothing.
 - Retail with repeat: cohort table by month of first order; the median
   cohort sets the base. Does not fit: a shop under a year old (use 90
   days and say so).
-- Subscription or retainer: observed monthly churn, capped life. Near
+- Subscription or package: observed monthly churn, capped life. Near
   alternative: a survival curve when there are 12 months of data.
 - Services with close rate: value of a qualified lead; do not use
   website visitors.

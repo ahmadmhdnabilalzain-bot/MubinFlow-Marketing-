@@ -18,9 +18,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"3db9b52e50",
+   "hash":"f2dcbadff0",
    "tags":[
-   "work","round","terms","client","month","refund","hours","price"
+   "work","round","terms","client","refund","hours","price","starts"
   ],"sections":[
    [1,1,"Owner terms: money, renewal and cancellation"],
    [9,2,"The terms"],
@@ -1533,7 +1533,7 @@
  {"dir":"library/j2","files":[
   {"file":
    "ambassador-programmes.md",
-   "hash":"d1564004cf",
+   "hash":"a0d8a3e09a",
    "tags":[
    "members","product","post","creators","months","brand","code",
    "programme"
@@ -2147,7 +2147,7 @@
   ]},
   {"file":
    "content-system-and-batching.md",
-   "hash":"fe1d57006b",
+   "hash":"9e97a485f9",
    "tags":[
    "month","slots","hours","review","shoot","post","weekly","batch"
   ],"sections":[
@@ -2334,9 +2334,9 @@
   ]},
   {"file":
    "monthly-calendar.md",
-   "hash":"930fa46563",
+   "hash":"07a736a450",
    "tags":[
-   "post","calendar","slot","monthly","weeks","frameworks","package",
+   "post","calendar","slot","weeks","frameworks","monthly","package",
    "done"
   ],"sections":[
    [1,1,"Playbook: build the monthly content calendar"],

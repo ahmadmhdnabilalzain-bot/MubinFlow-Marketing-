@@ -105,7 +105,7 @@ made by the client.
   the fix is on the Tier 1 list, undoable in a minute and logged; if
   any doubt on money, ranking or the checkout path, it is Tier 2.
 - **One-time approval, or a standing mandate**: a mandate for a
-  maintained site with a retainer; a one-time approval for a single
+  maintained site with a package; a one-time approval for a single
   fix on a site with no maintenance agreement. A mandate with no end
   date or no named owner is not a mandate.
 - **Fix the broken link, or leave and report**: repoint when the

@@ -17,7 +17,7 @@ leaves. Three questions set the price:
    owner included, a market salary. Remove one-off items; add back
    owner costs that a buyer would not pay.
 2. Risk: client concentration, key-person dependence, contract terms,
-   share of retainers against projects, staff who could leave.
+   share of packages against projects, staff who could leave.
 3. Growth and fit: what the buyer gains (clients, skills, capacity).
 
 ## Methods
@@ -27,7 +27,7 @@ leaves. Three questions set the price:
   they saw; keep the range and its source in the file [unverified].
 - Discounted cash flow: forecast free cash for 5 years, discount at a
   rate that reflects the risk, add a terminal value. Fits an agency
-  with contracted retainers; for project work it is guesswork.
+  with contracted packages; for project work it is guesswork.
 - Asset or adjusted net worth: a floor for an agency with little
   profit. Why not use it for a healthy one: it ignores clients.
 

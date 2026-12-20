@@ -148,7 +148,7 @@ click and booking rate in weeks 1 and 2).
 
 ## Choosing
 
-- Retainer client with 12 weeks of stable history and a monthly plan.
+- Package client with 12 weeks of stable history and a period plan.
   Fits: the 80 per cent simulated band plus the stress cases. Does not
   fit: a flat percentage (hides the stable account's real narrowness).
   Near alternative: the stress band alone: simple, but too wide to commit

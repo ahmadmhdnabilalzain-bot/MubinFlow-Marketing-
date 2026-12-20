@@ -17,7 +17,7 @@ phases, owners, gates. Under Open items sits the not-doing list:
 |---|---|---|
 | Paid reach, Ramadan weeks 3 and 4 | Sessions full | 1 March 2027 |
 | A second branch campaign | Capacity is one site | 1 June 2027 |
-| Weekend sale offers | Cheapens the monthly fee | 1 April 2027 |
+| Weekend sale offers | Cheapens the package price | 1 April 2027 |
 
 ## The check
 

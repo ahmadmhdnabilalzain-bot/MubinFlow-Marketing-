@@ -81,7 +81,7 @@ like to them at day 90.
   assumed; the client confirms or replaces it on the set-up screen.
 
 ## 5. Budget
-- Media budget per month (AED); agency fee per month (AED). Either may
+- Media budget per month (AED); agency fee per period (AED). Either may
   be assumed, with basis and dated source, and is then provisional.
 - VAT basis of the figures: included | excluded.
 - Who pays the platforms: client card | agency card | invoiced | "Not

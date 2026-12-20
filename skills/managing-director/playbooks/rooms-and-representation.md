@@ -14,7 +14,7 @@ every pack it produces. Method for the talk itself:
 
 ## Who attends
 
-- Pitch or walkthrough, fee above AED 20,000 a month: the Account
+- Pitch or walkthrough, fee above AED 20,000 per period: the Account
   Manager, with the price and legal terms settled by you beforehand.
 - Pitch, smaller fee: the Account Manager; you settle the price
   beforehand.
@@ -106,7 +106,7 @@ their written consent.
 ## Worked example
 
 Tharwa Advisory asks for a proposal walkthrough with Hessa, Arjun and a
-finance director. Fee AED 14,000 a month: the Account Manager attends,
+finance director. Fee AED 14,000 per period: the Account Manager attends,
 the price is settled and on record. Room map: Hessa signs,
 Arjun runs the process, the finance director worries about the 60-day
 cycle. Script leads with their goal of 25 qualified leads a month at

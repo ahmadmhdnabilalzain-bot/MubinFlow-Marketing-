@@ -22,7 +22,7 @@ Operations Manager.
    sector, by outcome, or by method; a position of "full-service
    digital" is no position.
 4. **Build the catalogue.** Three tiers at most: a diagnostic, a core
-   retainer, a growth retainer; add projects only for repeatable work
+   package, a growth package; add projects only for repeatable work
    (website, brand, campaign launch). Done when every item has scope
    counts, a price, hours and an owner.
 5. **Remove.** Drop a service if it fails two of: margin at or above
@@ -48,7 +48,7 @@ Operations Manager.
 
 The catalogue passes when: every price is the owner's fixed price; every
 deliverable is countable; capacity covers twice the current volume of
-the core retainer; and the Account Manager can explain each item to a
+the core package; and the Account Manager can explain each item to a
 client in two sentences.
 
 ## Output

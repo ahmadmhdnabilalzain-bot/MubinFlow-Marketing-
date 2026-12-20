@@ -37,7 +37,7 @@ at the fourth.
   [judgment]; the bias log supplies the real rate
   ([calibration](estimate-calibration.md)).
 - Depart: reset after a model change.
-- Trap: pricing month 6 at month-6 cost for a 6-month package: the
+- Trap: pricing period 6 at period-6 cost for a six-period package: the
   early months cost more. Price the average, or the client pays the
   learning in the first months and the agency loses them.
 

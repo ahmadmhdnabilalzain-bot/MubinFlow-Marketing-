@@ -19,8 +19,8 @@ tender can pass on money and still fail on cash.
 ## Numbers
 
 - Price: a tender has no price in the owner's table, so no price: the
-  owner sets it. The sheet is AED 22,000 a month of cost. For this
-  case the owner set AED 110,000 a month, AED 1,320,000 a
+  owner sets it. The sheet is AED 22,000 per period of cost. For this
+  case the owner set AED 110,000 per period, AED 1,320,000 a
   year, 11.0% of media. The incumbent's 6% is AED 720,000 a year.
 - Margin read: sheet cost AED 264,000 a year. A fee at the rule price
   of AED 1,320,000 leaves 80%. The incumbent's 6% (720,000) is a rival

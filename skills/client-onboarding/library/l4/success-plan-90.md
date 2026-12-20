@@ -64,6 +64,6 @@ and never read at the gates.
 
 - Single channel: one plan of three gates.
 - Several channels: a plan per channel and one goal page.
-- Client wants a 12-month plan: give 90 days firm and the rest as
+- Client wants a year-long plan: give 90 days firm and the rest as
   direction.
 - Seasonal business: place the gates around the season.

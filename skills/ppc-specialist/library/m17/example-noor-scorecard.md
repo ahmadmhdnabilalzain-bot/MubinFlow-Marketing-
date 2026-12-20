@@ -1,7 +1,7 @@
 # Worked example: Noor Interiors, Abu Dhabi (invented)
 
 Noor Interiors is an invented fit-out firm in Abu Dhabi. It pays an
-agency AED 9,000 a month plus AED 18,000 a month of media, and asks
+agency AED 9,000 per period plus AED 18,000 a month of media, and asks
 whether an in-house hire would do better. Ceiling: AED 400 a
 qualified lead. Method: [agency scorecard](agency-scorecard.md).
 

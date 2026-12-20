@@ -12,7 +12,7 @@
 
 Home maintenance in Abu Dhabi and Al Ain. Services: Google Ads, Business Profile
 management, landing pages, WhatsApp lead handling. Start date: 2025-09-01. Term:
-12 months. Fee: AED 14,500 a month. Media budget: AED 18,000 a month. Renewal
+12 months. Fee: AED 14,500 per period. Media budget: AED 18,000 a month. Renewal
 date: 2026-08-31. Team: `account-manager`, `performance-lead`, `web-developer`.
 The client says: "We want the phone to ring and the dispatcher not to drown."
 
@@ -59,7 +59,7 @@ change orders: none.
   4.1 against 4.6 in Abu Dhabi. Goal metric case: rating to 4.4. Contribution:
   Not known: the bookings lift is measured after 60 days, by `marketing-analyst`
   on 2026-07-12. Working: Not known: it follows that measurement. Cost: AED
-  7,500 (AED 2,500 a month for three months). Probability: medium. Raise:
+  7,500 (AED 2,500 per period for three periods). Probability: medium. Raise:
   2026-05-12.
 - Urdu and Hindi page variants. Trigger: three extra requests. Goal metric
   case: bookings from Urdu and Hindi speakers. Contribution: Not known: needs

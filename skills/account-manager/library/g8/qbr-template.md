@@ -42,7 +42,7 @@ no number without a base; the decision list matches the recap sent after.
 
 ## Choosing
 
-- Retainer client, steady quarter: this template as it stands, ten
+- Package client, steady quarter: this template as it stands, ten
   slides. Not a deck of channel screenshots: the client reads the
   decision list and stops.
 - Quarter with a miss: put the miss in "Goals and results" on slide

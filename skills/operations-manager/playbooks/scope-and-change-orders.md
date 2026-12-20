@@ -187,7 +187,7 @@ complete.
 
 Worked example: [Ajman fit-out](../examples/margin-memo-ajman.md).
 
-Worked case (invented agency, fixed fee AED 9,000 a month, 40 hours sold, 3
+Worked case (invented agency, fixed fee AED 9,000 per period, 40 hours sold, 3
 clients over). Client X: 52 hours logged, burn 1.30; 5 of 6 deliverables had 4
 rounds against 1 free revision sold; approvals trail from three reviewers. Memo:
 finding, margin 46 per cent down to 31 per cent (n = 6 deliverables, one month);
@@ -221,7 +221,7 @@ Pick the handling by what the extra work is [judgment].
   price, paid first. Why not the others: Free work sets the price at nothing.
 - **A new direction on approved work**: New sheet and a re-baseline. Why not
   the others: Rework inside the old price spends the buffer.
-- **Repeating over-count**: Re-package the retainer by a new sheet. Why not
+- **Repeating over-count**: Re-price the package on a new sheet. Why not
   the others: Order after order tires the client.
 
 - Hold and release fits work waiting on payment. It does not fit an

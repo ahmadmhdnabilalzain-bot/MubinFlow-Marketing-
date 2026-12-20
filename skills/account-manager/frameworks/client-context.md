@@ -120,7 +120,7 @@ line.
 
 ## Choosing
 
-- Retainer client: the full file, reviewed every quarter.
+- Package client: the full file, reviewed every quarter.
 - One-off order: no file; the order record is enough.
 - Group client: one file per brand plus a group header.
 - Conflict between the file and a new instruction: the newer written

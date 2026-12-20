@@ -190,7 +190,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"3a77b3a15a",
+   "hash":"9b6488f236",
    "tags":[
    "limits","tokens","accounts","cost","pitfalls","service","task","time"
   ],"sections":[
@@ -244,7 +244,7 @@
   ]},
   {"file":
    "review-recommendation.md",
-   "hash":"71217aff5f",
+   "hash":"208d29cc27",
    "tags":[
    "client","plan","change","document","holds","names","signs","access"
   ],"sections":[
@@ -375,9 +375,9 @@
   ]},
   {"file":
    "margin-memo-ajman.md",
-   "hash":"8796572c19",
+   "hash":"329c70bf00",
    "tags":[
-   "line","monthly","orders","reels","memo","price","client","cost"
+   "line","orders","reels","memo","monthly","price","client","cost"
   ],"sections":[
    [1,1,"Worked example: a margin memo with a check row (Ajman f…"],
    [12,2,"The model, by line and by client"],
@@ -389,7 +389,7 @@
   ]},
   {"file":
    "ops-review-rimal.md",
-   "hash":"ed5cfc11ae",
+   "hash":"fbdc425eed",
    "tags":[
    "items","days","review","cent","rework","time","change","agent"
   ],"sections":[
@@ -439,7 +439,7 @@
   ]},
   {"file":
    "resource-confirmation-sahaab.md",
-   "hash":"e635eb796c",
+   "hash":"b759c1da05",
    "tags":[
    "month","client","account-manager","director","project-manager",
    "tools","agent","hours"
@@ -454,9 +454,9 @@
   ]},
   {"file":
    "service-levels-manar.md",
-   "hash":"4cc4333c68",
+   "hash":"1493a70dc5",
    "tags":[
-   "cent","hour","target","tier","credit","days","level","month"
+   "cent","hour","target","tier","credit","days","level","arabic"
   ],"sections":[
    [1,1,"Example: service-level sheet for Manar Utilities Company"],
    [7,2,"Sheet (to the Managing Director to sign; the account ma…"],
@@ -552,7 +552,7 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"6a41c60357",
+   "hash":"45c951f4b5",
    "tags":[
    "margin","hours","client","costing","fees","monthly","cent","delivery"
   ],"sections":[
@@ -564,7 +564,7 @@
    [95,2,"Method, step by step"],
    [125,2,"The forecast"],
    [145,2,"The board page: six numbers"],
-   [155,2,"Worked example (Rimal Roastery content retainer, Novemb…"],
+   [155,2,"Worked example (Rimal Roastery content package, Novembe…"],
    [176,2,"Reconcile a requested margin, and answer for the bank"],
    [202,2,"Checks before praise or alarm"],
    [221,2,"Pricing a remedy clause from the service log"],
@@ -718,7 +718,7 @@
   ]},
   {"file":
    "resource-models.md",
-   "hash":"e6cfda6058",
+   "hash":"303e9d15b9",
    "tags":[
    "agent","hours","costs","review","work","accepted","drafts","item"
   ],"sections":[
@@ -763,7 +763,7 @@
   ]},
   {"file":
    "utilisation-queues.md",
-   "hash":"ec0891b016",
+   "hash":"95f6329483",
    "tags":[
    "hours","cent","work","loaded","planned","queue","capacity","person"
   ],"sections":[
@@ -815,7 +815,7 @@
   ]},
   {"file":
    "month-end-close.md",
-   "hash":"c9a52524ff",
+   "hash":"0cc2807afa",
    "tags":[
    "month","bank","balance","bill","close","working","client","days"
   ],"sections":[
@@ -971,7 +971,7 @@
   ]},
   {"file":
    "l5-example-spc.md",
-   "hash":"80559fec23",
+   "hash":"f393f577a4",
    "tags":[
    "hours","weekly","limit","data","inside","json","promise","baseline"
   ],"sections":[
@@ -979,7 +979,7 @@
   ]},
   {"file":
    "lean-value-stream.md",
-   "hash":"b52fea1134",
+   "hash":"a259dba422",
    "tags":[
    "time","waits","work","item","step","stream","lead","rework"
   ],"sections":[
@@ -1009,7 +1009,7 @@
   ]},
   {"file":
    "service-management.md",
-   "hash":"3111216ee9",
+   "hash":"5366d0d732",
    "tags":[
    "review","requests","error","budget","catalogue","client","clock",
    "incident"
@@ -1178,7 +1178,7 @@
   ]},
   {"file":
    "confirm-resources.md",
-   "hash":"2cfb79ffbb",
+   "hash":"eaf7b77302",
    "tags":[
    "client","date","confirm","manager","start","tool","done","client's"
   ],"sections":[
@@ -1193,7 +1193,7 @@
   ]},
   {"file":
    "cost-control.md",
-   "hash":"1da5e141fb",
+   "hash":"6e93825b64",
    "tags":[
    "client","cost","model","spend","monthly","tool","cent","margin"
   ],"sections":[
@@ -1206,7 +1206,7 @@
   ]},
   {"file":
    "cost-per-piece-and-messages.md",
-   "hash":"70967b7165",
+   "hash":"6ac9bfb2a3",
    "tags":[
    "cost","marketing","message","monthly","rate","service","approved",
    "done"
@@ -1217,7 +1217,7 @@
   ]},
   {"file":
    "hiring-onboarding.md",
-   "hash":"279da91090",
+   "hash":"e3770556df",
    "tags":[
    "access","contracts","days","months","hire","permit","role","work"
   ],"sections":[
@@ -1276,7 +1276,7 @@
   ]},
   {"file":
    "ops-review.md",
-   "hash":"b8721e2c47",
+   "hash":"80bb06e9cc",
    "tags":[
    "metrics","done","line","client","review","changes","frameworks",
    "item"
@@ -1321,7 +1321,7 @@
   ]},
   {"file":
    "reviews-in-the-room.md",
-   "hash":"caf9d56e53",
+   "hash":"a141b06abe",
    "tags":[
    "decision","numbers","cost","reviews","client","first","hours",
    "meeting"
@@ -1338,7 +1338,7 @@
   ]},
   {"file":
    "scope-and-change-orders.md",
-   "hash":"770d5d18d4",
+   "hash":"a62cbb27e0",
    "tags":[
    "hours","change","price","client","work","orders","rounds","cost"
   ],"sections":[
@@ -1501,7 +1501,7 @@
   ]},
   {"file":
    "resource-confirmation.md",
-   "hash":"641d669c26",
+   "hash":"d3ba755337",
    "tags":[
    "date","agents","client","hours","month","person","role","tools"
   ],"sections":[

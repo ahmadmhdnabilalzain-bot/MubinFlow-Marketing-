@@ -308,7 +308,7 @@
  {"dir":"examples","files":[
   {"file":
    "account-plan-daleel.md",
-   "hash":"d20e3c59cd",
+   "hash":"ef9d275a24",
    "tags":[
    "months","target","booked","track","contracts","offer","pages",
    "contact"
@@ -450,7 +450,7 @@
   ]},
   {"file":
    "roster-review-basma.md",
-   "hash":"2850467871",
+   "hash":"fadd2171dd",
    "tags":[
    "price","meeting","fixed","owner's","method","weeks","hours","cent"
   ],"sections":[
@@ -483,7 +483,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "account-financials.md",
-   "hash":"eb3635773e",
+   "hash":"383608c5ac",
    "tags":[
    "hours","order","client","price","sheet","cost","invoice","media"
   ],"sections":[
@@ -501,7 +501,7 @@
   ]},
   {"file":
    "account-health-metrics.md",
-   "hash":"47eb4ac44d",
+   "hash":"d204a5053d",
    "tags":[
    "score","approval","account","client","goal","monthly","work",
    "contacts"
@@ -581,7 +581,7 @@
   ]},
   {"file":
    "client-context.md",
-   "hash":"6ce722a621",
+   "hash":"e6199d3cbf",
    "tags":[
    "client","file","claims","dates","every","agent","fill","account"
   ],"sections":[
@@ -608,7 +608,7 @@
   ]},
   {"file":
    "commercial-basics.md",
-   "hash":"a3c97e99a9",
+   "hash":"6fcb63ed67",
    "tags":[
    "payments","client","date","invoice","report","agency","terms","work"
   ],"sections":[
@@ -692,23 +692,23 @@
   ]},
   {"file":
    "negotiation-scope.md",
-   "hash":"251bb55ef1",
+   "hash":"06f4e53146",
    "tags":[
-   "price","scope","month","client","never","terms","fixed","hours"
+   "price","scope","client","never","terms","fixed","hours","client's"
   ],"sections":[
    [1,1,"Framework: negotiation and scope economics"],
    [3,2,"When to use, and when not"],
    [9,2,"Negotiate on interests, not positions"],
    [28,2,"Trade, never concede"],
    [43,2,"Scope creep economics"],
-   [60,2,"Retainer, project and performance fees"],
-   [69,2,"Performance-fee design"],
-   [98,2,"Another country inside a UAE dispute"],
-   [117,2,"Saying no without damage"],
-   [126,2,"Worked mini-example"],
-   [134,2,"Failure modes"],
-   [141,2,"Choosing"],
-   [155,2,"Traps"]
+   [60,2,"Package, project and performance fees"],
+   [70,2,"Performance-fee design"],
+   [99,2,"Another country inside a UAE dispute"],
+   [118,2,"Saying no without damage"],
+   [127,2,"Worked mini-example"],
+   [136,2,"Failure modes"],
+   [143,2,"Choosing"],
+   [157,2,"Traps"]
   ]},
   {"file":
    "platform-change-history.md",
@@ -935,7 +935,7 @@
   ]},
   {"file":
    "g8-qbr-daleel.md",
-   "hash":"0df2ec746b",
+   "hash":"c003305d39",
    "tags":[
    "bookings","months","score","answered","client","comments","cost",
    "first"
@@ -952,7 +952,7 @@
   ]},
   {"file":
    "g8-renewal-price-rise-tharwa.md",
-   "hash":"8f027d8b1b",
+   "hash":"12705cbd27",
    "tags":[
    "price","march","rate","scope","term","call","moves","offered"
   ],"sections":[
@@ -1051,7 +1051,7 @@
   ]},
   {"file":
    "learning-loop.md",
-   "hash":"7ed86b9973",
+   "hash":"1d2c4911a7",
    "tags":[
    "client","case","actions","meeting","project","account","causes",
    "change"
@@ -1113,18 +1113,18 @@
   ]},
   {"file":
    "price-rise-talk.md",
-   "hash":"c120923144",
+   "hash":"90c0b95f4c",
    "tags":[
    "rates","rise","contract","scope","costs","term","date","hold"
   ],"sections":[
    [1,1,"The price-rise conversation"],
    [10,2,"Method"],
-   [33,2,"Script (fictional Tharwa Advisory, retainer AED 18,000)"],
+   [33,2,"Script (fictional Tharwa Advisory, package AED 18,000)"],
    [40,2,"Choosing"]
   ]},
   {"file":
    "qbr-template.md",
-   "hash":"92140fe146",
+   "hash":"d80fd000cd",
    "tags":[
    "client","quarterly","decision","list","goals","numbered","yyyy-mm-dd",
    "base"
@@ -1135,7 +1135,7 @@
   ]},
   {"file":
    "qbr.md",
-   "hash":"82498080c2",
+   "hash":"06995a5e04",
    "tags":[
    "decision","deck","goals","plan","results","next","numbers",
    "quarterly"
@@ -1162,12 +1162,12 @@
   ]},
   {"file":
    "renewal.md",
-   "hash":"032fbb1fc2",
+   "hash":"59e5d7433e",
    "tags":[
    "renewal","notice","price","term","client","meeting","scope","date"
   ],"sections":[
    [1,1,"Renewal and retention motion"],
-   [10,2,"Renewal calendar (retainers)"],
+   [10,2,"Renewal calendar (packages)"],
    [28,3,"The notice date comes first"],
    [46,3,"What the review proves"],
    [60,3,"Forecasting a renewal"],
@@ -1177,7 +1177,7 @@
   ]},
   {"file":
    "upsell-method.md",
-   "hash":"acd6c916d2",
+   "hash":"f1e7b5bc4c",
    "tags":[
    "client","service","results","account","first","same","expansion",
    "next"
@@ -1364,7 +1364,7 @@
   ]},
   {"file":
    "escalation-talks.md",
-   "hash":"11fbedbfe7",
+   "hash":"a02bb26b77",
    "tags":[
    "client","call","note","first","date","facts","offered","hold"
   ],"sections":[
@@ -1372,23 +1372,23 @@
    [3,2,"Trigger"],
    [10,2,"Inputs"],
    [19,2,"Steps"],
-   [53,2,"Decision points"],
-   [71,2,"First hour of a public error"],
-   [94,2,"A wrong offer posted by our own agent"],
-   [106,2,"A cultural error in a sensitive season"],
-   [117,2,"Clock targets"],
-   [131,2,"Follow-ups on working days"],
-   [140,2,"Prevention list for a money error in a live advert"],
-   [153,2,"Holding lines"],
-   [166,2,"The press rule"],
-   [175,2,"Evidence preservation"],
-   [184,2,"Liability cap and remedies"],
-   [197,2,"Cover when the Managing Director cannot be reached"],
-   [209,2,"Quality gate"],
-   [214,2,"Output"],
-   [218,2,"Failure modes"],
-   [229,2,"Effort"],
-   [233,2,"Choosing"]
+   [54,2,"Decision points"],
+   [72,2,"First hour of a public error"],
+   [95,2,"A wrong offer posted by our own agent"],
+   [107,2,"A cultural error in a sensitive season"],
+   [118,2,"Clock targets"],
+   [132,2,"Follow-ups on working days"],
+   [141,2,"Prevention list for a money error in a live advert"],
+   [154,2,"Holding lines"],
+   [167,2,"The press rule"],
+   [176,2,"Evidence preservation"],
+   [185,2,"Liability cap and remedies"],
+   [198,2,"Cover when the Managing Director cannot be reached"],
+   [210,2,"Quality gate"],
+   [215,2,"Output"],
+   [219,2,"Failure modes"],
+   [230,2,"Effort"],
+   [234,2,"Choosing"]
   ]},
   {"file":
    "feedback-rounds.md",
@@ -1458,7 +1458,7 @@
   ]},
   {"file":
    "offboarding.md",
-   "hash":"e2d32b6907",
+   "hash":"f2b16872ef",
    "tags":[
    "client","date","data","list","close","access","done","account"
   ],"sections":[
@@ -1492,7 +1492,7 @@
   ]},
   {"file":
    "pitch-support.md",
-   "hash":"1d99a98ee0",
+   "hash":"6a82eb533b",
    "tags":[
    "tender","hours","client","proposal","date","managing","buyer",
    "director"
@@ -1573,9 +1573,9 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"bf831533eb",
+   "hash":"9fa537bc77",
    "tags":[
-   "client","tiers","assessments","month","line","planning","done",
+   "client","tiers","assessments","line","month","planning","done",
    "holds"
   ],"sections":[
    [1,1,"Playbook: the agency recommends, after assessing a clie…"],
@@ -1640,7 +1640,7 @@
   ]},
   {"file":
    "scope-change.md",
-   "hash":"b21f4f0282",
+   "hash":"845d8d0f23",
    "tags":[
    "scope","change","price","client","order","date","request","signed"
   ],"sections":[

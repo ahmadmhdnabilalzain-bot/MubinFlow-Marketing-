@@ -99,7 +99,7 @@ export function costFlags(plan) {
   for (let i = 1; i <= c.clientAccounts; i += 1) {
     usd += band(c.workspaceBefore + i);
   }
-  // The price is the owner's fixed AED 800 a month (4ho, 4ml); cost is
+  // The price is the owner's fixed AED 800 per period (4ho, 4ml); cost is
   // only shown, and flagged when it passes half the price.
   const aed = Math.round(usd * 3.6725);
   const sev = aed > 400 ? 'error' : null;
