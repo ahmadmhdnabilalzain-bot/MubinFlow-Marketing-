@@ -38,3 +38,6 @@ export {
   type GuideDraftInput, type GuidePageText,
 } from "./guide-agents";
 export type { RunnerExtra } from "./intake-agents";
+export {
+  runnerSocialAgents, type SeatAnswer, type SocialBrief, type WrittenPiece,
+} from "./social-agents";
