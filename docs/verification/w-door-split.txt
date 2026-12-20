@@ -56,3 +56,18 @@ The result is not decided, so the doors are NOT switched: org/ledger-scope.json
 has "active": false, the ceilings of org/door-size.json are unchanged, and
 audit check 9 informs. After a passing run: node tools/door-split.mjs switch,
 then node tools/build-pool.mjs (the ceilings above are then written).
+
+## s03, run by the lead session (2026-12-20 ~22:05Z)
+Command: node tools/door-ab.mjs run --split --only s03 --out
+lab/private/door-split --budget 3.5. Spend USD 2.80 (judge 1.30).
+Winner: A. Prefix sizes: A 448,381 chars, B 378,080 chars.
+B faults: hooks not in each language; first slot cannot clear the
+48-hour preview; story promised on Instagram only (4ul).
+A faults: a religious greeting without asking first; a tight
+preview window.
+Six-brief total: B won s01, s02, s05; A won s03, s04, s06 (3 of 6).
+Gate faults: A 8, B 0 on the first five, B 3 on s03.
+Decision rule (B needs 4 of 6): not met. active stays false.
+Finding for the pool work: B's losses were rules the split door did
+not carry for social (bilingual hooks, 4ul story sharing). The split
+saves about 16% of prefix size, not enough to take that loss.
