@@ -21,7 +21,8 @@ import { marketingDoneAdjustment } from "./job-launch";
 /** The rounds of change an order includes: two, and no more (LEDGER
  * 4qr). A third is refused as a round; nothing is priced for it
  * (LEDGER 4qq). One place, so the form and the chat share it. */
-export const MARKETING_ADJUSTMENT_ROUNDS = MARKETING_REVISION_ROUNDS;
+export const MARKETING_ADJUSTMENT_ROUNDS: number =
+  MARKETING_REVISION_ROUNDS;
 
 
 const BUILD = MARKETING_ARTIFACTS.find((a) => a.id === "website-build");
