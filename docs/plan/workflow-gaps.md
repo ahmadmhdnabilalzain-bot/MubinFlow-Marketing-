@@ -3,7 +3,7 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 29 open, 77 proven.
+All journeys: 30 open, 76 proven.
 
 ## Website (website): 6 open, 13 proven
 
@@ -220,7 +220,7 @@ All journeys: 29 open, 77 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Social media content (social-content): 7 open, 10 proven
+## Social media content (social-content): 8 open, 9 proven
 
 - **SOC-01** sign-up: proven, unit W-Z3
   - code:
@@ -233,12 +233,14 @@ All journeys: 29 open, 77 proven.
   - test: apps/web/tests/service-chats.test.ts:starts for the service named,
     not only the website
   - live: docs/verification/w-z-journeys.txt
-- **SOC-03** brief: proven, unit w-social-beat
+- **SOC-03** brief: open, unit W-BRIEFING
   - code:
     packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeCh
     at
   - test: tools/w-briefs.test.mjs:brief passes the owner-terms gate
   - live: docs/verification/w-briefs-organic-social.txt
+  - gap: 4uk-4uo: the social order is a form, then an open briefing chat;
+    the old intake run is superseded
 - **SOC-04** read-back and the client's confirm: proven, unit w-j-readback
   - code: packages/worker-service/src/social-order.ts:socialOrderJobs
   - test: packages/worker-service/tests/social-order.test.ts:makes nothing
@@ -646,6 +648,7 @@ All journeys: 29 open, 77 proven.
 - w-intake-chat: 1
 - w-website-flow: 1
 - owner (4ro): 1
+- W-BRIEFING: 1
 - w-social-beat: 1
 - s-support (held 4sm): 1
 - mubinflow.ae site order (brief v7): 1
