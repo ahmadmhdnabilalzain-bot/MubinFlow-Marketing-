@@ -12,7 +12,7 @@ All journeys: 67 open, 39 proven.
   - test: packages/signup/tests/parts.test.ts:finishes only with the proof
     that proved the address
   - live: docs/verification/w-z-journeys.txt
-- **WEB-02** service chat: open, unit w-intake-chat
+- **WEB-02** service chat: open, unit W-C6
   - code:
     packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeCh
     at
@@ -41,7 +41,7 @@ All journeys: 67 open, 39 proven.
   - test: packages/signup/tests/pay-first.test.ts:an event with a wrong
     signature pays nothing
   - live: docs/verification/w-z-journeys.txt
-- **WEB-06** concepts at once after payment: open, unit w-order-wiring
+- **WEB-06** concepts at once after payment: open, unit W-F2
   - code: packages/host-prod/src/signup.ts:signupOf
   - test: packages/host-prod/tests/order-start.test.ts:queues a start unit
     for a paid service order
@@ -113,14 +113,14 @@ All journeys: 67 open, 39 proven.
     price
   - gap: the price table is empty by the owner's rule (4ro): every payment
     waits at "no price" until the owner sets prices
-- **WEB-18** runner wiring in the deployed host: open, unit w-host-deploy
+- **WEB-18** runner wiring in the deployed host: open, unit W-F2
   - code: packages/host-prod/src/runner-wiring.ts:wiringOf
   - test: packages/host-prod/tests/runner-orders.test.ts:is put on the order
     once, however often it is told
   - gap: the paid, jobs, delivery and order-rule steps run only when
     MARKETING_ORDERS_DIR is set and the flow tools load; without it no order
     ticks and no reminder or close runs
-- **WEB-AR** client lines in Arabic: open, unit w-arabic
+- **WEB-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
   - test: tools/arabic-gate.test.mjs:the strings of a messages key
@@ -131,14 +131,14 @@ All journeys: 67 open, 39 proven.
 
 ## Logo, cards, signatures, stamps (logo): 15 open, 2 proven
 
-- **LOGO-01** sign-up: open, unit w-order-pay
+- **LOGO-01** sign-up: open, unit W-C6
   - code:
     packages/contract/src/marketing-intake-chat.ts:MARKETING_SIGNUP_SERVICES
   - test: packages/signup/tests/parts.test.ts:refuses a service the agency
     does not offer
   - gap: sign-up lists only "website"; "logo" is refused as bad-service (its
     intake id is "logo-identity") (journey: first missing step)
-- **LOGO-02** service chat: open, unit w-intake-chat
+- **LOGO-02** service chat: open, unit W-C6
   - code: apps/web/src/app/client/chat/page.tsx:Messages
   - test: apps/web/tests/service-chats.test.ts:lists the five that launch
     together, then those that come later
@@ -163,14 +163,14 @@ All journeys: 67 open, 39 proven.
     signature pays nothing
   - gap: payment works for a signed-up order; a logo order cannot be signed
     up, and no price exists for "logo" in the price table
-- **LOGO-06** concepts at once after payment: open, unit unowned
+- **LOGO-06** concepts at once after payment: open, unit W-N2
   - code: org/logo-package.json:steps
   - test: packages/signup/tests/parts.test.ts:refuses a service the agency
     does not offer
   - gap: no order machine exists for the logo service: nothing takes a paid
     order to a first set of concepts org/logo-package.json lists steps (logo,
     business-cards, signature, stamp) with no code that runs them as an order
-- **LOGO-07** the 5-minute pick lock: open, unit unowned
+- **LOGO-07** the 5-minute pick lock: open, unit W-N2
   - code: tools/lib/pick-lock.mjs:takeLockedPick
   - test: tools/pick-lock.test.mjs:the order waits for the lock; then the
     pick joins it
@@ -186,22 +186,22 @@ All journeys: 67 open, 39 proven.
     reasons, then approves
   - gap: held (4sm): no logo step asks the senior seat; the approval matrix
     names the seat, nothing calls it for a logo
-- **LOGO-10** previews by email: open, unit unowned
+- **LOGO-10** previews by email: open, unit W-N2
   - code: packages/worker-service/src/client-messages.ts:queueClientMessage
   - test: packages/signup/tests/parts.test.ts:finishes only with the proof
     that proved the address
   - gap: no step mails logo concepts or card drafts with a preview link
-- **LOGO-11** 48 h reminder and auto-approval: open, unit unowned
+- **LOGO-11** 48 h reminder and auto-approval: open, unit W-N2
   - code: packages/worker-service/src/social-order-rules.ts:silenceApproves
   - test: packages/signup/tests/parts.test.ts:finishes only with the proof
     that proved the address
   - gap: no logo piece waits for approval in any machine
-- **LOGO-12** one free revision: open, unit unowned
+- **LOGO-12** one free revision: open, unit W-N2
   - code: packages/engine/src/marketing/revisions.ts:decideRevision
   - test: packages/engine/tests/marketing/revisions.test.ts:4ry: one free
     revision per piece
   - gap: the rule exists for pieces; no logo step applies it
-- **LOGO-13** delivery and the zip with guides: open, unit unowned
+- **LOGO-13** delivery and the zip with guides: open, unit W-N2
   - code: packages/business-kit/src/index.ts:writeBusinessKit
   - test: packages/business-kit/tests/kit-writers.test.ts:
   - gap: the kit builder writes cards and signatures, but nothing zips them
@@ -225,7 +225,7 @@ All journeys: 67 open, 39 proven.
   - test: packages/site-deploy/tests/order-rules.test.ts:files a system
     close record, no refund, one closing email
   - gap: the scheduler reads website order files only
-- **LOGO-AR** client lines in Arabic: open, unit w-arabic
+- **LOGO-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
   - test: tools/arabic-gate.test.mjs:the strings of a messages key
@@ -236,7 +236,7 @@ All journeys: 67 open, 39 proven.
 
 ## Social media content (social-content): 9 open, 8 proven
 
-- **SOC-01** sign-up: open, unit w-order-pay
+- **SOC-01** sign-up: open, unit W-C6
   - code:
     packages/contract/src/marketing-intake-chat.ts:MARKETING_SIGNUP_SERVICES
   - test: packages/signup/tests/parts.test.ts:refuses a service the agency
@@ -244,7 +244,7 @@ All journeys: 67 open, 39 proven.
   - gap: sign-up lists only "website"; "social-content" is refused as
     bad-service, so a client cannot start this order (journey: first missing
     step)
-- **SOC-02** service chat: open, unit w-intake-chat
+- **SOC-02** service chat: open, unit W-C6
   - code: apps/web/src/app/client/chat/page.tsx:Messages
   - test: apps/web/tests/service-chats.test.ts:lists the five that launch
     together, then those that come later
@@ -272,7 +272,7 @@ All journeys: 67 open, 39 proven.
   - code: packages/worker-service/src/social-order.ts:makeFirstSet
   - test: packages/worker-service/tests/social-order.test.ts:
   - live: docs/verification/w-z-journeys.txt
-- **SOC-07** order machine runs in production: open, unit w-order-wiring
+- **SOC-07** order machine runs in production: open, unit W-F2
   - code: packages/host-prod/src/service-host.ts:serviceJobs
   - test: packages/worker-service/tests/social-order.test.ts:
   - gap: serviceJobs gives the clock no socialOrders port: SocialOrderPorts
@@ -330,7 +330,7 @@ All journeys: 67 open, 39 proven.
   - gap: social-order waits on the client with one message; the daily
     reminder and the 30-day close are the scheduler's, which does not read
     social orders, so a silent client is never closed
-- **SOC-AR** client lines in Arabic: open, unit w-arabic
+- **SOC-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
   - test: tools/arabic-gate.test.mjs:the strings of a messages key
@@ -341,14 +341,14 @@ All journeys: 67 open, 39 proven.
 
 ## SEO, GEO and related services (seo-geo): 12 open, 6 proven
 
-- **SEO-01** sign-up: open, unit w-order-pay
+- **SEO-01** sign-up: open, unit W-C6
   - code:
     packages/contract/src/marketing-intake-chat.ts:MARKETING_SIGNUP_SERVICES
   - test: packages/signup/tests/parts.test.ts:refuses a service the agency
     does not offer
   - gap: sign-up lists only "website"; "seo-geo" is refused as bad-service
     (its intake id is "search-optimisation") (journey: first missing step)
-- **SEO-02** service chat: open, unit w-intake-chat
+- **SEO-02** service chat: open, unit W-C6
   - code: apps/web/src/app/client/chat/page.tsx:Messages
   - test: apps/web/tests/service-chats.test.ts:lists the five that launch
     together, then those that come later
@@ -376,7 +376,7 @@ All journeys: 67 open, 39 proven.
   - test: packages/worker-service/tests/search-order.test.ts:runs from
     payment to the hand-over with no one else
   - live: docs/verification/w-z-journeys.txt
-- **SEO-07** order machine runs in production: open, unit w-order-wiring
+- **SEO-07** order machine runs in production: open, unit W-F2
   - code: packages/worker-service/src/jobs-table.ts:JOBS
   - test: packages/worker-service/tests/search-order.test.ts:
   - gap: the search order machine is pure: it has no entry in the jobs table
@@ -442,7 +442,7 @@ All journeys: 67 open, 39 proven.
   - test: packages/worker-service/tests/search-order.test.ts:runs the
     monthly report only when it was sold
   - live: docs/verification/w-z-journeys.txt
-- **SEO-AR** client lines in Arabic: open, unit w-arabic
+- **SEO-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
   - test: tools/arabic-gate.test.mjs:the strings of a messages key
@@ -453,14 +453,14 @@ All journeys: 67 open, 39 proven.
 
 ## Social scheduling and campaigns (social-campaigns): 14 open, 2 proven
 
-- **CAM-01** sign-up: open, unit w-order-pay
+- **CAM-01** sign-up: open, unit W-C6
   - code:
     packages/contract/src/marketing-intake-chat.ts:MARKETING_SIGNUP_SERVICES
   - test: packages/signup/tests/parts.test.ts:refuses a service the agency
     does not offer
   - gap: sign-up lists only "website"; "social-campaigns" is refused as
     bad-service (its intake id is "paid-social") (journey: first missing step)
-- **CAM-02** service chat: open, unit w-intake-chat
+- **CAM-02** service chat: open, unit W-C6
   - code: apps/web/src/app/client/chat/page.tsx:Messages
   - test: apps/web/tests/service-chats.test.ts:lists the five that launch
     together, then those that come later
@@ -483,13 +483,13 @@ All journeys: 67 open, 39 proven.
   - test: packages/signup/tests/pay-first.test.ts:an event with a wrong
     signature pays nothing
   - gap: no price exists for the service and it cannot be signed up
-- **CAM-06** plan and calendar at once after payment: open, unit unowned
+- **CAM-06** plan and calendar at once after payment: open, unit W-J2
   - code: packages/package-plan/src/plan.ts:planPackage
   - test: packages/signup/tests/parts.test.ts:refuses a service the agency
     does not offer
   - gap: no order machine exists for scheduling and campaign management:
     nothing takes a paid order to a calendar and previews
-- **CAM-08** making: campaign build and posts: open, unit unowned
+- **CAM-08** making: campaign build and posts: open, unit W-J2
   - code:
     packages/marketing/src/marketing/services/worker-campaign.ts:MARKETING_PLA
     TFORM_ID
@@ -497,23 +497,23 @@ All journeys: 67 open, 39 proven.
     does not offer
   - gap: platform campaign code exists (create, pause, budget cap) but no
     order step calls it for a client's paid order
-- **CAM-09** senior approval: open, unit w-senior-bar
+- **CAM-09** senior approval: open, unit W-J2
   - code: tools/lib/approval-run.mjs:approve
   - test: tools/approval-run.test.mjs:4rd: a seat sends it back with
     reasons, then approves
   - gap: held (4sm): no campaign step asks the senior seat
-- **CAM-10** previews by email: open, unit unowned
+- **CAM-10** previews by email: open, unit W-J2
   - code: packages/worker-service/src/client-messages.ts:queueClientMessage
   - test: packages/signup/tests/parts.test.ts:finishes only with the proof
     that proved the address
   - gap: no step mails the calendar or a post with a preview link
-- **CAM-11** 48 h reminder and auto-approval: open, unit unowned
+- **CAM-11** 48 h reminder and auto-approval: open, unit W-J2
   - code: packages/worker-service/src/silence.ts:approveBySilence
   - test: packages/worker-service/tests/silence.test.ts:4ry: one piece: mail
     at once, reminder at 24 h, approval after 48
   - gap: the silence rule works on pieces in the store; no campaign order
     puts its pieces there
-- **CAM-12** one free revision: open, unit unowned
+- **CAM-12** one free revision: open, unit W-J2
   - code: packages/engine/src/marketing/revisions.ts:decideRevision
   - test: packages/engine/tests/marketing/revisions.test.ts:4ry: one free
     revision per piece
@@ -541,7 +541,7 @@ All journeys: 67 open, 39 proven.
   - test: packages/site-deploy/tests/order-rules.test.ts:files a system
     close record, no refund, one closing email
   - gap: the scheduler reads website order files only
-- **CAM-AR** client lines in Arabic: open, unit w-arabic
+- **CAM-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
   - test: tools/arabic-gate.test.mjs:the strings of a messages key
@@ -585,7 +585,7 @@ All journeys: 67 open, 39 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - gap: held (4sm): the drafter is a model call; its answers are stood in
-- **SUP-AR** client lines in Arabic: open, unit w-arabic
+- **SUP-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
   - test: tools/arabic-gate.test.mjs:the strings of a messages key
@@ -676,18 +676,20 @@ All journeys: 67 open, 39 proven.
 
 ## Open rows by owning unit
 
-- unowned: 13
 - w-site-mubinflow: 12
-- w-intake-chat: 6
-- w-arabic: 6
-- w-order-pay: 6
-- w-senior-bar: 5
+- W-C6: 9
+- W-M2: 6
+- W-N2: 6
+- W-J2: 6
 - w-seo-beat: 5
-- w-order-wiring: 3
+- W-F2: 4
+- w-senior-bar: 4
 - w-social-beat: 2
+- w-order-pay: 2
+- unowned: 2
+- w-intake-chat: 1
 - w-website-flow: 1
 - owner (4ro): 1
-- w-host-deploy: 1
 - w-card-redesign: 1
 - w-j-readback: 1
 - w-s-support: 1
