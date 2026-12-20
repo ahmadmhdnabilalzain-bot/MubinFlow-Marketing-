@@ -67,7 +67,7 @@ apply the tasks.
 3. **Delegate.** Every task goes to a worker: a sub-session running
    Sonnet 5.5 (a full session for a real unit of work, an in-session
    subagent for a small one), as many at once as the work needs
-   (`LEDGER.md` 4bd), up to 20 (4uz). No sub-session runs Opus: every
+   (`LEDGER.md` 4bd), up to 30 (4vd). No sub-session runs Opus: every
    worker, writer and candidate is Sonnet or Haiku; only the lead runs
    Opus (4ge). Never the fast mode.
    Prove the path with one unit before fanning out the rest.
@@ -81,6 +81,9 @@ apply the tasks.
    check.
 6. **Review.** A worker's "done" is a claim. A unit is accepted when
    you have read it, re-run its checks yourself and seen them pass.
+   Each code unit also gets an independent review worker
+   (`docs/briefs/w-review.md`, 4vd); it is done when the review's
+   findings are fixed.
 7. **Integrate.** Merge accepted worker branches into your own branch:
    it is the integration branch. Open a pull request to `main` and
    merge it once your own checks and the pull request's check pass

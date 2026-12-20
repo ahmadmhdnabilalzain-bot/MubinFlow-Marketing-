@@ -1,0 +1,12 @@
+[
+  {
+    "id": "4vd",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-4up.test.mjs",
+      "CLAUDE.md"
+    ],
+    "fix": "Replaces 4uz: up to 30 workers; each code unit gets a review"
+  }
+]
