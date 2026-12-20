@@ -24,7 +24,8 @@
       "bad-email": "Please write an e-mail address.",
       "unknown-person": "That address is not on an account.",
       "code-failed": "The code could not be sent. Please try again.",
-      "bad-code": "That code is not right or has run out. Ask for a new one."
+      "bad-code": "That code is not right or has run out. Ask for a new one.",
+      "too-many": "Too many tries. Please wait a few minutes and try again."
     },
     "notConnected": "Sign-in is not yet connected. Please come back soon.",
     "emailTitle": "Sign in by e-mail",
