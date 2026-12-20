@@ -702,8 +702,8 @@
    "bytes": 6911623
   },
   "social-content/craft": {
-   "files": 1992,
-   "bytes": 12904308
+   "files": 1991,
+   "bytes": 12901012
   },
   "seo-geo/craft": {
    "files": 1166,
@@ -726,8 +726,8 @@
    "bytes": 212805
   },
   "social-content/order-steps": {
-   "files": 46,
-   "bytes": 302662
+   "files": 47,
+   "bytes": 305958
   },
   "seo-geo/order-steps": {
    "files": 20,
@@ -735,7 +735,7 @@
   },
   "social-campaigns/order-steps": {
    "files": 43,
-   "bytes": 282180
+   "bytes": 268335
   },
   "ugc-photo-video/order-steps": {
    "files": 35,
@@ -39530,7 +39530,7 @@
       "Playbook: direct messages: care and selling in...",
       "A new DM, a private reply to a comment, a Whats...",
       "964502dd639943ef",
-      "craft",
+      "order-steps",
       3296
      ],
      "instagram-account-stages.md": [
