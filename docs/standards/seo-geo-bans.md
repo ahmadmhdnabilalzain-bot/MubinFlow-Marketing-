@@ -301,17 +301,19 @@ instruction.
    2 MB (judge floor); field data is a named gap until a real-user
    source exists.
 9. The stricter rule wins where two overlap (4se).
-10. llms.txt and llms-full.txt are made for every site and dated
-   (items 4 to 6); content is chunked into self-contained passages
-   (item 23); every FAQ carries FAQPage JSON-LD (items 33, 48). Where
-   a pack says otherwise, this list wins (4tc).
-11. Titles are 55 to 60 characters and meta descriptions 150 to 155
-   (item 87); pixel width is a second check only.
-12. Photos: a real team photo (item 96) is a photo the client
-   supplied; we make no portrait of a real person (4sg, 4tc).
-13. Hosting: we give guidance and a zip only (4qt, 4rz, 4rx); we never
-   take, store or use a client password and never edit DNS.
 
+## Further rulings (LEDGER 4tc)
+
+- llms.txt and llms-full.txt are made for every site and dated (items 4 to
+  6); content is chunked into self-contained passages (item 23); every FAQ
+  carries FAQPage JSON-LD (items 33, 48). Where a pack says otherwise,
+  this list wins.
+- Titles are 55 to 60 characters and meta descriptions 150 to 155
+  (item 87); pixel width is a second check only.
+- A real team photo (item 96) is a photo the client supplied; we make no
+  portrait of a real person (4sg).
+- Hosting: we give guidance and a zip only (4qt, 4rz, 4rx); we never take,
+  store or use a client password and never edit DNS.
 
 ## How each item is held
 
