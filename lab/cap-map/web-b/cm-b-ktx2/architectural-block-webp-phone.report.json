@@ -1,0 +1,51 @@
+{
+  "name": "architectural-block-webp-phone",
+  "tier": "phone",
+  "measure": {
+    "triangles": 156,
+    "drawCalls": 3,
+    "textureBytes": 5592405,
+    "fileBytes": 374916
+  },
+  "lines": [
+    {
+      "key": "triangles",
+      "used": 156,
+      "limit": 50000,
+      "ok": true
+    },
+    {
+      "key": "drawCalls",
+      "used": 3,
+      "limit": 30,
+      "ok": true
+    },
+    {
+      "key": "textureBytes",
+      "used": 5592405,
+      "limit": 25165824,
+      "ok": true
+    },
+    {
+      "key": "fileBytes",
+      "used": 374916,
+      "limit": 1258291.2,
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "steps": [
+    "dedup, instance repeats, prune, weld",
+    "textures: webp, at most 1024px",
+    "geometry: meshopt"
+  ],
+  "licences": [
+    {
+      "source": "procedural",
+      "id": "made-in-code",
+      "licence": "MIT",
+      "url": "https://github.com/mrdoob/three.js",
+      "file": "(generated)"
+    }
+  ]
+}

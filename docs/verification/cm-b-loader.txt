@@ -1,0 +1,59 @@
+cm-b-loader: an intro wait with real progress (closes L13)
+Run: 20 December 2026, headless Chromium, the real mountLoader through
+our own bundle, a local server, network throttled by the browser's own
+network emulation (latency 40 ms). No model step, no fal call: spend
+USD 0.00 (no spend lines to file).
+
+Code: packages/site-runtime/src/web-b/loader/{index,progress,shell}.ts
+Tests: tests/web-b-loader.test.ts (15, node), tests/web-b-loader.
+browser.test.ts (8, Chromium; page script tests/web-b-loader-entry.ts).
+Proof script: packages/site-runtime/scripts/proof-web-b-loader.ts.
+Outputs: lab/cap-map/web-b/cm-b-loader/ (numbers.json, strip-en.png,
+strip-ar.png: made files, not judged).
+
+Before: both test files fail on the base (module ../src/web-b/loader
+not found, 0 tests ran). After: 15 of 15 and 8 of 8 pass; whole package
+24 files, 275 tests pass; tsc --noEmit passes (both configs).
+
+Manifest: three made binary files of 600000, 900000 and 900000 bytes
+(2 400 000 in all), read through fetch at low priority, four at a time.
+The share is bytes received over bytes in the manifest; a clock only
+ends the wait. It never goes backward (a longer length from the server
+holds the share, it does not lower it).
+
+1. 600 KB per second (complete before the cap):
+   ended complete at 3972 ms, loaded 2 400 000 of 2 400 000, share 1.
+   sample (t ms, bytes, share): 64, 1500, 0.0006 | 1036, 600204, 0.2501
+   | 2678, 1610860, 0.6712 | 3164, 1906500, 0.7944 | 3652, 2206428,
+   0.9193 | 3972, 2400000, 1.0000. Every sample equals bytes over
+   total, to five decimals; the series is non-decreasing; more than five
+   samples sit strictly between 0 and 1. The strip was gone 400 ms later.
+2. 250 KB per second (the hard cap):
+   ended capped at 6001 ms with share 0.6339 (not forced to one). The
+   headline sat under the pointer while it waited (the strip is a
+   foot-of-screen bar, not a full-screen cover). Samples rose steadily:
+   1761 ms 0.1818 | 3683 ms 0.3868 | 5066 ms 0.5334 | 5909 ms 0.6245.
+3. Skip: clicked at 800 ms on the slow line; ended skipped at 899 ms,
+   share 0.0893, strip removed.
+4. Arabic (lang ar, dir rtl): the bar is anchored at the right edge and
+   fills toward the left (right gap 0 px, left gap 935 px at that
+   moment); the skip button sits at the start side; label and button
+   are Arabic ("جارٍ التحميل", "تخطّي").
+5. Reduced motion: form still; fill transition 0 s; aria-valuenow set
+   from the bytes (17 at the read). Phone: form phone. A visit already
+   seen in the session: form off, nothing mounted, 0 bytes fetched.
+6. Largest paint, three runs each at 600 KB per second, headline
+   element in every run: without loader 68, 72, 88 ms (median 72);
+   with loader 68, 64, 64 ms (median 64). The fetch waits for two
+   frames after mount and runs at low priority; the budget asserted is
+   median with the loader no more than 100 ms later, and under 2500 ms.
+
+Method note: the session flag is sessionStorage (this tab only, no
+persistent storage, so no consent entry). The strip never covers the
+content, which is in the HTML from the first byte; it is not a curtain
+(rule 117 of the UI bans) and the repository's no-preloader test still
+passes (the unit is named loader, exports no curtain).
+
+Rows closed: L13 (named for the lead to close; no row file edited).
+Left open: nothing in scope. Not tested: a real phone line; LCP was
+measured in software-GL Chromium on loopback with emulated bandwidth.

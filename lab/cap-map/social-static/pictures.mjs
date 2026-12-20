@@ -7,14 +7,16 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const out = path.join(root, "lab/cap-map/social-static/out/pictures");
 fs.mkdirSync(out, { recursive: true });
-const { writeCap, withUsage, gatedHttp } =
+const { writeCap, withUsage, gatedHttp, jobDir: jobDirOf } =
   await import(`${root}tools/lib/usage.mjs`);
 const m = await import(`${root}packages/media-gen/src/index.ts`);
 const { motionNoteCheck } =
   await import(`${root}packages/host-prod/src/note-source.ts`);
 const check = await motionNoteCheck()("agency");
-const job = "INT-cap-map-social-static";
-writeCap(out, 2);
+const job = process.env.MF_USAGE_JOB ?? "INT-cap-map-social-static";
+// the plan call that wrote the prompts (tools/fal-proof.mjs sets it)
+const planId = process.env.MF_PLAN_ID;
+writeCap(jobDirOf(process.env.MF_JOBS_ROOT, job) ?? out, 2);
 const shots = [
   ["still-life", "Overhead still life of Emirati luqaimat dumplings with "
     + "date syrup on a terracotta plate, warm morning light, "
@@ -36,8 +38,8 @@ for (const [name, prompt] of shots) {
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
   try {
     const got = await withUsage({ job, step: `cap-${name}`,
-      role: "media-generation", planId: `cap-${name}` },
-    () => m.runFalOp({ ...c, planId: `cap-${name}` }, op));
+      role: "media-generation", planId },
+    () => m.runFalOp({ ...c, planId }, op));
     if (got.ok === false) { log.push(`${name}: ${got.message}`); continue; }
     fs.writeFileSync(path.join(out, `${name}.png`),
       Buffer.from(got.files[0]));

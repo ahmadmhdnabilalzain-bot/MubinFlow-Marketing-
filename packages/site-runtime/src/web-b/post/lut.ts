@@ -42,6 +42,8 @@ export function parseCube(text: string): Lut3D {
     else if (/^[A-Z_]+\d*$/.test(key) && !NUM.test(key)) continue;
     else rows.push(triple([key, ...rest], "a table entry"));
   }
+  if (!min.every((lo, k) => max[k]! > lo))
+    throw new Error("cube: DOMAIN_MAX must be above DOMAIN_MIN");
   if (!Number.isInteger(size) || size < LUT_MIN || size > LUT_MAX)
     throw new Error(`cube: table size (LUT_3D_SIZE) must be ` +
       `${LUT_MIN} to ${LUT_MAX}`);
@@ -87,7 +89,8 @@ export function sampleLut(l: Lut3D, r: number, g: number, b: number): Rgb {
 }
 
 // A smaller table of the same grade, for a phone. A table already at
-// or under the cap comes back as it is.
+// or under the cap comes back as it is. The domain stays: the shader
+// scales a colour into it before the lookup.
 export function capLut(l: Lut3D, cap: number): Lut3D {
   if (l.size <= cap) return l;
   const out = identityLut(cap);
@@ -99,7 +102,7 @@ export function capLut(l: Lut3D, cap: number): Lut3D {
         at(2, b / (cap - 1)));
       out.data.set(v, i); i += 3;
     }
-  return { ...out, title: l.title, min: [0, 0, 0], max: [1, 1, 1] };
+  return { ...out, title: l.title, min: [...l.min], max: [...l.max] };
 }
 
 // Half-float RGBA keeps linear filtering working without extensions.

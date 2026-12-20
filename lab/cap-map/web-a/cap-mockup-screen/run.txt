@@ -1,0 +1,21 @@
+cap-mockup-screen: live proof (T11)
+run 2026-12-20T22:36:22.707Z
+Tool: packages/mockup-screen (screenClip), headless Chromium with software WebGL, real ffmpeg and ffprobe.
+Spend: USD 0 (no model, picture or voice call).
+Recording: tools/capture.mjs of our own sample page, phone view, 390x844, 267 KB, sha256 b3d91636460e
+Files and stills: lab/cap-map/web-a/cap-mockup-screen/
+
+## phone: device, pose hero, motion orbit, fit top, end hold
+file lab/cap-map/web-a/cap-mockup-screen/orders/sample-souq-roast-2026-12-20-1a1/mockups/phone-orbit.mp4 (761 KB, sha256 035d943c1741)
+probe 1080x1920, 30 fps, 5.00 s, h264, audio false, 150 frames from 110 recording frames; made in 28 s
+stills at 0.4, 2.5, 4.6 s differ: true (246fc590ed80 710fec26a752 281c277082c1)
+
+## hand: hand, pose held, motion drift, fit top, end hold
+file lab/cap-map/web-a/cap-mockup-screen/orders/sample-souq-roast-2026-12-20-1a1/mockups/hand-drift.mp4 (144 KB, sha256 a7059d37e773)
+probe 540x960, 30 fps, 5.00 s, h264, audio false, 150 frames from 110 recording frames; made in 11 s
+stills at 0.4, 2.5, 4.6 s differ: true (1485964841c7 8003a3e51ff6 5a5894f537b7)
+
+## laptop: laptop, pose hero, motion push-in, fit contain, end loop
+file lab/cap-map/web-a/cap-mockup-screen/orders/sample-souq-roast-2026-12-20-1a1/mockups/laptop-push.mp4 (129 KB, sha256 f852a14cf4ee)
+probe 960x540, 30 fps, 5.00 s, h264, audio false, 150 frames from 110 recording frames; made in 13 s
+stills at 0.4, 2.5, 4.6 s differ: true (61600b0bb5e1 83d8e62e7b6f ad78bf9e5321)

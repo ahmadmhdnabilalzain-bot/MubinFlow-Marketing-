@@ -11,6 +11,8 @@ export interface TurntableOptions {
   glbUrl: string;
   maxBytes?: number;       // default 1.5 MB, see budgetFor()
   dracoPath?: string;      // folder holding the Draco decoder files
+  basisPath?: string;      // folder holding the KTX2 transcoder files
+  fallbackUrl?: string;    // plain-texture copy, used without KTX2 formats
   spinSeconds?: number;    // one full turn, default 24
 }
 export const BUDGET = { full: 1_500_000, phone: 800_000 };
@@ -27,21 +29,15 @@ export const build: Builder<TurntableOptions> = async (ctx, o) => {
   const { THREE, renderer } = ctx;
   const max = o.maxBytes ??
     (ctx.form === "phone" ? BUDGET.phone : BUDGET.full);
-  if (!withinBudget(await sizeOf(o.glbUrl), max)) {
+  const { loadModel, chooseSource, gpuFormats } = await import(
+    "../web-b/ktx2/loader");
+  const pick = chooseSource(o.glbUrl, o.fallbackUrl,
+    gpuFormats((n) => renderer.extensions.has(n)));
+  if (!withinBudget(await sizeOf(pick.url), max)) {
     throw new Error(`model over ${max} bytes`);
   }
-  const { GLTFLoader } = await import(
-    "three/examples/jsm/loaders/GLTFLoader.js");
-  const loader = new GLTFLoader();
-  if (o.dracoPath) {
-    const { DRACOLoader } = await import(
-      "three/examples/jsm/loaders/DRACOLoader.js");
-    loader.setDRACOLoader(new DRACOLoader().setDecoderPath(o.dracoPath));
-  }
-  const { MeshoptDecoder } = await import(
-    "three/examples/jsm/libs/meshopt_decoder.module.js");
-  loader.setMeshoptDecoder(MeshoptDecoder);
-  const gltf = await loader.loadAsync(o.glbUrl);
+  const model = await loadModel(renderer, o.glbUrl, o);
+  const gltf = model.gltf;
   const scene = new THREE.Scene();
   const rig = new THREE.Group();
   rig.add(gltf.scene);
@@ -66,7 +62,7 @@ export const build: Builder<TurntableOptions> = async (ctx, o) => {
       renderer.render(scene, camera);
     },
     resize: fit,
-    dispose: () => disposeTree(scene),
+    dispose: () => { model.dispose(); disposeTree(scene); },
   };
 };
 

@@ -1,0 +1,165 @@
+{
+  "title": "Bar race proof en",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 150
+  },
+  "safe": {
+    "top": 269,
+    "bottom": 672,
+    "left": 65,
+    "right": 65
+  },
+  "fonts": [
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 400,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSans-Regular.woff2"
+    },
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 700,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSans-Bold.woff2"
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 400,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSansArabic-Regular.woff2",
+      "scale": 1.17
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 700,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSansArabic-Bold.woff2",
+      "scale": 1.17
+    }
+  ],
+  "sources": [
+    {
+      "id": "scene",
+      "kind": "photograph",
+      "path": "../../../../packages/studio/assets/media/skyline.jpg"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "under",
+      "clips": [
+        {
+          "id": "under",
+          "component": "picture",
+          "from": 0,
+          "to": 149,
+          "layer": 0,
+          "props": {
+            "source": "scene",
+            "push": 1.04
+          }
+        }
+      ]
+    },
+    {
+      "id": "race",
+      "clips": [
+        {
+          "id": "race",
+          "component": "data-bar-race",
+          "from": 0,
+          "to": 149,
+          "layer": 5,
+          "props": {
+            "values": "40, 60, 33, 63, 31, 52, 37, 20, 63, 31; 52, 54, 46, 62, 38, 51, 47, 35, 56, 42; 64, 55, 52, 54, 52, 57, 50, 50, 56, 46; 69, 49, 65, 53, 59, 63, 60, 58, 49, 57; 81, 50, 71, 52, 73, 62, 63, 73, 49, 61; 86, 51, 84, 44, 80, 68, 73, 81, 49, 72; 98, 45, 90, 43, 94, 67, 83, 96, 42, 76; 103, 46, 103, 35, 108, 73, 86, 104, 42, 87",
+            "labels": [
+              {
+                "text": "Marina Cafe",
+                "lang": "en"
+              },
+              {
+                "text": "Souk Foods",
+                "lang": "en"
+              },
+              {
+                "text": "Gulf Fit",
+                "lang": "en"
+              },
+              {
+                "text": "Palm Bakery",
+                "lang": "en"
+              },
+              {
+                "text": "Desert Tea",
+                "lang": "en"
+              },
+              {
+                "text": "Creek Books",
+                "lang": "en"
+              },
+              {
+                "text": "Oasis Spa",
+                "lang": "en"
+              },
+              {
+                "text": "Falcon Cars",
+                "lang": "en"
+              },
+              {
+                "text": "Pearl Sweets",
+                "lang": "en"
+              },
+              {
+                "text": "Dune Travel",
+                "lang": "en"
+              }
+            ],
+            "stepLabels": [
+              {
+                "text": "Week 1",
+                "lang": "en"
+              },
+              {
+                "text": "Week 2",
+                "lang": "en"
+              },
+              {
+                "text": "Week 3",
+                "lang": "en"
+              },
+              {
+                "text": "Week 4",
+                "lang": "en"
+              },
+              {
+                "text": "Week 5",
+                "lang": "en"
+              },
+              {
+                "text": "Week 6",
+                "lang": "en"
+              },
+              {
+                "text": "Week 7",
+                "lang": "en"
+              },
+              {
+                "text": "Week 8",
+                "lang": "en"
+              }
+            ],
+            "highlight": 0,
+            "unit": "k",
+            "stepFrames": 14,
+            "delay": 8,
+            "digits": "western"
+          }
+        }
+      ]
+    }
+  ],
+  "cues": []
+}

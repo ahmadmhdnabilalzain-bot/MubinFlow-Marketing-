@@ -22,21 +22,39 @@ const wrap = (s) => {
   out.push(cur); return out;
 };
 
-for (const g of process.argv.slice(2)) {
-  const rec = un(JSON.parse(fs.readFileSync(path.join(DIR, "records",
+/** Sets the changed lines of one group's record into its store. A line
+ * whose id is not of this group, or whose key the store does not hold,
+ * is refused (it would write a line to a key nothing reads): nothing is
+ * written then. `dir` is org/client-arabic (a copy, in tests). */
+export function applyRecord(g, dir = DIR) {
+  const rec = un(JSON.parse(fs.readFileSync(path.join(dir, "records",
     `client_${g}.json`), "utf8")));
   const guide = g.startsWith("guide-");
-  const file = guide ? path.join(DIR, "groups", `${g}.json`)
-    : path.join(DIR, "ar.json");
+  const file = guide ? path.join(dir, "groups", `${g}.json`)
+    : path.join(dir, "ar.json");
   const j = JSON.parse(fs.readFileSync(file, "utf8"));
   const store = guide ? j.ar : j[g];
+  if (!store || typeof store !== "object") throw new Error(`no group ${g}`);
+  const prefix = `client.${g}.`;
   let n = 0;
   for (const l of rec.lines) {
-    const key = l.id.slice(`client.${g}.`.length);
+    if (!l.id.startsWith(prefix)) {
+      throw new Error(`line ${l.id} is not of group ${g}`);
+    }
+    const key = l.id.slice(prefix.length);
+    if (!Object.hasOwn(store, key)) {
+      throw new Error(`line ${l.id} has no key ${key} in the store`);
+    }
     const cur = Array.isArray(store[key]) ? store[key].join("")
       : store[key];
     if (cur !== l.ar) { store[key] = wrap(l.ar); n++; }
   }
   fs.writeFileSync(file, `${JSON.stringify(j, null, 2)}\n`);
-  console.log(`${g}: ${n} line(s) set from the record`);
+  return n;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  for (const g of process.argv.slice(2)) {
+    console.log(`${g}: ${applyRecord(g)} line(s) set from the record`);
+  }
 }

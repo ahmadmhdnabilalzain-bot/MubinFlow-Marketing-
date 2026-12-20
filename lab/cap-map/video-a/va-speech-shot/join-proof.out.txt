@@ -1,0 +1,17 @@
+BATCH before the voice is made
+ voice-s1-3 [voice] needs: -
+ voice-s1-4 [voice] needs: -
+ frame-s1-1 [frame] needs: -
+ video-s1-1 [video] needs: frame-s1-1
+ video-s1-2 [video] needs: video-s1-1
+ video-s1-3 [video] needs: video-s1-2, voice-s1-3
+ video-s1-4 [video] needs: video-s1-3, voice-s1-4
+ frame-s2-1 [frame] needs: -
+ video-s2-1 [video] needs: frame-s2-1
+ video-s2-2 [video] needs: video-s2-1
+ waves: [["voice-s1-3","voice-s1-4","frame-s1-1","frame-s2-1"],["video-s1-1","video-s2-1"],["video-s1-2","video-s2-2"],["video-s1-3"],["video-s1-4"]]
+STAND-IN measured voice (script speech time): {"s1-3":1.6,"s1-4":3.2}
+FITS [{"id":"s1-3","was":2,"now":3,"changed":true},{"id":"s1-4","was":3.5,"now":5,"changed":true}]
+RECEIPT {"ok":true,"lines":[{"id":"s1-3","accepted":true,"attempts":1,"seconds":1.6,"soft":false},{"id":"s1-4","accepted":true,"attempts":1,"seconds":3.2,"soft":false}],"refusals":[]}
+VIDEO JOBS WITH A VOICE [{"id":"video-s1-3","seconds":4,"trim":3,"audio":{"file":"voice/s1-3.mp3","from":0,"to":1.6},"needs":["video-s1-2","voice-s1-3"]},{"id":"video-s1-4","seconds":5,"audio":{"file":"voice/s1-4.mp3","from":0,"to":3.2},"needs":["video-s1-3","voice-s1-4"]}]
+HAPPY WAN PLAN {"endpoint":"alibaba/happy-wan/reference-to-video","fn":"reference-to-video","body":{"prompt":"@Image1 speaks to camera at a souq stall, warm daylight.","duration":4,"resolution":"480p","audio":true,"reference_image_urls":["https://example.com/mariam.png"],"reference_audio_urls":["https://example.com/voice/s1-3.mp3"]}}

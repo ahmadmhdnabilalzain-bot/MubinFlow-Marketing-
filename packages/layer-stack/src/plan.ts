@@ -1,14 +1,15 @@
 // Checks a stack (refusing with a reason) and turns it into the list
 // of passes to run. Layer results and the running composite each use
 // a pair of buffers, so any number of layers and effects needs four.
-import { BLEND_MODES, type LayerSpec, type StackSpec } from "./types";
+import { BLEND_MODES, type LayerSpec, type SourceSpec, type StackSpec }
+  from "./types";
 import { sizingProblem } from "./sizing";
 import { parseColour } from "./colour";
 import { getEffect, passesOf, resolveParams } from "./effect";
 import { ensureBuiltins } from "./effects-builtin";
 
 export const LIMITS = { layers: 16, effectsPerLayer: 8, passes: 64,
-  size: 4096 } as const;
+  size: 4096, textSize: 1024, textChars: 2000 } as const;
 
 export type Buf = "L0" | "L1" | "A0" | "A1";
 export type Step =
@@ -23,6 +24,23 @@ export type Plan = { steps: Step[]; passes: number; final: Buf };
 export type Verdict = { ok: true } | { ok: false; reason: string };
 const no = (reason: string): Verdict => ({ ok: false, reason });
 
+function sourceProblem(s: SourceSpec | undefined, of = ""):
+string | null {
+  if (s?.kind === "solid" && !parseColour(s.colour))
+    return `${of}"${s.colour}" is not a hex colour`;
+  if (s?.kind !== "text") return null;
+  const { size, weight } = s;
+  if (size !== undefined && !(typeof size === "number" && size >= 1
+    && size <= LIMITS.textSize))
+    return `${of}text size ${size} is outside 1 to ${LIMITS.textSize}`;
+  if (weight !== undefined && !(typeof weight === "number"
+    && weight >= 1 && weight <= 1000))
+    return `${of}text weight ${weight} is outside 1 to 1000`;
+  return s.text.length > LIMITS.textChars
+    ? `${of}text of ${s.text.length} characters; at most ${
+      LIMITS.textChars}` : null;
+}
+
 function layerProblem(l: LayerSpec): string | null {
   const at = `layer "${l.id}"`;
   if (l.blend !== undefined && !BLEND_MODES.includes(l.blend))
@@ -30,8 +48,9 @@ function layerProblem(l: LayerSpec): string | null {
       BLEND_MODES.join(", ")}`;
   if (l.opacity !== undefined && !(l.opacity >= 0 && l.opacity <= 1))
     return `${at}: opacity ${l.opacity} is outside 0 to 1`;
-  if (l.source.kind === "solid" && !parseColour(l.source.colour))
-    return `${at}: "${l.source.colour}" is not a hex colour`;
+  const src = sourceProblem(l.source) ?? sourceProblem(l.mask?.source,
+    "mask ");
+  if (src) return `${at}: ${src}`;
   const sz = sizingProblem(l.sizing)
     ?? sizingProblem(l.mask?.sizing);
   if (sz) return `${at}: ${sz}`;

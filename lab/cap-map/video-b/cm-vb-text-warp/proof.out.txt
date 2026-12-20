@@ -1,0 +1,8 @@
+en-arc: frame 0 equals flat frame: true
+en-arc: frame 59 equals flat frame: false
+ar-arc: frame 0 equals flat frame: true
+ar-arc: frame 59 equals flat frame: false
+en-wave: frame 0 equals flat frame: true
+en-wave: frame 59 equals flat frame: false
+ar-wave: frame 0 equals flat frame: true
+ar-wave: frame 59 equals flat frame: false

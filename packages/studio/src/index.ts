@@ -30,3 +30,5 @@ export {
   labelsOf as marketingStudioSoundLabels,
   renderMeaning as marketingStudioRenderMeaning,
 } from './sound/pack-sound';
+export { pathMorph as marketingStudioPathMorph } from './families/path-morph';
+export { family as MARKETING_STUDIO_TEXT_WARP } from './families/text-warp';

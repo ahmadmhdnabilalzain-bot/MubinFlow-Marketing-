@@ -1,0 +1,43 @@
+cap-cloth-layer: live proof, 2026-12-20
+
+Unit: a cloth simulation layer (gravity, wind, pins, pointer folds,
+image or video mapped; solid, wireframe and glass looks) (T30), in
+packages/cloth-layer. Run: pnpm --filter @payroll/marketing-cloth-layer
+live (tsx live/run.ts). No fal call and no model step: nothing was spent.
+
+Path: the picture is the UAE souq photo already filed at
+lab/cap-map/video-a/portrait.png (a date stall), scaled to 640x360 and
+hung as a shop banner: 41x23 points, pinned along the top, a little
+slack, a gentle gusting wind. Four seconds at 24 fps (96 frames, two
+sim steps a frame) through our own renderCloth; the pointer sweeps the
+banner from 1 s to 3 s and folds it. Three looks are rendered at 2.2 s.
+The real mount (mountCloth, trackPointer) then runs in headless
+Chromium: once normally (it animates) and once with reduced motion
+emulated, which draws one settled still and never moves.
+
+Checks printed by the run (lab/cap-map/web-a/cap-cloth-layer/run.json):
+  mount mode: live; with reduced motion: still
+  mp4: h264 800x450, 96 frames, 4.000 s (ffprobe -count_frames)
+  mean difference between frames, 0..1: start/middle 0.111,
+    middle/end 0.110 (the banner moves)
+  the three look stills are three different files (302704, 140827 and
+    181690 bytes)
+
+Outputs (lab/cap-map/web-a/cap-cloth-layer/): banner-cloth.mp4,
+look-solid.png, look-wireframe.png, look-glass.png, mount-live.png,
+reduced-motion-still.png, run.json with sha256 of each.
+
+Spend: none (no fal call; no model step makes text here).
+
+Tests, packages/cloth-layer (all files): before the change 3 files
+failed to load (no module, 0 tests ran); after, 25 passed (node 21,
+Chromium 4). Mutations, each undone: gravity off (5 failed), pins
+ignored (10 failed), wind ignored (3 failed), pointer fold ignored
+(3 failed). tsc --noEmit (both configs), node tools/check-lines.mjs and
+node tools/pool.mjs ingest-check pass.
+Notes: the new package needs the lockfile re-resolved at merge (its
+dependencies: image-effects, esbuild, playwright-core, tsx, @types/node,
+the same versions as depth-relight). The browser build imports only
+types from image-effects (its index reaches node:zlib).
+Closes rows: T30 (Cloth simulation layer).
+Not judged (4tr): the proof is the files made and the checks passed.

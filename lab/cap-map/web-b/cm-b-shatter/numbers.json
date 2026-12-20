@@ -1,0 +1,68 @@
+{
+  "asset": {
+    "shape": "hexagonal prism",
+    "shards": 40,
+    "bytes": 136396,
+    "volume": 5.658609988327522
+  },
+  "scroll": {
+    "viewport": "800x600",
+    "stops": [
+      {
+        "stop": 0,
+        "index": 0,
+        "ink": 16367,
+        "width": 140
+      },
+      {
+        "stop": 0.25,
+        "index": 1,
+        "ink": 20966,
+        "width": 172
+      },
+      {
+        "stop": 0.5,
+        "index": 2,
+        "ink": 69834,
+        "width": 370
+      },
+      {
+        "stop": 0.75,
+        "index": 3,
+        "ink": 106149,
+        "width": 552
+      },
+      {
+        "stop": 1,
+        "index": 4,
+        "ink": 109222,
+        "width": 588
+      }
+    ],
+    "diffs": {
+      "0-1": 10331,
+      "0-2": 66801,
+      "0-3": 109153,
+      "0-4": 114421,
+      "1-2": 66183,
+      "1-3": 109198,
+      "1-4": 115540,
+      "2-3": 123406,
+      "2-4": 127096,
+      "3-4": 95874
+    }
+  },
+  "hold": {
+    "framesZeroVsEight": 0,
+    "widthWhole": 140
+  },
+  "tiers": {
+    "phone": 16,
+    "desktopOf60": 48,
+    "desktopOf40": 40
+  },
+  "reduced": {
+    "progress": "0.000",
+    "width": 138
+  }
+}

@@ -1,0 +1,65 @@
+cap-sdf-solids: live proof, 2026-12-20
+
+Unit: seven raymarched SDF solids and five materials (T29), in
+packages/sdf-solids. Run: pnpm --filter @payroll/marketing-sdf-solids
+live (tsx live/run.ts). Path: the real renderer (solidRenderer) in
+headless Chromium with software WebGL2 (SwiftShader, CPU), over a
+landing-page picture, one frame per shape and material at the phone
+budget size: a 390x844 css screen at device ratio 3, capped to ratio
+1.5 and to 600 000 pixels by budgetSize, giving 527x1140 = 600780 px.
+
+shape/material       covered_px  mean_steps  max_steps  frame_ms
+sphere/clay               96272         8.3         48        41
+torus/clay                59433        10.3         48        38
+gem/clay                  68269          10         48        40
+blob/clay                 73452         8.2         48        60
+star/clay                 60756           8         48        60
+link/clay                 49343         7.3         48        37
+ribbon/clay               28471        15.9         48        52
+sphere/lacquer            96272         8.3         48        42
+torus/lacquer             59433        10.3         48        39
+gem/lacquer               68269          10         48        39
+blob/lacquer              73452         8.2         48        49
+star/lacquer              60756           8         48        60
+link/lacquer              49343         7.3         48        46
+ribbon/lacquer            28471        15.9         48        51
+sphere/metal              96272         8.3         48        40
+torus/metal               59433        10.3         48        39
+gem/metal                 68269          10         48        41
+blob/metal                73452         8.2         48        48
+star/metal                60756           8         48        58
+link/metal                49343         7.3         48        34
+ribbon/metal              28471        15.9         48        55
+sphere/glass              96272         8.3         48        60
+torus/glass               59433        10.3         48        48
+gem/glass                 68269          10         48        47
+blob/glass                73452         8.2         48        66
+star/glass                60756           8         48        70
+link/glass                49343         7.3         48        41
+ribbon/glass              28471        15.9         48        59
+sphere/matcap             96272         8.3         48        42
+torus/matcap              59433        10.3         48        41
+gem/matcap                68269          10         48        40
+blob/matcap               73452         8.2         48        53
+star/matcap               60756           8         48        56
+link/matcap               49343         7.3         48        37
+ribbon/matcap             28471        15.9         48        51
+
+Phone budget, measured: pixels 600780 (cap 600000);
+march steps over covered pixels: mean 7.3 to 15.9 (cap 48), the
+worst pixel reaches the cap (48) only at grazing silhouette edges.
+Frame time in this CPU software rasteriser: 34 to 70 ms
+(glass slowest). That is a relative cost measure, not a phone GPU
+timing; it was not run on a phone.
+
+Outputs: lab/cap-map/web-a/cap-sdf-solids/ (35 jpg frames, sheet.jpg,
+run.json with sha256 per frame). Rows 1-4 are the required materials
+(clay, lacquer, metal, glass); the fifth is matcap.
+Spend: USD 0.00. No fal call, no model call; every step is local GLSL,
+so there are no spend lines to file.
+Tests: 40 passed (node 9, Chromium 31) in 4 files. Mutations, each
+undone: torus as sphere (2 fail), glass ignoring the page (2 fail),
+twist and taper removed (2 fail), clay given a gloss (1 fail). With
+src/ removed all 4 files fail to load. One real bug found by a test:
+colours above 1 broke premultiplied alpha; now clamped.
+Closes row: T29 (3D SDF solids and lens shapes).

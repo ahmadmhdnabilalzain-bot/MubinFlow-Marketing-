@@ -11,13 +11,16 @@ export interface SceneHandle {
   dispose: () => void;
 }
 
+export interface SceneOptions {
+  basisPath?: string;     // folder with the KTX2 transcoder files
+  fallbackUrl?: string;   // plain-texture copy for a GPU without KTX2 formats
+}
+
 export async function buildScene(
   canvas: HTMLCanvasElement, glbUrl: string, env: Env,
-  onLost: () => void,
+  onLost: () => void, opts: SceneOptions = {},
 ): Promise<SceneHandle> {
   const THREE = await import("three");
-  const { GLTFLoader } = await import(
-    "three/examples/jsm/loaders/GLTFLoader.js");
   const renderer = new THREE.WebGLRenderer({
     canvas, antialias: false, alpha: true, powerPreference: "low-power",
   });
@@ -30,14 +33,15 @@ export async function buildScene(
   const sun = new THREE.DirectionalLight(0xffffff, 2);
   sun.position.set(2, 3, 4);
   scene.add(sun);
-  const gltf = await new GLTFLoader().loadAsync(glbUrl);
-  scene.add(gltf.scene);
+  const { loadModel } = await import("./web-b/ktx2/loader");
+  const model = await loadModel(renderer, glbUrl, opts);
+  scene.add(model.gltf.scene);
   const ro = fit(canvas, renderer, camera);
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
     onLost();
   });
-  return loop(renderer, scene, camera, gltf.scene, ro, dpr);
+  return loop(renderer, scene, camera, model, ro, dpr);
 }
 
 function fit(canvas: HTMLCanvasElement,
@@ -57,8 +61,10 @@ function fit(canvas: HTMLCanvasElement,
 
 function loop(renderer: import("three").WebGLRenderer,
   scene: import("three").Scene, camera: import("three").Camera,
-  model: import("three").Object3D, ro: ResizeObserver,
+  loaded: { gltf: { scene: import("three").Object3D }; dispose: () => void },
+  ro: ResizeObserver,
   dpr: number): SceneHandle {
+  const model = loaded.gltf.scene;
   let raf = 0, frames = 0;
   const tick = () => {
     model.rotation.y += 0.005;
@@ -73,6 +79,7 @@ function loop(renderer: import("three").WebGLRenderer,
     dispose: () => {
       pause();
       ro.disconnect();
+      loaded.dispose();
       scene.traverse((o) => {
         const m = o as import("three").Mesh;
         m.geometry?.dispose();

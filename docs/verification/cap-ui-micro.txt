@@ -1,0 +1,122 @@
+cap-ui-micro live proof, run 2026-12-20T22:02:22.285Z
+Chromium via our own gallery build (packages/ui-micro).
+11 controls x 8 views (en/ar, light/dark, 390/1440)
+= 88 pictures in lab/cap-map/web-a/cap-ui-micro/
+Audit issues in all views (idle and staged): 0
+Spend: none (no model, no fal).
+
+en-light-390: 0 audit issues
+  switch      controls  1  smallest side 44.0 px  weakest text 7.87:1
+  checkbox    controls  1  smallest side 44.0 px  weakest text 17.79:1
+  range       controls  1  smallest side 44.0 px  weakest text 7.87:1
+  stepper     controls  3  smallest side 44.0 px  weakest text 17.79:1
+  tooltip     controls  1  smallest side 44.0 px  weakest text 17.79:1
+  input       controls  1  smallest side 44.0 px  weakest text 7.87:1
+  selector    controls  3  smallest side 44.0 px  weakest text 7.87:1
+  pagination  controls  7  smallest side 44.0 px  weakest text 7.87:1
+  breadcrumb  controls  3  smallest side 44.0 px  weakest text 17.79:1
+  accordion   controls  3  smallest side 48.1 px  weakest text 7.87:1
+  modal       controls  1  smallest side 44.0 px  weakest text 10.62:1
+en-light-1440: 0 audit issues
+  switch      controls  1  smallest side 44.0 px  weakest text 7.87:1
+  checkbox    controls  1  smallest side 44.0 px  weakest text 17.79:1
+  range       controls  1  smallest side 44.0 px  weakest text 7.87:1
+  stepper     controls  3  smallest side 44.0 px  weakest text 17.79:1
+  tooltip     controls  1  smallest side 44.0 px  weakest text 17.79:1
+  input       controls  1  smallest side 44.0 px  weakest text 7.87:1
+  selector    controls  3  smallest side 44.0 px  weakest text 7.87:1
+  pagination  controls  7  smallest side 44.0 px  weakest text 7.87:1
+  breadcrumb  controls  3  smallest side 44.0 px  weakest text 17.79:1
+  accordion   controls  3  smallest side 48.1 px  weakest text 7.87:1
+  modal       controls  1  smallest side 44.0 px  weakest text 10.62:1
+en-dark-390: 0 audit issues
+  switch      controls  1  smallest side 44.0 px  weakest text 8.72:1
+  checkbox    controls  1  smallest side 44.0 px  weakest text 16.44:1
+  range       controls  1  smallest side 44.0 px  weakest text 8.72:1
+  stepper     controls  3  smallest side 44.0 px  weakest text 16.44:1
+  tooltip     controls  1  smallest side 44.0 px  weakest text 16.44:1
+  input       controls  1  smallest side 44.0 px  weakest text 8.72:1
+  selector    controls  3  smallest side 44.0 px  weakest text 8.72:1
+  pagination  controls  7  smallest side 44.0 px  weakest text 8.72:1
+  breadcrumb  controls  3  smallest side 44.0 px  weakest text 16.44:1
+  accordion   controls  3  smallest side 48.1 px  weakest text 8.72:1
+  modal       controls  1  smallest side 44.0 px  weakest text 10.62:1
+en-dark-1440: 0 audit issues
+  switch      controls  1  smallest side 44.0 px  weakest text 8.72:1
+  checkbox    controls  1  smallest side 44.0 px  weakest text 16.44:1
+  range       controls  1  smallest side 44.0 px  weakest text 8.72:1
+  stepper     controls  3  smallest side 44.0 px  weakest text 16.44:1
+  tooltip     controls  1  smallest side 44.0 px  weakest text 16.44:1
+  input       controls  1  smallest side 44.0 px  weakest text 8.72:1
+  selector    controls  3  smallest side 44.0 px  weakest text 8.72:1
+  pagination  controls  7  smallest side 44.0 px  weakest text 8.72:1
+  breadcrumb  controls  3  smallest side 44.0 px  weakest text 16.44:1
+  accordion   controls  3  smallest side 48.1 px  weakest text 8.72:1
+  modal       controls  1  smallest side 44.0 px  weakest text 10.62:1
+ar-light-390: 0 audit issues
+  switch      controls  1  smallest side 44.0 px  weakest text 7.87:1
+  checkbox    controls  1  smallest side 44.0 px  weakest text 17.79:1
+  range       controls  1  smallest side 44.0 px  weakest text 7.87:1
+  stepper     controls  3  smallest side 44.0 px  weakest text 17.79:1
+  tooltip     controls  1  smallest side 44.0 px  weakest text 17.79:1
+  input       controls  1  smallest side 44.0 px  weakest text 7.87:1
+  selector    controls  3  smallest side 44.0 px  weakest text 7.87:1
+  pagination  controls  7  smallest side 44.0 px  weakest text 7.87:1
+  breadcrumb  controls  3  smallest side 44.0 px  weakest text 17.79:1
+  accordion   controls  3  smallest side 48.1 px  weakest text 7.87:1
+  modal       controls  1  smallest side 44.0 px  weakest text 10.62:1
+ar-light-1440: 0 audit issues
+  switch      controls  1  smallest side 44.0 px  weakest text 7.87:1
+  checkbox    controls  1  smallest side 44.0 px  weakest text 17.79:1
+  range       controls  1  smallest side 44.0 px  weakest text 7.87:1
+  stepper     controls  3  smallest side 44.0 px  weakest text 17.79:1
+  tooltip     controls  1  smallest side 44.0 px  weakest text 17.79:1
+  input       controls  1  smallest side 44.0 px  weakest text 7.87:1
+  selector    controls  3  smallest side 44.0 px  weakest text 7.87:1
+  pagination  controls  7  smallest side 44.0 px  weakest text 7.87:1
+  breadcrumb  controls  3  smallest side 44.0 px  weakest text 17.79:1
+  accordion   controls  3  smallest side 48.1 px  weakest text 7.87:1
+  modal       controls  1  smallest side 44.0 px  weakest text 10.62:1
+ar-dark-390: 0 audit issues
+  switch      controls  1  smallest side 44.0 px  weakest text 8.72:1
+  checkbox    controls  1  smallest side 44.0 px  weakest text 16.44:1
+  range       controls  1  smallest side 44.0 px  weakest text 8.72:1
+  stepper     controls  3  smallest side 44.0 px  weakest text 16.44:1
+  tooltip     controls  1  smallest side 44.0 px  weakest text 16.44:1
+  input       controls  1  smallest side 44.0 px  weakest text 8.72:1
+  selector    controls  3  smallest side 44.0 px  weakest text 8.72:1
+  pagination  controls  7  smallest side 44.0 px  weakest text 8.72:1
+  breadcrumb  controls  3  smallest side 44.0 px  weakest text 16.44:1
+  accordion   controls  3  smallest side 48.1 px  weakest text 8.72:1
+  modal       controls  1  smallest side 44.0 px  weakest text 10.62:1
+ar-dark-1440: 0 audit issues
+  switch      controls  1  smallest side 44.0 px  weakest text 8.72:1
+  checkbox    controls  1  smallest side 44.0 px  weakest text 16.44:1
+  range       controls  1  smallest side 44.0 px  weakest text 8.72:1
+  stepper     controls  3  smallest side 44.0 px  weakest text 16.44:1
+  tooltip     controls  1  smallest side 44.0 px  weakest text 16.44:1
+  input       controls  1  smallest side 44.0 px  weakest text 8.72:1
+  selector    controls  3  smallest side 44.0 px  weakest text 8.72:1
+  pagination  controls  7  smallest side 44.0 px  weakest text 8.72:1
+  breadcrumb  controls  3  smallest side 44.0 px  weakest text 16.44:1
+  accordion   controls  3  smallest side 48.1 px  weakest text 8.72:1
+  modal       controls  1  smallest side 44.0 px  weakest text 10.62:1
+
+Tests (packages/ui-micro, all files): 4 files, 177 tests, all pass;
+tsc --noEmit clean. Before the package existed there was nothing to run
+(0 tests); each test below is new.
+Break-it checks (the change removed on purpose, tests re-run, then restored):
+  switch 44 px floor removed        -> 9 tests fail (177 total)
+  reduced-motion block weakened      -> 6 tests fail
+  leading page-gap bug put back      -> 1 test fails (found by the tests
+                                        while building, then fixed)
+  restored                           -> 177 pass
+Found and fixed by the Chromium tests while building: a tooltip that
+stuck out past a 390 px window (now fitted to the window).
+Interaction runs (both languages): switch click and Space, thumb travel
+toward line end, checkbox and mixed state, range keys (reversed in
+Arabic), stepper limits, tooltip focus / hover / Escape, phone number
+kept left-to-right in Arabic, selector arrows, pagination ends,
+breadcrumb fold, accordion single and multiple, modal focus hold,
+Escape, backdrop and focus return, tuning panel drives the control.
+Row closed by this unit: T14 (the lead closes the row).
