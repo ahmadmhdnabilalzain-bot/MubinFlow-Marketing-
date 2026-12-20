@@ -1607,6 +1607,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   from each platform's current public docs, what access the ads and Search
   Console connections need, whether an intermediary (Zernio) or the client's own
   partner grant avoids it, the criteria and the time, and the owner decides.
-- 4vh: Owner, asked whether to run the lean-door A/B (one comparison of today's
-  door against a lean door on ten UAE briefs, blind Opus judge, about USD 20 to
-  30): "Do for these websites if you wanna do...
+- 4vh: "Do for these websites if you wanna do some uae briefs", giving four
+  public UAE business websites, when asked whether to run the lean-door A/B (one
+  comparison of today's door against a lean door...

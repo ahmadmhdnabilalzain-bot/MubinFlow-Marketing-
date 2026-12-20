@@ -3702,11 +3702,11 @@ The owner's words are in
   ads and Search Console connections need, whether an intermediary
   (Zernio) or the client's own partner grant avoids it, the criteria
   and the time, and the owner decides.
-- **4vh** (2026-12-20) Owner, asked whether to run the lean-door A/B
-  (one comparison of today's door against a lean door on ten UAE
-  briefs, blind Opus judge, about USD 20 to 30): "Do for these
-  websites if you wanna do some uae briefs", giving four public UAE
-  business websites. Ruling: the A/B runs; the judging hold is lifted
+- **4vh** (2026-12-20) Owner: "Do for these websites if you wanna do
+  some uae briefs", giving four public UAE business websites, when
+  asked whether to run the lean-door A/B (one comparison of today's
+  door against a lean door on ten UAE briefs, blind Opus judge, about
+  USD 20 to 30). Ruling: the A/B runs; the judging hold is lifted
   for this one run only (scope `door-ab`, like 4va's `pool-exam`);
   the briefs are drawn from those four sites' public pages; their
   names, addresses and texts stay out of pushed files (lab/private
