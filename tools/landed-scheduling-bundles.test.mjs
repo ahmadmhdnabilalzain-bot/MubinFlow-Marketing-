@@ -43,7 +43,7 @@ test('peak-time step and posting-only access are stated', () => {
   assert.match(play, /own best hours/);
   assert.match(play, /recheck monthly/);
   assert.match(play, /gulf standard time/);
-  assert.match(play, /posting rights only/);
+  assert.match(play, /posting rights, and read-only numbers/);
   assert.match(play, /no comment\s+replies/);
   assert.match(play, /no ad spend/);
   assert.match(play, /posted against planned/);
@@ -91,16 +91,13 @@ test('each pack service list names all three new offers', () => {
   assert.match(bundle, /pass-through/);
 });
 
-test('no pack line says the content package posts', () => {
-  const bad = new RegExp('content package[^.\\n]{0,60}'
-    + '\\b(posts it|will post|posts for|posts the)', 'i');
-  for (const p of walk(path.join(root, 'skills'))) {
-    const text = fs.readFileSync(p, 'utf8').replace(/\n(?=\S)/g, ' ');
-    assert.doesNotMatch(text, bad, p);
-  }
+test('the content service schedules and publishes (4ul, 4un)', () => {
+  // replaces the old line that the content package does not post; the
+  // wrong claims are scanned in tools/socpack-4un.test.mjs
   const hand = flat(read(
     'skills/social-media-manager/playbooks/content-package-handoff.md'));
-  assert.match(hand, /does not post/);
+  assert.match(hand, /connected accounts/);
+  assert.match(flat(read(PLAY)), /schedules and publishes/);
 });
 
 test('campaigns are the fixed ads service, not x 20 (4gr, 4hq)', () => {

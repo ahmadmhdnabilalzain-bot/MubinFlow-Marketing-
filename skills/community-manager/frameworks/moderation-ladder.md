@@ -1,5 +1,7 @@
 # Moderation ladder: hide, delete, block, report
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use before touching any comment. Moderation is a written rule applied,

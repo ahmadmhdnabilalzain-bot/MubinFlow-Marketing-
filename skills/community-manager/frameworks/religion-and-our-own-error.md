@@ -1,5 +1,7 @@
 # Religion in a post: our own error, scholars' names, the night before Ramadan
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when a client's own post uses a verse, a hadith, a prayer or a

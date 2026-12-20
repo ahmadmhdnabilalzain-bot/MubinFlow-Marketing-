@@ -1,5 +1,7 @@
 # WhatsApp economics and policy: what a reply costs and what is allowed
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Verified: 2026-12-14. Read on Meta's own pages (sources S18 to S23,
 S16900 to S16903).
 Prices change on the first day of a quarter, so re-read the rate card

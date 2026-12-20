@@ -1,5 +1,7 @@
 # Reply faults: what goes wrong, how to see it, how to stop it
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when a reply drew a worse comment, when the log shows a bad week, and

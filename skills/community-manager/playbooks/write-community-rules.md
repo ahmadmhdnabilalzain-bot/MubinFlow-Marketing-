@@ -1,5 +1,7 @@
 # Playbook: write the community rules
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 A new client, a quarterly review, a level 3 or 4 incident, or a change

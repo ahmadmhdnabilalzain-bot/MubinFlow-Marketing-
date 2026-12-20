@@ -1,5 +1,7 @@
 # Worked case: Nadra Optics, a short contact list and a part-time budget
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Invented client. An optician with two shops in Sharjah asks for "someone
 on the comments" and funds a part-time seat. It shows the method in
 [contact hours](../frameworks/contact-hours-matrix-and-cover-gap.md) and

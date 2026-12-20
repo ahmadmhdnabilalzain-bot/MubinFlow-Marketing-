@@ -94,13 +94,13 @@ test('TikTok flags and a Pinterest board are required', () => {
   assert.equal(settings(p).filter((s) => s === 'fields').length, 2);
 });
 
-test('cost: a cost above half the fixed price is flagged (4ml)', () => {
+test('cost: a cost above half the package price is flagged (4uk)', () => {
   const p = sound();
   assert.deepEqual(settings(p), []);
-  p.cost = { workspaceBefore: 5, clientAccounts: 40 };
+  p.cost = { workspaceBefore: 5, clientAccounts: 600 };
   const f = checkPlan(p).find((x) => x.setting === 'cost');
   assert.equal(f.severity, 'error');
-  assert.match(f.reason, /AED 496: above half the fixed/);
+  assert.match(f.reason, /AED 2956: above half the fixed/);
   assert.doesNotMatch(f.reason + f.fix, /x 5|times five/i);
 });
 

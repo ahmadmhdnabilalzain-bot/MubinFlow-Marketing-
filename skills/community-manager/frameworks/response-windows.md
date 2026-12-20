@@ -1,5 +1,7 @@
 # Response windows: how fast, and the promise behind the number
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when writing `community-rules`, when a window keeps being missed,

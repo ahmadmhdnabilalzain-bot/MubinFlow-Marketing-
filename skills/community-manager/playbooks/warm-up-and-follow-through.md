@@ -1,5 +1,7 @@
 # Playbook: warm-up and follow-through on Instagram
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 Use before and after a planned post on a pillar slot, and at the weekly

@@ -1,5 +1,7 @@
 # Impersonators and fraud accounts: when a fake brand asks for money
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when an account, a comment or a message pretends to be the client and

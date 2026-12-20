@@ -113,9 +113,10 @@ are rescheduled by the agency and logged as late [S17][S9].
 - Explicit times or a class-grid queue: explicit times for dated
   posts; a queue for a gym's weekly classes, with its zone set to
   `Asia/Dubai` and Friday as day 5 ([time zones](time-zones-gulf.md)).
-- Posting only or analytics: posting only until the client says yes
-  to the monthly report; best hours need 20 posts anyway.
-- Comments: neither client asked for replies, so the comments scope
-  stays off; if one does, see [comments](comments-api.md).
+- Posting only or analytics: analytics is read-only and feeds the
+  monthly check; best hours need 20 posts anyway.
+- Comments: replies belong to the ads management service (4uo), so the
+  content service's comments scope stays off; see
+  [comments](comments-api.md) for that service.
 - What not to copy: the figures and prices, which are the fixture
   clients' and the workspace's own ladder positions on the day.

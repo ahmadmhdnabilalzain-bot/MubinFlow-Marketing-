@@ -1,5 +1,7 @@
 # Checklist: engagement log review
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Run before the weekly `engagement-log` goes to the Account Manager.
 
 - [ ] Rows in Items handled equal items read; none missing from
