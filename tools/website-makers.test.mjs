@@ -1,5 +1,6 @@
 // The makers of the later steps (LEDGER 4lc, 4sm): stand-in seams, no
 // money. Dry by default, a MAKE record only, "ready to judge" after it.
+import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

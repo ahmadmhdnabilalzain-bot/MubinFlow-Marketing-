@@ -2,7 +2,8 @@
 // a typed operation checked against fal's own schema (fal-schemas.json,
 // read from fal's OpenAPI), priced from the table, and runnable through
 // the queue. No call is made to fal.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
 import list from "../../../org/gen-models.json";
 import {
   FAL_ENDPOINTS, falCost, falEndpoint, falFunctions, falParamCount,
@@ -177,6 +178,9 @@ describe("what each function costs, from fal's table", () => {
 });
 
 describe("running an operation", () => {
+  // the pre-make gate is open for these fakes, injected in code (4tr)
+  beforeAll(() => injectGate(openGate()));
+
   it("sends one submit to the endpoint and returns every file", async () => {
     const s = falQueue("image", (i) => new Uint8Array([137, 80, i]), 3);
     const r = await rig({ http: s.http });
