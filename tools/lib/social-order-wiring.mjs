@@ -8,6 +8,7 @@ import path from 'node:path';
 import { socialSeams } from './social-order-seams.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopWriter } from './social-loop.mjs';
+import { catalogueSummary } from './social-motion.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 
@@ -17,9 +18,14 @@ const root = path.resolve(import.meta.dirname, '../..');
  * model's; nothing else changes.
  * `records` is the host's (the database in production, files in a
  * trial); `base` holds the pieces' pictures;
- * `jobsRoot` holds the metered job folders and the signed briefs. */
+ * `jobsRoot` holds the metered job folders and the signed briefs.
+ * `catalogue` is the studio catalogue summary the writer is given for
+ * a reel or a story (R3; built from the studio when not given, until
+ * the knowledge pool carries it, unit R4); `motion` and `pictures` replace the studio's
+ * render and the picture maker (a trial that must not spend). */
 export async function socialOrderWiring({ records, model, base, jobsRoot,
-  platform = 'instagram', agents: given, briefOf: bookBrief }) {
+  platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
+  motion, pictures }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
@@ -43,6 +49,9 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
       goals: f.brief.goals, tone: f.brief.tone };
   });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
+    catalogue: catalogue ?? await catalogueSummary(),
+    ...(motion ? { motion } : {}),
+    ...(pictures ? { pictures } : {}),
     job: (o) => `INT-social-${String(o).toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')}` });
   return { ports: recordsPorts(records, seams), agents };

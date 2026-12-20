@@ -1,0 +1,128 @@
+// Runs the reel and story cases of tools/social-film.test.mjs under tsx
+// and prints what happened as JSON. Deterministic stand-in model steps
+// (4sm): the writer, the repair and the seat are scripted; the studio's
+// own refusal runs for real, the render and the picture are stand-ins
+// that write small files (the real render is the test's last case).
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { socialSeams } from './social-order-seams.mjs';
+import { standInPng } from './social-pictures.mjs';
+
+const base = fs.mkdtempSync(path.join(os.tmpdir(), 'film-'));
+process.env.MARKETING_ZIPS_DIR = path.join(base, 'zips');
+const AR = 'نخبز لكم كل صباح.';
+const GOOD = { family: 'type-in-motion', component: 'headline', props: {
+  text: { text: 'Bread by 3 pm.', lang: 'en' }, size: 150,
+  build: 'word', y: 0.4 } };
+const piece = (kind, day, motion) => ({ kind, platform: 'instagram', day,
+  picture: 'Loaves on marble in morning light',
+  caption: { en: 'Bread, ready by 3 pm.', ar: AR },
+  ...(motion ? { motion } : {}) });
+const brief = async () => ({ business: 'K', sector: 'bakery',
+  goals: 'orders', tone: 'warm' });
+
+function rig(name, { writes, fix, renderFails = false }) {
+  const log = { picture: [], render: [], repairs: [], seat: [], wrote: [],
+    catalogue: [] };
+  const agents = {
+    write: async (_b, _d, _p, cat) => { log.catalogue.push(cat);
+      return writes; },
+    repair: async (_b, p, reasons) => { log.repairs.push(reasons);
+      return fix ? fix(p) : p; },
+    seat: async (_b, _p, _who, film) => { log.seat.push(film);
+      return { ok: true }; },
+    revise: async (_b, p) => p };
+  const pictures = async (o) => { log.picture.push(o.ratio);
+    return { bytes: standInPng(), standIn: true }; };
+  const render = async ({ motion, plate, id, dir }) => {
+    log.render.push({ id, component: motion.component,
+      plateBytes: plate.length });
+    if (renderFails) return { ok: false, message: 'the studio failed' };
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, `${id}.mp4`), 'film');
+    fs.writeFileSync(path.join(dir, `${id}-sheet.png`), standInPng());
+    return { ok: true, film: path.join(dir, `${id}.mp4`),
+      sheet: path.join(dir, `${id}-sheet.png`),
+      measures: { lengthMs: 5000, framesWritten: 150 },
+      frames: [0, 1000] };
+  };
+  const { motionRefusal } = log.real ?? {};
+  return { log, agents, pictures, render,
+    seams: (extra = {}) => socialSeams({ agents, pictures, base,
+      platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
+      job: `INT-social-${name}`, briefOf: brief,
+      catalogue: 'THE CATALOGUE SUMMARY', ...extra }) };
+}
+
+const out = {};
+const { REAL } = await import('./social-film.mjs');
+const motion = (r) => ({ refusal: REAL.refusal, render: r.render });
+const AT = '2026-12-21T08:00:00Z';
+
+// 1. routes: post to the picture, reel and story to the render
+{
+  const r = rig('routes', { writes: [piece('post', '2026-12-23'),
+    piece('reel', '2026-12-25', GOOD), piece('story', '2026-12-29',
+      GOOD)] });
+  const s = r.seams({ motion: motion(r) });
+  const set = await s.makeSet('c', 'o-routes', 3, AT);
+  const a = await s.senior('c', 'o-routes', set.pieces[1]);
+  const d = await s.deliver('c', 'o-routes', set.pieces);
+  out.routes = { ok: set.ok, kinds: set.pieces.map((p) => p.kind),
+    files: set.pieces.map((p) => p.files), films: set.pieces.map((p) =>
+      p.film?.file ?? null), ratios: r.log.picture,
+  rendered: r.log.render.map((x) => x.id), catalogue: r.log.catalogue[0],
+  seatFilm: r.log.seat.map((f) => f && Object.keys(f).sort()),
+  seatPaths: r.log.seat[0] && [fs.existsSync(r.log.seat[0].file),
+    fs.existsSync(r.log.seat[0].contactSheet),
+    path.isAbsolute(r.log.seat[0].file)], approved: a.ok,
+  deliveredOk: d.ok };
+}
+// 2. refusals in words, before any picture or render; one repair fixes
+for (const [name, bad] of [['unknown', { family: 'x', component: 'nope',
+  props: {} }], ['family', { family: 'picture', component: 'headline',
+  props: GOOD.props }], ['props', { ...GOOD, props: { size: 'big' } }],
+['missing', null]]) {
+  const r = rig(`ref-${name}`, { writes: [piece('reel', '2026-12-25',
+    bad ?? undefined)], fix: (p) => ({ ...p, motion: GOOD }) });
+  const s = r.seams({ motion: motion(r) });
+  const set = await s.makeSet('c', `o-ref-${name}`, 1, AT);
+  out[`ref-${name}`] = { ok: set.ok, repairs: r.log.repairs.length,
+    reasons: r.log.repairs[0]?.join(' | '),
+    pictures: r.log.picture.length,
+    renderedAfterFix: r.log.render.length };
+}
+// 3. a writer that never fixes it: the set is refused, nothing is made
+{
+  const r = rig('stuck', { writes: [piece('reel', '2026-12-25',
+    { family: 'x', component: 'nope', props: {} })] });
+  const set = await r.seams({ motion: motion(r) })
+    .makeSet('c', 'o-stuck', 1, AT);
+  out.stuck = { ok: set.ok, message: set.message,
+    repairs: r.log.repairs.length, pictures: r.log.picture.length,
+    renders: r.log.render.length };
+}
+// 4. a post with motion is refused
+{
+  const r = rig('postmotion', { writes: [piece('post', '2026-12-23',
+    GOOD)], fix: (p) => { const { motion: _m, ...rest } = p;
+    return rest; } });
+  const set = await r.seams({ motion: motion(r) })
+    .makeSet('c', 'o-pm', 1, AT);
+  out.postMotion = { ok: set.ok, reasons: r.log.repairs[0]?.join(' | '),
+    renders: r.log.render.length, files: set.pieces?.[0]?.files };
+}
+// 5. a failed render is recorded on the piece; the order goes on
+{
+  const r = rig('fails', { writes: [piece('reel', '2026-12-25', GOOD),
+    piece('post', '2026-12-29')], renderFails: true });
+  const s = r.seams({ motion: motion(r) });
+  const set = await s.makeSet('c', 'o-fails', 2, AT);
+  const a = await s.senior('c', 'o-fails', set.pieces[0]);
+  const d = await s.deliver('c', 'o-fails', set.pieces);
+  out.fails = { ok: set.ok, count: set.pieces.length,
+    film: set.pieces[0].film, files: set.pieces[0].files,
+    seatSaw: r.log.seat[0], approved: a.ok, delivered: d.ok };
+}
+console.log(JSON.stringify(out));

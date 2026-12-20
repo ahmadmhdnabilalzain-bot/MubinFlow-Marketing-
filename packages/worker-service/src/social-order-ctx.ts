@@ -23,7 +23,8 @@ export type Kept = SocialRecord & { stories?: SocialPiece[] };
  * already made as a story has none beside it. */
 export const storyOf = (p: SocialPiece): SocialPiece => ({
   id: `${p.id}-story`, kind: "story", platform: p.platform, day: p.day,
-  caption: { ...p.caption }, files: [...p.files], standIn: p.standIn });
+  caption: { ...p.caption }, files: [...p.files], standIn: p.standIn,
+  ...(p.film ? { film: { ...p.film } } : {}) });
 
 export function keepStory(rec: Kept, p: SocialPiece) {
   if (p.kind === "story") return;
