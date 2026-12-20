@@ -83,6 +83,10 @@ export type ClientApiPorts = {
   /** Asks for one more set of five (once for an order). */
   moreConcepts(seat: ApiSeat, client: string, order: string,
     why: string): Rd<true>;
+  /** Files a support entry for this client; routed by its topic. */
+  fileSupport(seat: ApiSeat, client: string, entry: { topic: string;
+    email: string; order?: string | undefined; message: string;
+    lang: "en" | "ar" }): Rd<{ ref: string }>;
   /** The brief as the chat holds it, in plain words. */
   brief(seat: ApiSeat, client: string): Rd<BriefRead>;
 };

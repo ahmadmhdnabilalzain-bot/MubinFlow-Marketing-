@@ -11,6 +11,7 @@ import { moneyOf } from "./data/mine-money";
 import { questionsOf } from "./data/mine-questions";
 import { setupOf } from "./data/mine-setup";
 import { runChat, viewChat } from "./chat";
+import { fileSupport } from "./data/support";
 import { notifyApiPorts } from "./notify-api";
 
 import type { ApiSeat } from "@payroll/marketing-client-api";
@@ -52,5 +53,7 @@ export const apiPorts: ClientApiPorts = {
   notes: w(notesOf), concepts: w(conceptsOf), pickConcept: w(pickConcept),
   moreConcepts: w(moreConcepts),
   brief: w(briefOf),
+  fileSupport: w((s, c, e: Parameters<ClientApiPorts["fileSupport"]>[2]) =>
+    fileSupport(s, c, e)),
   ...notifyApiPorts(),
 };

@@ -1202,7 +1202,8 @@
     "clientSetup": "Set-up",
     "operatorFirstShot": "First shot",
     "operatorChanges": "Orders for change",
-    "clientAccount": "Your account"
+    "clientAccount": "Your account",
+    "support": "Support"
   },
   "firstShot": {
     "title": "First shot",
@@ -1286,5 +1287,98 @@
     "noneTitle": "No brief yet",
     "none": "Start the chat and we will write your brief together.",
     "err": "That could not be approved now. Open the chat and try again."
+  },
+  "support": {
+    "title": "Support",
+    "lead": "Common questions, and a form for a complaint or related matter.",
+    "back": "Back",
+    "faqTitle": "Common questions",
+    "startOther": "Start another service",
+    "formTitle": "Write to us",
+    "formLead": "Tell us what happened. We reply by email.",
+    "topic": "What is it about?",
+    "topicPick": "Choose one",
+    "topics": {
+      "complaint": "A complaint",
+      "payment": "Payment",
+      "delivery": "Delivery",
+      "account": "My account",
+      "other": "Something else"
+    },
+    "order": "Which order? (optional)",
+    "orderNone": "Not about one order",
+    "email": "Your email",
+    "emailHint": "We reply to this address.",
+    "emailSaved": "This is the email you signed in with.",
+    "message": "Your message",
+    "messageHint": "Say what happened and what you would like us to do.",
+    "send": "Send",
+    "sentTitle": "We have your message",
+    "sentBody": "We will reply by email. No need to send it again.",
+    "error": {
+      "bad-input": "Choose a topic and write your message, then try again.",
+      "bad-email": "Give an email address we can reply to.",
+      "too-many": "Too many messages just now. Please try again soon.",
+      "other": "We could not send that. Please try again."
+    },
+    "faq": {
+      "pay": {
+        "q": "When do I pay?",
+        "a1": "You pay once, in full, in advance.",
+        "a2": "It comes after we have all we need from you,",
+        "a3": "and before we make any concept. We use Stripe only."
+      },
+      "concepts": {
+        "q": "What do I get to choose from?",
+        "a1": "Five concepts that truly differ in idea, story,",
+        "a2": "structure and look, not only in colour or font.",
+        "a3": "If none fits, we make one more set of five."
+      },
+      "locked": {
+        "q": "Can I change the concept after I pick it?",
+        "a1": "No. Once you pick a concept it is locked,",
+        "a2": "and the work goes on in that direction."
+      },
+      "rounds": {
+        "q": "How many rounds of changes do I get?",
+        "a1": "Two rounds of changes, to refine the work",
+        "a2": "in the direction you picked."
+      },
+      "facts": {
+        "q": "Can I correct my own details?",
+        "a1": "Yes, at any time. A new phone number, address,",
+        "a2": "staff name, price or opening hours is updated",
+        "a3": "on request, and never counts as a round."
+      },
+      "inside": {
+        "q": "Can I add pages or another language?",
+        "a1": "Yes. New pages and extra languages are in your order.",
+        "a2": "A logo, social posts or any other service",
+        "a3": "has its own chat. You can start it from the link below."
+      },
+      "delivery": {
+        "q": "Where will my website live?",
+        "a1": "We deliver a zip file with plain instructions.",
+        "a2": "We do not host your website.",
+        "a3": "When you have a host, we help you link it up."
+      },
+      "reminders": {
+        "q": "Will you remind me?",
+        "a1": "Yes. When we are waiting for you, we send one",
+        "a2": "reminder by email every day, to the address",
+        "a3": "you signed up with."
+      },
+      "silence": {
+        "q": "What if I go quiet after paying?",
+        "a1": "After thirty days without a reply, the order is closed.",
+        "a2": "There is no refund. You start a new order",
+        "a3": "if you still want the work."
+      },
+      "signin": {
+        "q": "How do I sign in?",
+        "a1": "With a one-time code that we send to your email.",
+        "a2": "There are no passwords."
+      }
+    }
   }
 }

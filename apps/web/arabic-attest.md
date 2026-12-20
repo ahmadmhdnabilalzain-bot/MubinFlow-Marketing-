@@ -30,3 +30,9 @@ Standard wording; nothing tells a client a native speaker read them.
 
 - `me.jobProgress.*` (stages, notes, private link, quality check):
   plain Modern Standard wording, no native reader yet.
+
+## Added by W-S, awaiting the attested-usage check (4cx)
+
+- `support.*` (the support page: title, lead, the ten FAQ answers, the
+  form's words and its errors): plain Modern Standard Arabic (4rh),
+  no record yet. Stripe stays in Latin letters.
