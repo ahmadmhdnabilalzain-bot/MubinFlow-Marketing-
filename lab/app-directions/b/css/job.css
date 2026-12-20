@@ -11,7 +11,7 @@
   border-radius:3px}
 .stages li.done{color:var(--ink)}.stages li.done::before{background:var(--ink)}
 .stages li.now{color:var(--ink);font-weight:600}
-.stages li.now::before{background:var(--signal);animation:grow 1.2s
+.stages li.now::before{background:var(--signal);animation:grow .25s
   var(--ease) both;transform-origin:left}
 :root[dir=rtl] .stages li.now::before{transform-origin:right}
 .stagebox{background:var(--paper-2);border-radius:var(--r-l);

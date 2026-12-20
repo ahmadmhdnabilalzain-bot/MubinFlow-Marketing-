@@ -14,7 +14,8 @@
   team.forEach(function (p) {
     ul.insertAdjacentHTML('beforeend', '<li class="' + (p[2] ? 'on' : '')
       + '"><span class="mono" data-t="n.' + p[0] + '"></span><div><b>'
-      + '<span data-t="n.' + p[0] + '"></span>, <span data-t="r.' + p[1]
+      + '<span data-t="n.' + p[0] + '"></span>' + (LANG === 'ar' ? '، ' : ', ')
+      + '<span data-t="r.' + p[1]
       + '"></span></b><span class="st">' + (p[2] ? '<span class="pulse">'
       + '</span>' : '') + '<span data-t="s.' + p[0] + '"></span></span>'
       + '</div></li>');
@@ -30,7 +31,7 @@
     setTimeout(function () {
       k = k % 4 + 1; tick.textContent = t('tk.' + k);
       tick.classList.remove('out');
-    }, 420);
+    }, 220);
   }, 4200);
   addEventListener('load', function () { fitThumbs(); });
   addEventListener('resize', function () { fitThumbs(); });

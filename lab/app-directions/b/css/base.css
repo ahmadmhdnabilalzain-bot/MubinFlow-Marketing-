@@ -1,11 +1,27 @@
 :root{
   --paper:#F5F5F1;--paper-2:#ECECE6;--white:#FFFFFF;
-  --ink:#0E0F12;--ink-2:#4B4D54;--ink-3:#85878E;--line:#D8D8D0;
+  --ink:#0E0F12;--ink-2:#4B4D54;--ink-3:#686A71;--line:#D8D8D0;
   --signal:#2433FF;--signal-soft:#E5E7FF;--ok:#0E7A5C;
   --f-display:"Instrument Serif","Amiri",Georgia,serif;
   --f-ui:"Inter","Plex Arabic",system-ui,sans-serif;
   --gut:clamp(20px,4vw,64px);--r-s:6px;--r-m:14px;--r-l:28px;
-  --ease:cubic-bezier(.2,.7,.1,1);--t-s:.18s;--t-m:.45s;--t-l:.9s;
+  --ease:cubic-bezier(.2,.7,.1,1);--t-s:.15s;--t-m:.2s;--t-l:.25s;
+  --e1:0 1px 0 var(--line);--e2:0 8px 24px -12px rgba(14,15,18,.28);
+  --e3:0 40px 80px -30px rgba(14,15,18,.4);--ph-bar:var(--paper-2);
+}
+:root[data-theme=dark]{
+  --paper:#0E0F12;--paper-2:#17181C;--white:#1B1C21;--ink:#F2F2EE;
+  --ink-2:#B9BBC1;--ink-3:#9A9CA3;--line:#2E2F36;--signal:#7C88FF;
+  --signal-soft:#20244A;--ok:#47C9A0;
+  --e2:0 8px 24px -12px rgba(0,0,0,.7);--e3:0 40px 80px -30px #000;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --paper:#0E0F12;--paper-2:#17181C;--white:#1B1C21;--ink:#F2F2EE;
+    --ink-2:#B9BBC1;--ink-3:#9A9CA3;--line:#2E2F36;--signal:#7C88FF;
+    --signal-soft:#20244A;--ok:#47C9A0;
+    --e2:0 8px 24px -12px rgba(0,0,0,.7);--e3:0 40px 80px -30px #000;
+  }
 }
 :root[dir=rtl]{
   --f-display:"Amiri","Instrument Serif",Georgia,serif;
@@ -34,6 +50,7 @@ a{color:inherit;text-decoration:none}
 :root[dir=rtl] .it{font-style:normal}
 .lede{font-size:clamp(17px,1.5vw,21px);color:var(--ink-2);max-width:46ch}
 .small{font-size:13px;color:var(--ink-3)}
+.btn,.rnd,.seg button,.lang,.chip{min-height:44px}
 .num{font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;gap:12px;height:54px;
   padding:0 28px;border-radius:99px;background:var(--ink);color:var(--paper);
@@ -56,7 +73,7 @@ a{color:inherit;text-decoration:none}
 @keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.5);
   opacity:0}}
 .rise{animation:rise var(--t-l) var(--ease) both;
-  animation-delay:calc(var(--i,0) * 90ms)}
+  animation-delay:calc(var(--i,0) * 40ms)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;
   transform:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -66,3 +83,4 @@ a{color:inherit;text-decoration:none}
     scroll-behavior:auto!important}
   .pulse::after{display:none}
 }
+[hidden]{display:none!important}

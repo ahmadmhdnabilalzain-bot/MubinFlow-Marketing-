@@ -16,13 +16,13 @@
 #stages li.done::before{background:var(--ink)}
 #stages li.now{color:var(--ink);font-weight:600}
 #stages li.now::before{background:linear-gradient(90deg,var(--ink) 55%,
-  var(--signal) 55%);animation:grow 1.4s var(--ease) both}
+  var(--signal) 55%);animation:grow .25s var(--ease) both}
 :root[dir=rtl] #stages li.now::before{background:linear-gradient(270deg,
   var(--ink) 55%,var(--signal) 55%)}
 @keyframes grow{from{transform:scaleX(.2)}to{transform:none}}
 .live{display:flex;align-items:center;gap:20px;padding:clamp(22px,3vw,40px)
   0;min-height:96px}
-.live p{max-width:40ch;transition:opacity .4s,transform .4s var(--ease)}
+.live p{max-width:40ch;transition:opacity .2s,transform .2s var(--ease)}
 .live p.out{opacity:0;transform:translateY(10px)}
 .cols{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,88px);
   align-items:start}

@@ -22,6 +22,13 @@ Add `?lang=ar` to any page for formal Arabic (RTL).
 | `job.html` | website preview, stage, change rounds, approval |
 | `messages.html` | messages with the team |
 
+Journey screens: `chat.html`, `payment.html`, `progress.html`,
+`approval.html`, `delivery.html`, `support.html`, `states.html`.
+Add `?theme=dark` for the dark theme, and `?state=loading|empty|error|
+offline` on chat, `?state=error|success` on payment.
+See `CRITIQUE.md` for the self-critique against Linear, Stripe Dashboard
+and the ChatGPT app.
+
 Extra states for review: `concepts.html?c=3&pick=done`,
 `job.html?demo=sent`.
 

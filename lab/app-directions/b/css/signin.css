@@ -32,8 +32,6 @@
   transform:rotate(-1.4deg)}
 :root[dir=rtl] .frame{transform:rotate(1.4deg)}
 .frame .cpw{border-radius:2px}
-.frame .cp{animation:drift 22s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translateY(-28%)}}
 .cap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px}
 .cap small{flex-basis:100%;color:var(--ink-3);padding-inline-start:21px}
 @media (max-width:820px){
@@ -46,4 +44,3 @@
   .code input{width:44px;height:58px;font-size:28px}
   .code{gap:7px}
 }
-@media (prefers-reduced-motion:reduce){.frame .cp{animation:none}}
