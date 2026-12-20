@@ -292,8 +292,10 @@ const CLIENT_TALK = ['ask', 'answer', 'remind', 'read-questions',
 export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
   // make and signoff make and judge no picture: text products only
-  if (!['init', 'paid', 'next', 'reintake', 'make', 'signoff',
-    'amend', 'spend', 'approve', ...CLIENT_TALK]
+  // a maker's own record judges no picture (4sm): no references needed
+  const makeRecord = cmd === 'step' && read(rec).kind === 'make';
+  if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
+    'signoff', 'amend', 'spend', 'approve', ...CLIENT_TALK]
     .includes(cmd)) {
     await ensureReferences({ pack: ['creative-director'],
       guidelines: true, evidence: true });

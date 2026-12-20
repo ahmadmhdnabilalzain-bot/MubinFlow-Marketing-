@@ -8,7 +8,7 @@ import {
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marketingMemoryFiles } from "@payroll/marketing/marketing";
-import { sdkSession } from "@payroll/marketing-runner";
+import { doorSession, sdkSession } from "@payroll/marketing-runner";
 import { createFrameViewer, defaultViewerModel } from "../src";
 import type { ViewerEvent } from "../src";
 
@@ -47,8 +47,8 @@ async function main() {
   const events: ViewerEvent[] = [];
   const v = createFrameViewer({ files, clock,
     model: process.env["MARKETING_VIEWER_MODEL"] ?? defaultViewerModel(ROOT),
-    session: sdkSession(process.env["MARKETING_RUNNER_CLAUDE"]
-      ?? "/opt/node22/bin/claude"),
+    session: doorSession(sdkSession(process.env["MARKETING_RUNNER_CLAUDE"]
+      ?? "/opt/node22/bin/claude"), { estimateUsd: 0.3 }),
     sink: { event: (e) => { events.push(e); } } });
   const outs: Record<string, unknown> = {};
   for (const [name, file, ext] of [["film", mp4, "mp4"],

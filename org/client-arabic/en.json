@@ -597,6 +597,25 @@
     ],
     "pack.readme": [
       "Everything in this pack, and how to use it."
+    ],
+    "msg.brief": [
+      "Tell us about your site and what you want ",
+      "from search."
+    ],
+    "msg.readback": [
+      "Read our summary of your brief and confirm ",
+      "it."
+    ],
+    "msg.payment": [
+      "Pay to start the audit of your site."
+    ],
+    "msg.working": [
+      "We are reading your site and writing your ",
+      "changes."
+    ],
+    "msg.done": [
+      "Your changes and guide are ready in your ",
+      "pack."
     ]
   }
 }
