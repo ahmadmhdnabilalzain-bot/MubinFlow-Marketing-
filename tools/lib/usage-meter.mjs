@@ -8,6 +8,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GOOGLE_HOSTS } from "./gemini-door.mjs";
 import {
+  VENDOR_HOSTS, vendorEstimate, vendorRow,
+} from "./usage-vendors.mjs";
+import {
   anthropicActual, anthropicBatchActual, anthropicEstimate, BATCH_RESULTS,
 } from "./usage-anthropic.mjs";
 import {
@@ -29,11 +32,13 @@ export const PAID_HOSTS = {
   "api.runpod.ai": "runpod", "api.runpod.io": "runpod",
   "rest.runpod.io": "runpod",
   "api.anthropic.com": "anthropic",
+  ...VENDOR_HOSTS,
 };
 /** What a call with no price row is estimated at, in micros. */
 export const FALLBACK_MICROS = {
   google: 50_000, elevenlabs: 500_000, fal: 1_000_000,
   higgsfield: 500_000, runpod: 10_000, anthropic: 400_000 };
+const VENDOR_HOSTS_BY_NAME = { mailgun: 1, x: 1, scrapecreators: 1 };
 const GOOGLE_PAID = new RegExp(":(generateContent|streamGenerateContent"
   + "|predict|predictLongRunning|embedContent|batchEmbedContents)$");
 const ELEVEN_PAID = new RegExp("/(text-to-speech|text-to-dialogue|"
@@ -76,6 +81,9 @@ export function readRequest(url, method, body) {
 
 /** Whether the request spends money, by the provider's own routes. */
 export function isPaid(r) {
+  if (r.provider in { mailgun: 1, x: 1, scrapecreators: 1 }) {
+    return vendorRow(r) !== null;
+  }
   if (r.provider === "anthropic") {
     return r.method === "POST" ? r.path === "/v1/messages"
       : r.method === "GET" && BATCH_RESULTS.test(r.path);
@@ -107,6 +115,7 @@ export function modelOf(r) {
     return r.json?.model_id ?? r.path.split("/").filter(Boolean)[1]
       ?? "unknown";
   }
+  if (r.provider in VENDOR_HOSTS_BY_NAME) return r.provider;
   const parts = r.path.split("/").filter(Boolean);
   if (r.provider === "runpod") return parts.slice(-2, -1)[0] ?? "runpod";
   return parts.join("/").replace(/\/requests\/.*$/, "") || "unknown";
@@ -280,6 +289,8 @@ export function estimateCall(r) {
   else if (r.provider === "fal") e = falEstimate(r, model);
   else if (r.provider === "anthropic") {
     e = anthropicEstimate(r, model, priceRow);
+  } else if (r.provider in VENDOR_HOSTS_BY_NAME) {
+    e = vendorEstimate(r, priceRow);
   }
   else if (r.provider === "higgsfield") {
     e = perUnitEstimate(r, `higgsfield/${model}`, 5);

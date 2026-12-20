@@ -9,9 +9,9 @@ import path from 'node:path';
 /** Answers the read must carry, with the words a read line about it
  * would use (a line that says `Not known` and uses one is a fault). */
 const CARRIED = {
-  enquiries: /enquir|inbox|form|lead/i,
+  enquiries: /enquir|inbox|\bforms?\b|\bleads?\b/i,
   contact: /contact|phone|number|email|whatsapp/i,
-  launch: /launch|go-live|live date|deadline/i,
+  launch: /launch|(?:site|website|domain) go-live|(?<!go-)live date|deadline/i,
   domain: /domain/i,
   licence: /licen[cs]e|permit|trn/i,
 };
@@ -37,16 +37,32 @@ export function carriedText(order) {
     + `into the read as stated (never \`Not known:\`): ${rows.join(' | ')}`;
 }
 
+/** The answer itself leaves the address open ("address set ... at
+ * build time") and the unknown clause is only that address. */
+const addressOpen = (answer, clause) => /address/i.test(answer)
+  && /\b(?:set|given|chosen|named)\b[^.]*\b(?:later|build)/i.test(answer)
+  && /address/i.test(clause);
+
 /** The faults of a read that lists an answered field as not known. */
 export function carriedFaults(order, text) {
   const a = answersOf(order);
   const out = [];
   for (const line of String(text).split('\n')) {
-    if (!/not known/i.test(line)) continue;
-    for (const [k, re] of Object.entries(CARRIED)) {
-      if (a[k] && re.test(line)) out.push(`the read says "Not known" of `
-        + `${k}, which the client answered: ${a[k].slice(0, 120)}; write `
-        + 'that answer on the line');
+    const at = line.search(/not known/i);
+    if (at < 0) continue;
+    // each "Not known" says only what follows it, to its sentence end
+    // (and a short label before the first: "Contact: Not known")
+    const label = at <= 40 ? line.slice(0, at) : '';
+    const clauses = line.slice(at).split(/not known/i).slice(1)
+      .map((c, i) => (i === 0 ? label : '') + c.split(/\.\s/)[0]);
+    for (const unknown of clauses) {
+      for (const [k, re] of Object.entries(CARRIED)) {
+        if (a[k] && re.test(unknown) && !addressOpen(a[k], unknown)) {
+          out.push(`the read says "Not known" of `
+          + `${k}, which the client answered: ${a[k].slice(0, 120)}; `
+          + 'write that answer on the line');
+        }
+      }
     }
   }
   return [...new Set(out)];

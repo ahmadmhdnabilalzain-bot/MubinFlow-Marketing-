@@ -1,0 +1,117 @@
+// The notification port (LEDGER 4qu): what sends a push, with the real
+// one (web push, signed with our keys) and a double for the tests that
+// sends nothing. `notify` is the one act: it writes the bell's list,
+// then pushes to the client's devices, or holds the push for the
+// morning when it is quiet hours in the Gulf and the news can wait.
+import webpush from "web-push";
+import { notificationFor, type NotifyKind, type NotifyLang }
+  from "./words";
+import { subId, type NotifyStore, type Sub, type WebSub }
+  from "./store";
+import type { Vapid } from "./vapid";
+
+export type Payload = { title: string; body: string; url: string;
+  tag: string; kind: NotifyKind; lang: NotifyLang };
+export type SendResult = "sent" | "gone" | "failed";
+
+export interface PushPort {
+  /** Sends one payload to one web device. "gone": it unsubscribed. */
+  send(sub: WebSub, payload: Payload): Promise<SendResult>;
+}
+
+/** The real port: web push over the browser's own push service. */
+export function webPushPort(v: Vapid): PushPort {
+  return { async send(sub, payload) {
+    try {
+      await webpush.sendNotification({ endpoint: sub.endpoint,
+        keys: sub.keys }, JSON.stringify(payload), { TTL: 86_400,
+        vapidDetails: { subject: v.subject, publicKey: v.publicKey,
+          privateKey: v.privateKey } });
+      return "sent";
+    } catch (e) {
+      const code = (e as { statusCode?: number }).statusCode;
+      return code === 404 || code === 410 ? "gone" : "failed";
+    }
+  } };
+}
+
+/** No keys, no push: nothing is sent, nothing is forgotten, and the
+ * bell still fills. */
+export const offPort: PushPort = { send: async () => "failed" };
+
+/** The test double: remembers what it was asked and sends nothing. */
+export function doublePort(gone: string[] = []):
+PushPort & { sent: { to: string; payload: Payload }[] } {
+  const sent: { to: string; payload: Payload }[] = [];
+  return { sent, async send(sub, payload) {
+    if (gone.includes(sub.endpoint)) return "gone";
+    sent.push({ to: sub.endpoint, payload });
+    return "sent";
+  } };
+}
+
+const GULF_HOURS = 4;
+/** The Gulf's hour (0-23) at an instant: the Gulf has no summer time. */
+export const gulfHour = (at: Date) =>
+  new Date(at.getTime() + GULF_HOURS * 3_600_000).getUTCHours();
+
+/** Quiet hours: 22:00 to 08:00, Gulf time. */
+export const quietAt = (at: Date) => {
+  const h = gulfHour(at);
+  return h >= 22 || h < 8;
+};
+
+export type NotifyDeps = { store: NotifyStore; port: PushPort;
+  base?: string; now?: () => Date };
+export type NotifyAsk = { client: string; kind: NotifyKind; ref?: string };
+export type NotifyOut = { id: string; pushed: number; held: boolean };
+
+const webSubs = (s: Sub[]) => s.filter((x): x is WebSub =>
+  x.kind === "web");
+
+async function pushTo(d: NotifyDeps, client: string, kind: NotifyKind,
+  ref: string | undefined): Promise<number> {
+  const subs = webSubs(await d.store.subsOf(client));
+  let n = 0;
+  for (const s of subs) {
+    const w = notificationFor(kind, s.lang,
+      { ...(d.base ? { base: d.base } : {}), ...(ref ? { ref } : {}) });
+    const r = await d.port.send(s, { title: w.title, body: w.body,
+      url: w.url, tag: w.tag, kind, lang: s.lang });
+    if (r === "sent") n++;
+    if (r === "gone") await d.store.removeSub(client, s.id);
+  }
+  return n;
+}
+
+/** Tells one client: the bell now, the devices now or at 08:00. */
+export async function notify(d: NotifyDeps, a: NotifyAsk):
+Promise<NotifyOut> {
+  const at = (d.now ?? (() => new Date()))();
+  const en = notificationFor(a.kind, "en",
+    { ...(d.base ? { base: d.base } : {}),
+      ...(a.ref ? { ref: a.ref } : {}) });
+  const id = subId(a.client, `${a.kind}|${a.ref ?? ""}|${at.getTime()}`);
+  await d.store.addInbox({ id, client: a.client, kind: a.kind,
+    ...(a.ref ? { ref: a.ref } : {}), title: en.title, body: en.body,
+    url: en.url, at: at.toISOString(), read: false });
+  if (!en.urgent && quietAt(at)) {
+    await d.store.hold({ id, client: a.client, kind: a.kind,
+      ...(a.ref ? { ref: a.ref } : {}), at: at.toISOString() });
+    return { id, pushed: 0, held: true };
+  }
+  return { id, pushed: await pushTo(d, a.client, a.kind, a.ref),
+    held: false };
+}
+
+/** Sends what was held, once the quiet hours are over; the caller
+ * runs it on a timer. Returns how many pushes went out. */
+export async function releaseHeld(d: NotifyDeps): Promise<number> {
+  const at = (d.now ?? (() => new Date()))();
+  if (quietAt(at)) return 0;
+  let n = 0;
+  for (const h of await d.store.takeHeld()) {
+    n += await pushTo(d, h.client, h.kind, h.ref);
+  }
+  return n;
+}

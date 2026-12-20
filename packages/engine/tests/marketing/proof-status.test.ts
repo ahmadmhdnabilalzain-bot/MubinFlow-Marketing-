@@ -9,7 +9,7 @@ import type {
   MarketingMoveFacts,
 } from "../../src/marketing/status";
 import {
-  approvalOf, DAY0, entries, envelope, releasable, TODAY,
+  approvalOf, DAY0, entries, envelope, releasable, releaserOf, TODAY,
 } from "./helpers";
 import type { Entry } from "./helpers";
 
@@ -143,7 +143,7 @@ describe("the walk to release", () => {
         proof: "P" });
     }
     const own = e.signOff === null && approvalOf(e.id) !== "none";
-    moves.push({ kind: "release", by: "Layla", date: D, level: 1,
+    moves.push({ kind: "release", by: releaserOf(e), date: D, level: 1,
       ...(own ? { clientApproval: { name: "F", role: "R", date: D,
         proof: "P" } } : {}) });
     let env = envelope(e);

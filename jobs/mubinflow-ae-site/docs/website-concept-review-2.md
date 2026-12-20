@@ -1,113 +1,143 @@
 VERDICT: changes-asked
 
-I checked the seventeen earlier points against the concepts as corrected,
-and against the signed brief, suite record, business read and kept brand.
-Fifteen are fixed. Two are not: point 4 (council-1 message) and point 17
-(sourcesRead). The maker can correct both, and the council does not need
-to re-sit. The revision introduced no new faults and breaks no signed fact.
+All 23 earlier points are fixed. The five approved concepts remain whole
+pages, header to footer, each with its own idea, headline and first screen.
+Every product name and status matches the suite record:
 
-## Across all five approved concepts
+- Live: MubinFlow for Insurance Brokers.
+- Next: MubinFlow Marketing, Not live yet.
+- Coming soon: the six, named exactly.
 
-1. **Marketing reading as live: fixed.** Each early Start Marketing now
-   carries "Not live yet · opens a request to our team" and
-   "لم يُطلق بعد · يفتح طلباً إلى فريقنا" beside it:
-   - council-1, council-2, council-3 and council-4: in the hero.
-   - council-5: in the expanded dock, where the selector defaults to
-     MubinFlow Marketing.
+The revision introduced three small faults. The maker can correct each one
+in the field named. None needs the council re-sat.
 
-   The header buttons stay bare, as allowed.
-2. **Outlined button and focus colours: fixed.** Each concept names the
-   outlined text, border and ground, and a focus ring:
-   - Dark concepts: #F4F6F8 text, 2px #AEB7C4 border. The border is about
-     9:1 on #10151C and about 7:1 on #232B36.
-   - council-2: #232B36 on #F4F6F8 with a #232B36 border, and a #10151C
-     ring.
-   - council-4's lookAndFeel leaves out the ground, but its prompt names
-     #232B36. That is enough.
+## Earlier points
 
-## council-1
+### Set-wide
 
-3. **Arabic marks and actions: fixed.** The Arabic page now sets these in
-   Arabic, with the Latin names as recorded:
-   - the Live tag;
-   - "بيانات توضيحية";
-   - Book a demo;
-   - Not live yet;
-   - "رسم توضيحي";
-   - "قريباً".
-4. **Message: not fixed.** "Every MubinFlow page reaches UAE owners and
-   managers in Modern Standard Arabic" is still a claim about every page.
-   Some of that text is not ours to vouch for:
-   - Privacy and Terms are carried over unchanged, and the register of
-     their Arabic is not recorded.
-   - The two product descriptions come from the client.
-   - The client's team edits text after launch.
+1. **S7 cites: fixed.** Every corrections rule now cites S6 for the footer.
+2. **"two rejected directions": fixed.** theIdea.bigIdea now says "three
+   rejected directions (council-6 and two of ours)". Five plus three makes
+   the eight it names.
+3. **Files read: fixed.** sourcesRead says 13 of 14 read and names
+   favicon-32.png, which the SVG covers and which is checked at build.
+4. **Business read and Amendment 2: fixed.** sourcesRead, client-brief, now
+   cites both, with the tone of Amendment 2 of 2026-12-20.
+5. **Marketing picture in council-3, council-4 and council-5: fixed.**
+   - Each concept has the made illustration, captioned "Illustration", in
+     layout, productAndWork and pagePicture.prompt.
+   - council-1 and council-2 carry it too.
+6. **Control line: fixed.** It is gone from:
+   - council-1, layout and prompt.
+   - council-3, prompt row 5, where three commitments now stand.
+   - council-5, where a plain sentence about the client portal replaces it.
+   - cd-sector-chapters and cd-two-scripts.
+7. **Arabic motion: fixed.**
+   - council-1: the rail moves to the left edge.
+   - council-3: the first graduation sits on the right, and the rule
+     slides the other way.
+   - council-4: the lens starts at the right, and callouts carry a gloss.
+     See new point B.
 
-   Field: message. Change it to "MubinFlow speaks to UAE owners and
-   managers in Modern Standard Arabic, with English its equal." The idea
-   stays.
-5. **Arabic headline: fixed.** "بالعربية أولاً، وبالإنجليزية على قدم
-   المساواة" now carries the full sense. The Arabic editor approves it.
-6. **Company lines: fixed.** The layout and prompt use the three lines as
-   given. "In both scripts" is dropped.
-7. **Scroll scrub: fixed.** It follows the screenshot's own reading
-   direction and never mirrors the screen.
+### council-1, the hall
 
-## council-2
+8. **Labels 13: fixed.** type.scale now gives labels 13.
+9. **Phone: fixed.** heroTreatment states a lighter still hall with
+   broker-home legible and the actions stacked.
 
-8. **Labels: fixed.** All labels are 13px, sentence case, in both
-   scripts.
+### council-2, the hinge
 
-## council-3
+10. **Proof row in the prompt: fixed.** It now sits at row 4, after the
+    actions, matching layout row 6. Its quoted wording is wrong; see new
+    point A.
+11. **Arabic name column: fixed.**
+    - The suite index keeps the Latin names as recorded.
+    - Status labels are set in both scripts, in layout, suite.how and
+      prompt row 7.
+12. **Scale and Arabic twin: fixed.**
+    - The headline is now "Eight sector systems, native in both scripts".
+    - The message now speaks at company scale: "a complete system for every
+      sector".
+    - The twin "ثمانية أنظمة قطاعية، أصيلة في الخطّين" has its noun.
+      أصيلة agrees with a non-human plural, and الخطّين says "scripts".
+    - heroTreatment and the prompt mark the twin for the Arabic editor.
 
-9. **What MubinFlow is: fixed.** The subline under "Approved." names
-   MubinFlow, UAE companies, and Arabic and English.
-10. **Ledger: fixed.** It is now plain typeset sentences with no marks or
-    figures. It sits on its own #232B36 band captioned "How MubinFlow
-    works with you". That band follows the Marketing illustration and is
-    never next to a supplied screen. The idea of a page that signs itself
-    line by line stays.
+### council-3, the rule
 
-## council-4
+13. **Hero headline: fixed.** Layout row 4 and prompt row 2 place "One
+    standard. Eight sectors." in the hero.
+14. **Service promise: fixed.** "The team answers every request." is gone.
+15. **Demo label: fixed.** productAndWork names "Example: demo with
+    fictional data".
 
-11. **centralIdea: fixed.** It now closes on the two actions on empty
-    ground, as the layout and prompt draw it.
-12. **Hero line: fixed.** It is named: "MubinFlow: business systems for
-    UAE companies, in Arabic and English."
-13. **Arabic edition: fixed.** heroTreatment states it: mirrored, lit from
-    the right, and the headline composed, not translated. The Arabic
-    editor's approval stays an open item.
+### council-4, the lens
 
-## council-5
+16. **Headline in layout: fixed.** The hero row names "Built, not
+    decorated."
+17. **Demo label: fixed.** It is named in productAndWork.
+18. **Marketing picture: fixed.** See point 5.
 
-14. **First screen: fixed.** A narrow portrait crop, a third of the width,
-    now rises from a full-width dock. The headline sits at the left of the
-    dock and the selector and action at the right. This is no longer
-    council-2's arrangement. It is also distinct from council-4's
-    two-thirds landscape plate with a centred headline beneath.
-15. **Subline: fixed.** It is named as in item 12.
-16. **Selector and scroll: fixed.** Scroll sets the selector only until
-    the visitor chooses, and their choice then holds. Scroll label changes
-    are not announced, and the visitor's own choice is.
+### council-5, the index
 
-## Record
+19. **All lines actionable: fixed.**
+    - Only the two open lines preset Contact.
+    - The panel shows client-claims for Insurance Brokers or the
+      illustration for Marketing.
+    - Coming lines light only their name.
+    - The index works on hover, tap and focus.
+20. **Headline verb: fixed.** "Your sector, from the start" is a statement,
+    not an action.
+    - No coming sector is offered a start.
+    - Start MubinFlow Marketing stays the only Start action.
+21. **Serif in the prompt: fixed.** Prompt row 2 now says sans.
 
-17. **sourcesRead version: not fixed.** The point asked for the same
-    signed version in both places. They still differ: sourcesRead cites
-    "client-brief v4", and the business read cites "client-brief v2". The
-    note that "v2 is the intake record's counter inside v4" is not
-    supported by anything in the order context, and the signed brief
-    there carries no version label.
+### Rejected directions
 
-    Field: sourcesRead.
-    - Cite the brief by what the record proves: the client brief signed
-      and client-confirmed on 2026-12-18 (Status: Confirmed, nothing
-      open).
-    - Drop the counter explanation unless the intake record shows it.
-    - The business read is outside this document. Its owner updates its
-      Source line to the same wording.
+22. **cd-two-scripts.rejectedWhy: fixed.** It now names council-2.
+23. **council-6 mono clause: fixed.** type.families has no mono.
 
-After these two changes, I re-check only points 4 and 17.
+## New points (all introduced by the maker's revision)
+
+A. **council-2, pagePicture.prompt, row 4 (new in this revision).**
+   - The added proof line quotes "Made by QuotesDone Technologies, Dubai;
+     DET licence as in the footer".
+   - A picture model renders quoted text as it stands, so the page would
+     read "as in the footer" instead of the licence line.
+   - Fix: quote "Made by QuotesDone Technologies, Dubai; DET Dubai Trader
+     Licence No. 1633275", as council-1 row 5 does.
+
+B. **council-4, motion and productAndWork (new in this revision).**
+   - The new line "callouts keep the screen's English words with a short
+     Arabic gloss" adds Arabic copy to the page.
+   - The motion field does not say who writes that gloss.
+   - productAndWork still says "Callouts quote only words in the screen",
+     and the gloss contradicts it.
+   - Fix, in motion: add "gloss drafted for the Arabic editor, not final
+     copy", as the answer in conceptComments already states.
+   - Fix, in productAndWork: change its line to "Callouts quote only words
+     in the screen; the Arabic page adds a short gloss of them."
+
+C. **council-5, productAndWork and pagePicture.prompt row 3 (new in this
+   revision).**
+   - The correction added "Example: demo with fictional data" for the
+     pinned frame. It kept "Demo data, fictional" on the panel.
+   - One screen now carries two wordings for the same label.
+   - Fix: use "Example: demo with fictional data" in both places, as the
+     other four concepts do.
+
+## Passed
+
+- **Distinctness, contrast, colours and logo files.** All unchanged and
+  still sound.
+- **Footer lines.** Every prompt quotes all three signed lines word for
+  word, with no TRN.
+- **Actions.** Every action names its product and goes to Contact with the
+  product preselected:
+  - Start MubinFlow Marketing.
+  - Book a demo: MubinFlow for Insurance Brokers.
+
+Next step: the maker corrects points A, B and C in the fields named. The
+next review judges only these three points.
 
 ---
 
@@ -115,5 +145,5 @@ Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
 Model: claude-opus-5-5
-Tokens: 71589 in, 9113 out, 0 thinking
-Cost: USD 0.6947
+Tokens: 59493 in, 6158 out, 0 thinking
+Cost: USD 0.5372

@@ -1,0 +1,1280 @@
+{
+ "note": "Rival gaps of website (LEDGER 4sl, 4sn, 4so, 4sq).",
+ "service": "website",
+ "rows": [
+  {
+   "id": "website.horizonx.work",
+   "rival": "horizonx",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.speed",
+   "rival": "horizonx",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.experience",
+   "rival": "horizonx",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.arabic",
+   "rival": "horizonx",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.after-sale",
+   "rival": "horizonx",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.delivery",
+   "rival": "horizonx",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.price",
+   "rival": "horizonx",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.work",
+   "rival": "unicorn-studio",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://unicorn.studio",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.speed",
+   "rival": "unicorn-studio",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://unicorn.studio",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.experience",
+   "rival": "unicorn-studio",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://unicorn.studio",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.arabic",
+   "rival": "unicorn-studio",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://unicorn.studio",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.after-sale",
+   "rival": "unicorn-studio",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://unicorn.studio",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.delivery",
+   "rival": "unicorn-studio",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://unicorn.studio",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.price",
+   "rival": "unicorn-studio",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://unicorn.studio",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.work",
+   "rival": "lusion",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.speed",
+   "rival": "lusion",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.experience",
+   "rival": "lusion",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.arabic",
+   "rival": "lusion",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.after-sale",
+   "rival": "lusion",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.delivery",
+   "rival": "lusion",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.price",
+   "rival": "lusion",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.work",
+   "rival": "igloo",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://igloo.inc",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.speed",
+   "rival": "igloo",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://igloo.inc",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.experience",
+   "rival": "igloo",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://igloo.inc",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.arabic",
+   "rival": "igloo",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://igloo.inc",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.after-sale",
+   "rival": "igloo",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://igloo.inc",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.delivery",
+   "rival": "igloo",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://igloo.inc",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.price",
+   "rival": "igloo",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://igloo.inc",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.paper-shaders.work",
+   "rival": "paper-shaders",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.paper-shaders.speed",
+   "rival": "paper-shaders",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.paper-shaders.experience",
+   "rival": "paper-shaders",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.paper-shaders.arabic",
+   "rival": "paper-shaders",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.paper-shaders.after-sale",
+   "rival": "paper-shaders",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.paper-shaders.delivery",
+   "rival": "paper-shaders",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.paper-shaders.price",
+   "rival": "paper-shaders",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.react-bits.work",
+   "rival": "react-bits",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.react-bits.speed",
+   "rival": "react-bits",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.react-bits.experience",
+   "rival": "react-bits",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.react-bits.arabic",
+   "rival": "react-bits",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.react-bits.after-sale",
+   "rival": "react-bits",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.react-bits.delivery",
+   "rival": "react-bits",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.react-bits.price",
+   "rival": "react-bits",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.work",
+   "rival": "aceternity",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.speed",
+   "rival": "aceternity",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.experience",
+   "rival": "aceternity",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.arabic",
+   "rival": "aceternity",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.after-sale",
+   "rival": "aceternity",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.delivery",
+   "rival": "aceternity",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.price",
+   "rival": "aceternity",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.work",
+   "rival": "obys-agency",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.speed",
+   "rival": "obys-agency",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.experience",
+   "rival": "obys-agency",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.arabic",
+   "rival": "obys-agency",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.after-sale",
+   "rival": "obys-agency",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.delivery",
+   "rival": "obys-agency",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.obys-agency.price",
+   "rival": "obys-agency",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://obys.agency",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.work",
+   "rival": "apple-siri",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.speed",
+   "rival": "apple-siri",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.experience",
+   "rival": "apple-siri",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.arabic",
+   "rival": "apple-siri",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.after-sale",
+   "rival": "apple-siri",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.delivery",
+   "rival": "apple-siri",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.apple-siri.price",
+   "rival": "apple-siri",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://www.apple.com/siri/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.work",
+   "rival": "overrrides",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.speed",
+   "rival": "overrrides",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.experience",
+   "rival": "overrrides",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.arabic",
+   "rival": "overrrides",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.after-sale",
+   "rival": "overrrides",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.delivery",
+   "rival": "overrrides",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.price",
+   "rival": "overrrides",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.work",
+   "rival": "lovable",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.speed",
+   "rival": "lovable",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.experience",
+   "rival": "lovable",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.arabic",
+   "rival": "lovable",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.after-sale",
+   "rival": "lovable",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.delivery",
+   "rival": "lovable",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.lovable.price",
+   "rival": "lovable",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://lovable.dev",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.work",
+   "rival": "figma",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.speed",
+   "rival": "figma",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.experience",
+   "rival": "figma",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.arabic",
+   "rival": "figma",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.after-sale",
+   "rival": "figma",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.delivery",
+   "rival": "figma",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.figma.price",
+   "rival": "figma",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://www.figma.com/sites/",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.work",
+   "rival": "wix",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.speed",
+   "rival": "wix",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.experience",
+   "rival": "wix",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.arabic",
+   "rival": "wix",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.after-sale",
+   "rival": "wix",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.delivery",
+   "rival": "wix",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "website.wix.price",
+   "rival": "wix",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://www.wix.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  }
+ ]
+}

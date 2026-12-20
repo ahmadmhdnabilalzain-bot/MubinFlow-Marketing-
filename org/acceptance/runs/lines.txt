@@ -1,0 +1,5 @@
+filed: 2026-12-20
+head: fa0981f0
+cmd: node tools/check-lines.mjs
+line length ok (max 80)
+exit: 0

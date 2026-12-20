@@ -18,12 +18,16 @@ describe("the full-rework allowance", () => {
 });
 
 describe("minor revisions", () => {
-  it("allows one per piece and refuses the second", () => {
+  it("4ry: one free revision per piece; the second is declined politely "
+    + "and a new piece is offered", () => {
     const s = state(9, [{ piece: "p1", kind: "minor" }]);
     expect(decideRevision(s, "p2", "minor").ok).toBe(true);
     const r = decideRevision(s, "p1", "minor");
-    expect(r).toMatchObject({ ok: false, reason: "minor-used",
-      changeOrder: true });
+    expect(r).toMatchObject({ ok: false, reason: "revision-used",
+      changeOrder: true, offer: "new-piece" });
+    expect(decideRevision(s, "p1", "full")).toMatchObject({ ok: false,
+      reason: "revision-used", offer: "new-piece" });
+    expect(r.ok === false && r.message).toMatch(/new piece/);
   });
 });
 
@@ -40,7 +44,7 @@ describe("full reworks", () => {
   it("is once per piece", () => {
     const s = state(30, [{ piece: "a", kind: "full" }]);
     expect(decideRevision(s, "a", "full")).toMatchObject(
-      { ok: false, reason: "rework-used" });
+      { ok: false, reason: "revision-used" });
   });
   it("counts what is left for the buttons", () => {
     const s = state(9, [{ piece: "a", kind: "full" },

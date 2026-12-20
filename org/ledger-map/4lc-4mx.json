@@ -1722,5 +1722,61 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: beat every filed rival on every aspect before launch"
+ },
+ {
+  "id": "4sm",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: judging lifts only after all built, tested, merged"
+ },
+ {
+  "id": "4sn",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: nothing a rival can do that we cannot"
+ },
+ {
+  "id": "4so",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: the named exceptions to rival parity"
+ },
+ {
+  "id": "4sp",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: our audience is every size of UAE business"
+ },
+ {
+  "id": "4sq",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: beat each rival's best output; gap list; 30 sessions"
+ },
+ {
+  "id": "4sr",
+  "class": "fact",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner confirmed the site read-back; upgrade allowed"
+ },
+ {
+  "id": "4ss",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: nothing visual shown before checker, door and review"
+ },
+ {
+  "id": "4st",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: nothing is done until an acceptance record and gate prove it"
  }
 ]

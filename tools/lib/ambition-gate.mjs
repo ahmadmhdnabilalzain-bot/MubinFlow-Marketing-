@@ -47,6 +47,10 @@ const AR_LOWERS = [/لا (?:يحتاج|تحتاج|يستحق|تستحق)/, /يك
 const AUDIENCE = new RegExp('\\b(?:of|for|to|serving|among|sells? to|'
   + 'sold to|selling to|aimed at|owners?|managers?|buyers?)\\s+'
   + '(?:an?\\s+|the\\s+)?$', 'i');
+// a cue just before a size word that denies it ("never read as a ...",
+// the owner's own words forbidding the small frame)
+const NEGATED = new RegExp("\\b(?:never|not|no|nor|neither|without|"
+  + "free of|isn't|aren't|'t)\\s+(?:\\w+\\s+){0,2}$", 'i');
 const AR_AUDIENCE = /(?:أصحاب|مالكي|مديري|مالك|لـ?|إلى)\s*(?:ال)?$/;
 const AUDIENCE_LINE = new RegExp('^\\s*(?:\\d+\\.\\s*)?(?:to whom|'
   + 'buyer|audience|who buys|the buyer)\\b', 'i');
@@ -82,7 +86,7 @@ export function sizeFaults(text, where = 'the text') {
   for (const line of String(text ?? '').split('\n')) {
     const audience = AUDIENCE_LINE.test(line);
     const found = audience ? [] : [
-      ...hitsOf(SIZED, line, AUDIENCE), ...hitsOf(IS_SMALL, line, /$^/),
+      ...hitsOf(SIZED, line, AUDIENCE), ...hitsOf(IS_SMALL, line, NEGATED),
       ...hitsOf(JUST_A, line, /$^/),
       ...hitsOf(AR_SIZED, line, AR_AUDIENCE),
       ...hitsOf(AR_JUST, line, /$^/)];

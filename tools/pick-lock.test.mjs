@@ -40,7 +40,7 @@ function rig(rec) {
   fs.writeFileSync(file, JSON.stringify(order()));
   const clock = { at: '2026-12-20T08:01:00.000Z' };
   const store = { get: async () => rec ? { ok: true, record: rec }
-    : { ok: false } };
+    : { ok: false }, list: async () => ({ ok: true, records: [] }) };
   const picks = storePicks(store, () => clock.at);
   const calls = [];
   const flow = { main: async (a) => { calls.push(a[0]); } };

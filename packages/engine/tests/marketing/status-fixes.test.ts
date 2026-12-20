@@ -5,7 +5,8 @@ import {
 } from "../../src/marketing/status";
 import type { MarketingMove } from "../../src/marketing/status";
 import {
-  approvalOf, approver, clientOwned, coveringKind, entries, envelope, facts,
+  approvalOf, approver, asReleaser, clientReleased, clientOwned,
+  ownApproval, coveringKind, entries, envelope, facts,
   noSigner,
   plain, reviewed, signer, unlessStanding, unreleasable, usedAsIs,
   withApprover,
@@ -22,7 +23,8 @@ const rel = (o: object = {}): MarketingMove => ({ kind: "release",
   by: "Layla", date: D3, level: 1, ...o }) as MarketingMove;
 const run = (e: Entry, status: string, move: unknown, f: object = {},
   patch: object = {}) => marketingApplyMove(
-  envelope(e, { status, ...patch }), move as MarketingMove, facts(e, f));
+  envelope(e, { status, ...patch }), asReleaser(e, move as MarketingMove),
+  facts(e, f));
 const code = (r: ReturnType<typeof run>) => (r.ok ? "ok" : r.code);
 const sOff = (e: Entry, date = D1) => ({ signOff: { by: signer(e), date } });
 const rec = (over: object = {}) => recordOf(
@@ -127,16 +129,25 @@ describe("dates against every earlier step", () => {
   });
 });
 
-describe("a release is made by a person", () => {
+describe("a client's release is made by a person", () => {
   it("refuses an agent id", () => {
-    const e = plain();
+    const e = clientReleased();
     const r = run(e, "signed-off", rel({ by: "account-manager" }), {},
-      sOff(e));
+      { ...sOff(e), clientApproval: ownApproval });
     expect(code(r)).toBe("not-a-person");
   });
   it("accepts a person's name", () => {
+    const e = clientReleased();
+    expect(code(run(e, "signed-off", rel(), {},
+      { ...sOff(e), clientApproval: ownApproval }))).toBe("ok");
+  });
+  it("4qp: a human is refused where an agent seat releases", () => {
     const e = plain();
-    expect(code(run(e, "signed-off", rel(), {}, sOff(e)))).toBe("ok");
+    expect(code(run(e, "signed-off", rel({ by: "Layla" }), {}, sOff(e))))
+      .toBe("ok");
+    expect(code(marketingApplyMove(envelope(e, { status: "signed-off",
+      ...sOff(e) }), rel({ by: "Layla" }) as MarketingMove, facts(e))))
+      .toBe("wrong-actor");
   });
 });
 

@@ -1,0 +1,17 @@
+filed: 2026-12-20
+head: fa0981f0
+cmd: pnpm --filter @payroll/marketing-notify test
+
+> @payroll/marketing-notify@0.0.0 test /home/user/MubinFlow-Marketing-/packages/notify
+> vitest run --passWithNoTests
+
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/notify
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  05:53:25
+   Duration  9.84s (tests 63%, transform 18%, import 18%)
+
+exit: 0

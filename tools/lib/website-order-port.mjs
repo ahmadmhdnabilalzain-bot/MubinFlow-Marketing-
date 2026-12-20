@@ -8,6 +8,7 @@ import path from 'node:path';
 import { stateOf } from './website-state.mjs';
 import { allowance, BOUND, runBound } from './website-steps.mjs';
 import { takeLockedPick } from './pick-lock.mjs';
+import { takeAdjustments } from './concept-adjust-bridge.mjs';
 
 export { stateOf };
 /** The job number a model call is metered under: the order's own, else
@@ -41,10 +42,19 @@ export function websiteOrderPort(client, files, flow, dry = false,
     const r = takeLockedPick(files[id], rec, picks.now());
     return r.status === 'waiting' ? r.until : null;
   };
+  /** The client's agreed concept adjustments join the order through
+   * `amend` (LEDGER 4rq); after the lock only the picked concept's. */
+  const takeAdjusts = async (c, id) => {
+    if (!picks?.adjustments) return;
+    const list = await picks.adjustments(c, jobNumberOf(files[id], id));
+    const locked = readJson(files[id]).picks?.[0]?.pick ?? null;
+    await takeAdjustments(files[id], list, locked);
+  };
   return {
     orders: async () => Object.keys(files),
     state: async (c, id) => {
       const waiting = await lockPick(c, id);
+      await takeAdjusts(c, id);
       return waiting ? { step: 'pick-lock', until: waiting }
         : stateOf(readJson(files[id]));
     },

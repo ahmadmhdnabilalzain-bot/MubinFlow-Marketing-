@@ -1620,6 +1620,7 @@
           "found": true,
           "calledBy": [
             "tools/lib/flow-graph-reqs.mjs",
+            "tools/lib/pick-lock.mjs",
             "tools/lib/visual-flow-moves.mjs"
           ],
           "runners": [

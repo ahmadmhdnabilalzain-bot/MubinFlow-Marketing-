@@ -107,6 +107,13 @@ export type ClientApiPorts = {
   fileSupport(seat: ApiSeat, client: string, entry: { topic: string;
     email: string; order?: string | undefined; message: string;
     lang: "en" | "ar" }): Rd<{ ref: string }>;
+  /** The concept chat so far (LEDGER 4rq). */
+  conceptChat(seat: ApiSeat, client: string, order: string): Rd<{
+    turns: { from: string; text: string }[];
+    pending: { concept: string; change: string } | null }>;
+  /** Says one thing to the account manager about the concepts. */
+  sayConcepts(seat: ApiSeat, client: string, order: string,
+    text: string): Rd<{ say: string; adjustment?: number | undefined }>;
   /** The brief as the chat holds it, in plain words. */
   brief(seat: ApiSeat, client: string): Rd<BriefRead>;
 };

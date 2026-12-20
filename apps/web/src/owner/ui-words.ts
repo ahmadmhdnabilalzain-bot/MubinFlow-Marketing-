@@ -8,6 +8,7 @@ export const NAV: [string, Subject | "reports", L][] = [
   ["/owner/orders", "orders", l("Orders", "الطلبات")],
   ["/owner/health", "health", l("Health", "الصحة")],
   ["/owner/costs", "costs", l("Costs", "الكلف")],
+  ["/owner/support", "support", l("Support", "الدعم")],
   ["/owner/quality", "quality", l("Quality", "الجودة")],
   ["/owner/standing", "standing", l("Standing", "الموقف")],
   ["/owner/agents", "agents", l("Agents", "الوكلاء")],
@@ -54,7 +55,8 @@ export const SUBJECT_L: Record<Subject, L> = {
   overview: l("Overview", "نظرة عامة"), clients: l("Clients", "العملاء"),
   client: l("One client", "عميل واحد"), orders: l("Orders", "الطلبات"),
   order: l("One order", "طلب واحد"), health: l("Health", "الصحة"),
-  costs: l("Costs", "الكلف"), quality: l("Quality", "الجودة"),
+  costs: l("Costs", "الكلف"), support: l("Support", "الدعم"),
+  quality: l("Quality", "الجودة"),
   standing: l("Standing", "الموقف"), agents: l("Agents", "الوكلاء"),
   rules: l("Rules", "القواعد"),
 };
