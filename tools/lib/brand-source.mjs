@@ -204,7 +204,11 @@ function afterCouncil(order, readDoc) {
       + 'person of ours (LEDGER 4rd)' };
   }
   if (previewDue(order, doc, readDoc)) return previewStep(false);
-  const step = PICTURES.find((s) => !signed.includes(s));
+  // a static site holds no film (LEDGER 4lo): its choice skips the
+  // motion step, which never waits for a maker (WL-7)
+  const still = order.motion?.motion === 'static';
+  const step = PICTURES.find((s) => !signed.includes(s)
+    && !(still && s === 'website-motion'));
   return { step: step ?? 'website-build', why: 'the concept stands' };
 }
 

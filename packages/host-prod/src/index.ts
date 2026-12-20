@@ -40,7 +40,7 @@ export { drainOutbox, mailCounts, reportMail, hashOf, MAX_TRIES }
 export { httpsMailTransport, mailTransportOf, microsoftTransport,
   recorderTransport, type MailTransport,
   type MailMessage, type MailResult } from "./mail-transport";
-export { wiringOf } from "./runner-wiring";
+export { wiringOf, type WiringSeams } from "./runner-wiring";
 export { claim as claimRunnerSlot, slotOf } from "./runner-lease";
 export { recordVerifiedPayment, applyPayments, deliverDue, filesIn,
   loadTools, websiteOrders, zipPath, type Deliver, type OrderDeps }

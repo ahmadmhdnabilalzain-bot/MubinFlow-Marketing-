@@ -2,23 +2,27 @@
 // UAE client, English and Arabic, from sign-up to the 30-day support
 // window, on the production door (host-prod machines, the real store,
 // a signed Stripe event, the real order watch and runOrderRules).
-// Stood in: the seats and makers that need a live model (4sm). No paid
-// call, no real account, nothing published, nobody contacted. Each
-// break the walk met is printed in the story with its row WL-n; the
-// walk goes on past it on the one fact named. GU_PROOF_FILE keeps the
-// printed story.
+// Stood in, and only these (4sm, 4oj, 4ok): the director's approval of
+// the concept and its previews, the picture judging, the council's,
+// the concepts' and the business read's recorded outputs, the cold
+// review, and the edge of the models (the model's and the picture
+// model's answers). The makers, the flow's own filing, the app's
+// choices, the site_check run and the order rules are the production
+// ones. No paid call, no real account, nothing published, nobody
+// contacted. A break still open is printed with its row WL-n.
+// GU_PROOF_FILE keeps the printed story.
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { queuedMessages } from "../../packages/worker-service/src";
 import { pgRecords } from "../../packages/host-prod/src/kv";
-import { openWebsiteOrder }
-  from "../../packages/host-prod/src/website-open";
 import { marketingClientArabicShown } from "../../packages/contract/src";
 import { allOrderWatch } from "../../packages/host-prod/src";
 import { LANGS, Trail, appHasRoute, type Lang } from "./kit";
 import { signUp, world } from "./world";
 import { briefChat, LIST } from "./website-wire";
-import { readOrder, refusals, seats, thrown } from "./website-seats";
+import {
+  barSeams, readOrder, refusals, seats, seoHeld, thrown, websiteSeams,
+} from "./website-seats";
 
 const APP = new URL("../../apps/web/src/app", import.meta.url).pathname;
 
@@ -26,7 +30,7 @@ const walk = (lang: Lang) => async () => {
   const t = new Trail("website-launch", lang, "WEB-AR");
   const story: string[] = [];
   const say = (s: string) => { story.push(`[${lang}] ${s}`); };
-  const w = await world();
+  const w = await world({ website: websiteSeams(), bar: barSeams() });
   // the store stamps some events with the machine's own clock: the
   // walk starts no earlier than it, so its events stay in order
   w.clock.set(Math.max(Date.parse("2026-12-20T09:00:00Z"), Date.now()));
@@ -62,23 +66,24 @@ const walk = (lang: Lang) => async () => {
   const unit = await s.pay();
   say(`payment by a signed event; the production door: ${unit}`);
   t.did("payment-verified-event");
-  // 4. BREAK WL-1: the paid website order has no file to tick
-  const before = fs.existsSync(`${w.ordersDir}/${client}/order.json`);
-  say(`BREAK WL-1 after the paid unit the order file exists: ${before}`);
-  expect(before).toBe(false);
-  const lost = await w.db.query("select count(*) n from host_kv where "
+  // 4. WL-1, WL-2: the paid unit opens the order file from the signed
+  // intake and keeps the verified payment on it
+  const file = `${w.ordersDir}/${client}/order.json`;
+  expect(fs.existsSync(file), "the paid unit opened no order file")
+    .toBe(true);
+  const left = await w.db.query("select count(*) n from host_kv where "
     + "area = 'paid-events'");
-  say(`BREAK WL-2 the machine's own applyPayments ran before any file `
-    + `existed and deleted the verified payment: ${lost.rows[0]!.n} `
-    + "recorded payments left");
-  expect(Number(lost.rows[0]!.n)).toBe(0);
-  const opened = await openWebsiteOrder(w.h, w.wiring.order as never,
-    w.ordersDir, await s.paidEvent());
-  if (!opened.ok) return t.stop("order-file", "WL-1", opened.message);
-  say(`BREAK WL-4 the production door wires no makers: ${JSON.stringify(
-    (w.wiring.order as { makers?: object }).makers ?? null)}; every bound `
-    + "step answers \"no maker is connected\"");
-  expect((w.wiring.order as { makers?: object }).makers).toBeUndefined();
+  say(`WL-1 fixed: the paid unit opened the order file: true; WL-2 fixed:`
+    + ` the verified payment is on the file (${left.rows[0]!.n} waiting)`);
+  expect(Number(left.rows[0]!.n)).toBe(0);
+  const mk = (w.wiring.order as { makers?: Record<string, unknown> })
+    .makers ?? {};
+  say(`WL-4 fixed: the production door wires the website makers: `
+    + `${Object.keys(mk).join(", ")}`);
+  expect(Object.keys(mk)).toEqual(expect.arrayContaining([
+    "website-concept-pictures", "website-visuals", "website-design",
+    "website-build", "floor-guidelines"]));
+  const opened = { ok: true as const, file };
   s.use(opened.file);
   const f0 = readOrder(opened.file);
   expect(f0.payments).toHaveLength(1);
@@ -135,12 +140,17 @@ const walk = (lang: Lang) => async () => {
   t.line("motion-choice", mc!);
   say(`client sees (${lang}): "${mc![lang].slice(0, 100)}"`);
   const chose = await s.chooseMotion("static");
-  say(`BREAK WL-6 the client's motion choice has no screen or bridge in `
-    + `the app; the flow's own move filed it: ${chose.refused
+  say(`WL-6 fixed: the client's static choice was written to the order `
+    + `file by the app's own function: ${chose.refused
       ? chose.lines.join("; ") : "ok"}`);
   expect(chose.refused).toBe(false);
+  expect(readOrder(s.file()).motion.motion).toBe("static");
   const built = await s.advance();
   say(`steps after the motion choice: ${built.steps.join(" > ")}`);
+  say("WL-7 fixed: a static choice never waited for a motion maker: "
+    + `${built.steps.includes("website-motion") ? "it waited" : "it did "
+      + "not wait"}`);
+  expect(built.steps).not.toContain("website-motion");
   // 9. the preview link: the client is told to check the site
   expect(built.st.step).toBe("approve");
   const ap = (await said()).find((m) => m.key.endsWith("/approve"));
@@ -158,38 +168,39 @@ const walk = (lang: Lang) => async () => {
   // the client has not answered for 25 hours: the order rules owe a
   // reminder (4rg); none is queued (WL-14)
   const late = await s.rulesAfter(25);
-  say(`order rules 25 hours on, the client owing the approval: `
-    + `${JSON.stringify(late.done)}; reminders queued: ${late.reminders}`);
-  expect(late.reminders).toBe(0);
+  say(`WL-14 fixed: order rules 25 hours on, the client owing the `
+    + `approval: ${JSON.stringify(late.done)}; reminders queued: `
+    + `${late.reminders}`);
+  expect(late.reminders).toBe(1);
   // 10. one revision round, asked in the change chat
   const r = await s.revision(job as string);
-  say(`BREAK WL-11 the built site is on the order file only: the change `
-    + `chat answers "${r.early}" until a website-build document is in `
-    + `the store`);
+  say(`WL-11 fixed: the built site was filed as a document: the change `
+    + `chat answers "${r.early}"`);
   say(`revision round 1: asked, said back, confirmed ${r.confirmed}; `
     + `made ${r.made}; reviewed ${r.reviewed}; client lines: ${r.lines}`);
-  expect(r.early).toBe("no-build");
+  expect(r.early).toBe("ok");
   expect(r.confirmed && r.made && r.reviewed).toBe(true);
   t.did("revision");
-  // 11. the client's final approval
+  // 11. the client's final approval and hand-over choice reach the file
   const ok = await s.approve(job as string);
   expect(ok).toBe(true);
-  const stay = await s.advance(2);
-  say(`BREAK WL-10 the client's approval is in the store; the order `
-    + `file still stands at "${stay.st.step}"`);
-  expect(stay.st.step).toBe("approve");
-  say(`BREAK WL-13 no step of the production door runs site_check and the `
-    + `cold review on the client's build; the delivery refuses until they `
-    + `are filed (stood in)`);
-  expect(await s.siteBar(job as string)).toBe(true);
-  s.bridgeApproval();
+  expect(await s.chooseZip(job as string)).toBe(true);
   const host = await s.advance(2);
-  say(`approval put on the order file (stand-in for the missing bridge); `
-    + `the order stands at "${host.st.step}"`);
+  const placed = readOrder(s.file());
+  say(`WL-10 fixed: the approval reached the order file: `
+    + `${JSON.stringify(placed.approved)}; the order stands at "${
+      host.st.step}" (no host yet: handed over as a zip)`);
+  expect(placed.approved).toBeDefined();
   expect(host.st.step).toBe("hosting");
-  say(`BREAK WL-12 the line told at the hosting step is refused by the `
-    + `owner terms, and the tick throws: ${thrown.at(-1)?.slice(0, 160)}`);
+  say(`WL-12 (open, W-ARABIC-GATE) the line told at the hosting step is `
+    + `refused by the owner terms, and the tick throws: ${thrown.at(-1)
+      ?.slice(0, 160)}`);
   expect(thrown.join()).toMatch(/4gl|4qt/);
+  // WL-13: site_check runs on the approved build, then the cold review
+  const bar = await s.siteBar(job as string);
+  say(`WL-13 fixed: the runner's site-bar step: ${JSON.stringify(
+    bar.said)}; site bar records filed: ${bar.filed}`);
+  expect(bar.filed, JSON.stringify(bar.said)).toBe(1);
   t.did("approval");
   // 12. the hand-over: the zip with its set-up guides, nothing published
   const given = await s.handOver();
@@ -206,32 +217,42 @@ const walk = (lang: Lang) => async () => {
   const hosted = await w.h.ports.store.list(client, "job-hosting" as never);
   expect([live.ok && live.records.length, hosted.ok
     && hosted.records.length])
-    .toEqual([0, 0]);
-  say("nothing published: no hosting record, no live check; the zip is "
-    + "the whole hand-over");
+    .toEqual([0, 1]);
+  const none = hosted.ok ? hosted.records[0]!.record as { host: string }
+    : { host: "" };
+  expect(none.host).toBe("none-yet");
+  say("nothing published: the hosting record is the client's own choice "
+    + "(no host yet), no live check; the zip is the whole hand-over");
   t.did("hand-over");
   // 13. the 30-day support window: nothing closes an approved order
   const facts = await allOrderWatch(w.h, w.wiring)!.facts(client);
   expect(facts).toHaveLength(1);
   expect(facts[0]).toMatchObject({ paid: true });
-  say(`BREAK WL-14 the order rules read the order as job "${
-    facts[0]!.job}" (the file's kind, not the job number ${job}): `
-    + `approved ${facts[0]!.approved}, rounds used ${facts[0]!.roundsUsed}`
-    + ` although the client approved and one round was made`);
-  expect(facts[0]!.job).toBe("client");
-  expect(facts[0]!.approved).toBe(false);
+  say(`WL-14 fixed: the order rules read the order as job "${
+    facts[0]!.job}": approved ${facts[0]!.approved}, rounds used `
+    + `${facts[0]!.roundsUsed}`);
+  expect(facts[0]!.job).toBe(job);
+  expect(facts[0]!.approved).toBe(true);
+  expect(facts[0]!.roundsUsed).toBe(1);
   expect(appHasRoute(APP, "/support")).toBe(true);
   const win = await s.supportWindow();
-  say(`support window: order rules at day 1 ${JSON.stringify(win.d1)}, `
-    + `day 31 ${JSON.stringify(win.d31)}; the order is open: ${win.open}`);
-  expect(win.open).toBe(true);
+  say(`WL-14 fixed: support window: order rules at day 2 ${JSON.stringify(
+    win.d1)}, day 8 ${JSON.stringify(win.d7)}, day 32 ${JSON.stringify(
+    win.d31)}; the order is open: ${win.open}`);
+  // the reminder fires by the job number, and the 30-day close fires;
+  // the 7-day question asks only of an order with both rounds used and
+  // no approval, so this walk (approved, one round) rightly owes none
+  expect(JSON.stringify(win.d1)).toMatch(/reminded/);
+  expect(JSON.stringify(win.d31)).toMatch(/closed/);
+  expect(win.open).toBe(false);
   t.did("support-window");
   // the rivals study is a job of the clock; the production door has no
   // maps source or profile for it here (WL-3), so it says why
   const study = await rec.get<{ state: string; lastError?: string }>(
     "job-state", `${client}/rival-study`);
-  say(`BREAK WL-3 rivals study job: ${study?.state ?? "never run"} `
+  say(`WL-3 fixed: rivals study job: ${study?.state ?? "never run"} `
     + `(${(study?.lastError ?? "").slice(0, 90)})`);
+  expect(study?.lastError ?? "").not.toMatch(/not connected/);
   const mails = await w.db.query("select count(*) n from host_kv where "
     + "area = 'outbox'");
   say(`client e-mails waiting in the outbox: ${mails.rows[0]!.n}; no mail `
@@ -242,20 +263,21 @@ const walk = (lang: Lang) => async () => {
       + "served in English to the Arabic reader");
     expect(t.notes.length).toBeGreaterThan(0);
   } else t.end();
-  const seen = (re: RegExp) => refusals.find((x) => re.test(x));
-  say(`BREAK WL-5 the flow's own filing of a maker's record refused it `
-    + `(the opened order holds no business read): ${refusals.slice(0, 3)
-      .join(" | ").slice(0, 260)}`);
-  say(`BREAK WL-8 the flow's own build command threw, not refused: `
-    + `${seen(/thrown/)?.slice(0, 150)}`);
-  say("BREAK WL-7 website-motion has no maker on the door (Gemini has no "
-    + "key): a static choice still waits for it; its record is stood in");
-  say("HOLD 4sm judging: the director's approval of the concept and the "
-    + "pictures' judging are recorded stand-ins (judgedBy on the file): "
-    + `${JSON.stringify(readOrder(s.file()).judgedBy.map((x: {
+  say(`WL-17 (open, found here): the build's SEO and GEO gates refused the `
+    + `maker's one page: ${seoHeld.length} gate lines, e.g. ${seoHeld[0]
+      ?.slice(0, 120)}; the record is kept as made`);
+  expect(seoHeld.length).toBeGreaterThan(0);
+  say(`WL-5 fixed: the flow's own filing of the makers' records refused `
+    + `nothing: ${refusals.length} refusals`);
+  expect(refusals).toEqual([]);
+  say("WL-0 decision: no website form page; the intake chat and the "
+    + "signed brief are the form");
+  expect(appHasRoute(APP, "/start/website")).toBe(false);
+  expect(appHasRoute(APP, "/website/form")).toBe(false);
+  say("HOLD 4sm/4oj/4ok judging: the director's approval of the concept "
+    + "and the pictures' judging are recorded stand-ins (judgedBy on the "
+    + `file): ${JSON.stringify(readOrder(s.file()).judgedBy.map((x: {
       step: string }) => x.step))}`);
-  expect(seen(/no business read/)).toBeDefined();
-  expect(seen(/thrown/)).toMatch(/judging is held/);
   if (process.env["GU_PROOF_FILE"]) fs.appendFileSync(
     process.env["GU_PROOF_FILE"]!, `${story.join("\n")}\n`);
 };

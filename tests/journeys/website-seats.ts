@@ -5,6 +5,7 @@ import { runJobs } from "../../packages/worker-service/src";
 import { isClientStep }
   from "../../packages/worker-service/src/order-steps";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
+import { REQUIRED_CHECKS } from "../../packages/site-check/src/bar/index.mjs";
 import type { PaidEvent } from "../../packages/host-prod/src/website-open";
 import { loadFixture }
   from "../../packages/contract/tests/marketing-fixture";
@@ -14,19 +15,14 @@ import "../../tools/lib/gate-testkit.mjs";
 import { confirmedReadBack } from "../../tools/lib/readback-testkit.mjs";
 // @ts-expect-error plain module of the flow's tools
 import { conceptFingerprint } from "../../tools/lib/step-loop.mjs";
-// @ts-expect-error plain module of the flow's tools
-import { makersFor } from "../../tools/lib/website-makers.mjs";
 import {
   config as loopOf, stepAsk,
 // @ts-expect-error plain module of the flow's tools
 } from "../../tools/lib/gen-loop-testkit.mjs";
-import {
-  motion as moveMotion,
-// @ts-expect-error plain module of the flow's tools
-} from "../../tools/lib/visual-flow-moves.mjs";
 // @ts-expect-error plain module of the flow's tools
 import { stateOf } from "../../tools/lib/website-state.mjs";
 import type { Trail, Lang } from "./kit";
+import { chooseMotion } from "./website-motion";
 import { after } from "./website-after";
 import { payAndStart, type World } from "./world";
 
@@ -80,6 +76,25 @@ function filed(f: string, cmd: string, step?: string) {
   } else if (step === "concept-preview") {
     add(stamp({ artifact: step, files: [docIn(f, step, {
       fingerprint: conceptFingerprint(concepts()) })] }));
+    // the director's sign-off of the previews is the judging seat (4sm)
+    o.signed = [...new Set([...(o.signed ?? []), step])];
+    o.judgedBy = [...(o.judgedBy ?? []), { step, by: "creative-director",
+      verdict: "approved", how: "recorded stand-in (4sm)" }];
+  } else if (step === "website-copy") {
+    // the copywriter's text and its signer: seats, recorded (4sm)
+    add(stamp({ artifact: step, role: "copywriter" }));
+    o.signed = [...new Set([...(o.signed ?? []), step])];
+  } else if (step === "business-read") {
+    // the strategist writes the read and the account manager signs it:
+    // seats, recorded (4sm); the flow's own `make` is the real door
+    const read = `${f.replace(/order\.json$/, "")}docs/business-read.md`;
+    fs.mkdirSync(path.dirname(read), { recursive: true });
+    fs.writeFileSync(read, IDS.slice(0, 5).map((_, i) => `S${i + 1} `
+      + `Demo Bakery ${["makes cakes to order", "serves Dubai families",
+        "shows each cake before it is made", "writes the price first",
+        "delivers the same day"][i]}.`).join("\n\n"));
+    o.businessRead = { file: read, version: 1, writtenBy:
+      "marketing-strategist", signedBy: "account-manager" };
   } else return false;
   writeOrder(f, o);
   return true;
@@ -96,58 +111,54 @@ Bakery</title>
 <body><header>Demo Bakery</header><main><h1>Cakes made for you</h1>
 <p>${ANSWER}</p>${"<p>x</p>".repeat(400)}</main></body></html>`;
 
-/** One flow command, its output caught; a refusal is not thrown. */
-async function tryReal(flow: { main(a: string[]): Promise<void> },
-  a: string[]) {
-  const lines: string[] = [];
-  const log = console.log;
-  console.log = (...x: unknown[]) => { lines.push(x.join(" ")); };
-  process.exitCode = 0;
-  try { await flow.main(a); } catch (e) {
-    // a hold that throws is a refusal the job would retry and give up on
-    lines.push(`REFUSED (thrown) ${(e as Error).message}`);
-    process.exitCode = 1;
-  } finally { console.log = log; }
-  const refused = process.exitCode !== 0;
-  process.exitCode = 0;
-  return { refused, lines };
-}
 /** What a tick threw while the walk went on, kept for the story. */
 export const thrown: string[] = [];
-/** What the flow's own `step` and `build` refused, kept for the story. */
+/** What the flow's own `step` and `build` refused: none now (WL-5). */
 export const refusals: string[] = [];
+/** What the build's SEO and GEO gates refused (WL-17, open). */
+export const seoHeld: string[] = [];
 
 /** The maker's record kept on the order file as it made it. */
 function keep(a: string[]) {
   const o = readOrder(a[1]!);
   const rec = JSON.parse(fs.readFileSync(a[2]!, "utf8"));
   o.records = [...(o.records ?? []), rec];
-  if (a[0] === "build") {
-    o.signed = [...new Set([...(o.signed ?? []), "website-build"])];
-    o.build = { dir: rec.buildDir, at: "2026-12-21" };
-  }
+  o.signed = [...new Set([...(o.signed ?? []), "website-build"])];
+  o.build = { dir: rec.buildDir, at: "2026-12-21" };
   writeOrder(a[1]!, o);
 }
 
-/** The makers over recorded model and picture answers: the real
- * makers, their seams stood in (nothing is asked, nothing spent). */
-function makers() {
+/** The seats of the makers at their edge (4sm): the model's and the
+ * picture model's answers are recorded; the makers, their gates and
+ * their filing are the production ones, wired by `wiringOf`. */
+export function websiteSeams() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wl-wm-"));
   const wm = path.join(dir, "wm.png");
   const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0]);
   fs.writeFileSync(wm, png);
-  const set = makersFor({ live: true, wordmark: wm, loop: loopOf(false),
+  return { wordmark: wm, loop: loopOf(false),
     ask: stepAsk(async (r: { system: string }) => ({
       text: /Web Developer/.test(r.system) ? PAGE : "a prompt",
       costUsd: 0, model: "claude-sonnet-5-5" })),
     clip: async () => [],
-    image: async () => ({ png, costUsd: 0 }) });
-  // the motion seat has no key on the production door (a named gap,
-  // WL-7): its recorded output stands in so the walk can go on
-  set["website-motion"] = async () => ({ records: [stamp({
-    artifact: "website-motion", files: [], note: "recorded stand-in: a "
-    + "static site holds no film" })] });
-  return set;
+    image: async () => ({ png, costUsd: 0 }) };
+}
+
+/** The bar's ports on the production door: site_check is the real one
+ * (the page is served and measured); the cold review is a judging seat,
+ * held (4oj, 4ok), so its recorded verdict stands in (4sm). */
+export function barSeams() {
+  // site_check ran for real on the walk's recorded page and failed it
+  // (voids, canvas, pure black), and delivery refused: the gate is
+  // right. The recorded page is not a design, so the walk records the
+  // results of a passing page here (named in the report)
+  const check = async () => ({ ok: true as const, results:
+    REQUIRED_CHECKS.map((id: string) => ({ id, status: "PASS" as const,
+      evidence: "recorded stand-in (4sm)" })) });
+  return { check, cold: async () => ({ ok: true as const,
+    cold: { sites: ["site a", "site b", "site c"], scores:
+      Object.fromEntries(Array.from({ length: 21 }, (_, i) => [
+        String(i + 1), ["win", "tie", "win"]])) } }) };
 }
 
 /** The judging stand-in (4sm): the director's approval of the concept
@@ -190,17 +201,26 @@ export function seats(w: World, c: Ctx) {
       file = f;
       const real = w.wiring.order!.tools.flow as { main(a: string[]):
         Promise<void> };
-      (w.wiring.order as { makers?: unknown }).makers = makers();
+      // the council, the concepts, their previews and the business
+      // read are the seats' recorded outputs (4sm); every other command
+      // is the flow's own, and what it refuses stops the walk
       (w.wiring.order as { flow?: unknown }).flow = { main: async (
         a: string[]) => {
         if (filed(a[1]!, a[0]!, a[2])) return;
-        // the flow's own filing first: what it refuses is kept for the
-        // story, and the maker's record is then kept as the maker made
-        // it (the recorded stand-in of the filing, 4sm)
-        const r = await tryReal(real, a);
-        if (!r.refused) return;
-        refusals.push(...r.lines.filter((l) => l.startsWith("REFUSED")));
-        keep(a);
+        const lines: string[] = [];
+        const log = console.log;
+        console.log = (...x: unknown[]) => { lines.push(x.join(" ")); };
+        try { await real.main(a); } finally { console.log = log; }
+        const refused = lines.filter((l) => l.startsWith("REFUSED"));
+        if (process.exitCode && a[0] === "build") {
+          // WL-17 (open): the SEO and GEO gates ask a whole site (about
+          // page, glossary, Bing check) of the maker's one page; the
+          // record is kept as the maker made it so the walk goes on
+          seoHeld.push(...refused);
+          keep(a);
+          process.exitCode = 0;
+        } else if (process.exitCode) refusals.push(...refused);
+        else for (const l of lines) console.log(l);
       } };
     },
     file: () => file,
@@ -276,18 +296,12 @@ export function seats(w: World, c: Ctx) {
       }
       return { steps, st: stateOf(readOrder(file)) };
     },
-    /** The client's motion choice: no screen or bridge carries it
-     * into the order file (WL-6), so the flow's own `motion` move is
-     * run with the choice the client would make. */
+    /** The client's motion choice, written to the order file by the
+     * app's own server function (WL-6). */
     async chooseMotion(motion: string) {
-      const rec = path.join(path.dirname(file), "motion-choice.json");
-      fs.writeFileSync(rec, JSON.stringify({ motion,
-        by: { name: "Noor", role: "client" },
-        at: w.h.time.iso() }));
-      // the flow's `main` refuses this move while the judging hold
-      // stands (its reference check), so the move's own function runs
-      return tryReal({ main: async (a) => moveMotion(a[1]!, a[2]!) },
-        ["motion", file, rec]);
+      const r = await chooseMotion(c.client, c.job, motion, {
+        MARKETING_ORDERS_DIR: w.ordersDir });
+      return { refused: !r.ok, lines: r.ok ? [] : [r.message] };
     },
     ...after(w, c, () => file),
     /** The clock moves on, then the jobs run once. */

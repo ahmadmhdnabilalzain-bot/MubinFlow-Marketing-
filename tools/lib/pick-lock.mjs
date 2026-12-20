@@ -38,6 +38,29 @@ export function takeLockedPick(file, rec, now) {
   return { status: 'taken' };
 }
 
+/** The client's final approval and hand-over choice reach the order
+ * file (WL-10): `approved` from the job's approval record, `hosting`
+ * from its hosting record unless it says "no host yet" (that order
+ * waits at the hosting step and is handed over as a zip). Records the
+ * file already carries are left as they are. */
+export function takeClientActs(file, acts) {
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const next = { ...order };
+  if (acts.approval && !order.approved) {
+    next.approved = { by: acts.approval.approvedBy?.name,
+      at: acts.approval.at, version: acts.approval.version };
+  }
+  const h = acts.hosting;
+  if (h && h.host !== 'none-yet' && !order.hosting) {
+    next.hosting = { host: h.host, registrar: h.registrar,
+      dnsHolder: h.dnsHolder };
+  }
+  if (next.approved === order.approved
+    && next.hosting === order.hosting) return false;
+  fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
+  return true;
+}
+
 /** The pick and adjustment records of a store, for the order port:
  * the job's own. */
 export const storePicks = (store, now) => ({
@@ -45,6 +68,16 @@ export const storePicks = (store, now) => ({
   read: async (client, jobNumber) => {
     const g = await store.get(client, 'concept-pick', jobNumber);
     return g.ok ? g.record : null;
+  },
+  acts: async (client, jobNumber) => {
+    // approvals are keyed by job and version: the newest stands
+    const a = await store.list(client, 'job-approval',
+      (r) => r.jobNumber === jobNumber);
+    const h = await store.get(client, 'job-hosting', jobNumber);
+    const top = a.ok ? a.records.map((x) => x.record)
+      .sort((x, y) => y.version - x.version)[0] : undefined;
+    return { approval: top ?? null,
+      hosting: h.ok ? h.record : null };
   },
   adjustments: async (client, jobNumber) => {
     const l = await store.list(client, 'concept-adjustment',

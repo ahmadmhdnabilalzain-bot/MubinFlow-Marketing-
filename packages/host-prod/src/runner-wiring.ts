@@ -17,6 +17,8 @@ import { registerSchedule } from "./schedule-doors";
 import { adsDoorsOf } from "./ads-doors";
 import { adsMachine } from "./order-machines";
 import { askOf, REPO } from "./model-ask";
+import { websiteMakers } from "./website-makers";
+import { barPorts, type BarPorts } from "./site-bar-step";
 
 export { askOf };
 
@@ -34,12 +36,8 @@ async function ordersOf(h: ProdHost, env: Env) {
   const w = await import(pathToFileURL(file).href) as { flowWatch(o: {
     store: unknown; records: unknown;
     files(c: string): Record<string, string> }): never };
-  const files = (c: string) => {
-    const f = path.resolve(dir, c, "order.json");
-    return fs.existsSync(f) ? { [c]: f } : {};
-  };
   return w.flowWatch({ store: h.ports.store,
-    records: pgRecords(h.db, h.time.iso), files });
+    records: pgRecords(h.db, h.time.iso), files: filesIn(dir) });
 }
 
 /** The app's own zip delivery, loaded from the app's source when the
@@ -144,13 +142,23 @@ async function sayWhat(h: ProdHost, env: Env, tools: unknown,
   await reportMail(h, mail?.transport ?? null, mail?.why ?? "");
 }
 
-export async function wiringOf(h: ProdHost, env: Env = process.env):
-Promise<RunnerWiring> {
+/** What a test may stand in at the edge of the wiring: the model and
+ * picture seams of the website makers, and the bar's ports. */
+export type WiringSeams = { website?: object; bar?: BarPorts };
+
+export async function wiringOf(h: ProdHost, env: Env = process.env,
+  seams: WiringSeams = {}): Promise<RunnerWiring> {
   const orders = await ordersOf(h, env).catch(() => undefined);
   const tools = env.MARKETING_ORDERS_DIR ? await loadTools()
     .catch(() => null) : null;
   const deliver = tools ? await deliverOf(h).catch(() => undefined)
     : undefined;
+  const made = tools ? await websiteMakers(env, seams.website)
+    .catch(() => null) : null;
+  if (tools) h.setPart("runner:website-makers", made ? "on" : "not-connected",
+    made ? `the makers run on the host's model door; motion is ${made.motion
+      ? "joined" : "not joined (a named gap: the client is not offered it)"}`
+      : "MF_JOBS_ROOT is not set: no website maker is connected");
   const social = await socialOf(h, env).catch(() => undefined);
   const ask = env.MARKETING_SEARCH_OUT ? await askOf(env)
     .catch(() => null) : null;
@@ -170,8 +178,9 @@ Promise<RunnerWiring> {
     campaigns: adsMachine(ads.ports, ads.env),
     watches: [ads.watch], steps: [ads.step],
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
-      tools } } : {}),
+      tools, ...(made ? { makers: made.makers } : {}) } } : {}),
     ...(deliver ? { deliver } : {}),
+    ...(tools ? { bar: seams.bar ?? barPorts() } : {}),
     ...(social ? { social } : {}),
     ...(env.MARKETING_BUILDS_DIR ? { builds: env.MARKETING_BUILDS_DIR }
       : {}),

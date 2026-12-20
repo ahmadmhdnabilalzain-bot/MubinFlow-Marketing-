@@ -308,13 +308,22 @@ export async function main(argv) {
   }
   // make and signoff make and judge no picture: text products only
   // a maker's own record judges no picture (4sm): no references needed
-  const makeRecord = cmd === 'step' && read(rec).kind === 'make';
+  const makeRecord = ['step', 'build'].includes(cmd)
+    && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
     'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve',
     ...CLIENT_TALK]
     .includes(cmd)) {
-    await ensureReferences({ pack: ['creative-director'],
-      guidelines: true, evidence: true });
+    // a hold is a refusal with its reason, never a throw: a job that
+    // met it waits, it is not killed (WL-8)
+    try {
+      await ensureReferences({ pack: ['creative-director'],
+        guidelines: true, evidence: true });
+    } catch (e) {
+      console.log(`REFUSED held: ${cmd}: ${e.message}`);
+      process.exitCode = 1;
+      return;
+    }
   }
   const opts = {};
   const args = ['init', 'paid', 'next', 'reintake', 'council',

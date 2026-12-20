@@ -45,7 +45,9 @@ export function conceptOf(order, read = (f) => JSON.parse(
     r.artifact === 'website-concept');
   const doc = rec?.files?.[0] ? read(rec.files[0]) : null;
   const all = list(doc?.body?.landingConcepts);
-  const id = list(order.picks)[0]?.concept ?? list(order.picks)[0];
+  // the client's pick is recorded as `pick` (visual-flow-moves `pick`)
+  const last = list(order.picks).at(-1);
+  const id = last?.pick ?? last?.concept ?? last;
   return all.find((c) => c.id === id) ?? all[0];
 }
 
@@ -105,8 +107,9 @@ function pictureMaker(step, deps) {
     const png = path.join(out, `${step}-${c.id}.png`);
     fs.writeFileSync(png, r.content);
     const cost = r.costUsd + pics;
+    // every step after the pick builds the picked design (order-wiring)
     return { records: [{ artifact: step, role: WRITER, kind: 'make',
-      model: r.record.draftModel, loop: r.record, round: 1,
+      design: c.id, model: r.record.draftModel, loop: r.record, round: 1,
       files: [path.relative(
         process.cwd(), png)], findings: 0, points: [], returns: 0,
       decidedBy: null, done: true, started: uae(started),
@@ -125,8 +128,15 @@ export function makersFor(deps = {}) {
     ...(deps.floorRun ? { run: deps.floorRun }
       : {}) });
   for (const [s, why] of Object.entries(GAPS)) {
-    out[s] = async () => ({ ok: false, code: 'not-connected',
-      message: `${s}: dry, a named gap: ${why}` });
+    // a joined maker for the step replaces its gap (WL-7)
+    out[s] = deps[s] ?? Object.assign(async () => ({ ok: false,
+      code: 'not-connected', message: `${s}: dry, a named gap: ${why}` }),
+    { gap: why });
   }
   return out;
 }
+
+/** True when a motion maker is joined, not the named gap: motion is
+ * offered to the client only then (WL-7). */
+export const motionJoined = (makers) => typeof makers?.['website-motion']
+  === 'function' && makers['website-motion'].gap === undefined;

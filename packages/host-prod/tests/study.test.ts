@@ -18,11 +18,18 @@ describe("the trend watch and the rivals' study", () => {
       artifact: "trend-watch", period: "2026-12-07-1d" });
     await h.close();
   });
-  it("says not connected where the maps source has no key", async () => {
+  it("answers with what it has, never 'not connected' (WL-3)", async () => {
     const h = await host(await freshDb());
-    const r: any = await serviceJobs(h).refreshRivals(CLIENT, "2026-Q4");
-    expect(r).toMatchObject({ ok: false, code: "not-connected" });
-    expect(r.message).toContain("vendor:google");
+    const none: any = await serviceJobs(h).refreshRivals(CLIENT, "2026-Q4");
+    expect(none.ok).toBe(true);
+    expect(none.note).toContain("gap: no profile");
+    const put = await h.ports.store.create(CLIENT, "profile" as never, {
+      client: CLIENT, sector: "bakery" } as never);
+    if (put.ok) {
+      const r: any = await serviceJobs(h).refreshRivals(CLIENT, "2026-Q4");
+      expect(r.ok).toBe(true);
+      expect(JSON.stringify(r)).not.toContain("not connected");
+    }
     await h.close();
   });
 });
