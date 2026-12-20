@@ -122,7 +122,7 @@ test("the gateway files a batch's results with model and cost",
       output_tokens: 100 } }]), { status: 200,
   headers: { "content-type": "application/x-jsonl" } });
   try {
-    await withUsage({ job: "INT-batch", step: "batch", role: "t", root,
+    await withUsage({ job: "INT-batch", step: "batch", role: "copywriter", root,
       order: "o-1" }, () => gatedFetch("https://api.anthropic.com/v1/"
       + "messages/batches/msgbatch_a1/results"));
   } finally { globalThis.fetch = real; }

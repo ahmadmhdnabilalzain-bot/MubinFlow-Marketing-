@@ -23,6 +23,9 @@ import { geminiRefusal } from "./gemini-role.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import {
+  assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
+} from "./agent-door.mjs";
+import {
   capMicros, estimateCall, isPaid, PRICE_FILE, readAnswer, readRequest,
   usd,
 } from "./usage-meter.mjs";
@@ -253,7 +256,38 @@ function toLine(c, r, e, o) {
     estimateUsd: usd(capMicros(e, r.provider)), basis: o.basis ?? e.basis,
     outcome: o.outcome, status: o.status ?? null, callId: o.callId,
     requestId: o.requestId ?? `local-${crypto.randomUUID()}`,
+    ...(o.door ?? {}),
   };
+}
+
+/** The knowledge door (LEDGER 4sk): what a call of this caller's role
+ * carries, or a refusal that is logged and thrown. */
+function doorOf(c, dir) {
+  try { return assemble(c.role); } catch (err) {
+    if (err instanceof DoorRefusal) {
+      fs.appendFileSync(path.join(dir, "door-refusals.jsonl"),
+        `${JSON.stringify({ at: nowUae(), job: c.job, step: c.step,
+          role: c.role ?? null, why: err.message })}\n`);
+      fail(`job ${c.job ?? "none"}: ${err.message}`);
+    }
+    throw err;
+  }
+}
+
+/** Judges an answer's text against the rules the call carried; a
+ * breach is filed and thrown, so it is sent back before anyone sees
+ * it. */
+async function judged(dir, c, r, e, k, a, callId, order) {
+  const text = typeof a?.text === "string" ? a.text
+    : typeof a?.answer?.text === "string" ? a.answer.text : null;
+  if (text === null) return;
+  const faults = await checkOutput(k, text);
+  if (faults.length === 0) return;
+  append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
+    units: a.units, requestId: a.requestId, basis: "reported", order,
+    callId, outcome: "breach", status: 200, door: { ...recordOf(k),
+      breach: faults } }));
+  throw new RuleBreach(k.agent, faults);
 }
 
 /** What a call that went wrong cost, as far as can be told: a 5xx,
@@ -283,6 +317,21 @@ function failed(err, e, r) {
   return { ...lost(e, r), outcome };
 }
 
+/** Providers whose calls are an agent's thinking: they pass the door. */
+const DOOR_PROVIDERS = new Set(["anthropic", "google"]);
+
+/** The text a model answered, from the provider's JSON; null if none. */
+function textOfAnswer(provider, buf) {
+  try {
+    const j = JSON.parse(Buffer.from(buf).toString("utf8"));
+    const parts = provider === "anthropic"
+      ? (j.content ?? []).map((b) => b.text)
+      : (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text);
+    const t = parts.filter((x) => typeof x === "string").join("\n");
+    return t === "" ? null : t;
+  } catch { return null; }
+}
+
 /** `fetch`, with the paid calls metered. A call to any other address
  * (or a free route of a paid host) goes straight through. */
 export async function gatedFetch(url, init = {}) {
@@ -298,16 +347,24 @@ export async function gatedFetch(url, init = {}) {
   if (why) fail(`job ${c.job ?? "none"}: ${why}`);
   if (!isPaid(r)) return fetch(url, init);
   const dir = folder(c);
+  const k = DOOR_PROVIDERS.has(r.provider) ? doorOf(c, dir) : null;
+  const put = k ? inject(r.provider, bodyOf(init), k)
+    : { delivered: false };
+  // the cap is held on the request as made, before the door's text
+  if (put.delivered) init = { ...init, body: put.body };
+  const door = k ? { ...recordOf(k), delivered: put.delivered }
+    : undefined;
   const e = estimateCall(r);
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   const callId = crypto.randomUUID();
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
-    callId, basis: "pending" }));
+    callId, basis: "pending", door }));
   let res;
   try { res = await fetch(url, init); } catch (err) {
-    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId }));
+    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
+      door }));
     throw err;
   }
   const buf = Buffer.from(await res.arrayBuffer());
@@ -315,8 +372,12 @@ export async function gatedFetch(url, init = {}) {
     .map(([k, v]) => [k.toLowerCase(), v]));
   const a = readAnswer(r, e, res.status, headers, buf);
   const good = res.status >= 200 && res.status < 300;
+  if (k && good) {
+    await judged(dir, c, r, e, k, { ...a, costUsd: (a.micros ?? 0) / 1e6,
+      text: textOfAnswer(r.provider, buf) }, callId, order);
+  }
   append(dir, toLine(c, r, e, { ...a, status: res.status, order, callId,
-    outcome: good ? "ok" : "error",
+    door, outcome: good ? "ok" : "error",
     ...(good ? {} : lost(e, r, res.status)) }));
   return new Response(buf, { status: res.status, headers: res.headers });
 }
@@ -343,6 +404,7 @@ export async function gatedHttp(r) {
 export async function gatedCommand(spec, run) {
   const c = usageContext();
   const dir = folder(c);
+  const k = doorOf(c, dir);
   const e = { model: spec.model, units: {}, rows: [], basis: "estimate",
     micros: Math.round(spec.estimateUsd * 1e6) };
   const r = { provider: spec.provider };
@@ -350,15 +412,18 @@ export async function gatedCommand(spec, run) {
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   const callId = crypto.randomUUID();
+  const door = { ...recordOf(k), delivered: true };
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
-    callId, basis: "pending" }));
+    callId, basis: "pending", door }));
   let a;
-  try { a = await run(); } catch (err) {
-    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId }));
+  try { a = await run(k); } catch (err) {
+    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
+      door }));
     throw err;
   }
+  await judged(dir, c, r, e, k, a, callId, order);
   append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
     units: a.units, requestId: a.requestId, basis: "reported", order,
-    callId, outcome: "ok", status: 200 }));
+    callId, outcome: "ok", status: 200, door }));
   return a;
 }

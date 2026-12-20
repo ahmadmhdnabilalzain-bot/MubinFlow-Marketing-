@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
 import { randomUUID } from 'node:crypto';
+import { withKnowledge } from './agent-door.mjs';
 import { gatedCommand, withUsage } from './usage.mjs';
 import { intakeRecordOf } from './make-text.mjs';
 import { uaeToday } from './uae-today.mjs';
@@ -136,8 +137,9 @@ function metered(inner, spec, deps) {
   async () => {
     const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,
-      estimateUsd: estimateUsdOf(limits) }, async () => {
-      const end = await inner.run({ ...r, model });
+      estimateUsd: estimateUsdOf(limits) }, async (k) => {
+      const end = await inner.run({ ...r, model,
+        system: withKnowledge(r.system, k) });
       return { costUsd: end.costMicros / 1e6, units: {},
         requestId: randomUUID(), answer: end };
     });
