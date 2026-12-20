@@ -338,9 +338,10 @@
       "unit": "W-F2",
       "status": "open",
       "gap": [
-        "the paid, jobs, delivery and order-rule steps run only",
-        "when MARKETING_ORDERS_DIR is set and the flow tools load;",
-        "without it no order ticks and no reminder or close runs"
+        "wiringOf joins the website machine only when",
+        "MARKETING_ORDERS_DIR is set; without it no website order",
+        "ticks and no reminder or close runs, and the host's",
+        "report does not say so (journey step fails on it)"
       ]
     },
     {
@@ -1580,12 +1581,14 @@
       ],
       "test": "packages/worker-service/tests/support-answer.test.ts:",
       "live": null,
-      "unit": "w-s-support",
+      "unit": "W-F2 (mail sender) + owner (account)",
       "status": "open",
       "gap": [
-        "the answer is queued as an outbox message; the sender that",
-        "mails it needs the owner's e-mail account (4ry fix note);",
-        "the live send is not filed"
+        "no runner step or process sends the outbox: every client",
+        "e-mail (preview, reminder, 7-day question, support",
+        "answer, delivery, hand-over) is a row in host_kv area",
+        "outbox that no sender takes; needs a mail sender and the",
+        "owner's mail account (journey step fails on it)"
       ]
     },
     {
