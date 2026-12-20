@@ -1774,5 +1774,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: nothing is done until an acceptance record and gate prove it"
+ },
+ {
+  "id": "4su",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every agent on an order carries the same rules and brief"
  }
 ]
