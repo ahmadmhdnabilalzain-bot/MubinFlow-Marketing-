@@ -1,0 +1,15 @@
+variants: 12, dropped: 0
+families: hearth, crumb
+same ids on a second call: true
+ok v-6bbdc45b29 1080x1350 overflow=0
+ok v-662f782cad 1080x1350 overflow=0
+ok v-ded4356795 1080x1350 overflow=0
+ok v-7bd8fd5a32 1080x1350 overflow=0
+ok v-780a1c5f45 1080x1350 overflow=0
+ok v-ef43bc6808 1080x1350 overflow=0
+ok v-a13ee8b3a2 1080x1350 overflow=0
+ok v-19d7aac6ac 1080x1350 overflow=0
+ok v-6a2995a142 1080x1350 overflow=0
+ok v-0e8c3b6e64 1080x1350 overflow=0
+ok v-9ddbeaaf69 1080x1350 overflow=0
+ok v-5f8c88a99e 1080x1350 overflow=0
