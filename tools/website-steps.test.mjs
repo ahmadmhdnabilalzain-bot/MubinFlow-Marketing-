@@ -129,15 +129,16 @@ test('dry mode runs nothing', async () => {
 
 // LEDGER 4tr: the pre-make gate sees every visual step before any spend.
 import { allowance as allow, VISUAL_KIND } from './lib/website-steps.mjs';
-const paused = JSON.parse(fs.readFileSync(new URL(
+const real = JSON.parse(fs.readFileSync(new URL(
   '../org/pre-make.json', import.meta.url), 'utf8'));
-const lifted = { ...paused, visualMaking: { ...paused.visualMaking,
-  paused: false } };
+const paused = { ...real, visualMaking: { ...real.visualMaking,
+  paused: true } };
+const lifted = real;
 
 test('4tr: every visual step is refused by the pre-make gate while '
   + 'making is paused, before any spend', async () => {
   const order = { ...orderAt({ spend: { cap: 5 }, ...PAID }) };
-  assert.equal(paused.visualMaking.paused, true, 'the real file');
+  assert.equal(real.visualMaking.paused, false, 'the real file is open');
   for (const step of Object.keys(VISUAL_KIND)) {
     const r = allow(order, step, { premake: paused });
     assert.equal(r.ok, false, step);

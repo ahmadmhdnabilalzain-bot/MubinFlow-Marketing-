@@ -74,11 +74,11 @@
   {
     "id": "4vq",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/arabic-check.test.mjs"
+      "packages/arabic-gate/tests/tools-record.test.ts"
     ],
-    "why": "tools tier built by W-ARABIC-GATE"
+    "why": "a tools-tier record passes only with all three tools run"
   },
   {
     "id": "4vr",
@@ -106,5 +106,50 @@
       "tools/ledger-map.test.mjs"
     ],
     "why": "the invoice brief carries the HELD line until the pool is done"
+  },
+  {
+    "id": "4vu",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "director-led concepts, unit W-DIRECTOR-LED"
+  },
+  {
+    "id": "4vv",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "own site held until builds, pool, audit and gaps are done"
+  },
+  {
+    "id": "4vw",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "gaps, then Fable on the pool, then a Fable code audit"
+  },
+  {
+    "id": "4vx",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "judging lifts once builds are merged and checks green"
+  },
+  {
+    "id": "4vy",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "capability maps per technique, then builds, then judging"
   }
 ]

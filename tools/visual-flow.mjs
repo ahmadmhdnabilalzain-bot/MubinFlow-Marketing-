@@ -51,6 +51,9 @@
 //     creative director's team writes the document around the council's
 //     five; blind bench and the director's review; filed for the
 //     creative director's sign-off, LEDGER 4ld, 4lk, 4qp)
+//   node tools/visual-flow.mjs stand-in <order.json> --brief <file> --by <who>
+//     (LEDGER 4lm: own site only; the written brief stands in for the
+//     chat and payment; refused on a paid or read-back order)
 //   node tools/visual-flow.mjs next <order.json>
 //   node tools/visual-flow.mjs step <order.json> <record.json>
 //     [--doc <document.json>]
@@ -110,6 +113,7 @@ import { clientCommand } from './lib/client-flow-commands.mjs';
 import { holdProblems } from './lib/order-holds.mjs';
 import { payHolds } from './lib/pay-first.mjs';
 import { spendCommand } from './lib/spend-rule.mjs';
+import { standInCommand } from './lib/stand-in-command.mjs';
 import {
   logo, motion, pick,
 } from './lib/visual-flow-moves.mjs';
@@ -306,14 +310,15 @@ export async function main(argv) {
   // a maker's own record judges no picture (4sm): no references needed
   const makeRecord = cmd === 'step' && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
-    'signoff', 'amend', 'material', 'spend', 'approve', ...CLIENT_TALK]
+    'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve',
+    ...CLIENT_TALK]
     .includes(cmd)) {
     await ensureReferences({ pack: ['creative-director'],
       guidelines: true, evidence: true });
   }
   const opts = {};
   const args = ['init', 'paid', 'next', 'reintake', 'council',
-    'amend', 'material', 'spend', ...CLIENT_TALK, ...NO_FILE]
+    'amend', 'material', 'spend', 'stand-in', ...CLIENT_TALK, ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
     const flag = args[i]?.startsWith('--');
@@ -334,6 +339,9 @@ export async function main(argv) {
     await materialCommand(file, opts, { read, write });
   }
   else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
+  else if (cmd === 'stand-in') {
+    await standInCommand(file, opts, { read, write });
+  }
   else if (cmd === 'approve') {
     await approveCommand(file, rec, opts, { read, write, needsOf });
   }
