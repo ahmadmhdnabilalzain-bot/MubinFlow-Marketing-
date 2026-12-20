@@ -3,7 +3,7 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 67 open, 39 proven.
+All journeys: 62 open, 44 proven.
 
 ## Website (website): 9 open, 10 proven
 
@@ -213,17 +213,20 @@ All journeys: 67 open, 39 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **LOGO-15** 7-day silence: ask the exact issue: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:sends once, files
-    it for the senior seat, never accepts
-  - gap: the scheduler reads website order files only
-- **LOGO-16** 24-hour reminders and the 30-day close: open, unit
-    w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:files a system
-    close record, no refund, one closing email
-  - gap: the scheduler reads website order files only
+- **LOGO-15** 7-day silence: ask the exact issue: open, unit W-N2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:asks once after
+    the last round with no approval
+  - gap: the rules read every watch joined through RunnerWiring.watches
+    (tested); this service has no machine yet, so it adds its watch when the
+    machine lands
+- **LOGO-16** 24-hour reminders and the 30-day close: open, unit W-N2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:reminds a
+    social and a search order, and the website's
+  - gap: the rules read every watch joined through RunnerWiring.watches
+    (tested); this service has no machine yet, so it adds its watch when the
+    machine lands
 - **LOGO-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
@@ -233,7 +236,7 @@ All journeys: 67 open, 39 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Social media content (social-content): 9 open, 8 proven
+## Social media content (social-content): 7 open, 10 proven
 
 - **SOC-01** sign-up: open, unit W-C6
   - code:
@@ -315,20 +318,16 @@ All journeys: 67 open, 39 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **SOC-15** 7-day silence: ask the exact issue: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:sends once, files
-    it for the senior seat, never accepts
-  - gap: the scheduler's order rules read website order files only
-    (tools/lib/scheduler-wiring.mjs flowWatch); a social order is never seen
-    by them
-- **SOC-16** 24-hour reminders and the 30-day close: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:files a system
-    close record, no refund, one closing email
-  - gap: social-order waits on the client with one message; the daily
-    reminder and the 30-day close are the scheduler's, which does not read
-    social orders, so a silent client is never closed
+- **SOC-15** 7-day silence: ask the exact issue: proven, unit W-Z2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:asks once after
+    the last round with no approval
+  - live: docs/verification/w-z-journeys.txt
+- **SOC-16** 24-hour reminders and the 30-day close: proven, unit W-Z2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:closes the paid
+    social order, once, with no refund, and tells its own machine
+  - live: docs/verification/w-z-journeys.txt
 - **SOC-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
@@ -338,7 +337,7 @@ All journeys: 67 open, 39 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## SEO, GEO and related services (seo-geo): 12 open, 6 proven
+## SEO, GEO and related services (seo-geo): 10 open, 8 proven
 
 - **SEO-01** sign-up: open, unit W-C6
   - code:
@@ -424,18 +423,16 @@ All journeys: 67 open, 39 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **SEO-15** 7-day silence: ask the exact issue: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:sends once, files
-    it for the senior seat, never accepts
-  - gap: the scheduler reads website order files only; a search order is
-    never seen by it
-- **SEO-16** 24-hour reminders and the 30-day close: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:files a system
-    close record, no refund, one closing email
-  - gap: the scheduler reads website order files only; a silent search
-    client is never reminded or closed
+- **SEO-15** 7-day silence: ask the exact issue: proven, unit W-Z2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:asks once after
+    the last round with no approval
+  - live: docs/verification/w-z-journeys.txt
+- **SEO-16** 24-hour reminders and the 30-day close: proven, unit W-Z2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:closes the paid
+    social order, once, with no refund, and tells its own machine
+  - live: docs/verification/w-z-journeys.txt
 - **SEO-17** monthly report when sold: proven, unit w-seo-beat
   - code: packages/worker-service/src/search-order.ts:tick
   - test: packages/worker-service/tests/search-order.test.ts:runs the
@@ -530,16 +527,20 @@ All journeys: 67 open, 39 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **CAM-15** 7-day silence: ask the exact issue: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:sends once, files
-    it for the senior seat, never accepts
-  - gap: the scheduler reads website order files only
-- **CAM-16** 24-hour reminders and the 30-day close: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:files a system
-    close record, no refund, one closing email
-  - gap: the scheduler reads website order files only
+- **CAM-15** 7-day silence: ask the exact issue: open, unit W-J2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:asks once after
+    the last round with no approval
+  - gap: the rules read every watch joined through RunnerWiring.watches
+    (tested); this service has no machine yet, so it adds its watch when the
+    machine lands
+- **CAM-16** 24-hour reminders and the 30-day close: open, unit W-J2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:reminds a
+    social and a search order, and the website's
+  - gap: the rules read every watch joined through RunnerWiring.watches
+    (tested); this service has no machine yet, so it adds its watch when the
+    machine lands
 - **CAM-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
@@ -626,21 +627,19 @@ All journeys: 67 open, 39 proven.
     dashboard and its tests exist; out of scope here: the lead owns
     org/ledger-*
 
-## mubinflow.ae (site): 3 open, 4 proven
+## mubinflow.ae (site): 2 open, 5 proven
 
 - **SITE-01** Marketing shows as Live (4sx): proven, unit w-site-mubinflow
   - code: site-v2/src/content/products.js:PRODUCTS
   - test: site-v2/tests/site.test.mjs:4ih/4ir: the eight products, live
     flags, no HR product
   - live: docs/verification/w-z-journeys.txt
-- **SITE-02** Start links to the client app, not Contact (4sx): open, unit
-    w-site-mubinflow
+- **SITE-02** Start links to the client app, not Contact (4sx): proven, unit
+    W-Z2
   - code: site-v2/src/content/products.js:hrefFor
-  - test: site-v2/tests/site.test.mjs:4il/4is: Marketing leads to its home,
-    others to contact
-  - gap: hrefFor sends Marketing to "/marketing/", a placeholder, not to the
-    app's sign-in and start no check fails when the target is anything but the
-    app (4sx)
+  - test: site-v2/tests/site.test.mjs:4sx: Marketing is Live and its Start
+    opens the client app
+  - live: docs/verification/w-z-journeys.txt
 - **SITE-03** other products offer Contact only (4sw): proven, unit
     w-site-mubinflow
   - code: site-v2/src/content/products.js:hrefFor
@@ -658,14 +657,15 @@ All journeys: 67 open, 39 proven.
     flags, no HR product
   - live: docs/verification/w-z-journeys.txt
 - **SITE-07** contact, terms and privacy pages exist in both languages: open,
-    unit w-site-mubinflow
+    unit lead (decision)
   - code: site-v2/src/content/en.js:
   - test: site-v2/tests/site.test.mjs:4kl: contact, terms, privacy pages
     exist in both languages
-  - gap: the test is marked TODO (LEDGER 4ky) and fails: /en/contact/ is not
-    built here; the pages are to come through the site job every other product
-    sends its visitor to Contact (4sw), so the demo-booking page must exist
-    before launch
+  - gap: blocked, not built: no Arabic terms or privacy text exists (only
+    plain English in packages/signup/texts, Arabic needs its gate, 4me);
+    Contact needs a form endpoint and the management address, which lives in
+    configuration (4rt); LEDGER 4ky says these pages come through the site
+    job, not by hand. Needs an owner or lead decision
 - **SITE-06** the app's sign-up page reachable from the site: open, unit
     w-site-mubinflow
   - code: apps/web/src/app/sign-up/page.tsx:
@@ -675,14 +675,14 @@ All journeys: 67 open, 39 proven.
 
 ## Open rows by owning unit
 
-- w-site-mubinflow: 12
 - W-C6: 9
+- W-N2: 8
+- W-J2: 8
 - W-M2: 6
-- W-N2: 6
-- W-J2: 6
 - w-seo-beat: 5
 - W-F2: 4
 - w-senior-bar: 4
+- w-site-mubinflow: 2
 - w-social-beat: 2
 - w-order-pay: 2
 - unowned: 2
@@ -695,3 +695,4 @@ All journeys: 67 open, 39 proven.
 - s-support (held 4sm): 1
 - w-owner-dashboard: 1
 - lead (org/ledger-map): 1
+- lead (decision): 1

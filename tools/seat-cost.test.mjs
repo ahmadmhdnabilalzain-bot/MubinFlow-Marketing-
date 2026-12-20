@@ -1,0 +1,162 @@
+// LEDGER 4td: a seat's reply has a spend cap held before the call, and
+// the call is lean: it carries no host skills, commands or tool
+// servers. A fake `claude` stands in for the model.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { main } from './claude-seat.mjs';
+import { LEAN, spawnClaude } from './lib/claude-spawn.mjs';
+import { assemble } from './lib/model-door.mjs';
+import {
+  DEFAULT_SEAT_CAP_USD, estimateSeatTokens, estimateSeatUsd, seatCapUsd,
+  seatCostProblem,
+} from './lib/seat-cost.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '..');
+
+test('4td: the default cap is USD 0.25 and can be set', () => {
+  assert.equal(DEFAULT_SEAT_CAP_USD, 0.25);
+  assert.equal(seatCapUsd({}), 0.25);
+  assert.equal(seatCapUsd({ MF_SEAT_REPLY_CAP_USD: '0.5' }), 0.5);
+  assert.equal(seatCapUsd({ MF_SEAT_REPLY_CAP_USD: 'x' }), 0.25);
+  assert.equal(seatCapUsd({ MF_SEAT_REPLY_CAP_USD: '-1' }), 0.25);
+});
+
+test('4td: the estimate grows with the packed input', () => {
+  const small = estimateSeatUsd('sonnet', 'a'.repeat(20_000), 'hi');
+  const big = estimateSeatUsd('sonnet', 'a'.repeat(200_000), 'hi');
+  assert.ok(small < 0.25, `small ${small}`);
+  assert.ok(big > 0.25, `big ${big}`);
+  assert.equal(seatCostProblem('sonnet', 'a'.repeat(20_000), 'hi'), null);
+  assert.match(seatCostProblem('sonnet', 'a'.repeat(200_000), 'hi'),
+    /the cap is USD 0.25/);
+});
+
+test('4td: every claude command is lean, unless it asks for the repo',
+  () => {
+    const seen = [];
+    const fake = (cmd, args) => { seen.push(args); return { on() {} }; };
+    spawnClaude(['-p', '--model', 'sonnet'], {}, fake);
+    spawnClaude(['-p', '--strict-mcp-config'], {}, fake);
+    spawnClaude(['-p'], { repo: true }, fake);
+    for (const f of LEAN) assert.ok(seen[0].includes(f), f);
+    assert.equal(seen[1].filter((x) => x === '--strict-mcp-config').length,
+      1);
+    assert.ok(seen[1].includes('--mcp-config'));
+    assert.ok(!seen[2].includes('--disable-slash-commands'));
+  });
+
+test('planted: no source starts claude except through spawnClaude', () => {
+  const bad = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      if (['node_modules', '.next', 'dist', 'lab', '.git']
+        .includes(e.name)) continue;
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.(mjs|ts|tsx)$/.test(e.name)
+        && !e.name.endsWith('.test.mjs')
+        && /\b(spawn|spawnSync|exec|execFile|execSync)\(\s*["'`]claude["'`]/
+          .test(fs.readFileSync(p, 'utf8'))
+        && !p.endsWith('claude-spawn.mjs')) bad.push(path.relative(ROOT, p));
+    }
+  };
+  for (const d of ['tools', 'packages', 'apps']) walk(path.join(ROOT, d));
+  assert.deepEqual(bad, []);
+});
+
+test('4td: a judge call over the call cap is refused before the model',
+  async () => {
+    const { dir, log } = world();
+    const { claudeAsk } = await import('./lib/claude-ask.mjs');
+    const { withUsage } = await import('./lib/usage.mjs');
+    await assert.rejects(() => withUsage({ job: 'INT-seat-cost',
+      step: 'judge-x', role: 'managing-director' }, () => claudeAsk({
+      model: 'claude-sonnet-5-5', task: 'x'.repeat(1_000_000) })),
+    /seat spend refused/);
+    assert.equal(fs.existsSync(log), false, 'the model was called');
+    assert.ok(dir);
+  });
+
+function world() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'seat-cost-'));
+  const bin = path.join(dir, 'bin');
+  fs.mkdirSync(bin);
+  const log = path.join(dir, 'argv.json');
+  fs.writeFileSync(path.join(bin, 'claude'), '#!/usr/bin/env node\n'
+    + `require('fs').writeFileSync(${JSON.stringify(log)}, `
+    + 'JSON.stringify(process.argv.slice(2)));\n'
+    + 'process.stdin.resume();process.stdin.on("end",()=>console.log('
+    + 'JSON.stringify({result:"ok",total_cost_usd:0.01,'
+    + 'session_id:"s",modelUsage:{"claude-sonnet-5-5":{}},'
+    + 'usage:{input_tokens:1,output_tokens:1}})));\n', { mode: 0o755 });
+  process.env.PATH = `${bin}${path.delimiter}${process.env.PATH}`;
+  process.env.MF_JOBS_ROOT = path.join(dir, 'jobs');
+  return { dir, log };
+}
+const call = (dir, task, extra = []) => main(['--model',
+  'claude-sonnet-5-5', '--task', task, '--out', path.join(dir, 'o.md'),
+  '--job', 'INT-seat-cost', '--step', 'support-managing-director-r1',
+  '--role', 'managing-director', '--work', 'reply', ...extra]);
+
+test('planted: a reply over the cap is refused before any model call',
+  async () => {
+    const { dir, log } = world();
+    const task = path.join(dir, 't.md');
+    fs.writeFileSync(task, 'x'.repeat(400_000));
+    await assert.rejects(() => call(dir, task), /seat spend refused/);
+    assert.equal(fs.existsSync(log), false, 'the model was called');
+  });
+
+test('a reply under the cap is made, lean', async () => {
+  const { dir, log } = world();
+  const task = path.join(dir, 't.md');
+  fs.writeFileSync(task, '{"message":"where is my zip?"}');
+  await call(dir, task);
+  const argv = JSON.parse(fs.readFileSync(log, 'utf8'));
+  for (const f of LEAN) assert.ok(argv.includes(f), f);
+  assert.equal(fs.readFileSync(path.join(dir, 'o.md'), 'utf8'), 'ok');
+});
+
+test('the cap is set by the environment, before the call', async () => {
+  const { dir, log } = world();
+  const task = path.join(dir, 't.md');
+  fs.writeFileSync(task, 'hello');
+  process.env.MF_SEAT_REPLY_CAP_USD = '0.01';
+  try {
+    await assert.rejects(() => call(dir, task), /seat spend refused/);
+    assert.equal(fs.existsSync(log), false);
+  } finally { delete process.env.MF_SEAT_REPLY_CAP_USD; }
+});
+
+test('4td: the estimate is within 1.5 times of what was measured', () => {
+  // docs/verification/w-s9-picture-tokens.txt: the judge's call code
+  // sent 0, 1, 2 and 4 of the app's own screenshots; and the seat's
+  // and the judge's path with the same door, 20,385 tokens each
+  // (docs/verification/w-s10-calibration.txt)
+  const MEASURED = { 0: 20_316, 1: 21_174, 2: 22_100, 4: 27_973 };
+  const door = assemble('managing-director').text;
+  for (const [n, tokens] of Object.entries(MEASURED)) {
+    const est = estimateSeatTokens(`Answer with one word.\n${door}`,
+      'Reply with the single word OK. Do not describe anything.',
+      Number(n));
+    assert.ok(est >= tokens, `${n} pictures: ${est} < ${tokens}`);
+    assert.ok(est <= tokens * 1.5, `${n} pictures: ${est} too loose`);
+  }
+});
+
+test('4td: the cold cost of a reply is estimated within 1.5 times', () => {
+  // measured, cold cache, Sonnet, the same door: USD 0.0816 (both paths)
+  const COLD = 0.0816;
+  const door = assemble('managing-director').text;
+  const est = estimateSeatUsd('sonnet', `Answer with one word.\n${door}`,
+    'Reply with the single word OK.');
+  assert.ok(est >= COLD, `${est} < ${COLD}`);
+  assert.ok(est <= COLD * 1.5, `${est} > ${COLD * 1.5}`);
+  // so a cap of USD 0.10 holds a managing-director reply
+  assert.equal(seatCostProblem('sonnet', `x\n${door}`, 'hi', 0.1), null);
+});

@@ -198,9 +198,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-20T10:39:12.280+04:00",
-      "finished": "2026-12-20T10:42:02.318+04:00",
-      "costUsd": 0.786752,
+      "started": "2026-12-20T11:11:34.499+04:00",
+      "finished": "2026-12-20T11:13:47.103+04:00",
+      "costUsd": 0.6643,
       "orderFileVersion": 1
     },
     {
@@ -215,11 +215,11 @@
       "findings": 0,
       "points": [],
       "returns": 0,
-      "decidedBy": null,
+      "decidedBy": "account-manager",
       "done": true,
-      "started": "2026-12-20T10:42:02.451+04:00",
-      "finished": "2026-12-20T10:42:21.110+04:00",
-      "costUsd": 0.262475,
+      "started": "2026-12-20T11:13:47.269+04:00",
+      "finished": "2026-12-20T11:14:05.319+04:00",
+      "costUsd": 0.282441,
       "orderFileVersion": 1,
       "verdict": "approved"
     }
@@ -250,8 +250,8 @@
   "awaiting": [
     {
       "artifact": "client-brief",
-      "version": 5,
-      "since": "2026-12-20T10:42:21.128+04:00",
+      "version": 7,
+      "since": "2026-12-20T11:14:05.341+04:00",
       "doc": "jobs/mubinflow-ae-site/docs/client-brief.json"
     }
   ],
@@ -303,6 +303,20 @@
       "version": 1,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-42-21-120Z-client-brief.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-42-21-120Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-20T06:58:25.485Z",
+      "artifact": "client-brief",
+      "version": 5,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-58-25-485Z-client-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-58-25-485Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-20T07:14:05.332Z",
+      "artifact": "client-brief",
+      "version": 6,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T07-14-05-332Z-client-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-20T07-14-05-332Z-client-brief.records.json"
     }
   ],
   "amendments": [
@@ -496,6 +510,41 @@
           "was": "Privacy and Terms carried over as they are"
         }
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "project management is half way built; factories almost built; \"its live of course\" (Insurance Brokers); \"for content written, the agents should upgrade.\"; \"for websites to me horizonx has the strongest library and kits and models\" (LEDGER 4te, 4tf, 4tg, 4th, 4tl)",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Product pages: our copy team writes every product page; facts come only from the filed order materials (the MubinFlow product repository, project.management and the factories repository), with names stripped. This closes the open item product-text (LEDGER 4te, 4tf, 4tg, 4th)"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Privacy and Terms: re-edited for language only, keeping their legal substance; the owner is the managing director; nothing is drafted beyond the existing substance. This closes the open item legal-text (LEDGER 4te)"
+        },
+        {
+          "kind": "service",
+          "action": "add",
+          "name": "Benchmark: horizonx.so is the website bar and the main aspirational benchmark, not only a taste reference (LEDGER 4tl)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "but those apps are not just erp and crm. they go beyond that and they significantly smoothen companies' workflow and reporting and could lead into higher efficiency and possibility of less staff and they integrate with AI and relative tools. so my apps cover every aspect that a company would require. its like an all in one solution that will cover all their needs. (LEDGER 4tm; the word for the integration follows 4kl: smart)",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Every product is an all-in-one system for its sector, never described as only CRM or ERP: it covers every part of a company's work, smooths workflow and reporting, and connects with smart tools. Efficiency and leaner staffing are what the system makes possible, never a promised result or a figure (LEDGER 4tm)",
+          "was": "Sector-specific CRM and ERP business systems"
+        }
+      ]
     }
   ],
   "spend": {
@@ -664,6 +713,44 @@
         "ar": "العقد الموقّع: MubinFlow، ترقية mubinflow.ae.\nالصانع: MubinFlow من صنع QuotesDone Technologies، دبي، الإمارات العربية المتحدة.\nالرخصة: DET Dubai Trader Licence No. 1633275. بلا TRN.\nالصفحات: الرئيسية، Insurance Brokers، من نحن، اتصل بنا، الخصوصية، الشروط، بالإنجليزية والعربية الفصحى، مع اتجاه كامل من اليمين إلى اليسار.\nالخصوصية والشروط: منقولتان كما هما.\nالنصوص والصور: نكتبها ونصنعها نحن، جاهزة، بلا نصوص مؤقتة.\nالشعارات: الشعارات الرسمية. الخطوط: من عندنا. لا أبيض صرفاً أبداً.\nالألوان: #10151C، #232B36، #F4F6F8، #434C59، #5B6471، #AEB7C4، #F7C948.\nمتاح الآن: MubinFlow - Insurance Brokers، MubinFlow - Marketing.\nقريباً: MubinFlow - Projects Management، MubinFlow - Legal، MubinFlow - F&B، MubinFlow - Event Management، MubinFlow - Facilities Management، MubinFlow - Factories.\nالأزرار: زر ابدأ في MubinFlow - Marketing يفتح تطبيق العميل، وMarketing وحده بخدمة ذاتية. كل منتج آخر يقود إلى صفحة اتصل بنا مع تحديد المنتج مسبقاً، وزر احجز عرضاً في MubinFlow - Insurance Brokers.\nالنموذج: بريد إلكتروني فقط.\nالإطلاق: بلا تاريخ ثابت؛ فريق العميل يوجّه mubinflow.ae بعد اعتماد المعاينة النهائية.\nالتعديلات:\n1. يغطي الموقع المنتجات الثمانية كلها.\n2. النبرة كبيرة وطموحة ودولية، وليست صوت أداة للأعمال الصغيرة.\n3. الجمهور أعمال بكل الأحجام: صغيرة ومتوسطة وكبيرة.\n4. تُسمّى المنتجات MubinFlow - <Name> بشعار واحد، وكلها غير Marketing تقود إلى اتصل بنا.\n5. يبقى Marketing متاحاً، وزر ابدأ يفتح تطبيق العميل."
       },
       "confirm": "the client confirms the page in en"
+    }
+  ],
+  "materials": [
+    {
+      "id": "ib-brochure",
+      "repo": "https://github.com/ahmadmhdnabilalzain-bot/MubinFlow",
+      "path": "docs/broker/brochure/brochure2.html",
+      "scope": "insurance-brokers",
+      "ledger": "4tf",
+      "commit": "58e0daba1c738371748c76dde2a15c126eb2f336",
+      "sha256": "76fb519c4816dde1a628f287a99d06ac5e670c3aa79a3bcda06fcf2e32ca88b1"
+    },
+    {
+      "id": "ib-vocabulary",
+      "repo": "https://github.com/ahmadmhdnabilalzain-bot/MubinFlow",
+      "path": "docs/broker/VOCABULARY.md",
+      "scope": "insurance-brokers",
+      "ledger": "4tf",
+      "commit": "58e0daba1c738371748c76dde2a15c126eb2f336",
+      "sha256": "d6d01c9887eb8c46036413842882e243eedebbdf4436ca1c22c597183637a902"
+    }
+  ],
+  "approvals": [
+    {
+      "kind": "approval",
+      "artifact": "client-brief",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-20T10:58:25.490+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "client-brief",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-20T11:14:05.341+04:00"
     }
   ]
 }

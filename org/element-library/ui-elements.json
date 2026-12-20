@@ -1,0 +1,185 @@
+{
+ "kind": "ui-elements",
+ "records": [
+  {
+   "id": "forms.text-field",
+   "kind": "ui-elements",
+   "family": "inputs",
+   "madeBy": "code: packages/ui-library/src/elements/forms",
+   "madeAt": "2026-12-20",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "forms.otp-input",
+   "kind": "ui-elements",
+   "family": "inputs",
+   "madeBy": "code: packages/ui-library/src/elements/forms",
+   "madeAt": "2026-12-20",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "forms.phone-field",
+   "kind": "ui-elements",
+   "family": "inputs",
+   "madeBy": "code: packages/ui-library/src/elements/forms",
+   "madeAt": "2026-12-20",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "forms.switch",
+   "kind": "ui-elements",
+   "family": "controls",
+   "madeBy": "code: packages/ui-library/src/elements/forms",
+   "madeAt": "2026-12-20",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "forms.checkbox",
+   "kind": "ui-elements",
+   "family": "controls",
+   "madeBy": "code: packages/ui-library/src/elements/forms",
+   "madeAt": "2026-12-20",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "forms.segmented",
+   "kind": "ui-elements",
+   "family": "controls",
+   "madeBy": "code: packages/ui-library/src/elements/forms",
+   "madeAt": "2026-12-20",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "forms.range",
+   "kind": "ui-elements",
+   "family": "controls",
+   "madeBy": "code: packages/ui-library/src/elements/forms",
+   "madeAt": "2026-12-20",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "forms.stepper",
+   "kind": "ui-elements",
+   "family": "controls",
+   "madeBy": "code: packages/ui-library/src/elements/forms",
+   "madeAt": "2026-12-20",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "forms.ring-loader",
+   "kind": "ui-elements",
+   "family": "loaders",
+   "madeBy": "code: packages/ui-library/src/elements/forms",
+   "madeAt": "2026-12-20",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "forms.thinking",
+   "kind": "ui-elements",
+   "family": "states",
+   "madeBy": "code: packages/ui-library/src/elements/forms",
+   "madeAt": "2026-12-20",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  }
+ ]
+}

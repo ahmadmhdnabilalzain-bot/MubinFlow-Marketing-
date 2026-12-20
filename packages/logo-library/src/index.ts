@@ -1,4 +1,5 @@
-export { MARKETING_LOGOS, marketingLogo, marketingLogoSvg }
+export { MARKETING_KIT_LOGOS, MARKETING_LOGOS, marketingLogo,
+  marketingLogoSvg }
   from "./catalogue";
 export { MARKETING_PLACEHOLDER_NAME, marketingLogoColours, marketingLogoCss,
   marketingLogoInk, marketingLogoRoles } from "./build";

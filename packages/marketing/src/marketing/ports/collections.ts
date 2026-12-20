@@ -52,7 +52,7 @@ import {
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
   MarketingClientNumberRow, MarketingClientFile, MarketingJob,
   MarketingJobEvent, MarketingConceptPick, marketingConceptPickKey,
-  MarketingConceptMore, marketingConceptMoreKey,
+  MarketingConceptMore, marketingConceptMoreKey, marketingChatKey,
   MarketingStepRecord, MarketingJobReview,
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
@@ -60,7 +60,8 @@ import {
   marketingRoundKey,
   MarketingHostGrant, MarketingDnsChange,
   MarketingFloorFiled, marketingFloorKey, MarketingVisualFiled,
-  MarketingSupportEntry, MarketingSupportReply,
+  MarketingSupportEntry, MarketingSupportReply, MarketingOwnerDecision,
+  MarketingOwnerAnswer,
   marketingVisualKey,
   MarketingAdjustChat, MarketingConceptAdjustment, MarketingConceptChat,
   marketingConceptAdjustKey, MarketingGuideDraft, MarketingGuideTask,
@@ -84,7 +85,8 @@ function def<S extends z.ZodType>(
 export const MARKETING_COLLECTIONS = {
   profile: def(MarketingClientProfile, (r) => r.client),
   intake: def(MarketingClientIntake, (r) => r.client),
-  "intake-chat": def(MarketingIntakeChatState, (r) => r.client),
+  "intake-chat": def(MarketingIntakeChatState,
+    (r) => marketingChatKey(r.client, r.service)),
   "brand-sheet": def(MarketingBrandSheet, (r) => String(r.version)),
   settings: def(MarketingClientSettings, (r) => r.client),
   terms: def(MarketingTermsAcceptance, (r) => r.termsVersion, true),
@@ -282,6 +284,9 @@ export const MARKETING_COLLECTIONS = {
   // The support page's entries (LEDGER 4rm), written once.
   "support-entry": def(MarketingSupportEntry, (r) => r.id, true),
   "support-reply": def(MarketingSupportReply, (r) => r.id, true),
+  // What needs the owner's decision (refund, price, exception; 4td).
+  "owner-decision": def(MarketingOwnerDecision, (r) => r.id, true),
+  "owner-answer": def(MarketingOwnerAnswer, (r) => r.id, true),
   // Our own client record (LEDGER 4qt): the zip handed over, every
   // message to or from the client, and the follow-ups the flow raises.
   "job-delivery": def(MarketingJobDelivery, marketingDeliveryKey, true),

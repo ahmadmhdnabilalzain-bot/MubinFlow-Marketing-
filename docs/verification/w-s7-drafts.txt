@@ -1,0 +1,17 @@
+== account-manager (complaint) ==
+settled=false
+EN: I am sorry you have waited three days without a reply; that is not the standard we want. I cannot see your first email from here, so please write what you need in a few lines, with your business name or order details if you have them. I will pick it up from there and pass anything I cannot decide myself to a senior colleague.
+AR: نعتذر عن انتظاركم ثلاثة أيام دون رد، فهذا ليس المستوى الذي نطمح إليه. لا أستطيع الاطلاع على رسالتكم الأولى من هنا، فنرجو أن تكتبوا لنا طلبكم في أسطر قليلة مع اسم نشاطكم التجاري أو تفاصيل الطلب إن وجدت. سأتابع الأمر من هناك، وأي أمر لا يدخل في صلاحيتي سأحيله إلى زميل أعلى مسؤولية.
+== operations-manager (delivery) ==
+settled=false
+EN: Sorry for the trouble. The set-up guides are inside the zip, together with your website files. Please try opening it with another tool, such as 7-Zip or your device's built-in one, and tell us the exact message you see. Please also send your order name or the email you used, so a colleague can check the file and send it again if needed.
+AR: نعتذر عن هذا الإزعاج. أدلة الإعداد موجودة داخل الملف المضغوط مع ملفات موقعكم. يُرجى محاولة فتحه ببرنامج آخر مثل 7-Zip أو الأداة المدمجة في جهازكم، وإخبارنا بنص الرسالة الظاهرة كما هو. كما نرجو إرسال اسم الطلب أو البريد الإلكتروني المستخدم، ليتحقق زميل من الملف ويعيد إرساله عند الحاجة.
+== managing-director (payment) ==
+settled=false
+EN: Thank you for telling us, and sorry for the trouble. Please reply with the business name exactly as it should appear on the invoice, and your order reference if you have it. Correcting your own details costs nothing. I am passing this to a colleague who can reissue the invoice, and they will confirm with you.
+AR: نشكرك على إبلاغنا، ونعتذر عن هذا الإزعاج. نرجو أن ترسل لنا اسم نشاطك التجاري كما يجب أن يظهر في الفاتورة تماماً، مع رقم طلبك إن توفر. تصحيح بياناتك الخاصة لا يترتب عليه أي رسوم. سنحيل الأمر إلى زميل يستطيع إصدار الفاتورة من جديد، وسيؤكد لك ذلك.
+== costs (the gateway's usage lines) ==
+support-account-manager-r1: USD 0.0441, 9329 tokens in
+support-operations-manager-r1: USD 0.0441, 9323 tokens in
+support-managing-director-r1: USD 0.0440, 9274 tokens in
+total: 3 calls, USD 0.1322 (cap USD 0.25 for each reply)

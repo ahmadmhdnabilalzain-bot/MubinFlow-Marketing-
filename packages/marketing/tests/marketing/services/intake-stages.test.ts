@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
   MARKETING_INTAKE_FIELDS, MARKETING_INTAKE_SERVICES,
   MarketingSignedIntake, type MarketingIntakeService,
+  marketingChatRef,
 } from "@payroll/contract";
 import {
   marketingChatProblems, marketingIntakeSet, marketingScopeReadBack,
@@ -36,9 +37,11 @@ async function whole(s: MarketingIntakeService, over: object = {},
   const rig = await chatRig([ask("Tell me about the business."),
     turn(s, over)]);
   await rig.chat.start(OPEN(s));
-  const r = await rig.chat.reply(CLIENT, said);
+  // the chat of a service keeps its own key (LEDGER 4rw, 4rk)
+  const ref = marketingChatRef(CLIENT, s);
+  const r = await rig.chat.reply(ref, said);
   if (!r.ok) throw new Error(r.message);
-  return { rig, st: r.state };
+  return { rig, st: r.state, ref };
 }
 
 describe.each([...MARKETING_INTAKE_SERVICES])("%s", (service) => {
@@ -54,9 +57,9 @@ describe.each([...MARKETING_INTAKE_SERVICES])("%s", (service) => {
       }
     });
   it("signs a confirmed chat for this service", async () => {
-    const { rig } = await whole(service);
-    expect((await rig.chat.confirm(CLIENT, "Confirmed")).ok).toBe(true);
-    const h = await rig.chat.handOver(CLIENT);
+    const { rig, ref } = await whole(service);
+    expect((await rig.chat.confirm(ref, "Confirmed")).ok).toBe(true);
+    const h = await rig.chat.handOver(ref);
     if (!h.ok) throw new Error(h.message);
     const signed = MarketingSignedIntake.parse(h.signed);
     expect(signed.service).toBe(service);
@@ -251,7 +254,7 @@ describe("a service other than the website", () => {
     const rig = await chatRig([ask("Hi"), turn("organic-social", {
       floor: [{ field: "enquiries", value: "x" }] }), ask("ok")]);
     await rig.chat.start(OPEN("organic-social"));
-    await rig.chat.reply(CLIENT, "go");
+    await rig.chat.reply(marketingChatRef(CLIENT, "organic-social"), "go");
     expect(rig.seen[2]!.notice).toMatch(/"enquiries" is not a field/);
     const { st } = await whole("organic-social");
     expect(st.scenario).toBe("new");

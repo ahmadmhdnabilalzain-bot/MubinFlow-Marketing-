@@ -150,6 +150,7 @@ export * from "./concept-chat";
 export * from "./help-ticket";
 export * from "./support-entry";
 export * from "./support-answer";
+export * from "./support-decide";
 export * from "./support-seats";
 export * from "./job-launch-gate";
 export { marketingFloorGuidelines } from "./floor-guide";

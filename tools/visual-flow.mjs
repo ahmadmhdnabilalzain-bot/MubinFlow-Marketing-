@@ -104,6 +104,7 @@ import { gateProblems } from './lib/step-gates.mjs';
 import { init } from './lib/visual-flow-init.mjs';
 import { reintake } from './lib/visual-flow-reintake.mjs';
 import { amendCommand } from './lib/visual-flow-amend.mjs';
+import { materialCommand } from './lib/visual-flow-material.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 import { holdProblems } from './lib/order-holds.mjs';
 import { payHolds } from './lib/pay-first.mjs';
@@ -128,6 +129,7 @@ import { signoffPreviewProblems } from './lib/preview-flow.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
+import { seoGeoRefusals } from './lib/build-seo-gate.mjs';
 import {
   brandKept, brandStartProblems, designBrandProblems, nextStep,
   sourceShapeProblems,
@@ -251,7 +253,7 @@ function build(file, recFile) {
   const rec = read(recFile);
   const { needs, row } = needsOf('website-build', order);
   const bad = [...startProblems('website-build', order.signed, needs),
-    ...payProblems(row, order)];
+    ...payProblems(row, order), ...seoGeoRefusals(rec, file)];
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
     process.exitCode = 1;
@@ -295,14 +297,14 @@ export async function main(argv) {
   // a maker's own record judges no picture (4sm): no references needed
   const makeRecord = cmd === 'step' && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
-    'signoff', 'amend', 'spend', 'approve', ...CLIENT_TALK]
+    'signoff', 'amend', 'material', 'spend', 'approve', ...CLIENT_TALK]
     .includes(cmd)) {
     await ensureReferences({ pack: ['creative-director'],
       guidelines: true, evidence: true });
   }
   const opts = {};
   const args = ['init', 'paid', 'next', 'reintake', 'council',
-    'amend', 'spend', ...CLIENT_TALK, ...NO_FILE]
+    'amend', 'material', 'spend', ...CLIENT_TALK, ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
     const flag = args[i]?.startsWith('--');
@@ -319,6 +321,9 @@ export async function main(argv) {
     await clientCommand(cmd, file, opts, { read, write });
   }
   else if (cmd === 'amend') await amendCommand(file, opts, { read, write });
+  else if (cmd === 'material') {
+    await materialCommand(file, opts, { read, write });
+  }
   else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
   else if (cmd === 'approve') {
     await approveCommand(file, rec, opts, { read, write, needsOf });

@@ -90,9 +90,11 @@ async function sectorVideoNotes(n, o, env) {
 
 /** Checks packs, guidelines, evidence, files and pictures; fetches held
  * pictures by hash. Throws `references missing: ...` on any gap.
- * Returns the repository paths fetched. */
+ * Returns the repository paths fetched. `o.seatWork` is set only by
+ * tools/claude-seat.mjs, after tools/lib/seat-work.mjs named the step
+ * as a seat's drafting: only that skips the judging hold (LEDGER 4td). */
 export async function ensureReferences(needs, o = {}) {
-  assertJudgingOpen('ensureReferences');
+  if (!o.seatWork) assertJudgingOpen('ensureReferences');
   const root = o.root ?? ROOT;
   const env = o.env ?? process.env;
   const refDir = refsDir(env);
