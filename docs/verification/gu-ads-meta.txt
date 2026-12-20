@@ -1,0 +1,15 @@
+gu-ads-meta live proof, 2026-12-20 (4kg).
+The real order machine (openAdsOrder, adsOrderJobs) with the Meta door
+(packages/host-prod/src/ads-ports-meta.ts) over the connector's recorded
+Meta (no network, no real ad account, 4uo). Command:
+  cd packages/host-prod && pnpm exec vitest run tests/ads-ports-meta.test.ts
+Output (the test's own transcript lines):
+
+LIVE step after build: {"job":"ads-order:o1","slot":"money","state":"waiting-client"}
+LIVE Meta calls: act_555000111/campaigns, act_555000111/adsets, act_555000111/adcreatives, act_555000111/ads
+LIVE statuses sent: ["PAUSED","PAUSED","PAUSED"]
+LIVE built: {"meta":{"platform":"meta","campaignId":"0fdaacdd-9b27-4cd8-9d5d-615b0f6306f0","status":"paused","dailyAed":100,"totalAed":3000}}
+LIVE held: {}
+LIVE step after approval: {"job":"ads-order:o1","slot":"running","state":"done"}
+LIVE ACTIVE switches after the approval: 4
+Tests  13 passed (13)
