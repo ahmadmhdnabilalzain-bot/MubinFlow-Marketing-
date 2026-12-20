@@ -75,3 +75,20 @@ export function preflightOne(c, i) {
   return { reasons, screens: sc.found.length,
     logo: wm ? path.basename(wm) : '' };
 }
+
+/** The free preflight of every concept, printed: "ready" or each
+ * reason. One page through the floor's capture path (`probe`, am-38)
+ * serves them all. Returns how many are ready. */
+export async function preflightAll(five, i, probe) {
+  let ready = 0;
+  const cap = await probe();
+  console.log(`  capture path: ${cap.length === 0 ? 'ok' : cap.join('; ')}`);
+  for (const c of five) {
+    const r = preflightOne(c, i);
+    r.reasons.push(...cap);
+    if (r.reasons.length === 0) ready += 1;
+    console.log(`  ${c.id}: ${r.reasons.length === 0 ? `ready (screens: ${
+      r.screens}, logo: ${r.logo || 'no'})` : r.reasons.join('; ')}`);
+  }
+  return ready;
+}

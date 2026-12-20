@@ -17,6 +17,7 @@ import { targetOf } from './lib/preview-prompt.mjs';
 import { previewOne } from './lib/preview-run.mjs';
 import { preflightOne } from './lib/preview-preflight.mjs';
 import { makeImage, wordmarkPng, wordmarkFile } from './lib/preview-image.mjs';
+import { preflightAll } from './lib/preview-preflight.mjs';
 import {
   goPreviewProblems, headlinesOf, lastPrompt, previewLines,
 } from './lib/preview-flow.mjs';
@@ -434,4 +435,22 @@ test('am-37: the writer is asked for 90% of the limit, the gate keeps '
   assert.match(over, /the limit is 4000: cut at least \d+ characters/);
   const n = Number(/cut at least (\d+)/.exec(over)[1]);
   assert.equal(prompt('y'.repeat(4100)).length - n, 3600);
+});
+
+test('am-38: the preflight prints the capture path and holds the '
+  + 'concept when the floor capture of a local page fails', async () => {
+  const lines = [];
+  const log = console.log;
+  console.log = (...a) => lines.push(a.join(' '));
+  const i = facts({}, { wordmark: undefined, opts: { 'screens-dir':
+    fs.mkdtempSync(path.join(os.tmpdir(), 'sc-')) } });
+  try {
+    await preflightAll([concept()], i, async () => []);
+    await preflightAll([concept()], i, async () => ['the floor capture '
+      + 'path failed on a local page (am-38): ReferenceError: __name22']);
+  } finally { console.log = log; }
+  assert.ok(lines.includes('  capture path: ok'));
+  assert.ok(lines.some((l) => /capture path: the floor capture path/
+    .test(l)));
+  assert.ok(lines.some((l) => /^ {2}\S+: .*__name22/.test(l)));
 });
