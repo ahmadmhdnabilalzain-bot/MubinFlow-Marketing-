@@ -8,8 +8,8 @@
 // connected" (the unit ends done with that note, never as a failure):
 // the logo order's hook is `RunnerWiring.logo`.
 import {
-  recordSearchStep, runJobs, type SearchRules as Rules, type SearchPorts,
-  type ServiceRecords,
+  recordLogoPayment, recordSearchStep, runJobs,
+  type SearchRules as Rules, type SearchPorts, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
@@ -59,6 +59,25 @@ function searchMachine(records: ServiceRecords,
     } };
 }
 
+/** The logo order's machine (LEDGER 4rp, 4qx): it owns an order of the
+ * logo service, takes the verified payment onto it as its `paid` event
+ * (once per payment event) and runs the jobs table at once. The making
+ * itself is the jobs table's logo ports, which the host joins only when
+ * visual making is open (LEDGER 4tr): with none, the order is paid and
+ * waits, and the machine says so. */
+function logoMachine(records: ServiceRecords, joined: boolean,
+  run: (client: string, at: string) => Promise<string[]>): OrderMachine {
+  return { id: "logo",
+    owns: (_c, _o, service) => service === "logo-identity",
+    async paid(p) {
+      await recordLogoPayment(records, p.client, p.order, p.event.id);
+      if (!joined) return { ok: true, message: "logo: the order is paid; "
+        + "making waits for the owner to open visual making (4tr)" };
+      const ran = await run(p.client, p.at);
+      return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
+    } };
+}
+
 /** The machines of this host. */
 export async function machinesOf(h: ProdHost, w: RunnerWiring,
   owner: string): Promise<OrderMachine[]> {
@@ -82,7 +101,8 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } });
   if (w.search) out.push(searchMachine(records, run));
-  if (w.logo) out.push(w.logo);
+  out.push(w.logo ?? logoMachine(records, w.jobs?.logoOrders !== undefined,
+    run));
   if (w.campaigns) out.push(w.campaigns);
   return out;
 }
