@@ -3603,3 +3603,14 @@ The owner's words are in
   - Each update says what runs, which branch holds what, the audit
     counts and the next step, so another account can resume from the
     repository alone.
+- **4ux** (2026-12-20) Owner: "And if the machine is loaded, add more
+  tasks on sub sessions". Rule:
+  - Before starting a unit the lead reads this machine's load. When
+    the 1-minute load average is at or above the number of cores, the
+    unit runs as a full cloud sub-session (its own machine, Sonnet,
+    the same brief and branch rules) instead of an in-session
+    subagent; below that, an in-session subagent is fine.
+  - The ceiling of 6 at once (4up) still counts every worker, both
+    kinds together; this rule decides where a unit runs, not how many.
+  - A test run that times out while the machine is loaded is re-run
+    once on a quiet machine before it counts as a failure.
