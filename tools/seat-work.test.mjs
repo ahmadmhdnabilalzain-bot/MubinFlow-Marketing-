@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // LEDGER 4td: the judging hold stays on and refuses every judge call;
 // a seat's drafting (a support reply first) runs under it. Only a step
 // named in org/seat-work.json is drafting; anything else is held.

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+process.env.MF_USAGE_SERVICE ??= 'website';
 // One metered call of Claude, by the Claude command line, for a seat of
 // the agency (LEDGER 4me, 4mn). The call goes through the usage
 // gateway (tools/lib/usage.mjs, `gatedCommand`): it needs a job number
@@ -12,6 +13,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { seatWorkProblem } from "./lib/seat-work.mjs";
+import { isWarm, markWarm } from "./lib/prefix-warmth.mjs";
 import { callCapUsd, estimateSeatUsd, seatCapUsd, seatCostProblem } from
   "./lib/seat-cost.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
@@ -64,25 +66,30 @@ function claude(alias, system, task) {
   });
 }
 
+/** The door's prefix and whether the API's cache holds it now. */
+const warmth = (k) => ({ prefix: k.prefix, warm: isWarm(k.prefix) });
+
 /** One metered call through the usage gateway; `cap` is the call's
  * own spend cap (a seat's reply the small one). */
 async function oneCall(a, { model, system, task, cap, step, base }) {
   const alias = aliasOf(model);
   const r = await withUsage({ job: a.job, step: step ?? a.step,
-    role: a.role ?? "arabic-seat" }, () => gatedCommand({
+    role: a.role ?? "arabic-seat", service: a.service }, () => gatedCommand({
     provider: "anthropic", model,
     // what the door packed decides it, so a run's budget is kept honest
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
-      task) }, async (k) => {
+      task, 0, warmth(k)) }, async (k) => {
     const full = withKnowledge(system, k);
     // every call has a cap, held before it is made (4td)
     // what the loop adds (4ty: pool segments, its form) is not counted
     // in the seat's reply cap; the run's budget holds it
     const over = seatCostProblem(alias, base
-      ? withKnowledge(base.system, k) : full, base?.task ?? task, cap);
+      ? withKnowledge(base.system, k) : full, base?.task ?? task, cap, 0,
+    warmth(k));
     if (over) throw new Error(`seat spend refused: ${over}`);
     const j = JSON.parse(await claude(alias, full, task));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
+    markWarm(k.prefix);
     const served = Object.keys(j.modelUsage ?? {});
     const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));
     if (!at) throw new Error(`asked for ${model}, served by ${served}`);

@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // Judges one of our 3D props beside its HorizonX capture (LEDGER 4oa,
 // 4nt, 4oe): the two pictures go blind and in a random order to the
 // floor judge's seat (Claude, org/runtime.json, metered, no cap: 4nd,

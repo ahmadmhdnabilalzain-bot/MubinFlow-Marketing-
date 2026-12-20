@@ -123,8 +123,8 @@ export async function askOf(env: Env): Promise<Ask | null> {
     u.writeCap(dir, Number(env.MARKETING_SEARCH_CAP_USD ?? "1"));
   }
   return ({ role, system, task }) => u.withUsage({ job, step: role, role,
-    root }, async () => (await c.claudeAsk({ model: "claude-sonnet-5-5", system,
-    task })).text) as Promise<string>;
+    service: "website", root }, async () => (await c.claudeAsk({
+    model: "claude-sonnet-5-5", system, task })).text) as Promise<string>;
 }
 
 /** The search orders of a client not yet whole, each with the moment

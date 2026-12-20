@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The command line of tools/domain-connect.mjs (LEDGER 4mb): it is
 // read-only, and a wrong call is refused before any network is used.
 import { test } from 'node:test';

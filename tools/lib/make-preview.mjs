@@ -39,7 +39,8 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
 export function seamsOf(order, opts, deps) {
   const model = deps.model ?? writerModel(root);
   const meter = (role, fn) => withUsage({ job: opts['job-number'],
-    step: PREVIEW, role, root: deps.jobsRoot, spend: order.spend }, fn);
+    step: PREVIEW, role, service: 'website', root: deps.jobsRoot,
+    spend: order.spend }, fn);
   const ask = deps.ask ?? ((r) => meter(WRITER, () => claudeAsk(r)));
   const image = deps.image ?? ((a) => meter(WRITER, () => imageSeam({
     client: order.orderId })(a)));

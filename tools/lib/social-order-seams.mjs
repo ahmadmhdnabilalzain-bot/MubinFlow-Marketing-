@@ -56,7 +56,7 @@ export function socialSeams({ agents, briefOf, base, platform, job,
     writeBrief(jobsRoot, o, await briefOf(c, o),
       new Date().toISOString().slice(0, 10));
     return withUsage({ job: jobOf(o), step, role, order: o,
-      root: jobsRoot }, fn);
+      service: 'social-content', root: jobsRoot }, fn);
   };
   const matrix = loadApprovals(root);
   const org = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'));

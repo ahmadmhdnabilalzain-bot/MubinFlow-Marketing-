@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // A live run's own budget (set by its caller, MF_RUN_BUDGET_USD or
 // `budgetUsd`) is kept by the gateway: a call that would cross it, by
 // what the job has spent plus its own estimate, is refused before it

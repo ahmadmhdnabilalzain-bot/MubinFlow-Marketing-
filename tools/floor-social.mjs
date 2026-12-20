@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'social-content';
 // The social floor gate (LEDGER 4mg, 4nt): our feed pictures beside the
 // social rivals' own feed pictures, judged blind by the creative
 // director's seat (Claude, metered through the usage gateway).

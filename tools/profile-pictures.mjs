@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+process.env.MF_USAGE_SERVICE ??= 'social-content';
 // Two photoreal pictures of a client's world for its profile (LEDGER
 // 4sg, 4sq): the graphic designer's agent writes the art direction from
 // the order, Nano Banana 3 on fal makes each picture (text to image,

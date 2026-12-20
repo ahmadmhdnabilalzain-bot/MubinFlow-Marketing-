@@ -67,7 +67,7 @@ function pictureMaker(step, deps) {
     if (!deps.live) return { ok: false, code: 'not-connected',
       message: `${step}: dry; live is off`, plan: { task } };
     const meter = (fn, as = step) => withUsage({ job: ctx.jobNumber,
-      step: as, role: WRITER, root: deps.jobsRoot,
+      step: as, role: WRITER, service: 'website', root: deps.jobsRoot,
       spend: ctx.order.spend }, fn);
     const ask = deps.ask ?? claudeAsk;
     const image = deps.image ?? imageSeam();

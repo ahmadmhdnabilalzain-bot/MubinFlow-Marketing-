@@ -133,6 +133,7 @@ function sinkOf(dir, spec, events) {
 function metered(inner, spec, deps) {
   const limits = deps.limits ?? LIMITS;
   return { run: (r) => withUsage({ job: spec.jobNumber,
+    service: spec.service ?? 'website',
     step: spec.name ?? spec.artifact, role: spec.agent,
     root: deps.jobsRoot, preBrief: spec.artifact === 'client-brief' },
   async () => {

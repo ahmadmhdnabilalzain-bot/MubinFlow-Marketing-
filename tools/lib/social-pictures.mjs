@@ -101,7 +101,8 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     // the seat is given the order context first when the order is named
     const seat = d.order ? orderAsk(claudeAsk, d.order) : claudeAsk;
     const ask = d.ask ?? ((c) => withUsage({ job, step: `social-picture-${
-      c.step}`, role: 'media-generation' }, () => seat(c)));
+      c.step}`, role: 'media-generation', service: 'social-content' },
+      () => seat(c)));
     const shot = (plan, stage) => (d.render ?? render)({ prompt: plan,
       stage, ratio, job, dir });
     const r = await generateWith({ id: `${job}:picture`, kind: 'picture',

@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // A metered call carries its order id (LEDGER 4la, 4lt): a job belongs
 // to one order, a kind says what the call was for.
 import assert from "node:assert/strict";

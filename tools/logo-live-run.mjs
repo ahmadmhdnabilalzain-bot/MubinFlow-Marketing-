@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+process.env.MF_USAGE_SERVICE ??= 'logo-and-identity';
 // A live run of the logo order, intake to zip (LEDGER 4kg): the real
 // order job (packages/worker-service) over the real makers
 // (tools/lib/logo-run.mjs) and the real agents, on a made-up cafe, with

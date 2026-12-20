@@ -10,8 +10,9 @@ export const DEFAULT_SEAT_CAP_USD = 0.25;
  * cold call of Sonnet: USD 0.0816 for 20,383 tokens = 4.0), and per
  * million output tokens, by model. A warm call reads the cache and
  * costs a fifth of this: the estimate is the cold one, the worst. */
-const PRICE = { sonnet: { write: 4.0, out: 15 }, haiku: { write: 1.4,
-  out: 5 }, opus: { write: 10, out: 25 } };
+const PRICE = { sonnet: { write: 4.0, read: 0.4, out: 15 },
+  haiku: { write: 1.4, read: 0.14, out: 5 },
+  opus: { write: 10, read: 1.0, out: 25 } };
 /** What the command itself carries on a lean call (measured: 4,239
  * tokens), and the longest reply a seat is asked for (the measured
  * replies were 260 to 280 tokens, English and Arabic together). */
@@ -45,10 +46,17 @@ export const estimateSeatTokens = (system, task, pictures = 0) =>
       / CHARS_PER_TOKEN);
 
 /** The most a call of `alias` may cost for this system and task text. */
-export function estimateSeatUsd(alias, system, task, pictures = 0) {
+export function estimateSeatUsd(alias, system, task, pictures = 0,
+  opts = {}) {
   const p = PRICE[alias] ?? PRICE.opus;
   const tokens = estimateSeatTokens(system, task, pictures);
-  return (tokens * p.write + OUT_TOKENS * p.out) / 1e6;
+  // the door's rules prefix is cached: written once (cold), then read
+  // at a tenth of the price (warm), as the API bills (LEDGER 4sk)
+  const pre = Math.min(tokens, Math.ceil(String(opts.prefix ?? "").length
+    / CHARS_PER_TOKEN));
+  const preRate = opts.warm ? p.read : p.write;
+  return ((tokens - pre) * p.write + pre * preRate
+    + OUT_TOKENS * p.out) / 1e6;
 }
 
 /** Why a seat draft may not be made, or null. These caps follow the
@@ -58,7 +66,7 @@ export function estimateSeatUsd(alias, system, task, pictures = 0) {
 export function seatCostProblem(alias, system, task, cap = seatCapUsd(),
   pictures = 0, opts = {}) {
   if (opts.uncapped ?? uncappedNow()) return null;
-  const e = estimateSeatUsd(alias, system, task, pictures);
+  const e = estimateSeatUsd(alias, system, task, pictures, opts);
   return e > cap + 1e-9
     ? `this call may cost up to USD ${e.toFixed(4)}; the cap is USD `
       + cap.toFixed(2) : null;

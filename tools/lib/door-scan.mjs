@@ -25,6 +25,14 @@ export const NOT_CALLS = {
   "tools/lib/claude-spawn.mjs": "starts the process; callers carry",
 };
 
+/** Files that pass a caller's usage context on: the caller names the
+ * service (LEDGER 4tz). */
+export const SERVICE_FROM_CALLER = {
+  "tools/lib/motion-voice.mjs": "usage comes from motion-notes",
+  "tools/lib/motion-gemini.mjs": "usage comes from motion-notes",
+  "tools/lib/preview-preflight.mjs": "a free check, no model call",
+};
+
 /** SDK files whose callers wrap them (and where). */
 export const SDK_WRAPPED = {
   "packages/runner/src/sdk-session.ts": "doorSession at every caller",
@@ -60,6 +68,10 @@ export function fileProblems(name, text) {
   if (CMD.test(t) && !CARRIES.test(t)) {
     out.push(`${name}: calls through gatedCommand but never puts the `
       + "door's knowledge into the call");
+  }
+  if (/(?<![.\w])(\w+\.)?withUsage\(/.test(t) && !/service/i.test(t)
+    && !SERVICE_FROM_CALLER[name]) {
+    out.push(`${name}: opens a usage context without a service (4tz)`);
   }
   return out;
 }

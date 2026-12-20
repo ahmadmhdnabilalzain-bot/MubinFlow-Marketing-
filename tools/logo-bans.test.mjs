@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // LEDGER 4ta: the logo gates, one planted fault for each item a machine
 // can check (svg hygiene, colour, strokes, small sizes). The clean
 // delivery of tools/lib/logo-ban-fixture.mjs passes every gate.

@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The answer block under every H1 and H2 (LEDGER 4tc, item 21): the
 // check on a writer's output, the copywriter's door module, and the
 // build maker's page check. Each rule fails when it is broken.
@@ -5,7 +6,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { answerBlockFaults } from './lib/answer-block-gate.mjs';
-import { assemble, checkOutput } from './lib/model-door.mjs';
+import { assemble as assembleRaw, checkOutput } from './lib/model-door.mjs';
+// every call names a service (4tz); the website carries every module
+const assemble = (r, root, o) => assembleRaw(r, root,
+  { service: 'website', ...o });
 import { pageFaults } from './lib/website-build-maker.mjs';
 
 const w = (n) => Array.from({ length: n }, (_, i) => `word${i}`).join(' ');

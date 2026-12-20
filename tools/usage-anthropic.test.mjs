@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 import test from "node:test";
 import { plantBrief } from "./lib/brief-fixture.mjs";
 import assert from "node:assert/strict";
