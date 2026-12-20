@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
@@ -15598,6 +15598,21 @@
    ]
   },
   {
+   "id": "packages/ad-report/src/creative-rows.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A count the network did not give is `null`, never 0, so ",
+    "\"no sales\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/ad-report/src/join.ts",
    "rules": 1,
    "kinds": "all",
@@ -15619,6 +15634,20 @@
     "// `null`, never 0, so \"no conversions\" differs from \"not ",
     "reported\". ⏎ /** A row that could not be made, and why ",
     "(never shown as 0). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/ad-report/src/winners.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// \"not measured\": it is held apart and never read as 0."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30134,6 +30163,19 @@
    "words": [
     "// prompt only says the person speaks, never the words."
    ],
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/storyboard-voice.test.ts"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/storyboard-voice.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// client name. A Gulf form of Arabic is by the voice ",
+    "chosen, never by"
+   ],
    "check": "review",
    "reasonKey": "guidance",
    "reason": [
@@ -33642,6 +33684,20 @@
    ]
   },
   {
+   "id": "packages/social-chain/src/variants.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "/** At most VARIANT_CAP; a larger number is held to it. */ ",
+    "⏎ * ids on every run and the id of a variant never depends ",
+    "on its place. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-chain/tests/variants.test.ts"
+   ]
+  },
+  {
    "id": "packages/social-templates/src/fit.ts",
    "rules": 1,
    "kinds": "all",
@@ -33672,6 +33728,45 @@
    ]
   },
   {
+   "id": "packages/social-templates/src/overlay.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* The headline box and the other text are never covered. ",
+    "*/"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/overlay.test.ts"
+   ]
+  },
+  {
+   "id": "packages/social-templates/src/reflow-css.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** What must hold in every reflowed post: text stays 24 ",
+    "px inside the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/reflow.test.ts"
+   ]
+  },
+  {
+   "id": "packages/social-templates/src/reflow.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* browser. Refuses what a family layout refuses: a bad ",
+    "brand, copy over"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/reflow.test.ts"
+   ]
+  },
+  {
    "id": "packages/social-templates/src/render.ts",
    "rules": 2,
    "kinds": "all",
@@ -33682,7 +33777,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/social-templates/tests/render.test.ts"
+    "packages/social-templates/tests/overlay.test.ts",
+    "packages/social-templates/tests/reflow.test.ts"
    ]
   },
   {
@@ -33695,6 +33791,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/social-templates/tests/reflow.test.ts",
     "packages/social-templates/tests/tag.test.ts"
    ]
   },
@@ -34645,6 +34742,19 @@
    ]
   },
   {
+   "id": "packages/video-tools/src/frames.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Length of the clip in seconds; refuses a file with no ",
+    "picture. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/video-tools/tests/frames.test.ts"
+   ]
+  },
+  {
    "id": "packages/video-tools/src/motion-checks.ts",
    "rules": 3,
    "kinds": "all",
@@ -34652,6 +34762,21 @@
     "/** Dead stop: the last step is at least this much of full ",
     "scale... */ ⏎ /** ...and at least this share of the move's ",
     "fastest step. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/video-tools/src/sync-check.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Correlation at the best offset must reach this to ",
+    "count as"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35333,7 +35458,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-roi.test.ts"
+    "packages/worker-service/tests/ads-roi.test.ts",
+    "packages/worker-service/tests/review-ads-roi.test.ts"
    ]
   },
   {
@@ -35738,6 +35864,20 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/silence.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-look.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// never given a look (it must stay a labelled stand-in). ",
+    "⏎ * cannot take the look is left as it was; the order ",
+    "never stops. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-picture-pipe.test.ts"
    ]
   },
   {
