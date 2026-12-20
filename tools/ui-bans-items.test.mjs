@@ -1,0 +1,85 @@
+// The 200 items, the judge criteria and the prompt coverage (4sh, 4se D).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { assemble, REPO } from './lib/agent-door.mjs';
+import { build, OUT } from './gen-ui-bans-judge.mjs';
+import {
+  allItems, GATES, GATE_BY_ID, GENERATED_QUESTION, judgeCriteria,
+} from './lib/ui-bans.mjs';
+
+const items = allItems();
+const b3 = items.filter((i) => i.id.startsWith('b3-'));
+
+test('the rules module carries all 200 items, in order', () => {
+  assert.equal(b3.length, 200);
+  b3.forEach((i, k) => {
+    assert.equal(i.n, k + 1);
+    assert.ok(i.text.length > 15, `item ${i.n} has no text`);
+    assert.ok(['code', 'judge'].includes(i.enforced));
+  });
+  assert.match(b3[0].text, /Card Soup/);
+  assert.match(b3[199].text, /good enough for an MVP/);
+});
+
+test('an item is code only when a real gate carries it', () => {
+  for (const i of items) {
+    if (i.enforced === 'code') {
+      assert.ok(i.gates.length > 0);
+      for (const g of i.gates) assert.ok(GATE_BY_ID.has(g), g);
+    } else assert.deepEqual(i.gates, []);
+  }
+  assert.ok(b3.filter((i) => i.enforced === 'code').length >= 40);
+});
+
+test('every gate names items or a part-2 bullet it carries', () => {
+  const part2 = new Set(items.flatMap((i) => i.gates));
+  for (const g of GATES) {
+    assert.ok((g.items ?? []).length > 0 || part2.has(g.id)
+      || g.ledger.startsWith('4s'), g.id);
+  }
+});
+
+test('part 2 B, C and E are in the module too', () => {
+  const b2 = items.filter((i) => i.id.startsWith('b2-'));
+  assert.ok(b2.length >= 35);
+  assert.ok(b2.some((i) => /handshakes/.test(i.text)));
+  assert.ok(b2.some((i) => /Hand-coded inline SVG/.test(i.text)
+    && i.enforced === 'code'));
+});
+
+test('judges carry every item code cannot see, and the question', () => {
+  const kinds = ['picture', 'visual', 'copy', 'flow'];
+  const judged = kinds.flatMap((k) => judgeCriteria(k).items);
+  const rest = items.filter((i) => i.enforced === 'judge');
+  assert.equal(judged.length, rest.length);
+  assert.match(judgeCriteria('picture').question, /guess this was generated/);
+  assert.match(GENERATED_QUESTION, /A yes fails/);
+});
+
+test('the judge document is current', () => {
+  assert.equal(fs.readFileSync(`${REPO}/${OUT}`, 'utf8'), build());
+});
+
+const missing = (t) => b3.filter((i) => !t.includes(i.text.slice(0, 40)))
+  .map((i) => i.id);
+
+test('prompt coverage: every agent carries every standard and item', () => {
+  const agents = fs.readdirSync(`${REPO}/agents`);
+  assert.equal(agents.length, 31);
+  for (const a of agents) {
+    const t = assemble(a).text;
+    assert.match(t, /Banned UI, UX and visual patterns/, a);
+    assert.match(t, /Banned patterns, part 2/, a);
+    assert.match(t, /The 200 banned patterns/, a);
+    assert.match(t, /Judge criteria for the banned patterns/, a);
+    assert.deepEqual(missing(t), [], a);
+    assert.ok(t.includes(GENERATED_QUESTION), a);
+  }
+});
+
+test('planted: a prompt that lost an item is named', () => {
+  const t = assemble('copywriter').text.replaceAll(b3[11].text.slice(0, 40),
+    'x');
+  assert.deepEqual(missing(t), ['b3-012']);
+});
