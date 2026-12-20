@@ -1,0 +1,14 @@
+picture: drawn in code (fal path refused by its plan gate), spend USD 0
+lang | platform | placement | shape | size | profile | measure | spill
+en | Meta | Instagram feed | 4:5 | 1080x1350 | instagram.feed-image | PASS | spill: none
+en | Meta | carousel card, square | 1:1 | 1080x1080 | meta-ads.carousel-card-square | PASS | spill: none
+en | LinkedIn | single image, landscape | 1.91:1 | 1200x628 | linkedin-ads.single-image-landscape | PASS | spill: none
+en | X | image post | 16:9 | 1920x1080 | x.image | PASS | spill: none
+en | Pinterest | image pin | 2:3 | 1000x1500 | pinterest.image-pin | PASS | spill: none
+en | Google Business Profile | photo | 4:3 | 1440x1080 | gbp.photo | PASS | spill: none
+ar | Meta | Instagram feed | 4:5 | 1080x1350 | instagram.feed-image | PASS | spill: none
+ar | Meta | carousel card, square | 1:1 | 1080x1080 | meta-ads.carousel-card-square | PASS | spill: none
+ar | LinkedIn | single image, landscape | 1.91:1 | 1200x628 | linkedin-ads.single-image-landscape | PASS | spill: none
+ar | X | image post | 16:9 | 1920x1080 | x.image | PASS | spill: none
+ar | Pinterest | image pin | 2:3 | 1000x1500 | pinterest.image-pin | PASS | spill: none
+ar | Google Business Profile | photo | 4:3 | 1440x1080 | gbp.photo | PASS | spill: none
