@@ -249,7 +249,14 @@ export async function autoLiveCheck(k: HostKit, client: string,
   if (!h.ok || !h.record.domain) return { ok: false as const,
     code: "no-hosting", message: "the domain is not named yet",
     retryInMs: liveRetryIn(attempt) };
-  const pages = readBuildOf({ root: buildsRoot(), name: buildName(job) });
+  let pages: ReturnType<typeof readBuildOf>;
+  try {
+    pages = readBuildOf({ root: buildsRoot(), name: buildName(job) });
+  } catch {
+    return { ok: false as const, code: "no-build",
+      message: "the built site is not in its folder yet",
+      retryInMs: liveRetryIn(attempt) };
+  }
   const sw = await k.ports.store.get(client, "switch", client);
   const owner = sw.ok ? sw.record.changedBy.userId : "";
   const tell = async (n: LiveNotice) => {
