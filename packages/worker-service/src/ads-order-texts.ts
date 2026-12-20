@@ -2,6 +2,8 @@
 // in Arabic. Plain sentences: no ids, no rule numbers, no jargon (the
 // outbox refuses them). The money is always the client's own, paid to
 // the platforms; our fee is never named here (prices are held).
+import { PLATFORM_NAMES } from "./platform-names";
+
 export type Words = { en: string; ar: string };
 
 export const paidAndStarting = (): Words => ({
@@ -59,14 +61,7 @@ export const needForm = (): Words => ({
   ar: "وصلنا دفعكم، لكن نموذج إعلاناتكم لم يُملأ بعد. يرجى ملؤه حتى "
     + "نتمكن من بدء خدمة إعلاناتكم." });
 
-const NAME: Record<string, Words> = {
-  meta: { en: "Facebook and Instagram", ar: "فيسبوك وإنستغرام" },
-  tiktok: { en: "TikTok", ar: "تيك توك" },
-  google: { en: "Google", ar: "غوغل" },
-  snapchat: { en: "Snapchat", ar: "سناب شات" },
-  linkedin: { en: "LinkedIn", ar: "لينكدإن" },
-  x: { en: "X", ar: "إكس" },
-  pinterest: { en: "Pinterest", ar: "بنترست" } };
+const NAME: Record<string, Words> = PLATFORM_NAMES;
 
 /** A linked account that is not the client's own: told at once. */
 export const notYours = (platform: string): Words => {

@@ -65,7 +65,9 @@ it("4rx: live scenario: the delivery zip of a no-host order holds the "
   const w = await world(21);
   await ready(w);
   await marketingRecordHosting(w.env, { client: C, jobNumber: w.job,
-    host: "none-yet", registrar: "not yet chosen", dnsHolder: "unknown",
+    host: "none-yet",
+    domain: "demo-bakery.ae",
+    registrar: "not yet chosen", dnsHolder: "unknown",
     at: w.now(), by: client });
   const d = await marketingDeliverZip(w.env, agent, { client: C,
     job: w.job, version: 1, name: "Rimal Cafe", files: SITE,

@@ -5,11 +5,11 @@ import { BI, msStyle, type MicroProps } from "../shared";
 
 export const SWITCH_SCHEMA = [
   { key: "size", kind: "enum", options: ["md", "lg"], def: "md",
-    label: BI("Size", "الحجم") },
+    label: BI("micro.size") },
   { key: "ms", kind: "number", min: 0, max: 600, step: 10, def: 160,
-    label: BI("Speed (ms)", "السرعة (مللي ثانية)") },
+    label: BI("micro.speedMs") },
   { key: "showState", kind: "boolean", def: true,
-    label: BI("Show On / Off", "إظهار مفعّل / متوقف") },
+    label: BI("micro.showOnOff") },
 ] as const satisfies TuneSchema;
 
 export type SwitchProps = MicroProps & { label: string;
@@ -37,11 +37,11 @@ export function Switch(p: SwitchProps): ReactNode {
 
 export const CHECKBOX_SCHEMA = [
   { key: "radius", kind: "number", min: 0, max: 12, step: 1, def: 6,
-    label: BI("Corner radius", "استدارة الزوايا") },
+    label: BI("micro.cornerRadius") },
   { key: "ms", kind: "number", min: 0, max: 600, step: 10, def: 160,
-    label: BI("Speed (ms)", "السرعة (مللي ثانية)") },
+    label: BI("micro.speedMs") },
   { key: "indeterminate", kind: "boolean", def: false,
-    label: BI("Mixed state", "حالة مختلطة") },
+    label: BI("micro.mixedState") },
 ] as const satisfies TuneSchema;
 
 export type CheckboxProps = MicroProps & { label: string;

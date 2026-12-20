@@ -2,6 +2,8 @@
 // attributes a <model-viewer> gets, the words in English and Arabic,
 // and the two native links used when the viewer is not loaded. Nothing
 // here touches the page, so every decision can be tested on its own.
+import { clientLine } from "../../../../../org/client-arabic/lines";
+import { claimsAr } from "./claims";
 import type { Env } from "../../capabilities";
 import { tierFor } from "../../shaders/fallback";
 
@@ -59,19 +61,11 @@ export function formFor(env: Env): Form {
 export interface Words {
   button: string; hint: string; loading: string; failed: string;
 }
-const WORDS: Record<Lang, Words> = {
-  en: { button: "View in your space", hint: "Drag to turn the model",
-    loading: "Loading the 3D view", failed: "The 3D view could not load" },
-  ar: { button: "اعرضه في مساحتك", hint: "اسحب لتدوير النموذج",
-    loading: "جارٍ تحميل العرض ثلاثي الأبعاد",
-    failed: "تعذّر تحميل العرض ثلاثي الأبعاد" },
-};
+const KEYS = ["button", "hint", "loading", "failed"] as const;
+const read = (l: Lang): Words => Object.fromEntries(KEYS.map((k) =>
+  [k, clientLine(`site-words.ar-${k}`)[l]])) as unknown as Words;
+const WORDS: Record<Lang, Words> = { en: read("en"), ar: read("ar") };
 export const words = (lang: Lang): Words => WORDS[lang];
-
-// True when a line speaks of AR. The notes shown where AR is missing
-// must never match this: no claim of a thing the device cannot do.
-export const claimsAr = (text: string): boolean =>
-  /\bAR\b|augmented|your space|مساحتك|الواقع المعزز/i.test(text);
 
 export interface ViewerSpec {
   src: string; poster: string; alt: string; form: Form; plan: ArPlan;
@@ -122,3 +116,5 @@ font:600 14px/1.2 system-ui,sans-serif;text-decoration:none}
 .mf-ar__btn[hidden]{display:none}
 .mf-ar__btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .mf-ar__note{margin:8px 0 0;font:500 13px/1.3 system-ui,sans-serif}`;
+
+export { claimsAr };

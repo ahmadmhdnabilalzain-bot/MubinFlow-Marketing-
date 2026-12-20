@@ -5,6 +5,8 @@
 // package's, run here as it files (its agent is a scripted stand-in,
 // LEDGER 4sm). The live run is in combo-order-live.test.ts.
 import { describe, expect, it } from "vitest";
+import { marketingClientArabicLines, marketingClientArabicShown }
+  from "@payroll/contract";
 import {
   marketingComboChat, type ComboAgentTurn,
 } from "../../marketing/src/marketing/services/combo-chat";
@@ -214,7 +216,13 @@ describe("no price (LEDGER 4ro)", () => {
       expect(w.en).not.toMatch(PRICE);
       expect(w.ar).not.toMatch(PRICE);
       expect(w.en.length).toBeGreaterThan(10);
-      expect(/[\u0600-\u06ff]/.test(w.ar)).toBe(true);
+      // until the gate passes the group, the Arabic place holds English
+      expect(marketingClientArabicShown("combo") ? /[\u0600-\u06ff]/
+        .test(w.ar) : w.ar === w.en).toBe(true);
+    }
+    for (const l of marketingClientArabicLines("combo")) {
+      expect(/[\u0600-\u06ff]/.test(l.ar)).toBe(true);
+      expect(l.ar).not.toMatch(PRICE);
     }
     const kept = await r.list("combo-order");
     expect(JSON.stringify(kept)).not.toMatch(PRICE);

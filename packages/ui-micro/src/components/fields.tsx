@@ -6,11 +6,11 @@ import { BI, msStyle, type MicroProps } from "../shared";
 
 export const INPUT_SCHEMA = [
   { key: "variant", kind: "enum", options: ["outline", "filled"],
-    def: "outline", label: BI("Style", "النمط") },
+    def: "outline", label: BI("micro.style") },
   { key: "maxLength", kind: "number", min: 10, max: 200, step: 10,
-    def: 40, label: BI("Maximum length", "الحد الأقصى للطول") },
+    def: 40, label: BI("micro.maximumLength") },
   { key: "showCount", kind: "boolean", def: false,
-    label: BI("Show counter", "إظهار العدّاد") },
+    label: BI("micro.showCounter") },
 ] as const satisfies TuneSchema;
 
 export type InputProps = MicroProps & { label: string; hint?: string;
@@ -48,9 +48,9 @@ export function Input(p: InputProps): ReactNode {
 
 export const SELECTOR_SCHEMA = [
   { key: "layout", kind: "enum", options: ["segmented", "stacked"],
-    def: "segmented", label: BI("Layout", "التخطيط") },
+    def: "segmented", label: BI("micro.layout") },
   { key: "ms", kind: "number", min: 0, max: 600, step: 10, def: 160,
-    label: BI("Speed (ms)", "السرعة (مللي ثانية)") },
+    label: BI("micro.speedMs") },
 ] as const satisfies TuneSchema;
 
 export type SelectorProps = MicroProps & { label: string;
@@ -83,11 +83,11 @@ export function Selector(p: SelectorProps): ReactNode {
 
 export const TOOLTIP_SCHEMA = [
   { key: "place", kind: "enum", options: ["top", "bottom"], def: "top",
-    label: BI("Placement", "الموضع") },
+    label: BI("micro.placement") },
   { key: "delay", kind: "number", min: 0, max: 1000, step: 50, def: 150,
-    label: BI("Delay (ms)", "التأخير (مللي ثانية)") },
+    label: BI("micro.delayMs") },
   { key: "ms", kind: "number", min: 0, max: 600, step: 10, def: 160,
-    label: BI("Speed (ms)", "السرعة (مللي ثانية)") },
+    label: BI("micro.speedMs") },
 ] as const satisfies TuneSchema;
 
 export type TooltipProps = MicroProps & { trigger: string; tip: string };

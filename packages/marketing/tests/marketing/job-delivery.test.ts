@@ -118,6 +118,15 @@ describe("hosting, adjustments, approval, live check", () => {
     expect(closed.ok ? "" : closed.message)
       .toContain("no domain and host recorded");
   });
+  it("none yet may still name the domain the site will use", async () => {
+    const w = await world();
+    const r = await marketingHostingAnswered(w.env, C, w.job, client,
+      { host: "none-yet", registrar: "", domain: "demo-bakery.ae",
+        dnsHolder: "unknown" });
+    expect(r.ok).toBe(true);
+    const h = await w.store.get(C, "job-hosting", w.job);
+    expect(h.ok && h.record.domain).toBe("demo-bakery.ae");
+  });
   it("a named host needs its domain", async () => {
     const w = await world();
     const r = await marketingHostingAnswered(w.env, C, w.job, client,

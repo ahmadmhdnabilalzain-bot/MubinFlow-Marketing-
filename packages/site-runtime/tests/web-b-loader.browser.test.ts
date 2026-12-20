@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser, CDPSession, Page } from "playwright-core";
 import { launch } from "./serve";
 import type { LoaderResult } from "../src/web-b/loader";
+import { clientLine } from "../../../org/client-arabic/lines";
 
 // Set PROOF_DIR to also file the numbers and the pictures.
 const PROOF = process.env["PROOF_DIR"];
@@ -191,8 +192,8 @@ describe("Arabic, reduced motion, phone and repeat visits", () => {
     expect(m.origin).toMatch(/^right/);
     expect(m.rightGap).toBe(0);                 // anchored at the right
     expect(m.leftGap).toBeGreaterThan(0);       // still filling leftward
-    expect(m.skip).toMatch(/[\u0600-\u06FF]/);
-    expect(m.label).toMatch(/[\u0600-\u06FF]/);
+    expect(m.skip).toBe(clientLine("site-words.loader-skip").ar);
+    expect(m.label).toBe(clientLine("site-words.loader-busy").ar);
     expect(m.skipLeft).toBeLessThan(m.pctLeft); // button at the far end
     await p.context().close();
   });

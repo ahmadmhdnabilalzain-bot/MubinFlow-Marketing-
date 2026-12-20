@@ -3,6 +3,7 @@
 // mobile, emirate and address only; the card is entered on the payment
 // door's own hosted page, so there is no card field here. Amounts are
 // the client's own prices as they stand in the catalogue.
+import { clientLine } from "../../../org/client-arabic/lines";
 import type { Catalog } from "./catalog";
 import {
   EMIRATES, type Cart, type Lang, type Policy, type Product,
@@ -65,6 +66,9 @@ export function renderCart(
     return `<li>${esc(p.name[lang])} × ${l.qty} — `
       + `${money(p.price.fils * l.qty, lang)}</li>`;
   }).join("");
+  const none = cart.lines.every((l) => !catalog.products.get(l.productId));
+  if (none) return wrap(lang, w.cart, `<h1>${w.cart}</h1><p>`
+    + `${esc(clientLine("site-empty.cartNone")[lang])}</p>`);
   return wrap(lang, w.cart, `<h1>${w.cart}</h1><ul>${rows}</ul>`
     + `<p>${w.total}: ${money(total, lang)}</p>`);
 }

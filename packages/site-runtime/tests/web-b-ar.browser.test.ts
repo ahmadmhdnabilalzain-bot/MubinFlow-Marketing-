@@ -9,6 +9,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser, BrowserContext, Page } from "playwright-core";
 import { launch } from "./serve";
 import { makeGlb } from "../scripts/make-glb";
+import { clientLine } from "../../../org/client-arabic/lines";
 
 // Set PROOF_DIR to also file the numbers and the pictures.
 const PROOF = process.env["PROOF_DIR"];
@@ -239,8 +240,8 @@ describe("web-b ar in Chromium", () => {
       proof["android-ar"] = s;
       expect(await p.evaluate(() => document.querySelector(".mf-ar")!
         .getAttribute("dir"))).toBe("rtl");
-      expect(s.btn?.text).toBe("اعرضه في مساحتك");
-      expect(s.note).toBe("اسحب لتدوير النموذج");
+      expect(s.btn?.text).toBe(clientLine("site-words.ar-button").ar);
+      expect(s.note).toBe(clientLine("site-words.ar-hint").ar);
       expect(s.attrs["alt"]).toBe("كنبة بثلاثة مقاعد");
       // The button sits at the inline end, which is the left in RTL.
       expect(s.btn!.left - s.host.left).toBeLessThan(40);

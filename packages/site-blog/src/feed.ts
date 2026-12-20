@@ -7,7 +7,11 @@ import { feedPath, folderOf, type BlogSite, postPath } from "./site";
 
 const NS = "http://www.w3.org/2005/Atom";
 
-export function renderFeed(site: BlogSite, posts: readonly Post[]): string {
+/** The feed of a blog. With no post yet its `updated` is `asOf` (the
+ * moment the blog was opened) or, with none given, the Unix epoch: an
+ * Atom feed always has one, and nothing is newer than an empty blog. */
+export function renderFeed(site: BlogSite, posts: readonly Post[],
+  asOf = "1970-01-01T00:00:00Z"): string {
   const list = newestFirst(posts);
   const entries = list.map((p) => [
     `<entry xml:lang="${langTag(p.lang)}">`,
@@ -22,7 +26,7 @@ export function renderFeed(site: BlogSite, posts: readonly Post[]): string {
     `<feed xmlns="${NS}" xml:lang="${langTag(site.lang)}">`,
     `<id>${esc(`${site.baseUrl}/${folderOf(site)}/`)}</id>`,
     `<title>${esc(site.name)}</title>`,
-    `<updated>${esc(list[0]?.at ?? "")}</updated>`,
+    `<updated>${esc(list[0]?.at ?? asOf)}</updated>`,
     `<link rel="self" href="${esc(site.baseUrl + feedPath(site))}"/>`,
     `<link rel="alternate" href="${esc(`${site.baseUrl}/`
       + `${folderOf(site)}/`)}"/>`, ...entries, "</feed>", ""].join("\n");

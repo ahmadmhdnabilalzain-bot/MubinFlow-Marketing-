@@ -110,7 +110,8 @@ export type MarketingHostingAnswer = { host: MarketingHostChoice;
     "dnsHolder"] };
 
 /** Files the client's hosting answer on the job. With "none yet" it
- * files no domain and returns what happens instead: the zip. */
+ * files the domain when one is named (the handover waits for it) and
+ * returns what happens instead: the zip. */
 export async function marketingHostingAnswered(env: Env, client: string,
   job: string, by: MarketingJobBy, a: MarketingHostingAnswer):
   A<{ steps: readonly { id: string; en: string; ar?: string }[];
@@ -124,7 +125,9 @@ export async function marketingHostingAnswered(env: Env, client: string,
   }
   const r = await marketingRecordHosting(env, { client, jobNumber: job,
     host: a.host, registrar: a.registrar || "not yet chosen",
-    ...(none || !a.domain ? {} : { domain: a.domain }),
+    // a client with no host may still name the domain the site will use:
+    // the handover needs it (4tc), the host comes later
+    ...(a.domain ? { domain: a.domain } : {}),
     dnsHolder: a.dnsHolder, at: env.now(), by });
   return r.ok ? marketingOk({ steps: none ? MARKETING_NONE_YET_STEPS : [],
     receivedBy: marketingStepAgent("hosting-answer") }) : r;

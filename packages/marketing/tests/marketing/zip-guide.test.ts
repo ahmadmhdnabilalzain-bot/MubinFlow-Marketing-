@@ -49,7 +49,9 @@ describe("4rx: the guide is a fixed part of every website zip", () => {
       const w = await world();
       await ready(w);
       await marketingRecordHosting(w.env, { client: C, jobNumber: w.job,
-        host: "none-yet", registrar: "not yet chosen",
+        host: "none-yet",
+    domain: "demo-bakery.ae",
+    registrar: "not yet chosen",
         dnsHolder: "unknown", at: w.now(), by: client });
       const kept = new Map<string, Buffer>();
       const d = await marketingDeliverZip(w.env, agent, { client: C,
