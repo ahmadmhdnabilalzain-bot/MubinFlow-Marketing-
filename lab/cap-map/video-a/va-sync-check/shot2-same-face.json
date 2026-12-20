@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "fps": 24,
+  "frames": 97,
+  "faceFrames": 97,
+  "faceShare": 1,
+  "audio": {
+    "present": true,
+    "peakDb": -5.45822642336534
+  },
+  "mouthSpread": 0.2297480285715199,
+  "correlationAtZero": -0.24664475581759499,
+  "bestOffsetMs": 468.7546548568045,
+  "bestCorrelation": 0.3979545507141864,
+  "curve": [
+    {
+      "offsetMs": -583.3333333333334,
+      "correlation": -0.5856712199169498
+    },
+    {
+      "offsetMs": -541.6666666666666,
+      "correlation": -0.5261950501729352
+    },
+    {
+      "offsetMs": -500,
+      "correlation": -0.42257522480916054
+    },
+    {
+      "offsetMs": -458.3333333333333,
+      "correlation": -0.330054295331461
+    },
+    {
+      "offsetMs": -416.6666666666667,
+      "correlation": -0.24237993852949183
+    },
+    {
+      "offsetMs": -375,
+      "correlation": -0.19005239752531086
+    },
+    {
+      "offsetMs": -333.3333333333333,
+      "correlation": -0.18569747095575553
+    },
+    {
+      "offsetMs": -291.6666666666667,
+      "correlation": -0.15826324524312754
+    },
+    {
+      "offsetMs": -250,
+      "correlation": -0.057858246455966544
+    },
+    {
+      "offsetMs": -208.33333333333334,
+      "correlation": 0.04458410261637061
+    },
+    {
+      "offsetMs": -166.66666666666666,
+      "correlation": 0.09798538307124527
+    },
+    {
+      "offsetMs": -125,
+      "correlation": 0.0745462023211569
+    },
+    {
+      "offsetMs": -83.33333333333333,
+      "correlation": -0.03757563093370471
+    },
+    {
+      "offsetMs": -41.666666666666664,
+      "correlation": -0.2008204101179475
+    },
+    {
+      "offsetMs": 0,
+      "correlation": -0.24664475581759499
+    },
+    {
+      "offsetMs": 41.666666666666664,
+      "correlation": -0.18446746840620168
+    },
+    {
+      "offsetMs": 83.33333333333333,
+      "correlation": -0.08465692786571079
+    },
+    {
+      "offsetMs": 125,
+      "correlation": -0.05033875503063893
+    },
+    {
+      "offsetMs": 166.66666666666666,
+      "correlation": 0.0238821956644467
+    },
+    {
+      "offsetMs": 208.33333333333334,
+      "correlation": 0.06885878894243203
+    },
+    {
+      "offsetMs": 250,
+      "correlation": 0.03958065948719799
+    },
+    {
+      "offsetMs": 291.6666666666667,
+      "correlation": -0.014974236610557943
+    },
+    {
+      "offsetMs": 333.3333333333333,
+      "correlation": 0.025750481071188373
+    },
+    {
+      "offsetMs": 375,
+      "correlation": 0.17169659762272552
+    },
+    {
+      "offsetMs": 416.6666666666667,
+      "correlation": 0.3203149272640888
+    },
+    {
+      "offsetMs": 458.3333333333333,
+      "correlation": 0.3979545507141864
+    },
+    {
+      "offsetMs": 500,
+      "correlation": 0.37209009372436086
+    },
+    {
+      "offsetMs": 541.6666666666666,
+      "correlation": 0.3385962834664183
+    },
+    {
+      "offsetMs": 583.3333333333334,
+      "correlation": 0.31080712845350617
+    }
+  ],
+  "file": "lab/cap-map/video-a/shot2-same-face.mp4",
+  "verdict": "fail",
+  "reason": "mouth does not follow: best offset 469 ms, correlation 0.40"
+}

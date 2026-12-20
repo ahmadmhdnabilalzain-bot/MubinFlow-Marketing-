@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "fps": 25,
+  "frames": 125,
+  "faceFrames": 125,
+  "faceShare": 1,
+  "audio": {
+    "present": true,
+    "peakDb": -5.867815123785095
+  },
+  "mouthSpread": 0.24716249474500596,
+  "correlationAtZero": 0.15415737443649688,
+  "bestOffsetMs": 400.51652546407036,
+  "bestCorrelation": 0.9749284575895675,
+  "curve": [
+    {
+      "offsetMs": -600,
+      "correlation": 0.31797296494993343
+    },
+    {
+      "offsetMs": -560,
+      "correlation": 0.23709850386578188
+    },
+    {
+      "offsetMs": -520,
+      "correlation": -0.029534722650906124
+    },
+    {
+      "offsetMs": -480,
+      "correlation": -0.24745550281090714
+    },
+    {
+      "offsetMs": -440,
+      "correlation": -0.32605606311128293
+    },
+    {
+      "offsetMs": -400,
+      "correlation": -0.27140565772998265
+    },
+    {
+      "offsetMs": -360,
+      "correlation": -0.1249322549900733
+    },
+    {
+      "offsetMs": -320,
+      "correlation": 0.05949207830188092
+    },
+    {
+      "offsetMs": -280,
+      "correlation": 0.22484050991837337
+    },
+    {
+      "offsetMs": -240,
+      "correlation": 0.28577225372768883
+    },
+    {
+      "offsetMs": -200,
+      "correlation": 0.15138893867712674
+    },
+    {
+      "offsetMs": -160,
+      "correlation": -0.09565528088160041
+    },
+    {
+      "offsetMs": -120,
+      "correlation": -0.31548318957841687
+    },
+    {
+      "offsetMs": -80,
+      "correlation": -0.35908168819237657
+    },
+    {
+      "offsetMs": -40,
+      "correlation": -0.16692869954638132
+    },
+    {
+      "offsetMs": 0,
+      "correlation": 0.15415737443649688
+    },
+    {
+      "offsetMs": 40,
+      "correlation": 0.3770466035899357
+    },
+    {
+      "offsetMs": 80,
+      "correlation": 0.36709524886542844
+    },
+    {
+      "offsetMs": 120,
+      "correlation": 0.15112758316370004
+    },
+    {
+      "offsetMs": 160,
+      "correlation": -0.10575264594302895
+    },
+    {
+      "offsetMs": 200,
+      "correlation": -0.3018247720392494
+    },
+    {
+      "offsetMs": 240,
+      "correlation": -0.41846582649369196
+    },
+    {
+      "offsetMs": 280,
+      "correlation": -0.39514489455104973
+    },
+    {
+      "offsetMs": 320,
+      "correlation": -0.06330056871950479
+    },
+    {
+      "offsetMs": 360,
+      "correlation": 0.5639291133057481
+    },
+    {
+      "offsetMs": 400,
+      "correlation": 0.9749284575895675
+    },
+    {
+      "offsetMs": 440,
+      "correlation": 0.5846238091411198
+    },
+    {
+      "offsetMs": 480,
+      "correlation": -0.057229033043326355
+    },
+    {
+      "offsetMs": 520,
+      "correlation": -0.39407415228544834
+    },
+    {
+      "offsetMs": 560,
+      "correlation": -0.43654449161370656
+    },
+    {
+      "offsetMs": 600,
+      "correlation": -0.33221881394762487
+    }
+  ],
+  "file": "lab/cap-map/video-a/va-sync-check/control-late.mp4",
+  "verdict": "fail",
+  "reason": "sound later than the mouth: best offset 401 ms, correlation 0.97"
+}
