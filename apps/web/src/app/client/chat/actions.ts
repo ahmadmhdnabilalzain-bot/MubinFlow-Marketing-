@@ -5,6 +5,7 @@
 import { redirect } from "next/navigation";
 import { withoutBase } from "../../../lib/base-path";
 import { runChat } from "../../../server/chat";
+import { threadSay } from "../../../server/data/mine-thread";
 import { requireClientPerson } from "../../../server/seat";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -60,4 +61,16 @@ export async function approveChat() {
 export async function handOverChat() {
   const seat = await requireClientPerson();
   back(await runChat({ kind: "hand-over", client: seat.client }));
+}
+
+/** A reply from the thread, to the chat that takes it now. */
+export async function sendThread(f: FormData) {
+  const seat = await requireClientPerson();
+  const chat = text(f, "chat") === "adjust" ? "adjust" as const
+    : "intake" as const;
+  const job = text(f, "job");
+  const r = await threadSay(seat, seat.client, { chat,
+    ...(job ? { job } : {}) }, text(f, "text"));
+  back(r.ok ? { ok: true } : { ok: false, code: r.code,
+    message: r.message });
 }

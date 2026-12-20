@@ -1521,7 +1521,7 @@
     "/messages": {
       "get": {
         "operationId": "messages",
-        "summary": "My chat with the agency",
+        "summary": "My message thread: chats, deliveries, reminders, notices",
         "security": [
           {
             "bearer": []
@@ -1539,6 +1539,153 @@
                   "$schema": "https://json-schema.org/draft/2020-12/schema",
                   "type": "object",
                   "properties": {
+                    "entries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "intake",
+                              "adjust",
+                              "delivery",
+                              "reminder",
+                              "site-live",
+                              "site-waiting"
+                            ]
+                          },
+                          "from": {
+                            "type": "string",
+                            "enum": [
+                              "agent",
+                              "you",
+                              "system"
+                            ]
+                          },
+                          "text": {
+                            "type": "object",
+                            "properties": {
+                              "en": {
+                                "type": "string"
+                              },
+                              "ar": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "en",
+                              "ar"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "job": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "unread": {
+                            "type": "boolean"
+                          },
+                          "download": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "job": {
+                                    "type": "string"
+                                  },
+                                  "version": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "bytes": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "sha256": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "job",
+                                  "version",
+                                  "name",
+                                  "bytes",
+                                  "sha256",
+                                  "url"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "at",
+                          "kind",
+                          "from",
+                          "text",
+                          "job",
+                          "unread",
+                          "download"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "unread": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "reply": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "chat": {
+                              "type": "string",
+                              "enum": [
+                                "intake",
+                                "adjust"
+                              ]
+                            },
+                            "job": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "chat",
+                            "job"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "chat": {
                       "anyOf": [
                         {
@@ -1591,6 +1738,9 @@
                     }
                   },
                   "required": [
+                    "entries",
+                    "unread",
+                    "reply",
                     "chat"
                   ],
                   "additionalProperties": false
@@ -1668,7 +1818,7 @@
       },
       "post": {
         "operationId": "say",
-        "summary": "Send a message",
+        "summary": "Reply in a chat that takes a reply",
         "security": [
           {
             "bearer": []
@@ -1689,6 +1839,17 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 4000
+                  },
+                  "chat": {
+                    "type": "string",
+                    "enum": [
+                      "intake",
+                      "adjust"
+                    ]
+                  },
+                  "job": {
+                    "type": "string",
+                    "maxLength": 40
                   }
                 },
                 "required": [
@@ -1822,6 +1983,115 @@
           },
           "409": {
             "description": "Refused by the service",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/messages/read": {
+      "post": {
+        "operationId": "read",
+        "summary": "Mark my notices and messages read",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "cookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "marked": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "marked"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
             "content": {
               "application/json": {
                 "schema": {
@@ -2157,13 +2427,23 @@
                             },
                             "by": {
                               "type": "string"
+                            },
+                            "changeUntil": {
+                              "type": "string"
+                            },
+                            "secondsLeft": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
                             }
                           },
                           "required": [
                             "concept",
                             "comments",
                             "at",
-                            "by"
+                            "by",
+                            "changeUntil",
+                            "secondsLeft"
                           ],
                           "additionalProperties": false
                         },

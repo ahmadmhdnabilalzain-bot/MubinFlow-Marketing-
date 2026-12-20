@@ -283,35 +283,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4ne",
-  "grade": "missing",
-  "unit": "w-guide-pdf",
-  "plan": [
-   "Guide screens are masked from org/guide-private.json; a test",
-   "fails if a guide or masked screen shows our details (4ne)."
-  ],
-  "files": [
-   "packages/domain-connect/screens/masks.json",
-   "org/guide-private.json"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
-  "id": "4nf",
-  "grade": "missing",
-  "unit": "w-guide-pdf",
-  "plan": [
-   "A plain-guide check fails on long, jargon or multi-action",
-   "steps and a step without its screen where one exists (4nf)."
-  ],
-  "files": [
-   "packages/domain-connect/src/guide-plain-check.ts"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
   "id": "4nj",
   "grade": "partial",
   "unit": "w-seo-beat",
@@ -425,44 +396,6 @@
   "redatedBy": "4ql"
  },
  {
-  "id": "4px",
-  "grade": "missing",
-  "unit": "shared-order-context",
-  "plan": "one order context for every agent call on an order",
-  "files": [
-   "tools/lib/order-context.mjs",
-   "tools/lib/make-concept-run.mjs",
-   "tools/lib/visual-flow-council.mjs",
-   "tools/lib/visual-flow-make.mjs"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
-  "id": "4ol",
-  "grade": "partial",
-  "unit": "shared-order-context",
-  "plan": "closed by 4px: the per-order brief and study reach every call",
-  "files": [
-   "tools/lib/order-context.mjs"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
-  "id": "4py",
-  "grade": "missing",
-  "unit": "upgrade-change-list",
-  "plan": "change list on upgrade briefs; transcript in order context",
-  "files": [
-   "packages/contract/src/marketing-art-client-brief.ts",
-   "tools/lib/intake-gate.mjs",
-   "tools/lib/order-context.mjs"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
   "id": "4qh",
   "grade": "missing",
   "unit": "concept-binds-build",
@@ -509,9 +442,9 @@
  },
  {
   "id": "4qp",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "no-operator",
-  "plan": "no operator/person sink; client-only waits; test greps",
+  "plan": "timed runner and some operator notices still open",
   "files": [
    "packages/worker-service/src/jobs.ts",
    "org/lifecycle"
@@ -520,21 +453,10 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4qr",
-  "grade": "missing",
-  "unit": "revision-rounds",
-  "plan": "count rounds; cap at 2; tell client up front",
-  "files": [
-   "tools/lib/visual-flow-adjust.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4qt",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "zip-and-crm",
-  "plan": "zip delivery when no host; client record with history",
+  "plan": "timed follow-up runner and download still open",
   "files": [
    "packages/site-deploy/src"
   ],
@@ -565,9 +487,9 @@
  },
  {
   "id": "4qz",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "no-operator",
-  "plan": "automatic live check; remove liveCheck action and screen",
+  "plan": "timed runner and some operator notices still open",
   "files": [
    "tools/lib/delivery-cli.mjs"
   ],
@@ -582,6 +504,420 @@
   "files": [
    "apps/web/src/app/owner"
   ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4c",
+  "grade": "partial",
+  "unit": "w-g-ledger",
+  "plan": [
+   "The rule and its test stand (marketingKindsWithoutCatalogue).",
+   "scope.ts, not in U03, must call it."
+  ],
+  "files": [
+   "packages/contract/src/marketing-product-ids.ts",
+   "packages/engine/tests/marketing/scope.test.ts",
+   "packages/contract/tests/marketing-product-media.test.ts"
+  ],
+  "due": "2026-12-22"
+ },
+ {
+  "id": "4t",
+  "grade": "text only",
+  "unit": "w-g-ledger",
+  "plan": [
+   "Gate in place: lab/assessed/<pack>-<date>.md, 60 packs, none",
+   "yet; the count may not grow. Runs are paid and pending."
+  ],
+  "files": [
+   "docs/standards/quality-bar.md",
+   "packages/eval-run/package.json"
+  ],
+  "due": "2026-12-22"
+ },
+ {
+  "id": "4v",
+  "grade": "partial",
+  "unit": "w-g-ledger",
+  "plan": [
+   "Retention days and kept copies are tested. The library",
+   "screen by month, platform and kind is absent: no 'library'",
+   "in apps/web/src."
+  ],
+  "files": [
+   "packages/contract/tests/marketing-product-kept.test.ts",
+   "packages/media-gen/tests/retain.test.ts",
+   "packages/contract/tests/marketing-product-ids.test.ts"
+  ],
+  "due": "2026-12-22"
+ },
+ {
+  "id": "4x",
+  "grade": "partial",
+  "unit": "w-g-ledger",
+  "plan": [
+   "Gate now needs score 90+, no critical failure, a reviewer who",
+   "is not the maker. No run has been made; runs are paid."
+  ],
+  "files": [
+   "packages/contract/src/marketing-art-review-decision-release.ts",
+   "packages/contract/tests/marketing-art-review-decision.test.ts",
+   "tools/lib/practical-tests.mjs"
+  ],
+  "due": "2026-12-22"
+ },
+ {
+  "id": "4af",
+  "grade": "text only",
+  "unit": "w-g-ledger",
+  "plan": [
+   "Secret files and key patterns are tested (4dl scan). The",
+   "client-name half is 3c (U02)."
+  ],
+  "files": [
+   "CLAUDE.md"
+  ],
+  "due": "2026-12-22"
+ },
+ {
+  "id": "4aj",
+  "grade": "partial",
+  "unit": "w-g-ledger",
+  "plan": [
+   "Only agents and signers can write the trail. Stamping a hand",
+   "edit needs a field in the run record (src, not in U03)."
+  ],
+  "files": [
+   "packages/runner/tests/packs.test.ts",
+   "org/external-skills.json",
+   "tools/check-external-skills.mjs"
+  ],
+  "due": "2026-12-22"
+ },
+ {
+  "id": "4ar",
+  "grade": "partial",
+  "unit": "w-g-ledger",
+  "plan": [
+   "Setting, call record and the dated-record check are tested",
+   "(tools/media-proofs.test.mjs). Open: only the picture kind has",
+   "a record, by the blind model reader; the bake-off by native",
+   "Gulf readers is not run, and five kinds have none."
+  ],
+  "files": [
+   "packages/media-gen/tests/settings.test.ts",
+   "packages/contract/tests/marketing-product-media.test.ts",
+   "packages/reader-panel/tests/blind.test.ts"
+  ],
+  "due": "2026-12-22"
+ },
+ {
+  "id": "4bj",
+  "grade": "partial",
+  "unit": "w-g-ledger",
+  "plan": [
+   "Phase proofs are checked (rules-u04). The client-name half",
+   "cannot be enforced: no name list may sit in a public repo."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-22"
+ },
+ {
+  "id": "4bk",
+  "grade": "text only",
+  "unit": "w-g-ledger",
+  "plan": [
+   "Lead conduct; no owned file can fail on it."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-22"
+ },
+ {
+  "id": "4bv",
+  "grade": "partial",
+  "unit": "w-g-ledger",
+  "plan": [
+   "Engine paths and the per-type proof-file check",
+   "(tools/media-proofs.test.mjs) are tested. Open: none of the four",
+   "film types has a proof file; each needs a paid film."
+  ],
+  "files": [
+   "packages/edit/tests/blender.test.ts",
+   "packages/edit-remote/tests/remote.test.ts",
+   "packages/media-studio/tests/shot-runpod.test.ts"
+  ],
+  "due": "2026-12-22"
+ },
+ {
+  "id": "4by",
+  "grade": "partial",
+  "unit": "w-g-ledger",
+  "plan": [
+   "Each matrix has an eval folder; rows are not linked to evals",
+   "one by one (555 of 563 name none)."
+  ],
+  "files": [
+   "tools/skill-matrix.test.mjs",
+   "docs/standards/skill-matrix-app.md"
+  ],
+  "due": "2026-12-22"
+ },
+ {
+  "id": "4cc",
+  "grade": "partial",
+  "unit": "w-g-ledger",
+  "plan": [
+   "No new agent without a bar. Three bars (film-producer, logo-",
+   "designer, business-kit-designer) are missing and",
+   "docs/assessment/bars is not in U03."
+  ],
+  "files": [
+   "docs/assessment/bars/",
+   "tools/skill-matrix.test.mjs"
+  ],
+  "due": "2026-12-22"
+ },
+ {
+  "id": "4cg",
+  "grade": "partial",
+  "unit": "w-g-ledger",
+  "plan": [
+   "Corrections are logged per agent and no client job is committed.",
+   "Still open: a run-start gate on an owner-site flag needs a source",
+   "change outside the files of unit U05."
+  ],
+  "files": [],
+  "due": "2026-12-22"
+ },
+ {
+  "id": "4rc",
+  "grade": "text only",
+  "unit": "w-g-ledger",
+  "plan": [
+   "Lead conduct (new units go to sub-sessions); a check on the",
+   "unit briefs would need a record of where each ran."
+  ],
+  "files": [
+   "CLAUDE.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rd",
+  "grade": "missing",
+  "unit": "senior-approvals",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4re",
+  "grade": "missing",
+  "unit": "pay-before-concepts",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rf",
+  "grade": "missing",
+  "unit": "distinct-concepts",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rg",
+  "grade": "missing",
+  "unit": "silence-reminders",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rh",
+  "grade": "missing",
+  "unit": "formal-arabic",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rj",
+  "grade": "missing",
+  "unit": "stripe-only",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rk",
+  "grade": "missing",
+  "unit": "W-Q W-C",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rl",
+  "grade": "missing",
+  "unit": "W-Q",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rm",
+  "grade": "missing",
+  "unit": "support-page",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rn",
+  "grade": "missing",
+  "unit": "W-C",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ol",
+  "grade": "partial",
+  "unit": "shared-order-context",
+  "plan": [
+   "Enforced by tests now; grading it lifts the paid judging hold",
+   "(org/judging-hold.json needs it last). Owner's call."
+  ],
+  "files": [
+   "tools/order-context.test.mjs",
+   "org/judging-hold.json"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4ro",
+  "grade": "missing",
+  "unit": "service-costs",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rp",
+  "grade": "missing",
+  "unit": "concepts-after-pay",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rq",
+  "grade": "missing",
+  "unit": "no-third-set",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rr",
+  "grade": "missing",
+  "unit": "site-text",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rs",
+  "grade": "missing",
+  "unit": "en-ar-default",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rt",
+  "grade": "missing",
+  "unit": "support-email",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ru",
+  "grade": "missing",
+  "unit": "no-vat",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rv",
+  "grade": "missing",
+  "unit": "done-means-done",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rw",
+  "grade": "missing",
+  "unit": "launch-services",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rx",
+  "grade": "missing",
+  "unit": "zip-guides",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ry",
+  "grade": "missing",
+  "unit": "content-preview",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rz",
+  "grade": "missing",
+  "unit": "zip-guides",
+  "plan": "build the rule and a failing test",
+  "files": [],
   "due": "2026-12-22",
   "added": "2026-12-20"
  }

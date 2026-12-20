@@ -10,7 +10,8 @@ import {
   marketingServiceOf, type MarketingHave, type MarketingJobFacts,
   type MarketingStartResult,
 } from "@payroll/engine/marketing";
-import type { MarketingServiceId } from "@payroll/contract";
+import { marketingClientLine, type MarketingServiceId }
+  from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingStoreOps } from "../ports/store";
@@ -100,13 +101,8 @@ export type MarketingHostChoice = (typeof MARKETING_HOST_CHOICES)[number];
 /** What a client with no host is told (LEDGER 4qt): we never host the
  * site; it comes as a zip, and the link-up comes when they have a host. */
 export const MARKETING_NONE_YET_STEPS = [
-  { id: "zip", en: "We deliver your finished website as a zip file, "
-    + "with a note in English and Arabic.",
-  ar: "نسلّم موقعك الجاهز في ملف مضغوط (zip) مع ملاحظة بالعربية "
-    + "والإنجليزية." },
-  { id: "link-up", en: "This is your website. When you get a host, "
-    + "tell us and we will connect it for you.",
-  ar: "هذا هو موقعك. عندما تحصل على استضافة، أخبرنا وسنربطه لك." },
+  { id: "zip", ...marketingClientLine("hosting.zip") },
+  { id: "link-up", ...marketingClientLine("hosting.link-up") },
 ] as const;
 
 export type MarketingHostingAnswer = { host: MarketingHostChoice;

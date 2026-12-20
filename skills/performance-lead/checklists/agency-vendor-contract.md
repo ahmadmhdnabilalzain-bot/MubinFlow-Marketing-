@@ -20,7 +20,7 @@ Marks: `[M]` must be settled before signing; the rest are notes.
   agency as an admin, so an exit is clean [judgment].
 - [M] Scope in plain words: channels, deliverables, rounds of
   revision, reports, meetings, response times, languages (Arabic
-  and English), what is out of scope and how a change order is priced
+  and English), what is out of scope and how a new order is priced
   and signed.
 - Named people or roles; replacement rules.
 

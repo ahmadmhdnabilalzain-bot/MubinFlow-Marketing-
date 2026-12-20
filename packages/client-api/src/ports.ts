@@ -22,6 +22,13 @@ export type JobRow = { number: string; order?: string | undefined;
   title: string; openedAt: string };
 export type HistoryRow = { at: string; kind: string };
 
+export type ThreadRow = { id: string; at: string;
+  kind: "intake" | "adjust" | "delivery" | "reminder" | "site-live"
+  | "site-waiting"; from: "agent" | "you" | "system";
+  text: { en: string; ar: string }; job: string | null; unread: boolean;
+  download: { job: string; version: number; name: string; bytes: number;
+    sha256: string; url: string } | null };
+
 export type ClientApiPorts = {
   account(seat: ApiSeat, client: string): Rd<{ business: string;
     email: string; mobile?: string | undefined } | null>;
@@ -61,6 +68,19 @@ export type ClientApiPorts = {
     kind: "reply" | "confirm" | "approve", text: string):
     Promise<{ ok: boolean; code?: string | undefined;
     message?: string | undefined }>;
+  /** The one thread: every entry in time order, where a reply may
+   * go, and the chat's own state. */
+  thread(seat: ApiSeat, client: string): Rd<{
+    entries: ThreadRow[]; unread: number;
+    reply: { chat: "intake" | "adjust"; job: string | null } | null;
+    intake: { status: string; ready: boolean;
+      notice: string | null } | null }>;
+  /** A reply to a chat that takes one now. */
+  reply(seat: ApiSeat, client: string, to: { chat: "intake" | "adjust";
+    job?: string | undefined }, text: string): Rd<true>;
+  /** The client opened the thread: its notices are read. */
+  markThreadRead(seat: ApiSeat, client: string):
+  Rd<{ marked: number }>;
   notes(seat: ApiSeat, client: string): Rd<{ where: string;
     notes: string }>;
   /** Keeps a device for this client; the client comes from the seat. */
@@ -98,7 +118,7 @@ export type ConceptsRead = { order: string; job: string | null;
   concepts: { id: string; headline: { en: string; ar: string };
     image: string }[];
   pick: { concept: string; comments: string; at: string;
-    by: string } | null };
+    by: string; changeUntil: string; secondsLeft: number } | null };
 export type BriefRead = { state: "none" | "drafting" | "ready"
   | "approved"; make: string[]; pages: string[]; languages: string[];
   vision: string; approvedAt: string | null };

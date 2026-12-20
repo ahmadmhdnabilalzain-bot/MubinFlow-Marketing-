@@ -84,7 +84,7 @@ touches them, or says "no change". Done when each clash has a fix.
   is `blocked` in the tracker; see
   [monitor and unblock](monitor-and-unblock.md).
 - The same item amber for three weeks: make it a decision, a de-scope
-  or a change order, not a fourth update. [judgment]
+  or a new order, not a fourth update. [judgment]
 
 ## Quality gate
 

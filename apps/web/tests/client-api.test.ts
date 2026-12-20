@@ -234,6 +234,32 @@ describe("the token flow", () => {
     expect((await call("GET", "/me", { token: t.accessToken })).status)
       .toBe(401);
   });
+  it("never gives two pairs when a refresh token is sent twice at once",
+    async () => {
+      const t = (await login(OWNER, "10.0.3.6")).body;
+      const both = await Promise.all([1, 2].map(() => call("POST",
+        "/auth/refresh", { body: { refreshToken: t.refreshToken },
+          ip: "10.0.3.6" })));
+      // a token used twice is a copied one: never two live pairs, and
+      // the device ends
+      expect(both.filter((r) => r.status === 200).length)
+        .toBeLessThanOrEqual(1);
+      for (const r of both) {
+        if (r.status === 200) {
+          expect((await call("GET", "/me", { token: r.body.accessToken }))
+            .status).toBe(401);
+        }
+      }
+    });
+  it("counts tries by the proxy's address, not a written one", async () => {
+    const s = [] as number[];
+    for (let i = 0; i < 45; i++) {
+      s.push((await call("POST", "/auth/refresh", {
+        ip: `7.7.${i}.1, 10.7.7.7`,
+        body: { refreshToken: "mfr_not-a-real-token" } })).status);
+    }
+    expect(s).toContain(429);
+  });
   it("limits refresh tries", async () => {
     const s = [] as number[];
     for (let i = 0; i < 45; i++) {
@@ -251,6 +277,14 @@ describe("the web cookie", () => {
     expect((await call("GET", "/me", { headers: h })).status).toBe(200);
     const bare = await call("POST", "/messages", { headers: h });
     expect(bare.status).toBe(403);
+  });
+  it("refuses a form post that only has json in a parameter", async () => {
+    const h = { cookie: `mf_session=${w.owner.session}`,
+      "content-type": "text/plain;x=json" };
+    const r = await handleApi(new Request(`${URL0}/messages`, {
+      method: "POST", headers: h, body: JSON.stringify({ text: "hi" }) }),
+    ["messages"]);
+    expect(r.status).toBe(403);
   });
   it("answers 404 and 405 for what is not there", async () => {
     expect((await call("GET", "/nothing")).status).toBe(404);

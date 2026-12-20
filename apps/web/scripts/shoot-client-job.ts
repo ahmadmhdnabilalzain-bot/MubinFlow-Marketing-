@@ -7,6 +7,7 @@ import { createServer } from "node:http";
 import path from "node:path";
 import { chromium, signInAs, startApp } from "../tests/e2e/kit";
 import { CLIENT, jobWorld } from "../tests/job-world";
+import { payByEvent } from "../tests/pay-by-event";
 import { seedBuild } from "../tests/job-stage-view";
 
 const STAGING_PORT = 3199;
@@ -23,7 +24,7 @@ async function main() {
   const out = path.resolve(process.argv[2] ?? "screens");
   mkdirSync(out, { recursive: true });
   const w = await jobWorld();
-  await w.w.flow.markPaid(CLIENT, w.orderId, "operator-own");
+  await payByEvent(w.w, CLIENT, w.orderId);
   await seedBuild(w.kit, w.job, process.env["PLAIN"] ? {} : { url:
     `http://localhost:${STAGING_PORT}/ (password, noindex)` });
   const folder = process.env["MARKETING_RUN_FOLDER"] as string;

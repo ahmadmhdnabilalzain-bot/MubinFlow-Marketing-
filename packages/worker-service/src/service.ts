@@ -28,6 +28,9 @@ export type ServiceOptions = {
   log?: (line: string) => void;
   /** The payment gate for walks; the store's own facts if unset. */
   maySpend?: WalkGate;
+  /** The clock's own work for one client (follow-up reminders, live
+   * checks, queued messages): the scheduler, run by the system. */
+  timed?: (client: string, at: string) => Promise<unknown>;
 };
 
 /** What one tick did. */
@@ -169,6 +172,9 @@ export function createService(o: ServiceOptions) {
     const ran = await runJobs({ host, ports: jobs, records, settings,
       owner }, client, now.at);
     for (const j of ran) report.jobs.push({ ...j, client });
+    await o.timed?.(client, now.at).catch((x) => {
+      log(`${client}: timed work: ${String((x as Error)?.message ?? x)}`);
+    });
     if (r.work.agent.length === 0) {
       await keep.client(client, now.at, { state: "idle", why: r.work.waiting
         .length > 0 ? "waiting for a person" : "nothing is open",

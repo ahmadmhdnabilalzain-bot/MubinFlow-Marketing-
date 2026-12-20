@@ -26,7 +26,8 @@ export async function loadFont(id: string): Promise<LoadedFont> {
   const buf = await ensureFont(id);
   const bytes = new Uint8Array(buf);
   const face = new hb.Face(new hb.Blob(bytes));
-  const fk = fontkit.create(buf) as fontkit.Font;
+  const fk = fontkit.create(buf) as unknown as { capHeight: number;
+    xHeight: number; copyright?: string };
   const ot = parseFont(buf.buffer.slice(
     buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer);
   const f: LoadedFont = { id, upem: face.upem, hb: new hb.Font(face), ot,

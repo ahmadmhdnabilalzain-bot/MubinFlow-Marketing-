@@ -3,6 +3,7 @@
 // yet" is raised, and our own client record holds the whole history.
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { marketingClientArabicShown } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
   marketingAskAdjustment, marketingClientRecord, marketingDeliverZip,
@@ -62,7 +63,9 @@ describe("4qt: delivery to a client with no host", () => {
       .get("README.txt") as string;
     expect(readme).toContain("This is your website. When you get a host, "
       + "tell us and we will connect it for you.");
-    expect(readme).toMatch(/هذا هو موقعك/);
+    // 4me: the Arabic half is written only once its group has a record.
+    expect(/[\u0600-\u06FF]/.test(readme)).toBe(
+      marketingClientArabicShown("zip"));
     expect(readme).toContain("What is inside:");
     expect(readme).toContain("assets/logo.svg");
     expect(readme).not.toMatch(/we host|our hosting/i);

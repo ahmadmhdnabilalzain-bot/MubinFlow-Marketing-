@@ -14,7 +14,7 @@ relationship. Tax invoice particulars are in
    number, purchase order; (b) price: not what was agreed; (c) scope:
    work they say was not ordered; (d) tax: VAT treatment; (e) timing:
    payment terms; (f) a pretext for delay.
-3. Check the record: the signed estimate or order, change orders,
+3. Check the record: the signed estimate or order, new orders,
    approvals trail ([approvals](../../frameworks/approvals-trail.md)),
    the delivery proof, the rate card.
 4. Reply with the evidence: line by line, the source, in the client's
@@ -22,7 +22,7 @@ relationship. Tax invoice particulars are in
 5. Fix our errors at once: issue a credit note and a new invoice; never
    edit a tax invoice already sent. Say sorry once.
 6. Hold your ground on the signed terms; if the client wants a change,
-   treat it as a change order ([scope change](../../playbooks/scope-change.md)).
+   treat it as a new order ([scope change](../../playbooks/scope-change.md)).
 7. Agree a payment date in the reply and diarise it.
 8. Log the cause; if the same data error repeats, correct the client
    master record ([CRM log](crm-log.md)).
@@ -44,7 +44,7 @@ relationship. Tax invoice particulars are in
 | --- | --- | --- |
 | Our error | Credit note, new invoice | Editing breaks the audit trail |
 | Their misread | Reconciliation page | Argument in email drags |
-| Scope dispute | Evidence then change order | Free fix sets a habit |
+| Scope dispute | Evidence then new order | Free fix sets a habit |
 | Delay tactic | Firm date, polite | Debate feeds it |
 
 The trap: answering a pretext as if it were a real question, at length.

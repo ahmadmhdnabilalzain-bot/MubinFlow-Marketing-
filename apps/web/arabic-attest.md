@@ -31,6 +31,28 @@ Standard wording; nothing tells a client a native speaker read them.
 - `me.jobProgress.*` (stages, notes, private link, quality check):
   plain Modern Standard wording, no native reader yet.
 
+## Added by the client app restyle (app-u8), awaiting the gate
+
+- `app.*` (skip link, home status card, orders stage words, account
+  profile and roles, job page leads, sign-in and sign-up step lines):
+  plain Modern Standard wording, no native reader yet.
+
+## Added by the messages-centre work (w-d-messages), awaiting the gate
+
+- `me.thread.*` (title, lead, new count, empty state, kind and sender
+  labels, download line, reply lines): plain Modern Standard wording,
+  no native reader yet. The texts of delivery, reminders and site
+  notices are the flow's own Arabic lines, not new here.
+
+## Added by the job page work (app-u8, round 3), awaiting the gate
+
+- `app.job.*` (rounds counter and lines, guidance-only hosting lead,
+  guide-in-zip line, preview fallback, kind title) and the extra
+  `docKeys.*` labels (about seventy document field names): plain
+  Modern Standard wording, no native reader yet. The rounds lines in
+  `app.job` replace the gated store's lines on this page, so the page
+  reads in Arabic while that group has no passing record.
+
 ## Added by W-S, awaiting the attested-usage check (4cx)
 
 - `support.*` (the support page: title, lead, the ten FAQ answers, the

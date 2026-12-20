@@ -83,8 +83,8 @@ Price changes: only by the owner, at the changed scope.
 Valid until: <YYYY-MM-DD> (30 days from issue).
 
 ## Change control
-How extra work is raised, estimated, approved and billed: a change
-order at the owner's fixed price, paid first; the client's named approver.
+How extra work is raised, estimated, approved and billed: a new order, paid
+first; the client's named approver.
 
 ## Governance and AI use
 Contacts: named person and role on each side, one per line; the role is

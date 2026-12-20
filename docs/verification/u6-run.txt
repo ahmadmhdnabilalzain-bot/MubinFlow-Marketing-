@@ -1,0 +1,21 @@
+run: client kestrel-bakery, job C-0012-J001, http://localhost:3142
+delivery sha256 51a8f726bde201116459a52fa4d8c86da668b87b68eea66e2027f41edf74a0a0 (871 bytes)
+note: the host's inbox lives in the app process, so the site-live notice seeded here cannot cross; it is proved in tests/thread-world.test.ts
+en phone: dir=ltr unread="3 new" entries=intake,intake,intake,delivery,adjust,adjust,reminder
+en phone: after opening, unread badges = 1
+app-judge checks en phone: {"fail":0,"warn":1} [{"id":"tap","level":"warn","where":"a.flex","note":"189x32px, 44 is the app standard"}]
+owner: clicked Download -> C-0012-J001-v1.zip, sha256 matches the delivery record
+owner: GET download -> 200 application/zip
+en desktop: dir=ltr unread="1 new" entries=intake,intake,intake,delivery,adjust,adjust,reminder
+en desktop: after opening, unread badges = 1
+app-judge checks en desktop: {"fail":0,"warn":0}
+ar phone: dir=rtl unread="1 جديدة" entries=intake,intake,intake,delivery,adjust,adjust,reminder
+ar phone: after opening, unread badges = 1
+app-judge checks ar phone: {"fail":0,"warn":7} [{"id":"tap","level":"warn","where":"a.flex","note":"146x32px, 44 is the app standard"},{"id":"rtl","level":"warn","where":"a.flex","note":"Arabic at 11px is small"},{"id":"rtl","level":"warn","where":"a.flex","note":"Arabic at 11px is small"},{"id":"rtl","level":"warn","where":"a.flex","note":"Arabic at 11px is small"},{"id":"rtl","level":"warn","where":"span.truncate","note":"Arabic line height 1.43 is tight"},{"id":"rtl","level":"warn","where":"summary.flex","note":"Arabic line height 1.43 is tight"},{"id":"rtl","level":"warn","where":"span.text-sm","note":"Arabic line height 1.43 is tight"
+ar desktop: dir=rtl unread="1 جديدة" entries=intake,intake,intake,delivery,adjust,adjust,reminder
+ar desktop: after opening, unread badges = 1
+app-judge checks ar desktop: {"fail":0,"warn":3} [{"id":"rtl","level":"warn","where":"a.inline-flex","note":"Arabic line height 1.43 is tight"},{"id":"rtl","level":"warn","where":"a.inline-flex","note":"Arabic line height 1.43 is tight"},{"id":"rtl","level":"warn","where":"a.inline-flex","note":"Arabic line height 1.43 is tight"}]
+not signed in: GET download -> 401
+other client (olive-cafe) signed in: GET C-0012-J001 v1 -> 404 (9 bytes)
+other client's thread entries: 0
+EXIT 0

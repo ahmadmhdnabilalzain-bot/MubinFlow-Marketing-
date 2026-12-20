@@ -14,8 +14,8 @@ card, a sign photograph), the terms the client accepted.
 
 ## Steps
 
-1. Read the terms the client accepted: no cancellation, one free
-   revision of clear workable feedback, change orders for more. Done
+1. Read the terms the client accepted: no cancellation, two rounds of clear
+   workable feedback, new orders for more. Done
    when you can quote all three from the plan.
 2. Name the approver. One person signs the brief, the route and the
    acceptance. Done when the brief holds a name and a contact; if two
@@ -50,7 +50,7 @@ card, a sign photograph), the terms the client accepted.
   so and pass it to the Account Manager as the client's words;
   widening the scope is the client's decision.
 - The client wants a third route: not in the sale; decline in one
-  sentence and offer a change order (revision rules framework). The
+  sentence and offer a new order (revision rules framework). The
   client's words go to the Account Manager ("Client's words:").
 - Motion or a generative version is asked: not in the sale; see
   [motion hand-off](../frameworks/motion-hand-off.md).
@@ -61,23 +61,23 @@ card, a sign photograph), the terms the client accepted.
 - The brand name carries a regulated word (bank, insurance, medical):
   flag it to the Creative Director and `compliance` before drawing.
 
-## Scoping a change order
+## Scoping a new order
 
 When the client asks for more than the sale (more routes, a family of
 marks, motion, a second revision), say it without blame: the sale is
-one mark, two routes, one revision. Then scope, and hand off.
+one mark, two routes, two revision rounds. Then scope, and hand off.
 
 1. List the asks as items: each name, each use, the routes asked.
 2. Send the Costing Analyst: the list of names, the use list with
    sizes, the number of routes per item, the formats, the deadline and
    who approves. The Costing Analyst quotes; we do not name a price.
-3. The change order is paid in advance before any drawing on it.
+3. The new order is paid in advance before any drawing on it.
 4. Write what can be ready by the date from the signed work, and
    what cannot: work back from the date, give each item its days, and
    show the sum. A deliverable that does not fit is named as held,
    with its date after payment, never promised in passing.
    Typical days per item [judgment, state your own if the sheet
-   differs]: a new mark with two routes and one revision, 1.5 days; a
+   differs]: a new mark with two routes and two revision rounds, 1.5 days; a
    sibling mark drawn on a signed group grammar, 0.5; a redraw of an
    existing mark, 0.5; a test sheet for one mark, 0.5; a name queued
    for the attested-usage check, 0.25.
@@ -100,7 +100,7 @@ sheet for the scope asked, or the client says "the budget is half",
 
 1. Price = the owner's fixed price, in AED. There is no floor, no discount, no
    margin rule and no retention offer. You set no number; the
-   Costing Analyst quotes from the cost sheet. A change order is
+   Costing Analyst quotes from the cost sheet. A new order is
    priced the same way.
 2. A shortfall is a fact to raise, not a figure to fix. `escalate`
    to the Creative Director, reason `outside-policy`, who passes it
@@ -110,12 +110,11 @@ sheet for the scope asked, or the client says "the budget is half",
    floor governs. A client's note on the fee also goes to the
    Account Manager ("Client's words:", reason `other`).
 3. Cut scope in this order, and stop when it fits the fee: guidelines
-   depth (four pages, not eight), extra rounds beyond the one free
-   revision (none offered), extra sibling marks (held for a change
-   order).
+   depth (four pages, not eight), extra rounds beyond the two rounds (none
+   offered), extra sibling marks (held for a new order).
 4. Never cut: the search of the field, the size checks, the
-   attested-usage check and the one free revision. The free revision
-   is part of the price; re-scoping never turns it into a change order
+   attested-usage check and the two rounds. The two rounds are part of the
+   price; re-scoping never turns it into a new order
    ([revision rules](../frameworks/revision-rules.md)).
 
 Worked case (Zahra Florist, fictional): paid AED 4,000; the scope asked
@@ -123,9 +122,9 @@ Worked case (Zahra Florist, fictional): paid AED 4,000; the scope asked
 sheet total of AED 2,400, and the owner's price is AED 12,000, so
 the gap is 8,000. Escalate to the Creative Director, for the Managing
 Director, the four numbers and "price stays the owner's fixed price". Meanwhile
-cut in order: guidelines to four pages, the three siblings held as a change
-order priced by the owner and paid first. The search,
-size checks, attested-usage check and the one free revision stay in the
+cut in order: guidelines to four pages, the three siblings held as a new order
+priced by the owner and paid first. The search,
+size checks, attested-usage check and the two rounds stay in the
 AED 4,000 job.
 
 ## A generated picture from the client

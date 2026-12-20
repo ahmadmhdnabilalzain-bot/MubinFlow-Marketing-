@@ -45,7 +45,7 @@ readings in one line and answer the one the dates support. A worked
 case: [a part month](../examples/variance-part-month.md).
 
 ## Decision points
-- Volume from posts added with no change order: the Account Manager
+- Volume from posts added with no new order: the Account Manager
   raises one; the new sheet prices the change.
 - Yield under 90%: ask the Generation Specialist for accepted
   seconds over billed. A hard subject (faces, teeth, food, hands)

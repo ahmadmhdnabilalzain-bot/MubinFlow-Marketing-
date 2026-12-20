@@ -97,6 +97,22 @@ const RIVALS = { market: 'Dubai', staleAfterDays: 45,
   signedBy: 'marketing-strategist', categories: [{ category: 'cafes',
     accounts: [], readOn: null, signedBy: null, pending: 'On first use.' }] };
 
+// The approval matrix that fits a fixture (LEDGER 4rd): one matter per
+// sign-off seat, the seat above it as the org chart says.
+function approvalsFor(arts, org) {
+  const matters = {};
+  for (const a of arts.filter((x) => x.signOff)) {
+    matters[a.signOff] ??= { seat: a.signOff, consult: [], about: 'x',
+      artifacts: [] };
+    matters[a.signOff].artifacts.push(a.id);
+  }
+  const up = (id) => org.agents.find((g) => g.id === id)?.reportsTo ?? null;
+  return { maxReturns: 2, maxConsults: 2, matters,
+    escalation: Object.fromEntries(Object.keys(matters)
+      .map((k) => [k, up(k)])),
+    noApproval: arts.filter((a) => !a.signOff).map((a) => a.id) };
+}
+
 // Writes a fixture, lets `fn` change it, runs the CLI.
 function run(fn = () => {}, extra = []) {
   const s = { org: structuredClone(ORG), arts: [art()],
@@ -113,6 +129,7 @@ function run(fn = () => {}, extra = []) {
   };
   put('org/org.json', JSON.stringify(s.org));
   put('org/artifacts.json', JSON.stringify({ artifacts: s.arts }));
+  put('org/approvals.json', JSON.stringify(approvalsFor(s.arts, s.org)));
   put('org/packs.json', JSON.stringify({ packs: s.packs }));
   put('org/services.json', JSON.stringify(s.services));
   put('org/product.json', JSON.stringify(s.product));

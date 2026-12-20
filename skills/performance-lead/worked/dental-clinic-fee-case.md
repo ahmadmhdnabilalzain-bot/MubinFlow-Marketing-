@@ -1,5 +1,10 @@
 # Fee case: a dental clinic offers a bonus (fictional)
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Client: Najma Dental (fictional), Dubai, three chairs, one paid account.
 The sheet below is invented to show the method. A live price always
 comes from the Costing Analyst's current dated sheet [judgment].

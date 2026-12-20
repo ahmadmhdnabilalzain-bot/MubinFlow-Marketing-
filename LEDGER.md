@@ -7787,3 +7787,74 @@ The owner's words are in
   what exactly the issue is. The site has a support page: FAQ and a
   form for complaints and related matters; each form entry is filed
   and handled by the senior agent for that matter (4rd).
+- **4rn** (2026-12-20) Owner: "they cant change the concept after 5
+  mins of approving one". Rule: for 5 minutes after the pick the client
+  may change it to another concept of the same set; after 5 minutes the
+  pick is locked (4rk) and no work starts on it before then.
+- **4ro** (2026-12-20) Owner on prices: "will do it once all services
+  pass and i get the exact cost of each (all API's used)". Rule: the
+  price list waits; each service's real cost per order (every paid API
+  call) is measured and reported to the owner first.
+- **4rp** (2026-12-20) Owner: "we will share concepts directly after
+  payment (i dont think it would take more than 2-3 minutes to generate
+  the concepts". Rule: the concepts are made and shown straight after
+  payment, within minutes; there is no wait between paying and seeing
+  them, so no cancel-before-concepts case exists.
+- **4rq** (2026-12-20) Owner: "no third set. we ask for feedback to
+  adjust one of the concepts (its a live smart chat so the agent should
+  act like a proper sales guy and understand what is going on, i cant
+  draft a reply for every case". Rule: after the second set, no third;
+  the chat agent reasons like a senior salesperson, asks for feedback
+  and adjusts one concept. No scripted replies per case.
+- **4rr** (2026-12-20) Owner: "we have to fill in many text and even
+  upgrade their existing text from previous websites if they exist ...
+  all skills needed has to be injected in code for the agents to act
+  like seniors". Rule: we write all text, and rework any existing site
+  text, as part of the order; the skills for that live in the agents'
+  code and packs.
+- **4rs** (2026-12-20) Owner: "all websites come in english and arabic
+  by default". Rule: EN and AR are always included; a third language is
+  the "extra language" of 4rk.
+- **4rt** (2026-12-20) Owner: complaints "they fill the form and i will
+  check the email". Rule: every support-form entry is also emailed to
+  the owner's management address. The address lives in configuration,
+  never in this public repository.
+- **4ru** (2026-12-20) Owner: "we are not vat registered so ignore vat
+  totally". Rule: no VAT anywhere: no VAT line, rate or wording.
+- **4rv** (2026-12-20) Owner: "make sure not a single sub session is
+  left out with gaps. everything has to be closed fully and merged in
+  green ... when you say something is done, am assuming its perfect
+  and we wont end up with bugs later". Rule: a unit is done only when
+  every gap its worker reported is closed, the full check set is green
+  on the integration branch (not only the unit's own tests), and a live
+  run is filed. No unit is reported done with a known gap.
+- **4rw** (2026-12-20) Owner, the services of the module: "website /
+  logo including (business cards, email signatures, stamps) / social
+  media content creation / SEO, GEO AND RELATED SERVICES / social media
+  scheduling and campaigns management. for UGC, photography and
+  videography, we will need to start a campaign to collect talents and
+  influencers first then we can launch it". Rule: five services launch
+  together (4ri): website; logo with business cards, email signatures
+  and stamps; social media content creation; SEO, GEO and related
+  services; social media scheduling and campaign management. Each has
+  its own chat (4rk). UGC, photography and videography launch later,
+  after a talent and influencer recruiting campaign.
+- **4rx** (2026-12-20) Owner: "for the zip file it includes the full
+  delivery along with the guide for all possible domains in terms of
+  the set up guide". Rule: the delivery zip holds the full delivery
+  and a set-up guide that covers every common domain registrar and
+  host, step by step.
+- **4ry** (2026-12-20) Owner: "for the silence on social posts, yes
+  after 48 hours its automatically approved. and whenever we have any
+  content created an email with the preview link should be shared with
+  the customer with 48 hours reminder. they have to log in and approve
+  or share comments for a one free revision". Rule: every content piece
+  made for a client (social and the other content services) is emailed
+  to the sign-up address with a preview link at once; the client signs
+  in to approve it or comment. One free revision per piece. A reminder
+  is sent, and 48 hours of silence approves the piece. Websites keep
+  4rm: silence never approves a website.
+- **4rz** (2026-12-20) Owner: "we dont sell domains. we just guide how
+  to host". Rule: we never sell, register or resell domains, and never
+  host (4qt); our help with going live is guidance only: the zip guides
+  (4rx) and answers in the chat.

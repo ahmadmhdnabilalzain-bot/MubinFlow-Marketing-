@@ -1,47 +1,40 @@
 // What the client reads in the zip and in the message that carries it
 // (LEDGER 4qt). Plain words, English and Arabic, UAE only; nothing
-// here offers to host the site: the client's own host holds it.
+// here offers to host the site: the client's own host holds it. The
+// Arabic is read from the gated store (LEDGER 4me); until its record
+// passes, the zip carries the English only.
+import {
+  marketingClientArabicShown, marketingClientLine,
+} from "@payroll/contract";
 export type ZipFile = { path: string; bytes: number };
 
-const EN_LINE = "This is your website. When you get a host, tell us and "
-  + "we will connect it for you.";
-const AR_LINE = "هذا هو موقعك. عندما تحصل على استضافة، أخبرنا وسنربطه "
-  + "لك.";
+const line = (k: string) => marketingClientLine(`zip.${k}`);
+const EN_LINE = line("line").en;
+const AR_LINE = line("line").ar;
 
 /** README.txt: the line in both languages and what is inside. */
 export function marketingZipReadme(name: string,
   files: readonly ZipFile[]): string {
   const list = files.map((f) => `  ${f.path}`).join("\n");
-  return [`${name}`, "", EN_LINE, "", "What is inside:",
-    "  index.html and the pages: your website, ready to upload",
-    "  assets/: the pictures, fonts and scripts the pages use",
-    "  README.txt: this note", "", "Files:", list, "",
-    "To put it online, upload every file to your host, keeping the "
-    + "folders as they are.", "",
-    "=".repeat(40), "", AR_LINE, "", "محتويات الملف:",
-    "  index.html وبقية الصفحات: موقعك جاهز للرفع",
-    "  assets/: الصور والخطوط والملفات التي تستخدمها الصفحات",
-    "  README.txt: هذه الملاحظة", "",
-    "لنشره على الإنترنت، ارفع كل الملفات إلى استضافتك مع الإبقاء على "
-    + "المجلدات كما هي.", ""].join("\n");
+  const english = [`${name}`, "", EN_LINE, "", line("inside").en,
+    `  ${line("index").en}`, `  ${line("assets").en}`,
+    `  ${line("readme").en}`, "", "Files:", list, "",
+    line("upload").en, ""];
+  if (!marketingClientArabicShown("zip")) return english.join("\n");
+  return [...english, "=".repeat(40), "", AR_LINE, "",
+    line("inside").ar, `  ${line("index").ar}`,
+    `  ${line("assets").ar}`, `  ${line("readme").ar}`, "",
+    line("upload").ar, ""].join("\n");
 }
 
 /** The message that carries the download. */
 export function marketingDeliveryText(name: string) {
   return {
-    en: `Your website ${name} is finished. Download it from your order `
-      + `page. ${EN_LINE}`,
-    ar: `موقعك ${name} جاهز. حمّله من صفحة طلبك. ${AR_LINE}` };
+    en: marketingClientLine("zip.delivery", { name, line: EN_LINE }).en,
+    ar: marketingClientLine("zip.delivery", { name, line: AR_LINE }).ar };
 }
 
 /** A friendly reminder that offers help with the link-up. */
 export function marketingReminderText(name: string, days: number) {
-  return {
-    en: `It has been ${days} days since we delivered your website `
-      + `(${name}). Whenever you have a host, tell us and we will help `
-      + "you connect it. "
-      + "There is nothing else to do until then.",
-    ar: `مرّت ${days} يومًا على تسليم موقعك (${name}). متى حصلت على `
-      + "استضافة، "
-      + "أخبرنا وسنساعدك في ربط الموقع. لا شيء مطلوب منك قبل ذلك." };
+  return marketingClientLine("zip.reminder", { name, days });
 }

@@ -45,3 +45,17 @@ export function pickProblem(pick: string, shown: readonly string[]):
 /** Everything shown, the pick first, the others in shown order. */
 export const orderWithPick = (pick: string, shown: readonly string[]) =>
   [pick, ...shown.filter((c) => c !== pick)];
+
+/** The client may change the pick for five minutes (LEDGER 4rn). */
+export const CHANGE_WINDOW_MS = 5 * 60_000;
+
+/** Whole seconds left to change a pick made first at `firstAt`, by the
+ * clock of the store (never the browser's); 0 once it is locked. */
+export function secondsLeft(firstAt: string, now: string): number {
+  const left = Date.parse(firstAt) + CHANGE_WINDOW_MS - Date.parse(now);
+  return left > 0 ? Math.ceil(left / 1000) : 0;
+}
+
+/** When a pick first made at `firstAt` locks. */
+export const lockTime = (firstAt: string) =>
+  new Date(Date.parse(firstAt) + CHANGE_WINDOW_MS).toISOString();

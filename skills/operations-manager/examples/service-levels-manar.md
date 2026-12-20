@@ -35,15 +35,15 @@ Invented client. Fee AED 55,000 per period; delivery margin 48 per cent
 | One hour, 24/7 | tiered targets | log: 52 minutes with no rota |
 | 99.9 per cent | 85 per cent at 3 days | about 43 min of failure a month |
 | "Guarantee" | هدف الخدمة, "target" | the word creates a duty |
-| 10 per cent credit, no cap | no credit; redo in the free revision | below |
+| 10 per cent credit, no cap | no credit; redo in a counted round | below |
 
 ## What we refuse to offer, priced from the log
 
 15.3 tier-3 items a month x 15 per cent miss = about 2.3 misses; 2.3 x
 5,500 = about AED 12,800, 23 per cent of the fee and about half of the
 margin: this is what the buyer's credit would cost, so it is declined.
-The remedy is a redo within the one free revision (4ea), or a change
-order priced at the owner's fixed price; no credit, no discount (4ml). Counsel
+The remedy is a redo within the two rounds (4qr), or a new order priced at the
+owner's fixed price; no credit, no discount (4ml). Counsel
 reads any remedy clause and "Arabic prevails";
 the Arabic lines (see
 [service levels in Arabic](../playbooks/service-levels-arabic.md)) go to

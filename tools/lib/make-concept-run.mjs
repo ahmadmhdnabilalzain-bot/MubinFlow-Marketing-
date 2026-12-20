@@ -15,6 +15,9 @@ import { ourFive, theirFive } from '../concept-bench.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { withUsage } from './usage.mjs';
 import { conceptGateFaults } from './concept-gates.mjs';
+import { distinctProblems } from './concept-distinct.mjs';
+import { judgeSet } from './concept-distinct-judge.mjs';
+import { earlierOf, moreSetDocProblems } from './concept-more.mjs';
 import { makeTodo } from './make-text.mjs';
 import { orderContext } from './order-context.mjs';
 import { verdictOf } from './make-rules.mjs';
@@ -64,6 +67,29 @@ async function bench(job, five, deps, file, order) {
   return rec;
 }
 
+const JUDGE_FILE = /^website-concept: the distinctness judge/;
+
+/** The blind pairwise distinctness judge (LEDGER 4rf), a metered Sonnet
+ * seat, on the five as the document holds them; filed with their
+ * fingerprint, and not paid for again on the same five. Run only once
+ * their fields already say they differ. */
+async function distinctJudge(job, order, body, deps, file) {
+  const five = (body.landingConcepts ?? []).filter((c) =>
+    c.status === 'approved');
+  if (distinctProblems(five, earlierOf(body)).length > 0
+    || moreSetDocProblems(order, body).length > 0) return;
+  const fp = conceptFingerprint(five);
+  if (fs.existsSync(file)) {
+    if (JSON.parse(fs.readFileSync(file, 'utf8')).fingerprint === fp) return;
+  }
+  const call = deps.ask ?? claudeAsk;
+  const rec = await judgeSet(five, (q) => withUsage({ job,
+    step: 'concept-distinct', role: 'marketing-strategist',
+    root: deps.jobsRoot }, () => call(q)));
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, json({ ...rec, fingerprint: fp }));
+}
+
 /** The creative director's review of the document, filed under its own
  * name; its text and verdict, what it cost and where it is. `earlier`:
  * the texts of the reviews before it. */
@@ -82,7 +108,8 @@ async function review(order, job, doc, deps, file, earlier) {
 
 /** The starting step for the maker: who runs, on what, with which
  * words; `from`: the signed documents the concept is built from. */
-async function startOf(w, order, base, kept, extra, bench0, version) {
+async function startOf(w, order, base, kept, extra, bench0, version,
+  distinct0) {
   const from = [];
   for (const a of ['client-brief', 'assessment-website']) {
     const d = await docOf(w, a);
@@ -92,7 +119,7 @@ async function startOf(w, order, base, kept, extra, bench0, version) {
   return { agent: 'creative-director', kind: 'start', version,
     builtFrom: from, extra: CONCEPT_TODO + makeTodo(ART).slice(1),
     shared: makerShared(base.shared, order, kept, extra, bench0,
-      screens || 'none named') };
+      screens || 'none named', distinct0) };
 }
 
 /** A refusal's whole reasons, written in full to the run folder; the
@@ -112,7 +139,12 @@ function refusalOf(base, code, fix) {
  * through the shared material (am-17). */
 async function judge(w, order, base, deps, c) {
   const body = c.doc.record.body;
-  const bad = conceptGateFaults(w.m, order, body, c.kept);
+  let bad = conceptGateFaults(w.m, order, body, c.kept);
+  // the judge is paid for only once every other gate stands
+  if (bad.length > 0 && bad.every((f) => JUDGE_FILE.test(f))) {
+    await distinctJudge(base.job, order, body, deps, c.distinctAbs);
+    bad = conceptGateFaults(w.m, order, body, c.kept);
+  }
   if (bad.length > 0) return { kind: 'gate', fix: bad, whole: bad };
   const n = c.reviews.length + 1;
   const r = await review(order, base.job, c.doc, deps,
@@ -136,7 +168,7 @@ async function loop(w, order, life, base, deps, c) {
   c.doc = currentOf(await docOf(w, ART), life);
   // a document the store already holds (a run that stopped) is carried on
   const start = await startOf(w, order, base, c.kept, c.extra, c.benchRel,
-    (life.after ?? 0) + 1);
+    (life.after ?? 0) + 1, c.distinctRel);
   let next = c.doc ? null : start;
   const spent = { gate: 0, review: 0 };
   for (let n = 0; n < 5; n++) {
@@ -163,6 +195,10 @@ async function loop(w, order, life, base, deps, c) {
   return { runs, why: 'make-out-of-step: too many runs' };
 }
 
+/** What the distinctness judge cost, from its file; 0 when none. */
+const judgeCost = (file) => (fs.existsSync(file)
+  ? JSON.parse(fs.readFileSync(file, 'utf8')).costUsd ?? 0 : 0);
+
 /** The record of the made concept, awaiting the owner's go. */
 function recordOf(order, runs, c, cost) {
   const at = (k) => uae(Date.parse(runs.at(k)?.run?.[k === 0 ? 'startedAt'
@@ -184,8 +220,10 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   const dir = path.join(dirOf(fileName), 'docs');
   const c = { order, docFile: path.join(dir, `${ART}.json`),
     dir, reviews: [],
-    benchAbs: path.join(dir, `${ART}-bench.json`) };
+    benchAbs: path.join(dir, `${ART}-bench.json`),
+    distinctAbs: path.join(dir, `${ART}-distinct.json`) };
   c.benchRel = rel(c.benchAbs);
+  c.distinctRel = rel(c.distinctAbs);
   const rule = await import('../../packages/contract/src/index.ts');
   const set = conceptsOf(w.m, council.run, brandHeader(order), rule);
   c.kept = [...set.five, ...set.spare];
@@ -199,7 +237,8 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   if (!made.doc) return refuse([made.why]);
   const kept = { ...order, signed: council.signed };
   const cost = made.runs.reduce((a, r) => a + (r.costUsd ?? 0), 0)
-    + bn.costUsd + c.reviews.reduce((a, x) => a + x.costUsd, 0);
+    + bn.costUsd + judgeCost(c.distinctAbs) + c.reviews.reduce((a, x) =>
+      a + x.costUsd, 0);
   const rec = recordOf(order, made.runs, c, cost);
   const { envelope, body } = made.doc.record;
   const bad = [...recordProblems(kept, [rec], deps.agents),

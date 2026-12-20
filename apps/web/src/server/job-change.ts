@@ -8,6 +8,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { loadServer } from "./load";
 import type { HostKit } from "./kit";
+import { guardChange } from "./change-guard";
 import type { Seat } from "./seat";
 
 const byClient = (s: Seat) => ({ kind: "client" as const,
@@ -38,6 +39,8 @@ async function agentOf(): Promise<MarketingAdjustAgent> {
  * nothing is priced, quoted or paid. */
 export async function adjustSay(k: HostKit, seat: Seat, client: string,
   job: string, f: FormData) {
+  const g = await guardChange(k, seat, client, job, text(f, "words"));
+  if (g) return g;
   const chat = marketingAdjustChat({ ports: k.ports,
     agent: await agentOf() });
   return chat.reply(client, job, text(f, "words"), byClient(seat));

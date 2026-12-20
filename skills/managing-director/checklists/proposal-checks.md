@@ -24,10 +24,10 @@ evidence; a fail blocks sending.
 ## Scope
 
 - [ ] Every deliverable has a count and frequency.
-- [ ] One free revision with clear, workable feedback; a rework or new
-      direction is a change order, paid first (4ea).
+- [ ] Two rounds with clear, workable feedback; a rework or new
+      direction is a new order, paid first (4qr).
 - [ ] Assumptions and exclusions listed; media spend excluded.
-- [ ] Change control route (change order, the owner's price, paid first)
+- [ ] Change control route (new order, the owner's price, paid first)
       attached.
 - [ ] Success measure has a baseline, a source and an owner.
 - [ ] No outcome promised that the client controls.
@@ -46,7 +46,7 @@ evidence; a fail blocks sending.
 ## SOW review (a draft contract or a clause to fix)
 
 - [ ] Payment in advance is final: no cancellation, a fixed term, no
-      auto-renewal (4ea). A refund or exit right is not offered.
+      auto-renewal (4qr). A refund or exit right is not offered.
 - [ ] Every clause that lets any party end early is read, however mutual
       or long the notice: a mutual exit is still a cancellation right.
 - [ ] Who can use it is asked: a client above the concentration cap

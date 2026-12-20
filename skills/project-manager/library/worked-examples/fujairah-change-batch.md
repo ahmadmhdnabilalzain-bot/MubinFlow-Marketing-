@@ -9,14 +9,14 @@ and the shop owner as approver for imagery. Item by item:
    April. First clear revision: free, on the agency, no line on the
    quote.
 2. Add an Eid story set. Noura may approve a new piece. New
-   direction: change order at the owner's price, paid first.
+   direction: new order, paid first.
 3. Swap the banner photo. The shop owner approves imagery, not Noura:
    outside her authority, so it waits for the owner's written answer.
 4. Fix the wrong phone number on the leaflet. No approval needed: the
    agency's own error, remade at the agency's cost.
 
-If Noura later asks a second change to the poster, it is a change
-order at the owner's fixed price, paid first; the free revision is spent.
+If Noura later asks a second change to the poster, it is a new order, paid
+first; the two rounds are spent.
 
 ## The reply
 

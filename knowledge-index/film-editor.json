@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"517654c613",
+   "hash":"7972cbd513",
    "tags":[
    "playbooks","frameworks","film","shots","editing","read","checked",
    "lock"
@@ -1367,7 +1367,7 @@
   ]},
   {"file":
    "change-after-lock.md",
-   "hash":"24a9fab24f",
+   "hash":"4b11f9490c",
    "tags":[
    "change","line","cost","shot","version","first","lock","cards"
   ],"sections":[
@@ -1376,11 +1376,11 @@
    [11,2,"Steps"],
    [45,2,"Pricing a change"],
    [88,2,"Worked example: call by call"],
-   [106,2,"Decision points"],
-   [118,2,"Quality gate"],
-   [122,2,"Failure modes"],
-   [129,2,"Effort"],
-   [133,2,"Choosing"]
+   [107,2,"Decision points"],
+   [119,2,"Quality gate"],
+   [123,2,"Failure modes"],
+   [130,2,"Effort"],
+   [134,2,"Choosing"]
   ]},
   {"file":
    "choose-takes.md",
@@ -1667,20 +1667,20 @@
   ]},
   {"file":
    "review-and-brief-another-editor.md",
-   "hash":"e50b200b45",
+   "hash":"ec3aa4fd7a",
    "tags":[
-   "review","brief","change","holds","frame","frames","against","notes"
+   "review","brief","holds","frame","frames","against","change","notes"
   ],"sections":[
    [1,1,"Playbook: review another editor's cut and brief an edit…"],
    [5,2,"Trigger"],
    [16,2,"Who covers leadership"],
    [30,2,"Review a cut: steps"],
    [59,2,"Brief an editor: steps"],
-   [79,2,"Judging AI-assisted or generated rough cuts"],
-   [86,2,"Fixture example"],
-   [97,2,"Failure modes"],
-   [104,2,"Effort"],
-   [107,2,"Choosing"]
+   [77,2,"Judging AI-assisted or generated rough cuts"],
+   [84,2,"Fixture example"],
+   [94,2,"Failure modes"],
+   [101,2,"Effort"],
+   [104,2,"Choosing"]
   ]},
   {"file":
    "review-claims-and-samples.md",
@@ -1792,7 +1792,7 @@
   ]},
   {"file":
    "versions-and-cover.md",
-   "hash":"08b4ef8b2d",
+   "hash":"b9e4babfca",
    "tags":[
    "versions","name","cover","loop","shorts","done","film","frame"
   ],"sections":[

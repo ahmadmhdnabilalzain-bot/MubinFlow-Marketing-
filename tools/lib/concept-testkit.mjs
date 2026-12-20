@@ -52,6 +52,33 @@ export function councilRun() {
     costUsd: 1 };
 }
 
+const WORLDS = ['photography', 'illustration', 'type-led', '3d',
+  'motion-led'];
+const STRUCTS = ['single-screen', 'long-scroll-story', 'split-screen',
+  'horizontal-gallery', 'product-tour'];
+const HEROES = ['photograph', 'illustration', 'headline-only', '3d-object',
+  'looping-motion'];
+const FAMILIES = ['warm', 'cool', 'mono', 'dark-neon', 'earthy'];
+
+/** The `distinct` record of the concept at `i` of the five: every field
+ * of it differs from the other four (LEDGER 4rf). */
+export const distinctOf = (c, i) => ({
+  name: ['Velvet gate', 'Copper ledger', 'Quiet orchard', 'Lantern atlas',
+    'Granite meadow'][i],
+  idea: ['a doorway that opens as the visitor scrolls',
+    'one ledger line that grows into the whole suite',
+    'an orchard where each product ripens on its own branch',
+    'a night map lit by every product in use',
+    'a quarry carved into one clear block of proof'][i],
+  story: ['arrive, step inside, meet the suite room by room',
+    'start with one figure, follow the money to every module',
+    'plant a seed, watch the seasons turn, harvest results',
+    'fly over the region at dusk, land on a single street',
+    'cut the stone, polish each face, hold the finished block'][i],
+  structure: STRUCTS[i], visualWorld: WORLDS[i], heroDevice: HEROES[i],
+  paletteFamily: FAMILIES[i], differsFrom: `Unlike the other four it is `
+  + `built on ${WORDS[i]}, ${WORLDS[i]} and ${STRUCTS[i]}` });
+
 /** A concept as a maker corrects it: one changed field, listed in
  * `corrections`. The store's schema must keep that list (am-14): a
  * schema that strips it makes the flow refuse the change. */
@@ -79,9 +106,11 @@ export function conceptInput(order, kept, bench, change = (b) => b) {
     'product-screen-inventory'].map(cite), lessonsShown: [],
   brand: { logo: 'logo.svg', files: ['logo.svg'],
     colours: ['C9A227', '10151C'] },
-  landingConcepts: [corrected(kept[0]), ...kept.slice(1), ...extra],
+  landingConcepts: [corrected(kept[0]), ...kept.slice(1), ...extra]
+    .map((c, i) => (i < 5 ? { ...c, distinct: distinctOf(c, i) } : c)),
   conceptComments: [],
-  conceptReview: { job: 'agency-only', awaitingGo: true, bench } };
+  conceptReview: { job: 'agency-only', awaitingGo: true, bench,
+    distinct: bench.replace('-bench.json', '-distinct.json') } };
   return { as: 'for-review', document: { body: change(body),
     envelope: { artifact: 'website-concept', client: order.client,
       version: 1, date: new Date().toISOString().slice(0, 10),
@@ -96,11 +125,16 @@ export function conceptInput(order, kept, bench, change = (b) => b) {
 export function scriptedAsk(verdicts = ['approved'], behind = false) {
   const left = [...verdicts];
   const seen = [];
+  const judged = [];
   const ask = async ({ task }) => gatedCommand({ provider: 'anthropic',
     model: MODEL, estimateUsd: 0.3 }, async () => {
-    seen.push(task);
     const base = { model: MODEL, costUsd: 0.01, requestId: 'r-1',
       units: { tokensIn: 5, tokensOut: 5 } };
+    if (task.startsWith('[DATA concept X]')) {
+      judged.push(task);
+      return { ...base, text: '{"difference": 9, "reason": "unlike"}' };
+    }
+    seen.push(task);
     if (!task.startsWith('Ten landing-page')) {
       const v = left.shift() ?? verdicts.at(-1);
       return { ...base, text: `VERDICT: ${v}\nThe five differ.` };
@@ -113,7 +147,7 @@ export function scriptedAsk(verdicts = ['approved'], behind = false) {
     }));
     return { ...base, text: JSON.stringify(s) };
   });
-  return { ask, seen };
+  return { ask, seen, judged };
 }
 
 /** A maker's session that submits `inputs` in turn, one for each run. */

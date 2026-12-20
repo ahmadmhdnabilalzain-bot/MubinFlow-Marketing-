@@ -18,18 +18,19 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"f2dcbadff0",
+   "hash":"b2102f73e0",
    "tags":[
-   "work","round","terms","client","refund","hours","price","starts"
+   "work","client","rounds","terms","refund","hours","starts",
+   "concession"
   ],"sections":[
    [1,1,"Owner terms: money, renewal and cancellation"],
    [9,2,"The terms"],
-   [29,2,"What to do instead of conceding"],
-   [39,2,"Worked case (fictional)"],
-   [54,2,"How to use the terms in a live exchange"],
-   [65,2,"Advanced method: the written restatement"],
-   [72,2,"Traps"],
-   [80,2,"Choosing"]
+   [31,2,"What to do instead of conceding"],
+   [41,2,"Worked case (fictional)"],
+   [56,2,"How to use the terms in a live exchange"],
+   [67,2,"Advanced method: the written restatement"],
+   [74,2,"Traps"],
+   [82,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -2165,7 +2166,7 @@
   ]},
   {"file":
    "creator-and-ugc-programme.md",
-   "hash":"0ca8b2d12d",
+   "hash":"967dfcdaab",
    "tags":[
    "creator","posting","paid","briefing","period","rights","customer",
    "creator's"
@@ -2173,13 +2174,13 @@
    [1,1,"Playbook: a UGC and creator programme that scales"],
    [3,2,"Trigger"],
    [12,2,"Steps"],
-   [44,2,"Decision points"],
-   [51,2,"Failure modes"],
-   [60,2,"Worked mini-example"],
-   [67,2,"Platform mechanics for rights and paid use (read 2026-1…"],
-   [85,2,"Advanced method: the rights ledger"],
-   [93,2,"Traps"],
-   [101,2,"Choosing"]
+   [43,2,"Decision points"],
+   [50,2,"Failure modes"],
+   [59,2,"Worked mini-example"],
+   [66,2,"Platform mechanics for rights and paid use (read 2026-1…"],
+   [84,2,"Advanced method: the rights ledger"],
+   [92,2,"Traps"],
+   [100,2,"Choosing"]
   ]},
   {"file":
    "creator-collaboration.md",
@@ -2222,7 +2223,7 @@
   ]},
   {"file":
    "direct-the-video.md",
-   "hash":"3ee2a7448c",
+   "hash":"1bf3bb3f79",
    "tags":[
    "brief","second","shot","hook","shoot","tools","captions","edit"
   ],"sections":[

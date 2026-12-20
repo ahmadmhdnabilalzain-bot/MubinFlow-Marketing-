@@ -12,13 +12,16 @@ import {
 import type { MarketingConceptPick } from "@payroll/contract";
 import type { Seat } from "../seat";
 import {
-  orderWithPick, pickProblem, shownOf, splitHeadline,
+  lockTime, orderWithPick, pickProblem, secondsLeft, shownOf,
+  splitHeadline,
 } from "../../lib/concept-rules";
 import { jobsOf } from "./mine-api";
 import { no, seatFor, yes, type Result } from "./common";
 
 const OWN = ["client-owner", "client-member"] as const;
 const STEP = "website-concept-pictures";
+/** A picked concept is locked (LEDGER 4rk): no change of direction. */
+export const LOCKED = "your concept is locked: changes stay within it";
 
 type Preview = { concept: string; headline: string; image?: string;
   outcome: string };
@@ -28,7 +31,7 @@ export type ConceptsView = { order: string; job: string | null;
   concepts: { id: string; headline: { en: string; ar: string };
     image: string }[];
   pick: { concept: string; comments: string; at: string;
-    by: string } | null };
+    by: string; changeUntil: string; secondsLeft: number } | null };
 
 type Doc = { jobNumber?: string; envelope: { artifact: string;
   version: number }; body: Record<string, unknown> };
@@ -71,11 +74,13 @@ async function previewsOf(s: MarketingStoreOps, client: string,
     rows: shownOf(list, Array.isArray(short) ? short as string[] : null) };
 }
 
-const readPick = async (s: MarketingStoreOps, client: string,
+const readPickV = async (s: MarketingStoreOps, client: string,
   job: string) => {
   const g = await s.get(client, "concept-pick", job);
-  return g.ok ? g.record : null;
+  return g.ok ? g : null;
 };
+const readPick = async (s: MarketingStoreOps, client: string,
+  job: string) => (await readPickV(s, client, job))?.record ?? null;
 const readMore = async (s: MarketingStoreOps, client: string,
   job: string) => {
   const g = await s.get(client, "concept-more", job);
@@ -93,10 +98,14 @@ export async function conceptsOf(seat: Seat, client: string,
   const paid = await isPaid(s, client, order);
   const [p, shown, more] = await Promise.all([readPick(s, client, job),
     previewsOf(s, client, job), readMore(s, client, job)]);
+  const now = (await k.value.ports.clock.now());
+  const nowAt = now.ok ? now.instant : new Date().toISOString();
   const waiting = more !== null && more.seenVersion >= shown.version;
   const show = paid && !waiting ? shown.rows : [];
   return yes({ order, job, pick: paid && p ? { concept: p.pick,
-    comments: p.comments, at: p.at, by: p.by.name } : null,
+    comments: p.comments, at: p.at, by: p.by.name,
+    changeUntil: p.lockedAt,
+    secondsLeft: secondsLeft(p.firstAt, nowAt) } : null,
   more: !paid || p ? "unavailable" : waiting ? "asked" : more ? "used"
     : show.length > 0 ? "available" : "unavailable",
   concepts: show.map((r) => ({ id: r.concept,
@@ -149,19 +158,45 @@ Promise<Result<true>> {
     .map((r) => r.concept);
   const bad = pickProblem(i.concept, shown);
   if (bad) return no(bad.code, bad.message);
-  if (await readPick(s, client, job)) {
-    return no("already-picked", "a concept was already picked");
+  const held = await readPickV(s, client, job);
+  const rec = pickRecord(held?.record ?? null, { client, job, at,
+    seat, shown, i });
+  if (held) {
+    const bad2 = changeProblem(held.record, i.concept, at);
+    if (bad2) return bad2.code === "same" ? yes(true as const)
+      : no(bad2.code, bad2.message);
   }
-  const rec: MarketingConceptPick = { client, jobNumber: job,
-    pick: i.concept, order: orderWithPick(i.concept, shown),
-    comments: i.comments.trim().slice(0, 600),
-    by: { name: seat.signer.name, role: "client" }, at };
-  const w = await s.create(client, "concept-pick", rec);
+  const w = held ? await s.replace(client, "concept-pick", rec,
+    held.version) : await s.create(client, "concept-pick", rec);
   if (!w.ok) return no(w.code === "exists" ? "already-picked" : w.code,
     w.message);
   const kept = await marketingKeepShownOptions(s, client, { order,
     step: STEP, shown, picked: i.concept }, at);
   return kept.ok ? yes(true as const) : no(kept.code, kept.message);
+}
+
+/** The pick record: the first, or the change of one made less than five
+ * minutes ago (LEDGER 4rn). */
+function pickRecord(was: MarketingConceptPick | null, g: { client: string;
+  job: string; at: string; seat: Seat; shown: string[];
+  i: { concept: string; comments: string } }): MarketingConceptPick {
+  return { client: g.client, jobNumber: g.job, pick: g.i.concept,
+    order: orderWithPick(g.i.concept, g.shown),
+    comments: g.i.comments.trim().slice(0, 600),
+    by: { name: g.seat.signer.name, role: "client" },
+    firstAt: was?.firstAt ?? g.at, lockedAt: was?.lockedAt
+      ?? lockTime(g.at), changes: was ? was.changes + 1 : 0, at: g.at };
+}
+
+/** Why a second pick is not taken: locked after five minutes, or the
+ * same concept again (nothing to change). */
+function changeProblem(was: MarketingConceptPick, pick: string,
+  now: string) {
+  if (secondsLeft(was.firstAt, now) === 0) {
+    return { code: "locked", message: LOCKED };
+  }
+  return was.pick === pick ? { code: "same", message: "unchanged" }
+    : null;
 }
 
 /** "None of these": one more set of five, once for an order, filed as
@@ -176,7 +211,7 @@ export async function moreConcepts(seat: Seat, client: string,
     return no("nothing-to-refuse", "there are no concepts shown to refuse");
   }
   if (await readPick(s, client, job)) {
-    return no("already-picked", "a concept was already picked");
+    return no("already-picked", LOCKED);
   }
   const words = why.trim().slice(0, 600);
   const w = await s.create(client, "concept-more", { client,
