@@ -58,3 +58,7 @@ export {
 } from "./live-auto";
 export type { AutoLiveDeps, LiveNotice } from "./live-auto";
 export type { BuiltPage, LiveInput, LiveResult } from "./live-check";
+export { runScheduler } from "./scheduler";
+export type {
+  LiveState, SchedulerDeps, SchedulerRecords, SchedulerReport,
+} from "./scheduler";
