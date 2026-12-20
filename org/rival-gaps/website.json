@@ -3396,6 +3396,146 @@
    "gap": "Few styles; add styles our makers can pick from per brief.",
    "unit": "W-LIBRARY library, kits, exports, agent access",
    "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap50",
+   "rival": "horizonx",
+   "capability": "SVG to 3D: turn a flat logo or icon into a 3D object",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": "A tab of its own: upload an SVG and get a lit 3D object.",
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": [
+    "packages/vectorise; tools/props-3d.mjs and Blender engine;",
+    "no one-step client tool."
+   ],
+   "gap": [
+    "Needs a one-step maker that turns the client's mark into a",
+    "lit 3D hero object."
+   ],
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap51",
+   "rival": "horizonx",
+   "capability": [
+    "3D environments by family: landscapes, water, skies,",
+    "interiors, abstract"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Real-time three.js worlds such as cloud gate, ringed",
+     "planet, chrome and glass coin loops, abyssal signal; lit",
+     "like photography."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/scene-kit terrain and textures; hero3d.",
+   "gap": [
+    "Few worlds and families; the lighting and material finish",
+    "is the bar to reach."
+   ],
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap52",
+   "rival": "horizonx",
+   "capability": [
+    "mockup scenes: screens, packaging, brand and print,",
+    "apparel and merch, outdoor and events"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Phone, tablet, laptop, watch, business and credit cards,",
+     "boxes, apparel, signage, posed and lit; screenshot or",
+     "recording dropped on."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/mockup-studio, tools/mockup-beat.mjs.",
+   "gap": [
+    "Scene families and lighting breadth; business cards and",
+    "brand print also meet the logo service."
+   ],
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap53",
+   "rival": "horizonx",
+   "capability": [
+    "shader families: particles, gradients, lines, ripples,",
+    "waves, light"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Animated light, colour and motion; open one and tune it",
+     "live; families with named looks such as iridescent flow",
+     "and topographic flow."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/shader-library: 10 shaders and 18 looks.",
+   "gap": [
+    "Few families and looks; each needs to look as rich as",
+    "theirs."
+   ],
+   "unit": "W-FX effects and 3D beat HorizonX and Unicorn",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.cap54",
+   "rival": "horizonx",
+   "capability": [
+    "UI element families: loaders, buttons, orbs, cards,",
+    "accordions, steppers, charts, assistants"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Filterable by element type, each shown live (plasma orb,",
+     "carousels, tunnel fold slider, assistant pill)."
+    ],
+    "evidence": [
+     "private:mubinflow-references/rival-captures/website/horizonx/",
+     "refs branch w-w2-website-captures",
+     "study notes: docs/plan/website-rival-study.md",
+     "read 2026-12-20"
+    ]
+   },
+   "ours": "packages/ui-library: about 15 components; cursor-library.",
+   "gap": [
+    "Far fewer element types; add families our makers can use",
+    "per brief."
+   ],
+   "unit": "W-LIBRARY library, kits, exports, agent access",
+   "status": "open"
   }
  ]
 }
