@@ -3,11 +3,11 @@
 // in frames sampled from each shot; this file checks what it says,
 // names the thresholds and gives a verdict per shot and overall, with
 // the same three verdicts as `motionChecks`.
-import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import type { Verdict } from "./motion-checks";
-import { pythonPath, VideoToolsError, type RunOptions } from "./run";
+import { runJob } from "./job-result";
+import { pythonPath, type RunOptions } from "./run";
 
 const JOB = fileURLToPath(new URL("../py/face_hold.py", import.meta.url));
 
@@ -77,23 +77,8 @@ export type FaceHoldOptions = RunOptions & {
 };
 
 function run(args: string[], o: RunOptions): Promise<unknown> {
-  return new Promise((resolve, reject) => {
-    const p = spawn(pythonPath(o.python), [JOB, ...args],
-      { timeout: o.timeoutMs ?? 10 * 60_000 });
-    let out = "";
-    let err = "";
-    p.stdout.on("data", (d) => (out += d));
-    p.stderr.on("data", (d) => (err += d));
-    p.on("error", reject);
-    p.on("close", (code) => {
-      const line = out.trim().split("\n").pop() ?? "";
-      if (code === 2) return reject(new VideoToolsError(
-        JSON.parse(line).error));
-      if (code !== 0) return reject(new VideoToolsError(
-        `the job failed: ${err.slice(-400)}`));
-      resolve(JSON.parse(line));
-    });
-  });
+  return runJob(pythonPath(o.python), JOB, args,
+    o.timeoutMs ?? 10 * 60_000);
 }
 
 /** Download the two models into `models`, checking each checksum. */

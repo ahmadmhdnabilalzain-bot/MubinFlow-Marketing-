@@ -4,11 +4,11 @@
 // and judges it against named thresholds, with the same three verdicts
 // as `motionChecks`. The thresholds are our working limits, not a
 // standard, and were not tuned on footage of real speakers.
-import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import type { Verdict } from "./motion-checks";
-import { pythonPath, VideoToolsError, type RunOptions } from "./run";
+import { runJob } from "./job-result";
+import { pythonPath, type RunOptions } from "./run";
 
 const JOB = fileURLToPath(new URL("../py/sync_check.py", import.meta.url));
 
@@ -100,30 +100,13 @@ export function judgeSync(m: SyncMeasure): Judged {
   return { verdict: "pass", reason: `within the working limits: ${sum}` };
 }
 
-function exec(python: string, args: string[], timeoutMs: number):
-  Promise<{ code: number; out: string; err: string }> {
-  return new Promise((resolve, reject) => {
-    const p = spawn(python, [JOB, ...args], { timeout: timeoutMs });
-    let out = "";
-    let err = "";
-    p.stdout.on("data", (d) => (out += d));
-    p.stderr.on("data", (d) => (err += d));
-    p.on("error", reject);
-    p.on("close", (code) => resolve({ code: code ?? 1, out, err }));
-  });
-}
-
 /** Measure a film's mouth against its sound and judge it. */
 export async function syncCheck(file: string, o: SyncOptions = {}):
   Promise<SyncReport> {
   const args = [file];
   if (o.model) args.push("--model", o.model);
-  const r = await exec(pythonPath(o.python), args, o.timeoutMs ?? 600_000);
-  const line = r.out.trim().split("\n").pop() ?? "";
-  if (r.code === 2) throw new VideoToolsError(JSON.parse(line).error);
-  if (r.code !== 0) {
-    throw new VideoToolsError(`the job failed: ${r.err.slice(-400)}`);
-  }
-  const m = SyncMeasure.parse(JSON.parse(line));
+  const line = await runJob(pythonPath(o.python), JOB, args,
+    o.timeoutMs ?? 600_000);
+  const m = SyncMeasure.parse(line);
   return { ...m, file, ...judgeSync(m) };
 }

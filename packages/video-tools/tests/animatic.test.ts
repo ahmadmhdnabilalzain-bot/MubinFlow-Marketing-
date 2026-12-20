@@ -102,3 +102,39 @@ describe("animatic length on awkward seconds", () => {
     expect(Math.abs(r.seconds - 3.235)).toBeLessThan(1 / r.fps);
   });
 });
+
+describe("animatic refuses input FFmpeg would choke on", () => {
+  const one = (dir: string) => {
+    const f = stills(dir, ["a"]);
+    return [{ id: "a", seconds: 1, frame: f[0]! }];
+  };
+
+  it("a size or rate that is not a whole, even, positive number", () => {
+    const dir = tmp();
+    const out = join(dir, "a.mp4");
+    for (const o of [{ width: 0 }, { width: 641 }, { height: -2 },
+      { width: 100.5 }, { fps: 0 }, { fps: -5 }, { fps: Number.NaN }]) {
+      expect(() => animatic(one(dir), out, o)).toThrow(AnimaticError);
+    }
+  });
+
+  it("a shot or a film of absurd length", () => {
+    const dir = tmp();
+    const out = join(dir, "a.mp4");
+    const [s] = one(dir);
+    expect(() => animatic([{ ...s!, seconds: 1e9 }], out))
+      .toThrow(/too long/);
+    expect(() => animatic([{ ...s!, seconds: Infinity }], out))
+      .toThrow(AnimaticError);
+  });
+
+  it("a frame that is a folder and audio that has no sound", () => {
+    const dir = tmp();
+    const out = join(dir, "a.mp4");
+    const [s] = one(dir);
+    expect(() => animatic([{ ...s!, frame: dir }], out))
+      .toThrow(/not a file/);
+    expect(() => animatic([s!], out, { audio: s!.frame }))
+      .toThrow(AnimaticError);
+  });
+});

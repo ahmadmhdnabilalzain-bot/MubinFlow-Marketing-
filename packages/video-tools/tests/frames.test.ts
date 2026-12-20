@@ -104,6 +104,15 @@ describe("refusals in words", () => {
       .rejects.toThrow(/has no picture/);
   });
 
+  it("a time at the clip's own end gives the last frame", async () => {
+    const d = tmp();
+    const v = counted(join(d, "c.mkv"), 20);
+    const f = await frameAt(v, join(d, "end.png"), 2);
+    expect(counter(f.path)).toBe(190);
+    const g = await frameAt(v, join(d, "near.png"), 1.97);
+    expect(counter(g.path)).toBe(190);
+  });
+
   it("a time outside the clip", async () => {
     const d = tmp();
     const v = counted(join(d, "c.mkv"), 20);

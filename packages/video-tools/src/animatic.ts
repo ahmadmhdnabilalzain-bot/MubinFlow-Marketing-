@@ -3,7 +3,7 @@
 // through FFmpeg. It costs nothing, so a film can be seen before it
 // is paid for. It makes no claim about how the film will look.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync, statSync } from "node:fs";
 import { dirname } from "node:path";
 import { VideoToolsError } from "./run";
 
@@ -37,6 +37,17 @@ export type AnimaticResult = {
 export class AnimaticError extends VideoToolsError {}
 
 const ID = /^[A-Za-z0-9._-]+$/;
+/** Longest shot and longest film: a guard against a mistyped number
+ * making FFmpeg write for hours. */
+const MAX_SHOT_S = 600;
+const MAX_FILM_S = 3600;
+
+function whole(name: string, n: number, even: boolean): void {
+  if (!Number.isInteger(n) || n <= 0 || (even && n % 2 !== 0)) {
+    throw new AnimaticError(`the ${name} must be a whole number above `
+      + `zero${even ? " and even" : ""}, not ${n}`);
+  }
+}
 
 function check(shots: AnimaticShot[]): void {
   if (shots.length === 0) throw new AnimaticError("no shots to show");
@@ -51,9 +62,17 @@ function check(shots: AnimaticShot[]): void {
     if (!(s.seconds > 0) || !Number.isFinite(s.seconds)) {
       throw new AnimaticError(`shot ${s.id} needs seconds above zero`);
     }
+    if (s.seconds > MAX_SHOT_S) {
+      throw new AnimaticError(`shot ${s.id} is too long: ${s.seconds} `
+        + `s, the most is ${MAX_SHOT_S} s`);
+    }
     if (!existsSync(s.frame)) {
       throw new AnimaticError(
         `shot ${s.id} has no frame at ${s.frame}`);
+    }
+    if (!statSync(s.frame).isFile()) {
+      throw new AnimaticError(
+        `shot ${s.id}: ${s.frame} is not a file`);
     }
   }
 }
@@ -67,6 +86,16 @@ export function mediaSeconds(file: string): number {
     throw new AnimaticError(`cannot read the length of ${file}`);
   }
   return n;
+}
+
+function hasSound(file: string): boolean {
+  try {
+    return execFileSync("ffprobe", ["-v", "error", "-select_streams",
+      "a:0", "-show_entries", "stream=codec_type", "-of", "csv=p=0",
+      file]).toString().trim() !== "";
+  } catch {
+    return false;
+  }
 }
 
 function cell(i: number, s: AnimaticShot, w: number, h: number,
@@ -83,10 +112,20 @@ export function animatic(shots: AnimaticShot[], out: string,
   o: AnimaticOptions = {}): AnimaticResult {
   check(shots);
   const [w, h, fps] = [o.width ?? 1280, o.height ?? 720, o.fps ?? 30];
+  whole("width", w, true);
+  whole("height", h, true);
+  whole("frame rate", fps, false);
   const frames = shots.map((s) => Math.max(1, Math.round(s.seconds * fps)));
   const total = frames.reduce((a, b) => a + b, 0) / fps;
+  if (total > MAX_FILM_S) {
+    throw new AnimaticError(`the film is too long: ${total} s, the `
+      + `most is ${MAX_FILM_S} s`);
+  }
   if (o.audio && !existsSync(o.audio)) {
     throw new AnimaticError(`no audio at ${o.audio}`);
+  }
+  if (o.audio && !hasSound(o.audio)) {
+    throw new AnimaticError(`${o.audio} has no sound to use`);
   }
   const args = ["-y", "-v", "error"];
   shots.forEach((s, i) => args.push("-loop", "1", "-framerate",
@@ -104,7 +143,14 @@ export function animatic(shots: AnimaticShot[], out: string,
   args.push("-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", String(fps),
     "-movflags", "+faststart", out);
   mkdirSync(dirname(out), { recursive: true });
-  execFileSync("ffmpeg", args, { stdio: ["ignore", "ignore", "pipe"] });
+  try {
+    execFileSync("ffmpeg", args, { stdio: ["ignore", "ignore", "pipe"] });
+  } catch (e) {
+    rmSync(out, { force: true });
+    const err = String((e as { stderr?: unknown }).stderr ?? e);
+    throw new AnimaticError("FFmpeg could not make the animatic: "
+      + err.trim().slice(-300));
+  }
   return result(shots, frames, fps, total, out, o.audio);
 }
 
