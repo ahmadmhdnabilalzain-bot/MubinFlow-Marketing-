@@ -46,7 +46,7 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pricing and payment are parked"
+     "quote": "the price list waits"
     }
    ],
    "applies": ["WhatsApp", "form"],
@@ -73,7 +73,7 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "paid ads campaign management only"
+     "quote": "belong to the ads management service"
     }
    ],
    "applies": ["banner", "paid"],
@@ -209,7 +209,7 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pricing and payment are parked"
+     "quote": "the price list waits"
     }
    ],
    "applies": ["before-and-after", "traffic"],

@@ -22,6 +22,7 @@ const J = (...p) => path.join(root, ...p);
 export const VERDICTS = J('org/effects-verdicts.json');
 export const RIVALS = J('org/design-rivals.json');
 const JOB = 'INT-effects-beat';
+const SERVICE = 'website';
 
 /** The files of a piece as the judge's input. */
 const bytesOf = (dir, names) => names.map((n) => ({ name: n,
@@ -115,8 +116,8 @@ export async function main(argv) {
       : Number(a.seed)), now: () => new Date().toISOString(),
     judge: checkedSeat(async ({ task, files }) => {
       const r = await withUsage({ job: JOB, step: 'beat-check',
-        role: 'creative-director' }, () => claudeAsk({ model: seat,
-        system, task, files }));
+        role: 'creative-director', service: SERVICE }, () => claudeAsk({
+        model: seat, system, task, files }));
       fs.appendFileSync(answers, `--- ${r.model}, USD ${r.costUsd}\n`
         + `${r.text}\n`);
       return { text: r.text, costUsd: r.costUsd, model: r.model };

@@ -76,3 +76,50 @@ test('4vc planted: a gen-loop review that drops the context fails', () => {
   assert.notEqual(bad, src);
   assert.match(problems(bad).join(), /no service/);
 });
+
+// the floor and beat tools: every door call names the job's service
+const FLOOR = ['tools/floor-social.mjs', 'tools/floor-all.mjs',
+  'tools/effects-beat.mjs'];
+const named = (keys) => /\bservice:\s*[\w.[\]]+/.test(keys);
+
+/** Every door call of a file without a `service:` key. */
+export function unnamed(src) {
+  const calls = [...src.matchAll(/withUsage\(\{([\s\S]*?)\}\s*,\s*(\(\)|\()/g)]
+    .map((m) => m[1]);
+  return calls.length ? calls.filter((k) => !named(k)).map((k) =>
+    `no service: ${k.replace(/\s+/g, ' ').slice(0, 70)}`)
+    : ['no door call found'];
+}
+
+test('4vc: floor and beat judge calls name the job service', () => {
+  for (const f of FLOOR) assert.deepEqual(unnamed(read(f)), [], f);
+});
+
+test('4vc: floor-social names social-content, the beat names website, '
+  + 'floor-all maps every rubric kind to a pool service', () => {
+  assert.match(read('tools/floor-social.mjs'),
+    /const SERVICE = 'social-content'/);
+  assert.match(read('tools/effects-beat.mjs'), /const SERVICE = 'website'/);
+  assert.match(read('tools/floor-all.mjs'),
+    /service: SERVICE_OF_KIND\[a\.kind\]/);
+  const held = Object.keys(JSON.parse(read('org/knowledge-map.json'))
+    .services);
+  const rubric = JSON.parse(read('org/cd-rubric.json'));
+  // read from the source: importing the tool needs the TS loader
+  const body = /SERVICE_OF_KIND = \{([\s\S]*?)\};/.exec(
+    read('tools/floor-all.mjs'))[1];
+  const of = Object.fromEntries([...body.matchAll(
+    /'?([\w-]+)'?:\s*'([\w-]+)'/g)].map((m) => [m[1], m[2]]));
+  for (const k of Object.keys(rubric.kinds)) {
+    assert.ok(held.includes(of[k]), `${k} has no service`);
+  }
+});
+
+test('4vc planted: a floor call that drops its service fails', () => {
+  for (const f of FLOOR) {
+    const src = read(f);
+    const bad = src.replace(/,\s*service: [\w.[\]]+/g, '');
+    assert.notEqual(bad, src, f);
+    assert.match(unnamed(bad).join(), /no service/, f);
+  }
+});

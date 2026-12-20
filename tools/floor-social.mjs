@@ -31,6 +31,8 @@ import { misfits, pictureFit } from './lib/picture-fit.mjs';
 import { judgeCd, readBrief, readPiece } from './lib/cd-judge.mjs';
 import { orderAsk } from './lib/order-context.mjs';
 
+// the service the pool prefix of these judge calls names (4vc)
+const SERVICE = 'social-content';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 
@@ -87,9 +89,9 @@ async function once(a, i, seat, claudeAsk) {
   const order = panel(a, shuffler(a.seed === undefined ? undefined
     : Number(a.seed) + i));
   const r = await withUsage({ job: a.job, step: 'floor-social',
-    role: 'creative-director' }, () => claudeAsk({ model: seat,
-    system: buildSystem('creative-director').text, task: taskOf(order),
-    files: order.flatMap((e) => e.files) }));
+    role: 'creative-director', service: SERVICE }, () => claudeAsk({
+    model: seat, system: buildSystem('creative-director').text,
+    task: taskOf(order), files: order.flatMap((e) => e.files) }));
   if (r.model !== seat) throw new Error(`seat ${seat}, got ${r.model}`);
   fs.appendFileSync(`${a.out}.answers.txt`, `--- run ${i + 1}\n${r.text}\n`);
   const j = parseScores(r.text, 'ABCD'.slice(0, order.length).split(''));
@@ -118,7 +120,8 @@ export async function main(argv) {
   const fit = await pictureFit({ business: a.business, copy: a.copy,
     files: a.ours, copies: a.copy,
     ask: async (task, f) => (await withUsage({ job: a.job,
-      step: 'picture-fit', role: 'creative-director' }, () => claudeAsk({
+      step: 'picture-fit', role: 'creative-director',
+      service: SERVICE }, () => claudeAsk({
       model: seat, system: buildSystem('creative-director').text, task,
       files: stillFiles([f]).files }))).text });
   if (misfits(fit).length) {
@@ -140,7 +143,8 @@ export async function main(argv) {
     piece: readPiece(a.piece), brief: readBrief(a.brief),
     runs: Number(a.runs ?? 1), files: stillFiles(a.ours).files,
     ask: async (task, files) => (await withUsage({ job: a.job,
-      step: 'cd-judge', role: 'creative-director' }, () => claudeAsk({
+      step: 'cd-judge', role: 'creative-director',
+      service: SERVICE }, () => claudeAsk({
       model: seat, system: buildSystem('creative-director').text, task,
       files }))) });
   const floor = aggregate(runs);

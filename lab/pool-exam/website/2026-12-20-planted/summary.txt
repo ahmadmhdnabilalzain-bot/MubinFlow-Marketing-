@@ -1,0 +1,2 @@
+FAIL web-03 cro-specialist 90/100 (judge: the pool record does not name website; judge: no website/rules segment in the pool record; judge: no website/order-steps segment in the pool record; make)
+SERVICE FAIL website 1 cases, mean 90, failed web-03

@@ -161,6 +161,14 @@
  ],
  "notGeneration": [
   {
+   "why": "an exam or live-proof run: it tests the pool, makes no work",
+   "files": [
+    "tools/lib/live-run-exec.mjs",
+    "tools/lib/live-run.mjs",
+    "tools/lib/pool-exam-run.mjs"
+   ]
+  },
+  {
    "why": "a profile study: reads a public page, writes a report",
    "files": ["tools/social-study-read.mjs",
     "tools/lib/study-claude.mjs"]
