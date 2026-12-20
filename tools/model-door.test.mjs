@@ -24,6 +24,7 @@ function plant(fn) {
     "docs/standards/seo-geo-answer-blocks.md",
     "skills/seo-specialist/checklists/seo-geo-rubric.md",
     "docs/standards/ui-bans-judge.md",
+    "skills/creative-director/checklists/review-bar.md",
     "tools/lib/ambition-gate.mjs"]) {
     fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true });
     fs.copyFileSync(path.join(REPO, f), path.join(d, f));

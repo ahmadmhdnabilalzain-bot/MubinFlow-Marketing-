@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { FORM_ELEMENTS } from "./specs";
-import { plantedFaults } from "./check";
-import { notCopied, recordOf, verdicts, type Verdicts }
-  from "./verdicts";
+import { notCopied, plantedFaults, type Verdicts } from "../check";
+import { RECORD_FILE, UNIT, recordOf, verdicts }
+  from "./unit";
 
 const ROOT = join(new URL(".", import.meta.url).pathname, "../../../../..");
 let got: Awaited<ReturnType<typeof verdicts>>;
@@ -24,8 +24,7 @@ describe("form elements: the real checks", () => {
     });
 
   it("the records file says what the checks say", () => {
-    const f = JSON.parse(readFileSync(join(ROOT,
-      "org/element-library/ui-elements.json"), "utf8")) as
+    const f = JSON.parse(readFileSync(RECORD_FILE, "utf8")) as
       { records: { id: string; checks: Verdicts[string] }[] };
     for (const s of FORM_ELEMENTS) {
       const r = f.records.find((x) => x.id === `forms.${s.id}`);
@@ -65,7 +64,7 @@ describe("the record check is the library\'s own validation", () => {
 
 describe("planted faults: the checks can fail", () => {
   it("a bad element in the page is caught in the browser", async () => {
-    const found = (await plantedFaults()).join("\n");
+    const found = (await plantedFaults(UNIT.entry)).join("\n");
     expect(found).toMatch(/name:/);
     expect(found).toMatch(/target:/);
     expect(found).toMatch(/overflow/);
@@ -74,6 +73,6 @@ describe("planted faults: the checks can fail", () => {
   it("the rival scan finds a name when one is there", () => {
     const hit = (t: string) => /horizonx/i.test(t);
     expect(hit("// like horizonx")).toBe(true);
-    expect(notCopied()).toEqual([]);
+    expect(notCopied(UNIT.dir)).toEqual([]);
   });
 });

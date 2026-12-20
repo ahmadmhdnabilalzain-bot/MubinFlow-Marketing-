@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"45b376ccff",
+   "hash":"f8bbfc2989",
    "tags":[
    "read","playbooks","frameworks","page","site","indexing","links",
    "audits"
@@ -17,11 +17,11 @@
    [108,2,"Acting alone"],
    [131,2,"Router"],
    [132,3,"Playbooks"],
-   [180,3,"Frameworks"],
-   [224,3,"Templates"],
-   [230,3,"Examples"],
-   [236,3,"Checklists"],
-   [245,3,"Reference"]
+   [179,3,"Frameworks"],
+   [223,3,"Templates"],
+   [229,3,"Examples"],
+   [235,3,"Checklists"],
+   [244,3,"Reference"]
   ]},
   {"file":
    "sources.md",

@@ -61,7 +61,7 @@ describe("the search order is watched", () => {
   it("lists an open order with no record yet as waiting, and a paid "
     + "whole one as not", async () => {
     const x = await world({ search: { ports: {} as never, rules: {} as
-      never, facts: async () => null, open: async () => [
+      never, open: async () => [
       { order: "q1", since: AT }, { order: "q2", since: AT }] } });
     const paid = newSearchOrder("q2", CLIENT, "https://x.example/", false);
     paid.paid = true;
