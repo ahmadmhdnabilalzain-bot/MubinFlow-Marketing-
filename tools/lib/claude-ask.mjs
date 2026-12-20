@@ -14,6 +14,7 @@ import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
+import { isWarm, markWarm } from "./prefix-warmth.mjs";
 import { callCapUsd, estimateSeatUsd, seatCostProblem } from
   "./seat-cost.mjs";
 
@@ -72,6 +73,9 @@ function run(alias, system, content) {
   });
 }
 
+/** The door's prefix and whether the API's cache holds it now. */
+const warmth = (k) => ({ prefix: k.prefix, warm: isWarm(k.prefix) });
+
 /** One call: { text, costUsd, model }. Throws when the model that
  * answered is not the one asked for. Needs `withUsage` around it. */
 export async function claudeAsk({ model, system = "", task, files = [] }) {
@@ -79,14 +83,15 @@ export async function claudeAsk({ model, system = "", task, files = [] }) {
   const content = contentOf(task, files);
   return gatedCommand({ provider: "anthropic", model,
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
-      task, files.length) }, async (k) => {
+      task, files.length, warmth(k)) }, async (k) => {
     const full = withKnowledge(system, k);
     // the cap of a call, held before it is made (LEDGER 4td)
     const over = seatCostProblem(alias, full, task, callCapUsd(),
-      files.length);
+      files.length, warmth(k));
     if (over) throw new Error(`seat spend refused: ${over}`);
     const j = await run(alias, full, content);
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
+    markWarm(k.prefix);
     const served = Object.keys(j.modelUsage ?? {});
     const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));
     if (!at) throw new Error(`asked for ${model}, served by ${served}`);

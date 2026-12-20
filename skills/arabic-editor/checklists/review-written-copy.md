@@ -1,10 +1,6 @@
 # Review check: written Arabic copy
 
-Marks: `[!]` is a line whose failure may block the document, but
-only on a ground the protocol names: a fault of fact, a broken rule, a
-figure with no basis, harm to the client, or your own department
-unable to deliver what the document commits it to. A failure of a
-line marked `[ ]` is a note: advice that never holds the document.
+Marks: see [checklist marks](../frameworks/checklist-marks.md).
 
 Run on any caption, advert, email, page or long text. Each item
 passes or fails on evidence; a failed item is a finding.
@@ -34,6 +30,6 @@ passes or fails on evidence; a failed item is a finding.
 - [ ] A hand-off note, when asked for, has three re-checks and one open
       client question, and never says "compliant" or "approved".
 - [ ] Religious and cultural phrases are on the sheet or attested through the
-      attested-usage check.
+      Arabic gate (4me).
 - [ ] Each finding has a level, a fix in Arabic with a gloss and its
       evidence; the result and the Reviews verdict are stated.

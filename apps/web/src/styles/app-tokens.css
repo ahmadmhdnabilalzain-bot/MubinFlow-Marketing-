@@ -211,6 +211,10 @@ html[lang="ar"] :is(p, li, dt, dd, summary, label, span, small, time,
   figcaption, td, th, legend, button, a) { line-height: 1.6; }
 html[lang="ar"] :is(.text-xs, .text-sm) { font-size: 1rem; }
 
+/* An arrow or chevron that points the way of reading turns in a
+   right-to-left page. */
+html[dir="rtl"] .app-dir { transform: scaleX(-1); }
+
 /* One focus ring for everything a keyboard can reach. */
 .app-focus:focus-visible, .app-scope :focus-visible {
   outline: 2px solid var(--app-focus); outline-offset: 2px;

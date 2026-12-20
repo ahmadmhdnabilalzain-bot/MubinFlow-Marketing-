@@ -1,11 +1,11 @@
-# Framework: judging between two marks
+# Framework: judging between marks
 
 Verified: 2026-12-14
 
 ## When to use
 
-Use it at the three moments of choice: picking three concepts from
-ten, picking the two built marks to show, and reviewing a mark made
+Use it at the three moments of choice: picking five concepts from
+the list, ranking the five built routes, and reviewing a mark made
 by another hand. It is for comparing, because a mark is never good
 alone: it is stronger or weaker than the one beside it. It is not a
 score sheet. The Quality Reviewer scores, after the making; you
@@ -126,15 +126,17 @@ word, as most signs must.
 
 ## Method: a pairwise grid, not a score
 
-1. Put both marks on one sheet: 16, 24, 80 px; one colour; reversed;
+1. Put the marks on one sheet: 16, 24, 80 px; one colour; reversed;
    blurred; on a shelf row of three look-alikes.
-2. Ask the eight questions above in order. Stop at the first that
+2. Ask the questions above in order. Stop at the first that
    separates them; write that question's number in the note.
 3. If two questions disagree (A wins 1 and 2, B wins 3), the earlier
    wins unless B's failure is on the client's most-seen placement.
-4. Ask one person who has not seen either to name the business from the
-   sheet; the answer is a datum, never a vote.
-5. Keep the losing mark on file with the reason; it is the next route.
+4. Run the machine stranger test (`packages/stranger-test`) on the
+   sheet: a reader that has not seen either names the business; the
+   answer is a datum, never a vote.
+5. Keep the losing mark on file with the reason; it is the next
+   pick if a route drops.
 
 ## Traps
 
@@ -147,8 +149,8 @@ word, as most signs must.
 
 ## Choosing
 
-- The ordered questions: fit three-from-ten, two-to-show and reviewing
-  a stranger's mark. Near alternative, a weighted score: why not, it
+- The ordered questions: fit five-from-the-list, ranking five and
+  reviewing a stranger's mark. Near alternative, a weighted score: why not, it
   lets a polished no-idea mark win by adding up small things.
 - The cold look: fits any choice after long work on the files. Not a
   review; the Quality Reviewer scores afterwards.

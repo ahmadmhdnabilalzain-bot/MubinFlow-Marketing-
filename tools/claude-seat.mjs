@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+process.env.MF_USAGE_SERVICE ??= 'website';
 // One metered call of Claude, by the Claude command line, for a seat of
 // the agency (LEDGER 4me, 4mn). The call goes through the usage
 // gateway (tools/lib/usage.mjs, `gatedCommand`): it needs a job number
@@ -12,10 +13,16 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { seatWorkProblem } from "./lib/seat-work.mjs";
+import { isWarm, markWarm } from "./lib/prefix-warmth.mjs";
 import { callCapUsd, estimateSeatUsd, seatCapUsd, seatCostProblem } from
   "./lib/seat-cost.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
+import { loopConfig } from "./lib/gen-loop-config.mjs";
+import {
+  gateClientText, OwnerTermsRefusal,
+} from "./lib/owner-terms-gate.mjs";
+import { generateWith, HELD_NOTE } from "./lib/gen-loop-ports.mjs";
 
 /** What one call is held at against the cap, by model: about twice the
  * cost seen in the first run (Opus 0.065, Sonnet 0.03 a call). */
@@ -59,7 +66,83 @@ function claude(alias, system, task) {
   });
 }
 
-export async function main(argv) {
+/** The door's prefix and whether the API's cache holds it now. */
+const warmth = (k) => ({ prefix: k.prefix, warm: isWarm(k.prefix) });
+
+/** One metered call through the usage gateway; `cap` is the call's
+ * own spend cap (a seat's reply the small one). */
+async function oneCall(a, { model, system, task, cap, step, base }) {
+  const alias = aliasOf(model);
+  const r = await withUsage({ job: a.job, step: step ?? a.step,
+    role: a.role ?? "arabic-seat", service: a.service }, () => gatedCommand({
+    provider: "anthropic", model,
+    // what the door packed decides it, so a run's budget is kept honest
+    estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
+      task, 0, warmth(k)) }, async (k) => {
+    const full = withKnowledge(system, k);
+    // every call has a cap, held before it is made (4td)
+    // what the loop adds (4ty: pool segments, its form) is not counted
+    // in the seat's reply cap; the run's budget holds it
+    const over = seatCostProblem(alias, base
+      ? withKnowledge(base.system, k) : full, base?.task ?? task, cap, 0,
+    warmth(k));
+    if (over) throw new Error(`seat spend refused: ${over}`);
+    const j = JSON.parse(await claude(alias, full, task));
+    if (j.is_error) throw new Error(`claude failed: ${j.result}`);
+    markWarm(k.prefix);
+    const served = Object.keys(j.modelUsage ?? {});
+    const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));
+    if (!at) throw new Error(`asked for ${model}, served by ${served}`);
+    return { costUsd: j.total_cost_usd ?? 0, requestId: j.session_id,
+      units: { tokensIn: j.usage?.input_tokens
+        + (j.usage?.cache_creation_input_tokens ?? 0)
+        + (j.usage?.cache_read_input_tokens ?? 0),
+      tokensOut: j.usage?.output_tokens,
+      cacheRead: j.usage?.cache_read_input_tokens ?? 0,
+      cacheWrite: j.usage?.cache_creation_input_tokens ?? 0 },
+    text: j.result, model: at };
+  }));
+  return r;
+}
+
+/** A seat's own drafting (`--work`) is a generation: it runs the
+ * five-step loop (LEDGER 4ty), every call through `oneCall`. The
+ * draft is written to `--out`; the loop record to `<out>.loop.json`.
+ * While the review is held (4ts) the draft is not final. */
+async function generated(a, system, task, d = {}) {
+  const cfg = loopConfig(d.root);
+  const service = a.service ?? cfg.workServices?.[a.work];
+  const r = await generateWith({ id: `${a.job}:${a.step}`, kind: "text",
+    service, task }, (c) => oneCall(a, { ...c,
+    step: `${a.step}-${c.step}`, base: { system, task },
+    cap: c.model === cfg.models.review ? callCapUsd()
+      : seatCapUsd() }),
+  { config: d.config ?? cfg });
+  fs.writeFileSync(`${a.out}.loop.json`, JSON.stringify(r.record, null, 1));
+  return r;
+}
+
+/** Why a seat's draft may not be shown, or null. A reply is client-
+ * facing: it must keep the owner terms (tools/lib/owner-terms-gate.mjs). */
+export function draftRefusal(work, text) {
+  if (work !== "reply") return null;
+  try { gateClientText(text, "reply"); return null; } catch (e) {
+    if (e instanceof OwnerTermsRefusal) return e.message;
+    throw e;
+  }
+}
+
+/** Writes a draft to `--out`; a refused draft is never written: the
+ * out file is removed and only the refusal is kept beside it. */
+export function showDraft(a, text) {
+  const why = draftRefusal(a.work, text);
+  if (!why) { fs.writeFileSync(a.out, text); return; }
+  fs.rmSync(a.out, { force: true });
+  fs.writeFileSync(`${a.out}.refused.txt`, `${why}\n`);
+  throw new Error(why);
+}
+
+export async function main(argv, d = {}) {
   const a = parse(argv);
   // `--work reply` names a seat's own drafting (LEDGER 4td), not
   // judging: only a step org/seat-work.json names passes the hold.
@@ -69,42 +152,19 @@ export async function main(argv) {
   }
   await ensureReferences({ files: [a.task, ...(a.system ? [a.system]
     : [])] }, a.work ? { seatWork: true } : {});
-  const alias = aliasOf(a.model);
   const system = a.system ? fs.readFileSync(a.system, "utf8") : "";
   const task = fs.readFileSync(a.task, "utf8");
-  const r = await withUsage({ job: a.job, step: a.step,
-    role: a.role ?? "arabic-seat" }, () => gatedCommand({
-    provider: "anthropic", model: a.model,
-    // what the door packed decides it, so a run's budget is kept honest
-    estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
-      task) }, async (k) => {
-    const full = withKnowledge(system, k);
-    // every call has a cap, held before it is made (4td): a seat's
-    // reply the small one, any other seat call the larger
-    const over = seatCostProblem(alias, full, task,
-      a.work ? seatCapUsd() : callCapUsd());
-    if (over) throw new Error(`seat spend refused: ${over}`);
-    const j = JSON.parse(await claude(alias, full, task));
-    if (j.is_error) throw new Error(`claude failed: ${j.result}`);
-    const served = Object.keys(j.modelUsage ?? {});
-    if (!served.some((m) => m.startsWith(a.model.replace(/\[.*$/, "")))) {
-      throw new Error(`asked for ${a.model}, served by ${served.join()}`);
-    }
-    return { costUsd: j.total_cost_usd ?? 0, requestId: j.session_id,
-      units: { tokensIn: j.usage?.input_tokens
-        + (j.usage?.cache_creation_input_tokens ?? 0)
-        + (j.usage?.cache_read_input_tokens ?? 0),
-      tokensOut: j.usage?.output_tokens,
-      cacheRead: j.usage?.cache_read_input_tokens ?? 0,
-      cacheWrite: j.usage?.cache_creation_input_tokens ?? 0 },
-    text: j.result };
-  }));
+  if (a.work) {
+    const r = await generated(a, system, task, d);
+    showDraft(a, r.held ? r.draft : r.content);
+    console.log(`wrote ${a.out}; ${r.held ? HELD_NOTE : "final"}; cost `
+      + `USD ${r.costUsd.toFixed(4)}`);
+    return;
+  }
+  const r = await oneCall(a, { model: a.model, system, task,
+    cap: callCapUsd() });
   fs.writeFileSync(a.out, r.text);
   console.log(`wrote ${a.out}; cost USD ${r.costUsd.toFixed(4)}`);
-  if (a.work && r.costUsd > seatCapUsd()) {
-    console.error(`warning: this reply cost more than its cap of USD `
-      + `${seatCapUsd().toFixed(2)}`);
-  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

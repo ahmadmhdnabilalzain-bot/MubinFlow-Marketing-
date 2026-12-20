@@ -161,6 +161,10 @@
   {
    "area": "tests and lab history",
    "reason": "tests name removed models to prove refusal; labs are history"
+  },
+  {
+   "path": "org/knowledge-pool.json",
+   "reason": "the pool's index of file names and titles, not a path"
   }
  ],
  "recorded": [

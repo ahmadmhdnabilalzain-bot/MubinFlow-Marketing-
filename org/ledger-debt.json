@@ -1441,5 +1441,39 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4uc",
+  "grade": "missing",
+  "unit": "pool fixes",
+  "plan": "Pass marks to 90 in cd-rubric, quality-bar, judge-standards; test.",
+  "files": [
+   "org/cd-rubric.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ud",
+  "grade": "missing",
+  "unit": "pool fixes",
+  "plan": "Strip other picture models; gate: fal Nano Banana 3 only.",
+  "files": [
+   "skills/generation-specialist"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4uh",
+  "grade": "missing",
+  "unit": "W-LEDGER",
+  "plan": "consolidate LEDGER.md; test that no replaced entry stands",
+  "files": [
+   "LEDGER.md",
+   "tools/ledger-current.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

@@ -72,8 +72,8 @@ one design.
 ## Arabic modes (the Arabic line of each pattern names one)
 
 The four options in [bilingual options](bilingual-options.md), made
-concrete for a brochure. Every Arabic line is marked `[AU pending]` until
-the attested-usage check passes (ledger 4cx); this library prints no
+concrete for a brochure. Every Arabic line goes through
+the Arabic gate (4me); this library prints no
 Arabic wording and every pattern passes the Arabic checks (OCR
 read-back, shaping, a panel of model readers: no person reads).
 
@@ -131,8 +131,8 @@ the shorter band is deliberate.
   the library first, which gives the average.
 - A category not in the ten: take the nearest and note the gap. Not an
   invented pattern.
-- A bilingual piece: the pattern's Arabic line is pending until a
-  native reader signs it.
+- A bilingual piece: the pattern's Arabic line goes through the
+  Arabic gate (4me).
 - Near alternative: the studied profiles; they hold ideas, the library
   holds production, and the two are not interchangeable.
 
@@ -141,5 +141,5 @@ the shorter band is deliberate.
 - Copying a pattern as a design; the library shows the average.
 - Treating a production figure as a printer's quote; confirm with the
   printer's own sheet for the stock and quantity.
-- Arabic lines marked pending are not final copy; a native reader
-  settles them.
+- Arabic lines go through the Arabic gate (4me) before they are
+  final copy.

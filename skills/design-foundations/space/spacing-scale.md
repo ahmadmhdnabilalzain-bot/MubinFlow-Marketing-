@@ -7,21 +7,17 @@ Map: the scale from "Scale"; use by role from "Roles"; rhythm from
 "Rhythm"; faults from "Traps".
 
 Verified: 2026-12-14. Read today: Carbon tokens 2, 4, 8, 12, 16, 24, 32,
-40, 48, 64, 80, 96, 160 px [S55]; GOV.UK units 0 to 9 in 5 px steps to 30,
-then 40, 50, 60, small screens 15 px at units 4 and 5, tablet breakpoint
-640 px [S51]; Tailwind `--spacing: 4px` [S64].
+40, 48, 64, 80, 96, 160 px [S55]; Tailwind `--spacing: 4px` [S64].
 
 ## Scale
 
 Base unit 4 px. One list for every spacing value, in CSS px:
 
-0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128. [judgment]
+0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128. [judgment]
 
 Published scales it follows: Tailwind's token is 4 px [S64]; Carbon's
-spacing scale uses multiples of 2, 4 and 8 on a 2x grid [S55]; GOV.UK's
-runs in 5 px steps from 5 to 60 and shrinks its upper values on phones
-(for example 60 becomes 40, 50 becomes 30 below 640 px) [S51]. Use the
-4 px base unless a client's own system uses 5 or 8.
+spacing scale uses multiples of 2, 4 and 8 on a 2x grid [S55]. Use the
+strict 4 and 8 px scale; no off-scale value (4sh item 11).
 
 For websites the web developer's master guide (G11) sets the scale:
 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px in rem, and its values apply
@@ -119,16 +115,13 @@ Pick by the brief, not by habit. [judgment]
   deck) where fewer steps stop argument. Costs: 12 px gaps vanish,
   so tight controls look blunt. Near alternative: 4 px with the odd
   steps (12, 20) banned for that job.
-- 5 px (GOV.UK style) [S51]: fits a client already on it or a
-  content-heavy public service page. Does not fit anything handed to a
-  designer on 4 or 8 px tokens.
 - Fixed steps by breakpoint: fits a page with two or three layouts
   that you test by hand. Fluid `clamp()` space: fits a long
   editorial or marketing page that runs from 320 to 1920 px and has
   five or more big gaps. Does not fit dense UI: its controls must
   keep the same size on every phone.
 - Step jumps at a breakpoint (token fixed, step chosen) beat a second
-  set of tokens when a client edits the stylesheet: fewer names.
+  set of tokens when a client edits the stylesheet: fewer names. [judgment]
 
 ## Test
 

@@ -10,7 +10,8 @@ import { withUsage } from './usage.mjs';
 /** Rates every pair of `five`, writes the record to `out`; the record. */
 export async function paidJudge(five, job, out) {
   const rec = await judgeSet(five, (q) => withUsage({ job,
-    step: 'concept-distinct', role: 'marketing-strategist' },
+    step: 'concept-distinct', role: 'marketing-strategist',
+    service: 'website' },
   () => claudeAsk(q)));
   const filed = { ...rec, fingerprint: conceptFingerprint(five) };
   fs.writeFileSync(out, `${JSON.stringify(filed, null, 2)}\n`);

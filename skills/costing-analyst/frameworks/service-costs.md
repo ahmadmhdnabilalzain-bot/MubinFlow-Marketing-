@@ -213,8 +213,8 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
   `build three` run (0.946) each. Templates use the mean of the counted kit
   runs, 0.566 [estimate]. Images are Nano Banana 3 4K at 0.113 [S35494], the
   tries counted as images.
-- Files: logo-designer `logo-method`, `build-two-routes`,
-  `present-the-routes`, `run-the-one-revision`, `short-guidelines`;
+- Files: logo-designer `logo-method`, `build-the-routes`,
+  `present-the-routes`, `run-the-revision-rounds`, `short-guidelines`;
   business-kit-designer; costing `service-run-counts`. [estimate]
 
 ## Totals, USD (AED at 3.6725); old (report 6) in brackets

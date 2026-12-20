@@ -7,8 +7,9 @@ import {
   MarketingScope,
   marketingKindsWithoutCatalogue,
 } from "@payroll/contract";
-import { marketingCanBoost, marketingScope }
-  from "../../src/marketing/scope";
+import {
+  MARKETING_NOT_BOUGHT, marketingCanBoost, marketingScope,
+} from "../../src/marketing/scope";
 import { scopeInput, CLIENT } from "./e4-kit";
 
 const run = (over = {}) => {
@@ -102,8 +103,9 @@ describe("marketingScope", () => {
     expect(run().inScope).toContain("search-keywords");
     const s = run({ connections: scopeInput().connections
       .filter((c) => c.platform !== "google-ads") });
-    expect(s.inScope).not.toContain("search-keywords");
-    expect(reason(s, "search-keywords")).toBeDefined();
+    expect(s.inScope).not.toContain("paid-search");
+    expect(s.inScope).toContain("search-optimisation");
+    expect(s.inScope).toContain("search-keywords");
   });
   it("a measurement or advertising account carries no organic content",
     () => {
@@ -218,5 +220,19 @@ describe("4c: the scope uses the catalogue rule", () => {
     const choice = { client: CLIENT, mode: "boxes",
       kinds: ["image", "shoppable"] } as never;
     expect(run({ choice }).inScope).toContain("organic-social");
+  });
+});
+
+describe("4ri: a service on offer is in scope only when bought", () => {
+  it("search optimisation and logo identity need a purchase", () => {
+    const none = run();
+    for (const id of ["search-optimisation", "logo-identity"]) {
+      expect(none.inScope).not.toContain(id);
+      expect(reason(none, id)).toBe(MARKETING_NOT_BOUGHT);
+    }
+    const bought = run({ purchased: ["search-optimisation",
+      "logo-identity"] });
+    expect(bought.inScope).toEqual(expect.arrayContaining([
+      "search-optimisation", "logo-identity"]));
   });
 });

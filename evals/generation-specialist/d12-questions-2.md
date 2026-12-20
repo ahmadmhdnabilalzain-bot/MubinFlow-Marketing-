@@ -2,36 +2,12 @@
 
 Technical questions with keys (4gs); a third are selection questions.
 
-### GD22 (core)
-Which model does the pack choose for a new photographic person from text?
-
-Expected answer: Soul 2.0; a recurring one gets a Soul ID. File:
-`playbooks/choose-the-model.md`.
-
 ### GD23 (expert)
 When is the benchmark ranking wrong for the job?
 
 Expected answer: When the gap is inside the intervals, or the board tests text
 to image while the job is from a reference, or it does not test Arabic, a real
 product kept true or 9:16. File: `playbooks/choose-the-model.md`.
-
-### GD24 (selection)
-Brief: a vector logo mark. Which route and why not a photo model?
-
-Expected answer: Recraft V4.1 vector; photo models draw pixels and drift the
-mark. File: `playbooks/choose-the-model.md`.
-
-### GD25 (core)
-What does the Sync lip-sync model need for a clip with two faces?
-
-Expected answer: A speaker choice: auto_detect or coordinates; never let it
-guess. File: `playbooks/talking-head-lip-sync.md`.
-
-### GD26 (expert)
-What does NO_OP mean?
-
-Expected answer: Nothing was synced and the output equals the input; lip sync is
-not done. File: `playbooks/talking-head-lip-sync.md`.
 
 ### GD27 (selection)
 Brief: existing footage must be dubbed. Sync, a still-to-avatar tool or a

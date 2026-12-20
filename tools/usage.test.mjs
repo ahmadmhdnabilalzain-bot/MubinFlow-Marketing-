@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The usage gateway (LEDGER 4la): refusals, records, the cap.
 import assert from "node:assert/strict";
 import fs from "node:fs";

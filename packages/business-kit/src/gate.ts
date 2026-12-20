@@ -11,7 +11,7 @@ export type View = {
   address?: string; licence?: string; trn?: string;
   phones: string[]; whatsapp?: string; email: string; web?: string;
   social: { network: string; handle: string }[];
-  hours?: string; about: string; services: string[];
+  hours?: string; store?: true; about: string; services: string[];
   people: { name: string; title: string; phone?: string;
     email?: string; photo?: string; photoLarge?: string;
     photoFace?: { x: number; y: number; w: number; h: number } }[];
@@ -110,6 +110,7 @@ export function viewOf(s: DataSheet, lang: Lang): View {
   const lic = licenceLine(s, lang, miss);
   if (lic) v.licence = lic;
   if (s.trn && live(s.trn.status)) v.trn = s.trn.value;
+  if (s.store) v.store = true;
   if (s.whatsapp) v.whatsapp = s.whatsapp;
   if (s.web) v.web = s.web;
   if (s.hours) v.hours = p(s.hours, "opening hours");

@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // LEDGER 4ta: lockups, surfaces, the kit, the guide, the clichés, the
 // ownable-mark rule, the item map and the door's coverage of every logo
 // seat. One planted fault for each item a machine can check.
@@ -5,7 +6,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { assemble, REPO } from './lib/model-door.mjs';
+import { assemble as assembleRaw, REPO } from './lib/model-door.mjs';
+// every call names a service (4tz); the website carries every module
+const assemble = (r, root, o) => assembleRaw(r, root,
+  { service: 'logo-and-identity', ...o });
 import { bannedFor, clicheFaults, clicheItems, clicheRubric,
   routeSectorFaults, vocabulary } from './lib/logo-ban-cliche.mjs';
 import { logoPairTask } from './lib/logo-pair.mjs';

@@ -9,9 +9,10 @@ not included; the client orders it from a stamp maker.
 
 ## Inputs
 
-A copy of the client's trade licence (required; no licence, no stamp),
-the client's existing stamp if any (a clean scan or file), the shape the
-client wants.
+A copy of the client's trade licence (required; no licence, no stamp).
+The licence is taken for the invoice only (4gh); the company stamp is
+the one exception that needs it (4hw). Also the client's existing
+stamp if any (a clean scan or file), and the shape the client wants.
 
 In the logo package the stamp starts after the client confirms the
 logo. Before designing, ask for the trade licence copy. Take from it the
@@ -64,7 +65,7 @@ needs (ask the maker; the client names them).
 ## Quality gate
 
 Vector only; wording matches the sheet; both languages present; no claim
-of legal effect anywhere; Arabic marked `[AU pending]` until checked.
+of legal effect anywhere; Arabic through the Arabic gate (4me).
 
 ## Output
 

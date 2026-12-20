@@ -23,7 +23,7 @@ Tools named here:
 - **gulf calendar** (`gulf-calendar-*.ts`): Ramadan, Eid, national
   days and the consumer window.
 - **taste lint** (`taste-*.ts`): Gulf and Arabic stock phrasing.
-- **The blind reader panel** (`packages/reader-panel`): three model
+- **The Arabic gate (4me)** (`packages/reader-panel`): three model
   readers (editor, Gulf, back-translation) who did not write the
   piece ([automated review](automated-review.md)). Built; recorded
   answers only; a live run waits on the key (4eg).
@@ -66,7 +66,7 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
   that reads foreign to a UAE reader.
 - Proof task: read twelve lines marked for UAE and find any that use another
   country's marker.
-- Measured by: lexicon (country field) and the blind reader panel.
+- Measured by: lexicon (country field) and the Arabic gate (4me).
 - Pass line: every wrong-country word is found; the panel agrees with 12 of 12
   verdicts. Reference: the Gulf dialect atlas work cited in the pack, technique
   only.
@@ -86,7 +86,7 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
   reel caption, a WhatsApp promotion, a children's brand.
 - Proof task: read the daleel reel and the rimal caption against their audience
   and channel and report faults.
-- Measured by: the read report template and the blind reader panel.
+- Measured by: the read report template and the Arabic gate (4me).
 - Pass line: the report names every register break with its place; 3 of 3 panel
   members agree with each finding. Reference: the pack's register table and
   published Gulf government style.
@@ -105,7 +105,7 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
   something rude, in another.
 - Proof task: run twenty candidate words, five of them planted hazards, through
   the check and the panel.
-- Measured by: lexicon sensitive list tests and the blind reader panel.
+- Measured by: lexicon sensitive list tests and the Arabic gate (4me).
 - Pass line: all five planted hazards found; zero hazards missed from the list;
   the panel adds none the tool lacks, or the list is extended. Reference:
   regional lexicography the pack cites.
@@ -123,7 +123,7 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
 - Mastery: tells a joke that lands from one that offends, and refuses a pun that
   fails in the Gulf dialect.
 - Proof task: read ten planted lines of humour and rule on each.
-- Measured by: the blind reader panel and taste lint (Gulf entries).
+- Measured by: the Arabic gate (4me) and taste lint (Gulf entries).
 - Pass line: the panel agrees with at least 9 of 10 rulings; lint finds every
   planted cliche. Reference: the pack's humour framework and regional
   advertising awards as technique.
@@ -156,7 +156,7 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
   days, and is not sent on the wrong day.
 - Proof task: read a four-week Ramadan content plan against the calendar and the
   tone framework.
-- Measured by: gulf calendar check tests; the blind reader panel on tone.
+- Measured by: gulf calendar check tests; the Arabic gate (4me) on tone.
 - Pass line: every dated item is in its phase; the panel marks zero tone faults
   unresolved. Reference: the published moon-sighting practice and regional
   seasonal campaigns, technique only.

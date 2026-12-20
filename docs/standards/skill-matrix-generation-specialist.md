@@ -60,9 +60,8 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   own published model guides and public model arenas, read for the
   strengths each model claims.
 - State: partly built
-- Taught in: playbooks/choose-the-model.md, frameworks/model-families.md,
-  model-facts.md, makers-picture.md, makers-video.md,
-  higgsfield-index.md
+- Taught in: playbooks/choose-the-model.md,
+  model-facts.md, makers-picture.md, makers-video.md
 - Backed by: skills/generation-specialist/playbooks/choose-the-model.md,
   skills/generation-specialist/frameworks/model-facts.md,
   packages/media-gen/src/route-table.ts,
@@ -82,7 +81,7 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   fault. Reference: the makers' published prompt guides per model.
 - State: built
 - Taught in: frameworks/prompt-method.md, prompt-method-2.md,
-  picture-prompt-anatomy.md, film-prompt-anatomy.md,
+  picture-prompt-anatomy.md,
   playbooks/picture-prompt.md, film-from-a-still.md, film-from-words.md
 - Backed by: skills/generation-specialist/frameworks/prompt-method.md,
   packages/media-gen/src/prompt-build.ts,
@@ -102,8 +101,7 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   every refusal names a cause from the fault catalogue. Reference: a
   commercial studio's accept rate on first takes, not a stock page.
 - State: partly built
-- Taught in: playbooks/audit-first-attempt.md, frameworks/accept-rows.md,
-  prompt-method-evidence.md
+- Taught in: playbooks/audit-first-attempt.md, frameworks/accept-rows.md
 - Backed by: skills/generation-specialist/playbooks/audit-first-attempt.md,
   skills/generation-specialist/frameworks/accept-rows.md,
   packages/media-gen/src/takes-rate.ts,
@@ -123,7 +121,7 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   glossary for camera moves.
 - State: partly built
 - Taught in: playbooks/design-a-shot.md, frameworks/camera-and-motion-words.md,
-  film-lessons.md, playbooks/aerial-drone-and-time-lapse.md
+  playbooks/aerial-drone-and-time-lapse.md
 - Backed by: skills/generation-specialist/playbooks/design-a-shot.md,
   skills/generation-specialist/frameworks/camera-and-motion-words.md,
   packages/media-gen/src/lint-film.ts,
@@ -167,11 +165,10 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   retail product-image rules from published marketplace guidelines.
 - State: partly built
 - Taught in: playbooks/composite-or-generate.md,
-  product-and-place-fidelity.md, frameworks/makers-finish-cutout.md,
+  product-and-place-fidelity.md,
   recipes-cars-fashion-property.md
 - Backed by: skills/generation-specialist/playbooks/composite-or-generate.md,
   skills/generation-specialist/playbooks/product-and-place-fidelity.md,
-  skills/generation-specialist/frameworks/makers-finish-cutout.md,
   packages/media-gen/src/matte.ts
 - Gap: no automatic comparison of a result with the photograph.
 
@@ -237,7 +234,7 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   skills/generation-specialist/frameworks/emirates-dress-settings.md,
   skills/generation-specialist/checklists/plan-review.md
 - Gap: no code in media-gen checks a consent line (searched on
-  2026-12-11); `continuity.ts` only says characters are AI characters.
+  2026-12-11); `continuity.ts` only says characters are generated characters.
   The Gulf reader is a model and needs the key. Size M.
 
 ### G10. Speech to camera and lip-sync
@@ -251,10 +248,9 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   shots; a viewer finds 0 visible drifts over 3 frames. Reference:
   broadcast sync tolerances published by standards bodies.
 - State: partly built
-- Taught in: playbooks/speech-to-camera.md, talking-head-lip-sync.md,
+- Taught in: playbooks/speech-to-camera.md,
   frameworks/makers-finish-voice-sync.md, sound-method-arabic-voice.md
 - Backed by: skills/generation-specialist/playbooks/speech-to-camera.md,
-  skills/generation-specialist/playbooks/talking-head-lip-sync.md,
   packages/viewer-frames/src/viewer.ts
 - Gap: lip-sync code was removed (4pa: only Muse Video 2 and Happy Wan
   make or change film); mouth sync on a real clip is not measured
@@ -311,8 +307,7 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   per cent; the record holds the request ids. Reference: the
   interface's own published pricing and retention pages.
 - State: not built
-- Taught in: playbooks/confirm-before-paid.md, queues-and-limits.md, tools.md,
-  frameworks/higgsfield-cookbook.md
+- Taught in: playbooks/confirm-before-paid.md, queues-and-limits.md, tools.md
 - Backed by: packages/media-gen/tests/fal.test.ts,
   lab/w-gen-models/quote-run.mts,
   packages/media-gen/src/adapter-fal.ts
@@ -354,8 +349,8 @@ references turned into ideas and a script turned into a plan.
   stops before a call that passes the ceiling; the judge ranks every
   sheet. Reference: public model arenas, read for method only.
 - State: not built
-- Taught in: frameworks/model-facts.md, model-families.md,
-  playbooks/choose-the-model.md, arabic-text-model-test.md
+- Taught in: frameworks/model-facts.md,
+  playbooks/choose-the-model.md
 - Backed by: skills/generation-specialist/frameworks/model-facts.md,
   packages/media-gen/tests/video-routing.test.ts
 - Gap: the blind bench left with the models it compared (4pa, 4pc);
@@ -373,7 +368,7 @@ references turned into ideas and a script turned into a plan.
   words read back at 9 of 10 at 32 px. Reference: Unicode Arabic
   shaping rules.
 - State: partly built
-- Taught in: playbooks/arabic-text-model-test.md, layered-poster.md,
+- Taught in: playbooks/layered-poster.md,
   frameworks/gulf-method-pictures.md
 - Backed by: skills/generation-specialist/playbooks/layered-poster.md,
   packages/media-gen/src/first-shot.ts,
@@ -412,8 +407,7 @@ references turned into ideas and a script turned into a plan.
   where; a spec is built only when the gaps are filled. Reference: a
   public cinematography glossary.
 - State: built
-- Taught in: frameworks/prompt-reverse.md, playbooks/design-a-shot.md,
-  frameworks/sample-patterns.md
+- Taught in: playbooks/design-a-shot.md
 - Backed by: skills/generation-specialist/playbooks/design-a-shot.md,
   packages/media-gen/src/prompt-reverse.ts,
   packages/media-gen/src/prompt-reverse-words.ts,
@@ -434,7 +428,7 @@ references turned into ideas and a script turned into a plan.
   shot. Reference: a published storyboard and shot-list template.
 - State: built
 - Taught in: playbooks/make-a-full-film.md, write-the-generation-plan.md,
-  frameworks/sample-patterns.md, ai-production-chain.md
+  ai-production-chain.md
 - Backed by: packages/media-gen/src/storyboard-plan.ts,
   skills/generation-specialist/playbooks/write-the-generation-plan.md,
   packages/media-gen/src/storyboard-batch.ts,

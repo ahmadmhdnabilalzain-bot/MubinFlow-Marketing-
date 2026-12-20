@@ -1,0 +1,303 @@
+{
+ "note": [
+  "Files that touch a model host but make no generation (LEDGER",
+  "4ty): infra (the gateway and the seams the loop uses) and",
+  "notGeneration (a read, a judge, a proof script), each with its",
+  "reason. Read with org/gen-loop-sites.json by the scan test."
+ ],
+ "infra": [
+  {
+   "why": "the usage gateway: every call, loop or not, passes it",
+   "files": [
+    "tools/lib/usage.mjs"
+   ]
+  },
+  {
+   "why": "price table of the gateway",
+   "files": [
+    "tools/lib/usage-meter.mjs"
+   ]
+  },
+  {
+   "why": "reads the usage files",
+   "files": [
+    "tools/usage-report.mjs"
+   ]
+  },
+  {
+   "why": "starts the process; the loop's seat ports call it",
+   "files": [
+    "tools/lib/claude-spawn.mjs"
+   ]
+  },
+  {
+   "why": "the seat call the loop's ports use",
+   "files": [
+    "tools/lib/claude-ask.mjs"
+   ]
+  },
+  {
+   "why": "the knowledge door's scan",
+   "files": [
+    "tools/lib/door-scan.mjs"
+   ]
+  },
+  {
+   "why": "the Gemini door",
+   "files": [
+    "tools/lib/gemini-door.mjs"
+   ]
+  },
+  {
+   "why": "scripted answers for tests",
+   "files": [
+    "tools/lib/concept-testkit.mjs"
+   ]
+  },
+  {
+   "why": "the loop itself",
+   "files": [
+    "tools/lib/gen-loop.mjs"
+   ]
+  },
+  {
+   "why": "this scan",
+   "files": [
+    "tools/lib/gen-loop-scan.mjs"
+   ]
+  },
+  {
+   "why": "the pre-make gate the loop asks before media spend",
+   "files": [
+    "tools/lib/pre-make.mjs"
+   ]
+  },
+  {
+   "why": "the door's SDK session the ports wrap",
+   "files": [
+    "packages/runner/src/door-session.ts"
+   ]
+  },
+  {
+   "why": "SDK file wrapped by doorSession",
+   "files": [
+    "packages/runner/src/sdk-session.ts"
+   ]
+  },
+  {
+   "why": "council seat, metered (a judge seat)",
+   "files": [
+    "packages/runner/src/council-member.ts"
+   ]
+  },
+  {
+   "why": "the picture and film render seam: the loop's render port",
+   "files": [
+    "packages/media-gen/src/adapter-fal.ts"
+   ]
+  },
+  {
+   "why": "the voice and sound render seam: the loop's render port",
+   "files": [
+    "packages/media-gen/src/eleven-common.ts"
+   ]
+  },
+  {
+   "why": "typed fal operations: the loop's render port",
+   "files": [
+    "packages/media-gen/src/fal-run.ts"
+   ]
+  },
+  {
+   "why": "the HTTP seam of media-gen, over gatedHttp",
+   "files": [
+    "packages/media-gen/src/http.ts"
+   ]
+  },
+  {
+   "why": "HTTP session under the runner; loopSession wraps it",
+   "files": [
+    "packages/queue/src/metered-session.ts"
+   ]
+  },
+  {
+   "why": "the loop's session port and its types",
+   "files": [
+    "tools/lib/gen-loop-session.mjs", "packages/runner/src/loop-session.ts"
+   ]
+  },
+  {
+   "why": "the chat session of the loop",
+   "files": [
+    "tools/lib/gen-loop-chat.mjs"
+   ]
+  },
+  {
+   "why": "the lifecycle form of the loop",
+   "files": [
+    "tools/lib/gen-loop-lifecycle.mjs"
+   ]
+  },
+  {
+   "why": "render of the preview rounds (make-preview)",
+   "files": [
+    "tools/lib/preview-image.mjs"
+   ]
+  }
+ ],
+ "notGeneration": [
+  {
+   "why": "a judge or beat check: it scores a made piece, makes none",
+   "files": [
+    "tools/cd-judge.mjs", "tools/concept-bench.mjs", "tools/cursors-beat.mjs",
+    "tools/effects-beat.mjs", "tools/effects-imagery-judge.mjs",
+    "tools/floor-all.mjs", "tools/floor-gate.mjs", "tools/floor-social.mjs",
+    "tools/interface-beat.mjs", "tools/logo-beat.mjs",
+    "tools/media-review.mjs", "tools/mockup-beat.mjs", "tools/pack-beat.mjs",
+    "tools/props-judge.mjs", "tools/scenes-judge.mjs",
+    "tools/shaders-beat.mjs", "tools/templates-beat.mjs",
+    "packages/image-effects/live/beat.mjs", "tools/lib/bar-judge.mjs",
+    "tools/lib/concept-distinct-paid.mjs"
+   ]
+  },
+  {
+   "why": "approval seats judge a made piece",
+   "files": [
+    "tools/lib/approval-seats.mjs"
+   ]
+  },
+  {
+   "why": "a test baseline, never delivered",
+   "files": [
+    "tools/lib/bar-fresh.mjs"
+   ]
+  },
+  {
+   "why": "measures token cost only",
+   "files": [
+    "apps/web/scripts/measure-picture-tokens.ts"
+   ]
+  },
+  {
+   "why": "runs a pack's evals and judges them",
+   "files": [
+    "packages/eval-run/src/cli.ts"
+   ]
+  },
+  {
+   "why": "probe script, delivers nothing",
+   "files": [
+    "packages/runner/scripts/probe.ts"
+   ]
+  },
+  {
+   "why": "proof script, delivers nothing; its call is the loop's",
+   "files": [
+    "tools/social-order-live.mjs"
+   ]
+  },
+  {
+   "why": "proof script, delivers nothing",
+   "files": [
+    "packages/runner/scripts/proof.ts"
+   ]
+  },
+  {
+   "why": "proof script",
+   "files": [
+    "packages/scene-kit/scripts/proof-textures.ts",
+    "packages/viewer-frames/scripts/proof.ts"
+   ]
+  },
+  {
+   "why": "a visitor that tests a build; makes nothing",
+   "files": [
+    "packages/task-visitor/src/cli.ts"
+   ]
+  },
+  {
+   "why": "reads the client's pages; a read",
+   "files": [
+    "packages/intake-reader/src/sdk-see.ts"
+   ]
+  },
+  {
+   "why": "sorts statements into kinds; a read",
+   "files": [
+    "packages/runner/src/sorter.ts"
+   ]
+  },
+  {
+   "why": "web search; a read",
+   "files": [
+    "packages/rival-find/src/live-search.ts"
+   ]
+  },
+  {
+   "why": "speech to text; a read",
+   "files": [
+    "tools/lib/fal-scribe.mjs"
+   ]
+  },
+  {
+   "why": "names a size table only",
+   "files": [
+    "tools/check-picture-plan.mjs"
+   ]
+  },
+  {
+   "why": "reads price tables only",
+   "files": [
+    "tools/gen-usage-prices.mjs"
+   ]
+  },
+  {
+   "why": "fetches a client's site to check it",
+   "files": [
+    "tools/lib/scheduler-wiring.mjs"
+   ]
+  },
+  {
+   "why": "scenario over a local server",
+   "files": [
+    "tools/scheduler-scenario.mjs"
+   ]
+  },
+  {
+   "why": "transport of a connector",
+   "files": [
+    "packages/connect-email/src/http.ts", "packages/connect-x/src/http.ts"
+   ]
+  },
+  {
+   "why": "transport of a public lookup",
+   "files": [
+    "packages/public-provider/src/http.ts"
+   ]
+  },
+  {
+   "why": "procedural builder, refused by pre-make (4tn)",
+   "files": [
+    "tools/asset-3d.mjs"
+   ]
+  },
+  {
+   "why": "test fixture child process",
+   "files": [
+    "tools/fixtures/premake-env.mjs"
+   ]
+  },
+  {
+   "why": "blind bench judge, not a generation",
+   "files": [
+    "tools/lib/make-concept-run.mjs"
+   ]
+  },
+  {
+   "why": "one-word brief check, not a generation",
+   "files": [
+    "apps/web/scripts/w-c8-chat-run.ts"
+   ]
+  }
+ ]
+}

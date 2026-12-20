@@ -1,6 +1,6 @@
 // Camera rig: scroll dollies the camera in, the pointer orbits it a
 // little. Both are damped so the motion eases instead of snapping.
-import { useFrame } from '@react-three/fiber';
+import { useFrame } from './r3f';
 import { MathUtils } from 'three';
 import { END_Z, REST_Z } from './layers';
 

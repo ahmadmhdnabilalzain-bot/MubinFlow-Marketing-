@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'social-campaigns';
 // Live run of the scheduler (LEDGER 4kg, 4qt, 4qz) over a file store:
 // a delivered client with no host, and a client whose site is served by
 // a local HTTP server. The scheduler runs at simulated day 0, 30, 90 and

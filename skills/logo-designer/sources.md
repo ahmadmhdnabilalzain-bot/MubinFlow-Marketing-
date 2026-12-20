@@ -554,25 +554,6 @@ thin the sentence also carries `[unverified]`.
   branding
   Primary: S19105
 
-## S8216
-- title: Value-based pricing
-- publisher: Wikipedia
-- url: https://en.wikipedia.org/wiki/Value-based_pricing
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: X
-- supports: pricing by estimated value as against cost
-  parts unread are [judgment]
-
-## S8217
-- title: Value added tax (VAT)
-- publisher: UAE Federal Tax Authority
-- url: https://tax.gov.ae/en/taxes/vat.aspx
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: VAT calculator on the page shows 5 per cent
-
 ## S8218
 - title: The Design Council Framework for Innovation (Double Diamond)
 - publisher: Design Council

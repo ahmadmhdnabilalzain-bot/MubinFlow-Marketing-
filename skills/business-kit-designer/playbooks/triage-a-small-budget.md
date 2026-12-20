@@ -55,9 +55,8 @@ the data sheet holds (licence, certificate, company number).
 - The budget moves the number of items and the finish. It never moves
   the two rounds, the quality gate, the claim rules or the
   payment in advance (4qr).
-- Price is the owner's fixed price per item, in AED, no discount (4ml). A
-  smaller budget never lowers the price of a kept item. Hours are a
-  delivery plan only, never a price.
+- Pricing is parked (4qq). A smaller budget never lowers the price of
+  a kept item. Hours are a delivery plan only, never a price.
 
 - Client insists on everything: show the arithmetic of each and let
   them choose; do not decide for them.
@@ -74,9 +73,9 @@ the data sheet holds (licence, certificate, company number).
 | delivery plan and reserve | payment in advance |
 | items moved to free digital | the price of each kept item |
 
-Worked (fictional): a tea seller's kit was planned at AED 4,000 for
-six items; the budget is now half. Kept: the card and the box sticker
-(the idea sits there), at the same the owner's fixed price each. Cut: the
+Worked (fictional): a tea seller's kit was planned for six items; the
+budget is now half. Kept: the card and the box sticker
+(the idea sits there). Cut: the
 leaflet, the roll-up and the stationery set, moved to free digital or
 later. Finish removed: no foil, no spot gloss. The two rounds
 stays, with its rule (clear, workable feedback), and a third round is refused

@@ -30,8 +30,8 @@ Verified: 2026-12-10. Pages: [S5][S4][S1].
 ## Inline instead
 
 Inline base64 is fine for requests under 20 MB in total; the video page
-lists inline data under 100 MB, the Omni page recommends the Files API
-for edits [S4][S1]. Keep inline raw data near 14 MB, since base64 adds a
+lists inline data under 100 MB [S4]. Keep inline raw data near 14 MB, since
+base64 adds a
 third [judgment].
 
 ## Generated files
@@ -45,8 +45,7 @@ third [judgment].
 
 Cloud Storage registration (2 GB per file, persistent) and YouTube
 addresses (public videos only, preview, up to 10 per request on current
-models; free tier 8 hours a day) exist for reading, but Omni does not
-accept YouTube [S4][S1].
+models; free tier 8 hours a day) exist for reading [S4].
 
 ## Pitfalls
 
@@ -64,8 +63,6 @@ Re-read 2026-12-14 [S17410]: use the Files API above 100 MB for the
 whole request (PDF 50 MB); 2 GB a file, 20 GB a project, kept 48
 hours; uploads cannot be downloaded back.
 
-- A 20-second client clip for Omni editing: upload, poll until
-  `ACTIVE`, delete after use.
 - A 2 MB logo as a reference: inline; the Files API adds a poll for
   nothing.
 - A 1 GB raw film: do not send it; cut a proxy first, as a file near

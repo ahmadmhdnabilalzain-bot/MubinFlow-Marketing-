@@ -143,11 +143,10 @@ the brochure opening, the claims log, the open items.
 - A date written as a promise.
 
 ## When results are bad
-
-Check the platform first: ask five people to say the line back after
-one sighting; four of five is a pass [judgment]. Then check the board
-count against the glance test. If enquiries are weak while recall is
-good, the brochure's opening is the weak step.
+ Check the platform first: read the platform's recall figure for the line after
+one sighting; a rising figure is a pass [judgment]. Then check the board count
+against the glance test. If enquiries are weak while recall is good, the
+brochure's opening is the weak step.
 
 ## Effort
 

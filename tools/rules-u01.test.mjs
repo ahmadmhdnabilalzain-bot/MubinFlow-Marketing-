@@ -369,8 +369,8 @@ test('4gl: the content package is a zip the agency does not post', () => {
     + 'content-package-handoff.md').replace(/\s+/g, ' ');
   assert.match(play, /does not post/);
   assert.match(play, /Zip it as one file and attach it to the client's/);
-  assert.match(rd('agents/social-media-manager/agent.md'),
-    /content package \(a zip; the agency does not post\)/);
+  assert.match(rd('agents/social-media-manager/agent.md').replace(/\s+/g,
+    ' '), /The agency does not post: social is a content package, a zip/);
   const route = json('org/services.json').routes.find(
     (r) => r.id === 'content');
   assert.ok(route && !route.services.includes('paid'));
@@ -445,15 +445,16 @@ test('4je: a role pack names only tools its agent may call', () => {
   assert.deepEqual(callerProblems('copywriter', plant, table), []);
 });
 
-// 4gj, 4gk: each service is sold on its own, intake is by straight
-// questions, property is served again with its permits (4hb). A route
+// 4gj, 4gk: each service is sold on its own, intake is a conversation
+// (4lq), property is served again with its permits (4hb). A route
 // for UGC and one for SEO alone cannot be added in owned files
 // (ROUTE_IDS and SERVICE_IDS are in tools/lib).
-const OWNER_LINES = [/Intake is by straight questions/,
-  /\[4gi\]/, /\[4gh\]/, /\[4gk, 4hb\]/, /\[4gl, 4gm, 4gq\]/,
-  /Clinics, finance, food and\s+education give one sector document/];
+const OWNER_LINES = [/Intake is a conversation/,
+  /\[4gi, 4qp, 4qz\]/, /\(4gh\)/, /\[4gk, 4hb\]/, /\[4gl, 4gm, 4gq\]/,
+  /Clinics, finance, food and education give one sector document/];
 export function ownerLineProblems(text) {
-  return OWNER_LINES.filter((re) => !re.test(text)).map(String);
+  const flat = text.replace(/\s+/g, ' ');
+  return OWNER_LINES.filter((re) => !re.test(flat)).map(String);
 }
 
 test('4gj 4gk: services on their own, straight questions, sectors', () => {

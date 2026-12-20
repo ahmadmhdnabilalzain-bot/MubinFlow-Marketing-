@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The delivery end on the command line (LEDGER 4lo, 4lc): hosting,
 // adjustments, approval and the live check call the packages' own
 // functions, and the website launch stays refused until all three

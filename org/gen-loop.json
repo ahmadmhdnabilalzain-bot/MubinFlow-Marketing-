@@ -1,0 +1,127 @@
+{
+ "note": [
+  "The generation loop (LEDGER 4ty): every generation, of any kind,",
+  "runs five steps in tools/lib/gen-loop.mjs `generate(job)`: pool,",
+  "draft on Sonnet, review on Opus, adjust on Sonnet, final.",
+  "'reviewHold.held' is the one switch of 4ts: while true, step 3 is",
+  "held and nothing becomes final. The lead flips it, and only on the",
+  "owner's word. 'routes' lists every file that makes a generation",
+  "call; a scan test fails on one that is not listed."
+ ],
+ "version": 1,
+ "models": {
+  "draft": "claude-sonnet-5-5",
+  "review": "claude-opus-5-5"
+ },
+ "reviewHold": {
+  "held": true,
+  "rule": "4ts",
+  "flippedBy": "the lead, on the owner's word",
+  "since": "2026-12-20"
+ },
+ "kinds": [
+  "text", "picture", "film", "voice", "sound", "3d", "website", "logo",
+  "social", "seo", "campaign"
+ ],
+ "mediaKinds": [
+  "picture", "film", "voice", "sound", "3d"
+ ],
+ "stubPool": {
+  "support": [
+   {
+    "id": "bar",
+    "files": [
+     "docs/standards/quality-bar.md"
+    ]
+   }
+  ],
+  "logo": [
+   {
+    "id": "bans",
+    "files": [
+     "docs/standards/logo-bans.md"
+    ]
+   }
+  ],
+  "website": [
+   {
+    "id": "bar",
+    "files": [
+     "docs/standards/quality-bar.md"
+    ]
+   }
+  ],
+  "social": [
+   {
+    "id": "bar",
+    "files": [
+     "docs/standards/quality-bar.md"
+    ]
+   }
+  ],
+  "seo": [
+   {
+    "id": "bans",
+    "files": [
+     "docs/standards/seo-geo-bans.md"
+    ]
+   }
+  ],
+  "campaign": [
+   {
+    "id": "bar",
+    "files": [
+     "docs/standards/quality-bar.md"
+    ]
+   }
+  ],
+  "media": [
+   {
+    "id": "bar",
+    "files": [
+     "docs/standards/quality-bar.md"
+    ]
+   }
+  ],
+  "default": [
+   {
+    "id": "bar",
+    "files": [
+     "docs/standards/quality-bar.md"
+    ]
+   }
+  ]
+ },
+ "workServices": {
+  "reply": "support",
+  "logo-making": "logo",
+  "picture-making": "social",
+  "social-post": "social",
+  "website-copy": "website",
+  "caption": "social"
+ },
+ "stubNote": [
+  "Stand-in for W-POOL's segments (LEDGER 4tt-4tx); retired",
+  "when tools/lib/knowledge-pool.mjs lands."
+ ],
+ "sessionPassThrough": [
+  "^review-decision", "^council-record", "^qa-report", "^assessment-",
+  "^disclosure-record", "^request-routing", "log$", "^usage-report", "judg",
+  "score", "rank", "floor", "pair", "verdict", "picture-fit", "read-back",
+  "approval", "gate", "review"
+ ],
+ "sessionPassThroughNote": [
+  "Joined with | into one pattern, tested on the step."
+ ],
+ "sessionReadTools": [
+  "^(read|glob|grep|knowledge_search)$",
+  "_(read|list|get|search|survey|look|speed|check|capture|math)$"
+ ],
+ "sessionReadToolsNote": [
+  "Tools that only read go to the host while a run is",
+  "recorded; every other tool is held until the final."
+ ],
+ "sessionPassThroughKinds": [
+  "sign-off"
+ ]
+}

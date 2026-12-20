@@ -23,6 +23,7 @@ import { geminiRefusal } from "./gemini-role.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
+import { heldReason } from "./usage-vendors.mjs";
 import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
 } from "./model-door.mjs";
@@ -64,7 +65,8 @@ export function usageContext() {
   const e = process.env;
   return { job: e.MF_USAGE_JOB, step: e.MF_USAGE_STEP,
     role: e.MF_USAGE_ROLE, root: e.MF_JOBS_ROOT,
-    order: e.MF_USAGE_ORDER, ...defined(store.getStore()) };
+    service: e.MF_USAGE_SERVICE, order: e.MF_USAGE_ORDER,
+    ...defined(store.getStore()) };
 }
 
 /** The job folder of a job number under a jobs root, or null. */
@@ -140,9 +142,17 @@ export function readOrderId(dir) {
   return typeof id === "string" && ORDER_ID.test(id) ? id : null;
 }
 
+/** The service(s) a job folder's order names, or undefined (4tz). */
+export function readService(dir) {
+  const f = path.join(dir, ORDER_FILE);
+  if (!fs.existsSync(f)) return undefined;
+  const o = JSON.parse(fs.readFileSync(f, "utf8"));
+  return o.services ?? o.service;
+}
+
 /** Records the job's order. A job belongs to one order: a second,
  * different id is refused. */
-export function writeOrderId(dir, orderId) {
+export function writeOrderId(dir, orderId, service) {
   if (!ORDER_ID.test(orderId ?? "")) fail(`"${orderId}" is not an `
     + "order id (lower-case letters, digits and hyphens)");
   const have = readOrderId(dir);
@@ -150,7 +160,7 @@ export function writeOrderId(dir, orderId) {
     + `order ${have}; it cannot also belong to ${orderId}`);
   fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
   fs.writeFileSync(path.join(dir, ORDER_FILE),
-    `${JSON.stringify({ orderId })}\n`);
+    `${JSON.stringify({ orderId, ...(service ? { service } : {}) })}\n`);
 }
 
 function fail(msg) {
@@ -287,9 +297,13 @@ function toLine(c, r, e, o) {
  * carries, or a refusal that is logged and thrown. */
 function doorOf(c, dir) {
   try {
-    return assemble(c.role, undefined, { jobsRoot: c.root,
+    const k = assemble(c.role, undefined, { jobsRoot: c.root,
+      service: c.services ?? c.service ?? readService(dir),
       order: c.order ?? readOrderId(dir) ?? undefined,
       preBrief: c.preBrief });
+    if (!k.pool?.segments?.length) throw new DoorRefusal("the call has "
+      + "no pool record");
+    return k;
   } catch (err) {
     if (err instanceof DoorRefusal) {
       fs.appendFileSync(path.join(dir, "door-refusals.jsonl"),
@@ -390,6 +404,8 @@ export async function gatedFetch(url, init = {}) {
     : "GET");
   const r = readRequest(href, method, bodyOf(init));
   if (!r) return fetch(url, init);
+  const held = heldReason(r);
+  if (held) fail(held);
   const c = usageContext();
   const why = r.method !== "POST" ? null : geminiRefusal({ role: c.role,
     provider: r.provider, model: modelOf(r), body: bodyOf(init),

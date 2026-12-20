@@ -118,8 +118,9 @@ export async function barJudge(input, d = {}) {
   });
   const { withUsage } = await import('./usage.mjs');
   const r = await withUsage({ job: input.job, step: 'bar-judge',
-    role: 'creative-director' }, () => ask({ model, system: JUDGE_SYSTEM,
-    task }));
+    service: input.service ?? 'website',
+    role: 'creative-director' }, () => ask({ model,
+    system: JUDGE_SYSTEM, task }));
   if (r.model && r.model !== model) {
     throw new Error(`the judge seat is ${model}; answered by ${r.model}`);
   }

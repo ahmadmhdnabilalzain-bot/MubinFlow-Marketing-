@@ -19,3 +19,26 @@ function hasWebGL(win) {
     return false;
   }
 }
+
+// Pixel ratio: device ratio capped at 2, and at 1.5 below the full tier.
+export function dprFor(tier, win = window) {
+  const dpr = Math.min(win.devicePixelRatio, 2);
+  return tier === 'full' ? dpr : Math.min(dpr, 1.5);
+}
+
+// Calls onChange(false) while the element is off screen or the tab is
+// hidden, and onChange(true) when it is back: frames nobody sees are
+// never drawn (WebGL budget, 4sh 67).
+export function watchVisible(el, onChange) {
+  let seen = true;
+  let shown = !document.hidden;
+  const emit = () => onChange(seen && shown);
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    emit();
+  }).observe(el);
+  document.addEventListener('visibilitychange', () => {
+    shown = !document.hidden;
+    emit();
+  });
+}

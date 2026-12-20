@@ -79,11 +79,9 @@ it fluent and relevant [judgment].
 
 ## Quality gate
 
-- Two blind reads (the gulf-reader and Claude Opus) take each Arabic item
-  without the
-  English and rate it natural, correct and on voice; each dialect word is
-  attested (the gulf-reader's attested-usage check
-  (`../../gulf-reader/frameworks/attested-usage.md`)).
+- Each Arabic item goes through the Arabic gate (4me) without the
+  English, with the Claude Opus second check (4mn): natural, correct
+  and on voice; a dialect word only when the client asked (4rh).
 - Numbers, names, prices and dates match across versions.
 
 ## Failure modes

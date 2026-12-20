@@ -40,6 +40,7 @@ const ask = (usd?: number) => ({ phase: "review" as const, system: "s",
   ...(usd === undefined ? {} : { maxCostUsd: usd }) });
 const seat = (m: MarketingCouncilMember) => marketingMeteredSeat(m, {
   job: "INT-floor-seat", step: "floor-check", role: "web-developer",
+  service: "website",
   estimateUsd: 0.5 });
 
 describe("the metered checker seat", () => {

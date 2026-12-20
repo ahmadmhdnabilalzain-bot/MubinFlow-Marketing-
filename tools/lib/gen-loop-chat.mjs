@@ -1,0 +1,102 @@
+// The client's chat on the loop (LEDGER 4ty, ruling of the lead): the
+// client's Q&A must not stop, so a chat reply is not held. A seat's
+// session is wrapped by `chatSession`:
+//   1 pool    the services' segments ride in the first message
+//   2 draft   Sonnet answers, live, as it always did
+//   3 review  Opus reviews the answer: wired, OFF while the owner's hold
+//             (4ua, config reviewHold) stands; on when it lifts
+//   4 adjust  a second run, told the adjustments, when the review gave any
+//   5 final   the answer said to the client
+// `o.gate(text)` is the owner-terms gate (FIX-ROLE): its faults send
+// the answer back once, whatever the hold says. Each reply files a loop
+// record through `o.onRecord`, and rides on the end as `loop`.
+import { loopConfig, reviewHeld } from "./gen-loop-config.mjs";
+import { openPool } from "./gen-loop-pool.mjs";
+import { parseReview, jsonOf, sha } from "./gen-loop-record.mjs";
+import { usageContext, withUsage } from "./usage.mjs";
+
+const carried = (segs) => segs.map((s) => `## segment ${s.id}\n${s.text}`)
+  .join("\n\n");
+const FORM = "Review this reply to a client against the segments. Answer "
+  + 'one JSON object {"adjustments":[{"what","where","rule"}],"checked":'
+  + '[{"segment","reason"}]}. An empty list needs a reason per segment.';
+const NOTE = "\n\nAdjust your reply as told, say it again whole, and end "
+  + "with a fenced block ```outcomes holding {\"outcomes\":[{\"index\","
+  + '"status":"applied|refused","reason"}]}.';
+const OUT = /```outcomes\s*([\s\S]*?)```/;
+
+/** One run with its messages held back; tools run as they are. */
+async function held(inner, r, first, model) {
+  const messages = [];
+  const end = await inner.run({ ...r, first, model, emit: (e) => {
+    if (e.kind === "message") messages.push(e.text); else r.emit(e);
+  } });
+  if (end.reason !== "finished") throw new Error(`the reply run ended: `
+    + `${end.reason}${end.error ? ` (${end.error})` : ""}`);
+  return { end, messages, said: messages.at(-1) ?? "" };
+}
+
+async function review(o, pool, models, ctx, said, cost) {
+  const ask = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
+  const a = await withUsage({ ...ctx, step: `${ctx.step}-review` }, () =>
+    ask({ model: models.review, system: FORM, step: "review",
+      task: `${carried(pool.segments)}\n\n--- reply ---\n${said}` }));
+  cost.usd += a.costUsd ?? 0;
+  return parseReview(a.text, pool.segments);
+}
+
+async function chat(inner, r, o) {
+  const cfg = o.config ?? loopConfig();
+  const ctx = { ...usageContext() };
+  const services = o.services ?? ctx.services ?? ["support"];
+  const pool = openPool({ id: ctx.job ?? "chat", services }, undefined, cfg);
+  const first = `${carried(pool.segments)}\n\n${r.first}`;
+  const cost = { micros: 0, usd: 0 };
+  const rec = { version: 1, job: `${ctx.job ?? "chat"}:${ctx.step ?? ""}`,
+    kind: "chat", service: services.join(","), pool: { segments:
+      pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
+    draftModel: cfg.models.draft, reviewModel: cfg.models.review,
+    adjustments: [], status: "chat-draft" };
+  const live = reviewHeld(cfg) && !o.gate;
+  let t = live ? null : await held(inner, r, first, cfg.models.draft);
+  if (live) {
+    const end = await inner.run({ ...r, first, model: cfg.models.draft });
+    rec.note = "review off while the owner's hold stands (4ua)";
+    o.onRecord?.(rec);
+    return { ...end, loop: rec };
+  }
+  cost.micros += t.end.costMicros;
+  const faults = o.gate?.(t.said) ?? [];
+  let adj = faults.map((f) => ({ what: f, where: "reply",
+    rule: "owner-terms gate" }));
+  if (!reviewHeld(cfg) && adj.length === 0) {
+    adj = (await review(o, pool, cfg.models, ctx, t.said, cost))
+      .adjustments;
+  }
+  if (adj.length > 0) {
+    t = await held(inner, r, `${first}\n\n--- your reply ---\n${t.said}\n\n`
+      + `--- adjustments ---\n${JSON.stringify(adj)}${NOTE}`,
+    cfg.models.draft);
+    const m = OUT.exec(t.said);
+    t.said = t.said.replace(OUT, "").trimEnd();
+    t.messages = [...t.messages.slice(0, -1), t.said];
+    const outs = m ? jsonOf(m[1], "the outcomes").outcomes : [];
+    rec.adjustments = adj.map((a, i) => ({ ...a, outcome:
+      outs[i]?.status ?? "applied", reason: outs[i]?.reason ?? "" }));
+    cost.micros += t.end.costMicros;
+    if (o.gate?.(t.said)?.length) return { ...t.end, reason: "error",
+      error: "the owner-terms gate refused the reply again", loop: rec };
+  }
+  rec.status = reviewHeld(cfg) ? "chat-draft" : "final";
+  rec.finalHash = sha(t.said);
+  for (const m of t.messages) r.emit({ kind: "message", text: m });
+  o.onRecord?.(rec);
+  return { ...t.end, costMicros: cost.micros + Math.round(cost.usd * 1e6),
+    loop: rec };
+}
+
+/** `inner`, with each chat reply on the loop. `o`: { services, config,
+ * ask, gate, onRecord }. */
+export function chatSession(inner, o = {}) {
+  return { run: (r) => chat(inner, r, o) };
+}

@@ -4,6 +4,7 @@
 // differ in mark family, idea, palette and type, and a second set must
 // share no mark with the first. Code holds no route of its own (4le):
 // it only checks what the agent wrote and draws it.
+import './logo-tsx.mjs';
 import { LIB } from './logo-lib.mjs';
 import { readFileSync } from 'node:fs';
 import { overlap } from './concept-breadth.mjs';

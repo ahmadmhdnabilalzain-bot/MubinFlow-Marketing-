@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { MarketingContentKind } from "@payroll/contract";
 import { buildPage } from "../src/page";
 import { drive } from "../src/driver";
 import { openPilot } from "../src/host";
@@ -49,6 +50,11 @@ function fileOf(extra: Partial<Decisions> = {}): Decisions {
         artifact: "client-brief", version: 1 }],
     ...extra } as Decisions;
 }
+
+/** The owner's price of a piece, for this test only (4ml; the product
+ * sets none while prices wait, 4ro): AED 40 of every kind. */
+const PRICES = Object.fromEntries(MarketingContentKind.options.map(
+  (k) => [k, 4_000]));
 
 describe("a client with no budget yet", () => {
   it("goes to the recommendation and stops for the client's choice",
@@ -124,7 +130,7 @@ describe("a client with no budget yet", () => {
     expect(sc.record.inScope).toEqual(["always"]);
     expect(sc.record.out.every((x: any) => x.reason
       === "No budget is entered yet."
-      || /does not offer|agency's own/.test(x.reason))).toBe(true);
+      || /does not offer|agency's own|did not buy/.test(x.reason))).toBe(true);
     const pr: any = await st.get(CLIENT, "profile", CLIENT);
     expect(JSON.stringify(pr.record)).not.toMatch(/sample/i);
     const conn = await st.list(CLIENT, "connection");
@@ -155,6 +161,7 @@ describe("a client with no budget yet", () => {
     async () => {
       const folder = tempRun();
       const o = await openPilot({ folder, root: ROOT, parallel: 12,
+        ownerPriceFils: PRICES,
         session: scripted([], { excess: 50 }) });
       if (!o.ok) throw new Error(o.message);
       const s = await drive(o.pilot, fileOf());

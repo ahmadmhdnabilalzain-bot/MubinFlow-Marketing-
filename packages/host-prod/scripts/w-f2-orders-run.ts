@@ -22,6 +22,7 @@ import {
   buildHost, filesIn, loadTools, parseConfig, recordVerifiedPayment,
   runnerSteps, runnerTick,
 } from "../src";
+import { hostRights } from "../../../apps/web/src/server/asset-rights";
 import { deliverSiteZip } from "../../../apps/web/src/server/zip-deliver";
 
 const OUT = path.resolve(import.meta.dirname,
@@ -93,12 +94,17 @@ async function main() {
     async () => { calls.push(`maker:${step}`); return { records: [] }; } });
   const sent: string[] = [];
   const builds = path.join(dir, "builds");
-  writeBuild({ root: builds, name: JOB.toLowerCase() }, [{ path: "/index.html",
-    bytes: new TextEncoder().encode("<html>hello</html>") }] as never);
+  const enc = (x: string) => new TextEncoder().encode(x);
+  // one asset, recorded by `ready` (made through fal): the delivery
+  // reads its licence line from that record (WU-6)
+  writeBuild({ root: builds, name: JOB.toLowerCase() }, [
+    { path: "/index.html", bytes: enc("<html>hello</html>") },
+    { path: "/assets/logo.svg", bytes: enc("<svg/>") }] as never);
   const wiring = { port, env: {}, builds,
     order: { files: filesIn(dir), tools, flow, makers },
     deliver: async (i: Parameters<typeof deliverSiteZip>[1]) => {
-      const d = await deliverSiteZip({ ports: { store: s } } as never, i);
+      const d = await deliverSiteZip({ ports: { store: s } } as never,
+        { ...i, rights: hostRights() });
       if (d.ok) sent.push(`zip ${i.name} (${i.files.length} file)`);
       else say(`delivery refused: ${d.message}`);
       return d;

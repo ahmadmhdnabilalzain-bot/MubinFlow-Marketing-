@@ -2,6 +2,7 @@
 // (the brand kit's own legibility and palette gates decide). Writes
 // tools/lib/logo-kit-marks.json; `--check` fails when it is stale.
 //   node --import tsx tools/logo-kit-marks.mjs [--check]
+import './lib/logo-tsx.mjs';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { LIB } from './lib/logo-lib.mjs';

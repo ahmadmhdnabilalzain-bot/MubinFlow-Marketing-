@@ -191,7 +191,7 @@ Read the scroll position once, damp it, and give the same number to the
 camera, the shaders and the DOM. Built and run: after a jump to the
 bottom the value settled at 1 and drove the object's rotation. This is
 the open equivalent of a scrubbed timeline [S714] and works with the
-native scroll or with Lenis' own loop [S707].
+native scroll [S707].
 
 ```js
 export function scrollValue(read, k = 0.08) {
@@ -209,8 +209,8 @@ export function scrollValue(read, k = 0.08) {
 
 - **Default**: `k` of 0.08 at 60 frames a second feels like a one-second
   catch-up. Scale `k` by the frame time on 120 Hz screens. [judgment]
-- **Trap**: two smoothers (Lenis and this) stacked; the page lags. Use
-  one: with Lenis, set `k` to 1.
+- **Trap**: two smoothers stacked; the page lags. Use one damped
+  value, on the number the scene reads.
 
 ## Right to left and Arabic
 

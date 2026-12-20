@@ -55,7 +55,8 @@ export async function conceptSay(k: HostKit, seat: Seat, client: string,
   const chat = marketingConceptChat({ ports: k.ports,
     agent: await agentOf() });
   // the call names its job, step and role: the door (4sk) needs them
-  return withUsage({ job, step: "concept-chat", role: "account-manager" },
+  return withUsage({ job, step: "concept-chat", role: "account-manager",
+    service: "website" },
     () => chat.reply(client, job, words, { kind: "client",
       id: seat.signer.userId }, { ...shownIn(body),
       ...(lockedTo ? { lockedTo } : {}) }));

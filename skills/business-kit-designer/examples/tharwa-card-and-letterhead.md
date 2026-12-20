@@ -38,7 +38,7 @@ get a card.
 
 ```
 - Legal name EN: Tharwa Advisory | licence.pdf | confirmed
-- Legal name AR: ثروة للاستشارات [AU pending] | licence.pdf | confirmed
+- Legal name AR: ثروة للاستشارات | licence.pdf | confirmed
   (gloss: Tharwa for Advisory)
 - Licence line: FZ-FAKE-0001, free-zone authority as stated | to confirm
 - TRN: not shown | client chose not to print it
@@ -92,7 +92,7 @@ client's lawyer's text, placed only after it was supplied.
 We laid out what you gave us. You are responsible for what it says and
 for what your licence allows. Printing, ordering a stamp and sending are
 yours. The licence line is blank until you confirm it from your licence.
-`[AU pending]` on the Arabic until the attested-usage sheet is attached.
+Arabic goes through the Arabic gate (4me).
 
 ## Checks run
 

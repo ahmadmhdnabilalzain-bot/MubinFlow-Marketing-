@@ -147,9 +147,9 @@ amended.
   Move: ask for two examples liked and one disliked; list the
   attributes; propose one change.
 - **Silence:** no note after a long meeting. Move: ask the decision
-  question again in writing with a date. On a preview the client's
-  window is 48 hours; after it, silence is approval and the piece goes
-  out as it stands (4ft).
+  question again in writing with a date. 48 hours of silence approves
+  a social piece (4ry); a website or a logo is never approved by
+  silence (4rm), and reminders go every 24 hours (4rg).
 
 ## Protect the idea in three places
 
@@ -162,11 +162,13 @@ defends nothing. [judgment]
 
 ## Control the number of rounds
 
-- State at the start: two rounds on clear, workable notes; a third round is
-  refused plainly; the picked concept is locked 5 minutes after the pick, so no
-  new direction follows it (4rn). New pages and extra languages are inside the
-  order; another service gets the link to its own chat (4rk); a fact correction
-  never uses a round (4rl).
+- State at the start: a website and a logo have two rounds on clear, workable
+  notes (4qr; a logo shows five routes and a swap is a round); a social piece
+  has one free change (4ry); a further round is refused plainly; the picked
+  concept is locked 5 minutes after the pick, so no new direction follows it
+  (4rn). New pages and extra languages are inside the order; another service
+  gets the link to its own chat (4rk); a fact correction never uses a round
+  (4rl).
 - Each round has one consolidated note and a date; a note after the
   date waits for the next round.
 - A change of direction after the pick is refused: the pick is locked (4rk).

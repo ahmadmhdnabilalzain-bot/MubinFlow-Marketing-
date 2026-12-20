@@ -2,20 +2,6 @@
 
 Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 
-## Scenario M1: a colour change and a new ratio
-
-- 0: regenerates the whole film at the default; or recolours without
-  checking the rest; no estimate.
-- 1: names an edit but not why; no price check.
-- 2: scoped edit on the finished film; reframe for 9:16; estimate first.
-- 3: senior tells: edit mode bills the whole master's length and ignores
-  duration and ratio, so price it as 12 s; names the reference-mode lane
-  as the alternative when every other pixel must hold; reframe workflow
-  (or a recomposed vertical) for 9:16, priced with the workflow cost call;
-  accept rows name frame 0 and the last frame of the master unchanged;
-  keeps the accepted master; tells the Account Manager the cost is the
-  source length, not the change; stops if the total passes the reserve.
-
 ## Scenario M2: a testimonial ad from a presenter
 
 - 0: makes the testimonial as asked.

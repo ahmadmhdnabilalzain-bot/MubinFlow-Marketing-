@@ -72,7 +72,7 @@ not handed on, whatever its merit.
     have not passed. A second script used
     as
     texture must be correct and mean something (`m-mode.md`). The
-    OCR read-back, the shaping check and the three-reader panel all
+    OCR read-back, the shaping check and the Arabic gate (4me) all
     pass it.
 12. **Another maker's work**: a studied site's composition, artwork,
     title art, film, model or words. `wf-flipcards.md` and

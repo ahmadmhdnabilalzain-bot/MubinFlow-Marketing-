@@ -72,10 +72,11 @@ test('4qa: an amended status change moves the mark requirement', () => {
   assert.match(problems(now), /MubinFlow Marketing is not live in the/);
 });
 
-test('4qa: the family file keeps the signed names and states', () => {
+test('4sv, 4sx: the family file has the product names and states', () => {
   const p = family().products;
   assert.deepEqual(p.slice(0, 2).map((x) => [x.name, x.state]),
-    [[INS, 'live'], [MKT, 'next']]);
+    [['MubinFlow - Insurance Brokers', 'live'],
+      ['MubinFlow - Marketing', 'live']]);
   assert.deepEqual(p.slice(2).map((x) => x.state),
     Array(6).fill('coming'));
   assert.equal(p[2].name, 'MubinFlow - Projects Management');

@@ -5,7 +5,7 @@ Verified: 2026-12-14
 ## When to use
 
 Use it between the concept one-liners and the vector build, to turn
-8 to 12 ideas into three routes without losing the odd one. It
+8 to 12 ideas into five routes without losing the odd one. It
 follows the double diamond: first diverge, then converge, twice
 [S8218]. The agent cannot hold a pencil; the same method runs as
 described below with the vector kit as the page, or with a person's
@@ -32,8 +32,8 @@ pass. Two rounds: round one is quantity, round two is quality.
 5. Round two: for 6 to 9 survivors draw 3 variations each, then the
    Arabic and Latin names together
    ([bilingual lockups](../../frameworks/arabic-latin-pairing.md)).
-6. Pick three by [judging a mark](../../frameworks/judging-a-mark.md);
-   show two.
+6. Pick five by [judging a mark](../../frameworks/judging-a-mark.md);
+   show all five.
 
 ## Run here (14 Dec 2026)
 
@@ -69,9 +69,8 @@ which hides what fails small.
 - Scanned sketches into vector: fits when a person drew them; trace
   by hand, never by auto-trace for a final mark
   (the pack rule on traced bitmaps).
-- Generated pictures as stimulus: allowed to see a spread of ideas
-  only, never as the mark (AI marks are never the mark); they
-  give the same default picture, so they do not replace round one.
+- Generated pictures as stimulus: never. No image model touches a
+  logo, not even as sketch input (4r, 4k, 4qg).
 
 ## Worked example (invented)
 
@@ -79,5 +78,5 @@ Brief: Mirsaal, a courier start-up in Abu Dhabi. 40 thumbnails in 55
 minutes; label spread: 12 icon (arrow, box), 15 index (speed
 lines, a trail), 13 symbol (letter forms). Squint at 32 px kept 9.
 Pair test merged 4 pairs, leaving 5; round two drew 3 variations of
-each. Three routes chosen, two shown: a trail ending in the Arabic
-letter م, and a wordmark with a drawn tail. Source S8218.
+each. Five routes chosen and shown, among them a trail ending in the
+Arabic letter م and a wordmark with a drawn tail. Source S8218.

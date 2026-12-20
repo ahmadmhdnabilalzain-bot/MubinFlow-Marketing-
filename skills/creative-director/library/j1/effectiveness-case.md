@@ -110,8 +110,7 @@ rival stock-out may account for part of the gain."
 ## What the sources add, read 14 Dec 2026
 
 - Effie judging runs in three rounds, weights results highest and can
-  award no winner in a category [S71]; the IPA Effectiveness Awards
-  are the long-run effectiveness yardstick [S75][S7719].
+  award no winner in a category [S71].
 - Creative was 47 per cent of sales lift in a Nielsen reading of about
   500 campaigns [S41][S13]; state which part of a result the creative
   caused, not the whole.

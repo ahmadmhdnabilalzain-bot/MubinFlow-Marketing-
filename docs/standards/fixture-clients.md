@@ -25,7 +25,7 @@ margin as the contribution margin and say so. Invent no other cost.
   cent of those buy a treatment.
 - Goal: from 55 to 95 new-patient consultations a month within six
   months, at no more than AED 260 per booked consultation.
-- Budget: AED 25,000 a month in media, plus the agency retainer.
+- Budget: AED 25,000 a month in media.
 - Today: Instagram 8,100 followers, posting twice a week; Google
   Business Profile rated 4.3 from 212 reviews; WordPress site
   (`sahaab.example`), English only, slow on mobile; bookings by phone

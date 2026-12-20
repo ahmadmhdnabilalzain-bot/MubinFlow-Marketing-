@@ -8,6 +8,9 @@ import { pgRecords } from "./kv";
 import { filesIn, loadTools } from "./runner-orders";
 import { searchWiring, type Ask } from "./search-doors";
 import type { RunnerWiring } from "./runner-steps";
+import { logoWiring } from "./logo-wiring";
+import { httpsMailTransport } from "./mail-transport";
+import { reportMail } from "./runner-mail";
 
 type Env = Record<string, string | undefined>;
 
@@ -119,9 +122,21 @@ export async function askOf(env: Env): Promise<Ask | null> {
   if (u.readCap(dir) === null) {
     u.writeCap(dir, Number(env.MARKETING_SEARCH_CAP_USD ?? "1"));
   }
-  return ({ role, system, task }) => u.withUsage({ job, step: role, role,
-    root }, async () => (await c.claudeAsk({ model: "claude-sonnet-5-5", system,
-    task })).text) as Promise<string>;
+  const g = await import(pathToFileURL(path.join(REPO,
+    "tools/lib/gen-loop-ports.mjs")).href) as { generateWith: (j: unknown,
+    a: (c: Record<string, unknown>) => Promise<unknown>) =>
+    Promise<{ held: boolean; content: string }> };
+  // a seat's text is a generation (LEDGER 4ty): the five-step loop; held
+  // (4ts) it stops at the draft and throws, so nothing is final
+  return async ({ role, system, task }) => {
+    const r = await g.generateWith({ id: `${job}:${role}`, kind: "text",
+      service: "seo", task: `${system}\n\n${task}` }, (q) =>
+      u.withUsage({ job, step: `${role}-${q.step}`, role, root }, () =>
+        c.claudeAsk({ ...q, model: q.model as string,
+          system: q.system as string, task: q.task as string })));
+    if (r.held) throw new Error("review held (4ts): the draft is not final");
+    return r.content;
+  };
 }
 
 /** The search orders of a client not yet whole, each with the moment
@@ -145,6 +160,21 @@ function openSearch(h: ProdHost) {
   };
 }
 
+/** Names in the host's report what the environment leaves out: the
+ * order folder (no website order ticks without it) and the mail
+ * provider (nothing is mailed, the rows stay queued). */
+async function sayWhat(h: ProdHost, env: Env, tools: unknown,
+  mail: RunnerWiring["mail"]): Promise<void> {
+  const dir = env.MARKETING_ORDERS_DIR;
+  if (!dir) h.setPart("runner:orders", "not-connected", "MARKETING_ORDERS_DIR "
+    + "is not set: no website order ticks, and no reminder or close runs");
+  else if (!tools) h.setPart("runner:orders", "not-connected",
+    "MARKETING_ORDERS_DIR is set but the flow tools did not load: no "
+    + "website order ticks");
+  else h.setPart("runner:orders", "on", "MARKETING_ORDERS_DIR is set");
+  await reportMail(h, mail?.transport ?? null, mail?.why ?? "");
+}
+
 export async function wiringOf(h: ProdHost, env: Env = process.env):
 Promise<RunnerWiring> {
   const orders = await ordersOf(h, env).catch(() => undefined);
@@ -157,7 +187,12 @@ Promise<RunnerWiring> {
     .catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
     out: env.MARKETING_SEARCH_OUT! }), open: openSearch(h) } : undefined;
-  return { env, ...(search ? { search } : {}),
+  const mail = httpsMailTransport(env);
+  await sayWhat(h, env, tools, mail);
+  const self: { w?: RunnerWiring } = {};
+  const logo = logoWiring(h, () => self.w!, "runner");
+  const wired: RunnerWiring = { env, mail, ...(search ? { search } : {}),
+    logo: logo.machine, jobs: logo.jobs,
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
       tools } } : {}),
     ...(deliver ? { deliver } : {}),
@@ -168,4 +203,6 @@ Promise<RunnerWiring> {
     ...(env.MARKETING_BASE_PATH !== undefined ? { base:
       env.MARKETING_BASE_PATH.replace(/\/+$/, "") } : {}),
     ...(orders ? { orders: withSupportLink(orders, env) } : {}) };
+  self.w = wired;
+  return wired;
 }

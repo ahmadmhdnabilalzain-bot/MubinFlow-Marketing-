@@ -53,9 +53,6 @@ limits change; read the live page before relying on a limit.
   PNG sequence then gifski for GIF; command-line render with aerender
   [judgment].
 - Express: quick resizes and templates for non-designers [judgment].
-- Firefly: text-to-image through an async API with custom models,
-  composites and upscaling; the response returns a seed per image
-  [S51]; generative fill and expand in the apps.
 - Pitfall: Photoshop smart-object and live-font files need the client
   to have licences to edit; PDFs and images do not [S26].
 
@@ -83,20 +80,10 @@ limits change; read the live page before relying on a limit.
 
 ## AI image models
 
-- OpenAI image API: current model names change; sizes: recommended
-  1024 x 1024, 1536 x 1024, 1024 x 1536, custom sizes in multiples of
-  16 within stated limits; png, jpeg, webp output; transparent
-  background with png or webp; reference images via edits; no seed
-  parameter on its page [S58].
-- Gemini image API: 1K, 2K, 4K output (4K only when the client's brief
-  asks for it in writing), up to 14 reference images, and a SynthID
-  watermark on outputs [S59].
-- Stability Ultra: seed, nine aspect ratios, image-to-image, 150
-  requests per 10 seconds [S60].
-- Firefly: see Adobe. Seed returned in output; custom models help
-  consistency [S51].
-- Midjourney: no first-party API confirmed for this pack
-  [unverified].
+- Pictures: Nano Banana 3 through fal only (4ud, 4pc, 4qi): up to 14
+  reference images and a SynthID watermark on outputs [S59]; 1K, 2K or
+  4K output (4K only when the client's brief asks for it in writing).
+  No other picture maker is used or taught here.
 - Pitfalls: model names and limits change monthly; record the model
   and date per asset. Text rendering and brand consistency remain weak
   across tools [S58].
@@ -277,8 +264,8 @@ decision: each gives a measurement or a draft that you look at.
   web design tool.
 - Animated banner or lower third: After Effects with a template
   for editors (see [After Effects](library/d39/after-effects-depth.md)).
-- Concept or texture image: a generator, with its terms read (see
-  [Midjourney](library/d39/midjourney-depth.md)). Not for logos.
+- Concept or texture image: Nano Banana 3 through fal (see
+  [AI images](playbooks/ai-images.md)). Not for logos.
 - A program must drive the tool: pick one with a documented API and
   read its rate limits today. Not a tool with no API.
 - Free route: see the free-tool playbook.

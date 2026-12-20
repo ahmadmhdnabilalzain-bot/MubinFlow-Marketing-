@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // Mockup beat (LEDGER 4oa, 4nt): each of our mockups is drawn beside
 // the rival's render of the same kind of piece and judged blind by the
 // floor judge's seat (Claude, org/runtime.json, metered). Only pages

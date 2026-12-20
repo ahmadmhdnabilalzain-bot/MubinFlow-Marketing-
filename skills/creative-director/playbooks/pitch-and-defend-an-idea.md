@@ -110,59 +110,44 @@ fix that breaks the idea. Do not defend; diagnose.
    is negotiable. [judgment]
 6. **Record the outcome** in `review-decision`.
 
-## Present AI-made work honestly
+## Present smart-made work honestly
 
-- Say at the start which parts are AI-made and which tools made them;
+- Say at the start which parts are smart-made and which tools made them;
   never let the client discover it. Done when the first slide says so
   in a line.
 - Show the human decisions: who chose, who edited, who checked rights.
-- Never present AI work as a finished production: label it as a
+- Never present smart work as a finished production: label it as a
   concept frame or animatic until it passes the review and the rights
-  check ([AI assets](../frameworks/ai-asset-direction.md),
+  check ([smart assets](../frameworks/ai-asset-direction.md),
   [honest picture](../frameworks/honest-picture.md)).
-- Say what the final will cost if made for real, and what the AI
+- Say what the final will cost if made for real, and what the smart
   version cannot show (real product, real person, real result).
-- Name the risk: a client who loves an AI frame that cannot be
+- Name the risk: a client who loves an smart frame that cannot be
   produced to that quality is a worse problem than a rough sketch.
 - Disclosure rules for published work: `ai-generated-content.md` in
   [compliance](../../compliance/SKILL.md).
 
-## Pricing creative
+## Scope, not price
 
-A creative director states the price of an idea the way a senior does:
-as a range tied to scope and to what the client gets to keep.
+Pricing is parked (4qq, 4qy): a proposal states no price, fee, quote
+or rate card, and no discount is offered.
 
-1. **Separate fee from production.** Fee: the thinking, the direction,
-   rounds of review. Production: shoot, talent, music, editing, media
-   assets. Production lines enter the cost sheet; the price is the
-   the owner's fixed price with no separate margin and no discount (4ml). Done
-   when the proposal shows both
-   ([production budgets](../frameworks/production-budgets.md)).
-2. **Price by scope, not by hour alone.** Build the estimate from the
-   steps (brief, routes, development, kit, review rounds), with hours
-   for control, and state the rounds included. Two rounds with clear feedback
-   are included; a third is refused plainly, and a new direction after the pick
-   is refused because the pick is locked after 5 minutes (4qr, 4rk, 4rn)
-   (`request-routing`). Done when the rounds are
-   in the proposal.
-3. **Price the rights.** Usage, territory, term, platforms and
-   exclusivity are priced lines; buyouts cost more than licences.
-4. **Price the kit and the variants** as a system: the first build is
-   the cost; each added variant is a small marginal cost
-   ([campaign systems](../frameworks/campaign-systems.md)).
-5. **State what is not in the price:** media, the client's own approvals
+1. **State the scope.** The steps (brief, routes, development, kit,
+   review rounds) and what the client gets to keep. Done when the
+   scope is in the proposal.
+2. **State the rounds included.** A website and a logo have two rounds (4qr);
+   a logo is shown as five routes and a swap to another route counts as a
+   round; a social piece has one free change (4ry). A further round is refused
+   plainly, and a new direction after the pick is refused because the pick is
+   locked after 5 minutes (4rk, 4rn) (`request-routing`). A correction of the
+   client's own facts is free and never a round (4rl).
+3. **State what is not in scope:** media, the client's own approvals
    delay, translation of a final script in a new language.
-6. **Give options, not a discount.** When the client says too much,
-   remove scope (fewer placements, one route, no kit) rather than cut
-   the rate. A discount on the same scope signals the first price was
-   padded. [judgment]
-7. **Show the cost of the wrong idea:** media spent on a weak creative
-   costs more than the fee for a good one. Use the client's own media
-   budget as the comparison. Done when the comparison is one line.
-
-No market rate card is quoted here: rates vary by agency, seniority and
-scope, and no sourced benchmark was found. Use the agency's own rate
-card and the production quotes. [judgment]
+4. **Give options, not a discount.** When the client says it is too
+   much, remove scope (fewer placements, one route, no kit). [judgment]
+5. **Show the cost of the wrong idea:** media spent on a weak creative
+   costs more than a good one. Use the client's own media budget as the
+   comparison. Done when the comparison is one line.
 
 ## Quality gate
 
@@ -208,10 +193,9 @@ and what it costs") is untouched.
   the pitch. Big-idea pitch: fits a signed brief with a platform idea.
 - Defend against a weak note: fits a note that attacks the idea; turn
   the solution into a problem first.
-- Present AI-made work honestly: fits all AI work; disclose and show
+- Present smart-made work honestly: fits all smart work; disclose and show
   the human layer.
-- Pricing creative: the price is the owner's fixed price; never a lower fee for
-  a longer term.
+- Scope, not price: pricing is parked (4qq, 4qy); a proposal quotes none.
 - Pitch arc (tension, idea, proof, plan): fits big ideas; a short note
   fits a repeat piece.
 

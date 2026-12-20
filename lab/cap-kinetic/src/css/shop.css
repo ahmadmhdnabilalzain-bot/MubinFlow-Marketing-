@@ -64,3 +64,6 @@
   .card[data-id] { grid-column: span 1; grid-row: auto; }
   .card[data-id="lantern"] { grid-column: span 2; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .art { transition: none; }
+}

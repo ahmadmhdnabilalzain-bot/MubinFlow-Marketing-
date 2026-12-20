@@ -65,9 +65,10 @@ describe("the sector's verdict on advertising, in the scope", () => {
       expect(s.inScope).toContain("always");
     }
   });
-  it("search keywords follow paid search, so they leave with it", () => {
+  it("search keywords stay when paid search goes: SEO is offered", () => {
     expect(run("allowed").inScope).toContain("search-keywords");
-    expect(run("prohibited").inScope).not.toContain("search-keywords");
+    expect(run("prohibited").inScope).not.toContain("paid-search");
+    expect(run("prohibited").inScope).toContain("search-keywords");
   });
   it("refuses a verdict that is not one", () => {
     expect(marketingScope({ ...scopeInput(), paidAdvertising: "maybe" } as

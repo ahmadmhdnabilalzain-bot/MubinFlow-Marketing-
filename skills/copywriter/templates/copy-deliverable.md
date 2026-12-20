@@ -34,8 +34,8 @@ releases itself.
 - Awareness stage: one of unaware | problem | solution | product |
   most aware; the evidence for the call follows on the same line.
 - Single action: one verb phrase a tracker can count; no reasoning.
-- Language and address: English | Arabic (MSA or Khaleeji) | both; the
-  Arabic form of address from the voice guide and why.
+- Language and address: English | Arabic (MSA; dialect only if asked) | both;
+  the Arabic form of address from the voice guide and why.
 - UTM: utm_source, utm_medium, utm_campaign, utm_content values per the
   measurement pack; Not applicable: if the asset has no link.
 - Names: campaign, ad group or flow, and file names per the measurement
@@ -55,8 +55,8 @@ releases itself.
 - Language: en | ar | both.
 - Headline: the final words, with count against the limit.
 - Body: the final words exactly as pasted; Arabic with an English gloss.
-- Arabic register, digits and route: MSA | Khaleeji; Western | Eastern
-  digits; translated | localised | transcreated | original; or Not
+- Arabic register, digits and route: MSA | dialect (client asked); Western |
+  Eastern digits; translated | localised | transcreated | original; or Not
   applicable: English.
 - Call to action: label and destination, matching the landing page.
 - Form text: labels, helper text, errors, confirmation; or Not applicable.

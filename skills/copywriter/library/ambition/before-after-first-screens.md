@@ -19,7 +19,10 @@ the annotation habit, read example 1 fully, then skim the rest.
 All clients are fictional. Square brackets mark a fact the client must
 supply; never invent it. After-copy is checked for honesty, claims and
 regulator wording in a second pass (see the method), not while
-writing. The word "AI" never appears in client copy.
+writing. We say "smart", never "AI", in our own words (4kl); a client's own
+product names stay as they are. Two exceptions
+only: a product page that states an AI integration (4to), and a line
+that names a search engine's AI answers (4ip).
 
 ## How to read an example
 

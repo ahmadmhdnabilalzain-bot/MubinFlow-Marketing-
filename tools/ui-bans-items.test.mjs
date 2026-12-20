@@ -1,8 +1,13 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The 200 items, the judge criteria and the prompt coverage (4sh, 4se D).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { assemble, REPO } from './lib/model-door.mjs';
+import { assemble as assembleRaw, REPO } from './lib/model-door.mjs';
+// every call names a service (4tz); the website carries every module
+const assemble = (r, root, o) => assembleRaw(r, root,
+  { service: 'website', ...o });
+import { open } from './lib/knowledge-pool.mjs';
 import { build, OUT } from './gen-ui-bans-judge.mjs';
 import {
   allItems, GATES, GATE_BY_ID, GENERATED_QUESTION, judgeCriteria,
@@ -72,10 +77,15 @@ test('prompt coverage: every agent carries every standard and item', () => {
     assert.match(t, /Banned UI, UX and visual patterns/, a);
     assert.match(t, /Banned patterns, part 2/, a);
     assert.match(t, /The 200 banned patterns/, a);
-    assert.match(t, /Judge criteria for the banned patterns/, a);
     assert.deepEqual(missing(t), [], a);
-    assert.ok(t.includes(GENERATED_QUESTION), a);
   }
+});
+
+test('the judge criteria sit in review-bar, which judge seats open', () => {
+  const j = open('website', 'review-bar', { text: true }).files
+    .find((f) => f.path === 'docs/standards/ui-bans-judge.md');
+  assert.match(j.text, /Judge criteria for the banned patterns/);
+  assert.ok(j.text.includes(GENERATED_QUESTION));
 });
 
 test('planted: a prompt that lost an item is named', () => {
@@ -102,4 +112,15 @@ test('the app judge packet rubric carries the visual criteria', () => {
   const src = fs.readFileSync(`${REPO}/tools/app-judge/packet.mjs`, 'utf8');
   assert.match(src, /judgeText\(\['visual', 'flow'\]\)/);
   assert.equal(typeof buildPacket, 'function');
+});
+
+test('referenced standards: unique ids, group headings are not items', () => {
+  assert.equal(new Set(items.map((i) => i.id)).size, items.length);
+  const n = (tag) => items.filter((i) => i.id.startsWith(`${tag}-`)).length;
+  if (fs.existsSync(`${REPO}/docs/standards/logo-bans.md`)) {
+    assert.equal(n('logo'), 150);
+  }
+  if (fs.existsSync(`${REPO}/docs/standards/card-bans.md`)) {
+    assert.equal(n('card'), 100);
+  }
 });

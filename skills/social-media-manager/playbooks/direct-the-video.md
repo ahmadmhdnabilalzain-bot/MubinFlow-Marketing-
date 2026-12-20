@@ -67,7 +67,7 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
   phone with a microphone beats a studio the client cannot repeat
   weekly.
 - Generated or filmed: realistic people are always filmed (see
-  [AI-accelerated production](../frameworks/ai-production.md)).
+  [smart production](../frameworks/ai-production.md)).
 
 ## Failure modes
 

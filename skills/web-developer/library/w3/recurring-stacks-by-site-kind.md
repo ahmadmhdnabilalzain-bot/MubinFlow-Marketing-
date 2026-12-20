@@ -16,18 +16,18 @@ verdicts: [repos-w3](repos-w3.md).
 ## The rule behind all of it
 
 **Rule**: choose the lightest tool that carries the idea. The teardown found one
-award recipe (Three.js, a scroll tool, Lenis, and Draco, KTX2 and
-Meshopt in the build) on 5 of 41 sites, a DOM-first page with CSS scroll
-timelines on a much larger group, and the lightest rich pages (1.0 and
-1.7 MB) used no 3D engine at all. [S724] A 3D engine is a cost the idea
-must pay for. Done when the brief's one-sentence idea (see award
-techniques, section 1) still reads with the engine switched off.
+award recipe (Three.js, a scroll tool, a smooth-scroll library, and Draco, KTX2
+and Meshopt in the build) on 5 of 41 sites, a DOM-first page with CSS scroll
+timelines on a much larger group, and the lightest rich pages (1.0 and 1.7 MB)
+used no 3D engine at all. [S724] A 3D engine is a cost the idea must pay for.
+Done when the brief's one-sentence idea (see award techniques, section 1) still
+reads with the engine switched off.
 
 ## 1. Single-object launch (one product, one hero)
 
 - **Default**: Three.js or React Three Fiber, one glb of 1.5 MB or less,
   a poster, Motion for type, CSS scroll timelines for section reveals
-  [S713]; Lenis only if the camera is driven by scroll [S707].
+  [S713]; native scroll even when the camera is driven by scroll.
 - **Evidence**: a fictional-product launch used Astro, Three.js, GSAP,
   Rive, 8 videos and a 3.1 MB splat file over 63 screens, 19.4 MB. [S724]
 - **Depart when**: the object is a place or a crowd (use a splat,
@@ -39,7 +39,7 @@ techniques, section 1) still reads with the engine switched off.
 
 - **Default**: DOM first. Next.js or Astro, server-rendered, case pages
   as HTML; Motion and CSS scroll timelines; a canvas as a layer only on
-  the home hero; Lenis optional.
+  the home hero.
 - **Evidence**: the two lightest studio pages used no 3D engine (1.0 and
   1.7 MB); a drivable-world portfolio cost 7.5 MB, mostly physics wasm.
 - **Depart when**: the idea is a world (drive, walk, fly); then use
@@ -50,7 +50,7 @@ techniques, section 1) still reads with the engine switched off.
 
 ## 3. Scroll story or 3D world
 
-- **Default**: Three.js with a Theatre.js camera path, Lenis, Draco or
+- **Default**: Three.js with a Theatre.js camera path, native scroll, Draco or
   Meshopt plus KTX2 from the glTF Transform build [S715], scenes split
   so each loads one screen ahead. The teardown pairs (Hubtown, Primland)
   used Nuxt, Theatre.js and Three.js. [S724]
@@ -172,8 +172,7 @@ does not.
   off**: if the one-sentence idea still reads without it, drop the
   engine. A studio or tech page starts DOM-first; a single-object launch
   or a scroll story earns Three.js.
-- **Scroll tool**: CSS scroll timelines or Motion `scroll()` first;
-  Lenis only when scroll drives a camera.
+- **Scroll tool**: CSS scroll timelines or Motion `scroll()`; native scroll.
 - **Depart for a client's own GSAP licence**: keep what runs; add
   nothing new.
 - **Does not fit**: a service or advice site; use

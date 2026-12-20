@@ -101,9 +101,8 @@ audiences at once: the public, and a chain of senior reviewers.
 
 - The UAE Government Media Office "Warm Winter" livestream (2022):
   a creator streamed from a glass room for 12 days while viewers
-  donated; it won the grand prix at the 2022 MENA Effie Awards [S64].
-  The organisers reported over USD 11 million raised for more than
-  110,000 families [S65]. Craft lesson: a state message carried by a
+  donated. The organisers reported more than 110,000 families helped
+  [S65]. Craft lesson: a state message carried by a
   trusted creator and a live, countable act, not by a slogan. The
   figures are organiser statements.
 - The National Policy for Empowering People of Determination shows
@@ -133,7 +132,7 @@ audiences at once: the public, and a chain of senior reviewers.
    client's protocol office provides and approves the exact official
    portrait. Flag, emblem and anthem follow the issued guidelines; if
    the client has not supplied them, do not use them. The agency
-   never makes a custom portrait or AI likeness of a leader.
+   never makes a custom portrait or smart likeness of a leader.
 5. **People of Determination.** Use the official term. Show people as
    themselves in ordinary roles; no pity music, no "overcoming"
    frame, no actor playing a disability, no one as a "before". Consult
@@ -171,7 +170,7 @@ audiences at once: the public, and a chain of senior reviewers.
 - Creative that edits or recolours the entity's identity. Detect by
   overlaying the logo against the master file.
 - A "celebrating the nation" retail promotion; stop.
-- A leader's face as a hook or in an AI mock-up; stop and escalate.
+- A leader's face as a hook or in an smart mock-up; stop and escalate.
 - Pity framing of People of Determination; ask who was consulted.
 - Slang or a meme format that the entity head would not say aloud.
 - The deadline missed because one approver was never listed.
@@ -207,14 +206,14 @@ date read before acting.
   permission, and the flag's specification and use are set by Cabinet
   resolution [S27][S28]. Advertising must observe the flag and emblem
   rules and sector approvals [S29].
-- Approval is required for AI depictions of national symbols and public
+- Approval is required for smart depictions of national symbols and public
   figures [S30]; the rule in this file that the agency never makes a
-  custom portrait or AI likeness of a leader follows from it.
+  custom portrait or smart likeness of a leader follows from it.
 - National media content standards apply to government advertising
   [S31]; the advertiser permit applies to paid social posts by people
   and creators, with exemptions [S50][S56].
-- The Warm Winter campaign won the grand prix at the 2022 MENA Effie
-  Awards; the organisers' figures are self-reported [S64][S65].
+- The Warm Winter campaign's figures are the organisers' own and
+  self-reported [S65].
 
 ## Choosing
 

@@ -55,7 +55,7 @@ export default async function Account() {
                 className="text-app-text-2" />
               <span className="app-t-body flex-1">{tabs(key)}</span>
               <ChevronRight size={18} aria-hidden
-                className="app-dir text-app-text-3" />
+                className="text-app-text-3 rtl:rotate-180" />
             </Link></li>)}
         </ul>
       </Card>

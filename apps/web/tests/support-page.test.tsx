@@ -61,7 +61,7 @@ const answerOf = (m: typeof en, k: string) => Object.entries(item(m, k))
 describe("the FAQ", () => {
   const keys = Object.keys(en.support.faq);
   it("answers the rules, in both languages", () => {
-    expect(keys).toHaveLength(13);
+    expect(keys).toHaveLength(14);
     expect(Object.keys(ar.support.faq)).toEqual(keys);
     for (const k of keys) {
       expect(Object.keys(item(ar, k))).toEqual(Object.keys(item(en, k)));
@@ -89,6 +89,12 @@ describe("the FAQ", () => {
       expect(s).not.toMatch(/\bVAT\b|ضريبة/i);
     }
   });
+  it("carries the no-refund answer in both languages (4no)", () => {
+    expect(Object.keys(en.support.faq)).toContain("refund");
+    expect(answerOf(en, "refund")).toMatch(/no credits and no refunds/i);
+    expect(answerOf(ar, "refund")).toMatch(/لا نمنح أرصدة ولا نردّ/);
+    expect(item(en, "refund")["q"]).toMatch(/refund/i);
+  });
   it("keeps the Arabic formal: no dialect words", () => {
     const s = JSON.stringify(ar.support);
     expect(s).not.toMatch(/ايش|إيش|شو |وين|مو |دحين|عشان|لسه|هلأ/);
@@ -99,7 +105,7 @@ describe("the page", () => {
   it("shows the FAQ and an empty form to a visitor", async () => {
     const h = await page();
     expect(h).toContain('data-testid="faq"');
-    expect((h.match(/<details/g) ?? [])).toHaveLength(13);
+    expect((h.match(/<details/g) ?? [])).toHaveLength(14);
     expect(h).toContain('data-testid="support-form"');
     expect(h).toContain('name="topic"');
     expect(h).toContain('name="message"');

@@ -25,7 +25,7 @@ measured fault.
 5. Mouth noise: de-click, de-ess, breath trim, last.
 6. Re-measure: signal-to-noise, then speech-to-text against the
    script. Done when every word is recovered and the voice does not
-   sound processed to the read-back and the reader panel.
+   sound processed to the read-back and the Arabic gate (4me).
 
 ## Tools and how the agent gets them
 
@@ -51,7 +51,7 @@ measured fault.
 Run `packages/audio-check` and `packages/captions` read-back on the
 repaired file: the word before and after each cut, breath at line
 starts, sibilance and the room tone under silences are read from
-words, timings and spectra. Reader panel on the transcript. Write
+words, timings and spectra. Arabic gate (4me) on the transcript. Write
 each answer on the [final listen](final-listen.md) list; a quality a
 machine cannot read stays `not checked`.
 

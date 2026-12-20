@@ -15,9 +15,7 @@ voice carries an `ar-AE` locale, and the accent filter `emirati`
 returned none; every Gulf-accent voice carries another locale
 label. A label is the uploader's own word, not a test. [S23]
 [unverified: no one has heard them]. The agent cannot hear; the
-shortlist is data only. The one
-earlier listening note (2026-12-10, previews only) was made by Gemini
-and is withdrawn (`LEDGER.md` 4mn: Gemini never touches Arabic); every
+shortlist is data only. Every
 voice on the list is untested.
 
 ## Candidates by job (read 2026-12-10)
@@ -31,7 +29,7 @@ Advertising and short films:
   moderated.
 - Khalifa Emirati, `pu898dCezKb5nwKM5RJV`: man, middle-aged,
   narration; notice 730; moderated. Not cast unless the
-  speech-to-text read-back and the reader panel pass it on the
+  speech-to-text read-back and the Arabic gate (4me) passes it on the
   client's own line. [judgment]
 - Mohammed, "Emirati", `cWKuRwIA5GW57OPMLC3A`: man, middle-aged,
   narration; notice 730; moderated.
@@ -109,13 +107,13 @@ the pass. [judgment]
   over one with 90 or 180; a withdrawal mid-series means a new voice.
 - A list older than a month: re-read before casting. Reusing a
   stale list fits no job, since voices are withdrawn.
-- No candidate passes: white dialect, or a recorded person; a list
+- No candidate passes: formal Arabic (MSA), or a recorded person; a list
   entry is a candidate to test, never a pick.
 
 ## Worked example
 
 Daleel Home Care wants a Gulf voice for an Abu Dhabi spot. The sheet
-says white dialect with one Gulf greeting. Shortlist: Fares, Sahl and
+says formal Arabic (MSA) with one Gulf greeting. Shortlist: Fares, Sahl and
 Hamad (the best screen score on the list, 5 of 5 on previews; Khalifa
 is set aside above). Each reads the price line ("من مئتين وتسعين درهماً"), the
 brand name and the phone line. Khalid's reader (Mariam) reads the script;

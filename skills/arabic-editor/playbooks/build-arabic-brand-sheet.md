@@ -12,8 +12,7 @@ a sheet already released (then write a new version).
 - Everything the client already shows in Arabic: site, packaging,
   menus, licences, social profiles, past posts, invoices.
 - The client, who confirms how its own names and terms are written; language is
-  checked by the gulf-reader's attested-usage check
-  (`../../gulf-reader/frameworks/attested-usage.md`).
+  checked by the Arabic gate (4me).
 
 ## Steps
 
@@ -65,10 +64,9 @@ a sheet already released (then write a new version).
     stays "Not known:" with an Open item. Done when the confirmations are
     recorded.
 11. **Check and submit.** Run the sheet checklist; send it to the
-    automated reader panel (editor, Gulf, back-translation; all must
-    pass; a split goes back for a rewrite at most twice, then the
-    sheet is refused); then the client confirms and the client
-    releases (release level, LEDGER 4a). Done when the panel has passed
+    Arabic gate (4me) (a fail goes back for a rewrite at most twice,
+    then the sheet is refused); then the client confirms and the client
+    releases (release level, LEDGER 4a). Done when the gate has passed
     it and the client has confirmed.
 
 ## Decisions
@@ -84,11 +82,11 @@ a sheet already released (then write a new version).
 ## Worked cases (fictional)
 
 Scope. The brief of Burj Loom, a rug seller in Dubai, adds: "also give
-us a Jordan-only wording for the Amman pop-up". Reply, one line: "The
-Jordan wording is outside scope and is passed to the account manager."
-Hand-off: "Brief asks for Jordan-only wording; outside UAE scope; no
-Arabic work done, nothing placed or priced for it; the UAE sheet goes
-on." The UAE sheet is finished; no entry or sample line serves Amman.
+us wording for a pop-up in another country". Reply, one line: "That
+wording is outside scope and is passed to the account manager."
+Hand-off: "Brief asks for wording for another country; outside UAE
+scope; no Arabic work done; the UAE sheet goes on." The UAE sheet is
+finished; no entry or sample line serves the other country.
 
 Figures. The same brief gives the channel mix: Instagram 40, WhatsApp
 30, email 15, site 10: it adds to 95 per cent. Its weekend-hours line

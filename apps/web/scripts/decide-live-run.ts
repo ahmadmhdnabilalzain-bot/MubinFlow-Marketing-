@@ -87,7 +87,7 @@ try {
     if (ar) await f.locator("textarea[name=ar]").fill(ar);
     await f.locator("[data-testid=decide-send]").click();
     // the page is answered when one form fewer is open
-    await p.waitForFunction((n) => document.querySelectorAll(
+    await p.waitForFunction((n: number) => document.querySelectorAll(
       "form:has([data-testid=word])").length === n, before - 1);
     say(`${word}: sent; open decisions ${before} -> ${await forms()
       .count()}`);

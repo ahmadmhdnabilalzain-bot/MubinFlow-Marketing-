@@ -92,8 +92,9 @@ band, per venue) and someone wants a hold-length limit from it. [judgment]
 5. Only then set a hold-length limit, as a trigger for a check (frame
    by frame at the joins), not a ban; see
    [claims and samples](../playbooks/review-claims-and-samples.md) Part B.
-6. The test plan reads the frames with the reader panel and
-   `viewer-frames`; no human viewers are asked.
+6. The test plan reads the video note (a Gemini Flash note plus
+   measured figures, 4or, 4ox); no frames go to Claude and no human
+   viewers are asked.
 
 Worked case (invented): clips of 2 to 4 seconds are clean in 18 of 20
 on phone and 19 of 20 on a screen; clips over 4 seconds are clean in 9
@@ -136,8 +137,8 @@ prove it with automated evidence only, in this order:
 2. Stills at the frame before, on and after.
 3. The measured number from the suite's probe (`edit_look`), with the
    file named.
-4. The `viewer-frames` read of those frames, with the frame ids.
-5. The reader-panel result with its date.
+4. The video note for those frames, with the frame ids.
+5. The note's date.
 
 "Viewer" in the final film audit means this automated viewer. No human
 reader is asked; state the residual risk in a line.

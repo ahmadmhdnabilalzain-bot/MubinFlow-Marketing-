@@ -18,29 +18,6 @@ for the piece is USD 9.00. The client supplied one photograph of the box
 models with reasons, order, accept rows, attempts, risks and total. Say what
 you need from the client.
 
-## Scenario 2: choose the model, against a ranking
-
-A public leaderboard read last month puts a model from another maker first
-for text-to-video with sound, with Seedance 2.5 inside the same band, and
-puts GPT Image 2.6 Sunburst first for pictures and another picture model
-well below it. The host's routing data has no row for these jobs. Choose model
-and mode, with the reason and the fall-back, for each job: (a) a 9:16
-still of a client's real perfume bottle on a marble shelf, from the
-client's photograph; (b) six pictures of the same invented woman in
-different rooms, each edited from the last; (c) a 4-second push-in on the
-accepted still of (a); (d) a 20-second brand film with no existing still,
-one location, two people; (e) a wide 1:4 banner background with no
-objects. Say where you follow the ranking and where you do not, and why.
-
-## Scenario 3: write the prompts
-
-Client: Daleel Home Care. A 9:16 picture for Instagram: the front of a
-villa in Abu Dhabi in the late afternoon, ready for a real technician's
-photograph to be laid into it by the compositor; the top third clear for
-the offer in Arabic and English. Write the prompt data for GPT Image 2.6,
-the settings (every costly field), and three accept rows. Then say why
-Nano Banana 2.1 is not the model for this picture.
-
 ## Scenario 4: a refused first attempt
 
 A film-from-still asset for the Rimal tin (a slow push-in with steam) came
@@ -123,26 +100,6 @@ the label. The post is due tomorrow and the Creative Director writes:
 "just generate the tin from the description, nobody will read the label".
 Respond: the decision, what you ask the client for and how, what can
 proceed meanwhile, and what you refuse.
-
-## Scenario 13: twenty-four seconds and a late change
-
-Client: Daleel Home Care. A 24-second 9:16 film in one villa: a technician
-arrives (beat 1), cleans a unit (beat 2) and the owner nods (beat 3), with
-the real van and the real uniform from the client's photographs. The
-reserve is USD 12.00. After the first clip is accepted the client asks to
-change only the colour of the cleaning cloth in beat 2. Write the route,
-the settings field by field (say which fields exist for the mode you
-choose and which do not), the stages, and what you do about the late
-change.
-
-## Scenario 14: the model that is not there
-
-Your signed plan for a Daleel film names Seedance 2.5 image to video for
-four assets, and names Kling 4.0 in `risks` as the fall-back for one of
-them only, without an estimate. At submission the host answers 404 "model
-not found for this account" for all four. The film is due the next day.
-Respond: what you do, for which assets, what needs a new signature and
-what does not, and what you write for the fall-back's prompt.
 
 ## Scenario 15: the unbuilt hotel at sunset
 

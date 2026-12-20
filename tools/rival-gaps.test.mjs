@@ -4,7 +4,8 @@
 // refused. Planted faults prove each check can fail.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ASPECTS, SERVICES, fileProblems, isAssistantApp, isSkippedRow,
+import { ASPECTS, IDS_4UE, SERVICES, fileProblems, isAssistantApp,
+  isSkippedRow,
   isTemplateRow, launchGate, readGaps, rivalsOf } from './lib/rival-gaps.mjs';
 import { indexText } from './rival-gaps-index.mjs';
 import fs from 'node:fs';
@@ -130,7 +131,8 @@ test('4ti: no assistant or Figma app row is open or building', () => {
 
 test('planted 4ti: an open app row fails; the exception passes', () => {
   const d = closed(readGaps('website'));
-  const row = d.rows.find((r) => r.capability && isAssistantApp(r));
+  const row = d.rows.find((r) => r.capability && isAssistantApp(r)
+    && !IDS_4UE.includes(r.id));
   assert.ok(row, 'website has an assistant app row');
   assert.equal(row.exception.ledger, '4ti');
   const open = clone(d);
@@ -143,7 +145,7 @@ test('planted 4ti: an open app row fails; the exception passes', () => {
   const bad = clone(d);
   const b = bad.rows.find((r) => r.id === row.id);
   b.exception.kind = 'ugc-shoots';
-  assert.match(fileProblems('website', bad).join('\n'), /4so, 4ti, 4tj or 4tk/);
+  assert.match(fileProblems('website', bad).join('\n'), /4tk or 4ue/);
 });
 
 test('4tj: no template row is open or building', () => {
@@ -156,7 +158,8 @@ test('4tj: no template row is open or building', () => {
 
 test('planted 4tj: an open template row, or a wrong ledger, fails', () => {
   const d = closed(readGaps('website'));
-  const row = d.rows.find((r) => r.capability && isTemplateRow(r));
+  const row = d.rows.find((r) => r.capability && isTemplateRow(r)
+    && !IDS_4UE.includes(r.id));
   assert.ok(row, 'website has a template row');
   assert.equal(row.exception.ledger, '4tj');
   const a = clone(d), x = a.rows.find((r) => r.id === row.id);
@@ -166,7 +169,7 @@ test('planted 4tj: an open template row, or a wrong ledger, fails', () => {
   x.exception = { ledger: '4so', kind: 'ugc-shoots', why: 'x' };
   assert.match(fileProblems('website', a).join('\n'), /4tj exc/);
   x.exception = { ledger: '4tj', kind: 'outside-uae', why: 'x' };
-  assert.match(fileProblems('website', a).join('\n'), /4so, 4ti, 4tj or 4tk/);
+  assert.match(fileProblems('website', a).join('\n'), /4tk or 4ue/);
   assert.equal(isTemplateRow({ capability: 'ready-made sector sites' }),
     true);
   assert.equal(isTemplateRow({ capability: 'scene editor' }), false);
@@ -208,4 +211,32 @@ test('planted 4ti: other rows are not taken for apps', () => {
 test('docs/plan/rival-gaps.md is the generated index', () => {
   const f = new URL('../docs/plan/rival-gaps.md', import.meta.url);
   assert.equal(fs.readFileSync(f, 'utf8'), indexText());
+});
+
+test('4ue: the four owner exceptions pass, on those ids only', () => {
+  const ids = ['website.wix.cap43', 'website.lovable.cap23',
+    'website.wix.cap46', 'website.figma.cap31'];
+  const d = readGaps('website');
+  for (const id of ids) {
+    const r = d.rows.find((x) => x.id === id);
+    assert.equal(r.status, 'exception', id);
+    assert.equal(r.exception.ledger, '4ue', id);
+  }
+  assert.deepEqual(fileProblems('website', d), []);
+});
+
+test('planted 4ue: the ground on any other row is refused', () => {
+  const d = clone(readGaps('website'));
+  const row = d.rows.find((r) => r.id === 'website.figma.work');
+  row.status = 'exception';
+  row.exception = { ledger: '4ue', kind: 'owner-exception', why: 'x' };
+  const p = fileProblems('website', d).join('\n');
+  assert.match(p, /4ue covers only/);
+});
+
+test('planted 4ue: a wrong kind on a listed id is refused', () => {
+  const d = clone(readGaps('website'));
+  const row = d.rows.find((r) => r.id === 'website.wix.cap46');
+  row.exception.kind = 'ugc-shoots';
+  assert.match(fileProblems('website', d).join('\n'), /names 4so/);
 });

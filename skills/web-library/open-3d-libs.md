@@ -52,6 +52,8 @@ means no code may be taken. Not seen running.
   effects share the same maths.
 
 ### Smooth scroll core (https://github.com/darkroomengineering/lenis)
+- Studied only: our builds keep native scroll and never use it (4sh
+  item 103).
 - Sector: any
 - Idea: inertia scrolling that keeps native behaviour
 - Techniques: smooth-scroll, scroll-scrub

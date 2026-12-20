@@ -52,7 +52,7 @@ Aspects each kind of piece carries:
 - [ ] The asset delivers the brief's proposition; the one message can
   be restated in a sentence.
 - [ ] The source log lists every image, font, track, template and
-  AI-generated element with a licence line.
+  smart-made element with a licence line.
 - [ ] A signed consent form exists for every identifiable person.
 - [ ] No flag, emblem, ruler or religious imagery without written
   permission on file.
@@ -62,10 +62,10 @@ Aspects each kind of piece carries:
 - [ ] No cut changes what a person meant; the person's approval is on
   file for any testimonial.
 - [ ] Arabic reads correctly, with joins intact and no letter-spacing.
-- [ ] Any Arabic or religious-subject element carries the Arabic
-  editor's dated line on this version. No line, no sign-off; a line
-  skipped under time pressure is a decline, and the skip is recorded
-  internally. The 200 per cent read-back is logged.
+- [ ] Any Arabic or religious-subject element carries the Arabic gate record
+      (4me) on this version. No line, no sign-off; a line skipped under time
+      pressure is a decline, and the skip is recorded internally. The 200 per
+      cent read-back is logged.
 - [ ] The piece beats the client's existing content and every rival's
   on each content type it contains (visuals, transitions, voice,
   effects, animation). Name the rival piece and the type compared for
@@ -115,13 +115,12 @@ Aspects each kind of piece carries:
 - [ ] Each artifact id matches the template's name.
 - [ ] Every fact that can change carries a source tag or is marked as
   judgment.
-- [ ] Arabic text is checked by the Arabic checks of 4er (OCR read-back, shaping
-  check, three-reader panel), with an English gloss attached.
-- [ ] No Arabic or religious-subject asset ships without the Arabic
-  editor's dated line (name, date, version, what was read). A missing
-  or skipped line blocks release, in a rush too. The asset is also
-  rendered at 200 per cent and every Arabic letter read against the
-  artwork; a mismatch fails.
+- [ ] Arabic text goes through the Arabic gate (4me), with an English
+  gloss attached.
+- [ ] No Arabic or religious-subject asset ships without the Arabic gate
+      record (4me). A missing or skipped line blocks release, in a rush too.
+      The asset is also rendered at 200 per cent and every Arabic letter read
+      against the artwork; a mismatch fails.
 - [ ] Arabic you wrote yourself has zero flags on the machine Arabic
   check for stretched letters, Latin punctuation and invisible
   controls (see `tools.md`).

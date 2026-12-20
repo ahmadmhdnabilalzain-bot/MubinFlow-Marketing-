@@ -33,8 +33,11 @@ sizes. A mark that scales is a small family, not one drawing
    decision data.
 2. Set clear space as x, a fraction of the mark's height, and the
    count of x; use 0.5x for small sizes [judgment].
-3. Set minimum sizes: print 20 mm wide, screen 80 px wide for the
-   lockup, 24 px for the icon [judgment].
+3. Set minimum sizes. This file is the one source for them; the
+   other files link here. Floor from the owner's logo rules (item
+   106): the mark is tested at 16 px (favicon) and 32 px (mobile
+   navbar). Print 20 mm wide; screen 80 px wide for the full lockup;
+   24 px for the icon [judgment].
 4. Check legibility at the smallest stated size with the kit.
 5. For anything over A3, deliver vector only. Ask a large-format
    printer for its profile before converting colour.

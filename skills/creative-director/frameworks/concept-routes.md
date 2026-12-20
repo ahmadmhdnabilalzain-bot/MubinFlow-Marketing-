@@ -107,7 +107,7 @@ Then choose one of four moves:
    route is out at this budget; do not offer a different idea at the same
    price under the same name ([production budgets](production-budgets.md)).
 4. Where generation fills a gap, direct it through
-   [AI assets](ai-asset-direction.md), and keep the
+   [smart assets](ai-asset-direction.md), and keep the
    [honest picture](honest-picture.md) rule: it never stands in for
    footage of a real job, person or result.
 

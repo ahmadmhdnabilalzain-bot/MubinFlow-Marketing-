@@ -1,17 +1,19 @@
 #!/usr/bin/env node
+process.env.MF_USAGE_SERVICE ??= 'logo-and-identity';
 // A live run of the logo order, intake to zip (LEDGER 4kg): the real
 // order job (packages/worker-service) over the real makers
 // (tools/lib/logo-run.mjs) and the real agents, on a made-up cafe, with
 // every model call metered into a job folder under a cap. The client's
 // own moves are scripted below; nothing else is.
 //   node --import tsx tools/logo-live-run.mjs --out <dir> [--cap 3]
+import './lib/logo-tsx.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { claudeAsk as raw } from './lib/claude-ask.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { orderAsk } from './lib/order-context.mjs';
-import { seatWorkProblem } from './lib/seat-work.mjs';
+import { generateWith } from './lib/gen-loop-ports.mjs';
 import { withUsage, writeCap, writeOrderId } from './lib/usage.mjs';
 import { buildSystem } from './media-review.mjs';
 import { cafeBrief, cafeSheet } from './lib/logo-fixture.mjs';
@@ -35,22 +37,17 @@ export async function main() {
   writeOrderId(jobDir, 'logo-cafe-1');
   process.env.MF_JOBS_ROOT = root;
 
-  const RT = JSON.parse(fs.readFileSync(new URL('../org/runtime.json',
-    import.meta.url), 'utf8')).models;
-  // No sub-session runs Opus (4ge): a seat that runtime.json gives Opus
-  // is run on Sonnet here, and the run says so.
-  const modelOf = (seat) => String(RT[seat] ?? RT['logo-designer'])
-    .replace(/opus/, 'sonnet');
+  // The models are the loop's (org/gen-loop.json, 4ty): Sonnet drafts
+  // and adjusts, Opus reviews once the owner lifts the hold (4ts).
   const say = (s) => console.log(s);
   const asked = [];
   // The owner's judging hold (4oj, 4ok) refuses a paid run here while
   // it stands: only a dry run, with stand-in agents, goes on.
-  // Making passes as seat work (org/seat-work.json); judging does not:
-  // the approval seats and the read-back stay "ready to judge".
+  // A paid run goes through ensureReferences, which refuses while the
+  // owner's holds stand (4oj, 4ok judging; 4tr visual making). Only a
+  // dry run, with stand-in agents, goes on.
   if (!process.argv.includes('--dry')) {
-    const why = seatWorkProblem('logo-making', 'logo-routes');
-    if (why) throw new Error(`logo making is held: ${why}`);
-    await ensureReferences({ pack: ['logo-designer'] }, { seatWork: true });
+    await ensureReferences({ pack: ['logo-designer'] });
   }
 
   // The order file every agent call is given first (LEDGER 4kh, 4px).
@@ -67,17 +64,6 @@ export async function main() {
     orderDir, 'intake.json') }, businessRead: { file: path.join(orderDir,
     'business-read.md') } }));
   const claudeAsk = orderAsk(raw, orderFile);
-
-  const call = (step, seat, task, files = [], model = modelOf(seat)) =>
-    withUsage({ job: JOB, step, role: seat }, async () => {
-      const { text: system } = buildSystem(seat);
-      const r = await claudeAsk({ model, system, task, files });
-      asked.push({ step, seat, model: r.model, costUsd: r.costUsd });
-      fs.mkdirSync(path.join(out, 'answers'), { recursive: true });
-      fs.writeFileSync(path.join(out, 'answers', `${asked.length}-${step}.txt`),
-        `${task}\n\n=== ANSWER ===\n${r.text}\n`);
-      return r.text;
-    });
 
   const DRY = process.argv.includes('--dry');
   const IDEAS = ['saffron dawn over the dunes', 'coffee cup as a lighthouse',
@@ -102,9 +88,28 @@ export async function main() {
   };
   const takenIn = (t) => (/Do not reuse these marks: ([^.]*)\./.exec(t)?.[1]
     ?? '').split(', ').filter(Boolean);
+  // Live, a set of routes is a generation: the five-step loop (4ty).
+  // While the review is held (4ts) the draft is not a set of routes.
+  let n = 0;
+  const loopAsk = async (task) => {
+    const r = await generateWith({ id: `${JOB}:logo-routes:${n += 1}`,
+      kind: 'logo', service: 'logo', task }, (c) => withUsage({ job: JOB,
+      step: `logo-routes-${c.step}`, role: 'logo-designer' }, async () => {
+      const { text: system } = buildSystem('logo-designer');
+      return claudeAsk({ ...c, system: `${system}\n\n${c.system}` });
+    }));
+    if (r.held) throw new Error('logo routes: review held (4ts); the '
+      + 'draft is not final');
+    asked.push({ step: 'logo-routes', seat: 'logo-designer',
+      model: r.record.draftModel, costUsd: r.costUsd });
+    fs.mkdirSync(path.join(out, 'answers'), { recursive: true });
+    fs.writeFileSync(path.join(out, 'answers', `${asked.length}-logo-`
+      + `routes.txt`), `${task}\n\n=== ANSWER ===\n${r.content}\n`);
+    return r.content;
+  };
   const ask = DRY ? async (task) => JSON.stringify(/Make set/.test(task)
     ? dryRoutes(takenIn(task)) : { route: { ...dryRoutes().routes[2] } })
-    : (task) => call('logo-routes', 'logo-designer', task);
+    : loopAsk;
   // Judging is held (LEDGER 4oj, 4ok, 4sm): the name read-back and the
   // approval seats are NOT called in any mode. They answer as stand-ins
   // and every record says "ready to judge".

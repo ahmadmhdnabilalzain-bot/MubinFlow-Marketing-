@@ -6,24 +6,34 @@
 // and hands the ports to `RunnerWiring.social`. Run under tsx.
 import path from 'node:path';
 import { socialSeams } from './social-order-seams.mjs';
+import { claudeAsk } from './claude-ask.mjs';
+import { loopWriter } from './social-loop.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 
-/** The job's ports. `records` is the host's (the database in
- * production, files in a trial); `base` holds the pieces' pictures;
+/** The job's ports. `agents` (a test's own writer and seats, at the
+ * seat boundary) replaces the model's; nothing else changes.
+ * `records` is the host's (the database in production, files in a
+ * trial); `base` holds the pieces' pictures;
  * `jobsRoot` holds the metered job folders and the signed briefs. */
 export async function socialOrderWiring({ records, model, base, jobsRoot,
-  platform = 'instagram' }) {
+  platform = 'instagram', agents: given }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
   const { sdkSession, doorSession, runnerSocialAgents } = await import(
     runner);
   const { recordsPorts } = await import(store);
-  const agents = runnerSocialAgents({ root,
+  const runnerAgents = given ?? runnerSocialAgents({ root,
     session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
     model, limits: { maxTurns: 12, maxSeconds: 240,
       maxCostMicros: 400_000 } });
+  // the writer is a generation (4ty): it runs the five-step loop; the
+  // creative director's seat, the repair and the revision stay as they
+  // were (a judge is not a generation; repair and revise follow the
+  // seat's return). A test's own agents replace all of them.
+  const agents = given ? runnerAgents : { ...runnerAgents,
+    write: loopWriter(claudeAsk) };
   const briefOf = async (c, o) => {
     const f = await records.get('social-facts', `${c}/${o}`);
     if (!f?.brief) throw new Error(`order ${o}: no confirmed brief`);

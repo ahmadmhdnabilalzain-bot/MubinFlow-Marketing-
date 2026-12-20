@@ -242,3 +242,29 @@ test('4qj: no ledger id, and no other client\'s address, reaches a '
     assert.doesNotMatch(t, /mubinflow\.ae/i);
   }
 });
+
+test('4ty: a passed preview files a loop record: pool, steps, final hash',
+  async () => {
+    const s = seams({ prompts: [prompt()] });
+    const f = facts({}, { m, pool: [{ id: 'website/bar', sha: 'ab' }] });
+    const row = await previewOne(concept(), f, s.d);
+    const rec = JSON.parse(fs.readFileSync(path.join(f.docs,
+      'concept-preview', 'council-1', 'loop.json'), 'utf8'));
+    assert.equal(row.outcome, 'passed');
+    assert.equal(rec.status, 'final');
+    assert.deepEqual(rec.pool.segments, [{ id: 'website/bar', sha: 'ab' }]);
+    assert.deepEqual(rec.steps.map((x) => x.name), ['pool', 'draft',
+      'review', 'adjust', 'final']);
+    assert.match(rec.finalHash, /^[0-9a-f]{64}$/);
+  });
+
+test('4ty: a held preview files its record as held, nothing final',
+  async () => {
+    const s = seams({ prompts: [`${prompt()} ${prompt()}`] });
+    const f = facts({}, { m, limit: 60 });
+    await previewOne(concept(), f, s.d);
+    const rec = JSON.parse(fs.readFileSync(path.join(f.docs,
+      'concept-preview', 'council-1', 'loop.json'), 'utf8'));
+    assert.equal(rec.status, 'held');
+    assert.equal(rec.finalHash, undefined);
+  });

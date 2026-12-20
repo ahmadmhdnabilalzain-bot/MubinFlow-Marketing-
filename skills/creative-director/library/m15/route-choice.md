@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 ## When to use
 
-Use it after the idea is chosen and before any quote or generation: the
+Use it after the idea is chosen and before any plan or generation: the
 brief says what to say, and now you pick what it is made as, where it
 runs and how it is produced. The idea-type map is in
 [choosing](../j9/choosing.md); the libraries list formats
@@ -30,18 +30,18 @@ route and the rest only trim it.
    20 or more versions of the same layout is a template and data job
    ([dynamic creative](../j9/dynamic-creative.md)) [judgment].
 4. How many days to air? Starting point: under 3 working days leaves
-   no shoot; choose motion graphics from existing assets, stock plus
-   edit, or a generated rough for internal use [judgment].
-5. What is the budget band? Under about AED 25,000 all in: read
+   no shoot; choose motion graphics from the client's own assets or a generated
+   rough for internal use (no stock, 4sg) [judgment].
+5. Is the budget small? Read
    [small budgets](../../frameworks/small-budget-ideas.md) first. Use
-   `scripts/budget-gap.mjs` to see what a quote leaves after cuts.
+   `scripts/budget-gap.mjs` to see what a plan leaves after cuts.
 
 ## The map
 
 | Brief shape | Route | Misfit |
 |---|---|---|
 | Exact product, long life | Shoot, then cut-downs | generated only |
-| New idea, no assets, 3 days | Motion graphics, stock | a shoot |
+| New idea, no assets, 3 days | Motion graphics, own assets | a shoot |
 | Many SKUs, one layout | Template plus data | hand cut per item |
 | Voice of a real person | Creator brief, real face | a generated face |
 | Mood, rough, pitch | Generated stills, labelled | final media |
@@ -52,14 +52,14 @@ route and the rest only trim it.
 Each row names the nearest alternative and why not: the misfit column.
 The creator brief is in [brief a creator](../../playbooks/brief-a-creator.md);
 the hybrid and the labels in
-[AI assets](../../frameworks/ai-asset-direction.md).
+[smart assets](../../frameworks/ai-asset-direction.md).
 
 ## Starting points
 
 - One route per piece; a mixed route is named as hybrid and its parts
   listed in the brief.
 - Write the route and its reason in the creative direction, so the
-  quote asks for the right thing
+  plan asks for the right thing
   ([production quotes](../../frameworks/production-quotes.md)).
 
 ## Depart
@@ -71,8 +71,7 @@ check, for example a hero-film review where generated images are banned.
 ## Run here
 
 `scripts/budget-gap.mjs` was read, not changed. The table is a method, not a
-measurement; none of its thresholds was tested against UAE prices, and
-any rate must be read from a UAE source the day you quote.
+measurement; none of its thresholds was tested against live work.
 
 ## Traps
 

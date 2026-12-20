@@ -4,10 +4,10 @@ Verified: 2026-12-13
 
 Read to write a prompt of several shots that must cut well, in one call
 or in a chain of calls. One example, not a template (4gx), is the
-owner's public reference film [S88]; its prompt cues and what the film
-did are in [sample patterns](sample-patterns.md), and the measured cut
+owner's public reference film [judgment]; its prompt cues and what the film
+did are in [sample patterns](prompt-method.md), and the measured cut
 times are in
-`docs/benchmarks/higgsfield/reference-the-fall-edit.md`. The editor's
+the reference film's edit notes. The editor's
 rules are in `film-editor` (`frameworks/action-cut-rules.md`); the plan
 comes from `film-producer` (`playbooks/plan-a-multi-shot-action-film.md`).
 
@@ -61,8 +61,7 @@ not the frame: set the ratio in the settings, not in the text.
 - Cues for a cut you did not describe: the model cuts where it likes.
 - A carried element in the world section only, not in a shot's head: it
   is dropped at the first cut. Name it in the head of each shot.
-- Time codes in place of cues: 27 clips with time codes did not mark
-  higher and followed the prompt a little less (`higgsfield-samples.md`);
+- Time codes in place of cues: they followed the prompt a little less;
   use cues on movement, not clock times.
 - A prompt for nine shots in one call to a model that gives fewer: the
   cues are ignored. Check the clip limit first.

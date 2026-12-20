@@ -2049,10 +2049,15 @@
  {
   "id": "4ty",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "tools/gen-loop.test.mjs",
+   "tools/gen-loop-scan.test.mjs",
+   "tools/gen-loop-live.test.mjs"
+  ],
   "why": "Pool, Sonnet draft, Opus review, adjust, final; no skip.",
-  "note": "Five-step generation loop (W-LOOP)."
+  "note": "Loop built; the seat command and social pictures routed.",
+  "fix": "Route the sites in org/gen-loop-sites.json open; real pool."
  },
  {
   "id": "4tz",
@@ -2077,5 +2082,58 @@
   "evidence": [],
   "why": "Owner: use more sub sessions; lead's working pace.",
   "note": "Process instruction to the lead; up to 30 workers."
+ },
+ {
+  "id": "4uc",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "One pass mark 90 for every judged piece; one source.",
+  "note": "Pack and standard values 80/85 to be collapsed by the pool fix unit."
+ },
+ {
+  "id": "4ud",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Pictures: Nano Banana 3 via fal; video watching: Gemini Flash.",
+  "note": "Generation pack still teaches other models; pool fix unit."
+ },
+ {
+  "id": "4ue",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "Four rival rows are owner exceptions; 4ue is for those ids only."
+ },
+ {
+  "id": "4uf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/no-email-marketing.test.mjs"
+  ],
+  "why": "no email marketing; only order service mail is sent"
+ },
+ {
+  "id": "4ug",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/host-prod/tests/runner-mail.test.ts",
+   "tools/no-email-marketing.test.mjs"
+  ],
+  "why": "service mail from the owner's Microsoft mailbox, linked later",
+  "note": "queued and reported until MICROSOFT_MAIL_LINKED; no address held"
+ },
+ {
+  "id": "4uh",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": "",
+  "why": "ledger keeps only rules in force; replaced entries removed",
+  "note": "test due: no entry stands that a later entry replaces"
  }
 ]

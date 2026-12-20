@@ -35,7 +35,7 @@ async function people(): Promise<Partial<ChatPeople>> {
 }
 
 /** The service's records: files when the host names a folder. */
-async function records() {
+export async function records() {
   const w = await loadServer<typeof import("./search-start")>(
     "search-start.ts");
   return (slot.__mubinRecords ??= w.serviceRecords(
@@ -48,6 +48,7 @@ export async function runChat(a: ChatAct) {
   const job = `INT-intake-${String(a.client ?? "chat").toLowerCase()
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chat"}`;
   return withUsage({ job, step: "intake-chat", role: "client-onboarding",
+      service: (a as { service?: string }).service ?? "website",
       preBrief: true },
     async () => chatAct((await kit()).ports, { agent: p.agent
       ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,

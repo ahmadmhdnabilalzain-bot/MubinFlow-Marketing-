@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The imagery of the effects that lost the beat check (LEDGER 4ns,
 // 4nt, 4na): two curated sets of twelve original pictures, each held to
 // one palette, from Nano Banana 3 through the metered gateway (job

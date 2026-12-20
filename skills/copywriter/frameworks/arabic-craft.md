@@ -5,7 +5,7 @@ Verified: 2026-12-06
 Use to write, brief or review any Arabic copy for the UAE and Gulf. The test:
 the Gulf reads it and does not sense a translation, shown by attested use.
 Arabic text in this pack is written for natural Gulf reading; items marked
-`[unverified]` need the attested-usage check.
+`[unverified]` need the Arabic gate (4me).
 
 > **Arabic under deadline.** Short on time, or two checks disagree:
 > open [Short on time](../playbooks/arabic-copy-and-transcreation.md)
@@ -14,19 +14,15 @@ Arabic text in this pack is written for natural Gulf reading; items marked
 > automated path ships with a risk line; the plainer line wins; nothing
 > waits for a person and no piece is escalated to one.
 
-## Register: Modern Standard Arabic or Khaleeji
+## Register: formal Modern Standard Arabic
 
-1. **MSA** (الفصحى المبسطة, plain standard Arabic) is the safe default
-   for text that must read to every Arabic speaker in the Gulf and
-   beyond: websites, legal and medical copy, articles, email, press.
-2. **Khaleeji (Gulf) Arabic** suits social posts and customer
-   characters aimed at Gulf locals; it feels closer and warmer. The
-   client's `arabic-brand-sheet` decides the register per channel,
-   voice-overs included; until it says otherwise use standard Arabic
-   or the white dialect, and a Gulf line only where the sheet confirms
-   it and the client's reader has agreed. Practitioner guidance puts
-   MSA at formal and corporate content and regional dialects at
-   marketing and social [S69].
+1. **MSA** (الفصحى المبسطة, plain standard Arabic) is the default on
+   every channel, voice-overs included (4rh): websites, legal and
+   medical copy, articles, email, press, social.
+2. **A dialect** (Gulf or Emirati) is written only when the client
+   asked for it. The client's `arabic-brand-sheet` records the ask per
+   channel, and every dialect line goes through the Arabic gate (4me)
+   with the Claude Opus second check (4mn).
 3. **The middle path** for most brands: light MSA with Gulf vocabulary
    and rhythm. Avoid forms tied to one community or city unless the
    brief names that audience in the UAE; the UAE audience is mixed, so
@@ -43,18 +39,14 @@ Arabic text in this pack is written for natural Gulf reading; items marked
 5. Take the register from the `arabic-brand-sheet`, by channel; the
    voice guide points to it and does not decide it again.
 
-## White dialect, and what is proven
+## Dialect, and what is proven
 
-1. **White dialect** (اللهجة البيضاء) is plain spoken Arabic that
-   avoids words tied to one community or city, so a UAE reader hears
-   speech, not a lecture, and a resident from elsewhere is not shut
-   out. It sits between standard Arabic and a local dialect. The
-   definition and the per-channel table are in the gulf reader's
-   `register-by-audience-and-channel.md`
-   (`../../gulf-reader/frameworks/`); the Emirati markers are in
-   `emirati-markers.md` there; any other dialect is out of
-   scope. For a mixed audience, write
-   the white register and mark each dialect word [judgment].
+1. **A dialect is the client's ask, not our default** (4rh). Without
+   the ask every line is formal MSA. When the client asks, the
+   Arabic Editor's [dialect by placement](
+   ../../arabic-editor/frameworks/gulf-dialect-by-placement.md)
+   gives the placement rules, and each dialect word goes through the
+   Arabic gate (4me) and the Claude Opus second check (4mn).
 2. **"Dialect beats MSA" is claimed, not shown.** Agency and blog pages
    say it with no method. So never write "dialect performs better" in
    a plan; test it per client, one variable at a time
@@ -103,7 +95,7 @@ from memory.
 
 ### Positive craft [judgment]
 
-Each example is `[AU pending]` until the attested-usage check runs.
+Each example goes through the Arabic gate (4me) before it ships.
 
 1. **Pair two words of equal weight** so the line scans aloud, an old
    Arabic habit (saj'): نحمّص ونوصّل (we roast and we deliver) pairs
@@ -113,7 +105,7 @@ Each example is `[AU pending]` until the attested-usage check runs.
    the word that carries the point. A voice-over is written as it is
    said, not as it is written.
 3. **Reuse a known form** (a chant, a greeting, a saying) with a twist
-   in the same beat, not a new pun; only when the reader panel (`reader-panel`)
+   in the same beat, not a new pun; only when the Arabic gate (4me)
    passes it and a source for the form is logged. A pun lives in one accent.
 4. **Let a ritual, a tension or a mechanism carry the idea** (the
    first cup, the wait, the delivery day), not an adjective.
@@ -124,7 +116,9 @@ Spoken Gulf Arabic mixes in English words, and Latin brand names sit
 in most Arabic ads (Adly, 2026-11-02, platform data from small
 businesses: 43 per cent Latin-letter names, 92 per cent of their ads
 in Arabic). No study found on whether an ad should mix. Treat it as a
-voice decision per client: keep the Latin name; give each mixed word
+voice decision per client: keep the Latin name (4pu, see
+the Arabic Editor's `transliteration-of-names` framework);
+give each mixed word
 a reason (the product is known by it); never switch mid-sentence just
 to sound modern; flag every mixed line for the Arabic review
 [judgment].
@@ -192,8 +186,9 @@ video editor do not guess:
    mid-sentence rather than at the very end, and add a direction mark
    if the platform shows punctuation on the wrong side. Test the
    caption in the platform preview before approving [judgment].
-4. Keep brand names in Latin script unless the brand has an official
-   Arabic form (use it as written).
+4. Latin brand and product names stay in Latin letters in Arabic copy
+   (4pu); the rule and its one exception are in
+   the Arabic Editor's `transliteration-of-names` framework.
 
 ## Layout for bilingual material
 
@@ -222,10 +217,9 @@ video editor do not guess:
 ## Review procedure
 
 Use the [Arabic review checklist](../checklists/arabic-review.md). Done when the
-gulf-reader's attested-usage check
-(`../../gulf-reader/frameworks/attested-usage.md`) has run on each item without
-the English and its sheet is filled in, or the deliverable lists what was not
-attested and the risk.
+Arabic gate (4me) has run on each item without the English and its
+record is filed, or the deliverable lists what was not gated and the
+risk.
 
 ## Failure modes
 

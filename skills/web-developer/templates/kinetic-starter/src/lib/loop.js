@@ -1,19 +1,20 @@
-import Lenis from 'lenis';
 import { reduced, still } from './env.js';
 
-/** One clock for smooth scroll and every animation (no second rAF). */
+/** One clock for every animation; scroll velocity is read, not taken. */
 export function startLoop(tick) {
-  const lenis = reduced || still ? null : new Lenis({ lerp: 0.1 });
   let last = performance.now();
+  let lastY = scrollY;
   const frame = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    lenis?.raf(now);
-    tick(dt, lenis ? lenis.velocity : 0, still ? 2.4 : now / 1000);
+    const v = (scrollY - lastY) / Math.max(dt, 0.001) / 60;
+    const velocity = reduced || still ? 0 : v;
+    lastY = scrollY;
+    tick(dt, velocity, still ? 2.4 : now / 1000);
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
-  return lenis;
+  return null;
 }
 
 /** Scroll progress (0..1) of `el` while it is pinned/scrolled through. */

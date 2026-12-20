@@ -31,6 +31,9 @@ export {
 export {
   marketingFloorSeats, type MarketingFloorSeatsConfig,
 } from "./floor-seats";
+export {
+  chatSession, loopSession, type ChatSessionOptions, type LoopSessionOptions,
+} from "./loop-session";
 export { runnerAdjustAgent } from "./adjust-agent";
 export { runnerConceptAgent } from "./concept-agent";
 export {

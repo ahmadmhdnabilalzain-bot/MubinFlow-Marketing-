@@ -74,7 +74,7 @@ marks by themselves [S49].
 5. Read aloud; fix what no person would say.
 6. Arabic: look for stiff literal phrasing, calques from English ("في نهاية
    اليوم" for "at the end of the day"), heavy passive and a uniform formal
-   register where the voice is warm. Done when the attested-usage check finds
+   register where the voice is warm. Done when the Arabic gate (4me) finds
    every phrase in real Gulf use, so none reads as translated.
 7. Done when the draft contains at least one thing only this client
    could say.

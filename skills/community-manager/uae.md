@@ -12,7 +12,7 @@ This file keeps the consequences for answering an audience there.
 - Arabic first for many Gulf and Arab-resident customers, English for a
   large expatriate base, and Urdu, Hindi, Malayalam, Tagalog and Russian
   beside them; a comment in a language you do not read is marked for
-  the machine Arabic check and the reader panel, never
+  the machine Arabic check and the Arabic gate (4me), never
   machine-translated into a reply. [judgment]
 - Consumer law asks for Arabic on invoices and for Arabic product and
   contract information in e-commerce, so a reply that points to a policy

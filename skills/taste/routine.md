@@ -23,7 +23,9 @@ one-line "what it says" and "what it looks like". See
 
 Write at least three routes, each a different idea, not a different
 wording of one. Done when the three differ on the central claim, the
-tone, or the visual world, and each fits in two sentences.
+tone, or the visual world, and each fits in two sentences. A logo
+order delivers five routes (4hm) and two revision rounds (4qr); see
+the logo designer's revision rules.
 
 ## 3. Kill the first obvious route
 

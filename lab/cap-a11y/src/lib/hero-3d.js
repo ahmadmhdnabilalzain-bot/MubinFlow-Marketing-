@@ -1,4 +1,4 @@
-// The hero scene: a brass lantern, a copper ring and a cream sphere on a
+// The hero scene: a brass lantern, a copper band and a cream block on a
 // teal floor. Built from primitives and a procedural room light, so the
 // scene itself downloads no model and no HDR file.
 import {
@@ -6,10 +6,12 @@ import {
   CylinderGeometry, DoubleSide, Fog, Group, LatheGeometry, Mesh,
   MeshStandardMaterial, PCFSoftShadowMap,
   PMREMGenerator, PerspectiveCamera, PointLight, Scene, ShadowMaterial,
-  SphereGeometry, TorusGeometry, Vector2, WebGLRenderer,
+  Vector2, WebGLRenderer,
 } from 'three';
 import { RoomEnvironment } from
   'three/examples/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from
+  'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 export const BG = '#0f2a31';
 const std = (color, metalness, roughness, extra = {}) =>
@@ -27,7 +29,7 @@ function lantern() {
     std('#ffd9a0', 0, 0.05, { transparent: true, opacity: 0.3,
       emissive: '#ff9a3c', emissiveIntensity: 0.35, side: DoubleSide }));
   glass.position.y = 0.75;
-  const core = new Mesh(new SphereGeometry(0.2, 32, 16),
+  const core = new Mesh(new CylinderGeometry(0.15, 0.15, 0.42, 32),
     std('#ffb85c', 0, 0.4, { emissive: '#ff9a3c', emissiveIntensity: 2.4 }));
   core.position.y = 0.75;
   g.add(base, top, glass, core);
@@ -43,19 +45,30 @@ function lantern() {
   return g;
 }
 
+// A thick band: a lathe over a bevelled rectangle, standing on its edge.
+function band(inner, outer, h, b) {
+  const p = [[inner, -h + b], [inner + b, -h], [outer - b, -h],
+    [outer, -h + b], [outer, h - b], [outer - b, h], [inner + b, h],
+    [inner, h - b], [inner, -h + b]];
+  const g = new LatheGeometry(p.map(([x, y]) => new Vector2(x, y)), 96);
+  g.rotateX(Math.PI / 2);
+  return g;
+}
+
 export function buildScene() {
   const scene = new Scene();
   scene.background = new Color(BG);
   scene.fog = new Fog(BG, 11, 22);
   const world = new Group();
   const lamp = lantern();
-  const ring = new Mesh(new TorusGeometry(0.7, 0.13, 32, 96),
+  const ring = new Mesh(band(0.52, 0.86, 0.14, 0.05),
     std('#b8643a', 1, 0.32));
   ring.position.set(1.85, 0.83, 0.6);
   ring.rotation.set(0.1, -0.7, 0);
-  const ball = new Mesh(new SphereGeometry(0.55, 64, 32),
+  const ball = new Mesh(new RoundedBoxGeometry(0.95, 0.95, 0.95, 6, 0.16),
     std('#efe6d2', 0, 0.5));
-  ball.position.set(-1.7, 0.55, 0.6);
+  ball.position.set(-1.7, 0.475, 0.6);
+  ball.rotation.y = 0.5;
   const floor = new Mesh(new CircleGeometry(14, 64),
     std('#123a43', 0, 0.9));
   floor.rotation.x = -Math.PI / 2;
@@ -86,13 +99,41 @@ export function makeCamera(aspect) {
   return cam;
 }
 
+// Wraps setAnimationLoop: no frames while the canvas is off screen or the
+// tab is hidden, and under reduced motion three frames, then a still.
+function budgetLoop(r, canvas) {
+  const set = r.setAnimationLoop.bind(r);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+    .matches;
+  let frame = null, seen = true, shown = !document.hidden, drawn = 0;
+  const step = (t) => {
+    frame(t);
+    drawn += 1;
+    if (reducedMotion && drawn >= 3) apply();
+  };
+  const apply = () => {
+    const done = reducedMotion && drawn >= 3;
+    set(seen && shown && frame && !done ? step : null);
+  };
+  r.setAnimationLoop = (fn) => { frame = fn; drawn = 0; apply(); };
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    apply();
+  }).observe(canvas);
+  document.addEventListener('visibilitychange', () => {
+    shown = !document.hidden;
+    apply();
+  });
+}
+
 export function makeRenderer(canvas, { dpr, shadow }) {
   const r = new WebGLRenderer({ canvas, antialias: true,
     powerPreference: 'high-performance' });
+  budgetLoop(r, canvas);
   r.toneMapping = ACESFilmicToneMapping;
   r.shadowMap.enabled = shadow > 0;
   r.shadowMap.type = PCFSoftShadowMap;
-  r.setPixelRatio(dpr);
+  r.setPixelRatio(Math.min(dpr, 2));
   return r;
 }
 

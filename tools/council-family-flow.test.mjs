@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The family brief and the rework in the flow (LEDGER 4ih, 4lc): the
 // council's input carries the strategist's statements, the family the
 // brief's product lines name, the screens of each product and, on a

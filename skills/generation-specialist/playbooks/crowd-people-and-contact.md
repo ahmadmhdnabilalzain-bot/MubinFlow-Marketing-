@@ -7,15 +7,15 @@ Verified: 2026-12-10
 A piece shows two to five people together, people touching (a
 handshake, a hug, a hand on a shoulder), a group moving, or a crowd.
 Gap G17; route file `docs/benchmarks/routes/g17-*.md`. Built on
-[AI characters](ai-characters-across-shots.md),
+[Generated characters](ai-characters-across-shots.md),
 [people and consent](people-and-consent.md) and
 [make a full film](make-a-full-film.md).
 
 ## Inputs
 
-One sheet for each AI character, each with its identity id; the shot
+One sheet for each generated character, each with its identity id; the shot
 list from the production plan; where a crowd is needed, a clip from the
-client or a licensed clip with its licence row. All people are AI
+client with its licence row. All people are generated
 characters; no real person is shown without the consent rows.
 
 ## Choosing
@@ -23,7 +23,7 @@ characters; no real person is shown without the consent rows.
 - One or two people in frame: the safe range.
 - Three to five: only far apart enough to read, or made in two halves.
 - Contact: by cuts (reach, cut, met, reaction), never one generated take.
-- A crowd: the client's or a licensed clip first; generated only from far.
+- A crowd: the client's own clip first; generated only from far.
 Near alternative: a composite of real extras; fits a hero crowd and
 needs a shoot day and releases.
 

@@ -2,31 +2,32 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3e74f3e5c7",
+   "hash":"98addcc8be",
    "tags":[
-   "reads","public","call","credit","endpoint","posts","comments","data"
+   "reads","public","credits","call","data","endpoint","paid","posts"
   ],"sections":[
-   [15,1,"ScrapeCreators"],
-   [17,2,"What this pack is for"],
-   [26,2,"What the agent can and cannot do"],
-   [34,2,"Operating principles"],
-   [52,2,"Definition of done"],
-   [60,2,"Acting alone"],
-   [76,2,"Router"]
+   [17,1,"ScrapeCreators"],
+   [19,2,"Held (4ic)"],
+   [26,2,"What this pack is for"],
+   [34,2,"What the agent can and cannot do"],
+   [42,2,"Operating principles"],
+   [60,2,"Definition of done"],
+   [68,2,"Acting alone"],
+   [84,2,"Router"]
   ]},
   {"file":
    "ad-libraries.md",
-   "hash":"d45906de0e",
+   "hash":"edcc5aabda",
    "tags":[
-   "libraries","advertisers","searched","dates","commercial","country",
-   "name","region"
+   "libraries","advertisers","searched","commercial","country","dates",
+   "region","company"
   ],"sections":[
    [1,1,"Ad libraries"],
    [9,2,"What each library covers"],
-   [39,2,"ScrapeCreators endpoints (direct API)"],
-   [69,2,"Method"],
-   [86,2,"Failure modes"],
-   [99,2,"Choosing"]
+   [29,2,"ScrapeCreators endpoints (direct API)"],
+   [59,2,"Method"],
+   [76,2,"Failure modes"],
+   [89,2,"Choosing"]
   ]},
   {"file":
    "adapter.md",
@@ -203,9 +204,10 @@
   ]},
   {"file":
    "recipes-community.md",
-   "hash":"d2c6ee0dc3",
+   "hash":"c2fc86b8ae",
    "tags":[
-   "comments","posts","reads","reply","recipe","question","client","page"
+   "comments","posts","reads","reply","recipe","arabic","question",
+   "client"
   ],"sections":[
    [1,1,"Community recipes"],
    [10,2,"What comments are available"],
@@ -332,7 +334,7 @@
   ]},
   {"file":
    "tiktok.md",
-   "hash":"b60a36e475",
+   "hash":"63f64e604b",
    "tags":[
    "videos","count","posted","comment","region","profile","credit","page"
   ],"sections":[
@@ -342,25 +344,25 @@
    [73,2,"Counting rules"],
    [86,2,"When to pay for audience countries"],
    [95,2,"UAE notes"],
-   [103,2,"Traps"],
-   [116,2,"Choosing"]
+   [102,2,"Traps"],
+   [115,2,"Choosing"]
   ]},
   {"file":
    "uae-use.md",
-   "hash":"c184f6eb73",
+   "hash":"7716230d22",
    "tags":[
-   "read","region","time","country","library","arabic","meta","name"
+   "read","arabic","region","library","time","country","meta","name"
   ],"sections":[
    [1,1,"UAE and Gulf use"],
    [5,2,"Handles, scripts and languages"],
    [17,2,"Regions and parameters"],
-   [28,2,"What the public sources cover for the UAE"],
-   [39,2,"Calendar"],
-   [52,2,"Sector cautions"],
-   [67,2,"Platforms"],
-   [75,2,"Money and time"],
-   [82,2,"Choosing"],
-   [99,2,"Traps"]
+   [27,2,"What the public sources cover for the UAE"],
+   [38,2,"Calendar"],
+   [51,2,"Sector cautions"],
+   [66,2,"Platforms"],
+   [74,2,"Money and time"],
+   [81,2,"Choosing"],
+   [98,2,"Traps"]
   ]},
   {"file":
    "x-twitter.md",

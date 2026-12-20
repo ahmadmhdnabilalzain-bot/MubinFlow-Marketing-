@@ -66,7 +66,7 @@ Read from Shopify's own pages on 2026-12-14.
    prices if the client sells to consumers
    (Settings > Taxes and duties) [S81]; shipping zones by emirate;
    policies pages (returns, shipping, privacy) from the client.
-   Done when a test cart shows the VAT-inclusive total. See
+   Done when a test cart shows the final AED total. See
    [UAE commerce](../frameworks/gulf-commerce.md).
 2. **Payments**: Shopify Payments lists the United Arab Emirates among
    supported countries [S79] (the page showed a bot check on

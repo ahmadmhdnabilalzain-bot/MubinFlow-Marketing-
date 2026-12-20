@@ -36,8 +36,9 @@ describe("the agent of a service", () => {
         limits: LIMITS, session: spy(seen, "reply", { say: "Hi" }) },
       newStats());
       await agent({ state: st("organic-social", { contact: { value: "x",
-        at } }), floorMissing: ["offer"], open: ["x"], sectors: [],
-        siteFacts: [], prefilled: [], turnFiles: [] });
+        at } }), floorMissing: ["offer"], prefilled: [],
+        open: ["x"], sectors: [],
+        siteFacts: [], turnFiles: [] });
       const r = seen[0]!;
       const reply = r.tools.find((t) => t.name === "reply")!;
       const props = reply.inputSchema["properties"] as Record<string,
@@ -63,7 +64,7 @@ describe("a handle in the reply", () => {
           benchmarks: [{ handle: "@a.b", platform: "instagram",
             like: "calm" }] }) }, newStats());
       const t = await agent({ state: st("organic-social"),
-        floorMissing: [], open: [], siteFacts: [], prefilled: [], turnFiles: [],
+        floorMissing: [], prefilled: [], open: [], siteFacts: [], turnFiles: [],
         sectors: [] });
       expect(t.benchmarks).toEqual([{ handle: "@a.b",
         platform: "instagram", like: "calm" }]);
@@ -83,7 +84,8 @@ describe("the rules", () => {
         /has a website and its address/);
     });
   it("never ask a third time: a recommended answer is taken", () => {
-    for (const svc of ["website", "search-optimisation", "paid-social"]) {
+    for (const svc of ["website", "search-optimisation",
+      "paid-social"] as const) {
       const t = stagedChatRules(svc);
       expect(t).toMatch(/Never ask the same question a third time/);
       expect(t).toMatch(/take that recommended answer/);

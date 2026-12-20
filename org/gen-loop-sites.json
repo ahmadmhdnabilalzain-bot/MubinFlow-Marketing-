@@ -1,0 +1,149 @@
+{
+ "note": [
+  "Generation sites (LEDGER 4ty): routes (call generate) and open",
+  "(not yet routed: each names what is needed; the list may only",
+  "shrink). Files that make no generation are in gen-loop-skip.json.",
+  "A scan test fails on a file in none of the lists."
+ ],
+ "routes": [
+  {
+   "files": [
+    "tools/claude-seat.mjs"
+   ],
+   "kind": "text",
+   "why": "a seat's own drafting (--work)"
+  },
+  {
+   "files": [
+    "tools/lib/social-pictures.mjs"
+   ],
+   "kind": "picture",
+   "why": "social content pictures"
+  },
+  {
+   "files": [
+    "tools/lib/website-build-maker.mjs"
+   ],
+   "kind": "website",
+   "why": "website build page"
+  },
+  {
+   "files": [
+    "tools/profile-pictures.mjs"
+   ],
+   "kind": "picture",
+   "why": "profile pictures"
+  },
+  {
+   "files": [
+    "tools/logo-live-run.mjs"
+   ],
+   "kind": "logo",
+   "why": "logo routes (text plan)"
+  },
+  {
+   "files": [
+    "tools/lib/website-makers.mjs"
+   ],
+   "kind": "picture",
+   "why": "website picture makers"
+  },
+  {
+   "files": [
+    "apps/web/src/server/chat-people.ts"
+   ],
+   "kind": "text",
+   "why": "client chat: loop, not held; review off (4ua)"
+  },
+  {
+   "files": [
+    "tools/lib/social-order-wiring.mjs"
+   ],
+   "kind": "text",
+   "why": "social writer on the loop"
+  },
+  {
+   "files": [
+    "packages/host-prod/src/runner-wiring.ts"
+   ],
+   "kind": "text",
+   "why": "search seat text"
+  },
+  {
+   "files": [
+    "tools/lib/make-host.mjs"
+   ],
+   "kind": "text",
+   "why": "document lifecycle steps (order flows)"
+  },
+  {
+   "files": [
+    "tools/lib/make-preview.mjs"
+   ],
+   "kind": "picture",
+   "why": "concept previews: writer, render, CD judge as review"
+  }
+ ],
+ "open": [
+  {
+   "needs": "HTTP API call with retries: port its post to the loop",
+   "files": [
+    "packages/package-plan/src/live.ts"
+   ]
+  },
+  {
+   "needs": "council seats: loop for the pair, not a session",
+   "files": [
+    "packages/runner/src/floor-seats.ts"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "packages/image-effects/live/sources.mjs"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "tools/app-art.mjs"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "tools/card-art.mjs"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "tools/template-art.mjs"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "tools/effects-imagery.mjs"
+   ]
+  },
+  {
+   "needs": "liveAsk: route like claude-seat --work",
+   "files": [
+    "tools/lib/client-flow-commands.mjs"
+   ]
+  },
+  {
+   "needs": "3D from a picture: picture loop then image-to-3D render",
+   "files": [
+    "tools/lib/asset-3d/photo-model.mjs"
+   ]
+  },
+  {
+   "needs": "queue runner: lifecycleOf in createRunner (vitest)",
+   "files": [
+    "packages/host-prod/src/build.ts", "packages/pilot/src/host.ts"
+   ]
+  }
+ ]
+}

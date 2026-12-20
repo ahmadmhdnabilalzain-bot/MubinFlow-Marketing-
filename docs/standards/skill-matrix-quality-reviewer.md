@@ -286,7 +286,7 @@ Built: 0 rows. Partly built: 19. Not built: 3. Rows: 22.
 - Gap: 20 tests need the browser and OCR path and are skipped here; the rendered
   proof is not read from this run (4er).
 
-### Q15. The reader panel
+### Q15. The Arabic gate (4me)
 
 - Mastery: has three blind model readers read every Arabic word apart and sends
   a disagreement back for a rewrite, at most twice.

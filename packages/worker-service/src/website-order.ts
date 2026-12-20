@@ -28,7 +28,9 @@ const MAX_STEPS = 12;
 /** What differs between one kind of order and another: where its
  * record is kept, its door, and which steps are the client's or paid. */
 export type OrderKind = { record: string; ports: WebsiteOrderPorts;
-  isClient: (step: string) => boolean; paid: readonly string[] };
+  isClient: (step: string) => boolean; paid: readonly string[];
+  /** The words the client reads; absent: the website's own. */
+  words?: Pick<typeof say, "working" | "needsYou" | "finished"> };
 
 const tell = (e: JobEnv, client: string, key: string, at: string,
   kind: string, w: say.Words) =>
@@ -44,11 +46,13 @@ async function announce(e: JobEnv, k: OrderKind, client: string,
   }
   if (k.isClient(st.step)) {
     const by = dateAfter(at, 1 + daysFor(stretch(st.ahead ?? [])));
-    await tell(e, client, key, at, "stage", say.needsYou(st.step, by));
+    await tell(e, client, key, at, "stage",
+      (k.words ?? say).needsYou(st.step, by));
     return;
   }
   const by = dateAfter(at, daysFor(stretch([st.step, ...(st.ahead ?? [])])));
-  await tell(e, client, key, at, "stage", say.working(st.step, by));
+  await tell(e, client, key, at, "stage",
+    (k.words ?? say).working(st.step, by));
 }
 
 /** A paid step is held until the spend rule lets it through. */
@@ -64,7 +68,8 @@ async function guarded(e: JobEnv, k: OrderKind, client: string,
     }
     if (!m.ok) {
       await tell(e, client, `order/${order}/payment/${step}`, at, "stage",
-        say.needsYou("payment", dateAfter(at, 1 + daysFor([step]))));
+        (k.words ?? say).needsYou("payment", dateAfter(at,
+          1 + daysFor([step]))));
       return { ok: false, code: "not-connected", message: m.reason };
     }
   }
@@ -81,7 +86,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
     if (rec?.closed) return;
     if (st.done) {
       if (!rec?.done) await tell(e, client, `order/${order}/done`, at,
-        "stage", say.finished());
+        "stage", (k.words ?? say).finished());
       await e.records.put(k.record, rk, { step: "done", since: at,
         done: true });
       return;

@@ -7,6 +7,12 @@ Verified: 2026-12-14
 A client needs a logo built, cleaned up or applied: new brand, a
 trace of a poor file, a variant set, or identity guidelines.
 
+Router: the Logo Designer owns the logo (`skills/logo-designer`: the
+routes, the drawing, the tests and the files) and the Business Kit
+Designer owns the cards (`skills/business-kit-designer`). This
+playbook holds only what the Graphic Designer adds when applying a
+signed identity.
+
 ## Inputs
 
 `creative-direction` (concept), existing marks and files, `brand-guidelines`
@@ -26,11 +32,13 @@ if any, `creative-brief`, usage list (where the logo appears).
    height of a letter or the icon x) and set clear space as 1x on all
    sides; for small sizes 0.5x [judgment]. Write it as a diagram spec
    with values.
-5. Set minimum sizes: print 20 mm wide, screen 80 px wide for the full
-   lockup, 24 px for the icon [judgment]; test legibility there.
+5. Set minimum sizes from the logo designer's `marks-that-scale.md`
+   (`skills/logo-designer/frameworks`), the one source; test
+   legibility there.
 6. Colour: record palette values in sRGB hex, CMYK values from the
-   print profile and a Pantone match only if the client prints spot
-   colour; measure contrast of each pair (colour framework).
+   print profile and, for every colour, the nearest Pantone reference
+   labelled "confirm on the swatch book"; measure contrast of each
+   pair (colour framework).
 7. Arabic lockup: design the Arabic wordmark in the same pass, not a
    Latin mark with Arabic text added (Arabic typography and bilingual
    playbooks). Arabic marks read right to left; decide lockup
@@ -70,9 +78,10 @@ does not export by hand. The decision holds:
 - **The type** for Latin and Arabic, from fonts whose licence allows
   logo use, outlining and delivery.
 
-A generated picture may inform the sketch. It is never the delivered
-logo, and the package has no step that traces a bitmap: a logo
-supplied as a bitmap is redrawn as shapes on a grid.
+No image model touches a logo, not even as sketch input (4r, 4k,
+4qg); the rule is in `skills/logo-designer/SKILL.md`.
+The package has no step that traces a bitmap: a logo supplied as a
+bitmap is redrawn as shapes on a grid.
 
 ## What the package refuses
 
@@ -99,8 +108,7 @@ reasons, and the fix is made in the decision, not in the files.
 - Gradient logos: provide a flat version at the same time.
 - Wordmark vs symbol: if the name is longer than about 14 characters,
   provide a compact symbol for small spaces.
-- AI-generated marks: do not use them as the primary logo (licensing
-  framework: copyrightability is uncertain).
+- Generated marks: none (4r, 4k, 4qg).
 
 ## Quality gate
 
@@ -132,8 +140,9 @@ Creative Director in rounds.
   leaves wobble and node clutter that fails at 16 px.
 - Printed on one colour or stamped: a one-colour variant drawn on
   purpose. Not a greyscale conversion.
-- A client who prints spot colour: record the Pantone match against
-  the printer's proof. Not on-screen matches (see print basics).
+- A client who prints spot colour: record the nearest Pantone
+  reference ("confirm on the swatch book") against the printer's
+  proof. Not on-screen matches (see print basics).
 - Registrability worry: the client's adviser checks; the file claims
   nothing.
 

@@ -132,7 +132,7 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "keyword-map", status: "signed-off" },
       { artifact: "usage-report", status: "signed-off" },
     ],
-    cadence: "monthly",
+    cadence: "once",
     clientApproval: "none",
     release: true,
     releasedBy: "agent",
@@ -1542,7 +1542,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "measurement-plan", status: "signed-off", version: "v1" },
     ],
-    cadence: "monthly",
+    cadence: "once",
     clientApproval: "none",
     release: true,
     releasedBy: "show",
@@ -1917,6 +1917,12 @@ export const MARKETING_PIECE_LANGUAGES = {
   both: ["piece-carries-arabic"],
   en: [],
 } as const;
+
+/** Documents that are not a slot's piece but that the client
+ * approves by the same preview, reminder and silence rule (LEDGER
+ * 4ry, 4sy): the search order's change set. They start no slot. */
+export const MARKETING_SILENCE_DOCUMENTS: readonly string[] =
+  ["seo-change-set"];
 
 /** The documents a slot of each kind starts, in order of work. */
 export const MARKETING_PIECE_DOCUMENTS = {

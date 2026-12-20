@@ -76,8 +76,8 @@ never cleared on a weak graphics card. Our builds do the opposite.
      .
 9. **Virtual scroll is refused by default.** A page that traps the
    wheel and hides the native scroll bar breaks find, anchors, the
-   keyboard and zoom. Use native scroll with a sticky stage; use
-   Lenis only on a camera-led page, off under reduce.
+   keyboard and zoom. Use native scroll with a sticky stage; a camera-led
+   page reads it and takes nothing over.
    - Tool: `position: sticky` plus a scroll timeline.
    - Done when: Page Down, Tab, Home, End and in-page find all work.
 10. **A camera path authored once.** Sequence a camera and objects on

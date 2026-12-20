@@ -75,6 +75,7 @@
     "unpaid": "This order is not paid yet.",
     "closed": "This is closed.",
     "exists": "This is already there.",
+    "revision-used": "Your free revision is used. Ask us for a new set.",
     "internal-error": "Something went wrong on our side. Please try again soon."
   },
   "operator": {
@@ -262,6 +263,7 @@
       "figures": "Figures",
       "setup": "Set-up",
       "orders": "Orders",
+      "chat": "Chat",
       "messages": "Messages",
       "account": "Account"
     },
@@ -949,6 +951,47 @@
       "sendAdjust": "Ask for a change to {job}",
       "noReply": "Nothing takes a reply now. We write when you are needed.",
       "thread": "Your messages"
+    },
+    "messages": {
+      "title": "Your messages",
+      "empty": "No messages yet.",
+      "open": "Read it",
+      "back": "All messages",
+      "previewTitle": "Your change set",
+      "intro": "What we found on {site}, most important first.",
+      "preparing": "We are still preparing it. We will message you soon.",
+      "approvedByClient": "You approved it.",
+      "approvedBySilence": "Approved after {hours} hours of silence.",
+      "silence": "No reply in {hours} hours: we approve it.",
+      "approve": "Approve the change set",
+      "comment": "Your comment",
+      "commentHint": "What should we change?",
+      "send": "Send for the free revision",
+      "commentsOpen": "Send comments (one free revision)",
+      "revisionUsed": "Your free revision is used.",
+      "where": "Seen at",
+      "none": "Nothing found here.",
+      "level": {
+        "high": "High impact",
+        "medium": "Medium impact",
+        "low": "Low impact"
+      },
+      "section": {
+        "technical": "Technical",
+        "onpage": "On the page",
+        "local": "Local search",
+        "geo": "Answers from smart assistants"
+      },
+      "kinds": {
+        "preview": "Ready to read",
+        "reminder": "Reminder",
+        "stage": "Update"
+      },
+      "state": {
+        "preparing": "Preparing",
+        "waiting": "Waiting for you",
+        "approved": "Approved"
+      }
     }
   },
   "services": {
@@ -1295,7 +1338,8 @@
     "clientQuestions": "Questions",
     "clientSetup": "Set-up",
     "clientAccount": "Your account",
-    "support": "Support"
+    "support": "Support",
+    "clientMessages": "Your messages"
   },
   "firstShot": {
     "title": "First shot",
@@ -1588,6 +1632,13 @@
         "a2": "There is no refund. You start a new order",
         "a3": "if you still want the work."
       },
+      "refund": {
+        "q": "Can I get a refund or a credit?",
+        "a1": "No. We give no credits and no refunds, because the",
+        "a2": "cost of making your work is spent once we begin.",
+        "a3": "Your chat keeps what you chose and asked for, and",
+        "a4": "we deliver that."
+      },
       "signin": {
         "q": "How do I sign in?",
         "a1": "With a one-time code that we send to your email.",
@@ -1639,7 +1690,9 @@
       "confirm-readback": "Confirm the page",
       "readback-pending": "We are writing the page",
       "none": "Nothing to do"
-    }
+    },
+    "fullBrief": "The whole brief",
+    "inEnglish": "The brief is written in English."
   },
   "decide": {
     "title": "Decisions for the owner",

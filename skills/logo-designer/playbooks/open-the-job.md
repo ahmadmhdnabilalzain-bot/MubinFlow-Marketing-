@@ -2,20 +2,21 @@
 
 ## Trigger
 
-A client has bought the logo route alone: the service plan is
-approved, full payment is received and the `client-brief` is signed
-off. Nothing is drawn before all three.
+A client has bought the logo package (the logo and full identity,
+business cards, email signatures and the stamp; 4hm, 4ht, 4hu): the
+service plan is approved, full payment is received and the
+`client-brief` is signed off. Nothing is drawn before all three.
 
 ## Inputs
 
-`client-brief`, the approved `service-plan` (rounds sold, price
-sheet date, apart lines), the client's own files (an old mark, a
+`client-brief`, the approved `service-plan` (rounds sold), the
+client's own files (an old mark, a
 card, a sign photograph), the terms the client accepted.
 
 ## Steps
 
-1. Read the terms the client accepted: no cancellation, two rounds of clear
-   workable feedback, new orders for more. Done
+1. Read the terms the client accepted: no cancellation, two revision
+   rounds on clear workable feedback (4qr), new orders for more. Done
    when you can quote all three from the plan.
 2. Name the approver. One person signs the brief, the route and the
    acceptance. Done when the brief holds a name and a contact; if two
@@ -27,12 +28,13 @@ card, a sign photograph), the terms the client accepted.
    a size (card, sign, vehicle, stamp, app icon, favicon, social
    avatar, invoice head). Done when each use has a size and a
    background (light, dark, photo, one colour).
-5. Settle the names. Write the English name and the Arabic name as
-   the client writes them. If the Arabic is a transliteration, list
-   the spellings in real use and let the client pick (Arabic and
-   Latin pairing framework). Done when each name is one confirmed
-   string, and the Arabic string is queued for the attested-usage
-   check.
+5. Settle the names. Write the name as the client writes it. A
+   Latin brand name stays in Latin letters, never transliterated
+   (4pu); an Arabic lockup is made only for a brand that has an
+   Arabic name. Where it has one, list the spellings in real use and
+   let the client pick (Arabic and Latin pairing framework). Done
+   when each name is one confirmed string, and any Arabic string is
+   queued for the attested-usage check.
 6. Record what the client already owns: colours, an old mark, a
    tagline. A tagline is the client's text; writing one is a copy job
    and is not sold here. Done when each is listed with its source.
@@ -42,14 +44,15 @@ card, a sign photograph), the terms the client accepted.
 
 ## Decision points
 
-- The client has an old mark and wants it kept: this is a redraw;
+- The client has an old mark and asks to keep or refresh it: only
+  then is this a redraw (4lu); otherwise the order makes a new mark;
   the old mark is the first look-alike to beat. A bitmap is redrawn
   as shapes, never traced.
-- The brief asks for stationery beyond the cards and stamp in the
-  package, a website or a full identity: that is another service; say
-  so and pass it to the Account Manager as the client's words;
-  widening the scope is the client's decision.
-- The client wants a third route: not in the sale; decline in one
+- The brief asks for stationery beyond the cards, signatures and
+  stamp in the package, or for a website: that is another service;
+  give the client the link to that service's own chat (4rk) and pass
+  the client's words to the Account Manager.
+- The client wants a sixth route: not in the order; decline in one
   sentence and offer a new order (revision rules framework). The
   client's words go to the Account Manager ("Client's words:").
 - Motion or a generative version is asked: not in the sale; see
@@ -63,69 +66,22 @@ card, a sign photograph), the terms the client accepted.
 
 ## Scoping a new order
 
-When the client asks for more than the sale (more routes, a family of
-marks, motion, a second revision), say it without blame: the sale is
-one mark, two routes, two revision rounds. Then scope, and hand off.
+When the client asks for more than the order (a sixth route, a family
+of marks, motion, a third revision round), say it without blame: the
+order is the logo package, five routes and two revision rounds. Then
+scope, and hand off.
 
 1. List the asks as items: each name, each use, the routes asked.
-2. Send the Costing Analyst: the list of names, the use list with
-   sizes, the number of routes per item, the formats, the deadline and
-   who approves. The Costing Analyst quotes; we do not name a price.
+2. Send the Account Manager the list of names, the use list with
+   sizes, the number of routes per item, the formats, the date asked
+   and who approves. Pricing is parked (`LEDGER.md` 4qq): no figure
+   is named here.
 3. The new order is paid in advance before any drawing on it.
-4. Write what can be ready by the date from the signed work, and
-   what cannot: work back from the date, give each item its days, and
-   show the sum. A deliverable that does not fit is named as held,
-   with its date after payment, never promised in passing.
-   Typical days per item [judgment, state your own if the sheet
-   differs]: a new mark with two routes and two revision rounds, 1.5 days; a
-   sibling mark drawn on a signed group grammar, 0.5; a redraw of an
-   existing mark, 0.5; a test sheet for one mark, 0.5; a name queued
-   for the attested-usage check, 0.25.
-   Method: days available = working days from the day payment lands
-   to the date, less 1 for hand-over. Fill that in the client's order
-   of priority; an item is ready if the running total fits, held if
-   not. Example: payment lands on the 8th and the date is the 20th;
-   on the client's week that is 9 working days, less 1 is 8. The
-   group mark takes 1.5, leaving 6.5; at 0.5 each, 13 siblings fit.
-   The client lists 16: 13 are ready, 3 are held (1.5 days), named
-   by item, with their date after payment.
+4. Write what can be made from the signed work and what cannot. An
+   item that does not fit is named as held, never promised in
+   passing.
 5. Ask for the parts that must be settled first (names, spellings)
    in writing.
-
-## Fee below cost
-
-Use it when the fee the client offers or paid is far under the cost
-sheet for the scope asked, or the client says "the budget is half",
-"too cheap" or "below cost". The owner's rule (`LEDGER.md` 4ml):
-
-1. Price = the owner's fixed price, in AED. There is no floor, no discount, no
-   margin rule and no retention offer. You set no number; the
-   Costing Analyst quotes from the cost sheet. A new order is
-   priced the same way.
-2. A shortfall is a fact to raise, not a figure to fix. `escalate`
-   to the Creative Director, reason `outside-policy`, who passes it
-   to the Managing Director, with the numbers: fee, cost sheet
-   total, the owner's price, the gap. State that the price stays
-   the owner's fixed price, and say "prepared, stopped". Never write that a cost
-   floor governs. A client's note on the fee also goes to the
-   Account Manager ("Client's words:", reason `other`).
-3. Cut scope in this order, and stop when it fits the fee: guidelines
-   depth (four pages, not eight), extra rounds beyond the two rounds (none
-   offered), extra sibling marks (held for a new order).
-4. Never cut: the search of the field, the size checks, the
-   attested-usage check and the two rounds. The two rounds are part of the
-   price; re-scoping never turns it into a new order
-   ([revision rules](../frameworks/revision-rules.md)).
-
-Worked case (Zahra Florist, fictional): paid AED 4,000; the scope asked
-(the mark, three sibling marks, eight-page guidelines) has a cost
-sheet total of AED 2,400, and the owner's price is AED 12,000, so
-the gap is 8,000. Escalate to the Creative Director, for the Managing
-Director, the four numbers and "price stays the owner's fixed price". Meanwhile
-cut in order: guidelines to four pages, the three siblings held as a new order
-priced by the owner and paid first. The search,
-size checks, attested-usage check and the two rounds stay in the
-AED 4,000 job.
 
 ## A generated picture from the client
 
@@ -156,7 +112,7 @@ Director as information.
 
 ## Effort
 
-Half a day of agent time; the client's answers set the elapsed time.
+The client's answers set the elapsed time.
 
 ## Choosing
 
@@ -165,11 +121,10 @@ Half a day of agent time; the client's answers set the elapsed time.
   back as taste words; use it only to save a call for a busy approver.
 - Scope as one mark: fits a startup with one use. Scope as a mark plus
   small form plus file set: fits a client with an app or a sign.
-  Scope as identity: not this route; refer to the identity playbooks.
+  Scope as the full package: the default; identity, cards,
+  signatures and stamp follow the signed mark.
 - Name the approver before anything: fits all jobs. A committee fits
   only when one person signs and the others advise.
-- Fee below cost: cut the number of marks and uses; never the revision
-  or the small-size test (see "Fee below cost" above).
 
 ## What the standards add, read 14 Dec 2026
 

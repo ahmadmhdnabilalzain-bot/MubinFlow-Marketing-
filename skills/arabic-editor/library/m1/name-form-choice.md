@@ -30,7 +30,7 @@ Ask in this order [judgment]:
 2. **Does the name mean something to the reader?** If the word is a
    common noun in the source language (a descriptive name), the reader
    in Arabic reads it as that noun in translation.
-3. **Does the market already use a form?** The attested-usage sample
+3. **Does the market already use a form?** The Arabic gate (4me)
    decides, not the editor's taste.
 4. **Is the sound the identity?** A personal name is the sound:
    transliterate. A brand is not (the owner rule above).

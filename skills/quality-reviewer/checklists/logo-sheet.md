@@ -22,8 +22,8 @@ flags.
 - Piece code, kind (symbol, letter, wordmark, emblem, abstract),
   sector, languages (Latin, Arabic or both), scorer role, date.
 - The scorer did not make it and read the maker's notes after scoring.
-- Seen: true size at 16, 24, 32 and 80 px wide, one colour, reversed,
-  and large.
+- Seen: the sizes and views of the logo designer's
+  [size test sheet][sts], and large.
 
 ## The sheet
 
@@ -49,13 +49,14 @@ evidence. Lines 7, 8 and 9 carry the measure.
   circle within 0.01 unit scores 2.
 - Line 6: no Arabic asked: drop the line and scale (see below). Full
   marks need the machine read-back to read the word back at every
-  size and the reader panel to pass (`docs/standards/automated-review.md`). Say
-  "checked by
-  automated readers"; never say a native speaker approved it.
+  size and the Arabic gate (4me) to pass. The wording of the verdict
+  follows automated review (`docs/standards/automated-review.md`).
 - Line 7: `matchWeights` gives the stem offset; within 5 per cent of
   the Latin scores 2 [judgment].
-- Line 8: `smallSizeCheck` at 16, 24, 32 and 80 px: thinnest stroke and
-  smallest counter in pixels, horizontal and vertical. A stroke under
+- Line 8: `smallSizeCheck` at the test-sheet sizes
+  ([size test sheet][sts]; minimums in [marks that scale][mts]):
+  thinnest stroke and smallest counter in pixels, horizontal and
+  vertical. A stroke under
   1 px or a counter closed at a size fails that size [judgment].
 - Line 9: `onBackgrounds` on white, black, the brand colour and a photo
   tone; `contrastRatio` at least 4.5 for text and 3 for the mark
@@ -89,3 +90,6 @@ evidence. Lines 7, 8 and 9 carry the measure.
 - Judging on a big screen: look at true size.
 - Scoring taste: lines 7, 8 and 9 come from numbers.
 - Claiming the mark is unique or registrable: say neither.
+
+[sts]: ../../logo-designer/playbooks/size-test-sheet.md
+[mts]: ../../logo-designer/frameworks/marks-that-scale.md

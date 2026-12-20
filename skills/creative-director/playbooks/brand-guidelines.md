@@ -53,7 +53,7 @@ assets, competitor set, languages and markets.
 
 ## A worked identity: Hibr Museum of Script (fictional)
 
-Brief: Arabic first, English second, 14 weeks, AED 380,000.
+Brief: Arabic first, English second, 14 weeks.
 
 **Palette and contrast** (ratios computed by the WCAG formula, one
 decimal; body text needs 4.5:1, large text and non-text 3:1):
@@ -69,25 +69,18 @@ decimal; body text needs 4.5:1, large text and non-text 3:1):
 Every pairing the guidelines allow is listed with its ratio; a
 pairing not listed is not allowed.
 
-**Budget, AED 380,000:** Arabic logotype drawing, named calligrapher,
-120,000; Latin drawing and type system 60,000; guidelines and
-templates 50,000; motion mark 40,000; façade mock-up and mason's
-trial 30,000; reader tests and machine checks 20,000; trademark and
-rights searches 15,000; font licences and proofs 7,000; contingency
-38,000 (10 per cent). Sum: 120+60+50+40+30+20+15+7+38 = 380.
-
-**14 weeks, three gates.** Weeks 1 to 2 brief, audit, reader panel
-set-up. Weeks 3 to 5 calligrapher's explorations; gate 1 chooses the
-route. Weeks 6 to 8 Latin and type; gate 2 signs the logotype. Weeks 9
-to 11 system, applications, motion, size ladder; gate 3 tests 16 px,
-203 dpi and the 1:10 mock-up. Weeks 12 to 13 guidelines and the
-mason's trial. Week 14 handover and signed rights assignment.
+**14 weeks, three gates.** Weeks 1 to 2 brief and audit. Weeks 3 to 5 Arabic
+logotype explorations; gate 1 chooses the route. Weeks 6 to 8 Latin and type;
+gate 2 signs the logotype. Weeks 9 to 11 system, applications, motion, size
+ladder; gate 3 tests 16 px, 203 dpi and the 1:10 mock-up. Weeks 12 to 13
+guidelines and the mason's trial. Week 14 handover and signed rights
+assignment.
 
 **Answers to the three asks.** Chair, a verse as the logo: no, it is
 religious text and a logo is a mark of commerce; offer a gallery
 wall use, and send the point to the managing director. Architect, a
 6 m carved wordmark: yes, with the 1:10 mock-up and the mason's
-trial. Sponsor, 400 AI marks and auto-transliteration: no to both;
+trial. Sponsor, 400 smart marks and auto-transliteration: no to both;
 the mark is drawn by a named person and the Arabic is not a
 transliteration of the English.
 

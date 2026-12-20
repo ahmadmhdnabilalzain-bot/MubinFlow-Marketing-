@@ -42,7 +42,7 @@ different Arabic reading.
 ## Decisions
 
 - The editor is a model and can be wrong: where the evidence is its own
-  judgement and the attested-usage check has run, its result settles a level 4
+  judgement and the Arabic gate (4me) has run, its result settles a level 4
   or 5 and is recorded; where the two reads differ and attestation does not
   settle it, the plainer Modern Standard line wins.
 - A repeated dispute on the same kind of finding means the sheet is
@@ -102,6 +102,5 @@ Verified: 2026-12-14.
   lines. Why not the author alone: the risk is the client's.
 - A rule the sheet is silent on: an entry request. Why not a ruling:
   a ruling that is not recorded is argued again.
-- The editor's evidence is its own reading and the attested-usage
-  check has run: the check's result stands. Why: the editor cannot
-  hear a Gulf ear.
+- The editor's evidence is its own reading and the Arabic gate (4me) has run:
+  the check's result stands. Why: the editor cannot hear a Gulf ear.

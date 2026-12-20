@@ -9,7 +9,7 @@ pass" is a decline.
 - [ ] The asset delivers the brief's proposition; the one message can
   be restated in a sentence.
 - [ ] The source log lists every image, font, track, template and
-  AI-generated element with a licence line.
+  smart-made element with a licence line.
 - [ ] A signed consent form exists for every identifiable person.
 - [ ] No flag, emblem, ruler or religious imagery without written
   permission on file.
@@ -19,10 +19,10 @@ pass" is a decline.
 - [ ] No cut changes what a person meant; the person's approval is on
   file for any testimonial.
 - [ ] Arabic reads correctly, with joins intact and no letter-spacing.
-- [ ] Any Arabic or religious-subject element carries the Arabic
-  editor's dated line on this version. No line, no sign-off; a line
-  skipped under time pressure is a decline, and the skip is recorded
-  internally. The 200 per cent read-back is logged.
+- [ ] Any Arabic or religious-subject element carries the Arabic gate record
+      (4me) on this version. No line, no sign-off; a line skipped under time
+      pressure is a decline, and the skip is recorded internally. The 200 per
+      cent read-back is logged.
 - [ ] The piece beats the client's existing content and every rival's
   on each content type it contains (visuals, transitions, voice,
   effects, animation). Name the rival piece and the type compared for

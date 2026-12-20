@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The SEO and GEO standard (LEDGER 4tc, 4su): the owner's list is kept
 // word for word, every item has a row, every gate is named, and the
 // agent door carries the standard to the agents that work on sites and
@@ -7,7 +8,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assemble, registry } from './lib/model-door.mjs';
+import { assemble as assembleRaw, registry } from './lib/model-door.mjs';
+// every call names a service (4tz); the website carries every module
+const assemble = (r, root, o) => assembleRaw(r, root,
+  { service: 'website', ...o });
 import { GATES } from './lib/seo-geo-gates.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

@@ -27,7 +27,7 @@ advice; a broadcaster's written specification wins.
   bus.
 - Generated speech is clean with no room; music beds are dense in the
   mids [sound-designer: generated voice, music].
-- No page read states a loudness target for any Higgsfield model's
+- No page read states a loudness target for either film model's
   native sound, nor for ElevenLabs output [not found]. Treat every
   generated file as unmeasured until you have measured it.
 
@@ -80,8 +80,7 @@ file. Two choices:
 - Keep it: only when the clip is final, the speech is short and in
   English, and the mix is fine on a phone. Measure; lower the whole
   track if the peak is at 0 dB; do not add a second bed.
-- Separate it: Seed Audio 1.5 offers `stem_separation` on Higgsfield
-  (catalogue read 2026-12-10); the ElevenLabs route is its audio
+- Separate it: the ElevenLabs route is its audio
   isolation (`../../elevenlabs/audio-isolation-and-effects.md`). A
   separated stem carries artefacts: listen for watery highs and for
   music bleeding into the voice before using it. Quality of separation
@@ -126,7 +125,7 @@ and music and voice laid, or native effects only.
   cut the limiter gain, lower the stems.
 - Reading the timeline meter and not the export.
 
-Mini-example: a 20 s social film, native Seedance track with peak at 0
+Mini-example: a 20 s social film, native film track with peak at 0
 dB, a laid voice at -14.5 LUFS, bed at -28 LUFS ducked to -31. The native
 track is dropped (audio field off on remake), the bed is set 16 dB
 under the voice, the export measures -14.2 LUFS and -1.4 dBTP, and the

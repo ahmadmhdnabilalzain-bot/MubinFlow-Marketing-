@@ -165,7 +165,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Only you can approve this.
   AR: الاعتماد منكم أنتم فقط.
 
-### order (26 lines, waiting)
+### order (27 lines, waiting)
 
 - `order.step.intake`
   EN: tell us about your business in the short chat
@@ -179,9 +179,12 @@ then add the group to `org/client-arabic/gated.json`.
 - `order.step.website-motion-choice`
   EN: choose how much movement the site has
   AR: اختر مقدار الحركة في الموقع
+- `order.step.brief-confirm`
+  EN: read your brief and confirm it
+  AR: اقرأ ملخص طلبك وأكّد صحته
 - `order.step.payment`
-  EN: complete the payment so we can build your site
-  AR: أكمل الدفع لنبدأ ببناء موقعك
+  EN: pay in full, so the design work can start
+  AR: أكمل الدفع كاملًا ليبدأ العمل على التصميم
 - `order.step.approve`
   EN: check the site and give your final approval
   AR: راجع الموقع واعتمده نهائيًا
@@ -265,7 +268,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تذكير: هناك مادة بانتظارك. سجّل الدخول لاعتمادها أو إرسال ملاحظاتك. بعد
   {hours} ساعة من الصمت نعتمدها.
 
-### search (167 lines, waiting)
+### search (178 lines, waiting)
 
 - `search.title.home-unreachable`
   EN: The home page could not be read
@@ -748,7 +751,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Arabic editor
   AR: محرّر العربية
 - `search.set.title`
-  EN: Your search and AI visibility change set
+  EN: Your search and AI-answer visibility change set
   AR: حزمة تغييرات البحث والظهور في الذكاء الاصطناعي
 - `search.set.lead`
   EN: Each change below is written for your site, ranked by impact, with where
@@ -769,11 +772,158 @@ then add the group to `org/client-arabic/gated.json`.
   EN: When you are done, tell us in the chat and we read the site again.
   AR: عند الانتهاء أخبرنا في المحادثة ونقرأ الموقع من جديد.
 - `search.report.title`
-  EN: Monthly search and AI visibility report
-  AR: التقرير الشهري للبحث والظهور في الذكاء الاصطناعي
+  EN: Search and AI-answer visibility report
+  AR: تقرير البحث والظهور في الذكاء الاصطناعي
 - `search.pack.readme`
   EN: Everything in this pack, and how to use it.
   AR: كل ما في هذه الحزمة وكيف تستخدمها.
+- `search.msg.brief`
+  EN: Tell us about your site and what you want from search.
+  AR: أخبرنا عن موقعك وما تريده من البحث.
+- `search.msg.readback`
+  EN: Read our summary of your brief and confirm it.
+  AR: اقرأ ملخصنا لطلبك وأكّد صحته.
+- `search.msg.payment`
+  EN: Pay to start the audit of your site.
+  AR: ادفع لنبدأ فحص موقعك.
+- `search.msg.working`
+  EN: We are reading your site and writing your changes.
+  AR: نقرأ موقعك ونكتب تغييراتك.
+- `search.msg.done`
+  EN: Your changes and guide are ready in your pack.
+  AR: تغييراتك ودليلك جاهزة في حزمتك.
+- `search.msg.preview`
+  EN: Your change set is ready to read. Sign in to see it, then approve it or
+  send your comments. You have one free revision. If we hear nothing in
+  {hours} hours, we approve it.
+  AR: مجموعة التغييرات جاهزة للقراءة. سجّل الدخول لتراها، ثم اعتمدها أو أرسل
+  ملاحظاتك. لك مراجعة واحدة مجانية. إن لم نسمع منك خلال {hours} ساعة
+  اعتمدناها.
+- `search.msg.reminder`
+  EN: A reminder: your change set is waiting for you. Sign in to approve it or
+  send your comments. After {hours} hours of silence we approve it.
+  AR: تذكير: مجموعة التغييرات بانتظارك. سجّل الدخول لاعتمادها أو أرسل
+  ملاحظاتك. بعد {hours} ساعة من الصمت نعتمدها.
+- `search.msg.silence`
+  EN: We heard nothing in {hours} hours, so your change set is approved and
+  your pack is being prepared.
+  AR: لم نسمع منك خلال {hours} ساعة، فاعتُمدت مجموعة التغييرات ونُجهّز حزمتك.
+- `search.msg.revising`
+  EN: We are changing your change set as you asked. You will see it again to
+  approve.
+  AR: نعدّل مجموعة التغييرات كما طلبت. ستراها مرة أخرى لتعتمدها.
+- `search.msg.revision-used`
+  EN: Your free revision is used. We would be glad to make you a new change
+  set instead.
+  AR: استُخدمت مراجعتك المجانية. يسعدنا أن نُعدّ لك مجموعة تغييرات جديدة.
+- `search.msg.delivery`
+  EN: Your pack is ready: the change set, the guide and the set-up steps for
+  your domain and host, in English and Arabic.
+  AR: حزمتك جاهزة: مجموعة التغييرات والدليل وخطوات الإعداد لنطاقك واستضافتك،
+  بالإنجليزية والعربية.
+
+### logo (27 lines, waiting)
+
+- `logo.msg.concept`
+  EN: Logo concept {n} is ready to look at. Open it to pick it, or tell us
+  what you would change.
+  AR: مفهوم الشعار {n} جاهز للاطّلاع. افتحه لاختياره أو أخبرنا بما تودّ
+  تغييره.
+- `logo.msg.card`
+  EN: Business card draft {n} is ready to look at. Open it to approve it or
+  tell us what to change.
+  AR: مسوّدة بطاقة العمل {n} جاهزة للاطّلاع. افتحها لاعتمادها أو أخبرنا بما
+  نغيّره.
+- `logo.msg.reminder`
+  EN: Your logo kit is waiting for you. Open it to approve it or tell us what
+  to change. If we hear nothing, we will treat it as approved at the
+  {hours}-hour mark.
+  AR: حقيبة شعارك بانتظارك. افتحها لاعتمادها أو أخبرنا بما نغيّره. إن لم نسمع
+  منك شيئاً فسنعدّها معتمدة عند بلوغ {hours} ساعة.
+- `logo.msg.silence`
+  EN: We heard nothing for {hours} hours, so we have treated your logo kit as
+  approved and will deliver it now.
+  AR: لم نسمع منك شيئاً طوال {hours} ساعة، فاعتبرنا حقيبة شعارك معتمدة
+  وسنسلّمها الآن.
+- `logo.msg.revising`
+  EN: We are making the change you asked for. You will get the new version to
+  look at.
+  AR: نعمل الآن على التعديل الذي طلبته، وسنرسل لك النسخة الجديدة لتطّلع عليها.
+- `logo.msg.revision-used`
+  EN: Your free change for this piece is used. Another change would be a new
+  piece: tell us if you want one.
+  AR: استُخدم تعديلك المجاني لهذه القطعة. أي تعديل آخر يُعدّ قطعة جديدة:
+  أخبرنا إن رغبت بها.
+- `logo.msg.pick-locked`
+  EN: You can change your pick for {minutes} minutes. After that it is locked
+  and we start on your kit.
+  AR: يمكنك تغيير اختيارك خلال {minutes} دقائق. بعدها يُقفل الاختيار ونبدأ
+  العمل على حقيبتك.
+- `logo.msg.delivery`
+  EN: Your logo kit is ready to download. It holds your logo, business cards,
+  email signature, stamp artwork and guides for your domain registrar and
+  host.
+  AR: حقيبة شعارك جاهزة للتنزيل. تضمّ شعارك وبطاقات العمل وتوقيع البريد وملف
+  الختم ودليلين لمسجّل النطاق والاستضافة.
+- `logo.msg.working`
+  EN: We are now working on {what}. Expect it by {by}.
+  AR: نعمل الآن على {what}. توقّع وصوله بحلول {by}.
+- `logo.msg.needs-you`
+  EN: Your turn: please {step}. We carry on within a day of your reply, and
+  expect to finish by {by}.
+  AR: دورك الآن: يرجى {step}. نواصل العمل خلال يوم من ردّك ونتوقع الانتهاء
+  بحلول {by}.
+- `logo.msg.finished`
+  EN: Your logo kit is complete. Thank you for working with us.
+  AR: حقيبة شعارك مكتملة. شكراً لتعاملك معنا.
+- `logo.ask.default`
+  EN: take the next step
+  AR: اتخاذ الخطوة التالية
+- `logo.ask.intake`
+  EN: tell us about your business in the short chat
+  AR: إخبارنا عن نشاطك في المحادثة القصيرة
+- `logo.ask.brief-confirm`
+  EN: read your brief and confirm it
+  AR: قراءة ملخص طلبك وتأكيده
+- `logo.ask.payment`
+  EN: pay in full, so the design work can start
+  AR: الدفع كاملاً ليبدأ العمل على التصميم
+- `logo.ask.pick`
+  EN: choose the logo concept you like best
+  AR: اختيار مفهوم الشعار الذي يعجبك أكثر
+- `logo.ask.review`
+  EN: approve your logo kit, or tell us what to change
+  AR: اعتماد حقيبة شعارك أو إخبارنا بما نغيّره
+- `logo.auto.default`
+  EN: your logo kit
+  AR: حقيبة شعارك
+- `logo.auto.routes`
+  EN: your logo concepts
+  AR: مفاهيم شعارك
+- `logo.auto.routes-more`
+  EN: five more logo concepts
+  AR: خمسة مفاهيم إضافية للشعار
+- `logo.auto.adjust`
+  EN: the change to the concept you chose
+  AR: تعديل المفهوم الذي اخترته
+- `logo.auto.revise`
+  EN: the change you asked for
+  AR: التعديل الذي طلبته
+- `logo.auto.fix`
+  EN: the correction to your details
+  AR: تصحيح بياناتك
+- `logo.auto.kit`
+  EN: your logo, business cards, signature and stamp
+  AR: شعارك وبطاقات العمل والتوقيع والختم
+- `logo.auto.kit-gates`
+  EN: the checks on your kit
+  AR: فحوصات حقيبتك
+- `logo.auto.approval`
+  EN: the final check of your kit
+  AR: الفحص الأخير لحقيبتك
+- `logo.auto.delivery`
+  EN: the zip with your guides
+  AR: الملف المضغوط وأدلّتك
 
 ### guide-ae (10 lines, waiting)
 
@@ -1742,16 +1892,17 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-161 lines sit in gated parts; 954 lines sit in parts with no gate record at
+160 lines sit in gated parts; 1219 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 53
 - appBrief: 15
 - appConceptChat: 7
 - appConcepts: 28
-- appServiceChat: 2
+- appServiceChat: 3
 - client: 2
 - costs: 38
+- decide: 22
 - docKeys: 76
 - firstShot: 24
 - health: 73
@@ -1764,25 +1915,30 @@ all and are served as they are. Lines per part:
 - me.home: 12
 - me.jobProgress: 33
 - me.kept: 1
-- me.money: 26
+- me.messages: 31
+- me.money: 24
 - me.orders: 16
 - me.piece: 30
 - me.plan: 13
 - me.questions: 14
 - me.revise: 20
 - me.setup: 84
-- me.tabs: 8
+- me.tabs: 9
 - me.thread: 25
 - me.tier: 9
 - me.waiting: 11
-- refusal: 32
+- operator: 84
+- orderConfirm: 32
+- payFirst: 9
+- refusal: 33
 - services: 3
 - shell: 8
 - signIn: 26
 - signup: 59
 - standing: 12
 - states: 8
-- titles: 16
+- support: 84
+- titles: 18
 - unsubscribe: 8
 
 ### B1. Named in apps/web/arabic-attest.md as awaiting the gate
@@ -2009,6 +2165,12 @@ all and are served as they are. Lines per part:
 - `titles.clientAccount`
   EN: Your account
   AR: حسابك
+- `titles.support`
+  EN: Support
+  AR: الدعم
+- `titles.clientMessages`
+  EN: Your messages
+  AR: رسائلك
 
 ### B2. A gated part whose record is stale
 
@@ -2031,7 +2193,7 @@ Queued by tools/lib/arabic-scope.mjs. The English is the nearest
 English text in the same file (a reading aid, not a guarantee).
 Large site sets are gated per site, not per string.
 
-### app pages and labels (not edited here) (94 strings in 6 files)
+### app pages and labels (not edited here) (95 strings in 7 files)
 
 - `apps/web/src/app/client/setup/page.tsx`: 4 strings
     What to expect | اختياراتك
@@ -2125,6 +2287,8 @@ Large site sets are gated per site, not per string.
     (none) | إخفاء
     (none) | عائشة الرحمن، Omar، نورة العلي
     (none) | اللغة
+- `apps/web/src/app/owner/layout.tsx`: 1 strings
+    (none) | توقيع
 - `apps/web/src/app/owner/reports/page.tsx`: 1 strings
     app-rise grid grid-cols-[minmax(0,1fr)] gap-8 | التقارير
 - `apps/web/src/components/app/language-switch.tsx`: 1 strings
@@ -2166,7 +2330,7 @@ Large site sets are gated per site, not per string.
 - `tools/lib/watermark.mjs`: 1 strings
     (none) | مبين فلو · معاينة
 
-### notices and reminders to clients (36 strings in 2 files)
+### notices and reminders to clients (49 strings in 4 files)
 
 - `packages/notify/src/words.ts`: 28 strings
     Your team has written to you. | تصاميمك جاهزة
@@ -2205,23 +2369,46 @@ Large site sets are gated per site, not per string.
     To go ahead, please place a new order. | وكما تنص الشروط، لا يوجد استرداد
     للمبلغ. للمتابعة، يرجى تقديم 
     To go ahead, please place a new order. | طلب جديد.
-    and tell us. A senior member of our team will read your answer. | لقد
-    استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة 
-    and tell us. A senior member of our team will read your answer. |
-    بالتحديد؟ نرجو أن تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار 
-    and tell us. A senior member of our team will read your answer. | العاملين
-    في فريقنا.
+    us. A senior member of our team will read your answer. | لقد استخدمتَ
+    جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة 
+    us. A senior member of our team will read your answer. | بالتحديد؟ نرجو أن
+    تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار 
+    us. A senior member of our team will read your answer. | العاملين في
+    فريقنا.
+- `packages/worker-service/src/logo-watch.ts`: 5 strings
+    answer our questions about your business | الإجابة عن أسئلتنا حول نشاطك
+    confirm your brief | تأكيد ملخص طلبك
+    complete your payment | إتمام الدفع
+    pick your logo | اختيار شعارك
+    approve your logo kit or tell us what to change | اعتماد حقيبة شعارك أو
+    إخبارنا بما نغيّره
+- `packages/worker-service/src/schedule-order-texts.ts`: 8 strings
+    To start, link your own accounts with one tap each: | للبدء، اربطوا
+    حساباتكم الخاصة بنقرة واحدة لكل حساب: 
+    is posted before then. | تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء
+    قبل ذلك.
+    Each one goes out only after you approve it. | لا يُنشر أي منها إلا بعد
+    موافقتكم.
+    goes out as approved. Sign in to approve it or ask for a change. | كما هو.
+    ادخلوا للموافقة أو لطلب تعديل.
+    from your own ad account. Nothing is spent until you approve it. | يومياً
+    من حسابكم الإعلاني. لن يُصرف شيء قبل موافقتكم.
+    approved. It stops at the full amount. | ستتوقف عند المبلغ كاملاً.
+    before we started | لا توجد فترة سابقة للمقارنة
+    before we started | سبقت بدايتنا
 
-### printed deliverables (200 strings in 8 files)
+### printed deliverables (266 strings in 10 files)
 
+- `org/packages.json`: 1 strings
 - `packages/brand-kit/src/guide-ar.ts`: 106 strings
 - `packages/business-kit/src/forms-commercial.ts`: 3 strings
 - `packages/business-kit/src/forms-labels.ts`: 18 strings
 - `packages/business-kit/src/forms-letter.ts`: 1 strings
 - `packages/business-kit/src/labels.ts`: 30 strings
 - `packages/email-build/src/footer.ts`: 1 strings
-- `packages/signup/src/invoice.ts`: 17 strings
+- `packages/signup/src/invoice.ts`: 15 strings
 - `packages/signup/src/terms-plain.ts`: 24 strings
+- `tools/lib/logo-guide.mjs`: 67 strings
 
 ### sector, city and occasion names (329 strings in 9 files)
 
@@ -2235,7 +2422,7 @@ Large site sets are gated per site, not per string.
 - `packages/field-library/src/map/retail.ts`: 36 strings
 - `packages/field-library/src/map/services.ts`: 73 strings
 
-### site templates and samples (1270 strings in 27 files)
+### site templates and samples (1296 strings in 28 files)
 
 - `packages/page-templates/src/copy-ai.ts`: 90 strings
 - `packages/page-templates/src/copy-clinic.ts`: 97 strings
@@ -2261,12 +2448,108 @@ Large site sets are gated per site, not per string.
 - `packages/site-editor/src/i18n.ts`: 33 strings
 - `packages/site-editor/src/page.ts`: 1 strings
 - `packages/site-runtime/src/consent/texts.ts`: 20 strings
+- `packages/ui-library/src/elements/forms/words.ts`: 26 strings
 - `packages/ui-library/src/samples-ar.ts`: 296 strings
 - `packages/ui-library/src/samples.ts`: 1 strings
 - `packages/ui-library/src/strings.ts`: 31 strings
 
-### social order lines and guide (1 file)
+### social order lines and guide (55 strings in 1 files)
 
-- `org/social-client-lines.json`: the lines of the social content
-  order (messages, usage guide, screen labels), English and Arabic.
-  Waiting for the gate; move into org/client-arabic/ when gated.
+- `org/social-client-lines.json`: 55 strings
+    brief is read back to you before anything is made. | أخبرنا عن نشاطك
+    التجاري وما تريد نشره. نعرض عليك ملخص طلبك قبل 
+    brief is read back to you before anything is made. | البدء بأي عمل.
+    your first posts are ready minutes after payment. | تم تأكيد طلبك. ادفع
+    ثمن باقة المحتوى لنبدأ: تصلك أولى منشوراتك 
+    your first posts are ready minutes after payment. | بعد دقائق من الدفع.
+    {count} posts now, in English and Arabic. | وصلنا الدفع. نكتب ونصمم الآن
+    أولى منشوراتك وعددها {count}، 
+    {count} posts now, in English and Arabic. | بالإنجليزية والعربية.
+    hours are approved for you. | منشورك ليوم {day} على {platform} جاهز. سجّل
+    الدخول لاعتماده أو 
+    hours are approved for you. | لإخبارنا بما تريد تغييره. المنشور الذي لا
+    يصلنا ردٌّ عليه خلال 
+    hours are approved for you. | {hours} ساعة نعتمده نيابةً عنك.
+    you. With no answer it is approved for you in {left} hours. | تذكير:
+    منشورك ليوم {day} على {platform} بانتظارك. إن لم يصلنا 
+    you. With no answer it is approved for you in {left} hours. | ردّ فسنعتمده
+    نيابةً عنك بعد {left} ساعة.
+    {platform} was approved as agreed. | لم يصلنا ردّ خلال {hours} ساعة،
+    فاعتمدنا منشورك ليوم {day} على 
+    {platform} was approved as agreed. | {platform} كما هو متفق عليه.
+    you asked. This is your one free change for it. | شكرًا لك. نعدّل الآن
+    منشورك ليوم {day} على {platform} كما طلبت. 
+    you asked. This is your one free change for it. | هذا تعديلك المجاني
+    الوحيد عليه.
+    approve it. With no answer it is approved for you in {hours} | منشورك
+    المعدَّل ليوم {day} على {platform} جاهز. سجّل الدخول 
+    approve it. With no answer it is approved for you in {hours} | لاعتماده.
+    إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد {hours} ساعة.
+    you a new post instead. | استُخدم التعديل المجاني الوحيد على هذا المنشور.
+    يسعدنا أن نصنع 
+    you a new post instead. | لك منشورًا جديدًا بدلاً منه.
+    post it. | اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. تضم كل 
+    post it. | منشور وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. نحن نصنع المحتوى
+    post it. | ولا ننشره.
+    Your content order is complete. Thank you. | اكتمل طلب المحتوى الخاص بك.
+    شكرًا لك.
+    see it. It will reach you shortly. | نصقل منشورك ليوم {day} على {platform}
+    قبل أن تراه. سيصلك قريبًا.
+    How to use your content package | كيف تستخدم باقة المحتوى
+    What is inside | محتويات الباقة
+    (caption-ar.txt), and the pictures. | مجلد لكل منشور باسم يومه وشبكته. يضم
+    كل مجلد النص بالإنجليزية 
+    (caption-ar.txt), and the pictures. | (caption-en.txt) وبالعربية
+    (caption-ar.txt) والصور.
+    captions, to load into any scheduling tool you use. | schedule.csv: كل
+    منشور مع يومه وشبكته ومجلده والنصّين، لتحميله 
+    captions, to load into any scheduling tool you use. | في أي أداة جدولة
+    تستخدمها.
+    To use a post | لاستخدام منشور
+    you want to post. | 1. افتح مجلد المنشور وانسخ النص باللغة التي تريد النشر
+    بها.
+    their names. | 2. ارفع الصور من المجلد نفسه بحسب ترتيب أسمائها.
+    3. Post it on its day, or schedule it in your tool for that day. | 3. انشر
+    المنشور في يومه، أو جدوله في أداتك لذلك اليوم.
+    use as you wish. | نحن نصنع المحتوى ولا ننشره. كل منشور ملك لك تستخدمه كما
+    تشاء.
+    for you. | تريد منشورًا آخر؟ اطلبه من صفحة الرسائل وسنصنعه لك.
+    a finished picture; ask us to make it again. | الملفات التي ينتهي اسمها بـ
+    standin- صورة مؤقتة معلَّمة لا صورة 
+    a finished picture; ask us to make it again. | نهائية؛ اطلب منا صنعها من
+    جديد.
+    Your post for {day} | منشورك ليوم {day}
+    Caption in English | النص بالإنجليزية
+    Caption in Arabic | النص بالعربية
+    Approve this post | اعتمد هذا المنشور
+    Ask for a change | اطلب تغييرًا
+    Tell us what to change. Each post has one free change. | أخبرنا بما تريد
+    تغييره. لكل منشور تعديل مجاني واحد.
+    Send the change | أرسل التعديل
+    This picture is a placeholder; the final one is made for you. | هذه الصورة
+    مؤقتة؛ تُصنع لك الصورة النهائية.
+    Waiting for you | بانتظارك
+    Waiting for you | معتمد
+    Being changed | قيد التعديل
+    Being polished | قيد الصقل
+    Open the post | افتح المنشور
+    Thank you. We have it. | شكرًا لك. وصلنا ردّك.
+    Thank you. We have it. | الصورة
+    Your post | منشورك
+    Your order | طلبك
+
+### support replies to clients (6 strings in 3 files)
+
+- `packages/marketing/src/marketing/services/support-answer.ts`: 2 strings
+    1 working day | يوم عمل واحد
+    1 working day | يومَي عمل
+- `packages/marketing/src/marketing/services/support-decide.ts`: 3 strings
+    it out and write to you with the details. | وافقت الإدارة على طلبك. سنقوم
+    بتنفيذه ونراسلك بالتفاصيل.
+    approve it. Everything agreed in your order stays as it is. | نظرت الإدارة
+    في طلبك وتعذّرت الموافقة عليه. ويبقى كل ما اتُّفق 
+    approve it. Everything agreed in your order stays as it is. | عليه في طلبك
+    كما هو.
+- `packages/marketing/src/marketing/services/support-entry.ts`: 1 strings
+    We have your message and will reply by e-mail. | استلمنا رسالتك وسنرد عليك
+    عبر البريد الإلكتروني.

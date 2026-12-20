@@ -4,10 +4,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { assemble, REPO } from './lib/model-door.mjs';
+import { assemble as assembleRaw, REPO } from './lib/model-door.mjs';
+// every call names a service (4tz); the website carries every module
+const assemble = (r, root, o) => assembleRaw(r, root,
+  { service: 'website', ...o });
 import {
   allGaps, allReviewerGaps, BAR_FILE, gapsOf, reviewerGaps, WHO,
 } from './lib/maker-guidelines.mjs';
+import { ARG_LIMIT, fileArgs } from './lib/claude-spawn.mjs';
+import path from 'node:path';
 import { build, OUT } from './lib/review-bar.mjs';
 
 const door = JSON.parse(fs.readFileSync(`${REPO}/org/model-door.json`,
@@ -69,11 +74,28 @@ test('planted: a reviewer without a maker pack is named', () => {
     'quality-reviewer'), ['web-library']);
 });
 
-// The door text goes to the model as one --system-prompt argument, and
-// Linux caps one argument at 131072 bytes (E2BIG). Keep clear of it.
-test('the door text of every agent stays under 120000 bytes', () => {
+// The door text goes to the model as a system prompt. Over ARG_LIMIT it
+// must reach the command by file, never as one argument (E2BIG).
+test('every agent door text over the limit reaches the CLI by file', () => {
   for (const a of fs.readdirSync(`${REPO}/agents`)) {
-    const n = Buffer.byteLength(assemble(a).text);
-    assert.ok(n < 120000, `${a}: ${n} bytes`);
+    const text = assemble(a).text;
+    const { args, files } = fileArgs(['-p', '--system-prompt', text]);
+    try {
+      if (Buffer.byteLength(text) > ARG_LIMIT) {
+        assert.equal(args[1], '--system-prompt-file', a);
+        assert.equal(fs.readFileSync(files[0], 'utf8'), text, a);
+        assert.ok(!args.includes(text), a);
+      } else assert.equal(args[1], '--system-prompt', a);
+    } finally {
+      for (const f of files) fs.rmSync(path.dirname(f), { recursive: true });
+    }
   }
+});
+
+test('planted: a prompt over the limit is never one argument', () => {
+  const big = 'x'.repeat(ARG_LIMIT + 1);
+  const { args, files } = fileArgs(['--system-prompt', big]);
+  assert.equal(args[0], '--system-prompt-file');
+  assert.ok(args.every((x) => x.length < 1000));
+  for (const f of files) fs.rmSync(path.dirname(f), { recursive: true });
 });
