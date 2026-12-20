@@ -26,10 +26,10 @@ describe("another service's chat link", () => {
       const ctx = await browser.newContext();
       const p = await ctx.newPage();
       await signInAs(p, app.url, "owner");
-      await p.goto(`${app.url}/client/chat?service=logo-identity`);
+      await p.goto(`${app.url}/client/chat?service=logo`);
       await p.waitForSelector('[data-testid="service-soon"]',
         { timeout: 90_000 });
-      expect(await p.locator("h1").innerText()).toBe("Logo and identity");
+      expect(await p.locator("h1").innerText()).toContain("Logo and identity");
       await ctx.close();
     }, 120_000);
 });

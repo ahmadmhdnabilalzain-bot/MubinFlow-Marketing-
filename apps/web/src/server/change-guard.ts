@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
 import {
-  ANOTHER_SERVICE, FACT_DONE, LOCKED_WORDS, USE_PICK_SCREEN,
+  ANOTHER_SERVICE, COMING_LATER, FACT_DONE, LOCKED_WORDS, USE_PICK_SCREEN,
   classifyChange,
 } from "../lib/change-rules";
 import { chatRouteOf } from "../lib/service-chats";
@@ -45,7 +45,14 @@ export async function guardChange(k: HostKit, seat: Seat, client: string,
       message: says(USE_PICK_SCREEN) }
       : { ok: false, code: "locked", message: says(LOCKED_WORDS) };
   }
-  if (c.kind === "service") return { ok: false, code: "other-service",
-    message: `${says(ANOTHER_SERVICE)} ${chatRouteOf(c.service!)}` };
+  if (c.kind === "service") return otherService(c.service!);
   return c.kind === "fact" ? fact(k, seat, client, job, words) : null;
+}
+
+/** Another service: its own chat's link, or "coming later". */
+function otherService(id: string): Guarded {
+  const route = chatRouteOf(id);
+  return route ? { ok: false, code: "other-service",
+    message: `${says(ANOTHER_SERVICE)} ${route}` }
+    : { ok: false, code: "coming-later", message: says(COMING_LATER) };
 }

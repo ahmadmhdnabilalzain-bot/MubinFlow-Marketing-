@@ -1,5 +1,5 @@
 {
-  "note": "Each service and its chat route; open = can be ordered now.",
+  "note": "The services and each one's chat route (LEDGER 4rw, 4rk).",
   "services": [
     {
       "id": "website",
@@ -8,88 +8,86 @@
         "ar": "الموقع الإلكتروني"
       },
       "route": "/client/chat?service=website",
-      "open": true
+      "launch": true,
+      "open": true,
+      "intake": "website"
     },
     {
-      "id": "organic-social",
+      "id": "logo",
       "name": {
-        "en": "Social media posts",
-        "ar": "منشورات التواصل الاجتماعي"
+        "en": "Logo and identity (business cards, email signatures, stamps)",
+        "ar": "الشعار والهوية البصرية (بطاقات الأعمال وتواقيع البريد والأختام)"
       },
-      "route": "/client/chat?service=organic-social",
-      "open": false
+      "route": "/client/chat?service=logo",
+      "launch": true,
+      "open": false,
+      "intake": "logo-identity"
     },
     {
-      "id": "paid",
+      "id": "social-content",
       "name": {
-        "en": "Paid advertising",
-        "ar": "الإعلانات المدفوعة"
+        "en": "Social media content creation",
+        "ar": "إنشاء محتوى وسائل التواصل الاجتماعي"
       },
-      "route": "/client/chat?service=paid",
-      "open": false
+      "route": "/client/chat?service=social-content",
+      "launch": true,
+      "open": false,
+      "intake": "organic-social"
     },
     {
-      "id": "paid-social",
+      "id": "seo-geo",
       "name": {
-        "en": "Paid social ads",
-        "ar": "إعلانات التواصل المدفوعة"
+        "en": "SEO, GEO and related services",
+        "ar": "تحسين محركات البحث (SEO) و(GEO) والخدمات ذات الصلة"
       },
-      "route": "/client/chat?service=paid-social",
-      "open": false
+      "route": "/client/chat?service=seo-geo",
+      "launch": true,
+      "open": false,
+      "intake": "search-optimisation"
     },
     {
-      "id": "paid-search",
+      "id": "social-campaigns",
       "name": {
-        "en": "Search ads",
-        "ar": "إعلانات البحث"
+        "en": "Social media scheduling and campaign management",
+        "ar": "جدولة المحتوى وإدارة الحملات على وسائل التواصل الاجتماعي"
       },
-      "route": "/client/chat?service=paid-search",
-      "open": false
+      "route": "/client/chat?service=social-campaigns",
+      "launch": true,
+      "open": false,
+      "intake": "paid-social"
     },
     {
-      "id": "search-keywords",
+      "id": "ugc",
       "name": {
-        "en": "Search keywords",
-        "ar": "كلمات البحث"
+        "en": "UGC",
+        "ar": "محتوى صنّاع المحتوى (UGC)"
       },
-      "route": "/client/chat?service=search-keywords",
-      "open": false
+      "route": null,
+      "launch": false,
+      "open": false,
+      "intake": null
     },
     {
-      "id": "search-optimisation",
+      "id": "photography",
       "name": {
-        "en": "Search visibility",
-        "ar": "الظهور في البحث"
+        "en": "Photography",
+        "ar": "التصوير الفوتوغرافي"
       },
-      "route": "/client/chat?service=search-optimisation",
-      "open": false
+      "route": null,
+      "launch": false,
+      "open": false,
+      "intake": null
     },
     {
-      "id": "email-and-messaging",
+      "id": "videography",
       "name": {
-        "en": "Email and messaging",
-        "ar": "البريد والرسائل"
+        "en": "Videography",
+        "ar": "التصوير بالفيديو"
       },
-      "route": "/client/chat?service=email-and-messaging",
-      "open": false
-    },
-    {
-      "id": "conversion",
-      "name": {
-        "en": "Conversion",
-        "ar": "تحسين التحويل"
-      },
-      "route": "/client/chat?service=conversion",
-      "open": false
-    },
-    {
-      "id": "logo-identity",
-      "name": {
-        "en": "Logo and identity",
-        "ar": "الشعار والهوية"
-      },
-      "route": "/client/chat?service=logo-identity",
-      "open": false
+      "route": null,
+      "launch": false,
+      "open": false,
+      "intake": null
     }
   ]
 }
