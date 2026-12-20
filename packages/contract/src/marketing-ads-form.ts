@@ -78,7 +78,10 @@ export function marketingAdsFormFields(f: {
 }): unknown {
   const s = (k: string) => String(f.get(k) ?? "").trim();
   const ticked = f.getAll("platform").map(String);
-  const budget = s("budget").replace(/[,\s]/g, "");
+  // a client types in Arabic-Indic digits as readily as in Western ones
+  const budget = s("budget")
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660))
+    .replace(/[,\s\u066C\u060C]/g, "");
   return {
     platforms: ticked.map((platform) => ({ platform,
       adAccount: s(`account-${platform}`) || null })),

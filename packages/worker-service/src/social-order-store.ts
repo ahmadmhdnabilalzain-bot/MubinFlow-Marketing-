@@ -65,6 +65,9 @@ export type VerifiedPayment = { order: string; paid: boolean; event: {
  * screen, an action or a command. A second event changes nothing. */
 export async function markSocialPaid(r: ServiceRecords, client: string,
   order: string, rec: VerifiedPayment) {
+  // a payment record pays the order it names and no other
+  if (rec.order !== order) throw new Error(
+    `the payment names order ${rec.order}, not ${order}`);
   const f = await facts(r, client, order);
   if (f.paid) return f;
   const next = { ...f, paid: rec.paid === true, payment: { event: rec.event.id,

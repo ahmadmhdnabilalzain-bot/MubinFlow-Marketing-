@@ -1,0 +1,26 @@
+Review orders-billing (LEDGER 4vd): bugs found and fixed
+
+1. packages/contract/src/marketing-ads-form.ts (budget field):
+   an Arabic-Indic budget (٥٬٠٠٠) read as NaN, so an Arabic client's
+   form was refused. Fix: digits and the Arabic thousands marks are
+   normalised before the whole-number check.
+   Test: packages/contract/tests/review-ads-form.test.ts
+2. packages/host-prod/src/ads-form.ts save(): an order or client id
+   over 100 characters threw a ZodError (a 500 on the form) instead
+   of returning code "invalid". Fix: ids are checked first.
+3. same file: two clients saving the same new order id at once both
+   passed the "not yours" read, and the second write replaced the
+   first client's record. Fix: the first save claims the order with
+   one insert (on conflict do nothing); only the owner may update.
+   Tests: packages/host-prod/tests/review-ads-form.test.ts
+4. packages/worker-service/src/social-order-store.ts markSocialPaid:
+   a payment record naming order B could pay order A. Fix: it throws
+   when the record's order is not the order being paid.
+   Test: packages/worker-service/tests/review-orders-billing.test.ts
+
+Checks after the fixes (this session):
+  contract       tests 3748 passed (161 files); tsc --noEmit clean
+  host-prod      tests 206 passed, 3 skipped (44 files); tsc clean
+                 (includes social-no-reply.test.ts, the scripted door)
+  worker-service tests 230 passed, 1 skipped; before: 228 passed
+  node tools/check-lines.mjs: line length ok (max 80)
