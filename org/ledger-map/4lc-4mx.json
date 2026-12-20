@@ -1747,5 +1747,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: beat each rival's best output; gap list; 30 sessions"
+ },
+ {
+  "id": "4sr",
+  "class": "fact",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner confirmed the site read-back; upgrade allowed"
  }
 ]

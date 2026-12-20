@@ -8033,3 +8033,8 @@ The owner's words are in
   status) is kept and worked down; the lead cannot report "we beat
   them" while any row is open. Up to 30 sub-sessions may run at once
   (replaces 20 in 4fn).
+- **4sr** (2026-12-20) Owner, as client zero, on the mubinflow.ae
+  read-back with amendment 3: "its correct and feel free to upgrade
+  it". Rule: the read-back is confirmed with those words; our writers
+  and the concept council may raise the copy and ideas above the
+  summary, within its facts and every rule; no fact changes.
