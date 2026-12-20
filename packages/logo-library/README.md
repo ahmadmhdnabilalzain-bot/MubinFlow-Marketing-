@@ -64,3 +64,14 @@ row of the catalogue. No photograph and no generated picture is used.
   catalogue rows by the verdict files.
 - `pnpm --filter @payroll/marketing-logo-library sheet <out.png> [ids]`
   draws a contact sheet; `live/packs.ts` builds the ten packs.
+
+## Starting geometry only (LEDGER 4ta, ruling 4)
+
+A library mark is never delivered as it stands. It may be a starting
+geometry; every delivered mark gets at least one bespoke optical cut or
+proportion for its client, and no mark, nor a near copy by shape, is
+delivered to two clients (`tools/lib/logo-ban-reuse.mjs`). Each mark
+carries the cliché tags of `src/ban-tags.ts` (vocabulary in
+`org/logo-bans.json`); the gate refuses a banned tag unless the route's
+sector is the named exception. No picture model draws a logo, letters or
+Arabic (LEDGER 4mn): logos are vector work.

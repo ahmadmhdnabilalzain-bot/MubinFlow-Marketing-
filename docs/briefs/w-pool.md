@@ -186,3 +186,22 @@ copied into each of them.
 - Line rule: copies keep their source's lines, so they pass
   check-lines as the source does; if a generated header line would
   pass 80 characters, wrap it.
+
+## Addendum 5 (owner, LEDGER 4tz): the pool before every action
+
+"so every agent has to refer to the pool prior doing any action". Not
+only generation: every seat call of every agent (chat reply,
+read-back, triage, approval, plan, report, client message) opens the
+pool first.
+
+- The model door requires a `service` on every seat call (from the
+  order or the chat, 4rk); a call touching several services lists
+  each. The door adds those services' pool segments (rules whole,
+  plus the map entry so the seat can open more) and writes a pool
+  record (services, segments, shas) on the usage line.
+- A seat call with no service, or with no pool record, is refused
+  before it runs. A scan test fails on any model call that bypasses
+  the door. Find every seat call site and list it in the report.
+- Planted tests: a support reply without a service is refused; a
+  read-back carries the website segments; a two-service call carries
+  both; a call path outside the door is found by the scan.

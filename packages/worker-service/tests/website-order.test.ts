@@ -114,6 +114,19 @@ describe("the website order job", () => {
       await p.close();
     });
 
+  it("a pre-make refusal holds the step and asks the client nothing",
+    async () => {
+      const o = stubOrder(["website-design"]);
+      o.ports.maySpend = async () => ({ ok: false,
+        reason: "premake: 4tr: visual making is paused" });
+      const { s, p, rec } = rig(o);
+      await s.tick();
+      expect(o.ran).toEqual([]);
+      const m = await queuedMessages(rec, "demo-bakery");
+      expect(m.some((x) => x.key.includes("/payment/"))).toBe(false);
+      await p.close();
+    });
+
   it("queues one message per stage change, with the date to expect",
     async () => {
       const o = stubOrder(LADDER.slice(0, 4));

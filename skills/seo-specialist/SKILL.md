@@ -143,12 +143,12 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Speed, markup, Bing](playbooks/speed-schema-bing-tools.md): read for
   PageSpeed, structured data tests, Bing Webmaster Tools.
 - [Tooling cases](library/examples/index.md): worked plans by business.
+- [Blacklist](checklists/seo-geo-rubric.md): the owner's 100 SEO and GEO items.
 - [Technical audit](playbooks/seo-audit-run.md): read to run an audit.
 - [Site audit](playbooks/read-site-audit.md): read when `audit.json` comes.
 - [Site moves](playbooks/site-move-redirects.md): any URL move, mapper.
 - [Hreflang pairs](playbooks/hreflang-pairs.md): English, Arabic pairs.
-- [Scope](uae.md): read when a brief names another country, "our other-
-  country folder", "other market", "does not rank in X".
+- [Scope](uae.md): read when a brief names another country or "other market".
 - [Keyword research](playbooks/keyword-research.md): read for `keyword-map`,
   Arabic keyword variants, search volume gaps, spellings Search Console misses.
 - [On-page change set](playbooks/on-page-change-set.md): read for changes.
@@ -176,7 +176,6 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Governance](playbooks/governance-and-training.md): for playbooks, training.
 - [First 90 days](playbooks/first-90-days.md): read when a client starts.
 - [Assess from outside](playbooks/assess-from-outside.md): with no access yet.
-- [SEO and GEO blacklist](checklists/seo-geo-rubric.md): the owner's 100 (4tc).
 ### Frameworks
 - [3D and scroll sites](frameworks/seo-for-3d-and-scroll-sites.md): canvas.
 - [B2B software SEO](frameworks/b2b-software-site-seo.md): page set, demos.

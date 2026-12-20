@@ -6,6 +6,9 @@ every agent on those orders, follows this (4su). The owner's list is
 kept word for word below; the lead's rulings follow it; then the map
 from each item to the gate or the rubric that holds it.
 
+Regional words in the list ("GCC", "MENA" and the like) are read as the
+UAE (4fq): no seat takes them as a target market.
+
 The items run 1 to 100 without gaps. The group headings carry the
 owner's own ranges, which differ from the item numbers; they are kept
 as given. The owner's source links are in

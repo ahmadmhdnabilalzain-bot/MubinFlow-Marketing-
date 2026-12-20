@@ -1,0 +1,138 @@
+// The search order's production doors (LEDGER 4rw, 4rr, 4kg): what the
+// order machine calls, made over real code. The four audits read the
+// client's public site (the site audit: GET and HEAD, robots obeyed, one
+// request a second; and the AI-readiness reading of its pages). The
+// approval, and the monthly report when it was sold, are model calls
+// through the knowledge door, each by the seat the machine names. Nothing
+// here is scripted: a seat's answer that is not what was asked for is
+// refused and the step is tried again by the next tick.
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { audit } from "@payroll/marketing-site-audit";
+import { sectionOf } from "@payroll/marketing-site-audit";
+import { readiness } from "@payroll/marketing-ai-visibility";
+import type {
+  SearchOrder, SearchPorts, SearchRules,
+} from "@payroll/marketing-worker-service";
+import type { SearchWiring } from "./order-machines";
+
+/** One model call by a seat, through the knowledge door. */
+export type Ask = (a: { role: string; system: string; task: string }) =>
+  Promise<string>;
+
+type Level = "high" | "medium" | "low";
+type FindingIn = Awaited<ReturnType<SearchPorts["audit"]>>[number];
+const GEO: Record<"fix" | "check" | "note", Level> = { fix: "high",
+  check: "medium", note: "low" };
+const UA = "MubinFlowReader";
+
+const get = async (url: string) => {
+  const r = await fetch(url, { headers: { "user-agent": UA },
+    redirect: "follow" });
+  return { status: r.status, text: await r.text() };
+};
+
+type Read = Awaited<ReturnType<typeof audit>>;
+
+/** The site audit, read once for a site and kept for the other three. */
+function reader(out: string, o: { maxPages?: number; gapMs?: number }) {
+  const seen = new Map<string, Promise<Read>>();
+  return (site: string) => {
+    if (!seen.has(site)) {
+      seen.set(site, audit({ url: site, out: path.join(out, "audit"),
+        maxPages: o.maxPages ?? 8, browser: false,
+        gapMs: o.gapMs ?? 1000 }));
+    }
+    return seen.get(site)!;
+  };
+}
+
+async function geoFindings(site: string, read: Read): Promise<FindingIn[]> {
+  const base = new URL(site);
+  const robots = await get(new URL("/robots.txt", base).href);
+  const urls = read.pages.filter((p) => p.status === 200).slice(0, 5)
+    .map((p) => p.url);
+  const pages = await Promise.all(urls.map(async (u) => ({ url: u,
+    html: (await get(u)).text })));
+  const found = readiness({ robots: { status: robots.status,
+    text: robots.status === 200 ? robots.text : null }, pages });
+  const merged = new Map<string, FindingIn>();
+  for (const f of found) {
+    const had = merged.get(f.id);
+    const ev = { url: f.page ?? new URL("/robots.txt", base).href };
+    merged.set(f.id, had ? { ...had, count: had.count + 1,
+      evidence: [...had.evidence, ev] } : { id: f.id, level: GEO[f.level],
+      owner: "seo-specialist", count: 1, evidence: [ev] });
+  }
+  return [...merged.values()];
+}
+
+const SYSTEM = "You are the senior seat that approves a change set for a "
+  + "client's website before the client sees it. You are given the "
+  + "changes: section, level, how many places, and the change in plain "
+  + "words. Approve it only if every change is grounded in what the audit "
+  + "found, is safe to make, and nothing the client needs is missing for "
+  + "its level. Reply with one JSON object only, no other text: "
+  + '{"verdict":"approved"|"returned","notes":["..."]}. At most five '
+  + "notes, each under 200 characters; a returned set says why.";
+
+/** The seat's answer, or a refusal: nothing else is taken as a verdict. */
+export function verdictOf(text: string): { verdict: "approved" | "returned";
+  notes: string[] } {
+  const m = /\{[\s\S]*\}/.exec(text);
+  const j = m ? JSON.parse(m[0]) as { verdict?: unknown; notes?: unknown }
+    : null;
+  if (!j || (j.verdict !== "approved" && j.verdict !== "returned")
+    || !Array.isArray(j.notes) || j.notes.length > 5
+    || j.notes.some((n) => typeof n !== "string" || n.length > 300)) {
+    throw new Error("the seat's answer is not a verdict");
+  }
+  return { verdict: j.verdict, notes: j.notes as string[] };
+}
+
+export type DoorOpts = { ask: Ask; out: string; maxPages?: number;
+  gapMs?: number };
+
+/** The ports of the search machine over the real audits and the door. */
+export function searchDoors(o: DoorOpts): SearchPorts {
+  const read = reader(o.out, o);
+  return {
+    audit: async (step, site) => {
+      const a = await read(site);
+      if (step === "audit-technical") {
+        return a.findings.filter((f) => sectionOf(f.id) === "technical");
+      }
+      if (step === "audit-onpage" || step === "audit-local") {
+        const sec = step === "audit-onpage" ? "onpage" : "local";
+        return a.findings.filter((f) => sectionOf(f.id) === sec);
+      }
+      return geoFindings(site, a);
+    },
+    approve: async (set, seat) => {
+      const items = set.items.map((i) => ({ section: i.section,
+        level: i.level, places: i.count, change: i.title.en }));
+      const text = await o.ask({ role: seat, system: SYSTEM,
+        task: JSON.stringify({ site: set.site, changes: items }) });
+      return { seat, ...verdictOf(text), at: "" };
+    },
+    store: async (order: SearchOrder, files) => {
+      const d = path.join(o.out, "pack", order.client, order.id);
+      mkdirSync(d, { recursive: true });
+      for (const [n, t] of Object.entries(files)) {
+        writeFileSync(path.join(d, path.basename(n)), t);
+      }
+    },
+    report: async (order) => o.ask({ role: "marketing-analyst",
+      system: "You write the monthly search and AI-visibility report for "
+        + "a client in two short plain paragraphs, English then Arabic. "
+        + "Use only the facts given.",
+      task: JSON.stringify({ site: order.site, done: order.done,
+        changes: order.set?.items.length ?? 0 }) }),
+  };
+}
+
+/** The whole wiring of the search order for this host. */
+export function searchWiring(o: DoorOpts & { rules: SearchRules }):
+SearchWiring {
+  return { ports: searchDoors(o), rules: o.rules };
+}
