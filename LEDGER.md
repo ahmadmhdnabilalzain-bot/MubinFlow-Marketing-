@@ -8299,3 +8299,10 @@ The owner's words are in
   director's perfection review (4tq) are wired into the make path;
   until then workers build only the gate, the review path and its
   rubric. Making resumes one pilot at a time, shown to the owner.
+- **4ts** (2026-12-20) Owner, on whether the creative director's
+  review may run now: "i dont want the judgement now. our code is
+  clearly full of bugs. there is no point to activate judgement".
+  Rule: the judging hold (4sm) stays, the creative director's review
+  included. The priority is bugs: every worker's unit is fixing
+  failures and wiring, proved by tests and live runs, until the full
+  check is green. Visual making stays paused (4tr).
