@@ -73,7 +73,7 @@ if (v?.ready) {
   say("HAND-OVER: " + JSON.stringify(await act({ kind: "hand-over" })));
 }
 say("\nTHE DOOR'S USAGE LINES (" + dir + ")");
-for (const l of readUsage(dir).filter((x: { outcome: string }) =>
+for (const l of (readUsage(dir) as Record<string, any>[]).filter((x) =>
   x.outcome !== "pending")) {
   say(JSON.stringify({ step: l.step, role: l.role, agent: l.agent,
     outcome: l.outcome, costUsd: l.costUsd, packs: (l.packs ?? [])
