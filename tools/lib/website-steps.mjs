@@ -15,7 +15,7 @@ import { payHolds } from './pay-first.mjs';
 import { readBackHolds } from './read-back.mjs';
 import { questionHolds } from './client-questions.mjs';
 import { limitsOf } from './spend-rule.mjs';
-import { premake } from './pre-make.mjs';
+import { config as premakeConfig, premake } from './pre-make.mjs';
 import { stateOf } from './website-state.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
@@ -28,6 +28,18 @@ export const VISUAL_KIND = { 'website-concept': 'website-concept',
   'pictures', 'website-visuals': 'pictures', 'website-design': 'website',
   'website-motion': 'film', 'website-build': 'website' };
 
+const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),
+  '..', '..');
+
+/** The guideline files the pre-make gate names (4tn) and their text:
+ * the maker gives the text to its seat, and the plan lists the files. */
+export function guidelinesOf(cfg = premakeConfig()) {
+  const files = cfg.requiredGuidelines ?? [];
+  return { files, text: files.map((f) => `[DATA guideline ${f} (obey it)]`
+    + `\n${fs.readFileSync(path.join(repo, f), 'utf8')}\n[END DATA]`)
+    .join('\n\n') };
+}
+
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const fail = (code, message) => ({ ok: false, code, message });
 
@@ -35,8 +47,10 @@ const fail = (code, message) => ({ ok: false, code, message });
  * or our own site. The same test the engine's guard applies. */
 export function allowance(order, step, o = {}) {
   const kind = VISUAL_KIND[step];
+  const cfg = o.premake ?? premakeConfig();
   const refused = kind ? premake({ kind, madeBy: 'agent-flow', inputs: [],
-    prompt: '' }, { config: o.premake }) : [];
+    prompt: '', checklist: guidelinesOf(cfg).files },
+  { config: o.premake }) : [];
   if (refused.length > 0) return { ok: false, reason: `premake: ${refused
     .map((r) => `${r.rule}: ${r.why}`).join('; ')}` };
   // the one list of holds (order-holds): pay-first, read-back, questions
@@ -80,7 +94,8 @@ export async function runBound(step, ctx) {
   if (!make) return fail('not-connected',
     `no maker is connected for ${step}`);
   const made = await make({ step, order, file, jobNumber,
-    limits: limitsOf(order) });
+    limits: limitsOf(order), guidelines: guidelinesOf(ctx.premake
+      ?? premakeConfig()) });
   if (made?.ok === false) return made;
   if (step === 'floor-guidelines') return made?.ok === false ? made
     : { ok: true };
