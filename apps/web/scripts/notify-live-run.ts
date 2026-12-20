@@ -102,7 +102,8 @@ async function run(browser: Awaited<ReturnType<typeof chromium.launch>>,
       posts.push(`POST /api/v1/devices/push -> ${r.status()}`);
     }
   });
-  page.on("pageerror", (e: Error) => say(`pageerror: ${e.message.slice(0, 300)}`));
+  page.on("pageerror", (e: Error) =>
+    say(`pageerror: ${e.message.slice(0, 300)}`));
   await signInAs(page, base, "owner");
   await page.goto(`${base}/notify-demo`);
   const mf = await (await fetch(`${base}/manifest.webmanifest`)).json();
