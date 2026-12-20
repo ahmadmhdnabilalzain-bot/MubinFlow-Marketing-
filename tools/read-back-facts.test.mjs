@@ -4,7 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
-  FACTS, ORDER_FACTS, crmErpFaults, missingFacts, requiredFacts,
+  FACTS, ORDER_FACTS, aiWordFaults, crmErpFaults, missingFacts,
+  requiredFacts,
 } from './lib/read-back-facts.mjs';
 
 const intake = JSON.parse(fs.readFileSync(new URL(
@@ -126,4 +127,17 @@ test('the all-in-one fact is required once an amendment says so', () => {
     === 'all-in-one'), 2).length);
   assert.ok(missingFacts({ en: EN, ar }, r.filter((f) => f.id
     === 'all-in-one'), 2).some((b) => /all-in-one/.test(b)));
+});
+
+test('planted: the word AI outside an integration is refused (4to)', () => {
+  assert.equal(aiWordFaults('Our agency uses AI to write copy.').length, 1);
+  assert.equal(aiWordFaults('Each product connects with AI tools.').length,
+    0);
+  assert.equal(aiWordFaults('Smart tools throughout.').length, 0);
+  assert.equal(aiWordFaults('نستخدم الذكاء الاصطناعي في عملنا.', 'ar').length,
+    0);
+  assert.equal(aiWordFaults('نعمل بذكاء اصطناعي.', 'ar').length, 1);
+  const bad = missingFacts({ en: `${EN}\nAI writes our pages.`, ar: AR },
+    [], 2);
+  assert.ok(bad.some((b) => /word AI/.test(b)), bad.join());
 });
