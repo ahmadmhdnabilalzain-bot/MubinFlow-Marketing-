@@ -1,0 +1,59 @@
+# Reel study: restaurant B mascot reel
+
+## Limits of this study
+- I have 12 still frames, one every 2 seconds (about 0s, 2s, 4s … 22s). I cannot hear anything, so I cannot report speech, language, song or music.
+- Anything that happens between sampled frames is unseen, including short cuts, brief text and motion.
+
+## Length
+About 22 to 24 seconds. The frames run from 0s to 22s, and up to 2s after the last frame is unknown.
+
+## Hook (first 3 seconds)
+- **0s:** The mascot stands in the arched doorway of the restaurant B. It wears a red patterned dress, black head covering and gold face mask, and it has one hand raised to its head or face.
+- **2s:** A UAE flag on a pole against a blue sky. The mascot is not in this frame, and the venue sign is only partly visible at the bottom right.
+- The hook is visual: the character and a venue entrance, then a patriotic image. I cannot say whether audio carries the hook.
+
+## On-screen text
+- **No burned-in captions or text overlays are visible in any of the 12 frames.**
+- Text that appears only as part of the scene, not added in editing:
+  - 0s: Sign reading "restaurant B", with "Restaurant & Cafe" beneath it and Arabic script above and below.
+  - 2s: Red lettering on the sign at the bottom right, too cropped to read.
+  - 4s: Round plaque reading "RESTAURANT B" with Arabic around it. A small tag on the basket has text I cannot read.
+  - 6s: The same round plaque, with the sign partly visible ("…ouse", "…& Cafe") and Arabic script.
+  - 8s: Sign reading "restaurant B" with "Restaurant & Cafe" beneath it, plus Arabic.
+  - 10s: A child's jacket shows "alo", which is a clothing logo.
+
+## Sound
+Unknown. I cannot say whether there is music, voice or neither, or what language it is in. Burned-in captions: none seen.
+
+## Pacing
+Every pair of consecutive frames shows a different shot, angle or location, so there are at least 11 changes in about 22s. That is roughly one new shot every 2 seconds, and likely more if cuts fall between frames. An exact cut count is not possible from these frames.
+
+## What the film shows, in order
+1. **0s:** Mascot in the restaurant B doorway, hand at head.
+2. **2s:** UAE flag on a pole against the sky.
+3. **4s:** Close-up of the mascot waving and holding a woven basket of small red, green and white items.
+4. **6s:** Outdoors in sunlight, the mascot walks beside a woman in a white dress with red and green trim, who carries a basket.
+5. **8s:** Wide shot of the mascot waving in front of the building, with a wind tower and thatch behind.
+6. **10s:** Indoors, the mascot makes a heart shape with a man in a white kandura and ghutra. A girl in a white jacket sits at a table with a teapot.
+7. **12s:** Mascot makes a heart with its hands in the dining room, with guests seated at white wicker chairs.
+8. **14s:** Mascot high-fives a girl in a floral dress. A UAE flag is in the background and the table is set with dishes.
+9. **16s:** Mascot waves next to a girl in a green dress.
+10. **18s:** Close-up of the mascot high-fiving a toddler in a high chair.
+11. **20s:** Mascot with several children, including boys in white kanduras.
+12. **22s:** Group photo. Two women in white, red and green dresses stand with four children and the mascot, with a basket on the floor.
+
+## Weaknesses
+- There is no text overlay or caption, so the reel relies on sound I cannot assess. Muted viewers get no message.
+- There is no visible offer, call to action, menu item, price or location. Venue identification depends on background signage.
+- The 2s shot of the flag has no character or people. It sits inside the hook window and may waste the second beat.
+- The basket tag and its contents are never readable, so the item it presents is unclear.
+- Once indoors, every shot is a similar greeting or photo (wave, heart, high-five), so the middle may feel repetitive.
+- Food and drink are barely shown. Only a teapot and some dishes appear in the background, so the menu is not sold.
+- Children appear throughout, so check consent and permissions before copying the concept.
+
+## The bar we must beat
+- A recognisable character visible in the very first frame, in a branded location.
+- A new shot about every 2 seconds across roughly 22 seconds.
+- A clear arc: outdoor arrival, then indoor interactions with different guests (adults, children, a toddler), ending on a group photo.
+- Strong local identity from the costume, the UAE flags and guests in traditional dress.
+- To beat it, we need burned-in captions, a readable venue name, a visible offer or call to action, and food shown clearly. We also need a stronger 2s beat, and audio that works, which I cannot judge from stills.

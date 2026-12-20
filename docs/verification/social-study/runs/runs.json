@@ -1,0 +1,61 @@
+[
+ {
+  "name": "grid-sonnet",
+  "seconds": 21.574,
+  "costUsd": 0.051788,
+  "error": null,
+  "chars": 5840,
+  "input": "7 pictures"
+ },
+ {
+  "name": "grid-gemini",
+  "seconds": 8.934,
+  "costUsd": null,
+  "error": null,
+  "chars": 3631,
+  "input": "7 pictures",
+  "estUsd": 0.0031818000000000003
+ },
+ {
+  "name": "reel0-sonnet",
+  "seconds": 34.609,
+  "costUsd": 0.06443399999999999,
+  "error": null,
+  "chars": 5703,
+  "input": "12 frames"
+ },
+ {
+  "name": "reel0-gemini",
+  "seconds": 33.827,
+  "costUsd": null,
+  "error": null,
+  "chars": 8146,
+  "input": "native film",
+  "estUsd": 0.00825
+ },
+ {
+  "name": "reel3-sonnet",
+  "seconds": 27.042,
+  "costUsd": 0.053838,
+  "error": null,
+  "chars": 4687,
+  "input": "12 frames"
+ },
+ {
+  "name": "reel3-gemini",
+  "seconds": 25.972,
+  "costUsd": null,
+  "error": null,
+  "chars": 7670,
+  "input": "native film",
+  "estUsd": 0.00791
+ },
+ {
+  "name": "reel3-sonnet-14f",
+  "seconds": 29.745,
+  "costUsd": 0.060472,
+  "error": null,
+  "chars": 0,
+  "input": "14 frames (rerun: the first 12-frame cap ended at 22 s)"
+ }
+]

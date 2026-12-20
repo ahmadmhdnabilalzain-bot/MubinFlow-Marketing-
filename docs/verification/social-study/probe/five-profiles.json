@@ -1,0 +1,92 @@
+[
+ {
+  "label": "bakery A",
+  "ig": {
+   "followers": 194000,
+   "postCount": 1239,
+   "posts": 6,
+   "withLikes": 6,
+   "withCaption": 6,
+   "reels": 4,
+   "reelFiles": 4,
+   "secs": 36.499
+  },
+  "fb": {
+   "followers": null,
+   "chars": 0,
+   "hasPosts": false
+  }
+ },
+ {
+  "label": "clinic A",
+  "ig": {
+   "followers": 74600,
+   "postCount": 4367,
+   "posts": 6,
+   "withLikes": 6,
+   "withCaption": 6,
+   "reels": 3,
+   "reelFiles": 3,
+   "secs": 37.082
+  },
+  "fb": {
+   "followers": null,
+   "chars": 472,
+   "hasPosts": false
+  }
+ },
+ {
+  "label": "gym A",
+  "ig": {
+   "followers": 50900,
+   "postCount": 3813,
+   "posts": 6,
+   "withLikes": 5,
+   "withCaption": 6,
+   "reels": 3,
+   "reelFiles": 3,
+   "secs": 37.265
+  },
+  "fb": {
+   "followers": 27000,
+   "chars": 1644,
+   "hasPosts": true
+  }
+ },
+ {
+  "label": "restaurant A",
+  "ig": {
+   "followers": 147000,
+   "postCount": 1504,
+   "posts": 6,
+   "withLikes": 5,
+   "withCaption": 6,
+   "reels": 1,
+   "reelFiles": 1,
+   "secs": 35.367
+  },
+  "fb": {
+   "followers": 40000,
+   "chars": 1652,
+   "hasPosts": true
+  }
+ },
+ {
+  "label": "salon A",
+  "ig": {
+   "followers": 8712,
+   "postCount": 1543,
+   "posts": 6,
+   "withLikes": 6,
+   "withCaption": 6,
+   "reels": 4,
+   "reelFiles": 4,
+   "secs": 37.641
+  },
+  "fb": {
+   "followers": null,
+   "chars": 0,
+   "hasPosts": false
+  }
+ }
+]
