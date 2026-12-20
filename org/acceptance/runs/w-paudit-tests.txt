@@ -1,28 +1,6 @@
 filed: 2026-12-20
 cmd: node --test tools/pool-audit-full.test.mjs
 exit: 0
-ok 1 - check 1 passes on a clean root
-ok 2 - check 2 passes on a clean root
-ok 3 - check 3 passes on a clean root
-ok 4 - check 4 passes on a clean root
-ok 5 - check 5 passes on a clean root
-ok 6 - check 6 passes on a clean root
-ok 7 - check 7 passes on a clean root
-ok 8 - check 8 is information and never fails
-ok 9 - planted: a knowledge file in no rule fails check 1
-ok 10 - planted: a hand-edited copy fails check 2
-ok 11 - planted: ads-only matter in a service that is not ads fails 3
-ok 12 - planted: an allow-listed mention passes check 3
-ok 13 - planted: teaching in the wrong service still fails 3 beside an allowed mention
-ok 14 - planted: an allow entry for a service it does not name fails 3
-ok 15 - planted: an allow entry whose text is gone fails check 3
-ok 16 - planted: a map entry that gives scheduling to the ads service fails 3
-ok 17 - planted: a pack that teaches another generator fails 4
-ok 18 - planted: a model call outside the door fails check 5
-ok 19 - planted: a seat call site that names no service fails 5
-ok 20 - planted: a source that changed after the build fails 6
-ok 21 - planted: an owner rule that no seat receives fails check 7
-ok 22 - an owner rule on a line a seat receives passes check 7
 # tests 22
 # suites 0
 # pass 22

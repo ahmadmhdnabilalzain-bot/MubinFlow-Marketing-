@@ -38795,6 +38795,21 @@
    ]
   },
   {
+   "id": "org/gen-models.json:155",
+   "file": "org/gen-models.json",
+   "line": 155,
+   "words": [
+    "\"reason\": \"detects banned generators in pack text; ",
+    "generates nothing\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/fal-types.test.ts",
+    "packages/media-gen/tests/fal.test.ts"
+   ]
+  },
+  {
    "id": "org/interface-pairs.json:9",
    "file": "org/interface-pairs.json",
    "line": 9,

@@ -1,36 +1,6 @@
 filed: 2026-12-20
 cmd: node --test tools/ledger-map.test.mjs tools/rules-4up.test.mjs tools/rules-u08.test.mjs
 exit: 0
-ok 1 - 4mx: the real ledger, map and debt list agree
-ok 2 - 4mx: a clean fixture passes
-ok 3 - 4mx: an entry with no record fails
-ok 4 - 4mx: a range record must list every id
-ok 5 - 4mx: a rule not enforced and not in debt fails
-ok 6 - 4mx: enforced needs existing evidence with a test file
-ok 7 - 4mx: a fact or superseded record needs a why
-ok 8 - 4mx: a record with no class or grade fails
-ok 9 - 4mx: debt cannot grow, name a stranger or pass its date
-ok 10 - 4mx: both id forms and hyphen ids are read
-ok 11 - 4mx: a rule added after the freeze waits two days at most
-ok 12 - 4ql: only an owner entry in the ledger may move a new rule's date
-ok 13 - 4up: CLAUDE.md says 6 sessions, 15 to 20 minutes, brief only
-ok 14 - 4up: a CLAUDE.md with the rule removed or old is refused
-ok 15 - 4up: HANDOVER.md holds the current state only (250 lines)
-ok 16 - 4uq: every new w- brief mentions lean-rules.md
-ok 17 - 4fn: CLAUDE.md and HANDOVER.md hold the worker rules
-ok 18 - 4fn: dropping "up to 20" or "never fast mode" is caught
-ok 19 - 4fn: no brief asks for the fast mode
-ok 20 - 4fr: runtime.json holds no Haiku off a mechanical seat
-ok 21 - 4fr: Opus is for the named set; every other agent is Sonnet
-ok 22 - 4fr: HANDOVER.md keeps "Haiku for mechanical work"
-ok 23 - 4hg: the Opus set is these seven and the runner note says so
-ok 24 - 4fl: the lead step "check the toolbox" stays, with its order
-ok 25 - 4fo: HANDOVER.md tells the lead to report only when done
-ok 26 - 4fv: HANDOVER.md keeps the order, and the gate is closed
-ok 27 - 4fk: no mark sheet or marking key is tracked in this repository
-ok 28 - 4fk: HANDOVER.md records the Sonnet markers and the private repo
-ok 29 - 4ga/4gc: the creator and shoot prices are flat 20 per cent
-ok 30 - 4fq: no pack or agent gains a mention of another country
 # tests 30
 # suites 0
 # pass 30
