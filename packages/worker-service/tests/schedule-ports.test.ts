@@ -30,7 +30,7 @@ const piece = (id: string, o: Record<string, unknown> = {}) => ({ id,
 function setup(o: { live?: boolean; key?: string | undefined; pay?: boolean;
   pieces?: unknown[]; regulated?: boolean;
   more?: LinkedAccount[]; platforms?: string[];
-  files?: ScheduleDoors["files"] | null } = {}) {
+  files?: ScheduleDoors["files"] | null; noForm?: boolean } = {}) {
   const records = memoryRecords();
   const fake = fakeZernio([...ACCOUNTS, ...(o.more ?? [])]);
   const seen: { auth: string; method: string }[] = [];
@@ -51,6 +51,9 @@ function setup(o: { live?: boolean; key?: string | undefined; pay?: boolean;
   const seed = async () => {
     await records.put(ORDERS, "demo-bakery/o1", { ...REC,
       ...(o.platforms ? { platforms: o.platforms } : {}) });
+    if (!o.noForm) await records.put("social-form", "demo-bakery/s1", {
+      platforms: (o.platforms ?? ["instagram"]).map((x) => ({
+        platform: x, handle: "" })), goal: "g", package: 1, answers: {} });
     await records.put("social-order", "demo-bakery/s1", { step: "x",
       since: NOW, pieces: o.pieces ?? [piece("a", { status: "approved",
         approvedBy: "client" })] } as unknown as SocialRecord);
@@ -423,5 +426,27 @@ describe("the platforms are the client's own, from the form (4uk)", () => {
       expect(sent.platforms.map((x) => [x.accountId, x.contentType]))
         .toEqual([["ig1", undefined], ["ig1", "story"]]);
       expect(sent.platforms[1]!.customContent).toBeUndefined();
+    });
+});
+
+describe("no social form on the order (4uk)", () => {
+  it("planted: a paid order without a form is held, named, listed",
+    async () => {
+      const t = setup({ noForm: true });
+      await t.seed();
+      const e = { records: t.records, settings: SERVICE_DEFAULTS,
+        owner: "t", ports: {}, host: { run: {}, ports: { notify: { put:
+          async () => ({ ok: true }) }, store: { get: async () =>
+            ({ ok: false }) } } } } as never;
+      const p = await schedulePorts(t.d);
+      const ran = await scheduleOrderJobs(e, p, "demo-bakery", NOW);
+      expect(ran).toEqual([{ job: "schedule-order:o1", slot:
+        "no social form on the order", state: "held" }]);
+      expect(await t.records.get("schedule-hold", "demo-bakery/o1"))
+        .toMatchObject({ why: "no social form on the order" });
+      expect(t.queue).toEqual([]);
+      expect(t.fake.calls.filter((c) => c.method !== "GET")).toEqual([]);
+      expect(await t.records.get("schedule-order", "demo-bakery/o1"))
+        .toBeUndefined();
     });
 });

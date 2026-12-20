@@ -194,9 +194,10 @@ Round 8 (the lead's order: platforms from the form, Stories, rival rows):
 
 ## Open gaps (so: not done)
 
-1. **A client with no form filed gets no platforms and no account is asked
-   for**: the form comes before payment in the flow, so it is an edge, but
-   the order waits silently there.
+1. **No form (closed, round 9)**: a paid order with no social form is held
+   with the refusal "no social form on the order", filed in `schedule-hold`
+   and returned as a `held` job; nothing is linked, planned or posted. The
+   client is not told, and no owner screen reads `schedule-hold` yet.
 2. **The Story's `customMedia` shape is read from the pack's words** ("give
    the Story entry its own customMedia"), not from a live call; a Facebook
    Story takes no caption and its video limit (60 s) is not checked.

@@ -100,6 +100,9 @@ describe("the order on the host, end to end on fakes", () => {
     await rec.put(SCHEDULE_ORDERS, "demo-bakery/o1", { profileId: "p1",
       platforms: ["instagram"], campaign: false, periodStart: "2026-12-01",
       periodDays: 30, contentOrder: "s1" });
+    await rec.put("social-form", "demo-bakery/s1", { platforms: [{
+      platform: "instagram", handle: "" }], goal: "g", package: 1,
+    answers: {} });
     await rec.put("social-order", "demo-bakery/s1", { step: "x", since: "",
       pieces: [{ id: "a", kind: "post", platform: "instagram", day: "",
         caption: { en: "Fresh", ar: "طازج" }, files: ["a.png"],
@@ -252,6 +255,9 @@ describe("the content order's files on the host", () => {
       await rec.put(SCHEDULE_ORDERS, "demo-bakery/o1", { profileId: "p1",
         platforms: ["instagram"], campaign: false, periodStart:
         "2026-12-01", periodDays: 30, contentOrder: "s1" });
+      await rec.put("social-form", "demo-bakery/s1", { platforms: [{
+        platform: "instagram", handle: "" }], goal: "g", package: 1,
+      answers: {} });
       await rec.put("social-order", "demo-bakery/s1", { step: "x",
         since: "", pieces: [{ id: "a", kind: "post", platform:
           "instagram", day: "", caption: { en: "Fresh", ar: "طازج" },
