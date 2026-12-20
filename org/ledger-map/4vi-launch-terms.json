@@ -8,5 +8,12 @@
     ],
     "fix": "W-ARABIC-CHECK adds the tool check and its test; W-LAUNCH-*",
     "why": "owner: launch all but ugc-photo-video; Arabic by a tool"
+  },
+  {
+    "id": "4vj",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "accounts set up by the lead; no code can test it (debt)"
   }
 ]

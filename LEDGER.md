@@ -3728,3 +3728,13 @@ The owner's words are in
   owner's (5-10 minutes). (6) Go-live follows: the website upgrade
   done, the app built, the visuals made by the agents; then deploy to
   the existing domain.
+- **4vj** (2026-12-20) Owner: "And for render you are connected" / "So
+  you can create a project for that" / "Stripe you are already
+  connected as well" / "The repo should have my trade license". Done:
+  Render project `mubinflow-marketing` (production and staging
+  environments) created in the owner's Render workspace; no service,
+  database or paid plan in it yet. Stripe stays as 4mf. The invoice
+  issuer is QuotesDone Technologies, Dubai DET licence 1633275 (4mf);
+  the address, contact and TRN are not in the repo, so the owner is
+  asked for them. The licence document itself never goes in this
+  public repository.

@@ -1555,5 +1555,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4vj",
+  "grade": "missing",
+  "unit": "lead report",
+  "plan": "invoice issuer details from the owner, then the issuer in signup-world.ts with a test",
+  "files": [
+   "apps/web/src/server/signup-world.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

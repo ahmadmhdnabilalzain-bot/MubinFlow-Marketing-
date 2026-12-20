@@ -1612,3 +1612,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   comparison of today's door against a lean door...
 - 4vi: "we won't launch only one service. We will launch them all except UGC and
   the photo video", answering the Wednesday terms.
+- 4vj: "And for render you are connected" / "So you can create a project for
+  that" / "Stripe you are already connected as well" / "The repo should have my
+  trade license".

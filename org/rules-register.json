@@ -26617,6 +26617,27 @@
    "kinds": "all-but:website"
   },
   {
+   "id": "L-4vj",
+   "source": {
+    "ledger": "4vj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"And for render you are connected\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "invoice issuer details from the owner, then the issuer in ",
+    "signup-world.ts with a test"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
