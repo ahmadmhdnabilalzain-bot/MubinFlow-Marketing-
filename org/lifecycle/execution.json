@@ -130,7 +130,7 @@
         { "artifact": "keyword-map", "status": "signed-off" },
         { "artifact": "usage-report", "status": "signed-off" }
       ],
-      "cadence": "monthly",
+      "cadence": "once",
       "clientApproval": "none",
       "release": true,
       "releasedBy": "agent",

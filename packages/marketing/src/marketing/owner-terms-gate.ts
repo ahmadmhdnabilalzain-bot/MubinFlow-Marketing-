@@ -1,0 +1,102 @@
+// The owner-terms gate, the TypeScript copy of tools/lib/owner-terms-gate
+// .mjs: the same patterns (owner-terms-table.ts is generated from it by
+// tools/gen-owner-terms.mjs) and the same rules, run where order mail
+// and briefs leave. A parity test holds the two to the same answers.
+import { OWNER_TERM_PATTERNS, OWNER_TERM_TEXTS } from "./owner-terms-table";
+
+export type MarketingOwnerTermFault = {
+  id: string; term: string; line: string };
+
+const P = Object.fromEntries(Object.entries(OWNER_TERM_PATTERNS)
+  .map(([k, v]) => [k, new RegExp(v.source, v.flags)])) as
+  Record<string, RegExp>;
+const TEXT = Object.fromEntries(OWNER_TERM_TEXTS) as Record<string, string>;
+const rx = (k: string): RegExp => P[k] as RegExp;
+const test = (k: string, l: string) => rx(k).test(l);
+
+// the pattern matches, and no negation stands just before the match
+function plain(l: string, k: string): boolean {
+  const m = rx(k).exec(l);
+  if (!m) return false;
+  const before = l.slice(Math.max(0, m.index - 45), m.index) + m[0];
+  return !(test("NEG_EN", before) || test("NEG_AR", before));
+}
+
+const postFault = (l: string) => plain(l, "POST");
+const vatFault = (l: string) => test("VAT", l) && plain(l, "VAT_FACT");
+const quoteFault = (l: string) => plain(l, "QUOTE");
+const hostFault = (l: string) => test("HOST", l) && test("HOST_OFFER", l)
+  && !test("NO_HOST", l);
+function priceFault(l: string): boolean {
+  if (plain(l, "DISCOUNT")) return true;
+  if (test("HINT", l) || (test("MONEY", l) && test("HEDGE", l))) {
+    return true;
+  }
+  if (!test("TOPIC", l)) return false;
+  return test("COME_BACK", l) || plain(l, "FIGURE");
+}
+
+function brandFaults(l: string): string[] {
+  const out: string[] = [];
+  if (test("TRANSLIT", l)) out.push("4pu");
+  for (const m of l.matchAll(rx("BRAND"))) {
+    const rest = l.slice((m.index ?? 0) + m[0].length);
+    if (m[0] !== "MubinFlow" || !/^ - [A-Z]/.test(rest)) out.push("4sv");
+  }
+  return out;
+}
+
+const TERMS: [string, (l: string) => boolean][] = [["4gl", postFault],
+  ["4qq/4qy", priceFault], ["4ru", vatFault], ["4qt", hostFault],
+  ["4rq", quoteFault]];
+
+/** The lines of a draft, split again at the end of a sentence. */
+export const marketingOwnerTermLines = (text: string): string[] => text
+  .split(/\n+/).flatMap((l) => l.split(/(?<=[.!?؟])\s+/))
+  .filter((l) => l.trim().length > 0);
+
+/** Every fault of a text; `ids` limits the terms checked. */
+export function marketingOwnerTermFaults(text: string, ids?: string[]):
+MarketingOwnerTermFault[] {
+  const out: MarketingOwnerTermFault[] = [];
+  const hit = (id: string, line: string) => out.push({ id,
+    term: TEXT[id] ?? id, line: line.trim() });
+  for (const line of marketingOwnerTermLines(text)) {
+    for (const [id, f] of TERMS) if (f(line)) hit(id, line);
+    for (const id of new Set(brandFaults(line))) hit(id, line);
+  }
+  return ids ? out.filter((f) => ids.includes(f.id)) : out;
+}
+
+const BRAND_IDS = ["4sv", "4pu"];
+const PUBLIC = ["post-copy", "page-text"];
+const AGENCY = ["reply", "brief", "mail"];
+const POSTS = ["scheduling", "campaigns"];
+
+/** The visible words of a page: tags, scripts and styles removed. */
+export const marketingOwnerTermVisible = (html: string): string => html
+  .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+  .replace(/<[^>]+>/g, "\n").replace(/&nbsp;/g, " ");
+
+/** The faults of a client-facing text read at `where`: 'reply', 'brief',
+ * 'mail' or 'mail:<service>' (agency voice), 'post-copy' or 'page-text'
+ * (the client's voice). An unknown place throws. */
+export function marketingOwnerTermClientFaults(text: string, where: string):
+MarketingOwnerTermFault[] {
+  const [kind = "", service = ""] = where.split(":");
+  if (PUBLIC.includes(kind)) {
+    const t = kind === "page-text" ? marketingOwnerTermVisible(text) : text;
+    return marketingOwnerTermFaults(t, BRAND_IDS);
+  }
+  if (!AGENCY.includes(kind)) throw new Error(`no such place: ${where}`);
+  const f = marketingOwnerTermFaults(text);
+  return POSTS.includes(service) ? f.filter((x) => x.id !== "4gl") : f;
+}
+
+/** The faults as one sentence, or null when the text keeps the terms. */
+export function marketingOwnerTermProblem(text: string, where: string):
+string | null {
+  const f = marketingOwnerTermClientFaults(text, where);
+  return f.length === 0 ? null : f.map((x) =>
+    `${x.id} (${x.term}): "${x.line}"`).join("; ");
+}

@@ -773,7 +773,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: عند الانتهاء أخبرنا في المحادثة ونقرأ الموقع من جديد.
 - `search.report.title`
   EN: Search and AI-answer visibility report
-  AR: التقرير الشهري للبحث والظهور في الذكاء الاصطناعي
+  AR: تقرير البحث والظهور في الذكاء الاصطناعي
 - `search.pack.readme`
   EN: Everything in this pack, and how to use it.
   AR: كل ما في هذه الحزمة وكيف تستخدمها.
@@ -1892,7 +1892,7 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-160 lines sit in gated parts; 1218 lines sit in parts with no gate record at
+160 lines sit in gated parts; 1219 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 53
@@ -1923,7 +1923,7 @@ all and are served as they are. Lines per part:
 - me.questions: 14
 - me.revise: 20
 - me.setup: 84
-- me.tabs: 8
+- me.tabs: 9
 - me.thread: 25
 - me.tier: 9
 - me.waiting: 11

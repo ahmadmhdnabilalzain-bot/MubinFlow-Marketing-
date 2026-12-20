@@ -19,6 +19,7 @@ import {
   marketingAccountsCheck, marketingCoverageCheck,
 } from "./toolhost-coverage";
 import { marketingBriefCheck } from "./toolhost-brief";
+import { marketingTermsCheck } from "./toolhost-terms";
 import { marketingTargetsCheck } from "./toolhost-targets";
 import { marketingCiteCheck, marketingCiteSweep } from "./toolhost-cite";
 import { marketingPlanRatioCheck } from "./plan-ratios";
@@ -84,7 +85,7 @@ function identityOf(env: MarketingToolEnv) {
  * review, through the status machine. */
 export async function marketingToolSubmit(env: MarketingToolEnv,
   i: Submit): Promise<MarketingToolAnswer> {
-  const early = submitDoor(env, i);
+  const early = submitDoor(env, i) ?? marketingTermsCheck(i);
   if (early) return early;
   const { ports, run } = env;
   await marketingCiteSweep(env);
