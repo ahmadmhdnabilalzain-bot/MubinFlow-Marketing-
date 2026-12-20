@@ -61,6 +61,14 @@ export function missingFacts(summary, required, amendments = 0) {
         .test(t)) out.push(`the ${l} summary drops amendment ${n}`);
     }
   }
+  // one language per page: no Arabic script on the English page, unless
+  // inside a quoted phrase of the owner
+  const plain = String(summary?.en ?? '').replace(/"[^"\n]*"|“[^”\n]*”/g,
+    '');
+  if (/[\u0600-\u06FF]/.test(plain)) {
+    out.push('the en summary has Arabic script outside a quoted phrase '
+      + '(one language per page)');
+  }
   if (/\b(?:Start|Book a demo)\b/.test(String(summary?.ar ?? ''))) {
     out.push('the ar summary names a button in English (name it in Arabic)');
   }

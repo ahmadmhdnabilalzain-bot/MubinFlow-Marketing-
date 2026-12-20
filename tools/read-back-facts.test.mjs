@@ -58,3 +58,10 @@ test('every fact has both pages', () => {
     assert.equal(typeof f.ar, 'function');
   }
 });
+
+test('planted: Arabic script on the English page is a fault', () => {
+  const bad = missingFacts({ en: `${EN}\nButtons: ابدأ`, ar: AR }, req, 2);
+  assert.ok(bad.some((b) => /Arabic script/.test(b)), bad.join());
+  const quoted = missingFacts({ en: `${EN}\nOwner: "ابدأ"`, ar: AR }, req, 2);
+  assert.deepEqual(quoted, []);
+});
