@@ -777,5 +777,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4qu",
+  "grade": "missing",
+  "unit": "client-app",
+  "plan": "app under mubinflow.ae; Start opens it; one API",
+  "files": [
+   "apps/web"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

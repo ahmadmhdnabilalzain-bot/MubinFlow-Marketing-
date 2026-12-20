@@ -1326,5 +1326,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: no hosting; zip delivery; own CRM with follow-ups"
+ },
+ {
+  "id": "4qu",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: client app under mubinflow.ae, API for mobile"
  }
 ]

@@ -7657,3 +7657,11 @@ The owner's words are in
   connect it. Our system keeps its own client record (CRM): every
   client, every order, its history and every message, with follow-up
   reminders (e.g. "no host yet") raised from it automatically.
+- **4qu** (2026-12-20) Owner: "In parallel. Start building the app.
+  It will be hosted on the same website "mubinflow.ae" so when
+  someones presses "start" for mubinflow - marketing, the app should
+  launch. Later also I will build a mobile map based on it." Rule:
+  the client app for MubinFlow Marketing is built now, served under
+  mubinflow.ae (it must feel like the same website); the Start button
+  for MubinFlow Marketing on the site opens it; every screen's data
+  comes through one API so a mobile app can be built on it later.
