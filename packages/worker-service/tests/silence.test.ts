@@ -186,7 +186,7 @@ describe("silence approves a piece", () => {
       const { s, rec } = service(p);
       await tickUntilQuiet(s);
       const st = await rec.get<{ why: string }>("client-status", CLIENT);
-      expect(st?.why).toBe("waiting for a person");
+      expect(st?.why).toBe("waiting for the client");
       c.hours(400);
       const r = await s.tick();
       expect(r.silence).toEqual([]);
