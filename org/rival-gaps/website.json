@@ -1627,11 +1627,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Support page with FAQ and form is built",
+    "(apps/web/src/app/support, test",
+    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
+    "missing: the no-refund terms stated in the public FAQ (4no)."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.unicorn-studio.after-sale",
@@ -1657,11 +1659,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Support page with FAQ and form is built",
+    "(apps/web/src/app/support, test",
+    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
+    "missing: the no-refund terms stated in the public FAQ (4no)."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.lusion.after-sale",
@@ -1686,11 +1690,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Support page with FAQ and form is built",
+    "(apps/web/src/app/support, test",
+    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
+    "missing: the no-refund terms stated in the public FAQ (4no)."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.igloo.after-sale",
@@ -1714,11 +1720,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Support page with FAQ and form is built",
+    "(apps/web/src/app/support, test",
+    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
+    "missing: the no-refund terms stated in the public FAQ (4no)."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.paper-shaders.after-sale",
@@ -1743,11 +1751,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Support page with FAQ and form is built",
+    "(apps/web/src/app/support, test",
+    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
+    "missing: the no-refund terms stated in the public FAQ (4no)."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.react-bits.after-sale",
@@ -1771,11 +1781,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Support page with FAQ and form is built",
+    "(apps/web/src/app/support, test",
+    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
+    "missing: the no-refund terms stated in the public FAQ (4no)."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.aceternity.after-sale",
@@ -1800,11 +1812,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Support page with FAQ and form is built",
+    "(apps/web/src/app/support, test",
+    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
+    "missing: the no-refund terms stated in the public FAQ (4no)."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.obys-agency.after-sale",
@@ -1829,11 +1843,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Support page with FAQ and form is built",
+    "(apps/web/src/app/support, test",
+    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
+    "missing: the no-refund terms stated in the public FAQ (4no)."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.apple-siri.after-sale",
@@ -1858,11 +1874,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Support page with FAQ and form is built",
+    "(apps/web/src/app/support, test",
+    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
+    "missing: the no-refund terms stated in the public FAQ (4no)."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.overrrides.after-sale",
@@ -1886,11 +1904,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Support page with FAQ and form is built",
+    "(apps/web/src/app/support, test",
+    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
+    "missing: the no-refund terms stated in the public FAQ (4no)."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.lovable.after-sale",
@@ -1916,11 +1936,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Support page with FAQ and form is built",
+    "(apps/web/src/app/support, test",
+    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
+    "missing: the no-refund terms stated in the public FAQ (4no)."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.figma.after-sale",
@@ -1946,11 +1968,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Support page with FAQ and form is built",
+    "(apps/web/src/app/support, test",
+    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
+    "missing: the no-refund terms stated in the public FAQ (4no)."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.wix.after-sale",
@@ -1978,11 +2002,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Support page with FAQ and form is built",
+    "(apps/web/src/app/support, test",
+    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
+    "missing: the no-refund terms stated in the public FAQ (4no)."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.horizonx.delivery",
@@ -2010,11 +2036,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.unicorn-studio.delivery",
@@ -2040,11 +2069,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.lusion.delivery",
@@ -2069,11 +2101,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.igloo.delivery",
@@ -2097,11 +2132,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.paper-shaders.delivery",
@@ -2126,11 +2164,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.react-bits.delivery",
@@ -2154,11 +2195,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.aceternity.delivery",
@@ -2183,11 +2227,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.obys-agency.delivery",
@@ -2212,11 +2259,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.apple-siri.delivery",
@@ -2241,11 +2291,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.overrrides.delivery",
@@ -2269,11 +2322,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.lovable.delivery",
@@ -2302,11 +2358,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.figma.delivery",
@@ -2332,11 +2391,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.wix.delivery",
@@ -2361,11 +2423,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.horizonx.price",
@@ -3097,9 +3162,13 @@
     ]
    },
    "ours": "site delivered as files",
-   "gap": "None known.",
+   "gap": [
+    "Closed 2026-12-20: no gap; the site is delivered as files in",
+    "the zip."
+   ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "packages/marketing/src/marketing/services/zip-deliver.ts"
   },
   {
    "id": "website.lusion.cap15",
@@ -3240,9 +3309,13 @@
     ]
    },
    "ours": "org/approvals.json creative seat.",
-   "gap": "None; ours is by seat.",
+   "gap": [
+    "Closed 2026-12-20: no gap; creative direction is held by the",
+    "creative seat."
+   ],
    "unit": "W-SHOW whole-site bar of the showcase studios",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "org/approvals.json"
   },
   {
    "id": "website.apple-siri.cap21",
@@ -3286,9 +3359,12 @@
     ]
    },
    "ours": "EN and AR by default (4rs); a third language is an extra.",
-   "gap": "None.",
+   "gap": [
+    "Closed 2026-12-20: no gap; EN and AR by default (4rs)."
+   ],
    "unit": "W-ARABIC Arabic read of every rival bar",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "LEDGER.md"
   },
   {
    "id": "website.lovable.cap23",
@@ -3850,9 +3926,13 @@
     ]
    },
    "ours": "site delivered as files",
-   "gap": "None.",
+   "gap": [
+    "Closed 2026-12-20: no gap; the site is delivered as files in",
+    "the zip."
+   ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "packages/marketing/src/marketing/services/zip-deliver.ts"
   },
   {
    "id": "website.wix.cap46",
