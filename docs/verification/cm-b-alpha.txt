@@ -1,0 +1,64 @@
+cm-b-alpha: cut-out product loops that keep alpha (closes A05)
+Run: 20 December 2026, headless Chromium (VP9 alpha), ffmpeg 6.1.1 with
+libvpx-vp9 and libwebp. The matte output is made in code
+(packages/edit/tests/support/alpha-frames.ts): a 320 x 180, 24 frame
+gold ring turning, one-pixel soft edge, a hole through it, as PNG
+frames that carry alpha (and again as colour frames plus grey matte).
+No model step, no fal call: spend USD 0.00 (no spend lines to file).
+
+Code: packages/edit/src/web-alpha.ts (packWebAlpha, edge check),
+packages/site-runtime/src/web-b/alpha/{index,pick}.ts, one export line
+in each package's src/index.ts.
+Tests: packages/edit/tests/web-alpha.test.ts (12),
+site-runtime tests/web-b-alpha.test.ts (9, node) and
+tests/web-b-alpha.browser.test.ts (5, Chromium; page script
+tests/web-b-alpha-entry.ts).
+Outputs: lab/cap-map/web-b/cm-b-alpha/ (numbers.json, loop-over-page.png,
+assets/ with the made ring.webm, ring.alpha.json and ring-seq/*.webp).
+
+Before: the three test files fail on the base (module not found, no
+tests ran). After: 12, 9 and 5 pass; whole edit package 18 files 129
+tests (2 skipped), whole site-runtime package 34 files 375 tests (2
+skipped); tsc --noEmit passes for both (both configs); check-lines and
+pool ingest-check pass.
+
+1. VP9 alpha webm from PNG-with-alpha frames and from colour frames plus
+   a grey matte: codec vp9, tag alpha_mode=1, all 24 frames kept.
+2. Edges checked against the matte by decoding the webm again with
+   libvpx-vp9 and comparing alpha, 12 sampled frames: solid pixels
+   thinned 0.000, halo 0.000, mean edge difference 1.93 of 255, area
+   difference 0.015 per cent. Limits: 0.5 per cent, 0.5 per cent, 24,
+   3 per cent. Made-up planes that shrink, grow or halo are refused;
+   a matte with nothing cut out is refused.
+3. HEVC alpha .mov only if `hevc_videotoolbox` is listed. This machine
+   has no such encoder: mov is null with the reason, nothing is faked.
+4. Image sequence with alpha (webp), capped (8 frames asked from 24:
+   every 3rd, files 0001 to 0008), plus manifest ring.alpha.json.
+5. Refused: frames with no alpha and no matte, a gap in frame numbers,
+   an empty folder, fps of zero.
+6. Picker, by canPlayType only: webm where VP9 plays; mov where
+   quicktime HEVC plays; a quicktime browser with no mov skips the webm
+   and takes the sequence; no alpha type: sequence; nothing: still;
+   reduced motion and data saver: still; low memory: sequence.
+7. Live, Chromium, 800 x 600, loop in a 320 x 180 box on a teal page
+   (#2f7d6b): rung webm; alpha read back from the playing video:
+   corner 0, ring hole 0, ring wall 255; the frame shown matches a
+   source frame with mean alpha difference 0.10 of 255. Screenshot
+   pixels: corner and hole equal the page (47,125,107); the wall is
+   gold (224,166,61).
+8. A webm that 404s: block falls to "sequence", failed list reads
+   "webm: video/webm did not play".
+9. Sequence rung at scroll 0, 50, 100 per cent: shows frames 0, 12, 23;
+   each canvas equals a whole delivered frame's alpha (mean difference
+   0 of 255), corner alpha 0. With the wipe removed the same test fails
+   (mean difference 10.3), so the check does catch ghosting.
+10. Reduced motion: one still image with the spoken description.
+
+Open: Safari playback and a real HEVC alpha encode are not testable
+here. The WebKit rule in pick.ts (quicktime support means WebKit, whose
+VP9 drops alpha) is an assumption from public guidance, not run.
+Finding: sr/scroll/sequence.ts paints each frame over the last without
+clearing; fine for photographs, a ghost for cut-outs. The alpha block
+wipes the canvas itself; a clearRect in sequence.ts would fix it at the
+source (not done: not this unit's file).
+Rows closed: A05.

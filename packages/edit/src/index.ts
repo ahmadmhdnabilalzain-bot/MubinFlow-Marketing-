@@ -77,3 +77,6 @@ export type { SmartCutResult as MarketingEditSmartCut } from "./smart-cut";
 export { makeAudiogram as marketingEditAudiogram } from "./audiogram";
 export type { AudiogramOptions as MarketingEditAudiogramOptions,
   AudiogramResult as MarketingEditAudiogramMade } from "./audiogram";
+export { packWebAlpha as marketingEditWebAlpha } from "./web-alpha";
+export type { WebAlphaOptions as MarketingEditWebAlphaOptions,
+  WebAlphaResult as MarketingEditWebAlphaMade } from "./web-alpha";
