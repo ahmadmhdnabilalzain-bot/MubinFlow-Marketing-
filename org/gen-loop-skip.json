@@ -125,6 +125,24 @@
    "files": [
     "tools/lib/gen-loop-session.mjs", "packages/runner/src/loop-session.ts"
    ]
+  },
+  {
+   "why": "the chat session of the loop",
+   "files": [
+    "tools/lib/gen-loop-chat.mjs"
+   ]
+  },
+  {
+   "why": "the lifecycle form of the loop",
+   "files": [
+    "tools/lib/gen-loop-lifecycle.mjs"
+   ]
+  },
+  {
+   "why": "render of the preview rounds (make-preview)",
+   "files": [
+    "tools/lib/preview-image.mjs"
+   ]
   }
  ],
  "notGeneration": [
@@ -267,6 +285,18 @@
    "why": "test fixture child process",
    "files": [
     "tools/fixtures/premake-env.mjs"
+   ]
+  },
+  {
+   "why": "blind bench judge, not a generation",
+   "files": [
+    "tools/lib/make-concept-run.mjs"
+   ]
+  },
+  {
+   "why": "one-word brief check, not a generation",
+   "files": [
+    "apps/web/scripts/w-c8-chat-run.ts"
    ]
   }
  ]

@@ -7,15 +7,15 @@ import { createIntakeReader, sdkSee } from "@payroll/marketing-intake-reader";
 import {
   newStats, runnerAdjustAgent, runnerConceptAgent, runnerIntakeAgent,
   runnerIntakeReviewer,
-  doorSession, sdkSession,
+  chatSession, doorSession, sdkSession,
 } from "@payroll/marketing-runner";
 
 /** The agents on `model`, with the limits of one turn each. */
 export function runnerChatPeople(model: string,
   root = path.resolve(process.cwd(), "..", "..")) {
   const stats = newStats();
-  const cfg = { root, session: doorSession(sdkSession(),
-    { model, estimateUsd: 0.12 }), model,
+  const cfg = { root, session: chatSession(doorSession(sdkSession(),
+    { model, estimateUsd: 0.12 })), model,
     limits: { maxTurns: 12, maxSeconds: 240, maxCostMicros: 400_000 } };
   return { stats, agent: runnerIntakeAgent(cfg, stats),
     reviewer: runnerIntakeReviewer(cfg, stats),
@@ -25,8 +25,8 @@ export function runnerChatPeople(model: string,
 /** The account manager as the adjustment chat's agent. */
 export function runnerAdjustAgentOf(model: string,
   root = path.resolve(process.cwd(), "..", "..")) {
-  return runnerAdjustAgent({ root, session: doorSession(sdkSession(),
-    { model, estimateUsd: 0.12 }), model,
+  return runnerAdjustAgent({ root, session: chatSession(
+    doorSession(sdkSession(), { model, estimateUsd: 0.12 })), model,
     limits: { maxTurns: 12, maxSeconds: 240, maxCostMicros: 400_000 } });
 }
 
@@ -34,7 +34,7 @@ export function runnerAdjustAgentOf(model: string,
 export function runnerConceptAgentOf(model: string,
   root = path.resolve(process.cwd(), "..", "..")) {
   // through the knowledge door (LEDGER 4sk): packs and rules go in
-  return runnerConceptAgent({ root, session: doorSession(sdkSession(),
-    { model, estimateUsd: 0.12 }), model,
+  return runnerConceptAgent({ root, session: chatSession(
+    doorSession(sdkSession(), { model, estimateUsd: 0.12 })), model,
     limits: { maxTurns: 12, maxSeconds: 240, maxCostMicros: 400_000 } });
 }
