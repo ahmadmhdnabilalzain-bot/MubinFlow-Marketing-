@@ -1,0 +1,54 @@
+W-POOL live logo call, 2026-12-20 (LEDGER 4tz, 4kg). One call, text only.
+
+What: one logo brief and route plan for a fictional bakery (Sunday Crumb,
+Al Quoz). Real seat, real door, no picture tool, review held (4ts).
+
+Command:
+  MF_JOBS_ROOT=<scratch> node tools/claude-seat.mjs --model claude-sonnet-5-5 \
+    --system sys.md --task order.md --out draft.md --job INT-pool-order-steps \
+    --step logo-brief-draft1 --work logo-brief --role logo-designer \
+    --service logo
+Cap: USD 0.80 (job cap file). Cost: USD 0.6636. Result: review held (4ts).
+
+Usage line (the answer line):
+  step logo-brief-draft1-draft, model claude-sonnet-5-5, outcome ok
+  tokensIn 154246, tokensOut 4659, cacheRead 0, cacheWrite 154244 (a cold call)
+  cost USD 0.66357
+  pool.services: logo-and-identity
+  pool.segment: logo-and-identity/rules sha d7606cf416de3d31
+  pool.segment: logo-and-identity/order-steps sha eb0557e3c39a3ec6
+  pool.passage: skills/graphic-designer/playbooks/web-brand-assets-and-icons.md#L1-86 sha 17a4a7e128392945
+  pool.passage: docs/benchmarks/logo-identity/02-arabic-english.md#L1-41 sha 118b9e4ea5acb418
+  pool.passage: skills/logo-designer/frameworks/arabic-latin-pairing.md#L1-49 sha 35816e4a35642323
+  pool.passage: skills/costing-analyst/frameworks/arabic-client-line.md#L1-30 sha b451a0328a3a1c26
+  pool.passage: skills/arabic-editor/playbooks/build-arabic-brand-sheet.md#L1-71 sha ba7226e81083ac5c
+  pool.passage: skills/client-onboarding/library/l4/brand-audit.md#L1-48 sha 76d25c412edc86b5
+
+What the draft took from the pool (the first lines of the draft):
+## Numbers
+
+- **Routes shown: 5.** Source: the logo-order rule in `LEDGER.md` 4hm, as 
+recorded in the logo-designer pack (`SKILL.md`, `build-the-routes.md`, 
+`present-the-routes.md`). The recommended route leads. The number comes from 
+the order rules, not from the client brief, which I have not seen.
+- **Revision rounds: 2.** Source: `LEDGER.md` 4qr, the same two rounds on 
+clear, workable feedback that every order carries. A swap to another route 
+counts as one round. A third round or a sixth route is a new order, paid in 
+advance, and no figure is named here because pricing is parked (4qq).
+- **Prices:** none. Payment in full is already received, so nothing about 
+price is needed.
+
+## Header (`logo-brief`)
+
+Notes:
+  - five routes and two rounds come from the logo order steps the door
+    carried whole (logo-designer SKILL.md, build-the-routes.md,
+    run-the-revision-rounds.md), not invented.
+  - the website 5-minute change window is absent from this prefix (scoped
+    to the website in org/knowledge-map.json).
+  - passages: 3 of 6 are on point (arabic-latin-pairing, brand sheet,
+    web-brand-assets); costing-analyst and brand-audit are weak. The
+    task's words 'Latin only' pulled Arabic passages. Retrieval is a first
+    version; ranking by role-owned packs and step kind is the lever.
+
+Draft (whole): the file is not kept; the numbers and sources above are.

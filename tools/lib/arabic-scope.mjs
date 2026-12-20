@@ -78,6 +78,8 @@ export const RULES = [
     'packages/host-prod/scripts/w-mail-run.ts', 'tools/lib/logo-fixture.mjs',
     'tools/logo-live-run.mjs'], 'made-up clients in live runs'),
   I('apps/web/src/owner/', 'the owner console: no client sees it'),
+  I('org/knowledge-pool.json', 'index of pack file titles: model input, '
+    + 'never served to a client'),
   S('tools/w-e2-scenario.mjs', 'a scenario script'),
   S('tools/social-order-scenario.mjs', 'a scenario script'),
   S('tools/lib/social-order-seams-cases.mjs', 'test cases'),

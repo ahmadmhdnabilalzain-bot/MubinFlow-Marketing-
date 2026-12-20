@@ -68,9 +68,20 @@ test('4td: the list holds only drafting, each with a ledger and why', () => {
   for (const r of list) {
     assert.ok(r.work && r.stepPrefix && r.ledger && r.why);
     assert.equal(seatWorkProblem(r.work, `${r.stepPrefix}x`), null);
-    assert.match(r.stepPrefix, /^[a-z]+(-[a-z]+)*-$/);
+    assert.match(r.stepPrefix, /^[a-z]+(-[a-z]+)*-?$/);
     assert.doesNotMatch(r.stepPrefix, /judg|score|rank|floor|pair|effects/);
   }
+});
+
+test('4tz: logo-brief passes only a logo-brief-draft step, no picture', () => {
+  assert.equal(seatWorkProblem('logo-brief', 'logo-brief-draft1'), null);
+  for (const step of ['logo-route-make', 'logo-brief', 'logo-make-draft1',
+    'support-x', 'logo-brief-judge']) {
+    assert.notEqual(seatWorkProblem('logo-brief', step), null, step);
+  }
+  const row = seatWorkList().find((r) => r.work === 'logo-brief');
+  assert.deepEqual(row.pool, ['logo-and-identity']);
+  assert.doesNotMatch(JSON.stringify(row), /picture-fit|render|image/);
 });
 
 test('planted: only claude-seat and ensure-references know seatWork', () => {
