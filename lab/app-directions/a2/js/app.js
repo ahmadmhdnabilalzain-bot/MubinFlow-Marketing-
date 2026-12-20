@@ -71,7 +71,7 @@ function chrome() {
       '<i class="hl-pill" data-layout-id="lang-hl"></i>' : ''}`
     + `<span style="position:relative">${label}</span></button>`;
   app.innerHTML = `<div class="stage"><section class="deck glass" id="deck">`
-    + `<header class="bar"><img src="assets/mubinflow-wordmark-paper.svg" `
+    + `<header class="bar"><img src="assets/mubinflow-wordmark-paper.png" `
     + `alt="MubinFlow"><div class="pillsw" role="group">${sw('en', 'English')}`
     + `${sw('ar', 'العربية')}</div><span class="avatar">${ctx.t('av')}`
     + `</span></header><main id="view"></main></section></div>`
