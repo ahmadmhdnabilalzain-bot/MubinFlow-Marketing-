@@ -10,6 +10,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 import { LEAN, spawnClaude } from "./lib/claude-spawn.mjs";
 export { LEAN };
 import fs from "node:fs";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { seatWorkProblem } from "./lib/seat-work.mjs";
@@ -17,7 +18,7 @@ import { isWarm, markWarm } from "./lib/prefix-warmth.mjs";
 import { callCapUsd, estimateSeatUsd, seatCapUsd, seatCostProblem } from
   "./lib/seat-cost.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
-import { gatedCommand, withUsage } from "./lib/usage.mjs";
+import { gatedCommand, jobDir, withUsage } from "./lib/usage.mjs";
 import { loopConfig } from "./lib/gen-loop-config.mjs";
 import {
   gateClientText, OwnerTermsRefusal,
@@ -142,6 +143,22 @@ export function showDraft(a, text) {
   throw new Error(why);
 }
 
+/** The whole draft belongs to the filed run: with `--job` set, the
+ * draft (and the loop record) is also written into the job's folder,
+ * `drafts/<step>.md`, next to the usage lines that priced it. */
+export function fileDraft(a, text, record, env = process.env) {
+  if (!a.job || !env.MF_JOBS_ROOT) return null;
+  const dir = jobDir(env.MF_JOBS_ROOT, a.job);
+  if (!dir) return null;
+  const to = path.join(dir, "drafts");
+  fs.mkdirSync(to, { recursive: true });
+  const f = path.join(to, `${a.step ?? "draft"}.md`);
+  fs.writeFileSync(f, text);
+  if (record) fs.writeFileSync(`${f}.loop.json`, JSON.stringify(record,
+    null, 1));
+  return f;
+}
+
 export async function main(argv, d = {}) {
   const a = parse(argv);
   // `--work reply` names a seat's own drafting (LEDGER 4td), not
@@ -157,6 +174,7 @@ export async function main(argv, d = {}) {
   if (a.work) {
     const r = await generated(a, system, task, d);
     showDraft(a, r.held ? r.draft : r.content);
+    fileDraft(a, r.held ? r.draft : r.content, r.record);
     console.log(`wrote ${a.out}; ${r.held ? HELD_NOTE : "final"}; cost `
       + `USD ${r.costUsd.toFixed(4)}`);
     return;
@@ -164,6 +182,7 @@ export async function main(argv, d = {}) {
   const r = await oneCall(a, { model: a.model, system, task,
     cap: callCapUsd() });
   fs.writeFileSync(a.out, r.text);
+  fileDraft(a, r.text);
   console.log(`wrote ${a.out}; cost USD ${r.costUsd.toFixed(4)}`);
 }
 

@@ -43,6 +43,22 @@ export function describe(text, file) {
   return [fit(title), fit(prose || title)];
 }
 
+/** Owners of each pack: the roster agents whose file lists it. */
+export function packOwners(root) {
+  const owners = {};
+  const dir = path.join(root, "agents");
+  if (!fs.existsSync(dir)) return owners;
+  for (const a of fs.readdirSync(dir).sort()) {
+    const f = path.join(dir, a, "agent.md");
+    if (!fs.existsSync(f)) continue;
+    for (const l of fs.readFileSync(f, "utf8").split("\n").slice(0, 80)) {
+      const m = /^\s+-\s+"?\.\.\/\.\.\/skills\/([\w-]+)"?\s*$/.exec(l);
+      if (m) (owners[m[1]] ??= []).push(a);
+    }
+  }
+  return owners;
+}
+
 /** The generated index: sources as a nested tree, segment sizes. */
 export function buildIndex(root = REPO, map = loadMap(root)) {
   const { entries, orphans } = plan(root, map ?? {});
@@ -61,7 +77,7 @@ export function buildIndex(root = REPO, map = loadMap(root)) {
       k.files++; k.bytes += e.size;
     }
   }
-  return { version: 2, segments, tree };
+  return { version: 2, owners: packOwners(root), segments, tree };
 }
 
 export function loadPool(root = REPO) {
@@ -169,6 +185,7 @@ export function open(service, seg, opts = {}) {
   const files = sourcesOf(root, map).filter((e) => e.segment === seg
     && e.services.includes(svc)).map((e) => ({ path: e.path, sha: e.sha,
     size: e.size, title: e.title, summary: e.summary, inline: e.inline,
+    services: e.services,
     ...(opts.text && (e.inline || opts.text === "all") ? { text: textOf(
       root, e.path, opts.scope ?? [svc], map) } : {}) }));
   return { segment: `${svc}/${seg}`, files };
