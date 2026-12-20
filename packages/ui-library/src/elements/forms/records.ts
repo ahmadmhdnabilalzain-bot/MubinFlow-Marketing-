@@ -16,7 +16,8 @@ const keep = old.records.filter((r) => !mine.has(r.id));
 const made = new Date().toISOString().slice(0, 10);
 const fresh = FORM_ELEMENTS.map((s) => ({ id: `forms.${s.id}`,
   kind: "ui-elements", family: s.family, madeBy:
-  "code: packages/ui-library/src/elements/forms", madeAt: made,
+  "code: packages/ui-library/src/elements/forms", path: ["code:ui-library"],
+  madeAt: made,
   costUsd: 0, inputs: [], licence: "ours-never-sold",
   checks: vs[s.id] }));
 writeFileSync(FILE, `${JSON.stringify({ kind: old.kind,

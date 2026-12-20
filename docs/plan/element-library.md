@@ -194,3 +194,28 @@ lead sets. Judging stays held (4sm).
   prints passed against target for each kind; the gap is a named debt
   row for 4tl in `org/ledger-debt.json`. The test asserts that counts
   are computed correctly and every target is above theirs.
+
+## 10. Guidelines enforced in code (LEDGER 4tn)
+
+A guideline is enforced before anything it governs is made.
+
+- Approved made-by path per kind: `paths` in `org/element-library.json`
+  (`tools/lib/element-paths.mjs`). A record's `path` must be one of
+  them. 3D models: gateway picture, image-to-3D through the gateway,
+  Blender clean-up; code-drawn shapes are refused.
+- A paid step needs `proof`: the `usage.jsonl` line (file, line, job,
+  model). A missing line, another job or model, an unapproved model or
+  a different cost is refused. The approved model patterns are in
+  `steps` of the same file; the lead sets the image-to-3D one.
+- 3D models and mockups need a `file` (the glb), which is read:
+  ground contact (`tools/lib/model-metrics.mjs`: the object's lowest
+  vertex must touch the base top; no part floats) and detail
+  (`tools/lib/model-checks.mjs`: at least 2,500 welded vertices and
+  900 surface directions, and under half the triangles in untouched
+  primitives).
+- Tuned on the first 3D batch (ten code-made models, fixtures in
+  `tools/fixtures/lib3a-rejected`): all ten are refused; two
+  Blender-made models in `lab/cap-blender` pass.
+- Every `docs/briefs/w-lib-*.md` must carry the checklist.
+- All of it is tested in `tools/element-guidelines.test.mjs`, each
+  check with a planted fault.
