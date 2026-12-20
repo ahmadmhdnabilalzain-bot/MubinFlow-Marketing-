@@ -2182,5 +2182,13 @@
   "evidence": [],
   "why": "any dialect; ready briefing; measured profile study",
   "note": "bake-off and access probe due; scenario bank run"
+ },
+ {
+  "id": "4un",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "social: content+scheduling apart from ads management",
+  "note": "ads service on every platform; scheduling leaves campaigns"
  }
 ]

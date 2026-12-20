@@ -1389,10 +1389,8 @@ The owner's words are in
 
 ### 4gl. Content and campaigns are two packages (owner, 13 Dec)
 
-- **Owner**: social media is two packages. Content: the agency makes
-  the posts and reels; once paid, the client downloads them from the
-  app as one zip, organised for any scheduling tool, and the agency
-  says plainly that it does not post. No account is connected.
+- **Content** (replaced by 4un): the content package now makes and
+  schedules the pieces; see 4uk, 4ul, 4un.
 
 - **Owner**: campaigns: the client connects Instagram and Meta (and
   other platforms) through the platforms' official, most complete
@@ -3490,3 +3488,15 @@ The owner's words are in
   the client's own page and every competitor; first try our own way to read
   public profiles, ScrapeCreators only if that fails; replaced ledger text
   is removed.
+- **4un** (2026-12-20) Owner, on splitting social services: "since the
+  scheduling is now part of this package, the other one that we have for
+  the account management ... we keep that separate, but that one will be
+  ads campaign management service purely. So it's not about scheduling
+  anymore. So social media services are split into two parts. One is
+  content creation and scheduling, and the other is ads management ... if
+  it's Meta, if it's TikTok, whatever, we have to be having access on
+  everything. We have to be ready for everything." Rule: social is two
+  separate services: (1) content creation and scheduling (4uk, 4ul, 4um);
+  (2) paid ads campaign management only, on every ad platform (Meta,
+  TikTok and the rest), with full access through official connections.
+  Neither service is folded into the other.

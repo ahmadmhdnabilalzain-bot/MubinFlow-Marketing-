@@ -106,3 +106,5 @@ is an owner decision, and tools/ledger-current.test.mjs reads it.
 - 4sb | 2026-12-20 | whole | 4ud | Nano Banana via Google API; via fal
 - 4ea | 2026-12-11 | part | 4qr | one free revision; two rounds
   cut: - **Owner's words**: "There is no cancellations. He gets one
+- 4gl | 2026-12-13 | part | 4un | content package now schedules
+  cut: - **Owner**: social media is two packages. Content: the agen

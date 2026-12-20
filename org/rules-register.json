@@ -19010,11 +19010,11 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "- **Owner**: social media is two packages. Content: the ",
-    "agency makes the posts and reels; once paid, the client ",
-    "downloads them from the app as one zip, organised for any ",
-    "scheduling tool, and the agency says plainly that it does ",
-    "not post. No"
+    "- **Content** (replaced by 4un): the content package now ",
+    "makes and schedules the pieces; see 4uk, 4ul, 4un. - ",
+    "**Owner**: campaigns: the client connects Instagram and ",
+    "Meta (and other platforms) through the platforms' ",
+    "official, most complete"
    ],
    "applies": [
     "process"
@@ -26142,6 +26142,35 @@
    "reason": [
     "no code check fails on a breach yet (ledger map: missing). ",
     "profile study model bake-off, access probe, scenario bank"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4un",
+   "source": {
+    "ledger": "4un",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"since the scheduling is now part of this package, the ",
+    "other one that we have for the account management ... we ",
+    "keep that separate, but that one will be ads campaign ",
+    "management service purely. So it's not about scheduling ",
+    "anymore. So social media services are split into two ",
+    "parts. One is content creation and scheduling, and the ",
+    "other is ads management ... if it's Meta, if it's TikTok, ",
+    "whatever, we have to be having access on everything. We ",
+    "have to be ready for everything.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "move scheduling out of the campaign service; ads on all ",
+    "platforms"
    ],
    "kinds": "all"
   },

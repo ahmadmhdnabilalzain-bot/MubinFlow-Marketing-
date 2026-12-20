@@ -1468,5 +1468,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4un",
+  "grade": "missing",
+  "unit": "lead",
+  "plan": "move scheduling out of the campaign service; ads on all platforms",
+  "files": [
+   "docs/plan/phases.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
