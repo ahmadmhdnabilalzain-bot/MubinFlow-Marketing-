@@ -39,17 +39,10 @@ export async function requireSeat(): Promise<Seat> {
   return s;
 }
 
-/** The operator; a client's person is sent to their own side. */
-export async function requireOperator(): Promise<Seat> {
-  const s = await requireSeat();
-  if (s.reader !== "operator") redirect("/client");
-  return s;
-}
-
 /** A client's person (owner or member), for their own client. */
 export async function requireClientPerson(): Promise<Seat & {
   client: string }> {
   const s = await requireSeat();
-  if (s.reader !== "client" || s.client === null) redirect("/operator");
+  if (s.reader !== "client" || s.client === null) redirect("/owner");
   return s as Seat & { client: string };
 }

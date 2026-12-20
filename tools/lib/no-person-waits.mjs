@@ -13,7 +13,6 @@ export const PARKED_4QQ = [
   'packages/signup/',
   'packages/pay-stripe/',
   'packages/pay-telr/',
-  'apps/web/src/app/operator/orders/',
 ];
 
 /** Known holds on a person that are not order steps of ours: a
@@ -86,6 +85,61 @@ export function repoViolations(root) {
     for (const rel of walk(root, top)) {
       const text = fs.readFileSync(path.join(root, rel), 'utf8');
       out.push(...sourceViolations(rel, text));
+    }
+  }
+  return out;
+}
+
+// --- the website flow's own steps (LEDGER 4qp, 4rd) ---
+
+/** Step names that name a person of ours (the owner or the operator). */
+export function stepNameViolations(names) {
+  return [...names].filter((n) => /owner|operator/i.test(n))
+    .map((n) => `step "${n}" is named for a person of ours`);
+}
+
+/** The step names a source file lists: `step: 'x'` in the flow's
+ * code, and `"x":` keys of the order-steps tables. */
+export function stepNamesIn(text) {
+  const out = new Set();
+  for (const m of text.matchAll(/\bstep:\s*['"]([a-z-]+)['"]/g)) {
+    out.add(m[1]);
+  }
+  for (const m of text.matchAll(/^\s*"([a-z][a-z-]+)":\s*(?:say\(|\{)/gm)) {
+    out.add(m[1]);
+  }
+  return out;
+}
+
+const HELD_STATE = new RegExp('held for a person|a person decides|waiting for '
+  + 'a person|waits? (?:on|for) (?:a|the) (?:person|owner|operator)|'
+  + "the owner's go|owner-go", 'i');
+
+/** Files of the website flow, where no state waits on a person. */
+export const WEBSITE_FLOW = [
+  /^tools\/visual-flow\.mjs$/,
+  new RegExp('^tools/lib/(website-state|brand-source|preview-[a-z-]+|'
+    + 'concept-[a-z-]+|make-[a-z-]+|visual-flow-[a-z-]+|step-loop|'
+    + 'order-[a-z-]+)\\.mjs$'),
+  /^packages\/worker-service\/src\/(order-steps|service)\.ts$/,
+];
+
+/** A "held for a person" state in the text of one flow file. */
+export function heldViolations(rel, text) {
+  if (!WEBSITE_FLOW.some((r) => r.test(rel))) return [];
+  return text.split('\n').flatMap((l, i) => (HELD_STATE.test(l)
+    ? [`${rel}:${i + 1}: a state held for a person: ${l.trim()}`] : []));
+}
+
+/** Every flow file's violations, from the repository. */
+export function websiteFlowViolations(root) {
+  const out = [];
+  for (const dir of ['tools', 'tools/lib', 'packages/worker-service/src']) {
+    for (const f of fs.readdirSync(path.join(root, dir))) {
+      const rel = `${dir}/${f}`;
+      if (!fs.statSync(path.join(root, rel)).isFile()) continue;
+      out.push(...heldViolations(rel, fs.readFileSync(
+        path.join(root, rel), 'utf8')));
     }
   }
   return out;

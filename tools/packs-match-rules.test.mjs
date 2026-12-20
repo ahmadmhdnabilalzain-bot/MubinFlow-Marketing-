@@ -72,6 +72,13 @@ export const RULESETS = {
     ['deposit-on-signing', /\bdeposit on (?:signature|signing)\b/i],
   ],
   '4qt': HOSTING.filter(([k]) => k !== 'arabic'),
+  '4rq': [
+    ['third-set', new RegExp('\\b(?:a )?(?:third|another three|further|'
+      + 'extra) (?:set|sets) of (?:concepts|five)\\b|\\bone more set\\b'
+      + '(?! of five is the last)', 'i')],
+    ['paid-round', new RegExp('\\b(?:pays? for|buys?|pay for|paid) '
+      + '(?:one |a )?(?:further|extra|third|more) rounds?\\b', 'i')],
+  ],
   '4qx': [
     ['mark-paid', new RegExp('\\bmark(?:s|ed|ing)? (?:it |the order |'
       + 'an order |as )?paid\\b', 'i')],
@@ -144,6 +151,7 @@ for (const [id, label] of [
     + 'change order'],
   ['4qs', 'no pack or agent asks a deposit or part payment'],
   ['4qt', 'no pack or agent offers hosting by us'],
+  ['4rq', 'no pack or agent offers a third set or a paid further round'],
   ['4qx', 'no pack or agent has anyone mark paid or set a price by '
     + 'hand'],
 ]) {
@@ -165,6 +173,7 @@ test('4qp 4qr 4qt 4qx: planted violations are caught (the scan can fail)',
         + 'follows.',
       '4qs': 'The client pays a 50% deposit on signing.',
       '4qt': 'We host the site on our own hosting.',
+      '4rq': 'A third set of concepts follows the second set.',
       '4qx': 'The account manager can mark the order paid.',
     };
     for (const [id, text] of Object.entries(plant)) {

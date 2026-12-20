@@ -10,7 +10,7 @@ export async function signUp(r: Road) {
     .toBe(true);
   const c = await s.flow.complete({
     mobile: "0500000001",
-    email: "owner@example.test",
+    email: "owner@example.test", proof: p.proof,
     business: "Rimal Cafe", terms: s.texts.terms.version,
     privacy: s.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);

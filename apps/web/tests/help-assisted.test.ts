@@ -108,7 +108,7 @@ describe("a ticket is opened on the job with page, step and words", () => {
         .toBe(true);
     });
   it("a page outside the client's own is refused", async () => {
-    const r = await ask({ kind: "stuck", words: "x", page: "/operator" });
+    const r = await ask({ kind: "stuck", words: "x", page: "/owner" });
     expect(r.ok).toBe(false);
     const empty = await ask({ kind: "stuck", words: "  ",
       page: "/client/plan" });

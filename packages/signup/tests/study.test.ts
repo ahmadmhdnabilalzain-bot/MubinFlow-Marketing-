@@ -14,7 +14,7 @@ async function newClient(w: W, name = "Rimal Cafe") {
   await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
   const c = await w.flow.complete({
     mobile: "0500000001",
-    email: "o@example.test",
+    email: "o@example.test", proof: s.proof,
     business: name, terms: w.texts.terms.version,
     privacy: w.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);

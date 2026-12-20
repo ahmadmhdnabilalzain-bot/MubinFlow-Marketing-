@@ -1,0 +1,83 @@
+{
+  "en": {
+    "title": "Squarespace Domains: point your domain name to your website",
+    "intro": [
+      "Use this page when your domain name is registered with ",
+      "Squarespace Domains, including names that used to be registered ",
+      "with Google Domains."
+    ],
+    "s1": [
+      "Open your domains dashboard at Squarespace and click your domain ",
+      "name. Each domain name has its own DNS records."
+    ],
+    "s2": "Click `DNS` in the side panel.",
+    "s3": [
+      "Look at the records already there before you change anything. ",
+      "Deleting or editing a record changes how your domain name ",
+      "connects, so change only what your host's instructions ask for."
+    ],
+    "s4": [
+      "To edit a record, hover over it and click the pencil. To delete ",
+      "one, click the red trash can and confirm."
+    ],
+    "s5": [
+      "Squarespace asks for your password, or for your two-factor ",
+      "authentication method, before it saves a change. Enter it and ",
+      "click `Continue`."
+    ],
+    "s6": [
+      "Add the `A` record for the main name and the `CNAME` record for ",
+      "`www` with the values from your host."
+    ],
+    "s7": "Wait. A change can take 24 to 48 hours to show everywhere.",
+    "n1": [
+      "Records with the same name share one lifetime (`TTL`). Changing ",
+      "it on one changes it on all of them."
+    ],
+    "n2": [
+      "Squarespace support can show you where to add records, but it ",
+      "cannot give technical advice about them. Your host can tell you ",
+      "which values to use."
+    ]
+  },
+  "ar": {
+    "title": "Squarespace Domains: توجيه اسم النطاق إلى موقعك الإلكتروني",
+    "intro": [
+      "استخدم هذه الصفحة إذا كان اسم نطاقك مسجَّلاً لدى Squarespace ",
+      "Domains، بما في ذلك الأسماء التي كانت مسجّلة سابقاً لدى Google ",
+      "Domains."
+    ],
+    "s1": [
+      "افتح لوحة النطاقات في Squarespace وانقر اسم نطاقك. لكل اسم نطاق ",
+      "سجلات DNS خاصة به."
+    ],
+    "s2": "انقر `DNS` في اللوحة الجانبية.",
+    "s3": [
+      "اطّلع على السجلات الموجودة قبل أن تغيّر أي شيء. فحذف سجل أو ",
+      "تعديله يغيّر طريقة اتصال اسم نطاقك، لذلك لا تغيّر إلا ما تطلبه ",
+      "تعليمات جهة الاستضافة."
+    ],
+    "s4": [
+      "لتعديل سجل مرّر المؤشر فوقه وانقر القلم. ولحذف سجل انقر سلة ",
+      "المهملات الحمراء ثم أكّد."
+    ],
+    "s5": [
+      "تطلب Squarespace كلمة المرور، أو طريقة المصادقة الثنائية، قبل حفظ ",
+      "أي تغيير. أدخلها وانقر `Continue`."
+    ],
+    "s6": [
+      "أضف سجل `A` للاسم الرئيس وسجل `CNAME` للعنوان `www` بالقيم التي ",
+      "زوّدتك بها جهة الاستضافة."
+    ],
+    "s7": "انتظر؛ فقد يستغرق ظهور التغيير في كل مكان من 24 إلى 48 ساعة.",
+    "n1": [
+      "تشترك السجلات التي لها الاسم نفسه في مدة صلاحية واحدة (`TTL`)، ",
+      "وتغييرها لسجل واحد يغيّرها للبقية."
+    ],
+    "n2": [
+      "يستطيع دعم Squarespace أن يريك أين تضيف السجلات، لكنه لا يقدّم ",
+      "نصائح تقنية بشأنها. وتستطيع جهة الاستضافة أن تخبرك بالقيم ",
+      "المناسبة."
+    ]
+  }
+}

@@ -12,7 +12,6 @@ import {
   MarketingConceptComment, MarketingEarlierConcept,
   MarketingWrittenConcept,
   MarketingConceptReview,
-  checkConceptReview,
   checkConceptLoop,
 } from "./marketing-landing-concepts";
 
@@ -100,16 +99,13 @@ export const MarketingWebsiteConcept = marketingArtifact(
 ).superRefine((doc, ctx) => {
   const signed = ["signed-off", "released"].includes(doc.envelope.status);
   const rv = doc.body.conceptReview;
-  const whole = signed || (rv.job === "agency-only"
-    && rv.awaitingGo === true);
+  const whole = signed;
   checkConceptLoop(doc.body.landingConcepts, doc.body.conceptComments,
     whole, ["landingConcepts"], ctx, doc.body.brand);
-  checkConceptReview(doc.body.landingConcepts, rv, signed,
-    ["conceptReview"], ctx);
   if (whole && rv.job === "agency-only" && rv.bench === undefined) {
     ctx.addIssue({ code: "custom", path: ["body", "conceptReview", "bench"],
       message: "the five are judged blind beside the owner's five before "
-        + "the owner sees them" });
+        + "the creative director signs them off" });
   }
   if (signed) {
     for (const k of ["pageMap", "lookAndMotion", "toneAndArabic",
@@ -150,4 +146,5 @@ export const MARKETING_WEBSITE_CONCEPT_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_CONCEPT_HEADER = ["brand"] as const;
+export const MARKETING_WEBSITE_CONCEPT_HEADER = ["brand",
+  "earlierSets"] as const;

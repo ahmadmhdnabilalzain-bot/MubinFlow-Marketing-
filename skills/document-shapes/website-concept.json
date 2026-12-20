@@ -14,7 +14,7 @@
     {"heading": "Tone and Arabic", "key": "toneAndArabic"},
     {"heading": "Visual and 3D direction", "key": "visualAndThreeDDirection"}
   ],
-  "headerKeys": ["brand"],
+  "headerKeys": ["brand", "earlierSets"],
   "body": {
     "type": "object",
     "properties": {

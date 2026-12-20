@@ -9,6 +9,9 @@ import { CLIENT, jobWorld } from "./job-world";
 // LEDGER 4qu, 4qw: the client API. E-mailed code in, tokens out;
 // every read and act as a bearer; one client never sees another.
 process.env["MARKETING_AUTH"] = "scripted";
+// push is on for the run: the key route answers only with keys set
+Object.assign(process.env, { VAPID_PUBLIC_KEY: "BKEY-test",
+  VAPID_PRIVATE_KEY: "test", VAPID_SUBJECT: "https://x.test" });
 process.env["MARKETING_OPERATOR_EMAILS"] = "ops@agency.example";
 const OWNER = "owner@kestrel.example";
 const OTHER = "boss@olive.example";
@@ -278,6 +281,30 @@ describe("the token flow", () => {
         body: { refreshToken: "mfr_not-a-real-token" } })).status);
     }
     expect(s).toContain(429);
+  });
+});
+
+describe("limits answer 429 with a wait", () => {
+  it("says how long to wait, on codes and on writes", async () => {
+    const raw = (path: string, init: RequestInit) => handleApi(
+      new Request(`${URL0}${path}`, init), path.split("/").filter(Boolean));
+    let r!: Response;
+    for (let i = 0; i < 10; i++) {
+      r = await raw("/auth/code", { method: "POST", headers: {
+        "content-type": "application/json", "x-forwarded-for": "10.5.5.5" },
+      body: JSON.stringify({ email: "spam2@x.example" }) });
+    }
+    expect(r.status).toBe(429);
+    expect(Number(r.headers.get("retry-after"))).toBeGreaterThan(0);
+    const t = (await login(OWNER, "10.5.5.6")).body;
+    for (let i = 0; i < 40; i++) {
+      r = await raw("/messages", { method: "POST", headers: {
+        authorization: `Bearer ${t.accessToken}`,
+        "content-type": "application/json", "x-forwarded-for": "10.5.5.6" },
+      body: JSON.stringify({ text: "hello" }) });
+    }
+    expect(r.status).toBe(429);
+    expect(Number(r.headers.get("retry-after"))).toBeGreaterThan(0);
   });
 });
 

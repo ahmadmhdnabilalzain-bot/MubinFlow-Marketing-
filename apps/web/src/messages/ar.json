@@ -1110,6 +1110,7 @@
       "wrong-code": "الرمز غير صحيح.",
       "expired": "انتهت صلاحية الرمز. اطلب رمزًا جديدًا.",
       "too-many-tries": "محاولات كثيرة. اطلب رمزًا جديدًا.",
+      "too-many": "محاولات كثيرة. انتظر دقائق ثم أعد المحاولة.",
       "unknown-proof": "لا يوجد إثبات بهذا الرقم.",
       "bad-tier": "لا يمكن طلب هذه الباقة.",
       "already-paid": "هذه الباقة مدفوعة.",
@@ -1281,13 +1282,6 @@
     "off": "تعذّر ذلك الآن. يرجى المحاولة لاحقاً."
   },
   "titles": {
-    "operator": "العملاء",
-    "operatorOrders": "الطلبات",
-    "operatorCosts": "التكاليف",
-    "operatorStanding": "الوضع",
-    "operatorStandingClient": "أرقام العميل",
-    "operatorHealth": "السلامة",
-    "operatorHealthClient": "سلامة عميل",
     "invoicesClient": "الفواتير",
     "signUp": "إنشاء حساب",
     "unsubscribeId": "إلغاء الاشتراك",
@@ -1303,9 +1297,16 @@
     "clientChat": "محادثة عن موقعك",
     "clientQuestions": "الأسئلة",
     "clientSetup": "الإعداد",
+    "clientAccount": "حسابك",
+    "operator": "العملاء",
+    "operatorOrders": "الطلبات",
+    "operatorCosts": "التكاليف",
+    "operatorStanding": "الوضع",
+    "operatorStandingClient": "أرقام العميل",
+    "operatorHealth": "السلامة",
+    "operatorHealthClient": "سلامة عميل",
     "operatorFirstShot": "المحاولة الأولى",
-    "operatorChanges": "أوامر التغيير",
-    "clientAccount": "حسابك"
+    "operatorChanges": "أوامر التغيير"
   },
   "firstShot": {
     "title": "المحاولة الأولى",
@@ -1465,5 +1466,9 @@
       "goSignIn": "سجّل الدخول",
       "choose": "اختر شخصاً"
     }
+  },
+  "appServiceChat": {
+    "soonTitle": "الطلب غير متاح بعد",
+    "soon": "خدمة {name} غير متاحة للطلب بعد. سنخبرك عندما تصبح متاحة."
   }
 }

@@ -117,7 +117,7 @@ describe("sign-in by e-mail link", () => {
       await s.ctx.close();
     }, 240_000);
 
-  it("the operator's address opens the operator's side; in Arabic",
+  it("our staff's address opens the owner's side; in Arabic",
     async () => {
       const { p, ctx } = await phone();
       await p.goto(`${app.url}/sign-in`);
@@ -130,7 +130,7 @@ describe("sign-in by e-mail link", () => {
         .innerText()).match(/\d{6}/)![0];
       await p.fill("#code", code);
       await p.click("form:has(#code) button");
-      await p.waitForURL(/\/operator/);
+      await p.waitForURL(/\/owner/);
       await ctx.close();
       expect(client).not.toBe("");
     }, 120_000);

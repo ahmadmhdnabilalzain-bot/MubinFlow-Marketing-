@@ -4,12 +4,14 @@
 // plan, a budget, a recommendation, a regulated client's piece, or
 // anything a person must release; the engine says so, not this file.
 import {
-  marketingApplyMove, marketingIsSilenceProof, marketingSilenceProof,
+  marketingApplyMove, marketingIsPieceDocument,
+  marketingIsSilenceProof, marketingSilenceProof,
   marketingSilenceVerdict, type MarketingMove, type MarketingStep,
 } from "@payroll/engine/marketing";
 import {
   marketingKeyedId, marketingOk, marketingPieceIdOf, marketingRefuse,
 } from "@payroll/marketing/marketing";
+import { mailPiece } from "./piece-mail";
 import type { ServiceRecords } from "./records";
 import { CLIENT_RULES_DEFAULT, type ClientRules } from "./settings";
 import type { ServicePorts } from "./types";
@@ -172,6 +174,13 @@ export async function approveBySilence(ports: ServicePorts,
       && r.record.envelope.version === s.version) : undefined;
     if (!d) continue;
     const since = await shownAt(records, idOf(w.client, s), now);
+    if (marketingIsPieceDocument(s.artifact)) {
+      const waited = Math.max(0, (Date.parse(now) - Date.parse(since))
+        / 3_600_000);
+      await mailPiece(ports, records, w.client, s, now, waited,
+        typeof rules.silenceHours === "number"
+          ? Math.max(48, rules.silenceHours) : 48);
+    }
     const v = marketingSilenceVerdict({ artifact: s.artifact,
       step: s.kind as "client-approve" | "release",
       approvedBySilence: marketingIsSilenceProof(
