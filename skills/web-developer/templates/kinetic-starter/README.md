@@ -28,7 +28,7 @@ change only the content and brand tokens:
 
 ## Files
 
-- `src/lib/`: `env` (flags), `loop` (one clock for Lenis and every
+- `src/lib/`: `env` (flags), `loop` (one clock for scroll reads and every
   animation), `split` (words to masked lines, re-split on width),
   `reveal` (Motion line reveal), `marquee` (velocity-reactive rows).
 - `src/wall.js`: the two-layer type wall and its lens.
@@ -36,6 +36,6 @@ change only the content and brand tokens:
 - `public/fonts/`: Fraunces and Roboto Flex variable fonts (OFL, see
   `LICENCE.md`).
 
-Versions are pinned exactly (lenis 1.3.30, motion 15.0.2, vite 8.4.3).
+Versions are pinned exactly (motion 15.0.2, vite 8.4.3).
 No GSAP. `innerHTML` is used only on the fixed phrase list in
 `src/wall.js`; never put client or visitor text through it.
