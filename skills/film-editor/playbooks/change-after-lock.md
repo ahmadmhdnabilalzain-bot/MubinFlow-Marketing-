@@ -44,7 +44,7 @@ reviewer, the client, a pass's maker, a claim change. Read
 
 ## Pricing a change
 
-The editor never sets or quotes a price (pricing is parked, 4qq; no change
+The editor never sets or quotes a price (pricing is parked, 4qq; no new
 orders and no price adjustment, 4qy). State the class, name the cost lines and
 hand the numbers to the Creative Director, who takes them to the
 `account-manager` and any labour gap to the managing director; say "prepared,
@@ -68,7 +68,7 @@ for us only; the figure is never shown to the client:
 3. Pack or tier prices: price the quantity as singles and as the pack;
    take the lower. A bigger pack than needed is not a saving. Done when
    each such row shows both prices.
-4. Run `scripts/change-order.mjs <lines.json>`: it sums the cost,
+4. Run `scripts/new-order-cost.mjs <lines.json>`: it sums the cost,
    multiplies by 5, keeps pass-through lines at cost, and gives the
    latest day the `account-manager` can show a first preview (five days
    before due; the client has 48 hours; silence is approval, 4ft). If the

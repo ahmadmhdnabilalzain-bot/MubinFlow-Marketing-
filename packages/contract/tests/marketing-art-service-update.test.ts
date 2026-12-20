@@ -16,7 +16,7 @@ describe("service-update", () => {
     ["two rounds used", "body.rounds.used", 2],
     ["a due date that is words", "body.neededFromClient.0.due", "soon"],
     ["no done step", "body.done", []],
-    ["a negative change order count", "body.changeOrdersOpen", -1],
+    ["a negative new order count", "body.requestRoutingOpen", -1],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });

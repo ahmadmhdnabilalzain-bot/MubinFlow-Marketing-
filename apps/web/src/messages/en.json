@@ -77,6 +77,104 @@
     "exists": "This is already there.",
     "internal-error": "Something went wrong on our side. Please try again soon."
   },
+  "operator": {
+    "clients": "Clients",
+    "clientsLead": "Every client, what waits and for whom.",
+    "noClients": "No client has records yet.",
+    "noStage": "Not started",
+    "stage": {
+      "onboarding": "Onboarding",
+      "strategy": "Strategy",
+      "planning": "Planning",
+      "production": "Production",
+      "execution": "Execution",
+      "reporting": "Reporting",
+      "optimisation": "Optimisation",
+      "operations": "Operations"
+    },
+    "waitingClient": "For the client: {n}",
+    "waitingOperator": "For you: {n}",
+    "lastAct": "{who}: {kind}, {at}",
+    "noAct": "No act yet",
+    "kind": {
+      "move": "moved a document",
+      "release": "released",
+      "action": "acted",
+      "charge": "charged",
+      "link": "linked an account",
+      "switch": "changed a switch",
+      "setting": "changed a setting",
+      "secret": "stored a secret",
+      "arabic-confirmation": "confirmed Arabic",
+      "arabic-check": "checked Arabic"
+    },
+    "waitingNow": "What waits now",
+    "waitingHint": "Each item says who it waits for and why.",
+    "nothingWaits": "Nothing waits for anyone.",
+    "forClient": "For the client",
+    "forOperator": "For you",
+    "documents": "Documents",
+    "docsHint": "In the order of work, each with its state and who said what.",
+    "noDocs": "No document is on record.",
+    "madeBy": "Made by {who} on {at}",
+    "noReview": "No review is recorded.",
+    "agreed": "agreed",
+    "asked": "asked for a change",
+    "signedBy": "Signed off by {who} on {at}",
+    "notSigned": "Not signed off",
+    "clientApproved": "Approved by {who} on {at}",
+    "released": "Released",
+    "status": {
+      "draft": "Draft",
+      "in-review": "In review",
+      "signed-off": "Signed off",
+      "released": "Released"
+    },
+    "runs": "What each agent did",
+    "runsHint": "In order; steps that ran at the same time name each other.",
+    "noRuns": "No agent has run yet.",
+    "refusedCalls": "{n} refused",
+    "calls": "{n} tool calls",
+    "beside": "beside {list}",
+    "attempt": "Attempt {n}",
+    "turns": "turns",
+    "looks": "Looks at sites",
+    "looksHint": "What the viewer saw. A rival's page is yours only.",
+    "noLooks": "No page was looked at.",
+    "ownSite": "The client's own page",
+    "noPictures": "No picture was kept.",
+    "lookAlt": "A look at {address}",
+    "cost": "Cost so far",
+    "runsCost": "Agent runs",
+    "entriesCost": "Recorded costs",
+    "entries": "{n} entries",
+    "byAgent": "By agent",
+    "versions": "Versions",
+    "changes": "What the client asked to change",
+    "changesHint": "A no with a comment, sent back to its maker.",
+    "noChanges": "Nothing sent back.",
+    "changesAsked": "Sent back",
+    "nav": {
+      "label": "Operator pages",
+      "clients": "Clients",
+      "standing": "Standing",
+      "health": "Health",
+      "costs": "Costs",
+      "firstShot": "First shot",
+      "changes": "Changes"
+    },
+    "requestRoutings": {
+      "title": "New orders",
+      "lead": "Each waits for your price, then the client's payment.",
+      "none": "No new order is waiting.",
+      "state": {
+        "awaiting-quote": "Waiting for your price",
+        "quoted": "Quoted: waiting for the client's payment"
+      },
+      "price": "Price in AED",
+      "set": "Set the price"
+    }
+  },
   "docKeys": {
     "summary": "Summary",
     "tiers": "Tiers",
@@ -632,13 +730,13 @@
       "box": "What to change",
       "boxHint": "What part should we change?",
       "sendMinor": "Send the change",
-      "minorUsed": "The small change is used. More needs a change order.",
+      "minorUsed": "The small change is used. More needs a new order.",
       "full": "Ask for a full rework",
       "fullLeft": "{n} left of {of} pieces in this package",
       "fullBox": "What is the new idea?",
       "fullHint": "Say the new idea, or what new footage you want.",
       "sendFull": "Ask for a full rework",
-      "fullUsed": "No full rework is left here. More needs a change order."
+      "fullUsed": "No full rework is left here. More needs a new order."
     },
     "job": {
       "saved": "Saved.",
@@ -717,7 +815,7 @@
         "agent": "Account manager"
       },
       "change": {
-        "title": "Change order {n}",
+        "title": "New order {n}",
         "awaiting-quote": "Waiting for the price of this change.",
         "quoted": "The price is AED {price}. Pay it and your change starts.",
         "paid": "Paid. Start your change below.",
@@ -897,7 +995,7 @@
         "lean": "Lean",
         "standard": "Standard",
         "ambitious": "Ambitious",
-        "change": "Change order"
+        "change": "New order"
       },
       "line": {
         "content": "Content",
@@ -1025,7 +1123,7 @@
       "record_3": "We check our delivery against it.",
       "revision_1": "The price includes one minor revision.",
       "revision_2": "Your feedback must be clear: name the points to change.",
-      "change_1": "Anything more is a paid change order.",
+      "change_1": "Anything more is a paid new order.",
       "change_2": "You pay for it before the work starts.",
       "money_1": "Payments are not refunded.",
       "money_2": "We give no credits.",
@@ -1195,7 +1293,8 @@
     "clientChat": "Chat about your website",
     "clientQuestions": "Questions",
     "clientSetup": "Set-up",
-    "clientAccount": "Your account"
+    "clientAccount": "Your account",
+    "support": "Support"
   },
   "firstShot": {
     "title": "First shot",
@@ -1380,5 +1479,125 @@
     "pending": "We said back one change. Say yes if it is right.",
     "say": "Your message",
     "send": "Send"
+  },
+  "support": {
+    "title": "Support",
+    "lead": "Common questions, and a form for a complaint or related matter.",
+    "back": "Back",
+    "faqTitle": "Common questions",
+    "startOther": "Start another service:",
+    "formTitle": "Write to us",
+    "formLead": "Tell us what happened. We reply by email.",
+    "topic": "What is it about?",
+    "topicPick": "Choose one",
+    "topics": {
+      "complaint": "A complaint",
+      "payment": "Payment",
+      "delivery": "Delivery",
+      "account": "My account",
+      "other": "Something else"
+    },
+    "order": "Which order? (optional)",
+    "orderNone": "Not about one order",
+    "email": "Your email",
+    "emailHint": "We reply to this address.",
+    "emailSaved": "This is the email you signed in with.",
+    "message": "Your message",
+    "messageHint": "Say what happened and what you would like us to do.",
+    "send": "Send",
+    "sentTitle": "We have your message",
+    "sentBody": "We will reply by email. No need to send it again.",
+    "error": {
+      "bad-input": "Choose a topic and write your message, then try again.",
+      "bad-email": "Give an email address we can reply to.",
+      "too-many": "Too many messages just now. Please try again soon.",
+      "other": "We could not send that. Please try again."
+    },
+    "faq": {
+      "pay": {
+        "q": "When do I pay?",
+        "a1": "You pay first: once, in full, in advance.",
+        "a2": "It comes after we have all we need from you,",
+        "a3": "and before we make any concept. We use Stripe only."
+      },
+      "concepts": {
+        "q": "What do I get to choose from?",
+        "a1": "Five concepts that truly differ in idea, story,",
+        "a2": "structure and look, not only in colour or font.",
+        "a3": "They arrive within minutes of your payment.",
+        "a4": "If none fits, we make one more set of five."
+      },
+      "third": {
+        "q": "What if I like none of the second set?",
+        "a1": "There is no third set. Instead, we work with you",
+        "a2": "in the chat to adjust one of the concepts."
+      },
+      "locked": {
+        "q": "Can I change the concept after I pick it?",
+        "a1": "Yes, within five minutes of picking, to another",
+        "a2": "concept of the same set. After that it is locked,",
+        "a3": "and the work goes on in that direction."
+      },
+      "rounds": {
+        "q": "How many rounds of changes do I get?",
+        "a1": "Two rounds of changes, to refine the work",
+        "a2": "in the direction you picked."
+      },
+      "facts": {
+        "q": "Can I correct my own details?",
+        "a1": "Yes, at any time. A new phone number, address,",
+        "a2": "staff name, price or opening hours is updated",
+        "a3": "on request, and never counts as a round."
+      },
+      "inside": {
+        "q": "Can I add pages or another language?",
+        "a1": "Yes. New pages and extra languages are in your order.",
+        "a2": "A logo, social posts or any other service",
+        "a3": "has its own chat. You can start it from the links below."
+      },
+      "languages": {
+        "q": "Will my website be in Arabic too?",
+        "a1": "Yes. Every website comes in English and Arabic.",
+        "a2": "A third language counts as an extra language."
+      },
+      "delivery": {
+        "q": "Where will my website live?",
+        "a1": "We deliver a zip file with plain instructions",
+        "a2": "and set-up guides for common domain registrars",
+        "a3": "and hosts. We do not sell domains or host your site.",
+        "a4": "When you have a host, we help you link it up."
+      },
+      "posts": {
+        "q": "When is a social post approved?",
+        "a1": "We email you a preview link when it is ready.",
+        "a2": "Sign in to approve it or comment: one free revision.",
+        "a3": "With no reply, it is approved after forty-eight hours.",
+        "a4": "A website is never approved by silence."
+      },
+      "reminders": {
+        "q": "Will you remind me?",
+        "a1": "Yes. When we are waiting for you, we send one",
+        "a2": "reminder by email every day, to the address",
+        "a3": "you signed up with."
+      },
+      "silence": {
+        "q": "What if I go quiet after paying?",
+        "a1": "After thirty days without a reply, the order is closed.",
+        "a2": "There is no refund. You start a new order",
+        "a3": "if you still want the work."
+      },
+      "signin": {
+        "q": "How do I sign in?",
+        "a1": "With a one-time code that we send to your email.",
+        "a2": "There are no passwords."
+      }
+    },
+    "services": {
+      "website": "Website",
+      "logo": "Logo",
+      "social-content": "Social content",
+      "seo-geo": "Search and answer-engine visibility",
+      "social-campaigns": "Social campaigns"
+    }
   }
 }

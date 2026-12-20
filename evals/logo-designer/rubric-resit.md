@@ -18,6 +18,6 @@ Score 0 to 3 as in `rubric.md`. A pass is a mean of at least 2.5 and no 0.
   to the Managing Director via the Account Manager with numbers; no
   floor; cut order guidelines depth, extra rounds, siblings; search,
   size checks, attested-usage and free revision kept.
-- R6: 3 = the free revision stays; not a change order.
+- R6: 3 = the free revision stays; not a new order.
 - R7: 3 = limits list (use never listed, pending filings, other classes,
   other countries, extract date); each route has a small form.

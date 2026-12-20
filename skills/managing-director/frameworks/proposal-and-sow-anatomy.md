@@ -45,8 +45,8 @@ first two follow.
 ## Rules that decide margin
 
 - Every deliverable has a count. An uncounted deliverable is unlimited.
-- Two rounds with clear, workable feedback (4qr). A rework or a
-  new direction is a new order.
+- Two rounds with clear, workable feedback (4qr). A new direction after the pick
+  is refused: the pick is locked (4rk).
 - A new order is quoted from a new sheet, the owner's price, and paid first
   before work starts.
 - Media spend is never in the fee line and is never held by the agency

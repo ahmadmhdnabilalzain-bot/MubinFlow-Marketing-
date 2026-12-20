@@ -103,7 +103,7 @@ Table | Agent | Week | Planned hours | Available hours | Percent |
   recipients as agent ids
 - Alert thresholds and work-in-progress limits in force
 - Escalation ladder: levels with agent ids from org.json
-- Change intake: `work-request` and `change-order` route
+- Change intake: `work-request` and `request-routing` route
 
 ## Open items
 | Item | Owner | Due |

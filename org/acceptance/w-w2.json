@@ -1,0 +1,30 @@
+{
+  "unit": "W-W2",
+  "branch": "claude/w-w-readiness",
+  "sha": "8ac40e35",
+  "date": "2026-12-20",
+  "ledger": [
+    "4sl",
+    "4sn",
+    "4so",
+    "4sq"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test rival-gaps.test.mjs",
+      "output": "org/acceptance/runs/w2-rival-tests.txt"
+    },
+    {
+      "cmd": "node tools/rival-gaps-index.mjs",
+      "output": "org/acceptance/runs/w2-index.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/w2-index.txt",
+  "visual": false,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [
+    "Live run is only the index tool over the data; no scenario run",
+    "Gap rows are seeded data: no filed check that rows are true"
+  ],
+  "status": "not done"
+}

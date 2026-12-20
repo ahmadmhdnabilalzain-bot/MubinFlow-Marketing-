@@ -51,7 +51,7 @@ AED 4,240): Claude runs 108.63, Seedance 115.88, GPT Image 2.6 stills
 
 The run log and the provider bills for the month show:
 - 12 films delivered (240 seconds), 10 pictures. The client asked for
-  four more films by message on day 9; no change order was raised.
+  four more films by message on day 9; no new order was raised.
 - Seedance billed 330 seconds at 1080p: 150 at USD 0.6518 and, after
   the provider raised its price on day 12, 180 at USD 0.7691.
 - Fifty-eight of the billed seconds were corrupt renders; the provider

@@ -71,8 +71,8 @@ Drivers of cost (numbers), levers chosen.
 ## Promise review
 Three lines, none empty. Sold: what the signed `proposal` and `scope`
 promised. Measured: what the client now measures and reads. Changed
-without a signed order: one row per change made with no `change-order`
-(change, owner, then the `change-order` id or the reason there is none),
+without a signed order: one row per change made with no `request-routing`
+(change, owner, then the `request-routing` id or the reason there is none),
 or "None:" and why.
 
 ## Changes reviewed
@@ -85,7 +85,7 @@ target, date (YYYY-MM-DD), rung (1 to 4) on the auto-adjust ladder.
 Where an action answers a margin loss, add a memo block: finding with
 n; cause; effect in hours and AED; the one change (owner, date); check
 row (metric, baseline, read date); what we are not doing. Shape in
-[scope and new orders](../playbooks/scope-and-change-orders.md),
+[scope and new orders](../playbooks/scope-and-new-orders.md),
 "The memo to the Managing Director".
 
 ## Open items

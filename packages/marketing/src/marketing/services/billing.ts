@@ -62,7 +62,7 @@ export function marketingBilling(
     /** Tells the client the next plan awaits approval. */
     renewal: guard((i) => marketingRenewalNotice(env, i)),
     /** A service order: the estimate of an inquiry, paid in full in
-     * advance, its change orders, its one revision, its moves. */
+     * advance, its new orders, its one revision, its moves. */
     orderEstimate: guard((i) => marketingOrderEstimate(env, i)),
     orderService: guard((i) => marketingOrderPay(env, i)),
     orderQuoteChange: guard((i) => marketingOrderQuote(env, i)),

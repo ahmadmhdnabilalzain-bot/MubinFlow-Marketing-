@@ -72,7 +72,7 @@ Worked examples, templates and checklists are not scored.
 - library/m5/model-craft-and-documents.md: 3 to 3; meets the bar by this test
 - library/m5/month-forecast-and-margin-report.md: 2 to 2; no traps
 - library/m5/pricing-strategy-methods.md: 3 to 3; meets the bar by this test
-- library/m5/quote-validity-and-change-orders.md:
+- library/m5/quote-validity-and-new-orders.md:
   3 to 3; meets the bar by this test
 - library/m5/saas-seats-and-quotas.md: 3 to 3; meets the bar by this test
 - library/m5/savings-ranking.md: 3 to 3; meets the bar by this test

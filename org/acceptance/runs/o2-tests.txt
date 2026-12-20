@@ -1,0 +1,17 @@
+filed: 2026-12-20
+head: edd16308
+cmd: pnpm --filter @payroll/marketing-web exec vitest run tests/limit-store.test.ts tests/sign-in-security.test.ts
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/apps/web
+
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  06:00:48
+   Duration  13.66s (transform 54%, import 27%, tests 20%)
+
+     Import  1150 modules were evaluated 2185 times · 3.57s total, 27% of tracked time
+             ~1.69s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+exit: 0

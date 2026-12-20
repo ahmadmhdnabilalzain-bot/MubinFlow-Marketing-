@@ -7,7 +7,7 @@
     {"heading": "Needed from you", "key": "neededFromClient"},
     {"heading": "Approvals waiting", "key": "approvalsWaiting"},
     {"heading": "Rounds", "key": "rounds"},
-    {"heading": "Change orders", "key": "changeOrdersOpen"}
+    {"heading": "New orders", "key": "requestRoutingOpen"}
   ],
   "headerKeys": ["route", "week", "stage"],
   "body": {
@@ -22,7 +22,7 @@
       "neededFromClient": {"$ref": "#/$defs/__schema28"},
       "approvalsWaiting": {"$ref": "#/$defs/__schema29"},
       "rounds": {"$ref": "#/$defs/__schema30"},
-      "changeOrdersOpen": {"$ref": "#/$defs/__schema31"}
+      "requestRoutingOpen": {"$ref": "#/$defs/__schema31"}
     },
     "required": [
       "route",
@@ -34,7 +34,7 @@
       "neededFromClient",
       "approvalsWaiting",
       "rounds",
-      "changeOrdersOpen"
+      "requestRoutingOpen"
     ],
     "additionalProperties": false,
     "$defs": {
@@ -279,7 +279,7 @@
           "status-report",
           "task-log",
           "work-request",
-          "change-order",
+          "request-routing",
           "brand-guidelines",
           "creative-direction",
           "creative-brief",

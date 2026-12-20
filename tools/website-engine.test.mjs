@@ -10,6 +10,7 @@ import { register } from 'tsx/esm/api';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 
 register();
+const PAID = { orderId: 'o1', payments: [{ order: 'o1', paid: true }] };
 const { orderJobs } = await import(
   '../packages/worker-service/src/website-order.ts');
 const { memoryRecords } = await import(
@@ -60,27 +61,23 @@ function rig(extra) {
 
 test('runs the picture step, then waits on the client for the pick',
   async () => {
-    const r = rig({ spend: { cap: 'none' } });
+    const r = rig({ spend: { cap: 'none' }, ...PAID });
     const out = await r.tick();
     assert.deepEqual(r.calls, ['maker', 'step']);
     assert.equal(out.at(-1).slot, 'pick');
     assert.equal(out.at(-1).state, 'waiting-client');
   });
 
-test('a re-tick files nothing twice and sends the reminders once',
+test('a re-tick files nothing twice and queues nothing more',
   async () => {
-    const r = rig({ spend: { cap: 'none' } });
+    const r = rig({ spend: { cap: 'none' }, ...PAID });
     await r.tick();
     const first = (await queuedMessages(r.records)).length;
     await r.tick('2026-12-07T05:00:00Z');
-    assert.deepEqual(r.calls, ['maker', 'step']);
-    assert.equal((await queuedMessages(r.records)).length, first);
     await r.tick('2026-12-10T05:00:00Z');
-    const kinds = (await queuedMessages(r.records)).map((m) => m.kind);
-    assert.equal(kinds.filter((k) => k === 'reminder').length, 1);
-    await r.tick('2026-12-10T06:00:00Z');
-    assert.equal((await queuedMessages(r.records))
-      .filter((m) => m.kind === 'reminder').length, 1);
+    assert.deepEqual(r.calls, ['maker', 'step']);
+    // the reminders at 3 and 7 days are the scheduler's, not the tick's
+    assert.equal((await queuedMessages(r.records)).length, first);
   });
 
 test('without an allowance the paid step is held and the client told',

@@ -37,7 +37,7 @@ blocker named. Paths below are inside the pack unless stated.
      sections. Evals: existing S1; S15.
 6. **Scope control and change orders**
    - Before: Partial. A scope-creep line only in `cost-control.md`.
-   - Files after: `playbooks/scope-and-change-orders.md` (detect from
+   - Files after: `playbooks/scope-and-new-orders.md` (detect from
      burn and rounds, price, hold until signed, report, worked case);
      the change-order method stays in the account-manager pack.
    - After: Matches. Evals: S16, Q11, Q12.

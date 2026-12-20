@@ -12,7 +12,7 @@ Trigger: a new catalogue item, a proposal that needs a price, an annual
 price review, or a client asking for a discount.
 
 Inputs: the Costing Analyst's cost sheet for the exact package,
-client brief and baseline, `proposal` draft; `change-order` when the
+client brief and baseline, `proposal` draft; `request-routing` when the
 Account Manager asks you to sign off a change to scope, price or dates.
 
 The price rule (4ml): a price is never cost times a number. You quote
@@ -121,14 +121,14 @@ sheet and its date, the owner's fixed price, concentration after the win,
 capacity check, gate scores, pitch hours. Fictional example: a sheet
 total of AED 3,700 gives a fee of AED 18,500; concentration 6%.
 
-## Sign off a change-order
+## Sign off a request-routing
 
 Run the gate in [quality governance](../frameworks/quality-governance.md):
 the new sheet at the revised scope, no matching of a
 competitor, extra work
 counted and priced by the owner, media kept off the fee and with the
 client, dates and capacity confirmed, liability and terms unchanged. Your
-Sign-off line goes on the `change-order`; each defect is an Open items
+Sign-off line goes on the `request-routing`; each defect is an Open items
 row. The Account Manager then prepares it for release to the client; a
 price or contract term is never automatic.
 
@@ -201,7 +201,7 @@ by the cost-sheet check, not the author.
 ## Output
 
 Priced `proposal` (fee section), updated price list (the owner's fixed price);
-Sign-off on any `change-order`.
+Sign-off on any `request-routing`.
 
 ## Failure modes
 

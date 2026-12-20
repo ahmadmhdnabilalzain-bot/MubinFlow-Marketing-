@@ -36,18 +36,18 @@ planning.md.
 
 ### QD17-op7 [selection]
 Q: A client asks one extra post over the count, first time. Handling?
-Key: A written change order at the owner's price, paid first. File:
-playbooks/scope-and-change-orders.md.
+Key: A written new order at the owner's price, paid first. File:
+playbooks/scope-and-new-orders.md.
 
 ### QD17-op8 [expert]
 Q: Repeating over-count each month. Handling?
 Key: Re-package the retainer by a new sheet. File: playbooks/scope-and-
-change-orders.md.
+request-routings.md.
 
 ### QD17-op9 [expert]
 Q: When is work done before payment?
 Key: An urgent safety or legal correction; invoice after. File:
-playbooks/scope-and-change-orders.md.
+playbooks/scope-and-new-orders.md.
 
 ### QD17-op10 [selection]
 Q: A wrong public post. Route?

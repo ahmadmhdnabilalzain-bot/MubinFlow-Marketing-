@@ -19,7 +19,8 @@ import {
 import { openFileHost } from "@payroll/marketing-host-file";
 import { openPgHost, type SqlRunner } from "@payroll/marketing-host-pg";
 import {
-  createRunner, modelSorter, sdkAsk, sdkSession, storedServices,
+  createRunner, doorSession, modelSorter, sdkAsk, sdkSession,
+  storedServices,
   type ModelSession, type RunLimits,
 } from "@payroll/marketing-runner";
 import { finishRunner } from "@payroll/marketing-finish";
@@ -167,7 +168,7 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
   const runner: MarketingRunner = { run: (client, input) =>
     createRunner({ root: o.root, limits, clock, ids: host.ids,
       session: o.session ? o.session(input.task)
-        : sdkSession(o.claude),
+        : doorSession(sdkSession(o.claude), { estimateUsd: 0.12 }),
       services: storedServices(base.store),
       sink: taskSink(o.folder, input.task.id) }).run(client, input) };
   const vh: ViewerHost = { secrets: base.secrets,
@@ -184,7 +185,8 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
     capability: host.capabilities.adapter }) : chosen;
   const viewer = pick(o.viewer, base.viewer, () => createFrameViewer({
     files: base.files, clock,
-      session: o.viewerSession ?? sdkSession(o.claude),
+      session: o.viewerSession ?? doorSession(sdkSession(o.claude),
+        { estimateUsd: 0.12 }),
       model: defaultViewerModel(o.root),
       sink: { event: (e: ViewerEvent) => noteViewer(o.folder, e) } }));
   const site = pick(o.site, base.site, () =>

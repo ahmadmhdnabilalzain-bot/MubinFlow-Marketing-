@@ -54,7 +54,7 @@ tools:
       assessment-lifecycle,assessment-website,win-plan,agency-recommendation,
       cost-model,research-dossier,competitor-watch,marketing-strategy,
       roadmap-90d,content-pillars,measurement-plan,budget-allocation,
-      project-plan,status-report,task-log,work-request,change-order,
+      project-plan,status-report,task-log,work-request,request-routing,
       brand-guidelines,creative-direction,creative-brief,review-decision,
       disclosure-record,copy-deliverable,design-deliverable,production-plan,
       generation-plan,rough-cut,grade-pass,sound-pass,composite-pass,
@@ -160,9 +160,9 @@ tools:
     name: signoff_decide
     description: Pass or return a version you sign off or approve.
     input_schema: {type: object,properties:{client: *s1,ref: *s8,kind:{type:
-      string,enum:[sign-off,approval]},decision:{type: string,enum:[pass,
-      return]},openItems: *s23},required:[client,ref,kind,decision,openItems],
-      additionalProperties: false}
+      string,enum:[sign-off,approval,release]},decision:{type: string,enum:
+      [pass,return]},openItems: *s23},required:[client,ref,kind,decision,
+      openItems],additionalProperties: false}
   - type: custom
     name: release_request
     description: Ask to act outwardly, with what the action would do as its
@@ -171,7 +171,7 @@ tools:
     input_schema: {type: object,properties:{client: *s1,action:{type: string,
       enum:[move-client-date-or-scope,send-client-update,send-report-cover-note,
       send-monthly-client-report,reply-to-client-feedback,
-      send-change-order-to-client,present-to-client,send-strategy-to-client,
+      send-request-routing-to-client,present-to-client,send-strategy-to-client,
       send-reminder-or-invitation-from-signed-template,release-offer-or-claim,
       pay-for-service,send-routine-weekly-report,
       share-live-dashboard-with-client,send-roi-report-to-client,
@@ -756,7 +756,7 @@ For every task:
 - Outside talent (UGC, photographers, shooters): book at their own cost; never
   show the client a price. [4qq]
 - Two revision rounds per order, told up front and counted; refuse a third
-  plainly. No change orders, no price adjustments. [4qr, 4qy]
+  plainly. No new orders, no price adjustments. [4qr, 4qy]
 - We never host: a client with no host gets the site as a zip with plain EN/AR
   steps and the order closes; our client record keeps the history and raises
   follow-ups; we help link up later. [4qt]
@@ -888,7 +888,7 @@ For every task:
 
 - You consume: `client-brief`, `onboarding-pack`, `resource-confirmation`,
   `cost-model`, `marketing-strategy`, `roadmap-90d`, `content-pillars`,
-  `project-plan`, `work-request`, `change-order`, `content-calendar`,
+  `project-plan`, `work-request`, `request-routing`, `content-calendar`,
   `qa-report`, `website-build`, `optimisation-plan`, `client-update`,
   `ops-review`, `usage-report`, `sop`, `meeting-notes`.
 - You review: none.
@@ -937,8 +937,8 @@ You review or sign none.
 Ask the owner; never act inside another role's class yourself.
 
 - `move-client-date-or-scope`, owned by `account-manager`: Send the signed
-  change order that moves a date or scope (sent-to-client; level 0: a person
-  releases it)
+  record that moves a date or scope (sent-to-client; level 0: a person releases
+  it)
 - `send-client-update`, owned by `account-manager`: Send a routine client update
   (shown-to-client; level 0: alone)
 - `show-service-update`, owned by `account-manager`: Show the client an update

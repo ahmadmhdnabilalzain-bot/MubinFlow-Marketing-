@@ -34,16 +34,22 @@ const pickRead = (p?: { concept: string; firstAt: number }) => p ? {
 export const fakePorts = (): ClientApiPorts & { said: string[];
   picks: { client: string; actor: string; concept: string;
     firstAt: number }[];
-  asked: string[];
+  asked: string[]; support: { client: string; email: string;
+    topic: string; order?: string | undefined }[];
   devices: { id: string; client: string; sub: unknown }[] } => {
   const said: string[] = [];
   const picks: { client: string; actor: string; concept: string;
     firstAt: number }[] = [];
   const asked: string[] = [];
+  const support: { client: string; email: string; topic: string;
+    order?: string | undefined }[] = [];
   const devices: { id: string; client: string; sub: unknown }[] = [];
   const guard = <T>(f: (c: string) => T) =>
     async (seat: ApiSeat, c: string) => mine(seat, c) ? ok(f(c)) : deny;
-  return { said, picks, asked, devices,
+  return { said, picks, asked, devices, support,
+    fileSupport: async (seat, c, e) => !mine(seat, c) ? deny
+      : (support.push({ client: c, email: e.email, topic: e.topic,
+        order: e.order }), ok({ ref: `sp-${c}-0001` })),
     concepts: async (seat, c, order) => !mine(seat, c) ? deny
       : order !== `ord-${c}` ? { ok: false as const, code: "not-found",
         message: "no such order" }

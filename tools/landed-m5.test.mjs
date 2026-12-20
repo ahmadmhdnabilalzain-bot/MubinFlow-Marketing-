@@ -16,7 +16,7 @@ const TOPICS = ['estimate-classes', 'cost-simulation',
   'learning-curves', 'ai-model-pricing-rules',
   'generation-pricing-per-vendor', 'hosting-and-shared-allocation',
   'saas-seats-and-quotas', 'fx-and-foreign-vendor-vat',
-  'pricing-strategy-methods', 'quote-validity-and-change-orders',
+  'pricing-strategy-methods', 'quote-validity-and-new-orders',
   'standard-costing-and-mix', 'margin-bridge-and-dashboards',
   'forecast-and-anomalies', 'savings-ranking', 'audit-trail-and-sign-off',
   'model-craft-and-documents', 'agency-cost-per-role'];

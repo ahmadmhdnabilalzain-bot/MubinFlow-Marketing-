@@ -29,11 +29,11 @@ Format: practice (source), then our status.
    `agency-recommendation` (client chooses a tier), `work-request`
    and `change-order` (`org/lifecycle/planning.json`) and the rule
    that nothing starts before signature (operations pack,
-   `playbooks/scope-and-change-orders.md`).
+   `playbooks/scope-and-new-orders.md`).
 3. **Job number, time booked to it** (excerpt; S11 for the figures).
    Lack. The operations and project-manager packs refer to "time
    entries" and an "overrun ratio" (`capacity-planning.md`,
-   `scope-and-change-orders.md`), but no host record of effort
+   `scope-and-new-orders.md`), but no host record of effort
    exists: the only mentions of time entries in code are in two test
    fixtures. The packs rest on data nobody writes.
 4. **Daily hot list** (S3) and weekly hot sheet (S4). Lack as a view.

@@ -37,7 +37,7 @@ open assumptions, validity.
 8. Apply the [calibration](estimate-calibration.md) factor for any
    service with 3 months of actuals.
 9. Write validity and lapse
-   ([validity](quote-validity-and-change-orders.md)); list every
+   ([validity](quote-validity-and-new-orders.md)); list every
    `[unverified]` rate and any foreign-vendor VAT treatment
    ([VAT](fx-and-foreign-vendor-vat.md)).
 10. Price: the owner's fixed price; no contingency line; no
