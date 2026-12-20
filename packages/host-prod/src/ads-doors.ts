@@ -91,6 +91,13 @@ const uuid = (...w: string[]) => { const x = hex(...w);
 const OBJECTIVE = { enquiries: "leads", sales: "sales", visits: "traffic",
   followers: "engagement", bookings: "leads", installs: "app-installs",
   awareness: "awareness" } as const;
+/** The goal of the ad set that Meta takes for each objective above: an
+ * ad made from a Page post is set for reach, for engagement or for
+ * link clicks, never for conversions that no pixel is there to count. */
+const GOAL = { enquiries: "LEAD_GENERATION", bookings: "LEAD_GENERATION",
+  sales: "OFFSITE_CONVERSIONS", visits: "LINK_CLICKS",
+  followers: "POST_ENGAGEMENT", installs: "APP_INSTALLS",
+  awareness: "REACH" } as const;
 const LANG = { english: "en", "modern-standard-arabic": "ar",
   "emirati-arabic": "ar" } as const;
 
@@ -115,8 +122,7 @@ export function metaInputsOf(h: ProdHost): MetaAdsDeps["inputs"] {
     const day = s?.plan?.startDate ?? h.time.iso().slice(0, 10);
     return { ok: true, objective: OBJECTIVE[f.goal],
       start: `${day}T04:00:00.000Z`, posts, placements: ["feed"],
-      optimizationGoal: f.goal === "visits" ? "LINK_CLICKS"
-        : "OFFSITE_CONVERSIONS", billingEvent: "IMPRESSIONS",
+      optimizationGoal: GOAL[f.goal], billingEvent: "IMPRESSIONS",
       audience: { id: uuid("audience", client, order), client,
         platform: "meta-ads", name: "UAE audience", source: "targeting",
         targeting: { locations: f.emirates, interests: [], languages: [
@@ -178,6 +184,8 @@ Promise<AdsDoors> {
   if (had) return had;
   const made = build(h, seams ?? {});
   KEPT.set(h, made);
+  // a failure is not kept: the next caller makes the doors again
+  made.catch(() => { if (KEPT.get(h) === made) KEPT.delete(h); });
   return made;
 }
 

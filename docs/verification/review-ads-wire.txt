@@ -1,0 +1,36 @@
+review-ads-wire: independent review of the ads wiring (LEDGER 4vd, 4kg)
+=======================================================================
+Scope: packages/host-prod ads doors, form store, accounts door, Meta
+inputs, replies step, runner and worker wiring; the web ads form and the
+signed-in ads preview pages. Recorded stand-ins only (4uo, 4sm).
+
+Bugs found and fixed (each has a test that failed first):
+1. metaInputsOf set every goal but "visits" to OFFSITE_CONVERSIONS, so an
+   awareness or followers ad set asked Meta for a goal its objective does
+   not take. Now one goal for each form goal (ads-doors.ts GOAL).
+   Tests: review-ads-wire.test.ts "the Meta build's optimisation goal".
+2. The replies step moved its "since" mark forward even when a platform's
+   inbox could not be read, so the messages of that window were never
+   read. The window now stays open until every inbox read succeeds
+   (ads-replies-door.ts). Test: "the replies step after an inbox that
+   could not be read".
+3. adsDoorsOf kept a failed build for ever: one failure at start left the
+   worker without ads doors until restarted. A failure is now dropped so
+   the next caller makes the doors again (ads-doors.ts). Test: "a door
+   that failed once".
+4. ads-doors.test.ts "is not an ads account until the client comes back"
+   used a TikTok row under the old connect name; stale since TikTok ads
+   connect as `tiktokads`. The fixture now uses a plainly named platform
+   (pinterest), so the test again proves the return's mark.
+
+Checks (packages/host-prod):
+  vitest before: 257 passed, 1 failed (the stale fixture), 3 skipped
+  vitest after:  263 passed, 0 failed, 3 skipped (54 files)
+  tsc --noEmit: host-prod and worker-service clean
+  node tools/check-lines.mjs: line length ok (max 80)
+
+Live proof re-run after the fixes (the scripted journeys that drive the
+production door, the ads machine, the act door and the reply step):
+  npx vitest run tests/journeys/social-campaigns.test.ts
+    tests/journeys/order-steps.test.ts
+  Test Files 2 passed (2); Tests 29 passed | 2 skipped (31)
