@@ -331,19 +331,13 @@
       "step": "runner wiring in the deployed host",
       "code": "packages/host-prod/src/runner-wiring.ts:wiringOf",
       "test": [
-        "packages/host-prod/tests/runner-orders.test.ts:",
-        "is put on the order once, however often it is ",
-        "told"
+        "packages/host-prod/tests/runner-mail.test.ts:",
+        "names a missing MARKETING_ORDERS_DIR in the report"
       ],
-      "live": null,
+      "live": "docs/verification/w-mail-run.txt",
       "unit": "W-F2",
-      "status": "open",
-      "gap": [
-        "wiringOf joins the website machine only when",
-        "MARKETING_ORDERS_DIR is set; without it no website order",
-        "ticks and no reminder or close runs, and the host's",
-        "report does not say so (journey step fails on it)"
-      ]
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "WEB-AR",
@@ -1534,21 +1528,15 @@
       "id": "SUP-05",
       "journey": "support",
       "step": "the answer reaches the client by e-mail",
-      "code": [
-        "packages/worker-service/src/client-messages.ts:",
-        "queueClientMessage"
+      "code": "packages/host-prod/src/runner-mail.ts:drainOutbox",
+      "test": [
+        "packages/host-prod/tests/runner-mail.test.ts:",
+        "sends one mail for each id under two concurrent ticks"
       ],
-      "test": "packages/worker-service/tests/support-answer.test.ts:",
-      "live": null,
-      "unit": "W-F2 (mail sender) + owner (account)",
-      "status": "open",
-      "gap": [
-        "no runner step or process sends the outbox: every client",
-        "e-mail (preview, reminder, 7-day question, support",
-        "answer, delivery, hand-over) is a row in host_kv area",
-        "outbox that no sender takes; needs a mail sender and the",
-        "owner's mail account (journey step fails on it)"
-      ]
+      "live": "docs/verification/w-mail-run.txt",
+      "unit": "w-s-support",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SUP-06",

@@ -3,9 +3,9 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 35 open, 71 proven.
+All journeys: 33 open, 73 proven.
 
-## Website (website): 7 open, 12 proven
+## Website (website): 6 open, 13 proven
 
 - **WEB-01** sign-up: proven, unit w-order-pay
   - code: packages/signup/src/flow.ts:createFlow
@@ -112,13 +112,11 @@ All journeys: 35 open, 71 proven.
     price
   - gap: the price table is empty by the owner's rule (4ro): every payment
     waits at "no price" until the owner sets prices
-- **WEB-18** runner wiring in the deployed host: open, unit W-F2
+- **WEB-18** runner wiring in the deployed host: proven, unit W-F2
   - code: packages/host-prod/src/runner-wiring.ts:wiringOf
-  - test: packages/host-prod/tests/runner-orders.test.ts:is put on the order
-    once, however often it is told
-  - gap: wiringOf joins the website machine only when MARKETING_ORDERS_DIR
-    is set; without it no website order ticks and no reminder or close runs,
-    and the host's report does not say so (journey step fails on it)
+  - test: packages/host-prod/tests/runner-mail.test.ts:names a missing
+    MARKETING_ORDERS_DIR in the report
+  - live: docs/verification/w-mail-run.txt
 - **WEB-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
@@ -525,7 +523,7 @@ All journeys: 35 open, 71 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Support (support): 3 open, 4 proven
+## Support (support): 2 open, 5 proven
 
 - **SUP-01** the support page: FAQ and form: proven, unit w-s-support
   - code: apps/web/src/app/support/page.tsx:
@@ -549,14 +547,11 @@ All journeys: 35 open, 71 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **SUP-05** the answer reaches the client by e-mail: open, unit W-F2 (mail
-    sender) + owner (account)
-  - code: packages/worker-service/src/client-messages.ts:queueClientMessage
-  - test: packages/worker-service/tests/support-answer.test.ts:
-  - gap: no runner step or process sends the outbox: every client e-mail
-    (preview, reminder, 7-day question, support answer, delivery, hand-over)
-    is a row in host_kv area outbox that no sender takes; needs a mail sender
-    and the owner's mail account (journey step fails on it)
+- **SUP-05** the answer reaches the client by e-mail: proven, unit w-s-support
+  - code: packages/host-prod/src/runner-mail.ts:drainOutbox
+  - test: packages/host-prod/tests/runner-mail.test.ts:sends one mail for
+    each id under two concurrent ticks
+  - live: docs/verification/w-mail-run.txt
 - **SUP-06** an answer written by the model: open, unit s-support (held 4sm)
   - code: packages/worker-service/src/support-draft.ts:
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
@@ -649,8 +644,8 @@ All journeys: 35 open, 71 proven.
 
 - W-J2: 8
 - W-M2: 6
-- W-F2: 5
 - w-senior-bar: 4
+- W-F2: 4
 - w-social-beat: 2
 - W-C6: 1
 - w-intake-chat: 1
@@ -659,6 +654,5 @@ All journeys: 35 open, 71 proven.
 - w-seo-beat: 1
 - w-card-redesign: 1
 - unowned: 1
-- W-F2 (mail sender) + owner (account): 1
 - s-support (held 4sm): 1
 - mubinflow.ae site order (brief v7): 1
