@@ -14,8 +14,6 @@ export const ALLOW = {
     ['report', ['month-to-month']],
   'skills/copywriter/examples/bayan-website-copy.md':
     ['client', ['a-month-fee', 'fee-a-month', 'monthly-offer']],
-  'skills/costing-analyst/frameworks/service-costs.md':
-    ['vendor', ['fee-a-month']],
   'skills/costing-analyst/library/m5/saas-seats-and-quotas.md':
     ['vendor', ['monthly-offer']],
   'skills/crm-email-specialist/library/g6/wire-baraka-studio-leads.md':

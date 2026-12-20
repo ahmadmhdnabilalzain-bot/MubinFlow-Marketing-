@@ -1,0 +1,33 @@
+$ cd packages/client-api && npx vitest run
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+
+$ cd packages/marketing && npx vitest run tests/marketing/support-entry.test.ts tests/marketing/support-answer.test.ts
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+
+$ cd packages/notify && npx vitest run
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+
+$ cd packages/worker-service && npx vitest run tests/support-answer.test.ts tests/support-hosts.test.ts
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+
+$ cd packages/host-prod && npx vitest run tests/support-link.test.ts
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+
+$ cd packages/site-deploy && npx vitest run
+ Test Files  17 passed (17)
+      Tests  116 passed (116)
+
+$ cd apps/web && npx vitest run tests/support-page.test.tsx tests/support-file.test.ts tests/start.test.ts tests/message-keys.test.ts tests/client-words.test.ts tests/client-api.test.ts
+ Test Files  6 passed (6)
+      Tests  96 passed (96)
+
+$ node tools/check-lines.mjs
+line length ok (max 80)
+
+$ node --test tools/*.test.mjs   (fail 35 of 3776)
+vs the previous run (32): 4 not in it (flow map on disk, flow.json stale, 1a brief, 4aw / social-order-pay: all fail on the merged keen tip with my changes stashed); 1 gone. None touch support.

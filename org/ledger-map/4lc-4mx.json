@@ -1393,6 +1393,8 @@
    "apps/web/tests/sign-in-code.test.ts: a code lapses",
    "apps/web/tests/safe.test.ts: frames only on named hosts",
    "packages/signup/tests/parts.test.ts: finish needs the own proof",
+   "apps/web/tests/shared-devices.test.ts: devices in the store",
+   "packages/host-prod/tests/sessions.test.ts: sessions shared",
    "docs/verification/live-security-2026-12-20.md"
   ],
   "why": "owner: email OTP only; phone kept in the client record"
@@ -1861,5 +1863,47 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: products section and pages; upgraded copy"
+ },
+ {
+  "id": "4tf",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Insurance Brokers live; facts from the MubinFlow repo"
+ },
+ {
+  "id": "4tg",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Projects Management half built; facts from its repo"
+ },
+ {
+  "id": "4th",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Factories almost built; facts from its repo"
+ },
+ {
+  "id": "4ti",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no Figma or ChatGPT apps; unfinished never live"
+ },
+ {
+  "id": "4tj",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no templates or ready-made sites; all bespoke"
+ },
+ {
+  "id": "4tk",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no game assets, no courses"
  }
 ]

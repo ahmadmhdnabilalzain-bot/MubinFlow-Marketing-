@@ -90,6 +90,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { trailProblems } from './lib/approval-gate.mjs';
+import { approveCommand } from './lib/approve-command.mjs';
 import { loadLifecycle } from './lib/split.mjs';
 import {
   PICTURE_STEPS, approvalProblems, chainProblems, chosenProblems,
@@ -169,6 +171,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
       ? councilProblems(doc?.body) : []),
     ...designBuildProblems(rec.artifact, rec, order),
     ...openPoints(other), ...approvalProblems(rec),
+    ...trailProblems(order, rec),
     ...selfSignProblems(rec, producer),
     ...(rec.artifact === 'website-concept-pictures'
       && rec.kind === 'sign-off' ? floorSignProblems(order, doc?.body) : []),
@@ -292,7 +295,8 @@ export async function main(argv) {
   // a maker's own record judges no picture (4sm): no references needed
   const makeRecord = cmd === 'step' && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
-    'signoff', 'amend', 'spend', ...CLIENT_TALK].includes(cmd)) {
+    'signoff', 'amend', 'spend', 'approve', ...CLIENT_TALK]
+    .includes(cmd)) {
     await ensureReferences({ pack: ['creative-director'],
       guidelines: true, evidence: true });
   }
@@ -316,6 +320,9 @@ export async function main(argv) {
   }
   else if (cmd === 'amend') await amendCommand(file, opts, { read, write });
   else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
+  else if (cmd === 'approve') {
+    await approveCommand(file, rec, opts, { read, write, needsOf });
+  }
   else if (cmd === 'step') step(file, rec, opts);
   else if (cmd === 'make' || cmd === 'signoff') {
     await makeDispatch(cmd, file, rec, opts,

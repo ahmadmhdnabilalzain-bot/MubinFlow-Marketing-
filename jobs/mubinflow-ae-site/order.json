@@ -49,7 +49,6 @@
   "sectorWords": "We build business systems for UAE companies, one for each sector: a CRM and ERP platform with eight products, including a marketing agency service and a product for insurance brokers",
   "client": "mubinflow-ae-site",
   "signed": [
-    "client-brief",
     "assessment-website",
     "council-record"
   ],
@@ -90,64 +89,6 @@
     "logo": false
   },
   "records": [
-    {
-      "artifact": "client-brief",
-      "role": "client-onboarding",
-      "kind": "make",
-      "model": "claude-sonnet-5-5",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/client-brief.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-18T15:07:20.981+04:00",
-      "finished": "2026-12-18T15:09:47.517+04:00",
-      "costUsd": 0.584069,
-      "orderFileVersion": 1
-    },
-    {
-      "artifact": "client-brief",
-      "role": "account-manager",
-      "kind": "sign-off",
-      "model": "claude-sonnet-5-5",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/client-brief.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-18T15:09:47.674+04:00",
-      "finished": "2026-12-18T15:10:06.725+04:00",
-      "costUsd": 0.184085,
-      "orderFileVersion": 1,
-      "verdict": "approved"
-    },
-    {
-      "artifact": "client-brief",
-      "role": "owner",
-      "kind": "sign-off",
-      "verdict": "approved",
-      "typed": "Confirmed",
-      "round": 1,
-      "done": true,
-      "at": "2026-12-18T15:34:56.880+04:00",
-      "files": [
-        "jobs/mubinflow-ae-site/docs/client-brief.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "costUsd": 0,
-      "orderFileVersion": 1
-    },
     {
       "artifact": "assessment-website",
       "role": "web-developer",
@@ -242,6 +183,45 @@
       "done": true,
       "costUsd": 1.3507233,
       "orderFileVersion": 1
+    },
+    {
+      "artifact": "client-brief",
+      "role": "client-onboarding",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-20T10:39:12.280+04:00",
+      "finished": "2026-12-20T10:42:02.318+04:00",
+      "costUsd": 0.786752,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "client-brief",
+      "role": "account-manager",
+      "kind": "sign-off",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-20T10:42:02.451+04:00",
+      "finished": "2026-12-20T10:42:21.110+04:00",
+      "costUsd": 0.262475,
+      "orderFileVersion": 1,
+      "verdict": "approved"
     }
   ],
   "sent": [],
@@ -267,7 +247,14 @@
     "signedBy": "account-manager",
     "costUsd": 0.614975
   },
-  "awaiting": [],
+  "awaiting": [
+    {
+      "artifact": "client-brief",
+      "version": 5,
+      "since": "2026-12-20T10:42:21.128+04:00",
+      "doc": "jobs/mubinflow-ae-site/docs/client-brief.json"
+    }
+  ],
   "remakes": [
     {
       "at": "2026-12-18T10:20:58.454Z",
@@ -309,6 +296,13 @@
       "at": "2026-12-20T04:02:03.474Z",
       "artifact": "concept-preview",
       "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-20T06:42:21.120Z",
+      "artifact": "client-brief",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-42-21-120Z-client-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-42-21-120Z-client-brief.records.json"
     }
   ],
   "amendments": [
@@ -435,6 +429,71 @@
           "kind": "service",
           "action": "change",
           "name": "MubinFlow - Marketing Start opens our client app (sign-in and start), not Contact"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "pages should have products and all apps should be there except the marketing since its treated differently. and within it there is a detailed explanation that is written professionally about every product. (Products section: the seven tailored products, each with its own detailed, professionally written page reached from it, each leading to Contact with the product preselected; MubinFlow - Marketing keeps its own treatment.)",
+      "changes": [
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "Products"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Insurance Brokers (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Projects Management (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Legal (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - F&B (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Event Management (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Facilities Management (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Factories (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Marketing (own page, Live, Start opens our client app)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "for content written, the agents should upgrade.",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "All site copy is rewritten and upgraded by the copy agents, never carried over; Privacy and Terms keep their legal substance but are re-edited",
+          "was": "Privacy and Terms carried over as they are"
         }
       ]
     }

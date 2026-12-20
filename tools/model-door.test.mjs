@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { agentOf, assemble, checkOutput, DoorRefusal, packIds, registry,
-  REPO, RuleBreach } from "./lib/agent-door.mjs";
+  REPO, RuleBreach } from "./lib/model-door.mjs";
 import { fileProblems, scan } from "./lib/door-scan.mjs";
 import { gatedCommand, readUsageRaw, withUsage, writeCap } from
   "./lib/usage.mjs";
@@ -16,7 +16,7 @@ const roster = fs.readdirSync(path.join(REPO, "agents"));
 /** A copy of the door's inputs, so a fault can be planted in it. */
 function plant(fn) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "door-"));
-  for (const f of ["org/agent-door.json", "org/mistakes-of-agents.json",
+  for (const f of ["org/model-door.json", "org/mistakes-of-agents.json",
     "docs/standards/ui-bans.md", "tools/lib/ambition-gate.mjs"]) {
     fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true });
     fs.copyFileSync(path.join(REPO, f), path.join(d, f));
@@ -206,7 +206,7 @@ test("every agent carries the same rule set, not a slice", () => {
 
 test("planted: a rule module bound to some roles is a refused slice", () => {
   const d = plant((r) => {
-    const f = path.join(r, "org/agent-door.json");
+    const f = path.join(r, "org/model-door.json");
     const j = JSON.parse(fs.readFileSync(f, "utf8"));
     j.modules[1].roles = ["creative-director"];
     fs.writeFileSync(f, JSON.stringify(j));
@@ -216,7 +216,7 @@ test("planted: a rule module bound to some roles is a refused slice", () => {
 
 test("planted: no ui-bans module in the set is refused", () => {
   const d = plant((r) => {
-    const f = path.join(r, "org/agent-door.json");
+    const f = path.join(r, "org/model-door.json");
     const j = JSON.parse(fs.readFileSync(f, "utf8"));
     j.modules = j.modules.filter((m) => m.id !== "ui-bans");
     fs.writeFileSync(f, JSON.stringify(j));
