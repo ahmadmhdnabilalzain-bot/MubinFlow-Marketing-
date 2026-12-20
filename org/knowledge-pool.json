@@ -647,79 +647,79 @@
   },
   "website/studies": {
    "files": 2732,
-   "bytes": 14552996
+   "bytes": 14552780
   },
   "logo-and-identity/studies": {
    "files": 2233,
-   "bytes": 11105845
+   "bytes": 11105629
   },
   "social-content/studies": {
    "files": 2482,
-   "bytes": 12724814
+   "bytes": 12724598
   },
   "social-campaigns/studies": {
    "files": 2601,
-   "bytes": 13383580
+   "bytes": 13383364
   },
   "ugc-photo-video/studies": {
    "files": 974,
-   "bytes": 5490866
+   "bytes": 5490650
   },
   "seo-geo/studies": {
    "files": 823,
-   "bytes": 4521544
+   "bytes": 4521328
   },
   "website/review-bar": {
    "files": 238,
-   "bytes": 1273106
+   "bytes": 1273123
   },
   "logo-and-identity/review-bar": {
    "files": 211,
-   "bytes": 1202204
+   "bytes": 1202221
   },
   "social-content/review-bar": {
    "files": 233,
-   "bytes": 1260657
+   "bytes": 1260674
   },
   "seo-geo/review-bar": {
    "files": 214,
-   "bytes": 1219194
+   "bytes": 1219211
   },
   "social-campaigns/review-bar": {
    "files": 247,
-   "bytes": 1307331
+   "bytes": 1307348
   },
   "ugc-photo-video/review-bar": {
    "files": 222,
-   "bytes": 1233997
+   "bytes": 1234014
   },
   "website/craft": {
    "files": 2016,
-   "bytes": 13348960
+   "bytes": 13349338
   },
   "logo-and-identity/craft": {
    "files": 1030,
-   "bytes": 6911816
+   "bytes": 6912072
   },
   "social-content/craft": {
    "files": 1937,
-   "bytes": 12598326
+   "bytes": 12598663
   },
   "seo-geo/craft": {
    "files": 1166,
-   "bytes": 7813388
+   "bytes": 7813644
   },
   "social-campaigns/craft": {
    "files": 2064,
-   "bytes": 13400516
+   "bytes": 13400935
   },
   "ugc-photo-video/craft": {
    "files": 1678,
-   "bytes": 11145455
+   "bytes": 11145751
   },
   "website/order-steps": {
    "files": 48,
-   "bytes": 328097
+   "bytes": 328095
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -727,7 +727,7 @@
   },
   "social-content/order-steps": {
    "files": 45,
-   "bytes": 292329
+   "bytes": 292332
   },
   "seo-geo/order-steps": {
    "files": 20,
@@ -735,11 +735,11 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 284843
+   "bytes": 284841
   },
   "ugc-photo-video/order-steps": {
    "files": 35,
-   "bytes": 227491
+   "bytes": 227489
   },
   "website/taste": {
    "files": 93,
@@ -11964,9 +11964,9 @@
      "field-work-and-reshoot-mina-grill.md": [
       "Example: presenting field work and a reshoot (M...",
       "Invented clients, invented figures.",
-      "cc1ab0635f9971a3",
+      "e8604fa24d67c7a1",
       "studies",
-      1446
+      1450
      ],
      "motion-choice.md": [
       "Website motion choice (`website-motion-choice`)",
@@ -14951,9 +14951,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "ac914ad21a3e04fa",
+     "785975648b920bf3",
      "craft",
-     1748
+     1789
     ],
     "playbooks": {
      "build-the-data-sheet.md": [
@@ -17135,9 +17135,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "ac914ad21a3e04fa",
+     "785975648b920bf3",
      "craft",
-     1748
+     1789
     ],
     "playbooks": {
      "answer-questions.md": [
@@ -19193,9 +19193,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "ac914ad21a3e04fa",
+     "785975648b920bf3",
      "craft",
-     1748
+     1789
     ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [
@@ -20162,9 +20162,9 @@
     "SKILL.md": [
      "Creative Director",
      "Rival bar: above every named reference (4mw, 4n...",
-     "0e75ba6a64f8f634",
+     "4bb083dbebc44b0c",
      "craft",
-     15486
+     15485
     ],
     "ambition-index.md": [
      "Ambition first: direction that aims at the best",
@@ -20263,9 +20263,9 @@
      "rimal-review-decision.md": [
       "Review decision (`review-decision`)",
       "Sign off. Asset id c0142, version v2, placement...",
-      "cad4c475edfc8777",
+      "21542857c77437d0",
       "studies",
-      4693
+      4473
      ],
      "sahaab-creative-direction.md": [
       "Creative direction (`creative-direction`)",
@@ -20405,9 +20405,9 @@
      "first-time-right.md": [
       "First time right: stop the revision before anyt...",
       "Use it on every piece, from the day the brief i...",
-      "528534ce6592c6f3",
+      "6e6db32d620744b1",
       "craft",
-      5278
+      5288
      ],
      "freelancers-studios-talent.md": [
       "Freelancers, studios, directors and talent",
@@ -20419,9 +20419,9 @@
      "handling-client-notes.md": [
       "Framework: handling client notes",
       "Verified: 2026-12-10",
-      "7d2bf2e64f259bc8",
+      "0d4619e70fe97078",
       "craft",
-      11296
+      11291
      ],
      "hero-film-craft.md": [
       "Framework: the hero film, frame by frame",
@@ -20496,9 +20496,9 @@
      "production-budgets.md": [
       "Production budgets: where money shows on screen",
       "Use it when scoping a shoot, choosing between f...",
-      "ee9e03c7e539abdd",
+      "b24527d6b1f45410",
       "craft",
-      6834
+      6821
      ],
      "production-quotes.md": [
       "Production scope: what drives effort, and what...",
@@ -21047,9 +21047,9 @@
      "pitch-and-defend-an-idea.md": [
       "Playbook: pitch and defend an idea",
       "Verified: 2026-12-10",
-      "921f012ac5bb3ce1",
+      "a3f0461c5b4af416",
       "craft",
-      9440
+      9435
      ],
      "production-direction.md": [
       "Playbook: direct production (shoots, art direct...",
@@ -21147,9 +21147,9 @@
      "review-decision.md": [
       "Template: review-decision",
       "Short, dated and actionable. One decision per a...",
-      "b7f1534700d52ca8",
+      "23078840167594f1",
       "craft",
-      4084
+      4235
      ],
      "website-concept.md": [
       "Template: website-concept",
@@ -24626,9 +24626,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "ac914ad21a3e04fa",
+     "785975648b920bf3",
      "craft",
-     1748
+     1789
     ],
     "playbooks": {
      "ai-assisted-post.md": [
@@ -24669,9 +24669,9 @@
      "change-after-lock.md": [
       "Playbook: change after lock",
       "Verified: 2026-12-14",
-      "9e7084382c9f11fb",
+      "078c000646572e69",
       "craft",
-      6329
+      6328
      ],
      "choose-takes.md": [
       "Playbook: choose takes",
@@ -24795,9 +24795,9 @@
      "review-and-brief-another-editor.md": [
       "Playbook: review another editor's cut and brief...",
       "Verified: 2026-12-14",
-      "563656ad815af1e0",
+      "eadb56760d6234f4",
       "order-steps",
-      5756
+      5754
      ],
      "review-claims-and-samples.md": [
       "Playbook: \"fully generated\" claims and limits...",
@@ -25889,9 +25889,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "ac914ad21a3e04fa",
+     "785975648b920bf3",
      "craft",
-     1748
+     1789
     ],
     "playbooks": {
      "aerial-drone-and-time-lapse.md": [
@@ -28938,9 +28938,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "ac914ad21a3e04fa",
+     "785975648b920bf3",
      "craft",
-     1748
+     1789
     ],
     "playbooks": {
      "accept-and-build.md": [
@@ -29278,9 +29278,9 @@
      "contract-terms.md": [
       "Contract terms: MSA structure, new orders, term...",
       "Verified: 2026-12-13. Read when drafting or rev...",
-      "eeb2a10e7d93affc",
+      "d7134f3230147990",
       "craft",
-      9599
+      9595
      ],
      "data-and-confidentiality.md": [
       "Data protection terms, confidentiality and rest...",
@@ -34346,9 +34346,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "ac914ad21a3e04fa",
+     "785975648b920bf3",
      "craft",
-     1748
+     1789
     ],
     "playbooks": {
      "accept-or-constrain-automation.md": [
@@ -35655,9 +35655,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "ac914ad21a3e04fa",
+     "785975648b920bf3",
      "craft",
-     1748
+     1789
     ],
     "playbooks": {
      "ai-max-and-search-automation.md": [
@@ -36890,9 +36890,9 @@
      "accept-rows.md": [
       "Accept rows",
       "Read to judge a row, and to return a plan whose...",
-      "aafd2b94f604cfc5",
+      "885d49a7def6af1d",
       "review-bar",
-      7493
+      7469
      ],
      "accessibility-rows.md": [
       "Accessibility rows for the reviewer",
@@ -37277,9 +37277,9 @@
     "owner-terms.md": [
      "Owner terms for a reviewer facing a client push",
      "Verified: 2026-12-13",
-     "ee951a80431c2c95",
+     "2898688fb9302c5b",
      "review-bar",
-     2647
+     2688
     ],
     "playbooks": {
      "accept-a-picture.md": [
@@ -38267,9 +38267,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "ac914ad21a3e04fa",
+     "785975648b920bf3",
      "craft",
-     1748
+     1789
     ],
     "playbooks": {
      "assess-from-outside.md": [
@@ -39444,9 +39444,9 @@
     "owner-terms.md": [
      "Owner terms: money, repeat orders and cancellation",
      "Verified: 2026-12-13",
-     "a5f2a435d13dd200",
+     "026ca4578f4a0fa9",
      "craft",
-     4469
+     4510
     ],
     "playbooks": {
      "assess-new-client.md": [
@@ -39718,9 +39718,9 @@
      "signoff-workflow.md": [
       "Playbook: sign-off, client approval and release...",
       "Any post, video, reply rule or boost brief. Run...",
-      "f3a5ac14e707c1d6",
+      "01fc857130da09fd",
       "order-steps",
-      5647
+      5652
      ],
      "social-commerce-and-dm-funnels.md": [
       "Playbook: shoppable social and DM funnels to le...",
@@ -40218,9 +40218,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "500f697c2921b14f",
+     "cdb0af0d4e38ef51",
      "craft",
-     3186
+     3227
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -45776,9 +45776,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "ac914ad21a3e04fa",
+     "785975648b920bf3",
      "craft",
-     1748
+     1789
     ],
     "playbooks": {
      "assess-client-site.md": [
