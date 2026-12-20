@@ -8,7 +8,7 @@ import { marketingFixture } from "@payroll/marketing/marketing";
 import { runWorker } from "../../queue/src";
 import { freshDb, host } from "../../host-prod/tests/kit";
 import {
-  hostServices, serviceHost, serviceJobs,
+  BUILD_DONE, hostServices, serviceHost, serviceJobs,
 } from "../../host-prod/src";
 import { createService } from "../src";
 import { memoryRecords } from "../src/records";
@@ -38,7 +38,8 @@ describe("one client, intake to an approved content calendar", () => {
     const sid = (h.pg.test.identity as any).signIn(OWNER, CLIENT)
       .session as string;
     const stop = new AbortController();
-    const svc = createService({ host: serviceHost(h), jobs: serviceJobs(h),
+    const svc = createService({ host: serviceHost(h, BUILD_DONE),
+      jobs: serviceJobs(h),
       records: memoryRecords(), owner: "proc-0",
       settings: { idleSeconds: 1 }, log: () => undefined });
     const loops = [runWorker({ db: h.db, now: h.time.ms,

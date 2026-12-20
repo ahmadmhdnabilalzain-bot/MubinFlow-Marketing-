@@ -11,11 +11,13 @@ import {
 import type { ProdHost } from "./build";
 import { budgetWait } from "./budget";
 import { opened } from "./open-client";
+import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { assumptionReopens } from "./reopens";
 import { studyJobs } from "./study";
 
 /** The service's host: walks use the host's queued runner. */
-export function serviceHost(h: ProdHost): ServiceHost {
+export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
+  ServiceHost {
   const meter = marketingMeter(h.ports, h.operator.read);
   const gate = spendGates(h.ports.store, h.time.ms).walk;
   const orchestrator = (owner: string, maxRuns: number, parallel: number) =>
@@ -26,6 +28,8 @@ export function serviceHost(h: ProdHost): ServiceHost {
   return {
     ports: h.ports, run: h.capabilities.run,
     walk: async (r) => {
+      const first = ownerSiteGate(r.client, site);
+      if (!first.ok) return first;
       const open = await opened(h, r.client);
       if (!open.ok) return open;
       const wait = await budgetWait(h, r.client, h.time.ms());

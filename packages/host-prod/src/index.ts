@@ -14,6 +14,8 @@ export { kindTable, queuedRunner, RUN_PLAN, type HostQueue, type NewWork }
 export { healthPort, AED_PER_USD } from "./health";
 export { profileCheck } from "./check";
 export { serviceHost, serviceJobs } from "./service-host";
+export { BUILD_DONE, ownerSiteGate, type OwnerSiteFile }
+  from "./owner-site";
 export { openClient, opened, type Opened } from "./open-client";
 export { putPasses, serveWorker } from "./worker";
 export { startHealth } from "./serve";

@@ -3,8 +3,16 @@
     "The paid-generation gate (LEDGER 4fj). While paidGeneration is",
     "closed, no paid picture, film, voice, music or effect is made",
     "for a test or a client. Only the owner opens it, by the one",
-    "final confirmation (4hc). Nothing else sets this value."
+    "final confirmation (4hc). Nothing else sets this value.",
+    "Client work for any client but ownerSiteClient waits",
+    "until ownerSiteFirst is \"done\" (LEDGER 4cg)."
   ],
-  "ledger": ["4fj", "4hc"],
+  "ledger": [
+    "4fj",
+    "4hc",
+    "4cg"
+  ],
+  "ownerSiteFirst": "building",
+  "ownerSiteClient": "mubinflow-site",
   "paidGeneration": "closed"
 }

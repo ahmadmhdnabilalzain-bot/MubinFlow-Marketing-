@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { workRound } from "@payroll/marketing-queue";
-import { serviceHost } from "../src";
+import { BUILD_DONE, serviceHost } from "../src";
 import { freshDb, host } from "./kit";
 
 const C = "walk-bakery";
@@ -37,12 +37,12 @@ describe("a walk on the built host", () => {
     async () => {
       const h = await host(await freshDb());
       const period = await setUp(h);
-      const w = await serviceHost(h).walk({ client: C, period,
+      const w = await serviceHost(h, BUILD_DONE).walk({ client: C, period,
         owner: "t", parallel: 1, maxRuns: 2 });
       expect(w.ok).toBe(false);
       if (!w.ok) expect(w.message).toContain("not opened");
       await h.openClient(C, OWNER);
-      const w2 = await serviceHost(h).walk({ client: C, period,
+      const w2 = await serviceHost(h, BUILD_DONE).walk({ client: C, period,
         owner: "t", parallel: 1, maxRuns: 2 });
       expect(w2.ok).toBe(false);
       if (!w2.ok) expect(w2.message).toContain("not priced");
@@ -92,7 +92,7 @@ describe("a walk on the built host", () => {
           await new Promise((r) => setTimeout(r, 25));
         }
       })();
-      const w = await serviceHost(h).walk({ client: C, period,
+      const w = await serviceHost(h, BUILD_DONE).walk({ client: C, period,
         owner: "t", parallel: 1, maxRuns: 1 });
       stop.abort(); await loop;
       const units = await db.query("select kind, state, payload from "

@@ -93,6 +93,10 @@ editor; reviewers and signers; "let the expert decide".
 choice from the figures; the first week written in full and laid
 blind beside the leaders' recent posts before an independent judge.
 
+**Needs from the owner.** The model provider's key, to prove
+the copy on live runs; the build itself runs on stand-ins and does
+not wait for it.
+
 ## Phase 3: generation
 
 **Built.** The Media port and a package of provider adapters with
@@ -191,6 +195,10 @@ releases; the action worker; sync; demonstration connectors only.
 posts go out on schedule and the dashboard shows each day against
 the baseline and the targets.
 
+**Needs from the owner.** Each platform's publishing approval
+and a token for the owner's company's own accounts; the build runs
+on demonstration connectors and does not wait for them.
+
 ## Phase 6: every service, and scale
 
 **Built.** Packs and agents for search, websites, conversion, email
@@ -208,6 +216,10 @@ terms.
 **Needs from the owner.** A key for the model provider's metered
 interface; a payment provider; the terms; the product's name and
 domain.
+
+**Proof.** The owner's company moved onto the metered interface:
+its month run from sign-up and payment to the report, each client's
+data apart from every other's.
 
 ## Order of work
 
