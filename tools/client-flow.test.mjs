@@ -98,16 +98,22 @@ test('one reminder after 48 hours, never two', async () => {
   assert.match(messageOf(r.order.clientQuestions[0], true).en, /reminder/);
 });
 
+// LEDGER 4re: concept steps are held on an unpaid order, so these
+// holds are read on a paid one (the verified event, as the fixture)
+const PAID = { orderId: 'o-1', payments: [{ order: 'o-1', paid: true }] };
+
 test('a blocking question holds only the steps that need it', async () => {
   const q = { ...base, blocking: true, needs: ['website-concept'] };
-  const { order } = await fileQuestion({}, q, { translate });
+  const { order } = await fileQuestion(PAID, q, { translate });
   assert.equal(questionHolds(order, 'website-concept').length, 1);
   assert.deepEqual(questionHolds(order, 'website-copy'), []);
   assert.deepEqual(holdProblems(order, 'website-build'), []);
   assert.match(holdProblems(order, 'website-concept')[0], /held-by-question/);
-  const free = answerQuestion(order, 'q1', 'a', { said: 'the landline' });
+  const free = answerQuestion(order, 'q1', 'owner',
+    { said: 'the landline' });
   assert.deepEqual(holdProblems(free.order, 'website-concept'), []);
-  const soft = await fileQuestion({}, { ...base, point: 'p2' }, { translate });
+  const soft = await fileQuestion(PAID, { ...base, point: 'p2' },
+    { translate });
   assert.deepEqual(holdProblems(soft.order, 'website-concept'), [],
     'a question that does not block holds nothing');
 });
@@ -164,7 +170,8 @@ test('amendments are read back as the order\'s facts', () => {
     { kind: 'language', action: 'remove', name: 'en' }, { kind: 'brand',
       action: 'change', name: 'tagline', to: 'Calm', was: 'Loud' }] }] };
   assert.equal(launchDateOf(order), '2099-03-01');
-  assert.deepEqual(languagesOf(order).sort(), ['ar', 'ur']);
+  // LEDGER 4rs: English is never taken out of scope
+  assert.deepEqual(languagesOf(order).sort(), ['ar', 'en', 'ur']);
   assert.equal(brandChangesOf(order)[0].to, 'Calm');
   assert.match(amendmentsText(order), /\(to "Calm"\)/);
 });
@@ -243,7 +250,8 @@ test('read-back: a page that skips a fact or runs long is held', async () => {
 });
 
 test('an order with no read-back on file is never held by it', () => {
-  assert.deepEqual(holdProblems({ client: 'x' }, 'website-concept'), []);
+  assert.deepEqual(holdProblems({ client: 'x', ...PAID }, 'website-concept'),
+    []);
 });
 
 const tool = path.join(root, 'tools/visual-flow.mjs');

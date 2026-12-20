@@ -8061,3 +8061,46 @@ The owner's words are in
   and every known gap listed. A record with an open gap reads
   "not done". A worker's "done" is a claim until then. Work already
   called done without such a record is re-proved or re-opened.
+- **4su** (2026-12-20) Owner: "its not just who makes the design.
+  everyone involved need to have the same guidelines and brief".
+  Rule: every agent that touches an order (intake, strategy, writing,
+  pictures, design, build, review, approval, judging, account and
+  support seats) carries the same full rule set (4sd-4st, the whole
+  standard, not a per-role slice) and the same signed brief with its
+  amendments. The agent door attaches both to every call on an order
+  and refuses the call if either is missing or stale; the trace logs
+  the rules version and the brief hash; a test fails if two calls on
+  one order show different rules versions or brief hashes.
+- **4sv** (2026-12-20) Owner, on the mubinflow.ae read-back: "summary
+  is fine, just make sure all apps are labeled this way: mubinflow -
+  insurance brookers, mubinflow - marketing, mubinflow - Event
+  Management, mubinflow - project Management ... and so on". Rule:
+  every product is named "MubinFlow - <Product>" in every client-
+  and public-facing text, in both languages (the name stays in Latin
+  letters in Arabic): MubinFlow - Insurance Brokers, MubinFlow -
+  Marketing, MubinFlow - Projects Management, MubinFlow - Legal,
+  MubinFlow - F&B, MubinFlow - Event Management, MubinFlow -
+  Facilities Management, MubinFlow - Factories. The lead keeps the
+  official wordmark case "MubinFlow", the spelling "Brokers" and the
+  names as filed in amendment 1. No other form ("MubinFlow for ...",
+  "MubinFlow Marketing") appears in such text; a check fails on one.
+  Filed on the mubinflow.ae order as an amendment; the owner's own
+  confirm of the corrected summary still comes through the client
+  path (4ss, the relay refusal).
+  Owner, on why: "because they all share the same logo. the
+  extension after the dash is difference". So every product uses the
+  one official MubinFlow logo; no product gets its own mark, colour
+  variant or icon in place of it. A product lockup is that logo with
+  " - <Product>" after it; only the suffix differs.
+- **4sw** (2026-12-20) Owner: "all those apps will be tailored
+  systems that will be sold for related companies. only the marketing
+  app is what lives on our website. the rest are directed to contact
+  page for demo booking or any inquiry". Rule: MubinFlow - Marketing
+  is the only product a visitor uses on our site (sign up and order
+  there once it launches; until launch its Start opens Contact with
+  Marketing preselected). Every other product (Insurance Brokers and
+  the six coming) is a tailored system sold to companies in its
+  sector: its page and card offer no sign-up, price or self-serve
+  start, only Contact for a demo booking or an inquiry, with the
+  product preselected. Filed on the mubinflow.ae order as an
+  amendment with 4sv.

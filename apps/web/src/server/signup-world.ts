@@ -7,11 +7,14 @@
 import path from "node:path";
 import {
   AGENCY_VAT_BP, buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
-  invoiceRows, loadTexts, maySpendOn, mayStudy, scriptedPay, scriptedProof,
+  invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
+  scriptedProof,
   showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
   tierLinesFrom, type Supplier, type Tiers,
 } from "@payroll/marketing-signup";
 import { choosePay } from "@payroll/marketing-pay-stripe";
+import { briefConfirmed } from "./brief-confirmed";
+import { paymentsOn } from "./flags";
 import type { HostKit } from "./kit";
 
 /** Demonstration tiers, in the shape of the recommendation's tier
@@ -82,9 +85,23 @@ async function open(k: HostKit) {
   const texts = loadTexts(path.join(process.cwd(), "..", "..",
     "packages", "signup", "texts"));
   const now = () => new Date();
+  // the owner's price table: empty until set (LEDGER 4qq, 4qs)
+  const prices = loadPriceTable(env.MARKETING_PRICES_FILE
+    ?? path.join(process.cwd(), "..", "..", "packages", "signup",
+      "texts", "prices.json"));
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier: SUPPLIER, texts, now, vatBp: AGENCY_VAT_BP,
-    tiers: tiersOf(k, now), studyFee });
+    tiers: tiersOf(k, now), studyFee, prices,
+    briefConfirmed: briefConfirmed(k), paymentsOn: () => paymentsOn() });
+  // LEDGER 4rp: a verified payment puts a unit that starts the order
+  // at once (the host's queue), so the concept run waits for no tick
+  const onPaid = async (order: { client: string; id: string;
+    service?: string | undefined }) => {
+    if (order.service === undefined || !k.prod) return;
+    await k.prod.queue.enqueue({ client: order.client,
+      kind: "website-order-start", key: `order:${order.id}`,
+      payload: { order: order.id } });
+  };
   return { flow, book, proof, texts, now, showAed, fromFils,
     /** Which provider takes the payment: said on the page. */
     provider: chosen.name, pending: scripted.pending,
@@ -101,7 +118,7 @@ async function open(k: HostKit) {
     progress: (client: string) => studyProgress(k.ports.store, client),
     /** The provider's call-back, verified and acted on once. */
     callback: (body: string, sig: string) => handleCallback({ book,
-      pay: chosen.port, supplier: SUPPLIER, now }, body, sig),
+      pay: chosen.port, supplier: SUPPLIER, now, onPaid }, body, sig),
     /** An invoice as a PDF: asked of the book, never from the URL. */
     async pdf(client: string, number: string) {
       const v = await book.invoice(client, number);

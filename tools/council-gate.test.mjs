@@ -4,6 +4,7 @@
 // repair and resume are on. Each condition has its own test; the
 // rehearsal and the resume are run through the real flow. Nothing is
 // paid: the "live" seats here are scripted and declare their cost.
+import { receiveEvent } from './payment-event.fixture.mjs';
 import test, { before } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -87,6 +88,7 @@ function openOrder(name, brief = BRIEF) {
   init(order, { intake, job: 'client', client: 'demo-bakery',
     signed: 'client-brief', read: 'b.md', 'read-by': 'strategist',
     'read-signed-by': 'creative-director' });
+  receiveEvent(order); // LEDGER 4re: concept work needs a paid order
   return order;
 }
 

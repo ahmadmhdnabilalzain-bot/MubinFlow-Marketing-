@@ -8,8 +8,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   AGENCY_VAT_BP, buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
-  invoiceRows, loadTexts, maySpendOn, mayStudy, scriptedPay, scriptedProof,
-  showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
+  invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
+  scriptedProof, showAed, storeBook, storeBriefConfirmed, storeStudyFee,
+  storeTiers, studyProgress,
   type Supplier,
 } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
@@ -25,7 +26,16 @@ export const PLACEHOLDER_SUPPLIER: Supplier = { issuer: "operator-own",
   taxNumber: "000000000000000", placeholder: true };
 
 export type SignupOptions = { supplier?: Supplier; textsDir?: string;
-  now?: () => Date; payHook?: string };
+  now?: () => Date; payHook?: string; pricesFile?: string;
+  paymentsOn?: () => boolean };
+
+/** MARKETING_PAYMENTS (LEDGER 4qq): off in production unless "1", on
+ * elsewhere unless "0": the same rule as the application's switch. */
+const paymentsOn = () => {
+  const v = process.env["MARKETING_PAYMENTS"];
+  return v === "1" ? true : v === "0" ? false
+    : process.env["NODE_ENV"] !== "production";
+};
 
 /** The sign-up world over a host. */
 export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
@@ -38,11 +48,25 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   const studyFee = storeStudyFee(h.ports.store, supplier.issuer);
   const texts = loadTexts(o.textsDir ?? path.join(ROOT, "packages",
     "signup", "texts"));
+  const prices = loadPriceTable(o.pricesFile ?? process.env[
+    "MARKETING_PRICES_FILE"] ?? path.join(ROOT, "packages", "signup",
+    "texts", "prices.json"));
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
-    supplier, texts, now, vatBp: AGENCY_VAT_BP, studyFee,
+    supplier, texts, now, vatBp: AGENCY_VAT_BP, studyFee, prices,
+    briefConfirmed: storeBriefConfirmed(h.ports.store),
+    paymentsOn: o.paymentsOn ?? paymentsOn,
     tiers: storeTiers(h.ports.store, now) });
+  // LEDGER 4rp: the verified payment puts a unit that starts the order
+  // at once, so the concept run waits for no tick and no person
+  const onPaid = async (order: { client: string; id: string; service?:
+    string | undefined }) => {
+    if (order.service === undefined) return;
+    await h.queue.enqueue({ client: order.client,
+      kind: "website-order-start", key: `order:${order.id}`,
+      payload: { order: order.id } });
+  };
   const callback = (body: string, sig: string) => handleCallback({
-    book, pay: chosen.port, supplier, now }, body, sig);
+    book, pay: chosen.port, supplier, now, onPaid }, body, sig);
   h.useCallback(callback);
   return { flow, book, proof, texts, now, showAed, fromFils,
     provider: chosen.name, pending: scripted.pending,

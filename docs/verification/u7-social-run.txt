@@ -1,0 +1,95 @@
+U7 social content order: live scenario (LEDGER 4kg), 2026-12-20.
+Command: node --import tsx tools/social-order-scenario.mjs
+Picture step alone, when the Google key exists:
+  node --import tsx tools/social-order-scenario.mjs --pictures
+What is real: the order job (packages/worker-service/src/social-order.ts),
+the engine's silence and revision rules, the approvals matrix and runner
+(org/approvals.json), the Stripe verify path (packages/pay-stripe
+signatureOk and eventOf) on a signed test-mode event made at the HTTP
+edge, the delivery zip and its durable store, and the Gemini door.
+What is scripted: the copywriter and the seats' judgements (no model
+call), the Stripe event (no network call to Stripe).
+The Google door answered 401 "no key": every picture is a labelled
+stand-in (file name ends -standin, the guide says so, the piece says so).
+Cost of the run: USD 0 (the door refused before any charge).
+Fake clock: +0h is 2026-12-21 08:00 UTC; the run is 57 simulated hours.
+==================================================================
+UAE client Dune & Co. Bakery; start 2026-12-21T08:00:00.000Z
++000h MESSAGE intake
+    EN: Tell us about your business and what you want to post. Your brief is read back to you before anything is made.
+    AR: أخبرنا عن نشاطك التجاري وما تريد نشره. نعرض عليك ملخص طلبك قبل البدء بأي عمل.
++001h the client confirms the read-back brief
++001h MESSAGE payment
+    EN: Your brief is confirmed. Pay for your content package to start: your first posts are ready minutes after payment.
+    AR: تم تأكيد طلبك. ادفع ثمن باقة المحتوى لنبدأ: تصلك أولى منشوراتك بعد دقائق من الدفع.
++002h Stripe test event, wrong secret: refused (not signed by Stripe, or too old)
++002h Stripe test event, body changed: refused (not signed by Stripe, or too old)
++002h Stripe test event, another order: refused (the event is for another order)
++002h Stripe test event, signed: verified, 900 AED, order paid
++002h senior seat creative-director on p1: signed-off
++002h senior seat managing-director on p2: held (sent back)
++002h senior seat creative-director on p2: signed-off
++002h senior seat creative-director on p3: signed-off
++002h MESSAGE making
+    EN: Payment received. We are writing and designing your first 3 posts now, in English and Arabic.
+    AR: وصلنا الدفع. نكتب ونصمم الآن أولى منشوراتك وعددها 3، بالإنجليزية والعربية.
++002h MESSAGE p1/preview/first link=/client/messages?piece=o-1%2Fp1
+    EN: Your post for 28 Dec 2026 on Instagram is ready. Sign in to approve it or tell us what to change. Posts with no answer in 48 hours are approved for you.
+    AR: منشورك ليوم 28 ديسمبر 2026 على Instagram جاهز. سجّل الدخول لاعتماده أو لإخبارنا بما تريد تغييره. المنشور الذي لا يصلنا ردٌّ عليه خلال 48 ساعة نعتمده نيابةً عنك.
++002h MESSAGE p2/preview/first link=/client/messages?piece=o-1%2Fp2
+    EN: Your post for 30 Dec 2026 on Instagram is ready. Sign in to approve it or tell us what to change. Posts with no answer in 48 hours are approved for you.
+    AR: منشورك ليوم 30 ديسمبر 2026 على Instagram جاهز. سجّل الدخول لاعتماده أو لإخبارنا بما تريد تغييره. المنشور الذي لا يصلنا ردٌّ عليه خلال 48 ساعة نعتمده نيابةً عنك.
++002h MESSAGE p3/preview/first link=/client/messages?piece=o-1%2Fp3
+    EN: Your post for 1 Jan 2027 on Instagram is ready. Sign in to approve it or tell us what to change. Posts with no answer in 48 hours are approved for you.
+    AR: منشورك ليوم 1 يناير 2027 على Instagram جاهز. سجّل الدخول لاعتماده أو لإخبارنا بما تريد تغييره. المنشور الذي لا يصلنا ردٌّ عليه خلال 48 ساعة نعتمده نيابةً عنك.
++002h first set made: p1:waiting p2:waiting p3:waiting
++003h client approves p1 and asks one change to p2
++003h MESSAGE p2/revised/final link=/client/messages?piece=o-1%2Fp2
+    EN: Your changed post for 30 Dec 2026 on Instagram is ready. Sign in to approve it. With no answer it is approved for you in 48 hours.
+    AR: منشورك المعدَّل ليوم 30 ديسمبر 2026 على Instagram جاهز. سجّل الدخول لاعتماده. إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد 48 ساعة.
++003h MESSAGE p2/revising
+    EN: Thank you. We are changing your post for 30 Dec 2026 on Instagram as you asked. This is your one free change for it.
+    AR: شكرًا لك. نعدّل الآن منشورك ليوم 30 ديسمبر 2026 على Instagram كما طلبت. هذا تعديلك المجاني الوحيد عليه.
++015h client asks a second change to p2 (not free)
++015h MESSAGE p2/revision-used
+    EN: This post has had its one free change. We would be glad to make you a new post instead.
+    AR: استُخدم التعديل المجاني الوحيد على هذا المنشور. يسعدنا أن نصنع لك منشورًا جديدًا بدلاً منه.
++027h MESSAGE p2/reminder/final link=/client/messages?piece=o-1%2Fp2
+    EN: A reminder: your post for 30 Dec 2026 on Instagram is waiting for you. With no answer it is approved for you in 24 hours.
+    AR: تذكير: منشورك ليوم 30 ديسمبر 2026 على Instagram بانتظارك. إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد 24 ساعة.
++027h MESSAGE p3/reminder/first link=/client/messages?piece=o-1%2Fp3
+    EN: A reminder: your post for 1 Jan 2027 on Instagram is waiting for you. With no answer it is approved for you in 23 hours.
+    AR: تذكير: منشورك ليوم 1 يناير 2027 على Instagram بانتظارك. إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد 23 ساعة.
++051h MESSAGE p3/silence/first
+    EN: You did not answer in 48 hours, so your post for 1 Jan 2027 on Instagram was approved as agreed.
+    AR: لم يصلنا ردّ خلال 48 ساعة، فاعتمدنا منشورك ليوم 1 يناير 2027 على Instagram كما هو متفق عليه.
++057h MESSAGE delivery link=/client/messages
+    EN: All your posts are approved. Download your content package from your order page. It holds every post, its pictures, a schedule and a short guide on using them. We make your content; we do not post it.
+    AR: اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. تضم كل منشور وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. نحن نصنع المحتوى ولا ننشره.
++057h MESSAGE done
+    EN: Your content order is complete. Thank you.
+    AR: اكتمل طلب المحتوى الخاص بك. شكرًا لك.
++057h MESSAGE p2/silence/final
+    EN: You did not answer in 48 hours, so your post for 30 Dec 2026 on Instagram was approved as agreed.
+    AR: لم يصلنا ردّ خلال 48 ساعة، فاعتمدنا منشورك ليوم 30 ديسمبر 2026 على Instagram كما هو متفق عليه.
++057h FINAL p1:approved/client p2:approved/silence p3:approved/silence done=true
+--- package
+README.txt
+usage-guide.txt
+2026-12-28-instagram-01/caption.txt
+2026-12-28-instagram-01/caption-ar.txt
+2026-12-28-instagram-01/p1-standin.png
+2026-12-30-instagram-01/caption.txt
+2026-12-30-instagram-01/caption-ar.txt
+2026-12-30-instagram-01/p2-standin.png
+2027-01-01-instagram-01/caption.txt
+2027-01-01-instagram-01/caption-ar.txt
+2027-01-01-instagram-01/p3-standin.png
+schedule.csv
+--- pictures
+p1: STAND-IN, door said: door answered 401: no key
+p2: STAND-IN, door said: door answered 401: no key
+p3: STAND-IN, door said: door answered 401: no key
+reads back from the kept folder: yes
+zip kept under <run folder>/zips
+pieces approved by client: 1, by silence: 2
