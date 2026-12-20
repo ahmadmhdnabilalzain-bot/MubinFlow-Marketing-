@@ -1,0 +1,6 @@
+planned spend: USD 0.2000
+spend shop clip: USD 0.2000 (planned) id 01a29574-10db-7f42-b268-ea8f693cd541
+source: 854x480 24 fps 97 frames 4.042 s
+slit-scan: 97 frames in, 97 out, 4.042 s, 480x270, 9.4 s to make
+trace: 97 frames in, 97 out, 4.042 s, 480x270, 31.3 s to make
+vhs: 97 frames in, 97 out, 4.042 s, 480x270, 21.7 s to make

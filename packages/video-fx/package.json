@@ -1,0 +1,17 @@
+{
+  "name": "@payroll/marketing-video-fx",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@payroll/marketing-image-effects": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7"
+  }
+}

@@ -1,0 +1,41 @@
+cap-video-fx: live proof, 20 December 2026 (map web-a, row T07)
+
+What ran: packages/video-fx through the real tool, on a 4 s clip of a
+Dubai spice shop (shopkeeper, saffron and chilli, shoppers passing).
+The clip came from fal through our own planner (planFalOp, runFalOp,
+model happy_wan text-to-video, 480p, no sound). Script:
+lab/cap-map/web-a/cap-video-fx/prove.mjs. Log: run-log.txt beside it.
+
+Spend (one line, planned cost from our table):
+  shop clip: USD 0.2000 (happy_wan, 4 s, 480p). Total USD 0.20, under
+  the USD 5 ceiling.
+
+Checked with ffprobe (frames counted, not read from the header):
+  clip             codec  pix_fmt  size     frames  duration
+  shop (source)    h264   yuv420p  854x480  97      4.0417 s
+  shop-slit-scan   h264   yuv420p  480x270  97      4.0417 s
+  shop-trace       h264   yuv420p  480x270  97      4.0417 s
+  shop-vhs         h264   yuv420p  480x270  97      4.0417 s
+Frame count and duration match the source on all three presets.
+
+Each preset changes the picture (ffmpeg PSNR against the source scaled
+to the same size; lower means further from it):
+  slit-scan 15.98 dB, trace 14.57 dB, vhs 21.28 dB.
+
+Time to make (97 frames, 480 wide, script effects): slit-scan 9.4 s,
+trace 31.3 s, vhs 21.7 s.
+
+Files: lab/cap-map/web-a/cap-video-fx/shop.mp4, shop-slit-scan.mp4,
+shop-trace.mp4, shop-vhs.mp4. No judgement of the look is made here
+(4tr): the proof is the files made and the checks above.
+
+Tests (packages/video-fx, all files):
+  before the module: 2 files fail, no tests run (nothing to import)
+  after: 2 files pass, 14 tests pass
+  tsc --noEmit passes; node tools/check-lines.mjs passes;
+  node tools/pool.mjs ingest-check passes.
+The clip tests build a 1 s test clip with ffmpeg, run each preset and
+read the result back with ffprobe (12 frames in, 12 out, h264,
+yuv420p, even size).
+
+Closes: T07 (row ids are the lead's to close in org/rival-gaps).
