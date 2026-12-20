@@ -2,6 +2,8 @@ ROLE: WORKER
 
 # W-REVIEW: independent bug hunt on merged code (LEDGER 4vd)
 
+Read `docs/briefs/attachments/lean-rules.md` first and follow it.
+
 The owner: "We're aiming for 0 bugs. Everything has to be tested.
 Nothing just get merged like that." You review code someone else wrote.
 Your scope (which packages and files) is named in the message that

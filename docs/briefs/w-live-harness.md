@@ -2,6 +2,8 @@ ROLE: WORKER
 
 # W-LIVE-HARNESS: one command to run every held step live (4sm)
 
+Read `docs/briefs/attachments/lean-rules.md` first and follow it.
+
 21 rows of org/workflow-gaps.json are held by the owner (blocker
 "owner"): agent chat, briefs, senior seat, captions, drafts, Arabic
 gate. They run as recorded stand-ins until the owner lifts the hold

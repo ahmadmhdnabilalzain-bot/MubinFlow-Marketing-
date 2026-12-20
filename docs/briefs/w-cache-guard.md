@@ -2,6 +2,8 @@ ROLE: WORKER
 
 # W-CACHE-GUARD: prompt caching proven on every call, always (4vb)
 
+Read `docs/briefs/attachments/lean-rules.md` first and follow it.
+
 Goal: a check that fails when caching is not working, so it can never
 silently stop. The owner: "make sure that the prompt caching is always
 running how it's supposed to be, because it will save us a lot of

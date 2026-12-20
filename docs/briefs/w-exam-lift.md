@@ -2,6 +2,8 @@ ROLE: WORKER
 
 # W-EXAM-LIFT: the review and judge open for pool exams only (4va)
 
+Read `docs/briefs/attachments/lean-rules.md` first and follow it.
+
 Goal: the owner lifted the review hold (4ua) and the judging hold
 (4oj, 4ok) for pool exam runs only (LEDGER 4va quotes it). Every other
 review and judge stays held. Code it so it fails closed.
