@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:guide-godaddy",
  "textHash": [
-  "eeb32f9fcd0ff5e6ad8a1f69b7b0bf3c911b08e93693f9dc03db",
-  "d54471640517"
+  "efe4a516c59dfe6106c2d40667a77bca46acf513c02f331b9a44",
+  "34fb694d2a09"
  ],
  "lines": [
   {
@@ -39,7 +39,7 @@
    "id": "client.guide-godaddy.s2",
    "ar": [
     "اختر اسم النطاق لفتح «Domain Settings»، ثم اختر ",
-    "`DNS`."
+    "«DNS»."
    ],
    "en": [
     "Select your domain name to open `Domain Settings`, ",
@@ -61,8 +61,8 @@
   {
    "id": "client.guide-godaddy.s4",
    "ar": [
-    "اختر «Add New Record» ثم اختر النوع `A`. أدخل `@` ",
-    "في خانة «Name» والعنوان الذي زوّدتك به جهة ",
+    "اختر «Add New Record» ثم اختر `A` في خانة «Type». ",
+    "أدخل `@` في خانة «Name» والعنوان الذي زوّدتك به جهة ",
     "الاستضافة في خانة «Value»."
    ],
    "en": [
@@ -110,7 +110,7 @@
    "id": "client.guide-godaddy.n1",
    "ar": [
     "لكي يفتح `www` الصفحة نفسها التي يفتحها الاسم ",
-    "الرئيس، استخدم `@` قيمةً لسجل `www`."
+    "الرئيس، أدخل `@` في خانة «Value» لسجل `www`."
    ],
    "en": [
     "To make `www` open the same page as your main name, ",

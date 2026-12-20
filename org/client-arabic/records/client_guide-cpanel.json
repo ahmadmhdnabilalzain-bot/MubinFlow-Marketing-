@@ -1,0 +1,823 @@
+{
+ "version": 1,
+ "subject": "client:guide-cpanel",
+ "textHash": [
+  "1b106cf7c86a033d83f00971540cf713717e6c637505e5f178fe",
+  "9446410cef5d"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-cpanel.title",
+   "ar": "استضافة cPanel المشتركة: رفع موقعك",
+   "en": "cPanel shared hosting: upload your website"
+  },
+  {
+   "id": "client.guide-cpanel.intro",
+   "ar": [
+    "تستخدم كثير من خطط الاستضافة المشتركة لوحة cPanel. ",
+    "وتزوّدك جهة الاستضافة بعنوان cPanel واسم المستخدم ",
+    "وكلمة المرور. ويمكنك الرفع بأداة «File Manager» أو ",
+    "ببروتوكول FTP."
+   ],
+   "en": [
+    "Many shared hosting plans use cPanel. Your host ",
+    "gives you the address of cPanel and your user name ",
+    "and password. You can upload with File Manager or ",
+    "with FTP."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s1",
+   "ar": [
+    "أنشئ ملف ضغط (zip) يضم ملفات موقعك ومجلداته فقط، ",
+    "واستثنِ المجلد `guide` والملف `README.txt`."
+   ],
+   "en": [
+    "Make a zip file of your website files and folders ",
+    "only. Leave out the `guide` folder and `README.txt`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s2",
+   "ar": [
+    "سجّل الدخول إلى cPanel وافتح «File Manager» ضمن ",
+    "«Files»."
+   ],
+   "en": [
+    "Sign in to cPanel and open `File Manager` under ",
+    "`Files`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s3",
+   "ar": [
+    "افتح المجلد الجذري لاسم نطاقك (document root)، وهو ",
+    "عادةً `public_html`."
+   ],
+   "en": [
+    "Open the document root of your domain name, ",
+    "normally `public_html`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s4",
+   "ar": [
+    "اختر «Upload» من شريط الأدوات وارفع ملف الضغط بسحبه ",
+    "وإفلاته أو باستخدام «Select File»."
+   ],
+   "en": [
+    "Select `Upload` in the toolbar and upload your zip ",
+    "file by dragging it in or with `Select File`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s5",
+   "ar": [
+    "اختر ملف الضغط المرفوع وانقر «Extract» في شريط ",
+    "الأدوات. ويجب أن تستقر الملفات مباشرة داخل المجلد ",
+    "الجذري."
+   ],
+   "en": [
+    "Select the uploaded zip file and click `Extract` in ",
+    "the toolbar. The files must sit directly in the ",
+    "document root."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s6",
+   "ar": [
+    "للرفع عبر FTP بدلًا من ذلك افتح «FTP Accounts» في ",
+    "cPanel، واكتب اسم مستخدم، واختر اسم النطاق، وعيّن ",
+    "كلمة مرور، ثم اختر «Create FTP Account»."
+   ],
+   "en": [
+    "To use FTP instead, open `FTP Accounts` in cPanel, ",
+    "type a user name, choose the domain name, set a ",
+    "password and select `Create FTP Account`."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s7",
+   "ar": [
+    "في برنامج FTP مثل FileZilla اتصل باسم المستخدم ",
+    "وكلمة المرور اللذين أنشأتهما، واسم المضيف الذي ",
+    "تزوّدك به جهة الاستضافة، وارفع ملفاتك إلى المجلد ",
+    "الجذري."
+   ],
+   "en": [
+    "In an FTP program such as FileZilla, connect with ",
+    "that user name and password and the host name your ",
+    "host gives you, and upload your files into the ",
+    "document root."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.s8",
+   "ar": "افتح اسم نطاقك في المتصفح وتحقق من الصفحات.",
+   "en": [
+    "Open your domain name in a browser and check the ",
+    "pages."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.n1",
+   "ar": [
+    "لا تستطيع أداة «File Manager» رفع مجلد، بل ملفات ",
+    "فقط؛ لذلك ارفع ملف الضغط ثم استخرجه."
+   ],
+   "en": [
+    "File Manager cannot upload a folder, only files, so ",
+    "upload the zip file and extract it."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.n2",
+   "ar": [
+    "إذا لم تفعّل جهة الاستضافة FTP لحسابك فاستخدم «File ",
+    "Manager»."
+   ],
+   "en": [
+    "If your host has not turned FTP on for your ",
+    "account, use File Manager."
+   ]
+  },
+  {
+   "id": "client.guide-cpanel.n3",
+   "ar": [
+    "إذا كانت خوادم أسماء نطاقك تشير إلى جهة الاستضافة ",
+    "فتُعدَّل سجلات DNS في «Zone Editor» داخل cPanel، ",
+    "وإلا فعدّلها لدى شركة التسجيل."
+   ],
+   "en": [
+    "If your name servers point to your host, DNS ",
+    "records are edited in `Zone Editor` in cPanel. ",
+    "Otherwise edit them at your registrar."
+   ]
+  }
+ ],
+ "date": "2026-12-20T22:36:07.560Z",
+ "verdict": "held",
+ "heldBecause": "5 fault(s) stand after 2 rewrites",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "6e921175b6e9de13b83af6363e6ae11afe944e737256dbcd15c4",
+    "56130d7d3fe7"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.s5",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.s6",
+       "excerpt": "وعيّن كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"وعيّن كلمة\", \"وعيّن ",
+        "كلمتة\", \"وعيّن لمة\", \"وعيّن لمتة\"\n        \"وعيّن ",
+        "بصفة لمة\"\n\n      "
+       ],
+       "fix": "وعيّن كلمة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.n1",
+       "excerpt": "لا تستطيع",
+       "message": [
+        "grammar_0010_jazem_la_nahia: \nالفعل المضارع بعد \"لا ",
+        "الناهية\" يأتي مجزوما. أتقصد؟\n\n        \"لا تستطع\"\n\n  ",
+        "    "
+       ],
+       "fix": "لا تستطع",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-cpanel.s8",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-cpanel.n3",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-cpanel.s6",
+       "fault": [
+        "the label `FTP Accounts` is in backticks, but the ",
+        "house rule requires every provider-screen label to ",
+        "sit inside « ». The other labels in the same line ",
+        "(«Create FTP Account») and in s2, s4, s5 and n3 ",
+        "follow the rule."
+       ],
+       "fix": [
+        "للرفع عبر FTP بدلًا من ذلك افتح «FTP Accounts» في ",
+        "cPanel، واكتب اسم مستخدم، واختر اسم النطاق، وعيّن ",
+        "كلمة مرور، ثم اختر «Create FTP Account»."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«مباشرة» is correct, standard usage meaning ",
+        "\"directly\". The checker's rule is a purist ",
+        "preference, not an error."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«وعيّن كلمة مرور» is a correct imperative verb with ",
+        "its object. The checker's \"as\" rule does not apply ",
+        "here."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«لا تستطيع File Manager رفع مجلد» is a statement of ",
+        "fact in the indicative, not a prohibition. The ",
+        "jussive «لا تستطع» would change the meaning."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«المتصفح» is a standard MSA word for \"browser\". The ",
+        "lexicon simply lacks it."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«خوادم» is the correct plural of «خادم», and «خوادم ",
+        "أسمائك» is a sound construct. The lexicon simply ",
+        "lacks it."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:32:44.376Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "816a7d9647e06ddfffb978fe2a664e8c0061cc5a5f4f21e2fb71",
+    "9a85ef499c1b"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.s5",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.s6",
+       "excerpt": "وعيّن كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"وعيّن كلمة\", \"وعيّن ",
+        "كلمتة\", \"وعيّن لمة\", \"وعيّن لمتة\"\n        \"وعيّن ",
+        "بصفة لمة\"\n\n      "
+       ],
+       "fix": "وعيّن كلمة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.n1",
+       "excerpt": "لا تستطيع",
+       "message": [
+        "grammar_0010_jazem_la_nahia: \nالفعل المضارع بعد \"لا ",
+        "الناهية\" يأتي مجزوما. أتقصد؟\n\n        \"لا تستطع\"\n\n  ",
+        "    "
+       ],
+       "fix": "لا تستطع",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-cpanel.s8",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-cpanel.n3",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"مباشرة\" is an ordinary adverb of manner here, ",
+        "meaning \"directly\" (the files sit directly in the ",
+        "folder). It is not the calque the checker describes."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"وعيّن كلمة مرور\" is a plain imperative with an ",
+        "object. It has nothing to do with the Latin \"as\" ",
+        "construction the rule targets, so this is a false ",
+        "positive."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"لا تستطيع File Manager رفع مجلد\" states a fact ",
+        "with a negated indicative verb. It is not a ",
+        "prohibition, so the jussive is not required."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"المتصفح\" (browser) is standard Modern Standard ",
+        "Arabic. The lexicon simply lacks the word."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"خوادم أسمائك\" (name servers) is correct. \"خوادم\" ",
+        "is the regular plural of \"خادم\", and the lexicon ",
+        "simply lacks it."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:33:27.874Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-cpanel.intro",
+       "fault": [
+        "تستخدم كثير من خطط الاستضافة المشتركة لوحة cPanel. ",
+        "وتزوّدك جهة الاستضافة بعنوان cPanel واسم المستخدم ",
+        "وكلمة المرور. ويمكنك الرفع بأداة «File Manager» أو ",
+        "ببروتوكول FTP."
+       ]
+      },
+      {
+       "line": "client.guide-cpanel.n1",
+       "fault": [
+        "لا تستطيع أداة «File Manager» رفع مجلد، بل ملفات ",
+        "فقط؛ لذلك ارفع ملف الضغط ثم استخرجه."
+       ]
+      },
+      {
+       "line": "client.guide-cpanel.n2",
+       "fault": [
+        "إذا لم تفعّل جهة الاستضافة FTP لحسابك فاستخدم «File ",
+        "Manager»."
+       ]
+      },
+      {
+       "line": "client.guide-cpanel.n3",
+       "fault": [
+        "إذا كانت خوادم أسماء نطاقك تشير إلى جهة الاستضافة ",
+        "فتُعدَّل سجلات DNS في «Zone Editor» داخل cPanel، ",
+        "وإلا فعدّلها لدى شركة التسجيل. CLEAR F1 ",
+        "[client.guide-cpanel.s5] \"مباشرة\" here means ",
+        "\"directly\", in the sense of no folder in between. ",
+        "It is correct Modern Standard Arabic and is not the ",
+        "\"قاصدًا\" sense the rule targets. CLEAR F2 ",
+        "[client.guide-cpanel.s6] The line has no ",
+        "comparative or adjectival kaf. \"كلمة\" is the noun ",
+        "\"word\" in \"كلمة مرور\", so this is a false match on ",
+        "the letter ك. CLEAR F3 [client.guide-cpanel.n1] ",
+        "\"لا\" here is the negative particle and not the ",
+        "prohibitive one. It states that the tool cannot do ",
+        "something, so the indicative \"تستطيع\" is correct. ",
+        "CLEAR F4 [client.guide-cpanel.s8] \"المتصفح\" is the ",
+        "established Modern Standard Arabic term for a web ",
+        "browser and is correct. CLEAR F5 ",
+        "[client.guide-cpanel.n3] \"خوادم\" is the correct ",
+        "broken plural of \"خادم\" and is standard in ",
+        "computing Arabic. The fault in this line is the ",
+        "phrase \"خوادم أسمائك\", covered above, not this word."
+       ]
+      },
+      {
+       "line": "client.guide-cpanel.intro",
+       "fault": [
+        "\"File Manager\" is a label cPanel shows on screen, ",
+        "so the house rule requires « »."
+       ],
+       "fix": [
+        "تستخدم كثير من خطط الاستضافة المشتركة لوحة cPanel. ",
+        "وتزوّدك جهة الاستضافة بعنوان cPanel واسم المستخدم ",
+        "وكلمة المرور. ويمكنك الرفع بأداة «File Manager» أو ",
+        "ببروتوكول FTP."
+       ]
+      },
+      {
+       "line": "client.guide-cpanel.n1",
+       "fault": "\"File Manager\" is a screen label and needs « ».",
+       "fix": [
+        "لا تستطيع أداة «File Manager» رفع مجلد، بل ملفات ",
+        "فقط؛ لذلك ارفع ملف الضغط ثم استخرجه."
+       ]
+      },
+      {
+       "line": "client.guide-cpanel.n2",
+       "fault": "\"File Manager\" is a screen label and needs « ».",
+       "fix": [
+        "إذا لم تفعّل جهة الاستضافة FTP لحسابك فاستخدم «File ",
+        "Manager»."
+       ]
+      },
+      {
+       "line": "client.guide-cpanel.s7",
+       "fault": [
+        "Agreement error. The singular feminine \"تلك\" agrees ",
+        "only with \"كلمة المرور\", but it is meant to point ",
+        "back to both the user name and the password created ",
+        "in s6."
+       ],
+       "fix": [
+        "في برنامج FTP مثل FileZilla اتصل باسم المستخدم ",
+        "وكلمة المرور اللذين أنشأتهما، واسم المضيف الذي ",
+        "تزوّدك به جهة الاستضافة، وارفع ملفاتك إلى المجلد ",
+        "الجذري."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "Here \"مباشرة\" is an adverb meaning \"directly\" (the ",
+        "files sit directly in the root). That is standard ",
+        "modern usage. The tool's rule targets \"مباشرة\" used ",
+        "to mean \"intending\", which is not this sense."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "This is a false match. There is no comparative كاف ",
+        "in the line. The tool read the ك of the word \"كلمة\" ",
+        "(password) as the particle, and its suggested fix ",
+        "is the same text unchanged."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "The لا here negates; it is not a prohibition (\"File ",
+        "Manager cannot…\"). The present-tense verb is ",
+        "correctly indicative, so \"لا تستطيع\" is right, and ",
+        "\"لا تستطع\" would be wrong."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"المتصفح\" is the established Modern Standard Arabic ",
+        "term for a web browser. It is missing only from the ",
+        "tool's lexicon."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"خوادم\" is the standard plural of \"خادم\" (server) ",
+        "in computing Arabic, and \"خوادم أسماء النطاقات\" is ",
+        "common usage. It is missing only from the tool's ",
+        "lexicon."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:34:29.680Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "1b106cf7c86a033d83f00971540cf713717e6c637505e5f178fe",
+    "9446410cef5d"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.s5",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.s6",
+       "excerpt": "وعيّن كلمة",
+       "message": [
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"وعيّن كلمة\", \"وعيّن ",
+        "كلمتة\", \"وعيّن لمة\", \"وعيّن لمتة\"\n        \"وعيّن ",
+        "بصفة لمة\"\n\n      "
+       ],
+       "fix": "وعيّن كلمة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.s7",
+       "excerpt": "اللذين",
+       "message": [
+        "AR_SIMPLE_REPLACE: ف \"اللذين\" اسم موصول للمثنى، ",
+        "و\"الذين\" اسم موصول لجمع الذكور"
+       ],
+       "fix": "الذين",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-cpanel.n1",
+       "excerpt": "لا تستطيع",
+       "message": [
+        "grammar_0010_jazem_la_nahia: \nالفعل المضارع بعد \"لا ",
+        "الناهية\" يأتي مجزوما. أتقصد؟\n\n        \"لا تستطع\"\n\n  ",
+        "    "
+       ],
+       "fix": "لا تستطع",
+       "ref": "F4"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-cpanel.s8",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-cpanel.n3",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«مباشرة» here means \"directly, with no intermediate ",
+        "folder\", a correct and common MSA use. The ",
+        "checker's objection is only a prescriptive one."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«وعيّن كلمة مرور» is an ordinary imperative with ",
+        "its object. There is no \"as\" calque, and the ",
+        "checker's own suggestion is the same text."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«اللذين» is correct. It refers back to two items ",
+        "(اسم المستخدم وكلمة المرور), so the dual relative ",
+        "pronoun is right, and the masculine form is used ",
+        "when the genders are mixed."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«لا تستطيع» is a plain negative statement (\"the ",
+        "tool cannot\"), not a prohibition. The indicative is ",
+        "correct, so the jussive «لا تستطعْ» would be wrong ",
+        "here."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«المتصفح» (the browser) is standard modern MSA. The ",
+        "lexicon simply lacks it."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "«خوادم» is the correct plural of «خادم», and «خوادم ",
+        "أسماء النطاقات» is the standard term for name ",
+        "servers. The lexicon simply lacks it."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:35:17.714Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-cpanel.s5",
+       "fault": [
+        "F1 was neither cleared nor put right: ",
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا"
+      },
+      {
+       "line": "client.guide-cpanel.s6",
+       "fault": [
+        "F2 was neither cleared nor put right: ",
+        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
+        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
+        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
+        "\"نحن المسلمين\".\n        \"وعيّن كلمة\", \"وعيّن ",
+        "كلمتة\", \"وعيّن لمة\", \"وعيّن لمتة\"\n        \"وعيّن ",
+        "بصفة لمة\"\n\n      "
+       ],
+       "fix": "وعيّن كلمة"
+      },
+      {
+       "line": "client.guide-cpanel.n1",
+       "fault": [
+        "F4 was neither cleared nor put right: ",
+        "grammar_0010_jazem_la_nahia: \nالفعل المضارع بعد \"لا ",
+        "الناهية\" يأتي مجزوما. أتقصد؟\n\n        \"لا تستطع\"\n\n  ",
+        "    "
+       ],
+       "fix": "لا تستطع"
+      },
+      {
+       "line": "client.guide-cpanel.s8",
+       "fault": [
+        "F5 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-cpanel.n3",
+       "fault": [
+        "F6 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F3",
+       "because": [
+        "\"اسم المستخدم\" and \"كلمة المرور\". The masculine ",
+        "dual is correct when the two nouns are of mixed ",
+        "gender. \"الذين\", the masculine plural, would be ",
+        "wrong here. CLEAR F4 [client.guide-cpanel.n1] \"لا\" ",
+        "here is \"لا النافية\", which states a fact (File ",
+        "Manager cannot upload a folder). It is not \"لا ",
+        "الناهية\", which forbids, so the indicative \"تستطيع\" ",
+        "is correct. \"لا تستطع\" would wrongly turn the note ",
+        "into a command. CLEAR F5 [client.guide-cpanel.s8] ",
+        "\"المتصفح\" is the established Modern Standard Arabic ",
+        "term for a web browser, used in the UAE ",
+        "government's technology terms. The checker simply ",
+        "lacks it in its lexicon. CLEAR F6 ",
+        "[client.guide-cpanel.n3] \"خوادم\" is the regular ",
+        "plural of \"خادم\" and the standard term for servers, ",
+        "as in \"خوادم أسماء النطاقات\" for name servers. The ",
+        "checker simply lacks it in its lexicon."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:36:07.560Z"
+    }
+   ]
+  }
+ ]
+}

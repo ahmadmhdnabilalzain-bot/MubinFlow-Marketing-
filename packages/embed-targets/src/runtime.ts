@@ -1,0 +1,99 @@
+// The runtime every target carries: plain JavaScript as text, so it
+// pastes into a page, a component or a code embed with nothing to
+// install. mfEmbed(box, scene, options) returns a function that stops
+// it. It draws live only with WebGL2 and no reduced-motion request;
+// otherwise it keeps a still frame or the CSS fallback. It builds the
+// canvas on first sight when lazyLoad is on, pauses off screen and in
+// a hidden tab, caps the frame rate and the pixel ratio, and cleans up.
+// box.dataset.mfMode says what it is doing: waiting, shader, still or
+// gradient; mfFrames counts the frames drawn.
+export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
+  var o = { scale: 1, dpi: 1.5, fps: 60, lazyLoad: true, production: true };
+  for (var k in opt) if (opt[k] != null) o[k] = opt[k];
+  var cv, gl, pr, raf = 0, vis = false, built = false, last = -1e9;
+  var n = 0, mx = .5, my = .5, io, stopped = false;
+  var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var set = function (m) { box.dataset.mfMode = m; };
+  var u = function (s) { return gl.getUniformLocation(pr, s); };
+  box.style.background = sc.fallback;
+  set("waiting");
+  function fail(why) {
+    if (!o.production) console.warn("mfEmbed: " + why);
+    if (cv) cv.remove();
+    cv = null; set("gradient");
+  }
+  function link() {
+    pr = gl.createProgram();
+    [[35633, "#version 300 es\\nin vec2 p;void main(){gl_Position="
+      + "vec4(p,0,1);}"], [35632, sc.fs]].forEach(function (s) {
+      var h = gl.createShader(s[0]);
+      gl.shaderSource(h, s[1]); gl.compileShader(h); gl.attachShader(pr, h);
+    });
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, 35714)) return fail("shader: "
+      + gl.getProgramInfoLog(pr));
+    gl.useProgram(pr);
+    gl.bindBuffer(34962, gl.createBuffer());
+    gl.bufferData(34962, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+      35044);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, 5126, false, 0, 0);
+    for (var s in sc.u) gl["uniform" + sc.u[s].length + "fv"](u(s), sc.u[s]);
+    return true;
+  }
+  function draw(t) {
+    var d = Math.min(o.dpi, devicePixelRatio || 1) * o.scale;
+    var w = Math.max(1, Math.round(box.clientWidth * d));
+    var h = Math.max(1, Math.round(box.clientHeight * d));
+    if (cv.width != w || cv.height != h) { cv.width = w; cv.height = h; }
+    gl.viewport(0, 0, w, h);
+    gl.uniform2f(u("u_res"), w, h); gl.uniform2f(u("u_m"), mx, my);
+    gl.uniform1f(u("u_t"), t * sc.speed / sc.loop * 6.2831853);
+    gl.drawArrays(5, 0, 4);
+    box.dataset.mfFrames = ++n;
+  }
+  function tick(now) {
+    raf = requestAnimationFrame(tick);
+    if (now - last < 1000 / o.fps - 2) return;
+    last = now; draw(now / 1000);
+  }
+  function sync() {
+    cancelAnimationFrame(raf); raf = 0;
+    if (cv && !rm && vis && !document.hidden && !stopped)
+      raf = requestAnimationFrame(tick);
+  }
+  function init() {
+    if (built) return;
+    built = true;
+    cv = document.createElement("canvas");
+    cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
+    gl = cv.getContext("webgl2");
+    if (!gl) return fail("no WebGL2");
+    if (!link()) return;
+    box.appendChild(cv);
+    if (rm) { draw(sc.still); set("still"); } else set("shader");
+  }
+  function look(e) {
+    vis = e[e.length - 1].isIntersecting;
+    if (vis) init();
+    sync();
+  }
+  function move(e) {
+    var r = box.getBoundingClientRect();
+    mx = (e.clientX - r.left) / r.width;
+    my = 1 - (e.clientY - r.top) / r.height;
+  }
+  box.addEventListener("pointermove", move);
+  document.addEventListener("visibilitychange", sync);
+  if (window.IntersectionObserver) {
+    io = new IntersectionObserver(look); io.observe(box);
+    if (!o.lazyLoad) init();
+  } else { vis = true; init(); sync(); }
+  return function () {
+    stopped = true; sync(); if (io) io.disconnect();
+    box.removeEventListener("pointermove", move);
+    document.removeEventListener("visibilitychange", sync);
+    if (cv) { cv.remove(); var x = gl.getExtension("WEBGL_lose_context");
+      if (x) x.loseContext(); }
+  };
+}`;

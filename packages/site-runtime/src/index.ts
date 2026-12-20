@@ -99,3 +99,7 @@ export * as webBShatter from "./web-b/shatter";
 export * as webBExplode from "./web-b/explode";
 // web-b portal
 export * as webBPortal from "./web-b/portal";
+// web-b strands
+export * as webBStrands from "./web-b/strands";
+// web-b ar
+export * as webBAr from "./web-b/ar";

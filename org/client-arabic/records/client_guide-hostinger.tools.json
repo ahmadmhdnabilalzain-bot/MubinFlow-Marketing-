@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:guide-hostinger",
  "textHash": [
-  "584b12189a2d71baf2d03a01d5f61a6551bb400a7bc4fcac1a2d",
-  "f7be4b264a1e"
+  "27ed296e2bb3dd1c693bd1b5ea06d5c73ad1c064053cc8ede346",
+  "bc22a3fda17c"
  ],
  "lines": [
   {
@@ -83,7 +83,7 @@
    "ar": [
     "لتوجيه اسم نطاق مسجَّل لدى Hostinger افتح الصفحة ",
     "«Domain portfolio»، واختر «Manage» بجانبه، ثم اختر ",
-    "`DNS / Nameservers`."
+    "«DNS / Nameservers»."
    ],
    "en": [
     "To point a domain name registered with Hostinger, ",
@@ -119,8 +119,8 @@
    "id": "client.guide-hostinger.n1",
    "ar": [
     "وللرفع ببرنامج FTP مثل FileZilla بدلًا من ذلك، ستجد ",
-    "اسم مضيف FTP واسم المستخدم وكلمة المرور ضمن `FTP ",
-    "Accounts` في القسم «Files»، ثم ارفع الملفات إلى ",
+    "اسم مضيف FTP واسم المستخدم وكلمة المرور ضمن «FTP ",
+    "Accounts» في القسم «Files»، ثم ارفع الملفات إلى ",
     "`public_html`."
    ],
    "en": [

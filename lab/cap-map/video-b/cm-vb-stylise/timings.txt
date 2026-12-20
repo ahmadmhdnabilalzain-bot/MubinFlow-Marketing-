@@ -1,0 +1,8 @@
+halftone-newsprint step=halftone frames=30 mean_ms=32.0 worst_ms=49.5 budget_ms=120 within
+halftone-colour-dots step=halftone frames=30 mean_ms=31.7 worst_ms=44.6 budget_ms=120 within
+dither-bayer-duotone step=dither frames=30 mean_ms=23.4 worst_ms=36.7 budget_ms=120 within
+dither-atkinson-colour step=dither frames=30 mean_ms=33.7 worst_ms=46.5 budget_ms=120 within
+posterise-five step=posterise frames=30 mean_ms=43.3 worst_ms=50.4 budget_ms=120 within
+posterise-tone-soft step=posterise frames=30 mean_ms=41.5 worst_ms=47.5 budget_ms=120 within
+ink-edge-line step=ink-edge frames=30 mean_ms=38.0 worst_ms=51.7 budget_ms=120 within
+ink-edge-cel step=ink-edge frames=30 mean_ms=37.1 worst_ms=40.5 budget_ms=120 within

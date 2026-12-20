@@ -1,0 +1,223 @@
+{
+ "desktop-en": {
+  "form": "full",
+  "state": "viewing",
+  "modes": [],
+  "defined": true,
+  "tag": true,
+  "attrs": {
+   "ar": null,
+   "ar-modes": null,
+   "ios-src": null,
+   "poster": "/sofa.svg",
+   "ar-scale": null,
+   "alt": "Three-seat sofa"
+  },
+  "loaded": true,
+  "canAr": false,
+  "btn": {
+   "shown": false,
+   "text": "View in your space",
+   "left": 0,
+   "right": 0
+  },
+  "note": "Drag to turn the model",
+  "host": {
+   "left": 20,
+   "right": 660
+  },
+  "floor": "hidden",
+  "pressed": []
+ },
+ "android-en": {
+  "form": "phone",
+  "state": "ar",
+  "modes": [
+   "scene-viewer"
+  ],
+  "defined": true,
+  "tag": true,
+  "attrs": {
+   "ar": "",
+   "ar-modes": "scene-viewer",
+   "ios-src": null,
+   "poster": "/sofa.svg",
+   "ar-scale": "fixed",
+   "alt": "Three-seat sofa"
+  },
+  "loaded": true,
+  "canAr": true,
+  "btn": {
+   "shown": true,
+   "text": "View in your space",
+   "left": 487.84375,
+   "right": 648
+  },
+  "note": "Drag to turn the model",
+  "host": {
+   "left": 20,
+   "right": 660
+  },
+  "floor": "hidden",
+  "pressed": []
+ },
+ "iphone-quicklook": {
+  "form": "phone",
+  "state": "ar",
+  "modes": [
+   "quick-look"
+  ],
+  "defined": true,
+  "tag": true,
+  "attrs": {
+   "ar": "",
+   "ar-modes": "quick-look",
+   "ios-src": "/sofa.usdz",
+   "poster": "/sofa.svg",
+   "ar-scale": "fixed",
+   "alt": "Three-seat sofa"
+  },
+  "loaded": true,
+  "canAr": true,
+  "btn": {
+   "shown": true,
+   "text": "View in your space",
+   "left": 487.84375,
+   "right": 648
+  },
+  "note": "Drag to turn the model",
+  "host": {
+   "left": 20,
+   "right": 660
+  },
+  "floor": "hidden",
+  "pressed": [
+   {
+    "rel": "ar",
+    "href": "http://127.0.0.1:38689/sofa.usdz#allowsContentScaling=0"
+   }
+  ]
+ },
+ "iphone-no-quicklook": {
+  "form": "phone",
+  "state": "viewing",
+  "modes": [],
+  "defined": true,
+  "tag": true,
+  "attrs": {
+   "ar": null,
+   "ar-modes": null,
+   "ios-src": null,
+   "poster": "/sofa.svg",
+   "ar-scale": null,
+   "alt": "Three-seat sofa"
+  },
+  "loaded": true,
+  "canAr": false,
+  "btn": {
+   "shown": false,
+   "text": "View in your space",
+   "left": 0,
+   "right": 0
+  },
+  "note": "Drag to turn the model",
+  "host": {
+   "left": 20,
+   "right": 660
+  },
+  "floor": "hidden",
+  "pressed": []
+ },
+ "android-ar": {
+  "form": "phone",
+  "state": "ar",
+  "modes": [
+   "scene-viewer"
+  ],
+  "defined": true,
+  "tag": true,
+  "attrs": {
+   "ar": "",
+   "ar-modes": "scene-viewer",
+   "ios-src": null,
+   "poster": "/sofa.svg",
+   "ar-scale": "fixed",
+   "alt": "كنبة بثلاثة مقاعد"
+  },
+  "loaded": true,
+  "canAr": true,
+  "btn": {
+   "shown": true,
+   "text": "اعرضه في مساحتك",
+   "left": 332,
+   "right": 477.71875
+  },
+  "note": "اسحب لتدوير النموذج",
+  "host": {
+   "left": 320,
+   "right": 960
+  },
+  "floor": "hidden",
+  "pressed": []
+ },
+ "still-desktop": {
+  "form": "still",
+  "state": "still",
+  "modes": [],
+  "defined": false,
+  "tag": false,
+  "attrs": {
+   "ar": null,
+   "ar-modes": null,
+   "ios-src": null,
+   "poster": null,
+   "ar-scale": null,
+   "alt": null
+  },
+  "loaded": false,
+  "canAr": null,
+  "btn": null,
+  "note": "",
+  "host": {
+   "left": 20,
+   "right": 660
+  },
+  "floor": "visible",
+  "pressed": [],
+  "fetched": [
+   "/",
+   "/main.js",
+   "/sofa.svg"
+  ]
+ },
+ "still-iphone": {
+  "href": "/sofa.usdz",
+  "kids": 1,
+  "kid": "IMG"
+ },
+ "viewer-missing": {
+  "form": "full",
+  "state": "failed",
+  "modes": [],
+  "defined": false,
+  "tag": false,
+  "attrs": {
+   "ar": null,
+   "ar-modes": null,
+   "ios-src": null,
+   "poster": null,
+   "ar-scale": null,
+   "alt": null
+  },
+  "loaded": false,
+  "canAr": null,
+  "btn": null,
+  "note": "The 3D view could not load",
+  "host": {
+   "left": 20,
+   "right": 660
+  },
+  "floor": "visible",
+  "pressed": []
+ }
+}

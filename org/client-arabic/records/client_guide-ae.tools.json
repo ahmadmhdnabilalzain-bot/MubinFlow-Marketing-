@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:guide-ae",
  "textHash": [
-  "416a7160d822e26b212b24be491bd913b451e69a4128a151b117",
-  "135971942302"
+  "6d8611c5ec5f43ddf8d510242f5daa59a7a31564f38e07d195d7",
+  "c4a7b5397c4b"
  ],
  "lines": [
   {
@@ -36,10 +36,10 @@
     "فتنشر الهيئة العامة لتنظيم قطاع الاتصالات والحكومة ",
     "الرقمية (TDRA) قائمة بالشركات المعتمدة في صفحات ",
     "`aeDA`. وتُظهر القائمة الإماراتية التي قرأناها (آخر ",
-    "تحديث 20/08/2025) du، Etisalat، BUZINESSWARE، Gate ",
-    "Hills، Host Arabia، AEserver، وفيها تبويبات أخرى ",
-    "لحماة العلامات التجارية والشركات الدولية. والقائمة ",
-    "ليست توصية."
+    "تحديث 20/08/2025) du، وEtisalat، وBUZINESSWARE، ",
+    "وGate Hills، وHost Arabia، وAEserver، وفيها تبويبات ",
+    "أخرى لحماة العلامات التجارية والشركات الدولية. ",
+    "والقائمة ليست توصية."
    ],
    "en": [
     "Find your registrar. If you have none yet, the TDRA ",
@@ -67,7 +67,7 @@
    "ar": [
     "افتح اسم نطاقك `.ae` وابحث عن موضع تعديل سجلات DNS ",
     "الخاصة به. ويتوقف ذلك على الجهة التي تشير إليها ",
-    "خوادم الأسماء: أداة `DNS Management` لدى شركة ",
+    "خوادم الأسماء: أداة «DNS Management» لدى شركة ",
     "التسجيل، أو «Zone Editor» في cPanel لدى جهة ",
     "الاستضافة، أو مزوّد آخر مثل Cloudflare."
    ],
@@ -120,7 +120,7 @@
    "ar": [
     "قد يؤدي تعديل سجل `A` أو `MX` الخاطئ أو حذفه إلى ",
     "توقف موقعك أو بريدك الإلكتروني. وإن لم تكن متأكدًا ",
-    "فاطلب من دعم شركة التسجيل أن تضيف السجلات نيابةً ",
+    "فاطلب من دعم شركة التسجيل أن يضيف السجلات نيابةً ",
     "عنك."
    ],
    "en": [
@@ -134,7 +134,7 @@
    "id": "client.guide-ae.n2",
    "ar": [
     "لكل شركة تسجيل شاشاتها الخاصة. فإن لم تكن شركتك ",
-    "مذكورة هنا فابحث عن `DNS` أو `DNS Management` أو ",
+    "مذكورة هنا فابحث عن «DNS» أو «DNS Management» أو ",
     "«Zone Editor» في إعدادات اسم النطاق."
    ],
    "en": [
@@ -156,7 +156,7 @@
    "tool": "languagetool",
    "version": "LanguageTool 6.6",
    "ran": true,
-   "findings": 6
+   "findings": 11
   },
   {
    "tool": "camel",
@@ -185,6 +185,41 @@
    "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
    "fix": "النطافات",
    "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-ae.s1",
+   "excerpt": "وEtisalat",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "clearedBecause": "a Latin name or loan word, not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-ae.s1",
+   "excerpt": "وBUZINESSWARE",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "clearedBecause": "a Latin name or loan word, not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-ae.s1",
+   "excerpt": "وGate",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "clearedBecause": "a Latin name or loan word, not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-ae.s1",
+   "excerpt": "وHost",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "clearedBecause": "a Latin name or loan word, not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-ae.s1",
+   "excerpt": "وAEserver",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "clearedBecause": "a Latin name or loan word, not in the dictionary"
   },
   {
    "tool": "languagetool",

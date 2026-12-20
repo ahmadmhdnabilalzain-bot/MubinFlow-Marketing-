@@ -1,0 +1,46 @@
+cm-b-strands: strand (hair, fur, grass) field on a surface, verlet chains
+under wind and pointer (closes L17)
+Run: 20 December 2026, headless Chromium (software GL), real three.js
+through our own mountStrands. Our own method; no rival code was read or
+used. No model step, no fal call: spend USD 0.00 (no spend lines to file).
+
+Code: packages/site-runtime/src/web-b/strands/{index,verlet,render}.ts
+(one export line added at the end of src/index.ts).
+Tests: tests/web-b-strands.test.ts (15, node), tests/web-b-strands.
+browser.test.ts (7, Chromium; page script tests/web-b-strands-entry.ts).
+Proof script: scripts/proof-web-b-strands.ts.
+Outputs: lab/cap-map/web-b/cm-b-strands/ (numbers.json and six pictures:
+field-0-rest, field-1-pointer-mid, field-2-pointer-after, plane, phone,
+still).
+
+Before: the node test file fails on the base (module ../src/web-b/strands
+not found, 0 tests ran). After: 15 of 15 and 7 of 7 pass; whole package
+34 files pass, 383 tests pass (2 skipped, as on the base); tsc --noEmit
+passes (both configs); check-lines and pool ingest-check pass.
+
+1. Length: 60 strands of 8 points, 400 steps under wind and a sweeping
+   pointer: largest link error under 1 per cent (test); with relaxation
+   switched off the same run stretches past 5 per cent, so the measure
+   is real. In Chromium, 3000 strands of 10 points: largest link error
+   2.0e-6 of a link. Roots never move; no point sinks into the surface.
+2. Forces: wind leans the tips the way it blows (mean +0.05 units or
+   more); the pointer pushes tips away inside its radius and leaves those
+   beyond it alone; strands spring back after it leaves; the gust is a
+   pure function of time and place.
+3. Cap per tier: asking for a million strands gives 3000 on a desktop and
+   800 on a phone; points 10 and 6; never fewer than one strand of two
+   points. Browser: phone form mounts 800 strands of 6 points against
+   3000 of 10.
+4. Live mount (desktop form, dome), a real mouse drag: 117 frames drawn;
+   mean tip position moved 0.0605 -> 0.0454; the pictures before, mid-
+   drag and after differ (PNG sizes 346563 and 337314 bytes mid and after).
+5. Reduced motion: form still, frames 1 at both 300 ms and 600 ms (the
+   wind settles for 150 steps, one frame is drawn, no loop, no handler).
+6. Floors: no WebGL or a data saver gives no plan, no handle and no
+   canvas (the page keeps its poster); dispose removes the canvas.
+
+Rows closed: L17 (named for the lead to close; no row file edited).
+Left open: strands are ribbons on a plain skin, one colour ramp each, no
+per-strand curl or clumping, no collision between strands; the surface is
+a dome or a flat patch (a loaded mesh needs its roots sampled by the
+caller); lines are on the CPU, a GPU version would lift the strand cap.
