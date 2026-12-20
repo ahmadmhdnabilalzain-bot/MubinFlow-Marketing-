@@ -24,7 +24,7 @@ const rig = () => {
   fs.mkdirSync(dir, { recursive: true });
   writeCap(dir, 1);
   return { r, dir, as: (fn) => withUsage({ job: 'INT-test', step: 's',
-    role: 'x', root: r }, fn) };
+    role: 'copywriter', root: r }, fn) };
 };
 const claude = { provider: 'anthropic', model: 'claude-opus-5-5',
   estimateUsd: 5 };
