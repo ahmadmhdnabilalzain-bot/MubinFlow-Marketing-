@@ -1,31 +1,44 @@
 # Handover
 
-## State (lead, 20 December 2026, 07:35 UTC)
+## State (lead, 20 December 2026, 08:17 UTC)
 
 - Integration branch `claude/keen-hawking-l3f8cw`; draft PR to main.
-  Owner rules this session: 4tb to 4tt in `LEDGER.md`, each mapped
+  Owner rules this session: 4tb to 4ub in `LEDGER.md`, each mapped
   in `org/ledger-map/` with a debt row naming its unit.
-- Visual making is paused (4tr) and judging is held (4ts, 4sm):
-  every unit is bugs, wiring and enforcement. Workers who made
-  pictures during the pause were stopped; that work is not accepted.
-- Knowledge (4tt, W-POOL): one pool over every pack and standard,
-  rules given whole by kind of work so makers and the creative
-  director share one set. W-K5 widens the creative director's packs
-  and gives makers its review bar. W-R builds the rules register
-  over the whole repository (every never/must/ban line).
-- Merged this hour: seat caps follow `org/claude-uncapped.json` (4nd)
-  with an opt-in run budget; owner decision desk `/decide/support`;
-  only a verified payment event marks paid; SEO lab vitals and answer
-  blocks; campaign scheduling; element-library enforcement (made-by
-  path, ground contact, primitive check); app at 0 ui-ban breaches.
-- Waiting to merge (conflicts sent back): W-N3 logo bans, W-K5,
-  W-I5 brief v8. Owner signs v8 at `/sign/orders/mubinflow-ae-site`;
-  nobody types his word. Open owner decision: a private preview host
-  so he can sign; Stripe live, email, VAPID, phone tool, prices.
-- Tools suite: 27 failures, each assigned (1a card list W-N; 4aw 4dd
-  4ic W-P4; 4fq W-G; 4me W-M2; Gemini scans, 4qt, real data W-H10;
-  flow-map, router index W-Xc; logo files W-N). ui-bans: 22 new in
-  lab/app-directions, W-Xa.
+- Visual making is paused (4tr) and judging is held (4ts, 4sm, 4ua):
+  every unit is bugs, wiring and enforcement. The pre-make gate
+  (`org/pre-make.json`) refuses picture work in code; no env var
+  opens it (tests open it in code only).
+- Knowledge pool (4tt to 4tz, W-POOL, `docs/briefs/w-pool.md`): built
+  on `claude/w-pool` (six services, six segments, copies with source
+  sha, door requires a service, pool record on every call). Not yet
+  merged: copies move out of git (built locally), the judges' rubric
+  moves to review-bar, and cost per call is measured cold and warm.
+  Three read-only audit workers (W-AUD-1/2/3) look for rule
+  conflicts, duplicates, stale rules and gaps per service; the lead
+  confirms to the owner only after that audit and the checks.
+- Workers (4ub, about 28): W-UB-A/B lab ui-bans fix-down, W-LOGO-M
+  logo order machine, W-RIVAL rival re-read, W-CARD2 digital card and
+  signature gates, plus the running units.
+- Generation loop (4ty, W-LOOP, `docs/briefs/w-loop.md`): pool,
+  Sonnet draft, Opus review, adjust, final. Review step held (4ua)
+  until all pending units are built and zero bugs is confirmed.
+- W-R builds the rules register over the whole repository.
+- On keen as code, units still open: W-N logo U6 (17d2208f2; its
+  two pictures made in the pause do not count), W-F notify and search
+  doors, W-S support, W-C pick and signed-in pages, W-H engine, W-K5
+  review bar, W-T7 pre-make gate with brief checklist, W-Xa lab
+  ui-bans fixes.
+- Waiting: W-I5 brief v8 (Arabic brief on the card, queued for the
+  held Arabic gate), W-D2, W-M2 re-merges. Owner signs v8 at
+  `/sign/orders/mubinflow-ae-site`; nobody types his word. Open
+  owner decisions: private preview host; Stripe live, email, VAPID,
+  phone tool, prices.
+- Tools suite (with tsx loader): 20 failures, each assigned (W-Xa:
+  scanner self-flags, PDFs, brief attachments, lab ui-bans,
+  test:tools gets `--import tsx`; W-M2 Arabic and queued list; W-Xc
+  flow-map and router; W-P4 4ic and gen:check; W-G rubric 4fq; W-I
+  apps/web seat word and 4qt).
 
 ## Approvals by seat (4rd; 20 December 2026, worker `claude/w-p-approvals`)
 

@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { premake } from './pre-make.mjs';
 
 export const ENDPOINT = 'google/nano-banana-3';
 // A prompt is English and a picture holds no text of any language.
@@ -83,6 +84,13 @@ async function render({ prompt, ratio, job, dir }) {
  * { ok: false, why } (also while the review is held, 4ts). */
 export async function makePicture({ prompt, ratio = '4:5', job, dir,
   ...d }) {
+  // the pre-make gate (4tp, 4tr) is asked first: while visual making is
+  // paused no call is made, not even the Sonnet draft
+  const refused = premake({ kind: 'pictures', madeBy: 'gateway',
+    inputs: [], prompt }, d.premake ? { config: d.premake } : {});
+  if (refused.length) return { ok: false, rule: refused[0].rule,
+    why: `picture making is refused (${refused[0].rule}): `
+      + `${refused[0].why}; a labelled stand-in is used` };
   try {
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');

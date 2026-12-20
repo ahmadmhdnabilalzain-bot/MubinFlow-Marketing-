@@ -1,0 +1,3 @@
+# One real small call through the seat: a 72,224-byte system prompt (over the argument limit, so it goes in a file) to Haiku 5.5, cap USD 0.05
+# Command: NODE_USE_ENV_PROXY=1 MF_JOBS_ROOT=<scratch>/jobs node proof.mjs (claudeAsk inside withUsage, role web-developer)
+answer: "ok", model claude-haiku-5-5, cost USD 0.0158, 1 usage line (usage.jsonl)

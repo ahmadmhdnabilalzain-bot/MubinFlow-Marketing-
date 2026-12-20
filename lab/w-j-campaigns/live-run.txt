@@ -42,7 +42,7 @@ Messages queued for the client:
    [schedule/o1/campaign-warn/c1]
       EN: Your campaign has used AED 170 of the AED 200 you approved. It stops at the full amount.
       AR: استهلكت حملتكم 170 درهماً من أصل 200 درهماً وافقتم عليها. ستتوقف عند المبلغ كاملاً.
-   [schedule/o1/link]
+   [schedule/o1/link/instagram]
       EN: To start, link your own accounts with one tap each: https://link.example/instagram. We only ask for the right to post.
       AR: للبدء، اربطوا حساباتكم الخاصة بنقرة واحدة لكل حساب: https://link.example/instagram. نطلب فقط صلاحية النشر.
    [schedule/o1/posted/post-2]

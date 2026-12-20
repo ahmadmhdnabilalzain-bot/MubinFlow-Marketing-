@@ -5,6 +5,7 @@
 import { redirect } from "next/navigation";
 import { withoutBase } from "../../../lib/base-path";
 import { runChat } from "../../../server/chat";
+import { actOn } from "../../../server/social-view";
 import { threadSay } from "../../../server/data/mine-thread";
 import { requireClientPerson } from "../../../server/seat";
 
@@ -86,3 +87,21 @@ export async function sendThread(f: FormData) {
   back(r.ok ? { ok: true } : { ok: false, code: r.code,
     message: r.message }, f);
 }
+
+/** The client approves a post of a content order, or asks its change. */
+async function onPiece(f: FormData, a: Parameters<typeof actOn>[4]) {
+  const seat = await requireClientPerson();
+  const order = text(f, "order"), piece = text(f, "piece");
+  const r = await actOn(seat, seat.client, order, piece, a);
+  const u = new URL("/client/chat", "http://x");
+  if (r.ok) u.searchParams.set("r", "ok"); else {
+    u.searchParams.set("e", r.code);
+  }
+  u.searchParams.set("piece", `${order}/${piece}`);
+  redirect(withoutBase(u.pathname) + u.search);
+}
+
+export const approvePiece = async (f: FormData) =>
+  onPiece(f, { kind: "approve" });
+export const commentPiece = async (f: FormData) =>
+  onPiece(f, { kind: "comment", text: text(f, "text") });

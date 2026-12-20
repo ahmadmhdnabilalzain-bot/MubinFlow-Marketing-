@@ -44,7 +44,8 @@ export interface SchedulePorts {
   approveBySilence(client: string, order: string, piece: string, at: string):
   Promise<ScheduleApproval>;
   zernio: ReturnType<typeof createZernio>;
-  connectUrl(client: string, platform: string): Promise<string>;
+  connectUrl(client: string, order: string, platform: string):
+  Promise<string>;
   enqueue(u: NewUnit): Promise<void>;
   /** One boost of a post that went out; `posted` are Zernio's post ids. */
   proposeCampaign(client: string, order: string, linked: LinkedAccount[],
@@ -63,6 +64,8 @@ export type ScheduleState = { step: Step; since: string;
     Planned>; approvals: Record<string, ScheduleApproval>;
   sent: Record<string, { postId?: string; at: string }>;
   failures: Record<string, number>; held: Record<string, string[]>;
+  /** Times a post was sent back to the queue after a refusal. */
+  attempts: Record<string, number>; asked: string[];
   reminded: string[]; campaign?: { plan: CampaignPlan; id?: string;
     warned?: boolean; stopped?: boolean }; reports: string[] };
 
@@ -71,6 +74,7 @@ const COLL = "schedule-order";
 const MAX_TRIES = 3;
 const fresh = (at: string): ScheduleState => ({ step: "link", since: at,
   linked: [], planned: {}, approvals: {}, sent: {}, failures: {}, held: {},
+  attempts: {}, asked: [],
   reminded: [], reports: [] });
 
 type Run = { e: JobEnv; p: SchedulePorts; client: string; order: string;
@@ -97,9 +101,13 @@ async function link(r: Run): Promise<"next" | "wait"> {
         r.cfg.periodDays) });
     return "next";
   }
-  const links = await Promise.all(missing.map((m) =>
-    r.p.connectUrl(r.client, m)));
-  await tell(r, "link", say.linkAccounts(links));
+  const fresh = missing.filter((m) => !r.s.asked.includes(m));
+  if (fresh.length > 0) {
+    const links = await Promise.all(fresh.map((m) =>
+      r.p.connectUrl(r.client, r.order, m)));
+    r.s.asked.push(...fresh);
+    await tell(r, `link/${fresh.join("-")}`, say.linkAccounts(links));
+  }
   return "wait";
 }
 
@@ -192,7 +200,8 @@ async function post(r: Run): Promise<"next" | "wait"> {
     const pl = r.s.planned[piece.id]!;
     await r.p.enqueue(postUnitOf(r.client, { piece: piece.id, platform:
       piece.platform, accountId: pl.accountId, publishAt: pl.publishAt,
-    fingerprint: piece.fingerprint, caption: piece.caption },
+    fingerprint: piece.fingerprint, caption: piece.caption,
+    order: r.order, attempt: r.s.attempts[piece.id] ?? 0 },
     Date.parse(r.at)));
     r.s.sent[piece.id] = { at: r.at };
   }
@@ -229,7 +238,7 @@ async function campaign(r: Run): Promise<"next" | "wait"> {
   const a = await r.p.campaignApproval(r.client, r.order, plan.id);
   if (!a) return "wait";
   const m = await r.p.maySpend(r.client, r.order, "campaign");
-  if (!m.ok) throw new Error(m.reason);
+  if (!m.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
   r.s.campaign.id = await r.p.zernio.startCampaign(plan, a, r.s.linked,
     r.cfg.agencyAccountIds);
   return "next";
@@ -275,6 +284,31 @@ async function report(r: Run): Promise<void> {
       reachChange: d }));
 }
 
+const POSTS = "schedule-post";
+export type PostResult = { state: "posted" | "failed"; at: string;
+  postId?: string; reasons?: string[] };
+const postKey = (r: { client: string; order: string }, piece: string) =>
+  `${r.client}/${r.order}/${piece}`;
+
+/** What the queue's post handler found, taken into the order's state.
+ * The handler writes only its own record, never the order's, so a tick
+ * and a send cannot overwrite each other. */
+async function syncPosts(r: Run): Promise<void> {
+  for (const [id, sent] of Object.entries(r.s.sent)) {
+    if (sent.postId) continue;
+    const got = await r.e.records.get<PostResult>(POSTS, postKey(r, id));
+    if (!got) continue;
+    if (got.state === "posted") sent.postId = got.postId ?? id;
+    else {
+      delete r.s.sent[id];
+      r.s.attempts[id] = (r.s.attempts[id] ?? 0) + 1;
+      r.s.held[id] = got.reasons ?? ["refused"];
+      await tell(r, `held/${id}/${r.s.attempts[id]}`, say.held(id,
+        "it did not pass our checks"));
+    }
+  }
+}
+
 const STEPS: [Step, (r: Run) => Promise<"next" | "wait">][] = [
   ["link", link], ["calendar", calendar], ["approve", approve],
   ["post", post], ["campaign", campaign], ["monitor", monitor]];
@@ -289,6 +323,7 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
   const job = `schedule-order:${order}`;
   let waiting: Step | "" = "";
   try {
+    await syncPosts(r);
     for (const [name, fn] of STEPS) {
       s.step = name;
       if (await fn(r) === "wait") {
@@ -331,36 +366,38 @@ export const scheduleJobs = async (e: JobEnv, _row: unknown,
     ? scheduleOrderJobs(e, e.ports.scheduleOrders, client, at) : [];
 
 /** What a queue worker does with one post unit: the gate again, now,
- * on the record as it stands; then one send to the client's own
- * account. A busy answer is thrown, so the queue tries again later. */
+ * on the order as it stands; then one send to the client's own account.
+ * It writes only the post's own record. A busy answer is thrown, so the
+ * queue tries again later; a refusal is recorded and thrown. */
 export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   client: string, order: string, body: PostPayload, at: string):
-  Promise<"posted" | "partial" | "refused"> {
+  Promise<"posted"> {
+  const put = (v: PostResult) => e.records.put(POSTS, postKey(
+    { client, order }, body.piece), v);
+  const refuse = async (reasons: string[]): Promise<never> => {
+    await put({ state: "failed", at, reasons });
+    throw new Error(`post refused: ${reasons.join(", ")}`);
+  };
   const cfg = await p.config(client, order);
-  const key = `${client}/${order}`;
-  const s = await e.records.get<ScheduleState>(COLL, key);
+  const s = await e.records.get<ScheduleState>(COLL, `${client}/${order}`);
   const x = (await p.content(client, order)).find((c) => c.id === body.piece);
   if (!s || !x || !s.planned[body.piece] || !s.approvals[body.piece]) {
-    throw new Error(`post refused: ${body.piece} is not approved here`);
+    return refuse(["not-approved"]);
   }
-  const r: Run = { e, p, client, order, at, cfg, s };
-  const sent = { ...s, sent: Object.fromEntries(Object.entries(s.sent)
-    .filter(([id]) => id !== body.piece)) };
-  const gate = marketingSchedulePrepublish([gateOf({ ...r, s: sent }, x)],
-    gateCtx({ ...r, s: sent }))[0]!;
-  if (!gate.clear) throw new Error(`post refused: ${gate.findings
-    .map((f) => f.code).join(", ")}`);
+  const r: Run = { e, p, client, order, at, cfg, s: { ...s, sent: {} } };
+  const gate = marketingSchedulePrepublish([gateOf(r, x)],
+    gateCtx({ ...r, s: { ...s, sent: Object.fromEntries(Object.entries(
+      s.sent).filter(([id]) => id !== body.piece)) } }))[0]!;
+  if (!gate.clear) return refuse(gate.findings.map((f) => f.code));
   const got = await p.zernio.post({ content: x.caption, idempotencyKey:
     `${client}:${body.piece}:${body.accountId}`, platforms: [{ platform:
       zernioPlatform(body.platform), accountId: body.accountId }],
   scheduledFor: s.planned[body.piece]!.publishAt });
   if (got.outcome === "retry") throw new Error("busy: try again");
-  if (got.outcome === "posted") {
-    const id = (got.body as { id?: string } | null)?.id;
-    s.sent[body.piece] = { at, ...(id ? { postId: id } : {}) };
-    await e.records.put(COLL, key, s);
-    await tell(r, `posted/${body.piece}`, say.posted(body.piece,
-      gulf(s.planned[body.piece]!.publishAt)));
-  }
-  return got.outcome;
+  if (got.outcome !== "posted") return refuse([`zernio-${got.outcome}`]);
+  const id = (got.body as { id?: string } | null)?.id;
+  await put({ state: "posted", at, ...(id ? { postId: id } : {}) });
+  await tell(r, `posted/${body.piece}`, say.posted(body.piece,
+    gulf(s.planned[body.piece]!.publishAt)));
+  return "posted";
 }

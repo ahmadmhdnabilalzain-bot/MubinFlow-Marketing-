@@ -3,9 +3,9 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 51 open, 55 proven.
+All journeys: 43 open, 63 proven.
 
-## Website (website): 8 open, 11 proven
+## Website (website): 7 open, 12 proven
 
 - **WEB-01** sign-up: proven, unit w-order-pay
   - code: packages/signup/src/flow.ts:createFlow
@@ -72,11 +72,13 @@ All journeys: 51 open, 55 proven.
   - test: packages/worker-service/tests/silence.test.ts:silence never
     approves a website delivery
   - live: docs/verification/w-z-journeys.txt
-- **WEB-12** two revision rounds, fact edits free: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:ROUNDS_INCLUDED
-  - test: tools/site-rounds.test.mjs:
-  - gap: no journey step drives a revision round on a website order end to
-    end; the rule is unit-tested only
+- **WEB-12** two revision rounds, fact edits free: proven, unit W-Z4
+  - code:
+    packages/marketing/src/marketing/services/job-adjust.ts:marketingAdjustmen
+    tRefusal
+  - test: tests/journeys/website-rounds.test.ts:round 1: asked, said back,
+    confirmed, made, reviewed, back to the client
+  - live: docs/verification/w-z-journeys.txt
 - **WEB-13** delivery, the zip with guides: proven, unit w-wire-delivery
   - code:
     packages/marketing/src/marketing/services/zip-deliver.ts:marketingDeliverZ
@@ -228,7 +230,7 @@ All journeys: 51 open, 55 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Social media content (social-content): 9 open, 8 proven
+## Social media content (social-content): 8 open, 9 proven
 
 - **SOC-01** sign-up: proven, unit W-Z3
   - code:
@@ -280,15 +282,11 @@ All journeys: 51 open, 55 proven.
     reasons, then approves
   - gap: held (4sm): the senior seat's judgement is a model call, stood in
     by a rule in the journey
-- **SOC-10** previews by email at once: open, unit W-F2
+- **SOC-10** previews by email at once: proven, unit W-D2
   - code: packages/worker-service/src/social-order.ts:previewOf
-  - test: packages/worker-service/tests/silence.test.ts:4ry: one piece: mail
-    at once, reminder at 24 h, approval after 48
-  - gap: BUG: the preview and delivery mails link to /client/messages and
-    /client/messages?piece=..., which are no page of the app (messages has
-    only a download route; the piece page is /client/piece/[id] and reads
-    store posts, not the order's pieces), so a client cannot open a preview to
-    approve or comment; journey SOC-10 fails on it
+  - test: tests/journeys/social-content.test.ts:every link of a preview and
+    of the delivery is a route of the app
+  - live: docs/verification/w-z-journeys.txt
 - **SOC-11** 48 h reminder and auto-approval: open, unit W-F2
   - code: packages/worker-service/src/social-order-rules.ts:silenceApproves
   - test: packages/worker-service/tests/silence.test.ts:4ry: one piece: mail
@@ -306,9 +304,9 @@ All journeys: 51 open, 55 proven.
 - **SOC-13** delivery and the zip with guides: open, unit W-F2
   - code: apps/web/src/server/content-zip.ts:contentZip
   - test: apps/web/tests/content-zip.test.ts:
-  - gap: the zip is made with its guide, but the delivery mail links to
-    /client/messages, which is no page of the app, and nothing hands the kept
-    zip to the client; the same link bug as SOC-10
+  - gap: the zip and its guide are made, and the delivery link now opens a
+    route of the app; nothing yet shows that the route serves the social
+    order's kept zip (it is the website job's download route)
 - **SOC-14** after-sale and support: proven, unit w-s-support
   - code:
     packages/marketing/src/marketing/services/support-answer.ts:marketingAnswe
@@ -335,7 +333,7 @@ All journeys: 51 open, 55 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## SEO, GEO and related services (seo-geo): 8 open, 10 proven
+## SEO, GEO and related services (seo-geo): 3 open, 15 proven
 
 - **SEO-01** sign-up: proven, unit W-Z3
   - code:
@@ -370,12 +368,11 @@ All journeys: 51 open, 55 proven.
   - test: packages/worker-service/tests/search-order.test.ts:runs from
     payment to the hand-over with no one else
   - live: docs/verification/w-z-journeys.txt
-- **SEO-07** order machine runs in production: open, unit W-F2
-  - code: packages/worker-service/src/jobs-table.ts:JOBS
-  - test: packages/worker-service/tests/search-order.test.ts:
-  - gap: the search order machine is pure: it has no entry in the jobs table
-    and no production port, so no clock takes an order forward who writes the
-    audit findings (site read, AI-answer checks) for a paid order is not wired
+- **SEO-07** order machine runs in production: proven, unit W-F2
+  - code: packages/worker-service/src/search-order.ts:tick
+  - test: tests/journeys/seo-geo.test.ts:runs from sign-up to the hand-over
+    pack
+  - live: docs/verification/w-z-journeys.txt
 - **SEO-08** making: audit, change set, hand-over pack: proven, unit w-seo-beat
   - code: packages/worker-service/src/search-set.ts:packFiles
   - test: packages/worker-service/tests/search-set.test.ts:
@@ -386,32 +383,23 @@ All journeys: 51 open, 55 proven.
     payment to the hand-over with no one else
   - gap: held (4sm): the approving seat is a stand-in port in the journey;
     the seat and escalation are checked, the model call is not run
-- **SEO-10** previews by email: open, unit w-seo-beat
-  - code: packages/worker-service/src/client-messages.ts:queueClientMessage
-  - test: packages/signup/tests/parts.test.ts:finishes only with the proof
-    that proved the address
-  - gap: no step mails the change set or the audit to the client with a
-    preview link; the pack is stored at hand-over only (4ry asks for a preview
-    mail of every content piece)
-- **SEO-11** 48 h reminder and auto-approval: open, unit w-seo-beat
-  - code: packages/worker-service/src/search-order.ts:approve
-  - test: packages/signup/tests/parts.test.ts:finishes only with the proof
-    that proved the address
-  - gap: no client approval step exists: the senior seat approves, the
-    client is never asked, so no reminder or silence rule applies; confirm
-    with the owner if the client should approve (4ry)
-- **SEO-12** one free revision: open, unit w-seo-beat
-  - code: packages/worker-service/src/search-order.ts:approve
-  - test: packages/signup/tests/parts.test.ts:finishes only with the proof
-    that proved the address
-  - gap: no client revision step exists for a change set
-- **SEO-13** delivery and the zip with guides: open, unit w-seo-beat
-  - code: packages/worker-service/src/search-set.ts:packFiles
-  - test: packages/worker-service/tests/search-order.test.ts:runs from
-    payment to the hand-over with no one else
-  - gap: the pack (change set, guide, summary) is made in EN and AR but is
-    stored by a port only; no step puts it in front of the client or zips it
-    with the registrar and host guides (4rx)
+- **SEO-10** previews by email: proven, unit W-G5
+  - code: packages/worker-service/src/search-client.ts:show
+  - test: tests/journeys/seo-geo.test.ts:SEO-10: a preview link is mailed
+  - live: docs/verification/w-g5-seo-client-steps.txt
+- **SEO-11** 48 h reminder and auto-approval: proven, unit W-G5
+  - code: packages/worker-service/src/search-client.ts:watchSilence
+  - test: tests/journeys/seo-geo.test.ts:SEO-11: one reminder at 24 h
+  - live: docs/verification/w-g5-seo-client-steps.txt
+- **SEO-12** one free revision: proven, unit W-G5
+  - code: packages/worker-service/src/search-client.ts:clientComment
+  - test: tests/journeys/seo-geo.test.ts:SEO-12: one free revision
+  - live: docs/verification/w-g5-seo-client-steps.txt
+- **SEO-13** delivery and the zip with guides: proven, unit W-G5
+  - code: packages/worker-service/src/search-client.ts:deliveryZip
+  - test: tests/journeys/seo-geo.test.ts:SEO-13: delivery is a zip with the
+    set-up guides
+  - live: docs/verification/w-g5-seo-client-steps.txt
 - **SEO-14** after-sale and support: proven, unit w-s-support
   - code:
     packages/marketing/src/marketing/services/support-answer.ts:marketingAnswe
@@ -588,7 +576,7 @@ All journeys: 51 open, 55 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## The owner's dashboard (dashboard): 1 open, 4 proven
+## The owner's dashboard (dashboard): 0 open, 5 proven
 
 - **DASH-01** owner sign-in only, never shown to clients: proven, unit
     w-owner-dashboard
@@ -612,13 +600,12 @@ All journeys: 51 open, 55 proven.
   - test: apps/web/tests/owner-export.test.ts:holds Arabic text, set right
     to left
   - live: docs/verification/w-z-journeys.txt
-- **DASH-05** the ledger map shows 4ra as missing: open, unit lead
+- **DASH-05** the ledger map grades 4ra enforced: proven, unit lead
     (org/ledger-map)
   - code: org/ledger-map/4lc-4mx.json:
-  - test: tools/ledger-map.test.mjs:
-  - gap: org/ledger-map/4lc-4mx.json grades 4ra "missing" although the
-    dashboard and its tests exist; out of scope here: the lead owns
-    org/ledger-*
+  - test: apps/web/tests/owner-readonly.test.ts:4ra: the owner dashboard
+    changes nothing
+  - live: docs/verification/w-z-journeys.txt
 
 ## mubinflow.ae (site): 1 open, 6 proven
 
@@ -667,19 +654,17 @@ All journeys: 51 open, 55 proven.
 
 - W-N2: 8
 - W-J2: 8
-- W-F2: 7
 - W-M2: 6
-- w-seo-beat: 5
+- W-F2: 5
 - w-senior-bar: 4
 - w-social-beat: 2
 - W-C6: 1
 - w-intake-chat: 1
 - w-website-flow: 1
-- w-site-mubinflow: 1
 - owner (4ro): 1
+- w-seo-beat: 1
 - w-card-redesign: 1
 - unowned: 1
 - w-s-support: 1
 - s-support (held 4sm): 1
-- lead (org/ledger-map): 1
 - mubinflow.ae site order (brief v7): 1

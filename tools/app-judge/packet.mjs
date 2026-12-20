@@ -3,6 +3,7 @@
 // seeded) order, with a rubric and a private key. It calls no model.
 import fs from 'node:fs';
 import path from 'node:path';
+import { judgeText } from '../lib/ui-bans.mjs';
 
 const IMG = /\.(png|jpe?g|webp)$/i;
 
@@ -66,6 +67,7 @@ export function buildPacket({ ours, leaders, out, seed = 1 }) {
     JSON.stringify({ pairs: list }, null, 1));
   fs.writeFileSync(path.join(out, 'key.private.json'),
     JSON.stringify({ seed, key }, null, 1));
-  fs.writeFileSync(path.join(out, 'rubric.md'), RUBRIC);
+  fs.writeFileSync(path.join(out, 'rubric.md'), RUBRIC + '\n## Banned '
+    + 'patterns\n\n' + judgeText(['visual', 'flow']) + '\n');
   return { pairs: list.length };
 }

@@ -12,27 +12,87 @@
     "since": "2026-12-20"
   },
   "visualKinds": [
-    "pictures", "video", "picture", "film", "logo", "website",
-    "website-concept", "concept-preview", "visual-flow", "app-direction",
-    "ui-elements", "shaders", "image-looks", "cursors", "logo-marks",
-    "icons", "mockups", "models-3d", "environments-3d", "svg-to-3d"
+    "pictures",
+    "video",
+    "picture",
+    "film",
+    "logo",
+    "website",
+    "website-concept",
+    "concept-preview",
+    "visual-flow",
+    "app-direction",
+    "ui-elements",
+    "shaders",
+    "image-looks",
+    "cursors",
+    "logo-marks",
+    "icons",
+    "mockups",
+    "models-3d",
+    "environments-3d",
+    "svg-to-3d"
   ],
   "bannedMadeBy": [
-    "code-drawn-3d", "procedural-shapes", "raw-fal", "raw-gemini",
-    "stock", "rival-capture"
+    "code-drawn-3d",
+    "procedural-shapes",
+    "raw-fal",
+    "raw-gemini",
+    "stock",
+    "rival-capture"
   ],
-  "bannedInputKinds": ["rival", "capture", "stock"],
+  "bannedInputKinds": [
+    "rival",
+    "capture",
+    "stock"
+  ],
   "approvedPaths": {
-    "models-3d": ["gateway-picture+image-to-3d+blender-clean"],
-    "environments-3d": ["gateway-picture+image-to-3d+blender-clean"],
-    "ui-elements": ["ui-library-code"],
-    "shaders": ["shader-library-glsl"],
-    "image-looks": ["image-effects-gateway"],
-    "cursors": ["cursor-library"],
-    "logo-marks": ["logo-library"],
-    "icons": ["icon-set"],
-    "mockups": ["mockup-studio-blender"],
-    "sounds": ["gateway-sound-model", "code-synthesis"],
-    "svg-to-3d": ["svg-to-3d-maker"]
-  }
+    "models-3d": [
+      "gateway-picture+image-to-3d+blender-clean"
+    ],
+    "environments-3d": [
+      "gateway-picture+image-to-3d+blender-clean"
+    ],
+    "ui-elements": [
+      "ui-library-code"
+    ],
+    "shaders": [
+      "shader-library-glsl"
+    ],
+    "image-looks": [
+      "image-effects-gateway"
+    ],
+    "cursors": [
+      "cursor-library"
+    ],
+    "logo-marks": [
+      "logo-library"
+    ],
+    "icons": [
+      "icon-set"
+    ],
+    "mockups": [
+      "mockup-studio-blender"
+    ],
+    "sounds": [
+      "gateway-sound-model",
+      "code-synthesis"
+    ],
+    "svg-to-3d": [
+      "svg-to-3d-maker"
+    ]
+  },
+  "seoKinds": [
+    "website",
+    "website-concept",
+    "concept-preview",
+    "seo",
+    "geo",
+    "seo-geo"
+  ],
+  "requiredGuidelines": [
+    "docs/standards/ui-bans.md",
+    "docs/standards/ui-bans-2.md",
+    "docs/standards/ui-bans-3.md"
+  ]
 }

@@ -67,7 +67,7 @@ export default async function Setup({ searchParams }: {
         <Link href={`/client/setup?step=${s}`}
           aria-current={s === step ? "step" : undefined}
           className={cn("flex min-h-11 flex-col items-center "
-            + "justify-center rounded-xl border text-[11px] font-medium",
+            + "justify-center rounded-xl border text-xs font-medium",
           s === step ? "border-accent bg-accent-wash text-accent"
             : v.steps[s] ? "border-accent/25 bg-card text-accent"
               : "border-line bg-card text-ink-2")}>

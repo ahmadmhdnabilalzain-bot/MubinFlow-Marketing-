@@ -2,6 +2,7 @@
 // 4kg): stands in for `claude` through `useSpawn`, in this process. It
 // answers by the loop's step, as the real command would, and keeps a
 // log of every call (model, step). No model is called, no money spent.
+import { readFileSync } from "node:fs";
 import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
 
@@ -37,7 +38,10 @@ export function fakeClaude(log) {
     p.stdin.on("end", () => {
       const alias = args[args.indexOf("--model") + 1];
       const model = FULL[alias];
-      const sys = args[args.indexOf("--system-prompt") + 1] ?? "";
+      const at = args.indexOf("--system-prompt");
+      const file = args.indexOf("--system-prompt-file");
+      const sys = file >= 0 ? readFileSync(args[file + 1], "utf8")
+        : args[at + 1] ?? "";
       const step = stepOf(sys);
       log.push({ model, step });
       const result = ANSWER[step](task);
