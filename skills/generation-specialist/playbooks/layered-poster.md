@@ -9,30 +9,17 @@ edited by part: move a headline, swap a language, change a badge.
 
 ## Route
 
-- Higgsfield lists `image_decompose` (modes `granular`, `standard`):
-  one picture into layers. Price and size limits: not found, so quote
-  first (2026-12-10, `docs/benchmarks/higgsfield/
-  image-tools-and-studios.md`).
-- Seedream 5.5 `layer_decomposition: true` on the maker route: one
-  input, 512 to 6,000 px, `max_images` 2 to 100, not with
-  `background`; one failed layer fails the request.
-  Whether Higgsfield exposes this field: not found. Do not promise
-  it.
-
-- Nano Banana 3 (read 2026-12-16): splits a flat picture into 3 to 6
-  full-canvas layers with the hidden background filled in, and gives a
-  layered SVG with live text from the API [S40203]. Through our
-  adapter today: neither (no layer field; `svg_layering` is refused
-  with any reference). Do not promise it; for a picture made from a
-  Blender scene see [Blender scene, then
-  render](blender-scene-then-render.md), step 5.
+- Nano Banana 3 has a layer function: it splits a flat picture into 3 to
+  6 full-canvas layers with the hidden background filled in, and a layered
+  SVG function with live text [S31]. For a picture made from a Blender
+  scene see [Blender scene, then render](blender-scene-then-render.md),
+  step 5.
+- Arabic and logos are never in the split: the renderer lays them
+  ([rule](../frameworks/arabic-in-images.md)).
 
 ## Choosing
 
-- Higgsfield `image_decompose`: a flat poster to edit by part; quote
-  first, price not found.
-- Seedream 5.5 layer decomposition on the maker route: only if the host
-  exposes it, which is not found; do not promise it.
+- Nano Banana 3 layers: a flat picture to edit by part.
 - Rebuild in layout from the supplied files: any poster with a logo,
   badge or Arabic text; the safest route.
 Near alternative: edit the flat file by hand; right for one small change
@@ -42,16 +29,13 @@ and nothing to translate.
 
 1. Rights check, before any file is opened: for every supplied
    photograph, badge, logo and font, ask who owns it and whether the
-   licence covers editing and AI processing. Write owner, licence
+   licence covers editing and processing by a model. Write owner, licence
    and date. A file with no answer is left out, and a client's
    word that it is "ours" is not a licence [judgment]. Done when
    each file has a row.
-2. Run the split on a copy. Keep the flat original untouched.
-3. Arabic text reading: `text_recognition` returns text, font match
-   and colour for regular text only. No tool in the pack is found
-   to read Arabic from a picture: write "not found" and have the machine Arabic
-   check and the reader panel read each line letter by letter. Retype
-   Arabic in layout in an Arabic font; never take the model's text.
+2. Run the layer split on a copy. Keep the flat original untouched.
+3. Arabic text: never take the model's text. Retype it in layout in an
+   Arabic font; it goes through the Arabic gate (`LEDGER.md` 4me).
 4. Photograph, badge and logo are never mirrored, redrawn or
    regenerated: put the supplied file back on its own layer. Only
    text is mirrored for a right-to-left version.

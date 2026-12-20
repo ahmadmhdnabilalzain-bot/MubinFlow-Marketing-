@@ -643,5 +643,99 @@
       "Your pack is ready: the change set, the guide and the set-up ",
       "steps for your domain and host, in English and Arabic."
     ]
+  },
+  "logo": {
+    "msg.concept": [
+      "Logo concept {n} is ready to look at. Open it to pick ",
+      "it, or tell us what you would change."
+    ],
+    "msg.card": [
+      "Business card draft {n} is ready to look at. Open it to ",
+      "approve it or tell us what to change."
+    ],
+    "msg.reminder": [
+      "Your logo kit is waiting for you. Open it to approve it ",
+      "or tell us what to change. If we hear nothing, we will treat it ",
+      "as approved at the {hours}-hour mark."
+    ],
+    "msg.silence": [
+      "We heard nothing for {hours} hours, so we have treated your ",
+      "logo kit as approved and will deliver it now."
+    ],
+    "msg.revising": [
+      "We are making the change you asked for. You will get the ",
+      "new version to look at."
+    ],
+    "msg.revision-used": [
+      "Your free change for this piece is used. Another change ",
+      "would be a new piece: tell us if you want one."
+    ],
+    "msg.pick-locked": [
+      "You can change your pick for {minutes} minutes. After ",
+      "that it is locked and we start on your kit."
+    ],
+    "msg.delivery": [
+      "Your logo kit is ready to download. It holds your logo, ",
+      "business cards, email signature, stamp artwork and guides for ",
+      "your domain registrar and host."
+    ],
+    "msg.working": [
+      "We are now working on {what}. Expect it by {by}."
+    ],
+    "msg.needs-you": [
+      "Your turn: please {step}. We carry on within a day of ",
+      "your reply, and expect to finish by {by}."
+    ],
+    "msg.finished": [
+      "Your logo kit is complete. Thank you for working with us."
+    ],
+    "ask.default": [
+      "take the next step"
+    ],
+    "ask.intake": [
+      "tell us about your business in the short chat"
+    ],
+    "ask.brief-confirm": [
+      "read your brief and confirm it"
+    ],
+    "ask.payment": [
+      "pay in full, so the design work can start"
+    ],
+    "ask.pick": [
+      "choose the logo concept you like best"
+    ],
+    "ask.review": [
+      "approve your logo kit, or tell us what to change"
+    ],
+    "auto.default": [
+      "your logo kit"
+    ],
+    "auto.routes": [
+      "your logo concepts"
+    ],
+    "auto.routes-more": [
+      "five more logo concepts"
+    ],
+    "auto.adjust": [
+      "the change to the concept you chose"
+    ],
+    "auto.revise": [
+      "the change you asked for"
+    ],
+    "auto.fix": [
+      "the correction to your details"
+    ],
+    "auto.kit": [
+      "your logo, business cards, signature and stamp"
+    ],
+    "auto.kit-gates": [
+      "the checks on your kit"
+    ],
+    "auto.approval": [
+      "the final check of your kit"
+    ],
+    "auto.delivery": [
+      "the zip with your guides"
+    ]
   }
 }

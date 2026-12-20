@@ -19,9 +19,12 @@ export const POOL_MODULE = path.join(ROOT, "tools", "lib",
 /** { services: [service], segments: [{ id: "<service>/<segment>", sha,
  * text }] } (W-POOL's shape, LEDGER 4tz) or a refusal. */
 export function openPool(job, root = ROOT, cfg = {}) {
-  if (!job.service) throw new LoopRefusal(`job ${job.id} names no `
-    + "service, so it opens no pool segment");
-  const segs = job.segments ?? cfg.stubPool?.[job.service] ?? [];
+  const services = job.services ?? (job.service ? [job.service] : []);
+  if (services.length === 0) throw new LoopRefusal(`job ${job.id} names `
+    + "no service, so it opens no pool segment");
+  const own = (v) => cfg.stubPool?.[v] ?? cfg.stubPool?.default ?? [];
+  const segs = job.segments ?? services.flatMap((v) => own(v).map((x) =>
+    ({ ...x, id: `${v}/${x.id}` })));
   if (segs.length === 0) throw new LoopRefusal(`job ${job.id} opened `
     + `no segment of the ${job.service} pool`);
   const segments = segs.map((s) => {
@@ -38,7 +41,8 @@ export function openPool(job, root = ROOT, cfg = {}) {
       h.update(f).update(b);
       text += `\n[${f}]\n${b.toString("utf8")}`;
     }
-    return { id: `${job.service}/${s.id}`, sha: h.digest("hex"), text };
+    return { id: s.id.includes("/") ? s.id : `${services[0]}/${s.id}`,
+      sha: h.digest("hex"), text };
   });
-  return { services: [job.service], segments };
+  return { services, segments };
 }

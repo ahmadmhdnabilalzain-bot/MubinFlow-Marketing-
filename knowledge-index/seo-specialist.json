@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9954d634e7",
+   "hash":"43df16c1c5",
    "tags":[
    "read","playbooks","frameworks","page","site","indexing","links",
    "audits"
@@ -21,7 +21,7 @@
    [223,3,"Templates"],
    [229,3,"Examples"],
    [235,3,"Checklists"],
-   [244,3,"Reference"]
+   [243,3,"Reference"]
   ]},
   {"file":
    "sources.md",

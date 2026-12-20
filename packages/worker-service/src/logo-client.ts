@@ -1,0 +1,102 @@
+// The client's own steps of the logo order (LEDGER 4rn, 4ry, 4sy): the
+// same as every other service. Each concept and each card draft is
+// mailed at once with a link to its page (`/client/chat?piece=`); one
+// reminder goes after 24 hours of the kit waiting; 48 hours of silence
+// approve it, never for a regulated client; the delivery is told with
+// the link to the zip. The windows are the engine's own constants and
+// verdict (marketingSilenceVerdict), not a second reading. A line is
+// said once (the key keeps it from being said twice).
+import {
+  marketingSilenceVerdict, MARKETING_FIRST_WINDOW_HOURS,
+  MARKETING_REMINDER_HOURS,
+} from "@payroll/engine/marketing";
+import { marketingClientLine } from "@payroll/contract";
+import { queueClientMessage } from "./client-messages";
+import type { JobEnv } from "./jobs";
+import { logoState, PICK_CHANGE_MS } from "./logo-order";
+import type { LogoEvents } from "./logo-ports";
+import { cardDraftIds, workOf } from "./logo-standin";
+import { logoFileOf } from "./logo-store";
+
+export const logoLine = (id: string, vars: Record<string,
+  string | number> = {}) => marketingClientLine(`logo.msg.${id}`, vars);
+
+/** The page of one piece the client signs in to open. */
+export const logoPieceLink = (order: string, piece: string) =>
+  `/client/chat?piece=${order}/${piece}`;
+export const logoDeliveryLink = (order: string) =>
+  `/client/messages/download/${encodeURIComponent(order)}/1`;
+
+type Review = { shownAt: string; stage: "first" | "final";
+  reminded: boolean };
+const hoursSince = (from: string, now: string) =>
+  (Date.parse(now) - Date.parse(from)) / 3_600_000;
+
+type Say = (key: string, kind: string, id: string, link?: string,
+  vars?: Record<string, string | number>) => Promise<boolean>;
+
+const sayer = (e: JobEnv, client: string, order: string, at: string):
+Say => (key, kind, id, link, vars) => queueClientMessage(e, {
+  client, key: `logo/${order}/${key}`, kind, at, ...logoLine(id, vars),
+  ...(link ? { link } : {}) });
+
+/** Every concept and card draft is mailed once, with its page. */
+async function previews(e: JobEnv, say: Say, client: string,
+  order: string, stage: string) {
+  const w = await workOf(e.records, client, order);
+  for (const s of w.sets) for (const c of s.concepts) {
+    await say(`${c.id}/preview`, "preview", "concept",
+      logoPieceLink(order, c.id), { n: c.name.replace("Concept ", "") });
+  }
+  if (!w.kit) return;
+  for (const [i, id] of cardDraftIds().entries()) {
+    await say(`${id}/preview/${stage}`, "preview", "card",
+      logoPieceLink(order, id), { n: i + 1 });
+  }
+}
+
+/** The kit waits for the client: the reminder, then silence. */
+async function watchReview(e: JobEnv, ev: LogoEvents, say: Say,
+  client: string, order: string, at: string, stage: "first" | "final") {
+  const key = `${client}/${order}`;
+  let r = await e.records.get<Review>("logo-review", key);
+  if (!r || r.stage !== stage) r = { shownAt: at, stage, reminded: false };
+  const file = await logoFileOf(e.records, client, order);
+  const v = marketingSilenceVerdict({ artifact: "design-deliverable",
+    step: "client-approve", shownAt: r.shownAt, now: at,
+    regulated: file?.regulated ?? true, stage });
+  if (v.approved) {
+    await ev.add(client, order, { kind: "accepted", at });
+    await say(`silence/${stage}`, "stage", "silence", undefined,
+      { hours: MARKETING_FIRST_WINDOW_HOURS });
+  } else if (!r.reminded
+    && hoursSince(r.shownAt, at) >= MARKETING_REMINDER_HOURS) {
+    r = { ...r, reminded: true };
+    await say(`reminder/${stage}`, "reminder", "reminder",
+      logoPieceLink(order, "kit"), { hours: MARKETING_FIRST_WINDOW_HOURS });
+  }
+  await e.records.put("logo-review", key, r);
+}
+
+/** What the order owes the client at this moment, for every order. */
+export async function logoClientSteps(e: JobEnv, ev: LogoEvents,
+  client: string, at: string) {
+  for (const order of await ev.orders(client)) {
+    const list = await ev.list(client, order);
+    const st = logoState(list, at);
+    const say = sayer(e, client, order, at);
+    const stage = list.some((x) => x.kind === "revision-made")
+      ? "final" : "first";
+    await previews(e, say, client, order, stage);
+    if (st.step === "review") {
+      await watchReview(e, ev, say, client, order, at, stage);
+    }
+    if (st.done) {
+      await say("delivery", "stage", "delivery", logoDeliveryLink(order));
+    }
+  }
+}
+
+/** The line that tells a client how long a pick can be changed. */
+export const pickLockedLine = () => logoLine("pick-locked",
+  { minutes: PICK_CHANGE_MS / 60_000 });

@@ -1,5 +1,8 @@
 # Playbook: cut in the creator style
 
+> Held (4so): UGC, photo and video are held. A creator brief is not
+> sent and no creator is contacted. Read this as reference only.
+
 Verified: 2026-12-14
 
 Read when the plan asks for a creator-led, UGC or "native" look: a
@@ -130,7 +133,7 @@ The look relaxes style, not duty. Each item is a pass or a fail.
   expert, with first-person testimony ("I used it for three months"), is
   an invented endorsement. Do not cut it into a creator-style film; send
   it to the Creative Director to rule with compliance
-  ([AI-generated content](../../compliance/SKILL.md) file). Where the
+  ([generated content](../../compliance/SKILL.md) file). Where the
   plan shows a generated person as an obvious character, the label
   follows the compliance file.
 - **Permit and rights.** The creator's permit status and usage rights are

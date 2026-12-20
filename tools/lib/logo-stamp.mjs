@@ -4,6 +4,7 @@
 // own fonts, so a stamp maker needs no font. Made only from facts the
 // licence gives and the client has confirmed; the wording a stamp may
 // carry is the client's to clear (the sheet's `wordingCleared`).
+import './logo-tsx.mjs';
 import { BK } from './logo-svg.mjs';
 
 const FONTS = await import(new URL(

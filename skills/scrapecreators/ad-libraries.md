@@ -4,30 +4,20 @@ Verified: 2026-12-10
 
 Questions answered: what is a rival running, for how long, with what
 creative and offer. Questions not answered: spend, results, or the
-audience for commercial ads outside Europe.
+audience for commercial ads.
 
 ## What each library covers
 
 - Meta Ad Library (website): all ads currently running across Meta
   technologies can be searched there. [S24]
 - Meta Ad Library API (official): ads about social issues, elections
-  or politics delivered anywhere in the last seven years, and ads of
-  any type delivered to the UK or EU in the last year. Every ad has a
-  library id, creative content, page name and id, delivery dates and
-  placement; spend and impressions ranges exist for political ads;
-  EU and UK ads add estimated impressions and targeting. "Ads that
-  did not reach any location in the EU will only return if they are
-  about social issues, elections or politics." AE is accepted as a
-  reached country, but a UAE commercial ad does not come back from
-  the official API. [S24]
+  or politics. AE is accepted as a reached country, but a UAE
+  commercial ad does not come back from the official API. [S24]
 - Google Ads Transparency Center: ads from verified advertisers;
   advertisers appear only in a region where they currently run ads,
   so retry with the region set to anywhere before saying a name is
   unknown. [S25]
-- TikTok Commercial Content Library: its own FAQ, read 2026-12-14,
-  lists ads that ran in the European Economic Area, the United
-  Kingdom, Turkey and Switzerland, kept one year after last shown.
-  The UAE is not listed: treat it as no UAE coverage [S14612].
+- TikTok Commercial Content Library: it has no UAE coverage [S14612].
 - LinkedIn Ad Library: LinkedIn accepts dates from one year ago to
   yesterday; impressions by country are shown where LinkedIn
   publishes them. [S3]
@@ -48,7 +38,7 @@ provider that scrapes it. Say so in every deliverable.
   GET or POST: switch to POST with the same fields when the cursor
   grows too long. [S3]
 - Google: `google/adLibrary/advertisers/search` (name to
-  `advertiser_id`, region default US), `google/company/ads` (by
+  `advertiser_id`, set `region` to AE), `google/company/ads` (by
   `domain` or `advertiser_id`, `platform`, `format`, `region`, dates;
   1 credit a list, 25 with `get_ad_details=true`), `google/ad`
   (`firstShown` can be null; keep the list date). [S3]

@@ -4,13 +4,13 @@ Verified: 2026-12-11
 
 ## Trigger
 
-A real film at a leading agency's standard, on a reserve a large
-studio would spend in an hour (about USD 24). Cut scope, never the model.
+A real film at a leading agency's standard, on a small reserve. Cut scope,
+never the model.
 
 ## Inputs
 
-The reserve and its hold, prices [provisional], the free generations on
-the plan, the brief, the consent rows, what live footage the client can
+The reserve and its hold, the estimates, the free generations on the
+plan, the brief, the consent rows, what live footage the client can
 supply.
 
 ## Steps

@@ -6,8 +6,8 @@
 - Status: released
 - Built from: `brand-guidelines` v1, `content-pillars` v2,
   `marketing-strategy` v1, `social-report` v4 (week of 2027-01-04),
-  the angle log as read on 2027-01-08; no `creative-direction` this
-  month
+  the angle log as read on 2027-01-08; no `creative-direction` for
+  this order
 - Sign-off: `account-manager`, 2027-01-14
 - Client approval: Layla, founder, 2027-01-15, email "Rimal Feb
   calendar"
@@ -16,8 +16,8 @@
 
 ## Calendar header
 
-- Month: 2027-02.
-- Goal of the month: 1,150 website sessions from Instagram and TikTok
+- Period: 2027-02, the order's content package.
+- Goal of the order: 1,150 website sessions from Instagram and TikTok
   and 90 new subscriptions, the plan's share of AED 400,000 a month.
   14% of cash-on-delivery orders are refused at the door, so action
   posts push prepaid checkout; 34% of customers reorder within 90

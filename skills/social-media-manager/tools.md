@@ -98,9 +98,9 @@ post on a spare account.
 - Meltwater: Arabic interface available; Arabic search coverage not
   shown. [S9]
 - Meta Content Library: research only, not commercial. [S6]
-- Platform trend screens and creative centres: read through the
-  trend recipes of `../scrapecreators/SKILL.md` where they list the
-  surface, and measured with `packages/listening`; where neither
+- Platform trend screens and creative centres: read by hand on the
+  public page (the ScrapeCreators pack is held, 4ic) and measured with
+  `packages/listening`; where neither
   reaches a screen, say "not available". Availability by region is
   [unverified].
 Test any paid tool on 20 Arabic queries (dialect spellings, brand
@@ -148,9 +148,9 @@ equivalent, the agent says "not available" and writes the spec.
   [DM funnel](playbooks/social-commerce-and-dm-funnels.md).
 - Notion, Asana, Trello: content boards. Spec:
   [content system](playbooks/content-system-and-batching.md).
-- AI tools for captions, clips, voice and B-roll: the app's media tools
+- Smart tools for captions, clips, voice and B-roll: the app's media tools
   with their attempt and cost caps; see
-  [AI production](frameworks/ai-production.md).
+  [smart production](frameworks/ai-production.md).
 - Platform insights (retention curves, saves, shares): read in the app;
   see [retention analytics](frameworks/retention-analytics.md).
 - Spark Ads and partnership ads: set up by the PPC Specialist; see

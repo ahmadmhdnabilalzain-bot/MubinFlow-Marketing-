@@ -32,11 +32,11 @@ check. What these two subjects add:
 
 1. Hero, top-down or 45 degrees, locked frame, steam or a slow garnish
    fall as the only motion. Still first, then a 4 to 5 second film from the
-   still [S11].
+   still [judgment].
 2. Close push-in on texture (crumb, glaze, foam), 4 to 5 seconds, shallow
    depth of field.
 3. A pour, close, slow, from a vessel already in frame; one liquid, one
-   direction; the hand out of frame [S8].
+   direction; the hand out of frame [judgment].
 4. Steam rising over a cup in a locked frame (the cheapest, safest motion).
 5. A table spread seen from above with one slow lateral move.
 
@@ -85,11 +85,12 @@ will be served, since a picture that misleads is a claim for `compliance`
 
 1. A wide still of a real room from the client's photograph, with a slow
    push-in of 4 to 6 seconds through the room's centre, light constant
-   [S11].
+   [judgment].
 2. A detail pair: a material close-up, a window light patch, a threshold.
 3. Virtual staging by edit: "change only the furniture; keep walls, windows,
-   floor, ceiling, geometry and light unchanged" on GPT Image 2.6 [S1] or,
-   for an edit that must keep all else unchanged, Seedream 5.5 [S42].
+   floor, ceiling, geometry and light unchanged" on Nano Banana 3, with the
+   hard mask where
+   all else must stay unchanged [S3].
    Say in the piece that it is a visualisation (see `compliance`).
 4. A concept room that is not a real venue: acceptable as a mood
    picture, marked as illustrative.

@@ -61,7 +61,8 @@ that was not read is written "not watched".
 ## A rival moved this week
 
 Read first, answer later [judgment]. Capture the rival's price page
-and last 12 posts with the date; check the ad library for what runs.
+and last 30 posts with the date (the method is in the
+[social study](social-study.md)); check the ad library for what runs.
 Then test the move against your own funnel: did the client's own
 enquiries, bookings or follows move after the date? Hand the dated
 capture to the `competitor-watch` owner, whose alert thresholds decide

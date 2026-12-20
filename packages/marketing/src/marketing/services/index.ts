@@ -139,6 +139,7 @@ export * from "./zip-write";
 export * from "./zip-deliver";
 export * from "./zip-guide";
 export * from "./zip-reports";
+export * from "./asset-rights";
 export * from "./zip-delivery-text";
 export * from "./client-followup";
 export * from "./client-send";

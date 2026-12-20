@@ -7,6 +7,7 @@ import {
   MARKETING_PREVIEW_LEAD_HOURS, MARKETING_REVISION_HOURS,
   MARKETING_SILENCE_MAX_HOURS, type MarketingSilenceFacts,
 } from "../../src/marketing/silence";
+import { marketingIsPieceDocument } from "../../src/marketing/gates";
 
 const T0 = Date.parse("2026-12-06T08:00:00Z");
 const at = (h: number) => new Date(T0 + h * 3_600_000).toISOString();
@@ -143,5 +144,24 @@ describe("silence approves a piece", () => {
       .toBe(true);
     expect(marketingIsSilenceProof("Sam approved it")).toBe(false);
     expect(marketingIsSilenceProof(undefined)).toBe(false);
+  });
+});
+
+describe("the search change set (LEDGER 4ry, 4sy)", () => {
+  const f = { artifact: "seo-change-set", step: "client-approve" as const,
+    shownAt: "2026-12-20T08:00:00Z", regulated: false };
+  it("is approved by silence after the window, like a piece", () => {
+    expect(marketingSilenceVerdict({ ...f, now: "2026-12-22T08:00:00Z" })
+      .approved).toBe(false);
+    expect(marketingSilenceVerdict({ ...f, now: "2026-12-22T09:00:00Z" }))
+      .toMatchObject({ approved: true, window: 48 });
+  });
+  it("is never approved by silence for a regulated client", () => {
+    expect(marketingSilenceVerdict({ ...f, regulated: true,
+      now: "2027-01-30T08:00:00Z" })).toMatchObject({ approved: false,
+      why: "person-releases" });
+  });
+  it("starts no calendar slot: it is not a slot document", () => {
+    expect(marketingIsPieceDocument("seo-change-set")).toBe(false);
   });
 });

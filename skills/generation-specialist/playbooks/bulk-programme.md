@@ -11,7 +11,7 @@ in waves, on a reserve, with a release path.
 
 The asset list by type, the reserve, the weeks, the stakeholders' asks,
 the architect's or client's approved sources, the host's live limits and
-quotes (read at planning, never assumed).
+estimates (read at planning, never assumed).
 
 ## Choosing
 
@@ -30,7 +30,7 @@ the host's live limits and the review hours decide the pace.
    headline, "800 background stills" inside a 480-still list). Ask which
    is true before the plan is signed; plan the sum of the list. Done when
    one count is signed.
-2. Price the list: count x unit price [provisional]; first pass; add a 20
+2. Total the list's estimates: first pass; add a 20
    per cent redo; add the 15 per cent hold; compare with the reserve and
    say the gap plainly. Never pad the plan to use the reserve.
 3. Review time is the real cost. Pictures 1 minute, clips and aerials 3

@@ -1,0 +1,8 @@
+W-MAIL 4uf live check, 2026-12-20T09:00:27.117Z
+source files read: 3695
+email-and-messaging available: false
+service problems: []
+wiring problems (connect-email, campaign steps): []
+outbox problems (one address, own contact): []
+planted fault, runner step imports the campaign sender: ["packages/host-prod/src/runner-steps.ts: wires the campaign sender (connect-email)"]
+no email was sent; cost USD 0

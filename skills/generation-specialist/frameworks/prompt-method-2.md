@@ -2,10 +2,8 @@
 
 Verified: 2026-12-10
 
-Continues [part 1](prompt-method.md) (intent, beats, shot spec). Sample
-rows are cited by file and number in `docs/benchmarks/higgsfield/`;
-support and contradictions per rule are in
-[the evidence](prompt-method-evidence.md).
+Continues [part 1](prompt-method.md) (intent, beats, shot spec). Rules are
+checked against the model's own facts in [model facts](model-facts.md).
 
 ## Layer 4: grammar
 
@@ -16,22 +14,20 @@ for every family; it never names a field or a setting of one model.
    Format and look; subject and what holds; action with cause; camera
    start, move, end; light; sound; end state; exclusions. Why: models
    weight what comes first and what comes last; the anchor opens with
-   a plan and closes with sound and exclusions
-   (`sample-patterns.md`); labelled blocks beat one paragraph
-   (`higgsfield-recipe-seedance.md`).
+   a plan and closes with sound and exclusions; labelled blocks beat
+   one paragraph.
 2. **Rule 4.2: one move per shot, said plainly.** "Slow push-in from
    medium to tight on the lid", never "dynamic, cinematic". Why: a
    genre word makes a camera the prompt did not ask for
    (`fault-catalogue.md` fault 24). Say if the lens zooms or the
    camera travels.
 3. **Rule 4.3: concrete nouns for parts.** "Brick-red helmet, smoked
-   visor", "limestone pillar about five metres high" (P01,
-   `samples-pictures.md`). Why: an adjective is read many ways; a
+   visor", "limestone pillar about five metres high". Why: an adjective is read
+   many ways; a
    part is drawn one way.
 4. **Rule 4.4: measured quantities.** Metres, millimetres, seconds,
-   hex codes, a count of beats. P01 gives a height in metres and a
-   lens feel; OT06 gives cuts "exactly every 2 seconds"
-   (`samples-other-video-2.md`). Never a count of small things
+   hex codes, a count of beats: a height in metres, a lens feel, cuts "exactly
+   every 2 seconds". Never a count of small things
    ("six dates"); one or an unfixed few (fault 10).
 5. **Rule 4.5: write a cause chain, not a list.** "She tips beans in;
    they rattle; dust lifts in the window light." Why: order of words
@@ -40,47 +36,45 @@ for every family; it never names a field or a setting of one model.
    one second where the editor will cut. Why: a state is the only
    stop the model has.
 7. **Rule 4.7: say what holds, once per shot that shows it.** Repeat
-   the same words for the same part (HA01, `samples-happy-wan.md`,
+   the same words for the same part (,
    repeats dress, tattoos and nails in every shot). Why: repetition
    pins identity better than a longer first description.
-   [to test, rule unchanged] LearnPrompt (`summary-rp1.md`) says to
+   [to test, rule unchanged] LearnPrompt () says to
    state identity words once per clip plus one whole-clip line. We keep
    "repeat per shot" until a paired run shows which holds a face
    better; do not switch on the repository's word.
 8. **Rule 4.8: edits say what stays, then the one change.** "Keep
-   everything exactly the same; change only the outfit" (P35,
-   `samples-pictures-4.md`). Why: an edit with no lock redraws the
-   frame. Rows: a lock alone did not lower identity faults (25 per
-   cent either way); the strong edits pair it with references and
-   the right tool (VI11 to VI15, P35, P36); VI10 failed outright.
-9. **Rule 4.9: sound goes inside the beat.** A cue per cut (SE01,
-   OT06); a pairing of each camera move with its sound (the FLUX
-   row, `samples-other-video-3.md`).
+   everything exactly the same; change only the outfit". Why: an edit with no
+   lock redraws the
+   frame.
+9. **Rule 4.9: sound goes inside the beat.** A cue per cut, and a pairing of
+   each camera move with its sound.
 10. **Rule 4.10: length by need.** One line per spec field; length
     follows the number of shots and parts. Do not pad. The rows do
     not show length causing faults: faults per clip rise with clip
     length, and per second of clip longer prompts show fewer faults
-    ([evidence](prompt-method-evidence.md)).
+    ([evidence](prompt-method.md)).
 
 ### What never to write
 
 - Genre or quality words standing in for a field: "cinematic",
   "epic", "stunning", "8K masterpiece". Beside fields the word is
   harmless (28 rows use it; same faults); the harm is a missing field.
-- A request for words, logos, signs or Arabic lettering from a model.
+- A request for words, logos or signs from a model, or any Arabic
+  ([rule](arabic-in-images.md)).
 - A count of crowds or small objects.
 - "No" lists as the only control: say what is present first; the
   exclusions close the prompt, short.
 - Two moves, two arcs or two lights in one shot.
 - An adjective where a measure or a part exists.
-- A ratio only in words (the field sets it; `sample-patterns.md`).
+- A ratio only in words (the field sets it; ).
 - Claims: "award-winning", "certified", "compliant".
 - Filler with no checkable effect, each with its reason: "beautiful",
   "stunning" (no part to draw); "dynamic", "epic" (a camera nobody
   asked for); "natural", "realistic" (the model's default, so no
   change); "high quality" (a setting, not a word); "perfect" (no
   test). Replace with a part, a measure or a cause. [to test] the
-  list's effect on our own samples (RP4).
+  list's effect on our own samples.
 
 ### Grammar across media
 
@@ -98,23 +92,16 @@ for every family; it never names a field or a setting of one model.
 Dialect holds only what differs by family. Everything else is the
 grammar. If a dialect entry restates a grammar rule, delete it.
 
-- Seedance 2.5: `mode`, role fields for references, time-coded
-  blocks, to 30 s ([recipe](higgsfield-recipe-seedance.md)).
+- Muse Video 2.0: `mode`, duration 4 to 30 s, references by role; sound
+  is native and has no field; no start or end frame
+  ([model facts](model-facts.md)).
 - Happy Wan: `duration` to 45 s, 50 images, ratio in the field not in
-  words ([recipe](higgsfield-recipe-happy-wan.md)).
-- Cinema Studio: the look comes from id controls; the prompt carries
-  action, references, sound
-  ([recipe](higgsfield-recipe-cinema-kling.md)).
-- Kling 3 and 4: ordered keyframes, first and last frame, element ids
-  (same recipe).
-- MiniMax H3, MAGI-2, Veo 3.1: shot windows, a palette lock line,
-  `seed` and `enhance_prompt`; Veo takes 4, 6 or 8 s
-  ([recipe](higgsfield-recipe-other-video.md)).
-- GPT Image 2.6, Seedream, Nano Banana, Soul: `quality`, `resolution`,
-  edit locks, placement words, ratio tag
-  ([recipe](higgsfield-recipe-pictures.md)).
+  words ([recipe](recipe-happy-wan.md)).
+- Nano Banana 3: size, ratio, background, thinking level, references and
+  hard mask; edit locks and placement words
+  ([facts](makers-picture-nano-banana.md)).
 
-For each family keep four lists, in the recipe file: field names,
+For each model keep four lists, in its recipe file: field names,
 limits (words, seconds, references), reference syntax (an `@Image 1`
 tag, a role field, "exactly like image reference 3"), and what it
 ignores (a ratio in words; a style word beside a control that sets
@@ -162,7 +149,7 @@ Run in this order, all free before any spend.
    in every shot (they know, feel or see something new)? Does the
    sound change at every boundary? Does each join follow the join
    rule chosen in layer 2? Does the lead colour and light hold? One
-   "no" means redo that shot, not the sequence (RP4).
+   "no" means redo that shot, not the sequence.
 
 Where fix layers disagree with a recipe's older advice, the method
 wins and the recipe is reworked.
@@ -170,7 +157,7 @@ wins and the recipe is reworked.
 ## Borrowing a look from a reference film
 
 Taking a look from someone else's film is allowed; copying it is not
-(see [prompt reverse](prompt-reverse.md)). Two cautions from
+(see [prompt reverse](prompt-method.md)). Two cautions from
 `scores-hs-method.md` HS6:
 
 - **Physics suits scale.** A giant mech film runs on heavy, slow,
@@ -183,23 +170,16 @@ Taking a look from someone else's film is allowed; copying it is not
   piece; no name, title or signature of theirs appears. Write our own
   prompt in the same structure, never the other film's words.
 
-## Where samples disagree
+## Where the method and a short prompt disagree
 
-- Short title prompt, mark 9.2 (CI01, `samples-cinema-kling.md`)
-  against long plans at 9 (SE01, HA01). The method writes the plan,
-  because only a plan can be checked and redone by shot.
-- The marks are strict and clustered (4 to 7 typical; the file
-  headers say so), so a 9 against an 8.5 means little. Use faults and
-  held lines.
-- Rule 4.10 against the anchor's 1,500 words: both hold; length is
-  the number of spec fields, not words. The older faults-by-length
-  figure in `sample-patterns.md` is not borne out on all 216 rows.
-- Seedance and seconds: one repository says the model ignores seconds
-  written in the text; another says beats land about two seconds late
-  in one run (`summary-rp1.md`). Both [to test]. Our beats timing in
-  [film prompt anatomy](film-prompt-anatomy.md) is unchanged.
-- Hand faults in stills: the older note says nearly half; the rows
-  show 14 of 61 and 3 of 18 (hands and fingers alone, 10 of 61).
+- A short title prompt can pass; the method writes the plan, because only
+  a plan can be checked and redone by shot.
+- Rule 4.10 against a long plan: both hold; length is the number of spec
+  fields, not words.
+- Seconds written in the text: beats may land late [to test]. Our beats
+  timing in [prompt method](prompt-method.md) is unchanged.
+- Hand faults in stills: expect them; design the shot so no hand is in
+  frame.
 
 ## Choosing
 

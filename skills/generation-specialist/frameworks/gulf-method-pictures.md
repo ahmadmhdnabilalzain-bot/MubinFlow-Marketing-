@@ -3,43 +3,24 @@
 Verified: 2026-12-11
 
 Use when a picture, a thumbnail, a frame or a film carries or leaves room
-for Arabic. Follows the [Gulf method](gulf-method.md). What the makers
-say about Arabic text is kept, dated and checked, in the
-[Arabic text playbook](../playbooks/arabic-text-model-test.md); this file
-is the method that works whatever that table says on the day.
+for Arabic. Follows the [Gulf method](gulf-method.md). The one rule on
+Arabic and models is in [Arabic in images](arabic-in-images.md).
 
-## Two routes, chosen before any prompt
+## The route: leave room, composite the words
 
-- **Route A: leave room, composite the words.** The model makes the
-  picture with clean areas; the renderer lays the words from the
-  `arabic-brand-sheet`. This is the default for every piece [judgment].
-- **Route B: ask the model for the words.** Allowed only for a model,
-  version and setting that has passed the playbook's test, and only for
-  the narrow permission that pass earns. Everything else is route A.
+The model makes the picture with clean areas; the renderer lays the words
+from the `arabic-brand-sheet`. This is the route for every piece. The
+brand's lettering, prices, claims, legal lines, religious phrases and
+names are never asked of a model.
 
-The pack's rule stands: the brand's lettering, prices, claims, legal
-lines, religious phrases and names are never asked of a model.
+## What a model does with Arabic
 
-## What a model does with Arabic, and why
+Nothing: no Arabic is asked of a model ([rule](arabic-in-images.md)). The
+renderer lays every word, and a non-reader cannot judge joins, dots or
+direction, so every Arabic frame goes through the Arabic gate
+(`LEDGER.md` 4me) before it is served.
 
-Arabic script joins letters, changes each letter's shape by position
-(start, middle, end, alone), carries dots and marks that carry meaning,
-and runs right to left with numbers and Latin names running left to right
-inside it [S1]. A picture model draws marks, not a string, so errors fall
-where the script is hardest [judgment]:
-
-- joins broken in the wrong place, or letters that never join forced to;
-- dots moved, dropped or doubled (one dot is a different letter);
-- letters mirrored or the whole word reversed;
-- marks (hamza, shadda, short vowels) smeared into the stroke;
-- a believable look with no meaning, which a non-reader passes;
-- numbers in the wrong digit family, or reversed.
-
-Because a non-reader cannot see these, every Arabic frame is read by the
-machine Arabic check and the reader panel, letter by letter, at full zoom [S1].
-A model's own claim about text is a lead, never a result (see the playbook).
-
-## Route A: leave room well
+## Leave room well
 
 1. **Name the clean area by place and size, not by words.** "The right
    third of the frame is plain, even and light, no objects, no lettering,
@@ -102,23 +83,23 @@ Mirroring a whole frame is not the same as mirroring a layout.
 - Ask for one short phrase only, in quotation marks, spelled as the
   sheet gives it, in the register and digit family stated.
 - State the place and the size of the text area and that nothing else in
-  the frame is writing [S1].
+  the frame is writing [judgment].
 - Ask for the picture and the words as a pair, then check the words alone
   on a plain background; a pass on a plain background does not carry to a
   busy one (the test names the setting).
 - Edit mode: to change one word, say what to keep and name the one word;
-  re-read the whole frame, because edits move other marks [S1][judgment].
+  re-read the whole frame, because edits move other marks [judgment].
 - If a letter is wrong, the repair is the composite. A second attempt is
   counted against the attempt budget (see `media-generation`).
 
 ## Film with Arabic
 
-- Films do not carry reliable on-screen text: the Seedance guide sends
+- Films do not carry reliable on-screen text: the film model's guide sends
   signs, subtitles and exact figures to prepared material and
-  post-production [S7]. The same route: a clean picture, the words from
+  post-production [judgment]. The same route: a clean picture, the words from
   the renderer, captions burned in at the edit.
 - Prompt the shot "no subtitles, no on-screen text" so a model does not
-  caption speech itself [S8].
+  caption speech itself [judgment].
 - Captions are laid after the cut, timed to the audio, set right to
   left, one or two short lines (see `video-editing`, captions).
 - A plan needing Arabic inside a shot (a sign the actor passes) names
@@ -128,7 +109,7 @@ Mirroring a whole frame is not the same as mirroring a layout.
 ## Accept rows to reuse
 
 - Every Arabic word in the delivered file matches the sheet, letter for
-  letter, at full zoom, read by the machine Arabic check and the reader panel.
+  letter, at full zoom, read by the Arabic gate (`LEDGER.md` 4me).
 - Direction: the block is right to left; Latin names and numbers sit
   inside it in order; nothing is reversed.
 - No lettering anywhere in the generated picture that was not asked for
@@ -143,15 +124,12 @@ Guidance for marketers, not legal advice.
 
 Pick the route before any prompt, by the brief:
 
-- Arabic must be exact (a price, a name, a line): Route A, leave room,
-  set live type. Always right; costs a layout step.
-- A model has passed the line test (`playbooks/arabic-text-model-test.md`)
-  on this exact line, and the line is short: Route B, with accept rows.
-- A long paragraph or a legal line: Route A only.
+- Any Arabic, exact or not: leave room and set live type. Always right;
+  costs a layout step ([rule](arabic-in-images.md)).
 - A mirrored layout for Arabic: mirror the picture's reading order, not
   the faces or products.
-- Near alternative: generate then fix letters by hand. Right for one
-  hero poster; wrong for a set.
+- Near alternative: generate then fix letters by hand. Wrong; no Arabic is
+  asked of a model.
 
 ## Decision rule
 

@@ -139,10 +139,8 @@ operations manager, not a reason to refuse a picture.
 - A film finished in Blender is judged against what the engine supports;
   read [blender](../blender/SKILL.md) before reviewing its cut, grade,
   composite or mix.
-- A Higgsfield generation is judged against its models, prices and failure
-  modes; read [higgsfield](../higgsfield/SKILL.md) first.
-- A Gemini generation or a creative director's Gemini verdict: read
-  [gemini](../gemini/SKILL.md).
+- A Gemini picture, film or video note: read [gemini](../gemini/SKILL.md).
+  Gemini gives notes only; every seat is Claude (4nb).
 
 Websites and landing pages: judge against the
 [website guide](../website-guide/SKILL.md) (never list, minimum bar) before

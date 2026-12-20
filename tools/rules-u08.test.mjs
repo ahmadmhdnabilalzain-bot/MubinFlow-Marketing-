@@ -188,7 +188,6 @@ const LEGACY = {
   'skills/costing-analyst/library/g5/talent-usage-and-buyouts.md': 2,
   'skills/creative-director/SKILL.md': 1,
   'skills/creative-director/frameworks/scope-and-automated-review.md': 2,
-  'skills/creative-director/library/j9/partnership-ideas.md': 1,
   'skills/film-producer/SKILL.md': 3, 'skills/film-producer/uae.md': 1,
   'skills/generation-specialist/SKILL.md': 1,
   'skills/gulf-reader/SKILL.md': 1,

@@ -1,5 +1,8 @@
 # Playbook: user-generated content and employee advocacy
 
+> Held (4so): UGC, photo and video are held. A creator brief is not
+> sent and no creator is contacted. Read this as reference only.
+
 ## Trigger
 
 A client has happy customers or staff who could carry the message.

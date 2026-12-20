@@ -38,7 +38,7 @@ Items marked (M) must pass.
 - [ ] Volume is shown as a range with source and date, not a single
   figure.
 - [ ] Arabic keywords are researched natively, not translated,
-  and checked by automated means (reader panel, back-translation).
+  and checked by automated means (the Arabic gate, 4me, and back-translation).
 
 ## Change set (`seo-change-set`)
 

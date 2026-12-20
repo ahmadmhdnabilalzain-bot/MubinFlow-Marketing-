@@ -13,7 +13,7 @@ const CALL = new RegExp("(?<![.\\w])(gatedCommand|gatedFetch|gatedHttp|"
   + "doorSession|spawnClaude|sdkSession|runFalOp|elevenCall|"
   + "assertPremake)\\(|queue\\.fal\\.run|claude-ask\\.mjs|"
   + "api\\.elevenlabs\\.io|packages/media-gen|claude-agent-sdk");
-const LOOP = /gen-loop[\w-]*\.mjs|(?<![.\w])generate(With)?\(/;
+const LOOP = /gen-loop[\w-]*\.mjs|(?<![.\w])(generate(With)?|loopSession)\(/;
 // files that only list paths (the Arabic and Gemini path scans)
 const PATH_LISTS = /(arabic-scope|no-gemini-arabic)\.mjs$/;
 const code = (t) => t.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/
