@@ -32,7 +32,9 @@ export default async function Messages({ searchParams }: {
   // what was unread is shown as new now, and is read from here on
   if (th && th.unread > 0) await markThreadRead(seat, seat.client);
   const orders = await (await signupWorld()).book.orders(seat.client);
-  const website = orders.filter((o) => o.service === "website").at(-1);
+  // the chat starts for the service asked, on that service's own order
+  const service = asked?.intake ?? "website";
+  const website = orders.filter((o) => o.service === service).at(-1);
   const labels = { kind: { ...(t.raw("kind") as Record<string, string>),
     thread: t("thread") }, from: t.raw("from") as Record<string, string>,
   fresh: t("new"), download: t("download"),
@@ -54,7 +56,7 @@ export default async function Messages({ searchParams }: {
       {!intake && website ? <Card data-testid="chat-none">
         <form action={startChat} className="grid gap-3">
           <input type="hidden" name="order" value={website.id} />
-          <input type="hidden" name="service" value="website" />
+          <input type="hidden" name="service" value={service} />
           <p>{c("begin")}</p>
           <Button type="submit">{c("start")}</Button>
         </form></Card> : null}

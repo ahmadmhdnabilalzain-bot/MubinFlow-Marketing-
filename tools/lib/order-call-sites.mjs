@@ -12,7 +12,7 @@ export const ORDER_CALL_SITES = [
   { file: 'tools/lib/make-preview.mjs', call: 'writer and floor judge',
     needle: 'context: orderContext(order)' },
   { file: 'tools/lib/visual-flow-council.mjs', call: 'council seats',
-    needle: 'orderContext: orderContext(order' },
+    needle: 'orderContext(order,' },
   { file: 'tools/floor-gate.mjs', call: 'floor judge',
     needle: 'withContext(judge, a.context)' },
   { file: 'tools/floor-all.mjs', call: 'floor judge',

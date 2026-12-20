@@ -22,6 +22,7 @@ import { seatAsk } from './lib/approval-seats.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
+import { leadersContext } from './lib/leaders-context.mjs';
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'order-context-'));
 const put = (n, v) => {
   const f = path.join(dir, n);
@@ -124,7 +125,9 @@ test('4px: the council packet gets the order context, the study '
     + '\n\nS4 four.\n\nS5 five.'), version: 1 } };
   const i = await councilInput(o, { screens: put('s.json', { screens: [],
     screenOf: {} }), 'old-copy': put('oc.md', 'Old.') });
-  assert.equal(i.orderContext, orderContext(o, { rework: false }));
+  // the council reads the leaders' standard first (4rf), then the order
+  assert.equal(i.orderContext, leadersContext()
+    + orderContext(o, { rework: false }));
   assert.ok(i.orderContext.includes('Amendment 1'));
   assert.doesNotMatch(contextParts(o, { rework: true }).study,
     /blue banner/);

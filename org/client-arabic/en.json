@@ -137,7 +137,11 @@
       "from you. Reply whenever you are ready and we will pick up ",
       "where we left off."
     ],
-    "finished": "Your website is complete. Thank you for working with us."
+    "finished": "Your website is complete. Thank you for working with us.",
+    "locking": [
+      "You picked your concept. You can change it for five minutes ",
+      "(until {until} UTC); then we start building."
+    ]
   },
   "piece": {
     "preview": [

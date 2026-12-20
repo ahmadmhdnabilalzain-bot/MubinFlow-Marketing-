@@ -169,9 +169,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `order.step.logo-job`
   EN: approve your logo
   AR: اعتمد شعارك
-- `order.step.owner-go`
-  EN: choose the website concept you like best
-  AR: اختر تصميم الموقع الذي يعجبك أكثر
 - `order.step.pick`
   EN: choose the website concept you like best
   AR: اختر تصميم الموقع الذي يعجبك أكثر
@@ -244,6 +241,25 @@ then add the group to `org/client-arabic/gated.json`.
 - `order.finished`
   EN: Your website is complete. Thank you for working with us.
   AR: اكتمل موقعك. شكرًا لتعاونك معنا.
+- `order.locking`
+  EN: You picked your concept. You can change it for five minutes (until
+  {until} UTC); then we start building.
+  AR: اخترت تصميمك. يمكنك تغييره خلال خمس دقائق (حتى {until} بالتوقيت
+  العالمي)، ثم نبدأ البناء.
+
+### piece (2 lines, waiting)
+
+- `piece.preview`
+  EN: A new piece is ready. Sign in to see it, then approve it or send your
+  comments. You have one free revision of each piece. If we hear nothing in
+  {hours} hours, we approve it.
+  AR: مادة جديدة جاهزة. سجّل الدخول لمعاينتها ثم اعتمدها أو أرسل ملاحظاتك. لك
+  تعديل واحد مجاني لكل مادة. إن لم نسمع منك خلال {hours} ساعة نعتمدها.
+- `piece.reminder`
+  EN: A reminder: a piece is waiting for you. Sign in to approve it or send
+  your comments. After {hours} hours of silence we approve it.
+  AR: تذكير: هناك مادة بانتظارك. سجّل الدخول لاعتمادها أو إرسال ملاحظاتك. بعد
+  {hours} ساعة من الصمت نعتمدها.
 
 ### guide-ae (10 lines, waiting)
 
@@ -1212,12 +1228,13 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-161 lines sit in gated parts; 1037 lines sit in parts with no gate record at
+161 lines sit in gated parts; 946 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 53
 - appBrief: 15
 - appConcepts: 27
+- appServiceChat: 2
 - client: 2
 - costs: 38
 - docKeys: 76
@@ -1243,7 +1260,6 @@ all and are served as they are. Lines per part:
 - me.thread: 25
 - me.tier: 9
 - me.waiting: 11
-- operator: 84
 - refusal: 32
 - services: 3
 - shell: 8
@@ -1251,7 +1267,7 @@ all and are served as they are. Lines per part:
 - signup: 59
 - standing: 12
 - states: 8
-- titles: 25
+- titles: 16
 - unsubscribe: 8
 
 ### B1. Named in apps/web/arabic-attest.md as awaiting the gate
@@ -1430,27 +1446,6 @@ all and are served as they are. Lines per part:
 - `me.jobProgress.quality.check.access`
   EN: Works with a keyboard, zoom and screen readers
   AR: يعمل بلوحة المفاتيح والتكبير وقارئات الشاشة
-- `titles.operator`
-  EN: Clients
-  AR: العملاء
-- `titles.operatorOrders`
-  EN: Orders
-  AR: الطلبات
-- `titles.operatorCosts`
-  EN: Costs
-  AR: التكاليف
-- `titles.operatorStanding`
-  EN: Standing
-  AR: الوضع
-- `titles.operatorStandingClient`
-  EN: Client figures
-  AR: أرقام العميل
-- `titles.operatorHealth`
-  EN: Health
-  AR: السلامة
-- `titles.operatorHealthClient`
-  EN: Health of a client
-  AR: سلامة عميل
 - `titles.invoicesClient`
   EN: Invoices
   AR: الفواتير
@@ -1496,12 +1491,6 @@ all and are served as they are. Lines per part:
 - `titles.clientSetup`
   EN: Set-up
   AR: الإعداد
-- `titles.operatorFirstShot`
-  EN: First shot
-  AR: المحاولة الأولى
-- `titles.operatorChanges`
-  EN: Orders for change
-  AR: أوامر التغيير
 - `titles.clientAccount`
   EN: Your account
   AR: حسابك
@@ -1661,14 +1650,14 @@ Large site sets are gated per site, not per string.
 - `tools/lib/watermark.mjs`: 1 strings
     (none) | مبين فلو · معاينة
 
-### notices and reminders to clients (32 strings in 2 files)
+### notices and reminders to clients (36 strings in 2 files)
 
-- `apps/web/src/lib/notify-words.ts`: 24 strings
-    Something is still waiting for you. | تصاميمك جاهزة
-    Something is still waiting for you. | ألقِ نظرة واختر التصميم الذي يعجبك.
-    Something is still waiting for you. | نحتاج إجابة واحدة منك
-    Something is still waiting for you. | هناك سؤال ينتظرك حتى يستمر العمل.
-    Something is still waiting for you. | ملخص مشروعك جاهز للاعتماد
+- `apps/web/src/lib/notify-words.ts`: 28 strings
+    Your team has written to you. | تصاميمك جاهزة
+    Your team has written to you. | ألقِ نظرة واختر التصميم الذي يعجبك.
+    Your team has written to you. | نحتاج إجابة واحدة منك
+    Your team has written to you. | هناك سؤال ينتظرك حتى يستمر العمل.
+    (none) | ملخص مشروعك جاهز للاعتماد
     (none) | اقرأه وأكّد، ثم نبدأ العمل.
     (none) | اكتملت جولة التعديلات
     (none) | اطّلع على ما تغيّر وأخبرنا إن كان مناسباً.
@@ -1678,6 +1667,10 @@ Large site sets are gated per site, not per string.
     (none) | الموقع متاح الآن للجميع. تفضّل بزيارته.
     (none) | تذكير بسيط
     (none) | ما زال هناك أمر ينتظرك.
+    (none) | أخبرنا ما الذي لا يناسبك
+    (none) | نودّ أن نعرف بالضبط ما هي المشكلة.
+    (none) | لديك رسالة جديدة
+    (none) | فريقك كتب إليك.
     Mark all read | أخبرني عندما يحتاج أمر إلى انتباهي
     Mark all read | الإشعارات مفعّلة
     Mark all read | تفعيل الإشعارات
@@ -1725,6 +1718,23 @@ Large site sets are gated per site, not per string.
 - `packages/field-library/src/map/property-auto.ts`: 42 strings
 - `packages/field-library/src/map/retail.ts`: 36 strings
 - `packages/field-library/src/map/services.ts`: 73 strings
+
+### service chat openings and choices (8 strings in 1 files)
+
+- `org/service-chats.json`: 8 strings
+    The services and each one's chat route (LEDGER 4rw, 4rk). | الموقع
+    الإلكتروني
+    Logo and identity (business cards, email signatures, stamps) | الشعار
+    والهوية البصرية (بطاقات الأعمال وتواقيع البريد والأختام)
+    Social media content creation | إنشاء محتوى وسائل التواصل الاجتماعي
+    SEO, GEO and related services | تحسين محركات البحث (SEO) و(GEO) والخدمات
+    ذات الصلة
+    Social media scheduling and campaign management | جدولة المحتوى وإدارة
+    الحملات على وسائل التواصل الاجتماعي
+    Social media scheduling and campaign management | محتوى صنّاع المحتوى
+    (UGC)
+    (none) | التصوير الفوتوغرافي
+    (none) | التصوير بالفيديو
 
 ### site templates and samples (1270 strings in 27 files)
 

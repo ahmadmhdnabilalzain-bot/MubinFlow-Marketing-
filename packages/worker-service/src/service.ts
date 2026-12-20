@@ -108,7 +108,7 @@ export function createService(o: ServiceOptions) {
     report.ran += r.walk.ran.length;
     const why = r.walk.skipped ? "held by another process"
       : r.walk.boundReached ? "more steps open: next turn"
-        : r.walk.waiting.length > 0 ? "waiting for a person"
+        : r.walk.waiting.length > 0 ? "waiting for the client"
           : "up to date";
     if (r.walk.skipped) report.waiting.push({ client: w.client, why });
     await keep.client(w.client, since, { state: r.walk.skipped ? "held"
