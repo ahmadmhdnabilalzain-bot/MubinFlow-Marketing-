@@ -12,6 +12,7 @@ import { conceptText, promptOf, writerModel, CLAIM_WORD }
   from './preview-prompt.mjs';
 import { conceptOf } from './website-makers.mjs';
 import { orderContext } from './order-context.mjs';
+import { answerBlockFaults } from './answer-block-gate.mjs';
 import { clipFaults } from './page-clip.mjs';
 import { scanText } from '../check-ui-bans.mjs';
 import { GATES } from './ui-bans.mjs';
@@ -29,7 +30,10 @@ const SYSTEM = 'You are the Web Developer of a UAE marketing agency. '
   + 'its CSS inline and no external request: lowercase doctype, '
   + '<html lang="en" dir="ltr"> (an Arabic page is a second file, not '
   + 'this one), a <title>, one <h1>, a header with the wordmark text, the '
-  + 'hero, three short sections, a footer; semantic landmarks, a visible '
+  + 'hero, three short sections, a footer; directly under the h1 and '
+  + 'under every h2 ONE paragraph of 40 to 60 words that answers the '
+  + 'heading outright (the answer block, LEDGER 4tc); semantic '
+  + 'landmarks, a visible '
   + 'focus ring, responsive from 320 px to 1440 px, text contrast at '
   + 'least 4.5:1, no script, no lorem ipsum, no placeholder text, no '
   + 'claim of compliance, certification or regulator acceptance. Answer '
@@ -58,6 +62,7 @@ export function pageFaults(html) {
   if (CLAIM_WORD.test(html)) out.push('a claim of compliance');
   if (/<script/i.test(html)) out.push('a script');
   if (html.length < 2000) out.push('too short');
+  out.push(...answerBlockFaults(html));
   return out;
 }
 

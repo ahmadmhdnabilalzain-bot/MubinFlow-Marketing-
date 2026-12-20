@@ -1,0 +1,8 @@
+$ node --test tools/run-budget.test.mjs tools/seat-cost.test.mjs tools/seat-work.test.mjs tools/usage-command.test.mjs tools/usage*.test.mjs tools/model-door.test.mjs tools/leftovers.test.mjs tools/reference-consumers.test.mjs tools/claude-only.test.mjs tools/claude-uncapped.test.mjs tools/ledger-map.test.mjs
+not ok 3 - no source calls a Gemini text route outside the allowed list
+not ok 91 - 4td: the estimate is within 1.5 times of what was measured
+not ok 92 - 4td: the cold cost of a reply is estimated within 1.5 times
+# pass 167
+# fail 3
+$ node tools/check-lines.mjs
+line length ok (max 80)
