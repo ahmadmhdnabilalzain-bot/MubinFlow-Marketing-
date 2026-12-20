@@ -2,7 +2,8 @@
 // records the flow keeps, the replies the client may make, and the
 // delivered zip. The seat's own client only; the Identity port decides.
 import { createHash } from "node:crypto";
-import type { MarketingClientMessage } from "@payroll/contract";
+import { marketingChatKey, type MarketingClientMessage }
+  from "@payroll/contract";
 import {
   marketingAdjustmentRefusal, marketingKeyedId,
 } from "@payroll/marketing/marketing";
@@ -90,15 +91,17 @@ async function adjustOpen(k: HostKit, client: string, job: string) {
   return !why || why.code === "rounds-used";
 }
 
-async function gather(k: HostKit, seat: Seat, client: string) {
+async function gather(k: HostKit, seat: Seat, client: string,
+  service = "website") {
   const s = k.ports.store, a = await addresses(k, seat, client);
   const [chat, jobs, msgs, dels] = await Promise.all([
-    s.get(client, "intake-chat", client),
+    s.get(client, "intake-chat", marketingChatKey(client, service)),
     s.list(client, "job", (j) => j.kind === "website"),
     s.list(client, "client-message"), s.list(client, "job-delivery")]);
   const numbers = jobs.ok ? jobs.records.map((j) => j.record.number) : [];
   const adjust: ThreadInput["adjust"] = [];
-  for (const job of numbers) {
+  // the adjustment chat belongs to the website's jobs (LEDGER 4lo)
+  for (const job of service === "website" ? numbers : []) {
     const a = await s.get(client, "adjust-chat", job);
     if (a.ok) adjust.push({ job, turns: a.record.turns,
       open: await adjustOpen(k, client, job) });
@@ -116,11 +119,11 @@ async function gather(k: HostKit, seat: Seat, client: string) {
 }
 
 /** The client's thread, newest last, with where a reply may go. */
-export async function threadOf(seat: Seat, client: string):
-Promise<Result<Thread>> {
+export async function threadOf(seat: Seat, client: string,
+  service = "website"): Promise<Result<Thread>> {
   const s = await seatFor(seat, client, OWN);
   if (!s.ok) return s;
-  const g = await gather(s.value, seat, client);
+  const g = await gather(s.value, seat, client, service);
   const entries = buildThread(g.input);
   const job = [...g.input.adjust].reverse().find((a) => a.open)?.job;
   const reply: ReplyTarget | null = g.chat?.status === "open"
@@ -147,14 +150,14 @@ const NOT_HERE = "that chat is not open to a reply now";
 /** The client answers in a chat where an answer is allowed. */
 export async function threadSay(seat: Seat, client: string,
   to: { chat: "intake" | "adjust"; job?: string | undefined },
-  text: string): Promise<Result<true>> {
-  const t = await threadOf(seat, client);
+  text: string, service = "website"): Promise<Result<true>> {
+  const t = await threadOf(seat, client, service);
   if (!t.ok) return t;
   const r = t.value.reply;
   if (!r || r.chat !== to.chat || (r.chat === "adjust"
     && r.job !== to.job)) return no("not-open", NOT_HERE);
   if (r.chat === "intake") {
-    const d = await runChat({ kind: "reply", client, text });
+    const d = await runChat({ kind: "reply", client, text, service });
     return d.ok ? yes(true) : no(d.code ?? "refused",
       d.message ?? "that was not accepted");
   }
