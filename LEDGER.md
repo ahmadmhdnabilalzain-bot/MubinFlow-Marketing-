@@ -3678,3 +3678,13 @@ The owner's words are in
   independent review worker that reads the diff for bugs and writes a
   failing test for each bug it finds; a unit counts as done only when
   its review findings are fixed and the lead has re-run its tests.
+- **4ve** (2026-12-20) Owner: "I don't mind if you send one Fable
+  subsession that would actually analyze the code and review it deeply
+  and tell you if this code, along with the coming upgrades, will let
+  us reach that stage or not ... a very detailed plan of how to
+  actually achieve it." Target: the strongest marketing agency in the
+  UAE; clients stay month after month and recommend us; no compromise
+  on quality, and optimise workflow, cache, usage and speed. Ruling:
+  one sub-session may run Fable, for this deep review only; it is an
+  exception to 4ge, which holds for every other sub-session. Its
+  findings stay out of pushed files (the repository is public).

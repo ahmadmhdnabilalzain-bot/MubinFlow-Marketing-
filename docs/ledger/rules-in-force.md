@@ -1596,3 +1596,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   worker that reads the diff for bugs and writes a failing test for each bug it
   finds; a unit counts as done only when its review findings are fixed and the
   lead has re-run its tests.
+- 4ve: "I don't mind if you send one Fable subsession that would actually
+  analyze the code and review it deeply and tell you if this code, along with
+  the coming upgrades, will let us reach that stage or...
