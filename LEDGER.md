@@ -3551,3 +3551,8 @@ The owner's words are in
   - Used properly: every seat call opens its service's pool through
     the door, carries a pool record, and retrieves the passages its
     task needs; a pool exam per service passes at 90 (4uc).
+- **4us** (2026-12-20) Owner: "For now i dont wanna use the api. Only
+  once we go live i will use it". Rule: until launch, every Claude call
+  runs on the session (no Anthropic API key, no batch route); the API
+  key, and the batch route for non-urgent work, come at go-live. Cost
+  work before launch is caching and carrying less (4ur).

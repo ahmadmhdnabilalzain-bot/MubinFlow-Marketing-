@@ -27,5 +27,5 @@ order where one feeds the next; at most 6 workers at once (4up).
    each answer shows the pool record and the passages used. Fix and
    re-sit until each passes.
 6. Cost: per-order token and cost figures, cold and warm, for the
-   owner; the batch route for non-urgent work (exams, judging) is
-   priced for the owner's decision on an API key.
+   owner. No API key or batch route before go-live (4us); the batch
+   route is priced for go-live only.
