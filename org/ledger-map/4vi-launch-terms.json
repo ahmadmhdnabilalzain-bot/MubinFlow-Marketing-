@@ -100,7 +100,7 @@
   },
   {
     "id": "4vt",
-    "class": "instruction",
+    "class": "rule",
     "grade": "enforced",
     "evidence": [
       "docs/briefs/w-invoice-design.md"
