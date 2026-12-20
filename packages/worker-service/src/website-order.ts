@@ -33,8 +33,24 @@ export type OrderKind = { record: string; ports: WebsiteOrderPorts;
   words?: Pick<typeof say, "working" | "needsYou" | "finished"> };
 
 const tell = (e: JobEnv, client: string, key: string, at: string,
-  kind: string, w: say.Words) =>
-  queueClientMessage(e, { client, key, kind, at, ...w });
+  kind: string, w: say.Words, link?: string) =>
+  queueClientMessage(e, { client, key, kind, at, ...w,
+    ...(link ? { link } : {}) });
+
+/** Where the client does what a step asks (the app's own pages): the
+ * concepts page for the pick, the job's page for the rest. None when
+ * the client has no website job to name, or the store cannot list. */
+async function linkOf(e: JobEnv, client: string, step: string):
+Promise<string | undefined> {
+  try {
+    const l = await e.host.ports.store.list(client, "job");
+    const job = l.ok ? l.records.map((r) => r.record).filter((j) =>
+      j.kind === "website").at(-1)?.number : undefined;
+    if (!job) return undefined;
+    return step === "pick" ? `/client/job/${job}/concepts`
+      : `/client/job/${job}`;
+  } catch { return undefined; }
+}
 
 /** The message for the order arriving at a step. */
 async function announce(e: JobEnv, k: OrderKind, client: string,
@@ -47,7 +63,8 @@ async function announce(e: JobEnv, k: OrderKind, client: string,
   if (k.isClient(st.step)) {
     const by = dateAfter(at, 1 + daysFor(stretch(st.ahead ?? [])));
     await tell(e, client, key, at, "stage",
-      (k.words ?? say).needsYou(st.step, by));
+      (k.words ?? say).needsYou(st.step, by),
+      await linkOf(e, client, st.step));
     return;
   }
   const by = dateAfter(at, daysFor(stretch([st.step, ...(st.ahead ?? [])])));

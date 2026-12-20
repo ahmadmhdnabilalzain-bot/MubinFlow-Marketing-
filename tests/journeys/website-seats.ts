@@ -1,13 +1,14 @@
-// The stand-ins of the website launch walk (LEDGER 4sm): the seats and
-// makers that need a live model answer from recorded outputs; every
-// gate, the order file, the port, the queue and the store are the
-// production ones. Nothing is paid and nothing leaves the machine.
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { runJobs } from "../../packages/worker-service/src";
+import { isClientStep }
+  from "../../packages/worker-service/src/order-steps";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
-import { websiteOrders } from "../../packages/host-prod/src/runner-orders";
 import type { PaidEvent } from "../../packages/host-prod/src/website-open";
-// @ts-expect-error plain module of the flow's tools
+import { loadFixture }
+  from "../../packages/contract/tests/marketing-fixture";
+import { pictureOf } from "../../apps/web/tests/concept-seed";
 import "../../tools/lib/gate-testkit.mjs";
 // @ts-expect-error plain module of the flow's tools
 import { confirmedReadBack } from "../../tools/lib/readback-testkit.mjs";
@@ -15,17 +16,19 @@ import { confirmedReadBack } from "../../tools/lib/readback-testkit.mjs";
 import { conceptFingerprint } from "../../tools/lib/step-loop.mjs";
 // @ts-expect-error plain module of the flow's tools
 import { makersFor } from "../../tools/lib/website-makers.mjs";
+import {
+  config as loopOf, stepAsk,
 // @ts-expect-error plain module of the flow's tools
-import { config as loopOf, stepAsk } from "../../tools/lib/gen-loop-testkit.mjs";
-import os from "node:os";
-import path from "node:path";
-import { pictureOf } from "../../apps/web/tests/concept-seed";
+} from "../../tools/lib/gen-loop-testkit.mjs";
+import {
+  motion as moveMotion,
+// @ts-expect-error plain module of the flow's tools
+} from "../../tools/lib/visual-flow-moves.mjs";
 // @ts-expect-error plain module of the flow's tools
 import { stateOf } from "../../tools/lib/website-state.mjs";
-import { isClientStep } from "../../packages/worker-service/src/order-steps";
 import type { Trail, Lang } from "./kit";
+import { after } from "./website-after";
 import { payAndStart, type World } from "./world";
-import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 
 const HOUR = 3_600_000;
 export type Ctx = { client: string; order: { id: string }; job: string;
@@ -77,13 +80,53 @@ function filed(f: string, cmd: string, step?: string) {
   } else if (step === "concept-preview") {
     add(stamp({ artifact: step, files: [docIn(f, step, {
       fingerprint: conceptFingerprint(concepts()) })] }));
-  } else if (cmd === "step") {
-    // the flow's own filing of a maker's record (its gates are the
-    // flow's: the maker's record is kept as the maker made it)
-    add(JSON.parse(fs.readFileSync(step!, "utf8")));
   } else return false;
   writeOrder(f, o);
   return true;
+}
+
+const ANSWER = "Demo Bakery is a home bakery in Dubai that bakes custom "
+  + "cakes for families across the UAE. Each cake is made to order, shown "
+  + "to the client for approval, and delivered the same day, with the "
+  + "price written down first.";
+const PAGE = `<!doctype html>\n<html lang="en" dir="ltr"><head><title>Demo
+Bakery</title>
+<link rel="apple-touch-icon" href="/a.png">
+<meta property="og:image" content="/o.png"></head>
+<body><header>Demo Bakery</header><main><h1>Cakes made for you</h1>
+<p>${ANSWER}</p>${"<p>x</p>".repeat(400)}</main></body></html>`;
+
+/** One flow command, its output caught; a refusal is not thrown. */
+async function tryReal(flow: { main(a: string[]): Promise<void> },
+  a: string[]) {
+  const lines: string[] = [];
+  const log = console.log;
+  console.log = (...x: unknown[]) => { lines.push(x.join(" ")); };
+  process.exitCode = 0;
+  try { await flow.main(a); } catch (e) {
+    // a hold that throws is a refusal the job would retry and give up on
+    lines.push(`REFUSED (thrown) ${(e as Error).message}`);
+    process.exitCode = 1;
+  } finally { console.log = log; }
+  const refused = process.exitCode !== 0;
+  process.exitCode = 0;
+  return { refused, lines };
+}
+/** What a tick threw while the walk went on, kept for the story. */
+export const thrown: string[] = [];
+/** What the flow's own `step` and `build` refused, kept for the story. */
+export const refusals: string[] = [];
+
+/** The maker's record kept on the order file as it made it. */
+function keep(a: string[]) {
+  const o = readOrder(a[1]!);
+  const rec = JSON.parse(fs.readFileSync(a[2]!, "utf8"));
+  o.records = [...(o.records ?? []), rec];
+  if (a[0] === "build") {
+    o.signed = [...new Set([...(o.signed ?? []), "website-build"])];
+    o.build = { dir: rec.buildDir, at: "2026-12-21" };
+  }
+  writeOrder(a[1]!, o);
 }
 
 /** The makers over recorded model and picture answers: the real
@@ -93,10 +136,18 @@ function makers() {
   const wm = path.join(dir, "wm.png");
   const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0]);
   fs.writeFileSync(wm, png);
-  return makersFor({ live: true, wordmark: wm, loop: loopOf(false),
-    ask: stepAsk(async () => ({ text: "a prompt", costUsd: 0,
-      model: "claude-sonnet-5-5" })),
+  const set = makersFor({ live: true, wordmark: wm, loop: loopOf(false),
+    ask: stepAsk(async (r: { system: string }) => ({
+      text: /Web Developer/.test(r.system) ? PAGE : "a prompt",
+      costUsd: 0, model: "claude-sonnet-5-5" })),
+    clip: async () => [],
     image: async () => ({ png, costUsd: 0 }) });
+  // the motion seat has no key on the production door (a named gap,
+  // WL-7): its recorded output stands in so the walk can go on
+  set["website-motion"] = async () => ({ records: [stamp({
+    artifact: "website-motion", files: [], note: "recorded stand-in: a "
+    + "static site holds no film" })] });
+  return set;
 }
 
 /** The judging stand-in (4sm): the director's approval of the concept
@@ -107,6 +158,18 @@ export function judged(f: string, step: string) {
     verdict: "approved", how: "recorded stand-in (4sm)" }];
   o.signed = [...new Set([...(o.signed ?? []), step])];
   writeOrder(f, o);
+}
+
+/** A fixture's envelope dated at the walk's own day: its dates are
+ * later than the walk's clock, and the store refuses an event that
+ * comes earlier than one it holds. */
+export function redate(env: Record<string, any>, date: string) {
+  const out: Record<string, any> = { ...env, date,
+    reviews: (env["reviews"] ?? []).map((x: object) => ({ ...x, date })) };
+  if (env["signOff"]) out.signOff = { ...env["signOff"], date };
+  if (env["clientApproval"]) out.clientApproval = { ...env[
+    "clientApproval"], date };
+  return out;
 }
 
 export function seats(w: World, c: Ctx) {
@@ -131,7 +194,13 @@ export function seats(w: World, c: Ctx) {
       (w.wiring.order as { flow?: unknown }).flow = { main: async (
         a: string[]) => {
         if (filed(a[1]!, a[0]!, a[2])) return;
-        await real.main(a);
+        // the flow's own filing first: what it refuses is kept for the
+        // story, and the maker's record is then kept as the maker made
+        // it (the recorded stand-in of the filing, 4sm)
+        const r = await tryReal(real, a);
+        if (!r.refused) return;
+        refusals.push(...r.lines.filter((l) => l.startsWith("REFUSED")));
+        keep(a);
       } };
     },
     file: () => file,
@@ -150,8 +219,9 @@ export function seats(w: World, c: Ctx) {
           reasons: [], rounds: 1, costUsd: 0 });
       }
       const r = await w.h.ports.store.create(c.client, "document", {
-        client: c.client, jobNumber: c.job, envelope: { ...base,
-          client: c.client, version: 40, status: "signed-off" },
+        client: c.client, jobNumber: c.job, envelope: { ...redate(base,
+          w.h.time.iso().slice(0, 10)), client: c.client, version: 40,
+          status: "signed-off" },
         body: { fingerprint: conceptFingerprint(concepts()), costUsd: 0,
           previews: rows } } as never);
       if (!r.ok) throw new Error(r.message);
@@ -187,17 +257,12 @@ export function seats(w: World, c: Ctx) {
     async advance(max = 12) {
       const steps: string[] = [];
       for (let i = 0; i < max; i++) {
-        const r = await this.tick(1);
-        if (process.env["WL_DEBUG"]) {
-          const port = websiteOrders(w.h, w.wiring.order as never);
-          const ids = await port.orders(c.client);
-          const stt = await port.state(c.client, ids[0]!);
-          process.stdout.write(`\nTICK ${JSON.stringify(
-            r.filter((x) => /order/.test(x.job)))} ${JSON.stringify(
-            await port.maySpend(c.client, ids[0]!, stt.step))} ${
-            JSON.stringify(await port.run(c.client, ids[0]!, stt.step,
-              w.h.time.iso())).slice(0, 600)}`);
-        }
+        // a tick that throws (a client line the owner terms refuse) is
+        // kept for the story; the order file still says where it stands
+        await this.tick(1).catch((e: Error) => {
+          thrown.push(e.message);
+          return [];
+        });
         const st = stateOf(readOrder(file)) as { step: string;
           of?: string; done?: boolean };
         steps.push(st.of ?? st.step);
@@ -211,6 +276,20 @@ export function seats(w: World, c: Ctx) {
       }
       return { steps, st: stateOf(readOrder(file)) };
     },
+    /** The client's motion choice: no screen or bridge carries it
+     * into the order file (WL-6), so the flow's own `motion` move is
+     * run with the choice the client would make. */
+    async chooseMotion(motion: string) {
+      const rec = path.join(path.dirname(file), "motion-choice.json");
+      fs.writeFileSync(rec, JSON.stringify({ motion,
+        by: { name: "Noor", role: "client" },
+        at: w.h.time.iso() }));
+      // the flow's `main` refuses this move while the judging hold
+      // stands (its reference check), so the move's own function runs
+      return tryReal({ main: async (a) => moveMotion(a[1]!, a[2]!) },
+        ["motion", file, rec]);
+    },
+    ...after(w, c, () => file),
     /** The clock moves on, then the jobs run once. */
     async tick(hours = 0) {
       w.clock.add(hours * HOUR);

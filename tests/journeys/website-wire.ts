@@ -53,7 +53,7 @@ export async function briefChat(w: World, client: string, order: string,
     agent: async () => turns[Math.min(n++, turns.length - 1)] as never,
     reviewer: async () => ({ enough: true, gaps: [] }) });
   const started = await chat.start({ client, order, service: "website" });
-  const said = [started];
+  const said: { ok: boolean }[] = [started];
   for (const words of ["We bake custom cakes in Dubai for families.",
     "Home, shop, about, contact; orders by WhatsApp; both languages. "
       + "I like example.com/cakes.",
