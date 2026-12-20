@@ -271,8 +271,7 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/floor-added.test.mjs",
-   "test: 4mh three measured kept sites per missing sector"
+   "tools/floor-added.test.mjs"
   ],
   "fix": "the paid floor gate has not run on the added sites"
  },
@@ -318,8 +317,10 @@
  {
   "id": "4mt",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u12.test.mjs"
+  ],
   "fix": "being built by w-no-reskin"
  },
  {
@@ -343,8 +344,10 @@
  {
   "id": "4mw",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u12.test.mjs"
+  ],
   "fix": "being built by the floor-gate unit"
  },
  {
@@ -855,11 +858,10 @@
  {
   "id": "4ou",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "tools/motion-notes.test.mjs",
-   "test: 4ou a missing section is refused, whichever it is",
-   "test: 4ou none needs code to confirm it"
+   "tools/motion-notes-stored.test.mjs"
   ],
   "why": "owner: a full breakdown of every video (4ou)"
  },

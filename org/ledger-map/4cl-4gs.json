@@ -939,8 +939,11 @@
   {
     "id": "4gb",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-u09b.test.mjs",
+      "packages/engine/tests/marketing/ugc-4gb.test.ts"
+    ],
     "fix": "build UGC chat and clocks"
   },
   {
@@ -1049,21 +1052,20 @@
   {
     "id": "4gn",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/rules-u09.test.mjs: 4gn route order and posting-only pack",
-      "docs/plan/app-connect.md"
+      "tools/rules-u09b.test.mjs",
+      "packages/connect-zernio/tests/zernio.test.ts"
     ],
     "fix": "see 4go"
   },
   {
     "id": "4go",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/rules-u09.test.mjs: 4gn route order and posting-only pack",
-      "docs/plan/app-connect.md",
-      "tools/landed-t1.test.mjs"
+      "tools/rules-u09b.test.mjs",
+      "packages/connect-zernio/tests/zernio.test.ts"
     ],
     "fix": "build connect-zernio"
   },

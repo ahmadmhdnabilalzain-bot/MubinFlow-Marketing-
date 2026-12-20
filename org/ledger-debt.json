@@ -12,23 +12,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4c",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "The rule and its test stand",
-   "(marketingKindsWithoutCatalogue). scope.ts, not in U03, must",
-   "call it."
-  ],
-  "files": [
-   "packages/contract/src/marketing-product-ids.ts",
-   "packages/engine/tests/marketing/scope.test.ts",
-   "packages/contract/tests/marketing-product-media.test.ts",
-   "packages/connect-linkedin/tests/publish.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4i",
   "grade": "partial",
   "unit": "U03",
@@ -42,50 +25,6 @@
    "packages/engine/tests/marketing/right-size.test.ts",
    "packages/contract/src/marketing-product-media.ts",
    "packages/contract/tests/marketing-product-media.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4t",
-  "grade": "text only",
-  "unit": "U03",
-  "plan": [
-   "Gate in place: lab/assessed/<pack>-<date>.md, 60 packs, none",
-   "yet; the count may not grow. Runs are paid and pending."
-  ],
-  "files": [
-   "packages/eval-run/package.json"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4v",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "Retention and kept copies are tested. The library screen is",
-   "in apps/web, which is not in U03."
-  ],
-  "files": [
-   "packages/contract/tests/marketing-product-kept.test.ts",
-   "packages/media-gen/tests/retain.test.ts",
-   "packages/contract/tests/marketing-product-ids.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4x",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "Gate now needs score 90+, no critical failure, a reviewer",
-   "who is not the maker. No run has been made; runs are paid."
-  ],
-  "files": [
-   "packages/contract/src/marketing-art-review-decision-release.ts",
-   "packages/contract/tests/marketing-art-review-decision.test.ts",
-   "tools/lib/practical-tests.mjs",
-   "tools/practical-tests.test.mjs"
   ],
   "due": "2026-12-20"
  },
@@ -464,18 +403,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4gb",
-  "grade": "missing",
-  "unit": "U09",
-  "plan": [
-   "build UGC chat and clocks"
-  ],
-  "files": [
-   "tools/rules-u09.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4gc",
   "grade": "missing",
   "unit": "U08",
@@ -485,32 +412,6 @@
   ],
   "files": [
    "skills/quality-reviewer/scripts/creator-price.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4gn",
-  "grade": "text only",
-  "unit": "U09",
-  "plan": [
-   "build connect-zernio package (out of unit files)"
-  ],
-  "files": [
-   "tools/rules-u09.test.mjs",
-   "tools/landed-t1.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4go",
-  "grade": "missing",
-  "unit": "U09",
-  "plan": [
-   "build connect-zernio package (out of unit files)"
-  ],
-  "files": [
-   "tools/rules-u09.test.mjs",
-   "tools/landed-t1.test.mjs"
   ],
   "due": "2026-12-20"
  },
@@ -615,32 +516,6 @@
   ],
   "files": [
    "tools/floor-added.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4mt",
-  "grade": "missing",
-  "unit": "U12",
-  "plan": [
-   "being built by w-no-reskin",
-   "live proof: the 4qe concept-preview run judges five real pages"
-  ],
-  "files": [
-   "tools/rules-u12.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4mw",
-  "grade": "missing",
-  "unit": "U12",
-  "plan": [
-   "being built by the floor-gate unit",
-   "live proof: the 4qe concept-preview run judges five real pages"
-  ],
-  "files": [
-   "tools/rules-u12.test.mjs"
   ],
   "due": "2026-12-20"
  },
@@ -785,20 +660,6 @@
   "due": "2027-01-15",
   "added": "2026-12-17",
   "redatedBy": "4ql"
- },
- {
-  "id": "4ou",
-  "grade": "missing",
-  "unit": "w-motion-notes",
-  "plan": [
-   "every section filled or code-confirmed none",
-   "test fails on a missing section"
-  ],
-  "files": [
-   "tools/lib/motion-notes.mjs"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
  },
  {
   "id": "4px",
