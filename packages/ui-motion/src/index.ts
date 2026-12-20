@@ -66,3 +66,5 @@ export function uiMotionPage(ids: PieceId[], opts: PieceOptions = {}): string {
 
 export type { CatalogueRow, Lang, Piece, PieceId, PieceOptions }
   from "./types";
+import { uiMotionBlocks } from "./web-blocks";
+export const WEB_BLOCKS = uiMotionBlocks(UI_MOTION_IDS);

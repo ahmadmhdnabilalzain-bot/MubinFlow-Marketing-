@@ -10,3 +10,4 @@ export { newRaster, texAt, toRgba8 } from "./tex";
 export type { Rgb } from "./tex";
 export { mountCloth, trackPointer } from "./mount";
 export type { ClothLayer, MountOptions } from "./mount";
+export { WEB_BLOCKS } from "./web-blocks";

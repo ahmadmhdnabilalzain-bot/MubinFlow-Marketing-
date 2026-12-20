@@ -1,0 +1,58 @@
+#!/usr/bin/env node
+// Writes the web block catalogue (R1): org/web-blocks.json and the
+// generated skill skills/web-blocks, from the WEB_BLOCKS that each
+// package lists. `--check` writes nothing and exits 1 when a file on
+// disk differs, is missing or is stray.
+// Run with the tsx loader: node --import tsx tools/gen-web-blocks.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { buildJson, buildPages } from './lib/web-blocks-gen.mjs';
+
+const DIR = 'skills/web-blocks';
+const JSON_FILE = 'org/web-blocks.json';
+const check = process.argv.includes('--check');
+
+// Packages that list blocks. site-runtime lists its web-b folder.
+export async function collect() {
+  const blocks = [];
+  const mod = await import('../packages/site-runtime/src/web-b/catalogue.ts');
+  blocks.push(...mod.WEB_B_BLOCKS);
+  for (const p of fs.readdirSync('packages').sort()) {
+    if (p === 'site-runtime') continue;
+    if (!fs.existsSync(`packages/${p}/src/web-blocks.ts`)) continue;
+    const m = await import(`../packages/${p}/src/index.ts`);
+    blocks.push(...m.WEB_BLOCKS);
+  }
+  return blocks;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const blocks = await collect();
+  const files = { [JSON_FILE]: buildJson(blocks) };
+  for (const [name, text] of Object.entries(buildPages(blocks))) {
+    files[path.join(DIR, name)] = text;
+  }
+  const stale = [];
+  for (const [file, text] of Object.entries(files)) {
+    const have = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+    if (have === text) continue;
+    stale.push(file);
+    if (!check) {
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, text);
+    }
+  }
+  const have = fs.existsSync(DIR) ? fs.readdirSync(DIR) : [];
+  for (const f of have) {
+    const file = path.join(DIR, f);
+    if (files[file]) continue;
+    stale.push(file);
+    if (!check) fs.rmSync(file, { recursive: true });
+  }
+  if (check && stale.length) {
+    console.error(`web block catalogue is stale: ${stale.join(', ')}\n`
+      + 'run: npm run gen');
+    process.exit(1);
+  }
+  console.log(stale.length ? `wrote ${stale.length} file(s)` : 'up to date');
+}

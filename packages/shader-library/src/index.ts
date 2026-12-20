@@ -17,3 +17,4 @@ export { createSceneVariables, type SceneVariableDef,
 export { bindSceneToShader, bindClock, bindAudio, audioLevel,
   type SettingsTarget, type Schedule, type LevelReader }
   from "./variables-bind";
+export { WEB_BLOCKS } from "./web-blocks";
