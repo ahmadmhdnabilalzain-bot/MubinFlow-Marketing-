@@ -33,15 +33,19 @@ export function ElCheck(p: { label: string; name: string;
   );
 }
 
-/** A choice of one among a few, as a segmented control. */
+/** A choice of one among a few; a thumb slides to the chosen segment
+ * (in right to left it slides the other way, by logical offsets). */
 export function ElSegmented(p: { label: string; name: string;
   options: { value: string; label: string }[]; defaultValue: string }) {
+  const [v, setV] = useState(p.defaultValue);
+  const i = Math.max(0, p.options.findIndex((o) => o.value === v));
   return (
-    <div className="mfe-seg" role="radiogroup" aria-label={p.label}>
+    <div className="mfe-seg" role="radiogroup" aria-label={p.label}
+      style={{ "--i": i, "--n": p.options.length } as CSSProperties}>
       {p.options.map((o) => (
         <label key={o.value}>
           <input type="radio" name={p.name} value={o.value}
-            defaultChecked={o.value === p.defaultValue} />
+            checked={o.value === v} onChange={() => setV(o.value)} />
           <span>{o.label}</span>
         </label>
       ))}
@@ -78,7 +82,7 @@ export function ElStepper(p: { label: string; min: number; max: number;
     <div role="group" aria-label={p.label} className="mfe-step">
       <button type="button" aria-label={p.down} disabled={v <= p.min}
         onClick={() => go(-1)}>−</button>
-      <output aria-live="polite">{v}</output>
+      <output aria-live="polite"><span key={v}>{v}</span></output>
       <button type="button" aria-label={p.up} disabled={v >= p.max}
         onClick={() => go(1)}>+</button>
     </div>

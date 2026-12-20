@@ -16,7 +16,7 @@ export function ElThinking(p: { label: string }) {
   return (
     <span className="mfe-think" role="status">
       <span className="mfe-dots" aria-hidden="true"><i /><i /><i /></span>
-      <span>{p.label}</span>
+      <span className="mfe-think-text">{p.label}</span>
     </span>
   );
 }

@@ -147,7 +147,7 @@ export async function plantedFaults(): Promise<string[]> {
 
 export const sources = (): { name: string; text: string }[] =>
   readdirSync(here).filter((f) => /\.(tsx?|ts)$/.test(f)
-    && !/check|test|records|gallery-page|verdicts/.test(f))
+    && !/check|test|records|gallery-page|verdicts|sheet/.test(f))
     .map((f) => ({ name: f, text: readFileSync(join(here, f), "utf8") }));
 
 export type { MarketingIssue };

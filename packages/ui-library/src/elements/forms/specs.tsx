@@ -20,6 +20,8 @@ export const FORM_ELEMENTS: ElementSpec[] = [
     sample: (l) => wrap(<div style={{ display: "grid", gap: "1.25rem" }}>
       <ElText label={w(l).name!} name="n" hint={w(l).nameHint!}
         autoComplete="name" />
+      <ElText label={w(l).company!} name="c" defaultValue={w(l).companyV!}
+        status="ok" okMessage={w(l).saved!} />
       <ElText label={w(l).email!} name="e" type="email" defaultValue="name@"
         error={w(l).emailErr!} /></div>) },
   { id: "otp-input", name: "One-time code", family: "inputs",
@@ -28,15 +30,22 @@ export const FORM_ELEMENTS: ElementSpec[] = [
       "cellLabel*|function|the name of one cell"],
     tune: ["length"], keyboard: ["Digits fill", "Backspace steps back"],
     motion: "the focused cell lifts 1px",
-    sample: (l) => wrap(<ElOtp label={w(l).code!} name="otp"
-      cellLabel={(i, n) => `${w(l).digit} ${i} ${w(l).of} ${n}`} />) },
+    sample: (l) => wrap(<div style={{ display: "grid", gap: "1.25rem" }}>
+      <ElOtp label={w(l).code!} name="otp"
+        cellLabel={(i, n) => `${w(l).digit} ${i} ${w(l).of} ${n}`} />
+      <ElOtp label={w(l).codeBad!} name="otp2" state="error"
+        cellLabel={(i, n) => `${w(l).digit} ${i} ${w(l).of} ${n}`} />
+    </div>) },
   { id: "phone-field", name: "UAE phone field", family: "inputs",
     summary: "The +971 prefix is kept apart from the national number.",
     props: ["label*|string|the label", "prefix|string|default +971"],
     tune: ["prefix", "placeholder"], keyboard: ["Tab moves in and out"],
     motion: "focus ring eases in",
-    sample: (l) => wrap(<ElPhone label={w(l).phone!} name="p"
-      hint={w(l).phoneHint!} placeholder="50 123 4567" />) },
+    sample: (l) => wrap(<div style={{ display: "grid", gap: "1.25rem" }}>
+      <ElPhone label={w(l).phone!} name="p" hint={w(l).phoneHint!}
+        placeholder="50 123 4567" />
+      <ElPhone label={w(l).phone!} name="p2" defaultValue="501234567"
+        status="ok" okMessage={w(l).verified!} /></div>) },
   { id: "switch", name: "Switch", family: "controls",
     summary: "An on and off switch with a 44 px target.",
     props: ["label*|string|what it turns on", "defaultOn|boolean|start on"],

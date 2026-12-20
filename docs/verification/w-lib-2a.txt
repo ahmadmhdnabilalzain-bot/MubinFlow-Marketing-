@@ -45,3 +45,8 @@ Records: org/element-library/ui-elements.json
   forms.stepper controls {'ui-bans': 'pass', 'record': 'pass', 'not-copied': 'pass', 'responsive': 'pass', 'arabic': 'pass', 'quality': 'held'}
   forms.ring-loader loaders {'ui-bans': 'pass', 'record': 'pass', 'not-copied': 'pass', 'responsive': 'pass', 'arabic': 'pass', 'quality': 'held'}
   forms.thinking states {'ui-bans': 'pass', 'record': 'pass', 'not-copied': 'pass', 'responsive': 'pass', 'arabic': 'pass', 'quality': 'held'}
+
+Finish pass, 2026-12-20: states, motion, depth, type.
+Sheets: docs/verification/w-lib-2a/forms-en-light.png and forms-ar-dark.png
+(made by packages/ui-library/src/elements/forms/sheet.ts, real input events).
+Records rewritten by records.ts: 10 records, 0 reasons, quality held.
