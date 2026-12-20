@@ -38795,6 +38795,21 @@
    ]
   },
   {
+   "id": "org/gen-models.json:155",
+   "file": "org/gen-models.json",
+   "line": 155,
+   "words": [
+    "\"reason\": \"detects banned generators in pack text; ",
+    "generates nothing\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/fal-types.test.ts",
+    "packages/media-gen/tests/fal.test.ts"
+   ]
+  },
+  {
    "id": "org/interface-pairs.json:9",
    "file": "org/interface-pairs.json",
    "line": 9,
@@ -41220,23 +41235,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1006",
+   "id": "org/workflow-gaps.json:993",
    "file": "org/workflow-gaps.json",
-   "line": 1006,
-   "words": [
-    "\"planPackage can add stories, but the order never asks for ",
-    "one\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/contra-pool.test.mjs"
-   ]
-  },
-  {
-   "id": "org/workflow-gaps.json:1014",
-   "file": "org/workflow-gaps.json",
-   "line": 1014,
+   "line": 993,
    "words": [
     "\"step\": \"the content service never replies to comments or ",
     "messages (4uo)\","
@@ -41248,9 +41249,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1303",
+   "id": "org/workflow-gaps.json:1272",
    "file": "org/workflow-gaps.json",
-   "line": 1303,
+   "line": 1272,
    "words": [
     "\"runs the monthly report only when it was sold\""
    ],
@@ -41261,9 +41262,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1386",
+   "id": "org/workflow-gaps.json:1355",
    "file": "org/workflow-gaps.json",
-   "line": 1386,
+   "line": 1355,
    "words": [
     "\"packages/signup/tests/pay-first.test.ts:refuses \","
    ],
@@ -41274,9 +41275,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1442",
+   "id": "org/workflow-gaps.json:1411",
    "file": "org/workflow-gaps.json",
-   "line": 1442,
+   "line": 1411,
    "words": [
     "\"Meta has the campaign writer (starts paused, never raises ",
     "a\","
@@ -41288,9 +41289,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1492",
+   "id": "org/workflow-gaps.json:1461",
    "file": "org/workflow-gaps.json",
-   "line": 1492,
+   "line": 1461,
    "words": [
     "\"step\": \"silence never approves spend; 48 h reminder for ",
     "creatives only\","
@@ -41302,9 +41303,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1765",
+   "id": "org/workflow-gaps.json:1722",
    "file": "org/workflow-gaps.json",
-   "line": 1765,
+   "line": 1722,
    "words": [
     "\"manager and must be tagged to the ads service, and ",
     "scheduling\","
@@ -41316,9 +41317,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1962",
+   "id": "org/workflow-gaps.json:1905",
    "file": "org/workflow-gaps.json",
-   "line": 1962,
+   "line": 1905,
    "words": [
     "\"step\": \"owner sign-in only, never shown to clients\","
    ],

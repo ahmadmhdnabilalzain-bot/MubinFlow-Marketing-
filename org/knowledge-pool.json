@@ -665,11 +665,11 @@
   },
   "website/rules": {
    "files": 29,
-   "bytes": 237625
+   "bytes": 237752
   },
   "social-content/rules": {
    "files": 28,
-   "bytes": 222215
+   "bytes": 222342
   },
   "seo-geo/rules": {
    "files": 25,
@@ -677,7 +677,7 @@
   },
   "social-campaigns/rules": {
    "files": 27,
-   "bytes": 202079
+   "bytes": 202206
   },
   "website/review-bar": {
    "files": 238,
@@ -705,11 +705,11 @@
   },
   "logo-and-identity/rules": {
    "files": 28,
-   "bytes": 227288
+   "bytes": 227415
   },
   "ugc-photo-video/rules": {
    "files": 26,
-   "bytes": 191496
+   "bytes": 191623
   },
   "website/craft": {
    "files": 1650,
@@ -11798,9 +11798,9 @@
    "gen-models.json": [
     "gen-models.json",
     "\"note\": \"The only picture and video models (...",
-    "9c56df0765c00268",
+    "cd4f517f9e4aeda7",
     "rules",
-    5158
+    5285
    ],
    "mistakes-of-agents.json": [
     "mistakes-of-agents.json",

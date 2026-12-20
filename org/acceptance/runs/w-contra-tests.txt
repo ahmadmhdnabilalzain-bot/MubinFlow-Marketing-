@@ -1,0 +1,10 @@
+filed: 2026-12-20
+cmd: node --test tools/contra-pool.test.mjs tools/pool-scope-u4.test.mjs
+exit: 0
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

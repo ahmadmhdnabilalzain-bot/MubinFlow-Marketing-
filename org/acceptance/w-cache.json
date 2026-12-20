@@ -1,0 +1,23 @@
+{
+  "unit": "W-CACHE",
+  "branch": "claude/w-cache",
+  "sha": "eec3c888",
+  "date": "2026-12-20",
+  "ledger": [
+    "4fq",
+    "4kg",
+    "4tz",
+    "4uq"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test tools/door-cache.test.mjs",
+      "output": "org/acceptance/runs/w-cache-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-cache-run.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}

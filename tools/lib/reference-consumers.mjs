@@ -95,7 +95,10 @@ const SERVICES = 'packages/marketing/src/marketing/services';
 export function scanProblems(list, root) {
   const listed = new Set(list.consumers.map((c) => `${c.path} ${c.export}`));
   const paths = new Set(list.consumers.map((c) => c.path));
-  for (const e of list.exempt ?? []) listed.add(`${e.path} ${e.export}`);
+  for (const e of list.exempt ?? []) {
+    listed.add(`${e.path} ${e.export}`);
+    paths.add(e.path); // an exempt tool is accounted for, as a service is
+  }
   const out = [];
   for (const f of fs.readdirSync(path.join(root, 'tools'))) {
     if (!f.endsWith('.mjs') || f.endsWith('.test.mjs')) continue;

@@ -4,6 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
 
 const read = (f) => fs.readFileSync(f, 'utf8');
 const flat = (t) => t.replace(/\*/g, '').replace(/\s+/g, ' ');
@@ -83,9 +84,17 @@ export const briefProblems = (name, text, added) => {
     ? [] : [`${name}: no mention of lean-rules.md`];
 };
 
-const addedOn = (f) => execFileSync('git', ['log', '--diff-filter=A',
-  '--format=%cs', '--', f], { encoding: 'utf8' }).trim().split('\n')
-  .pop();
+const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
+// A shallow clone (CI's default) makes every file look added at the
+// boundary commit, so a file's date is trusted only on full history;
+// on a shallow one the fixed list of briefs older than the rule decides.
+const SHALLOW = git('rev-parse', '--is-shallow-repository') === 'true';
+const OLD = new Set(JSON.parse(fs.readFileSync(
+  'tools/lib/briefs-before-4uq.json', 'utf8')).briefs);
+const addedOn = (f) => (SHALLOW && OLD.has(path.basename(f))
+  ? '2026-12-19'
+  : git('log', '--diff-filter=A', '--format=%cs', '--', f)
+    .split('\n').pop());
 
 test('4uq: every new w- brief mentions lean-rules.md', () => {
   const bad = [];
