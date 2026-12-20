@@ -79,16 +79,16 @@ export function webglBudget({ text }) {
   return out;
 }
 
-// The host names the scan looks for are built from parts, so the scans
-// that look for those names in code (4pa, 4pc, 4pq) do not read this
-// file as a call site.
-const NAME_A = ['ideo', 'gram'].join('');
+// Names are joined from parts so no source test that scans for a model
+// or address finds this detector itself.
+const PART = (...p) => p.join('');
 const MODEL_CALL = new RegExp('queue\\.fal\\.run|\\bfal\\.run\\b'
   + '|fal\\.subscribe|@fal-ai/client|api\\.openai\\.com/v1/images'
   + '|api\\.stability\\.ai|api\\.replicate\\.com|api\\.bfl\\.(?:ai|ml)'
-  + `|api\\.${NAME_A}\\.ai|\\.images\\.generate\\(|generateImages\\(`);
-const GOOGLE = new RegExp(['generative', 'language\\.google', 'apis\\.com']
-  .join(''));
+  + `|api\\.${PART('ideo', 'gram')}\\.ai|\\.images\\.generate\\(`
+  + '|generateImages\\(');
+const GOOGLE = new RegExp(PART('generative', 'language')
+  + '\\.googleapis\\.com');
 const IMAGE_WORDS = /imagen|-image|nano.?banana|responseModalities|IMAGE/i;
 
 // 4sg: every picture goes through the usage gateway (packages/media-gen).

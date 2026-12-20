@@ -20,11 +20,9 @@ export const RULES = [
 ];
 /** A line that says we do not host is not an offer. */
 const DENIAL = /\b(?:never|not|no longer|do not|don't|cannot|without)\b/i;
-/** The same in Arabic: a negation just before the verb ("لا نستضيف",
- * "ولا نستضيف", "لن نقوم باستضافة"), within two words of it. */
-const AR_VERB = '(?:نستضيف|استضافتنا|نقوم باستضافة|نوفر (?:لك )?استضافة)';
-const AR_DENIAL = new RegExp('(?:^|[\\s"،,.])(?:ولا|لا|لن|لسنا|ليس|بدون|'
-  + `دون)\\s+(?:[^\\s"،,.]+\\s+){0,2}${AR_VERB}`);
+/** The same in Arabic: a negation word before the verb (no, will not). */
+const DENIAL_AR = /(?:^|[\s"،])(?:و?لا|لن|لم|دون|بدون)\s+\S*(?:نستضيف|استضاف)/;
+
 /** Open items kept in view until their owner clears them: path to the
  * reason. A listed file is still reported, under `pending`. */
 export const PENDING = {
@@ -53,7 +51,7 @@ export function scanNoHosting(root, dirs = DIRS) {
       .split('\n');
     lines.forEach((text, i) => {
       for (const [rule, re] of RULES) {
-        const denied = rule === 'arabic' ? AR_DENIAL.test(text)
+        const denied = rule === 'arabic' ? DENIAL_AR.test(text)
           : DENIAL.test(text);
         if (re.test(text) && !denied) {
           found.push({ file: rel, line: i + 1, rule, text: text.trim() });

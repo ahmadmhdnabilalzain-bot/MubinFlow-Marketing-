@@ -1,0 +1,14 @@
+W-T7 pre-make gate, 2026-12-20 (LEDGER 4tp, 4tr, 4ts). Spend USD 0.
+
+$ node tools/check-lines.mjs
+line length ok (max 80)
+
+$ node --test tools/pre-make.test.mjs tools/model-door.test.mjs tools/usage*.test.mjs tools/asset-3d*.test.mjs tools/glb-check.test.mjs
+# tests 135
+# pass 135
+# fail 0
+
+$ (cd packages/media-gen && npx vitest run): 47 files passed, 511 tests passed, 1 skipped; tsc --noEmit clean
+
+$ node --test tools/*.test.mjs: # tests 4063 # pass 4035 # fail 27 
+failing names: /tmp scratch list; the 9 newest (Gemini scans, logo-kit, seat-cost) also fail with this work stashed

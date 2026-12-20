@@ -20,7 +20,9 @@ import type { ClientAct, SocialFacts, SocialOrderPorts, SocialPiece }
 import { contentZip } from "../../apps/web/src/server/content-zip";
 import { stripePay } from "../../packages/pay-stripe/src";
 import { serviceJobs } from "../../packages/host-prod/src";
-import { LANGS, signedPaid, Trail, wired, type Lang } from "./kit";
+import {
+  appHasRoute, LANGS, signedPaid, Trail, wired, type Lang,
+} from "./kit";
 import { payAndStart, signUp, world } from "./world";
 
 const AR = /[\u0600-\u06FF]/;
@@ -145,4 +147,42 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
     expect(kinds.filter((k) => k === "reminder").length).toBeGreaterThan(0);
     expect(log.some((l) => l.startsWith("zip"))).toBe(true);
   });
+});
+
+describe.each(LANGS)("social content: the links it mails lead somewhere "
+  + "(%s)", (lang: Lang) => {
+  it("every link of a preview and of the delivery is a route of the app",
+    async () => {
+      const t = new Trail("social-content", lang, "SOC-AR");
+      const facts: SocialFacts = { briefConfirmed: true, paid: true,
+        regulated: false, count: 2, business: "Demo Bakery" };
+      const acts: ClientAct[] = [];
+      const records = memoryRecords();
+      const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
+        ports: { socialOrders: ports(facts, acts, []) },
+        host: { run: {}, ports: { notify: { put: async () => ({ ok:
+          true }) }, store: { get: async () => ({ ok: false }),
+          acquireRunLease: async () => ({ ok: true }),
+          releaseRunLease: async () => ({ ok: true }) } } } };
+      const row = JOBS.find((j) => j.id === "social-order")!;
+      let at = Date.parse("2026-12-21T08:00:00Z");
+      const tick = () => socialOrderJobs(e as never, row, "c",
+        new Date(at).toISOString(), "Asia/Dubai");
+      await tick();
+      acts.push({ id: "a1", piece: "p1", at: "", kind: "approve" },
+        { id: "a2", piece: "p2", at: "", kind: "approve" });
+      at += HOUR; await tick();
+      at += HOUR; await tick();
+      const links = (await queuedMessages(records, "c"))
+        .map((m) => m.link).filter((l): l is string => !!l);
+      expect(links.length).toBeGreaterThan(0);
+      const app = new URL("../../apps/web/src/app", import.meta.url)
+        .pathname;
+      const dead = [...new Set(links)].filter((l) =>
+        !appHasRoute(app, l));
+      if (dead.length > 0) {
+        t.stop("previews-by-email", "SOC-10", `the mail links lead to no `
+          + `page of the app: ${dead.join(", ")}`);
+      }
+    });
 });

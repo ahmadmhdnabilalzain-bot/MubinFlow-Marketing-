@@ -1,27 +1,31 @@
 # Handover
 
-## State (lead, 20 December 2026, 07:10 UTC)
+## State (lead, 20 December 2026, 07:35 UTC)
 
 - Integration branch `claude/keen-hawking-l3f8cw`; draft PR to main.
-  Owner rules this session: 4tb to 4tm in `LEDGER.md`, each mapped
+  Owner rules this session: 4tb to 4tt in `LEDGER.md`, each mapped
   in `org/ledger-map/` with a debt row naming its unit.
-- Merged today: model door (lean claude spawn, pre-call caps,
-  cacheable rules prefix), support seats (settle or pass up,
-  back-off), five-service sign-up and chat, payment by order id,
-  website maker runs the ui-bans gates, element library catalogue
-  (LIB-0), order materials from the product repositories, brief v6.
-- Owner sign-off: brief v7 (4tm) is being made; the owner signs it on
-  a new owner page (`/owner/orders/[id]`, W-I5). Nobody types his
-  word for him. Read-back waits for that signature.
-- Held (4sm): every judge, the Arabic gate, rival side by side. Gaps
-  stay "ready to judge": WEB-AR, picture judge, element quality.
-- Open owner decisions: "AI" or "smart" on product pages (4tm);
-  Stripe live, email provider, VAPID keys, phone tool, prices (4ro).
-- Named gaps: project.management and factories materials not filed
-  (worker clone refused); floor live run; phone fps; field web
-  vitals; worker-service vitest hang (W-A2).
-- Workers and units: see the lead's 5-minute check prompt; briefs in
-  `docs/briefs/` (element library: `w-lib-units.md`).
+- Visual making is paused (4tr) and judging is held (4ts, 4sm):
+  every unit is bugs, wiring and enforcement. Workers who made
+  pictures during the pause were stopped; that work is not accepted.
+- Knowledge (4tt, W-POOL): one pool over every pack and standard,
+  rules given whole by kind of work so makers and the creative
+  director share one set. W-K5 widens the creative director's packs
+  and gives makers its review bar. W-R builds the rules register
+  over the whole repository (every never/must/ban line).
+- Merged this hour: seat caps follow `org/claude-uncapped.json` (4nd)
+  with an opt-in run budget; owner decision desk `/decide/support`;
+  only a verified payment event marks paid; SEO lab vitals and answer
+  blocks; campaign scheduling; element-library enforcement (made-by
+  path, ground contact, primitive check); app at 0 ui-ban breaches.
+- Waiting to merge (conflicts sent back): W-N3 logo bans, W-K5,
+  W-I5 brief v8. Owner signs v8 at `/sign/orders/mubinflow-ae-site`;
+  nobody types his word. Open owner decision: a private preview host
+  so he can sign; Stripe live, email, VAPID, phone tool, prices.
+- Tools suite: 27 failures, each assigned (1a card list W-N; 4aw 4dd
+  4ic W-P4; 4fq W-G; 4me W-M2; Gemini scans, 4qt, real data W-H10;
+  flow-map, router index W-Xc; logo files W-N). ui-bans: 22 new in
+  lab/app-directions, W-Xa.
 
 ## Approvals by seat (4rd; 20 December 2026, worker `claude/w-p-approvals`)
 

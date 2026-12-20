@@ -25,6 +25,8 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(raw, a.order)' },
   { file: 'tools/lib/approval-seats.mjs', call: 'approval seats (4rd)',
     needle: 'orderAsk(call, order)' },
+  { file: 'tools/profile-pictures.mjs', call: 'picture art direction',
+    needle: 'orderAsk(raw, fs.existsSync(orderFile)' },
   { file: 'tools/logo-live-run.mjs', call: 'logo order agents',
     needle: 'orderAsk(raw, orderFile)' },
   { file: 'tools/lib/website-makers.mjs', call: 'picture makers',
