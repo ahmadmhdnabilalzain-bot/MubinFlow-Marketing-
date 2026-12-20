@@ -21,10 +21,10 @@ export const REMIND_EVERY_MS = DAY;
 export const CLOSE_AFTER_MS = 30 * DAY;
 export const ISSUE_AFTER_MS = 7 * DAY;
 export const ROUNDS_INCLUDED = 2;
-/** The senior seat that reads the client's reply (LEDGER 4rd).
- * TODO: take the seat from the approvals chart once it is on this
- * base; until then one constant seat reads every reply. */
-export const SENIOR_SEAT = "account-director";
+/** The senior seat that reads the client's reply (LEDGER 4rd): the seat
+ * org/approvals.json names for the decision `issue-reply`; a tools test
+ * holds the two equal. The reply then goes through `approve`. */
+export const SENIOR_SEAT = "account-manager";
 const SYSTEM = { kind: "system", id: "scheduler" } as const;
 
 /** What the rules need to know of one order, said by the host. */

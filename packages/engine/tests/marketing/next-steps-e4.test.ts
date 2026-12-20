@@ -47,16 +47,16 @@ describe("a document is moved by an agent or a person on a screen", () => {
       person: "client" });
     expect(Object.keys(MARKETING_SCREENS)).toContain(s.screen);
   });
-  it("a document no screen lists is released on the queue", () => {
+  it("a document no screen lists is released by its seat (4qp)", () => {
     const lone = rows((id) => rowOf(id)!.release
       && entryOf(id)!.signOff !== null && entryOf(id)!.approval === null
       && rowOf(id)!.clientApproval === "none"
-      && rowOf(id)!.releasedBy === "person"
+      && rowOf(id)!.releasedBy === "agent"
       && !Object.values(MARKETING_SCREENS).some((s) =>
         ((s as { documents?: { artifact: string }[] }).documents ?? [])
           .some((d) => d.artifact === id)))[0]!;
     expect(stepsOf([signed(lone.id)]).find((x) => x.artifact === lone.id))
-      .toMatchObject({ kind: "release", screen: "queue" });
+      .toMatchObject({ kind: "release", by: rowOf(lone.id)!.releaseSeat });
   });
 });
 

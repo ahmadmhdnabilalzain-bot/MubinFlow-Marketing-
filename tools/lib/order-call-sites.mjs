@@ -13,6 +13,8 @@ export const ORDER_CALL_SITES = [
     needle: 'context: orderContext(order)' },
   { file: 'tools/lib/visual-flow-council.mjs', call: 'council seats',
     needle: 'orderContext: orderContext(order' },
+  { file: 'tools/lib/approval-seats.mjs', call: 'approval seats',
+    needle: 'orderAsk(claudeAsk, opts.order)' },
   { file: 'tools/floor-gate.mjs', call: 'floor judge',
     needle: 'withContext(judge, a.context)' },
   { file: 'tools/floor-all.mjs', call: 'floor judge',

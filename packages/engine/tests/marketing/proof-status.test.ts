@@ -1,9 +1,9 @@
 import { marketingLifecycleRow } from "../../src/marketing/common";
+import { applyMove } from "./helpers";
 import { afterAll, describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { z } from "zod";
 import { MarketingAgentId, marketingArtifact } from "@payroll/contract";
-import { marketingApplyMove } from "../../src/marketing/status";
 import type {
   MarketingMove,
   MarketingMoveFacts,
@@ -94,7 +94,7 @@ describe.each(entries.map((e) => [e.id, e] as const))("%s", (_id, e) => {
       (facts, moves) => {
         let env = envelope(e);
         for (const m of moves) {
-          const r = marketingApplyMove(env, m, facts);
+          const r = applyMove(env, m, facts);
           if (!r.ok) continue;
           env = r.envelope;
           const doc = { envelope: env, body: null };
@@ -148,7 +148,7 @@ describe("the walk to release", () => {
         proof: "P" } } : {}) });
     let env = envelope(e);
     for (const m of moves) {
-      const r = marketingApplyMove(env, m, f);
+      const r = applyMove(env, m, f);
       if (!r.ok) return r.code;
       env = r.envelope;
     }

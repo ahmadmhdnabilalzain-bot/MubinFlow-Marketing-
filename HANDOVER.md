@@ -1,5 +1,39 @@
 # Handover
 
+## Approvals by seat (4rd; 20 December 2026, worker `claude/w-p-approvals`)
+
+- Matrix: `org/approvals.json`. 10 matters (creative, copy, arabic,
+  brand, strategy, client-comms, build-qa, performance, money-scope,
+  governance), each with its seat (the artefact's sign-off seat), the
+  seats it may consult, and `decisions` that are not artefacts
+  (concept-go, support-entry, issue-reply, delivery-ready, launch-live,
+  scope-change, refund-request). Escalation is the org chart's
+  `reportsTo`; the managing director is final. `check-org` checks it.
+- Engine: `tools/lib/approval-run.mjs` (return, consult, doubt,
+  escalate, two returns, disagreement goes up), `approval-flow.mjs`
+  (ready steps start side by side; a seat pulls a step back; a client's
+  approved step is not ours), `approval-seats.mjs` (one metered call at
+  the seat's model, with the order context), `approval-gate.mjs` (the
+  order's `approvals` list and the trail), `approve-command.mjs`
+  (`visual-flow.mjs approve <order> <artefact|decision> [--about ..]`).
+- In the real flow: the make loop (`visual-flow-make.mjs`) sends a
+  document the signer returned twice to the seat above (the store,
+  engine `status.ts` and the contract envelope accept it only after two
+  returns); the final seat's own returns hold it (`make-held`). "A
+  person decides" is gone. A sign-off record of a matrix artefact needs
+  the seat's approval on the order (`trailProblems`), so none is written
+  by hand; only the client's typed word stands without one.
+  `step-loop.mjs` `decider` and `approvalProblems` read the matrix.
+  The 7-day issue replies use the matrix seat (the invented
+  "account-director" is now `account-manager`).
+- Kept, on purpose: the owner's go on our own site's five concepts is
+  the client's own pick (the owner is the client there).
+- Live run: `node tools/approvals-live.mjs`, filed in
+  `docs/verification/approvals-orders-run.txt` (every matter, one
+  send-back, one escalation after a consult that disagrees).
+- Not mine, still red on the integration branch: `tools/ledger-map.test`
+  (no records for 4ro to 4rv in `org/ledger-map/`: the lead's file).
+
 ## Latest (20 December 2026, 00:50 UTC)
 
 - Paid preview run 2 (`lab/w-site-mubinflow/preview/run2.txt`, USD

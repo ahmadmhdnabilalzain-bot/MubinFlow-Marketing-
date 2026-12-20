@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { marketingApplyMove } from "../../src/marketing/status";
+import { applyMove } from "./helpers";
 import type { MarketingMove } from "../../src/marketing/status";
 import {
   agent, approvalOf, approver, clientOwned, DAY0, entries, envelope, facts,
@@ -20,7 +20,7 @@ const sign = (e: Entry, date = D1): MarketingMove =>
   ({ kind: "sign-off", by: signer(e), date });
 const run = (e: Entry, status: string, move: MarketingMove, f = {},
   patch: object = {}) =>
-  marketingApplyMove(envelope(e, { status, ...patch }), move, facts(e, f));
+  applyMove(envelope(e, { status, ...patch }), move, facts(e, f));
 const code = (r: ReturnType<typeof run>) => (r.ok ? "ok" : r.code);
 const standingRec = (over: object = {}) => recordOf(
   coveringKind(unlessStanding()), { id: "calendar-1", client: "test-client",
@@ -301,7 +301,7 @@ describe("no other move", () => {
     const e = plain();
     const env = envelope(e, { status: "in-review", ...signed });
     const before = JSON.stringify(env);
-    marketingApplyMove(env, sign(e), facts(e));
+    applyMove(env, sign(e), facts(e));
     expect(JSON.stringify(env)).toBe(before);
   });
 });

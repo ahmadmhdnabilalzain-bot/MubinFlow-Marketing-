@@ -527,10 +527,12 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/approvals-live.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -729,9 +731,13 @@
           "fn": "chainProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approvals.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/approvals-live.mjs",
+            "tools/approvals-scenario.mjs",
+            "tools/check-org.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1101,9 +1107,13 @@
           "fn": "chainProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approvals.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/approvals-live.mjs",
+            "tools/approvals-scenario.mjs",
+            "tools/check-org.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1330,10 +1340,12 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/approvals-live.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1489,10 +1501,12 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/approvals-live.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -2022,10 +2036,12 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/approvals-live.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -2165,10 +2181,12 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/approvals-live.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -2310,10 +2328,12 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/approvals-live.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -2940,10 +2960,12 @@
           "fn": "startProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approve-command.mjs",
             "tools/lib/make-rules.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/approvals-live.mjs",
             "tools/visual-flow.mjs"
           ]
         },

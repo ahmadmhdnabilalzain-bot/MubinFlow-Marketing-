@@ -1,0 +1,65 @@
+
+== creative: website-design (seat creative-director)
+FILED consult website-design by graphic-designer (return)
+FILED review website-design by creative-director (approve)
+FILED escalation website-design by creative-director (escalate)
+FILED approval website-design by managing-director (approve)
+SIGNED-OFF website-design by managing-director
+
+== copy: copy-deliverable (seat creative-director)
+FILED return copy-deliverable by creative-director (return)
+RETURNED copy-deliverable by creative-director
+FILED approval copy-deliverable by creative-director (approve)
+SIGNED-OFF copy-deliverable by creative-director
+
+== arabic: arabic-brand-sheet (seat creative-director)
+FILED approval arabic-brand-sheet by creative-director (approve)
+SIGNED-OFF arabic-brand-sheet by creative-director
+
+== brand: brand-guidelines (seat account-manager)
+FILED approval brand-guidelines by account-manager (approve)
+SIGNED-OFF brand-guidelines by account-manager
+
+== strategy: marketing-strategy (seat account-manager)
+FILED approval marketing-strategy by account-manager (approve)
+SIGNED-OFF marketing-strategy by account-manager
+
+== client-comms: client-brief (seat account-manager)
+FILED approval client-brief by account-manager (approve)
+SIGNED-OFF client-brief by account-manager
+
+== build-qa: qa-report (seat operations-manager)
+FILED approval qa-report by operations-manager (approve)
+SIGNED-OFF qa-report by operations-manager
+
+== performance: seo-audit (seat performance-lead)
+FILED approval seo-audit by performance-lead (approve)
+SIGNED-OFF seo-audit by performance-lead
+
+== money-scope: change-order (seat managing-director)
+FILED approval change-order by managing-director (approve)
+SIGNED-OFF change-order by managing-director
+
+== governance: sop (seat managing-director)
+FILED approval sop by managing-director (approve)
+SIGNED-OFF sop by managing-director
+
+== client-comms: issue-reply (seat account-manager)
+FILED approval issue-reply by account-manager (approve)
+SIGNED-OFF issue-reply by account-manager
+
+== client-comms: support-entry (seat account-manager)
+FILED approval support-entry by account-manager (approve)
+SIGNED-OFF support-entry by account-manager
+
+== build-qa: launch-live (seat operations-manager)
+FILED approval launch-live by operations-manager (approve)
+SIGNED-OFF launch-live by operations-manager
+
+== money-scope: refund-request (seat managing-director)
+FILED approval refund-request by managing-director (approve)
+SIGNED-OFF refund-request by managing-director
+
+filed 18: {"consult":1,"review":1,"escalation":1,"approval":14,"return":1}
+deciders: graphic-designer, creative-director, managing-director, account-manager, operations-manager, performance-lead
+decided by a person: 0

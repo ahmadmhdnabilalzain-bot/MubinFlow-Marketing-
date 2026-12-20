@@ -6,6 +6,7 @@
 // review's changes two (4mq, am-17, am-18), then refused. No picture.
 import fs from 'node:fs';
 import path from 'node:path';
+import { trailOf } from './approval-gate.mjs';
 import { buildSystem, FORMAT_NOTE, reviewFile } from '../media-review.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import {
@@ -209,6 +210,8 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   fs.writeFileSync(c.docFile, json({ envelope, body }));
   order.signed = council.signed;
   order.records.push(rec);
+  order.approvals = [...(order.approvals ?? []), trailOf(ART,
+    rec.role, rec.finished)];
   await logRuns(w, ART, [rec], made.runs.slice(-1));
   deps.write(fileName, order);
   console.log(`RECORDED ${ART} make by ${rec.role} (USD `

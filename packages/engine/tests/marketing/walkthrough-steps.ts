@@ -1,7 +1,7 @@
 import { marketingApprovalRequired } from "../../src/marketing/common";
+import { applyMove } from "./helpers";
 import type { MarketingCatalogueEntry, MarketingLifecycleRow }
   from "../../src/marketing/common";
-import { marketingApplyMove } from "../../src/marketing/status";
 import type { MarketingMove, MarketingMoveFacts }
   from "../../src/marketing/status";
 import type { MarketingStep } from "../../src/marketing/lifecycle";
@@ -71,7 +71,7 @@ export function applyOrStop(
   move: MarketingMove,
   facts: MarketingMoveFacts,
 ): Doc {
-  const r = marketingApplyMove(doc.envelope, move, facts);
+  const r = applyMove(doc.envelope, move, facts);
   if (!r.ok) {
     throw new WalkRefusal(doc.envelope.artifact, move.kind, r.code,
       r.message);

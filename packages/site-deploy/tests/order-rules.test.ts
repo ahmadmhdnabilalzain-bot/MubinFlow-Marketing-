@@ -99,7 +99,7 @@ describe("4rm: seven days after the last round, ask for the issue", () => {
       expect(ids(w, "issue")).toEqual([`${ORDER}/issue`]);
       const q = JSON.parse(w.records.get(`senior-queue|${C}/${ORDER}`
         + "/issue") ?? "null");
-      expect(q).toMatchObject({ seat: "account-director",
+      expect(q).toMatchObject({ seat: "account-manager",
         status: "open", by: { kind: "system" } });
       const ap = await w.store.list(C, "job-approval");
       expect(ap.ok && ap.records).toEqual([]);

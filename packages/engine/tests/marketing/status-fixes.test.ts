@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { applyMove } from "./helpers";
 import {
-  marketingApplyMove,
   marketingFactsAgree,
 } from "../../src/marketing/status";
 import type { MarketingMove } from "../../src/marketing/status";
@@ -21,7 +21,7 @@ const ca = { name: "Faisal", role: "Owner", date: D2, proof: "Email" };
 const rel = (o: object = {}): MarketingMove => ({ kind: "release",
   by: "Layla", date: D3, level: 1, ...o }) as MarketingMove;
 const run = (e: Entry, status: string, move: unknown, f: object = {},
-  patch: object = {}) => marketingApplyMove(
+  patch: object = {}) => applyMove(
   envelope(e, { status, ...patch }), move as MarketingMove, facts(e, f));
 const code = (r: ReturnType<typeof run>) => (r.ok ? "ok" : r.code);
 const sOff = (e: Entry, date = D1) => ({ signOff: { by: signer(e), date } });
@@ -129,14 +129,15 @@ describe("dates against every earlier step", () => {
 
 describe("a release is made by a person", () => {
   it("refuses an agent id", () => {
-    const e = plain();
+    const e = clientOwned();
     const r = run(e, "signed-off", rel({ by: "account-manager" }), {},
       sOff(e));
     expect(code(r)).toBe("not-a-person");
   });
   it("accepts a person's name", () => {
-    const e = plain();
-    expect(code(run(e, "signed-off", rel(), {}, sOff(e)))).toBe("ok");
+    const e = clientOwned();
+    expect(code(run(e, "signed-off", rel(), {}, { ...sOff(e),
+      clientApproval: { ...ca, date: D1 } }))).toBe("ok");
   });
 });
 
@@ -146,7 +147,7 @@ describe("required reviewers", () => {
   it("every catalogue reviewer when the facts omit them", () => {
     const { requiredReviewers: _x, ...bare } = facts(e);
     const env = envelope(e, { status: "in-review" });
-    const r = marketingApplyMove(env, m as MarketingMove, bare);
+    const r = applyMove(env, m as MarketingMove, bare);
     expect(r.ok ? "ok" : r.code).toBe("reviews-missing");
   });
   it("a subset of the catalogue's when given", () => {

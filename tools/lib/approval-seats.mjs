@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
+import { orderAsk } from './order-context.mjs';
 
 const REVIEW = 'Reply with JSON only: {"verdict":"approve"|"return"|'
   + '"doubt"|"consult","reasons":["..."],"consult":{"seat":"<id>",'
@@ -38,8 +39,11 @@ export function parseAnswer(text) {
   return JSON.parse(m[0]);
 }
 
-/** An `ask` for `approve()`: `docOf(artifact)` gives the text shown. */
-export function seatAsk({ root, docOf, call = claudeAsk }) {
+/** An `ask` for `approve()`: `docOf(artifact)` gives the text shown; the
+ * call carries the order's context when `order` (its file) is given. */
+export function seatAsk(opts) {
+  const { root, docOf } = opts;
+  const call = opts.call ?? orderAsk(claudeAsk, opts.order);
   return async (i) => {
     const model = seatModelOf(root, i.seat);
     const r = await call({ model, system: `You are the ${i.seat} of a `

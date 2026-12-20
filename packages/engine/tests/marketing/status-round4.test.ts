@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { applyMove } from "./helpers";
 import {
-  marketingApplyMove,
   marketingFactsAgree,
   marketingIsMajor,
   marketingKnownMove,
@@ -10,16 +10,19 @@ import {
 import type { MarketingMove } from "../../src/marketing/status";
 import { marketingLifecycleRow } from "../../src/marketing/common";
 import {
-  DAY0, TODAY, entries, envelope, facts, plain, signer,
+  DAY0, TODAY, clientOwned, entries, envelope, facts, plain, signer,
 } from "./helpers";
 import type { Entry } from "./helpers";
 
 const shown = entries.filter((e) => e.inProduct
   && marketingLifecycleRow(e.id)?.releasedBy === "show");
+const CA = { name: "Faisal", role: "Owner", date: DAY0, proof: "Email" };
 const release = (over: object = {}): MarketingMove => ({ kind: "release",
   by: "Layla", date: TODAY, level: 1, ...over }) as never;
 const signed = (e: Entry) => envelope(e, { status: "signed-off",
   signOff: { by: signer(e), date: DAY0 } });
+const approved = (e: Entry) => envelope(e, { status: "signed-off",
+  signOff: { by: signer(e), date: DAY0 }, clientApproval: CA });
 const code = (r: { ok: boolean; code?: string }) => r.ok ? "ok" : r.code;
 
 describe("a document released by being shown is not released by a person",
@@ -28,30 +31,30 @@ describe("a document released by being shown is not released by a person",
     it.each(shown.map((e) => [e.id]))("%s", (id) => {
       const e = entries.find((x) => x.id === id)!;
       const env = e.signOff === null ? envelope(e) : signed(e);
-      expect(code(marketingApplyMove(env, release(), facts(e))))
+      expect(code(applyMove(env, release(), facts(e))))
         .toBe("released-by-show");
     });
-    it("a person's release of an ordinary document still works", () => {
-      const e = plain();
-      expect(marketingApplyMove(signed(e), release(), facts(e)).ok)
+    it("a person's release of a client's document still works", () => {
+      const e = clientOwned();
+      expect(applyMove(approved(e), release(), facts(e)).ok)
         .toBe(true);
     });
-    it("an agent never releases a person's document", () => {
-      const e = plain();
-      expect(code(marketingApplyMove(signed(e), release({
+    it("an agent never releases a client's document", () => {
+      const e = clientOwned();
+      expect(code(applyMove(signed(e), release({
         by: e.producer }), facts(e)))).toBe("not-a-person");
     });
   });
 
 describe("an agent's name in any spelling is not a person", () => {
-  const e = plain();
+  const e = clientOwned();
   it.each(["account-manager ", "ACCOUNT-MANAGER", " Account-Manager",
     "ａｃｃｏｕｎｔ-ｍａｎａｇｅｒ", "account-manager\n"])("%j", (by) => {
-    expect(code(marketingApplyMove(signed(e), release({ by }), facts(e))))
+    expect(code(applyMove(signed(e), release({ by }), facts(e))))
       .toBe("not-a-person");
   });
   it("an ordinary name is a person", () => {
-    expect(marketingApplyMove(signed(e), release({ by: "Layla Hassan" }),
+    expect(applyMove(approved(e), release({ by: "Layla Hassan" }),
       facts(e)).ok).toBe(true);
   });
 });
@@ -67,7 +70,7 @@ describe("nothing in the status module throws", () => {
       [env, release(), null], [env, proxy(), facts(e)],
       [env, release(), { ...facts(e), requiredReviewers: "x" }],
       [env, release(), proxy()], [proxy(), release(), facts(e)]]) {
-      const r = (marketingApplyMove as (...a: unknown[]) => unknown)(...args);
+      const r = (applyMove as (...a: unknown[]) => unknown)(...args);
       expect(r).toMatchObject({ ok: false });
     }
   });

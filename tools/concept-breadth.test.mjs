@@ -175,7 +175,9 @@ test('a new site needs no study, strategy, brand or direction', () => {
 // --- the taste review (LEDGER 4kc) on the concept step ---
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GOOD = 'lab/w-claude-only/fixtures/review.md';
-const order = { signed: CHAIN, orderVersion: 1, job: 'client',
+const order = { approvals: [{ kind: 'approval', artifact:
+  'website-concept', seat: 'creative-director' }],
+  signed: CHAIN, orderVersion: 1, job: 'client',
   sector: 'food-drink',
   businessRead: { file: 'b.md', version: 1, writtenBy: 'strategist',
     signedBy: 'creative-director' } };

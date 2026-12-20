@@ -4,6 +4,7 @@
 // channel (one file per message in an outbox folder: nothing is sent
 // for real) and the scheduler's own records as files.
 import path from 'node:path';
+import { gatedFetch } from './usage.mjs';
 import { fileRecords } from
   '../../packages/worker-service/src/records.ts';
 import { marketingFolderChannel } from
@@ -38,7 +39,7 @@ export function schedulerDeps({ host, folder, builds, now, http,
         version: 1, pages, pointsAt: { type: 'A', content: hostIp ?? '' } };
     },
     http: http ?? (async (r) => {
-      const res = await fetch(r.url, { redirect: 'manual' });
+      const res = await gatedFetch(r.url, { redirect: 'manual' });
       return { status: res.status, headers: {},
         body: new Uint8Array(await res.arrayBuffer()) };
     }),

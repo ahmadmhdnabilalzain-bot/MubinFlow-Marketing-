@@ -9,7 +9,11 @@ import type {
 } from "@payroll/contract";
 import { marketingLifecycleRow } from "../../src/marketing/common";
 import type { MarketingCatalogueEntry } from "../../src/marketing/common";
-import type { MarketingMoveFacts } from "../../src/marketing/status";
+import { marketingApplyMove } from "../../src/marketing/status";
+import type {
+  MarketingMove,
+  MarketingMoveFacts,
+} from "../../src/marketing/status";
 
 export const TODAY = "2026-12-20";
 export const DAY0 = "2026-12-01";
@@ -91,3 +95,20 @@ export function otherThan(...ids: readonly string[]): MarketingAgentId {
 export const coveringKind = (e: Entry) => MARKETING_ACTION_CLASSES.find(
   (c) => c.owner === e.producer && c.standing !== null
     && c.level2 === "standing")?.standing ?? null;
+
+/** `marketingApplyMove`, with a release made by the actor the row asks
+ * for (LEDGER 4qp): the named seat of an agent row; a person's name is
+ * kept for a client row. Older tests name a person for every row. */
+export function applyMove(
+  env: MarketingEnvelope,
+  move: MarketingMove,
+  f: MarketingMoveFacts,
+) {
+  let m = move;
+  try {
+    const row = marketingLifecycleRow(env.artifact);
+    if (move.kind === "release" && row?.releasedBy === "agent"
+      && row.releaseSeat !== undefined) m = { ...move, by: row.releaseSeat };
+  } catch { /* hostile input: the move is applied as it came */ }
+  return marketingApplyMove(env, m, f);
+}
