@@ -5,7 +5,7 @@ Verified: 2026-12-13
 ## Trigger
 
 All deliverables are accepted or the project is stopped; a phase of a
-retainer ends; the client asks for the final invoice. The
+package ends; the client asks for the final invoice. The
 retrospective ([retrospective](../../playbooks/retrospective.md))
 collects what was learned; this playbook closes the work, the money
 and the records.
@@ -61,7 +61,7 @@ arranged, and that those who own benefits accept them [S6513].
    date, open items and owners, and the lessons added.
 
 Starting point: close within ten working days of final acceptance
-[judgment]. Open items past that go to the retainer's service plan.
+[judgment]. Open items past that go to the package's service plan.
 
 Depart from it when the client ends the contract in dispute: close
 the files, hold the records unchanged, stop new work and pass the
@@ -83,12 +83,12 @@ left the project. Revoke and record.
 ## Choosing
 
 - Project with a fixed end: full closure.
-- Phase of a retainer: a short phase closure and a service update.
+- Phase of a package: a short phase closure and a service update.
 - Stopped project: closure of records and money; the outcome reading
   states the stop.
 - Disputed end: records frozen; the managing director decides.
 
-Why not the others: a full closure per retainer month is overhead; a
+Why not the others: a full closure per package month is overhead; a
 short closure on a stopped project loses the evidence for a fee
 discussion; carrying on after a dispute without freezing records
 risks changing the proof.

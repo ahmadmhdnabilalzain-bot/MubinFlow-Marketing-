@@ -12,7 +12,7 @@ of the kernel are a diagnosis, a guiding policy and coherent actions
 ## The test (one page, five questions)
 
 1. Diagnosis: in two sentences, what is the challenge? "We want to
-   grow 30 percent" is a goal, not a diagnosis. "Our retainers are
+   grow 30 percent" is a goal, not a diagnosis. "Our packages are
    priced on hours, our margin falls as AI cuts hours, and 3 of 5
    clients are in one sector" is a diagnosis.
 2. Guiding policy: what is the approach to the challenge, in a form
@@ -35,10 +35,10 @@ the UAE, delivering exceptional value, with growth of 40 percent."
 Diagnosis: none (0). Guiding policy: none; "full-service" rules out
 nothing (0). Actions: unlisted (0). Verdict: a slogan.
 Rewrite: Diagnosis: 62 percent of billings come from two developer
-clients whose budgets move with launches; margin on retainer work
+clients whose budgets move with launches; margin on package work
 fell from 38 to 31 percent in a year. Policy: become the paid and
 organic partner to mid-sized hospitality groups; decline new
-developer retainers for 12 months. Actions: package for hospitality
+developer packages for 12 months. Actions: package for hospitality
 (owner, date), case from one current client with consent, hold
 paid-media capacity, drop two services. Score 9 of 10.
 

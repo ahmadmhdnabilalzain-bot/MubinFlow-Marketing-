@@ -47,7 +47,7 @@ Starting point: fill it in the kickoff call from the signed brief;
 the decider signs it before any task is booked.
 
 Depart from it when: the project is a repeat of a signed pattern
-(a monthly content cycle): the service plan replaces the charter.
+(a repeating content cycle): the service plan replaces the charter.
 A charter longer than one page is a plan in disguise.
 
 Trap: an outcome with no number ("raise awareness"). Without a number
@@ -134,7 +134,7 @@ risk is raised the day the forecast turns amber, not when it is red
 
 - New project with a fixed date and real money: full charter, grid and
   matrix.
-- Retainer cycle: service plan only; add the benefit owner field.
+- Package cycle: service plan only; add the benefit owner field.
 - Pilot of two weeks: charter fields 1, 2, 7 and 9 only.
 - Many approvers, one decider: matrix first, grid second.
 

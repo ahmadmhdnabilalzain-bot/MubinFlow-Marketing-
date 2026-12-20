@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { ChevronRight, PartyPopper } from "lucide-react";
+import { paymentsOn } from "../../../server/flags";
 import { DocView } from "../../../components/doc-view";
 import {
   ApproveDoc, ApprovePiece, NoBox,
@@ -70,7 +71,7 @@ export default async function Waiting({ searchParams }: {
       <details className="mt-4">
         <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium">
           {t("read")}</summary>
-        <div className="doc-body"><DocView body={a.body} /></div>
+        <div className="doc-body"><DocView body={shownBody(a.body)} /></div>
       </details>
     </Card>;
   };
@@ -84,4 +85,14 @@ export default async function Waiting({ searchParams }: {
     <div className="grid gap-4">{await Promise.all(r.value.map(card))}
     </div>
   </div>;
+}
+
+/** With payment off a recommendation shows no sums (LEDGER 4qq). */
+function shownBody(body: Record<string, unknown>) {
+  if (paymentsOn() || !Array.isArray(body.tiers)) return body;
+  const tiers = (body.tiers as Record<string, unknown>[]).map((t) => {
+    const { contentForPeriod: _c, boostingForPeriod: _b, ...rest } = t;
+    return rest;
+  });
+  return { ...body, tiers };
 }

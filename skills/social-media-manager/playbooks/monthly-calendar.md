@@ -4,12 +4,12 @@
 
 Once, before the quote, for the 24-piece package of a new
 social-media client: the calendar is planned for the largest package
-and the 16-piece package is a list of its piece ids (a month
+and the 16-piece package is a list of its piece ids (a period
 is four weeks; the mix is in the Account Manager's recommendation
 playbook). It runs when the `marketing-strategy`, `content-pillars`
 and `brand-guidelines` are signed, and nothing is generated for it.
 After acceptance it runs again twenty working days before each later
-month, or when a campaign is added. Output: `content-calendar`,
+period, or when a campaign is added. Output: `content-calendar`,
 reviewed by the Creative Director and signed off by the Account
 Manager; no other reviewer.
 
@@ -81,7 +81,7 @@ approved offers and events, `copy-deliverable` and
 
 A package client buys a count, and the calendar fills it exactly.
 Choose from the account's sizing; never plan more than it gives. A
-month is four weeks. Plan the 24-piece month once; package 1 is a
+period is four weeks. Plan the 24-piece period once; package 1 is a
 subset of its rows, never planned again.
 
 | Package | Each week | Pieces | Posts | Carousels | Motion | Cinematic |

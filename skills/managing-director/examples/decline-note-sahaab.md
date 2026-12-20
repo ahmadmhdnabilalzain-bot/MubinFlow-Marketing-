@@ -31,7 +31,7 @@ We do not prepare a client-specific strategy before an engagement, because that
 is the work our fee pays for. We suggest a four-week paid diagnostic at a fixed
 fee: tracking and booking audit, a plan by channel with the budget it needs, and
 the claims we can make under the regulator's rules, reviewed by Dr Reem. A
-retainer after it is a separate sheet at the owner's fixed price; the diagnostic
+package after it is a separate sheet at the owner's fixed price; the diagnostic
 fee stands.
 
 Could we meet Dr Reem for 30 minutes this week to confirm approvals?

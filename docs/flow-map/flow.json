@@ -481,6 +481,7 @@
           "fn": "intakeProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/intake-plain.mjs",
             "tools/lib/visual-flow-init.mjs"
           ],
           "runners": [
@@ -1116,6 +1117,7 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
+            "tools/create-pass.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1131,6 +1133,7 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
+            "tools/create-pass.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1144,6 +1147,7 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
+            "tools/create-pass.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1157,6 +1161,7 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
+            "tools/create-pass.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -5078,7 +5083,7 @@
             "model": "claude-sonnet-5-5"
           }
         ],
-        "state": "proven",
+        "state": "missing",
         "proof": [
           {
             "id": "free-revision",
@@ -5087,7 +5092,7 @@
               "one revision is free; once used, the form",
               "refuses and the chat routes to a change order"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": [
@@ -5098,8 +5103,25 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": []
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-adjust.ts marketingAdjustmentRefusal: test",
+                    "file packages/marketing/tests/marketing/",
+                    "adjust-chat.test.ts does not import and call",
+                    "marketingAdjustmentRefusal"
+                  ]
+                ]
               }
+            ],
+            "gap": [
+              "one revision is free; once used, the form",
+              "refuses and the chat routes to a change order:",
+              "packages/marketing/src/marketing/services/",
+              "job-adjust.ts marketingAdjustmentRefusal: test",
+              "file packages/marketing/tests/marketing/",
+              "adjust-chat.test.ts does not import and call",
+              "marketingAdjustmentRefusal"
             ]
           }
         ]
@@ -5117,7 +5139,7 @@
             "model": "claude-sonnet-5-5"
           }
         ],
-        "state": "proven",
+        "state": "missing",
         "proof": [
           {
             "id": "change-order",
@@ -5127,7 +5149,7 @@
               "quoted, paid and then worked; its price is the",
               "owner's and open"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": [
@@ -5138,7 +5160,15 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": []
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderOpen:",
+                    "test file packages/marketing/tests/marketing/",
+                    "adjust-chat.test.ts does not import and call",
+                    "marketingChangeOrderOpen"
+                  ]
+                ]
               },
               {
                 "label": [
@@ -5149,7 +5179,27 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": []
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderQuote:",
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts does not export",
+                    "marketingChangeOrderQuote"
+                  ],
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderQuote:",
+                    "test file packages/marketing/tests/marketing/",
+                    "adjust-chat.test.ts does not import and call",
+                    "marketingChangeOrderQuote"
+                  ],
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderQuote:",
+                    "no code of the flow calls it, only tests"
+                  ]
+                ]
               },
               {
                 "label": [
@@ -5160,7 +5210,27 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": []
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderPaid:",
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts does not export",
+                    "marketingChangeOrderPaid"
+                  ],
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderPaid:",
+                    "test file packages/marketing/tests/marketing/",
+                    "adjust-chat.test.ts does not import and call",
+                    "marketingChangeOrderPaid"
+                  ],
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderPaid: no",
+                    "code of the flow calls it, only tests"
+                  ]
+                ]
               },
               {
                 "label": [
@@ -5171,8 +5241,74 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": []
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderRound:",
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts does not export",
+                    "marketingChangeOrderRound"
+                  ],
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderRound:",
+                    "test file packages/marketing/tests/marketing/",
+                    "adjust-chat.test.ts does not import and call",
+                    "marketingChangeOrderRound"
+                  ],
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderRound:",
+                    "no code of the flow calls it, only tests"
+                  ]
+                ]
               }
+            ],
+            "gap": [
+              "past the free round a change order is opened,",
+              "quoted, paid and then worked; its price is the",
+              "owner's and open: packages/marketing/src/",
+              "marketing/services/job-change-order.ts",
+              "marketingChangeOrderOpen: test file packages/",
+              "marketing/tests/marketing/adjust-chat.test.ts",
+              "does not import and call",
+              "marketingChangeOrderOpen; packages/marketing/",
+              "src/marketing/services/job-change-order.ts",
+              "marketingChangeOrderQuote: packages/marketing/",
+              "src/marketing/services/job-change-order.ts does",
+              "not export marketingChangeOrderQuote; packages/",
+              "marketing/src/marketing/services/",
+              "job-change-order.ts marketingChangeOrderQuote:",
+              "test file packages/marketing/tests/marketing/",
+              "adjust-chat.test.ts does not import and call",
+              "marketingChangeOrderQuote; packages/marketing/",
+              "src/marketing/services/job-change-order.ts",
+              "marketingChangeOrderQuote: no code of the flow",
+              "calls it, only tests; packages/marketing/src/",
+              "marketing/services/job-change-order.ts",
+              "marketingChangeOrderPaid: packages/marketing/",
+              "src/marketing/services/job-change-order.ts does",
+              "not export marketingChangeOrderPaid; packages/",
+              "marketing/src/marketing/services/",
+              "job-change-order.ts marketingChangeOrderPaid:",
+              "test file packages/marketing/tests/marketing/",
+              "adjust-chat.test.ts does not import and call",
+              "marketingChangeOrderPaid; packages/marketing/",
+              "src/marketing/services/job-change-order.ts",
+              "marketingChangeOrderPaid: no code of the flow",
+              "calls it, only tests; packages/marketing/src/",
+              "marketing/services/job-change-order.ts",
+              "marketingChangeOrderRound: packages/marketing/",
+              "src/marketing/services/job-change-order.ts does",
+              "not export marketingChangeOrderRound; packages/",
+              "marketing/src/marketing/services/",
+              "job-change-order.ts marketingChangeOrderRound:",
+              "test file packages/marketing/tests/marketing/",
+              "adjust-chat.test.ts does not import and call",
+              "marketingChangeOrderRound; packages/marketing/",
+              "src/marketing/services/job-change-order.ts",
+              "marketingChangeOrderRound: no code of the flow",
+              "calls it, only tests"
             ]
           }
         ]
@@ -6619,7 +6755,7 @@
               "one revision is free; once used, the form",
               "refuses and the chat routes to a change order"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": [
@@ -6630,8 +6766,25 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": []
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-adjust.ts marketingAdjustmentRefusal: test",
+                    "file packages/marketing/tests/marketing/",
+                    "adjust-chat.test.ts does not import and call",
+                    "marketingAdjustmentRefusal"
+                  ]
+                ]
               }
+            ],
+            "gap": [
+              "one revision is free; once used, the form",
+              "refuses and the chat routes to a change order:",
+              "packages/marketing/src/marketing/services/",
+              "job-adjust.ts marketingAdjustmentRefusal: test",
+              "file packages/marketing/tests/marketing/",
+              "adjust-chat.test.ts does not import and call",
+              "marketingAdjustmentRefusal"
             ]
           },
           {
@@ -6651,7 +6804,7 @@
             ]
           }
         ],
-        "state": "proven"
+        "state": "partial"
       },
       {
         "from": "free",
@@ -6669,7 +6822,7 @@
               "one revision is free; once used, the form",
               "refuses and the chat routes to a change order"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": [
@@ -6680,12 +6833,29 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": []
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-adjust.ts marketingAdjustmentRefusal: test",
+                    "file packages/marketing/tests/marketing/",
+                    "adjust-chat.test.ts does not import and call",
+                    "marketingAdjustmentRefusal"
+                  ]
+                ]
               }
+            ],
+            "gap": [
+              "one revision is free; once used, the form",
+              "refuses and the chat routes to a change order:",
+              "packages/marketing/src/marketing/services/",
+              "job-adjust.ts marketingAdjustmentRefusal: test",
+              "file packages/marketing/tests/marketing/",
+              "adjust-chat.test.ts does not import and call",
+              "marketingAdjustmentRefusal"
             ]
           }
         ],
-        "state": "proven"
+        "state": "missing"
       },
       {
         "from": "corder",
@@ -6704,7 +6874,7 @@
               "quoted, paid and then worked; its price is the",
               "owner's and open"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": [
@@ -6715,7 +6885,15 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": []
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderOpen:",
+                    "test file packages/marketing/tests/marketing/",
+                    "adjust-chat.test.ts does not import and call",
+                    "marketingChangeOrderOpen"
+                  ]
+                ]
               },
               {
                 "label": [
@@ -6726,7 +6904,27 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": []
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderQuote:",
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts does not export",
+                    "marketingChangeOrderQuote"
+                  ],
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderQuote:",
+                    "test file packages/marketing/tests/marketing/",
+                    "adjust-chat.test.ts does not import and call",
+                    "marketingChangeOrderQuote"
+                  ],
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderQuote:",
+                    "no code of the flow calls it, only tests"
+                  ]
+                ]
               },
               {
                 "label": [
@@ -6737,7 +6935,27 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": []
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderPaid:",
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts does not export",
+                    "marketingChangeOrderPaid"
+                  ],
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderPaid:",
+                    "test file packages/marketing/tests/marketing/",
+                    "adjust-chat.test.ts does not import and call",
+                    "marketingChangeOrderPaid"
+                  ],
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderPaid: no",
+                    "code of the flow calls it, only tests"
+                  ]
+                ]
               },
               {
                 "label": [
@@ -6748,12 +6966,78 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": []
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderRound:",
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts does not export",
+                    "marketingChangeOrderRound"
+                  ],
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderRound:",
+                    "test file packages/marketing/tests/marketing/",
+                    "adjust-chat.test.ts does not import and call",
+                    "marketingChangeOrderRound"
+                  ],
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderRound:",
+                    "no code of the flow calls it, only tests"
+                  ]
+                ]
               }
+            ],
+            "gap": [
+              "past the free round a change order is opened,",
+              "quoted, paid and then worked; its price is the",
+              "owner's and open: packages/marketing/src/",
+              "marketing/services/job-change-order.ts",
+              "marketingChangeOrderOpen: test file packages/",
+              "marketing/tests/marketing/adjust-chat.test.ts",
+              "does not import and call",
+              "marketingChangeOrderOpen; packages/marketing/",
+              "src/marketing/services/job-change-order.ts",
+              "marketingChangeOrderQuote: packages/marketing/",
+              "src/marketing/services/job-change-order.ts does",
+              "not export marketingChangeOrderQuote; packages/",
+              "marketing/src/marketing/services/",
+              "job-change-order.ts marketingChangeOrderQuote:",
+              "test file packages/marketing/tests/marketing/",
+              "adjust-chat.test.ts does not import and call",
+              "marketingChangeOrderQuote; packages/marketing/",
+              "src/marketing/services/job-change-order.ts",
+              "marketingChangeOrderQuote: no code of the flow",
+              "calls it, only tests; packages/marketing/src/",
+              "marketing/services/job-change-order.ts",
+              "marketingChangeOrderPaid: packages/marketing/",
+              "src/marketing/services/job-change-order.ts does",
+              "not export marketingChangeOrderPaid; packages/",
+              "marketing/src/marketing/services/",
+              "job-change-order.ts marketingChangeOrderPaid:",
+              "test file packages/marketing/tests/marketing/",
+              "adjust-chat.test.ts does not import and call",
+              "marketingChangeOrderPaid; packages/marketing/",
+              "src/marketing/services/job-change-order.ts",
+              "marketingChangeOrderPaid: no code of the flow",
+              "calls it, only tests; packages/marketing/src/",
+              "marketing/services/job-change-order.ts",
+              "marketingChangeOrderRound: packages/marketing/",
+              "src/marketing/services/job-change-order.ts does",
+              "not export marketingChangeOrderRound; packages/",
+              "marketing/src/marketing/services/",
+              "job-change-order.ts marketingChangeOrderRound:",
+              "test file packages/marketing/tests/marketing/",
+              "adjust-chat.test.ts does not import and call",
+              "marketingChangeOrderRound; packages/marketing/",
+              "src/marketing/services/job-change-order.ts",
+              "marketingChangeOrderRound: no code of the flow",
+              "calls it, only tests"
             ]
           }
         ],
-        "state": "proven"
+        "state": "missing"
       },
       {
         "from": "changes",
@@ -7413,7 +7697,7 @@
       "rules": {
         "checklists": 7,
         "frameworks": 34,
-        "playbooks": 24,
+        "playbooks": 25,
         "named": {
           "count": 1,
           "files": [
@@ -7430,7 +7714,7 @@
       "rules": {
         "checklists": 6,
         "frameworks": 50,
-        "playbooks": 18,
+        "playbooks": 19,
         "named": {
           "count": 0,
           "files": []
@@ -7774,7 +8058,7 @@
       "rules": {
         "checklists": 5,
         "frameworks": 49,
-        "playbooks": 24,
+        "playbooks": 25,
         "named": {
           "count": 0,
           "files": []
@@ -8039,7 +8323,7 @@
       "rules": {
         "checklists": 11,
         "frameworks": 50,
-        "playbooks": 37,
+        "playbooks": 38,
         "named": {
           "count": 2,
           "files": [

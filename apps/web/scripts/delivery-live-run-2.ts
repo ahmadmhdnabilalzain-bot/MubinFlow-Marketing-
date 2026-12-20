@@ -15,6 +15,7 @@ import {
 import { marketingLaunchProblems } from "@payroll/marketing/marketing";
 import { jobAct, jobLiveCheck, jobOf } from "../src/server/data/mine-job";
 import { buildName } from "../src/server/job-delivery";
+import { payByEvent } from "../tests/pay-by-event";
 import { CLIENT, jobWorld } from "../tests/job-world";
 import {
   file, hostRef, on, opts, reply, scripted,
@@ -43,7 +44,7 @@ async function main() {
   const w = await jobWorld();
   log("1 the pick opened the job, named by the order", {
     job: w.job, order: w.orderId });
-  await w.w.flow.markPaid(CLIENT, w.orderId, "operator-own");
+  await payByEvent(w.w, CLIENT, w.orderId);
   const hosted = await jobAct(w.owner, CLIENT, w.job, "saveHosting",
     form({ host: "cloudflare", registrar: "Cloudflare", domain }));
   const v = await jobOf(w.owner, CLIENT, w.job);

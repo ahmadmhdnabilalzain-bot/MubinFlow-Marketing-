@@ -1,0 +1,64 @@
+// The client's own status messages, queued and never sent here: one
+// plain sentence in English and in Arabic, kept in the service's
+// outbox with a notice for the client's owner to read. A sender that
+// exists (or stays a stub) reads the outbox; nothing leaves from here.
+import { marketingKeyedId } from "@payroll/marketing/marketing";
+import type { ServiceRecords } from "./records";
+import type { ServicePorts } from "./types";
+import { ownerOf } from "./silence";
+
+export type ClientMessage = {
+  client: string; key: string; kind: string; at: string;
+  en: string; ar: string; queued: true;
+};
+
+const COLLECTION = "client-message";
+
+/** Why a text is not plain: an id, a rule number, or jargon. */
+export function plainProblems(text: string): string[] {
+  const out: string[] = [];
+  const bad: [RegExp, string][] = [
+    [/\b[0-9a-f]{8}-[0-9a-f]{4}-/i, "an id"],
+    [/\b(?:job|order|slot|run)[-:_ ]?\d{2,}/i, "an id"],
+    [/\b[a-z]+(?:-[a-z0-9]+)+:\d+\b/i, "an id"],
+    [/\bLEDGER\b|\brule\s+\d|\b4[a-z]{2}\b/, "a rule number"],
+    [/\b(?:operator|triage|retry|lease|tick|artifact|api|json|http)\b/i,
+      "jargon"],
+  ];
+  for (const [re, what] of bad) if (re.test(text)) out.push(what);
+  return out;
+}
+
+/** Queues a message once per key; false when it was queued already. */
+export async function queueClientMessage(
+  e: { host: { ports: ServicePorts }; records: ServiceRecords }, m: Omit<
+    ClientMessage, "queued">): Promise<boolean> {
+  const bad = [...plainProblems(m.en), ...plainProblems(m.ar)];
+  if (bad.length > 0) {
+    throw new Error(`client message not plain (${bad.join(", ")})`);
+  }
+  const key = `${m.client}/${m.key}`;
+  if (await e.records.get(COLLECTION, key) !== undefined) return false;
+  await e.records.put(COLLECTION, key, { ...m, queued: true });
+  const owner = await ownerOf(e.host.ports, m.client);
+  if (owner !== undefined) {
+    const id = marketingKeyedId("client-message", m.client, m.key);
+    await e.host.ports.notify.put(m.client, { to: { kind: "user",
+      userId: owner, role: "client-owner" }, kind: "to-read",
+    refersTo: [id], idempotencyKey: marketingKeyedId("tell-message", id) });
+  }
+  return true;
+}
+
+/** Every message queued so far, for the sender and for tests. */
+export async function queuedMessages(records: ServiceRecords,
+  client?: string): Promise<ClientMessage[]> {
+  const all = await records.list<ClientMessage>(COLLECTION);
+  return all.map((x) => x.value).filter((m) =>
+    client === undefined || m.client === client);
+}
+
+/** `2026-12-23` for a date `days` after an instant. */
+export const dateAfter = (at: string, days: number): string =>
+  new Date(Date.parse(at) + days * 86_400_000).toISOString()
+    .slice(0, 10);

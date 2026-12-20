@@ -32,12 +32,12 @@ export type HostRef = {
   facts: Record<string, string>;
 };
 
-const NEXT: Record<HostCode, "retry" | "second-route" | "operator"
+const NEXT: Record<HostCode, "retry" | "second-route" | "triage"
   | "client"> = {
   "token-rejected": "client", "scope-too-narrow": "client",
   "not-found": "client", "rate-limited": "retry",
-  "host-error": "retry", "bad-answer": "operator",
-  "refused-by-host": "second-route", "rolled-back": "operator",
+  "host-error": "retry", "bad-answer": "triage",
+  "refused-by-host": "second-route", "rolled-back": "triage",
 };
 
 /** Removes the secret and its base64 forms from a message. */

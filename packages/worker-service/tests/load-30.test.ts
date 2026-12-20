@@ -11,7 +11,7 @@ import { marketingFixture } from "@payroll/marketing/marketing";
 import { runWorker } from "../../queue/src";
 import { freshDb, host } from "../../host-prod/tests/kit";
 import {
-  hostServices, serviceHost, serviceJobs,
+  BUILD_DONE, hostServices, serviceHost, serviceJobs,
 } from "../../host-prod/src";
 import { releaseBudgetHeld } from "../../host-prod/src/budget";
 import { createService } from "../src";
@@ -64,7 +64,8 @@ describe.skipIf(!ON)("thirty clients at once", () => {
     const reports: Awaited<ReturnType<
       ReturnType<typeof createService>["tick"]>>[] = [];
     const services = Array.from({ length: PROCS }, (_, i) => createService({
-      host: serviceHost(h), jobs: serviceJobs(h), records: memoryRecords(),
+      host: serviceHost(h, BUILD_DONE), jobs: serviceJobs(h),
+      records: memoryRecords(),
       owner: `proc-${i}`, settings: { idleSeconds: 1 },
       log: () => undefined }));
     const loops = services.flatMap((s, i) => [

@@ -815,7 +815,7 @@ For every task:
     Hand-off row for each, and no other; the signer and reviewers are reached by
     the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `logo-routes`: Logo concept routes with size tests and mock-ups
   - stage production; cadence once
   - reviewed by: `arabic-editor`, `gulf-reader`, `quality-reviewer`
@@ -827,7 +827,7 @@ For every task:
     `business-kit-designer` (one Hand-off row for each, and no other; the signer
     and reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 
 ### What else you handle
 

@@ -126,7 +126,7 @@ Operations never re-prices; it reports the gap with the method.
 
 Rebuild monthly; never edit last month's forecast, so the error shows.
 
-- **Fees**: signed retainers by month, with each end date and notice
+- **Fees**: signed packages by month, with each end date and notice
   term; one-off fees at their invoice dates; pipeline only at the
   agency's own win rate by stage from the pipeline log, never a hoped
   rate. Show three lines: signed, signed plus likely, and signed with
@@ -152,11 +152,11 @@ floor with cause and owner, the forecast with its scored error, and one
 decision with a recommendation. Never publish client figures outside
 the agency.
 
-## Worked example (Rimal Roastery content retainer, November)
+## Worked example (Rimal Roastery content package, November)
 
 Illustrative numbers invented for this example; the client is a fixture.
 
-- Retainer AED 30,000 for 120 hours sold. Standard rate AED 250.
+- Package AED 30,000 for 120 hours sold. Standard rate AED 250.
 - Hours logged 148. Loaded rate AED 130. Tools AED 420, model spend
   AED 214, no freelancer.
 - Delivery cost = 148 x 130 + 420 + 214 = AED 19,874.
@@ -194,7 +194,7 @@ invoiced, it is delivery cost.
 **What may leave the agency.** A bank, a buyer or an investor is outside
 the agency, so no client names and no client figures. Offer banded,
 unnamed figures that the Managing Director signs and the accountant's
-books support: for example "four retainers; monthly fees AED 200,000 to
+books support: for example "four packages; package prices AED 200,000 to
 250,000; delivery margin 35 to 45 per cent; largest client between 40
 and 45 per cent of fees". Bands are wide enough not to identify a client,
 and each one is checked against the books before it is sent.

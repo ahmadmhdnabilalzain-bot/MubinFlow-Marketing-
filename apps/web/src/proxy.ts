@@ -3,9 +3,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_COOKIE } from "./i18n/config";
 import { cookiePath } from "./lib/base-path";
+import { switchedOff } from "./server/flags";
 import { langOf, withLocaleCookie } from "./lib/lang-param";
 
-export function policy(nonce: string, dev: boolean): string {
+/** Only the client's job page may show a private-link frame, and only
+ * of a secure address (a local one while developing). */
+export function policy(nonce: string, dev: boolean,
+  frames = false): string {
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
@@ -16,6 +20,10 @@ export function policy(nonce: string, dev: boolean): string {
     "media-src 'self'",
     "font-src 'self'",
     "connect-src 'self'" + (dev ? " ws: wss:" : ""),
+    ...(frames ? [`frame-src https:${dev ? " http://127.0.0.1:*"
+      + " http://localhost:*" : ""}`] : []),
+    "worker-src 'self'",
+    "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -24,8 +32,12 @@ export function policy(nonce: string, dev: boolean): string {
 }
 
 export function proxy(req: NextRequest) {
+  if (switchedOff(req.nextUrl.pathname)) {
+    return new NextResponse("Not found", { status: 404 });
+  }
   const nonce = btoa(crypto.randomUUID());
-  const csp = policy(nonce, process.env.NODE_ENV !== "production");
+  const csp = policy(nonce, process.env.NODE_ENV !== "production",
+    /^\/client\/job\/[^/]+\/?$/.test(req.nextUrl.pathname));
   const headers = new Headers(req.headers);
   headers.set("x-nonce", nonce);
   const lang = langOf(req.nextUrl);

@@ -205,6 +205,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       benchmarks: s.benchmarks, directionPicked: s.directionPicked,
       assetsMissing: s.assetsMissing, deliverables: s.deliverables?.list,
       requiredStillMissing: i.floorMissing, open: i.open,
+      toConfirmWithClient: i.prefilled,
       draftBrief: s.brief,
       uploads: marketingDistinctFiles(s.uploads).map((u) => ({
         name: u.name, read: u.read, summary: u.summary })),

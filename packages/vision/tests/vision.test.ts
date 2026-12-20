@@ -62,15 +62,20 @@ describe("each tool's pictures reach the model as images", () => {
     expect(r.output.images).toHaveLength(1);
     expect(r.output.imageReport.problems).toEqual([]);
   });
-  it("media_render: the contact sheet first, then the frames", async () => {
+  it("4ox: media_render shows no frame cut from a film", async () => {
     const { call } = await rig(async (put) => ({
       frames: [{ ref: await put(png(10, 10)) },
         { ref: await put(png(11, 11), "jpg") }],
-      contactSheet: await put(png(12, 12, 5)) }), keep);
+      contactSheet: await put(png(12, 12, 5)),
+      file: await put(new Uint8Array([1]), "mp4") }), keep);
     const r = await call("media_render");
-    expect(r.output.images).toHaveLength(3);
-    expect(readFileSync(r.output.images[0].path).length).toBe(38);
-    expect(r.output.images[2].mediaType).toBe("image/jpeg");
+    expect(r.output.images).toEqual([]);
+  });
+  it("media_render: a rendered picture file is shown", async () => {
+    const { call } = await rig(async (put) => ({
+      frames: [{ ref: await put(png(10, 10)) }],
+      file: await put(png(12, 12, 5)) }), keep);
+    expect((await call("media_render")).output.images).toHaveLength(1);
   });
   it("media_make: an attempt's file when it is a picture", async () => {
     const a = await rig(async (put) => ({ state: "made",

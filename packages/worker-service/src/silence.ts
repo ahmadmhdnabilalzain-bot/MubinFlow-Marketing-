@@ -24,6 +24,7 @@ export type SilenceDone = { artifact: string; version: number;
   key: string; hours: number; window: number; kind: string };
 
 type Seen = { at: string };
+type Stage = "first" | "final";
 const PIECE_STEPS = ["client-approve", "release"];
 
 /** The client's rules, as the application keeps them. */
@@ -74,7 +75,7 @@ async function shownAt(records: ServiceRecords, id: string, now: string):
   return times[times.length - 1]!;
 }
 
-async function ownerOf(ports: ServicePorts, client: string) {
+export async function ownerOf(ports: ServicePorts, client: string) {
   const sw = await ports.store.get(client, "switch", client);
   return sw.ok ? sw.record.changedBy.userId : undefined;
 }
@@ -117,6 +118,37 @@ async function tell(ports: ServicePorts, w: ClientWork, s: MarketingStep,
   idempotencyKey: marketingKeyedId("tell-silence", id) });
 }
 
+/** What the client's revisions say of the previews: the posts revised,
+ * and for each document the version its revised post was built from. */
+export type Revised = { posts: Set<string>;
+  built: Map<string, number> };
+
+/** The preview a piece waits on is the final one when the client has
+ * asked a revision of it (LEDGER 4ft: 24 h, then silence approves). */
+export function isFinalPreview(s: MarketingStep, r: Revised): boolean {
+  if (s.key !== undefined && r.posts.has(s.key)) return true;
+  const was = r.built.get(s.artifact);
+  return was !== undefined && s.version > was;
+}
+
+async function revisedPieces(ports: ServicePorts, client: string):
+  Promise<Revised> {
+  const out: Revised = { posts: new Set(), built: new Map() };
+  const l = await ports.store.list(client, "client-change");
+  if (!l.ok) return out;
+  for (const r of l.records) {
+    const c = r.record;
+    if (c.revision === undefined || c.about.type !== "piece") continue;
+    out.posts.add(c.about.post);
+    const p = await ports.store.get(client, "post", c.about.post);
+    for (const b of p.ok ? p.record.builtFrom : []) {
+      out.built.set(b.artifact, Math.min(b.version,
+        out.built.get(b.artifact) ?? b.version));
+    }
+  }
+  return out;
+}
+
 /** Approves each piece that has waited past its client's window. The
  * pieces it approved, in order. */
 export async function approveBySilence(ports: ServicePorts,
@@ -125,6 +157,7 @@ export async function approveBySilence(ports: ServicePorts,
   const rules = await rulesOf(records, w.client, ports);
   const done: SilenceDone[] = [];
   const docs = await ports.store.list(w.client, "document");
+  const revised = await revisedPieces(ports, w.client);
   for (const s of w.waiting.filter((x) => PIECE_STEPS.includes(x.kind)
     && x.key !== undefined && x.screen !== "plan")) {
     const d = docs.ok ? docs.records.find((r) => r.record.key === s.key
@@ -138,7 +171,8 @@ export async function approveBySilence(ports: ServicePorts,
         d.record.envelope.clientApproval?.proof),
       shownAt: since, now, window: rules.silenceHours,
       regulated: w.view.regulated,
-      planScreen: s.screen === "plan" });
+      planScreen: s.screen === "plan",
+      stage: (isFinalPreview(s, revised) ? "final" : "first") as Stage });
     if (!v.approved) continue;
     const proof = marketingSilenceProof(v.window, v.hoursWaited);
     if (!await move(ports, w, s, proof, w.view.today)) continue;

@@ -20,7 +20,7 @@ export default async function OneClient({ params }:
   const { client } = await params;
   const t = await getTranslations("operator");
   const r = await clientView(seat, clientParam(client));
-  if (!r.ok) return <Refusal code={r.code} message={r.message} />;
+  if (!r.ok) return <Refusal code={r.code} message={r.message} internal />;
   const v = r.value;
   const ch = await changesOf(seat, v.client);
   return <div className="rise">
@@ -51,7 +51,7 @@ export default async function OneClient({ params }:
         </Card></li>)}</ul>}
     <SectionTitle hint={t("changesHint")}>{t("changes")}</SectionTitle>
     {ch.ok ? <Changes rows={ch.value} />
-      : <Refusal code={ch.code} message={ch.message} />}
+      : <Refusal code={ch.code} message={ch.message} internal />}
     <SectionTitle hint={t("docsHint")}>{t("documents")}</SectionTitle>
     <Documents client={v.client} docs={v.documents} />
     <SectionTitle hint={t("runsHint")}>{t("runs")}</SectionTitle>

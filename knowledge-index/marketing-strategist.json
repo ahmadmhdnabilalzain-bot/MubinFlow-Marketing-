@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"44f4552783",
+   "hash":"648679f7cd",
    "tags":[
-   "read","frameworks","playbooks","examples","test","plan","strategy",
+   "read","frameworks","playbooks","examples","plan","test","strategy",
    "client"
   ],"sections":[
    [14,1,"Marketing Strategist"],
@@ -323,9 +323,9 @@
   ]},
   {"file":
    "calendar-shift-nujum-tutoring.md",
-   "hash":"aae46ee090",
+   "hash":"9eb2f5da38",
    "tags":[
-   "february","march","days","monthly","year","cent","last","playbooks"
+   "february","march","days","month","year","cent","last","playbooks"
   ],"sections":[
    [1,1,"Example: calendar shift check, Nujum Tutoring"],
    [10,2,"The strategy and its roadmap"],
@@ -833,7 +833,7 @@
   ]},
   {"file":
    "derive-the-plan.md",
-   "hash":"dcb4042775",
+   "hash":"86b6f2f8de",
    "tags":[
    "platforms","client","pictures","first","formats","carousels","offer",
    "piece"
@@ -1867,7 +1867,7 @@
   ]},
   {"file":
    "operating-model.md",
-   "hash":"d41933b66b",
+   "hash":"8dbfeaed57",
    "tags":[
    "agency","client","rule","tools","in-house","owner","cost","data"
   ],"sections":[
@@ -2123,9 +2123,9 @@
   ]},
   {"file":
    "budget-forecast.md",
-   "hash":"49dea88f68",
+   "hash":"1d86d7b866",
    "tags":[
-   "cost","customers","month","targets","rates","done","budget","inputs"
+   "cost","customers","targets","month","rates","done","budget","inputs"
   ],"sections":[
    [1,1,"Playbook: budget and forecast model"],
    [9,2,"Trigger"],
@@ -2138,6 +2138,24 @@
    [191,2,"Quality gate"],
    [204,2,"Failure modes"],
    [216,2,"Effort"]
+  ]},
+  {"file":
+   "capture-the-client-vision.md",
+   "hash":"bf7398b912",
+   "tags":[
+   "client","business","client's","read","company","line","main","agency"
+  ],"sections":[
+   [1,1,"Playbook: capturing the client's vision"],
+   [7,2,"Trigger"],
+   [16,2,"Why this playbook exists"],
+   [26,2,"Rules"],
+   [41,2,"What to record"],
+   [58,2,"Two things, kept apart"],
+   [78,2,"Steps"],
+   [92,2,"Quality gate"],
+   [103,2,"Failure modes"],
+   [115,2,"Output"],
+   [121,2,"Effort"]
   ]},
   {"file":
    "choose-for-a-non-marketer.md",

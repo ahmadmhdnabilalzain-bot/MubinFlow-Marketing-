@@ -70,7 +70,7 @@ accounting, VAT and corporate tax firm in a Dubai free zone.
     activities [S163]. Vendor material; confirm on the zone's page.
   - Agent fees and commissions to referrers are not published.
 - Use: a founder who has just paid AED 12,000 to 50,000 for setup will
-  compare your retainer to that. Position the first filing and the
+  compare your package to that. Position the first filing and the
   qualifying-income review as protecting that spend [judgment].
 - Tharwa sits in a free zone but sells to both; its pages must name
   which side of the line each service serves.

@@ -23,7 +23,7 @@ const art = (o = {}) => ({
 const LIFE = {
   onboarding: { order: ['plan'], artifacts: { plan: { needs: [],
     cadence: 'once', clientApproval: 'none', release: true,
-    releasedBy: 'person' } } },
+    releasedBy: 'agent', releaseSeat: 'boss' } } },
   planning: { order: [], artifacts: {} },
 };
 const POLICY = {

@@ -127,7 +127,7 @@ open with what happened to the last decisions.
 
 ## Worked example (the new-client capacity call)
 
-The Managing Director wants to sign a retainer starting in 10 days. The
+The Managing Director wants to sign a package starting in 10 days. The
 agency director will present at Thursday's meeting. The agent's pack:
 
 - Decision: sign now, sign with a 4-week later start, or sign now with a

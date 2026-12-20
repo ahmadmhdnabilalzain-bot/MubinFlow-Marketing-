@@ -7,14 +7,16 @@ import { marketingTaskId, marketingTodoOf }
 import type { MarketingStep } from "@payroll/engine/marketing";
 import type { MarketingTask } from "@payroll/contract";
 import { putPasses } from "@payroll/marketing-host-prod";
-import { serviceHost, serviceJobs } from "@payroll/marketing-host-prod";
+import { BUILD_DONE, serviceHost, serviceJobs }
+  from "@payroll/marketing-host-prod";
 import { createService } from "@payroll/marketing-worker-service";
 import { pgRecords } from "../../host-prod/src/kv";
 import type { World } from "./world";
 
 /** The service of the worker process, over the host. */
 export function openService(w: World) {
-  return createService({ host: serviceHost(w.h), jobs: serviceJobs(w.h),
+  return createService({ host: serviceHost(w.h, BUILD_DONE),
+    jobs: serviceJobs(w.h),
     records: pgRecords(w.h.db, w.h.time.iso), owner: "road-service" });
 }
 export type Service = ReturnType<typeof openService>;

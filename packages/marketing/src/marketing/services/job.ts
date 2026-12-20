@@ -3,6 +3,7 @@
 // history, in order, with who did it. A write of a record and its
 // history entry is one transaction: both are kept or neither.
 import {
+  MARKETING_REVISION_ROUNDS,
   MarketingStoredDocument, marketingDocumentStorageKey,
   marketingJobNumberShown, marketingStepRecordKey,
   type MarketingCostEntry, type MarketingJob, type MarketingJobBy,
@@ -28,6 +29,11 @@ type A<T extends object> = Promise<MarketingAnswer<T, string>>;
 type Event = { client: string; job: string; by: By;
   kind: MarketingJobEventKind; step?: string; ref?: string;
   what: string };
+
+/** What may still be written to a closed job: a delivered site whose
+ * client later names a host (LEDGER 4qt). Nothing else. */
+const AFTER_CLOSE: readonly MarketingJobEventKind[] = ["hosting-recorded",
+  "follow-up"];
 
 const pad = (n: number) => String(n).padStart(6, "0");
 
@@ -59,7 +65,7 @@ async function appendIn(ops: MarketingStoreOps, now: () => string,
   if (!job.ok) return marketingRefuse("no-job", "no such job");
   const l = await lastEvent(ops, e.client, e.job);
   if (!l.ok) return l;
-  if (l.last?.kind === "closed") {
+  if (l.last?.kind === "closed" && !AFTER_CLOSE.includes(e.kind)) {
     return marketingRefuse("job-closed", "the job is closed");
   }
   if (e.kind === "closed" && job.record.kind === "website") {
@@ -93,7 +99,8 @@ export async function marketingOpenJobIn(tx: MarketingStoreOps,
   const job: MarketingJob = { client: i.client,
     number: marketingJobNumberShown(file.record.number, n), n,
     kind: i.kind, title: i.title,
-    ...(i.order ? { order: i.order } : {}), openedBy: i.by,
+    ...(i.order ? { order: i.order } : {}),
+    revisionRounds: MARKETING_REVISION_ROUNDS, openedBy: i.by,
     openedAt: now() };
   const made = await tx.create(i.client, "job", job);
   if (!made.ok) return made;

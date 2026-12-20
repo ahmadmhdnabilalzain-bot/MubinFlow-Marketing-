@@ -826,7 +826,7 @@ For every task:
     Hand-off row for each, and no other; the signer and reviewers are reached by
     the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `email-campaign`: Email or WhatsApp campaign build sheet
   - stage execution; cadence per-campaign
   - reviewed by: `arabic-editor`, `gulf-reader`
@@ -843,7 +843,7 @@ For every task:
     the signer and reviewers are reached by the sign-off route, not a Hand-off
     row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `lifecycle-report`: Monthly email, CRM and WhatsApp performance report
   - stage reporting; cadence monthly
   - reviewed by: none

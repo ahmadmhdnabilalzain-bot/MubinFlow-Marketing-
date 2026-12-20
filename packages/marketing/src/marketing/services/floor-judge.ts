@@ -79,15 +79,25 @@ async function captureThree(d: MarketingFloorJudgeDeps, sector: string) {
   const got: Entry[] = [];
   const sites: ReturnType<typeof marketingFloorOrder> = [];
   const notes: string[] = [];
-  for (const s of marketingFloorOrder(sector, d.shuffle)) {
-    if (got.length === MARKETING_FLOOR_SITES_SHOWN) break;
-    try {
-      got.push({ who: s.url, cap: await d.capture(s.url) });
-      sites.push(s);
-    } catch (e) {
+  const order = marketingFloorOrder(sector, d.shuffle);
+  const grab = async (s: (typeof order)[number]) => {
+    try { return { s, e: { who: s.url, cap: await d.capture(s.url) } }; }
+    catch (e) {
       notes.push(`${s.url} was not captured and was replaced: ${String(
         (e as Error).message).split("\n")[0]!.slice(0, 160)}`);
+      return null;
     }
+  };
+  const keep = (x: Awaited<ReturnType<typeof grab>>) => {
+    if (x) { got.push(x.e); sites.push(x.s); }
+  };
+  // The first three are captured together (in order of the list); a
+  // failed one is replaced, one at a time, by the next in order.
+  const first = order.slice(0, MARKETING_FLOOR_SITES_SHOWN);
+  (await Promise.all(first.map(grab))).forEach(keep);
+  for (const s of order.slice(MARKETING_FLOOR_SITES_SHOWN)) {
+    if (got.length === MARKETING_FLOOR_SITES_SHOWN) break;
+    keep(await grab(s));
   }
   if (got.length < MARKETING_FLOOR_SITES_SHOWN) {
     throw new Error("floor judge: fewer than three floor sites could be "

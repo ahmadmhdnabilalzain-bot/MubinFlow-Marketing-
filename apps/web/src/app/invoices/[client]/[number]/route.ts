@@ -1,3 +1,4 @@
+import { paymentsOn } from "../../../../server/flags";
 import { seatOrNull } from "../../../../server/signup-seat";
 import { signupWorld } from "../../../../server/signup";
 
@@ -5,6 +6,7 @@ import { signupWorld } from "../../../../server/signup";
  * client's (or none), never a hint that it exists. */
 export async function GET(_: Request, { params }: {
   params: Promise<{ client: string; number: string }> }) {
+  if (!paymentsOn()) return new Response("Not found", { status: 404 });
   const { client, number } = await params;
   const { why } = await seatOrNull(client);
   if (why === "none") return new Response("Sign in", { status: 401 });

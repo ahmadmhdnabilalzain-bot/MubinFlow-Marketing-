@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ed8f3d68e0",
+   "hash":"2b29a1606c",
    "tags":[
    "read","costing","frameworks","price","sheet","package","rate","line"
   ],"sections":[
@@ -397,9 +397,9 @@
   ]},
   {"file":
    "currency-and-rounding.md",
-   "hash":"c87af24495",
+   "hash":"59c8d93605",
    "tags":[
-   "rounding","sheet","cost","months","lines","page","read","price"
+   "rounding","sheet","cost","lines","page","read","price","rate"
   ],"sections":[
    [1,1,"Currency and rounding"],
    [6,2,"The rate"],
@@ -522,7 +522,7 @@
   ]},
   {"file":
    "pass-through-lines.md",
-   "hash":"6088980bb6",
+   "hash":"2737a574a7",
    "tags":[
    "lines","quote","costs","three","licence","dated","permits","sources"
   ],"sections":[
@@ -696,7 +696,7 @@
   ]},
   {"file":
    "service-route-lines.md",
-   "hash":"04fca5c3a4",
+   "hash":"8b72000a95",
    "tags":[
    "lines","costed","route","month","counted","apart","arabic","page"
   ],"sections":[
@@ -773,7 +773,7 @@
   ]},
   {"file":
    "two-part-costing.md",
-   "hash":"952546bdfa",
+   "hash":"b28bdb39f6",
    "tags":[
    "costing","price","generation","rate","card","planned","margin","reel"
   ],"sections":[
@@ -1251,9 +1251,9 @@
   ]},
   {"file":
    "learning-curves.md",
-   "hash":"31c1efeafa",
+   "hash":"3b8a819c08",
    "tags":[
-   "cost","rate","unit","first","months","curve","learning","metered"
+   "cost","rate","unit","first","curve","months","learning","metered"
   ],"sections":[
    [1,1,"Learning curves and volume effects on unit cost"],
    [10,2,"Where it applies, where it does not"],
@@ -1462,7 +1462,7 @@
   ]},
   {"file":
    "estimate-from-an-inquiry.md",
-   "hash":"32882fce2a",
+   "hash":"821abaaf48",
    "tags":[
    "price","client","count","done","estimate","lines","order","change"
   ],"sections":[

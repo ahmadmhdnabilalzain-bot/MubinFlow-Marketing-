@@ -66,7 +66,7 @@ on the old experience for a quarter [judgment].
 
 - Step-up plan: fits clients at steps 1 to 2.
 - Velocity audit: fits steps 3 and up with a stalled flow.
-- Holdout reporting: fits clients who must justify the retainer.
+- Holdout reporting: fits clients who must justify the package.
 - Not fit: heavy governance for a site with 300 conversions a month.
 
 ## Trap

@@ -1,5 +1,6 @@
 // Page signs: lang and dir on Arabic blocks, Arabic as DOM text, the
 // face loaded, and each block read back from its own screenshot.
+import { NAME_SHIM } from "../../site-look/src/name-shim.mjs";
 import { readFileSync } from "node:fs";
 import type { Browser, Page } from "playwright-core";
 import { assertLocal, launch } from "./browser";
@@ -40,7 +41,7 @@ export type PageOptions = {
 const AR_WORD = /[ء-ي]{2,}/;
 
 async function load(page: Page, i: PageInput): Promise<void> {
-  await page.addInitScript("window.__name = (f) => f;");
+  await page.addInitScript(NAME_SHIM);
   if (i.html !== undefined) await page.setContent(i.html);
   else if (i.file) await page.setContent(readFileSync(i.file, "utf8"));
   else {

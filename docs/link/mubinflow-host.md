@@ -35,9 +35,11 @@ acceptance, and none should be added.
 - **Audit allowlist and interface text:** checked keys for artifact,
   move, release, action, charge and standing release events (no free
   text); per-namespace text files in English and Arabic.
-- **Release by a person:** the engine refuses an agent as releaser;
-  the host must tie a release to a signed-in human of the kind the
-  class names.
+- **Release (4qp):** a lifecycle row is released by `client` (the
+  client's own signed-in person; the engine refuses an agent), by
+  `agent` (only the named `releaseSeat`, from the rule data) or by
+  `show`. The engine refuses `person` and `operator`: no step of an
+  order waits on a person of ours.
 
 ### The tools
 

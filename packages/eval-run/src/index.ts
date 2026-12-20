@@ -19,3 +19,4 @@ export {
 export {
   agreement, agreementMd, gradeTwice, type Agreement, type Split,
 } from "./agreement";
+export { assessedRecord, type Assessed } from "./assessed";

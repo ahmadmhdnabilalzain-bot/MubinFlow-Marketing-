@@ -5,16 +5,21 @@
 // gates: a built site not yet approved, rounds left, one request for
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
-import type { MarketingAdjustChat } from "@payroll/contract";
+import {
+  MARKETING_ROUNDS_TEXT, marketingRoundLine,
+  type MarketingAdjustChat,
+} from "@payroll/contract";
 import { marketingRevisionCheck } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
 } from "../ports";
 import {
-  marketingAdjustmentRefusal, marketingFreeRoundsLeft,
+  marketingAdjustmentRefusal, marketingRoundsLeft,
   MARKETING_ADJUSTMENT_ROUNDS,
 } from "./job-adjust";
-import { marketingChangeOrderOpen } from "./job-change-order";
+import {
+  marketingChangeOrderOpen, MARKETING_OUTSIDE_ORDER,
+} from "./job-change-order";
 import { marketingAdjustmentAsked } from "./job-delivery";
 import { marketingChatClean } from "./intake-chat-fields";
 
@@ -45,8 +50,8 @@ export type MarketingAdjustAgent =
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type MarketingAdjustChatDeps = { ports: Ports;
   agent: MarketingAdjustAgent; tries?: number;
-  /** The free rounds the order includes; the shared default (one,
-   * LEDGER 4ea) when absent. */
+  /** The rounds the order includes; the shared default (two,
+   * LEDGER 4qr) when absent, and never more than two. */
   rounds?: number;
   /** The delivered items of the build a point may name. */
   delivered?: readonly string[] };
@@ -87,9 +92,10 @@ function judge(t: MarketingAdjustAgentTurn, pending: string | undefined,
     if (c.verdict === "clarify") return "the feedback is not clear and "
       + `workable (${c.vague.join(", ")}): ask the client for specific `
       + "points on a delivered item, and do not set `request` yet";
+    if (c.verdict === "no-round") return "the rounds are used: take no "
+      + "request";
     return c.verdict === "start" ? { route: "revision" }
-      : { route: "change-order", reason: c.verdict === "no-round"
-        ? "the free revision is used" : "not a revision" };
+      : { route: "change-order", reason: "not a revision" };
   }
   if (t.confirmed === true && !pending) {
     return "nothing was said back to be confirmed";
@@ -121,14 +127,28 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     if (no && no.code !== "rounds-used") {
       return marketingRefuse(no.code, no.message);
     }
-    const left = await marketingFreeRoundsLeft(store, client, job,
+    const left = await marketingRoundsLeft(store, client, job,
       d.rounds ?? MARKETING_ADJUSTMENT_ROUNDS);
     const had = await store.get(client, "adjust-chat", job);
     const base: MarketingAdjustChat = had.ok ? had.record
       : { client, jobNumber: job, turns: [] };
     const st: MarketingAdjustChat = { ...base, turns: [...base.turns,
       { from: "client", text: said, at }] };
+    if (no) return used(st, had.ok ? had.version : null, at);
     return advance(st, had.ok ? had.version : null, by, at, left);
+  }
+
+  /** A third request is not taken as a round (LEDGER 4qr): the client
+   * is told so in a plain, polite line, with no price (LEDGER 4qq). */
+  async function used(st: MarketingAdjustChat, version: number | null,
+    at: string): Promise<Answer> {
+    const say = `${MARKETING_ROUNDS_TEXT.used.en} `
+      + MARKETING_ROUNDS_TEXT.used.ar;
+    const next: MarketingAdjustChat = { ...st,
+      turns: [...st.turns, { from: "agent", text: say, at }] };
+    delete (next as { pending?: unknown }).pending;
+    const w = await save(next, version);
+    return w ?? marketingOk({ say });
   }
 
   async function advance(st: MarketingAdjustChat, version: number | null,
@@ -160,7 +180,10 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
   async function conclude(st: MarketingAdjustChat, version: number | null,
     t: MarketingAdjustAgentTurn, j: Route | null,
     by: { kind: "client"; id: string }, at: string): Promise<Answer> {
-    const say = marketingChatClean(t.say, 4000);
+    let say = marketingChatClean(t.say, 4000);
+    const first = !st.turns.some((x) => x.from === "agent");
+    if (first) say += ` ${MARKETING_ROUNDS_TEXT.included.en} `
+      + MARKETING_ROUNDS_TEXT.included.ar;
     let next: MarketingAdjustChat = { ...st,
       turns: [...st.turns, { from: "agent", text: say, at }] };
     delete (next as { notice?: string }).notice;
@@ -175,11 +198,18 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
             === "not a revision" ? "not-a-revision" : "second-adjustment" });
         if (!r.ok) return r;
         changeOrder = r.n;
+        next = { ...next, turns: [...next.turns, { from: "agent",
+          text: `${MARKETING_OUTSIDE_ORDER.en} ${MARKETING_OUTSIDE_ORDER.ar}`,
+          at }] };
       } else {
         const r = await marketingAdjustmentAsked(env, st.client,
           st.jobNumber, by, st.pending.request, d.rounds);
         if (!r.ok) return r;
         round = r.round;
+        const l = marketingRoundLine(r.round);
+        say += ` ${l.en} / ${l.ar}.`;
+        next = { ...next, turns: [...st.turns, { from: "agent",
+          text: say, at }] };
       }
       delete (next as { pending?: unknown }).pending;
     } else if (t.withdrawn === true) {

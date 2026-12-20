@@ -95,6 +95,11 @@ export const MarketingIntakeChatState = z.strictObject({
   scenario: MarketingIntakeScenario.nullable(),
   turns: z.array(Turn).max(500),
   floor: z.record(marketingData(40), At),
+  /** Answers already known, put in `floor` before the client spoke and
+   * still to be confirmed or corrected by the client: field -> where it
+   * came from. A field leaves this list when the client answers it. */
+  prefilled: z.record(marketingData(40), z.enum(["sign-up",
+    "site-study"])).optional(),
   /** Reference sites the client named, with what they like (4pj). */
   benchmarks: z.array(MarketingBenchmark).max(5).default([]),
   /** The style direction the client picked when it named no sites. */
@@ -139,6 +144,17 @@ export const MarketingIntakeChatState = z.strictObject({
 export type MarketingIntakeChatState =
   z.infer<typeof MarketingIntakeChatState>;
 
+/** One line of an upgrade's change list (LEDGER 4py): a product, page or
+ * service of the current site, kept, changed, removed or added. */
+export const MarketingChangeItem = z.strictObject({
+  kind: z.enum(["product", "page", "service"]),
+  action: z.enum(["keep", "change", "remove", "add"]),
+  name: marketingData(120),
+  was: marketingData(120).optional(),
+  status: z.enum(["live", "next", "coming"]).optional(),
+});
+export type MarketingChangeItem = z.infer<typeof MarketingChangeItem>;
+
 /** The signed intake: the client brief of the website service with
  * the website study attached, the reviewer's yes and the transcript's
  * hash. */
@@ -170,6 +186,8 @@ export const MarketingSignedIntake = z.strictObject({
   sectorNew: z.boolean().optional(),
   noLogoConfirmedAt: Timestamp.optional(),
   websiteStudy: MarketingWebsiteStudy.nullable(),
+  /** An upgrade's change list against the current site (LEDGER 4py b). */
+  changeList: z.array(MarketingChangeItem).max(200).optional(),
   review: MarketingIntakeReview.extend({ enough: z.literal(true) }),
   transcript: z.strictObject({
     turns: z.number().int().min(1),

@@ -201,3 +201,22 @@ describe("shoppable content needs a linked catalogue (4c)", () => {
     }
   });
 });
+
+describe("4c: the scope uses the catalogue rule", () => {
+  const shop = { client: CLIENT, mode: "boxes", kinds: ["shoppable"] } as never;
+  const caps = [{ platform: "instagram", contentKind: "shoppable",
+    offered: true }];
+  it("4c: a shoppable-only choice is out until a catalogue is linked", () => {
+    const base = { choice: shop, capabilities: caps };
+    const out = run(base);
+    expect(out.inScope).not.toContain("organic-social");
+    expect(reason(out, "organic-social")).toMatch(/catalogue/);
+    expect(run({ ...base, catalogueLinked: true }).inScope)
+      .toContain("organic-social");
+  });
+  it("4c: other ticked kinds are unaffected by the missing catalogue", () => {
+    const choice = { client: CLIENT, mode: "boxes",
+      kinds: ["image", "shoppable"] } as never;
+    expect(run({ choice }).inScope).toContain("organic-social");
+  });
+});

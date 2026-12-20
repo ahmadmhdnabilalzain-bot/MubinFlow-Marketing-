@@ -191,3 +191,6 @@ Setup 1 to 2 days; monthly 4 to 8 hours per location [judgment].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+See also: [reviews and proof](../library/d21/reviews-capture-display.md) and
+[case-study evidence](../library/d21/case-study-evidence.md).

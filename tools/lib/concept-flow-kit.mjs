@@ -27,7 +27,7 @@ export async function run(cmd, file, artifact, opts, deps = {}) {
   process.exitCode = 0;
   try {
     await makeDispatch(cmd, file, artifact, opts, { read, write, needsOf,
-      agents, root, refusals, ...deps });
+      agents, root, refusals, captureProbe: async () => [], ...deps });
   } finally { console.log = log; }
   const code = process.exitCode;
   process.exitCode = 0;
@@ -61,6 +61,9 @@ export function prepare(name = 'one') {
     findings: 0, points: [], returns: 0, decidedBy: null, done: true,
     started: '2026-12-18T10:00:00+04:00', finished:
       '2026-12-18T10:01:00+04:00', costUsd: 1, orderFileVersion: 1 });
+    after.amendments = [{ date: '2026-12-18', by: 'Client', said: 'Keep '
+      + 'the home page.', changes: [{ kind: 'page', action: 'keep',
+      name: 'Home page' }] }];
     after.councilRun = { file: path.relative(process.cwd(), run1) };
     write(file, after);
     return { ...w, file, o, run1 };

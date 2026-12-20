@@ -1,0 +1,235 @@
+/* App design language tokens (docs/standards/app-design.md).
+   Colour is the fixed MubinFlow palette (LEDGER 4if: ink, paper,
+   mark) plus tints and shades of it for states. The `--app-*` names
+   are the source; the @theme block makes them Tailwind utilities
+   (bg-app-canvas, text-app-ink, border-app-line, ...). Older tokens
+   in globals.css stay until a screen moves over. */
+:root {
+  --app-canvas: oklch(0.972 0.003 247.9);
+  --app-surface: oklch(0.99 0.002 248);
+  --app-sunken: oklch(0.945 0.004 250);
+  --app-ink: oklch(0.194 0.016 256.8);
+  --app-ink-2: oklch(0.286 0.023 256.4);
+  --app-text-2: oklch(0.414 0.025 257.5);
+  --app-text-3: oklch(0.5 0.024 257.5);
+  --app-on-ink: oklch(0.972 0.003 247.9);
+  --app-line: oklch(0.194 0.016 256.8 / 0.1);
+  --app-line-strong: oklch(0.194 0.016 256.8 / 0.2);
+  --app-mark: oklch(0.854 0.15 88.7);
+  --app-mark-wash: oklch(0.95 0.06 92);
+  --app-mark-ink: oklch(0.4 0.08 80);
+  --app-ok: oklch(0.45 0.11 155);
+  --app-ok-wash: oklch(0.94 0.04 155);
+  --app-warn: oklch(0.46 0.1 65);
+  --app-warn-wash: oklch(0.95 0.06 85);
+  --app-bad: oklch(0.48 0.17 25);
+  --app-bad-wash: oklch(0.95 0.03 25);
+  --app-info: oklch(0.45 0.12 257);
+  --app-info-wash: oklch(0.94 0.03 257);
+  --app-focus: var(--app-ink);
+  --app-scrim: oklch(0.194 0.016 256.8 / 0.45);
+  --app-shadow-float: 0 0 0 1px var(--app-line),
+    0 1px 2px oklch(0.19 0.02 257 / 0.06),
+    0 16px 40px -12px oklch(0.19 0.02 257 / 0.22);
+  --app-shadow-rise: 0 0 0 1px var(--app-line),
+    0 8px 24px -12px oklch(0.19 0.02 257 / 0.18);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --app-canvas: oklch(0.17 0.014 257);
+    --app-surface: oklch(0.215 0.016 257);
+    --app-sunken: oklch(0.145 0.012 257);
+    --app-ink: oklch(0.955 0.004 248);
+    --app-ink-2: oklch(0.88 0.008 252);
+    --app-text-2: oklch(0.776 0.021 257.5);
+    --app-text-3: oklch(0.68 0.02 257.5);
+    --app-on-ink: oklch(0.194 0.016 256.8);
+    --app-line: oklch(0.955 0.004 248 / 0.1);
+    --app-line-strong: oklch(0.955 0.004 248 / 0.22);
+    --app-mark-wash: oklch(0.3 0.05 90);
+    --app-mark-ink: oklch(0.88 0.13 90);
+    --app-ok: oklch(0.8 0.13 155);
+    --app-ok-wash: oklch(0.28 0.05 155);
+    --app-warn: oklch(0.82 0.12 80);
+    --app-warn-wash: oklch(0.3 0.05 80);
+    --app-bad: oklch(0.78 0.13 25);
+    --app-bad-wash: oklch(0.29 0.06 25);
+    --app-info: oklch(0.8 0.1 257);
+    --app-info-wash: oklch(0.28 0.05 257);
+    --app-scrim: oklch(0.05 0.01 257 / 0.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --app-canvas: oklch(0.17 0.014 257);
+  --app-surface: oklch(0.215 0.016 257);
+  --app-sunken: oklch(0.145 0.012 257);
+  --app-ink: oklch(0.955 0.004 248);
+  --app-ink-2: oklch(0.88 0.008 252);
+  --app-text-2: oklch(0.776 0.021 257.5);
+  --app-text-3: oklch(0.68 0.02 257.5);
+  --app-on-ink: oklch(0.194 0.016 256.8);
+  --app-line: oklch(0.955 0.004 248 / 0.1);
+  --app-line-strong: oklch(0.955 0.004 248 / 0.22);
+  --app-mark-wash: oklch(0.3 0.05 90);
+  --app-mark-ink: oklch(0.88 0.13 90);
+  --app-ok: oklch(0.8 0.13 155);
+  --app-ok-wash: oklch(0.28 0.05 155);
+  --app-warn: oklch(0.82 0.12 80);
+  --app-warn-wash: oklch(0.3 0.05 80);
+  --app-bad: oklch(0.78 0.13 25);
+  --app-bad-wash: oklch(0.29 0.06 25);
+  --app-info: oklch(0.8 0.1 257);
+  --app-info-wash: oklch(0.28 0.05 257);
+  --app-scrim: oklch(0.05 0.01 257 / 0.6);
+  color-scheme: dark;
+}
+
+/* Shape, motion and type are the same in both modes. */
+:root {
+  --app-r-sm: 8px;
+  --app-r-control: 10px;
+  --app-r-card: 16px;
+  --app-r-sheet: 20px;
+  --app-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --app-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --app-dur-fast: 120ms;
+  --app-dur-base: 180ms;
+  --app-dur-slow: 280ms;
+  --app-tap: 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --app-dur-fast: 0ms; --app-dur-base: 0ms; --app-dur-slow: 0ms; }
+}
+
+@custom-variant ar (&:where(html[lang="ar"] *));
+
+@theme inline {
+  --color-app-canvas: var(--app-canvas);
+  --color-app-surface: var(--app-surface);
+  --color-app-sunken: var(--app-sunken);
+  --color-app-ink: var(--app-ink);
+  --color-app-ink-2: var(--app-ink-2);
+  --color-app-text-2: var(--app-text-2);
+  --color-app-text-3: var(--app-text-3);
+  --color-app-on-ink: var(--app-on-ink);
+  --color-app-line: var(--app-line);
+  --color-app-line-strong: var(--app-line-strong);
+  --color-app-mark: var(--app-mark);
+  --color-app-mark-wash: var(--app-mark-wash);
+  --color-app-mark-ink: var(--app-mark-ink);
+  --color-app-ok: var(--app-ok);
+  --color-app-ok-wash: var(--app-ok-wash);
+  --color-app-warn: var(--app-warn);
+  --color-app-warn-wash: var(--app-warn-wash);
+  --color-app-bad: var(--app-bad);
+  --color-app-bad-wash: var(--app-bad-wash);
+  --color-app-info: var(--app-info);
+  --color-app-info-wash: var(--app-info-wash);
+  --radius-app-sm: var(--app-r-sm);
+  --radius-app-control: var(--app-r-control);
+  --radius-app-card: var(--app-r-card);
+  --radius-app-sheet: var(--app-r-sheet);
+  --shadow-app-ring: 0 0 0 1px var(--app-line);
+  --shadow-app-ring-strong: 0 0 0 1px var(--app-line-strong);
+  --shadow-app-ring-hover: 0 0 0 1px var(--app-text-3);
+  --shadow-app-ring-focus: 0 0 0 2px var(--app-ink);
+  --shadow-app-ring-bad: 0 0 0 1.5px var(--app-bad);
+  --shadow-app-float: var(--app-shadow-float);
+  --shadow-app-rise: var(--app-shadow-rise);
+  --ease-app-out: var(--app-ease-out);
+}
+
+/* Type. The Latin and Arabic faces are set per language; Arabic is a
+   little larger and looser, with no tracking and no capitals. */
+html:root {
+  --font-latin: var(--font-inter), ui-sans-serif, system-ui,
+    "Segoe UI", sans-serif;
+  /* Inter first: it has no Arabic, so Arabic falls to Plex and every
+     Latin letter and digit stays in Inter. */
+  --font-arabic: var(--font-inter), var(--font-plex-ar),
+    "Noto Sans Arabic", "Segoe UI", "Geeza Pro", Tahoma, sans-serif;
+}
+:where(.app-t-display, .app-t-h1, .app-t-h2, .app-t-h3, .app-t-lead,
+  .app-t-body, .app-t-small, .app-t-label, .app-t-caption) { margin: 0; }
+.app-t-display, .app-t-h1, .app-t-h2, .app-t-h3, .app-t-lead,
+.app-t-body, .app-t-small, .app-t-label, .app-t-caption {
+  color: var(--app-ink); font-feature-settings: "cv11", "ss03";
+}
+.app-t-display { font-size: 2rem; line-height: 2.25rem;
+  font-weight: 600; letter-spacing: -0.03em; }
+.app-t-h1 { font-size: 1.625rem; line-height: 2rem; font-weight: 600;
+  letter-spacing: -0.022em; }
+.app-t-h2 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600;
+  letter-spacing: -0.016em; }
+.app-t-h3 { font-size: 1.0625rem; line-height: 1.5rem; font-weight: 600;
+  letter-spacing: -0.01em; }
+.app-t-lead { font-size: 1.0625rem; line-height: 1.625rem;
+  color: var(--app-text-2); }
+.app-t-body { font-size: 0.9375rem; line-height: 1.5rem; }
+.app-t-small { font-size: 0.8125rem; line-height: 1.25rem;
+  color: var(--app-text-2); }
+.app-t-label { font-size: 0.8125rem; line-height: 1.25rem;
+  font-weight: 500; }
+.app-t-caption { font-size: 0.75rem; line-height: 1rem;
+  letter-spacing: 0.01em; color: var(--app-text-3); }
+@media (min-width: 768px) {
+  .app-t-display { font-size: 2.75rem; line-height: 3rem; }
+  .app-t-h1 { font-size: 2rem; line-height: 2.5rem; }
+}
+html[lang="ar"] :is(.app-t-display, .app-t-h1, .app-t-h2, .app-t-h3,
+  .app-t-lead, .app-t-body, .app-t-small, .app-t-label,
+  .app-t-caption) { letter-spacing: 0; font-feature-settings: normal; }
+html[lang="ar"] .app-t-display { font-size: 2.125rem;
+  line-height: 3.5rem; font-weight: 600; }
+html[lang="ar"] .app-t-h1 { font-size: 1.75rem; line-height: 2.75rem; }
+html[lang="ar"] .app-t-h2 { font-size: 1.375rem; line-height: 2.25rem; }
+html[lang="ar"] .app-t-h3 { font-size: 1.1875rem; line-height: 2rem; }
+html[lang="ar"] .app-t-lead { font-size: 1.1875rem;
+  line-height: 2.1rem; }
+html[lang="ar"] .app-t-body { font-size: 1.0625rem; line-height: 1.9rem; }
+html[lang="ar"] .app-t-small, html[lang="ar"] .app-t-label {
+  font-size: 0.9375rem; line-height: 1.6rem; }
+html[lang="ar"] .app-t-caption { font-size: 0.875rem;
+  line-height: 1.4rem; }
+@media (min-width: 768px) {
+  html[lang="ar"] .app-t-display { font-size: 2.875rem;
+    line-height: 4.5rem; }
+  html[lang="ar"] .app-t-h1 { font-size: 2.125rem; line-height: 3.25rem; }
+}
+
+/* One focus ring for everything a keyboard can reach. */
+.app-focus:focus-visible, .app-scope :focus-visible {
+  outline: 2px solid var(--app-focus); outline-offset: 2px;
+  border-radius: var(--app-r-sm);
+}
+.app-scope ::selection { background: var(--app-mark); color: oklch(0.2 0 0); }
+
+/* Entrances and the loading shimmer: short, out-curved, and off when
+   the person asks for less motion (the durations above go to 0). */
+@keyframes app-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes app-pop { from { opacity: 0; transform: scale(0.97); } }
+@keyframes app-fade { from { opacity: 0; } }
+@keyframes app-sheet { from { opacity: 0; transform: translateY(24px); } }
+@keyframes app-shimmer { to { background-position: -200% 0; } }
+.app-rise { animation: app-rise var(--app-dur-slow) var(--app-ease-out)
+  both; }
+.app-pop { animation: app-pop var(--app-dur-base) var(--app-ease-out)
+  both; }
+.app-skeleton { border-radius: var(--app-r-sm);
+  background: linear-gradient(90deg, var(--app-sunken) 0%,
+    var(--app-line) 45%, var(--app-sunken) 90%);
+  background-size: 200% 100%;
+  animation: app-shimmer 1.5s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .app-skeleton { animation: none; }
+}
+dialog.app-sheet[open] { animation: app-sheet var(--app-dur-slow)
+  var(--app-ease-out) both; }
+dialog.app-sheet[open]::backdrop { animation: app-fade
+  var(--app-dur-base) var(--app-ease-out) both; }
+@media (min-width: 768px) {
+  dialog.app-sheet[open] { animation: app-pop var(--app-dur-base)
+    var(--app-ease-out) both; }
+}

@@ -18,8 +18,8 @@ async function hosting(s: Ops, c: string, job: string) {
   if (!r.ok) return ["no hosting record: where the site is hosted, "
     + "its registrar and who holds its DNS"];
   if (r.record.host === "none-yet" || !r.record.domain) {
-    return ["no domain and host recorded yet: the client buys them and "
-      + "we record them before launch"];
+    return ["no domain and host recorded yet, and no zip delivered: "
+      + "the site goes out as a zip, or the client names a host"];
   }
   return [];
 }
@@ -97,16 +97,29 @@ async function siteBar(s: Ops, c: string, job: string) {
   return buildGateProblems({ results: last.results, cold: last.cold });
 }
 
+async function zipSent(s: Ops, c: string, job: string) {
+  const r = await s.list(c, "job-delivery", (x) => x.jobNumber === job);
+  return r.ok && r.records.length > 0;
+}
+
 const CHECKS: Record<string, (s: Ops, c: string, j: string) =>
 Promise<string[]>> = { "hosting-record": hosting,
   "final-approval": approval, "live-check": live, "site-bar": siteBar };
 
-/** What stops the launch closing; [] when nothing does. */
+/** Records a zip hand-over does not need (LEDGER 4qt): the client has
+ * no host, so there is no host to record and no live site to check;
+ * the approval and the site bar still stand. */
+const ZIP_SKIPS = ["hosting-record", "live-check"];
+
+/** What stops the launch closing; [] when nothing does. With `zip`, or
+ * once the zip is filed, the host and the live check are not needed. */
 export async function marketingLaunchProblems(
-  s: Ops, client: string, job: string,
+  s: Ops, client: string, job: string, o: { zip?: boolean } = {},
 ): Promise<string[]> {
   const out: string[] = [];
+  const sent = o.zip || await zipSent(s, client, job);
   for (const n of NEEDED) {
+    if (sent && ZIP_SKIPS.includes(n)) continue;
     const check = CHECKS[n];
     out.push(...(check ? await check(s, client, job)
       : [`the record ${n} has no check`]));

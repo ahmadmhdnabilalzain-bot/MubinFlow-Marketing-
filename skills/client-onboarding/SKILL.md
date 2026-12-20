@@ -86,7 +86,7 @@ Open the file the client's words point to, and read it to its end:
 6. Name the decision-maker and approver; no approver, no calendar.
 7. Collect only the personal data the work needs; customer lists wait
    for a stated purpose.
-8. Say "not yet" or "no" early; it costs less than a failed retainer.
+8. Say "not yet" or "no" early; it costs less than a failed package.
 9. Label claims stated, observed or assumed in notes and Evidence fields.
 10. Never guess what only the client knows: "Not known:", asked once.
 11. Ask about the business, never about formats; "I don't know" gets

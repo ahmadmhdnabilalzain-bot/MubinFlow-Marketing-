@@ -153,9 +153,9 @@ describe("the scope lock", () => {
       .toBe(false);
     expect(marketingScopeReadBack("1 landing page only", d)).toBe(false);
   });
-  it("is confirmed only by the word the client types", async () => {
+  it("is confirmed only by a yes the client types", async () => {
     const { rig } = await whole("website");
-    for (const no of ["yes", "ok", "Confirmed, but add a blog", ""]) {
+    for (const no of ["Confirmed, but add a blog", "maybe", ""]) {
       expect((await rig.chat.confirm(CLIENT, no)).ok).toBe(false);
     }
     const st = await rig.chat.state(CLIENT);

@@ -31,5 +31,5 @@ export function registrarSteps(
     "Do not change the owner, contacts or transfer settings.",
     "Never send us your registrar password or code."],
   report: `${registrar} has no API we can use: the client makes this `
-    + "change by hand; the operator is told", never: NEVER_TOUCHED };
+    + "change by hand; the triage seat is told", never: NEVER_TOUCHED };
 }

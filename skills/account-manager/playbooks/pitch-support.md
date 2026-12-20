@@ -23,7 +23,7 @@ the hand-off and do not copy it here.
   the timeline.
 - The agent cannot attend a pitch, read a room or phone a buyer, and
   never presents. The owner or the Account Manager attends, as the
-  managing-director pack sets it: above AED 20,000 a month the owner
+  managing-director pack sets it: above AED 20,000 per period the owner
   with the Account Manager; below it the Account Manager, with the
   owner releasing the price beforehand. A senior person on the client
   side meets a senior person on ours [judgment]. You prepare the room

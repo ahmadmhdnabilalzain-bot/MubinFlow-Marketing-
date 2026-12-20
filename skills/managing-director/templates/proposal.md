@@ -68,7 +68,7 @@ Filling note (never printed): each fee is the Costing Analyst's cost
 the owner's fixed price; quote the sheet's date
 in the file, not here. The client sees amounts, never the price,
 the sheet or any cost (LEDGER 4bh).
-Fee model: retainer | project | performance | hybrid.
+Fee model: package | project | performance | hybrid.
 Fees: plain amounts in AED; no VAT is charged.
 At cost, not multiplied: permits, third-party licences, printing, or
 Not applicable. Ad spend is the client's own, never on this page's

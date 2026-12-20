@@ -144,9 +144,10 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
   nearest counted run, all **[estimate]**. The domain is the client's
   (never a line).
 
-### Hosting, when the agency hosts (LEDGER 4ho, 4hs)
-The client chooses: host it themselves, or the agency hosts on Cloudflare
-and the client pays AED 500 a year (4hs, no VAT charged).
+### Hosting: withdrawn (LEDGER 4qt); the old figures are history
+We never host a client's site (4qt): no hosting is sold or costed as
+ours, and a client with no host gets a zip. The lines below are kept
+only as the record of what 4hs once assumed.
 - Cloudflare Workers Paid, USD 5 a month for the account [S9], taken whole
   per site as the worst case: USD 5 = AED 18 a month, AED 220 a year.
 - Cloudflare Pro plan for the site's zone (web application firewall and bot

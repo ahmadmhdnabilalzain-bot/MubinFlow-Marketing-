@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { Shell } from "../../components/shell";
 import { DesktopNav, TabBar } from "../../components/client/tabs";
+import { operatorUi } from "../../server/flags";
 import { HelpWidget } from "../../components/client/help-widget";
 import { requireClientPerson } from "../../server/seat";
 
@@ -12,10 +13,12 @@ export default async function ClientLayout({ children }:
   const seat = await requireClientPerson();
   const t = await getTranslations("me.help");
   const lang = (await getLocale()) === "ar" ? "ar" as const : "en" as const;
+  const agent = await getTranslations("me.agent");
   const labels = { open: t("open"), title: t("title"), stuck: t("stuck"),
     complaint: t("complaint"), words: t("words"), send: t("send"),
-    sent: t("sent"), assisted: t("assisted"), failed: t("failed"), lang };
-  return <Shell seat={seat} home="/client"
+    sent: operatorUi() ? t("sent") : agent("sent"),
+    assisted: t("assisted"), failed: t("failed"), lang };
+  return <Shell seat={seat} home="/client" account="/client/account"
     nav={<DesktopNav />}>
     {children}
     <TabBar />

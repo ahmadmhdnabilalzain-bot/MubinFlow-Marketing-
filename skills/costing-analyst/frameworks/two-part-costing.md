@@ -109,7 +109,7 @@ Unit costs:
 - Generation only: add part one (P1 45.78, P2 67.35).
 
 ### Fixed prices, margin and the flag (owner, LEDGER 4hj)
-P1 sells at AED 5,000 a month and P2 at AED 8,000, no VAT charged
+P1 sells at AED 5,000 per period and P2 at AED 8,000, no VAT charged
 (LEDGER 4io). These replace the cost-based price for
 the two packages; the cost is worked out to show the margin, never to
 set the price. The sheet shows: cost in USD, the AED rate and date

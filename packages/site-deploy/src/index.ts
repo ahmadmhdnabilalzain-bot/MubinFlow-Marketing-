@@ -53,4 +53,8 @@ export {
   readBuild, readBuildOf, writeBuild, type BuildFolder,
 } from "./build-folder";
 export { marketingCheckLiveAndFile, type FileLiveInput } from "./live-file";
+export {
+  liveNotice, liveRetryIn, LIVE_RETRY_MS, runAutoLiveCheck,
+} from "./live-auto";
+export type { AutoLiveDeps, LiveNotice } from "./live-auto";
 export type { BuiltPage, LiveInput, LiveResult } from "./live-check";

@@ -15,7 +15,8 @@ never {
   if (said.ok) u.searchParams.set("r", "ok");
   else {
     u.searchParams.set("e", said.code ?? "other");
-    u.searchParams.set("m", String(said.message ?? "").slice(0, 200));
+    // the service's own reason stays out of the address: the client
+    // reads only the plain line of the code
   }
   redirect(withoutBase(u.pathname) + u.search);
 }
@@ -48,6 +49,12 @@ export async function confirmChat(f: FormData) {
   const seat = await requireClientPerson();
   back(await runChat({ kind: "confirm", client: seat.client,
     text: text(f, "text") }));
+}
+
+/** One click: the client approves the list above. */
+export async function approveChat() {
+  const seat = await requireClientPerson();
+  back(await runChat({ kind: "approve", client: seat.client }));
 }
 
 export async function handOverChat() {

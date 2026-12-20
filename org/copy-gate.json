@@ -1,0 +1,38 @@
+{
+  "shared": {
+    "stopWords": ["a", "an", "the", "of", "for", "to", "in", "on", "at",
+      "by", "and", "or", "with", "your", "our", "you", "we", "it", "is",
+      "are", "be", "every", "each", "all", "one", "its", "that", "this",
+      "from", "as", "where", "what", "who", "how", "than", "into"],
+    "processWords": ["approved", "approve", "approval", "signed", "sign",
+      "reviewed", "confirmed", "submitted", "pending", "done", "agreed"],
+    "statusWords": ["live", "coming soon", "not live", "not live yet",
+      "beta", "launching", "launched", "soon", "early access",
+      "example data"],
+    "languageWords": ["arabic", "english", "bilingual", "arabic first",
+      "في العربية"],
+    "complianceWords": ["certified", "certification", "compliant",
+      "compliance", "accredited", "regulated", "endorsed", "iso",
+      "gdpr", "soc 2"],
+    "headlineWords": [3, 12],
+    "leadWords": [12, 35],
+    "insideMaxWords": 5
+  },
+  "categories": {
+    "software": {
+      "offerWords": ["software", "platform", "system", "systems", "crm",
+        "erp", "suite", "product", "products", "solution", "solutions",
+        "tool", "tools", "app", "apps", "workflow", "workflows",
+        "automation", "dashboard", "marketing", "analytics"],
+      "audienceWords": ["business", "businesses", "company", "companies",
+        "sector", "sectors", "team", "teams", "owner", "owners",
+        "manager", "managers", "broker", "brokers", "industry",
+        "industries", "firm", "firms", "organisation", "organisations",
+        "enterprise", "enterprises", "agency", "agencies", "clinic",
+        "clinics", "trade", "trades"],
+      "outcomeWords": ["run", "grow", "manage", "automate", "streamline",
+        "save", "win", "close", "track", "connect", "scale", "simplify",
+        "control", "handle", "organise", "replace", "launch"]
+    }
+  }
+}

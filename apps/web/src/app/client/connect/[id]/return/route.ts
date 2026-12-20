@@ -18,8 +18,7 @@ export async function GET(req: NextRequest,
     ?? id);
   const k = await kit();
   if (k.connect.returnId(platform) !== id) return NextResponse.redirect(
-    new URL(withBase(`${SETUP}&e=invalid-input&m=${encodeURIComponent(
-      "this sign-in was not started here")}`), req.url), 303);
+    new URL(withBase(`${SETUP}&e=invalid-input`), req.url), 303);
   const seat = await requireClientPerson();
   const q = req.nextUrl.searchParams;
   const setup = await setupOf(seat, seat.client);
@@ -30,8 +29,7 @@ export async function GET(req: NextRequest,
     ...(q.get("code") ? { code: q.get("code")! } : {}),
     ...(q.get("error") ? { error: q.get("error")! } : {}),
     ...(typed ? { typed } : {}) });
-  const to = r.ok ? `${SETUP}&r=ok` : `${SETUP}&e=${r.code}&m=`
-    + encodeURIComponent(r.message.slice(0, 200));
+  const to = r.ok ? `${SETUP}&r=ok` : `${SETUP}&e=${r.code}`;
   const out = NextResponse.redirect(new URL(withBase(to), req.url), 303);
   out.cookies.delete({ name: CONNECT_COOKIE,
     path: cookiePath("/client/connect") });

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f4db697d97",
+   "hash":"40a07fb64e",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","examples",
    "baseline"
@@ -356,7 +356,7 @@
   ]},
   {"file":
    "sahaab-client-brief.md",
-   "hash":"e5956098db",
+   "hash":"4af6229eac",
    "tags":[
    "faisal","booking","clinic","known","number","business",
    "consultations","month"
@@ -476,7 +476,7 @@
   ]},
   {"file":
    "client-words.md",
-   "hash":"0720d888cc",
+   "hash":"6fed052432",
    "tags":[
    "client's","words","escalate","note","account-manager","intake","item",
    "client"
@@ -655,7 +655,7 @@
   ]},
   {"file":
    "qualification-and-budget-ratios.md",
-   "hash":"b139a8a70a",
+   "hash":"09d281c0c9",
    "tags":[
    "revenue","budget","client","goal","spend","return","lead","media"
   ],"sections":[
@@ -938,7 +938,7 @@
   ]},
   {"file":
    "client-due-diligence.md",
-   "hash":"73f202346f",
+   "hash":"5c0b786980",
    "tags":[
    "list","client","name","record","checks","licence","date","number"
   ],"sections":[
@@ -1147,7 +1147,7 @@
   ]},
   {"file":
    "success-plan-90.md",
-   "hash":"91bc7516f3",
+   "hash":"91670460e7",
    "tags":[
    "gate","plan","client","days","date","first","access","brief"
   ],"sections":[
@@ -1486,7 +1486,7 @@
   ]},
   {"file":
    "client-brief.md",
-   "hash":"fbafeb8fdd",
+   "hash":"1dcd45a11e",
    "tags":[
    "client","name","customers","source","yyyy-mm-dd","date","known",
    "role"

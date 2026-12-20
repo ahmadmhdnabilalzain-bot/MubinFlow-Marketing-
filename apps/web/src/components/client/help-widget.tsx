@@ -31,7 +31,7 @@ export function HelpWidget({ labels }: { labels: HelpLabels }) {
   const page = usePathname();
   const note = useSearchParams().get("help");
   return <aside data-testid="help-widget" aria-label={labels.title}
-    className="fixed bottom-4 end-4 z-20 max-w-[calc(100vw-2rem)]">
+    className="fixed bottom-20 end-4 z-20 md:bottom-4 max-w-[calc(100vw-2rem)]">
     {note ? <p role="status" data-testid="help-note" className={
       "mb-2 rounded-xl bg-wash px-4 py-3 text-sm"}>
       {note === "failed" ? labels.failed : note === "assisted"

@@ -187,3 +187,30 @@ test('4mh: three measured kept sites per missing sector', () => {
   }
   assert.ok(c.some((e) => !e.kept), 'a site below the bar is dropped');
 });
+
+// LEDGER 4mh (the rest of its rule that code can hold): added sites only
+// raise the bar and never replace the owner's 47; a sector with no floor
+// of its own keeps the whole owner set as its floor. Whether each added
+// site passes the floor gate against the owner's median needs the paid
+// judge seat, so it is not proved here.
+test('4mh: added sites never replace or enter the owner\'s floor set',
+  async () => {
+    const { register } = await import('tsx/esm/api');
+    register();
+    const c = await import('../packages/contract/src/index.ts');
+    const hosts = c.MARKETING_FLOOR_SITES.map((s) => s.url);
+    assert.equal(hosts.length, 48, 'the owner\'s 47 and HorizonX');
+    for (const e of JSON.parse(read(CANDIDATES))) {
+      const host = new URL(e.url).host.replace(/^www\./, '');
+      assert.ok(!hosts.some((h) => h.includes(host)),
+        `${host} is in the owner's set`);
+    }
+    for (const s of SECTORS) {
+      const own = c.marketingFloorSectorOf(s);
+      const floor = c.marketingFloorFor(s);
+      if (own === null) assert.equal(floor.length, hosts.length, s);
+      else assert.ok(floor.every((x) => x.sector === own
+        || x.sector === null), s);
+    }
+    assert.ok(c.marketingFloorFor('software').length < hosts.length);
+  });

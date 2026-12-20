@@ -97,17 +97,16 @@ export const MARKETING_HOST_CHOICES = ["cloudflare", "uae-registrar",
   "godaddy", "other", "none-yet"] as const;
 export type MarketingHostChoice = (typeof MARKETING_HOST_CHOICES)[number];
 
-/** The steps for a client with no domain or host yet, in order: the
- * client buys them, we record them and connect the site. */
-export const MARKETING_BUY_STEPS = [
-  { id: "pick-registrar", en: "Pick a registrar: a UAE one for a .ae "
-    + "domain, or Cloudflare or GoDaddy for .com." },
-  { id: "buy-domain", en: "Buy the domain in the business's own name "
-    + "and keep the login." },
-  { id: "pick-host", en: "Pick where the site will be hosted: "
-    + "Cloudflare, your registrar's hosting, or another host." },
-  { id: "send-details", en: "Tell us the domain, the host and who "
-    + "holds the DNS; we connect the site and check it live." },
+/** What a client with no host is told (LEDGER 4qt): we never host the
+ * site; it comes as a zip, and the link-up comes when they have a host. */
+export const MARKETING_NONE_YET_STEPS = [
+  { id: "zip", en: "We deliver your finished website as a zip file, "
+    + "with a note in English and Arabic.",
+  ar: "نسلّم موقعك الجاهز في ملف مضغوط (zip) مع ملاحظة بالعربية "
+    + "والإنجليزية." },
+  { id: "link-up", en: "This is your website. When you get a host, "
+    + "tell us and we will connect it for you.",
+  ar: "هذا هو موقعك. عندما تحصل على استضافة، أخبرنا وسنربطه لك." },
 ] as const;
 
 export type MarketingHostingAnswer = { host: MarketingHostChoice;
@@ -115,10 +114,10 @@ export type MarketingHostingAnswer = { host: MarketingHostChoice;
     "dnsHolder"] };
 
 /** Files the client's hosting answer on the job. With "none yet" it
- * files no domain and returns the steps to buy one. */
+ * files no domain and returns what happens instead: the zip. */
 export async function marketingHostingAnswered(env: Env, client: string,
   job: string, by: MarketingJobBy, a: MarketingHostingAnswer):
-  A<{ steps: readonly { id: string; en: string }[];
+  A<{ steps: readonly { id: string; en: string; ar?: string }[];
     receivedBy: MarketingStepAgent }> {
   if (!MARKETING_HOST_CHOICES.includes(a.host)) {
     return marketingRefuse("bad-host", "that host is not one we know");
@@ -131,7 +130,7 @@ export async function marketingHostingAnswered(env: Env, client: string,
     host: a.host, registrar: a.registrar || "not yet chosen",
     ...(none || !a.domain ? {} : { domain: a.domain }),
     dnsHolder: a.dnsHolder, at: env.now(), by });
-  return r.ok ? marketingOk({ steps: none ? MARKETING_BUY_STEPS : [],
+  return r.ok ? marketingOk({ steps: none ? MARKETING_NONE_YET_STEPS : [],
     receivedBy: marketingStepAgent("hosting-answer") }) : r;
 }
 
@@ -144,7 +143,7 @@ export async function marketingAdjustmentAsked(env: Env, client: string,
   job: string, by: MarketingJobBy, request: string, allowed?: number,
   paidBy?: string): A<{ round: number }> {
   const no = await marketingAdjustmentRefusal(env.store, client, job,
-    allowed, paidBy !== undefined);
+    allowed);
   if (no) return marketingRefuse(no.code, no.message);
   const asked = await marketingAskAdjustment(env, by,
     { client, jobNumber: job, request,

@@ -85,11 +85,35 @@ readonly string[] => [...MARKETING_INTAKE_FIELDS[s].required,
 export const marketingDeliverablesHash = (list: readonly string[]):
 string => createHash("sha256").update(list.join("\n")).digest("hex");
 
-const norm = (s: string) => s.normalize("NFC").replace(/[\s.!\u061b]+$/g,
-  "").replace(/^[\s]+/, "").toLowerCase();
+const norm = (s: string) => s.normalize("NFC").replace(
+  /[\s.!\u061b\u060c,]+$/g, "").replace(/^[\s]+/, "").toLowerCase();
 
-/** Whether what the client typed is the confirming word and nothing
- * else (case and a closing full stop or mark do not count). */
+/** Short ways to say yes, in both languages. What the client typed is
+ * still kept exactly; this only decides that it means yes. */
+export const MARKETING_YES_WORDS: readonly string[] = ["yes", "yes please",
+  "ok", "okay", "approve", "approved", "confirm", "confirmed", "sure",
+  "looks good", "نعم", "موافق", "موافقة", "أوافق", "تمام", "حسنا", "حسنًا",
+  "أكد", "تم التأكيد"];
+
+/** Whether what the client typed is a yes (the set's confirming words
+ * or a short synonym) and nothing else; case and a closing full stop
+ * or mark do not count. */
 export const marketingIsConfirmWord = (set: MarketingIntakeSet,
-  typed: string): boolean => set.guardrails.confirmWords.some((w) =>
-  norm(w) === norm(typed));
+  typed: string): boolean => [...set.guardrails.confirmWords,
+  ...MARKETING_YES_WORDS].some((w) => norm(w) === norm(typed));
+
+/** The fields a sector adds to the required answers: the questions
+ * that name it in `requiredFor` (for example a licence number). */
+export const marketingIntakeFieldsFor = (set: MarketingIntakeSet,
+  sector: string | undefined): string[] => sector === undefined ? []
+  : set.stages.flatMap((s) => s.questions).filter((q) =>
+    q.field !== undefined && q.requiredFor?.includes(sector) === true)
+    .map((q) => q.field as string);
+
+/** What the client is told when the word is not a yes, and when the
+ * brief is not yet ready: plain and friendly, nothing of the process. */
+export const MARKETING_CONFIRM_HINT = "Just press Approve, or say yes, "
+  + "when the list looks right to you. If something should change, tell "
+  + "me and I will update it.";
+export const MARKETING_NOT_YET = "Almost there: we are finishing a "
+  + "few last details and will ask you to approve in a moment.";

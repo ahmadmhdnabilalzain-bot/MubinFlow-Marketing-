@@ -358,7 +358,7 @@
  {"dir":"examples","files":[
   {"file":
    "decline-note-sahaab.md",
-   "hash":"bf5abd2028",
+   "hash":"93aa13565b",
    "tags":[
    "budget","needs","diagnostic","gates","reem","strategy","claims",
    "consultations"
@@ -380,20 +380,20 @@
   ]},
   {"file":
    "msa-negotiation-case.md",
-   "hash":"195a97981e",
+   "hash":"9246045c0e",
    "tags":[
-   "month","payment","days","clinics","step","clinic's","data","decline"
+   "months","payment","days","clinics","step","clinic's","data","decline"
   ],"sections":[
    [1,1,"Example: an enterprise paper answered (fictional)"],
-   [11,2,"The clause table (step 1)"],
-   [31,2,"The trades (steps 4 and 5)"],
-   [53,2,"Data schedule (step 6)"],
-   [61,2,"The reply (step 7), sent the same day"],
-   [72,2,"Memo end (step 9)"]
+   [12,2,"The clause table (step 1)"],
+   [32,2,"The trades (steps 4 and 5)"],
+   [54,2,"Data schedule (step 6)"],
+   [62,2,"The reply (step 7), sent the same day"],
+   [73,2,"Memo end (step 9)"]
   ]},
   {"file":
    "positioning-and-catalogue-case.md",
-   "hash":"de505ff3e2",
+   "hash":"d17ddd6950",
    "tags":[
    "clients","brand","builds","line","catalogue","content","paid","four"
   ],"sections":[
@@ -406,7 +406,7 @@
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
-   "hash":"13754a99dc",
+   "hash":"41c3648be9",
    "tags":[
    "month","client","leads","linkedin","work","emailed","days","hessa"
   ],"sections":[
@@ -445,9 +445,9 @@
   ]},
   {"file":
    "tender-response-bahar.md",
-   "hash":"7c6a7c0f2c",
+   "hash":"36c314da64",
    "tags":[
-   "media","price","year","month","pass","sheet","tender","account"
+   "media","price","year","pass","sheet","tender","account","float"
   ],"sections":[
    [1,1,"Example: a tender answered (fictional)"],
    [19,2,"Numbers"],
@@ -479,9 +479,9 @@
   ]},
   {"file":
    "ai-agency-pricing.md",
-   "hash":"3a9d72970e",
+   "hash":"00fdc7e5a0",
    "tags":[
-   "price","cost","sheet","client","never","package","pricing","period"
+   "price","cost","sheet","client","package","never","pricing","period"
   ],"sections":[
    [1,1,"Pricing an agency run by agents"],
    [11,2,"1. Sort services by repeatability and measurability"],
@@ -607,7 +607,7 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"2379423ba3",
+   "hash":"1aafd5ed19",
    "tags":[
    "work","change","orders","terms","client","contract","s5801","article"
   ],"sections":[
@@ -633,7 +633,7 @@
   ]},
   {"file":
    "decision-rights.md",
-   "hash":"c85406409a",
+   "hash":"3d33e4a5d4",
    "tags":[
    "limits","client","decision","decide","delegate","account","judgment",
    "price"
@@ -680,7 +680,7 @@
   ]},
   {"file":
    "liability-and-insurance.md",
-   "hash":"b90020192e",
+   "hash":"c13f3939c3",
    "tags":[
    "cover","agency","agency's","claim","client","fees","working",
    "liability"
@@ -708,10 +708,10 @@
   ]},
   {"file":
    "media-money-and-transparency.md",
-   "hash":"c231f9fb49",
+   "hash":"5459c901bc",
    "tags":[
    "agency","client","media","account","platform","client's","floating",
-   "monthly"
+   "spend"
   ],"sections":[
    [1,1,"Media money and transparency"],
    [9,2,"The rule"],
@@ -726,7 +726,7 @@
   ]},
   {"file":
    "negotiation.md",
-   "hash":"44e2119c03",
+   "hash":"b0d805e2bb",
    "tags":[
    "price","sheet","terms","fixed","package","agency","client","fits"
   ],"sections":[
@@ -740,7 +740,7 @@
   ]},
   {"file":
    "pipeline-and-cash-flow.md",
-   "hash":"6d4b4cd55e",
+   "hash":"163e2f80f3",
    "tags":[
    "months","cash","client","date","days","forecasting","weight","agency"
   ],"sections":[
@@ -758,7 +758,7 @@
   ]},
   {"file":
    "pitch-qualification.md",
-   "hash":"ff700cec1b",
+   "hash":"4e2051527c",
    "tags":[
    "pitch","hours","chance","clients","fail","capacity","decline","loss"
   ],"sections":[
@@ -796,14 +796,14 @@
   ]},
   {"file":
    "pricing-models.md",
-   "hash":"ecde53bd2c",
+   "hash":"b7e149516f",
    "tags":[
-   "price","fixed","scope","models","monthly","retainer","owner's",
+   "price","fixed","package","scope","models","monthly","owner's",
    "project"
   ],"sections":[
    [1,1,"Pricing models"],
    [13,2,"The models and how each fails"],
-   [32,2,"Retainer"],
+   [32,2,"Package"],
    [43,2,"Project"],
    [50,2,"Performance-based"],
    [61,2,"Value-based"],
@@ -828,7 +828,7 @@
   ]},
   {"file":
    "procurement-and-spec-work.md",
-   "hash":"d1f4be8328",
+   "hash":"508a94e23f",
    "tags":[
    "buyer","certificate","paid","supplier","decline","free","pitch",
    "working"
@@ -842,9 +842,9 @@
   ]},
   {"file":
    "proposal-and-sow-anatomy.md",
-   "hash":"f4fd755f38",
+   "hash":"5de1057488",
    "tags":[
-   "month","work","client","terms","price","agency","position",
+   "work","client","terms","month","price","agency","position",
    "fall-backs"
   ],"sections":[
    [1,1,"Proposal and scope-of-work anatomy"],
@@ -903,7 +903,7 @@
   ]},
   {"file":
    "sector-choice-and-advice.md",
-   "hash":"ed3f99fa81",
+   "hash":"25f8e3dd53",
    "tags":[
    "compliance","client","sectors","luxury","checks","enters","pack",
    "rules"
@@ -947,9 +947,9 @@
   ]},
   {"file":
    "value-pricing-and-rises.md",
-   "hash":"d4683d72d5",
+   "hash":"f461c0daae",
    "tags":[
-   "price","package","client","rises","fixed","sheets","value","monthly"
+   "price","package","client","rises","fixed","sheets","value","ratio"
   ],"sections":[
    [1,1,"Value-based pricing, willingness to pay and price rises"],
    [12,2,"The value test"],
@@ -962,7 +962,7 @@
  {"dir":"library/g12","files":[
   {"file":
    "banking-and-credit.md",
-   "hash":"3cec471486",
+   "hash":"22ca92898f",
    "tags":[
    "client","accounts","card","credit","media","banking","platforms",
    "cash"
@@ -975,7 +975,7 @@
   ]},
   {"file":
    "cash-model.md",
-   "hash":"016240eac2",
+   "hash":"57be1a1e78",
    "tags":[
    "week","cash","date","month","payroll","receipts","agency","payment"
   ],"sections":[
@@ -1003,7 +1003,7 @@
   ]},
   {"file":
    "client-profitability.md",
-   "hash":"0b393de169",
+   "hash":"3a46aa467f",
    "tags":[
    "cost","revenue","client","shared","direct","margin","share","work"
   ],"sections":[
@@ -1030,7 +1030,7 @@
   ]},
   {"file":
    "g12-example-cash.md",
-   "hash":"b0c429cfdb",
+   "hash":"3bcfed6a3a",
    "tags":[
    "weeks","plan","cash","floor","json","late","bank","breach"
   ],"sections":[
@@ -1062,7 +1062,7 @@
   ]},
   {"file":
    "valuation-and-exit.md",
-   "hash":"442ce8c9f1",
+   "hash":"4169162124",
    "tags":[
    "buyer","agency","contract","price","profit","risk","client","fits"
   ],"sections":[
@@ -1133,7 +1133,7 @@
   ]},
   {"file":
    "l5-example-scenarios.md",
-   "hash":"ce2bf11140",
+   "hash":"95458dc7d7",
    "tags":[
    "month","cost","model","clients","percent","fixed","floor","never"
   ],"sections":[
@@ -1185,7 +1185,7 @@
   ]},
   {"file":
    "strategy-test.md",
-   "hash":"b4c9a88236",
+   "hash":"1f3b3dcc63",
    "tags":[
    "partner","policy","clients","diagnosis","strategy","actions","build",
    "file"
@@ -1287,7 +1287,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-package-pricing.md",
-   "hash":"4de3634e5c",
+   "hash":"6260c15b99",
    "tags":[
    "price","sheet","costing","package","done","check","client","pricing"
   ],"sections":[
@@ -1348,7 +1348,7 @@
   ]},
   {"file":
    "escalation-handling.md",
-   "hash":"459269035b",
+   "hash":"7a017a9a62",
    "tags":[
    "client","hours","rule","account","same","client's","post","done"
   ],"sections":[
@@ -1491,7 +1491,7 @@
   ]},
   {"file":
    "positioning-and-catalogue.md",
-   "hash":"4342e361c9",
+   "hash":"e8ae26be18",
    "tags":[
    "client","catalogue","service","positioning","sector","done","margin",
    "item"
@@ -1508,7 +1508,7 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"315afe7ce8",
+   "hash":"a2e19a9812",
    "tags":[
    "price","sheet","package","costing","periods","fixed","owner's",
    "prices"
@@ -1563,7 +1563,7 @@
   ]},
   {"file":
    "rooms-and-representation.md",
-   "hash":"83e8d24ae4",
+   "hash":"81735a15b8",
    "tags":[
    "price","account","agent","manager","room","award","clients",
    "decision"
@@ -1596,7 +1596,7 @@
   ]},
   {"file":
    "tender-response.md",
-   "hash":"0e14aa6114",
+   "hash":"e002128562",
    "tags":[
    "price","scoring","done","work","paid","terms","media","procurement"
   ],"sections":[
@@ -1639,7 +1639,7 @@
   ]},
   {"file":
    "proposal.md",
-   "hash":"ba80480e69",
+   "hash":"99a00bfce6",
    "tags":[
    "client","date","yyyy-mm-dd","never","work","costing","days","price"
   ],"sections":[

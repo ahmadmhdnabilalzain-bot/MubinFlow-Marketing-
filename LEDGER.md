@@ -7612,3 +7612,111 @@ The owner's words are in
   quality of the idea and the craft comes first and is measured
   against the best (leaders and a fresh model), and compliance rules
   check the work after it is made instead of shaping it.
+- **4qp** (2026-12-20) Owner: "audit the whole workflow ... This is a
+  fully automated company that there won't be any human interface in
+  terms of the operation or anything ... If there's anything that
+  doesn't make sense, or you can upgrade to make the customer
+  experience ... smoother and better, do it. I'm giving you green
+  light." Then: "Yea client interaction is definitely needed. But i
+  mean there is no human from the app side." Rule: no step of an
+  order waits on a person from our side (operator, owner, lead,
+  managing director): every such step is done by an agent or by the
+  code, with a fallback when it fails. The client still sees, answers,
+  picks, approves and pays; those steps stay the client's, with
+  reminders. Money, public-brand and outreach terms the owner sets
+  (prices, included rounds, deposits) are data the flow reads, not a
+  person it waits for.
+- **4qq** (2026-12-20) Owner: "Yeah, the prices, I didn't set them up
+  because I didn't know the actual cost till now, so I couldn't set
+  the pricing. So don't worry about the pricing and anything related
+  to payment now." Rule: pricing and payment are parked: no work on
+  prices, payment, deposits, receipts, change-order pricing or
+  billing until the owner reopens them; the flow must not block on
+  them meanwhile.
+- **4qr** (2026-12-20) Owner: "Yeah, 2 rounds of revisions. That's
+  the maximum that we can do." Rule: every client order includes two
+  revision rounds and no more; the client is told this up front, the
+  flow counts the rounds, and a third request is not taken as a
+  revision round.
+- **4qs** (2026-12-20) Owner: "No, there isn't a deposit. They pay
+  the full amount in advance, which I'm gonna set later once I know
+  the actual costing." Rule: no deposit; the client pays the full
+  price before work starts; the amount is set later by the owner
+  (payment work stays parked under 4qq).
+- **4qt** (2026-12-20) Owner: "No, we don't host. In case someone
+  doesn't have a host ... We give them a zip file for the website and
+  everything. And we tell them this is the website. Once you get a
+  host, we will help you in the link up. But from our end, we will
+  deliver, because maybe they will not buy a host for some time ...
+  So we keep a notification in our system later on, because our
+  system should have sort of a CRM inside. So it knows every client,
+  his history, everything should be registered in there." Rule: we
+  never host client sites. A client with no host gets the finished
+  site as a zip with plain EN/AR instructions, and the order is
+  delivered and closed on our side; when they get a host, we help
+  connect it. Our system keeps its own client record (CRM): every
+  client, every order, its history and every message, with follow-up
+  reminders (e.g. "no host yet") raised from it automatically.
+- **4qu** (2026-12-20) Owner: "In parallel. Start building the app.
+  It will be hosted on the same website "mubinflow.ae" so when
+  someones presses "start" for mubinflow - marketing, the app should
+  launch. Later also I will build a mobile map based on it." Rule:
+  the client app for MubinFlow Marketing is built now, served under
+  mubinflow.ae (it must feel like the same website); the Start button
+  for MubinFlow Marketing on the site opens it; every screen's data
+  comes through one API so a mobile app can be built on it later.
+- **4qv** (2026-12-20) Owner: "You can use the knowledge we have and
+  tools in the repo. I am expecting to see an astonishing Result in
+  the visuals and user experience. It has to feel like a big company
+  made it such as "anthropic" or any similar international company.
+  The standards should very high." Rule: the client app's visuals and
+  experience are held to the level of leading international product
+  companies (Anthropic and peers): every screen is judged against
+  their real product screens with the repo's own design packs and
+  judges before it is shown, and the owner sees the screens before
+  anything goes live.
+- **4qw** (2026-12-20) Owner: "Emails for otp. Phones for database
+  only". Rule: clients sign in with a one-time code by email only; no
+  SMS or WhatsApp codes. The client's phone number is collected and
+  kept in our client record only, never used to sign in.
+- **4qx** (2026-12-20) Owner: "There is no mark paid. If stripe
+  payment is done, it should be automatic. No one can mark something
+  paid, this is an automated function linked to stripe". Rule: an
+  order becomes paid only when Stripe confirms the payment, by the
+  verified Stripe event, automatically; no screen, action or command
+  lets anyone mark an order paid. (Prices themselves stay parked,
+  4qq.)
+- **4qy** (2026-12-20) Owner: "Change orders as well is not
+  applicable, prices will be set and no manual adjustments". Rule:
+  there are no change orders and no manual price setting or
+  adjustment anywhere: every price comes from the set price list
+  (when the owner sets it, 4qq); no screen, action or command lets
+  anyone set or change a price on an order.
+- **4qz** (2026-12-20) Owner: "Live checks are automated as well. It
+  should require human intervention" (read, from "automated as well"
+  and 4qp, as "should not require"). Rule: the check that a client's
+  site is live runs automatically (fetch the domain, match the
+  delivered build, record the result as the system); no person
+  confirms it and the live-check screen goes.
+- **4ra** (2026-12-20) Owner: "For the read only, thats a dashboard
+  that i can open and check the status of the app in all its aspects
+  and generate reports accordingly in all types needed." Rule: the
+  owner has a private, read-only dashboard (owner sign-in only, never
+  shown to clients) showing the state of the whole business and app:
+  clients, orders and stages, health, costs, quality, standing and
+  alarms; and it generates reports on any of these in every needed
+  format (on screen, PDF, spreadsheet, CSV), EN and AR. Nothing in it
+  lets anyone change an order.
+- **4rb** (2026-12-20) Owner: "the vision should be always really big
+  and ambition. every client would like to have the best thing. we
+  can treat small business like they are weak and doesnt deserve a
+  professional top notch quality" (read as "can't"). Rule: every
+  order's vision is written big and ambitious, whatever the client's
+  size; no read, brief, concept or copy frames a client as small,
+  modest or limited, or lowers the bar for it. Every client gets the
+  same top-tier standard; size changes scope, never quality.
+- **4rc** (2026-12-20) Owner: "i think you should open sub sessions
+  instead of more tasks here". Rule: new units of work go to full
+  sub-sessions on their own machines (Sonnet), each on its own branch,
+  not to in-session workers on the lead's machine; the lead's machine
+  keeps integration and review only.

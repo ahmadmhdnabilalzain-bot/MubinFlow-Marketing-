@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"8f245a0958",
+   "hash":"66bb414c1a",
    "tags":[
-   "frameworks","read","playbooks","examples","copy","arabic","claims",
+   "frameworks","playbooks","read","examples","copy","arabic","claims",
    "checks"
   ],"sections":[
    [16,1,"Copywriter"],
@@ -1698,7 +1698,7 @@
   ]},
   {"file":
    "offer-and-price-framing.md",
-   "hash":"bfab2cbdbe",
+   "hash":"b435ada355",
    "tags":[
    "price","buyer","rules","anchoring","frame","starting","trap","bundle"
   ],"sections":[
@@ -2231,6 +2231,29 @@
    [170,2,"Output"],
    [175,2,"Failure modes"],
    [183,2,"Effort"]
+  ]},
+  {"file":
+   "first-screen-company-site.md",
+   "hash":"a77e3bd6ba",
+   "tags":[
+   "products","headline","company","live","name","line","words",
+   "business"
+  ],"sections":[
+   [1,1,"Playbook: first-screen copy for a company site"],
+   [7,2,"Trigger"],
+   [16,2,"Why this playbook exists"],
+   [26,2,"How category leaders write the first screen"],
+   [58,2,"The five lines"],
+   [86,2,"Steps"],
+   [107,2,"Rewrites"],
+   [114,3,"The five failed headlines"],
+   [147,3,"Seven more"],
+   [178,2,"Anti-patterns"],
+   [197,2,"Decision points"],
+   [209,2,"Quality gate"],
+   [219,2,"Output"],
+   [226,2,"Failure modes"],
+   [235,2,"Effort"]
   ]},
   {"file":
    "founder-led-scripts.md",

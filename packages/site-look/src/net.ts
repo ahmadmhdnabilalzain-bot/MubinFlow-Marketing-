@@ -2,6 +2,7 @@
 // it goes, nothing but a read goes out, and the weight, the count and
 // the console's errors are kept. A page that tries to leave the
 // client's own site ends the look, and then nothing more is sent.
+import { NAME_SHIM } from "./name-shim.mjs";
 import type {
   BrowserContext, CDPSession, Page,
 } from "playwright-core";
@@ -29,7 +30,7 @@ export type Net = {
  * script: a submit is stopped in the page, and a send is refused on
  * the wire as well. `__name` is a helper some transpilers add to the
  * functions that are run in the page; the page has none, so it is set. */
-const NO_SUBMIT = `window.__name = window.__name || ((f) => f);
+const NO_SUBMIT = `${NAME_SHIM}
 document.addEventListener("submit", (e) =>
   e.preventDefault(), true);
 HTMLFormElement.prototype.submit = () => undefined;

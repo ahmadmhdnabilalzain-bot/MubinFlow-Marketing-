@@ -132,6 +132,7 @@ For any site or page, in this order:
   [checklist](checklists/premium-brand-site.md);
   [studied sites](frameworks/studied-sites.md): ten patterns.
 - [Style materials](frameworks/style-materials.md): type, colour, motion.
+- [Leader hero](playbooks/first-screen-category-leader.md): a software hero.
 - [Hero first](playbooks/hero-first.md): the first screen;
   [eight widths](playbooks/eight-widths.md): a built page, before filtering.
 - [Tracking build](../measurement/playbooks/gtm-ga4-build.md): data layer, GTM.

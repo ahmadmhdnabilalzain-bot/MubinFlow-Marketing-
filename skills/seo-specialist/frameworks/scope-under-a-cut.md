@@ -2,8 +2,8 @@
 
 Verified: 2026-12-14.
 
-Use when: the budget or retainer falls ("half the budget", "cut the
-retainer", "same results for less"). Not for: pricing a new scope;
+Use when: the budget or package falls ("half the budget", "cut the
+package", "same results for less"). Not for: pricing a new scope;
 price is the owner's fixed price in AED.
 
 ## Why a floor
@@ -48,7 +48,7 @@ the checkpoint, the restore triggers, and who it was sent to.
 
 ## Worked case (fictional)
 
-A dental-supply shop's retainer is halved. Floor: monitoring and
+A dental-supply shop's package is halved. Floor: monitoring and
 reporting take 40 per cent of the old hours, and the blocker minimum
 another 15, so the floor is 55 per cent, above the new 50. Cut new
 pages and outreach (loses perhaps a few new rankings a quarter), keep
@@ -70,7 +70,7 @@ Count each from the log of the last 3 months, not from memory.
   quarterly average, then add a 20 per cent reserve for a new fault.
 - Reporting: one monthly note and one quarterly review.
 
-A floor stated as a share of the old retainer (for example 55 per
+A floor stated as a share of the old package (for example 55 per
 cent) must be backed by the hour counts [judgment].
 
 ## Settings that fix the timing

@@ -11,6 +11,7 @@ import {
   MARKETING_METER_ACTOR, marketingAuditNow, marketingDoor, marketingNow,
   marketingTellOperator,
 } from "./common";
+import { marketingSizeCheck } from "./meter-size";
 import {
   MarketingAttemptIn, MarketingSettleIn, MarketingStartIn,
 } from "./input";
@@ -94,6 +95,8 @@ export async function marketingStartStep(
     callEstimate: i.job.estimate, releaseId: i.releaseId };
   let made: { job: object; attemptNumber: number } | null = null;
   const tx = await p.store.transaction(i.client, async (ops) => {
+    const sized = await marketingSizeCheck(ops, i);
+    if (!sized.ok) return sized;
     const r = await check(ops, settings, ask);
     if (!r.ok) return r;
     const job = { ...i.job, client: i.client, piece: i.piece,

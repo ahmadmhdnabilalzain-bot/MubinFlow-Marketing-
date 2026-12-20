@@ -26,7 +26,8 @@ client has already been told.
    any send. Done when no further damage can occur and the action is logged.
 3. **Apply the escalation rule.** Escalate to the Managing Director the same
    working day when: a client mentions leaving, cancelling or a lawyer; impact
-   exceeds AED 5,000 or 10 percent of a monthly fee [judgment]; a legal, medical
+   exceeds AED 5,000 or 10 percent of a package price [judgment]; a
+   legal, medical
    or regulatory claim is involved; a mistake reached the public; a client is
    more than 60 days overdue; or two roles disagree after one conversation. Done
    when the note is sent and acknowledged.
@@ -184,7 +185,7 @@ the client, the agency and the review.
 ## Liability cap and remedies
 
 A contract may cap the agency's liability (for example, one month's
-retainer). You do not read it as law: you note its words and the
+package). You do not read it as law: you note its words and the
 figure in the note, say that no lawyer has read it for this event, and
 leave remedy decisions to the Managing Director and counsel. Never
 offer, accept or hint at paying a sum, a credit or a discount in the

@@ -1,6 +1,7 @@
 // A page too heavy for one full-page picture is taken a screen at a
 // time, scrolling down, and the screens are joined in a blank page of
 // the same browser. Nothing is sent: the pieces are data in the page.
+import { NAME_SHIM } from "../../site-look/src/name-shim.mjs";
 import type { Browser, Page } from "playwright-core";
 
 export type Piece = { png: Buffer; at: number };
@@ -25,7 +26,7 @@ export async function joinPieces(browser: Browser, w: number, h: number,
   const ctx = await browser.newContext();
   try {
     const page = await ctx.newPage();
-    await page.addInitScript("window.__name = (f) => f;");
+    await page.addInitScript(NAME_SHIM);
     await page.goto("about:blank");
     const b = await page.evaluate(join, { w, h, parts: pieces.map((p) => ({
       b: p.png.toString("base64"), at: p.at })) });

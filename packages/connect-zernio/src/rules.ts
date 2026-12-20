@@ -1,0 +1,102 @@
+// Zernio's connect service (LEDGER 4gn, 4go): the first choice for
+// connecting a client's accounts; the agency's own Meta app is the
+// fallback, started in parallel. Pure and self-contained: it builds
+// the requests and reads the answers; `client.ts` sends them. The
+// default is posting rights only (LEDGER 4gq). Pack: skills/zernio.
+
+export const ZERNIO_API = "https://api.zernio.com/v2";
+export const ZERNIO_AREAS =
+  ["posting", "analytics", "comments", "messaging", "ads"] as const;
+export type ZernioArea = (typeof ZERNIO_AREAS)[number];
+/** What the scheduling service asks for, and nothing more. */
+export const POSTING_ONLY: readonly ZernioArea[] = ["posting"];
+/** Platforms whose consent screen `scopes` cannot reduce. */
+export const SCOPE_REFUSING =
+  ["bluesky", "telegram", "discord", "snapchat", "whatsapp"] as const;
+
+export type Req = { method: "GET" | "POST"; url: string;
+  headers: Record<string, string>; body?: string };
+
+export type ConnectIn = { platform: string; profileId: string;
+  redirectUrl: string; areas?: readonly ZernioArea[];
+  welcome?: boolean; handoff?: boolean; headless?: boolean };
+
+const ABSOLUTE = /^(https?:\/\/[^\s/]+|[a-z][a-z0-9+.-]*:\/\/)/i;
+
+/** Why a connect call is not allowed, or null. */
+export function connectFault(i: ConnectIn): string | null {
+  if (!i.platform || !i.profileId) return "platform and profileId";
+  if (!ABSOLUTE.test(i.redirectUrl)) return "redirect_url not absolute";
+  const areas = i.areas ?? POSTING_ONLY;
+  if (areas.length === 0) return "no area asked";
+  for (const a of areas) {
+    if (!ZERNIO_AREAS.includes(a)) return `unknown area ${a}`;
+  }
+  if (i.handoff && (i.welcome === false || i.headless)) {
+    return "handoff always shows the welcome screen";
+  }
+  return null;
+}
+
+/** The connect call (`GET /connect/{platform}`), scopes always set so
+ * the consent screen never asks for ad rights unprompted. */
+export function connectRequest(key: string, i: ConnectIn): Req {
+  const bad = connectFault(i);
+  if (bad) throw new Error(`connect refused: ${bad}`);
+  const q = new URLSearchParams({ profileId: i.profileId,
+    redirect_url: i.redirectUrl });
+  const refuses = (SCOPE_REFUSING as readonly string[])
+    .includes(i.platform.toLowerCase());
+  if (!refuses) q.set("scopes", (i.areas ?? POSTING_ONLY).join(","));
+  q.set("welcome", String(i.welcome ?? true));
+  if (i.handoff) q.set("handoff", "true");
+  if (i.headless) q.set("headless", "true");
+  return { method: "GET", headers: auth(key),
+    url: `${ZERNIO_API}/connect/${encodeURIComponent(i.platform)}?${q}` };
+}
+
+export const auth = (key: string): Record<string, string> =>
+  ({ authorization: `Bearer ${key}`, accept: "application/json" });
+
+export type PostIn = { content: string; idempotencyKey: string;
+  platforms: { platform: string; accountId: string;
+    customContent?: string }[];
+  scheduledFor?: string; publishNow?: boolean; isDraft?: boolean;
+  queuedFromProfile?: string };
+
+/** Why a post is not allowed, or null. A post with no schedule field
+ * would sit as a draft and never post: the quiet failure. */
+export function postFault(i: PostIn): string | null {
+  if (!i.idempotencyKey) return "no idempotency key";
+  if (!i.content.trim()) return "no content";
+  if (i.platforms.length === 0) return "no target";
+  const when = i.scheduledFor || i.publishNow || i.queuedFromProfile;
+  if (!when && !i.isDraft) return "no schedule: it would stay a draft";
+  if (i.scheduledFor && Number.isNaN(Date.parse(i.scheduledFor))) {
+    return "scheduledFor is not a date";
+  }
+  return null;
+}
+
+export function postRequest(key: string, i: PostIn): Req {
+  const bad = postFault(i);
+  if (bad) throw new Error(`post refused: ${bad}`);
+  const { idempotencyKey, ...body } = i;
+  return { method: "POST", url: `${ZERNIO_API}/posts`,
+    headers: { ...auth(key), "content-type": "application/json",
+      "idempotency-key": idempotencyKey },
+    body: JSON.stringify(body) };
+}
+
+/** 201 and 200 (a replay of the same key) are done; 207 means some
+ * target failed and is never success; the rest follow `retryable`. */
+export function postOutcome(status: number, body: unknown):
+  "posted" | "partial" | "retry" | "refused" {
+  if (status === 201 || status === 200) return "posted";
+  if (status === 207) return "partial";
+  const e = (body as { error?: { retryable?: boolean } })?.error;
+  if (status === 429 || status >= 500 || e?.retryable === true) {
+    return "retry";
+  }
+  return "refused";
+}

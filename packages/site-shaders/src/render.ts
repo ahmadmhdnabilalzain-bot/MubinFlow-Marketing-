@@ -1,5 +1,6 @@
 // Headless render of one frame, for tests and for making the static
 // fallback picture. Needs a Chromium; returns null when none is found.
+import { NAME_SHIM } from "../../site-look/src/name-shim.mjs";
 import { existsSync } from "node:fs";
 import { buildPreset, colourUniform, VERTEX, type PresetName }
   from "./presets";
@@ -82,8 +83,7 @@ export async function renderFrame(name: PresetName,
   try {
     const pre = buildPreset(name, hexes);
     const page = await browser.newPage();
-    // tsx and vitest wrap functions with __name; the page has none
-    await page.addInitScript("window.__name = (f) => f;");
+    await page.addInitScript(NAME_SHIM);
     await page.goto("about:blank");
     const out = await page.evaluate(browserDraw, {
       vert: VERTEX, frag: pre.fragment,

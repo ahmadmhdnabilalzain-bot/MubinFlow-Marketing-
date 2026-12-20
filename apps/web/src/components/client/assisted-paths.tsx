@@ -9,6 +9,7 @@ import {
   keepLogin, sendCode, startAssisted,
 } from "../../app/client/job/[job]/actions";
 import type { JobView } from "../../server/data/mine-job";
+import { operatorUi } from "../../server/flags";
 import { AutoRefresh } from "./auto-refresh";
 import { Button } from "../ui/button";
 import { Field, Input } from "./form";
@@ -17,6 +18,7 @@ export async function AssistedPaths({ v, job }: { v: JobView;
   job: string }) {
   const t = await getTranslations("me.assisted");
   const hidden = <input type="hidden" name="job" value={job} />;
+  const agent = await getTranslations("me.agent");
   const a = v.paths.find((p) => p.id === "assisted");
   const st = v.assisted;
   return <div data-testid="paths" className="mt-4 text-sm">
@@ -38,7 +40,8 @@ export async function AssistedPaths({ v, job }: { v: JobView;
         </Field><Button>{t("codeSend")}</Button></form></> : null}
       {st?.report ? <p data-testid="assisted-report">{st.report.passed
         ? t("done", { n: st.report.recordsAdded })
-        : t("stopped")} {t("changePassword")}</p> : null}
+        : operatorUi() ? t("stopped") : agent("stopped")}{" "}
+        {t("changePassword")}</p> : null}
       {!st || st.state === "stopped" ? <form action={keepLogin}
         data-testid="login-form" className="grid gap-3">{hidden}
         <Field label={t("user")}><Input name="user" dir="ltr" required

@@ -44,7 +44,7 @@ memory. Each piece is made once and published on every active platform in
 its size (ledger 4df); a paid resize is its own costing line.
 
 ## The mix
-A monthly package of N pieces, split by goal [judgment]:
+A package of N pieces for a period, split by goal [judgment]:
 - Known-ness (new brand): 50% pictures, 20% carousels, 20% reels, 10%
   stories.
 - Orders or walk-ins: 40% pictures of the product, 20% offers, 20%

@@ -30,8 +30,11 @@ export {
   reworkStatementProblems as marketingReworkStatementProblems,
   statementsOfRead as marketingStatementsOfRead,
 } from "./council-family";
-export { councilPreflight as marketingCouncilPreflight } from
-  "./council-preflight";
+export {
+  councilPreflight as marketingCouncilPreflight,
+  councilPreflightSplit as marketingCouncilPreflightSplit,
+  type MarketingSplit,
+} from "./council-preflight";
 export { councilRehearsalMembers as marketingCouncilRehearsalMembers }
   from "./council-rehearsal";
 export {

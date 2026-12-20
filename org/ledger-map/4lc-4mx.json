@@ -271,8 +271,7 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/floor-added.test.mjs",
-   "test: 4mh three measured kept sites per missing sector"
+   "tools/floor-added.test.mjs"
   ],
   "fix": "the paid floor gate has not run on the added sites"
  },
@@ -318,8 +317,10 @@
  {
   "id": "4mt",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u12.test.mjs"
+  ],
   "fix": "being built by w-no-reskin"
  },
  {
@@ -343,8 +344,10 @@
  {
   "id": "4mw",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u12.test.mjs"
+  ],
   "fix": "being built by the floor-gate unit"
  },
  {
@@ -552,15 +555,11 @@
  {
   "id": "4nr",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/no-monthly.test.mjs",
+   "tools/period-model-packs.test.mjs",
    "tools/period-model.test.mjs",
-   "packages/contract/tests/marketing-period-model.test.ts",
-   "packages/signup/tests/order-id.test.ts",
-   "packages/engine/tests/marketing/pay-order.test.ts",
-   "lab/w-pay-hold-monthly/part2-run.txt",
-   "lab/claude/w-period-model/live-run.md"
+   "test: 4nr: no pack offers or assumes a monthly plan of ours"
   ],
   "fix": "Pack text outside the sales and costing packs still says month"
  },
@@ -859,11 +858,10 @@
  {
   "id": "4ou",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "tools/motion-notes.test.mjs",
-   "test: 4ou a missing section is refused, whichever it is",
-   "test: 4ou none needs code to confirm it"
+   "tools/motion-notes-stored.test.mjs"
   ],
   "why": "owner: a full breakdown of every video (4ou)"
  },
@@ -889,11 +887,13 @@
  {
   "id": "4ox",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/no-frames-to-claude.test.mjs",
    "tools/video-paths.test.mjs",
-   "tools/motion-notes.test.mjs",
-   "packages/viewer-av/tests/notes.test.ts"
+   "packages/viewer-frames/tests/early-and-still.test.ts",
+   "packages/vision/tests/vision.test.ts",
+   "test: 4ox: no file feeds a model frames unless listed and marked"
   ],
   "why": "owner: no video frames sent to Claude (4ox)"
  },
@@ -1031,12 +1031,12 @@
  {
   "id": "4pk",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/note-overlap-wiring.test.mjs",
    "tools/note-overlap.test.mjs",
-   "test: 4pk a spec written from scratch passes against every note",
-   "test: 4pk a lightly edited copy of a note timeline is refused",
-   "packages/media-gen/tests/copy-guard.test.ts"
+   "packages/motion-html/tests/walkthrough.notes.test.ts",
+   "test: 4pk: every acceptance point calls the overlap check"
   ],
   "why": "owner: video notes guide thinking; specs never copy them"
  },
@@ -1107,11 +1107,11 @@
  {
   "id": "4pu",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/visual-flow-make.test.mjs",
-   "packages/contract/tests/marketing-product-client.test.ts",
-   "packages/arabic-gate/tests/brand-kept.test.ts"
+   "tools/brand-kept-text.test.mjs",
+   "packages/arabic-gate/tests/brand-kept.test.ts",
+   "test: 4pu: a transliteration in a made document is refused"
   ],
   "why": "make and the profile keep a Latin brand; live gate copy check owed"
  },
@@ -1291,5 +1291,123 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: quality first, measured against the best"
+ },
+ {
+  "id": "4qp",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no person from our side in any order step"
+ },
+ {
+  "id": "4qq",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner parked pricing and payment work; nothing to enforce"
+ },
+ {
+  "id": "4qr",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: two revision rounds per order, no more"
+ },
+ {
+  "id": "4qs",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: full payment in advance, no deposit; parked (4qq)"
+ },
+ {
+  "id": "4qt",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-delivery.test.ts 4qt",
+   "tools/no-hosting.test.mjs",
+   "docs/verification/4qt-zip-delivery-run.txt"
+  ],
+  "why": "owner: no hosting; zip delivery; own CRM with follow-ups"
+ },
+ {
+  "id": "4qu",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: client app under mubinflow.ae, API for mobile"
+ },
+ {
+  "id": "4qv",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/standards/app-design.md",
+   "tools/app-judge.test.mjs",
+   "apps/web/tests/app-components.test.tsx"
+  ],
+  "why": "owner: app UX at leading international company level"
+ },
+ {
+  "id": "4qw",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-delivery.test.ts 4qw"
+  ],
+  "why": "owner: email OTP only; phone kept in the client record"
+ },
+ {
+  "id": "4qx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/no-mark-paid.test.ts 4qx"
+  ],
+  "why": "owner: paid only by verified Stripe event; no mark paid"
+ },
+ {
+  "id": "4qy",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/job-change.test.ts 4qy"
+  ],
+  "why": "owner: no change orders, no manual price adjustment"
+ },
+ {
+  "id": "4qz",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: live check automatic, no person"
+ },
+ {
+  "id": "4ra",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: private read-only dashboard with reports"
+ },
+ {
+  "id": "4rb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-4rb.test.mjs",
+   "test: 4rb a read that calls the client a small, simple system is caught",
+   "test: 4rb the real mubinflow.ae business read fails today: no Ambition",
+   "test: 4rb a concept set of process headlines is refused",
+   "test: 4rb the gate is wired into the read and the concept checks"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4rc",
+  "class": "rule",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "conduct of the lead: where work runs; not checkable in code"
  }
 ]

@@ -40,6 +40,7 @@ import { judgeCd, pieceFromCapture, readBrief, readPiece }
 import { sectorNote } from './lib/reference-index.mjs';
 import { misfits, pictureFit } from './lib/picture-fit.mjs';
 import rubric from '../org/cd-rubric.json' with { type: 'json' };
+import { orderAsk } from './lib/order-context.mjs';
 
 const CD_KINDS = Object.keys(rubric.kinds);
 // An effect is asked about its picture in tools/effects-beat.mjs; every
@@ -48,7 +49,7 @@ export const FIT_KINDS = CD_KINDS.filter((k) => k !== 'effect');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
   '--runs', '--capture', '--probe', '--film', '--piece', '--brief',
-  '--lang', '--business', '--sector'];
+  '--lang', '--business', '--sector', '--order'];
 const LOOSE = ['--ours', '--copy'];
 
 function checkRubricArgs(a) {
@@ -144,7 +145,8 @@ export async function main(argv) {
       : {}) });
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
-  const { claudeAsk } = await import('./lib/claude-ask.mjs');
+  const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
+  const claudeAsk = orderAsk(raw, a.order);
   const { buildSystem } = await import('./media-review.mjs');
   const { text: system } = buildSystem('creative-director');
   const c = await import('../packages/contract/src/index.ts');

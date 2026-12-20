@@ -50,7 +50,7 @@ describe("have a domain: connect, with the connect path", () => {
       expect(r.guide).toMatchObject({ ready: true, id: name });
       expect(r.path).toEqual(connectPath(a));
       expect(r.path?.dns).toEqual({ kind: "api", provider: holder });
-      expect(r.path?.clientBuys).toBe(false);
+      expect(r.path?.zip).toBe(false);
     });
   it("without the answer there is no path, only the route", async () => {
     const f = fixture("godaddy");
@@ -60,16 +60,16 @@ describe("have a domain: connect, with the connect path", () => {
   });
 });
 
-describe("buy one: the buy steps, never a purchase by us", () => {
-  it("none yet gives buy with the client-buys path", async () => {
+describe("none yet: the zip, never hosting or a purchase by us", () => {
+  it("4qt: none yet gives the zip path", async () => {
     const w = await world();
     const r = await marketingHostingNext(w.env, C, w.job, client,
       { host: "none-yet", registrar: "", dnsHolder: "unknown" },
       deps("godaddy"));
     if (!r.ok) throw new Error(r.message);
-    expect(r.next.kind).toBe("buy");
-    expect(r.next.path?.clientBuys).toBe(true);
-    expect(r.next.path?.clientSteps.join(" ")).toContain("never buy");
+    expect(r.next.kind).toBe("zip");
+    expect(r.next.path?.zip).toBe(true);
+    expect(r.next.path?.zipSteps.join(" ")).toContain("never host");
   });
 });
 
@@ -107,7 +107,7 @@ describe("every answer reaches a next move", () => {
       { host, registrar: host, domain: host === "none-yet" ? "" : f.domain,
         dnsHolder: "unknown" }, deps("godaddy"));
     if (!r.ok) throw new Error(r.message);
-    expect(r.next.kind).toBe(host === "none-yet" ? "buy" : "connect");
+    expect(r.next.kind).toBe(host === "none-yet" ? "zip" : "connect");
     expect(r.next.path).toEqual(connectPath(answer({ host, registrar:
       host })));
   });

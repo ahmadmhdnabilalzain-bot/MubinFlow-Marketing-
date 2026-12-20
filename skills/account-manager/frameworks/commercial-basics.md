@@ -11,9 +11,9 @@ early.
 
 ## Fee models
 
-- **Retainer**: a monthly fee for a defined scope or pool of hours. Predictable
-  for both sides. Risk: over-servicing. Controls: stated scope, revision cap,
-  monthly hours report.
+- **Package**: a fixed price per period for a defined scope or pool
+  of hours. Predictable for both sides. Risk: over-servicing.
+  Controls: stated scope, revision cap, hours report each period.
 - **Project fee**: a fixed price for a defined output. Risk: scope creep.
   Controls: change control, milestone payments (for example 50 percent at start,
   50 percent at delivery) [judgment].
@@ -21,14 +21,14 @@ early.
   but needs a trusted metric. Agree the baseline, the data source (client's CRM
   wins), the cap, the period and the dispute route before work starts. Never
   accept a fee tied to a metric the agency cannot influence alone without a
-  floor retainer [judgment].
+  floor package [judgment].
 - **Media budget** is separate from the fee. Say whether the client pays the
   platforms directly (preferred: the client owns the ad accounts) or via the
   agency, and who bears currency and tax costs.
 
 ## Payment terms
 
-- Invoice on the schedule in the contract; monthly retainers invoiced in advance
+- Invoice on the schedule in the contract; packages invoiced in advance
   on the first working day [judgment].
 - Terms of 15 to 30 days are typical in the market [judgment]. Longer terms (60
   to 90 days) are common with large and government-linked clients; price them
@@ -121,7 +121,7 @@ overdue (see [Escalation playbook](../playbooks/escalation-talks.md)).
 
 ## Worked mini-example
 
-Tharwa's retainer invoice of AED 12,000 is 8 days late. Day 7 message to Arjun:
+Tharwa's package invoice of AED 12,000 is 8 days late. Day 7 message to Arjun:
 "Could you confirm the payment date for invoice 0412? If the finance team needs
 a PO number or another format, tell me and I will send it today." Arjun replies
 the payment is queued for Thursday; you log the date and set a reminder for

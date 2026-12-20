@@ -25,7 +25,8 @@ writePng(narrow, 300, 844, "#ffffff", []);
 
 const en = () => validSpec("en", files);
 const make = (s: MarketingWalkthroughInput, ar = false) =>
-  marketingWalkthrough(ar ? brandAr : brand, s);
+  marketingWalkthrough(ar ? brandAr : brand, s, undefined,
+    { notes: [], sections: [] });
 const wrect = (p: Plan, screen: string, r: typeof BTN_A, t: number) =>
   toWorld(p.layout, r, scrollAt(p, screen, t));
 

@@ -18,7 +18,7 @@ export default async function Costs() {
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const r = await costsView(seat);
-  if (!r.ok) return <Refusal code={r.code} message={r.message} />;
+  if (!r.ok) return <Refusal code={r.code} message={r.message} internal />;
   const w = await signupWorld();
   const fee = await w.studyFee();
   return <div className="rise">

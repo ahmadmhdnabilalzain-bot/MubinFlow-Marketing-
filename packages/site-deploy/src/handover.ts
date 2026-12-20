@@ -47,14 +47,14 @@ export async function checkRemoval(
   const r = await withHost(o, h, async (a) => ({ probe: await a.probe() }));
   if (r.ok) {
     return ok({ removal: { state: "still-active" } as Removal,
-      tell: ["client", "operator"] });
+      tell: ["client", "triage"] });
   }
   if (r.code === "token-rejected") {
     return ok({ removal: { state: "confirmed" } as Removal, tell: [] });
   }
   if (r.code === "not-connected") {
     return refuse("already-forgotten", "the stored access is already "
-      + "deleted", "operator");
+      + "deleted", "triage");
   }
   return ok({ removal: { state: "unknown", why: r.message } as Removal,
     tell: [] });
@@ -74,5 +74,5 @@ export async function forgetAccess(
 ): Promise<Answer> {
   const r = await o.secrets.forget(h.client, h.ref, o.adapter);
   return r.ok ? ok({}) : refuse("forget-failed", "the stored access could "
-    + "not be deleted; the operator is told", "operator");
+    + "not be deleted; the triage seat is told", "triage");
 }

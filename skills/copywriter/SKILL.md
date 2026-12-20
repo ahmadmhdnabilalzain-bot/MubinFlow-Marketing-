@@ -131,17 +131,18 @@ Playbooks:
   matrix, price with a condition, offers and VAT.
   [Landing pages](playbooks/landing-page-copy.md): page copy, figures,
   number runs, ad promise check.
+- [Company hero](playbooks/first-screen-company-site.md): company-site hero.
 - [SEO article](playbooks/seo-article.md): read when writing from an SEO
   brief. [Email, WhatsApp](playbooks/email-and-whatsapp.md): sequences,
   promises checked against operations.
 - [Video scripts](playbooks/video-and-reel-scripts.md): read for video
   scripts. [Creator scripts](playbooks/creator-scripts.md): creator-led.
-- [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.
+  [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.
   [Long form](playbooks/long-form-and-podcast-scripts.md): long video, podcast.
   [Radio](playbooks/radio-copy.md): :30 and :15 spots, route, flight.
   [Products](playbooks/product-descriptions.md): store copy.
-- [Seasonal copy](playbooks/seasonal-copy.md): Ramadan, Eid, National Day, week.
-- [Names and taglines](playbooks/names-and-taglines.md): naming jobs.
+- [Seasonal copy](playbooks/seasonal-copy.md): Ramadan, Eid, National Day.
+  [Names and taglines](playbooks/names-and-taglines.md): naming jobs.
   [Press](playbooks/press-and-announcements.md): releases, announcements.
 - [Brand platform and film](playbooks/brand-platform-and-launch-film.md):
   read for a campaign platform, boards, a launch film, long copy.
@@ -157,8 +158,7 @@ Playbooks:
 - [Website order](../industry-playbooks/website-order.md): read first on
   a website order. [Copy run](playbooks/website-order-copy-run.md): deck.
 - [Arabic](playbooks/arabic-copy-and-transcreation.md): read for any
-  Arabic, and when short on time.
-  [Edit and check](playbooks/edit-proof-self-check.md): before
+  Arabic. [Edit and check](playbooks/edit-proof-self-check.md): before
   submitting. [Assess a client](playbooks/assess-new-client.md): new one.
 Frameworks:
 - [Opening situation](frameworks/opening-situation.md): read before the

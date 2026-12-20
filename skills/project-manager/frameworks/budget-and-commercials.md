@@ -96,7 +96,7 @@ is asked: (1) identify the contract, (2) identify the performance
 obligations, (3) determine the transaction price, (4) allocate it to
 the obligations, (5) recognise revenue when each is satisfied, at a
 point in time or over time, using a measure of progress for
-over-time obligations [S25]. For an agency, a retainer is usually
+over-time obligations [S25]. For an agency, a package is usually
 over time; a one-off build or a report
 may be at a point in time. The accountant decides which. You provide:
 the deliverables list with acceptance dates, percentage complete by

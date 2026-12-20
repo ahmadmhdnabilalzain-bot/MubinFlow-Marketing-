@@ -29,7 +29,7 @@ signed off by the Managing Director.
 5. Read quality: error log counts by cause, rework by stage, sign-off
    declines. Done when the top two causes are named.
 6. Read cost: model, tool and freelancer spend per client against the
-   retainer. Done when each client has a margin line, or the gap in
+   package. Done when each client has a margin line, or the gap in
    data is named. Add realisation, the hours-sold ratio, service-level
    attainment and the forecast score (see
    [agency financials](../frameworks/agency-financials.md) and

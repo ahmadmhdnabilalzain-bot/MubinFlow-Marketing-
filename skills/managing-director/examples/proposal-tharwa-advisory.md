@@ -77,15 +77,15 @@ Decision at the review point: go or stop on the LinkedIn search test,
 on cost per qualified lead against the AED 900 ceiling.
 
 ## Fees and billing
-Fee model: hybrid (retainer plus bonus).
-Fees: set-up AED 12,000; retainer AED 18,500 a month; no VAT is
+Fee model: hybrid (package plus bonus).
+Fees: set-up AED 12,000; package AED 18,500 per period; no VAT is
 charged, so there is no VAT line.
 Deposit: the AED 12,000 set-up fee, invoiced on signature.
 Billing date: first working day of each month in advance; payable in 30
 days by bank transfer.
 Media: AED 12,000 a month, paid by the client direct to LinkedIn.
 Performance element: bonus AED 3,000 in a month with 20 or more
-qualified leads recorded in the client's CRM; cap AED 3,000 a month.
+qualified leads recorded in the client's CRM; cap AED 3,000 per period.
 Price change: only by the owner, paid in advance.
 Valid until: 2026-12-18.
 

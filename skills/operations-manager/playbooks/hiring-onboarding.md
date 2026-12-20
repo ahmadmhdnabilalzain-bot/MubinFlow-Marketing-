@@ -141,7 +141,7 @@ a contract is signed. Re-read the portal each year.
     Managing Director, people side and the person. Never copy IDs into
     a chat or a task tool.
 
-Worked example (a Sahaab-sized agency retainer needs a social
+Worked example (a Sahaab-sized agency package needs a social
 designer). Capacity shows 94 per cent for six weeks and no agent can
 take the repeatable part. Role request: basic salary AED 12,000; a
 leaver after 4.5 years would be owed 21 x 4.5 = 94.5 days at (12,000 /

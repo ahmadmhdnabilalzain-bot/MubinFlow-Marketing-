@@ -1,7 +1,7 @@
 # Example: a renewal with a price rise (Tharwa Advisory)
 
-Invented client, invented figures. Tharwa Advisory pays a retainer of
-AED 18,000 a month, term ending 31 March. Uses [renewal](renewal.md),
+Invented client, invented figures. Tharwa Advisory pays a package of
+AED 18,000 per period, term ending 31 March. Uses [renewal](renewal.md),
 [price rise](price-rise-talk.md) and [QBR](qbr.md).
 
 ## Calendar
@@ -13,7 +13,7 @@ may fall inside; the account manager moves the signature call earlier.
 
 ## The numbers
 
-Since March the retainer produced 41 qualified enquiries a month against
+Since March the package produced 41 qualified enquiries a month against
 a target of 30: 11 above, 36.7% over. The agency's team cost rose, so the
 rate moves from AED 18,000 to AED 19,800: an increase of AED 1,800, which
 is 10%. Annual effect: AED 21,600 on AED 216,000, a yearly total of

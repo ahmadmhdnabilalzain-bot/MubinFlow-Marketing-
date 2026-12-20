@@ -2,6 +2,7 @@
 // brand is kept; with none, the logo job comes first. Each rule fails
 // when it is broken (planted faults are filed in lab/w-brand-source).
 import './lib/open-hold-for-tests.mjs';
+import { receiveEvent } from './payment-event.fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -281,7 +282,7 @@ test('4lu: later verbs leave an existing brand as it was', () => {
   const before = fs.readFileSync(o, 'utf8');
   assert.deepEqual(JSON.parse(before).brand, EXISTING);
   run(['logo', o, file('l5.json', LOGO)]);
-  run(['paid', o]);
+  receiveEvent(o);
   run(['step', o, file('r5.json', { artifact: 'website-concept',
     role: 'creative-director', kind: 'make', orderFileVersion: 1,
     points: [] })]);

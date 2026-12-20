@@ -21,8 +21,9 @@ Invented sheet for one month of paid-search and social management
 - Cloudflare share: 0.50
 - No GPU time, no licence, no film in this mix.
 
-Total USD 31.68; in AED 116.34. The price is the owner's fixed AED 3,000 a month
-for paid ads management (4hq), no VAT, payment in advance; the cost is 4% of it.
+Total USD 31.68; in AED 116.34. The price is the owner's fixed
+AED 3,000 per period for paid ads management (4hq), no VAT, payment
+in advance; the cost is 4% of it.
 The AED 15,000 of media is the clinic's own and is passed through at
 cost, never multiplied.
 
@@ -42,5 +43,5 @@ cost, never multiplied.
 
 ## What this case does not do
 
-No performance fee, no retainer-plus-bonus, no retention offer, no
+No performance fee, no package-plus-bonus, no retention offer, no
 fee review. Hours are a delivery plan only.

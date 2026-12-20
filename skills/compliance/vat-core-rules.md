@@ -47,10 +47,10 @@ from 2027 is in [the e-invoicing file](e-invoicing-agency-invoices.md).
   Art 25]. For an agency: an advance or deposit received, or an
   invoice issued, before the work is done fixes the date at that
   moment, to the extent of the amount [S30600 Art 19].
-- Contracts with periodic payments or consecutive invoices (a retainer):
+- Contracts with periodic payments or consecutive invoices (a package):
   the earliest of the invoice date, the due date on the invoice, the
   receipt of payment, and one year from the date services were
-  provided [S30601 Art 26(1)]. A retainer invoiced on the 1st for the
+  provided [S30601 Art 26(1)]. A package invoiced on the 1st for the
   month ahead is due on the invoice date, not at month end.
 
 ## Place of supply and zero-rating of services to foreign clients

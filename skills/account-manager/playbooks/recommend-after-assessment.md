@@ -32,9 +32,9 @@ The calendar was planned once, for the 24-piece month. You do not
 re-plan. You offer two packages, each per week, a month being four
 weeks, at fixed prices (plain AED, no VAT is charged, LEDGER 4io):
 
-- **Package 1, AED 5,000 a month, 16 pieces**: each week a static
+- **Package 1, AED 5,000 per period, 16 pieces**: each week a static
   post, a carousel, a motion-graphics reel and a cinematic reel.
-- **Package 2, AED 8,000 a month, 24 pieces**: each week a static
+- **Package 2, AED 8,000 per period, 24 pieces**: each week a static
   post, a carousel, two motion-graphics reels and two cinematic
   reels.
 
@@ -145,10 +145,11 @@ receives.
     client's yes (4hr; ad spend apart, 4hn); logo package 1,500
     once: the logo, three business card drafts (the client picks one)
     and the company stamp in blue and black as vector files; printing
-    and making the stamp are not included; website 2,000 once. Ask
-    for the website the hosting choice: the client hosts, or we host
-    on Cloudflare for AED 500 a year (Pro plan quoted apart).
-    WhatsApp and email marketing are not offered now.
+    and making the stamp are not included; website 2,000 once. We
+    never host a site: say that a client with a host has it connected
+    there, and one with none yet gets the site as a zip and we connect
+    it when they have one (4qt). WhatsApp and email marketing are not
+    offered now.
     Say in one line that work making no piece (set up, a claims
     sheet) is priced by the operator's price screen. A client document
     never names a model, a provider or a tool; the product refuses it. A tier

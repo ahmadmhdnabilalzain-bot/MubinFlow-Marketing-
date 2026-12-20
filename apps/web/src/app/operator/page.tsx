@@ -18,7 +18,7 @@ export default async function Clients() {
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const r = await listClients(seat);
-  if (!r.ok) return <Refusal code={r.code} message={r.message} />;
+  if (!r.ok) return <Refusal code={r.code} message={r.message} internal />;
   return <div className="rise">
     <h1 className="text-2xl font-semibold tracking-tight">{t("clients")}</h1>
     <p className="mt-1 text-ink-2">{t("clientsLead")}</p>

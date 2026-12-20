@@ -1,5 +1,6 @@
 // The main colours of a picture, counted in a blank page of the same
 // browser: the picture is drawn small and its pixels are bucketed.
+import { NAME_SHIM } from "../../site-look/src/name-shim.mjs";
 import type { Browser } from "playwright-core";
 
 export type Swatch = { hex: string; share: number };
@@ -43,7 +44,7 @@ export async function mainColours(browser: Browser, png: Buffer):
   const ctx = await browser.newContext();
   try {
     const page = await ctx.newPage();
-    await page.addInitScript("window.__name = (f) => f;");
+    await page.addInitScript(NAME_SHIM);
     await page.goto("about:blank");
     return await page.evaluate(count,
       "data:image/png;base64," + png.toString("base64"));

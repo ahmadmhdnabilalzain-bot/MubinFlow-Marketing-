@@ -4,13 +4,11 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-     "tools/skill-matrix.test.mjs",
-     "tools/landed-blender-mastery.test.mjs",
-     "tools/skill-matrix.test.mjs: 4gt"
+      "tools/skill-matrix.test.mjs 4gt ratchet"
     ],
     "fix": [
-     "No new built row without a dated lab run; 99 built rows still",
-     "have none and the number may only fall."
+      "No new built row without a dated lab run; 99 built rows still",
+      "have none and the number may only fall."
     ]
   },
   {
@@ -39,9 +37,9 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-     "tools/check-external-skills.mjs",
-     "org/external-deny.json",
-     "tools/check-external-skills.test.mjs: 4gw"
+      "tools/check-external-skills.mjs",
+      "org/external-deny.json",
+      "tools/check-external-skills.test.mjs: 4gw"
     ],
     "fix": "check:a fails a pack line naming a session skill"
   },
@@ -50,14 +48,11 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-     "tools/landed-f3.test.mjs",
-     "tools/landed-f1.test.mjs",
-     "tools/landed-blender-mastery.test.mjs",
-     "tools/rules-u03.test.mjs: 4gx"
+      "tools/rules-u03.test.mjs 4gx ratchet"
     ],
     "fix": [
-     "Fit and misfit lines: motion catalogue 17 and Blender 46 files",
-     "still lack them; the numbers may only fall."
+      "Fit and misfit lines: motion catalogue 17 and Blender 46 files",
+      "still lack them; the numbers may only fall."
     ]
   },
   {

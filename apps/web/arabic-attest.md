@@ -25,3 +25,8 @@ Standard wording; nothing tells a client a native speaker read them.
 - `me.plan.yours`, `me.plan.perPackage`; `me.chat.agent`, `me.chat.you`,
   `me.chat.attach`: plain Modern Standard wording, no native reader yet.
 - `me.figures.heroPath`: plain Modern Standard wording.
+
+## Added by the client job page progress work, awaiting the gate
+
+- `me.jobProgress.*` (stages, notes, private link, quality check):
+  plain Modern Standard wording, no native reader yet.

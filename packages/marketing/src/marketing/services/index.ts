@@ -134,6 +134,11 @@ export * from "./floor-live";
 export * from "./floor-live-judge";
 export * from "./job-launch";
 export * from "./job-delivery";
+export * from "./zip-write";
+export * from "./zip-deliver";
+export * from "./zip-delivery-text";
+export * from "./client-followup";
+export * from "./client-record";
 export * from "./step-agents";
 export * from "./job-adjust";
 export * from "./job-change-order";
@@ -199,3 +204,4 @@ export {
   marketingFloorRehearse, type Rehearsal,
 } from "./floor-guide-rehearse";
 export * from "./floor-pair";
+export * from "./library";

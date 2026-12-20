@@ -23,9 +23,13 @@ import {
   PREVIEW, recordOf, supersedePreview, tmpDir,
 } from './preview-flow.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
-import { preflightOne, seatFaults } from './preview-preflight.mjs';
+import { preflightAll, seatFaults } from './preview-preflight.mjs';
+import { captureFaults } from './preview-capture-probe.mjs';
 import { wordmarkFile } from './preview-image.mjs';
 import { costLine, estimate, readPrices } from './preview-cost.mjs';
+import { runPool, sizeOf } from './preview-pool.mjs';
+import { previewFactsOf } from './preview-facts.mjs';
+import { summaryLines, summaryOf, writeSummary } from './preview-summary.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -44,7 +48,8 @@ export function seamsOf(order, opts, deps) {
   // The judge's seat, metered: its context names the order (am-35).
   const floor = deps.floor ?? ((a) => meter(JUDGE, () => gate({
     kind: 'pictures', job: a.job, subject: a.subject, sector: a.sector,
-    round: a.round, ours: a.ours, concept: a.concept, out: a.out })));
+    round: a.round, ours: a.ours, concept: a.concept, out: a.out,
+    context: orderContext(order) })));
   return { model, one: deps.previewOne ?? previewOne,
     d: { ask, image, floor } };
 }
@@ -74,6 +79,7 @@ async function factsOf(w, order, opts, deps, model) {
     docs: path.join(dirOf(deps.file), 'docs'),
     system: buildSystem(WRITER).text, shared: sharedOf(order, text),
     context: orderContext(order), suite: suiteRecordOf(order),
+    pf: previewFactsOf(order, suiteRecordOf(order)),
     limits: deps.limits ?? limitsOf(order), tmp: tmpDir(),
     limit: deps.limit ?? limits.LIMITS['nano-banana'].hardChars,
     ...(deps.wordmark ? { wordmark: deps.wordmark }
@@ -87,19 +93,6 @@ async function safely(c, i, d, one) {
       rounds: 1, reasons: [`the call failed: ${String(e.message)
         .slice(0, 300)}`], costUsd: 0 };
   }
-}
-
-/** The free preflight of every concept, printed: "ready" or each reason.
- * Returns how many are ready. */
-function preflight(five, i) {
-  let ready = 0;
-  for (const c of five) {
-    const r = preflightOne(c, i);
-    if (r.reasons.length === 0) ready += 1;
-    console.log(`  ${c.id}: ${r.reasons.length === 0 ? `ready (screens: ${
-      r.screens}, logo: ${r.logo || 'no'})` : r.reasons.join('; ')}`);
-  }
-  return ready;
 }
 
 /** The judge seat's model, as org/runtime.json gives it. */
@@ -139,20 +132,32 @@ export async function makePreview(w, fileName, order, life, deps) {
   const { model, d, one } = seamsOf(order, opts, deps);
   const i = await factsOf(w, order, opts, deps, model);
   if (opts.preflight !== undefined) {
-    const ready = preflight(five, { ...i, imageUsd: costOf(five, i)
-      .image });
+    const ready = await preflightAll(five, { ...i, imageUsd: costOf(five, i)
+      .image }, deps.captureProbe ?? captureFaults);
     return console.log(`PREFLIGHT ${PREVIEW}: ${ready} of ${five.length} `
       + 'ready; no model call, no image call, no judge call');
   }
   const bad = seatFaults(root);
   if (bad.length > 0) return refuse(bad.map((b) => `make-preview: ${b}`));
-  console.log(costLine(costOf(five, i)));
+  const est = costOf(five, i);
+  console.log(costLine(est));
   const started = uae(Date.now());
   const rows = [];
-  try { for (const c of five) rows.push(await safely(c, i, d, one)); } finally {
-    fs.rmSync(i.tmp, { recursive: true, force: true });
-  }
+  // The concepts run side by side (default 5); one ledger holds what
+  // they have spent together, for the order's spend rule.
+  const size = sizeOf(deps.concurrency ?? opts.concurrency);
+  // Even with no spend cap the run stops at three times its estimate.
+  const run = { ...i, ledger: { cost: 0 },
+    hardStopMicros: Math.round(3 * est.base * 1e6) };
+  try {
+    rows.push(...await runPool(five, size, (c) => safely(c, run, d, one),
+      progress));
+  } finally { fs.rmSync(i.tmp, { recursive: true, force: true }); }
   const cost = runCost(rows, i, started);
+  const sum = summaryOf(rows, cost, { estimateUsd: est.base,
+    hardStopUsd: run.hardStopMicros / 1e6 });
+  writeSummary(i.docs, sum);
+  for (const l of summaryLines(sum)) console.log(l);
   const docFile = path.join(i.docs, `${PREVIEW}.json`);
   const doc = { artifact: PREVIEW, body: { fingerprint:
     conceptFingerprint(list(body.landingConcepts)), previews: rows,
@@ -160,6 +165,12 @@ export async function makePreview(w, fileName, order, life, deps) {
   const rec = recordOf(order, rows, docFile, model, started, cost);
   return fileIt(w, fileName, order, life, { rec, doc, docFile, rows, cost },
     deps);
+}
+
+/** One line as each concept finishes, so a long run shows progress. */
+function progress(r, _at, finished, total) {
+  console.log(`  [${finished}/${total}] ${r.concept}: ${r.outcome} `
+    + `(USD ${r.costUsd})`);
 }
 
 /** Files the document and the record through the flow's own gates. */

@@ -160,6 +160,7 @@ function lifecycleRow(stage, a, id) {
   if (a.waivedBy !== undefined) row.waivedBy = a.waivedBy;
   row.release = a.release;
   if (a.releasedBy !== undefined) row.releasedBy = a.releasedBy;
+  if (a.releaseSeat !== undefined) row.releaseSeat = a.releaseSeat;
   row.feeds = list(a.feeds);
   return row;
 }

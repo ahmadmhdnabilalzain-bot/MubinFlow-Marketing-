@@ -6,7 +6,7 @@ Verified: 2026-12-13
 
 When costing a scheduling client, checking its cost against half the
 fixed price (LEDGER 4ho, 4ml), or explaining a Zernio invoice line. The
-agency price is the owner's fixed AED 800 a month; this file gives the
+agency price is the owner's fixed AED 800 per period; this file gives the
 cost only.
 
 ## Map
@@ -61,7 +61,7 @@ Five accounts (Instagram, TikTok, Facebook, LinkedIn, YouTube):
 
 All from the ladder in [S5]; the peg is [judgment]. The client's
 price is not worked out from this cost: scheduling is the owner's fixed
-AED 800 a month (4ho, 4ml).
+AED 800 per period (4ho, 4ml).
 
 ## The cost check
 

@@ -12,7 +12,7 @@ Artifact ids consumed: `work-request`, `proposal` (Scope of work, Exclusions,
 Change control, Fees and billing), `roadmap-90d`, `status-report`,
 `agency-scorecard`, `account-plan`.
 
-The signed proposal and scope of work, the retainer hours or deliverable counts
+The signed proposal and scope of work, the package hours or deliverable counts
 used to date, the `roadmap-90d`, the cost sheet, the Project Manager's effort
 estimate, the account health score.
 

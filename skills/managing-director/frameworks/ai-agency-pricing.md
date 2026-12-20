@@ -20,7 +20,7 @@ the result is in the client's own system.
 - Repeatable, hard to measure (content calendars, community replies):
   counted package plus a quality gate, never a results fee.
 - Not repeatable, measurable (a new channel launch, a CRO test
-  programme): project or retainer with a milestone, then a bonus.
+  programme): project or package with a milestone, then a bonus.
 - Not repeatable, hard to measure (brand strategy, crisis advice):
   senior time, priced on value of the decision, not on hours.
 
@@ -100,7 +100,7 @@ is never the way to a price: the quote is the owner's fixed price.
    (a new sheet at the next renewal). Why: a rise is a new sheet, not a
    wish.
 
-Worked case (fictional): Mirage Fit-out, a retainer. The buyer sends a
+Worked case (fictional): Mirage Fit-out, a package. The buyer sends a
 staff-cost table: a copywriter at AED 380 an hour, a designer at AED 420,
 40 hours a period each, AED 32,000 in all, and asks for a price "a
 little under". The agency sells this category as packages. The sheet for

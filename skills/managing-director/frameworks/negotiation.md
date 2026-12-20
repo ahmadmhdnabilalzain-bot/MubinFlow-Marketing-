@@ -127,7 +127,7 @@ why the near ones do not.
   buyer under time pressure; two clear options beat five.
 
 Worked case: Majlis Al Sama Furniture (fictional) answers a proposal
-of AED 18,500 a month with "we need 25% off or we go to another
+of AED 18,500 per period with "we need 25% off or we go to another
 agency". The managing director asks what would make it an easy yes; the
 answer is the board's approval limit of AED 14,000 a month. The
 costing analyst issues a sheet for the same strategy and posts without

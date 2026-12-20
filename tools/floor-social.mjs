@@ -28,6 +28,7 @@ import { evidenceNow, referencesOf } from './lib/visual-floor.mjs';
 import { splitRefused } from './lib/refused.mjs';
 import { misfits, pictureFit } from './lib/picture-fit.mjs';
 import { judgeCd, readBrief, readPiece } from './lib/cd-judge.mjs';
+import { orderAsk } from './lib/order-context.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -43,7 +44,7 @@ export function parseArgs(argv) {
         to.push(argv[++i]);
       }
     } else if (['--job', '--subject', '--out', '--seed', '--runs',
-      '--business', '--kind', '--lang', '--piece', '--brief']
+      '--business', '--kind', '--lang', '--piece', '--brief', '--order']
       .includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
@@ -108,7 +109,8 @@ export async function main(argv) {
     + `(${r.date}, ${r.reason})`);
   await ensureReferences({ pack: ['creative-director'],
     guidelines: true, evidence: true, pictures: reach });
-  const { claudeAsk } = await import('./lib/claude-ask.mjs');
+  const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
+  const claudeAsk = orderAsk(raw, a.order);
   const seat = seatModel();
   const { withUsage } = await import('./lib/usage.mjs');
   const { buildSystem } = await import('./media-review.mjs');

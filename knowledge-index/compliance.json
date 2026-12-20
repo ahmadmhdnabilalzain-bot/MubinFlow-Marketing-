@@ -314,7 +314,7 @@
   ]},
   {"file":
    "e-invoicing-agency-invoices.md",
-   "hash":"6bf7c686a8",
+   "hash":"15a575e6ec",
    "tags":[
    "invoices","decisions","s150","agency","system","months","notes",
    "dates"
@@ -1259,7 +1259,7 @@
   ]},
   {"file":
    "vat-core-rules.md",
-   "hash":"23852df1fa",
+   "hash":"9ce2e94148",
    "tags":[
    "invoice","s30600","date","item","months","supply","notes","s30601"
   ],"sections":[

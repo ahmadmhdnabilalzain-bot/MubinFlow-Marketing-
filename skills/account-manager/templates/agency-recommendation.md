@@ -88,9 +88,9 @@ by the client: plain words. No result is guaranteed.
     apart; logo package 1,500 once: the logo, three
     business card drafts (the client picks one) and the company stamp
     in blue and black as vector files for a stamp maker; printing and
-    making the stamp are not included; website 2,000 once. Ask the
-    hosting choice: the client hosts, or we host on Cloudflare for
-    AED 500 a year (a site that needs the Pro plan is quoted apart).
+    making the stamp are not included; website 2,000 once. We never
+    host a site: a client with a host has it connected there; one with
+    none yet gets the site as a zip and we connect it later (4qt).
     Email and WhatsApp marketing are not offered now.
   - Other work: work that makes no piece (set up, a claims sheet) is
     priced by the operator's price screen; the sum is not forced to

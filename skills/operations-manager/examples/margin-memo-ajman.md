@@ -57,6 +57,6 @@ this memo depends on a split.
 ## Memo to the Managing Director (summary)
 
 Finding: margin 70.6 per cent, check row zero. Cause: a new line. Effect:
-+14 editor hours, AED 10,500 a month of price. Prevention: the trigger
++14 editor hours, AED 10,500 per period of price. Prevention: the trigger
 above. Dependency: one shooter, fall-back priced. Limit: real value
 31,500, staged order. Not doing: no split, no discount.

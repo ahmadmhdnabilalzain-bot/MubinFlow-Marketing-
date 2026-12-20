@@ -4,6 +4,7 @@ import { cacheGet, cachePut } from "./cache";
 import { extract, type Extracted } from "./extract";
 import { pdfText } from "./pdf";
 import { render } from "./render";
+import { shutOut } from "./deny";
 import { robotsCheck } from "./robots";
 import { judge, Refusal, safeFetch } from "./safe";
 import { DATA_NOTE, type ReadOptions, type ReadResult } from "./types";
@@ -80,6 +81,8 @@ async function viaBrowser(url: string, o: ReadOptions, only: boolean,
 /** Reads one page into clean markdown. */
 export async function read(url: string, o: ReadOptions = {}):
   Promise<ReadResult> {
+  const shut = shutOut(url);
+  if (shut !== null) throw new Refusal(shut);
   const key = `${url}|${o.render ? 1 : 0}|${o.onlyMain ?? true}`;
   const hit = await cacheGet(o.cacheDir, key);
   if (hit !== null) return clip({ ...hit, notes: [...hit.notes,

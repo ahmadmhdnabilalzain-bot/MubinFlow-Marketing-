@@ -3,7 +3,7 @@
 Verified: 2026-12-14
 
 Read when a studio, team or freelancer pool must take on work, price a
-retainer, or say no. Production money (shoots, quotes):
+package, or say no. Production money (shoots, quotes):
 [production-budgets](../../frameworks/production-budgets.md).
 Script: `skills/creative-director/scripts/studio-capacity.mjs` (ran here).
 
@@ -40,7 +40,7 @@ cent is late by design.
 
 - Rule: hourly cost = (salary and costs per year) / sellable hours per
   year; the rate adds margin and a rework allowance.
-- Starting point: price a retainer from forecast hours at the real
+- Starting point: price a package from forecast hours at the real
   rate, with a stated round limit (see
   [handling-client-notes](../../frameworks/handling-client-notes.md)).
 - Depart when: a fixed-price job carries a known unknown; add a

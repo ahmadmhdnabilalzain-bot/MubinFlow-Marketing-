@@ -7,6 +7,8 @@ import {
 } from './make-rules.mjs';
 import { makeTodo, sharedOf } from './make-text.mjs';
 import { producedFaults } from './make-facts.mjs';
+import { carriedFaults } from './read-carry.mjs';
+import { readAmbitionFaults } from './ambition-gate.mjs';
 import { signedBriefVersion } from './read-brief.mjs';
 import {
   MAX_RUNS, dirOf, logEvent, outOfStep, refuse, rel, runStep, specOf, sum,
@@ -30,7 +32,8 @@ function readRun(w, base, deps, fix, last, asked) {
  * council's S1..S5) or the content (the record, the agent's tools). */
 function readFaults(w, base, text) {
   const t = text.trim();
-  return { content: producedFaults(w.m, base.order, t),
+  return { content: [...producedFaults(w.m, base.order, t),
+    ...carriedFaults(base.order, t), ...readAmbitionFaults(t)],
     shape: readShapeProblems(t, w.m.marketingStatementsOfRead(t)) };
 }
 

@@ -17,6 +17,7 @@ import { targetOf } from './lib/preview-prompt.mjs';
 import { previewOne } from './lib/preview-run.mjs';
 import { preflightOne } from './lib/preview-preflight.mjs';
 import { makeImage, wordmarkPng, wordmarkFile } from './lib/preview-image.mjs';
+import { preflightAll } from './lib/preview-preflight.mjs';
 import {
   goPreviewProblems, headlinesOf, lastPrompt, previewLines,
 } from './lib/preview-flow.mjs';
@@ -46,7 +47,7 @@ test('4qj: each compliance or certification word is a fault, before '
     'COMPLIANT'];
   for (const w of words) {
     assert.ok(faults(prompt(`A badge reading ${w} here.`))
-      .some((f) => /4qj/.test(f)), w);
+      .some((f) => /no claim of compliance/.test(f)), w);
   }
 });
 
@@ -108,26 +109,30 @@ async () => {
   assert.ok(row.reasons.length > 0);
 });
 
+// The title is the one org/ledger-map names; it now remakes twice, in
+// plain words (three rounds), as the run's audit asked.
 test('4qf: a judge fail remakes once with the whole verdict, then '
   + 'holds', async () => {
-  const s = seams({ verdicts: [verdict('back'), verdict('held', 2)] });
+  const s = seams({ verdicts: [verdict('back'), verdict('back', 2),
+    verdict('held', 3)] });
   const f = facts({}, { m });
   const row = await previewOne(concept(), f, s.d);
   assert.equal(row.outcome, 'held');
-  assert.equal(row.rounds, 2);
-  assert.equal(s.calls.image, 2);
-  assert.equal(s.calls.floor, 2);
-  assert.match(s.calls.tasks[1], /The judge sent the image back/);
-  assert.match(s.calls.tasks[1], /"criterion":"type"/);
+  assert.equal(row.rounds, 3);
+  assert.equal(s.calls.image, 3);
+  assert.equal(s.calls.floor, 3);
+  assert.match(s.calls.tasks[1], /fell short of the reference list on type/);
+  assert.doesNotMatch(s.calls.tasks[1], /"criterion":"type"/);
   assert.match(row.reasons.join(' '), /fell short .* on type/);
   assert.equal(row.image, undefined, 'a held concept shows no image');
   const dir = path.join(f.docs, 'concept-preview', 'council-1');
   const log = JSON.parse(fs.readFileSync(path.join(dir, 'verdict.json'),
     'utf8'));
-  assert.deepEqual(log.map((x) => x.round), [1, 2]);
+  assert.deepEqual(log.map((x) => x.round), [1, 2, 3]);
   const said = fs.readFileSync(path.join(dir, 'prompt.txt'), 'utf8');
   assert.match(said, /=== round 1, attempt 1 ===/);
   assert.match(said, /=== round 2, attempt 1 ===/);
+  assert.match(said, /=== round 3, attempt 1 ===/);
 });
 
 test('4qf: a fail then a pass is passed after one remake, with the '
@@ -154,7 +159,7 @@ test('4qh: a mismatch the judge marks is a fail with its reason, and '
   const s = seams({ verdicts: [miss, verdict('pass', 2)] });
   const row = await run(s);
   assert.equal(row.outcome, 'passed');
-  assert.match(s.calls.tasks[1], /"point":"hero"/);
+  assert.match(s.calls.tasks[1], /does not match its concept on hero/);
   assert.match(s.calls.judged[0].concept, /Palette: #C9A227 #10151C/);
   assert.match(s.calls.judged[0].concept, /Layout, the header then the hero/);
   const only = seams({ verdicts: [miss] });
@@ -434,4 +439,22 @@ test('am-37: the writer is asked for 90% of the limit, the gate keeps '
   assert.match(over, /the limit is 4000: cut at least \d+ characters/);
   const n = Number(/cut at least (\d+)/.exec(over)[1]);
   assert.equal(prompt('y'.repeat(4100)).length - n, 3600);
+});
+
+test('am-38: the preflight prints the capture path and holds the '
+  + 'concept when the floor capture of a local page fails', async () => {
+  const lines = [];
+  const log = console.log;
+  console.log = (...a) => lines.push(a.join(' '));
+  const i = facts({}, { wordmark: undefined, opts: { 'screens-dir':
+    fs.mkdtempSync(path.join(os.tmpdir(), 'sc-')) } });
+  try {
+    await preflightAll([concept()], i, async () => []);
+    await preflightAll([concept()], i, async () => ['the floor capture '
+      + 'path failed on a local page (am-38): ReferenceError: __name22']);
+  } finally { console.log = log; }
+  assert.ok(lines.includes('  capture path: ok'));
+  assert.ok(lines.some((l) => /capture path: the floor capture path/
+    .test(l)));
+  assert.ok(lines.some((l) => /^ {2}\S+: .*__name22/.test(l)));
 });

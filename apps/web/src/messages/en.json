@@ -6,7 +6,8 @@
     "brandLine": "Your marketing team, working while you run the business.",
     "point1": "Posts, reels and ads made for your business and your city",
     "point2": "You approve every piece before it goes out",
-    "point3": "Plain figures, in English and Arabic"
+    "point3": "Plain figures, in English and Arabic",
+    "account": "Account"
   },
   "signIn": {
     "title": "Sign in",
@@ -43,26 +44,37 @@
   },
   "refusal": {
     "not-signed-in": "Please sign in again.",
-    "not-this-client": "This client is not yours to open.",
-    "wrong-role": "Your role does not allow this.",
-    "not-permitted": "This is not for you to open.",
+    "not-this-client": "That account is not yours to open.",
+    "wrong-role": "Your account cannot do this.",
+    "not-permitted": "That is not open to you.",
     "not-found": "We could not find that.",
-    "other": "This was refused.",
-    "hash-changed": "This changed after you saw it. Please look again.",
+    "other": "That did not go through. Try again, or ask us for help.",
+    "hash-changed": "This changed since you looked. Please look again.",
     "action-closed": "This is already closed.",
-    "not-asked": "This is not asked of you.",
-    "wrong-person": "This is for another person.",
-    "bad-input": "Something is missing or not in the right form.",
-    "card-number-refused": "A card number cannot be entered here.",
-    "newer-version": "A newer version exists. Please look again.",
-    "document-not-ready": "This document is not ready yet.",
+    "not-asked": "We are not waiting on you for this.",
+    "wrong-person": "This is for someone else on your team.",
+    "bad-input": "Something is missing or not right. Please check it.",
+    "invalid-input": "Something is missing or not right. Please check it.",
+    "card-number-refused": "No card number here. Pay on our secure page.",
+    "newer-version": "There is a newer version. Please have another look.",
+    "document-not-ready": "This is not ready yet. We will tell you when it is.",
     "withdrawn": "This was withdrawn.",
     "expired": "This has expired.",
-    "not-in-force": "This is not in force.",
-    "store-failed": "It could not be kept. Please try again.",
-    "audit-failed": "It could not be recorded. Please try again.",
-    "facts-missing": "Something this needs is not there yet.",
-    "rule-refused": "A rule of the service does not allow this."
+    "not-in-force": "This is not active.",
+    "store-failed": "We could not save that. Please try again.",
+    "audit-failed": "We could not save that. Please try again.",
+    "facts-missing": "We need a little more from you first.",
+    "rule-refused": "We cannot do that as asked. Ask us and we will help.",
+    "agent-refused": "We could not take that in. Please say it again, briefly.",
+    "no-chat": "The chat is not open right now. Please try again shortly.",
+    "no-clock": "We cannot do that now. Please try again shortly.",
+    "not-ready": "This is not ready yet.",
+    "upload-refused": "We could not take that file. Please try another.",
+    "not-confirmed": "Please confirm first.",
+    "unpaid": "This order is not paid yet.",
+    "closed": "This is closed.",
+    "exists": "This is already there.",
+    "internal-error": "Something went wrong on our side. Please try again soon."
   },
   "operator": {
     "clients": "Clients",
@@ -150,18 +162,6 @@
       "firstShot": "First shot",
       "changes": "Changes"
     },
-    "job": {
-      "title": "Live check",
-      "domain": "Domain",
-      "pointsAt": "Address the domain points at",
-      "build": "Build folder",
-      "version": "Version of the build",
-      "run": "Check the live site",
-      "result": {
-        "passed": "Passed and filed.",
-        "failed": "Did not pass; filed."
-      }
-    },
     "changeOrders": {
       "title": "Change orders",
       "lead": "Each waits for your price, then the client's payment.",
@@ -188,7 +188,10 @@
       "home": "Home",
       "waiting": "Waiting",
       "figures": "Figures",
-      "setup": "Set-up"
+      "setup": "Set-up",
+      "orders": "Orders",
+      "messages": "Messages",
+      "account": "Account"
     },
     "home": {
       "title": "Your work",
@@ -197,6 +200,8 @@
       "setup": "Set-up steps done",
       "figures": "My figures",
       "questions": "Questions for me",
+      "planFree": "My plan",
+      "ordersFree": "My orders",
       "plan": "My plan and prices",
       "orders": "Orders and invoices",
       "hello": "Welcome, {name}",
@@ -547,10 +552,11 @@
       "agent": "Onboarding agent",
       "you": "You",
       "attach": "Attach photos or files",
-      "confirm": "Yes, this is right: confirm",
-      "confirmWord": "Type Confirmed to confirm the list above",
-      "handOver": "Send to the design team",
-      "done": "Thank you. Your answers are with the design team.",
+      "approve": "Approve the list above",
+      "confirm": "Send",
+      "confirmWord": "Or type yes, or say what to change",
+      "handOver": "Send my answers",
+      "done": "Thank you. Your answers are in, and work has started.",
       "noOrderTitle": "Your website chat opens here"
     },
     "questions": {
@@ -621,6 +627,8 @@
       }
     },
     "orders": {
+      "titleFree": "Your orders",
+      "leadFree": "Your own orders and what each one covers.",
       "title": "Orders and invoices",
       "lead": "Your own orders, what is paid, and the invoice for each.",
       "orders": "Orders",
@@ -747,6 +755,51 @@
         "start": "I have paid: start my change"
       }
     },
+    "jobProgress": {
+      "title": "Where your site is",
+      "done": "done",
+      "expected": "Expected by {date}",
+      "stage": {
+        "paid": "Paid",
+        "designing": "Designing",
+        "building": "Building",
+        "checking": "Checking",
+        "ready": "Ready for you",
+        "live": "Live"
+      },
+      "note": {
+        "paid": "Your order is paid. Thank you.",
+        "designing": "We are planning the pages, words and pictures.",
+        "building": "We are building your site now.",
+        "checking": "We are testing your site on phones and computers.",
+        "ready": "Your site is ready. Look at it, then ask for changes.",
+        "live": "Your site is live."
+      },
+      "staging": {
+        "title": "Your site on a private link",
+        "lead": "Only you can open this copy. It is not your live site.",
+        "open": "Open your site in a new tab",
+        "phone": "Phone",
+        "desktop": "Computer",
+        "english": "English",
+        "arabic": "Arabic",
+        "frame": "Preview of your site",
+        "note": "You may be asked for the review login. Or open the link."
+      },
+      "quality": {
+        "title": "Quality check",
+        "lead": "What we tested before showing you your site.",
+        "check": {
+          "devices": "Looks right on phones, tablets and computers",
+          "arabic": "Arabic and English pages read in the right direction",
+          "forms": "Forms send and reach us",
+          "speed": "Pages load quickly",
+          "links": "Links, phone and WhatsApp buttons work",
+          "mail": "Email records are set up",
+          "access": "Works with a keyboard, zoom and screen readers"
+        }
+      }
+    },
     "help": {
       "open": "Need help?",
       "title": "Help",
@@ -757,6 +810,10 @@
       "sent": "Thank you. We have your message and a person will answer.",
       "assisted": "You can also ask us to connect it: see hosting.",
       "failed": "We could not send that. Please try again."
+    },
+    "agent": {
+      "sent": "Thank you. The help agent will answer you here.",
+      "stopped": "Stopped: the help agent is checking. Login kept 24 hours."
     },
     "assisted": {
       "title": "Three ways to connect your domain",
@@ -783,6 +840,14 @@
       "promise2": "We lock it away for 24 hours at most.",
       "promise3": "We delete it as soon as your site is checked live.",
       "promise4": "We only open the pages for your domain."
+    },
+    "account": {
+      "title": "Your account",
+      "lead": "Your places, language and sign-out.",
+      "places": "More places",
+      "signOut": "Sign out",
+      "language": "Language",
+      "who": "Signed in as {name}"
     }
   },
   "services": {
@@ -903,14 +968,12 @@
       "title": "New clients' orders",
       "lead": "Orders from sign-up, newest period first.",
       "none": "No orders yet.",
-      "markPaid": "Mark paid",
       "state": {
         "awaiting-payment": "Awaiting payment",
         "payment-failed": "Payment failed",
         "paid": "Paid"
       },
       "taxNote": "Passed on at cost: tax treatment to be confirmed.",
-      "by": "Marked paid by the operator",
       "studyFee": "Study fee: {fee} before the study starts.",
       "studyFeeNone": "No study fee: the study starts at sign-up.",
       "margin": {
@@ -1130,7 +1193,6 @@
     "checkoutHostedSession": "Payment page",
     "clientOrders": "Orders and invoices",
     "clientJob": "Your website job",
-    "operatorJob": "Live check of a site",
     "clientPlan": "Your plan",
     "clientConnectId": "Connect",
     "clientFigures": "My figures",
@@ -1139,7 +1201,8 @@
     "clientQuestions": "Questions",
     "clientSetup": "Set-up",
     "operatorFirstShot": "First shot",
-    "operatorChanges": "Orders for change"
+    "operatorChanges": "Orders for change",
+    "clientAccount": "Your account"
   },
   "firstShot": {
     "title": "First shot",
