@@ -1905,5 +1905,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: no game assets, no courses"
+ },
+ {
+  "id": "4tl",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: HorizonX bar, element library, old verdicts void"
  }
 ]
