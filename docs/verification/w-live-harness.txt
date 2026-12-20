@@ -1,0 +1,251 @@
+W-LIVE-HARNESS live proof (4kg), 2026-12-20
+Commands run on branch claude/w-live-harness, hold still standing.
+Dry proof files went to a scratch folder (--out), not docs/verification,
+so no stand-in file sits beside real proof; a live run writes there.
+
+=== node tools/live-run.mjs plan ===
+21 owner-held rows (org/workflow-gaps.json)
+
+WEB-02   website / service chat [model]
+  proves: website journey, service chat: marketingIntakeChat
+  calls: client-onboarding=claude-opus-5-5
+  cost: USD 0.2458 (history)
+  now: refused: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+
+WEB-03   website / brief [model]
+  proves: website journey, brief: marketingChatApply
+  calls: account-manager=claude-opus-5-5
+  cost: USD 0.2458 (history)
+  now: refused: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+
+WEB-08   website / making [model]
+  proves: website journey, making: runBound (pre-make gate 4tr stays closed until the lead lifts it)
+  calls: graphic-designer=claude-opus-5-5
+  cost: USD 0.2458 (history)
+  now: refused: judging is held by the owner (4oj, 4ok): this row needs judging
+
+WEB-09   website / senior approval [model]
+  proves: website journey, approval step: approve() in tools/lib/approval-run.mjs
+  calls: creative-director=claude-opus-5-5
+  cost: USD 0.2458 (history)
+  now: refused: judging is held by the owner (4oj, 4ok): this row needs judging
+
+WEB-17   website / price list set by the owner [owner]
+  proves: nothing to run: the owner sets the price table (4ro)
+  calls: none (no model step)
+  cost: USD 0.0000 (no model call)
+  now: refused: waits for the owner: the owner sets the price table (4ro)
+
+WEB-AR   website / client lines in Arabic [model]
+  proves: the Arabic gate run: org/client-arabic/groups, then gated.json
+  calls: arabic-editor=claude-sonnet-5-5, arabic-second=claude-opus-5-5
+  cost: USD 0.3541 (history)
+  now: refused: judging is held by the owner (4oj, 4ok): this row needs judging
+
+LOGO-09  logo / senior approval [model]
+  proves: logo journey, approval step: approve() in tools/lib/approval-run.mjs
+  calls: creative-director=claude-opus-5-5
+  cost: USD 0.2458 (history)
+  now: refused: judging is held by the owner (4oj, 4ok): this row needs judging
+
+LOGO-AR  logo / client lines in Arabic [model]
+  proves: the Arabic gate run: org/client-arabic/groups, then gated.json
+  calls: arabic-editor=claude-sonnet-5-5, arabic-second=claude-opus-5-5
+  cost: USD 0.3541 (history)
+  now: refused: judging is held by the owner (4oj, 4ok): this row needs judging
+
+SOC-08   social-content / making [model]
+  proves: social journey, making: makeFirstSet
+  calls: copywriter=claude-sonnet-5-5
+  cost: USD 0.1082 (history)
+  now: refused: judging is held by the owner (4oj, 4ok): this row needs judging
+
+SOC-09   social-content / senior approval [model]
+  proves: social-content journey, approval step: approve() in tools/lib/approval-run.mjs
+  calls: creative-director=claude-opus-5-5
+  cost: USD 0.2458 (history)
+  now: refused: judging is held by the owner (4oj, 4ok): this row needs judging
+
+SOC-AR   social-content / client lines in Arabic [model]
+  proves: the Arabic gate run: org/client-arabic/groups, then gated.json
+  calls: arabic-editor=claude-sonnet-5-5, arabic-second=claude-opus-5-5
+  cost: USD 0.3541 (history)
+  now: refused: judging is held by the owner (4oj, 4ok): this row needs judging
+
+SOC-19   social-content / one-click connection of the client's accounts after payment [owner]
+  proves: nothing to run: the builds finish, then the owner allows accounts to be connected (4uo)
+  calls: none (no model step)
+  cost: USD 0.0000 (no model call)
+  now: refused: waits for the owner: the builds finish, then the owner allows accounts to be connected (4uo)
+
+SOC-24   social-content / prices shown last, after the briefing (4uk) [owner]
+  proves: nothing to run: the owner sets the price table (4ro)
+  calls: none (no model step)
+  cost: USD 0.0000 (no model call)
+  now: refused: waits for the owner: the owner sets the price table (4ro)
+
+SEO-09   seo-geo / senior approval [model]
+  proves: seo-geo journey, approval step: approve() in tools/lib/approval-run.mjs
+  calls: performance-lead=claude-sonnet-5-5
+  cost: USD 0.1082 (history)
+  now: refused: judging is held by the owner (4oj, 4ok): this row needs judging
+
+SEO-AR   seo-geo / client lines in Arabic [model]
+  proves: the Arabic gate run: org/client-arabic/groups, then gated.json
+  calls: arabic-editor=claude-sonnet-5-5, arabic-second=claude-opus-5-5
+  cost: USD 0.3541 (history)
+  now: refused: judging is held by the owner (4oj, 4ok): this row needs judging
+
+CAM-09   social-campaigns / senior approval of the plan and creatives [model]
+  proves: social-campaigns journey, approval step: approve() in tools/lib/approval-run.mjs
+  calls: performance-lead=claude-sonnet-5-5
+  cost: USD 0.1082 (history)
+  now: refused: judging is held by the owner (4oj, 4ok): this row needs judging
+
+CAM-AR   social-campaigns / client lines in Arabic (ads) [model]
+  proves: the Arabic gate run: org/client-arabic/groups, then gated.json
+  calls: arabic-editor=claude-sonnet-5-5, arabic-second=claude-opus-5-5
+  cost: USD 0.3541 (history)
+  now: refused: judging is held by the owner (4oj, 4ok): this row needs judging
+
+CAM-25   social-campaigns / packages and prices of the ads service [owner]
+  proves: nothing to run: the owner decides the ads packages and prices (4ro)
+  calls: none (no model step)
+  cost: USD 0.0000 (no model call)
+  now: refused: waits for the owner: the owner decides the ads packages and prices (4ro)
+
+SUP-06   support / an answer written by the model [model]
+  proves: support journey, drafted answer: support-draft
+  calls: account-manager=claude-opus-5-5
+  cost: USD 0.2458 (history)
+  now: refused: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+
+SUP-AR   support / client lines in Arabic [model]
+  proves: the Arabic gate run: org/client-arabic/groups, then gated.json
+  calls: arabic-editor=claude-sonnet-5-5, arabic-second=claude-opus-5-5
+  cost: USD 0.3541 (history)
+  now: refused: judging is held by the owner (4oj, 4ok): this row needs judging
+
+SITE-07  site / contact, terms and privacy pages exist in both languages [owner]
+  proves: nothing to run: the owner signs off brief v7 of the mubinflow.ae site order (4ky, 4lc)
+  calls: none (no model step)
+  cost: USD 0.0000 (no model call)
+  now: refused: waits for the owner: the owner signs off brief v7 of the mubinflow.ae site order (4ky, 4lc)
+
+Total expected: USD 4.1698 (an expectation, not a cap, 4ui)
+
+=== node tools/live-run.mjs run (held: refuses, runs nothing) ===
+refused: the owner's hold stands (4sm); nothing was run
+  WEB-02: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+  WEB-03: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+  WEB-08: judging is held by the owner (4oj, 4ok): this row needs judging
+  WEB-08: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+  WEB-09: judging is held by the owner (4oj, 4ok): this row needs judging
+  WEB-09: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+  WEB-17: waits for the owner: the owner sets the price table (4ro)
+  WEB-AR: judging is held by the owner (4oj, 4ok): this row needs judging
+  LOGO-09: judging is held by the owner (4oj, 4ok): this row needs judging
+  LOGO-09: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+  LOGO-AR: judging is held by the owner (4oj, 4ok): this row needs judging
+  SOC-08: judging is held by the owner (4oj, 4ok): this row needs judging
+  SOC-08: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+  SOC-09: judging is held by the owner (4oj, 4ok): this row needs judging
+  SOC-09: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+  SOC-AR: judging is held by the owner (4oj, 4ok): this row needs judging
+  SOC-19: waits for the owner: the builds finish, then the owner allows accounts to be connected (4uo)
+  SOC-24: waits for the owner: the owner sets the price table (4ro)
+  SEO-09: judging is held by the owner (4oj, 4ok): this row needs judging
+  SEO-09: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+  SEO-AR: judging is held by the owner (4oj, 4ok): this row needs judging
+  CAM-09: judging is held by the owner (4oj, 4ok): this row needs judging
+  CAM-09: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+  CAM-AR: judging is held by the owner (4oj, 4ok): this row needs judging
+  CAM-25: waits for the owner: the owner decides the ads packages and prices (4ro)
+  SUP-06: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+  SUP-AR: judging is held by the owner (4oj, 4ok): this row needs judging
+  SITE-07: waits for the owner: the owner signs off brief v7 of the mubinflow.ae site order (4ky, 4lc)
+exit 2
+
+=== node tools/live-run.mjs run --dry --out <scratch> ===
+dry run: 21 proof file(s)
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-WEB-02.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-WEB-03.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-WEB-08.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-WEB-09.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-WEB-17.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-WEB-AR.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-LOGO-09.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-LOGO-AR.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-SOC-08.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-SOC-09.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-SOC-AR.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-SOC-19.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-SOC-24.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-SEO-09.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-SEO-AR.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-CAM-09.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-CAM-AR.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-CAM-25.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-SUP-06.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-SUP-AR.txt
+/tmp/claude-0/s/851823576984/scratchpad/dry/live-SITE-07.txt
+exit 0
+
+=== proof files filed by the dry run ===
+--- live-WEB-02.txt
+ROW: WEB-02 (website / service chat)
+MODE: dry (stand-in door; no model was called)
+PROOF OF: website journey, service chat: marketingIntakeChat
+HOLD: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+
+CALL: live-web-02-chat role=client-onboarding model=claude-opus-5-5
+  usage line: ok cost=0 basis=reported
+  door: agent=client-onboarding packs=11 delivered=true
+  answer: [stand-in] recorded answer for WEB-02/chat; no model was called.
+--- live-WEB-09.txt
+ROW: WEB-09 (website / senior approval)
+MODE: dry (stand-in door; no model was called)
+PROOF OF: website journey, approval step: approve() in tools/lib/approval-run.mjs
+HOLD: judging is held by the owner (4oj, 4ok): this row needs judging | the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+
+CALL: live-web-09-approve role=creative-director model=claude-opus-5-5
+  usage line: ok cost=0 basis=reported
+  door: agent=creative-director packs=36 delivered=true
+  answer: [stand-in] recorded answer for WEB-09/approve; no model was called.
+--- live-SOC-AR.txt
+ROW: SOC-AR (social-content / client lines in Arabic)
+MODE: dry (stand-in door; no model was called)
+PROOF OF: the Arabic gate run: org/client-arabic/groups, then gated.json
+HOLD: judging is held by the owner (4oj, 4ok): this row needs judging
+
+CALL: live-soc-ar-ar-edit role=arabic-editor model=claude-sonnet-5-5
+  usage line: ok cost=0 basis=reported
+  door: agent=arabic-editor packs=11 delivered=true
+  answer: [stand-in] recorded answer for SOC-AR/ar-edit; no model was called.
+
+CALL: live-soc-ar-ar-second role=arabic-editor model=claude-opus-5-5
+  usage line: ok cost=0 basis=reported
+  door: agent=arabic-editor packs=11 delivered=true
+  answer: [stand-in] recorded answer for SOC-AR/ar-second; no model was called.
+--- live-SUP-06.txt
+ROW: SUP-06 (support / an answer written by the model)
+MODE: dry (stand-in door; no model was called)
+PROOF OF: support journey, drafted answer: support-draft
+HOLD: the owner's 4sm hold stands: judging is lifted only when the lead reports all built and tested and the owner agrees
+
+CALL: live-sup-06-reply role=account-manager model=claude-opus-5-5
+  usage line: ok cost=0 basis=reported
+  door: agent=account-manager packs=13 delivered=true
+  answer: [stand-in] recorded answer for SUP-06/reply; no model was called.
+--- live-WEB-17.txt
+ROW: WEB-17 (website / price list set by the owner)
+MODE: dry (stand-in door; no model was called)
+PROOF OF: nothing to run: the owner sets the price table (4ro)
+HOLD: waits for the owner: the owner sets the price table (4ro)
+WAITS FOR: the owner sets the price table (4ro)
+--- live-SITE-07.txt
+ROW: SITE-07 (site / contact, terms and privacy pages exist in both languages)
+MODE: dry (stand-in door; no model was called)
+PROOF OF: nothing to run: the owner signs off brief v7 of the mubinflow.ae site order (4ky, 4lc)
+HOLD: waits for the owner: the owner signs off brief v7 of the mubinflow.ae site order (4ky, 4lc)
+WAITS FOR: the owner signs off brief v7 of the mubinflow.ae site order (4ky, 4lc)
