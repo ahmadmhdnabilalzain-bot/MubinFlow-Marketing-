@@ -1,9 +1,10 @@
 // The adjustment chat, driven through the job page's own route
-// (LEDGER 4lo, 4ea, 4qy): chat text -> the free round -> a further ask
+// (LEDGER 4lo, 4qr, 4qy): chat text -> two rounds -> a further ask
 // is outside the order: nobody prices it, the client is told it can be
 // added as a new order, and no round opens.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { MARKETING_ROUNDS_TEXT } from "@payroll/contract";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   marketingAdjustmentMade, marketingAdjustmentReviewed,
@@ -94,17 +95,27 @@ describe("the adjustment chat on the job page", () => {
 });
 
 
-describe("a further change is outside the order (4qy)", () => {
-  it("opens no round and answers with the plain line", async () => {
-    script([ASK("make the logo larger", "logo"), YES]);
-    await say("now the logo");
-    expect((await say("yes")).ok).toBe(true);
-    const v = await view();
-    expect(v.rounds).toHaveLength(1);
-    const st = await w.kit.ports.store.get(CLIENT, "adjust-chat", w.job);
-    expect(st.ok && st.record.turns.at(-1)?.text)
-      .toContain(OUTSIDE_ORDER.en);
-  });
+describe("a third change is refused plainly (4qr, 4qy)", () => {
+  it("two rounds are included; the third opens none and is refused",
+    async () => {
+      script([ASK("make the logo larger", "logo"), YES,
+        ASK("make the menu larger", "menu")]);
+      await say("now the logo");
+      expect((await say("yes")).ok).toBe(true);
+      const k = { client: CLIENT, job: w.job, round: 2 };
+      await marketingAdjustmentMade(env(), k, agent, "logo");
+      await marketingAdjustmentReviewed(env(), k, checker, "approved",
+        "logo");
+      expect((await view()).rounds).toHaveLength(2);
+      const r = await say("and the menu too");
+      expect(r.ok).toBe(true);
+      const st = await w.kit.ports.store.get(CLIENT, "adjust-chat", w.job);
+      expect(st.ok && st.record.turns.at(-1)?.text)
+        .toContain(MARKETING_ROUNDS_TEXT.used.en);
+      const v = await view();
+      expect(v.rounds).toHaveLength(2);
+      expect(v.changeOrders).toEqual([]);
+    });
   it("4qy: no screen, action or command sets or adjusts a price on an "
     + "order", async () => {
     for (const act of ["quoteChange", "payChange", "startChange"] as const) {

@@ -9,6 +9,32 @@ import { MarketingId } from "./marketing-id";
 import { MarketingOrderId } from "./marketing-order-id";
 import { MarketingClientId } from "./marketing-product-ids";
 
+/** The rounds of change every order includes, and no more (LEDGER
+ * 4qr). A number, never free text; the flow writes it on the job and
+ * on each round. */
+export const MARKETING_REVISION_ROUNDS = 2 as const;
+
+/** What the client is told about the rounds, in both languages: up
+ * front, on each round and when the rounds are used. */
+export const MARKETING_ROUNDS_TEXT = {
+  included: { en: "Two rounds of changes are included.",
+    ar: "تشمل خدمتك جولتين من التعديلات." },
+  used: { en: "Both included rounds of changes are used, so we cannot "
+    + "take another change round on this order. Thank you for your "
+    + "understanding.",
+  ar: "تم استخدام جولتَي التعديلات المشمولتين، لذلك لا يمكننا قبول "
+    + "جولة تعديل أخرى على هذا الطلب. شكرًا لتفهمك." },
+} as const;
+
+/** The refusal of a third round: the plain line in both languages. */
+export const MARKETING_ROUNDS_USED_MESSAGE =
+  `${MARKETING_ROUNDS_TEXT.used.en} ${MARKETING_ROUNDS_TEXT.used.ar}`;
+
+/** The line that names a round: `Round 1 of 2`. */
+export const marketingRoundLine = (n: number): { en: string; ar: string } =>
+  ({ en: `Round ${n} of ${MARKETING_REVISION_ROUNDS}`,
+    ar: `الجولة ${n} من ${MARKETING_REVISION_ROUNDS}` });
+
 /** A client's number, as people read it: `C-0042`. */
 export const MarketingClientNumber = z.string().regex(/^C-\d{4,}$/);
 /** A job's number: the client's number and the job's: `C-0042-J007`. */
@@ -76,6 +102,9 @@ export const MarketingJob = z.strictObject({
   /** The order this job is, when it is one: a sign-up order or a
    * service order (LEDGER 4lt); payment is by this id. */
   order: MarketingOrderId.optional(),
+  /** The rounds of change the order includes (LEDGER 4qr): written by
+   * the flow when the job opens; absent on jobs opened before it. */
+  revisionRounds: z.literal(MARKETING_REVISION_ROUNDS).optional(),
   openedBy: MarketingJobBy,
   openedAt: Timestamp,
 });

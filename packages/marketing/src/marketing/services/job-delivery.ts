@@ -143,7 +143,7 @@ export async function marketingAdjustmentAsked(env: Env, client: string,
   job: string, by: MarketingJobBy, request: string, allowed?: number,
   paidBy?: string): A<{ round: number }> {
   const no = await marketingAdjustmentRefusal(env.store, client, job,
-    allowed, paidBy !== undefined);
+    allowed);
   if (no) return marketingRefuse(no.code, no.message);
   const asked = await marketingAskAdjustment(env, by,
     { client, jobNumber: job, request,

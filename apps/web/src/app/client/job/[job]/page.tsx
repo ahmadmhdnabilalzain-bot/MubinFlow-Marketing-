@@ -11,6 +11,9 @@ import { JobQuality } from "../../../../components/client/job-quality";
 import { JobStaging } from "../../../../components/client/job-staging";
 import { AssistedPaths } from "../../../../components/client/assisted-paths";
 import { pageTitle } from "../../../../lib/page-title";
+import {
+  MARKETING_ROUNDS_TEXT, marketingRoundLine,
+} from "@payroll/contract";
 import { amount2 } from "../../../../lib/format";
 import {
   adjustSay, approveFinal, askChange, checkConnected, connectCloudflare,
@@ -128,8 +131,10 @@ export default async function JobPage({ params, searchParams }: {
     </Card>
     <Card data-testid="changes">
       <h2 className="text-lg font-semibold">{t("changes.title")}</h2>
+      <p className="text-sm text-ink-2" data-testid="rounds-included">
+        {MARKETING_ROUNDS_TEXT.included[lang]}</p>
       <ul className="text-sm">{v.rounds.map((x) => <li key={x.round}
-        data-testid="round">{t("changes.round", { n: x.round })}: {x.request}
+        data-testid="round">{marketingRoundLine(x.round)[lang]}: {x.request}
         {" "}· {x.done ? t("changes.done") : t("changes.open")}</li>)}</ul>
       <form action={askChange} className="mt-3 grid gap-3">
         {hidden}

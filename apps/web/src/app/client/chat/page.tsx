@@ -1,4 +1,5 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { MARKETING_ROUNDS_TEXT } from "@payroll/contract";
 import { Notice } from "../../../components/client/notice";
 import { Area, Input } from "../../../components/client/form";
 import { Button } from "../../../components/ui/button";
@@ -20,6 +21,7 @@ export default async function Chat({ searchParams }: {
   const seat = await requireClientPerson();
   const q = await searchParams;
   const t = await getTranslations("me.chat");
+  const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const view = await viewChat(seat.client);
   const orders = await (await signupWorld()).book.orders(seat.client);
   const website = orders.filter((o) => o.service === "website").at(-1);
@@ -74,6 +76,8 @@ export default async function Chat({ searchParams }: {
         </Button></form> : null}
       {view.status === "open" && view.ready ? <form action={confirmChat}
         className="grid gap-2">
+        <p className="text-sm text-ink-2" data-testid="rounds-included">
+          {MARKETING_ROUNDS_TEXT.included[lang]}</p>
         <Input name="text" dir="auto" maxLength={40} required
           autoComplete="off" aria-label={t("confirmWord")}
           placeholder={t("confirmWord")} />
