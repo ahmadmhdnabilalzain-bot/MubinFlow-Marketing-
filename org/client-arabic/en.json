@@ -10,8 +10,9 @@
   },
   "zip": {
     "line": [
-      "This is your website. When you get a host, tell us and we ",
-      "will connect it for you."
+      "This is your website. The guide folder shows, step by step, how ",
+      "to put it online with your own domain name and hosting. For any ",
+      "question, contact support."
     ],
     "inside": "What is inside:",
     "index": "index.html and the pages: your website, ready to upload",
@@ -32,8 +33,9 @@
     ],
     "reminder": [
       "It has been {days} days since we delivered your website ",
-      "({name}). Whenever you have a host, tell us and we will help ",
-      "you connect it. There is nothing else to do until then."
+      "({name}). When you have your own domain name and hosting, the ",
+      "guide in your zip shows every step. For any question, contact ",
+      "support. There is nothing else to do until then."
     ]
   },
   "live": {
