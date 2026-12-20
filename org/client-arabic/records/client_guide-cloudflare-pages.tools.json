@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:guide-cloudflare-pages",
  "textHash": [
-  "ee330f03760bbcdf7f0c74e1906463f6bcf96d971229a264c868",
-  "e50139a11463"
+  "52d5235c2fda9231d3752426e644a92f46bc4f0ec89176f63d6e",
+  "d1eaa428377c"
  ],
  "lines": [
   {
@@ -44,7 +44,7 @@
   },
   {
    "id": "client.guide-cloudflare-pages.s2",
-   "ar": "في لوحة تحكم Cloudflare انتقل إلى `Workers & Pages`.",
+   "ar": "في لوحة تحكم Cloudflare انتقل إلى «Workers & Pages».",
    "en": "In the Cloudflare dashboard go to `Workers & Pages`."
   },
   {

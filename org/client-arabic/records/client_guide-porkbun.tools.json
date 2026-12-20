@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:guide-porkbun",
  "textHash": [
-  "a0437986660716c0028c39cc2c8af87f62163f55049628b43871",
-  "81d5626aa065"
+  "c8003d5c2bf8c5b495dc30d427ff42d68bc58d859c5b44c885ad",
+  "a857e177bcfc"
  ],
  "lines": [
   {
@@ -27,7 +27,7 @@
   {
    "id": "client.guide-porkbun.s1",
    "ar": [
-    "سجّل الدخول إلى Porkbun، واختر `ACCOUNT` في الزاوية ",
+    "سجّل الدخول إلى Porkbun، واختر «ACCOUNT» في الزاوية ",
     "العلوية اليمنى ثم اختر «Domain Management»."
    ],
    "en": [
@@ -39,8 +39,8 @@
    "id": "client.guide-porkbun.s2",
    "ar": [
     "ابحث عن اسم نطاقك وافتح القائمة المنسدلة «Details» ",
-    "الخاصة به ثم انقر أيقونة التعديل بجانب `DNS ",
-    "Records`."
+    "الخاصة به ثم انقر أيقونة التعديل بجانب «DNS ",
+    "Records»."
    ],
    "en": [
     "Find your domain name, open its `Details` drop-down ",
@@ -63,9 +63,10 @@
   {
    "id": "client.guide-porkbun.s4",
    "ar": [
-    "في الأعلى أضف سجلًا: النوع `A - Address record`، ",
-    "واترك خانة «Host» فارغة، وأدخل العنوان الذي زوّدتك ",
-    "به جهة الاستضافة في خانة «Answer». ثم انقر «Add»."
+    "في الأعلى أضف سجلًا: اختر في «Type» القيمة «A - ",
+    "Address record»، واترك خانة «Host» فارغة، وأدخل ",
+    "العنوان الذي زوّدتك به جهة الاستضافة في خانة ",
+    "«Answer». ثم انقر «Add»."
    ],
    "en": [
     "At the top, add a record: `Type` is `A - Address ",

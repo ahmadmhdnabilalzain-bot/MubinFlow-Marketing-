@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:logo",
  "textHash": [
-  "9a450614fd4c660770534cd3d661baca43d38da020216e8b8219",
-  "d40e1acfa176"
+  "8a082eeadfa1f5fa1eccc17502083badb3e328dbe492f5054e5b",
+  "871b865fb1af"
  ],
  "lines": [
   {
@@ -107,8 +107,8 @@
    "id": "client.logo.msg.delivery",
    "ar": [
     "حقيبة شعارك جاهزة للتنزيل. تضمّ شعارك وبطاقات العمل ",
-    "وتوقيع البريد وملف الختم ودليلين لمسجّل النطاق ",
-    "والاستضافة."
+    "وتوقيع البريد الإلكتروني وملف الختم وأدلّةً لمسجّل ",
+    "النطاق ومزوّد الاستضافة."
    ],
    "en": [
     "Your logo kit is ready to download. It holds your ",
@@ -119,7 +119,7 @@
   },
   {
    "id": "client.logo.msg.working",
-   "ar": "نعمل الآن على {what}. توقّع وصوله بحلول {by}.",
+   "ar": "نعمل الآن على {what}. توقّع أن يصلك ذلك بحلول {by}.",
    "en": "We are now working on {what}. Expect it by {by}."
   },
   {

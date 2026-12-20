@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:guide-https",
  "textHash": [
-  "a45a96dbcb5a204bd5fcb625fbcbcda4d90dc68b0f95cef60b53",
-  "583bddb345d6"
+  "4bdee478a65758ad6815934bb4cc7c8db5c00bc3da0643900260",
+  "65065a03858c"
  ],
  "lines": [
   {
@@ -93,7 +93,7 @@
   {
    "id": "client.guide-https.s6",
    "ar": [
-    "استضافة cPanel: افتح `SSL/TLS Status` لترى أسماء ",
+    "استضافة cPanel: افتح «SSL/TLS Status» لترى أسماء ",
     "النطاقات المؤمَّنة، وشغّل «AutoSSL» إذا وفّرته جهة ",
     "الاستضافة. وإذا ظهر اسم نطاق بحالة «Unsecured» ",
     "فاطلب المساعدة من جهة الاستضافة."
