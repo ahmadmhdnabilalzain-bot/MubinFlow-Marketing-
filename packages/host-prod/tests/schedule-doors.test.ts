@@ -160,58 +160,109 @@ describe("with live off the order runs and only the send is refused", () => {
     }, 60_000);
 });
 
-describe("the order's machine and its watch (CAM-06, CAM-15, CAM-16)", () => {
-  const paid = { client: "demo-bakery", order: "o9", at: "2026-12-07T09:00:00Z",
-    event: { id: "ev1" } };
-  it("owns only the scheduling service; paid, it writes the record once "
-    + "and tells the client in both languages, waiting if no connector",
+describe("the scheduling starts with the paid content order (4ul)", () => {
+  const paid = { client: "demo-bakery", order: "s1",
+    at: "2026-12-07T09:00:00Z" };
+  it("paid, the record is written once with the content order's id, and "
+    + "the client is told in both languages; waiting if no connector",
   async () => {
-    const { scheduleMachine } = await import(
+    const { openScheduling } = await import(
       "@payroll/marketing-worker-service");
     const { queuedMessages } = await import(
       "../../worker-service/src/client-messages");
     const h = await host(await freshDb());
-    const ran: string[] = [];
-    const m = scheduleMachine(jobsEnv(h, { env: {} } as never, "t"), false,
-      async () => { ran.push("x"); return ["calendar"]; });
-    expect(m.owns("c", "o", "paid-social")).toBe(true);
-    expect(m.owns("c", "o", "logo-identity")).toBe(false);
-    const r = await m.paid(paid);
-    expect(r).toMatchObject({ ok: true });
-    expect(r.message).toMatch(/waits/);
-    await m.paid(paid); // the same payment twice: still one record
+    const e = jobsEnv(h, { env: {} } as never, "t");
+    const rec = await openScheduling(e, paid, false);
+    expect(rec.contentOrder).toBe("s1");
+    await openScheduling(e, paid, false); // the same payment twice
     const recs = pgRecords(h.db, h.time.iso);
-    expect((await recs.list(SCHEDULE_ORDERS)).length).toBe(1);
-    expect(ran).toEqual([]); // not joined: no jobs run
+    expect((await recs.list(SCHEDULE_ORDERS)).map((x) => x.key))
+      .toEqual(["demo-bakery/s1"]);
     const msgs = await queuedMessages(recs, "demo-bakery");
     expect(msgs).toHaveLength(1);
     expect(msgs[0]!.en.length).toBeGreaterThan(20);
     expect(/[؀-ۿ]/.test(msgs[0]!.ar)).toBe(true);
   }, 60_000);
-  it("joined, it runs the clock at once for the plan and the calendar",
+  it("an ads (paid-social) payment does not start any scheduling",
     async () => {
-      const { scheduleMachine } = await import(
-        "@payroll/marketing-worker-service");
+      const { machinesOf } = await import("../src");
       const h = await host(await freshDb());
-      const ran: string[] = [];
-      const m = scheduleMachine(jobsEnv(h, { env: {} } as never, "t"), true,
-        async (c) => { ran.push(c); return ["calendar"]; });
-      expect(await m.paid(paid)).toMatchObject({ ok: true,
-        first: "calendar" });
-      expect(ran).toEqual(["demo-bakery"]);
+      const ms = await machinesOf(h, { env: {} } as never, "t");
+      expect(ms.some((m) => m.owns("c", "o", "paid-social"))).toBe(false);
     }, 60_000);
-  it("the watch sees the order, and its close stops it", async () => {
-    const { scheduleMachine } = await import(
-      "@payroll/marketing-worker-service");
-    const { allOrderWatch } = await import("../src");
-    const h = await host(await freshDb());
-    await scheduleMachine(jobsEnv(h, { env: {} } as never, "t"), false,
-      async () => []).paid(paid);
-    const watch = allOrderWatch(h, { env: {} } as never)!;
-    const f = await watch.facts("demo-bakery");
-    expect(f.some((x) => x.order === "o9")).toBe(true);
-    await watch.close("demo-bakery", "o9", paid.at);
-    const after = await watch.facts("demo-bakery");
-    expect(after.some((x) => x.order === "o9")).toBe(false);
+  it("the order stops when the content order is closed", async () => {
+    const h = await host(await freshDb(), WITH_KEY, ON);
+    const ports = (await registerSchedule(h))!;
+    const rec = pgRecords(h.db, h.time.iso);
+    await rec.put(SCHEDULE_ORDERS, "demo-bakery/s1", { profileId: "p1",
+      platforms: ["instagram"], campaign: false, periodStart: "2026-12-01",
+      periodDays: 30, contentOrder: "s1" });
+    expect((await ports.config("demo-bakery", "s1")).closed).toBeUndefined();
+    await rec.put("social-order", "demo-bakery/s1", { step: "closed",
+      since: "", pieces: [], closed: true });
+    expect((await ports.config("demo-bakery", "s1")).closed).toBe(true);
   }, 60_000);
+});
+
+describe("the content order's files on the host", () => {
+  it("reads <base>/pieces/<client>/<order>/<name>, by name only", async () => {
+    const fs = await import("node:fs");
+    const os = await import("node:os");
+    const path = await import("node:path");
+    const { socialFiles } = await import("../src/schedule-doors");
+    const base = fs.mkdtempSync(path.join(os.tmpdir(), "sf-"));
+    const dir = path.join(base, "pieces", "demo-bakery", "s1");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "a.png"), new Uint8Array([1, 2, 3]));
+    fs.writeFileSync(path.join(base, "secret.png"), new Uint8Array([9]));
+    const f = socialFiles(base);
+    expect(await f.read("demo-bakery", "s1", "a.png")).toEqual(
+      new Uint8Array([1, 2, 3]));
+    expect(await f.read("demo-bakery", "s1", "missing.png")).toBeNull();
+    // planted: a path out of the folder is never read
+    expect(await f.read("demo-bakery", "s1", "../../../secret.png"))
+      .toBeNull();
+    expect(await f.read("..", "s1", "a.png")).toBeNull();
+    expect(await f.read("demo-bakery", "s1/../s1", "a.png")).toBeNull();
+  });
+  it("the host sends a piece whose file is read from that folder",
+    async () => {
+      const fs = await import("node:fs");
+      const os = await import("node:os");
+      const path = await import("node:path");
+      const { fakeZernio } = await import(
+        "@payroll/marketing-connect-zernio");
+      const { runJobs } = await import("@payroll/marketing-worker-service");
+      const { workRound } = await import("@payroll/marketing-queue");
+      const base = fs.mkdtempSync(path.join(os.tmpdir(), "sf2-"));
+      const dir = path.join(base, "pieces", "demo-bakery", "s1");
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, "a.png"), new Uint8Array(32).fill(2));
+      const fake = fakeZernio([{ accountId: "ig1", platform: "instagram",
+        username: "b", profileId: "p1", ads: false }]);
+      const live = { ...ON, vendors: { ...ON.vendors, zernio: {
+        ...ON.vendors.zernio, live: true } } };
+      const h = await host(await freshDb(), WITH_KEY, live);
+      const ports = (await registerSchedule(h, { http: fake.http,
+        maySpend: async () => ({ ok: true }), env: {
+          MARKETING_SOCIAL_DIR: base } }))!;
+      const rec = pgRecords(h.db, h.time.iso);
+      await rec.put(SCHEDULE_ORDERS, "demo-bakery/o1", { profileId: "p1",
+        platforms: ["instagram"], campaign: false, periodStart:
+        "2026-12-01", periodDays: 30, contentOrder: "s1" });
+      await rec.put("social-order", "demo-bakery/s1", { step: "x",
+        since: "", pieces: [{ id: "a", kind: "post", platform:
+          "instagram", day: "", caption: { en: "Fresh", ar: "طازج" },
+        files: ["a.png"], standIn: false, status: "approved",
+        approvedBy: "client", stage: "first", reminded: false,
+        revised: false, shownAt: "2026-12-19T08:00:00Z" }] });
+      const env = jobsEnv(h, { env: {}, schedule: ports } as never, "t");
+      await runJobs(env, "demo-bakery", h.time.iso());
+      await workRound({ db: h.db, now: h.time.ms, id: "w1", slots: 4,
+        handlers: { "social-post": h.queue.handlers["social-post"]! },
+        settings: h.queue.settings });
+      expect(fake.uploads.size).toBe(1);
+      expect([...fake.uploads.values()][0]!.bytes).toBe(32);
+      expect(fake.posts.size).toBe(1);
+    }, 60_000);
 });

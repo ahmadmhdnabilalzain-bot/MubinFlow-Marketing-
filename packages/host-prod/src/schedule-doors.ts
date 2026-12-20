@@ -11,12 +11,30 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { Http } from "@payroll/marketing-connect-zernio";
 import type { Handler } from "@payroll/marketing-queue";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { serviceHost } from "./service-host";
 
 export type ScheduleWiring = { ports: SchedulePorts; handler: Handler }
   | { off: string };
+
+/** The content order's files where its pictures are kept
+ * (`<base>/pieces/<client>/<order>/<name>`, tools/lib/social-order-seams):
+ * read by the file's own name only, never a path, and nothing outside the
+ * order's folder. */
+export function socialFiles(base: string): NonNullable<
+  ScheduleDoors["files"]> {
+  return { read: async (client, order, name) => {
+    const ok = (s: string) => /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(s);
+    if (![client, order, name].every(ok)) return null;
+    try {
+      return new Uint8Array(await readFile(path.join(base, "pieces",
+        client, order, name)));
+    } catch { return null; }
+  } };
+}
 
 /** Whether a client's pieces must be released by a person: unless the
  * client's profile says, outright, that it is not regulated. */
@@ -32,7 +50,9 @@ export type ScheduleSeams = { owner?: string; http?: Http;
   maySpend?: UnitGate;
   /** Where the content order's files are read from; none is built yet
    * on this host, so without it no piece with files is sent. */
-  files?: ScheduleDoors["files"] };
+  files?: ScheduleDoors["files"];
+  /** The environment the pictures' folder is read from. */
+  env?: Record<string, string | undefined> };
 
 /** The order's ports and its queue handler, or why it is off. */
 export async function scheduleWiringOf(h: ProdHost, o: ScheduleSeams = {}):
@@ -45,6 +65,8 @@ export async function scheduleWiringOf(h: ProdHost, o: ScheduleSeams = {}):
   if (!origin) return { off: "app.origin is not set: no return address "
     + "for linking accounts" };
   const records = pgRecords(h.db, h.time.iso);
+  const base = (o.env ?? process.env)["MARKETING_SOCIAL_DIR"];
+  const files = o.files ?? (base ? socialFiles(base) : undefined);
   try {
     const ports = await schedulePorts({ records, now: h.time.iso,
       settings: { agencyAccountIds: z.agencyAccountIds, zernio: {
@@ -54,7 +76,7 @@ export async function scheduleWiringOf(h: ProdHost, o: ScheduleSeams = {}):
       socialFacts: async (c) => ({ regulated: await regulated(h, c) }),
       maySpend: o.maySpend ?? spendGates(h.ports.store, h.time.ms).unit,
       ...(o.http ? { http: o.http } : {}),
-      ...(o.files ? { files: o.files } : {}),
+      ...(files ? { files } : {}),
       enqueue: (u) => h.queue.enqueue({ client: u.client, kind: u.kind,
         ...(u.uniqueKey ? { key: u.uniqueKey } : {}), payload: u.payload,
         ...(u.notBeforeMs ? { notBeforeMs: u.notBeforeMs } : {}) }) });

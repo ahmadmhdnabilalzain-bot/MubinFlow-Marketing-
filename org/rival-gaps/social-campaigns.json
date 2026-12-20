@@ -2,8 +2,9 @@
  "note": [
   "Rival gaps of social-campaigns (LEDGER 4sl, 4sn, 4so,",
   "4sq), studied from org/social-rivals.json (public pages, 4nm) by",
-  "W-J2. Judging is held (4sm): no aspect row is closed. A row is",
-  "'building' when the code exists and is proven on fakes only."
+  "W-J2. Judging is held (4sm). Since 4un the scheduling rows belong",
+  "to the content service and the ads rows to the ads service, which",
+  "has no form yet: the unit field says which. No row is closed."
  ],
  "service": "social-campaigns",
  "rows": [
@@ -175,7 +176,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -374,7 +375,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -558,7 +559,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -756,7 +757,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -951,7 +952,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -1140,7 +1141,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -1321,7 +1322,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -1508,7 +1509,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -1686,7 +1687,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -1867,7 +1868,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -2048,7 +2049,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -2236,7 +2237,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -2411,7 +2412,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -2592,7 +2593,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -2650,7 +2651,7 @@
     "Real platform acceptance is not proven; waits for the",
     "owner."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -2684,7 +2685,7 @@
     "Real platform acceptance is not proven; waits for the",
     "owner."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -2718,7 +2719,7 @@
     "Real platform acceptance is not proven; waits for the",
     "owner."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -2749,7 +2750,7 @@
     "run on fakes."
    ],
    "gap": "The approval screen itself is the content unit's (U7).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -2780,7 +2781,7 @@
     "run on fakes."
    ],
    "gap": "The approval screen itself is the content unit's (U7).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -2808,7 +2809,7 @@
     "run on fakes."
    ],
    "gap": "The approval screen itself is the content unit's (U7).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -2835,7 +2836,7 @@
     "run on fakes."
    ],
    "gap": "The approval screen itself is the content unit's (U7).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -2865,7 +2866,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service (parked, 4un)",
    "status": "building"
   },
   {
@@ -2894,7 +2895,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service (parked, 4un)",
    "status": "building"
   },
   {
@@ -2924,7 +2925,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service (parked, 4un)",
    "status": "building"
   },
   {
@@ -2953,7 +2954,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service (parked, 4un)",
    "status": "building"
   },
   {
@@ -2982,7 +2983,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service (parked, 4un)",
    "status": "building"
   },
   {
@@ -3011,7 +3012,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service (parked, 4un)",
    "status": "building"
   },
   {
@@ -3040,7 +3041,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service (parked, 4un)",
    "status": "building"
   },
   {
@@ -3069,7 +3070,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service (parked, 4un)",
    "status": "building"
   },
   {
@@ -3098,7 +3099,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service (parked, 4un)",
    "status": "building"
   },
   {
@@ -3129,7 +3130,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet. Tracked in the ROI row."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -3160,7 +3161,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet. Tracked in the ROI row."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -3190,7 +3191,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet. Tracked in the ROI row."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -3220,7 +3221,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet. Tracked in the ROI row."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -3250,7 +3251,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet. Tracked in the ROI row."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -3280,7 +3281,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet. Tracked in the ROI row."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -3310,7 +3311,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet. Tracked in the ROI row."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "content service: scheduling (4ul, 4un)",
    "status": "building"
   },
   {
@@ -3334,7 +3335,7 @@
     "sales."
    ],
    "gap": "Needs the conversions package wired to this order.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service (parked, 4un)",
    "status": "open"
   },
   {
@@ -3358,7 +3359,7 @@
     "sales."
    ],
    "gap": "Needs the conversions package wired to this order.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service (parked, 4un)",
    "status": "open"
   },
   {
@@ -3382,7 +3383,7 @@
     "sales."
    ],
    "gap": "Needs the conversions package wired to this order.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service (parked, 4un)",
    "status": "open"
   },
   {
@@ -3406,7 +3407,7 @@
     "read."
    ],
    "gap": "Needs the comments and messages area and a reply seat.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service: replies (4uo)",
    "status": "open"
   },
   {
@@ -3430,7 +3431,7 @@
     "read."
    ],
    "gap": "Needs the comments and messages area and a reply seat.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "ads management service: replies (4uo)",
    "status": "open"
   },
   {

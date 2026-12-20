@@ -10,7 +10,7 @@
 import {
   recordLogoPayment, recordSearchStep, runJobs,
   type SearchRules as Rules, type SearchPorts, type ServiceRecords,
-  markSocialPaid, scheduleMachine, socialOrderOpen,
+  markSocialPaid, openScheduling, socialOrderOpen,
 } from "@payroll/marketing-worker-service";
 import { paymentRecord } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
@@ -105,16 +105,18 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
         await markSocialPaid(records, p.client, p.order,
           paymentRecord(p.order, p.event, p.at));
       }
+      // the package includes scheduling (4ul): its record starts here
+      await openScheduling(jobsEnv(h, w, owner), p,
+        w.schedule !== undefined);
       const ran = await run(p.client, p.at);
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } });
   if (w.search) out.push(searchMachine(records, run));
   out.push(w.logo ?? logoMachine(records, w.jobs?.logoOrders !== undefined,
     run));
-  // the scheduling and campaigns order (4rw): joined with or without its
-  // connector; without it the order is paid and waits, and says so
-  out.push(w.campaigns ?? scheduleMachine(jobsEnv(h, w, owner),
-    w.schedule !== undefined, run));
+  // the ads management service (4un) has its own form and machine: its
+  // hook stays here, parked until that service is designed
+  if (w.campaigns) out.push(w.campaigns);
   return out;
 }
 

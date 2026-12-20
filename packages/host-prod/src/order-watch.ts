@@ -6,8 +6,8 @@ import {
   combineWatches, keptOrderWatch, type KeptOrder, type OrderWatch,
 } from "@payroll/marketing-site-deploy";
 import {
-  logoEvents, logoOrderWatch, nextSearchStep, SCHEDULE_ORDERS,
-  type ScheduleOrderRecord, type SearchOrder, type SocialRecord,
+  logoEvents, logoOrderWatch, nextSearchStep, type SearchOrder,
+  type SocialRecord,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
@@ -78,46 +78,10 @@ export function logoWatch(h: ProdHost): OrderWatch {
   return logoOrderWatch(logoEvents(records), records, h.time.iso);
 }
 
-/** The scheduling and campaigns orders, over their own records: an
- * order waits on the client until the accounts are linked and every
- * planned piece is approved; the close marks the order's record. */
-export function scheduleWatch(h: ProdHost): OrderWatch {
-  const records = pgRecords(h.db, h.time.iso);
-  type State = { since: string; linked: unknown[];
-    planned: Record<string, unknown>; approvals: Record<string, unknown> };
-  return keptOrderWatch({
-    async list(client) {
-      const out: KeptOrder[] = [];
-      for (const { key, value: rec } of await records.list<
-        ScheduleOrderRecord>(SCHEDULE_ORDERS)) {
-        if (!key.startsWith(`${client}/`) || rec.closed) continue;
-        const order = key.slice(client.length + 1);
-        const s = await records.get<State>("schedule-order", key);
-        const planned = Object.keys(s?.planned ?? {});
-        const approved = planned.length > 0
-          && planned.every((id) => s!.approvals[id]);
-        out.push({ order, paid: true, since: s?.since
-          ?? `${rec.periodStart}T00:00:00+04:00`,
-        waiting: !s || s.linked.length === 0 || !approved, approved });
-      }
-      return out;
-    },
-    async close(client, order, at) {
-      const key = `${client}/${order}`;
-      const rec = await records.get<ScheduleOrderRecord>(SCHEDULE_ORDERS,
-        key);
-      if (rec) await records.put(SCHEDULE_ORDERS, key, { ...rec,
-        closed: true });
-      void at;
-    },
-  });
-}
-
 /** Every watch of this host, as one. */
 export function allOrderWatch(h: ProdHost, w: RunnerWiring):
 OrderWatch | undefined {
   const list = [w.orders, socialWatch(h, w), searchWatch(h, w), logoWatch(h),
-    scheduleWatch(h),
     ...(w.watches ?? [])].filter((x): x is OrderWatch => !!x);
   return list.length > 0 ? combineWatches(list) : undefined;
 }

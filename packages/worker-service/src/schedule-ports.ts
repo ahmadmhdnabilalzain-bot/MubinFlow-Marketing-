@@ -193,12 +193,15 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
     config: async (client, order): Promise<ScheduleConfig> => {
       const r = await need(client, order);
       const rules = await rulesOf(d.records, client);
+      const sr = await d.records.get<SocialRecord>("social-order",
+        keyOf(client, r.contentOrder));
+      const shut = r.closed === true || sr?.closed === true;
       return { profileId: await profile(client, order),
         platforms: r.platforms,
         campaign: r.campaign, periodStart: r.periodStart,
         periodDays: r.periodDays, silenceHours: rules.silenceHours,
         agencyAccountIds: d.settings.agencyAccountIds,
-        ...(r.closed ? { closed: true } : {}) };
+        ...(shut ? { closed: true } : {}) };
     },
     content: async (client, order) => content(d, await need(client, order),
       client),
