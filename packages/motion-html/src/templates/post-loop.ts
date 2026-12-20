@@ -50,6 +50,9 @@ border:calc(var(--u)*.7) solid var(--accent)}`;
  * eases back so the last frame is the first and the loop is seamless. */
 export function postLoop(t: BrandTokens, i: PostLoopInput): Piece {
   const duration = clampDuration(i.duration, 4);
+  if (duration < 1.5) {   // the fades need it to end where it began
+    throw new RangeError("a loop needs at least 1.5 seconds to close");
+  }
   const ws = words(i.headline);
   if (ws.length === 0) throw new RangeError("the loop needs a headline");
   const dir = dirFor(i, i.headline);

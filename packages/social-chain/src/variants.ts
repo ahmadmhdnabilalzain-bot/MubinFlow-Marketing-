@@ -5,9 +5,10 @@
 // named and left out. No price, no claim: only plans, ready for
 // `renderSet`.
 import { createHash } from "node:crypto";
-import { MARKETING_LIMITS, marketingVisibleOf, type MarketingLang, type MarketingSetKind,
-  type MarketingSetPlan, type MarketingShape, type MarketingSlideCopy,
-  type MarketingSocialBrand } from "@payroll/marketing-social-templates";
+import { MARKETING_LIMITS, marketingVisibleOf, type MarketingLang,
+  type MarketingSetKind, type MarketingSetPlan, type MarketingShape,
+  type MarketingSlideCopy, type MarketingSocialBrand }
+  from "@payroll/marketing-social-templates";
 
 export const VARIANT_CAP = 24;
 

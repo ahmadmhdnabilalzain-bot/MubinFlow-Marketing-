@@ -41,3 +41,12 @@ describe("the background picture's name is a safe URL", () => {
     expect(url("/w/it's.png")).not.toContain("'");
   });
 });
+
+describe("a loop short of its own fades is refused", () => {
+  it("under 1.5 s the last frame cannot match the first", () => {
+    expect(() => postLoop(brand, { headline: "Fresh roast daily",
+      duration: 0.6 })).toThrow(RangeError);
+    expect(() => postLoop(brand, { headline: "Fresh roast daily",
+      duration: 1.5 })).not.toThrow();
+  });
+});
