@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T17:15Z
+Updated: 2026-12-20T17:23Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -51,10 +51,17 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   fix-search-chat. 4vd: up to 30 workers, every code unit gets an
   independent review (docs/briefs/w-review.md). Open rows: 21 owner
   (4sm hold), 15 ads build (chain), 1 knowledge.
-- Running now (17:15), cloud: FIX-REACH, FIX-CUTS (carry 4po 4ri 4pe
-  4om), W-EXAM-LIFT, W-CACHE-GUARD, gu-soc-wire (ui-bans fix),
-  FIX-SPLITS, gu-ads-machine, W-REVIEW snap-linkedin, social-host,
-  orders-billing, W-LIVE-HARNESS; in-session: w-rules-30.
+- Merged 17:25: fix-cuts (every owner rule reaches every service;
+  10 boundary ids carried), fix-reach (every expected file reaches its
+  service), w-cache-guard (cache:static in check, live share 92.9%),
+  gu-ads-machine, gu-soc-wire ui fix, w-rules-30 (4vd in CLAUDE.md).
+  POOL AUDIT: checks 1-7 at 0 on all six services. Baseline written
+  (org/pool-baseline.json); from now knowledge enters only by ingest.
+- Running now (17:25), cloud: W-EXAM-LIFT, FIX-SPLITS, W-REVIEW x3,
+  W-LIVE-HARNESS, W-RIVAL-PLAN (483 rival rows into units),
+  gu-ads-accounts, gu-ads-meta, gu-ads-preview, gu-ads-run,
+  gu-ads-replies; in-session: fix-seat-hooks (seat calls ran the
+  machine's plugin hooks: noise and tokens).
   After FIX-SPLITS: W-REVIEW of connect-google, tiktok, x, pinterest
   and signup period.
   Next wave after gu-ads-form: gu-ads-machine.

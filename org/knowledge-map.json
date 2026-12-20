@@ -3518,6 +3518,10 @@
   {
    "match": "docs/ledger/removed.md",
    "why": "the ledger's side files: the ledger itself is carried"
+  },
+  {
+   "match": "org/pool-baseline.json",
+   "why": "a gate or hold of the checker, not guidance for making"
   }
  ],
  "sources": [
