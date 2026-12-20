@@ -116,7 +116,7 @@
       + MF.t('c.t1') + '</span> <span class="t1">' + MF.t('c.t2')
       + '</span></h1><p class="lead t2">' + MF.t('c.lede') + '</p></header>'
       + '<div class="deck" tabindex="0"></div><footer class="bar2 glass" '
-      + 'id="bar"><div class="pk"><div class="pk-n"><span class="display num"'
+      + 'id="bar"><div class="pk"><div class="pk-n"><span class="lead t3 num"'
       + ' id="num"></span><div><b class="lead t1" id="nm"></b><p '
       + 'class="eyebrow" id="wy"></p><p class="eyebrow rec" id="rec"><i '
       + 'class="dot4"></i>' + MF.t('c.pick') + '</p></div></div><div class="pk-a"><div '

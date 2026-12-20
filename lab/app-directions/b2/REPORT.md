@@ -1,0 +1,49 @@
+# Review items: claim, command, output, shot
+
+Run from the repo root. Shots are `shots/<screen>-<phone|desktop>-<en|ar>.jpg`.
+
+1. Content approval shows the finished post, not a drawing.
+   Picture: Nano Banana 3 on fal, `art/post-1.jpg`, made by
+   `NODE_USE_ENV_PROXY=1 node --import tsx lab/app-directions/b2/make-art.mjs`
+   (usage gateway, job INT-b2-art, `jobs/internal/INT-b2-art/usage.jsonl`).
+   The caption sits beside it in the panel. Shots: `approval-*`.
+   Gap: made through `make-art.mjs` (text to image), not
+   `tools/lib/preview-image.mjs`, which is the `/edit` path that needs a
+   wordmark and screens.
+2. Preview headline clear of the art: a soft radial scrim sits under the
+   text (`.shot::after`), light for the pale pictures, dark for the rest.
+   Shots: `concepts-*`, `concepts-pick-*`.
+3. No "we host it": the picker is Cloudflare, Vercel, cPanel server and
+   Another host, each with a guide line. Shots: `delivery-*`.
+4. Card soup cut back: Jump to is one panel with hairline rows; fields are
+   underlined, not boxed; file chip, quick replies, secondary buttons and
+   download buttons are plain text with 0.5px hairlines. One primary pill
+   per panel remains. Shots: `home-*`, `chat-*`, `payment-*`, `support-*`,
+   `delivery-*`, `approval-*`.
+5. Nothing clipped under the tab bar: scroll padding is the bar height
+   plus the safe area, and a radial fade sits over the bottom edge.
+   Shots: `delivery-phone-*`, `progress-phone-*`.
+6. Contrast: text steps raised to 95, 72 and 58 per cent.
+   `node lab/app-directions/b2/contrast.mjs` writes `contrast.txt`: all
+   nine pairs pass 4.5:1 (lowest 5.75).
+7. Arrows mirrored in Arabic: `node lab/app-directions/b2/rtl-check.mjs`
+   writes `rtl-check.txt`: every visible arrow and chevron on all nine
+   routes has the mirror transform.
+8. One display moment, one colour: `.display` spans no longer change
+   colour; the same check reports zero two-tone headlines. Hierarchy is by
+   size and weight.
+
+Also: no English sentence on any Arabic page (`rtl-check.txt`); the only
+Latin there is brand and product names (MubinFlow, Stripe, Cloudflare,
+Vercel, cPanel, Pages, public_html) inside Arabic sentences, a file name,
+and the "English" switch.
+
+Not done
+- `tools/check-ui-bans.mjs`: not on keen yet, so not run. `ban-scan.mjs`
+  is my own stand-in and reports zero breaches; it is not the owner check.
+- 60 fps on a real phone (4sj): not measured. The only trace is software
+  GL with a 4x CPU throttle: mean 20.5 ms (49 fps), see `perf/summary.md`.
+- Picture judge ("would a viewer guess it was generated?"): not run.
+- Concept 2 (grove) is the softest picture.
+- Arabic copy has not been read by a native reader.
+- Skeletons are static.

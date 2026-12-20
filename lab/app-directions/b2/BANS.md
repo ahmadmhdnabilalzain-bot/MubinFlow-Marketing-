@@ -14,7 +14,8 @@
 - Three radii only: 12px, 32px, pill. Focus ring: 2px gold.
 - No SVG illustration and no inline SVG over 28px: every picture is a
   Nano Banana 3 photograph; icons are 20px.
-- Text steps: 95%, 50%, 30% (`--t1`, `--t2`, `--t3`).
+- Text steps: 95%, 72%, 58% (`--t1`, `--t2`, `--t3`). The 50 and 30 per
+  cent steps failed AA, so the steps were raised; see `contrast.txt`.
 - Logical properties only in CSS. Physical numbers appear only in JS
   where a transform is measured, and they are mirrored in RTL.
 - `font-variant-numeric: tabular-nums` on the whole document.

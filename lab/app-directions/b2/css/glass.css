@@ -73,3 +73,5 @@ button,a{cursor:pointer;color:inherit;text-decoration:none}
 [hidden]{display:none!important}
 .view{scrollbar-width:none}.view::-webkit-scrollbar{display:none}
 h1,h2,h3,b,strong{font-weight:inherit}
+
+.display .t2{color:inherit}

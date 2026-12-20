@@ -16,7 +16,7 @@
   background:radial-gradient(80% 80% at 35% 25%,#FBE3A0,var(--gold) 55%,
   #C79A2A)}
 .view{position:fixed;inset:0;overflow-y:auto;overflow-x:clip;
-  padding:96px var(--gut) 148px}
+  padding:96px var(--gut) calc(148px + env(safe-area-inset-bottom))}
 .wrap{max-inline-size:1040px;margin-inline:auto;display:grid;gap:24px}
 .tabs{position:fixed;z-index:20;inset-inline:0;margin-inline:auto;
   inset-block-end:24px;inline-size:min(560px,calc(100% - 32px));
@@ -40,3 +40,7 @@
   .view{padding-block:80px 132px}.tabs{inset-block-end:16px}
   .tabs a{font-size:var(--fs-1)}.bar{padding-block:12px}
 }
+
+.fade{position:fixed;inset-inline:0;inset-block-end:0;block-size:200px;
+  pointer-events:none;z-index:10;background:radial-gradient(90% 100% at 50%
+  100%,#08080A 35%,transparent 100%)}

@@ -25,8 +25,8 @@
 :root{
   --ink:#10151C;--ink-2:#232B36;--slate-1:#434C59;--slate-2:#5B6471;
   --slate-3:#AEB7C4;--paper:#F4F6F8;--gold:#F7C948;
-  --t1:rgba(244,246,248,.95);--t2:rgba(244,246,248,.5);
-  --t3:rgba(244,246,248,.3);--hair:rgba(244,246,248,.06);
+  --t1:rgba(244,246,248,.95);--t2:rgba(244,246,248,.72);
+  --t3:rgba(244,246,248,.58);--hair:rgba(244,246,248,.06);
   --f:"Inter Display","SF Pro Display",ui-sans-serif;
   --r-s:12px;--r-l:32px;--r-p:999px;
   --gut:clamp(16px,4vw,64px);

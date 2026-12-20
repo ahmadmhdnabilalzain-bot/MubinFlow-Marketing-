@@ -77,17 +77,17 @@
   T('dl.get', 'Download', 'تنزيل'); T('dl.ing', 'Downloading', 'جارٍ التنزيل');
   T('dl.got', 'Downloaded', 'تم التنزيل');
   T('dl.host', 'Where will your site live?', 'أين سيُستضاف موقعكم؟');
-  T('dl.h1', 'We host it', 'نستضيفه نحن');
-  T('dl.h2', 'Cloudflare', 'Cloudflare'); T('dl.h3', 'Vercel', 'Vercel');
-  T('dl.h4', 'cPanel server', 'خادم cPanel');
-  T('dl.g1', 'Nothing to do. Your site is already online.',
-    'لا شيء مطلوب منكم. موقعكم متصل بالفعل.');
-  T('dl.g2', 'Upload the files to a Pages project, then add your domain.',
+  T('dl.h1', 'Cloudflare', 'Cloudflare'); T('dl.h2', 'Vercel', 'Vercel');
+  T('dl.h3', 'cPanel server', 'خادم cPanel');
+  T('dl.h4', 'Another host', 'مزوّد آخر');
+  T('dl.g1', 'Upload the files to a Pages project, then add your domain.',
     'ارفعوا الملفات إلى مشروع Pages ثم أضيفوا نطاقكم.');
-  T('dl.g3', 'Import the files as a new project, then add your domain.',
+  T('dl.g2', 'Import the files as a new project, then add your domain.',
     'استوردوا الملفات كمشروع جديد ثم أضيفوا نطاقكم.');
-  T('dl.g4', 'Upload the files to public_html, then point your domain.',
+  T('dl.g3', 'Upload the files to public_html, then point your domain.',
     'ارفعوا الملفات إلى public_html ثم وجّهوا نطاقكم.');
+  T('dl.g4', 'Upload the files where your host says, then point your domain.',
+    'ارفعوا الملفات حيث يحدد مزوّدكم ثم وجّهوا نطاقكم.');
   T('dl.empty', 'Files appear here once your site is live.',
     'تظهر الملفات هنا عندما يصبح موقعكم مباشراً.');
   MF.route('delivery', function (root) {
@@ -106,18 +106,17 @@
       + '</span></h1><p class="lead t2">' + MF.t('dl.lede') + '</p></header>'
       + '<section class="glass pad"><ul class="files">' + files + '</ul>'
       + '</section><section class="glass pad"><h2 class="eyebrow">'
-      + MF.t('dl.host') + '</h2><div class="seg" id="seg">'
+      + MF.t('dl.host') + '</h2><div class="tabs2" id="seg">'
       + [1, 2, 3, 4].map(function (i) {
         return '<button data-h="' + i + '" aria-pressed="' + (i === 1)
           + '">' + MF.t('dl.h' + i) + '</button>';
-      }).join('') + '<i class="th"></i></div><p class="lead" id="gd">'
+      }).join('') + '</div><p class="lead" id="gd">'
       + MF.t('dl.g1') + '</p></section>';
-    var seg = root.querySelector('#seg'), th = seg.querySelector('.th');
+    var seg = root.querySelector('#seg');
     function pick(b) {
       seg.querySelectorAll('button').forEach(function (x) {
         x.setAttribute('aria-pressed', x === b);
       });
-      MF.follow(th, seg, b, 4, true);
       root.querySelector('#gd').textContent = MF.t('dl.g' + b.dataset.h);
     }
     seg.querySelectorAll('button').forEach(function (b) {

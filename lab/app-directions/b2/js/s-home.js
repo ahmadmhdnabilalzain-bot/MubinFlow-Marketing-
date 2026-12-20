@@ -94,7 +94,7 @@
     }
   });
   function jump(href, k, n) {
-    return '<a class="glass press jc" href="#/' + href + '"><span>'
+    return '<a class="press jc" href="#/' + href + '"><span>'
       + MF.t(k) + '</span><b class="num">' + n + '</b>' + MF.ic('chev')
       + '</a>';
   }
@@ -136,7 +136,7 @@
       + 'href="#/progress">' + MF.t('home.go') + MF.ic('arrow') + '</a>'
       + '</section><p class="status glass"><i class="dot4"></i>'
       + MF.t('home.live') + '</p><p class="eyebrow jt">' + MF.t('home.jump')
-      + '</p><nav class="jump">' + jump('concepts', 'j.wait', 1)
+      + '</p><nav class="jump glass">' + jump('concepts', 'j.wait', 1)
       + jump('chat', 'j.msg', 3) + jump('payment', 'j.set', '4/6')
       + jump('approval', 'j.plan', 1) + jump('delivery', 'j.ord', 0)
       + jump('support', 'j.sup', '') + '</nav>';
