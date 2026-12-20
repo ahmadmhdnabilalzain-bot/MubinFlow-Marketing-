@@ -11684,6 +11684,20 @@
      "segment": "craft"
     }
    }
+  },
+  {
+   "match": "docs/references/seo-geo/rv-k-seo-fix.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "seo-geo"
+   ],
+   "segment": "studies",
+   "in": {
+    "seo-geo": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }

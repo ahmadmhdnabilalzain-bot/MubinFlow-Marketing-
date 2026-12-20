@@ -616,12 +616,12 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2743,
-   "bytes": 14569916
+   "files": 2744,
+   "bytes": 14582335
   },
   "logo-and-identity/studies": {
-   "files": 2241,
-   "bytes": 11150910
+   "files": 2242,
+   "bytes": 11163329
   },
   "social-content/studies": {
    "files": 2497,
@@ -654,6 +654,10 @@
   "ugc-photo-video/order-steps": {
    "files": 36,
    "bytes": 305411
+  },
+  "seo-geo/craft": {
+   "files": 947,
+   "bytes": 6584055
   },
   "website/craft": {
    "files": 1652,
@@ -722,10 +726,6 @@
   "social-content/craft": {
    "files": 1543,
    "bytes": 10211158
-  },
-  "seo-geo/craft": {
-   "files": 946,
-   "bytes": 6571636
   },
   "social-campaigns/craft": {
    "files": 1627,
@@ -10806,6 +10806,15 @@
       "6c493d2c260aab7a",
       "studies",
       999
+     ]
+    },
+    "seo-geo": {
+     "rv-k-seo-fix.md": [
+      "Playbook: applying search fixes through access...",
+      "Use when an audit has found faults and the clie...",
+      "22541ef34ca81c54",
+      "studies",
+      12419
      ]
     },
     "website": {
