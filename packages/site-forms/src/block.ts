@@ -59,7 +59,8 @@ export function renderBlock(spec: FormSpec, lang: Lang): string {
     + '<p class="mf-notice" role="status" aria-live="polite" hidden></p>'
     + rows.map((r) => row(spec, lang, r)).join("")
     + '<div class="mf-trap" aria-hidden="true" style="position:absolute;'
-    + 'left:-10000px;width:1px;height:1px;overflow:hidden"><label>'
+    + 'inset-inline-start:0;width:1px;height:1px;overflow:hidden;'
+    + 'clip-path:inset(50%);white-space:nowrap"><label>'
     + `${esc(w.trap)}<input name="website" tabindex="-1" `
     + 'autocomplete="off"></label></div>'
     + hidden("formId", spec.id) + hidden("lang", lang)
