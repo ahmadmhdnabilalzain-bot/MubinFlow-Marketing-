@@ -138,5 +138,17 @@
       "where we left off."
     ],
     "finished": "Your website is complete. Thank you for working with us."
+  },
+  "piece": {
+    "preview": [
+      "A new piece is ready. Sign in to see it, then approve it or ",
+      "send your comments. You have one free revision of each piece. If ",
+      "we hear nothing in {hours} hours, we approve it."
+    ],
+    "reminder": [
+      "A reminder: a piece is waiting for you. Sign in to approve ",
+      "it or send your comments. After {hours} hours of silence we ",
+      "approve it."
+    ]
   }
 }
