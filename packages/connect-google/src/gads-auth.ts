@@ -23,8 +23,10 @@ export type AdsOptions = {
   holder: string;
   app: { idRef: string; secretRef: string };
   refreshRef: string;
-  /** The sealed Google Ads developer token. */
-  developerTokenRef: string;
+  /** The sealed Google Ads developer token. Optional: Google ended
+   * developer tokens on 2026-09-09 and ignores one; it is sent only
+   * when set, and a ref that is set but cannot be opened is refused. */
+  developerTokenRef?: string;
   /** The manager account the sign-in goes through; digits only. */
   loginCustomerId?: string;
   /** The API version asked for; v26 if unset. */
@@ -87,10 +89,11 @@ export function createAdsReader(o: AdsOptions) {
     if (slow) return refuse("rate-limited", `google ads: ${slow}`);
     const k = await token();
     if (!k.ok) return k;
-    const dev = await open(o, o.developerTokenRef);
+    const dev = o.developerTokenRef
+      ? await open(o, o.developerTokenRef) : undefined;
     if (dev === null) return refuse("not-connected", "google ads is "
       + "not connected: the developer token could not be opened");
-    known.add(dev);
+    if (dev) known.add(dev);
     const res = await attempt(http, method, url, hdrs(o, k.token, dev),
       body);
     return answer(res, { gate, key, clean, now: o.now,
@@ -125,8 +128,9 @@ async function open(o: AdsOptions, ref: string): Promise<string | null> {
   } catch { return null; }
 }
 
-const hdrs = (o: AdsOptions, token: string, dev: string) => ({
-  authorization: `Bearer ${token}`, "developer-token": dev,
+export const hdrs = (o: AdsOptions, token: string, dev?: string) => ({
+  authorization: `Bearer ${token}`,
+  ...(dev ? { "developer-token": dev } : {}),
   "content-type": "application/json",
   ...(o.loginCustomerId ? { "login-customer-id": o.loginCustomerId }
     : {}) });

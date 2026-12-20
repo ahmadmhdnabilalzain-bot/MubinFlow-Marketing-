@@ -1,0 +1,47 @@
+FIX-ADS-ACCESS proof, 2026-12-20. No real account was called (4uo).
+
+1. Google Ads developer token now optional
+   packages/connect-google: developerTokenRef is optional in
+   AdsOptions (gads-auth.ts, gads-write.ts). The developer-token header
+   is sent only when the ref is set. Unset: no refusal, no header. Set
+   but unopenable: still refused "not-connected" (a misconfiguration).
+   Reason (docs/verification/w-approvals.txt): Google ended developer
+   tokens on 2026-09-09; access levels belong to the Cloud project.
+   New tests: gads.test.ts (read, no header, not refused),
+   gads-write.test.ts (set: header sent; absent: no header, ok).
+
+2. TikTok ads connect name through Zernio
+   Doc read 2026-12-20 (tools/render-text.mjs; web.mjs read returned
+   nothing for this page):
+   https://docs.zernio.com/platforms/tiktok-ads
+   - "TikTok Ads requires a tiktokads account with its own token."
+   - "Call GET /v1/connect/tiktok/ads with profileId and, optionally,
+     the accountId of a TikTok posting account."
+   - "It does not use per-request OAuth scopes."
+   Change: ADS_CONNECT.tiktok "tiktok" -> "tiktokads" (accounts.ts);
+   connect path tiktokads -> /connect/tiktok/ads and no scopes sent
+   (rules.ts). Test: zernio.test.ts (name, path, no scopes, a
+   tiktokads account reads as TikTok ads, a tiktok one does not).
+
+3. Other connects the docs show (read 2026-12-20)
+   googleanalytics: GET /v1/connect/googleanalytics, account platform
+   "googleanalytics", one GA4 property, read only.
+   googlesearchconsole: GET /v1/connect/googlesearchconsole, account
+   platform "googlesearchconsole", one site, read only.
+   Both: send the user to the returned authUrl.
+   Not changed here (outside the brief), to look at: the docs show
+   google ads at /v1/connect/googleads/ads and meta ads at
+   /v1/connect/facebook/ads (also instagram/ads), while ADS_CONNECT
+   still sends "googleads" and "metaads" to /connect/{name}. The code
+   base is api.zernio.com/v2; the docs' examples use /api/v1.
+
+Checks
+   pnpm --filter @payroll/marketing-connect-google test:
+     14 files passed, 1 skipped; 130 passed, 3 skipped (133).
+   pnpm --filter @payroll/marketing-connect-zernio test:
+     3 files passed; 42 passed (42).
+   typecheck (tsc, both tsconfigs): connect-google and connect-zernio
+     clean.
+   node tools/check-lines.mjs: line length ok (max 80).
+   Note: host-prod typecheck has 2 errors in tests/ads-accounts.test.ts
+   with and without this change (out of scope).

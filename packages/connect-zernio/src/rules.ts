@@ -12,7 +12,13 @@ export type ZernioArea = (typeof ZERNIO_AREAS)[number];
 export const POSTING_ONLY: readonly ZernioArea[] = ["posting"];
 /** Platforms whose consent screen `scopes` cannot reduce. */
 export const SCOPE_REFUSING =
-  ["bluesky", "telegram", "discord", "snapchat", "whatsapp"] as const;
+  ["bluesky", "telegram", "discord", "snapchat", "whatsapp",
+    "tiktokads"] as const;
+/** Where a connect name is called, when it is not `/connect/{name}`.
+ * TikTok ads: docs.zernio.com/platforms/tiktok-ads, read 2026-12-20:
+ * `GET /v1/connect/tiktok/ads`, and the account made is `tiktokads`;
+ * ads ask no per-request scopes. */
+const CONNECT_PATH: Record<string, string> = { tiktokads: "tiktok/ads" };
 
 export type Req = { method: "GET" | "POST" | "PUT"; url: string;
   headers: Record<string, string>; body?: string; bytes?: Uint8Array };
@@ -52,7 +58,8 @@ export function connectRequest(key: string, i: ConnectIn): Req {
   if (i.handoff) q.set("handoff", "true");
   if (i.headless) q.set("headless", "true");
   return { method: "GET", headers: auth(key),
-    url: `${ZERNIO_API}/connect/${encodeURIComponent(i.platform)}?${q}` };
+    url: `${ZERNIO_API}/connect/${CONNECT_PATH[i.platform.toLowerCase()]
+      ?? encodeURIComponent(i.platform)}?${q}` };
 }
 
 export const auth = (key: string): Record<string, string> =>

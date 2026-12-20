@@ -67,6 +67,20 @@ describe("google ads writer", () => {
     expect(links.map((o: any) => o.campaignAssetOperation.create
       .fieldType)).toEqual(["SITELINK", "CALLOUT"]);
   });
+  it("sends the developer token when set, none when absent", async () => {
+    const a = await rig();
+    await a.w.create(plan(), LIMIT, "k1");
+    expect(apiCalls(a.seen)[0]!.headers["developer-token"])
+      .toMatch(/^dev-/);
+    const b = await rig();
+    const o: any = { ...b.opts };
+    delete o.developerTokenRef;
+    const r: any = await createAdsWriter(o).create(plan(), LIMIT, "k2");
+    expect(r.ok).toBe(true);
+    const q = apiCalls(b.seen);
+    expect(q).toHaveLength(1);
+    expect(q[0]!.headers).not.toHaveProperty("developer-token");
+  });
   it("sends nothing twice for one key", async () => {
     const { w, seen } = await rig();
     await w.create(plan(), LIMIT, "k1");

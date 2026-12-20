@@ -17,7 +17,7 @@
 import { marketingOk } from "@payroll/marketing/marketing";
 import { refuse, scrub, words } from "./answer";
 import { bound } from "./call";
-import type { AdsOptions, Reply } from "./gads-auth";
+import { hdrs, type AdsOptions, type Reply } from "./gads-auth";
 import { buildPlan, type Change, type DryRun } from "./gads-build";
 import { ADS_HOST, ADS_SCOPE, ADS_VERSIONS_OK } from "./gads-limits";
 import type { Plan } from "./gads-plan";
@@ -167,13 +167,11 @@ export function createAdsWriter(o: WriteOptions) {
     if (slow) return refuse("rate-limited", `google ads: ${slow}`);
     const t = await signIn(o, http, known);
     if (!t.ok) return t;
-    const dev = await secret(o, o.developerTokenRef, known);
+    const dev = o.developerTokenRef
+      ? await secret(o, o.developerTokenRef, known) : undefined;
     if (dev === null) return refuse("not-connected", "google ads is "
       + "not connected: the developer token could not be opened");
-    return send(http, url, { authorization: `Bearer ${t.token}`,
-      "developer-token": dev, "content-type": "application/json",
-      ...(o.loginCustomerId ? { "login-customer-id":
-        o.loginCustomerId } : {}) }, body, clean);
+    return send(http, url, hdrs(o, t.token, dev), body, clean);
   };
   return { create: (plan: Plan, limit: WriteLimit, key: string,
     validateOnly = false) => create(o, post, kept, plan, limit, key,
