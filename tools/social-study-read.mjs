@@ -1,102 +1,62 @@
-// The two readers of the profile study (LEDGER 4um, 4ud, 4ui): Claude
-// Sonnet through the Claude command line (pictures as image blocks;
-// a film only as sampled frames) and Gemini Flash through fal (4ud:
-// pictures and native video). Each call returns the answer, seconds
-// and the cost the service reports; no cap stops a call (4ui).
-import { spawnSync } from 'node:child_process';
+// The readers of the profile study (LEDGER 4um, 4ox, 4ou, 4oy, 4ui).
+// Claude reads still pictures and the Gemini sheet, never frames cut
+// from a film (4ox). Gemini Flash watches each reel and writes the
+// 4ou/4oy sheet (tools/lib/motion-gemini.mjs: describeVideo). Every
+// call goes through the usage gateway under a job, the service
+// social-content and the pool door; Claude through claudeAsk, which
+// starts the command with spawnClaude. No cap stops a call (4ui).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { claudeAsk } from './lib/claude-ask.mjs';
+import { describeVideo } from './lib/motion-gemini.mjs';
+import { gatedFetch, withUsage } from './lib/usage.mjs';
+import { parseAnswer } from './lib/motion-gemini.mjs';
 
-const FAL = 'https://queue.fal.run';
-const LEAN = ['--tools', '', '--system-prompt', 'You write exact reports.',
-  '--disable-slash-commands', '--strict-mcp-config', '--mcp-config',
-  '{"mcpServers":{}}', '--setting-sources', ''];
+export const JOB = 'INT-social-study';
+export const SERVICE = 'social-content';
+const FAL = 'https://queue.fal.run/fal-ai/video-understanding';
+/** The proxy replaces this header; the value is never a real key. */
+const AUTH = { authorization: 'Key x', 'content-type': 'application/json' };
 
-export const mime = (f) => ({ '.png': 'image/png', '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg', '.mp4': 'video/mp4' })[path.extname(f)
-  .toLowerCase()];
+export const usageOf = (role, root) => ({ job: JOB, step: 'social-study',
+  role, service: SERVICE, ...(root ? { root } : {}) });
 
-export const dataUri = (f) => `data:${mime(f)};base64,`
-  + fs.readFileSync(f).toString('base64');
-
-/** Frames of a film, one every `every` seconds, as png files. */
-export function sampleFrames(film, dir, every = 2, max = 16) {
-  fs.mkdirSync(dir, { recursive: true });
-  const out = path.join(dir, 'f%02d.jpg');
-  spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', film, '-vf',
-    `fps=1/${every},scale=360:-1`, '-frames:v', String(max), out]);
-  return fs.readdirSync(dir).filter((x) => x.startsWith('f')).sort()
-    .map((x) => path.join(dir, x));
+/** One Claude call on still pictures and text: { text, costUsd }. */
+export function askClaude({ task, stills = [], system = '', root,
+  model = 'claude-sonnet-5-5' }) {
+  const files = stills.map((f) => ({ name: path.basename(f),
+    bytes: new Uint8Array(fs.readFileSync(f)) }));
+  return withUsage(usageOf('social-study', root), () => claudeAsk({
+    model, system, task, files }));
 }
 
-/** One Claude call with pictures. Cost is the figure the command
- * reports. `model` is sonnet or haiku, never opus (LEDGER 4ge). */
-export function claudeRead({ task, images = [], model = 'sonnet' }) {
-  const content = [{ type: 'text', text: task }];
-  for (const f of images) {
-    content.push({ type: 'text', text: `[${path.basename(f)}]` },
-      { type: 'image', source: { type: 'base64', media_type: mime(f),
-        data: fs.readFileSync(f).toString('base64') } });
+/** The seam for a session that holds no Google key: Gemini Flash is
+ * reached through fal's video-understanding (LEDGER 4ud names Gemini;
+ * fal holds the credential here). Answers like motion-gemini's `ask`:
+ * { answer, model }. The film goes as a data URI. */
+export async function falAsk(bytes, mime, prompt) {
+  const body = JSON.stringify({ prompt, video_url: `data:${mime};base64,`
+    + Buffer.from(bytes).toString('base64'), detailed_analysis: true });
+  const q = await (await gatedFetch(FAL, { method: 'POST', headers: AUTH,
+    body })).json();
+  if (!q.status_url) throw new Error(`fal: ${JSON.stringify(q).slice(0, 200)}`);
+  for (let t = 0; t < 300000; t += 3000) {
+    await new Promise((ok) => setTimeout(ok, 3000));
+    const s = await (await gatedFetch(q.status_url, { headers: AUTH })).json();
+    if (s.status === 'COMPLETED') break;
   }
-  const line = JSON.stringify({ type: 'user', message: { role: 'user',
-    content } });
-  const t0 = Date.now();
-  const r = spawnSync('claude', ['-p', '--model', model, '--verbose',
-    '--input-format', 'stream-json', '--output-format', 'stream-json',
-    ...LEAN], { input: `${line}\n`, cwd: fs.mkdtempSync(path.join(
-    os.tmpdir(), 'study-')), encoding: 'utf8', maxBuffer: 1 << 28 });
-  const last = r.stdout.trim().split('\n').map((l) => JSON.parse(l))
-    .filter((e) => e.type === 'result').pop();
-  return { text: last?.result ?? '', costUsd: last?.total_cost_usd ?? null,
-    seconds: (Date.now() - t0) / 1000, usage: last?.usage ?? null };
+  const out = await (await gatedFetch(q.response_url,
+    { headers: AUTH })).json();
+  return { answer: parseAnswer(out.output ?? ''), model: 'gemini-flash-fal' };
 }
 
-// Node's own fetch ignores the session proxy that holds the fal
-// credential, so every fal call goes through curl.
-function curl(url, body) {
-  const f = path.join(os.tmpdir(), `fal-${process.pid}-${Date.now()}.json`);
-  const args = ['-s', '-m', '120', url];
-  if (body) {
-    fs.writeFileSync(f, JSON.stringify(body));
-    args.push('-X', 'POST', '-H', 'Content-Type: application/json',
-      '--data-binary', `@${f}`);
-  }
-  const r = spawnSync('curl', args, { encoding: 'utf8',
-    maxBuffer: 1 << 28 });
-  if (body) fs.unlinkSync(f);
-  try { return JSON.parse(r.stdout); } catch { return { raw: r.stdout }; }
-}
-
-async function falRun(endpoint, body) {
-  const t0 = Date.now();
-  const s = curl(`${FAL}/${endpoint}`, body);
-  if (!s.status_url) return { error: JSON.stringify(s).slice(0, 400) };
-  for (let i = 0; i < 90; i++) {
-    await new Promise((ok) => setTimeout(ok, 4000));
-    const st = curl(s.status_url);
-    if (st.status === 'COMPLETED') {
-      return { out: curl(s.response_url), seconds: (Date.now() - t0) / 1000 };
-    }
-    if (st.error || st.status === 'FAILED') return { error: JSON.stringify(
-      st).slice(0, 400) };
-  }
-  return { error: 'timed out' };
-}
-
-/** Gemini Flash on pictures, through fal. */
-export async function geminiImages({ task, images,
-  model = 'google/gemini-2.5-flash' }) {
-  const r = await falRun('fal-ai/any-llm/vision', { model, prompt: task,
-    image_urls: images.map(dataUri) });
-  return { text: r.out?.output ?? '', usage: r.out?.usage ?? null,
-    seconds: r.seconds, error: r.error };
-}
-
-/** Gemini Flash watching a film natively, through fal. */
-export async function geminiVideo({ task, film }) {
-  const r = await falRun('fal-ai/video-understanding', {
-    video_url: dataUri(film), prompt: task, detailed_analysis: true });
-  return { text: r.out?.output ?? '', usage: r.out?.usage ?? null,
-    seconds: r.seconds, error: r.error };
+/** One film's sheet by Gemini: { note, problems }. The note is kept in
+ * a temporary folder, never in the repository's store. */
+export async function watchReel(film, { askFn, root, date } = {}) {
+  const store = fs.mkdtempSync(path.join(os.tmpdir(), 'study-notes-'));
+  const r = await describeVideo(film, { usage: usageOf('motion-notes',
+    root), date: date ?? new Date().toISOString().slice(0, 10),
+  root: store, askFn, withVoice: false });
+  return { note: r.note, problems: r.problems ?? [] };
 }

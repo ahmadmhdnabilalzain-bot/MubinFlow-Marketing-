@@ -22,10 +22,10 @@ gym A, restaurant A, salon A, and restaurant B (the deep one).
   its notes carry wrong or unsupported details (a wrong year, and 11
   items the frames did not show on 4 more reels). Sonnet on sampled frames is
   accurate but deaf.
-  Best split: Gemini watches, Sonnet checks Gemini against frames and
-  writes the report. Cost per profile is about 0.30 US dollars (Sonnet) plus
-  about 0.03
-  (Gemini, estimated).
+  Best split: Gemini watches (twice), a check that needs no frames
+  keeps only what both passes or the embed support, and Sonnet reads
+  the stills and the sheets and writes the report (see Revision: the
+  frame check of the first bake-off is withdrawn, 4ox).
 
 ## A. Access probe
 
@@ -190,9 +190,8 @@ stopped on a cap.
 **Decision.** By the numbers: pictures to Sonnet (more accurate, no
 invention; dearer by about 5 cents a run, still under the estimate);
 films to Gemini for what only it can do (sound, timing, cuts), with
-Sonnet reading frames of the same film to strike what the frames do
-not support, then Sonnet writing the report. Sonnet alone on frames
-is the fallback when fal is down: accurate, deaf. Gemini alone is not
+a check that needs no frames (see Revision), then Sonnet writing the
+report. The frame check measured here is withdrawn (4ox). Gemini alone is not
 accepted: it wrote wrong or unsupported details in 6 of 6 film runs
 and in its 1 picture run.
 
@@ -204,11 +203,16 @@ competitors the agent finds.
    newest posts, grid picture, post pictures, reel files, Facebook
    plugin text. Read-only; no login ever (4rz). One profile at a time,
    one browser, pause between profiles; stop on any wall.
-2. **Watch**: each reel file to Gemini Flash natively; keep its note.
-3. **Check**: Sonnet sees frames every 2 seconds (up to 16, enough for
-   32 s) and strikes what the note says that the frames do not.
-4. **Write** (`tools/social-study.mjs`): Sonnet reads the pictures and
-   the checked notes and writes the report in the house headings: facts,
+2. **Watch**: each reel file to Gemini Flash natively, twice,
+   independently; each pass writes the 4ou/4oy sheet
+   (`describeVideo`).
+3. **Check, no frames** (`tools/social-study-agree.mjs`): a quoted
+   text, name or year is kept as fact only if both passes make it or
+   the embed (caption, audio credit) holds it; the rest is listed
+   unverified and the report may only name it as unverified.
+4. **Write** (`tools/social-study.mjs`): Sonnet reads the still
+   pictures, the sheets, the embed facts and the kept/unverified lists and
+   writes the report in the house headings: facts,
    hooks, visual quality, cadence, what performs, weaknesses, the bar to
    beat. Output `study-report.md` and `run-log.json` with cost per step.
 5. **Fallbacks, in this order**: fewer than 6 posts or a changed embed:
@@ -234,3 +238,30 @@ fal credential). Filed: `social-study/live-run-salon-A/`.
 - Facebook plugin: 3 of 6 pages; others need a correct page address.
 - One model run each, one profile for the bake-off; the live run adds
   4 reels. Sound claims by Gemini could not be checked by anyone here.
+
+## Revision after review (LEDGER 4ox, 4ot)
+
+The frame check above broke the owner's rule that no Claude call
+receives frames cut from a film. It is removed: the tool has no frame
+cutting, `sampleFrames` is gone, and the 4ox test passes. The numbers
+above for Sonnet on frames stay as the record of the first bake-off
+only. The replacement is the agreement check in design step 3.
+
+All calls now go through the gateway: Claude through `claudeAsk`
+(`spawnClaude` inside), Gemini through `describeVideo` and its door,
+each under job INT-social-study and service social-content. The five
+repository tests that failed (model-door, no-frames-to-claude,
+seat-cost, usage-conflicts, video-paths) pass.
+
+**Not yet measured, and why.** The agreement check is built and tested
+on planted sheets, but not run on the bake-off films, because a Gemini
+call cannot go here: (1) the session holds no Google key; (2) the
+fal route to Gemini (`fal-ai/video-understanding`) is refused by the
+gateway, which sorts any fal model with "video" in its name as video
+generation and demands the pre-make checklist (guideline files
+answered) before the call; a model that only watches is not a
+generation. A one-line exemption in `tools/lib/usage-kind.mjs` for
+understanding models, or a Google key, unblocks it. The earlier fal
+calls in this document were made before the gateway was in the path
+and are the only Gemini evidence.
+
