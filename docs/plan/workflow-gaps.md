@@ -45,12 +45,11 @@ All journeys: 67 open, 39 proven.
   - code: packages/host-prod/src/signup.ts:signupOf
   - test: packages/host-prod/tests/order-start.test.ts:queues a start unit
     for a paid service order
-  - gap: the verified event enqueues website-order-start, but the production
-    host registers no order runner: useStartOrder has no caller outside tests,
-    so the unit ends notConnected recordVerifiedPayment, which writes the
-    payment on order.json, has no caller outside a script, so the order file
-    never shows paid and the concept steps wait (journey: first missing step,
-    EN and AR)
+  - gap: W-F2's orderStarter now runs the paid unit (started), but the
+    payment does not reach the order file: filesIn keys files by client, while
+    applyPayments looks up files(client)[order id]; a real order id is never
+    the client id, so order.json shows no payment and the concept steps still
+    wait (journey stops here)
 - **WEB-07** the 5-minute pick lock: proven, unit w-order-wiring
   - code: tools/lib/pick-lock.mjs:takeLockedPick
   - test: tools/pick-lock.test.mjs:the order waits for the lock; then the

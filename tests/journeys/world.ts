@@ -5,7 +5,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { workRound } from "../../packages/queue/src";
-import { hostServices } from "../../packages/host-prod/src";
+import {
+  hostServices, machinesOf, orderStarter, wiringOf,
+} from "../../packages/host-prod/src";
 import { FULL, freshDb, host } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
@@ -33,10 +35,14 @@ export async function world() {
     vendors: { stripe: { on: true, keySecret: "stripe-key",
       webhookSecret: "stripe-hook" } } });
   const s = await hostServices(h).signup();
+  // the production door of a verified payment (the cli's own wiring)
+  const ordersDir = fs.mkdtempSync(path.join(os.tmpdir(), "wo-"));
+  const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir });
+  h.useStartOrder(orderStarter(h, await machinesOf(h, wiring, "journey")));
   const round = () => workRound({ db, now: h.time.ms,
     handlers: h.queue.handlers, id: "w", slots: 1,
     settings: h.queue.settings });
-  return { db, h, s, round };
+  return { db, h, s, round, ordersDir };
 }
 export type World = Awaited<ReturnType<typeof world>>;
 

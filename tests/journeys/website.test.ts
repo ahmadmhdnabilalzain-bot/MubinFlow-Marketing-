@@ -38,6 +38,12 @@ describe.each(LANGS)("website journey (%s)", (lang: Lang) => {
       const ev = signedPaid({ session: kept.session!, client,
         order: kept.id, amount: 250_000, secret: SECRET,
         nowMs: w.h.time.ms(), id: "web1" });
+      // the flow's order file of this client (opened with the job)
+      const dir = path.join(w.ordersDir, client);
+      fs.mkdirSync(dir, { recursive: true });
+      const file = path.join(dir, "order.json");
+      fs.writeFileSync(file, JSON.stringify({ client, brand: {
+        kind: "existing" }, orderVersion: 1, signed: [], records: [] }));
       expect((await w.s.callback(ev.body, "t=1,v1=00")).ok).toBe(false);
       expect((await w.s.callback(ev.body, ev.header)).ok).toBe(true);
       expect((await w.s.book.order(client, order.id))?.state)
@@ -46,17 +52,20 @@ describe.each(LANGS)("website journey (%s)", (lang: Lang) => {
       for (const step of ["payment", "pick", "approve"]) {
         t.line(step, marketingClientLine(`order.step.${step}`));
       }
+      await w.s.callback(ev.body, ev.header); // a repeat does nothing
       await w.round();
       const units = await w.db.query(
         "select state, result from queue_units where kind = $1",
         ["website-order-start"]);
-      if (JSON.stringify(units.rows).includes("notConnected")) {
+      const text = JSON.stringify(units.rows);
+      const on = JSON.parse(fs.readFileSync(file, "utf8")) as {
+        payments?: { order: string; paid: boolean }[] };
+      if (text.includes("notConnected") || !on.payments?.length) {
         t.stop("concepts-after-payment", "WEB-06",
-          "the paid event enqueues website-order-start, but the "
-          + "production host registers no order runner (useStartOrder "
-          + "has no caller), so the unit ends notConnected; and "
-          + "recordVerifiedPayment, which puts the payment on the "
-          + "order file, is called by no production code");
+          `the paid unit ran (${text.slice(0, 120)}) but the payment `
+          + `is not on the order file (${JSON.stringify(on.payments)}): `
+          + "applyPayments looks up files(client)[order id] and filesIn "
+          + "keys the file by client");
       }
       t.did("concepts-after-payment");
       t.end();

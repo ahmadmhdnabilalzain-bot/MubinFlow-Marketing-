@@ -137,13 +137,11 @@
       "unit": "W-F2",
       "status": "open",
       "gap": [
-        "the verified event enqueues website-order-start, but the",
-        "production host registers no order runner: useStartOrder",
-        "has no caller outside tests, so the unit ends notConnected",
-        "recordVerifiedPayment, which writes the payment on",
-        "order.json, has no caller outside a script, so the order",
-        "file never shows paid and the concept steps wait (journey:",
-        "first missing step, EN and AR)"
+        "W-F2's orderStarter now runs the paid unit (started), but",
+        "the payment does not reach the order file: filesIn keys files by",
+        "client, while applyPayments looks up files(client)[order id]; a",
+        "real order id is never the client id, so order.json shows no",
+        "payment and the concept steps still wait (journey stops here)"
       ]
     },
     {
