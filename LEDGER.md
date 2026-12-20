@@ -3424,3 +3424,25 @@ The owner's words are in
   it's interactive communication ... for social media, you will need to
   propose to me what is the most suitable workflow." Rule: every client
   service runs as a chat conversation; the lead proposes the social workflow.
+- **4uk** (2026-12-20) Owner, on the social media content order: "social
+  media is different. So there should be ... a sort of a form with
+  checkboxes ... they select the social media platforms ... a logo of every
+  platform ... they write their name ... the next part would be the goal ...
+  a preset for the goals ... 2 packages only ... package 1 would be for
+  content generated ... per week ... package 2 ... daily content ... the
+  breakdown will be always 1 static post, 1 carousel, and 2 reels ... if
+  we're posting ... a reel, we will also make it a story ... when it's 7
+  times a week, then it will be 2 static posts, 2 carousels, and 3 reels ...
+  the price doesn't show, so he picks a package ... he will press submit ...
+  the agent ... will browse into the social media pages ... rotating words
+  ... the agent has to collect all the information that might be needed ...
+  motion graphics only, or ... realism ... or mixed ... then the agent will
+  give him the prices ... package 1 ... 5,000 dirhams, and package 2 would
+  be 8,000 dirhams ... he pays on spot on the same page ... connect
+  Instagram ... approve, then we have the full access." Rule: the social
+  content order opens with a form (platform tick-boxes with logos and
+  handles, preset goals, package 1 = four pieces a week, package 2 = seven),
+  then a public-profile study with a rotating loading screen, one round of
+  questions, prices shown last (AED 5,000 and 8,000, same for any number of
+  platforms), payment on the same page, then account connection. Open with
+  the owner: client passwords (4rz), posting (4gl), billing period.
