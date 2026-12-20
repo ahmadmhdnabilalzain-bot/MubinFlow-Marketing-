@@ -22,6 +22,8 @@ export function policy(nonce: string, dev: boolean,
     "connect-src 'self'" + (dev ? " ws: wss:" : ""),
     ...(frames ? [`frame-src https:${dev ? " http://127.0.0.1:*"
       + " http://localhost:*" : ""}`] : []),
+    "worker-src 'self'",
+    "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

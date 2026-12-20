@@ -15,7 +15,10 @@ export async function LangSwitch() {
         + "px-3 text-sm text-ink-2 hover:bg-wash"
       }>
       <Languages size={18} aria-hidden />
-      {next === "ar" ? "العربية" : "English"}
+      <span className="hidden sm:inline">
+        {next === "ar" ? "العربية" : "English"}</span>
+      <span className="sm:hidden" aria-hidden>
+        {next === "ar" ? "ع" : "EN"}</span>
     </button>
   </form>;
 }
