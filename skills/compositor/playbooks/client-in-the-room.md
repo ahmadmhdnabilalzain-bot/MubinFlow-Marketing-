@@ -68,7 +68,7 @@ Hold the line kindly and offer an honest option every time.
    account manager.
 3. Look changes are done within the rung; a wider scope is the
    client's decision: the account manager takes it through the
-   change-order route. A client's note is the client's words: send it to
+   request-routing route. A client's note is the client's words: send it to
    `account-manager`, reason `other`, "Client's words:".
 4. Update the pass version; send before and after; record who approved.
 

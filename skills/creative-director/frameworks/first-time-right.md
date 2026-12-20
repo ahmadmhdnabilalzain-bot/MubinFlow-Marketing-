@@ -2,7 +2,7 @@
 
 ## When to use it
 Use it on every piece, from the day the brief is taken to the day the
-preview goes out. The one free revision per piece is on the agency
+preview goes out. The two rounds per piece is on the agency
 (LEDGER 4gg): the owner's fixed price covers it and no sheet carries a line for
 it. The agency's margin is kept by not needing it. Each step below
 is a standard studio practice; none rests on a statistic. Run them in
@@ -57,8 +57,8 @@ this order, because each one is cheaper than the one after it.
   step 2 is told why in one sentence (the first look costs less to
   correct on a page than in a made piece), and offered a
   one-day turnaround on the direction page, not a skip.
-- The free revision is spent on a clear, workable note. A reshoot is
-  never in it: a reshoot is a change order, paid first.
+- The two rounds are spent on a clear, workable note. A reshoot is never in it:
+  it is refused, or the client orders it afresh.
 - Never promise "no revision". Promise the steps.
 
 ## Failure modes

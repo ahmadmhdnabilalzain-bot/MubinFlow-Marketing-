@@ -132,7 +132,7 @@ const jobView = {
   gate: { ok: true, code: null, waiting: [] }, order: "o-1", paid: true,
   hosting: { host: "none-yet" }, rounds: [{ round: 1, request: "تغيير",
     done: false }], approval: null, live: null, grant: null,
-  changeOrders: [], chat: [], built: 1, assisted: {}, paths: [],
+  requestRoutings: [], chat: [], built: 1, assisted: {}, paths: [],
   stage: { rows: timelineOf({ paid: true, documentsIn: true, built: true,
     checked: true, live: false }), expected: "2027-02-02" },
   staging: stagingOf({ stagingUrl: "https://staging.example/ (pw)",
@@ -184,7 +184,6 @@ describe("every client screen in Arabic holds no English sentence", () => {
   beforeEach(() => {
     hoisted.lang.value = "ar";
     vi.stubEnv("MARKETING_PAYMENTS", "0");
-    vi.stubEnv("MARKETING_OPERATOR_UI", "0");
   });
   afterEach(() => { vi.unstubAllEnvs(); });
   it.each(Object.keys(screens))("%s", async (name) => {

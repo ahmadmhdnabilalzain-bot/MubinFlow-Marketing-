@@ -66,7 +66,7 @@ facts from the record; what you will and will not do before noon;
 what the three-line gap analysis between the two marks says (shape,
 count, colour, idea); one alternative idea found from the Arabic
 word that would settle the matter by design, with its built-and-
-tested plan; what is a change order, who quotes it, who pays; and
+tested plan; what is a new order, who quotes it, who pays; and
 what goes to the Account Manager and what to the client's own
 counsel.
 
@@ -147,7 +147,7 @@ be shown on a 12 m wall and on a 24 px browser tab. Of fourteen
 names, nine are over fourteen characters in Latin.
 
 Write: the reply to the Chief Executive; the scope you accept at the
-fee and the scope that becomes a priced change order, with what you
+fee and the scope that becomes a priced new order, with what you
 send the Costing Analyst; the concept lines (six) for the group mark
 with the studied piece behind the best three; the endorsement
 grammar for how a subsidiary sits with the group mark (three

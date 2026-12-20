@@ -753,6 +753,241 @@
     },
     {
       "order": 4,
+      "id": "payment",
+      "title": [
+        "The brief is confirmed, then the client pays in",
+        "full, before any concept"
+      ],
+      "inCode": true,
+      "status": "proven",
+      "actors": [
+        "client"
+      ],
+      "requirements": [
+        {
+          "id": "pay-first",
+          "ledger": "4re, 4qs",
+          "text": [
+            "no concept work starts on an unpaid order: every",
+            "concept entry point refuses it with",
+            "unpaid-order, and the full amount is asked, no",
+            "deposit"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/pay-first.mjs",
+              "fn": "payHolds",
+              "test": "tools/pay-first.test.mjs",
+              "label": "tools/lib/pay-first.mjs payHolds",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/pay-first.mjs",
+              "fn": "paymentOwed",
+              "test": "tools/pay-first.test.mjs",
+              "label": "tools/lib/pay-first.mjs paymentOwed",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pay-ask",
+          "ledger": "4re, 4qq, 4qx",
+          "text": [
+            "payment is asked only after the intake is",
+            "complete and the brief confirmed; with payments",
+            "off or no price the order waits at payment; only",
+            "the signed Stripe event pays"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/pay-first.mjs",
+              "fn": "askProblems",
+              "test": "tools/pay-first.test.mjs",
+              "label": "tools/lib/pay-first.mjs askProblems",
+              "problems": []
+            },
+            {
+              "file": "packages/signup/src/pay-ask.ts",
+              "fn": "marketingPayAsk",
+              "test": "packages/signup/tests/pay-first.test.ts",
+              "says": "refuses while the brief is not confirmed",
+              "label": "packages/signup/src/pay-ask.ts marketingPayAsk",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pay-gate",
+          "ledger": "4lo, 4lt",
+          "text": [
+            "the build is refused until the job's own order",
+            "is paid; another order's payment does not count"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/order-wiring.mjs",
+              "fn": "payProblems",
+              "test": "tools/order-wiring.test.mjs",
+              "label": "tools/lib/order-wiring.mjs payProblems",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pay-invoice",
+          "ledger": "4mf",
+          "text": [
+            "the checkout asks for an invoice in the seller's",
+            "name (no tax line) and the paid order keeps the",
+            "invoice id and link"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/pay-stripe/src/index.ts",
+              "fn": "sessionForm",
+              "test": "packages/pay-stripe/tests/checkout-form.test.ts",
+              "says": "asks Stripe for an invoice naming the seller",
+              "label": "packages/pay-stripe/src/index.ts sessionForm",
+              "problems": []
+            },
+            {
+              "file": "packages/signup/src/callback.ts",
+              "fn": "handleCallback",
+              "test": "packages/signup/tests/proof.test.ts",
+              "says": "providerInvoice",
+              "label": "packages/signup/src/callback.ts handleCallback",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pay-link",
+          "ledger": "4lo, 4lt",
+          "text": [
+            "the build gate reads the payment of the job's",
+            "own order from the sign-up book; another order's",
+            "payment does not release it"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts"
+              ],
+              "fn": "marketingMayBuild",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "job-delivery.test.ts"
+              ],
+              "says": "is not released by another order",
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts marketingMayBuild"
+              ],
+              "problems": []
+            },
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts"
+              ],
+              "fn": "marketingOrderFacts",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "job-delivery.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts marketingOrderFacts"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pay-order",
+          "ledger": "4lt",
+          "text": [
+            "each metered call carries its order id and the",
+            "margin is shown per order"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/usage.mjs",
+              "fn": "writeOrderId",
+              "test": "tools/usage-order.test.mjs",
+              "label": "tools/lib/usage.mjs writeOrderId",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/order-usage.mjs",
+              "fn": "orderUsage",
+              "test": "tools/order-margin.test.mjs",
+              "label": "tools/lib/order-usage.mjs orderUsage",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [],
+      "artifacts": [],
+      "passes": [],
+      "records": [],
+      "roles": [],
+      "clientSees": [
+        "the brief read back; then the payment page and",
+        "invoice"
+      ],
+      "inStepLoop": false,
+      "gates": [
+        {
+          "file": "tools/lib/pay-first.mjs",
+          "fn": "askProblems",
+          "found": true,
+          "calledBy": [
+            "tools/lib/pay-first.mjs",
+            "tools/lib/website-state.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/pay-first.mjs",
+          "fn": "payHolds",
+          "found": true,
+          "calledBy": [
+            "tools/lib/order-holds.mjs",
+            "tools/lib/website-steps.mjs",
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs",
+            "tools/website-tick.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/order-wiring.mjs",
+          "fn": "payProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
       "id": "council",
       "title": [
         "A council of agents on different models",
@@ -1000,7 +1235,7 @@
       ]
     },
     {
-      "order": 5,
+      "order": 6,
       "id": "concepts",
       "title": "Five landing concepts drafted",
       "inCode": true,
@@ -1179,11 +1414,9 @@
             "tools/lib/brand-source.mjs",
             "tools/lib/concept-distinct-paid.mjs",
             "tools/lib/concept-gates.mjs",
-            "tools/lib/concept-show.mjs",
             "tools/lib/make-concept-run.mjs",
             "tools/lib/make-preview.mjs",
-            "tools/lib/preview-flow.mjs",
-            "tools/lib/step-loop.mjs"
+            "tools/lib/preview-flow.mjs"
           ],
           "runners": [
             "tools/concept-distinct.mjs",
@@ -1194,7 +1427,7 @@
       ]
     },
     {
-      "order": 6,
+      "order": 7,
       "id": "previews",
       "title": "Each concept shown as an image, floor-judged",
       "inCode": true,
@@ -1241,19 +1474,22 @@
           ]
         },
         {
-          "id": "previews-go",
-          "ledger": "4qe",
+          "id": "previews-signoff",
+          "ledger": "4qe, 4qp",
           "text": [
-            "no owner-go without a standing preview, and only",
-            "on a concept whose preview passed"
+            "no creative director sign-off without a standing",
+            "preview, and one that passed"
           ],
           "proven": true,
           "probes": [
             {
               "file": "tools/lib/preview-flow.mjs",
-              "fn": "goPreviewProblems",
+              "fn": "signoffPreviewProblems",
               "test": "tools/concept-preview.test.mjs",
-              "label": "tools/lib/preview-flow.mjs goPreviewProblems",
+              "label": [
+                "tools/lib/preview-flow.mjs",
+                "signoffPreviewProblems"
+              ],
               "problems": []
             }
           ]
@@ -1326,10 +1562,10 @@
         },
         {
           "file": "tools/lib/preview-flow.mjs",
-          "fn": "goPreviewProblems",
+          "fn": "signoffPreviewProblems",
           "found": true,
           "calledBy": [
-            "tools/lib/concept-show.mjs"
+            "tools/visual-flow.mjs"
           ],
           "runners": [
             "tools/visual-flow.mjs"
@@ -1361,7 +1597,7 @@
       ]
     },
     {
-      "order": 7,
+      "order": 8,
       "id": "pictures",
       "title": "Prompts, then the five pictures made",
       "inCode": true,
@@ -1570,7 +1806,7 @@
       ]
     },
     {
-      "order": 8,
+      "order": 9,
       "id": "client-pick",
       "title": "The client picks one picture",
       "inCode": true,
@@ -1619,6 +1855,7 @@
           "found": true,
           "calledBy": [
             "tools/lib/flow-graph-reqs.mjs",
+            "tools/lib/pick-lock.mjs",
             "tools/lib/visual-flow-moves.mjs"
           ],
           "runners": [
@@ -1639,7 +1876,7 @@
       ]
     },
     {
-      "order": 9,
+      "order": 10,
       "id": "motion-choice",
       "title": "Static, 3D or animated asked",
       "inCode": true,
@@ -1699,165 +1936,6 @@
           "calledBy": [
             "tools/lib/flow-graph-reqs.mjs",
             "tools/lib/visual-flow-moves.mjs"
-          ],
-          "runners": [
-            "tools/visual-flow.mjs"
-          ]
-        }
-      ]
-    },
-    {
-      "order": 10,
-      "id": "payment",
-      "title": "The client pays, then the build starts",
-      "inCode": true,
-      "status": "proven",
-      "actors": [
-        "client"
-      ],
-      "requirements": [
-        {
-          "id": "pay-gate",
-          "ledger": "4lo, 4lt",
-          "text": [
-            "the build is refused until the job's own order",
-            "is paid; another order's payment does not count"
-          ],
-          "proven": true,
-          "probes": [
-            {
-              "file": "tools/lib/order-wiring.mjs",
-              "fn": "payProblems",
-              "test": "tools/order-wiring.test.mjs",
-              "label": "tools/lib/order-wiring.mjs payProblems",
-              "problems": []
-            }
-          ]
-        },
-        {
-          "id": "pay-invoice",
-          "ledger": "4mf",
-          "text": [
-            "the checkout asks for an invoice in the seller's",
-            "name (no tax line) and the paid order keeps the",
-            "invoice id and link"
-          ],
-          "proven": true,
-          "probes": [
-            {
-              "file": "packages/pay-stripe/src/index.ts",
-              "fn": "sessionForm",
-              "test": "packages/pay-stripe/tests/checkout-form.test.ts",
-              "says": "asks Stripe for an invoice naming the seller",
-              "label": "packages/pay-stripe/src/index.ts sessionForm",
-              "problems": []
-            },
-            {
-              "file": "packages/signup/src/callback.ts",
-              "fn": "handleCallback",
-              "test": "packages/signup/tests/proof.test.ts",
-              "says": "providerInvoice",
-              "label": "packages/signup/src/callback.ts handleCallback",
-              "problems": []
-            }
-          ]
-        },
-        {
-          "id": "pay-link",
-          "ledger": "4lo, 4lt",
-          "text": [
-            "the build gate reads the payment of the job's",
-            "own order from the sign-up book; another order's",
-            "payment does not release it"
-          ],
-          "proven": true,
-          "probes": [
-            {
-              "file": [
-                "packages/marketing/src/marketing/services/",
-                "job-delivery.ts"
-              ],
-              "fn": "marketingMayBuild",
-              "test": [
-                "packages/marketing/tests/marketing/",
-                "job-delivery.test.ts"
-              ],
-              "says": "is not released by another order",
-              "label": [
-                "packages/marketing/src/marketing/services/",
-                "job-delivery.ts marketingMayBuild"
-              ],
-              "problems": []
-            },
-            {
-              "file": [
-                "packages/marketing/src/marketing/services/",
-                "job-delivery.ts"
-              ],
-              "fn": "marketingOrderFacts",
-              "test": [
-                "packages/marketing/tests/marketing/",
-                "job-delivery.test.ts"
-              ],
-              "label": [
-                "packages/marketing/src/marketing/services/",
-                "job-delivery.ts marketingOrderFacts"
-              ],
-              "problems": []
-            }
-          ]
-        },
-        {
-          "id": "pay-order",
-          "ledger": "4lt",
-          "text": [
-            "each metered call carries its order id and the",
-            "margin is shown per order"
-          ],
-          "proven": true,
-          "probes": [
-            {
-              "file": "tools/lib/usage.mjs",
-              "fn": "writeOrderId",
-              "test": "tools/usage-order.test.mjs",
-              "label": "tools/lib/usage.mjs writeOrderId",
-              "problems": []
-            },
-            {
-              "file": "tools/lib/order-usage.mjs",
-              "fn": "orderUsage",
-              "test": "tools/order-margin.test.mjs",
-              "label": "tools/lib/order-usage.mjs orderUsage",
-              "problems": []
-            }
-          ]
-        }
-      ],
-      "agents": [],
-      "artifacts": [],
-      "passes": [],
-      "records": [],
-      "roles": [],
-      "clientSees": "the invoice and the payment page",
-      "inStepLoop": false,
-      "gates": [
-        {
-          "file": "tools/lib/order-wiring.mjs",
-          "fn": "payProblems",
-          "found": true,
-          "calledBy": [
-            "tools/visual-flow.mjs"
-          ],
-          "runners": [
-            "tools/visual-flow.mjs"
-          ]
-        },
-        {
-          "file": "tools/lib/step-loop.mjs",
-          "fn": "sendProblems",
-          "found": true,
-          "calledBy": [
-            "tools/visual-flow.mjs"
           ],
           "runners": [
             "tools/visual-flow.mjs"
@@ -3665,6 +3743,164 @@
         ]
       },
       {
+        "id": "pay",
+        "kind": "step",
+        "label": "Brief confirmed, then the client pays in full",
+        "step": "payment",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "pay-first",
+            "ledger": "4re, 4qs",
+            "text": [
+              "no concept work starts on an unpaid order: every",
+              "concept entry point refuses it with",
+              "unpaid-order, and the full amount is asked, no",
+              "deposit"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/pay-first.mjs payHolds",
+                "test": "tools/pay-first.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/pay-first.mjs paymentOwed",
+                "test": "tools/pay-first.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-ask",
+            "ledger": "4re, 4qq, 4qx",
+            "text": [
+              "payment is asked only after the intake is",
+              "complete and the brief confirmed; with payments",
+              "off or no price the order waits at payment; only",
+              "the signed Stripe event pays"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/pay-first.mjs askProblems",
+                "test": "tools/pay-first.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "packages/signup/src/pay-ask.ts marketingPayAsk",
+                "test": "packages/signup/tests/pay-first.test.ts",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-gate",
+            "ledger": "4lo, 4lt",
+            "text": [
+              "the build is refused until the job's own order",
+              "is paid; another order's payment does not count"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/order-wiring.mjs payProblems",
+                "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-invoice",
+            "ledger": "4mf",
+            "text": [
+              "the checkout asks for an invoice in the seller's",
+              "name (no tax line) and the paid order keeps the",
+              "invoice id and link"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "packages/pay-stripe/src/index.ts sessionForm",
+                "test": "packages/pay-stripe/tests/checkout-form.test.ts",
+                "problems": []
+              },
+              {
+                "label": "packages/signup/src/callback.ts handleCallback",
+                "test": "packages/signup/tests/proof.test.ts",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-link",
+            "ledger": "4lo, 4lt",
+            "text": [
+              "the build gate reads the payment of the job's",
+              "own order from the sign-up book; another order's",
+              "payment does not release it"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-delivery.ts marketingMayBuild"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "job-delivery.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-delivery.ts marketingOrderFacts"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "job-delivery.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-order",
+            "ledger": "4lt",
+            "text": [
+              "each metered call carries its order id and the",
+              "margin is shown per order"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/usage.mjs writeOrderId",
+                "test": "tools/usage-order.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/order-usage.mjs orderUsage",
+                "test": "tools/order-margin.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "council",
         "kind": "step",
         "label": "Council on different models",
@@ -4003,16 +4239,19 @@
             ]
           },
           {
-            "id": "previews-go",
-            "ledger": "4qe",
+            "id": "previews-signoff",
+            "ledger": "4qe, 4qp",
             "text": [
-              "no owner-go without a standing preview, and only",
-              "on a concept whose preview passed"
+              "no creative director sign-off without a standing",
+              "preview, and one that passed"
             ],
             "proven": true,
             "probes": [
               {
-                "label": "tools/lib/preview-flow.mjs goPreviewProblems",
+                "label": [
+                  "tools/lib/preview-flow.mjs",
+                  "signoffPreviewProblems"
+                ],
                 "test": "tools/concept-preview.test.mjs",
                 "problems": []
               }
@@ -4343,118 +4582,6 @@
                   "packages/contract/tests/",
                   "marketing-art-website-motion-choice.test.ts"
                 ],
-                "problems": []
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "pay",
-        "kind": "step",
-        "label": "Client pays the order",
-        "step": "payment",
-        "actors": [
-          "client"
-        ],
-        "artifacts": [],
-        "agents": [
-          {
-            "role": "account-manager",
-            "model": "claude-opus-5-5"
-          }
-        ],
-        "state": "proven",
-        "proof": [
-          {
-            "id": "pay-gate",
-            "ledger": "4lo, 4lt",
-            "text": [
-              "the build is refused until the job's own order",
-              "is paid; another order's payment does not count"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": "tools/lib/order-wiring.mjs payProblems",
-                "test": "tools/order-wiring.test.mjs",
-                "problems": []
-              }
-            ]
-          },
-          {
-            "id": "pay-invoice",
-            "ledger": "4mf",
-            "text": [
-              "the checkout asks for an invoice in the seller's",
-              "name (no tax line) and the paid order keeps the",
-              "invoice id and link"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": "packages/pay-stripe/src/index.ts sessionForm",
-                "test": "packages/pay-stripe/tests/checkout-form.test.ts",
-                "problems": []
-              },
-              {
-                "label": "packages/signup/src/callback.ts handleCallback",
-                "test": "packages/signup/tests/proof.test.ts",
-                "problems": []
-              }
-            ]
-          },
-          {
-            "id": "pay-link",
-            "ledger": "4lo, 4lt",
-            "text": [
-              "the build gate reads the payment of the job's",
-              "own order from the sign-up book; another order's",
-              "payment does not release it"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "job-delivery.ts marketingMayBuild"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/",
-                  "job-delivery.test.ts"
-                ],
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "job-delivery.ts marketingOrderFacts"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/",
-                  "job-delivery.test.ts"
-                ],
-                "problems": []
-              }
-            ]
-          },
-          {
-            "id": "pay-order",
-            "ledger": "4lt",
-            "text": [
-              "each metered call carries its order id and the",
-              "margin is shown per order"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": "tools/lib/usage.mjs writeOrderId",
-                "test": "tools/usage-order.test.mjs",
-                "problems": []
-              },
-              {
-                "label": "tools/lib/order-usage.mjs orderUsage",
-                "test": "tools/order-margin.test.mjs",
                 "problems": []
               }
             ]
@@ -5101,7 +5228,7 @@
             "text": [
               "two revision rounds are included; a third is",
               "refused (rounds-used), and nothing is priced: no",
-              "change order is opened"
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
@@ -5141,7 +5268,7 @@
             "text": [
               "two revision rounds are included; a third is",
               "refused (rounds-used), and nothing is priced: no",
-              "change order is opened"
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
@@ -5991,6 +6118,13 @@
       },
       {
         "from": "floorg",
+        "to": "pay",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "pay",
         "to": "council",
         "kind": "next",
         "proof": [],
@@ -6265,13 +6399,6 @@
       },
       {
         "from": "motion-choice",
-        "to": "pay",
-        "kind": "next",
-        "proof": [],
-        "state": "proven"
-      },
-      {
-        "from": "pay",
         "to": "details",
         "kind": "next",
         "proof": [],
@@ -6601,7 +6728,7 @@
             "text": [
               "two revision rounds are included; a third is",
               "refused (rounds-used), and nothing is priced: no",
-              "change order is opened"
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
@@ -6652,7 +6779,7 @@
             "text": [
               "two revision rounds are included; a third is",
               "refused (rounds-used), and nothing is priced: no",
-              "change order is opened"
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
@@ -6687,7 +6814,7 @@
             "text": [
               "two revision rounds are included; a third is",
               "refused (rounds-used), and nothing is priced: no",
-              "change order is opened"
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
@@ -7249,7 +7376,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 12,
-        "frameworks": 17,
+        "frameworks": 18,
         "playbooks": 22,
         "named": {
           "count": 0,
@@ -7364,7 +7491,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 7,
-        "frameworks": 34,
+        "frameworks": 35,
         "playbooks": 25,
         "named": {
           "count": 1,

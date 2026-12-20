@@ -24,36 +24,6 @@ const HASH = hashOf(WORDING);
 const part = (h: Awaited<ReturnType<typeof host>>, id: string) =>
   h.report().parts.find((p) => p.id === id);
 
-const withTelr = (secrets = true) => ({
-  secrets: { ...FULL.secrets, ...(secrets ? { "telr-store": "TELR_STORE",
-    "telr-auth": "TELR_AUTH", "telr-hook": "TELR_HOOK" } : {}) },
-  vendors: { stripe: FULL.vendors!.stripe!, telr: { on: true,
-    storeSecret: "telr-store", authSecret: "telr-auth",
-    webhookSecret: "telr-hook" } } });
-const TELR_ENV = { ...ENV, TELR_STORE: "12345", TELR_AUTH: "auth-key-1",
-  TELR_HOOK: "hook-secret-1" };
-
-describe("Telr is the payment vendor behind its three secrets", () => {
-  it("is chosen when the store, the key and the hook are stored",
-    async () => {
-      const h = await host(await freshDb(), { env: TELR_ENV },
-        withTelr());
-      expect((await hostServices(h).signup()).provider).toBe("telr");
-      expect(part(h, "payments")).toMatchObject({ state: "on" });
-      expect(part(h, "payments")!.note).toContain("Telr");
-      await h.close();
-    });
-  it("says which secret is missing and falls back, never to a dead end",
-    async () => {
-      const h = await host(await freshDb(), { env: ENV }, withTelr());
-      const p = part(h, "payments:telr")!;
-      expect(p.state).toBe("not-connected");
-      expect(p.note).toContain("telr-store");
-      expect((await hostServices(h).signup()).provider).toBe("scripted");
-      await h.close();
-    });
-});
-
 describe("service terms reach billing", () => {
   async function setup() {
     const h = await host(await freshDb());

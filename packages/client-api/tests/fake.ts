@@ -34,16 +34,22 @@ const pickRead = (p?: { concept: string; firstAt: number }) => p ? {
 export const fakePorts = (): ClientApiPorts & { said: string[];
   picks: { client: string; actor: string; concept: string;
     firstAt: number }[];
-  asked: string[];
+  asked: string[]; support: { client: string; email: string;
+    topic: string; order?: string | undefined }[];
   devices: { id: string; client: string; sub: unknown }[] } => {
   const said: string[] = [];
   const picks: { client: string; actor: string; concept: string;
     firstAt: number }[] = [];
   const asked: string[] = [];
+  const support: { client: string; email: string; topic: string;
+    order?: string | undefined }[] = [];
   const devices: { id: string; client: string; sub: unknown }[] = [];
   const guard = <T>(f: (c: string) => T) =>
     async (seat: ApiSeat, c: string) => mine(seat, c) ? ok(f(c)) : deny;
-  return { said, picks, asked, devices,
+  return { said, picks, asked, devices, support,
+    fileSupport: async (seat, c, e) => !mine(seat, c) ? deny
+      : (support.push({ client: c, email: e.email, topic: e.topic,
+        order: e.order }), ok({ ref: `sp-${c}-0001` })),
     concepts: async (seat, c, order) => !mine(seat, c) ? deny
       : order !== `ord-${c}` ? { ok: false as const, code: "not-found",
         message: "no such order" }
@@ -86,6 +92,24 @@ export const fakePorts = (): ClientApiPorts & { said: string[];
       }
       asked.push(c);
       return ok(true as const);
+    },
+    conceptChat: async (seat, c, order) => !mine(seat, c) ? deny
+      : order !== `ord-${c}` ? { ok: false as const, code: "not-found",
+        message: "no such order" }
+        : ok({ turns: said.filter((x) => x.startsWith("concept:")).map(
+          (x) => ({ from: "client", text: x.slice(8) })),
+        pending: null }),
+    sayConcepts: async (seat, c, order, text) => {
+      if (!mine(seat, c) || seat.signer.role !== "client-owner") {
+        return deny;
+      }
+      if (order !== `ord-${c}`) {
+        return { ok: false as const, code: "not-found",
+          message: "no such order" };
+      }
+      said.push(`concept:${text}`);
+      return ok(/yes/i.test(text) ? { say: "Done.", adjustment: 1 }
+        : { say: "What is missing for you?" });
     },
     brief: guard(() => ({ state: "ready" as const,
       make: ["A website of five pages"], pages: ["Home", "About"],

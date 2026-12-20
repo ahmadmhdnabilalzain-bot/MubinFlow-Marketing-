@@ -197,6 +197,32 @@ describe("concepts, pick and brief (LEDGER 4qp)", () => {
       expect(o.body).toMatchObject({ state: "more-asked",
         more: "asked" });
     });
+  it("concept chat: the owner says, the member only reads (4rq)",
+    async () => {
+      const ports = fakePorts();
+      const say = ROUTES.find((x) => x.id === "concepts-say")!;
+      const chat = ROUTES.find((x) => x.id === "concepts-chat")!;
+      const a = await say.run!(ports, A, { id: "ord-a",
+        body: { text: "none feels right" } });
+      expect(a).toMatchObject({ status: 200, body: { adjusted: false } });
+      const b = await say.run!(ports, A, { id: "ord-a",
+        body: { text: "yes, go ahead" } });
+      expect(b.body).toMatchObject({ adjusted: true });
+      const seen = await chat.run!(ports, seatOf("a", "client-member"),
+        { id: "ord-a" });
+      expect(seen.status).toBe(200);
+      expect((seen.body as any).turns).toHaveLength(2);
+      const member = await say.run!(ports, seatOf("a", "client-member"),
+        { id: "ord-a", body: { text: "hi" } });
+      expect(member.status).toBe(403);
+      const op = await say.run!(ports, seatOf(null, "operator"),
+        { id: "ord-a", body: { text: "hi" } });
+      expect(op.status).toBe(403);
+      expect((await say.run!(ports, A, { id: "ord-a",
+        body: { text: " " } })).status).toBe(400);
+      expect((await say.run!(ports, B, { id: "ord-a",
+        body: { text: "hi" } })).status).toBe(404);
+    });
   it("brief: read back and one click to approve", async () => {
     const b = await call("brief", A);
     expect(b.body).toMatchObject({ state: "ready",
@@ -301,5 +327,43 @@ describe("notifications and devices", () => {
     expect(JSON.stringify(o.body)).toContain("n-a");
     expect(JSON.stringify(o.body)).not.toContain("n-b");
     expect((await call("notifications-read", A)).status).toBe(200);
+  });
+});
+
+describe("support (LEDGER 4rm)", () => {
+  const post = (seat: typeof A | null, body: unknown, ports = fakePorts()) =>
+    ROUTES.find((x) => x.id === "support")!.run!(ports, seat, { body });
+  it("the form comes prefilled with the client's e-mail and orders",
+    async () => {
+      const o = await call("support-form", A);
+      expect(o.body).toMatchObject({ email: "a@x.test",
+        orders: ["ord-a"] });
+    });
+  it("files an entry with the seat's own e-mail, never the request's",
+    async () => {
+      const ports = fakePorts();
+      const o = await post(A, { topic: "payment", order: "ord-a",
+        message: "My invoice looks wrong" }, ports);
+      expect(o.status).toBe(200);
+      expect(o.body).toEqual({ ok: true, ref: "sp-a-0001" });
+      expect(ports.support).toEqual([{ client: "a", email: "a@x.test",
+        topic: "payment", order: "ord-a" }]);
+    });
+  it("refuses another client's order, an empty message, a bad topic, "
+    + "an extra field", async () => {
+    expect((await post(A, { topic: "other", order: "ord-b",
+      message: "x" })).status).toBe(400);
+    expect((await post(A, { topic: "other", message: " " })).status)
+      .toBe(400);
+    expect((await post(A, { topic: "refund", message: "x" })).status)
+      .toBe(400);
+    expect((await post(A, { topic: "other", message: "x",
+      email: "evil@x.test" })).status).toBe(400);
+  });
+  it("401 with no seat, 403 for the operator", async () => {
+    expect((await post(null, { topic: "other", message: "x" })).status)
+      .toBe(401);
+    expect((await post(seatOf(null, "operator"), { topic: "other",
+      message: "x" })).status).toBe(403);
   });
 });

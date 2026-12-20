@@ -1,0 +1,55 @@
+/* The owner's dashboard: dark obsidian glass (LEDGER 4sd, 4se,
+   docs/standards/ui-bans.md). Scoped to .owner-scope so no other
+   screen changes. Hairlines are 0.5 px at about 7 per cent; depth
+   comes from luminance and a top-edge specular catch, never a black
+   drop shadow; icons are 1.25 px strokes; the page background is a
+   layered radial light horizon, not a two-stop gradient. Text steps
+   are 95 / 62 / 52 per cent (the 50 and 30 of the rule, lifted so
+   every pair keeps WCAG AA). */
+.owner-scope {
+  --app-canvas: oklch(0.145 0.012 257);
+  --app-surface: oklch(0.96 0.004 248 / 0.035);
+  --app-sunken: oklch(0.96 0.004 248 / 0.055);
+  --app-ink: oklch(0.96 0.004 248 / 0.95);
+  --app-ink-2: oklch(0.96 0.004 248 / 0.8);
+  --app-text-2: oklch(0.96 0.004 248 / 0.62);
+  --app-text-3: oklch(0.96 0.004 248 / 0.54);
+  --app-on-ink: oklch(0.15 0.012 257);
+  --app-line: oklch(0.96 0.004 248 / 0.07);
+  --app-line-strong: oklch(0.96 0.004 248 / 0.14);
+  --app-ok: oklch(0.8 0.13 155);
+  --app-warn: oklch(0.82 0.12 80);
+  --app-bad: oklch(0.78 0.13 25);
+  --app-info: oklch(0.8 0.1 257);
+  --owner-spec: inset 0 0.5px 0 oklch(0.96 0.004 248 / 0.1);
+  color-scheme: dark;
+  background-image:
+    radial-gradient(70% 42% at 50% -6%, oklch(0.3 0.03 257 / 0.55),
+      transparent 70%),
+    radial-gradient(50% 36% at 88% 8%, oklch(0.32 0.04 88 / 0.14),
+      transparent 72%),
+    radial-gradient(60% 40% at 6% 100%, oklch(0.26 0.03 257 / 0.4),
+      transparent 70%);
+  background-attachment: fixed;
+}
+:where(.owner-scope) .shadow-app-ring {
+  box-shadow: 0 0 0 0.5px var(--app-line), var(--owner-spec);
+  backdrop-filter: blur(18px) saturate(1.1);
+}
+:where(.owner-scope) .shadow-app-ring-strong {
+  box-shadow: 0 0 0 0.5px var(--app-line-strong), var(--owner-spec);
+}
+.owner-scope svg { stroke-width: 1.25; opacity: 0.8; }
+.owner-scope .owner-hair { box-shadow: 0 -0.5px 0 var(--app-line); }
+.owner-scope .owner-dot { width: 4px; height: 4px; border-radius: 9999px;
+  box-shadow: 0 0 6px 0.5px currentColor; }
+.owner-scope .owner-scroll { scrollbar-width: thin;
+  scrollbar-color: oklch(0.96 0.004 248 / 0.18) transparent; }
+.owner-scope .owner-fig { font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em; }
+.owner-scope table { font-variant-numeric: tabular-nums; }
+html[lang="ar"] .owner-scope .owner-fig { letter-spacing: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .owner-scope a:active, .owner-scope button:active {
+    transform: scale(0.985); }
+}

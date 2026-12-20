@@ -104,7 +104,7 @@ When: the client runs that channel.
 Holds when in scope: email-and-messaging.
 
 #### `service-sold-alone`
-Row: change-order needs service-plan (signed-off).
+Row: request-routing needs service-plan (signed-off).
 When: the client bought one service alone.
 Holds when in scope: standalone.
 

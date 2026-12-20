@@ -109,3 +109,92 @@ ORDER SHOWN: {"client":"kestrel-bakery","step":"website-concept-pictures","shown
 
 FULL SUITES (this branch; the same failures fail on the lead's branch d9a1359a, run alone, without this work)
 contract 3739/3739; client-api 53/53; web: see report; marketing: m2a-round2 (2), arabic-first-walk (1) fail on baseline too; worker-service: service.test (1) fails on baseline too; tools: 15 fail on baseline too (delivery-cli, flow-map, flow-map-probe, order-context, period-model-packs, prices, product-policy, rules-4fs, rules-u06, rules-u11, visual-flow-make-am6, visual-flow-make-am8, ledger-map); option-keep (mine) fixed
+
+W-C3 TYPES RERUN, 2026-12-20: u5-lock-run.ts with typed imports (tools/lib/*.d.mts) and a real JobRow
+PICK idea-2: {"ok":true,"value":true}
+PICK idea-4: {"ok":true,"value":true}
+FILED: pick=idea-4 changes=1 firstAt=2026-12-20T05:18:38.404Z lockedAt=2026-12-20T05:23:38.404Z
+TICK inside the five minutes: [["pick-lock","waiting-time"]] flow-calls=[] order-picks=0
+MSG EN: You picked your concept. You can change it for five minutes (until 05:23 UTC); then we start building.
+CLOCK: the five minutes have passed (pick first made 5:01 ago)
+TICK after the lock: [["kestrel-bakery:website-visuals","done"]] flow-calls=["maker:website-visuals"] order-picks=1
+ORDER PICK: {"pick":"idea-4","order":["idea-4","idea-1","idea-2","idea-3","idea-5"],"turnedDown":[],"comments":"I like idea-4","by":{"name":"Noor Owner","role":"client"},"at":"2026-12-20T05:18:37.412Z"}
+ORDER SHOWN: {"client":"kestrel-bakery","step":"website-concept-pictures","shown":["idea-4","idea-1","idea-2","idea-3","idea-5"],"picked":"idea-4","at":"2026-12-20T05:18:37.412Z"}
+apps/web tsc: none of the three errors (u5-lock-run TS7016 x2, TS2345); 1 other error left (src/app/manifest.ts, not this unit)
+unit tests 55/55 (service-chats, change-guard, concepts, job-delivery, job-change); tools pick-lock and option-keep 17/17
+
+W-C4 CONCEPT CHAT AND ADJUSTMENT BRIDGE, 2026-12-20 (LEDGER 4rq, 4rn, 4rk, 4rf)
+Live run through the real account-manager agent (Sonnet, metered, hard stop USD 1) on a fictional UAE coffee roaster; the page's own function sayConcepts; the order file through the flow's own amend; script apps/web/scripts/u5-chat-run.ts
+ORDER kestrel-bakery-2026-12-20-45d job C-0012-J001: five concepts of a fictional coffee roaster in Al Quoz, paid; cap USD 1
+
+CLIENT: None of these feels right to me. Can you do another set?
+AGENT: Thank you for telling me plainly. It helps, because it means something about these still isn't speaking to you, and I'd like to find out what. When you looked at them, what did you feel? Was it the look, the story, or the way the page moves? And was there a moment in any of the five, even a small one, that felt a little like you?
+
+CLIENT: I like the roasting drum one, Roasted in Al Quoz, but it feels like a factory. Our customers come for the people and the smell of fresh beans, in the morning.
+AGENT: Thank you, that helps a lot. The drum is the right heart for you. What's wrong is that it feels like machinery, when your customers come for the people and the smell of fresh beans in the morning. Here is what I'd suggest for "Roasted in Al Quoz". The drum stays as the glowing centre of the page. It would be seen through the people who work around it, in warm early-morning light, with the fresh beans as the main thing you see. The page would feel like a morning at your counter, not a production line. The exact change I'd file is: "Keep the roasting drum as the light source of the page, but make it warm and human. Show the people who roast and serve, in soft early-morning light, with fresh beans and the feeling of their aroma at the centre, so it feels like a morning at the café, not a factory." Is that the right way to make it yours? If so, shall I go ahead with it?
+
+CLIENT: Yes, please go ahead with that.
+AGENT: Thank you, I'm glad that feels right. I'm taking "Roasted in Al Quoz" forward with this change: keep the roasting drum as the light source of the page, but make it warm and human. It will show the people who roast and serve, in soft early-morning light, with fresh beans and the feeling of their aroma at the centre, so it feels like a morning at the café, not a factory. The team will work it into the concept. When it's ready, you'll see it and can tell me whether it now feels like your café.
+[FILED concept-adjust #1]
+
+FILED ADJUSTMENTS: [["drum-glow","Keep the roasting drum as the light source of the page, but make it warm and human. Show the people who roast and serve, in soft early-morning light, with fresh beans and the feeling of their aroma at the centre, so it feels like a morning at the café, not a factory."]]
+AMENDED /tmp/u5c-qrTDAv/order.json: amendment 1, 1 change(s)
+BRIDGE: [{"n":1,"status":"taken"}]
+ORDER AMENDMENT: [{"date":"2026-12-20","by":"client","said":"Yes, please go ahead with that.","changes":[{"kind":"concept-adjust","action":"change","name":"drum-glow","to":"Keep the roasting drum as the light source of the page, but make it warm and human. Show the people who roast and serve, in soft early-morning light, with fresh beans and the feeling of their aroma at the centre, so it feels like a morning at the café, not a factory."}]}]
+adjusted ids ["drum-glow"]; revision rounds used 0
+
+-- the client picks a concept, and the five minutes pass --
+PICK: {"ok":true,"value":true}
+LOCKED: the chat now offers the picked concept alone
+
+CLIENT: Actually the map one, can it show our second branch too?
+AGENT: Thank you, that's a lovely thing to want. Since your direction is "Find us in Al Quoz", the map you walk stop by stop, every change now goes into that one concept. I'd also like to carry what you loved about the drum into it: the people and the smell of fresh beans in the morning. The map can feel like a walk to your counter, not a plan of a site. Here is the change I'd suggest, in these words: "Keep the page as a map you walk, stop by stop, and add our second branch as another stop on the same walk, so both cafés can be found on the one map, each with its own people and the morning feel of fresh beans." Is that the right way to make it yours? If so, shall I go ahead with it?
+
+CLIENT: And the roasting drum one, can it say since 1998?
+AGENT: Thank you. Since 1998 is a real part of your story, and I'd like it on the page. Your direction is the map, "Find us in Al Quoz", so I'd bring it into that concept and not into the drum one. It can become the first stop on the walk, where the story starts. Here is the change I'd suggest, in these words: "Keep the page as a map you walk, stop by stop. Begin the walk with 'since 1998', add our second branch as another stop on the same walk, so both cafés can be found on the one map, each with its own people and the morning feel of fresh beans." Is that the right way to make it yours? If so, shall I go ahead with it?
+TURNS KEPT: 10
+
+calls 5, cost USD 0.089
+
+BROWSER RUN with the chat panel on the page (app-judge, 0 fail on the concepts route, phone and desktop, EN and AR):
+client_job_C_0012_J001_concepts-phone-en: 0 fail, 0 warn
+client_job_C_0012_J001_concepts-phone-ar: 0 fail, 0 warn
+client_job_C_0012_J001_concepts-desktop-en: 0 fail, 0 warn
+client_job_C_0012_J001_concepts-desktop-ar: 0 fail, 0 warn
+client_brief-phone-en: 0 fail, 1 warn
+client_brief-phone-ar: 0 fail, 1 warn
+client_brief-desktop-en: 0 fail, 1 warn
+client_brief-desktop-ar: 0 fail, 1 warn
+
+W-C5 THE DOOR TRACE, 2026-12-20 (LEDGER 4sk): the same chat run with the production wiring: the host makes the agent (chat-people.ts), the session goes through the knowledge door (packages/runner door-session.ts), the call is metered under the job (cap USD 0.20). On this run the gate sent the agent's first change back (it must say the change word for word) and the later yes found nothing pending, so nothing was filed: the gates held; the earlier run above filed one.
+ORDER kestrel-bakery-2026-12-20-45d job C-0012-J001: five concepts of a fictional coffee roaster in Al Quoz, paid; cap USD 1
+
+CLIENT: None of these feels right to me. Can you do another set?
+AGENT: Thank you for telling me plainly. It helps more than a polite yes would. Before we change anything, I'd like to understand what you felt when you looked at them. Was something missing, or did something feel wrong? When you picture a customer arriving on your website for the first time, what do you want them to feel in the first few seconds? And was any one of the five even a little close, such as "From bean to cup", "Roasted in Al Quoz" or "Taste in layers"? If so, what would you keep from it? I'd like to get one of them exactly right for you.
+
+CLIENT: I like the roasting drum one, Roasted in Al Quoz, but it feels like a factory. Our customers come for the people and the smell of fresh beans, in the morning.
+[REFUSED agent-refused: say the change back to the client in `say`, word for word, with the concept's headline, and ask whether to go ahead]
+
+CLIENT: Yes, please go ahead with that.
+AGENT: Thank you, that helps a lot. You don't want a factory. You want a warm morning room where people meet and the smell of fresh beans greets you. Before I file anything, I'd like to check I have it right. I'd keep "Roasted in Al Quoz" and its glowing roasting drum. The change is this: "Keep the roasting drum as the warm light of the page, but show it as a morning scene with your people at its centre: the roasters and baristas greeting regulars, and fresh beans and their aroma shown as warmth, not machinery." Shall I go ahead with that change?
+
+FILED ADJUSTMENTS: []
+BRIDGE: []
+ORDER AMENDMENT: undefined
+adjusted ids []; revision rounds used 0
+
+-- the client picks a concept, and the five minutes pass --
+PICK: {"ok":true,"value":true}
+LOCKED: the chat now offers the picked concept alone
+
+CLIENT: Actually the map one, can it show our second branch too?
+AGENT: Thank you. That's a lovely thought, and it changes what I'd file. I'll set the roasting drum change aside. Your direction is "Find us in Al Quoz", the map you walk stop by stop, so we'll make that one exactly yours. Here is what I'd suggest. Both branches become stops on the walk. You'd also keep what you told me matters most, the people and the smell of fresh beans in the morning. The change is this: "Show your second branch as another stop on the map walk, next to the Al Quoz one, so a visitor can go from one branch to the other. At each stop, show your people greeting regulars and the warmth of fresh beans in the morning." Shall I go ahead with that change?
+
+CLIENT: And the roasting drum one, can it say since 1998?
+AGENT: Thank you. "Since 1998" is a lovely detail, and it tells me how long your people have been part of the neighbourhood. Your direction is "Find us in Al Quoz", the map you walk stop by stop, so I'd keep everything within that one. I can take what you liked in the roasting drum idea, and "since 1998", and make the map carry it. I haven't filed anything yet. I'm still holding the question about your second branch as another stop on the walk. Which matters more to you here: that "since 1998" is the first thing a visitor reads as they start the walk, or that it's the story behind the Al Quoz stop, where the roasting happens? Once I know, I'll put it into one clear change for you to confirm.
+TURNS KEPT: 9
+
+DOOR TRACE: 9 metered calls; the first carried {"agent":"account-manager","role":"account-manager","packs":["account-manager","compliance","document-shapes","ecommerce","industry-playbooks","judge-standards","measurement","out-of-home","platform-specs","taste","uae-market","website-guide","zernio"],"rules":"91f523ef151e","modules":["mistakes-of-agents"]}
+every call carried the door: true
+
+calls 9, cost USD 0.122 (cap 0.2)

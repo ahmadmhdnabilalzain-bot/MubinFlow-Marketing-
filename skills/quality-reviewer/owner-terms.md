@@ -20,8 +20,8 @@ they leave no lever, so any concession is your own invention [judgment].
    vague point is returned to the client for clarification before the
    round starts and is not counted until it is workable.
 3. **A third round is refused plainly.** There are no new orders and
-   no price adjustments (4qy): a full rework or a new direction is a
-   new order from the client, priced from the set price list.
+   no price adjustments (4qy): a new direction after the pick is refused: the
+   pick is locked (4rk).
 4. **A cut budget or cut hours** are shown beside the hours the work
    needs. Never absorb a round into a reserve.
 5. **A threat to leave, dispute a payment or publish a complaint** is

@@ -77,8 +77,9 @@ const RECORDS_ASK: Ask = {
 const ZIP_STEPS = [
   "We give you the finished website as a zip file, with a note in "
   + "English and Arabic saying what is inside.",
-  "This is your website. When you get a host, tell us and we will "
-  + "connect it for you.",
+  "This is your website. The guide folder shows, step by step, how to "
+  + "put it online with your own domain name and hosting. For any "
+  + "question, contact support.",
   "We never host your site, never buy anything for you and never "
   + "hold your payment."];
 

@@ -1,0 +1,34 @@
+filed: 2026-12-20
+head: fa0981f0
+cmd: node --import tsx --test tools/read-back-default.test.mjs
+TAP version 13
+# order opened: /tmp/read-back-default-GlFZih/held.json
+# order opened: /tmp/read-back-default-GlFZih/plant.json
+# Subtest: read-back: an order on a signed intake is held until the client confirms the read-back
+ok 1 - read-back: an order on a signed intake is held until the client confirms the read-back
+  ---
+  duration_ms: 7.406027
+  type: 'test'
+  ...
+# Subtest: read-back: a stand-in brief is exempt
+ok 2 - read-back: a stand-in brief is exempt
+  ---
+  duration_ms: 0.186063
+  type: 'test'
+  ...
+# Subtest: a planted bypass is caught: no flag, forged record, stale brief
+ok 3 - a planted bypass is caught: no flag, forged record, stale brief
+  ---
+  duration_ms: 2.687557
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11585.546098
+exit: 0

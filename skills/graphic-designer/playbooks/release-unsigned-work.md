@@ -98,7 +98,7 @@ Work these steps before building and again before the notes go out.
    needs. The agency neither holds nor judges that approval;
    compliance is read for what to ask. A matter the protocol sends
    upward is settled by the managing director, never sent to the
-   owner (4gi). Done when the held files, the offer, the change-order
+   owner (4gi). Done when the held files, the offer, the request-routing
    price and the request for confirmation sit in one note.
 
 Worked example: `examples/mazaya-sale-conflicts.md`.

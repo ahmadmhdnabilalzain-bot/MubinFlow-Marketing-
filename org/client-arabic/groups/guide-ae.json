@@ -8,7 +8,11 @@
     ],
     "s1": [
       "Find your registrar. If you have none yet, the TDRA publishes a ",
-      "list of accredited registrars on its `aeDA` pages."
+      "list of accredited registrars on its `aeDA` pages. The UAE list ",
+      "we read (last updated 20/08/2025) shows du, Etisalat, ",
+      "BUZINESSWARE, Gate Hills, Host Arabia and AEserver, and it has ",
+      "further tabs for brand protectors and international registrars. ",
+      "The list is not a recommendation."
     ],
     "s2": [
       "Sign in to your registrar's client area and open the list of your ",
@@ -29,8 +33,8 @@
       "`www` with the values from your host, then save."
     ],
     "s6": [
-      "Wait. At the accredited registrar we read, changes usually work ",
-      "within a couple of hours."
+      "Wait. At one registrar whose help page we read, changes usually ",
+      "work within a couple of hours."
     ],
     "n1": [
       "Editing or deleting the wrong `A` or `MX` record can take your ",
@@ -53,7 +57,10 @@
     "s1": [
       "حدّد شركة التسجيل لديك. وإن لم تكن لديك شركة بعد، فتنشر الهيئة ",
       "العامة لتنظيم قطاع الاتصالات والحكومة الرقمية (TDRA) قائمة ",
-      "بالشركات المعتمدة في صفحات `aeDA`."
+      "بالشركات المعتمدة في صفحات `aeDA`. وتُظهر القائمة الإماراتية التي ",
+      "قرأناها (آخر تحديث 20/08/2025) du وEtisalat وBUZINESSWARE وGate ",
+      "Hills وHost Arabia وAEserver، وفيها تبويبات أخرى لحماة العلامات ",
+      "التجارية والشركات الدولية. والقائمة ليست توصية."
     ],
     "s2": [
       "سجّل الدخول إلى منطقة العملاء لدى شركة التسجيل وافتح قائمة أسماء ",
@@ -74,7 +81,7 @@
       "زوّدتك بها جهة الاستضافة، ثم احفظ."
     ],
     "s6": [
-      "انتظر؛ ففي شركة التسجيل المعتمدة التي قرأنا صفحاتها تسري ",
+      "انتظر؛ ففي شركة تسجيل واحدة قرأنا صفحة المساعدة الخاصة بها تسري ",
       "التغييرات عادةً خلال ساعتين تقريباً."
     ],
     "n1": [

@@ -43,6 +43,10 @@ export const NODES = [
   n('floorg', 'Floor guidelines from the studies, checked', {
     codeAgents: ['floor-seat'],
     reqs: ['floor-guidelines', 'floor-set'] }),
+  n('pay', 'Brief confirmed, then the client pays in full', {
+    step: 'payment', codeAgents: ['step:payment'],
+    reqs: ['pay-first', 'pay-ask', 'pay-gate', 'pay-invoice', 'pay-link',
+      'pay-order'] }),
   n('council', 'Council on different models', { step: 'council', seats: true,
     reqs: ['council-mix', 'council-run', 'council-slots', 'council-seats',
       'council-knowledge'] }),
@@ -52,7 +56,7 @@ export const NODES = [
     reqs: ['concepts-five', 'concepts-time'] }),
   n('previews', 'Each concept as a coded page, floor-judged', {
     step: 'previews', agents: ['web-developer'], seats: true,
-    reqs: ['previews-gates', 'previews-floor', 'previews-go'] }),
+    reqs: ['previews-gates', 'previews-floor', 'previews-signoff'] }),
   n('pictures', 'Prompts and the five pictures', { step: 'pictures',
     reqs: ['pictures-prompts', 'pictures-make'] }),
   d('premium', 'Director: premium?', { agents: [PICTURE_APPROVER],
@@ -66,9 +70,6 @@ export const NODES = [
   n('motion-choice', 'Static, 3D or animated', { artifacts:
     ['website-motion-choice'], step: 'motion-choice',
   reqs: ['motion-choice'] }),
-  n('pay', 'Client pays the order', { step: 'payment',
-    codeAgents: ['step:payment'],
-    reqs: ['pay-gate', 'pay-invoice', 'pay-link', 'pay-order'] }),
   n('details', 'Copy, visuals, design details', { step: 'details',
     reqs: ['details-agency'] }),
   n('build', 'Build, with motion when chosen', { step: 'build',
@@ -150,7 +151,7 @@ export const EDGES = [
     'go back to the chat', reqs: ['enough-loop'] }),
   e('enough', 'strategy', 'yes', { label: 'yes',
     reqs: ['enough-decision'] }),
-  e('strategy', 'floorg'), e('floorg', 'council'),
+  e('strategy', 'floorg'), e('floorg', 'pay'), e('pay', 'council'),
   e('council', 'distinct'),
   e('distinct', 'council', 'loop', { label: 'a pair is named: back to ' +
     'drafting', reqs: ['distinct-judge'] }),
@@ -169,7 +170,7 @@ export const EDGES = [
   e('floor1', 'shortlist', 'yes', { label: 'yes: at least equal',
     reqs: ['floor-judge'] }),
   e('shortlist', 'pick'), e('pick', 'motion-choice'),
-  e('motion-choice', 'pay'), e('pay', 'details'),
+  e('motion-choice', 'details'),
   e('details', 'build'), e('build', 'hosting'),
   e('hosting', 'host-grant', 'next', { label: 'after providers ' +
     'approve us' }),

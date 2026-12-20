@@ -10,6 +10,7 @@ import { spawnClaude } from "./lib/claude-spawn.mjs";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ensureReferences } from "./lib/ensure-references.mjs";
+import { withKnowledge } from "./lib/agent-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 
 /** What one call is held at against the cap, by model: about twice the
@@ -58,8 +59,9 @@ export async function main(argv) {
   const r = await withUsage({ job: a.job, step: a.step,
     role: a.role ?? "arabic-seat" }, () => gatedCommand({
     provider: "anthropic", model: a.model,
-    estimateUsd: ESTIMATE_USD[alias] }, async () => {
-    const j = JSON.parse(await claude(alias, system, task));
+    estimateUsd: ESTIMATE_USD[alias] }, async (k) => {
+    const j = JSON.parse(await claude(alias, withKnowledge(system, k),
+      task));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     if (!served.some((m) => m.startsWith(a.model.replace(/\[.*$/, "")))) {

@@ -8,8 +8,10 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import * as fontkit from "fontkit";
 
-const FILES = { latin: "Inter-Bold.otf",
-  arabic: "NotoSansArabic-Bold.ttf" };
+export type Weight = "regular" | "bold";
+const FILES = { regular: { latin: "Inter-Regular.otf",
+  arabic: "NotoSansArabic-Regular.ttf" },
+bold: { latin: "Inter-Bold.otf", arabic: "NotoSansArabic-Bold.ttf" } };
 const ARABIC_CHAR = new RegExp("[\\u0600-\\u06FF\\u0750-\\u077F"
   + "\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]");
 const NEUTRAL = /[\s.,;:!?'"()[\]{}/\\|\-–—·•…%+=<>&@#*_~^$€£]/;
@@ -46,8 +48,8 @@ function fontDir(): string {
 }
 
 const fonts = new Map<string, fontkit.Font>();
-function fontOf(ar: boolean): fontkit.Font {
-  const file = ar ? FILES.arabic : FILES.latin;
+function fontOf(ar: boolean, w: Weight): fontkit.Font {
+  const file = FILES[w][ar ? "arabic" : "latin"];
   let f = fonts.get(file);
   if (!f) {
     const o = fontkit.create(readFileSync(path.join(fontDir(), file)));
@@ -60,11 +62,11 @@ function fontOf(ar: boolean): fontkit.Font {
 const f = (n: number) => String(Math.round(n * 100) / 100);
 
 const cache = new Map<string, Shaped>();
-function shaped(run: Run): Shaped {
-  const key = `${run.ar ? "a" : "l"}|${run.text}`;
+function shaped(run: Run, w: Weight): Shaped {
+  const key = `${w}|${run.ar ? "a" : "l"}|${run.text}`;
   let s = cache.get(key);
   if (!s) {
-    const font = fontOf(run.ar);
+    const font = fontOf(run.ar, w);
     const laid = font.layout(run.text);
     let pen = 0;
     const glyphs = laid.glyphs.map((g, i): Glyph => {
@@ -106,15 +108,18 @@ function outline(g: Glyph, k: number, x: number, y: number): string[] {
 }
 
 /** The width of a text at a size, in points. */
-export const widthOf = (text: string, size: number): number =>
-  runsOf(text).map(shaped).reduce((a, s) => a + s.adv * size / s.upm, 0);
+export const widthOf = (text: string, size: number,
+  w: Weight = "bold"): number =>
+  runsOf(text).map((r) => shaped(r, w))
+    .reduce((a, s) => a + s.adv * size / s.upm, 0);
 
 /** The text cut at the end (with an ellipsis) to fit a width. */
-export function fit(text: string, size: number, max: number): string {
-  if (widthOf(text, size) <= max) return text;
+export function fit(text: string, size: number, max: number,
+  w: Weight = "bold"): string {
+  if (widthOf(text, size, w) <= max) return text;
   const chars = [...text];
   while (chars.length > 1
-    && widthOf(`${chars.join("")}…`, size) > max) chars.pop();
+    && widthOf(`${chars.join("")}…`, size, w) > max) chars.pop();
   return `${chars.join("").trimEnd()}…`;
 }
 
@@ -150,8 +155,9 @@ const visual = (order: Shaped[]): string => order.map((s) => s.run.ar
  * text, or its right edge when `side` is "right"; `y` the baseline;
  * page space has y down. */
 export function drawText(text: string, size: number, x: number, y: number,
-  ink: Ink, rtl: boolean, side: "left" | "right", cs: Charset): string {
-  const runs = runsOf(text).map(shaped);
+  ink: Ink, rtl: boolean, side: "left" | "right", cs: Charset,
+  w: Weight = "bold"): string {
+  const runs = runsOf(text).map((r) => shaped(r, w));
   const total = runs.reduce((a, s) => a + s.adv * size / s.upm, 0);
   const left = side === "right" ? x - total : x;
   let pen = left;

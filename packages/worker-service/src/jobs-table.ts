@@ -29,6 +29,8 @@ export const JOBS: readonly JobRow[] = [
     what: "Take each website order to its next automatic step" },
   { id: "logo-order", every: "order", hour: 0,
     what: "Take each logo order to its next automatic step" },
+  { id: "social-order", every: "order", hour: 0,
+    what: "Take each social content order to its next automatic step" },
   { id: "actions-due", every: "tick", hour: 0,
     what: "Run what the action worker has due" },
 ];

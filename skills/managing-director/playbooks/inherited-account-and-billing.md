@@ -31,7 +31,7 @@ agent builds the `access-checklist`; you decide what the agency accepts.
    differ; check the platform page on the day [unverified].
 5. **Decide the ads running "until the end of the month".** The client
    decides whether they run, pause or end; if we are asked to run
-   them in the meantime it is a `change-order`. We never pay media
+   them in the meantime it is a `request-routing`. We never pay media
    or hold the money; see [media money](
    ../frameworks/media-money-and-transparency.md).
 6. **Security after the handover.** The client changes any password

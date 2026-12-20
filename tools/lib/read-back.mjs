@@ -13,6 +13,12 @@ import crypto from 'node:crypto';
 import { languagesOf, launchDateOf } from './visual-flow-amend.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { amendmentsText } from './visual-flow-amend.mjs';
+import {
+  arabicNameFaults, listOf, marketingFaults,
+} from './product-names.mjs';
+
+const NAMES = listOf(JSON.parse(fs.readFileSync(new URL(
+  '../../org/product-names.json', import.meta.url), 'utf8')));
 
 export const READ_BACK_SEAT = 'quality-reviewer';
 const FREE_STEPS = ['client-brief'];
@@ -104,6 +110,14 @@ export function summaryProblems(s, facts) {
       }
     }
   }
+  for (const l of ['en', 'ar']) {
+    for (const f of marketingFaults(String(s?.[l] ?? ''), NAMES)) {
+      out.push(`the ${l} summary: ${f.rule} (${f.hit})`);
+    }
+  }
+  for (const f of arabicNameFaults(String(s?.ar ?? ''), NAMES)) {
+    out.push(`the ar summary writes a product name in Arabic (${f.hit})`);
+  }
   return out;
 }
 
@@ -114,7 +128,16 @@ export function taskOf(order) {
     + 'the account manager. Restate the client\'s signed brief on one '
     + `plain page (under ${MAX_WORDS} words) in English and in Modern `
     + 'Standard Arabic, then list its facts. Use only the text given. '
-    + 'Name every colour hex and every product. Answer with JSON only: '
+    + 'Name every colour hex and every product, each group as one compact '
+    + 'line of names only (for example "Coming soon: A, B, C."), and '
+    + 'restate each amendment in one short sentence, so every name fits '
+    + 'the word limit; count the words before you answer. Product names '
+    + 'stay in Latin letters everywhere, in the Arabic page too, as '
+    + '"MubinFlow - <Name>" or the bare name (write "Marketing", never an '
+    + 'Arabic word for the product). MubinFlow - Marketing is Live and '
+    + 'its Start opens our client app; only Marketing is self-serve, the '
+    + 'other products lead to Contact with the product preselected. '
+    + 'Answer with JSON only: '
     + '{"summary":{"en":"","ar":""},"facts":{"languages":["en","ar"],'
     + '"colours":["RRGGBB"],"brandKind":"","deliverableCount":0,'
     + '"launchDate":null,"live":[],"coming":[]}}',

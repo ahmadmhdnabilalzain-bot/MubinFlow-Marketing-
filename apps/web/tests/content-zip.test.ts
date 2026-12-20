@@ -51,13 +51,33 @@ describe("the content zip", () => {
       "2026-12-20-instagram-02/caption.txt",
       "2026-12-20-instagram-02/reel-one.mp4",
       "2026-12-21-tiktok-01/caption.txt",
-      "2026-12-21-tiktok-01/reel-one.mp4", "README.txt", "schedule.csv"]);
+      "2026-12-21-tiktok-01/reel-one.mp4", "README.txt", "schedule.csv",
+      "usage-guide.txt"]);
     const rows = z.get("schedule.csv")!.trim().split("\n");
     expect(rows[0]).toBe("date,platform,folder,caption,files");
     expect(rows[1]).toContain('"2026-12-20","Instagram"');
     expect(rows[1]).toContain('"Fresh ""bread"", 2026-12-20"');
     expect(rows).toHaveLength(4);
   });
+  it("carries both languages and a guide in both, and marks stand-ins",
+    () => {
+      const r = contentZip({ paid: true, pieces: [{ ...piece("2026-12-21",
+        "Instagram"), captionAr: "خبز طازج", files: [{ name: "a.png",
+        bytes: new Uint8Array([1]), standIn: true }] }] });
+      if (!r.ok) throw new Error(r.reason);
+      const z = read(r.zip);
+      expect(z.get("2026-12-21-instagram-01/caption-ar.txt"))
+        .toBe("خبز طازج");
+      expect([...z.keys()]).toContain(
+        "2026-12-21-instagram-01/a-standin.png");
+      expect(z.get("schedule.csv")!.split("\n")[0])
+        .toBe("date,platform,folder,caption,caption_ar,files");
+      const g = z.get("usage-guide.txt")!;
+      expect(g).toContain("How to use your content package");
+      expect(g).toMatch(/[\u0600-\u06FF]/);
+      expect(g).toContain("we do not post it");
+      expect(g).not.toMatch(/team member|someone from|our staff/i);
+    });
   it("refuses a day that is not a day", () => {
     expect(() => contentZip({ paid: true, pieces: [piece("20/12/2026",
       "x")] })).toThrow(/YYYY-MM-DD/);

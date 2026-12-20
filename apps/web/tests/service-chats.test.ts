@@ -13,33 +13,57 @@ import { chatAct, chatView, noChatReviewer } from
 // One map of every service and its chat route (LEDGER 4rk): the change
 // guard, the chat page and the support page read this one file.
 describe("org/service-chats.json", () => {
-  it("names every service of the module once, EN and AR", () => {
-    expect(SERVICE_CHATS.map((s) => s.id).sort()).toEqual(
-      [...MARKETING_INTAKE_SERVICES].sort());
+  const ids = (f: (s: typeof SERVICE_CHATS[number]) => boolean) =>
+    SERVICE_CHATS.filter(f).map((s) => s.id);
+  it("lists the five that launch together, then those that come later",
+    () => {
+      expect(ids((s) => s.launch)).toEqual(["website", "logo",
+        "social-content", "seo-geo", "social-campaigns"]);
+      expect(ids((s) => !s.launch)).toEqual(["ugc", "photography",
+        "videography"]);
+    });
+  it("gives each service its names, EN and formal AR", () => {
     for (const s of SERVICE_CHATS) {
       expect(s.name.en.length).toBeGreaterThan(2);
       expect(/[\u0600-\u06FF]/.test(s.name.ar)).toBe(true);
-      expect(s.route).toBe(`/client/chat?service=${s.id}`);
+      expect(/\bAI\b/.test(s.name.en)).toBe(false);
     }
   });
-  it("is the module's own list of services", () => {
-    const ids = new Set(services.services.map((s) => s.id));
-    for (const s of SERVICE_CHATS) expect(ids.has(s.id)).toBe(true);
+  it("gives each launching service its own chat, the later ones none",
+    () => {
+      for (const s of SERVICE_CHATS) {
+        expect(s.route).toBe(s.launch
+          ? `/client/chat?service=${s.id}` : null);
+        expect(s.intake === null).toBe(!s.launch);
+      }
+    });
+  it("uses the module's own intake question sets", () => {
+    for (const s of SERVICE_CHATS.filter((x) => x.intake)) {
+      expect((MARKETING_INTAKE_SERVICES as readonly string[])
+        .includes(s.intake!)).toBe(true);
+      const known = new Set(services.services.map((x) => x.id));
+      expect(known.has(s.intake!)).toBe(true);
+    }
   });
   it("opens exactly the services a client can order at sign-up", () => {
-    expect(SERVICE_CHATS.filter((s) => s.open).map((s) => s.id).sort())
+    expect(ids((s) => s.open).sort())
       .toEqual([...MARKETING_SIGNUP_SERVICES].sort());
   });
-  it("gives each service its route, and none for an unknown one", () => {
-    expect(chatRouteOf("logo-identity"))
-      .toBe("/client/chat?service=logo-identity");
-    expect(serviceChat("organic-social")?.open).toBe(false);
+  it("gives each route, and none for an unknown or later service", () => {
+    expect(chatRouteOf("logo")).toBe("/client/chat?service=logo");
+    expect(chatRouteOf("ugc")).toBeNull();
     expect(chatRouteOf("nope")).toBeNull();
+    expect(serviceChat("social-content")?.open).toBe(false);
   });
-  it("is what the guard sends a request for another service to", () => {
+  it("is where the guard sends a request for another service", () => {
     const c = classifyChange("I also want a logo");
-    expect(c).toEqual({ kind: "service", service: "logo-identity" });
-    expect(chatRouteOf(c.service!)).toContain("service=logo-identity");
+    expect(c).toEqual({ kind: "service", service: "logo" });
+    expect(chatRouteOf(c.service!)).toContain("service=logo");
+    expect(classifyChange("Add SEO too").service).toBe("seo-geo");
+    expect(classifyChange("Please also run a campaign").service)
+      .toBe("social-campaigns");
+    expect(classifyChange("We want photography too").service)
+      .toBe("photography");
   });
 });
 

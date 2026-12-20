@@ -86,6 +86,10 @@ export type ProdHost = Omit<PgHost, "close"> & {
   /** The sign-up service gives the applier of payment call-backs. */
   useCallback(fn: (body: string, signature: string) =>
     Promise<{ ok: boolean }>): void;
+  /** The order runner (LEDGER 4rp): takes a paid website order forward
+   * at once; the kind `website-order-start` calls it. */
+  useStartOrder(fn: (client: string, order: string) =>
+    Promise<{ ok: boolean; message?: string }>): void;
   /** Opens a client for the walk; sign-up's completion calls it. */
   openClient(client: string, by: unknown): ReturnType<typeof openClient>;
   brandKit: { build: typeof buildKit;
@@ -102,8 +106,7 @@ export type ProdHost = Omit<PgHost, "close"> & {
 
 const purposeOf = (c: HostConfig) => {
   const pay = new Set([c.vendors.stripe.keySecret,
-    c.vendors.stripe.webhookSecret, c.vendors.telr.storeSecret,
-    c.vendors.telr.authSecret, c.vendors.telr.webhookSecret]);
+    c.vendors.stripe.webhookSecret]);
   return (n: string) => pay.has(n) ? PAY : TOKEN;
 };
 
@@ -261,6 +264,8 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   vendors: Vendors) {
   const cb: { fn?: (b: string, s: string) => Promise<{ ok: boolean }> } =
     { ...(d.callback ? { fn: d.callback } : {}) };
+  const so: { fn?: (c: string, o: string) =>
+    Promise<{ ok: boolean; message?: string }> } = {};
   const model = await modelOf(config, d, vendors, parts);
   const finishing = buildEngines(config, parts, d.finishing);
   parts.on("brand-kit", "built by code from a signed identity");
@@ -303,6 +308,9 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     alerts, settings: operator.read, session: model.session,
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.time.ms, time: d.time,
+    startOrder: (c, o) => so.fn ? so.fn(c, o) : Promise.resolve({
+      ok: true, message: "no order runner is joined: the next tick "
+        + "takes the order" }),
     callback: (b, s) => cb.fn ? cb.fn(b, s) : Promise.resolve({
       ok: false, message: "no sign-up service applies call-backs" }) });
   await queue.init();
@@ -314,6 +322,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   return { finishing, operator, alerts, queue, terms, site,
     session: model.session,
     useCallback: (fn: NonNullable<typeof cb.fn>) => { cb.fn = fn; },
+    useStartOrder: (fn: NonNullable<typeof so.fn>) => { so.fn = fn; },
     brandKit: { build: buildKit, write: writeKit } };
 }
 

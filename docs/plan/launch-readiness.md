@@ -84,8 +84,8 @@ Findings from the runs:
   in `packages/domain-connect/src/guide-*.ts` and are not in the zip
 - **Formal Arabic (4rh)**: partial | Map 4rh missing; tick output above shows
   an English fallback
-- **`operator` screens**: partial | `apps/web/src/app/operator/*` is a
-  person-facing surface; 4qp says no person from our side
+- **`operator` screens**: removed | no operator screen exists (4qp); the
+  owner's read-only view is `apps/web/src/app/owner/*`
 
 ## 1. Website
 

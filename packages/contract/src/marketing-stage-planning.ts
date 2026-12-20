@@ -1,9 +1,9 @@
 import type { MarketingEntry } from "./marketing-entry";
 import type { MarketingArtifactId } from "./marketing-org";
 import {
-  MARKETING_CHANGE_ORDER_SECTIONS,
-  MarketingChangeOrder,
-} from "./marketing-art-change-order";
+  MARKETING_REQUEST_ROUTING_SECTIONS,
+  MarketingRequestRouting,
+} from "./marketing-art-request-routing";
 import {
   MARKETING_PROJECT_PLAN_HEADER,
   MARKETING_PROJECT_PLAN_SECTIONS,
@@ -31,7 +31,7 @@ import {
   MarketingServicePlan,
 } from "./marketing-art-service-plan";
 // Artifact ids that belong in this map:
-// project-plan, status-report, task-log, work-request, change-order.
+// project-plan, status-report, task-log, work-request, request-routing.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_PLANNING = {
   "service-plan": {
@@ -39,9 +39,9 @@ export const MARKETING_STAGE_PLANNING = {
     sections: MARKETING_SERVICE_PLAN_SECTIONS,
     header: MARKETING_SERVICE_PLAN_HEADER,
   },
-  "change-order": {
-    schema: MarketingChangeOrder,
-    sections: MARKETING_CHANGE_ORDER_SECTIONS,
+  "request-routing": {
+    schema: MarketingRequestRouting,
+    sections: MARKETING_REQUEST_ROUTING_SECTIONS,
     header: [],
   },
   "project-plan": {

@@ -30,9 +30,9 @@ describe("/start sends each person the right way", () => {
         .toBe("/sign-up?next=%2Fclient");
     }
   });
-  it("sends the operator to their own side", () => {
+  it("sends our own staff to the owner's side", () => {
     expect(startTarget({ signedIn: true, operator: true }))
-      .toBe("/operator");
+      .toBe("/owner");
   });
 });
 
@@ -46,5 +46,13 @@ describe("the tab bar marks the right tab", () => {
     expect(tabOn("/client/figures", "/client/account", also)).toBe(true);
     expect(tabOn("/client/orders", "/client/account", also)).toBe(false);
     expect(tabOn("/client/chat", "/client/chat")).toBe(true);
+  });
+  it("keeps the service a button named, and drops an unknown one", () => {
+    expect(startTarget({ signedIn: true, service: "logo" }))
+      .toBe("/client?service=logo");
+    expect(startTarget({ signedIn: false, service: "social-content" }))
+      .toContain("service=social-content");
+    expect(startTarget({ signedIn: true, service: "bank" }))
+      .toBe("/client");
   });
 });

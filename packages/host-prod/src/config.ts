@@ -103,18 +103,10 @@ export const HostConfigSchema = z.strictObject({
     google: Vendor.default({ on: false }),
     stripe: Switch.extend({ keySecret: Name.optional(),
       webhookSecret: Name.optional() }).default({ on: false }),
-    /** Telr's hosted page (the UAE route); `test` unless `live` is
-     * written here in so many words. It wins over Stripe when on. */
-    telr: Switch.extend({ storeSecret: Name.optional(),
-      authSecret: Name.optional(), webhookSecret: Name.optional(),
-      mode: z.enum(["test", "live"]).default("test"),
-      webhookUrl: z.url().refine((u) => new URL(u).protocol === "https:",
-        { message: "https" }).optional() }).default({ on: false,
-      mode: "test" }),
   }).default({ model: { on: false, tier: "start",
     name: "claude-fable-5-2" }, media: {},
   publicProvider: { on: false }, google: { on: false },
-  stripe: { on: false }, telr: { on: false, mode: "test" } }),
+  stripe: { on: false } }),
   /** Site set-up: host access and integration keys are the client's,
    * sealed by the secure form; the operator names only the login of
    * the protected staging copy. */
@@ -182,6 +174,7 @@ export const DEFAULT_KINDS: readonly z.infer<typeof KindRow>[] = [
   { kind: "alert-pass", priority: 3, perClient: 1 },
   { kind: "grant-renewal", priority: 3, perClient: 2 },
   { kind: "payment-callback", priority: 6, perClient: 2 },
+  { kind: "website-order-start", priority: 6, perClient: 2 },
   { kind: "finish-act", priority: 3, perClient: 2 },
 ];
 
@@ -212,8 +205,6 @@ export function usedSecrets(c: HostConfig): string[] {
   for (const x of [v.model, v.publicProvider, v.google,
     ...Object.values(v.media)]) if (x?.on) out.push(x.keySecret);
   if (v.stripe.on) out.push(v.stripe.keySecret, v.stripe.webhookSecret);
-  if (v.telr.on) out.push(v.telr.storeSecret, v.telr.authSecret,
-    v.telr.webhookSecret);
   if (c.site.on) out.push(c.site.reviewUserSecret,
     c.site.reviewPassSecret);
   if (c.objects.kind === "s3") out.push(c.objects.keyIdSecret,

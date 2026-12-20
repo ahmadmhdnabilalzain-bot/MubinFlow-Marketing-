@@ -1,14 +1,14 @@
 # Confirm resources for a new client
 
 **Trigger:** the onboarding stage reaches "operations-manager confirms
-resources", or a client's scope changes (`change-order`).
+resources", or a client's scope changes (`request-routing`).
 
 **Order of work:** `client-brief`, `access-checklist`,
 `onboarding-pack`, then `resource-confirmation`. The `project-plan`
 comes later, after the roadmap, and is built from this confirmation.
 
 **Inputs:** `proposal` (scope and price), `client-brief`,
-`onboarding-pack`, `access-checklist`, `change-order` when scope
+`onboarding-pack`, `access-checklist`, `request-routing` when scope
 changes, capacity table, tool inventory.
 
 **Output:** `resource-confirmation`
@@ -66,7 +66,7 @@ done before the meeting. Done when each has an owner and a tick.
    [client service levels](client-service-levels.md)); the escalation
    path has names and backups.
 5. The change log and the scope line are open for the client (see
-   [scope and new orders](scope-and-change-orders.md)); the hours sold
+   [scope and new orders](scope-and-new-orders.md)); the hours sold
    are entered as the burn baseline.
 6. Backups named for each workflow; SOPs for the client's recurring tasks
    exist or are scheduled.

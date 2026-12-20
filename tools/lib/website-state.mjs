@@ -4,15 +4,16 @@
 import fs from 'node:fs';
 import { nextStep } from './brand-source.mjs';
 import { orderIsPaid } from './order-wiring.mjs';
+import { askProblems, CONCEPT_STEPS, paymentOwed } from './pay-first.mjs';
 import { readText } from './read-text.mjs';
 
 // Every step of the order, the client's moves among them, in the order
 // the flow takes them. `ahead` is what follows the step in this list,
 // so a wait can say which automatic steps run after the client's move.
-export const SEQUENCE = ['floor-guidelines', 'council-record',
-  'website-concept', 'concept-preview', 'owner-go',
+export const SEQUENCE = ['floor-guidelines', 'brief-confirm', 'payment',
+  'council-record', 'website-concept', 'concept-preview',
   'website-concept-pictures', 'pick', 'website-visuals', 'website-design',
-  'website-motion-choice', 'website-motion', 'payment', 'website-build',
+  'website-motion-choice', 'website-motion', 'website-build',
   'approve', 'hosting', 'launch'];
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -26,6 +27,13 @@ export function stateOf(order, floorReady = true) {
   const flow = nextStep(order, floorReady, doc).step;
   const signed = list(order.signed);
   let step = flow;
+  // LEDGER 4re: pay first, then concepts; payment is asked only once
+  // the brief is confirmed
+  if (CONCEPT_STEPS.includes(flow) && paymentOwed(order)) {
+    step = askProblems(order).length === 0 ? 'payment' : 'brief-confirm';
+    const at = SEQUENCE.indexOf(step);
+    return { step, ahead: SEQUENCE.slice(at + 1) };
+  }
   const picked = list(order.picks).length > 0;
   const pictured = list(order.records).some((r) =>
     r.artifact === 'website-concept-pictures');

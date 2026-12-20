@@ -9,3 +9,5 @@ export { planMove, toTsv } from "./move";
 export { checkRules, rulesOf } from "./redirects";
 export { checkPairs, codeProblem } from "./hreflang-pairs";
 export { soft404 } from "./soft404";
+export { SECTIONS, sectionOf } from "./sections";
+export type { Section } from "./sections";

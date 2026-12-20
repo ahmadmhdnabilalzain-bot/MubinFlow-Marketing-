@@ -383,7 +383,7 @@ follows, and no further.
 - A document that needs one the route skips still works: it is built
   from what the route does hold, the signed `client-brief`, the
   signed `service-plan` of a service sold alone and the client's own
-  material. A change order in a route that skips the `roadmap-90d`
+  material. A new order in a route that skips the `roadmap-90d`
   rests on the `service-plan` and needs no roadmap.
 - Where a route names a producer or a signer, the route wins over
   `org/artifacts.json`: in the `logo` route the logo designer makes
@@ -610,7 +610,7 @@ back to the client within 24 hours, and the client has 24 hours on the
 final preview. Silence at either step is approval: the piece goes out
 as it stands. A final "no" takes the piece off the schedule, with no
 refund. The one free revision never includes a reshoot: a reshoot is
-a change order, paid first.
+a new order, paid first.
 
 **Field work.** A shoot or other real-world service is not priced
 sheet x 5. The costing analyst's cost model carries it as field-work

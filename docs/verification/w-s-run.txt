@@ -1,0 +1,58 @@
+run folder seeded; client kestrel-bakery, order kestrel-bakery-2026-12-20-45d
+
+== signed out, English ==
+FAQ items: 10
+order field shown: false
+sent: We have your message
+
+We will reply by email. No need to send it again.
+
+== signed out, Arabic ==
+html dir: rtl
+sent: وصلتنا رسالتك
+
+سنرد عليك عبر البريد الإلكتروني، ولا حاجة لإرسالها ثانية.
+
+== signed in as the owner ==
+email prefilled: owner@kestrel.example (read-only: true)
+orders offered: Not about one order | kestrel-bakery-2026-12-20-45d
+sent: We have your message
+
+We will reply by email. No need to send it again.
+
+== screenshots ==
+lab/w-s-support/signed-out-en-phone.png
+lab/w-s-support/signed-out-en-desktop.png
+lab/w-s-support/signed-out-ar-phone.png
+lab/w-s-support/signed-out-ar-desktop.png
+lab/w-s-support/signed-in-en-phone.png
+lab/w-s-support/signed-in-en-desktop.png
+lab/w-s-support/signed-in-ar-phone.png
+lab/w-s-support/signed-in-ar-desktop.png
+
+== filed records (read back from the host) ==
+sp-kestrel-bakery-0001 | filed under kestrel-bakery | signedIn=true | payment | en | owner@kestrel.example | order=kestrel-bakery-2026-12-20-45d | seat=costing-analyst | escalatesTo=operations-manager | open
+   message: The invoice shows the wrong business name
+   outbox: msg-sp-kestrel-bakery-0001 queued -> We have your message and will reply by e-mail.
+sp-operator-own-0001 | filed under operator-own | signedIn=false | complaint | en | visitor@shop.example | order=- | seat=quality-reviewer | escalatesTo=operations-manager | open
+   message: Nobody answered my first email
+sp-operator-own-0002 | filed under operator-own | signedIn=false | delivery | ar | zaid@shop.example | order=- | seat=web-developer | escalatesTo=operations-manager | open
+   message: لم أستلم الملف المضغوط
+   outbox: msg-sp-operator-own-0001 queued -> We have your message and will reply by e-mail.
+   outbox: msg-sp-operator-own-0002 queued -> We have your message and will reply by e-mail.
+
+== app-judge on /support (EN/AR, phone/desktop) ==
+## support-phone-en: 0 fail, 0 warn
+cls 0.000, lcp n/a
+
+## support-phone-ar: 0 fail, 0 warn
+cls 0.000, lcp n/a
+
+## support-desktop-en: 0 fail, 0 warn
+cls 0.000, lcp n/a
+
+## support-desktop-ar: 0 fail, 0 warn
+cls 0.000, lcp n/a
+
+## Token contrast
+34 of 34 pairs reach AA
