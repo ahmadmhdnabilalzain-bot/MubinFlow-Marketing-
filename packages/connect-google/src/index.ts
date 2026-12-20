@@ -53,3 +53,8 @@ export { printDryRun } from "./gads-print";
 export { wasteReport, UNWANTED_DEFAULT } from "./gads-waste";
 export type { TermRow, WasteContext, WasteReport, Proposal }
   from "./gads-waste";
+
+// The one approved Google Ads writer: create only, paused, capped.
+export { createAdsWriter, adsNotWrite, mutateWhy, toOps }
+  from "./gads-write";
+export type { Op, WriteLimit, WriteOptions, Written } from "./gads-write";
