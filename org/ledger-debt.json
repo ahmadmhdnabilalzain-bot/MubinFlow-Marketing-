@@ -1621,5 +1621,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4vu",
+  "grade": "partial",
+  "unit": "W-DIRECTOR-LED",
+  "plan": "director directions step, maker applies, A/B on own site",
+  "files": [
+   "tools/lib/make-concept.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

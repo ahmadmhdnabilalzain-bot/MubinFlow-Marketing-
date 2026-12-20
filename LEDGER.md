@@ -3804,3 +3804,14 @@ The owner's words are in
   then dont proceed with invoice template cause it will burn alot of
   tokens". W-INVOICE-DESIGN (4vs) waits, not started, until the pool is
   declared done: door split switched on after its A/B, audit green.
+- **4vu** (2026-12-20) Owner: "Instead of having the brief directly
+  being designed as per just the knowledge, how about that the
+  creative director actually gives the 5 concepts and the other agent
+  will apply them, and then the creative director will review those 5
+  and ask him for comments based on that." Ruled by the lead: the
+  director writes the five concept directions from the council record
+  and the signed brief; the maker applies them; the director reviews
+  the five against its own directions. One independent check stays: a
+  seat that wrote no direction reads the five against the brief and
+  the rules (the director's own work is not its only judge). Proven by
+  one A/B on our own site before it replaces the current step.

@@ -26799,15 +26799,9 @@
    "applies": [
     "arabic"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "tools tier records for every client group, a text-hash ",
-    "test"
-   ],
-   "also": [
-    "tools/arabic-check.test.mjs"
+   "check": "code",
+   "evidence": [
+    "packages/arabic-gate/tests/tools-record.test.ts"
    ],
    "kinds": "all"
   },
@@ -26880,6 +26874,33 @@
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
     "lift the HELD line once the pool is declared done"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vu",
+   "source": {
+    "ledger": "4vu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Instead of having the brief directly being designed as ",
+    "per just the knowledge, how about that the creative ",
+    "director actually gives the 5 concepts and the other agent ",
+    "will apply them, and then the creative director will ",
+    "review those 5 and ask him for comments based on that.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "director directions step, maker applies, A/B on own site"
    ],
    "also": [
     "tools/ledger-map.test.mjs"

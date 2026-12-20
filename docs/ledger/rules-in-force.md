@@ -1643,3 +1643,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   internal logo-and-identity order for our own...
 - 4vt: "But wait, is the pool done?" / "If not then dont proceed with invoice
   template cause it will burn alot of tokens".
+- 4vu: "Instead of having the brief directly being designed as per just the
+  knowledge, how about that the creative director actually gives the 5 concepts
+  and the other agent will apply them, and then the...
