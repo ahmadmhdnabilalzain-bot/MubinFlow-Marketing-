@@ -8,6 +8,7 @@ import {
   committedUsage, importLines, missing, readSpend, render, summarise,
 } from "./lib/spend-report.mjs";
 import { reconcileFal } from "./lib/spend-fal.mjs";
+import { liveReport } from "./lib/cache-check-live.mjs";
 
 const [cmd, ...rest] = process.argv.slice(2);
 const opt = (n) => { const i = rest.indexOf(`--${n}`);
@@ -17,6 +18,8 @@ async function main() {
   if (cmd === "report") {
     const t = summarise(readSpend(), { from: opt("from"), to: opt("to") });
     console.log(render(t, rest.includes("--totals")));
+    // print only: the prompt cache's day (LEDGER 4vb), never a failure
+    console.log(liveReport({ day: opt("to") }).text);
   } else if (cmd === "check") {
     const gone = missing(committedUsage(), readSpend());
     if (gone.length) {

@@ -9,9 +9,9 @@ import { scanServiceDefaults, scanRenderPorts, unknownServices }
   from "./door-scan-pool.mjs";
 import { resolveServices } from "./knowledge-pool.mjs";
 
-const SITE = new RegExp("(?<![.\\w])(gatedCommand|doorSession|"
+export const SITE = new RegExp("(?<![.\\w])(gatedCommand|doorSession|"
   + "marketingMeteredSeat|spawnClaude|sdkSession)\\(", "g");
-const DIRS = ["tools", "packages", "engines", "apps"];
+export const DIRS = ["tools", "packages", "engines", "apps"];
 
 /** What the gateway must do for every call it carries. */
 const GATEWAY = [
