@@ -1634,5 +1634,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: two mock-ups are the minimum app bar"
+ },
+ {
+  "id": "4sd",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: banned UI patterns for every agent"
  }
 ]
