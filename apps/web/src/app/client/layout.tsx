@@ -15,7 +15,7 @@ export default async function ClientLayout({ children }:
   const labels = { open: t("open"), title: t("title"), stuck: t("stuck"),
     complaint: t("complaint"), words: t("words"), send: t("send"),
     sent: t("sent"), assisted: t("assisted"), failed: t("failed"), lang };
-  return <Shell seat={seat} home="/client"
+  return <Shell seat={seat} home="/client" account="/client/account"
     nav={<DesktopNav />}>
     {children}
     <TabBar />

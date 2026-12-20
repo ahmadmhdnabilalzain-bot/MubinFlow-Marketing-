@@ -6,7 +6,8 @@
     "brandLine": "Your marketing team, working while you run the business.",
     "point1": "Posts, reels and ads made for your business and your city",
     "point2": "You approve every piece before it goes out",
-    "point3": "Plain figures, in English and Arabic"
+    "point3": "Plain figures, in English and Arabic",
+    "account": "Account"
   },
   "signIn": {
     "title": "Sign in",
@@ -188,7 +189,10 @@
       "home": "Home",
       "waiting": "Waiting",
       "figures": "Figures",
-      "setup": "Set-up"
+      "setup": "Set-up",
+      "orders": "Orders",
+      "messages": "Messages",
+      "account": "Account"
     },
     "home": {
       "title": "Your work",
@@ -783,6 +787,14 @@
       "promise2": "We lock it away for 24 hours at most.",
       "promise3": "We delete it as soon as your site is checked live.",
       "promise4": "We only open the pages for your domain."
+    },
+    "account": {
+      "title": "Your account",
+      "lead": "Your places, language and sign-out.",
+      "places": "More places",
+      "signOut": "Sign out",
+      "language": "Language",
+      "who": "Signed in as {name}"
     }
   },
   "services": {
@@ -1139,7 +1151,8 @@
     "clientQuestions": "Questions",
     "clientSetup": "Set-up",
     "operatorFirstShot": "First shot",
-    "operatorChanges": "Orders for change"
+    "operatorChanges": "Orders for change",
+    "clientAccount": "Your account"
   },
   "firstShot": {
     "title": "First shot",

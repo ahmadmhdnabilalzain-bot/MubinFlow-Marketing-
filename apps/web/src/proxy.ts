@@ -16,6 +16,8 @@ export function policy(nonce: string, dev: boolean): string {
     "media-src 'self'",
     "font-src 'self'",
     "connect-src 'self'" + (dev ? " ws: wss:" : ""),
+    "worker-src 'self'",
+    "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

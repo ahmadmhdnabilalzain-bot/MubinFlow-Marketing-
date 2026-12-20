@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { dirOf, isLocale } from "../i18n/config";
+import { PwaRegister } from "../components/pwa-register";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,6 +27,7 @@ export default async function RootLayout({ children }:
     <body>
       <NextIntlClientProvider locale={locale} messages={messages}>
         {children}
+        <PwaRegister />
       </NextIntlClientProvider>
     </body>
   </html>;
