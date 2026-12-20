@@ -2077,5 +2077,21 @@
   "evidence": [],
   "why": "Owner: use more sub sessions; lead's working pace.",
   "note": "Process instruction to the lead; up to 30 workers."
+ },
+ {
+  "id": "4uc",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "One pass mark 90 for every judged piece; one source.",
+  "note": "Pack and standard values 80/85 to be collapsed by the pool fix unit."
+ },
+ {
+  "id": "4ud",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Pictures: Nano Banana 3 via fal; video watching: Gemini Flash.",
+  "note": "Generation pack still teaches other models; pool fix unit."
  }
 ]
