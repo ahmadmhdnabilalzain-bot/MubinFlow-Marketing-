@@ -25,13 +25,18 @@ export type StudyResult<R> =
 /** The most competitors one order's study reads. */
 export const MAX_RIVALS = 5;
 const HANDLE = /^[a-z0-9._]{1,30}$/;
+const NOT_PAGES = new Set(["p", "reel", "reels", "tv", "stories",
+  "explore", "accounts", "direct", "tags", "locations"]);
 
 /** `@name`, `name` or a profile address, as the bare lower-case name;
  * undefined when it is none of these. */
 export function cleanHandle(raw: string): string | undefined {
-  const s = raw.trim().replace(/^@/, "")
-    .replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, "")
-    .replace(/[/?#].*$/, "").toLowerCase();
+  const t = raw.trim().replace(/^@/, "");
+  const link = /^(https?:\/\/)?(www\.)?instagram\.com\//i;
+  const s = t.replace(link, "").replace(/[/?#].*$/, "").toLowerCase();
+  // a post, reel or story address names no page: its first word is not
+  // an account
+  if (link.test(t) && NOT_PAGES.has(s)) return undefined;
   return HANDLE.test(s) ? s : undefined;
 }
 

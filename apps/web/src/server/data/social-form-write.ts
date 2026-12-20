@@ -67,6 +67,11 @@ export async function fileSocialForm(seat: Seat, order: string,
   const r = f.socialFormRecords(o.value.kit.prod);
   if (!r) return no("not-connected", "the form cannot be kept yet");
   const w = await f.writeSocialForm(r, o.value.client, order, input);
+  // the form is once-only: a queue that refused the study at the first
+  // filing is asked again here (the unit's key keeps it to one)
+  if (!w.ok && w.code === "already-filed") {
+    await startStudy(o.value.kit, o.value.client, order);
+  }
   if (!w.ok) return { ...no(w.code, w.message),
     ...(w.field ? { field: w.field } : {}) };
   await startStudy(o.value.kit, o.value.client, order);

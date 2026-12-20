@@ -70,6 +70,7 @@ export type FormCheck =
     | "not-connected"; field?: string; message: string };
 
 const HANDLE = /^[\p{L}\p{N}._ -]{2,60}$/u;
+const INSTAGRAM = /^[a-z0-9._]{1,30}$/i;
 const bad = (code: Extract<FormCheck, { ok: false }>["code"],
   message: string, field?: string): FormCheck =>
   ({ ok: false, code, message, ...(field ? { field } : {}) });
@@ -101,6 +102,12 @@ export function checkSocialForm(i: SocialFormInput): FormCheck {
     }
     if (!HANDLE.test(handle)) {
       return bad("bad-handle", "give the handle, not a link", p.platform);
+    }
+    // the form is filed once: an Instagram name the study cannot read
+    // would fail the study with no way to file again
+    if (p.platform === "instagram" && !INSTAGRAM.test(handle)) {
+      return bad("bad-handle", "give the Instagram name: letters, "
+        + "numbers, dots and underscores, up to 30", p.platform);
     }
     platforms.push({ platform: p.platform, handle });
   }

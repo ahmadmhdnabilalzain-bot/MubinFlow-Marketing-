@@ -114,9 +114,12 @@ export function kindHandlers(w: Work): Record<string, Handler> {
     "profile-study": job(async (u) => {
       if (!w.study) return { ok: true, result: { notConnected:
         "no page reader on this host: the study waits" } };
-      const r = await w.study(u.client, pay(u).order!);
+      const order = pay(u).order;
+      if (!order) return { ok: false, retryable: false,
+        cause: "study: no order in the unit" };
+      const r = await w.study(u.client, order);
       return r.ok ? { ok: true, result: r.message
-        ? { notConnected: r.message } : { studied: pay(u).order } }
+        ? { notConnected: r.message } : { studied: order } }
         : { ok: false, retryable: true, cause: `study: ${r.message}` };
     }),
     "payment-callback": job(async (u) => {
