@@ -1323,8 +1323,12 @@
  {
   "id": "4qt",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-delivery.test.ts 4qt",
+   "tools/no-hosting.test.mjs",
+   "docs/verification/4qt-zip-delivery-run.txt"
+  ],
   "why": "owner: no hosting; zip delivery; own CRM with follow-ups"
  },
  {
@@ -1344,8 +1348,10 @@
  {
   "id": "4qw",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-delivery.test.ts 4qw"
+  ],
   "why": "owner: email OTP only; phone kept in the client record"
  },
  {

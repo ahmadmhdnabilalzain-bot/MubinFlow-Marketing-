@@ -564,17 +564,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4qw",
-  "grade": "missing",
-  "unit": "client-app",
-  "plan": "test: no phone/SMS sign-in path; phone stored on record",
-  "files": [
-   "apps/web/src/server/auth.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4qx",
   "grade": "missing",
   "unit": "client-app",
