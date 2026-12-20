@@ -409,6 +409,27 @@ the part it can see.
 | 99 | gate `public-content` |
 | 100 | rubric |
 
+## Run it
+
+```
+node tools/check-seo-geo.mjs <site folder or https address>
+  [--origin https://host] [--lighthouse <json or folder>]
+  [--brand "Name,Other"] [--preview] [--config file.json] [--json]
+```
+
+- A folder reads the built files; an address crawls the live site from
+  the home page and the sitemap and also probes the real 404 status,
+  the answer to each named bot, and the http and www redirects.
+- `--brand`: Latin names the brand keeps inside Arabic text (4sv).
+  `--preview`: the address is a preview or staging copy, so every page
+  must carry noindex (item 10). Config keys: `origin`, `brand`,
+  `preview`, `lighthouse`, `allowNosnippet` and `allowCurrency` (only
+  where the client asked, ruling 7 and 4fq), `now` (a test's clock).
+- Exit 1 on any failed gate. A named gap is printed and does not fail.
+- A built job site lives in `jobs/<job>/build`; a website-build record
+  names it as `buildDir` (relative to the order file) and may name
+  `origin` and `lighthouse`.
+
 ## Where the gates run
 
 - The website-build step: the flow's `build` command refuses a build

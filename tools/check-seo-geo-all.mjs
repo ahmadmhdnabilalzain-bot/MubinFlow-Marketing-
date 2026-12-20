@@ -68,6 +68,9 @@ export async function main(argv = []) {
       + 'from seo-geo-open-gaps.json');
     bad += k.fresh.length + k.stale.length;
   } finally { fs.rmSync(stage, { recursive: true, force: true }); }
+  out.push('GAP item 9: no lab run inside npm run check (it needs Lighthouse '
+    + 'and Chrome): run tools/site-vitals.mjs, then check-seo-geo.mjs '
+    + '--lighthouse');
   console.log(argv.includes('--json') ? JSON.stringify({ bad, out }, null, 2)
     : out.join('\n'));
   console.log(bad ? 'seo-geo: not done' : 'seo-geo: no new failure');

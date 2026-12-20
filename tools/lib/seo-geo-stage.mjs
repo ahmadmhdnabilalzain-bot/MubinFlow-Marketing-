@@ -25,12 +25,13 @@ export async function stageSiteV2(root = SITE_V2) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-v2-'));
   const mod = (f) => import(pathToFileURL(path.join(root, f)).href);
   const { page } = await mod('src/render/page.js');
+  const { wrap } = await mod('src/render/wrap.js');
   const { en } = await mod('src/content/en.js');
   const { ar } = await mod('src/content/ar.js');
   copy(path.join(root, 'public'), dir);
   for (const t of [en, ar]) {
     fs.mkdirSync(path.join(dir, t.lang), { recursive: true });
-    fs.writeFileSync(path.join(dir, t.lang, 'index.html'), page(t));
+    fs.writeFileSync(path.join(dir, t.lang, 'index.html'), wrap(page(t)));
   }
   // the same stub scripts/render.mjs writes at the root
   fs.writeFileSync(path.join(dir, 'index.html'), [

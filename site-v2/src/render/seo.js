@@ -10,9 +10,11 @@ const ORIGIN = "https://mubinflow.ae";
 const ID = { org: `${ORIGIN}/#organization`, site: `${ORIGIN}/#website`,
   brand: `${ORIGIN}/#brand` };
 
+// Spaces inside the JSON become \u0020 so that the line wrapper, which
+// breaks lines at spaces, can never cut a string in the middle.
 const ld = (graph) => `<script type="application/ld+json">${
   JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
-    .replace(/</g, "\\u003c")}</script>`;
+    .replace(/</g, "\\u003c").replace(/ /g, "\\u0020")}</script>`;
 
 function nodes(t, url) {
   const p = t.sectors ? t.company.plate : SOURCE.en.plate;
