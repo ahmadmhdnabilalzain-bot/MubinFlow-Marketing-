@@ -98,11 +98,12 @@ const expand = (v: unknown): unknown => Array.isArray(v) ? v.map(expand)
 /** Stores the contract's agency recommendation for a client, as its
  * own: the tier rows an order is made from. */
 export async function giveRecommendation(w: ReturnType<typeof world>,
-  client: string) {
+  client: string, edit?: (body: any) => void) {
   const f = expand(JSON.parse(readFileSync(path.join(here, "..", "..",
     "contract", "tests", "fixtures", "marketing",
     "agency-recommendation.json"), "utf8"))) as
     { envelope: object; body: object };
+  edit?.(f.body);
   const r = await w.host.ports.store.create(client, "document", { client,
     envelope: { ...f.envelope, client }, body: f.body });
   if (!r.ok) throw new Error(r.message);
@@ -122,3 +123,12 @@ export async function payByEvent(w: ReturnType<typeof world>,
     supplier: w.supplier, now: w.now }, c.body, c.signature);
   if (!done.ok) throw new Error(done.code);
 }
+
+/** Review helper: every price of the standard tier set to nothing. */
+export const zeroPriced = (body: any) => {
+  for (const t of body.tiers) {
+    t.boostingForPeriod = "0.00";
+    for (const p of t.plan ?? []) p.priceEach = "0.00";
+    for (const s of t.services ?? []) s.priceForPeriod = "0.00";
+  }
+};

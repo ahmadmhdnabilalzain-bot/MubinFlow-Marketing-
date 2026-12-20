@@ -86,13 +86,16 @@ MarketingSignupLine[] | null {
 }
 
 /** The order of a tier for a period of `days`, or null when a price is
- * not an amount or the order is empty. Nothing is added to the net
- * (LEDGER 4ru). */
+ * not an amount or the order is empty or of no money. Nothing is added
+ * to the net (LEDGER 4ru). */
 export function buildOrder(t: TierLines, days: number):
 OrderDraft | null {
   const ls = lines(t, days);
   if (!ls || ls.length === 0) return null;
   const netFils = ls.reduce((a, l) => a + l.netFils, 0);
+  // an order of nothing would be covered whole by a zero credit and
+  // opened as paid with no payment at all
+  if (netFils <= 0) return null;
   return { tier: t.tier, lines: ls, netFils, grossFils: netFils };
 }
 
