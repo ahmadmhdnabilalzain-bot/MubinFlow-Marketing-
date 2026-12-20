@@ -37,10 +37,12 @@ AdsFormStore {
     save: async (client, order, fields) => {
       const p = parseMarketingAdsForm(fields);
       if (!p.ok) return { ok: false, code: "invalid", why: p.why };
-      const had = await read(order);
-      // an order belongs to the client that opened it
-      if (had && had.client !== client) return { ok: false,
-        code: "not-yours", why: "this order is another client's" };
+      // an id the record cannot hold is refused here, never thrown
+      const ids = MarketingAdsForm.shape.order.safeParse(order);
+      const who = MarketingAdsForm.shape.client.safeParse(client);
+      if (!ids.success || ids.data !== order || !who.success
+        || who.data !== client) return { ok: false, code: "invalid",
+        why: "order: not a usable id" };
       const i = p.input;
       const record = MarketingAdsForm.parse({
         order, client, savedAt: now(), platforms: i.platforms,
@@ -48,7 +50,18 @@ AdsFormStore {
         adBudget: { monthlyAed: i.monthlyAdBudgetAed,
           paidTo: "platforms" },
         package: { tier: i.tier, price: null } });
-      await kv.put(order, JSON.stringify(record));
+      const body = JSON.stringify(record);
+      // an order belongs to the client that opened it: the first save
+      // claims it in one insert, so two clients cannot both open it
+      const first = await db.query("insert into host_kv values ($1, $2, "
+        + "$3, $4) on conflict (area, key) do nothing returning key",
+      ["ads-form", order, body, now()]);
+      if (first.rows.length === 0) {
+        const had = await read(order);
+        if (had && had.client !== client) return { ok: false,
+          code: "not-yours", why: "this order is another client's" };
+        await kv.put(order, body);
+      }
       return { ok: true, record };
     },
   };
