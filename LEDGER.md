@@ -7936,3 +7936,13 @@ The owner's words are in
   with Nano Banana 3 through our Google door; no stock or free-library
   photographs anywhere (this replaces the free-library allowance in
   4sf).
+- **4sh** (2026-12-20) Owner sent 200 banned patterns in ten groups
+  (layout, type, colour, artwork, icons, motion, forms and flows,
+  copy and bilingual craft, performance and engineering, brand
+  polish): "check these and add them as well to guidelines of the
+  agents ... verify" (not blindly). Rule: all 200 bind every MubinFlow
+  agent like 4sd to 4sg, in the prompts and the checks; the text and
+  the lead's rulings where they meet earlier rules (Arabic type,
+  WebGL budget, hero reveal, faces, UAE week and formats, the real
+  device gap) are in docs/standards/ui-bans-3.md, from
+  docs/briefs/w-k-ui-bans-3.md.

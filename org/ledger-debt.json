@@ -977,5 +977,16 @@
   ],
   "due": "2026-12-21",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4sh",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "200 items in the rules module, checker or judge each",
+  "files": [
+   "docs/standards/ui-bans-3.md"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
  }
 ]

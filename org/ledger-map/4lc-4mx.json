@@ -1671,5 +1671,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: rules coded into our agents; Nano Banana 3 only"
+ },
+ {
+  "id": "4sh",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: 200 banned patterns for every agent"
  }
 ]
