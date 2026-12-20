@@ -1,0 +1,88 @@
+stranger: GET /owner -> 404
+owner signed in: http://localhost:3182/owner
+en /owner: 200 dir=ltr kpis=9 rows=10 vat=false
+ar /owner: 200 dir=rtl kpis=9 rows=10 vat=false
+en /owner/clients: 200 dir=ltr kpis=3 rows=3 vat=false
+ar /owner/clients: 200 dir=rtl kpis=3 rows=3 vat=false
+en /owner/clients/harbour-loaf: 200 dir=ltr kpis=4 rows=12 vat=false
+ar /owner/clients/harbour-loaf: 200 dir=rtl kpis=4 rows=12 vat=false
+en /owner/orders: 200 dir=ltr kpis=4 rows=7 vat=false
+ar /owner/orders: 200 dir=rtl kpis=4 rows=7 vat=false
+en /owner/orders/harbour-loaf-2026-12-01-30d: 200 dir=ltr kpis=5 rows=9 vat=false
+ar /owner/orders/harbour-loaf-2026-12-01-30d: 200 dir=rtl kpis=5 rows=9 vat=false
+en /owner/health: 200 dir=ltr kpis=5 rows=6 vat=false
+ar /owner/health: 200 dir=rtl kpis=5 rows=6 vat=false
+en /owner/costs: 200 dir=ltr kpis=4 rows=26 vat=false
+ar /owner/costs: 200 dir=rtl kpis=4 rows=26 vat=false
+en /owner/support: 200 dir=ltr kpis=3 rows=4 vat=false
+ar /owner/support: 200 dir=rtl kpis=3 rows=4 vat=false
+en /owner/quality: 200 dir=ltr kpis=5 rows=5 vat=false
+ar /owner/quality: 200 dir=rtl kpis=5 rows=5 vat=false
+en /owner/standing: 200 dir=ltr kpis=3 rows=3 vat=false
+ar /owner/standing: 200 dir=rtl kpis=3 rows=3 vat=false
+en /owner/agents: 200 dir=ltr kpis=3 rows=31 vat=false
+ar /owner/agents: 200 dir=rtl kpis=3 rows=31 vat=false
+en /owner/rules: 200 dir=ltr kpis=5 rows=93 vat=false
+ar /owner/rules: 200 dir=rtl kpis=5 rows=93 vat=false
+en /owner/reports?subject=costs: 200 dir=ltr kpis=4 rows=26 vat=false
+ar /owner/reports?subject=costs: 200 dir=rtl kpis=4 rows=26 vat=false
+report costs en pdf: 200 136235 bytes
+report costs ar pdf: 200 283308 bytes
+report costs en xlsx: 200 6490 bytes
+report costs en csv: 200 1184 bytes
+app-judge on 13 routes, phone and desktop, en and ar
+owner-phone-en: 0 fail, 0 warn
+owner-phone-ar: 0 fail, 0 warn
+owner-desktop-en: 0 fail, 0 warn
+owner-desktop-ar: 0 fail, 0 warn
+owner_clients-phone-en: 0 fail, 0 warn
+owner_clients-phone-ar: 0 fail, 0 warn
+owner_clients-desktop-en: 0 fail, 0 warn
+owner_clients-desktop-ar: 0 fail, 0 warn
+owner_clients_harbour_loaf-phone-en: 0 fail, 0 warn
+owner_clients_harbour_loaf-phone-ar: 0 fail, 0 warn
+owner_clients_harbour_loaf-desktop-en: 0 fail, 0 warn
+owner_clients_harbour_loaf-desktop-ar: 0 fail, 0 warn
+owner_orders-phone-en: 0 fail, 0 warn
+owner_orders-phone-ar: 0 fail, 0 warn
+owner_orders-desktop-en: 0 fail, 0 warn
+owner_orders-desktop-ar: 0 fail, 0 warn
+owner_orders_harbour_loaf_2026_12_01_30d-phone-en: 0 fail, 0 warn
+owner_orders_harbour_loaf_2026_12_01_30d-phone-ar: 0 fail, 0 warn
+owner_orders_harbour_loaf_2026_12_01_30d-desktop-en: 0 fail, 0 warn
+owner_orders_harbour_loaf_2026_12_01_30d-desktop-ar: 0 fail, 0 warn
+owner_health-phone-en: 0 fail, 0 warn
+owner_health-phone-ar: 0 fail, 0 warn
+owner_health-desktop-en: 0 fail, 0 warn
+owner_health-desktop-ar: 0 fail, 0 warn
+owner_costs-phone-en: 0 fail, 0 warn
+owner_costs-phone-ar: 0 fail, 0 warn
+owner_costs-desktop-en: 0 fail, 0 warn
+owner_costs-desktop-ar: 0 fail, 0 warn
+owner_support-phone-en: 0 fail, 0 warn
+owner_support-phone-ar: 0 fail, 0 warn
+owner_support-desktop-en: 0 fail, 0 warn
+owner_support-desktop-ar: 0 fail, 0 warn
+owner_quality-phone-en: 0 fail, 0 warn
+owner_quality-phone-ar: 0 fail, 0 warn
+owner_quality-desktop-en: 0 fail, 0 warn
+owner_quality-desktop-ar: 0 fail, 0 warn
+owner_standing-phone-en: 0 fail, 0 warn
+owner_standing-phone-ar: 0 fail, 0 warn
+owner_standing-desktop-en: 0 fail, 0 warn
+owner_standing-desktop-ar: 0 fail, 0 warn
+owner_agents-phone-en: 0 fail, 0 warn
+owner_agents-phone-ar: 0 fail, 0 warn
+owner_agents-desktop-en: 0 fail, 0 warn
+owner_agents-desktop-ar: 0 fail, 0 warn
+owner_rules-phone-en: 0 fail, 0 warn
+owner_rules-phone-ar: 0 fail, 0 warn
+owner_rules-desktop-en: 0 fail, 0 warn
+owner_rules-desktop-ar: 0 fail, 0 warn
+owner_reports_subject_costs-phone-en: 0 fail, 0 warn
+owner_reports_subject_costs-phone-ar: 0 fail, 0 warn
+owner_reports_subject_costs-desktop-en: 0 fail, 0 warn
+owner_reports_subject_costs-desktop-ar: 0 fail, 0 warn
+report: /home/user/MubinFlow-Marketing-/docs/screens/owner/report.md
+app-judge exit 0
+EXIT 0

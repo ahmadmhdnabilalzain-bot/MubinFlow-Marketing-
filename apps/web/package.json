@@ -51,6 +51,7 @@
     "@payroll/marketing-host-pg": "workspace:*",
     "@payroll/marketing-pilot": "workspace:*",
     "@tailwindcss/postcss": "4.3.5",
+    "@types/fontkit": "2.0.9",
     "@types/node": "22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
