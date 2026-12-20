@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T19:56Z
+Updated: 2026-12-20T20:08Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -143,6 +143,11 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   sign-up mail provider, Supabase sign-in keys, Postgres, object store,
   Stripe keys and webhook, the invoice issuer's real details, model
   key at go-live (4us). Owner decisions.
+- 2026-12-20T20:08Z: merged W-LAUNCH-WEBSITE (walk passes; breaks WL-1..15
+  to W-WIRE-SITE, running) and W-WIRE-ADS (9 items; open: ads Arabic
+  gate, listen/commerce doors, instant-form picture hash). Invoice
+  design held until the pool is done (4vt). Upfluence read: ideas for
+  after launch (creator match, per-creator sales, result cards).
 - Running now (19:10), cloud: FIX-GREEN, FIX-SOCIAL-LAUNCH (SOC-L2..L5,
   L3 blocks every paid post), FIX-ADS-DECISIONS (review items a-h),
   FIX-EXAM-2 (trap matcher, service ids, six real sits), W-OWN-SITE-3
