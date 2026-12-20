@@ -1,4 +1,4 @@
-// Change-order pricing (LEDGER 4ea, 4ml). The price of a change order
+// Price of a new order (LEDGER 4ea, 4ml). The price of a new order
 // is open: the owner's. It is never worked out from cost; the caller
 // gives it in fils and a missing or zero price is refused `no-price`.
 // Our API cost is still worked out, to show the margin and flag a cost
@@ -18,7 +18,7 @@ import type {
 
 type Refused = MarketingRefusal<MarketingProposalCode | "bad-credit">;
 
-export type MarketingChangeOrderInput = {
+export type MarketingRequestRoutingInput = {
   rate: MarketingRate;
   /** The owner's price of the added work, in whole fils. */
   priceFils: number;
@@ -28,9 +28,9 @@ export type MarketingChangeOrderInput = {
   creditFils?: number;
 };
 
-/** Price a change order: the owner's price less credits, with the cost
+/** Price a new order: the owner's price less credits, with the cost
  * and the margin shown. */
-export function marketingChangeOrderPrice(i: MarketingChangeOrderInput):
+export function marketingRequestRoutingPrice(i: MarketingRequestRoutingInput):
   { ok: true; addedFils: number; creditFils: number; netFils: number;
     net: string; costFils: number; marginFils: number; flag: boolean }
   | Refused {
@@ -43,13 +43,13 @@ export function marketingChangeOrderPrice(i: MarketingChangeOrderInput):
   if (typeof added !== "number" || !Number.isSafeInteger(added)
     || added <= 0) {
     return marketingRefuse("no-price",
-      `A change order: ${MARKETING_NO_PRICE_TEXT}.`);
+      `A new order: ${MARKETING_NO_PRICE_TEXT}.`);
   }
   const cost = marketingPiecesCost(i.pieces ?? [], i.rate);
   if (!cost.ok) return cost;
   if (credit > added) {
     return marketingRefuse("bad-credit",
-      "A change order never pays money back: the credit is not above "
+      "A new order never pays money back: the credit is not above "
       + "the price (LEDGER 4no).");
   }
   const netFils = added - credit;

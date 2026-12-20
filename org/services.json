@@ -27,7 +27,7 @@
         "status-report",
         "task-log",
         "work-request",
-        "change-order",
+        "request-routing",
         "brand-guidelines",
         "creative-direction",
         "creative-brief",
@@ -139,7 +139,7 @@
           "سؤاله وتقوده إلى التواصل."
         ]
       ],
-      "available": false,
+      "available": true,
       "artifacts": [
         "assessment-search",
         "seo-audit",
@@ -221,7 +221,7 @@
     {
       "id": "logo-identity",
       "name": "Logo and identity",
-      "available": false,
+      "available": true,
       "artifacts": [
         "logo-brief",
         "logo-routes",

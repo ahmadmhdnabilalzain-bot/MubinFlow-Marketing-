@@ -63,33 +63,27 @@ export type Row = { en: string; ar: string; value?: string;
 export function invoiceRows(v: Invoice): Row[] {
   const s = v.supplier;
   const rows: Row[] = [
-    { en: v.title, ar: v.title === "Tax invoice" ? "فاتورة ضريبية"
-      : "فاتورة" },
-    { en: "Number", ar: arIn("k001", "Number"), value: v.number },
-    { en: "Date", ar: arIn("k002", "Date"), value: v.issuedOn },
-    { en: "From", ar: arIn("k003", "From"), value: s.name },
-    ...(s.address ? [{ en: "Address", ar: arIn("k004", "Address"),
+    { en: v.title, ar: v.title === "Tax invoice" ? arIn("k001", "Tax invoice")
+      : arIn("k002", "Invoice") },
+    { en: "Number", ar: arIn("k003", "Number"), value: v.number },
+    { en: "Date", ar: arIn("k004", "Date"), value: v.issuedOn },
+    { en: "From", ar: arIn("k005", "From"), value: s.name },
+    ...(s.address ? [{ en: "Address", ar: arIn("k006", "Address"),
       value: s.address }] : []),
-    ...(s.contact ? [{ en: "Contact", ar: arIn("k005", "Contact"),
+    ...(s.contact ? [{ en: "Contact", ar: arIn("k007", "Contact"),
       value: s.contact }] : []),
     ...(s.commercialRegistration ? [{ en: "Registration number",
-      ar: arIn("k006", "Registration number"),
+      ar: arIn("k008", "Registration number"),
         value: s.commercialRegistration }] : []),
-    ...(s.taxNumber ? [{ en: "Tax number", ar: arIn("k007", "Tax number"),
+    ...(s.taxNumber ? [{ en: "Tax number", ar: arIn("k009", "Tax number"),
       value: s.taxNumber }] : []),
-    { en: "To", ar: arIn("k008", "To"), value: v.customer.name }];
+    { en: "To", ar: arIn("k010", "To"), value: v.customer.name }];
   for (const l of v.lines) {
     rows.push({ en: l.description, ar: lineAr(l.kind),
       value: `${l.quantity} x ${fromFils(l.unitFils)} = `
         + fromFils(l.netFils) });
   }
-  if (v.vat.rateBp > 0) {
-    rows.push({ en: "Net (AED)", ar: arIn("k009", "Net (AED)"),
-      value: fromFils(v.netFils) },
-    { en: `VAT ${v.vat.rateBp / 100}% (AED)`,
-      ar: arIn("k010", `VAT ${v.vat.rateBp / 100}% (AED)`),
-      value: fromFils(v.vat.amountFils) });
-  }
+  // LEDGER 4ru: no VAT line, rate or wording on an invoice
   rows.push({ en: "Total (AED)", ar: arIn("k011", "Total (AED)"),
     value: fromFils(v.grossFils) });
   if (v.creditFils > 0) {
@@ -104,5 +98,5 @@ export function invoiceRows(v: Invoice): Row[] {
   return rows;
 }
 
-const lineAr = (k: string) => k === "content" ? "محتوى"
-  : k === "boosting" ? "ترويج" : "خدمة";
+const lineAr = (k: string) => k === "content" ? arIn("k015", "content")
+  : k === "boosting" ? arIn("k016", "boosting") : arIn("k017", "service");

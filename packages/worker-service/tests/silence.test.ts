@@ -186,7 +186,7 @@ describe("silence approves a piece", () => {
       const { s, rec } = service(p);
       await tickUntilQuiet(s);
       const st = await rec.get<{ why: string }>("client-status", CLIENT);
-      expect(st?.why).toBe("waiting for a person");
+      expect(st?.why).toBe("waiting for the client");
       c.hours(400);
       const r = await s.tick();
       expect(r.silence).toEqual([]);
@@ -232,7 +232,7 @@ describe("4rm: silence never approves a website delivery", () => {
 });
 
 describe("4ry: one free revision, then a paid change", () => {
-  it("the next change of a piece is refused as a change order", () => {
+  it("the next change of a piece is refused as a new order", () => {
     const state = { pieces: 8, used: [] as { piece: string;
       kind: "minor" | "full" }[] };
     expect(revisionsLeft(state, "p1").minor).toBe(1);

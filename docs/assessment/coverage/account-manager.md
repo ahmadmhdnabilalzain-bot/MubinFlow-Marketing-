@@ -66,7 +66,7 @@ The assessor's "Exceeds" counts here as Matches.
 ## Commercial, scope and financial control
 
 13. Scope definition and change control. Before: Matches. Files:
-    playbooks/scope-change.md, templates/change-order.md. After:
+    playbooks/scope-change.md, templates/request-routing.md. After:
     Matches. Eval: existing Sc5.
 14. Estimation and resource planning. Before: Partial. After: Matches.
     Added: frameworks/estimate-and-phase.md (three-point estimate,

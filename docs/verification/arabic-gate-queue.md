@@ -26,26 +26,28 @@ then add the group to `org/client-arabic/gated.json`.
 ### zip (9 lines, waiting)
 
 - `zip.line`
-  EN: This is your website. When you get a host, tell us and we will connect
-  it for you.
-  AR: هذا هو موقعك. عندما تحصل على استضافة، أخبرنا وسنربطه لك.
+  EN: This is your website. The guide folder shows, step by step, how to put
+  it online with your own domain name and hosting. For any question, contact
+  support.
+  AR: هذا هو موقعك. يبيّن لك مجلد الدليل خطوة بعد خطوة كيف تنشره على الإنترنت
+  باسم نطاقك واستضافتك الخاصين بك. ولأي سؤال تواصل مع الدعم.
 - `zip.inside`
   EN: What is inside:
   AR: محتويات الملف:
 - `zip.index`
   EN: index.html and the pages: your website, ready to upload
-  AR: index.html وبقية الصفحات: موقعك جاهز للرفع
+  AR: ‏index.html وبقية الصفحات: موقعك جاهز للرفع
 - `zip.assets`
   EN: assets/: the pictures, fonts and scripts the pages use
-  AR: assets/: الصور والخطوط والملفات التي تستخدمها الصفحات
+  AR: ‏assets/: الصور والخطوط والملفات التي تستخدمها الصفحات
 - `zip.readme`
   EN: README.txt: this note
-  AR: README.txt: هذه الملاحظة
+  AR: ‏README.txt: هذه الملاحظة
 - `zip.guide`
   EN: guide/index.html: how to put your website online, step by step, with any
   domain name provider and host
-  AR: guide/index.html: كيف تنشر موقعك على الإنترنت خطوة بعد خطوة، مع أي مزوّد
-  لأسماء النطاقات والاستضافة
+  AR: ‏guide/index.html: كيف تنشر موقعك على الإنترنت خطوة بعد خطوة، مع أي
+  مزوّد لأسماء النطاقات والاستضافة
 - `zip.upload`
   EN: To put it online, upload every file except the guide folder and this
   note to your host, keeping the folders as they are. Open guide/index.html
@@ -58,11 +60,13 @@ then add the group to `org/client-arabic/gated.json`.
   {line}
   AR: موقعك {name} جاهز. حمّله من صفحة طلبك. {line}
 - `zip.reminder`
-  EN: It has been {days} days since we delivered your website ({name}).
-  Whenever you have a host, tell us and we will help you connect it. There is
-  nothing else to do until then.
-  AR: مرّت {days} يومًا على تسليم موقعك ({name}). متى حصلت على استضافة، أخبرنا
-  وسنساعدك في ربط الموقع. لا شيء مطلوب منك قبل ذلك.
+  EN: It has been {days} days since we delivered your website ({name}). When
+  you have your own domain name and hosting, the guide in your zip shows every
+  step. For any question, contact support. There is nothing else to do until
+  then.
+  AR: مرّت {days} يومًا على تسليم موقعك ({name}). متى أصبح لديك اسم نطاق
+  واستضافة خاصان بك، فإن الدليل في الملف المضغوط يبيّن كل خطوة. ولأي سؤال
+  تواصل مع الدعم. لا شيء مطلوب منك قبل ذلك.
 
 ### live (2 lines, waiting)
 
@@ -161,7 +165,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Only you can approve this.
   AR: الاعتماد منكم أنتم فقط.
 
-### order (25 lines, waiting)
+### order (27 lines, waiting)
 
 - `order.step.intake`
   EN: tell us about your business in the short chat
@@ -175,9 +179,12 @@ then add the group to `org/client-arabic/gated.json`.
 - `order.step.website-motion-choice`
   EN: choose how much movement the site has
   AR: اختر مقدار الحركة في الموقع
+- `order.step.brief-confirm`
+  EN: read your brief and confirm it
+  AR: اقرأ ملخص طلبك وأكّد صحته
 - `order.step.payment`
-  EN: complete the payment so we can build your site
-  AR: أكمل الدفع لنبدأ ببناء موقعك
+  EN: pay in full, so the design work can start
+  AR: أكمل الدفع كاملًا ليبدأ العمل على التصميم
 - `order.step.approve`
   EN: check the site and give your final approval
   AR: راجع الموقع واعتمده نهائيًا
@@ -241,6 +248,11 @@ then add the group to `org/client-arabic/gated.json`.
 - `order.finished`
   EN: Your website is complete. Thank you for working with us.
   AR: اكتمل موقعك. شكرًا لتعاونك معنا.
+- `order.pick-locked`
+  EN: You picked your concept. You can change it for five minutes (until
+  {time} UTC); then we start building.
+  AR: اخترت تصميمك. يمكنك تغييره خلال خمس دقائق (حتى {time} UTC)، ثم نبدأ
+  البناء.
 
 ### piece (2 lines, waiting)
 
@@ -256,7 +268,532 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تذكير: هناك مادة بانتظارك. سجّل الدخول لاعتمادها أو إرسال ملاحظاتك. بعد
   {hours} ساعة من الصمت نعتمدها.
 
-### brand-kit-guide-ar (60 lines, waiting)
+### search (172 lines, waiting)
+
+- `search.title.home-unreachable`
+  EN: The home page could not be read
+  AR: تعذّر فتح الصفحة الرئيسية
+- `search.fix.home-unreachable`
+  EN: Restore the home page; nothing else can be judged until it loads.
+  AR: أعد الصفحة الرئيسية للعمل؛ لا يمكن تقييم أي شيء قبل أن تُفتح.
+- `search.title.page-error`
+  EN: Pages that return an error
+  AR: صفحات تُرجع خطأً
+- `search.fix.page-error`
+  EN: Restore each page, or redirect it to the page that replaced it.
+  AR: أعد كل صفحة للعمل، أو حوّلها إلى الصفحة التي حلّت محلها.
+- `search.title.broken-link`
+  EN: Internal links that lead nowhere
+  AR: روابط داخلية تؤدي إلى لا شيء
+- `search.fix.broken-link`
+  EN: Fix or remove each link, or redirect the old address.
+  AR: أصلح كل رابط أو احذفه، أو حوّل العنوان القديم.
+- `search.title.redirect-chain`
+  EN: Redirect chains of two or more hops
+  AR: سلاسل تحويل من خطوتين أو أكثر
+- `search.fix.redirect-chain`
+  EN: Link straight to the final address; make old addresses redirect once.
+  AR: اربط مباشرة بالعنوان النهائي، واجعل العناوين القديمة تتحوّل مرة واحدة.
+- `search.title.redirect-loop`
+  EN: Redirects that loop forever
+  AR: تحويلات تدور بلا نهاية
+- `search.fix.redirect-loop`
+  EN: Break the loop: each old address must end at one live page.
+  AR: اكسر الحلقة: يجب أن ينتهي كل عنوان قديم عند صفحة واحدة حيّة.
+- `search.title.redirect-temporary`
+  EN: Temporary redirects (302, 303, 307)
+  AR: تحويلات مؤقتة (302 و303 و307)
+- `search.fix.redirect-temporary`
+  EN: Use a 301 or 308 where the move is permanent.
+  AR: استخدم 301 أو 308 حيث يكون الانتقال دائماً.
+- `search.title.soft-404`
+  EN: Missing pages that answer 200
+  AR: صفحات مفقودة تردّ بالرمز 200
+- `search.fix.soft-404`
+  EN: Return a real 404 or 410, or restore or redirect the page.
+  AR: أرجع 404 أو 410 حقيقياً، أو أعد الصفحة أو حوّلها.
+- `search.title.soft-404-probe`
+  EN: Any address answers 200
+  AR: أي عنوان يردّ بالرمز 200
+- `search.fix.soft-404-probe`
+  EN: Make unknown addresses return 404; the server hides every error.
+  AR: اجعل العناوين المجهولة تُرجع 404؛ الخادم يُخفي كل الأخطاء.
+- `search.title.orphan-page`
+  EN: Pages in the sitemap no page links to
+  AR: صفحات في خريطة الموقع لا تربط بها صفحة
+- `search.fix.orphan-page`
+  EN: Link to each from a page that fits, or drop it from the sitemap.
+  AR: اربط بكل صفحة من صفحة مناسبة، أو احذفها من خريطة الموقع.
+- `search.title.no-https-redirect`
+  EN: The http address does not move to https
+  AR: عنوان http لا ينتقل إلى https
+- `search.fix.no-https-redirect`
+  EN: Redirect every http address to its https twin with a 301.
+  AR: حوّل كل عنوان http إلى نظيره https بتحويل 301.
+- `search.title.robots-blocks-all`
+  EN: robots.txt blocks every crawler
+  AR: ملف robots.txt يمنع كل الزواحف
+- `search.fix.robots-blocks-all`
+  EN: Remove the blanket Disallow unless the site is meant to be hidden.
+  AR: احذف المنع الشامل إلا إذا كان الموقع مقصوداً أن يكون مخفياً.
+- `search.title.robots-unreachable`
+  EN: robots.txt could not be read
+  AR: تعذّرت قراءة robots.txt
+- `search.fix.robots-unreachable`
+  EN: Make /robots.txt answer 200 or 404; a server error bars crawlers.
+  AR: اجعل /robots.txt يردّ بالرمز 200 أو 404؛ خطأ الخادم يمنع الزواحف.
+- `search.title.robots-missing`
+  EN: No robots.txt
+  AR: لا يوجد ملف robots.txt
+- `search.fix.robots-missing`
+  EN: Add a robots.txt that names the sitemap.
+  AR: أضف ملف robots.txt يذكر خريطة الموقع.
+- `search.title.sitemap-missing`
+  EN: No sitemap found
+  AR: لم نجد خريطة للموقع
+- `search.fix.sitemap-missing`
+  EN: Publish /sitemap.xml and name it in robots.txt.
+  AR: انشر /sitemap.xml واذكرها في robots.txt.
+- `search.title.sitemap-problems`
+  EN: The sitemap has faults
+  AR: أخطاء في خريطة الموقع
+- `search.fix.sitemap-problems`
+  EN: Fix the entries named so the sitemap follows the protocol.
+  AR: أصلح الإدخالات المذكورة لتتبع الخريطة البروتوكول.
+- `search.title.sitemap-bad-urls`
+  EN: Sitemap pages that fail or move
+  AR: صفحات في الخريطة تفشل أو تنتقل
+- `search.fix.sitemap-bad-urls`
+  EN: List only live, final, indexable addresses in the sitemap.
+  AR: اذكر في الخريطة العناوين الحيّة النهائية القابلة للفهرسة فقط.
+- `search.title.title-missing`
+  EN: Pages with no title
+  AR: صفحات بلا عنوان
+- `search.fix.title-missing`
+  EN: Give every page a unique title that names what it is.
+  AR: امنح كل صفحة عنواناً فريداً يسمّي ما هي.
+- `search.title.title-length`
+  EN: Titles too short or too long
+  AR: عناوين قصيرة جداً أو طويلة جداً
+- `search.fix.title-length`
+  EN: Keep titles between about 20 and 65 characters.
+  AR: اجعل العناوين بين 20 و65 حرفاً تقريباً.
+- `search.title.title-duplicate`
+  EN: Pages that share a title
+  AR: صفحات تتشارك العنوان نفسه
+- `search.fix.title-duplicate`
+  EN: Write a distinct title for each page.
+  AR: اكتب عنواناً مختلفاً لكل صفحة.
+- `search.title.desc-missing`
+  EN: Pages with no meta description
+  AR: صفحات بلا وصف
+- `search.fix.desc-missing`
+  EN: Write a description of about 70 to 160 characters for each page.
+  AR: اكتب وصفاً من 70 إلى 160 حرفاً تقريباً لكل صفحة.
+- `search.title.desc-length`
+  EN: Descriptions too short or too long
+  AR: أوصاف قصيرة جداً أو طويلة جداً
+- `search.fix.desc-length`
+  EN: Keep descriptions between about 70 and 160 characters.
+  AR: اجعل الأوصاف بين 70 و160 حرفاً تقريباً.
+- `search.title.desc-duplicate`
+  EN: Pages that share a description
+  AR: صفحات تتشارك الوصف نفسه
+- `search.fix.desc-duplicate`
+  EN: Write a distinct description for each page.
+  AR: اكتب وصفاً مختلفاً لكل صفحة.
+- `search.title.h1-missing`
+  EN: Pages with no h1
+  AR: صفحات بلا عنوان رئيسي h1
+- `search.fix.h1-missing`
+  EN: Give each page one h1 that states its subject.
+  AR: امنح كل صفحة h1 واحداً يذكر موضوعها.
+- `search.title.h1-multiple`
+  EN: Pages with more than one h1
+  AR: صفحات فيها أكثر من h1
+- `search.fix.h1-multiple`
+  EN: Keep one h1 per page; use h2 and below for the rest.
+  AR: أبقِ h1 واحداً في كل صفحة، واستخدم h2 وما دونه للباقي.
+- `search.title.canonical-missing`
+  EN: Pages with no canonical link
+  AR: صفحات بلا رابط canonical
+- `search.fix.canonical-missing`
+  EN: Add a self-referencing canonical link to each page.
+  AR: أضف رابط canonical يشير إلى الصفحة نفسها.
+- `search.title.canonical-offsite`
+  EN: Canonical points to another site
+  AR: رابط canonical يشير إلى موقع آخر
+- `search.fix.canonical-offsite`
+  EN: Point the canonical at this site unless the page is a copy.
+  AR: وجّه canonical إلى هذا الموقع إلا إذا كانت الصفحة نسخة.
+- `search.title.canonical-elsewhere`
+  EN: Canonical points to another page
+  AR: رابط canonical يشير إلى صفحة أخرى
+- `search.fix.canonical-elsewhere`
+  EN: Check that each of these pages is meant to defer to its canonical.
+  AR: تأكد أن كل صفحة منها مقصود أن تُحيل إلى canonical.
+- `search.title.noindex-home`
+  EN: The home page tells search engines to skip it
+  AR: الصفحة الرئيسية تطلب من محركات البحث تجاهلها
+- `search.fix.noindex-home`
+  EN: Remove noindex from the home page.
+  AR: احذف noindex من الصفحة الرئيسية.
+- `search.title.noindex`
+  EN: Pages that tell search engines to skip them
+  AR: صفحات تطلب من محركات البحث تجاهلها
+- `search.fix.noindex`
+  EN: Remove noindex from pages that should be found.
+  AR: احذف noindex من الصفحات التي يجب أن تُوجد في البحث.
+- `search.title.no-structured-data`
+  EN: No structured data on the home page
+  AR: لا بيانات مهيكلة في الصفحة الرئيسية
+- `search.fix.no-structured-data`
+  EN: Add JSON-LD (Organization or LocalBusiness) to the home page.
+  AR: أضف JSON-LD (Organization أو LocalBusiness) إلى الصفحة الرئيسية.
+- `search.title.jsonld-invalid`
+  EN: Structured data that does not parse
+  AR: بيانات مهيكلة لا يمكن قراءتها
+- `search.fix.jsonld-invalid`
+  EN: Fix the JSON so the block can be read.
+  AR: أصلح JSON ليصبح الجزء قابلاً للقراءة.
+- `search.title.jsonld-issues`
+  EN: Structured data missing required fields
+  AR: بيانات مهيكلة ينقصها حقول مطلوبة
+- `search.fix.jsonld-issues`
+  EN: Add the fields named for each type.
+  AR: أضف الحقول المذكورة لكل نوع.
+- `search.title.hreflang-missing`
+  EN: Arabic and English pages not tied
+  AR: صفحات عربية وإنجليزية غير مرتبطة
+- `search.fix.hreflang-missing`
+  EN: Add hreflang links between each English page and its Arabic twin.
+  AR: أضف روابط hreflang بين كل صفحة إنجليزية ونظيرتها العربية.
+- `search.title.hreflang-faults`
+  EN: hreflang links with faults
+  AR: روابط hreflang فيها أخطاء
+- `search.fix.hreflang-faults`
+  EN: Each version must list itself and all others, with full addresses.
+  AR: يجب أن تذكر كل نسخة نفسها وكل النسخ الأخرى بعناوين كاملة.
+- `search.title.hreflang-no-return`
+  EN: hreflang with no link back
+  AR: hreflang بلا رابط عودة
+- `search.fix.hreflang-no-return`
+  EN: Make each language version link back to the page that links to it.
+  AR: اجعل كل نسخة لغوية تربط بالصفحة التي تربط بها.
+- `search.title.hreflang-language-code`
+  EN: hreflang codes that are wrong
+  AR: رموز hreflang خاطئة
+- `search.fix.hreflang-language-code`
+  EN: Use a two-letter language, then an optional region: en, ar-AE.
+  AR: استخدم حرفين للغة ثم منطقة اختيارية: en أو ar-AE.
+- `search.title.hreflang-no-x-default`
+  EN: English and Arabic with no x-default
+  AR: عربي وإنجليزي بلا x-default
+- `search.fix.hreflang-no-x-default`
+  EN: Add an x-default alternate naming the page for everyone else.
+  AR: أضف x-default يسمّي الصفحة المخصصة لبقية الزوار.
+- `search.title.hreflang-lang-mismatch`
+  EN: hreflang says one language, the page another
+  AR: hreflang يذكر لغة والصفحة بلغة أخرى
+- `search.fix.hreflang-lang-mismatch`
+  EN: Make the html lang match the hreflang code.
+  AR: اجعل lang في html يطابق رمز hreflang.
+- `search.title.viewport-missing`
+  EN: Pages with no viewport meta
+  AR: صفحات بلا وسم viewport
+- `search.fix.viewport-missing`
+  EN: Add <meta name="viewport" content="width=device-width,
+  initial-scale=1">.
+  AR: أضف وسم viewport بعرض الجهاز وتكبير أولي 1.
+- `search.title.lang-missing`
+  EN: Pages with no lang on the html element
+  AR: صفحات بلا lang في عنصر html
+- `search.fix.lang-missing`
+  EN: Set lang on html (en or ar) on every page.
+  AR: اضبط lang في html (en أو ar) في كل صفحة.
+- `search.title.mixed-content-active`
+  EN: Scripts or styles loaded over http
+  AR: سكربتات أو أنماط تُحمَّل عبر http
+- `search.fix.mixed-content-active`
+  EN: Load every script, style and frame over https.
+  AR: حمّل كل سكربت وأنماط وإطار عبر https.
+- `search.title.mixed-content`
+  EN: Images or media loaded over http
+  AR: صور أو وسائط تُحمَّل عبر http
+- `search.fix.mixed-content`
+  EN: Load every image and media file over https.
+  AR: حمّل كل صورة وملف وسائط عبر https.
+- `search.title.image-alt-missing`
+  EN: Images with no alt attribute
+  AR: صور بلا نص بديل
+- `search.fix.image-alt-missing`
+  EN: Describe each meaningful image; use alt="" for pure decoration.
+  AR: صف كل صورة مهمة، واستخدم alt فارغاً للزينة فقط.
+- `search.title.image-no-size`
+  EN: Images with no width and height
+  AR: صور بلا عرض وارتفاع
+- `search.fix.image-no-size`
+  EN: Set width and height so the page does not jump as images load.
+  AR: حدّد العرض والارتفاع حتى لا تقفز الصفحة أثناء التحميل.
+- `search.title.image-heavy`
+  EN: Images over 300 KB
+  AR: صور أكبر من 300 كيلوبايت
+- `search.fix.image-heavy`
+  EN: Resize and compress; serve WebP or AVIF.
+  AR: صغّر الحجم واضغط، وقدّم WebP أو AVIF.
+- `search.title.image-broken`
+  EN: Images that do not load
+  AR: صور لا تُحمَّل
+- `search.fix.image-broken`
+  EN: Fix or remove each image address.
+  AR: أصلح عنوان كل صورة أو احذفها.
+- `search.title.no-contact-route`
+  EN: No way to get in touch on home
+  AR: لا طريقة للتواصل في الصفحة الرئيسية
+- `search.fix.no-contact-route`
+  EN: Put a phone number, WhatsApp link, email or form on the home page.
+  AR: ضع رقم هاتف أو رابط واتساب أو بريداً أو نموذجاً في الصفحة الرئيسية.
+- `search.title.lcp-slow`
+  EN: Slow Largest Contentful Paint on a phone
+  AR: أكبر عنصر يظهر ببطء على الهاتف
+- `search.fix.lcp-slow`
+  EN: Find what is largest above the fold and make it load first.
+  AR: اعرف أكبر عنصر فوق الطيّة واجعله يُحمَّل أولاً.
+- `search.title.cls-high`
+  EN: Layout shifts while loading
+  AR: اهتزاز في التخطيط أثناء التحميل
+- `search.fix.cls-high`
+  EN: Reserve space for images, fonts and banners before they load.
+  AR: احجز مساحة للصور والخطوط واللافتات قبل تحميلها.
+- `search.title.inp-slow`
+  EN: Slow response to taps and clicks
+  AR: بطء الاستجابة للمس والنقر
+- `search.fix.inp-slow`
+  EN: Break up long scripts; defer what is not needed at first paint.
+  AR: قسّم السكربتات الطويلة وأجّل ما لا يلزم عند أول عرض.
+- `search.title.page-heavy`
+  EN: Heavy pages
+  AR: صفحات ثقيلة
+- `search.fix.page-heavy`
+  EN: Cut what is loaded: images, scripts, fonts and video.
+  AR: قلّل ما يُحمَّل: الصور والسكربتات والخطوط والفيديو.
+- `search.title.fps-low`
+  EN: Choppy scrolling
+  AR: تمرير متقطع
+- `search.fix.fps-low`
+  EN: Look for heavy effects and large paints (software rendering here).
+  AR: ابحث عن مؤثرات ثقيلة ومساحات رسم كبيرة.
+- `search.title.console-errors`
+  EN: Script errors in the console
+  AR: أخطاء سكربت في وحدة التحكم
+- `search.fix.console-errors`
+  EN: Fix the errors named.
+  AR: أصلح الأخطاء المذكورة.
+- `search.title.phone-overflow`
+  EN: The phone page scrolls sideways
+  AR: صفحة الهاتف تتمرر أفقياً
+- `search.fix.phone-overflow`
+  EN: Find the element wider than the screen and constrain it.
+  AR: ابحث عن العنصر الأعرض من الشاشة وقيّده.
+- `search.title.browser-failed`
+  EN: A page could not be measured
+  AR: تعذّر قياس صفحة
+- `search.fix.browser-failed`
+  EN: Check the page loads for a visitor with scripts on.
+  AR: تأكد أن الصفحة تُحمَّل للزائر مع تشغيل السكربتات.
+- `search.title.arabic-missing`
+  EN: No Arabic pages found
+  AR: لا صفحات عربية
+- `search.fix.arabic-missing`
+  EN: Plan Arabic pages for the main journeys; have a person write them.
+  AR: خطّط لصفحات عربية للمسارات الرئيسية، ودع كاتباً يكتبها.
+- `search.title.arabic-unlinked`
+  EN: Arabic pages exist but are not linked
+  AR: صفحات عربية موجودة لكنها غير مرتبطة
+- `search.fix.arabic-unlinked`
+  EN: Add a visible language switch on every page to its twin.
+  AR: أضف مبدّل لغة ظاهراً في كل صفحة إلى نظيرتها.
+- `search.title.arabic-lang`
+  EN: Arabic pages not marked lang=ar
+  AR: صفحات عربية بلا lang=ar
+- `search.fix.arabic-lang`
+  EN: Set lang="ar" on the html element of Arabic pages.
+  AR: اضبط lang=ar في عنصر html للصفحات العربية.
+- `search.title.arabic-dir`
+  EN: Arabic pages not set to right to left
+  AR: صفحات عربية ليست من اليمين إلى اليسار
+- `search.fix.arabic-dir`
+  EN: Set dir="rtl" on the html element of Arabic pages.
+  AR: اضبط dir=rtl في عنصر html للصفحات العربية.
+- `search.title.arabic-mirror`
+  EN: Arabic layout does not look mirrored
+  AR: التخطيط العربي لا يبدو معكوساً
+- `search.fix.arabic-mirror`
+  EN: Check the layout in right-to-left; fix elements that stay left.
+  AR: افحص التخطيط من اليمين إلى اليسار، وأصلح العناصر التي بقيت على اليسار.
+- `search.title.arabic-digits`
+  EN: Arabic pages mix two kinds of digits
+  AR: صفحات عربية تخلط نوعين من الأرقام
+- `search.fix.arabic-digits`
+  EN: Choose one digit style for the Arabic pages and apply it throughout.
+  AR: اختر نمط أرقام واحداً للصفحات العربية وطبّقه في كل مكان.
+- `search.title.arabic-unread`
+  EN: The Arabic has not been read by a machine reader
+  AR: لم يقرأ قارئ آلي النص العربي
+- `search.fix.arabic-unread`
+  EN: Run the Arabic check and the reader panel over these pages.
+  AR: شغّل فحص العربية ولجنة القراءة على هذه الصفحات.
+- `search.title.ai-robots-unreachable`
+  EN: robots.txt cannot be read, so AI crawlers stay out
+  AR: تعذّرت قراءة robots.txt فتبقى زواحف الذكاء خارج الموقع
+- `search.fix.ai-robots-unreachable`
+  EN: Make /robots.txt answer 200 or 404 so answer engines may read the site.
+  AR: اجعل /robots.txt يردّ بالرمز 200 أو 404 ليتمكّن محركا الإجابة من قراءة
+  الموقع.
+- `search.title.ai-crawler-blocked`
+  EN: An AI search crawler is blocked
+  AR: زاحف بحث بالذكاء الاصطناعي محجوب
+- `search.fix.ai-crawler-blocked`
+  EN: Let the crawlers that fetch pages for answers read the public pages.
+  AR: اسمح للزواحف التي تجلب الصفحات للإجابات بقراءة الصفحات العامة.
+- `search.title.ai-crawler-partly`
+  EN: An AI search crawler is blocked on some pages
+  AR: زاحف بحث بالذكاء الاصطناعي محجوب عن بعض الصفحات
+- `search.fix.ai-crawler-partly`
+  EN: Open the pages that should be quoted to the crawlers that fetch for
+  answers.
+  AR: افتح الصفحات التي يجب الاقتباس منها أمام الزواحف التي تجلب للإجابات.
+- `search.title.ai-h1`
+  EN: Pages without exactly one h1
+  AR: صفحات ليس فيها h1 واحد فقط
+- `search.fix.ai-h1`
+  EN: Give each page one h1 that says what the page is about.
+  AR: امنح كل صفحة h1 واحداً يقول ما موضوعها.
+- `search.title.ai-thin-html`
+  EN: Pages with very little text in the served HTML
+  AR: صفحات فيها نص قليل جداً في HTML المُقدَّم
+- `search.fix.ai-thin-html`
+  EN: Put the main text in the HTML itself, not only in scripts.
+  AR: ضع النص الأساسي في HTML نفسه لا في السكربتات فقط.
+- `search.title.ai-answer-first`
+  EN: The first paragraph is too long to quote
+  AR: الفقرة الأولى أطول من أن تُقتبس
+- `search.fix.ai-answer-first`
+  EN: Open with a short direct answer of under 70 words.
+  AR: ابدأ بجواب مباشر قصير أقل من 70 كلمة.
+- `search.title.ai-no-list`
+  EN: No list or table on the page
+  AR: لا قائمة ولا جدول في الصفحة
+- `search.fix.ai-no-list`
+  EN: Set facts in a list or a table so they are easy to lift.
+  AR: اعرض الحقائق في قائمة أو جدول ليسهل اقتباسها.
+- `search.title.ai-lang`
+  EN: No language set on the page
+  AR: لم تُحدَّد لغة الصفحة
+- `search.fix.ai-lang`
+  EN: Set lang on the html element (en or ar).
+  AR: اضبط lang في عنصر html (en أو ar).
+- `search.title.ai-dir`
+  EN: An Arabic page without right to left
+  AR: صفحة عربية ليست من اليمين إلى اليسار
+- `search.fix.ai-dir`
+  EN: Set dir=rtl on the html element of Arabic pages.
+  AR: اضبط dir=rtl في عنصر html للصفحات العربية.
+- `search.title.ai-no-jsonld`
+  EN: The business is not stated in structured data
+  AR: النشاط غير مذكور في بيانات مهيكلة
+- `search.fix.ai-no-jsonld`
+  EN: Add JSON-LD that names the business, its address and its services.
+  AR: أضف JSON-LD يذكر النشاط وعنوانه وخدماته.
+- `search.title.ai-canonical`
+  EN: No canonical link on the page
+  AR: لا رابط canonical في الصفحة
+- `search.fix.ai-canonical`
+  EN: Add a canonical link to each page.
+  AR: أضف رابط canonical إلى كل صفحة.
+- `search.title.ai-no-date`
+  EN: No date on the page
+  AR: لا تاريخ في الصفحة
+- `search.fix.ai-no-date`
+  EN: Show and mark up the date a page was last changed.
+  AR: أظهر تاريخ آخر تعديل للصفحة وضعه في وسم مهيكل.
+- `search.sec.technical`
+  EN: Technical health
+  AR: سلامة الموقع التقنية
+- `search.sec.onpage`
+  EN: On-page search
+  AR: البحث داخل الصفحات
+- `search.sec.local`
+  EN: Local search in the UAE (English and Arabic)
+  AR: البحث المحلي في الإمارات (بالإنجليزية والعربية)
+- `search.sec.geo`
+  EN: Visibility in AI answer engines
+  AR: الظهور في محركات الإجابة بالذكاء الاصطناعي
+- `search.level.high`
+  EN: High
+  AR: مرتفع
+- `search.level.medium`
+  EN: Medium
+  AR: متوسط
+- `search.level.low`
+  EN: Low
+  AR: منخفض
+- `search.owner.seo-specialist`
+  EN: Search specialist
+  AR: أخصائي البحث
+- `search.owner.web-developer`
+  EN: Web developer
+  AR: مطوّر الويب
+- `search.owner.cro-specialist`
+  EN: Conversion specialist
+  AR: أخصائي التحويل
+- `search.owner.arabic-editor`
+  EN: Arabic editor
+  AR: محرّر العربية
+- `search.set.title`
+  EN: Your search and AI visibility change set
+  AR: حزمة تغييرات البحث والظهور في الذكاء الاصطناعي
+- `search.set.lead`
+  EN: Each change below is written for your site, ranked by impact, with where
+  it was seen.
+  AR: كل تغيير أدناه مكتوب لموقعك ومرتّب حسب الأثر، مع موضع ظهوره.
+- `search.guide.title`
+  EN: How to apply the changes
+  AR: كيف تطبّق التغييرات
+- `search.guide.intro`
+  EN: We guide you; we do not host your site or sell domains. Give each change
+  to whoever manages your site, in this order.
+  AR: نحن نرشدك ولا نستضيف موقعك ولا نبيع النطاقات. أعطِ كل تغيير لمن يدير
+  موقعك بهذا الترتيب.
+- `search.guide.step`
+  EN: Apply the change, then open the page to check it.
+  AR: طبّق التغيير ثم افتح الصفحة للتأكد منه.
+- `search.guide.verify`
+  EN: When you are done, tell us in the chat and we read the site again.
+  AR: عند الانتهاء أخبرنا في المحادثة ونقرأ الموقع من جديد.
+- `search.report.title`
+  EN: Monthly search and AI visibility report
+  AR: التقرير الشهري للبحث والظهور في الذكاء الاصطناعي
+- `search.pack.readme`
+  EN: Everything in this pack, and how to use it.
+  AR: كل ما في هذه الحزمة وكيف تستخدمها.
+- `search.msg.brief`
+  EN: Tell us about your site and what you want from search.
+  AR: أخبرنا عن موقعك وما تريده من البحث.
+- `search.msg.readback`
+  EN: Read our summary of your brief and confirm it.
+  AR: اقرأ ملخصنا لطلبك وأكّد صحته.
+- `search.msg.payment`
+  EN: Pay to start the audit of your site.
+  AR: ادفع لنبدأ فحص موقعك.
+- `search.msg.working`
+  EN: We are reading your site and writing your changes.
+  AR: نقرأ موقعك ونكتب تغييراتك.
+- `search.msg.done`
+  EN: Your changes and guide are ready in your pack.
+  AR: تغييراتك ودليلك جاهزة في حزمتك.
+
+### brand-kit-guide-ar (114 lines, waiting)
 
 - `brand-kit-guide-ar.k001`
   EN: Brand guidelines
@@ -313,132 +850,317 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Checklist
   AR: قائمة التحقق
 - `brand-kit-guide-ar.k019`
+  EN: 01 The idea
+  AR: 01 الفكرة
+- `brand-kit-guide-ar.k020`
+  EN: 02 The logo
+  AR: 02 الشعار
+- `brand-kit-guide-ar.k021`
+  EN: 03 Space and size
+  AR: 03 المساحة والحجم
+- `brand-kit-guide-ar.k022`
+  EN: 04 The family
+  AR: 04 العائلة
+- `brand-kit-guide-ar.k023`
+  EN: 05 Colours
+  AR: 05 الألوان
+- `brand-kit-guide-ar.k024`
+  EN: 06 Colours in use
+  AR: 06 الألوان في الاستخدام
+- `brand-kit-guide-ar.k025`
+  EN: 07 Type
+  AR: 07 الخطوط
+- `brand-kit-guide-ar.k026`
+  EN: 08 Images
+  AR: 08 الصور
+- `brand-kit-guide-ar.k027`
+  EN: 09 The mark
+  AR: 09 العنصر المميز
+- `brand-kit-guide-ar.k028`
+  EN: 10 In use
+  AR: 10 في الاستخدام
+- `brand-kit-guide-ar.k029`
+  EN: 11 Misuse
+  AR: 11 الاستخدام الخاطئ
+- `brand-kit-guide-ar.k030`
   EN: Our signature
   AR: توقيعنا البصري
-- `brand-kit-guide-ar.k020`
+- `brand-kit-guide-ar.k031`
   EN: Reversed on ink
   AR: معكوس على الخلفية الداكنة
-- `brand-kit-guide-ar.k021`
+- `brand-kit-guide-ar.k032`
   EN: Reversed on the main colour
   AR: معكوس على اللون الرئيسي
-- `brand-kit-guide-ar.k022`
+- `brand-kit-guide-ar.k033`
   EN: One colour
   AR: لون واحد
-- `brand-kit-guide-ar.k023`
+- `brand-kit-guide-ar.k034`
   EN: Room to breathe
   AR: مساحة للتنفس
-- `brand-kit-guide-ar.k024`
+- `brand-kit-guide-ar.k035`
   EN: One mark, five ways
   AR: شعار واحد بخمس صيغ
-- `brand-kit-guide-ar.k025`
+- `brand-kit-guide-ar.k036`
   EN: The palette
   AR: لوحة الألوان
-- `brand-kit-guide-ar.k026`
+- `brand-kit-guide-ar.k037`
   EN: Pairs that read
   AR: أزواج مقروءة
-- `brand-kit-guide-ar.k027`
+- `brand-kit-guide-ar.k038`
+  EN: Passes AA
+  AR: يجتاز AA
+- `brand-kit-guide-ar.k039`
+  EN: Below AA
+  AR: دون AA
+- `brand-kit-guide-ar.k040`
   EN: How pictures look
   AR: شكل الصور
-- `brand-kit-guide-ar.k028`
+- `brand-kit-guide-ar.k041`
   EN: The mark as a pattern
   AR: الشعار نمطًا
-- `brand-kit-guide-ar.k029`
+- `brand-kit-guide-ar.k042`
   EN: Repeat
   AR: تكرار
-- `brand-kit-guide-ar.k030`
+- `brand-kit-guide-ar.k043`
   EN: Crop
   AR: اقتطاع
-- `brand-kit-guide-ar.k031`
+- `brand-kit-guide-ar.k044`
   EN: Orbit
   AR: مدار
-- `brand-kit-guide-ar.k032`
+- `brand-kit-guide-ar.k045`
+  EN: Packaging, tissue and backgrounds
+  AR: التغليف والورق الرقيق والخلفيات
+- `brand-kit-guide-ar.k046`
   EN: Covers and large-format; the mark bleeds off the edge
   AR: الأغلفة والأحجام الكبيرة؛ يتجاوز الشعار الحافة
-- `brand-kit-guide-ar.k033`
+- `brand-kit-guide-ar.k047`
   EN: Banners and decks: the mark turns round a point
   AR: اللافتات والعروض: يدور الشعار حول نقطة
-- `brand-kit-guide-ar.k034`
+- `brand-kit-guide-ar.k048`
   EN: The system at work
   AR: النظام في العمل
-- `brand-kit-guide-ar.k035`
+- `brand-kit-guide-ar.k049`
   EN: Business card, front and back
   AR: بطاقة العمل، وجه وظهر
-- `brand-kit-guide-ar.k036`
+- `brand-kit-guide-ar.k050`
   EN: Avatar and app icon
   AR: الصورة الشخصية وأيقونة التطبيق
-- `brand-kit-guide-ar.k037`
+- `brand-kit-guide-ar.k051`
   EN: Cover banner
   AR: صورة الغلاف
-- `brand-kit-guide-ar.k038`
+- `brand-kit-guide-ar.k052`
   EN: Letterhead
   AR: الورق الرسمي
-- `brand-kit-guide-ar.k039`
+- `brand-kit-guide-ar.k053`
   EN: What not to do
   AR: ما لا يجوز فعله
-- `brand-kit-guide-ar.k040`
+- `brand-kit-guide-ar.k054`
   EN: Before it goes out
   AR: قبل النشر
-- `brand-kit-guide-ar.k041`
+- `brand-kit-guide-ar.k055`
   EN: Five checks
   AR: خمس نقاط للتحقق
-- `brand-kit-guide-ar.k042`
+- `brand-kit-guide-ar.k056`
   EN: The right lockup for the space
   AR: الصيغة المناسبة للمساحة
-- `brand-kit-guide-ar.k043`
+- `brand-kit-guide-ar.k057`
   EN: Clear space kept on every side
   AR: المساحة الآمنة محفوظة من كل جانب
-- `brand-kit-guide-ar.k044`
+- `brand-kit-guide-ar.k058`
   EN: Colours from the palette only
   AR: ألوان اللوحة فقط
-- `brand-kit-guide-ar.k045`
+- `brand-kit-guide-ar.k059`
   EN: Text passes the contrast pairs
   AR: النص يجتاز أزواج التباين
-- `brand-kit-guide-ar.k046`
+- `brand-kit-guide-ar.k060`
   EN: Nothing stretched, rotated or shadowed
   AR: لا شيء ممدود أو مائل أو مظلل
-- `brand-kit-guide-ar.k047`
+- `brand-kit-guide-ar.k061`
   EN: Trade mark registrability is for the client to check with a
   professional.
   AR: قابلية تسجيل العلامة التجارية يتحقق منها العميل مع مختص.
-- `brand-kit-guide-ar.k048`
+- `brand-kit-guide-ar.k062`
   EN: Hierarchy
   AR: التدرج
-- `brand-kit-guide-ar.k049`
+- `brand-kit-guide-ar.k063`
   EN: Heading one
   AR: عنوان رئيسي
-- `brand-kit-guide-ar.k050`
+- `brand-kit-guide-ar.k064`
   EN: Heading two, a line to lead in
   AR: عنوان فرعي يمهّد للنص
-- `brand-kit-guide-ar.k051`
+- `brand-kit-guide-ar.k065`
+  EN: Body text is set to a comfortable line width with space around it, and
+  contrast stays above the AA limit.
+  AR: يُضبط النص الأساسي بعرض سطر مريح ويترك حوله مساحة، ويبقى التباين فوق حدّ
+  AA.
+- `brand-kit-guide-ar.k066`
   EN: Caption and label
   AR: التعليق والوسم
-- `brand-kit-guide-ar.k052`
+- `brand-kit-guide-ar.k067`
   EN: Name Surname
   AR: الاسم الكامل
-- `brand-kit-guide-ar.k053`
+- `brand-kit-guide-ar.k068`
   EN: Title
   AR: المسمى الوظيفي
-- `brand-kit-guide-ar.k054`
+- `brand-kit-guide-ar.k069`
   EN: Keep the subject sharp and the ground simple
   AR: اجعل الموضوع واضحًا والخلفية بسيطة
-- `brand-kit-guide-ar.k055`
+- `brand-kit-guide-ar.k070`
   EN: Leave room for the lockup inside its clear space
   AR: اترك مكانًا للشعار ضمن مساحته الآمنة
-- `brand-kit-guide-ar.k056`
+- `brand-kit-guide-ar.k071`
   EN: Let the palette show up as accents, never as a filter
   AR: دع الألوان تظهر لمسات، لا فلترًا
-- `brand-kit-guide-ar.k057`
+- `brand-kit-guide-ar.k072`
   EN: The mark on its 100-unit grid. The dashed frame is its clear space.
   AR: الشعار على شبكته المؤلفة من 100 وحدة. الإطار المتقطع هو مساحته الآمنة.
-- `brand-kit-guide-ar.k058`
+- `brand-kit-guide-ar.k073`
+  EN: The bar shows each colour's share of the page. CMYK values are a
+  starting point for a press proof, not exact.
+  AR: يبيّن الشريط نسبة كل لون في الصفحة. قيم CMYK نقطة انطلاق لبروفة المطبعة
+  وليست دقيقة.
+- `brand-kit-guide-ar.k074`
   EN: Full lockup, in print
   AR: الشعار الكامل في الطباعة
-- `brand-kit-guide-ar.k059`
+- `brand-kit-guide-ar.k075`
   EN: Full lockup on screen, true size at 1280 px
   AR: الشعار الكامل على الشاشة، بحجمه الحقيقي عند 1280 بكسل
-- `brand-kit-guide-ar.k060`
+- `brand-kit-guide-ar.k076`
   EN: The mark alone, true size at 1280 px
   AR: الرمز وحده، بحجمه الحقيقي عند 1280 بكسل
+- `brand-kit-guide-ar.k077`
+  EN: Use the horizontal form unless the space is square or the line reads
+  right to left.
+  AR: استخدم الصيغة الأفقية ما لم تكن المساحة مربعة أو كان السطر يُقرأ من
+  اليمين إلى اليسار.
+- `brand-kit-guide-ar.k078`
+  EN: AA needs a ratio of 4.5:1 for text and 3:1 for large text and graphics.
+  AR: يتطلب AA نسبة 4.5:1 للنص و3:1 للنص الكبير والرسوم.
+- `brand-kit-guide-ar.k079`
+  EN: Symbol: profile pictures and app icons
+  AR: الرمز: الصور الشخصية وأيقونات التطبيقات
+- `brand-kit-guide-ar.k080`
+  EN: Horizontal: the base for headers, documents and signs
+  AR: أفقي: الأساس في الترويسات والمستندات واللافتات
+- `brand-kit-guide-ar.k081`
+  EN: Vertical: square spaces, stamps and packaging
+  AR: عمودي: المساحات المربعة والأختام والتغليف
+- `brand-kit-guide-ar.k082`
+  EN: Arabic: Arabic documents, right to left
+  AR: عربي: المستندات العربية من اليمين إلى اليسار
+- `brand-kit-guide-ar.k083`
+  EN: Bilingual: bilingual signs and covers
+  AR: ثنائي اللغة: اللافتات والأغلفة ثنائية اللغة
+- `brand-kit-guide-ar.k084`
+  EN: Do not stretch it
+  AR: لا تمدّده
+- `brand-kit-guide-ar.k085`
+  EN: Do not squash it
+  AR: لا تضغطه
+- `brand-kit-guide-ar.k086`
+  EN: Do not rotate it
+  AR: لا تُدِرْه
+- `brand-kit-guide-ar.k087`
+  EN: Do not add a shadow
+  AR: لا تضف ظلًا
+- `brand-kit-guide-ar.k088`
+  EN: Do not change its colours outside the palette
+  AR: لا تغيّر ألوانه خارج اللوحة
+- `brand-kit-guide-ar.k089`
+  EN: Do not put it on a busy background
+  AR: لا تضعه على خلفية مزدحمة
+- `brand-kit-guide-ar.k090`
+  EN: Do not put it in a colour that melts into the background
+  AR: لا تضعه بلون يذوب في الخلفية
+- `brand-kit-guide-ar.k091`
+  EN: Do not crowd it: keep the safe space
+  AR: لا تزاحمه: حافظ على المساحة الآمنة
+- `brand-kit-guide-ar.k092`
+  EN: Symbol
+  AR: الرمز
+- `brand-kit-guide-ar.k093`
+  EN: Horizontal
+  AR: أفقي
+- `brand-kit-guide-ar.k094`
+  EN: Vertical
+  AR: عمودي
+- `brand-kit-guide-ar.k095`
+  EN: Arabic
+  AR: عربي
+- `brand-kit-guide-ar.k096`
+  EN: Bilingual
+  AR: ثنائي اللغة
+- `brand-kit-guide-ar.k097`
+  EN: Colour
+  AR: ملوّن
+- `brand-kit-guide-ar.k098`
+  EN: Reversed
+  AR: معكوس
+- `brand-kit-guide-ar.k099`
+  EN: One colour
+  AR: لون واحد
+- `brand-kit-guide-ar.k100`
+  EN: Black
+  AR: أسود
+- `brand-kit-guide-ar.k101`
+  EN: {s0}: one logo, one palette and one voice
+  AR: {s0}: شعار واحد ولوحة ألوان واحدة وصوت واحد
+- `brand-kit-guide-ar.k102`
+  EN: The logo is built on a grid of {s0} units, so it can be redrawn at any
+  size without losing its proportions. Everything in these pages is drawn from
+  it.
+  AR: بُني الشعار على شبكة من {s0} وحدة، فيمكن إعادة رسمه بأي حجم دون أن تختل
+  نسبه. وكل ما في هذه الصفحات يستمد منه.
+- `brand-kit-guide-ar.k103`
+  EN: Leave a space of {s0}× clear on every side. x is {s1}% of the logo
+  height ({s2} units on this board).
+  AR: اترك مساحة {s0}× خالية من كل جانب. x يساوي {s1}٪ من ارتفاع الشعار ({s2}
+  وحدة على هذه اللوحة).
+- `brand-kit-guide-ar.k104`
+  EN: Width {s0} mm
+  AR: عرض {s0} مم
+- `brand-kit-guide-ar.k105`
+  EN: Width {s0} px
+  AR: عرض {s0} بكسل
+- `brand-kit-guide-ar.k106`
+  EN: {s0} px
+  AR: {s0} بكسل
+- `brand-kit-guide-ar.k107`
+  EN: {s0}; needs {s1}:1
+  AR: {s0}؛ يتطلب {s1}:1
+- `brand-kit-guide-ar.k108`
+  EN: {s0}, the mark
+  AR: {s0}، العنصر المميز
+- `brand-kit-guide-ar.k109`
+  EN: {s0}: brand guidelines
+  AR: {s0}: دليل الهوية البصرية
+- `brand-kit-guide-ar.k110`
+  EN: {s0} on {s1}
+  AR: {s0} على {s1}
+- `brand-kit-guide-ar.k111`
+  EN: For headings and text. {s0}
+  AR: للعناوين والنص. {s0}
+- `brand-kit-guide-ar.k901`
+  EN: text
+  AR: نص
+- `brand-kit-guide-ar.k902`
+  EN: large text
+  AR: نص كبير
+- `brand-kit-guide-ar.k903`
+  EN: graphic
+  AR: عنصر رسومي
+
+### business-kit-forms-commercial (3 lines, waiting)
+
+- `business-kit-forms-commercial.k001`
+  EN: Total
+  AR: الإجمالي
+- `business-kit-forms-commercial.k002`
+  EN: Quotation
+  AR: عرض سعر
+- `business-kit-forms-commercial.k003`
+  EN: Invoice
+  AR: فاتورة
 
 ### business-kit-forms-labels (20 lines, waiting)
 
@@ -502,6 +1224,12 @@ then add the group to `org/client-arabic/gated.json`.
 - `business-kit-forms-labels.k020`
   EN: Signature
   AR: التوقيع
+
+### business-kit-forms-letter (1 line, waiting)
+
+- `business-kit-forms-letter.k001`
+  EN: Certificate
+  AR: شهادة
 
 ### business-kit-labels (30 lines, waiting)
 
@@ -655,7 +1383,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Remembers choices such as language.
   AR: تحفظ خيارات مثل اللغة.
 
-### contract-marketing-product-client (24 lines, waiting)
+### contract-marketing-product-client (25 lines, waiting)
 
 - `contract-marketing-product-client.k001`
   EN: Prices or special offers in the campaign
@@ -703,30 +1431,33 @@ then add the group to `org/client-arabic/gated.json`.
   EN: I reply
   AR: أتولى الرد بنفسي
 - `contract-marketing-product-client.k016`
+  EN: Consider Arabic for content creation
+  AR: النظر في إنتاج محتوى باللغة العربية
+- `contract-marketing-product-client.k017`
   EN: Pages and profiles
   AR: الصفحات والحسابات
-- `contract-marketing-product-client.k017`
+- `contract-marketing-product-client.k018`
   EN: Advertising accounts
   AR: الحسابات الإعلانية
-- `contract-marketing-product-client.k018`
+- `contract-marketing-product-client.k019`
   EN: Analytics and tags
   AR: التحليلات والوسوم
-- `contract-marketing-product-client.k019`
+- `contract-marketing-product-client.k020`
   EN: Search console
   AR: أداة بحث الموقع
-- `contract-marketing-product-client.k020`
+- `contract-marketing-product-client.k021`
   EN: Website and domain
   AR: الموقع الإلكتروني والنطاق
-- `contract-marketing-product-client.k021`
+- `contract-marketing-product-client.k022`
   EN: Store and product feed
   AR: المتجر وقائمة المنتجات
-- `contract-marketing-product-client.k022`
+- `contract-marketing-product-client.k023`
   EN: Customer list and email
   AR: قائمة العملاء والبريد الإلكتروني
-- `contract-marketing-product-client.k023`
+- `contract-marketing-product-client.k024`
   EN: CRM and messaging platforms
   AR: أنظمة إدارة العملاء ومنصات المراسلة
-- `contract-marketing-product-client.k024`
+- `contract-marketing-product-client.k025`
   EN: The brand's own files
   AR: ملفات العلامة التجارية
 
@@ -1701,94 +2432,6 @@ then add the group to `org/client-arabic/gated.json`.
   added and have spread.
   AR: لا تستطيع Vercel إصدار الشهادة إلا بعد إضافة سجلات DNS وانتشارها.
 
-### lib-notify-words (28 lines, waiting)
-
-- `lib-notify-words.k001`
-  EN: Your concepts are ready
-  AR: تصاميمك جاهزة
-- `lib-notify-words.k002`
-  EN: Have a look and pick the one you like.
-  AR: ألقِ نظرة واختر التصميم الذي يعجبك.
-- `lib-notify-words.k003`
-  EN: We need one answer from you
-  AR: نحتاج إجابة واحدة منك
-- `lib-notify-words.k004`
-  EN: A question is waiting so your work can go on.
-  AR: هناك سؤال ينتظرك حتى يستمر العمل.
-- `lib-notify-words.k005`
-  EN: Your brief is ready to approve
-  AR: ملخص مشروعك جاهز للاعتماد
-- `lib-notify-words.k006`
-  EN: Read it and confirm, and we will begin.
-  AR: اقرأه وأكّد، ثم نبدأ العمل.
-- `lib-notify-words.k007`
-  EN: Your round of changes is done
-  AR: اكتملت جولة التعديلات
-- `lib-notify-words.k008`
-  EN: See what changed and tell us if it is right.
-  AR: اطّلع على ما تغيّر وأخبرنا إن كان مناسباً.
-- `lib-notify-words.k009`
-  EN: Your website is ready to download
-  AR: موقعك جاهز للتحميل
-- `lib-notify-words.k010`
-  EN: It comes as a zip with simple steps to put it online.
-  AR: يصلك ملفاً مضغوطاً مع خطوات بسيطة لنشره.
-- `lib-notify-words.k011`
-  EN: Your website is live
-  AR: موقعك أصبح مباشراً
-- `lib-notify-words.k012`
-  EN: It is now public. Take a look.
-  AR: الموقع متاح الآن للجميع. تفضّل بزيارته.
-- `lib-notify-words.k013`
-  EN: A small reminder
-  AR: تذكير بسيط
-- `lib-notify-words.k014`
-  EN: Something is still waiting for you.
-  AR: ما زال هناك أمر ينتظرك.
-- `lib-notify-words.k015`
-  EN: Tell us what is not right
-  AR: أخبرنا ما الذي لا يناسبك
-- `lib-notify-words.k016`
-  EN: We would like to hear exactly what the issue is.
-  AR: نودّ أن نعرف بالضبط ما هي المشكلة.
-- `lib-notify-words.k017`
-  EN: You have a new message
-  AR: لديك رسالة جديدة
-- `lib-notify-words.k018`
-  EN: Your team has written to you.
-  AR: فريقك كتب إليك.
-- `lib-notify-words.k019`
-  EN: Tell me when something needs me
-  AR: أخبرني عندما يحتاج أمر إلى انتباهي
-- `lib-notify-words.k020`
-  EN: Notifications are on
-  AR: الإشعارات مفعّلة
-- `lib-notify-words.k021`
-  EN: Turn on notifications
-  AR: تفعيل الإشعارات
-- `lib-notify-words.k022`
-  EN: Turning on...
-  AR: جارٍ التفعيل...
-- `lib-notify-words.k023`
-  EN: Notifications are blocked in this browser. Allow them in the site
-  settings.
-  AR: الإشعارات محظورة في هذا المتصفح. اسمح بها من إعدادات الموقع.
-- `lib-notify-words.k024`
-  EN: This browser cannot show notifications.
-  AR: هذا المتصفح لا يعرض الإشعارات.
-- `lib-notify-words.k025`
-  EN: Notifications
-  AR: الإشعارات
-- `lib-notify-words.k026`
-  EN: Nothing new.
-  AR: لا جديد.
-- `lib-notify-words.k027`
-  EN: Mark all read
-  AR: تعليم الكل كمقروء
-- `lib-notify-words.k028`
-  EN: {s0} unread
-  AR: {s0} غير مقروء
-
 ### marketing-expectation (1 line, waiting)
 
 - `marketing-expectation.k001`
@@ -1839,7 +2482,95 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Prophet's birthday
   AR: المولد النبوي الشريف
 
-### page-templates-copy-ai (74 lines, waiting)
+### notify-words (28 lines, waiting)
+
+- `notify-words.k001`
+  EN: Your concepts are ready
+  AR: تصاميمك جاهزة
+- `notify-words.k002`
+  EN: Have a look and pick the one you like.
+  AR: ألقِ نظرة واختر التصميم الذي يعجبك.
+- `notify-words.k003`
+  EN: We need one answer from you
+  AR: نحتاج إجابة واحدة منك
+- `notify-words.k004`
+  EN: A question is waiting so your work can go on.
+  AR: هناك سؤال ينتظرك حتى يستمر العمل.
+- `notify-words.k005`
+  EN: Your brief is ready to approve
+  AR: ملخص مشروعك جاهز للاعتماد
+- `notify-words.k006`
+  EN: Read it and confirm, and we will begin.
+  AR: اقرأه وأكّد، ثم نبدأ العمل.
+- `notify-words.k007`
+  EN: Your round of changes is done
+  AR: اكتملت جولة التعديلات
+- `notify-words.k008`
+  EN: See what changed and tell us if it is right.
+  AR: اطّلع على ما تغيّر وأخبرنا إن كان مناسباً.
+- `notify-words.k009`
+  EN: Your website is ready to download
+  AR: موقعك جاهز للتحميل
+- `notify-words.k010`
+  EN: It comes as a zip with simple steps to put it online.
+  AR: يصلك ملفاً مضغوطاً مع خطوات بسيطة لنشره.
+- `notify-words.k011`
+  EN: Your website is live
+  AR: موقعك أصبح مباشراً
+- `notify-words.k012`
+  EN: It is now public. Take a look.
+  AR: الموقع متاح الآن للجميع. تفضّل بزيارته.
+- `notify-words.k013`
+  EN: A small reminder
+  AR: تذكير بسيط
+- `notify-words.k014`
+  EN: Something is still waiting for you.
+  AR: ما زال هناك أمر ينتظرك.
+- `notify-words.k015`
+  EN: Tell us what is not right
+  AR: أخبرنا ما الذي لا يناسبك
+- `notify-words.k016`
+  EN: We would like to hear exactly what the issue is.
+  AR: نودّ أن نعرف بالضبط ما هي المشكلة.
+- `notify-words.k017`
+  EN: You have a new message
+  AR: لديك رسالة جديدة
+- `notify-words.k018`
+  EN: Your team has written to you.
+  AR: فريقك كتب إليك.
+- `notify-words.k019`
+  EN: Tell me when something needs me
+  AR: أخبرني عندما يحتاج أمر إلى انتباهي
+- `notify-words.k020`
+  EN: Notifications are on
+  AR: الإشعارات مفعّلة
+- `notify-words.k021`
+  EN: Turn on notifications
+  AR: تفعيل الإشعارات
+- `notify-words.k022`
+  EN: Turning on...
+  AR: جارٍ التفعيل...
+- `notify-words.k023`
+  EN: Notifications are blocked in this browser. Allow them in the site
+  settings.
+  AR: الإشعارات محظورة في هذا المتصفح. اسمح بها من إعدادات الموقع.
+- `notify-words.k024`
+  EN: This browser cannot show notifications.
+  AR: هذا المتصفح لا يعرض الإشعارات.
+- `notify-words.k025`
+  EN: Notifications
+  AR: الإشعارات
+- `notify-words.k026`
+  EN: Nothing new.
+  AR: لا جديد.
+- `notify-words.k027`
+  EN: Mark all read
+  AR: تعليم الكل كمقروء
+- `notify-words.k028`
+  EN: {s0} unread
+  AR: {s0} غير مقروء
+
+### page-templates-copy-ai (79 lines, waiting)
 
 - `page-templates-copy-ai.k001`
   EN: Rafeeq
@@ -1863,206 +2594,221 @@ then add the group to `org/client-arabic/gated.json`.
   EN: AI assistant for UAE teams
   AR: مساعد ذكي لفرق الإمارات
 - `page-templates-copy-ai.k008`
+  EN: An assistant that answers customers in Arabic and English
+  AR: مساعد يجيب عملاءك بالعربية والإنجليزية
+- `page-templates-copy-ai.k009`
   EN: Rafeeq reads your policies, answers on WhatsApp and web chat, and hands
   over to a person when it should.
   AR: يقرأ رفيق سياساتك ويجيب على واتساب والمحادثة المباشرة ويحيل إلى موظف حين
   يلزم.
-- `page-templates-copy-ai.k009`
+- `page-templates-copy-ai.k010`
   EN: Start free
   AR: ابدأ مجاناً
-- `page-templates-copy-ai.k010`
+- `page-templates-copy-ai.k011`
   EN: Watch a demo
   AR: شاهد عرضاً
-- `page-templates-copy-ai.k011`
+- `page-templates-copy-ai.k012`
   EN: Answers in under four seconds
   AR: يجيب في أقل من أربع ثوانٍ
-- `page-templates-copy-ai.k012`
+- `page-templates-copy-ai.k013`
   EN: Grounded answers
   AR: إجابات موثقة
-- `page-templates-copy-ai.k013`
+- `page-templates-copy-ai.k014`
   EN: Replies cite your own documents, never guesses.
   AR: ردود تستند إلى مستنداتك ولا تخمّن.
-- `page-templates-copy-ai.k014`
+- `page-templates-copy-ai.k015`
+  EN: Arabic first
+  AR: العربية أولاً
+- `page-templates-copy-ai.k016`
+  EN: Modern Standard Arabic and English in one conversation.
+  AR: الفصحى والإنجليزية في محادثة واحدة.
+- `page-templates-copy-ai.k017`
   EN: Human handover
   AR: تحويل إلى موظف
-- `page-templates-copy-ai.k015`
+- `page-templates-copy-ai.k018`
   EN: Hard cases go to your team with the full thread.
   AR: تنتقل الحالات الصعبة إلى فريقك مع كامل المحادثة.
-- `page-templates-copy-ai.k016`
+- `page-templates-copy-ai.k019`
   EN: Private by default
   AR: خاص بطبيعته
-- `page-templates-copy-ai.k017`
+- `page-templates-copy-ai.k020`
   EN: Your data stays in the UAE region.
   AR: تبقى بياناتك في منطقة الإمارات.
-- `page-templates-copy-ai.k018`
+- `page-templates-copy-ai.k021`
   EN: <4 s
   AR: <٤ ث
-- `page-templates-copy-ai.k019`
+- `page-templates-copy-ai.k022`
   EN: to first answer
   AR: حتى أول إجابة
-- `page-templates-copy-ai.k020`
+- `page-templates-copy-ai.k023`
   EN: resolved without a person
   AR: تُحل دون موظف
-- `page-templates-copy-ai.k021`
+- `page-templates-copy-ai.k024`
   EN: languages, one thread
   AR: لغتان في محادثة
-- `page-templates-copy-ai.k022`
+- `page-templates-copy-ai.k025`
   EN: UAE
   AR: الإمارات
-- `page-templates-copy-ai.k023`
+- `page-templates-copy-ai.k026`
   EN: data region
   AR: منطقة البيانات
-- `page-templates-copy-ai.k024`
+- `page-templates-copy-ai.k027`
   EN: Half our tickets now close before an agent opens them.
   AR: نصف طلباتنا تُغلق قبل أن يفتحها موظف.
-- `page-templates-copy-ai.k025`
+- `page-templates-copy-ai.k028`
   EN: Sara L.
   AR: سارة ل.
-- `page-templates-copy-ai.k026`
+- `page-templates-copy-ai.k029`
   EN: Head of support
   AR: رئيسة الدعم
-- `page-templates-copy-ai.k027`
+- `page-templates-copy-ai.k030`
   EN: It cites the policy page, so we trust the answer.
   AR: يذكر صفحة السياسة، فنثق بالإجابة.
-- `page-templates-copy-ai.k028`
+- `page-templates-copy-ai.k031`
   EN: Khalid R.
   AR: خالد ر.
-- `page-templates-copy-ai.k029`
+- `page-templates-copy-ai.k032`
   EN: Compliance
   AR: الامتثال
-- `page-templates-copy-ai.k030`
+- `page-templates-copy-ai.k033`
   EN: Which channels work?
   AR: أي القنوات تعمل؟
-- `page-templates-copy-ai.k031`
+- `page-templates-copy-ai.k034`
   EN: WhatsApp Business, web chat and email.
   AR: واتساب للأعمال والمحادثة المباشرة والبريد.
-- `page-templates-copy-ai.k032`
+- `page-templates-copy-ai.k035`
   EN: Where is data stored?
   AR: أين تُخزَّن البيانات؟
-- `page-templates-copy-ai.k033`
+- `page-templates-copy-ai.k036`
   EN: In a UAE region by default.
   AR: في منطقة الإمارات افتراضياً.
-- `page-templates-copy-ai.k034`
+- `page-templates-copy-ai.k037`
   EN: Starter
   AR: البداية
-- `page-templates-copy-ai.k035`
+- `page-templates-copy-ai.k038`
   EN: AED 0
   AR: ٠ د.إ
-- `page-templates-copy-ai.k036`
+- `page-templates-copy-ai.k039`
   EN: to begin
   AR: للتجربة
-- `page-templates-copy-ai.k037`
+- `page-templates-copy-ai.k040`
   EN: 500 answers
   AR: ٥٠٠ إجابة
-- `page-templates-copy-ai.k038`
+- `page-templates-copy-ai.k041`
   EN: One channel
   AR: قناة واحدة
-- `page-templates-copy-ai.k039`
+- `page-templates-copy-ai.k042`
   EN: Email support
   AR: دعم بالبريد
-- `page-templates-copy-ai.k040`
+- `page-templates-copy-ai.k043`
   EN: Team
   AR: الفريق
-- `page-templates-copy-ai.k041`
+- `page-templates-copy-ai.k044`
   EN: AED 1,400
   AR: ١٬٤٠٠ د.إ
-- `page-templates-copy-ai.k042`
+- `page-templates-copy-ai.k045`
   EN: per month
   AR: شهرياً
-- `page-templates-copy-ai.k043`
+- `page-templates-copy-ai.k046`
   EN: 10,000 answers
   AR: ١٠٬٠٠٠ إجابة
-- `page-templates-copy-ai.k044`
+- `page-templates-copy-ai.k047`
   EN: All channels
   AR: كل القنوات
-- `page-templates-copy-ai.k045`
+- `page-templates-copy-ai.k048`
   EN: Handover inbox
   AR: صندوق التحويل
-- `page-templates-copy-ai.k046`
+- `page-templates-copy-ai.k049`
   EN: Scale
   AR: التوسع
-- `page-templates-copy-ai.k047`
+- `page-templates-copy-ai.k050`
   EN: Talk to us
   AR: تواصل معنا
-- `page-templates-copy-ai.k048`
+- `page-templates-copy-ai.k051`
   EN: custom
   AR: حسب الطلب
-- `page-templates-copy-ai.k049`
+- `page-templates-copy-ai.k052`
   EN: Volume pricing
   AR: تسعير بالحجم
-- `page-templates-copy-ai.k050`
+- `page-templates-copy-ai.k053`
   EN: Named manager
   AR: مدير مخصص
-- `page-templates-copy-ai.k051`
+- `page-templates-copy-ai.k054`
   EN: Review sessions
   AR: جلسات مراجعة
-- `page-templates-copy-ai.k052`
+- `page-templates-copy-ai.k055`
   EN: Add your documents
   AR: أضف مستنداتك
-- `page-templates-copy-ai.k053`
+- `page-templates-copy-ai.k056`
   EN: Upload or link policies.
   AR: ارفع السياسات أو اربطها.
-- `page-templates-copy-ai.k054`
+- `page-templates-copy-ai.k057`
   EN: Connect a channel
   AR: اربط قناة
-- `page-templates-copy-ai.k055`
+- `page-templates-copy-ai.k058`
   EN: WhatsApp or web chat.
   AR: واتساب أو محادثة الموقع.
-- `page-templates-copy-ai.k056`
+- `page-templates-copy-ai.k059`
   EN: Review and go live
   AR: راجع وأطلق
-- `page-templates-copy-ai.k057`
+- `page-templates-copy-ai.k060`
   EN: Test, then switch on.
   AR: جرّب ثم شغّل.
-- `page-templates-copy-ai.k058`
+- `page-templates-copy-ai.k061`
   EN: Resolved
   AR: محلولة
-- `page-templates-copy-ai.k059`
+- `page-templates-copy-ai.k062`
   EN: Handed over
   AR: محوّلة
-- `page-templates-copy-ai.k060`
+- `page-templates-copy-ai.k063`
+  EN: Arabic chats
+  AR: محادثات عربية
+- `page-templates-copy-ai.k064`
+  EN: English chats
+  AR: محادثات إنجليزية
+- `page-templates-copy-ai.k065`
   EN: Product
   AR: المنتج
-- `page-templates-copy-ai.k061`
+- `page-templates-copy-ai.k066`
   EN: Agents
   AR: الوكلاء
-- `page-templates-copy-ai.k062`
+- `page-templates-copy-ai.k067`
   EN: Channels
   AR: القنوات
-- `page-templates-copy-ai.k063`
+- `page-templates-copy-ai.k068`
   EN: Pricing
   AR: الأسعار
-- `page-templates-copy-ai.k064`
+- `page-templates-copy-ai.k069`
   EN: Company
   AR: الشركة
-- `page-templates-copy-ai.k065`
+- `page-templates-copy-ai.k070`
   EN: About
   AR: من نحن
-- `page-templates-copy-ai.k066`
+- `page-templates-copy-ai.k071`
   EN: Security
   AR: الأمان
-- `page-templates-copy-ai.k067`
+- `page-templates-copy-ai.k072`
   EN: Contact
   AR: تواصل
-- `page-templates-copy-ai.k068`
+- `page-templates-copy-ai.k073`
   EN: Legal
   AR: قانوني
-- `page-templates-copy-ai.k069`
+- `page-templates-copy-ai.k074`
   EN: Privacy
   AR: الخصوصية
-- `page-templates-copy-ai.k070`
+- `page-templates-copy-ai.k075`
   EN: Terms
   AR: الشروط
-- `page-templates-copy-ai.k071`
+- `page-templates-copy-ai.k076`
   EN: Your name
   AR: اسمك
-- `page-templates-copy-ai.k072`
+- `page-templates-copy-ai.k077`
   EN: Work email
   AR: بريد العمل
-- `page-templates-copy-ai.k073`
+- `page-templates-copy-ai.k078`
   EN: What would you like it to answer?
   AR: ما الذي تريد أن يجيب عنه؟
-- `page-templates-copy-ai.k074`
+- `page-templates-copy-ai.k079`
   EN: Request a demo
   AR: اطلب عرضاً
 
@@ -2421,7 +3167,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: What it handles
   AR: ما يتولاه
 
-### page-templates-copy-shop (79 lines, waiting)
+### page-templates-copy-shop (80 lines, waiting)
 
 - `page-templates-copy-shop.k001`
   EN: Dar Oud
@@ -2471,195 +3217,198 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Gift wrapped
   AR: تغليف هدايا
 - `page-templates-copy-shop.k016`
+  EN: Hand-tied boxes with a card in Arabic or English.
+  AR: علب مربوطة يدوياً مع بطاقة بالعربية أو الإنجليزية.
+- `page-templates-copy-shop.k017`
   EN: Pay your way
   AR: ادفع كما تشاء
-- `page-templates-copy-shop.k017`
+- `page-templates-copy-shop.k018`
   EN: Cards, Apple Pay or cash on delivery.
   AR: بطاقات أو Apple Pay أو الدفع عند الاستلام.
-- `page-templates-copy-shop.k018`
+- `page-templates-copy-shop.k019`
   EN: Easy returns
   AR: إرجاع سهل
-- `page-templates-copy-shop.k019`
+- `page-templates-copy-shop.k020`
   EN: Seven days, unopened, no questions.
   AR: سبعة أيام للمنتج غير المفتوح دون أسئلة.
-- `page-templates-copy-shop.k020`
+- `page-templates-copy-shop.k021`
   EN: blends
   AR: مزيجاً
-- `page-templates-copy-shop.k021`
+- `page-templates-copy-shop.k022`
   EN: AED 250
   AR: ٢٥٠ د.إ
-- `page-templates-copy-shop.k022`
+- `page-templates-copy-shop.k023`
   EN: free delivery from
   AR: توصيل مجاني من
-- `page-templates-copy-shop.k023`
+- `page-templates-copy-shop.k024`
   EN: 7 days
   AR: ٧ أيام
-- `page-templates-copy-shop.k024`
+- `page-templates-copy-shop.k025`
   EN: returns
   AR: للإرجاع
-- `page-templates-copy-shop.k025`
+- `page-templates-copy-shop.k026`
   EN: average rating
   AR: متوسط التقييم
-- `page-templates-copy-shop.k026`
+- `page-templates-copy-shop.k027`
   EN: The wrapping alone made it a proper gift.
   AR: التغليف وحده جعلها هدية حقيقية.
-- `page-templates-copy-shop.k027`
+- `page-templates-copy-shop.k028`
   EN: Noura H.
   AR: نورة ح.
-- `page-templates-copy-shop.k028`
+- `page-templates-copy-shop.k029`
   EN: Verified buyer
   AR: مشترية موثقة
-- `page-templates-copy-shop.k029`
+- `page-templates-copy-shop.k030`
   EN: Arrived the same evening. The scent lasts for days.
   AR: وصلت مساء اليوم نفسه، والرائحة تدوم أياماً.
-- `page-templates-copy-shop.k030`
+- `page-templates-copy-shop.k031`
   EN: Yousef B.
   AR: يوسف ب.
-- `page-templates-copy-shop.k031`
+- `page-templates-copy-shop.k032`
   EN: Verified buyer
   AR: مشتري موثق
-- `page-templates-copy-shop.k032`
+- `page-templates-copy-shop.k033`
   EN: Do you ship outside the UAE?
   AR: هل تشحنون خارج الإمارات؟
-- `page-templates-copy-shop.k033`
+- `page-templates-copy-shop.k034`
   EN: Not yet. We deliver across the seven emirates.
   AR: ليس بعد، نوصل إلى الإمارات السبع.
-- `page-templates-copy-shop.k034`
+- `page-templates-copy-shop.k035`
   EN: Can I send a gift directly?
   AR: هل أرسل هدية مباشرة؟
-- `page-templates-copy-shop.k035`
+- `page-templates-copy-shop.k036`
   EN: Yes. Add a name, an address and a card message at checkout.
   AR: نعم، أضف الاسم والعنوان ورسالة البطاقة عند الدفع.
-- `page-templates-copy-shop.k036`
+- `page-templates-copy-shop.k037`
   EN: Oud chips
   AR: رقائق عود
-- `page-templates-copy-shop.k037`
+- `page-templates-copy-shop.k038`
   EN: AED 180
   AR: ١٨٠ د.إ
-- `page-templates-copy-shop.k038`
+- `page-templates-copy-shop.k039`
   EN: 50 g
   AR: ٥٠ غراماً
-- `page-templates-copy-shop.k039`
+- `page-templates-copy-shop.k040`
   EN: Cambodian oud
   AR: عود كمبودي
-- `page-templates-copy-shop.k040`
+- `page-templates-copy-shop.k041`
   EN: Gift box
   AR: علبة هدية
-- `page-templates-copy-shop.k041`
+- `page-templates-copy-shop.k042`
   EN: Free delivery
   AR: توصيل مجاني
-- `page-templates-copy-shop.k042`
+- `page-templates-copy-shop.k043`
   EN: Bakhoor set
   AR: طقم بخور
-- `page-templates-copy-shop.k043`
+- `page-templates-copy-shop.k044`
   EN: AED 240
   AR: ٢٤٠ د.إ
-- `page-templates-copy-shop.k044`
+- `page-templates-copy-shop.k045`
   EN: three blends
   AR: ثلاثة مزائج
-- `page-templates-copy-shop.k045`
+- `page-templates-copy-shop.k046`
   EN: Burner included
   AR: مبخرة مرفقة
-- `page-templates-copy-shop.k046`
+- `page-templates-copy-shop.k047`
   EN: Gift wrapped
   AR: تغليف هدايا
-- `page-templates-copy-shop.k047`
+- `page-templates-copy-shop.k048`
   EN: Free delivery
   AR: توصيل مجاني
-- `page-templates-copy-shop.k048`
+- `page-templates-copy-shop.k049`
   EN: Majlis box
   AR: علبة المجلس
-- `page-templates-copy-shop.k049`
+- `page-templates-copy-shop.k050`
   EN: AED 520
   AR: ٥٢٠ د.إ
-- `page-templates-copy-shop.k050`
+- `page-templates-copy-shop.k051`
   EN: the full set
   AR: الطقم الكامل
-- `page-templates-copy-shop.k051`
+- `page-templates-copy-shop.k052`
   EN: Oud, bakhoor, burner
   AR: عود وبخور ومبخرة
-- `page-templates-copy-shop.k052`
+- `page-templates-copy-shop.k053`
   EN: Brass tray
   AR: صينية نحاسية
-- `page-templates-copy-shop.k053`
+- `page-templates-copy-shop.k054`
   EN: Free delivery
   AR: توصيل مجاني
-- `page-templates-copy-shop.k054`
+- `page-templates-copy-shop.k055`
   EN: Choose a blend
   AR: اختر مزيجاً
-- `page-templates-copy-shop.k055`
+- `page-templates-copy-shop.k056`
   EN: Browse by mood or occasion.
   AR: تصفح حسب المزاج أو المناسبة.
-- `page-templates-copy-shop.k056`
+- `page-templates-copy-shop.k057`
   EN: Pay securely
   AR: ادفع بأمان
-- `page-templates-copy-shop.k057`
+- `page-templates-copy-shop.k058`
   EN: Card, wallet or on delivery.
   AR: بطاقة أو محفظة أو عند الاستلام.
-- `page-templates-copy-shop.k058`
+- `page-templates-copy-shop.k059`
   EN: Receive by evening
   AR: استلم مساءً
-- `page-templates-copy-shop.k059`
+- `page-templates-copy-shop.k060`
   EN: Tracked to your door.
   AR: تتبع حتى بابك.
-- `page-templates-copy-shop.k060`
+- `page-templates-copy-shop.k061`
   EN: Oud chips
   AR: رقائق عود
-- `page-templates-copy-shop.k061`
+- `page-templates-copy-shop.k062`
   EN: Bakhoor
   AR: بخور
-- `page-templates-copy-shop.k062`
+- `page-templates-copy-shop.k063`
   EN: Gift boxes
   AR: علب هدايا
-- `page-templates-copy-shop.k063`
+- `page-templates-copy-shop.k064`
   EN: Burners
   AR: مباخر
-- `page-templates-copy-shop.k064`
+- `page-templates-copy-shop.k065`
   EN: Perfume oils
   AR: زيوت عطرية
-- `page-templates-copy-shop.k065`
+- `page-templates-copy-shop.k066`
   EN: Shop
   AR: تسوّق
-- `page-templates-copy-shop.k066`
+- `page-templates-copy-shop.k067`
   EN: Oud
   AR: العود
-- `page-templates-copy-shop.k067`
+- `page-templates-copy-shop.k068`
   EN: Bakhoor
   AR: البخور
-- `page-templates-copy-shop.k068`
+- `page-templates-copy-shop.k069`
   EN: Gifts
   AR: الهدايا
-- `page-templates-copy-shop.k069`
+- `page-templates-copy-shop.k070`
   EN: Help
   AR: مساعدة
-- `page-templates-copy-shop.k070`
+- `page-templates-copy-shop.k071`
   EN: Delivery
   AR: التوصيل
-- `page-templates-copy-shop.k071`
+- `page-templates-copy-shop.k072`
   EN: Returns
   AR: الإرجاع
-- `page-templates-copy-shop.k072`
+- `page-templates-copy-shop.k073`
   EN: Contact
   AR: تواصل
-- `page-templates-copy-shop.k073`
+- `page-templates-copy-shop.k074`
   EN: Legal
   AR: قانوني
-- `page-templates-copy-shop.k074`
+- `page-templates-copy-shop.k075`
   EN: Privacy
   AR: الخصوصية
-- `page-templates-copy-shop.k075`
+- `page-templates-copy-shop.k076`
   EN: Terms
   AR: الشروط
-- `page-templates-copy-shop.k076`
+- `page-templates-copy-shop.k077`
   EN: Your name
   AR: اسمك
-- `page-templates-copy-shop.k077`
+- `page-templates-copy-shop.k078`
   EN: Email
   AR: البريد الإلكتروني
-- `page-templates-copy-shop.k078`
+- `page-templates-copy-shop.k079`
   EN: Your message
   AR: رسالتك
-- `page-templates-copy-shop.k079`
+- `page-templates-copy-shop.k080`
   EN: Send
   AR: أرسل
 
@@ -3206,7 +3955,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Ember & Ghaf is an invented business made for a proof build.
   AR: إمبر وغاف نشاط تجاري متخيَّل صُنع لبناء تجريبي.
 
-### proof-clinic-content-core (15 lines, waiting)
+### proof-clinic-content-core (16 lines, waiting)
 
 - `proof-clinic-content-core.k001`
   EN: Sadaf Dental
@@ -3230,32 +3979,37 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Sadaf Dental | Family dentist in Jumeirah, Dubai
   AR: صدف لطب الأسنان | عيادة أسنان للعائلة في جميرا، دبي
 - `proof-clinic-content-core.k008`
+  EN: A calm dental clinic in Jumeirah 1. Clear prices, evening and weekend
+  visits, English and Arabic.
+  AR: عيادة أسنان هادئة في جميرا 1. أسعار واضحة، ومواعيد مسائية وفي عطلة
+  الأسبوع، بالعربية والإنجليزية.
+- `proof-clinic-content-core.k009`
   EN: Dental services and prices | Sadaf Dental
   AR: خدمات الأسنان والأسعار | صدف لطب الأسنان
-- `proof-clinic-content-core.k009`
+- `proof-clinic-content-core.k010`
   EN: Check-ups, whitening, aligners, implants and more, each with a time and
   a starting price.
   AR: فحص وتبييض وتقويم شفاف وزراعة وغيرها، لكل خدمة مدتها وسعر البداية.
-- `proof-clinic-content-core.k010`
+- `proof-clinic-content-core.k011`
   EN: Our doctors | Sadaf Dental
   AR: أطباؤنا | صدف لطب الأسنان
-- `proof-clinic-content-core.k011`
+- `proof-clinic-content-core.k012`
   EN: Four dentists, what each one does best and the languages they speak.
   AR: أربعة أطباء أسنان، وما يتقنه كل منهم واللغات التي يتحدثونها.
-- `proof-clinic-content-core.k012`
+- `proof-clinic-content-core.k013`
   EN: Book a visit | Sadaf Dental
   AR: احجز موعدك | صدف لطب الأسنان
-- `proof-clinic-content-core.k013`
+- `proof-clinic-content-core.k014`
   EN: Choose a day and a time. We call to confirm within two working hours.
   AR: اختر اليوم والوقت. نتصل بك للتأكيد خلال ساعتي عمل.
-- `proof-clinic-content-core.k014`
+- `proof-clinic-content-core.k015`
   EN: Sat to Thu 8am to 9pm, Fri 2pm to 9pm
   AR: السبت إلى الخميس 8 ص – 9 م، الجمعة 2 م – 9 م
-- `proof-clinic-content-core.k015`
+- `proof-clinic-content-core.k016`
   EN: Jumeirah 1, Beach Road, Dubai
   AR: جميرا 1، شارع الشاطئ، دبي
 
-### proof-clinic-content-data (28 lines, waiting)
+### proof-clinic-content-data (32 lines, waiting)
 
 - `proof-clinic-content-data.k001`
   EN: Check-up and clean
@@ -3315,32 +4069,44 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Implants and complex repairs.
   AR: الزراعة والحالات المعقدة.
 - `proof-clinic-content-data.k020`
+  EN: Arabic, English
+  AR: العربية، الإنجليزية
+- `proof-clinic-content-data.k021`
   EN: Dr Omar Rahimi
   AR: د. عمر رحيمي
-- `proof-clinic-content-data.k021`
+- `proof-clinic-content-data.k022`
   EN: Orthodontist
   AR: أخصائي تقويم
-- `proof-clinic-content-data.k022`
+- `proof-clinic-content-data.k023`
   EN: Clear aligners for teens and adults.
   AR: التقويم الشفاف للمراهقين والبالغين.
-- `proof-clinic-content-data.k023`
+- `proof-clinic-content-data.k024`
+  EN: English, Persian, Arabic
+  AR: الإنجليزية، الفارسية، العربية
+- `proof-clinic-content-data.k025`
   EN: Dr Mei Tanaka
   AR: د. مي تاناكا
-- `proof-clinic-content-data.k024`
+- `proof-clinic-content-data.k026`
   EN: Cosmetic dentist
   AR: طبيبة تجميل الأسنان
-- `proof-clinic-content-data.k025`
+- `proof-clinic-content-data.k027`
   EN: Whitening and veneers, shade by shade.
   AR: التبييض والقشور، درجة بعد درجة.
-- `proof-clinic-content-data.k026`
+- `proof-clinic-content-data.k028`
+  EN: English, Japanese
+  AR: الإنجليزية، اليابانية
+- `proof-clinic-content-data.k029`
   EN: Dr Samir Nasser
   AR: د. سمير ناصر
-- `proof-clinic-content-data.k027`
+- `proof-clinic-content-data.k030`
   EN: Family dentist
   AR: طبيب أسنان للعائلة
-- `proof-clinic-content-data.k028`
+- `proof-clinic-content-data.k031`
   EN: Children, check-ups and nervous first visits.
   AR: الأطفال والفحوص والزيارات الأولى للقلقين.
+- `proof-clinic-content-data.k032`
+  EN: Arabic, English, French
+  AR: العربية، الإنجليزية، الفرنسية
 
 ### proof-clinic-content-form (30 lines, waiting)
 
@@ -3752,10 +4518,10 @@ then add the group to `org/client-arabic/gated.json`.
 ### proof-gpu-page (1 line, waiting)
 
 - `proof-gpu-page.k001`
-  EN: Main
+  EN: Home
   AR: الرئيسية
 
-### proof-law-content-article (32 lines, waiting)
+### proof-law-content-article (52 lines, waiting)
 
 - `proof-law-content-article.k001`
   EN: Five questions before you sign a supply agreement | Harbour Wynne
@@ -3770,91 +4536,155 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Five questions to ask before you sign a supply agreement
   AR: خمسة أسئلة تطرحها قبل توقيع اتفاقية توريد
 - `proof-law-content-article.k005`
+  EN: Most supply disputes start in a clause nobody discussed. 
+  AR: تبدأ معظم نزاعات التوريد في بند لم يناقشه أحد. 
+- `proof-law-content-article.k006`
+  EN: These five questions uncover that clause while it is still cheap to
+  change.
+  AR: تكشف هذه الأسئلة الخمسة ذلك البند ما دام تغييره زهيداً.
+- `proof-law-content-article.k007`
   EN: By the commercial contracts team
   AR: فريق العقود التجارية
-- `proof-law-content-article.k006`
+- `proof-law-content-article.k008`
   EN: Dated
   AR: بتاريخ
-- `proof-law-content-article.k007`
+- `proof-law-content-article.k009`
   EN: 11 December 2026
   AR: 11 ديسمبر 2026
-- `proof-law-content-article.k008`
+- `proof-law-content-article.k010`
   EN: Reading time
   AR: مدة القراءة
-- `proof-law-content-article.k009`
+- `proof-law-content-article.k011`
   EN: 6 minutes
   AR: 6 دقائق
-- `proof-law-content-article.k010`
+- `proof-law-content-article.k012`
   EN: Reference
   AR: المرجع
-- `proof-law-content-article.k011`
+- `proof-law-content-article.k013`
   EN: In this note
   AR: في هذه المذكرة
-- `proof-law-content-article.k012`
+- `proof-law-content-article.k014`
   EN: Who carries the risk while the goods move?
   AR: من يتحمل المخاطر أثناء نقل البضاعة؟
-- `proof-law-content-article.k013`
+- `proof-law-content-article.k015`
+  EN: Risk and title usually pass at two different moments, 
+  AR: تنتقل المخاطر والملكية عادةً في لحظتين مختلفتين، 
+- `proof-law-content-article.k016`
+  EN: and the contract should name both. If it fixes a delivery term, check 
+  AR: ويجب أن يذكر العقد كلتيهما. وإن حدّد شرط تسليم فتحقّق 
+- `proof-law-content-article.k017`
+  EN: that it agrees with the title-transfer clause.
+  AR: من اتفاقه مع بند نقل الملكية.
+- `proof-law-content-article.k018`
+  EN: Ask what happens to goods lost in the gap between the two, 
+  AR: اسأل عمّا يحدث للبضاعة المفقودة في الفترة الفاصلة 
+- `proof-law-content-article.k019`
+  EN: and who must insure them. A silent contract leaves both questions to the
+  court.
+  AR: ومن يلزمه التأمين عليها. العقد الصامت يترك السؤالين للمحكمة.
+- `proof-law-content-article.k020`
   EN: What exactly counts as late?
   AR: ما الذي يُعدّ تأخيراً بالضبط؟
-- `proof-law-content-article.k014`
+- `proof-law-content-article.k021`
+  EN: A delivery date with no margin is a trap for the supplier; a margin with
+  no limit is a trap 
+  AR: موعد التسليم دون هامش فخٌّ للمورّد، وهامش بلا حدّ فخٌّ 
+- `proof-law-content-article.k022`
+  EN: for the buyer. Look for the day on which delay becomes breach.
+  AR: للمشتري. ابحث عن اليوم الذي يصبح فيه التأخير إخلالاً.
+- `proof-law-content-article.k023`
   EN: How is the price allowed to move?
   AR: كيف يُسمح للسعر بأن يتغير؟
-- `proof-law-content-article.k015`
+- `proof-law-content-article.k024`
+  EN: Fixed prices are rare in long agreements. 
+  AR: الأسعار الثابتة نادرة في الاتفاقيات الطويلة. 
+- `proof-law-content-article.k025`
+  EN: Fix the formula, the index relied on and who may ask for a review.
+  AR: حدّد المعادلة والمؤشر المعتمد ومن يحق له طلب المراجعة.
+- `proof-law-content-article.k026`
   EN: Which law and which forum will decide?
   AR: أي قانون وأي جهة ستفصل؟
-- `proof-law-content-article.k016`
+- `proof-law-content-article.k027`
+  EN: Choose the governing law and the forum together. 
+  AR: اختر القانون الواجب التطبيق وجهة الفصل معاً. 
+- `proof-law-content-article.k028`
+  EN: A clause that names one without the other creates the first dispute: 
+  AR: البند الذي يسمّي أحدهما دون الآخر يصنع النزاع الأول: 
+- `proof-law-content-article.k029`
+  EN: where the dispute is heard.
+  AR: أين يُنظر النزاع.
+- `proof-law-content-article.k030`
   EN: How does it end, and what survives?
   AR: كيف ينتهي العقد، وما الذي يبقى بعده؟
-- `proof-law-content-article.k017`
+- `proof-law-content-article.k031`
+  EN: List what continues after termination: payment, confidentiality and
+  stock 
+  AR: عدّد ما يستمر بعد الإنهاء: السداد والسرية والمخزون 
+- `proof-law-content-article.k032`
+  EN: held for the other party. Then make sure each one survives in writing, 
+  AR: المحتفظ به للطرف الآخر. ثم تأكد من بقاء كلٍّ منها بالكتابة 
+- `proof-law-content-article.k033`
+  EN: not by assumption.
+  AR: لا بالافتراض.
+- `proof-law-content-article.k034`
+  EN: The clause nobody discussed is the clause that will be disputed.
+  AR: البند الذي لم يناقشه أحد هو البند الذي سيُتنازع عليه.
+- `proof-law-content-article.k035`
   EN: The five questions at a glance
   AR: الأسئلة الخمسة في لمحة
-- `proof-law-content-article.k018`
+- `proof-law-content-article.k036`
   EN: Clause
   AR: البند
-- `proof-law-content-article.k019`
+- `proof-law-content-article.k037`
   EN: Check
   AR: ما يُراجَع
-- `proof-law-content-article.k020`
+- `proof-law-content-article.k038`
   EN: Days to settle
   AR: أيام الحسم
-- `proof-law-content-article.k021`
+- `proof-law-content-article.k039`
   EN: Risk transfer
   AR: نقل المخاطر
-- `proof-law-content-article.k022`
+- `proof-law-content-article.k040`
   EN: Delivery term and insurance
   AR: شرط التسليم والتأمين
-- `proof-law-content-article.k023`
+- `proof-law-content-article.k041`
   EN: Late delivery
   AR: التأخير
-- `proof-law-content-article.k024`
+- `proof-law-content-article.k042`
   EN: Tolerance and breach date
   AR: الهامش وتاريخ الإخلال
-- `proof-law-content-article.k025`
+- `proof-law-content-article.k043`
   EN: Price review
   AR: مراجعة السعر
-- `proof-law-content-article.k026`
+- `proof-law-content-article.k044`
   EN: Index and who may call
   AR: المؤشر ومن يحق له الطلب
-- `proof-law-content-article.k027`
+- `proof-law-content-article.k045`
   EN: Law and forum
   AR: القانون والجهة
-- `proof-law-content-article.k028`
+- `proof-law-content-article.k046`
   EN: Both named, and agreeing
   AR: تسمية كليهما واتفاقهما
-- `proof-law-content-article.k029`
+- `proof-law-content-article.k047`
   EN: Termination
   AR: الإنهاء
-- `proof-law-content-article.k030`
+- `proof-law-content-article.k048`
   EN: What survives, in writing
   AR: ما يبقى، كتابةً
-- `proof-law-content-article.k031`
+- `proof-law-content-article.k049`
+  EN: Illustrative text for a demonstration site of a fictional firm. 
+  AR: نص توضيحي لموقع تجريبي من مكتب افتراضي. 
+- `proof-law-content-article.k050`
+  EN: It is not legal advice and does not rest on any particular law.
+  AR: ليس استشارة قانونية ولا يستند إلى نظام بعينه.
+- `proof-law-content-article.k051`
   EN: Questions about a draft in front of you? Write to
   AR: لديك أسئلة عن مسودة بين يديك؟ اكتب إلى
-- `proof-law-content-article.k032`
+- `proof-law-content-article.k052`
   EN: All notes on the home page
   AR: كل الملاحظات في الرئيسية
 
-### proof-law-content-common (14 lines, waiting)
+### proof-law-content-common (18 lines, waiting)
 
 - `proof-law-content-common.k001`
   EN: Harbour Wynne Advocates
@@ -3887,15 +4717,27 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Sunday to Thursday, 8:30 to 17:30
   AR: من الأحد إلى الخميس، 8:30 إلى 17:30
 - `proof-law-content-common.k011`
+  EN: This is a demonstration site of a fictional firm. 
+  AR: هذا موقع تجريبي لمكتب افتراضي. 
+- `proof-law-content-common.k012`
+  EN: No content on it is legal advice.
+  AR: لا يُعدّ أي محتوى فيه استشارة قانونية.
+- `proof-law-content-common.k013`
   EN: Contact
   AR: تواصل معنا
-- `proof-law-content-common.k012`
+- `proof-law-content-common.k014`
   EN: Tell us what you are about to sign.
   AR: أخبرنا بما أنت على وشك توقيعه.
-- `proof-law-content-common.k013`
+- `proof-law-content-common.k015`
+  EN: A partner reads every first message and replies within one working day, 
+  AR: يقرأ أحد الشركاء كل رسالة أولى ويرد خلال يوم عمل واحد، 
+- `proof-law-content-common.k016`
+  EN: with the questions we will ask next.
+  AR: مع الأسئلة التي سنطرحها بعد ذلك.
+- `proof-law-content-common.k017`
   EN: Write to the desk
   AR: اكتب إلى المكتب
-- `proof-law-content-common.k014`
+- `proof-law-content-common.k018`
   EN: Or call
   AR: أو اتصل
 
@@ -3926,151 +4768,218 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Ask about this area
   AR: اسأل عن هذا المجال
 
-### proof-law-content-home (47 lines, waiting)
+### proof-law-content-home (69 lines, waiting)
 
 - `proof-law-content-home.k001`
   EN: Harbour Wynne Advocates | Commercial law in Abu Dhabi
   AR: هاربر واين للمحاماة | القانون التجاري في أبوظبي
 - `proof-law-content-home.k002`
+  EN: Commercial law advice in Abu Dhabi, written to be understood: 
+  AR: استشارات القانون التجاري في أبوظبي تُكتب ليُفهم مضمونها: 
+- `proof-law-content-home.k003`
+  EN: contracts, disputes and company structuring in Arabic and English.
+  AR: العقود والنزاعات وهيكلة الشركات بالعربية والإنجليزية.
+- `proof-law-content-home.k004`
   EN: Commercial law, Abu Dhabi
   AR: القانون التجاري، أبوظبي
-- `proof-law-content-home.k003`
+- `proof-law-content-home.k005`
   EN: Commercial law, written to be read.
   AR: قانون تجاري يُكتب ليُفهم.
-- `proof-law-content-home.k004`
+- `proof-law-content-home.k006`
+  EN: We advise companies on contracts, disputes and the structure of what
+  they build. 
+  AR: نقدّم المشورة للشركات في العقود والنزاعات وهيكلة ما تبنيه. 
+- `proof-law-content-home.k007`
+  EN: Our advice is short and dated, and signed by the partner who gave it.
+  AR: مشورتنا موجزة ومؤرخة، ويوقّعها الشريك الذي قدّمها.
+- `proof-law-content-home.k008`
   EN: Speak to a partner
   AR: تحدّث إلى شريك
-- `proof-law-content-home.k005`
+- `proof-law-content-home.k009`
   EN: Founded in Abu Dhabi
   AR: تأسس في أبوظبي
-- `proof-law-content-home.k006`
+- `proof-law-content-home.k010`
   EN: Lawyers, 9 of them partners
   AR: محامياً، منهم 9 شركاء
-- `proof-law-content-home.k007`
+- `proof-law-content-home.k011`
   EN: Languages, drafted side by side
   AR: لغتان تُصاغان جنباً إلى جنب
-- `proof-law-content-home.k008`
+- `proof-law-content-home.k012`
   EN: What we advise on
   AR: ما نقدّم فيه المشورة
-- `proof-law-content-home.k009`
+- `proof-law-content-home.k013`
   EN: Six areas, each led by a partner who still drafts.
   AR: ستة مجالات، يقود كلاً منها شريك ما زال يصوغ بنفسه.
-- `proof-law-content-home.k010`
+- `proof-law-content-home.k014`
   EN: All areas of expertise
   AR: كل مجالات الخبرة
-- `proof-law-content-home.k011`
+- `proof-law-content-home.k015`
   EN: How we work
   AR: كيف نعمل
-- `proof-law-content-home.k012`
+- `proof-law-content-home.k016`
   EN: Say it once
   AR: قلها مرة واحدة
-- `proof-law-content-home.k013`
+- `proof-law-content-home.k017`
+  EN: A clause that can be read two ways is a clause that will be disputed. 
+  AR: البند الذي يحتمل قراءتين بندٌ سيُتنازع عليه. 
+- `proof-law-content-home.k018`
+  EN: We write for one reading.
+  AR: نكتب لقراءة واحدة.
+- `proof-law-content-home.k019`
   EN: Date the advice
   AR: أرّخ المشورة
-- `proof-law-content-home.k014`
+- `proof-law-content-home.k020`
+  EN: Every memo carries the day it was correct. The law changes, 
+  AR: تحمل كل مذكرة يوم صحّتها. القانون يتغير، 
+- `proof-law-content-home.k021`
+  EN: and so does a reader's trust in what is old.
+  AR: وكذلك ثقة القارئ فيما قدُم.
+- `proof-law-content-home.k022`
   EN: Two languages, one text
   AR: لغتان ونص واحد
-- `proof-law-content-home.k015`
+- `proof-law-content-home.k023`
+  EN: Arabic and English are drafted together, not translated afterwards. 
+  AR: تُصاغ العربية والإنجليزية معاً لا ترجمةً لاحقة. 
+- `proof-law-content-home.k024`
+  EN: A lawyer reads both versions.
+  AR: ويقرأ محامٍ كلتا النسختين.
+- `proof-law-content-home.k025`
   EN: From the notes
   AR: من الملاحظات
-- `proof-law-content-home.k016`
+- `proof-law-content-home.k026`
   EN: Practice note
   AR: مذكرة عملية
-- `proof-law-content-home.k017`
+- `proof-law-content-home.k027`
   EN: Read the note
   AR: اقرأ المذكرة
-- `proof-law-content-home.k018`
+- `proof-law-content-home.k028`
   EN: Commercial contracts
   AR: العقود التجارية
-- `proof-law-content-home.k019`
+- `proof-law-content-home.k029`
   EN: Supply, distribution, agency and services.
   AR: التوريد والتوزيع والوكالة والخدمات.
-- `proof-law-content-home.k020`
+- `proof-law-content-home.k030`
+  EN: We draft and negotiate the agreements a business rests on, 
+  AR: نصوغ ونفاوض الاتفاقيات التي تقوم عليها الأعمال، 
+- `proof-law-content-home.k031`
+  EN: and show plainly which clause carries the risk.
+  AR: ونبيّن بوضوح أي بند يحمل المخاطر.
+- `proof-law-content-home.k032`
   EN: Supply and distribution agreements
   AR: اتفاقيات التوريد والتوزيع
-- `proof-law-content-home.k021`
+- `proof-law-content-home.k033`
   EN: Agency and franchise arrangements
   AR: ترتيبات الوكالة والامتياز
-- `proof-law-content-home.k022`
+- `proof-law-content-home.k034`
   EN: Standard terms and their enforceability
   AR: الشروط العامة وقابليتها للتنفيذ
-- `proof-law-content-home.k023`
+- `proof-law-content-home.k035`
   EN: Disputes and arbitration
   AR: النزاعات والتحكيم
-- `proof-law-content-home.k024`
+- `proof-law-content-home.k036`
   EN: Courts, arbitration and settlement.
   AR: المحاكم والتحكيم والتسوية.
-- `proof-law-content-home.k025`
+- `proof-law-content-home.k037`
+  EN: We advise on choosing the forum before a dispute begins, 
+  AR: نشير في اختيار جهة الفصل قبل أن يبدأ النزاع، 
+- `proof-law-content-home.k038`
+  EN: and run the case on a budget the client has seen.
+  AR: وندير القضية بميزانية اطّلع عليها العميل.
+- `proof-law-content-home.k039`
   EN: Pre-action advice and negotiation
   AR: المشورة والتفاوض قبل التقاضي
-- `proof-law-content-home.k026`
+- `proof-law-content-home.k040`
   EN: Arbitration seated in the region
   AR: التحكيم في المنطقة
-- `proof-law-content-home.k027`
+- `proof-law-content-home.k041`
   EN: Enforcement of awards and judgments
   AR: تنفيذ أحكام التحكيم والقضاء
-- `proof-law-content-home.k028`
+- `proof-law-content-home.k042`
   EN: Company structure
   AR: هيكلة الشركات
-- `proof-law-content-home.k029`
+- `proof-law-content-home.k043`
   EN: Formation, shareholders and governance.
   AR: التأسيس والشركاء والحوكمة.
-- `proof-law-content-home.k030`
+- `proof-law-content-home.k044`
+  EN: We set up the entity and then draft the agreement between its owners, 
+  AR: نؤسس الكيان ثم نصوغ الاتفاق بين مالكيه، 
+- `proof-law-content-home.k045`
+  EN: the document that matters later.
+  AR: وهو الوثيقة التي تهمّ لاحقاً.
+- `proof-law-content-home.k046`
   EN: Onshore and free-zone formation
   AR: التأسيس في البر الرئيسي والمناطق الحرة
-- `proof-law-content-home.k031`
+- `proof-law-content-home.k047`
   EN: Shareholders' agreements
   AR: اتفاقيات المساهمين
-- `proof-law-content-home.k032`
+- `proof-law-content-home.k048`
   EN: Family business governance
   AR: حوكمة الشركات العائلية
-- `proof-law-content-home.k033`
+- `proof-law-content-home.k049`
   EN: Transactions
   AR: الصفقات
-- `proof-law-content-home.k034`
+- `proof-law-content-home.k050`
   EN: Acquisitions, joint ventures and investment.
   AR: الاستحواذ والمشاريع المشتركة والاستثمار.
-- `proof-law-content-home.k035`
+- `proof-law-content-home.k051`
+  EN: We lead the review and the drafting together, 
+  AR: نقود التدقيق والصياغة معاً، 
+- `proof-law-content-home.k052`
+  EN: so what we find is priced into what is signed.
+  AR: فيُسعَّر ما نكتشفه ضمن ما يُوقَّع.
+- `proof-law-content-home.k053`
   EN: Acquisitions and disposals
   AR: الاستحواذ والتخارج
-- `proof-law-content-home.k036`
+- `proof-law-content-home.k054`
   EN: Joint ventures
   AR: المشاريع المشتركة
-- `proof-law-content-home.k037`
+- `proof-law-content-home.k055`
   EN: Minority investment terms
   AR: شروط استثمار الأقلية
-- `proof-law-content-home.k038`
+- `proof-law-content-home.k056`
   EN: Employment
   AR: العمل
-- `proof-law-content-home.k039`
+- `proof-law-content-home.k057`
   EN: Contracts, policies and exits.
   AR: العقود واللوائح وإنهاء الخدمة.
-- `proof-law-content-home.k040`
+- `proof-law-content-home.k058`
+  EN: We keep working documents short enough 
+  AR: نُبقي وثائق العمل موجزة بما يكفي 
+- `proof-law-content-home.k059`
+  EN: for the people they govern to read them.
+  AR: ليقرأها من تحكمهم.
+- `proof-law-content-home.k060`
   EN: Employment contracts and policies
   AR: عقود العمل واللوائح
-- `proof-law-content-home.k041`
+- `proof-law-content-home.k061`
   EN: Restrictive covenants
   AR: التزامات عدم المنافسة
-- `proof-law-content-home.k042`
+- `proof-law-content-home.k062`
   EN: Terminations and settlements
   AR: إنهاء الخدمة والتسويات
-- `proof-law-content-home.k043`
+- `proof-law-content-home.k063`
   EN: Real estate
   AR: العقارات
-- `proof-law-content-home.k044`
+- `proof-law-content-home.k064`
   EN: Leases, development and finance.
   AR: الإيجار والتطوير والتمويل.
-- `proof-law-content-home.k045`
+- `proof-law-content-home.k065`
+  EN: We act for owners, tenants and developers in leases, 
+  AR: نمثّل الملّاك والمستأجرين والمطوّرين في عقود الإيجار 
+- `proof-law-content-home.k066`
+  EN: off-plan sales and their financing.
+  AR: والبيع على الخارطة وتمويلها.
+- `proof-law-content-home.k067`
   EN: Commercial leases
   AR: عقود الإيجار التجاري
-- `proof-law-content-home.k046`
+- `proof-law-content-home.k068`
   EN: Development agreements
   AR: اتفاقيات التطوير
-- `proof-law-content-home.k047`
+- `proof-law-content-home.k069`
   EN: Secured lending
   AR: التمويل المضمون
 
-### proof-law-content-redline (9 lines, waiting)
+### proof-law-content-redline (11 lines, waiting)
 
 - `proof-law-content-redline.k001`
   EN: Say it once
@@ -4097,6 +5006,12 @@ then add the group to `org/client-arabic/gated.json`.
   EN: without prejudice to any other right or remedy available to the Buyer, 
   AR: ببذل العناية المعقولة 
 - `proof-law-content-redline.k009`
+  EN: for delivery of the goods on the delivery date 
+  AR: لتسليم البضاعة في تاريخ التسليم 
+- `proof-law-content-redline.k010`
+  EN: or within a margin of that date
+  AR: أو في حدود ذلك التاريخ
+- `proof-law-content-redline.k011`
   EN: The supplier delivers the goods on the delivery date.
   AR: يسلّم المورّد البضاعة في تاريخ التسليم.
 
@@ -4190,38 +5105,53 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Skip to content
   AR: انتقل إلى المحتوى
 
-### signup-invoice (14 lines, waiting)
+### services-support-answer (1 line, waiting)
+
+- `services-support-answer.k001`
+  EN: We are looking into this and will write to you again soon.
+  AR: ننظر في طلبك وسنراسلك مجددًا قريبًا.
+
+### services-support-entry (2 lines, waiting)
+
+- `services-support-entry.k001`
+  EN: We have your message and will reply by e-mail.
+  AR: استلمنا رسالتك وسنرد عليك عبر البريد الإلكتروني.
+- `services-support-entry.k002`
+  EN: Support entry {s0}: {s1}
+  AR: طلب دعم {s0}: {s1}
+
+### signup-invoice (17 lines, waiting)
 
 - `signup-invoice.k001`
+  EN: Tax invoice
+  AR: فاتورة ضريبية
+- `signup-invoice.k002`
+  EN: Invoice
+  AR: فاتورة
+- `signup-invoice.k003`
   EN: Number
   AR: الرقم
-- `signup-invoice.k002`
+- `signup-invoice.k004`
   EN: Date
   AR: التاريخ
-- `signup-invoice.k003`
+- `signup-invoice.k005`
   EN: From
   AR: من
-- `signup-invoice.k004`
+- `signup-invoice.k006`
   EN: Address
   AR: العنوان
-- `signup-invoice.k005`
+- `signup-invoice.k007`
   EN: Contact
   AR: التواصل
-- `signup-invoice.k006`
+- `signup-invoice.k008`
   EN: Registration number
   AR: رقم السجل
-- `signup-invoice.k007`
+- `signup-invoice.k009`
   EN: Tax number
   AR: الرقم الضريبي
-- `signup-invoice.k008`
+- `signup-invoice.k010`
   EN: To
   AR: إلى
-- `signup-invoice.k009`
-  EN: Net (AED)
-  AR: الصافي بالدرهم
-- `signup-invoice.k010`
-  EN: VAT {s0}% (AED)
-  AR: ضريبة القيمة المضافة بالدرهم
 - `signup-invoice.k011`
   EN: Total (AED)
   AR: الإجمالي بالدرهم
@@ -4234,6 +5164,15 @@ then add the group to `org/client-arabic/gated.json`.
 - `signup-invoice.k014`
   EN: Supplier details are placeholders.
   AR: بيانات المورّد نصوص بديلة.
+- `signup-invoice.k015`
+  EN: content
+  AR: محتوى
+- `signup-invoice.k016`
+  EN: boosting
+  AR: ترويج
+- `signup-invoice.k017`
+  EN: service
+  AR: خدمة
 
 ### signup-terms-plain (11 lines, waiting)
 
@@ -4256,7 +5195,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Your feedback must be clear: name the points to change.
   AR: يجب أن تكون ملاحظاتك واضحة: حدّد النقاط المطلوب تغييرها.
 - `signup-terms-plain.k007`
-  EN: Anything more is a paid change order.
+  EN: Anything more is a paid new order.
   AR: أي طلب إضافي هو أمر تغيير مدفوع.
 - `signup-terms-plain.k008`
   EN: You pay for it before the work starts.
@@ -4271,7 +5210,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Where a law gives you a right, the law applies.
   AR: وحيثما يمنحك القانون حقًّا، يسري القانون.
 
-### site-deploy-scheduler-words (4 lines, waiting)
+### site-deploy-scheduler-words (5 lines, waiting)
 
 - `site-deploy-scheduler-words.k001`
   EN: reply to our last question
@@ -4290,9 +5229,12 @@ then add the group to `org/client-arabic/gated.json`.
 - `site-deploy-scheduler-words.k004`
   EN: You have used both rounds of changes and we have not received your
   approval. What exactly is the issue? Please reply and tell us. A senior
-  member of our team will read your answer.
+  member of our team will read your answer.{s0}
   AR: لقد استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة بالتحديد؟ نرجو
-  أن تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار العاملين في فريقنا.
+  أن تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار العاملين في فريقنا.{s0}
+- `site-deploy-scheduler-words.k901`
+  EN: You can also write to us here: {s0}
+  AR: ويمكنك أيضًا مراسلتنا من هنا: {s0}
 
 ### site-editor-i18n (33 lines, waiting)
 
@@ -4396,842 +5338,925 @@ then add the group to `org/client-arabic/gated.json`.
   EN: This browser cannot draw the preview.
   AR: لا يستطيع هذا المتصفح رسم المعاينة.
 
-### ui-library-samples-ar (277 lines, waiting)
+### tools-client-questions (6 lines, waiting)
+
+- `tools-client-questions.hold`
+  EN: Some of our work waits for your answer.
+  AR: يتوقف جزء من عملنا على إجابتكم.
+- `tools-client-questions.reminder`
+  EN: Gentle reminder, still waiting for you. 
+  AR: تذكير لطيف: لا يزال هذا السؤال بانتظار ردكم. 
+- `tools-client-questions.tap-options`
+  EN: Tap one answer, or reply in your own words.
+  AR: اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم بكلماتكم.
+- `tools-client-questions.tap-free`
+  EN: Reply in your own words.
+  AR: اكتبوا ردكم بكلماتكم.
+- `tools-client-questions.question`
+  EN: Question about your order: 
+  AR: سؤال عن طلبكم: 
+- `tools-client-questions.why`
+  EN: Why we ask: 
+  AR: سبب السؤال: 
+
+### tools-watermark (1 line, waiting)
+
+- `tools-watermark.line`
+  EN: MubinFlow · Concept preview
+  AR: مبين فلو · معاينة
+
+### ui-library-samples-ar (295 lines, waiting)
 
 - `ui-library-samples-ar.k001`
+  EN: Your brand
+  AR: علامتك التجارية
+- `ui-library-samples-ar.k002`
   EN: #services
   AR: الخدمات
-- `ui-library-samples-ar.k002`
+- `ui-library-samples-ar.k003`
   EN: #pricing
   AR: الأسعار
-- `ui-library-samples-ar.k003`
+- `ui-library-samples-ar.k004`
   EN: #work
   AR: أعمالنا
-- `ui-library-samples-ar.k004`
-  EN: #contact
-  AR: تواصل معنا
 - `ui-library-samples-ar.k005`
   EN: #contact
-  AR: احجز مكالمة
+  AR: تواصل معنا
 - `ui-library-samples-ar.k006`
-  EN: Marketing for Dubai and Abu Dhabi
-  AR: تسويق لأعمالك في دبي وأبوظبي
-- `ui-library-samples-ar.k007`
-  EN: Customers who find you, then come back
-  AR: عملاء يجدونك ثم يعودون إليك
-- `ui-library-samples-ar.k008`
   EN: #contact
   AR: احجز مكالمة
+- `ui-library-samples-ar.k007`
+  EN: Marketing for Dubai and Abu Dhabi
+  AR: تسويق لأعمالك في دبي وأبوظبي
+- `ui-library-samples-ar.k008`
+  EN: Customers who find you, then come back
+  AR: عملاء يجدونك ثم يعودون إليك
 - `ui-library-samples-ar.k009`
+  EN: One team for your website, search, social media and ads, in Arabic and
+  English.
+  AR: فريق واحد لموقعك والبحث والتواصل الاجتماعي والإعلانات، بالعربية
+  والإنجليزية.
+- `ui-library-samples-ar.k010`
+  EN: #contact
+  AR: احجز مكالمة
+- `ui-library-samples-ar.k011`
   EN: #work
   AR: شاهد أعمالنا
-- `ui-library-samples-ar.k010`
+- `ui-library-samples-ar.k012`
   EN: Replies within one working day.
   AR: نردّ خلال يوم عمل واحد.
-- `ui-library-samples-ar.k011`
+- `ui-library-samples-ar.k013`
   EN: Get the checklist
   AR: احصل على قائمة المراجعة
-- `ui-library-samples-ar.k012`
+- `ui-library-samples-ar.k014`
   EN: Work email
   AR: البريد الإلكتروني للعمل
-- `ui-library-samples-ar.k013`
+- `ui-library-samples-ar.k015`
   EN: Send me the checklist
   AR: أرسلوا لي القائمة
-- `ui-library-samples-ar.k014`
+- `ui-library-samples-ar.k016`
+  EN: Arabic and English
+  AR: عربية وإنجليزية
+- `ui-library-samples-ar.k017`
   EN: Every page is written for each language, not translated.
   AR: تُكتب كل صفحة لكل لغة على حدة، لا تُترجم.
-- `ui-library-samples-ar.k015`
+- `ui-library-samples-ar.k018`
   EN: Prices in dirhams
   AR: أسعار بالدرهم
-- `ui-library-samples-ar.k016`
+- `ui-library-samples-ar.k019`
   EN: Clear prices for a set period, with no surprise add-ons.
   AR: أسعار واضحة لمدة محددة دون إضافات مفاجئة.
-- `ui-library-samples-ar.k017`
+- `ui-library-samples-ar.k020`
   EN: Fast on phones
   AR: سريع على الهاتف
-- `ui-library-samples-ar.k018`
+- `ui-library-samples-ar.k021`
   EN: Pages open quickly on the networks people really use.
   AR: صفحات تفتح بسرعة على الشبكات التي يستخدمها الناس.
-- `ui-library-samples-ar.k019`
+- `ui-library-samples-ar.k022`
   EN: Found on maps
   AR: حاضر على الخرائط
-- `ui-library-samples-ar.k020`
+- `ui-library-samples-ar.k023`
   EN: Your listings stay correct across search and maps.
   AR: تبقى بياناتك صحيحة في البحث والخرائط.
-- `ui-library-samples-ar.k021`
+- `ui-library-samples-ar.k024`
   EN: Chat that answers
   AR: محادثة تجيب
-- `ui-library-samples-ar.k022`
+- `ui-library-samples-ar.k025`
   EN: Questions from your site reach you where you already work.
   AR: تصلك أسئلة الموقع حيث تعمل أصلًا.
-- `ui-library-samples-ar.k023`
+- `ui-library-samples-ar.k026`
   EN: Reports you read
   AR: تقارير تقرؤها
-- `ui-library-samples-ar.k024`
+- `ui-library-samples-ar.k027`
   EN: One page each month: what changed and what is next.
   AR: صفحة واحدة كل شهر: ما تغيّر وما التالي.
-- `ui-library-samples-ar.k025`
+- `ui-library-samples-ar.k028`
   EN: A site that explains itself
   AR: موقع يشرح نفسه
-- `ui-library-samples-ar.k026`
+- `ui-library-samples-ar.k029`
   EN: Short pages, plain words and one clear next step on every screen.
   AR: صفحات قصيرة وكلمات بسيطة وخطوة تالية واحدة واضحة في كل شاشة.
-- `ui-library-samples-ar.k027`
+- `ui-library-samples-ar.k030`
   EN: Search that brings buyers
   AR: بحث يجلب المشترين
-- `ui-library-samples-ar.k028`
+- `ui-library-samples-ar.k031`
   EN: We write for the questions people type, in both languages.
   AR: نكتب لما يبحث عنه الناس فعلًا، باللغتين.
-- `ui-library-samples-ar.k029`
+- `ui-library-samples-ar.k032`
   EN: Ads with a ceiling
   AR: إعلانات بسقف ثابت
-- `ui-library-samples-ar.k030`
+- `ui-library-samples-ar.k033`
   EN: You set the monthly limit; we never pass it.
   AR: أنت تحدد الحد الشهري ونحن لا نتجاوزه.
-- `ui-library-samples-ar.k031`
+- `ui-library-samples-ar.k034`
+  EN: Pages in Arabic and English
+  AR: صفحات بالعربية والإنجليزية
+- `ui-library-samples-ar.k035`
   EN: Mobile first design
   AR: تصميم يبدأ بالهاتف
-- `ui-library-samples-ar.k032`
+- `ui-library-samples-ar.k036`
   EN: Contact form and chat link
   AR: نموذج تواصل ورابط محادثة
-- `ui-library-samples-ar.k033`
+- `ui-library-samples-ar.k037`
   EN: Search basics set up
   AR: إعداد أساسيات البحث
-- `ui-library-samples-ar.k034`
+- `ui-library-samples-ar.k038`
   EN: Monthly report
   AR: تقرير شهري
-- `ui-library-samples-ar.k035`
+- `ui-library-samples-ar.k039`
   EN: Support by email
   AR: دعم عبر البريد
-- `ui-library-samples-ar.k036`
+- `ui-library-samples-ar.k040`
   EN: Start
   AR: البداية
-- `ui-library-samples-ar.k037`
+- `ui-library-samples-ar.k041`
   EN: For one location.
   AR: لموقع واحد.
-- `ui-library-samples-ar.k038`
+- `ui-library-samples-ar.k042`
   EN: secondary
   AR: اختر البداية
-- `ui-library-samples-ar.k039`
+- `ui-library-samples-ar.k043`
   EN: One-page site
   AR: موقع من صفحة واحدة
-- `ui-library-samples-ar.k040`
+- `ui-library-samples-ar.k044`
   EN: Business listing
   AR: بيانات النشاط
-- `ui-library-samples-ar.k041`
+- `ui-library-samples-ar.k045`
   EN: Monthly report
   AR: تقرير شهري
-- `ui-library-samples-ar.k042`
+- `ui-library-samples-ar.k046`
   EN: Grow
   AR: النمو
-- `ui-library-samples-ar.k043`
+- `ui-library-samples-ar.k047`
   EN: For a team that sells weekly.
   AR: لفريق يبيع كل أسبوع.
-- `ui-library-samples-ar.k044`
+- `ui-library-samples-ar.k048`
+  EN: Choose Growth
+  AR: اختر النمو
+- `ui-library-samples-ar.k049`
   EN: Five-page site
   AR: موقع من خمس صفحات
-- `ui-library-samples-ar.k045`
+- `ui-library-samples-ar.k050`
   EN: Search content
   AR: محتوى للبحث
-- `ui-library-samples-ar.k046`
+- `ui-library-samples-ar.k051`
   EN: Social posts
   AR: منشورات اجتماعية
-- `ui-library-samples-ar.k047`
+- `ui-library-samples-ar.k052`
   EN: Monthly call
   AR: مكالمة شهرية
-- `ui-library-samples-ar.k048`
+- `ui-library-samples-ar.k053`
   EN: Lead
   AR: الريادة
-- `ui-library-samples-ar.k049`
+- `ui-library-samples-ar.k054`
   EN: For several branches.
   AR: لعدة فروع.
-- `ui-library-samples-ar.k050`
+- `ui-library-samples-ar.k055`
   EN: secondary
   AR: اختر الريادة
-- `ui-library-samples-ar.k051`
+- `ui-library-samples-ar.k056`
   EN: Everything in Grow
   AR: كل ما في النمو
-- `ui-library-samples-ar.k052`
+- `ui-library-samples-ar.k057`
   EN: Paid ads
   AR: إعلانات مدفوعة
-- `ui-library-samples-ar.k053`
+- `ui-library-samples-ar.k058`
   EN: Photo and video days
   AR: أيام تصوير
-- `ui-library-samples-ar.k054`
+- `ui-library-samples-ar.k059`
   EN: Weekly check-in
   AR: متابعة أسبوعية
-- `ui-library-samples-ar.k055`
+- `ui-library-samples-ar.k060`
   EN: What each plan includes
   AR: ما تشمله كل باقة
-- `ui-library-samples-ar.k056`
+- `ui-library-samples-ar.k061`
   EN: Start
   AR: البداية
-- `ui-library-samples-ar.k057`
+- `ui-library-samples-ar.k062`
   EN: Grow
   AR: النمو
-- `ui-library-samples-ar.k058`
+- `ui-library-samples-ar.k063`
   EN: Lead
   AR: الريادة
-- `ui-library-samples-ar.k059`
+- `ui-library-samples-ar.k064`
   EN: Website pages
   AR: صفحات الموقع
-- `ui-library-samples-ar.k060`
+- `ui-library-samples-ar.k065`
+  EN: Arabic and English
+  AR: عربية وإنجليزية
+- `ui-library-samples-ar.k066`
   EN: Search content
   AR: محتوى للبحث
-- `ui-library-samples-ar.k061`
+- `ui-library-samples-ar.k067`
   EN: Paid ads
   AR: إعلانات مدفوعة
-- `ui-library-samples-ar.k062`
+- `ui-library-samples-ar.k068`
   EN: Calls
   AR: المكالمات
-- `ui-library-samples-ar.k063`
+- `ui-library-samples-ar.k069`
   EN: None
   AR: لا يوجد
-- `ui-library-samples-ar.k064`
+- `ui-library-samples-ar.k070`
   EN: Monthly
   AR: شهرية
-- `ui-library-samples-ar.k065`
+- `ui-library-samples-ar.k071`
   EN: Weekly
   AR: أسبوعية
-- `ui-library-samples-ar.k066`
+- `ui-library-samples-ar.k072`
   EN: Starter site
   AR: موقع البداية
-- `ui-library-samples-ar.k067`
+- `ui-library-samples-ar.k073`
+  EN: Arabic writing
+  AR: كتابة عربية
+- `ui-library-samples-ar.k074`
   EN: Logo refresh
   AR: تحديث الشعار
-- `ui-library-samples-ar.k068`
+- `ui-library-samples-ar.k075`
   EN: Photo day
   AR: يوم تصوير
-- `ui-library-samples-ar.k069`
+- `ui-library-samples-ar.k076`
+  EN: Enquiries doubled, and half of them now reach us in Arabic.
+  AR: تضاعفت الاستفسارات، ونصفها يصلنا الآن بالعربية.
+- `ui-library-samples-ar.k077`
   EN: Clinic owner
   AR: مالك عيادة
-- `ui-library-samples-ar.k070`
+- `ui-library-samples-ar.k078`
   EN: Dental clinic, Dubai
   AR: عيادة أسنان، دبي
-- `ui-library-samples-ar.k071`
+- `ui-library-samples-ar.k079`
   EN: The monthly page is the only report I need to read.
   AR: الصفحة الشهرية هي التقرير الوحيد الذي أحتاج إلى قراءته.
-- `ui-library-samples-ar.k072`
+- `ui-library-samples-ar.k080`
   EN: Managing partner
   AR: شريك مدير
-- `ui-library-samples-ar.k073`
+- `ui-library-samples-ar.k081`
   EN: Property agency, Abu Dhabi
   AR: وكالة عقارية، أبوظبي
-- `ui-library-samples-ar.k074`
+- `ui-library-samples-ar.k082`
   EN: They answered every question before we asked it.
   AR: أجابوا عن كل سؤال قبل أن نسأله.
-- `ui-library-samples-ar.k075`
+- `ui-library-samples-ar.k083`
   EN: Founder
   AR: مؤسس
-- `ui-library-samples-ar.k076`
+- `ui-library-samples-ar.k084`
   EN: Coffee roaster, Sharjah
   AR: محمصة قهوة، الشارقة
-- `ui-library-samples-ar.k077`
+- `ui-library-samples-ar.k085`
   EN: Coffee roaster
   AR: محمصة قهوة
-- `ui-library-samples-ar.k078`
+- `ui-library-samples-ar.k086`
   EN: Dental clinic
   AR: عيادة أسنان
-- `ui-library-samples-ar.k079`
+- `ui-library-samples-ar.k087`
   EN: Property agency
   AR: وكالة عقارية
-- `ui-library-samples-ar.k080`
+- `ui-library-samples-ar.k088`
   EN: Fashion label
   AR: علامة أزياء
-- `ui-library-samples-ar.k081`
+- `ui-library-samples-ar.k089`
   EN: Law office
   AR: مكتب محاماة
-- `ui-library-samples-ar.k082`
+- `ui-library-samples-ar.k090`
   EN: Fitness studio
   AR: نادٍ رياضي
-- `ui-library-samples-ar.k083`
+- `ui-library-samples-ar.k091`
   EN: One working day
   AR: يوم عمل واحد
-- `ui-library-samples-ar.k084`
+- `ui-library-samples-ar.k092`
   EN: Every message gets a reply.
   AR: كل رسالة تصلها إجابة.
-- `ui-library-samples-ar.k085`
+- `ui-library-samples-ar.k093`
   EN: Prices in AED
   AR: أسعار بالدرهم
-- `ui-library-samples-ar.k086`
+- `ui-library-samples-ar.k094`
   EN: Monthly, with no hidden fees.
   AR: شهريًا دون رسوم خفية.
-- `ui-library-samples-ar.k087`
+- `ui-library-samples-ar.k095`
+  EN: Arabic and English
+  AR: عربية وإنجليزية
+- `ui-library-samples-ar.k096`
   EN: Written natively in both.
   AR: كتابة أصلية باللغتين.
-- `ui-library-samples-ar.k088`
+- `ui-library-samples-ar.k097`
   EN: You own it all
   AR: كل شيء ملكك
-- `ui-library-samples-ar.k089`
+- `ui-library-samples-ar.k098`
   EN: Site, accounts and content are yours.
   AR: الموقع والحسابات والمحتوى لك.
-- `ui-library-samples-ar.k090`
+- `ui-library-samples-ar.k099`
   EN: How long does a new site take?
   AR: كم يستغرق إنشاء موقع جديد؟
-- `ui-library-samples-ar.k091`
+- `ui-library-samples-ar.k100`
   EN: Most sites are live within three weeks of your content.
   AR: يُطلق معظم المواقع خلال ثلاثة أسابيع من تسلّم محتواك.
-- `ui-library-samples-ar.k092`
+- `ui-library-samples-ar.k101`
   EN: Can I change plan later?
   AR: هل أستطيع تغيير الباقة لاحقًا؟
-- `ui-library-samples-ar.k093`
+- `ui-library-samples-ar.k102`
   EN: Yes. Change or stop at the end of any month.
   AR: نعم. يمكنك التغيير أو التوقف في نهاية أي شهر.
-- `ui-library-samples-ar.k094`
+- `ui-library-samples-ar.k103`
+  EN: Do you write the Arabic text?
+  AR: هل تكتبون النص العربي؟
+- `ui-library-samples-ar.k104`
+  EN: Yes. Writers who work in Arabic directly write it.
+  AR: نعم. يكتبه كتّاب يعملون بالعربية مباشرة.
+- `ui-library-samples-ar.k105`
   EN: Who owns the website?
   AR: من يملك الموقع؟
-- `ui-library-samples-ar.k095`
+- `ui-library-samples-ar.k106`
   EN: You do, including the domain and every account.
   AR: أنت، بما في ذلك النطاق وكل الحسابات.
-- `ui-library-samples-ar.k096`
+- `ui-library-samples-ar.k107`
   EN: How do I pay?
   AR: كيف أدفع؟
-- `ui-library-samples-ar.k097`
+- `ui-library-samples-ar.k108`
   EN: By card or bank transfer, in dirhams.
   AR: بالبطاقة أو بالتحويل المصرفي، بالدرهم.
-- `ui-library-samples-ar.k098`
+- `ui-library-samples-ar.k109`
   EN: Sites launched
   AR: موقعًا أُطلق
-- `ui-library-samples-ar.k099`
+- `ui-library-samples-ar.k110`
   EN: k
   AR: ألف
-- `ui-library-samples-ar.k100`
+- `ui-library-samples-ar.k111`
   EN: Enquiries a year
   AR: استفسار في السنة
-- `ui-library-samples-ar.k101`
+- `ui-library-samples-ar.k112`
   EN: Clients who stay
   AR: عملاء يستمرون معنا
-- `ui-library-samples-ar.k102`
+- `ui-library-samples-ar.k113`
   EN: h
   AR: ساعة
-- `ui-library-samples-ar.k103`
+- `ui-library-samples-ar.k114`
   EN: Longest reply time
   AR: أطول مدة للرد
-- `ui-library-samples-ar.k104`
+- `ui-library-samples-ar.k115`
   EN: Pages that load in under 3 seconds
   AR: صفحات تفتح في أقل من 3 ثوانٍ
-- `ui-library-samples-ar.k105`
+- `ui-library-samples-ar.k116`
   EN: Posts published on time
   AR: منشورات في موعدها
-- `ui-library-samples-ar.k106`
+- `ui-library-samples-ar.k117`
   EN: Enquiries answered in a day
   AR: استفسارات يُردّ عليها في يوم
-- `ui-library-samples-ar.k107`
+- `ui-library-samples-ar.k118`
   EN: Week 1
   AR: الأسبوع 1
-- `ui-library-samples-ar.k108`
+- `ui-library-samples-ar.k119`
   EN: Kick-off
   AR: الانطلاق
-- `ui-library-samples-ar.k109`
+- `ui-library-samples-ar.k120`
   EN: We learn your customers and goals.
   AR: نتعرّف إلى عملائك وأهدافك.
-- `ui-library-samples-ar.k110`
+- `ui-library-samples-ar.k121`
   EN: Week 2
   AR: الأسبوع 2
-- `ui-library-samples-ar.k111`
+- `ui-library-samples-ar.k122`
   EN: Design
   AR: التصميم
-- `ui-library-samples-ar.k112`
+- `ui-library-samples-ar.k123`
   EN: You see the pages in both languages.
   AR: ترى الصفحات باللغتين.
-- `ui-library-samples-ar.k113`
+- `ui-library-samples-ar.k124`
   EN: Week 3
   AR: الأسبوع 3
-- `ui-library-samples-ar.k114`
+- `ui-library-samples-ar.k125`
   EN: Build
   AR: البناء
-- `ui-library-samples-ar.k115`
+- `ui-library-samples-ar.k126`
   EN: We build, test on phones and fix.
   AR: نبني ونجرّب على الهواتف ونصحّح.
-- `ui-library-samples-ar.k116`
+- `ui-library-samples-ar.k127`
   EN: Week 4
   AR: الأسبوع 4
-- `ui-library-samples-ar.k117`
+- `ui-library-samples-ar.k128`
   EN: Launch
   AR: الإطلاق
-- `ui-library-samples-ar.k118`
+- `ui-library-samples-ar.k129`
   EN: Go live, with a report a month later.
   AR: نبدأ العمل، ويصلك تقرير بعد شهر.
-- `ui-library-samples-ar.k119`
+- `ui-library-samples-ar.k130`
   EN: Listen
   AR: نصغي
-- `ui-library-samples-ar.k120`
+- `ui-library-samples-ar.k131`
   EN: A call about your customers.
   AR: مكالمة عن عملائك.
-- `ui-library-samples-ar.k121`
+- `ui-library-samples-ar.k132`
   EN: Plan
   AR: نخطط
-- `ui-library-samples-ar.k122`
+- `ui-library-samples-ar.k133`
   EN: A one-page plan with prices.
   AR: خطة من صفحة واحدة بالأسعار.
-- `ui-library-samples-ar.k123`
+- `ui-library-samples-ar.k134`
   EN: Make
   AR: ننفّذ
-- `ui-library-samples-ar.k124`
+- `ui-library-samples-ar.k135`
   EN: Pages, posts and ads, in review.
   AR: صفحات ومنشورات وإعلانات تحت مراجعتك.
-- `ui-library-samples-ar.k125`
+- `ui-library-samples-ar.k136`
   EN: Report
   AR: نعرض
-- `ui-library-samples-ar.k126`
+- `ui-library-samples-ar.k137`
   EN: One page a month, in plain words.
   AR: صفحة كل شهر بكلمات بسيطة.
-- `ui-library-samples-ar.k127`
+- `ui-library-samples-ar.k138`
   EN: Websites
   AR: المواقع
-- `ui-library-samples-ar.k128`
+- `ui-library-samples-ar.k139`
+  EN: Fast sites in Arabic and English.
+  AR: مواقع سريعة بالعربية والإنجليزية.
+- `ui-library-samples-ar.k140`
   EN: Search
   AR: البحث
-- `ui-library-samples-ar.k129`
+- `ui-library-samples-ar.k141`
   EN: Be found by people near you.
   AR: ليجدك الناس القريبون منك.
-- `ui-library-samples-ar.k130`
+- `ui-library-samples-ar.k142`
   EN: Social
   AR: التواصل الاجتماعي
-- `ui-library-samples-ar.k131`
+- `ui-library-samples-ar.k143`
   EN: Posts that sound like you.
   AR: منشورات بصوتك أنت.
-- `ui-library-samples-ar.k132`
+- `ui-library-samples-ar.k144`
   EN: Team member
   AR: عضو في الفريق
-- `ui-library-samples-ar.k133`
+- `ui-library-samples-ar.k145`
   EN: Strategy
   AR: الاستراتيجية
-- `ui-library-samples-ar.k134`
+- `ui-library-samples-ar.k146`
   EN: Plans the work around your goals.
   AR: يخطط العمل وفق أهدافك.
-- `ui-library-samples-ar.k135`
+- `ui-library-samples-ar.k147`
   EN: Team member
   AR: عضو في الفريق
-- `ui-library-samples-ar.k136`
+- `ui-library-samples-ar.k148`
+  EN: Arabic writing
+  AR: الكتابة العربية
+- `ui-library-samples-ar.k149`
+  EN: Written in contemporary Modern Standard Arabic.
+  AR: يكتب بالعربية الفصحى المعاصرة.
+- `ui-library-samples-ar.k150`
   EN: Team member
   AR: عضو في الفريق
-- `ui-library-samples-ar.k137`
+- `ui-library-samples-ar.k151`
   EN: Design
   AR: التصميم
-- `ui-library-samples-ar.k138`
+- `ui-library-samples-ar.k152`
   EN: Makes pages that read well on phones.
   AR: يصمم صفحات تُقرأ جيدًا على الهاتف.
-- `ui-library-samples-ar.k139`
+- `ui-library-samples-ar.k153`
   EN: Five checks before you launch
   AR: خمس مراجعات قبل الإطلاق
-- `ui-library-samples-ar.k140`
+- `ui-library-samples-ar.k154`
   EN: A short list to run on every new page.
   AR: قائمة قصيرة تراجع بها كل صفحة جديدة.
-- `ui-library-samples-ar.k141`
+- `ui-library-samples-ar.k155`
   EN: 4 min read
   AR: قراءة 4 دقائق
-- `ui-library-samples-ar.k142`
+- `ui-library-samples-ar.k156`
+  EN: Writing for search in Arabic
+  AR: الكتابة للبحث بالعربية
+- `ui-library-samples-ar.k157`
   EN: Why direct writing beats translation.
   AR: لماذا تتفوق الكتابة المباشرة على الترجمة.
-- `ui-library-samples-ar.k143`
+- `ui-library-samples-ar.k158`
   EN: 6 min read
   AR: قراءة 6 دقائق
-- `ui-library-samples-ar.k144`
+- `ui-library-samples-ar.k159`
   EN: What a monthly report should say
   AR: ماذا يقول التقرير الشهري
-- `ui-library-samples-ar.k145`
+- `ui-library-samples-ar.k160`
   EN: Three numbers and one decision.
   AR: ثلاثة أرقام وقرار واحد.
-- `ui-library-samples-ar.k146`
+- `ui-library-samples-ar.k161`
   EN: 3 min read
   AR: قراءة 3 دقائق
-- `ui-library-samples-ar.k147`
+- `ui-library-samples-ar.k162`
   EN: Starter site pack
   AR: حزمة موقع البداية
-- `ui-library-samples-ar.k148`
+- `ui-library-samples-ar.k163`
   EN: Sale
   AR: تخفيض
-- `ui-library-samples-ar.k149`
+- `ui-library-samples-ar.k164`
   EN: Was
   AR: كان
-- `ui-library-samples-ar.k150`
+- `ui-library-samples-ar.k165`
   EN: Photo day
   AR: يوم تصوير
-- `ui-library-samples-ar.k151`
+- `ui-library-samples-ar.k166`
   EN: Was
   AR: كان
-- `ui-library-samples-ar.k152`
+- `ui-library-samples-ar.k167`
   EN: Search audit
   AR: مراجعة البحث
-- `ui-library-samples-ar.k153`
+- `ui-library-samples-ar.k168`
   EN: Was
   AR: كان
-- `ui-library-samples-ar.k154`
+- `ui-library-samples-ar.k169`
   EN: A clinic fills its week
   AR: عيادة تمتلئ مواعيدها
-- `ui-library-samples-ar.k155`
+- `ui-library-samples-ar.k170`
   EN: More booked visits in four months.
   AR: زيارات محجوزة أكثر خلال أربعة أشهر.
-- `ui-library-samples-ar.k156`
+- `ui-library-samples-ar.k171`
   EN: A roaster sells online
   AR: محمصة تبيع عبر الإنترنت
-- `ui-library-samples-ar.k157`
+- `ui-library-samples-ar.k172`
   EN: 3x
   AR: 3 أضعاف
-- `ui-library-samples-ar.k158`
+- `ui-library-samples-ar.k173`
   EN: Online orders in the first season.
   AR: طلبات إلكترونية في الموسم الأول.
-- `ui-library-samples-ar.k159`
+- `ui-library-samples-ar.k174`
   EN: Dubai
   AR: دبي
-- `ui-library-samples-ar.k160`
+- `ui-library-samples-ar.k175`
   EN: Business Bay, Dubai
   AR: الخليج التجاري، دبي
-- `ui-library-samples-ar.k161`
+- `ui-library-samples-ar.k176`
   EN: Sunday to Thursday, 9:00 to 18:00
   AR: من الأحد إلى الخميس، 9:00 إلى 18:00
-- `ui-library-samples-ar.k162`
+- `ui-library-samples-ar.k177`
   EN: Open map
   AR: افتح الخريطة
-- `ui-library-samples-ar.k163`
+- `ui-library-samples-ar.k178`
   EN: Abu Dhabi
   AR: أبوظبي
-- `ui-library-samples-ar.k164`
+- `ui-library-samples-ar.k179`
   EN: Al Maryah Island, Abu Dhabi
   AR: جزيرة المارية، أبوظبي
-- `ui-library-samples-ar.k165`
+- `ui-library-samples-ar.k180`
   EN: Sunday to Thursday, 9:00 to 18:00
   AR: من الأحد إلى الخميس، 9:00 إلى 18:00
-- `ui-library-samples-ar.k166`
+- `ui-library-samples-ar.k181`
   EN: Open map
   AR: افتح الخريطة
-- `ui-library-samples-ar.k167`
+- `ui-library-samples-ar.k182`
+  EN: Project {s0}
+  AR: المشروع {s0}
+- `ui-library-samples-ar.k183`
+  EN: Project {s0}, completed this year.
+  AR: المشروع {s0}، أُنجز هذا العام.
+- `ui-library-samples-ar.k184`
+  EN: Home
+  AR: الرئيسية
+- `ui-library-samples-ar.k185`
   EN: /services
   AR: الخدمات
-- `ui-library-samples-ar.k168`
+- `ui-library-samples-ar.k186`
   EN: /services/websites
   AR: المواقع
-- `ui-library-samples-ar.k169`
+- `ui-library-samples-ar.k187`
   EN: Websites
   AR: المواقع
-- `ui-library-samples-ar.k170`
+- `ui-library-samples-ar.k188`
   EN: Fast, clear pages.
   AR: صفحات سريعة وواضحة.
-- `ui-library-samples-ar.k171`
+- `ui-library-samples-ar.k189`
   EN: Search
   AR: البحث
-- `ui-library-samples-ar.k172`
+- `ui-library-samples-ar.k190`
   EN: Found by people near you.
   AR: ليجدك الناس القريبون.
-- `ui-library-samples-ar.k173`
+- `ui-library-samples-ar.k191`
   EN: Ads
   AR: الإعلانات
-- `ui-library-samples-ar.k174`
+- `ui-library-samples-ar.k192`
   EN: A monthly limit you set.
   AR: حد شهري تحدده أنت.
-- `ui-library-samples-ar.k175`
+- `ui-library-samples-ar.k193`
   EN: Services
   AR: الخدمات
-- `ui-library-samples-ar.k176`
+- `ui-library-samples-ar.k194`
   EN: Websites
   AR: المواقع
-- `ui-library-samples-ar.k177`
+- `ui-library-samples-ar.k195`
   EN: Fast pages in two languages
   AR: صفحات سريعة بلغتين
-- `ui-library-samples-ar.k178`
+- `ui-library-samples-ar.k196`
   EN: Search
   AR: البحث
-- `ui-library-samples-ar.k179`
+- `ui-library-samples-ar.k197`
   EN: Be found nearby
   AR: كن حاضرًا بالقرب منك
-- `ui-library-samples-ar.k180`
+- `ui-library-samples-ar.k198`
   EN: Social
   AR: التواصل الاجتماعي
-- `ui-library-samples-ar.k181`
+- `ui-library-samples-ar.k199`
   EN: Posts that sound like you
   AR: منشورات تشبهك
-- `ui-library-samples-ar.k182`
+- `ui-library-samples-ar.k200`
   EN: Reports
   AR: التقارير
-- `ui-library-samples-ar.k183`
+- `ui-library-samples-ar.k201`
   EN: One page a month
   AR: صفحة واحدة كل شهر
-- `ui-library-samples-ar.k184`
+- `ui-library-samples-ar.k202`
   EN: Search the site
   AR: ابحث في الموقع
-- `ui-library-samples-ar.k185`
+- `ui-library-samples-ar.k203`
   EN: Search pages and answers
   AR: ابحث في الصفحات والإجابات
-- `ui-library-samples-ar.k186`
+- `ui-library-samples-ar.k204`
   EN: Search
   AR: بحث
-- `ui-library-samples-ar.k187`
+- `ui-library-samples-ar.k205`
   EN: Popular searches
   AR: عمليات بحث شائعة
-- `ui-library-samples-ar.k188`
+- `ui-library-samples-ar.k206`
   EN: #pricing
   AR: الأسعار
-- `ui-library-samples-ar.k189`
+- `ui-library-samples-ar.k207`
   EN: #arabic
   AR: الصفحات العربية
-- `ui-library-samples-ar.k190`
+- `ui-library-samples-ar.k208`
   EN: #reports
   AR: التقارير
-- `ui-library-samples-ar.k191`
+- `ui-library-samples-ar.k209`
   EN: Find a page
   AR: ابحث عن صفحة
-- `ui-library-samples-ar.k192`
+- `ui-library-samples-ar.k210`
   EN: Type to find a page
   AR: اكتب للبحث عن صفحة
-- `ui-library-samples-ar.k193`
+- `ui-library-samples-ar.k211`
   EN: Nothing matches that.
   AR: لا شيء يطابق ذلك.
-- `ui-library-samples-ar.k194`
+- `ui-library-samples-ar.k212`
   EN: Pages
   AR: الصفحات
-- `ui-library-samples-ar.k195`
+- `ui-library-samples-ar.k213`
   EN: Services
   AR: الخدمات
-- `ui-library-samples-ar.k196`
+- `ui-library-samples-ar.k214`
   EN: Pricing
   AR: الأسعار
-- `ui-library-samples-ar.k197`
+- `ui-library-samples-ar.k215`
   EN: Contact
   AR: تواصل معنا
-- `ui-library-samples-ar.k198`
+- `ui-library-samples-ar.k216`
   EN: Help
   AR: مساعدة
-- `ui-library-samples-ar.k199`
+- `ui-library-samples-ar.k217`
   EN: How we price
   AR: كيف نحدد السعر
-- `ui-library-samples-ar.k200`
+- `ui-library-samples-ar.k218`
   EN: Set periods
   AR: فترات محددة
-- `ui-library-samples-ar.k201`
+- `ui-library-samples-ar.k219`
   EN: Book a call
   AR: احجز مكالمة
-- `ui-library-samples-ar.k202`
+- `ui-library-samples-ar.k220`
   EN: Announcement
   AR: إعلان
-- `ui-library-samples-ar.k203`
+- `ui-library-samples-ar.k221`
   EN: Booking now for January.
   AR: الحجز مفتوح لشهر يناير.
-- `ui-library-samples-ar.k204`
+- `ui-library-samples-ar.k222`
   EN: #how
   AR: اعرف كيف
-- `ui-library-samples-ar.k205`
+- `ui-library-samples-ar.k223`
   EN: Services
   AR: الخدمات
-- `ui-library-samples-ar.k206`
+- `ui-library-samples-ar.k224`
   EN: A home page before and after
   AR: صفحة رئيسية قبل التعديل وبعده
-- `ui-library-samples-ar.k207`
+- `ui-library-samples-ar.k225`
   EN: Before
   AR: قبل
-- `ui-library-samples-ar.k208`
+- `ui-library-samples-ar.k226`
   EN: After
   AR: بعد
-- `ui-library-samples-ar.k209`
+- `ui-library-samples-ar.k227`
   EN: How we price
   AR: كيف نسعّر
-- `ui-library-samples-ar.k210`
+- `ui-library-samples-ar.k228`
   EN: How we price
   AR: كيف نسعّر
-- `ui-library-samples-ar.k211`
+- `ui-library-samples-ar.k229`
   EN: A fixed price for a set number of days. You can stop when the period
   ends.
   AR: سعر ثابت لعدد محدد من الأيام. يمكنك التوقف عند انتهاء المدة.
-- `ui-library-samples-ar.k212`
+- `ui-library-samples-ar.k230`
   EN: Cookies
   AR: ملفات تعريف الارتباط
-- `ui-library-samples-ar.k213`
+- `ui-library-samples-ar.k231`
   EN: We use cookies to count visits.
   AR: نستخدم ملفات تعريف الارتباط لعدّ الزيارات.
-- `ui-library-samples-ar.k214`
+- `ui-library-samples-ar.k232`
   EN: /cookies
   AR: اقرأ المزيد
-- `ui-library-samples-ar.k215`
+- `ui-library-samples-ar.k233`
   EN: © 2026 Your Brand. All rights reserved.
   AR: © 2026 علامتك التجارية. جميع الحقوق محفوظة.
-- `ui-library-samples-ar.k216`
+- `ui-library-samples-ar.k234`
   EN: Marketing for businesses in the UAE.
   AR: تسويق للأعمال في الإمارات.
-- `ui-library-samples-ar.k217`
+- `ui-library-samples-ar.k235`
   EN: /privacy
   AR: الخصوصية
-- `ui-library-samples-ar.k218`
+- `ui-library-samples-ar.k236`
   EN: /terms
   AR: الشروط
-- `ui-library-samples-ar.k219`
+- `ui-library-samples-ar.k237`
   EN: Quick contact
   AR: تواصل سريع
-- `ui-library-samples-ar.k220`
+- `ui-library-samples-ar.k238`
   EN: Ready when you are.
   AR: نحن جاهزون متى شئت.
-- `ui-library-samples-ar.k221`
+- `ui-library-samples-ar.k239`
   EN: Tell us what you need
   AR: أخبرنا بما تحتاج
-- `ui-library-samples-ar.k222`
+- `ui-library-samples-ar.k240`
   EN: We reply within one working day.
   AR: نردّ خلال يوم عمل واحد.
-- `ui-library-samples-ar.k223`
+- `ui-library-samples-ar.k241`
   EN: Send message
   AR: إرسال الرسالة
-- `ui-library-samples-ar.k224`
+- `ui-library-samples-ar.k242`
   EN: Your name
   AR: اسمك
-- `ui-library-samples-ar.k225`
+- `ui-library-samples-ar.k243`
   EN: Email
   AR: البريد الإلكتروني
-- `ui-library-samples-ar.k226`
+- `ui-library-samples-ar.k244`
   EN: Phone
   AR: الهاتف
-- `ui-library-samples-ar.k227`
+- `ui-library-samples-ar.k245`
   EN: Message
   AR: الرسالة
-- `ui-library-samples-ar.k228`
+- `ui-library-samples-ar.k246`
   EN: One useful email a month
   AR: بريد مفيد واحد كل شهر
-- `ui-library-samples-ar.k229`
+- `ui-library-samples-ar.k247`
   EN: Email
   AR: البريد الإلكتروني
-- `ui-library-samples-ar.k230`
+- `ui-library-samples-ar.k248`
   EN: Subscribe
   AR: اشترك
-- `ui-library-samples-ar.k231`
+- `ui-library-samples-ar.k249`
   EN: No spam. Leave any time.
   AR: بلا رسائل مزعجة. يمكنك التوقف متى شئت.
-- `ui-library-samples-ar.k232`
+- `ui-library-samples-ar.k250`
   EN: Ask for a quote
   AR: اطلب عرض سعر
-- `ui-library-samples-ar.k233`
+- `ui-library-samples-ar.k251`
   EN: Request quote
   AR: اطلب العرض
-- `ui-library-samples-ar.k234`
+- `ui-library-samples-ar.k252`
   EN: What do you need?
   AR: ماذا تحتاج؟
-- `ui-library-samples-ar.k235`
+- `ui-library-samples-ar.k253`
   EN: Monthly budget
   AR: الميزانية الشهرية
-- `ui-library-samples-ar.k236`
+- `ui-library-samples-ar.k254`
   EN: Anything we should know?
   AR: هل من تفاصيل نعرفها؟
-- `ui-library-samples-ar.k237`
+- `ui-library-samples-ar.k255`
   EN: Email
   AR: البريد الإلكتروني
-- `ui-library-samples-ar.k238`
+- `ui-library-samples-ar.k256`
   EN: Website
   AR: موقع
-- `ui-library-samples-ar.k239`
+- `ui-library-samples-ar.k257`
   EN: Search
   AR: بحث
-- `ui-library-samples-ar.k240`
+- `ui-library-samples-ar.k258`
   EN: Social
   AR: تواصل اجتماعي
-- `ui-library-samples-ar.k241`
+- `ui-library-samples-ar.k259`
   EN: Ads
   AR: إعلانات
-- `ui-library-samples-ar.k242`
+- `ui-library-samples-ar.k260`
   EN: Under AED 2,000
   AR: أقل من 2,000 درهم
-- `ui-library-samples-ar.k243`
+- `ui-library-samples-ar.k261`
   EN: AED 2,000 to 5,000
   AR: من 2,000 إلى 5,000 درهم
-- `ui-library-samples-ar.k244`
+- `ui-library-samples-ar.k262`
   EN: Above AED 5,000
   AR: أكثر من 5,000 درهم
-- `ui-library-samples-ar.k245`
+- `ui-library-samples-ar.k263`
   EN: Chat with us
   AR: تحدث معنا
-- `ui-library-samples-ar.k246`
+- `ui-library-samples-ar.k264`
   EN: Send a message and we will answer in the same chat.
   AR: أرسل رسالة وسنجيبك في المحادثة نفسها.
-- `ui-library-samples-ar.k247`
+- `ui-library-samples-ar.k265`
   EN: Hello, I have a question.
   AR: مرحبًا، لدي سؤال.
-- `ui-library-samples-ar.k248`
+- `ui-library-samples-ar.k266`
   EN: Open chat
   AR: افتح المحادثة
-- `ui-library-samples-ar.k249`
+- `ui-library-samples-ar.k267`
   EN: Ready for more customers?
   AR: هل تريد عملاء أكثر؟
-- `ui-library-samples-ar.k250`
+- `ui-library-samples-ar.k268`
   EN: Book a free call. Leave with a plan.
   AR: احجز مكالمة مجانية واخرج بخطة.
-- `ui-library-samples-ar.k251`
+- `ui-library-samples-ar.k269`
   EN: #contact
   AR: احجز مكالمة
-- `ui-library-samples-ar.k252`
+- `ui-library-samples-ar.k270`
   EN: #wa
   AR: تحدث عبر واتساب
-- `ui-library-samples-ar.k253`
+- `ui-library-samples-ar.k271`
   EN: What you get
   AR: ما تحصل عليه
-- `ui-library-samples-ar.k254`
+- `ui-library-samples-ar.k272`
   EN: Built around you
   AR: مصمم حولك
-- `ui-library-samples-ar.k255`
+- `ui-library-samples-ar.k273`
   EN: How we work
   AR: كيف نعمل
-- `ui-library-samples-ar.k256`
+- `ui-library-samples-ar.k274`
   EN: Included in every plan
   AR: مشمول في كل باقة
-- `ui-library-samples-ar.k257`
+- `ui-library-samples-ar.k275`
   EN: Simple prices for a set period
   AR: أسعار بسيطة لمدة محددة
-- `ui-library-samples-ar.k258`
+- `ui-library-samples-ar.k276`
   EN: Compare plans
   AR: قارن بين الباقات
-- `ui-library-samples-ar.k259`
+- `ui-library-samples-ar.k277`
   EN: Build your package
   AR: ابنِ باقتك
-- `ui-library-samples-ar.k260`
+- `ui-library-samples-ar.k278`
   EN: What clients say
   AR: ماذا يقول عملاؤنا
-- `ui-library-samples-ar.k261`
+- `ui-library-samples-ar.k279`
   EN: A client's words
   AR: كلمات أحد العملاء
-- `ui-library-samples-ar.k262`
+- `ui-library-samples-ar.k280`
   EN: Businesses we serve
   AR: أعمال نخدمها
-- `ui-library-samples-ar.k263`
+- `ui-library-samples-ar.k281`
   EN: Our promises
   AR: وعودنا
-- `ui-library-samples-ar.k264`
+- `ui-library-samples-ar.k282`
   EN: In numbers
   AR: بالأرقام
-- `ui-library-samples-ar.k265`
+- `ui-library-samples-ar.k283`
   EN: Our standards
   AR: معاييرنا
-- `ui-library-samples-ar.k266`
+- `ui-library-samples-ar.k284`
   EN: Your first month
   AR: شهرك الأول
-- `ui-library-samples-ar.k267`
+- `ui-library-samples-ar.k285`
   EN: How it runs
   AR: كيف يسير العمل
-- `ui-library-samples-ar.k268`
+- `ui-library-samples-ar.k286`
   EN: Questions, answered
   AR: أسئلة وأجوبة
-- `ui-library-samples-ar.k269`
+- `ui-library-samples-ar.k287`
   EN: Services
   AR: الخدمات
-- `ui-library-samples-ar.k270`
+- `ui-library-samples-ar.k288`
   EN: The team
   AR: الفريق
-- `ui-library-samples-ar.k271`
+- `ui-library-samples-ar.k289`
   EN: From the journal
   AR: من المدونة
-- `ui-library-samples-ar.k272`
+- `ui-library-samples-ar.k290`
   EN: Packs
   AR: الحزم
-- `ui-library-samples-ar.k273`
+- `ui-library-samples-ar.k291`
   EN: Results
   AR: النتائج
-- `ui-library-samples-ar.k274`
+- `ui-library-samples-ar.k292`
   EN: Visit us
   AR: زرنا
-- `ui-library-samples-ar.k275`
+- `ui-library-samples-ar.k293`
   EN: Selected work
   AR: أعمال مختارة
-- `ui-library-samples-ar.k276`
+- `ui-library-samples-ar.k294`
   EN: Offer countdown
   AR: العد التنازلي للعرض
-- `ui-library-samples-ar.k277`
+- `ui-library-samples-ar.k295`
   EN: See the difference
   AR: شاهد الفرق
 
-### ui-library-strings (33 lines, waiting)
+### ui-library-strings (37 lines, waiting)
 
 - `ui-library-strings.k001`
   EN: Menu
@@ -5258,88 +6283,92 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Skip to content
   AR: انتقل إلى المحتوى
 - `ui-library-strings.k009`
+  EN: for one day
+  AR: لمدة يوم واحد
+- `ui-library-strings.k010`
+  EN: for two days
+  AR: لمدة يومين
+- `ui-library-strings.k011`
+  EN: for {s0} days
+  AR: لمدة {s0} أيام
+- `ui-library-strings.k012`
+  EN: for {s0} days
+  AR: لمدة {s0} يومًا
+- `ui-library-strings.k013`
   EN: Most chosen
   AR: الأكثر اختيارًا
-- `ui-library-strings.k010`
+- `ui-library-strings.k014`
   EN: required
   AR: مطلوب
-- `ui-library-strings.k011`
+- `ui-library-strings.k015`
   EN: Thank you. We received it.
   AR: شكرًا لك. استلمنا طلبك.
-- `ui-library-strings.k012`
+- `ui-library-strings.k016`
   EN: Dismiss
   AR: تجاهل
-- `ui-library-strings.k013`
+- `ui-library-strings.k017`
   EN: Breadcrumb
   AR: مسار التصفح
-- `ui-library-strings.k014`
+- `ui-library-strings.k018`
   EN: Pages
   AR: الصفحات
-- `ui-library-strings.k015`
+- `ui-library-strings.k019`
   EN: Page
   AR: صفحة
-- `ui-library-strings.k016`
+- `ui-library-strings.k020`
   EN: Slide
   AR: شريحة
-- `ui-library-strings.k017`
+- `ui-library-strings.k021`
   EN: of
   AR: من
-- `ui-library-strings.k018`
+- `ui-library-strings.k022`
   EN: View larger
   AR: عرض أكبر
-- `ui-library-strings.k019`
+- `ui-library-strings.k023`
   EN: Compare before and after
   AR: قارن بين قبل وبعد
-- `ui-library-strings.k020`
+- `ui-library-strings.k024`
   EN: Accept
   AR: موافق
-- `ui-library-strings.k021`
+- `ui-library-strings.k025`
   EN: Decline
   AR: رفض
-- `ui-library-strings.k022`
+- `ui-library-strings.k026`
   EN: days
   AR: أيام
-- `ui-library-strings.k023`
+- `ui-library-strings.k027`
   EN: hours
   AR: ساعات
-- `ui-library-strings.k024`
+- `ui-library-strings.k028`
   EN: minutes
   AR: دقائق
-- `ui-library-strings.k025`
+- `ui-library-strings.k029`
   EN: seconds
   AR: ثوانٍ
-- `ui-library-strings.k026`
+- `ui-library-strings.k030`
   EN: Offer ends in
   AR: ينتهي العرض بعد
-- `ui-library-strings.k027`
+- `ui-library-strings.k031`
   EN: Language
   AR: اللغة
-- `ui-library-strings.k028`
+- `ui-library-strings.k032`
   EN: Included
   AR: مشمول
-- `ui-library-strings.k029`
+- `ui-library-strings.k033`
   EN: Not included
   AR: غير مشمول
-- `ui-library-strings.k030`
+- `ui-library-strings.k034`
   EN: Step
   AR: الخطوة
-- `ui-library-strings.k031`
+- `ui-library-strings.k035`
   EN: Total
   AR: المجموع
-- `ui-library-strings.k032`
+- `ui-library-strings.k036`
   EN: Before
   AR: قبل
-- `ui-library-strings.k033`
+- `ui-library-strings.k037`
   EN: After
   AR: بعد
-
-### worker-service-order-texts (1 line, waiting)
-
-- `worker-service-order-texts.k001`
-  EN: You picked your concept. You can change it for five minutes (until {s0}
-  UTC); then we start building.
-  AR: اخترت تصميمك. يمكنك تغييره خلال خمس دقائق (حتى {s0} بالتوقيت العالمي)،
-  ثم نبدأ البناء.
 
 ## A2. Data files read through marketingGatePairs
 
@@ -5374,6 +6403,113 @@ Source: `org/service-chats.json`
 - `data-service-chats:services[7].name`
   EN: Videography
   AR: التصوير بالفيديو
+
+### data-social-client-lines (23 lines, waiting)
+
+Source: `org/social-client-lines.json`
+
+- `data-social-client-lines:lines.intake`
+  EN: Tell us about your business and what you want to post. Your brief is
+  read back to you before anything is made.
+  AR: أخبرنا عن نشاطك التجاري وما تريد نشره. نعرض عليك ملخص طلبك قبل البدء بأي
+  عمل.
+- `data-social-client-lines:lines.payment`
+  EN: Your brief is confirmed. Pay for your content package to start: your
+  first posts are ready minutes after payment.
+  AR: تم تأكيد طلبك. ادفع ثمن باقة المحتوى لنبدأ: تصلك أولى منشوراتك بعد دقائق
+  من الدفع.
+- `data-social-client-lines:lines.making`
+  EN: Payment received. We are writing and designing your first {count} posts
+  now, in English and Arabic.
+  AR: وصلنا الدفع. نكتب ونصمم الآن أولى منشوراتك وعددها {count}، بالإنجليزية
+  والعربية.
+- `data-social-client-lines:lines.preview`
+  EN: Your post for {day} on {platform} is ready. Sign in to approve it or
+  tell us what to change. Posts with no answer in {hours} hours are approved
+  for you.
+  AR: منشورك ليوم {day} على {platform} جاهز. سجّل الدخول لاعتماده أو لإخبارنا
+  بما تريد تغييره. المنشور الذي لا يصلنا ردٌّ عليه خلال {hours} ساعة نعتمده
+  نيابةً عنك.
+- `data-social-client-lines:lines.reminder`
+  EN: A reminder: your post for {day} on {platform} is waiting for you. With
+  no answer it is approved for you in {left} hours.
+  AR: تذكير: منشورك ليوم {day} على {platform} بانتظارك. إن لم يصلنا ردّ
+  فسنعتمده نيابةً عنك بعد {left} ساعة.
+- `data-social-client-lines:lines.silence`
+  EN: You did not answer in {hours} hours, so your post for {day} on
+  {platform} was approved as agreed.
+  AR: لم يصلنا ردّ خلال {hours} ساعة، فاعتمدنا منشورك ليوم {day} على
+  {platform} كما هو متفق عليه.
+- `data-social-client-lines:lines.revising`
+  EN: Thank you. We are changing your post for {day} on {platform} as you
+  asked. This is your one free change for it.
+  AR: شكرًا لك. نعدّل الآن منشورك ليوم {day} على {platform} كما طلبت. هذا
+  تعديلك المجاني الوحيد عليه.
+- `data-social-client-lines:lines.revised`
+  EN: Your changed post for {day} on {platform} is ready. Sign in to approve
+  it. With no answer it is approved for you in {hours} hours.
+  AR: منشورك المعدَّل ليوم {day} على {platform} جاهز. سجّل الدخول لاعتماده. إن
+  لم يصلنا ردّ فسنعتمده نيابةً عنك بعد {hours} ساعة.
+- `data-social-client-lines:lines.revision-used`
+  EN: This post has had its one free change. We would be glad to make you a
+  new post instead.
+  AR: استُخدم التعديل المجاني الوحيد على هذا المنشور. يسعدنا أن نصنع لك
+  منشورًا جديدًا بدلاً منه.
+- `data-social-client-lines:lines.delivery`
+  EN: All your posts are approved. Download your content package from your
+  order page. It holds every post, its pictures, a schedule and a short guide
+  on using them. We make your content; we do not post it.
+  AR: اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. تضم كل منشور
+  وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. نحن نصنع المحتوى ولا ننشره.
+- `data-social-client-lines:lines.done`
+  EN: Your content order is complete. Thank you.
+  AR: اكتمل طلب المحتوى الخاص بك. شكرًا لك.
+- `data-social-client-lines:lines.hold`
+  EN: We are polishing your post for {day} on {platform} before you see it. It
+  will reach you shortly.
+  AR: نصقل منشورك ليوم {day} على {platform} قبل أن تراه. سيصلك قريبًا.
+- `data-social-client-lines:guide.title`
+  EN: How to use your content package
+  AR: كيف تستخدم باقة المحتوى
+- `data-social-client-lines:guide.inside`
+  EN: What is inside
+  AR: محتويات الباقة
+- `data-social-client-lines:guide.folders`
+  EN: One folder for each post, named by its day and network. Each holds the
+  caption in English (caption-en.txt) and in Arabic (caption-ar.txt), and the
+  pictures.
+  AR: مجلد لكل منشور باسم يومه وشبكته. يضم كل مجلد النص بالإنجليزية
+  (caption-en.txt) وبالعربية (caption-ar.txt) والصور.
+- `data-social-client-lines:guide.schedule`
+  EN: schedule.csv: every post with its day, network, folder and both
+  captions, to load into any scheduling tool you use.
+  AR: schedule.csv: كل منشور مع يومه وشبكته ومجلده والنصّين، لتحميله في أي
+  أداة جدولة تستخدمها.
+- `data-social-client-lines:guide.steps_title`
+  EN: To use a post
+  AR: لاستخدام منشور
+- `data-social-client-lines:guide.step1`
+  EN: 1. Open the post's folder and copy the caption in the language you want
+  to post.
+  AR: 1. افتح مجلد المنشور وانسخ النص باللغة التي تريد النشر بها.
+- `data-social-client-lines:guide.step2`
+  EN: 2. Upload the pictures from the same folder in the order of their names.
+  AR: 2. ارفع الصور من المجلد نفسه بحسب ترتيب أسمائها.
+- `data-social-client-lines:guide.step3`
+  EN: 3. Post it on its day, or schedule it in your tool for that day.
+  AR: 3. انشر المنشور في يومه، أو جدوله في أداتك لذلك اليوم.
+- `data-social-client-lines:guide.own`
+  EN: We make your content; we do not post it. Every post is yours to use as
+  you wish.
+  AR: نحن نصنع المحتوى ولا ننشره. كل منشور ملك لك تستخدمه كما تشاء.
+- `data-social-client-lines:guide.changes`
+  EN: Want another post? Ask for it in your messages: we will make it for you.
+  AR: تريد منشورًا آخر؟ اطلبه من صفحة الرسائل وسنصنعه لك.
+- `data-social-client-lines:guide.standin`
+  EN: Files whose name ends in -standin hold a labelled stand-in, not a
+  finished picture; ask us to make it again.
+  AR: الملفات التي ينتهي اسمها بـ standin- صورة مؤقتة معلَّمة لا صورة نهائية؛
+  اطلب منا صنعها من جديد.
 
 ### data-intake-conversion (25 lines, waiting)
 
@@ -6404,13 +7540,14 @@ Source: `org/intake/website.json`
 
 ## B. In the app messages (apps/web/src/messages/)
 
-161 lines sit in gated parts; 946 lines sit in parts with no gate record at
+160 lines sit in gated parts; 1126 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 53
 - appBrief: 15
-- appConcepts: 27
-- appServiceChat: 2
+- appConceptChat: 7
+- appConcepts: 28
+- appServiceChat: 3
 - client: 2
 - costs: 38
 - docKeys: 76
@@ -6425,7 +7562,7 @@ all and are served as they are. Lines per part:
 - me.home: 12
 - me.jobProgress: 33
 - me.kept: 1
-- me.money: 26
+- me.money: 24
 - me.orders: 16
 - me.piece: 30
 - me.plan: 13
@@ -6436,6 +7573,8 @@ all and are served as they are. Lines per part:
 - me.thread: 25
 - me.tier: 9
 - me.waiting: 11
+- operator: 84
+- payFirst: 9
 - refusal: 32
 - services: 3
 - shell: 8
@@ -6443,7 +7582,8 @@ all and are served as they are. Lines per part:
 - signup: 59
 - standing: 12
 - states: 8
-- titles: 16
+- support: 79
+- titles: 17
 - unsubscribe: 8
 
 ### B1. Named in apps/web/arabic-attest.md as awaiting the gate
@@ -6670,6 +7810,9 @@ all and are served as they are. Lines per part:
 - `titles.clientAccount`
   EN: Your account
   AR: حسابك
+- `titles.support`
+  EN: Support
+  AR: الدعم
 
 ### B2. A gated part whose record is stale
 
@@ -6787,7 +7930,7 @@ Large site sets are gated per site, not per string.
     (none) | عائشة الرحمن، Omar، نورة العلي
     (none) | اللغة
 - `apps/web/src/app/owner/reports/page.tsx`: 1 strings
-    text-2xl font-semibold tracking-tight | التقارير
+    app-rise grid grid-cols-[minmax(0,1fr)] gap-8 | التقارير
 - `apps/web/src/components/app/language-switch.tsx`: 1 strings
     (none) | العربية
 - `apps/web/src/components/lang-switch.tsx`: 1 strings
@@ -6796,106 +7939,9 @@ Large site sets are gated per site, not per string.
     MubinFlow - Marketing | مبين فلو - التسويق
     MubinFlow - Marketing | مبين فلو
 
-### messages the flow tools write (6 strings in 2 files)
+### messages the flow tools write (0 strings in 1 files)
 
-- `tools/lib/client-questions.mjs`: 5 strings
-    \nSome of our work waits for your answer. | \nيتوقف جزء من عملنا على
-    إجابتكم.
-    Gentle reminder, still waiting for you.\n | تذكير لطيف: لا يزال هذا السؤال
-    بانتظار ردكم.\n
-    Reply in your own words. | اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم 
-    Reply in your own words. | بكلماتكم.
-    Reply in your own words. | اكتبوا ردكم بكلماتكم.
-- `tools/lib/watermark.mjs`: 1 strings
-    (none) | مبين فلو · معاينة
-
-### printed deliverables, no English (68 strings in 6 files)
-
-- `packages/brand-kit/src/guide-ar.ts`: 46 strings
-    01 The idea | 01 الفكرة
-    02 The logo | 02 الشعار
-    03 Space and size | 03 المساحة والحجم
-    04 The family | 04 العائلة
-    04 The family | 05 الألوان
-    06 Colour in use | 06 الألوان في الاستخدام
-    06 Colour in use | 07 الخطوط
-    06 Colour in use | 08 الصور
-    09 The device | 09 العنصر المميز
-    09 The device | 10 في الاستخدام
-    09 The device | 11 الاستخدام الخاطئ
-    Pairs that read | يجتاز AA
-    below AA | دون AA
-    Wrapping, tissue, backgrounds | التغليف والورق الرقيق والخلفيات
-    Contrast stays above the AA line. | يُضبط النص الأساسي بعرض سطر 
-    Contrast stays above the AA line. | مريح ويترك حوله مساحة، ويبقى التباين
-    فوق حدّ AA.
-    values are a starting point for a printer's proof, not exact. | يبيّن
-    الشريط نسبة كل لون في الصفحة. قيم CMYK نقطة انطلاق لبروفة 
-    values are a starting point for a printer's proof, not exact. | المطبعة
-    وليست دقيقة.
-    must read right to left. | استخدم الصيغة الأفقية ما لم تكن المساحة 
-    must read right to left. | مربعة أو كان السطر يُقرأ من اليمين إلى اليسار.
-    AA needs 4.5:1 for text and 3:1 for large text and graphics. | يتطلب AA
-    نسبة 4.5:1 للنص و3:1 للنص الكبير والرسوم.
-    mark: Avatars, app icons, favicons | الرمز: الصور الشخصية وأيقونات
-    التطبيقات
-    horizontal: The default: headers, documents, signs | أفقي: الأساس في
-    الترويسات والمستندات واللافتات
-    stacked: Square spaces, stamps, packaging | عمودي: المساحات المربعة
-    والأختام والتغليف
-    arabic: Arabic documents, set right to left | عربي: المستندات العربية من
-    اليمين إلى اليسار
-    bilingual: Bilingual signage and covers | ثنائي اللغة: اللافتات والأغلفة
-    ثنائية اللغة
-    stretch it | لا تمدّده
-    squash it | لا تضغطه
-    rotate it | لا تُدِرْه
-    add a shadow | لا تضف ظلًا
-    recolour it outside the palette | لا تغيّر ألوانه خارج اللوحة
-    set it on a busy ground | لا تضعه على خلفية مزدحمة
-    set it in a colour that fades into the ground | لا تضعه بلون يذوب في
-    الخلفية
-    crowd it: keep the clear space | لا تزاحمه: حافظ على المساحة الآمنة
-    crowd it: keep the clear space | الرمز
-    crowd it: keep the clear space | أفقي
-    crowd it: keep the clear space | عمودي
-    crowd it: keep the clear space | عربي
-    crowd it: keep the clear space | ثنائي اللغة
-    crowd it: keep the clear space | ملوّن
-    crowd it: keep the clear space | معكوس
-    crowd it: keep the clear space | لون واحد
-    crowd it: keep the clear space | أسود
-    these pages follows from it\\.$ | حجم دون أن تختل نسبه. وكل ما في هذه
-    الصفحات يستمد منه.
-    (none) | نص كبير
-    (none) | عنصر رسومي
-- `packages/business-kit/src/forms-commercial.ts`: 3 strings
-    (none) | الإجمالي
-    (none) | عرض سعر
-    (none) | فاتورة
-- `packages/business-kit/src/forms-letter.ts`: 1 strings
-    (none) | شهادة
-- `packages/signup/src/invoice.ts`: 5 strings
-    Tax invoice | فاتورة ضريبية
-    Tax invoice | فاتورة
-    Supplier details are placeholders. | محتوى
-    Supplier details are placeholders. | ترويج
-    Supplier details are placeholders. | خدمة
-- `packages/signup/src/pdf.ts`: 0 strings
-- `packages/signup/src/terms-plain.ts`: 13 strings
-    order chat | ينفذ العمل
-    order chat | اخترت
-    order chat | طلبت
-    cannot be changed | تحفظ
-    cannot be changed | بعد الدفع
-    one minor revision | مراجعة واحدة
-    one minor revision | واضحة
-    paid change order | أمر تغيير
-    paid change order | مدفوع
-    not refunded | لا ترد
-    not refunded | رصدة
-    the law applies | القانون
-    the law applies | يسري
+- `tools/lib/client-questions.mjs`: 0 strings
 
 ### service names (generated) (26 strings in 2 files)
 
@@ -6927,122 +7973,3 @@ Large site sets are gated per site, not per string.
     Logo & Brand Identity | الشعار والهوية البصرية
     Website Design & Build | تصميم وبناء المواقع
     Company Profile & Business Kit | ملف الشركة وأدوات الأعمال
-
-### site samples, no English beside (70 strings in 6 files)
-
-- `packages/proof-law/src/content-article.ts`: 20 strings
-    These five questions find that clause while it is still cheap | تبدأ معظم
-    نزاعات التوريد في بند لم يناقشه أحد. 
-    These five questions find that clause while it is still cheap | تكشف هذه
-    الأسئلة الخمسة ذلك البند ما دام تغييره زهيداً.
-    check that the term and the transfer clause agree. | تنتقل المخاطر
-    والملكية عادةً في لحظتين مختلفتين، 
-    check that the term and the transfer clause agree. | ويجب أن يذكر العقد
-    كلتيهما. وإن حدّد شرط تسليم فتحقّق 
-    check that the term and the transfer clause agree. | من اتفاقه مع بند نقل
-    الملكية.
-    who must insure them. A silent contract leaves both questions | اسأل عمّا
-    يحدث للبضاعة المفقودة في الفترة الفاصلة 
-    who must insure them. A silent contract leaves both questions | ومن يلزمه
-    التأمين عليها. العقد الصامت يترك السؤالين للمحكمة.
-    Look for the day on which a delay becomes a breach. | موعد التسليم دون
-    هامش فخٌّ للمورّد، وهامش بلا حدّ فخٌّ 
-    Look for the day on which a delay becomes a breach. | للمشتري. ابحث عن
-    اليوم الذي يصبح فيه التأخير إخلالاً.
-    formula, the index it uses, and who may call for a review. | الأسعار
-    الثابتة نادرة في الاتفاقيات الطويلة. 
-    formula, the index it uses, and who may call for a review. | حدّد المعادلة
-    والمؤشر المعتمد ومن يحق له طلب المراجعة.
-    first dispute: where the dispute is heard. | اختر القانون الواجب التطبيق
-    وجهة الفصل معاً. 
-    first dispute: where the dispute is heard. | البند الذي يسمّي أحدهما دون
-    الآخر يصنع النزاع الأول: 
-    first dispute: where the dispute is heard. | أين يُنظر النزاع.
-    that each survives in writing, not by assumption. | عدّد ما يستمر بعد
-    الإنهاء: السداد والسرية والمخزون 
-    that each survives in writing, not by assumption. | المحتفظ به للطرف
-    الآخر. ثم تأكد من بقاء كلٍّ منها بالكتابة 
-    that each survives in writing, not by assumption. | لا بالافتراض.
-    that gets argued over. | البند الذي لم يناقشه أحد هو البند الذي سيُتنازع
-    عليه.
-    invented firm. It is not legal advice and cites no law. | نص توضيحي لموقع
-    تجريبي من مكتب افتراضي. 
-    invented firm. It is not legal advice and cites no law. | ليس استشارة
-    قانونية ولا يستند إلى نظام بعينه.
-- `packages/proof-law/src/content-common.ts`: 6 strings
-    Skip to content | العربية
-    Read this page in Arabic | اقرأ هذه الصفحة بالإنجليزية
-    Nothing here is legal advice. | هذا موقع تجريبي لمكتب افتراضي. 
-    Nothing here is legal advice. | لا يُعدّ أي محتوى فيه استشارة قانونية.
-    one working day, with the questions we would ask next. | يقرأ أحد الشركاء
-    كل رسالة أولى ويرد خلال يوم عمل واحد، 
-    one working day, with the questions we would ask next. | مع الأسئلة التي
-    سنطرحها بعد ذلك.
-- `packages/proof-law/src/content-home.ts`: 22 strings
-    contracts, disputes and company structure, in Arabic and English. |
-    استشارات القانون التجاري في أبوظبي تُكتب ليُفهم مضمونها: 
-    contracts, disputes and company structure, in Arabic and English. | العقود
-    والنزاعات وهيكلة الشركات بالعربية والإنجليزية.
-    signed by the partner who gave it. | نقدّم المشورة للشركات في العقود
-    والنزاعات وهيكلة ما تبنيه. 
-    signed by the partner who gave it. | مشورتنا موجزة ومؤرخة، ويوقّعها الشريك
-    الذي قدّمها.
-    will be argued over. We write for one. | البند الذي يحتمل قراءتين بندٌ
-    سيُتنازع عليه. 
-    will be argued over. We write for one. | نكتب لقراءة واحدة.
-    so should the reader's trust in what is old. | تحمل كل مذكرة يوم صحّتها.
-    القانون يتغير، 
-    so should the reader's trust in what is old. | وكذلك ثقة القارئ فيما قدُم.
-    translated after. Both versions are read by a lawyer. | تُصاغ العربية
-    والإنجليزية معاً لا ترجمةً لاحقة. 
-    translated after. Both versions are read by a lawyer. | ويقرأ محامٍ كلتا
-    النسختين.
-    lives on, and we say plainly which clause carries the risk. | نصوغ ونفاوض
-    الاتفاقيات التي تقوم عليها الأعمال، 
-    lives on, and we say plainly which clause carries the risk. | ونبيّن بوضوح
-    أي بند يحمل المخاطر.
-    and run it with a budget the client has seen. | نشير في اختيار جهة الفصل
-    قبل أن يبدأ النزاع، 
-    and run it with a budget the client has seen. | وندير القضية بميزانية
-    اطّلع عليها العميل.
-    the people who own it, which is the document that matters later. | نؤسس
-    الكيان ثم نصوغ الاتفاق بين مالكيه، 
-    the people who own it, which is the document that matters later. | وهو
-    الوثيقة التي تهمّ لاحقاً.
-    so that what is found is priced into what is signed. | نقود التدقيق
-    والصياغة معاً، 
-    so that what is found is priced into what is signed. | فيُسعَّر ما نكتشفه
-    ضمن ما يُوقَّع.
-    read by the people they govern. | نُبقي وثائق العمل موجزة بما يكفي 
-    read by the people they govern. | ليقرأها من تحكمهم.
-    leases, off-plan sales and the finance behind them. | نمثّل الملّاك
-    والمستأجرين والمطوّرين في عقود الإيجار 
-    leases, off-plan sales and the finance behind them. | والبيع على الخارطة
-    وتمويلها.
-- `packages/proof-law/src/content-redline.ts`: 2 strings
-    the Buyer, | لتسليم البضاعة في تاريخ التسليم 
-    the Buyer, | أو في حدود ذلك التاريخ
-- `packages/ui-library/src/samples-ar.ts`: 18 strings
-    (none) | علامتك التجارية
-    Customers who find you, then come back | فريق واحد لموقعك والبحث والتواصل
-    الاجتماعي والإعلانات، 
-    Customers who find you, then come back | بالعربية والإنجليزية.
-    Send me the checklist | عربية وإنجليزية
-    You set the monthly limit; we never pass it. | صفحات بالعربية والإنجليزية
-    For a team that sells weekly. | اختر النمو
-    Website pages | عربية وإنجليزية
-    Starter site | كتابة عربية
-    Photo day | تضاعفت الاستفسارات، ونصفها يصلنا الآن بالعربية.
-    Monthly, with no hidden fees. | عربية وإنجليزية
-    Yes. Change or stop at the end of any month. | هل تكتبون النص العربي؟
-    Yes. Change or stop at the end of any month. | نعم. يكتبه كتّاب يعملون
-    بالعربية مباشرة.
-    One page a month, in plain words. | مواقع سريعة بالعربية والإنجليزية.
-    Team member | الكتابة العربية
-    Team member | يكتب بالعربية الفصحى المعاصرة.
-    4 min read | الكتابة للبحث بالعربية
-    Open map | الرئيسية
-    A monthly limit you set. | العربية
-- `packages/ui-library/src/strings.ts`: 2 strings
-    Skip to content | لمدة يوم واحد
-    Skip to content | لمدة يومين

@@ -1,0 +1,73 @@
+// The social content order (LEDGER 4re, 4rp, 4rr, 4rs, 4ry): the
+// record the job keeps of an order, and the doors it needs of the rest
+// of the product. The real doors are made over the flow's own
+// functions (the maker, the senior approvals, the zip); tests stand in.
+import type { Words } from "./social-order-lines";
+
+export type { Words };
+
+/** One post as the order carries it: both languages, its pictures. */
+export type SocialPiece = {
+  id: string; kind: "post" | "carousel" | "story" | "reel";
+  platform: string; day: string; caption: Words;
+  /** Names of the picture files; the bytes are the door's. */
+  files: string[];
+  /** True when a labelled stand-in is in place of a made picture. */
+  standIn: boolean;
+};
+
+export type PieceStatus = "held" | "waiting" | "revising" | "approved";
+
+/** A piece and where it stands with the client. */
+export type PieceState = SocialPiece & { status: PieceStatus;
+  shownAt?: string; stage: "first" | "final"; reminded: boolean;
+  approvedBy?: "client" | "silence"; revised: boolean;
+  request?: string };
+
+/** What the job remembers of an order. */
+export type SocialRecord = { step: string; since: string;
+  closed?: boolean; made?: boolean; delivered?: boolean; done?: boolean;
+  pieces: PieceState[] };
+
+/** What the order stands on, read from the flow's own records. */
+export type SocialFacts = {
+  /** The brief was read back and the client confirmed it. */
+  briefConfirmed: boolean;
+  /** The verified payment event came (never typed by a person). */
+  paid: boolean;
+  /** A person must release this client's public pieces. */
+  regulated: boolean;
+  /** Pieces in the package. */
+  count: number; business: string;
+};
+
+/** An act of the client on a piece, written by the app. */
+export type ClientAct = { id: string; piece: string; at: string } & (
+  | { kind: "approve" } | { kind: "comment"; text: string });
+
+export type SeniorAnswer = { ok: true } | { ok: false; reasons: string[] };
+
+export interface SocialOrderPorts {
+  orders(client: string): Promise<string[]>;
+  facts(client: string, order: string): Promise<SocialFacts>;
+  /** Writes the first set: all text in both languages, the pictures. */
+  makeSet(client: string, order: string, count: number, at: string):
+  Promise<{ ok: true; pieces: SocialPiece[] }
+  | { ok: false; message: string }>;
+  /** The senior seat's decision on a piece before the client sees it. */
+  senior(client: string, order: string, p: SocialPiece):
+  Promise<SeniorAnswer>;
+  /** Makes the piece again with the seat's reasons. */
+  repair(client: string, order: string, p: SocialPiece,
+    reasons: string[]): Promise<SocialPiece>;
+  /** The one free change the client asked for. */
+  revise(client: string, order: string, p: SocialPiece, request: string):
+  Promise<SocialPiece>;
+  /** The client's acts not yet taken in. */
+  acts(client: string, order: string): Promise<ClientAct[]>;
+  settle(client: string, order: string, act: string): Promise<void>;
+  /** Builds and keeps the package: zip, guide, hash. */
+  deliver(client: string, order: string, pieces: SocialPiece[],
+    at: string): Promise<{ ok: true; ref: string; sha256: string }
+    | { ok: false; message: string }>;
+}

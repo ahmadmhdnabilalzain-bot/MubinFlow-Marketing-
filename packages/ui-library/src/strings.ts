@@ -42,27 +42,29 @@ const ar: MarketingStrings = {
     play: arIn("k006", "Play"), pause:
     arIn("k007", "Pause"),
   skip: arIn("k008", "Skip to content"),
-  forDays: (n) => n === 1 ? "لمدة يوم واحد" : n === 2 ? "لمدة يومين"
-    : n <= 10 ? `لمدة ${n} أيام` : `لمدة ${n} يومًا`,
-  mostChosen: arIn("k009", "Most chosen"),
-  required: arIn("k010", "required"), sent: arIn("k011",
+  forDays: (n) => n === 1 ? arIn("k009", "for one day") : n === 2 ?
+    arIn("k010", "for two days")
+    : n <= 10 ? arIn("k011", `for ${n} days`, { s0: n }) : arIn("k012",
+      `for ${n} days`, { s0: n }),
+  mostChosen: arIn("k013", "Most chosen"),
+  required: arIn("k014", "required"), sent: arIn("k015",
     "Thank you. We received it."),
-  dismiss: arIn("k012", "Dismiss"), breadcrumb: arIn("k013", "Breadcrumb"),
-    pages: arIn("k014", "Pages"),
-  page: arIn("k015", "Page"), slide: arIn("k016", "Slide"), of: arIn("k017",
-    "of"), zoom: arIn("k018", "View larger"),
-  compare: arIn("k019", "Compare before and after"), accept: arIn("k020",
+  dismiss: arIn("k016", "Dismiss"), breadcrumb: arIn("k017", "Breadcrumb"),
+    pages: arIn("k018", "Pages"),
+  page: arIn("k019", "Page"), slide: arIn("k020", "Slide"), of: arIn("k021",
+    "of"), zoom: arIn("k022", "View larger"),
+  compare: arIn("k023", "Compare before and after"), accept: arIn("k024",
     "Accept"), decline:
-    arIn("k021", "Decline"),
-  days: arIn("k022", "days"), hours: arIn("k023", "hours"),
-    minutes: arIn("k024", "minutes"), seconds:
-    arIn("k025", "seconds"),
-  ends: arIn("k026", "Offer ends in"), language: arIn("k027", "Language"),
+    arIn("k025", "Decline"),
+  days: arIn("k026", "days"), hours: arIn("k027", "hours"),
+    minutes: arIn("k028", "minutes"), seconds:
+    arIn("k029", "seconds"),
+  ends: arIn("k030", "Offer ends in"), language: arIn("k031", "Language"),
     included:
-    arIn("k028", "Included"),
-  notIncluded: arIn("k029", "Not included"), stepOf: arIn("k030", "Step"),
-    total: arIn("k031", "Total"),
-  before: arIn("k032", "Before"), after: arIn("k033", "After"),
+    arIn("k032", "Included"),
+  notIncluded: arIn("k033", "Not included"), stepOf: arIn("k034", "Step"),
+    total: arIn("k035", "Total"),
+  before: arIn("k036", "Before"), after: arIn("k037", "After"),
 };
 
 export const MARKETING_STRINGS: Record<MarketingLang, MarketingStrings> = {

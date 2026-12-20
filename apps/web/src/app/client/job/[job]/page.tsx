@@ -18,7 +18,7 @@ export const generateMetadata = pageTitle("clientJob");
 
 /** A website job: payment of its own order (where payments are on),
  * then hosting, changes and the final approval (LEDGER 4lo). With
- * payments off no pay card and no change order shows (LEDGER 4qq). */
+ * payments off no pay card and no new order shows (LEDGER 4qq). */
 export default async function JobPage({ params, searchParams }: {
   params: Promise<{ job: string }>;
   searchParams: Promise<Record<string, string | undefined>> }) {

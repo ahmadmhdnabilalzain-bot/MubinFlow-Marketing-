@@ -216,7 +216,7 @@ export const MARKETING_SETUP_SETTINGS = [
 export const MARKETING_CONSIDER_ARABIC = {
   id: "considerArabic",
   en: "Consider Arabic for content creation",
-  ar: "النظر في إنتاج محتوى باللغة العربية",
+  ar: arIn("k016", "Consider Arabic for content creation"),
 } as const;
 
 type Setting = (typeof MARKETING_SETUP_SETTINGS)[number];
@@ -320,21 +320,21 @@ export const MARKETING_SETUP_ITEMS: readonly {
   line: MarketingAccessLine; en: string; ar: string;
 }[] = [
   { line: "pages-and-profiles", en: "Pages and profiles",
-    ar: arIn("k016", "Pages and profiles") },
+    ar: arIn("k017", "Pages and profiles") },
   { line: "advertising-accounts", en: "Advertising accounts",
-    ar: arIn("k017", "Advertising accounts") },
+    ar: arIn("k018", "Advertising accounts") },
   { line: "analytics-and-tags", en: "Analytics and tags",
-    ar: arIn("k018", "Analytics and tags") },
+    ar: arIn("k019", "Analytics and tags") },
   { line: "search-console", en: "Search console",
-    ar: arIn("k019", "Search console") },
+    ar: arIn("k020", "Search console") },
   { line: "website-and-domain", en: "Website and domain",
-    ar: arIn("k020", "Website and domain") },
+    ar: arIn("k021", "Website and domain") },
   { line: "store-and-product-feed", en: "Store and product feed",
-    ar: arIn("k021", "Store and product feed") },
+    ar: arIn("k022", "Store and product feed") },
   { line: "customer-list-and-email", en: "Customer list and email",
-    ar: arIn("k022", "Customer list and email") },
+    ar: arIn("k023", "Customer list and email") },
   { line: "crm-and-messaging", en: "CRM and messaging platforms",
-    ar: arIn("k023", "CRM and messaging platforms") },
+    ar: arIn("k024", "CRM and messaging platforms") },
   { line: "brand-files", en: "The brand's own files",
-    ar: arIn("k024", "The brand's own files") },
+    ar: arIn("k025", "The brand's own files") },
 ];

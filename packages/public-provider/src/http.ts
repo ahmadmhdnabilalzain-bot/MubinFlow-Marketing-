@@ -1,8 +1,9 @@
 // The HTTP seam: the platform's `fetch`, and a bound on one call.
 import type { Http } from "./types";
+import { gatedFetch } from "../../../tools/lib/usage.mjs";
 
 export const fetchHttp: Http = async (r) => {
-  const res = await fetch(r.url, { method: r.method, headers: r.headers,
+  const res = await gatedFetch(r.url, { method: r.method, headers: r.headers,
     redirect: "error",
     ...(r.body === undefined ? {} : { body: r.body }) });
   const headers: Record<string, string> = {};

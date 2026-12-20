@@ -1,4 +1,8 @@
-import { MARKETING_ARABIC_REVIEWER, MarketingAgentId } from "@payroll/contract";
+import {
+  MARKETING_ARABIC_REVIEWER,
+  MarketingAgentId,
+  marketingSeatsAbove,
+} from "@payroll/contract";
 import type { MarketingEnvelope } from "@payroll/contract";
 import { marketingCatalogueEntry, marketingLifecycleRow } from "./common";
 import { badDate, done, no, wrongStatus } from "./status-core";
@@ -23,6 +27,7 @@ import {
 } from "./status-release";
 
 export * from "./status-core";
+export { marketingSeatsAbove };
 export * from "./status-moves";
 export * from "./major";
 
@@ -67,12 +72,16 @@ function review(c: Ctx, m: Move<"review">): Out {
   return bad ?? marketingReviewPoints(c, m);
 }
 
+/** The signer decides; after two returns a seat above the signer in the
+ * org chart may decide instead. Never a person (LEDGER 4rd, 4qp). */
 function decider(c: Ctx, by: MarketingAgentId): Out | null {
   if (c.env.status !== "in-review") return wrongStatus(c, "be decided");
-  if (c.entry.signOff !== by) {
-    return no("wrong-actor", "Only the signer decides on the document.");
-  }
-  return null;
+  if (c.entry.signOff === by) return null;
+  const senior = marketingSignerOnly(c.env)
+    && marketingSeatsAbove(c.entry.signOff).includes(by);
+  return senior ? null : no("wrong-actor",
+    "Only the signer decides on the document, or after two returns the "
+    + "seat above the signer.");
 }
 
 /** What the reviewers owe a sign-off: every required review, each one

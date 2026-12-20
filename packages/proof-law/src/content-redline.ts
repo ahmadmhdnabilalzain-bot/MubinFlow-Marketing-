@@ -37,13 +37,13 @@ export const REDLINE = {
         arIn("k008",
           "without prejudice to any other right or remedy available to "
           + "the Buyer, ") },
-      "لتسليم البضاعة في تاريخ التسليم ",
-      { cut: "أو في حدود ذلك التاريخ" },
+      arIn("k009", "for delivery of the goods on the delivery date "),
+      { cut: arIn("k010", "or within a margin of that date") },
       ".",
     ],
   } as Record<Lang, Part[]>,
   plain: {
     en: "The supplier delivers the goods on the delivery date.",
-    ar: arIn("k009", "The supplier delivers the goods on the delivery date."),
+    ar: arIn("k011", "The supplier delivers the goods on the delivery date."),
   } as T,
 };

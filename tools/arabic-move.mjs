@@ -149,6 +149,18 @@ function wrapLit(text, col) {
   return out.map((c) => JSON.stringify(c)).join(`\n${' '.repeat(col)}+ `);
 }
 
+/** A template literal chain of `text` (slots `${...}` kept whole). */
+function wrapTpl(text, col) {
+  const room = Math.max(24, 70 - col), out = [];
+  let cur = '';
+  for (const w of text.match(/\$\{[^}]*\}\S*\s*|\S+\s*/g) ?? ['']) {
+    if (cur && cur.length + w.length > room) { out.push(cur); cur = ''; }
+    cur += w;
+  }
+  out.push(cur);
+  return out.map((c) => `\`${c}\``).join('\n      + ');
+}
+
 /** The call text. It sits on its own lines when the line it stands
  * on would pass 80 characters: a break goes before it (unless a
  * `return` precedes) and after a comma that follows it. */
@@ -214,21 +226,35 @@ export function moveFile(file, src, group, twinSrc = null) {
   walk(m, [{ node: m, via: null }], (node, chain) => {
     const ps = pieces(node);
     if (!ps || !hasAr(ps)) return false;
-    const e = englishOf(chain, top);
+    // an English written by hand for a text with none beside it
+    const man = MANUAL[ps.map((x) => x.text ?? '{}').join('')];
+    const e = man ? { synthetic: man, manual: true }
+      : englishOf(chain, top);
     const eps0 = e && (e.synthetic ? [{ text: e.synthetic }] : pieces(e));
     const enText = (eps0 ?? []).map((p) => p.text ?? '').join('');
     // a language-switch label is not a translation of its twin
     const plain = eps0 && !hasAr(eps0) && /[A-Za-z]/.test(enText)
-      && !/\b(Arabic|English)\b/.test(enText);
-    if (!plain) { left.push(cut(node).slice(0, 50)); return true; }
+      && (man || !/^(Read this page in |Switch to |View in )?(Arabic|English)$/
+        .test(enText.trim()));
+    if (!plain) {
+      left.push(ps.map((x) => x.text ?? '{}').join(''));
+      return true;
+    }
     const key = `k${String(++count).padStart(3, '0')}`;
     const slots = ps.filter((p) => p.slot);
     let i = 0, j = 0;
     store.ar[key] = asText(ps, () => `s${i++}`);
     const eps = e.synthetic ? [{ text: e.synthetic }] : pieces(e);
-    const enSrc = e.synthetic ? JSON.stringify(e.synthetic)
+    let enSrc = e.synthetic ? JSON.stringify(e.synthetic)
       : (e.__cut ?? cut)(e);
     store.en[key] = eps ? asText(eps, () => `s${j++}`) : '';
+    if (e.manual && slots.length) {
+      let q = 0, w = 0;
+      const tpl = e.synthetic.replace(/\{\}/g, () => `\${${cut(
+        slots[q++].slot)}}`);
+      enSrc = wrapTpl(tpl, 6);
+      store.en[key] = e.synthetic.replace(/\{\}/g, () => `{s${w++}}`);
+    }
     const vars = slots.length ? `{ ${slots.map((x, k) => `s${k}: `
       + cut(x.slot)).join(', ')} }` : '';
     const ls = lineStart(bytes, node.span.start - base);
@@ -236,7 +262,8 @@ export function moveFile(file, src, group, twinSrc = null) {
     const restText = bytes.subarray(node.span.end - base, le < 0
       ? undefined : le).toString();
     const ind = /^ */.exec(bytes.subarray(ls).toString())[0].length;
-    const c = call(key, eps && !eps.some((p) => p.slot)
+    const c = call(key, eps && !eps.some((p) => p.slot) && !(e.manual
+      && slots.length)
       ? eps.map((p) => p.text).join('') : null, enSrc, vars,
     { ind, before: bytes.subarray(ls, node.span.start - base).toString(),
       rest: restText });
@@ -325,6 +352,9 @@ const chunk = (t, w = 62) => {
   return [...out, cur];
 };
 const GROUPS = 'org/client-arabic/groups';
+/** English for texts that have none beside them: `--manual file.json`
+ * maps the Arabic text (slots written `{}`) to its English. */
+let MANUAL = {};
 /** Files whose English is the same-shaped object of another file. */
 const TWINS = { 'packages/ui-library/src/samples-ar.ts':
   'packages/ui-library/src/samples.ts' };
@@ -385,7 +415,7 @@ function main(files, dry) {
       'utf8') : null;
     const r = convert(f, src, own, tw, names[f]);
     console.log(`${f}: ${r.edits.length} moved, ${r.left.length} left`);
-    r.left.forEach((l) => console.log(`    left: ${l}`));
+    r.left.forEach((l) => console.log(`    left: ${l.slice(0, 50)}`));
     if (dry || r.edits.length === 0) continue;
     fs.writeFileSync(path.join(ROOT, f), r.text);
     addDep(f);
@@ -400,5 +430,8 @@ function main(files, dry) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
-  main(args.filter((a) => !a.startsWith('--')), args.includes('--dry'));
+  const mi = args.indexOf('--manual');
+  if (mi >= 0) MANUAL = JSON.parse(fs.readFileSync(args[mi + 1], 'utf8'));
+  main(args.filter((a, i) => !a.startsWith('--') && i !== mi + 1),
+    args.includes('--dry'));
 }

@@ -1,0 +1,10 @@
+{
+  "en": {
+    "k001": "We have your message and will reply by e-mail.",
+    "k002": "Support entry {s0}: {s1}"
+  },
+  "ar": {
+    "k001": "استلمنا رسالتك وسنرد عليك عبر البريد الإلكتروني.",
+    "k002": "طلب دعم {s0}: {s1}"
+  }
+}

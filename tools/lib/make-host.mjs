@@ -4,11 +4,13 @@
 // package runner that runs one agent step against both. Nothing here
 // judges: it runs the producing role's agent and reads what the host
 // kept. Run under tsx; the packages' TypeScript loads on first use.
+import { inScope } from './scope-languages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
 import { randomUUID } from 'node:crypto';
+import { withKnowledge } from './model-door.mjs';
 import { gatedCommand, withUsage } from './usage.mjs';
 import { intakeRecordOf } from './make-text.mjs';
 import { uaeToday } from './uae-today.mjs';
@@ -132,12 +134,13 @@ function metered(inner, spec, deps) {
   const limits = deps.limits ?? LIMITS;
   return { run: (r) => withUsage({ job: spec.jobNumber,
     step: spec.name ?? spec.artifact, role: spec.agent,
-    root: deps.jobsRoot },
+    root: deps.jobsRoot, preBrief: spec.artifact === 'client-brief' },
   async () => {
     const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,
-      estimateUsd: estimateUsdOf(limits) }, async () => {
-      const end = await inner.run({ ...r, model });
+      estimateUsd: estimateUsdOf(limits) }, async (k) => {
+      const end = await inner.run({ ...r, model,
+        system: withKnowledge(r.system, k) });
       return { costUsd: end.costMicros / 1e6, units: {},
         requestId: randomUUID(), answer: end };
     });
@@ -237,7 +240,7 @@ async function seedAccount(m, store, order, at) {
     sector: String(order.sector ?? 'website client').slice(0, 120),
     regulated: { ...profile.regulated, verdict: 'not-regulated',
       value: false }, cameBy: studied ? 'self-serve' : 'proposal',
-    languages: order.languages ?? ['en', 'ar'], links: [] });
+    languages: inScope(order.languages), links: [] });
   await put('switch', { ...f('switch'), pauses: [] });
   await put('settings', f('client-settings'));
   await put('content-choice', f('content-choice'));

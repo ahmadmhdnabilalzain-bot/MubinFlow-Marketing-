@@ -234,3 +234,30 @@ export const Brief = z.strictObject({
 export type Brief = z.infer<typeof Brief>;
 export const MoreBody = z.strictObject({
   why: z.string().trim().max(600).optional() });
+
+/** The support page's form (LEDGER 4rm): what the form takes, and what
+ * a signed-in client is shown before filling it in. */
+export const SupportTopic = z.enum(["complaint", "payment", "delivery",
+  "account", "other"]);
+export const SupportBody = z.strictObject({ topic: SupportTopic,
+  order: z.string().trim().max(80).optional(),
+  message: z.string().trim().min(1).max(2000),
+  lang: z.enum(["en", "ar"]).optional() });
+export type SupportBody = z.infer<typeof SupportBody>;
+export const SupportForm = z.strictObject({ email: z.string(),
+  topics: z.array(SupportTopic), orders: z.array(z.string()) });
+export const SupportFiled = z.strictObject({ ok: z.literal(true),
+  ref: z.string() });
+
+/** The chat about the concepts (LEDGER 4rq): what was said, and the one
+ * adjustment said back and waiting for the client's yes. */
+export const ConceptChat = z.strictObject({
+  turns: z.array(z.strictObject({ from: z.string(), text: z.string() })),
+  pending: z.nullable(z.strictObject({ concept: z.string(),
+    change: z.string() })),
+});
+export type ConceptChat = z.infer<typeof ConceptChat>;
+/** The account manager's answer; `adjusted` when one was filed. */
+export const ConceptSaid = z.strictObject({ say: z.string(),
+  adjusted: z.boolean() });
+export type ConceptSaid = z.infer<typeof ConceptSaid>;

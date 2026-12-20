@@ -1,0 +1,146 @@
+Free half of the Arabic gate, run 2026-12-20 (no seat called, nothing spent):
+node --import tsx tools/arabic-precheck.mjs <subjects>
+
+client:rounds: 3 lines, 0 finding(s)
+client:zip: 9 lines, 0 finding(s)
+client:live: 2 lines, 0 finding(s)
+client:hosting: 3 lines, 0 finding(s)
+client:outside: 1 lines, 0 finding(s)
+client:delay: 4 lines, 0 finding(s)
+client:refusal: 15 lines, 0 finding(s)
+client:order: 27 lines, 0 finding(s)
+client:piece: 2 lines, 0 finding(s)
+client:search: 172 lines, 9 finding(s)
+  client.search.title.hreflang-no-return: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side;
+  client.search.title.hreflang-lang-mismatch: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong s
+  client.search.title.image-heavy: bilingual: "KB" is in the English source and not in the Arabic ("KB")
+  client.search.title.ai-robots-unreachable: bilingual: "AI" is in the English source and not in the Arabic ("AI")
+  client.search.title.ai-crawler-blocked: bilingual: "AI" is in the English source and not in the Arabic ("AI")
+  client.search.title.ai-crawler-partly: bilingual: "AI" is in the English source and not in the Arabic ("AI")
+  client.search.sec.geo: bilingual: "AI" is in the English source and not in the Arabic ("AI")
+  client.search.set.title: bilingual: "AI" is in the English source and not in the Arabic ("AI")
+  client.search.report.title: bilingual: "AI" is in the English source and not in the Arabic ("AI")
+client:brand-kit-guide-ar: 114 lines, 7 finding(s)
+  client.brand-kit-guide-ar.k004: bilingual: "1" is in the English source and not in the Arabic ("1")
+  client.brand-kit-guide-ar.k101: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a r
+  client.brand-kit-guide-ar.k106: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a r
+  client.brand-kit-guide-ar.k107: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a r
+  client.brand-kit-guide-ar.k108: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a r
+  client.brand-kit-guide-ar.k109: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a r
+  client.brand-kit-guide-ar.k110: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a r
+client:business-kit-forms-commercial: 3 lines, 0 finding(s)
+client:business-kit-forms-labels: 20 lines, 0 finding(s)
+client:business-kit-forms-letter: 1 lines, 0 finding(s)
+client:business-kit-labels: 30 lines, 0 finding(s)
+client:consent-texts: 17 lines, 0 finding(s)
+client:contract-marketing-product-client: 25 lines, 1 finding(s)
+  client.contract-marketing-product-client.k024: bilingual: "CRM" is in the English source and not in the Arabic ("CRM")
+client:email-build-footer: 1 lines, 0 finding(s)
+client:guide-ae: 10 lines, 0 finding(s)
+client:guide-check: 11 lines, 0 finding(s)
+client:guide-cloudflare-pages: 12 lines, 1 finding(s)
+  client.guide-cloudflare-pages.title: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; pu
+client:guide-cloudflare: 9 lines, 1 finding(s)
+  client.guide-cloudflare.title: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a ri
+client:guide-cpanel: 13 lines, 0 finding(s)
+client:guide-dns: 12 lines, 0 finding(s)
+client:guide-github-pages: 11 lines, 1 finding(s)
+  client.guide-github-pages.title: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a 
+client:guide-godaddy: 11 lines, 2 finding(s)
+  client.guide-godaddy.title: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a right
+  client.guide-godaddy.n2: dialect marker tabi
+client:guide-hostinger: 13 lines, 3 finding(s)
+  client.guide-hostinger.title: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a rig
+  client.guide-hostinger.intro: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a rig
+  client.guide-hostinger.n2: bilingual: "MB" is in the English source and not in the Arabic ("MB")
+client:guide-https: 11 lines, 4 finding(s)
+  client.guide-https.title: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a right-t
+  client.guide-https.s2: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a right-to-l
+  client.guide-https.s3: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a right-to-l
+  client.guide-https.s4: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a right-to-l
+client:guide-namecheap: 12 lines, 1 finding(s)
+  client.guide-namecheap.title: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a rig
+client:guide-netlify: 11 lines, 1 finding(s)
+  client.guide-netlify.title: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a right
+client:guide-porkbun: 10 lines, 1 finding(s)
+  client.guide-porkbun.title: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a right
+client:guide-squarespace: 11 lines, 1 finding(s)
+  client.guide-squarespace.title: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a r
+client:guide-start: 31 lines, 1 finding(s)
+  client.guide-start.intro: dialect marker tabi
+client:guide-vercel: 11 lines, 1 finding(s)
+  client.guide-vercel.title: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a right-
+client:marketing-expectation: 1 lines, 0 finding(s)
+client:marketing-gulf-calendar-data: 12 lines, 0 finding(s)
+client:notify-words: 28 lines, 1 finding(s)
+  client.notify-words.k028: engine: latin-start: the piece starts with a Latin word, so the line is set left to right and the Arabic ends on the wrong side; put a right-t
+client:page-templates-copy-ai: 79 lines, 8 finding(s)
+  client.page-templates-copy-ai.k007: bilingual: "AI" is in the English source and not in the Arabic ("AI")
+  client.page-templates-copy-ai.k021: engine: numerals-general: the general figure ٤ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٤")
+  client.page-templates-copy-ai.k038: engine: numerals-price: the price figure ٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٠")
+  client.page-templates-copy-ai.k040: engine: numerals-general: the general figure ٥٠٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٥٠٠")
+  client.page-templates-copy-ai.k044: engine: numerals-price: the price figure ١٬٤٠٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("١٬٤٠٠"
+  client.page-templates-copy-ai.k044: bilingual: "1,400" is in the English source and not in the Arabic ("1,400")
+  client.page-templates-copy-ai.k046: engine: numerals-general: the general figure ١٠٬٠٠٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("١٠�
+  client.page-templates-copy-ai.k046: bilingual: "10,000" is in the English source and not in the Arabic ("10,000")
+client:page-templates-copy-clinic: 88 lines, 14 finding(s)
+  client.page-templates-copy-clinic.k012: engine: numerals-general: the general figure ٤٫٩ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٤٫٩"
+  client.page-templates-copy-clinic.k012: engine: numerals-general: the general figure ١٬٢٠٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("١�
+  client.page-templates-copy-clinic.k012: bilingual: "4.9" is in the English source and not in the Arabic ("4.9")
+  client.page-templates-copy-clinic.k012: bilingual: "1,200" is in the English source and not in the Arabic ("1,200")
+  client.page-templates-copy-clinic.k025: engine: numerals-general: the general figure ١٢ is in Arabic-Indic digits; the brand sheet asks for Western digits ("١٢")
+  client.page-templates-copy-clinic.k028: engine: numerals-general: the general figure ٥ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٥")
+  client.page-templates-copy-clinic.k043: bilingual: "40" is in the English source and not in the Arabic ("40")
+  client.page-templates-copy-clinic.k047: engine: numerals-price: the price figure ٢٥٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٢٥٠")
+  client.page-templates-copy-clinic.k053: engine: numerals-price: the price figure ١٬١٠٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("١٬١�
+  client.page-templates-copy-clinic.k053: bilingual: "1,100" is in the English source and not in the Arabic ("1,100")
+  client.page-templates-copy-clinic.k055: engine: numerals-general: the general figure ٦٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٦٠")
+  client.page-templates-copy-clinic.k059: engine: numerals-price: the price figure ٩٬٥٠٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٩٬٥�
+  client.page-templates-copy-clinic.k059: bilingual: "9,500" is in the English source and not in the Arabic ("9,500")
+  client.page-templates-copy-clinic.k079: engine: numerals-general: the general figure ١ is in Arabic-Indic digits; the brand sheet asks for Western digits ("١")
+client:page-templates-copy-heads: 28 lines, 0 finding(s)
+client:page-templates-copy-shop: 80 lines, 7 finding(s)
+  client.page-templates-copy-shop.k012: engine: numerals-price: the price figure ٢٥٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٢٥٠")
+  client.page-templates-copy-shop.k022: engine: numerals-price: the price figure ٢٥٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٢٥٠")
+  client.page-templates-copy-shop.k024: engine: numerals-general: the general figure ٧ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٧")
+  client.page-templates-copy-shop.k038: engine: numerals-price: the price figure ١٨٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("١٨٠")
+  client.page-templates-copy-shop.k039: engine: numerals-general: the general figure ٥٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٥٠")
+  client.page-templates-copy-shop.k044: engine: numerals-price: the price figure ٢٤٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٢٤٠")
+  client.page-templates-copy-shop.k050: engine: numerals-price: the price figure ٥٢٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٥٢٠")
+client:page-templates-copy-trade: 72 lines, 4 finding(s)
+  client.page-templates-copy-trade.k016: engine: numerals-general: the general figure ٤٬٨٠٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٤٬
+  client.page-templates-copy-trade.k016: bilingual: "4,800" is in the English source and not in the Arabic ("4,800")
+  client.page-templates-copy-trade.k040: engine: numerals-price: the price figure ٤٥٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٤٥٠")
+  client.page-templates-copy-trade.k046: engine: numerals-price: the price figure ٣٨٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٣٨٠")
+client:proof-cafe-content: 103 lines, 0 finding(s)
+client:proof-clinic-content-core: 16 lines, 0 finding(s)
+client:proof-clinic-content-data: 32 lines, 0 finding(s)
+client:proof-clinic-content-form: 30 lines, 1 finding(s)
+  client.proof-clinic-content-form.k018: bilingual: "60" is in the English source and not in the Arabic ("60")
+client:proof-clinic-content-home: 23 lines, 0 finding(s)
+client:proof-clinic-content-pages: 15 lines, 1 finding(s)
+  client.proof-clinic-content-pages.k003: bilingual: "AED" is in the English source and not in the Arabic ("AED")
+client:proof-clinic-layout: 1 lines, 0 finding(s)
+client:proof-gpu-content: 53 lines, 5 finding(s)
+  client.proof-gpu-content.k019: engine: numerals-general: the general figure ٢ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٢")
+  client.proof-gpu-content.k035: engine: numerals-general: the general figure ٤٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٤٠")
+  client.proof-gpu-content.k035: engine: numerals-percent: the percent figure ٥٠ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٥٠")
+  client.proof-gpu-content.k037: engine: numerals-general: the general figure ٣ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٣")
+  client.proof-gpu-content.k037: engine: numerals-general: the general figure ٤ is in Arabic-Indic digits; the brand sheet asks for Western digits ("٤")
+client:proof-gpu-page: 1 lines, 0 finding(s)
+client:proof-law-content-article: 52 lines, 0 finding(s)
+client:proof-law-content-common: 18 lines, 0 finding(s)
+client:proof-law-content-expertise: 8 lines, 0 finding(s)
+client:proof-law-content-home: 69 lines, 0 finding(s)
+client:proof-law-content-redline: 11 lines, 0 finding(s)
+client:proof-scroll-copy: 28 lines, 0 finding(s)
+client:services-support-answer: 1 lines, 0 finding(s)
+client:services-support-entry: 2 lines, 0 finding(s)
+client:signup-invoice: 17 lines, 0 finding(s)
+client:signup-terms-plain: 11 lines, 0 finding(s)
+client:site-deploy-scheduler-words: 5 lines, 0 finding(s)
+client:site-editor-i18n: 33 lines, 0 finding(s)
+client:tools-client-questions: 6 lines, 0 finding(s)
+client:tools-watermark: 1 lines, 0 finding(s)
+client:ui-library-samples-ar: 295 lines, 0 finding(s)
+client:ui-library-strings: 37 lines, 0 finding(s)

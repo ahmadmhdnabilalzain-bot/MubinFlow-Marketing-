@@ -1,0 +1,18 @@
+{
+  "en": {
+    "hold": "\nSome of our work waits for your answer.",
+    "reminder": "Gentle reminder, still waiting for you.\n",
+    "tap-options": "Tap one answer, or reply in your own words.",
+    "tap-free": "Reply in your own words.",
+    "question": "Question about your order: ",
+    "why": "Why we ask: "
+  },
+  "ar": {
+    "hold": "\nيتوقف جزء من عملنا على إجابتكم.",
+    "reminder": "تذكير لطيف: لا يزال هذا السؤال بانتظار ردكم.\n",
+    "tap-options": "اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم بكلماتكم.",
+    "tap-free": "اكتبوا ردكم بكلماتكم.",
+    "question": "سؤال عن طلبكم: ",
+    "why": "سبب السؤال: "
+  }
+}

@@ -1,7 +1,11 @@
 // The acts of the intake chat page (LEDGER 4lm), over the ports and
 // an agent: no cookie, no redirect, so a test can run them. The page's
 // action file adds the signed-in person and the answer in the address.
-import type { MarketingIntakeService } from "@payroll/contract";
+import type { ServiceRecords } from "@payroll/marketing-worker-service";
+import { startSearchFromChat } from "./search-start";
+import { startServiceOrder } from "./service-hooks";
+import { marketingChatKey, marketingChatRef,
+  type MarketingIntakeService } from "@payroll/contract";
 import {
   marketingIntakeChat, type MarketingIntakeAgent,
   type MarketingIntakeReader, type MarketingIntakeReviewer,
@@ -10,16 +14,21 @@ import {
 
 export type ChatPorts = Pick<MarketingPorts, "store" | "files" | "clock"
   | "site" | "publicFigures">;
+/** Each act names the client and, for a service's own chat, the
+ * service (LEDGER 4rw, 4rk): the website's chat when it is absent. */
+type Of = { client: string; service?: string };
 export type ChatAct =
-  | { kind: "start"; client: string; order: string; service?: string }
-  | { kind: "reply"; client: string; text: string }
-  | { kind: "upload"; client: string; text: string;
-    files: { name: string; bytes: Uint8Array }[] }
-  | { kind: "confirm"; client: string; text: string }
-  | { kind: "approve"; client: string }
-  | { kind: "reopen"; client: string; text: string }
-  | { kind: "hand-over"; client: string };
-export type ChatSaid = { ok: boolean; code?: string; message?: string };
+  | ({ kind: "start"; order: string } & Of)
+  | ({ kind: "reply"; text: string } & Of)
+  | ({ kind: "upload"; text: string;
+    files: { name: string; bytes: Uint8Array }[] } & Of)
+  | ({ kind: "confirm"; text: string } & Of)
+  | ({ kind: "approve" } & Of)
+  | ({ kind: "reopen"; text: string } & Of)
+  | ({ kind: "hand-over" } & Of);
+export type ChatSaid = { ok: boolean; code?: string; message?: string;
+  /** Which order machine the signed intake started (LEDGER 4rw). */
+  machine?: string; note?: string };
 
 /** The agent of a host that has none: every turn is refused loudly. */
 export const noChatAgent: MarketingIntakeAgent = async () => {
@@ -33,19 +42,22 @@ export const noChatReviewer: MarketingIntakeReviewer = async () => {
 
 /** Who holds a chat: the agent, the reviewer, the file reader. */
 export type ChatPeople = { agent: MarketingIntakeAgent;
-  reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader };
+  reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader;
+  /** The service's records: the search order is filed here. */
+  records?: ServiceRecords };
 
 async function run(chat: ReturnType<typeof marketingIntakeChat>,
   a: ChatAct) {
+  const ref = marketingChatRef(a.client, a.service);
   switch (a.kind) {
     case "start": return chat.start({ client: a.client, order: a.order,
       service: (a.service ?? "website") as MarketingIntakeService });
-    case "reply": return chat.reply(a.client, a.text);
-    case "upload": return chat.upload(a.client, a.files, a.text);
-    case "confirm": return chat.confirm(a.client, a.text);
-    case "approve": return chat.approve(a.client);
-    case "reopen": return chat.reopen(a.client, a.text);
-    default: return chat.handOver(a.client);
+    case "reply": return chat.reply(ref, a.text);
+    case "upload": return chat.upload(ref, a.files, a.text);
+    case "confirm": return chat.confirm(ref, a.text);
+    case "approve": return chat.approve(ref);
+    case "reopen": return chat.reopen(ref, a.text);
+    default: return chat.handOver(ref);
   }
 }
 
@@ -53,13 +65,35 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
 export async function chatAct(ports: ChatPorts, who: ChatPeople,
   a: ChatAct): Promise<ChatSaid> {
   const r = await run(marketingIntakeChat({ ports, ...who }), a);
-  return r.ok ? { ok: true }
-    : { ok: false, code: r.code, message: r.message };
+  if (!r.ok) return { ok: false, code: r.code, message: r.message };
+  if (a.kind !== "hand-over") return { ok: true };
+  const svc = a.service ?? "website";
+  const s = await startOf(ports, a.client, svc);
+  const o = svc === "search-optimisation" && who.records
+    ? await startSearchFromChat(ports, who.records, a.client) : null;
+  const machine = s?.machine ?? (o?.started ? "search-order" : undefined);
+  return machine ? { ok: true, machine } : { ok: true };
+}
+
+/** The signed intake starts its service's order machine (4rw). */
+async function startOf(ports: ChatPorts, client: string, service: string) {
+  const g = await ports.store.get(client, "intake-chat",
+    marketingChatKey(client, service));
+  if (!g.ok) return null;
+  const jobs = await ports.store.list(client, "job",
+    (j) => j.order === g.record.order);
+  const job = jobs.ok ? jobs.records[0]?.record.number : undefined;
+  const at = await ports.clock.now();
+  if (!job || !at.ok) return null;
+  return startServiceOrder({ ports, client, order: g.record.order, job,
+    service, at: at.instant, site: g.record.floor["site"]?.value ?? "" });
 }
 
 /** What the page shows of a client's chat: null when none is open. */
-export async function chatView(ports: ChatPorts, client: string) {
-  const r = await ports.store.get(client, "intake-chat", client);
+export async function chatView(ports: ChatPorts, client: string,
+  service?: string) {
+  const r = await ports.store.get(client, "intake-chat",
+    marketingChatKey(client, service ?? "website"));
   if (!r.ok) return null;
   const s = r.record;
   return { status: s.status, ready: s.ready, order: s.order,

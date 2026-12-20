@@ -1,0 +1,15 @@
+[
+  {
+    "id": "4rk",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "apps/web/tests/other-service.test.ts",
+      "apps/web/tests/change-guard.test.ts",
+      "apps/web/src/lib/change-rules.ts",
+      "lab/w-q-pay-first/planted-faults.txt",
+      "docs/verification/pay-first-run.txt"
+    ],
+    "fix": ""
+  }
+]

@@ -1,0 +1,23 @@
+/* Arabic text is never under 16 px (4sh-25). */
+html[lang=ar] .sm{font-size:16px;line-height:1.7}
+html[lang=ar] .pillsw button{font-size:16px;line-height:1.7}
+html[lang=ar] .avatar{font-size:16px;line-height:1.7}
+html[lang=ar] .dock a{font-size:16px;line-height:1.7}
+html[lang=ar] .lrow{font-size:16px;line-height:1.7}
+html[lang=ar] .livel{font-size:16px;line-height:1.7}
+html[lang=ar] .tlabels{font-size:16px;line-height:1.7}
+html[lang=ar] /* controls */
+.pillbtn{font-size:16px;line-height:1.7}
+html[lang=ar] .jump{font-size:16px;line-height:1.7}
+html[lang=ar] .inp{font-size:16px;line-height:1.7}
+html[lang=ar] .quietlink{font-size:16px;line-height:1.7}
+html[lang=ar] .msg p{font-size:16px;line-height:1.7}
+html[lang=ar] .chip{font-size:16px;line-height:1.7}
+html[lang=ar] .evt{font-size:16px;line-height:1.7}
+html[lang=ar] .rec{font-size:16px;line-height:1.7}
+html[lang=ar] .copt{font-size:16px;line-height:1.7}
+html[lang=ar] .inc li{font-size:16px;line-height:1.7}
+html[lang=ar] .srow{font-size:16px;line-height:1.7}
+html[lang=ar] .fd{font-size:16px;line-height:1.7}
+html[lang=ar] .dlbtn{font-size:16px;line-height:1.7}
+html[lang=ar] .hostbtn{font-size:16px;line-height:1.7}

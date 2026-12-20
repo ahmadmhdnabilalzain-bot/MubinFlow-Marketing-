@@ -7,10 +7,13 @@ import { accountOf, historyOf, jobsOf, notesOf } from "./data/mine-api";
 import { briefOf } from "./data/mine-brief";
 import { conceptsOf, moreConcepts, pickConcept } from
   "./data/mine-concepts";
+import { conceptChatOf, sayConcepts } from
+  "./data/mine-concept-chat";
 import { moneyOf } from "./data/mine-money";
 import { questionsOf } from "./data/mine-questions";
 import { setupOf } from "./data/mine-setup";
 import { runChat, viewChat } from "./chat";
+import { fileSupport } from "./data/support";
 import { notifyApiPorts } from "./notify-api";
 import { markThreadRead, threadOf, threadSay }
   from "./data/mine-thread";
@@ -41,11 +44,12 @@ export const apiPorts: ClientApiPorts = {
   }),
   figures: w(figuresOf), orders: w(orderRows),
   jobs: w(jobsOf), history: w(historyOf),
-  chat: async (_s, c) => viewChat(c),
-  say: async (_s, c, kind, text) => {
+  chat: async (_s, c, service) => viewChat(c, service),
+  say: async (_s, c, kind, text, service) => {
     try {
       return await runChat(kind === "approve"
-        ? { kind, client: c } : { kind, client: c, text });
+        ? { kind, client: c, ...(service ? { service } : {}) }
+        : { kind, client: c, text, ...(service ? { service } : {}) });
     } catch {
       return { ok: false, code: "unavailable",
         message: "the agency's chat is not available just now" };
@@ -55,6 +59,9 @@ export const apiPorts: ClientApiPorts = {
   markThreadRead: w(markThreadRead),
   notes: w(notesOf), concepts: w(conceptsOf), pickConcept: w(pickConcept),
   moreConcepts: w(moreConcepts),
+  conceptChat: w(conceptChatOf), sayConcepts: w(sayConcepts),
   brief: w(briefOf),
+  fileSupport: w((s, c, e: Parameters<ClientApiPorts["fileSupport"]>[2]) =>
+    fileSupport(s, c, e)),
   ...notifyApiPorts(),
 };

@@ -26,12 +26,17 @@ export const NOTES = {
       "Your order is now closed: we have not heard from you for 30 days "
       + "since you paid. As the terms say, there is no refund. To go "
       + "ahead, please place a new order.") } as Note,
-  issue: { en: "You have used both rounds of changes and we have not "
-    + "received your approval. What exactly is the issue? Please reply "
-    + "and tell us. A senior member of our team will read your answer.",
-  ar:
-    arIn("k004",
-      "You have used both rounds of changes and we have not received "
+  issue: (link?: string): Note => ({
+    en: "You have used both rounds of changes and we have not received "
       + "your approval. What exactly is the issue? Please reply and tell "
-      + "us. A senior member of our team will read your answer.") } as Note,
+      + "us. A senior member of our team will read your answer."
+      + (link ? ` You can also write to us here: ${link}` : ""),
+    ar:
+      arIn("k004",
+        "You have used both rounds of changes and we have not received "
+      + "your approval. What exactly is the issue? Please reply and tell "
+      + "us. A senior member of our team will read your answer."
+      + (link ? ` You can also write to us here: ${link}` : ""),
+        { s0: link ? arIn("k901", ` You can also write to us here: ${link}`,
+          { s0: link }) : "" }) }),
 };

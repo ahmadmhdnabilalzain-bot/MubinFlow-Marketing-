@@ -1,0 +1,15 @@
+[
+  {
+    "id": "4ru",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/signup/tests/no-vat.test.ts",
+      "apps/web/tests/no-vat.test.ts",
+      "apps/web/tests/priced-no-vat.test.tsx",
+      "lab/w-q-pay-first/planted-faults.txt",
+      "docs/verification/pay-first-run.txt"
+    ],
+    "fix": ""
+  }
+]

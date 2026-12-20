@@ -10,10 +10,17 @@
     "k008": "Office",
     "k009": "Level 14, Tower B, Al Maryah Island, Abu Dhabi",
     "k010": "Sunday to Thursday, 8:30 to 17:30",
-    "k011": "Contact",
-    "k012": "Tell us what you are about to sign.",
-    "k013": "Write to the desk",
-    "k014": "Or call"
+    "k011": "This is a demonstration site of a fictional firm. ",
+    "k012": "No content on it is legal advice.",
+    "k013": "Contact",
+    "k014": "Tell us what you are about to sign.",
+    "k015": [
+      "A partner reads every first message and replies within one ",
+      "working day, "
+    ],
+    "k016": "with the questions we will ask next.",
+    "k017": "Write to the desk",
+    "k018": "Or call"
   },
   "ar": {
     "k001": "هاربر واين للمحاماة",
@@ -26,9 +33,13 @@
     "k008": "المكتب",
     "k009": "الطابق 14، البرج ب، جزيرة الماريه، أبوظبي",
     "k010": "من الأحد إلى الخميس، 8:30 إلى 17:30",
-    "k011": "تواصل معنا",
-    "k012": "أخبرنا بما أنت على وشك توقيعه.",
-    "k013": "اكتب إلى المكتب",
-    "k014": "أو اتصل"
+    "k011": "هذا موقع تجريبي لمكتب افتراضي. ",
+    "k012": "لا يُعدّ أي محتوى فيه استشارة قانونية.",
+    "k013": "تواصل معنا",
+    "k014": "أخبرنا بما أنت على وشك توقيعه.",
+    "k015": "يقرأ أحد الشركاء كل رسالة أولى ويرد خلال يوم عمل واحد، ",
+    "k016": "مع الأسئلة التي سنطرحها بعد ذلك.",
+    "k017": "اكتب إلى المكتب",
+    "k018": "أو اتصل"
   }
 }

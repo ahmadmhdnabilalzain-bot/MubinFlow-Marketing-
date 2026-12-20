@@ -460,7 +460,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 
 - Mastery: catalogue, cart and checkout for a website, with local payment, tax
   and delivery.
-- Proof task: a five-product shop taking a test payment through Telr or Stripe
+- Proof task: a five-product shop taking a test payment through Stripe
   and sending an order email.
 - Measured by: a test order end to end; the sheet's detail.
 - Pass line: 1 test order completes; totals, tax and delivery match hand
@@ -468,7 +468,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - State: partly built
 - Taught in: frameworks/gulf-commerce.md, playbooks/shopify-store-setup.md,
   playbooks/woocommerce-setup.md
-- Backed by: packages/pay-telr/package.json, packages/pay-stripe/package.json,
+- Backed by: packages/pay-stripe/package.json,
   skills/web-developer/frameworks/gulf-commerce.md,
   skills/web-developer/playbooks/shopify-store-setup.md,
   packages/connect-shopify/src/cart.ts

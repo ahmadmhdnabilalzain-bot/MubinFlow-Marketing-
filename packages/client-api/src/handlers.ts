@@ -3,9 +3,11 @@
 // the web pages call the same ones (LEDGER 4qu).
 import type { z } from "zod";
 import {
-  Accounts, AnswerBody, Brief, Concepts, Done, Home, Marked, Me, MessageBody,
+  Accounts, AnswerBody, Brief, ConceptChat, ConceptSaid, Concepts,
+  Done, Home, Marked, Me, MessageBody,
   Messages, MoreBody, Notes, Notifications, OrderDetail, Orders, PickBody,
-  PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports,
+  PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports, SupportBody,
+  SupportFiled, SupportForm, SupportTopic,
 } from "./schemas";
 import type { ApiSeat, ClientApiPorts, HistoryRow, Res } from "./ports";
 
@@ -18,7 +20,8 @@ const STATUS: Record<string, number> = { "wrong-role": 403,
   "not-permitted": 403, "not-found": 404, "no-job": 404,
   "bad-input": 400, "already-picked": 409, "locked": 409,
   "not-shown": 400, "unpaid": 409,
-  "already-asked": 409, "nothing-to-refuse": 409 };
+  "already-asked": 409, "nothing-to-refuse": 409,
+  "no-concepts": 409, "unavailable": 503 };
 const refuse = (r: { code: string; message: string }): Out =>
   fail(STATUS[r.code] ?? 403, r.code, r.message);
 
@@ -32,7 +35,10 @@ export function clientOf(seat: ApiSeat | null): string | Out {
   return seat.client;
 }
 
-export type In = { id?: string; body?: unknown; span?: string };
+/** `service`: the intake service of a service's own chat (LEDGER
+ * 4rw, 4rk); absent, the website's. */
+export type In = { id?: string; body?: unknown; span?: string;
+  service?: string };
 export type RunFor = (p: ClientApiPorts, seat: ApiSeat | null,
   input: In) => Promise<Out>;
 type H = RunFor;
@@ -161,9 +167,10 @@ export const accounts: H = (p, seat) => asClient(p, seat,
       lapsesOn: a.lapsesOn ?? null })), links: r.value.links });
   });
 
-export const messages: H = (p, seat) => asClient(p, seat,
+export const messages: H = (p, seat, input) => asClient(p, seat,
   async (s, c) => {
-    const [t, chat] = await Promise.all([p.thread(s, c), p.chat(s, c)]);
+    const [t, chat] = await Promise.all([p.thread(s, c, input.service),
+      p.chat(s, c, input.service)]);
     if (!t.ok) return refuse(t);
     const { entries, unread, reply } = t.value;
     return give(Messages, { entries, unread, reply, chat: chat && {
@@ -176,7 +183,7 @@ export const say = (kind: "reply" | "confirm"): H =>
   (p, seat, input) => asClient(p, seat, async (s, c) => {
     const b = MessageBody.safeParse(input.body);
     if (!b.success) return fail(400, "bad-input", "say something");
-    const r = await p.say(s, c, kind, b.data.text);
+    const r = await p.say(s, c, kind, b.data.text, input.service);
     return r.ok ? give(Done, { ok: true }) : fail(409,
       r.code ?? "refused", r.message ?? "that was not accepted");
   });
@@ -187,14 +194,14 @@ export const reply: H = (p, seat, input) => asClient(p, seat,
   async (s, c) => {
     const b = ReplyBody.safeParse(input.body);
     if (!b.success) return fail(400, "bad-input", "say something");
-    const t = await p.thread(s, c);
+    const t = await p.thread(s, c, input.service);
     if (!t.ok) return refuse(t);
     const to = b.data.chat ? { chat: b.data.chat, job: b.data.job }
       : t.value.reply && { chat: t.value.reply.chat,
         job: t.value.reply.job ?? undefined };
     if (!to) return fail(409, "not-open",
       "no chat takes a reply just now");
-    const r = await p.reply(s, c, to, b.data.text);
+    const r = await p.reply(s, c, to, b.data.text, input.service);
     return r.ok ? give(Done, { ok: true }) : fail(409, r.code,
       r.message);
   });
@@ -268,14 +275,15 @@ export const pickConcept: H = (p, seat, input) => asClient(p, seat,
   });
 
 /** The confirmed brief read back, and the one click to approve it. */
-export const brief: H = (p, seat) => asClient(p, seat, async (s, c) => {
-  const r = await p.brief(s, c);
+export const brief: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+  const r = await p.brief(s, c, input.service);
   return r.ok ? give(Brief, r.value) : refuse(r);
 });
 
-export const approveBrief: H = (p, seat) => asClient(p, seat,
+export const approveBrief: H = (p, seat, input) => asClient(p, seat,
   async (s, c) => {
-    const r = await p.say(s, c, "approve", "");
+    const r = await p.say(s, c, "approve", "", input.service);
     return r.ok ? give(Done, { ok: true }) : fail(409,
       r.code ?? "refused", r.message ?? "that was not accepted");
   });
@@ -288,4 +296,51 @@ export const moreConcepts: H = (p, seat, input) => asClient(p, seat,
     const r = await p.moreConcepts(s, c, String(input.id ?? ""),
       b.data.why ?? "");
     return r.ok ? give(Done, { ok: true }) : refuse(r);
+  });
+
+/** The support form, prefilled with the client's e-mail and orders. */
+export const supportForm: H = (p, seat) => asClient(p, seat,
+  async (s, c) => {
+    const [a, o] = await Promise.all([p.account(s, c), p.orders(s, c)]);
+    if (!a.ok) return refuse(a);
+    return give(SupportForm, { email: a.value?.email ?? "",
+      topics: SupportTopic.options,
+      orders: o.ok ? o.value.map((x) => x.id) : [] });
+  });
+
+/** A complaint or related matter, filed for the seat's own client; the
+ * e-mail is the client's own, never taken from the request. */
+export const supportFile: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const b = SupportBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "the form is wrong");
+    const [a, o] = await Promise.all([p.account(s, c), p.orders(s, c)]);
+    if (!a.ok) return refuse(a);
+    const order = b.data.order || undefined;
+    if (order && !(o.ok && o.value.some((x) => x.id === order))) {
+      return fail(400, "bad-input", "that order is not yours");
+    }
+    const r = await p.fileSupport(s, c, { topic: b.data.topic,
+      email: a.value?.email ?? "", order, message: b.data.message,
+      lang: b.data.lang ?? "en" });
+    return r.ok ? give(SupportFiled, { ok: true, ref: r.value.ref })
+      : refuse(r);
+  });
+
+/** The concept chat so far. */
+export const conceptChat: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const r = await p.conceptChat(s, c, String(input.id ?? ""));
+    return r.ok ? give(ConceptChat, r.value) : refuse(r);
+  });
+
+/** One word to the account manager about the concepts. */
+export const sayConcepts: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const b = MessageBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "say something");
+    const r = await p.sayConcepts(s, c, String(input.id ?? ""),
+      b.data.text);
+    return r.ok ? give(ConceptSaid, { say: r.value.say,
+      adjusted: r.value.adjustment !== undefined }) : refuse(r);
   });

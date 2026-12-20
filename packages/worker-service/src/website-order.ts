@@ -11,7 +11,7 @@ import { dateAfter, queueClientMessage } from "./client-messages";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import {
-  daysFor, isClientStep, PAID_STEPS, stretch,
+  daysFor, isClientStep, isHeldStep, PAID_STEPS, stretch,
 } from "./order-steps";
 import * as say from "./order-texts";
 import type { JobResult, OrderState } from "./types";
@@ -75,6 +75,13 @@ async function one(e: JobEnv, row: JobRow, client: string, order: string,
         done: true });
       return;
     }
+    if (isHeldStep(st.step)) {
+      await e.records.put("website-order", rk, { step: st.step,
+        since: rec?.step === st.step ? rec.since : at });
+      out.push({ job: `website-order:${order}`, slot: st.step,
+        state: "held" });
+      return;
+    }
     if (rec === undefined || rec.step !== st.step) {
       await announce(e, client, order, st, at);
       rec = { step: st.step, since: at };
@@ -107,6 +114,18 @@ export async function orderJobs(e: JobEnv, row: JobRow, client: string,
   if (!p) return [];
   const out: JobRan[] = [];
   for (const order of await p.orders(client)) {
+    await one(e, row, client, order, at, zone, out);
+  }
+  return out;
+}
+
+/** LEDGER 4rp: one order, taken forward as far as it goes right now.
+ * A verified payment calls this at once, so the concept run does not
+ * wait for the next tick or for a person. */
+export async function orderNow(e: JobEnv, row: JobRow, client: string,
+  order: string, at: string, zone: string): Promise<JobRan[]> {
+  const out: JobRan[] = [];
+  if (e.ports.websiteOrders) {
     await one(e, row, client, order, at, zone, out);
   }
   return out;

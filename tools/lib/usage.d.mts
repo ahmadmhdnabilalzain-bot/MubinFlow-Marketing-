@@ -4,6 +4,8 @@ export type UsageCaller = {
   job?: string | undefined; step?: string | undefined;
   role?: string | undefined; root?: string | undefined;
   dir?: string | undefined; order?: string | undefined;
+  /** The call makes the brief, so it may go without one (4su). */
+  preBrief?: boolean | undefined;
 };
 export type UsageLine = {
   at: string; job: string; order: string | null; kind: string;
@@ -41,4 +43,13 @@ export function gatedHttp(r: {
  * call worked or not. `run` returns the cost it reports. */
 export function gatedCommand<T extends { costUsd: number; units?: object;
   requestId?: string }>(spec: { provider: string; model: string;
-  estimateUsd: number }, run: () => Promise<T>): Promise<T>;
+  estimateUsd: number }, run: (knowledge: DoorKnowledge) =>
+  Promise<T>): Promise<T>;
+
+/** What the knowledge door hands a call (LEDGER 4sk): the text to put
+ * into its system prompt, and the record of what it carries. */
+export type DoorKnowledge = { agent: string; text: string;
+  prefix: string; tail: string;
+  packs: { id: string; sha256: string }[];
+  rules: { version: string; modules: { id: string; sha256: string }[] } };
+export function proxyProblem(provider: string, env?: Record<string, string | undefined>, f?: unknown): string | null;

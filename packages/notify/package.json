@@ -1,0 +1,26 @@
+{
+  "name": "@payroll/marketing-notify",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./words": "./src/words.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@payroll/contract": "workspace:*",
+    "@payroll/engine": "workspace:*",
+    "@payroll/marketing": "workspace:*",
+    "@payroll/marketing-host-pg": "workspace:*",
+    "web-push": "3.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@types/node": "22.20.7",
+    "@types/web-push": "3.6.4"
+  }
+}

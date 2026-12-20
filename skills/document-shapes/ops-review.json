@@ -486,7 +486,7 @@
           "status-report",
           "task-log",
           "work-request",
-          "change-order",
+          "request-routing",
           "brand-guidelines",
           "creative-direction",
           "creative-brief",
@@ -1054,13 +1054,13 @@
               {
                 "type": "object",
                 "properties": {
-                  "changeOrder": {
+                  "requestRouting": {
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 40
                   }
                 },
-                "required": ["changeOrder"],
+                "required": ["requestRouting"],
                 "additionalProperties": false
               },
               {

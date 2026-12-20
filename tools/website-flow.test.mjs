@@ -19,7 +19,9 @@ import {
 
 // The gates of LEDGER 4kh, 4jz, 4kc hold in these orders and records, so
 // each test shows the rule it is about (the gates have their own tests).
-const GATED = { sector: 'food-drink', orderVersion: 1,
+// LEDGER 4re: concept steps are asked on a paid order
+const GATED = { sector: 'food-drink', orderVersion: 1, orderId: 'o-1',
+  payments: [{ order: 'o-1', paid: true }],
   businessRead: { file: 'b.md', version: 1,
   writtenBy: 'strategist', signedBy: 'creative-director' } };
 const refusals = (order, rec, ...rest) => flowRefusals({ ...GATED, ...order },
@@ -128,8 +130,8 @@ test('the record defines the point and the loop', () => {
     assert.ok(record.point[f], `point ${f}`);
   }
   assert.equal(record.loop.returnsBeforeSigner, 2);
-  assert.deepEqual(record.loop.escalation,
-    ['signer', 'signer-lead', 'owner']);
+  assert.match(record.loop.escalation, /4rd: the matrix seat/);
+  assert.doesNotMatch(record.loop.escalation, /owner/);
 });
 
 test('a step with an open blocking point cannot be done', () => {
@@ -149,12 +151,14 @@ test('a note never blocks; a closed point needs answer and reviewer', () => {
     closedHow: 'fixed' })])), []);
 });
 
-test('after two returns the signer, then the lead, then the owner', () => {
-  assert.equal(decider(1), null);
-  assert.equal(decider(2), 'signer');
-  assert.equal(decider(3), 'signer-lead');
-  assert.equal(decider(4), 'owner');
-});
+test('4rd: after two returns the seat above decides, never a person',
+  () => {
+    assert.equal(decider('website-copy', 0), 'creative-director');
+    assert.equal(decider('website-copy', 1), 'creative-director');
+    assert.equal(decider('website-copy', 2), 'managing-director');
+    assert.equal(decider('website-copy', 9), 'managing-director');
+    assert.equal(decider('budget-allocation', 2), 'managing-director');
+  });
 
 test('a record without the order file version cannot be done', () => {
   const ok = [point({ status: 'closed', answer: 'Fixed',
@@ -234,10 +238,15 @@ test('no approval by anyone but the creative director', () => {
     assert.equal(approvalProblems({ ...DONE, artifact: id,
       decidedBy: 'owner' }).length, 1);
     assert.equal(approvalProblems({ ...DONE, artifact: id,
-      role: 'client' }).length, 2);
+      role: 'client' }).length, 1);
   }
   assert.deepEqual(approvalProblems({ artifact: 'website-copy',
-    role: 'client', kind: 'sign-off' }), []);
+    role: 'client', kind: 'sign-off', typed: 'yes' }), []);
+  assert.equal(approvalProblems({ artifact: 'website-copy',
+    role: 'client', kind: 'sign-off' }).length, 1);
+  assert.deepEqual(approvalProblems({ artifact: 'website-copy',
+    role: 'managing-director', kind: 'sign-off', decidedBy:
+    'managing-director' }), []);
 });
 
 test('fewer than five concepts, or shared ones, are refused', () => {
@@ -268,7 +277,9 @@ test('the flow tool refuses a step out of sequence', () => {
   const sign = { ...DONE, artifact: 'website-concept-pictures' };
   const doc = { body: { concepts: concepts(5), ...body() } };
   evidenceFile(fs.mkdtempSync(path.join(os.tmpdir(), 'wf-')), ['concept']);
-  const ok = { signed: FULL, floor: [passRow('pictures', 'c0')],
+  const ok = { signed: FULL, approvals: [{ kind: 'approval', artifact:
+    'website-concept-pictures', seat: 'creative-director' }],
+    floor: [passRow('pictures', 'c0')],
     visualFloor: [passVisualRow('concept', 'c0')] };
   assert.deepEqual(refusals(ok, sign, doc, ['website-concept'],
     'generation-specialist'), []);

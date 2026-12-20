@@ -10,6 +10,7 @@ import { loadServer } from "./load";
 import type { HostKit } from "./kit";
 import { guardChange } from "./change-guard";
 import type { Seat } from "./seat";
+import { withUsage } from "../../../../tools/lib/usage.mjs";
 
 const byClient = (s: Seat) => ({ kind: "client" as const,
   id: s.signer.userId });
@@ -43,5 +44,7 @@ export async function adjustSay(k: HostKit, seat: Seat, client: string,
   if (g) return g;
   const chat = marketingAdjustChat({ ports: k.ports,
     agent: await agentOf() });
-  return chat.reply(client, job, text(f, "words"), byClient(seat));
+  // the call names its job, step and role: the door (4sk) needs them
+  return withUsage({ job, step: "adjust-chat", role: "account-manager" },
+    () => chat.reply(client, job, text(f, "words"), byClient(seat)));
 }

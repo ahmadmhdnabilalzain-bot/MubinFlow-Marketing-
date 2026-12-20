@@ -17,7 +17,7 @@ export const SERVICE_CHATS: readonly ServiceChat[] = marketingGatePairs(
 
 /** One service's entry, or null when the module has no such service. */
 export const serviceChat = (id: string): ServiceChat | null =>
-  SERVICE_CHATS.find((s) => s.id === id) ?? null;
+  SERVICE_CHATS.find((s) => s.id === id || s.intake === id) ?? null;
 
 /** The route of a service's own chat, or null (none, or later). */
 export const chatRouteOf = (id: string): string | null =>

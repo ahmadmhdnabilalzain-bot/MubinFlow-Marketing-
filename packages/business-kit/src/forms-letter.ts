@@ -8,6 +8,10 @@ import { COL, footer, header } from "./forms-head";
 import { lab, labH } from "./forms-lab";
 import type { FormData, FormLang } from "./forms-types";
 import type { View } from "./gate";
+import { marketingArabicIn } from "@payroll/contract/arabic-in";
+import arGroup from
+  "../../../org/client-arabic/groups/business-kit-forms-letter.json";
+const arIn = marketingArabicIn("business-kit-forms-letter", arGroup);
 
 type Letter = Extract<FormData, { kind: "letterhead" }>;
 type Cert = Extract<FormData, { kind: "certificate" }>;
@@ -67,7 +71,8 @@ export function certificatePage(d: Doc, id: Identity, f: Cert,
   if (lang === "both") {
     mid("Certificate", 78, 12, { head: true, size: 30,
       colour: d.t.primary });
-    mid("شهادة", 92, 10, { head: true, size: 24, colour: d.t.primary });
+    mid(arIn("k001", "Certificate"), 92, 10, { head: true, size: 24,
+      colour: d.t.primary });
   } else {
     lab(d, lang, "certificate", M, 82, COL,
       { ...c, head: true, size: 30, colour: d.t.primary });

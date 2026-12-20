@@ -36,22 +36,25 @@ export const FOOTER = {
   notice: {
     en: join("This is a demonstration site for an invented firm. ",
       "Nothing here is legal advice."),
-    ar: join("هذا موقع تجريبي لمكتب افتراضي. ",
-      "لا يُعدّ أي محتوى فيه استشارة قانونية."),
+    ar: join(arIn("k011", "This is a demonstration site of a fictional firm. "),
+      arIn("k012", "No content on it is legal advice.")),
   } as T,
 };
 
 export const CONTACT = {
-  eyebrow: { en: "Contact", ar: arIn("k011", "Contact") } as T,
+  eyebrow: { en: "Contact", ar: arIn("k013", "Contact") } as T,
   title: { en: "Tell us what you are about to sign.",
-    ar: arIn("k012", "Tell us what you are about to sign.") } as T,
+    ar: arIn("k014", "Tell us what you are about to sign.") } as T,
   text: {
     en: join("A partner reads every first message and replies within ",
       "one working day, with the questions we would ask next."),
-    ar: join("يقرأ أحد الشركاء كل رسالة أولى ويرد خلال يوم عمل واحد، ",
-      "مع الأسئلة التي سنطرحها بعد ذلك."),
+    ar: join(
+      arIn("k015",
+        "A partner reads every first message and replies within one "
+        + "working day, "),
+      arIn("k016", "with the questions we will ask next.")),
   } as T,
   action: { en: "Write to the desk", ar:
-    arIn("k013", "Write to the desk") } as T,
-  phone: { en: "Or call", ar: arIn("k014", "Or call") } as T,
+    arIn("k017", "Write to the desk") } as T,
+  phone: { en: "Or call", ar: arIn("k018", "Or call") } as T,
 };

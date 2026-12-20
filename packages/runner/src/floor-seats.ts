@@ -12,6 +12,7 @@ import {
   marketingFloorSeatsRefusal, marketingTestClock,
 } from "@payroll/marketing/marketing";
 import { marketingClaudeCouncilMember } from "./council-member";
+import { knowledgeSystem } from "./door-session";
 
 export type MarketingFloorSeatsConfig = { root: string;
   /** What one call of the writer may spend, USD. */
@@ -33,8 +34,10 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
     const r = await withUsage({ job: c.job, step: c.step, role: c.role },
       () => gatedCommand({ provider: inner.vendor, model: inner.model,
         estimateUsd: a.maxCostUsd ?? c.estimateOf?.(a)
-          ?? c.estimateUsd }, async () => {
-        const answer = await inner.ask(a);
+          ?? c.estimateUsd }, async (k) => {
+        // the door's knowledge and rules go into the seat's system
+        const answer = await inner.ask({ ...a,
+          system: knowledgeSystem(a.system, k) });
         return { costUsd: answer.costUsd, units: {},
           requestId: randomUUID(), answer };
       }));

@@ -95,6 +95,7 @@ function storeSection() {
     'Run: `node tools/arabic-gate.mjs run data:<name>`; the group is',
     '`data-<name>` in gated.json. The Arabic stays in the file.', '');
   const files = [['data-service-chats', 'org/service-chats.json'],
+    ['data-social-client-lines', 'org/social-client-lines.json'],
     ...fs.readdirSync(path.join(ROOT, 'org/intake')).sort().map((n) => [
       `data-intake-${n.replace(/\.json$/, '')}`, `org/intake/${n}`])];
   for (const [g, f] of files) {

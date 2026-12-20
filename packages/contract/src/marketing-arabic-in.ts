@@ -19,16 +19,17 @@ export const MARKETING_CLIENT_ARABIC_GATED: readonly string[] =
  * need real Arabic in them. Only a test run asks for that, through
  * the vitest config of the package; no served build sets the switch,
  * and a gate test fails if a file outside tests does. */
-const env = (globalThis as { process?: { env?: Record<string,
-  string | undefined> } }).process?.env;
-const TEST_SHOW = env?.["MARKETING_ARABIC_TEST_SHOW"] === "1"
-  // a demo bundle built by such a test says so with this global
-  || (globalThis as { __MARKETING_ARABIC_SHOW__?: boolean })
-    .__MARKETING_ARABIC_SHOW__ === true;
+const testShow = (): boolean => {
+  const g = globalThis as { process?: { env?: Record<string,
+    string | undefined> }; __MARKETING_ARABIC_SHOW__?: boolean };
+  return g.process?.env?.["MARKETING_ARABIC_TEST_SHOW"] === "1"
+    // a demo bundle built by such a test says so with this global
+    || g.__MARKETING_ARABIC_SHOW__ === true;
+};
 
 /** Whether the group's Arabic is shown (it has a passing record). */
 export const marketingClientArabicShown = (group: string): boolean =>
-  MARKETING_CLIENT_ARABIC_GATED.includes(group) || TEST_SHOW;
+  MARKETING_CLIENT_ARABIC_GATED.includes(group) || testShow();
 
 const filled = (raw: string | readonly string[] | undefined,
   v: MarketingArabicVars): string => (typeof raw === "string" ? raw

@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { arabicIn } from './client-arabic.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -82,7 +83,8 @@ function copyOf(ctx, r, id, x, y, arabic) {
   ctx.rotate(angle);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const line1 = arabic ? 'مبين فلو · معاينة' : 'MubinFlow · Concept preview';
+  const en1 = 'MubinFlow · Concept preview';
+  const line1 = arabic ? arabicIn('tools-watermark')('line', en1) : en1;
   ctx.font = `bold ${size}px ${arabic ? 'MarkArabic' : 'MarkLatin'}`;
   if (arabic) ctx.direction = 'rtl';
   const w = Math.max(ctx.measureText(line1).width, size * 9);

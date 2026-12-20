@@ -44,7 +44,7 @@ test('4me: the places moved into the gated store hold no Arabic', () => {
     'packages/marketing/src/marketing/services/zip-delivery-text.ts',
     'packages/marketing/src/marketing/services/client-followup.ts',
     'packages/marketing/src/marketing/services/job-delivery.ts',
-    'packages/marketing/src/marketing/services/job-change-order.ts',
+    'packages/marketing/src/marketing/services/job-request-routing.ts',
     'packages/marketing/src/marketing/services/council-preflight.ts',
     'packages/site-deploy/src/live-auto.ts',
     'packages/site-deploy/src/request.ts',
@@ -85,6 +85,11 @@ test('4me: every data file with Arabic is read through the gate', () => {
   const chats = fs.readFileSync(path.join(ROOT,
     'apps/web/src/lib/service-chats.ts'), 'utf8');
   assert.match(chats, /marketingGatePairs\(\s*"data-service-chats"/);
+  for (const f of ['packages/worker-service/src/social-order-lines.ts',
+    'apps/web/src/server/content-zip.ts']) {
+    assert.match(fs.readFileSync(path.join(ROOT, f), 'utf8'),
+      /marketingGatePairs\(\s*"data-social-client-lines"/, f);
+  }
   // a loader that skips the gate would show the file's Arabic
   const skipped = sets.replace(/marketingGatePairs/g, 'identity');
   assert.doesNotMatch(skipped, /marketingGatePairs\(`data-intake-/);
@@ -94,7 +99,8 @@ test('4me: the test-only switch that shows Arabic is set nowhere served',
   () => {
     const ok = new RegExp('(vitest\\.config\\.ts'
       + '|scripts/build(-demo|-gallery)?\\.ts'
-      + '|/tests?/|\\.test\\.|marketing-arabic-in\\.ts|arabic-bypass)');
+      + '|/tests?/|\\.test\\.|marketing-arabic-in\\.ts|arabic-bypass'
+      + '|client-arabic\\.mjs)');
     const hits = [];
     const walk = (rel) => {
       for (const e of fs.readdirSync(path.join(ROOT, rel),

@@ -1,11 +1,10 @@
 // Live run of LEDGER 4nq and 4nr (2026-12-17). The real billing service
 // on the real memory host runs a UGC request through every state; the
-// real Stripe and Telr adapters make their requests against a recorded
+// real Stripe adapter makes its requests against a recorded
 // seam (no real money moves, no network). Run:
 //   node --import tsx lab/w-pay-hold-monthly/live.ts
 import { marketingBilling } from "../../packages/marketing/src/marketing";
 import { stripePay } from "../../packages/pay-stripe/src";
-import { telrPay } from "../../packages/pay-telr/src";
 import {
   rig, uid,
 } from "../../packages/marketing/tests/marketing/services/kit";
@@ -79,21 +78,4 @@ await stripe.hold!.release({ ref: "pi_3LiveHold1", amount: 30_000,
 for (const s of seen) say(s.url, (s.body ?? "").split("&")
   .filter((x) => /capture|amount_to|hold/.test(x)).join(" "));
 
-console.log("\n--- Telr, recorded seam");
-const sent: { url: string; body: string }[] = [];
-const telr = telrPay({ store: async () => "12345",
-  authKey: async () => "k", webhookSecret: async () => "s",
-  http: async (q) => { sent.push({ url: q.url, body: q.body });
-    return q.url.endsWith("order.json") ? { status: 200, body:
-      JSON.stringify({ order: { ref: "REF1234567", url: "https://secure."
-        + "telr.com/gateway/process.html?o=REF1234567" } }) }
-      : { status: 200, body: "<remote><auth><status>A</status></auth>"
-        + "</remote>" }; } });
-await telr.hold!.createHold(page);
-await telr.hold!.capture({ ref: "040035754099", amount: 30_000,
-  idempotencyKey: "c" });
-await telr.hold!.release({ ref: "040035754099", amount: 30_000,
-  idempotencyKey: "r" });
-for (const s of sent) say(s.url, s.body.replace(/<key>.*<\/key>/, "<key/>")
-  .replace(/"authkey":"[^"]*"/, "\"authkey\":\"-\"").slice(0, 190));
 void marketingBilling;

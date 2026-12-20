@@ -122,3 +122,142 @@ ORDER PICK: {"pick":"idea-4","order":["idea-4","idea-1","idea-2","idea-3","idea-
 ORDER SHOWN: {"client":"kestrel-bakery","step":"website-concept-pictures","shown":["idea-4","idea-1","idea-2","idea-3","idea-5"],"picked":"idea-4","at":"2026-12-20T05:18:37.412Z"}
 apps/web tsc: none of the three errors (u5-lock-run TS7016 x2, TS2345); 1 other error left (src/app/manifest.ts, not this unit)
 unit tests 55/55 (service-chats, change-guard, concepts, job-delivery, job-change); tools pick-lock and option-keep 17/17
+
+W-C4 CONCEPT CHAT AND ADJUSTMENT BRIDGE, 2026-12-20 (LEDGER 4rq, 4rn, 4rk, 4rf)
+Live run through the real account-manager agent (Sonnet, metered, hard stop USD 1) on a fictional UAE coffee roaster; the page's own function sayConcepts; the order file through the flow's own amend; script apps/web/scripts/u5-chat-run.ts
+ORDER kestrel-bakery-2026-12-20-45d job C-0012-J001: five concepts of a fictional coffee roaster in Al Quoz, paid; cap USD 1
+
+CLIENT: None of these feels right to me. Can you do another set?
+AGENT: Thank you for telling me plainly. It helps, because it means something about these still isn't speaking to you, and I'd like to find out what. When you looked at them, what did you feel? Was it the look, the story, or the way the page moves? And was there a moment in any of the five, even a small one, that felt a little like you?
+
+CLIENT: I like the roasting drum one, Roasted in Al Quoz, but it feels like a factory. Our customers come for the people and the smell of fresh beans, in the morning.
+AGENT: Thank you, that helps a lot. The drum is the right heart for you. What's wrong is that it feels like machinery, when your customers come for the people and the smell of fresh beans in the morning. Here is what I'd suggest for "Roasted in Al Quoz". The drum stays as the glowing centre of the page. It would be seen through the people who work around it, in warm early-morning light, with the fresh beans as the main thing you see. The page would feel like a morning at your counter, not a production line. The exact change I'd file is: "Keep the roasting drum as the light source of the page, but make it warm and human. Show the people who roast and serve, in soft early-morning light, with fresh beans and the feeling of their aroma at the centre, so it feels like a morning at the café, not a factory." Is that the right way to make it yours? If so, shall I go ahead with it?
+
+CLIENT: Yes, please go ahead with that.
+AGENT: Thank you, I'm glad that feels right. I'm taking "Roasted in Al Quoz" forward with this change: keep the roasting drum as the light source of the page, but make it warm and human. It will show the people who roast and serve, in soft early-morning light, with fresh beans and the feeling of their aroma at the centre, so it feels like a morning at the café, not a factory. The team will work it into the concept. When it's ready, you'll see it and can tell me whether it now feels like your café.
+[FILED concept-adjust #1]
+
+FILED ADJUSTMENTS: [["drum-glow","Keep the roasting drum as the light source of the page, but make it warm and human. Show the people who roast and serve, in soft early-morning light, with fresh beans and the feeling of their aroma at the centre, so it feels like a morning at the café, not a factory."]]
+AMENDED /tmp/u5c-qrTDAv/order.json: amendment 1, 1 change(s)
+BRIDGE: [{"n":1,"status":"taken"}]
+ORDER AMENDMENT: [{"date":"2026-12-20","by":"client","said":"Yes, please go ahead with that.","changes":[{"kind":"concept-adjust","action":"change","name":"drum-glow","to":"Keep the roasting drum as the light source of the page, but make it warm and human. Show the people who roast and serve, in soft early-morning light, with fresh beans and the feeling of their aroma at the centre, so it feels like a morning at the café, not a factory."}]}]
+adjusted ids ["drum-glow"]; revision rounds used 0
+
+-- the client picks a concept, and the five minutes pass --
+PICK: {"ok":true,"value":true}
+LOCKED: the chat now offers the picked concept alone
+
+CLIENT: Actually the map one, can it show our second branch too?
+AGENT: Thank you, that's a lovely thing to want. Since your direction is "Find us in Al Quoz", the map you walk stop by stop, every change now goes into that one concept. I'd also like to carry what you loved about the drum into it: the people and the smell of fresh beans in the morning. The map can feel like a walk to your counter, not a plan of a site. Here is the change I'd suggest, in these words: "Keep the page as a map you walk, stop by stop, and add our second branch as another stop on the same walk, so both cafés can be found on the one map, each with its own people and the morning feel of fresh beans." Is that the right way to make it yours? If so, shall I go ahead with it?
+
+CLIENT: And the roasting drum one, can it say since 1998?
+AGENT: Thank you. Since 1998 is a real part of your story, and I'd like it on the page. Your direction is the map, "Find us in Al Quoz", so I'd bring it into that concept and not into the drum one. It can become the first stop on the walk, where the story starts. Here is the change I'd suggest, in these words: "Keep the page as a map you walk, stop by stop. Begin the walk with 'since 1998', add our second branch as another stop on the same walk, so both cafés can be found on the one map, each with its own people and the morning feel of fresh beans." Is that the right way to make it yours? If so, shall I go ahead with it?
+TURNS KEPT: 10
+
+calls 5, cost USD 0.089
+
+BROWSER RUN with the chat panel on the page (app-judge, 0 fail on the concepts route, phone and desktop, EN and AR):
+client_job_C_0012_J001_concepts-phone-en: 0 fail, 0 warn
+client_job_C_0012_J001_concepts-phone-ar: 0 fail, 0 warn
+client_job_C_0012_J001_concepts-desktop-en: 0 fail, 0 warn
+client_job_C_0012_J001_concepts-desktop-ar: 0 fail, 0 warn
+client_brief-phone-en: 0 fail, 1 warn
+client_brief-phone-ar: 0 fail, 1 warn
+client_brief-desktop-en: 0 fail, 1 warn
+client_brief-desktop-ar: 0 fail, 1 warn
+
+W-C5 THE DOOR TRACE, 2026-12-20 (LEDGER 4sk): the same chat run with the production wiring: the host makes the agent (chat-people.ts), the session goes through the knowledge door (packages/runner door-session.ts), the call is metered under the job (cap USD 0.20). On this run the gate sent the agent's first change back (it must say the change word for word) and the later yes found nothing pending, so nothing was filed: the gates held; the earlier run above filed one.
+ORDER kestrel-bakery-2026-12-20-45d job C-0012-J001: five concepts of a fictional coffee roaster in Al Quoz, paid; cap USD 1
+
+CLIENT: None of these feels right to me. Can you do another set?
+AGENT: Thank you for telling me plainly. It helps more than a polite yes would. Before we change anything, I'd like to understand what you felt when you looked at them. Was something missing, or did something feel wrong? When you picture a customer arriving on your website for the first time, what do you want them to feel in the first few seconds? And was any one of the five even a little close, such as "From bean to cup", "Roasted in Al Quoz" or "Taste in layers"? If so, what would you keep from it? I'd like to get one of them exactly right for you.
+
+CLIENT: I like the roasting drum one, Roasted in Al Quoz, but it feels like a factory. Our customers come for the people and the smell of fresh beans, in the morning.
+[REFUSED agent-refused: say the change back to the client in `say`, word for word, with the concept's headline, and ask whether to go ahead]
+
+CLIENT: Yes, please go ahead with that.
+AGENT: Thank you, that helps a lot. You don't want a factory. You want a warm morning room where people meet and the smell of fresh beans greets you. Before I file anything, I'd like to check I have it right. I'd keep "Roasted in Al Quoz" and its glowing roasting drum. The change is this: "Keep the roasting drum as the warm light of the page, but show it as a morning scene with your people at its centre: the roasters and baristas greeting regulars, and fresh beans and their aroma shown as warmth, not machinery." Shall I go ahead with that change?
+
+FILED ADJUSTMENTS: []
+BRIDGE: []
+ORDER AMENDMENT: undefined
+adjusted ids []; revision rounds used 0
+
+-- the client picks a concept, and the five minutes pass --
+PICK: {"ok":true,"value":true}
+LOCKED: the chat now offers the picked concept alone
+
+CLIENT: Actually the map one, can it show our second branch too?
+AGENT: Thank you. That's a lovely thought, and it changes what I'd file. I'll set the roasting drum change aside. Your direction is "Find us in Al Quoz", the map you walk stop by stop, so we'll make that one exactly yours. Here is what I'd suggest. Both branches become stops on the walk. You'd also keep what you told me matters most, the people and the smell of fresh beans in the morning. The change is this: "Show your second branch as another stop on the map walk, next to the Al Quoz one, so a visitor can go from one branch to the other. At each stop, show your people greeting regulars and the warmth of fresh beans in the morning." Shall I go ahead with that change?
+
+CLIENT: And the roasting drum one, can it say since 1998?
+AGENT: Thank you. "Since 1998" is a lovely detail, and it tells me how long your people have been part of the neighbourhood. Your direction is "Find us in Al Quoz", the map you walk stop by stop, so I'd keep everything within that one. I can take what you liked in the roasting drum idea, and "since 1998", and make the map carry it. I haven't filed anything yet. I'm still holding the question about your second branch as another stop on the walk. Which matters more to you here: that "since 1998" is the first thing a visitor reads as they start the walk, or that it's the story behind the Al Quoz stop, where the roasting happens? Once I know, I'll put it into one clear change for you to confirm.
+TURNS KEPT: 9
+
+DOOR TRACE: 9 metered calls; the first carried {"agent":"account-manager","role":"account-manager","packs":["account-manager","compliance","document-shapes","ecommerce","industry-playbooks","judge-standards","measurement","out-of-home","platform-specs","taste","uae-market","website-guide","zernio"],"rules":"91f523ef151e","modules":["mistakes-of-agents"]}
+every call carried the door: true
+
+calls 9, cost USD 0.122 (cap 0.2)
+
+== W-C6 2026-12-20: five launch services, live run ==
+(node:11912) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11924) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11940) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11940) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+SIGN-UP website: order kestrel-bakery-2027-02-01-30d, job C-0012-J002
+SIGN-UP logo-identity: order kestrel-bakery-2027-03-01-30d, job C-0012-J003
+SIGN-UP organic-social: order kestrel-bakery-2027-04-01-30d, job C-0012-J004
+SIGN-UP search-optimisation: order kestrel-bakery-2027-05-01-30d, job C-0012-J005
+SIGN-UP paid-social: order kestrel-bakery-2027-06-01-30d, job C-0012-J006
+
+START search-optimisation: {"ok":true}
+
+CLIENT 1: We are Al Noor Furniture Workshop, a family business in Sharjah since 2009. Our site is ex...
+AGENT: Thank you, and noted: Al Noor Furniture Workshop, not the bakery. I have your site as example.com and the areas as Sharjah, Dubai and Ajman. Three quick questions: 1. What is your name, and what is the best number or email to reach you on? The sign-up number may belong to the test. 2. In one plain sentence, who is your ideal buyer for custom majlis furniture? 3. What should bet
+[ok=true ready=false]
+
+CLIENT 2: We sell handmade majlis seating and cabinets to families furnishing a majlis, and to hotel...
+AGENT: Thank you, Khalid. I have your contact as 050 123 4567, and I'll use that instead of the sign-up number. Handmade in your own workshop is a strong point. Two more questions: 1. What should better visibility bring you: calls, bookings, sales or trust? About how many enquiries do you get per month today? 2. Who are your top two competitors, and why do customers pick you over them
+[ok=true ready=false]
+
+CLIENT 3: The site is on WordPress; our nephew looks after it and can make the changes you tell him....
+AGENT: Thank you, Khalid. I have noted that the site is on WordPress, your nephew makes the changes, the work is in Arabic and English with Arabic first, and you want it done within a month. Please don't send any passwords in this chat. We will ask for access through a safe route. Three questions: 1. What should better visibility bring you (calls, bookings, sales or trust), and about 
+[ok=true ready=false]
+
+CLIENT 4: We want more enquiries, by phone and WhatsApp: about 10 a month now and 30 within six mont...
+AGENT: Thank you, Khalid. I have your goal as more phone and WhatsApp enquiries: about 10 a month now, and 30 within six months as your target. Your priorities are majlis sets and custom cabinets in Sharjah, Dubai and Ajman, and no licence number is needed on the site. Two questions on taste and materials: 1. Can you name two or three sites that rank well or that you admire, with what
+[ok=true ready=false]
+
+CLIENT 5: One workshop only, in Sharjah, and it has a Google Business Profile. Please lean on route ...
+AGENT: Thank you, Khalid. I have one workshop in Sharjah with a Google Business Profile, and we will lean on local visibility first (maps, reviews and area pages), then guides. Three questions: 1. Do you already have page copy, customer reviews, photos of your pieces and a logo we can use, or must some of them be written or made? 2. Who can give us Search Console, analytics and WordPr
+[ok=true ready=false]
+
+CLIENT 6: We can start on Sunday 3 January 2027. The nephew is the developer....
+AGENT: Thank you, Khalid. I have the start as Sunday 3 January 2027, and your nephew as the developer who makes the changes. Two things are still open. 1. Do you already have page copy, customer reviews, photos of your pieces and a logo we can use, or must some of them be written or made? Please answer for each one. 2. Who owns the Search Console and analytics access, you or your neph
+[ok=true ready=false]
+
+CLIENT 7: Page copy and customer reviews: need. Photos of our pieces: have. Logo: have....
+AGENT: Thank you, Khalid. I have noted that you have photos of your pieces and a logo, and that page copy and customer reviews are needed. We will write placeholder copy, marked as placeholders for you to check. One last question before I read the plan back: who can give us Search Console, analytics and WordPress editor access, you or your nephew? Please send no passwords here, as we 
+[ok=true ready=false]
+
+CLIENT 8: My nephew holds Search Console, analytics and the WordPress editor; I hold the Google Busi...
+AGENT: Thank you, Khalid. I have your nephew holding Search Console, analytics and the WordPress editor, and you holding the Google Business Profile. We will ask for each through a safe route, so please send no passwords here. Here is the exact list of what we will deliver: 1. Majlis sets and custom cabinets pages in Arabic (Modern Standard Arabic) and English, with the page copy writ
+[ok=true ready=true]
+
+CONFIRM: {"ok":true}
+HAND-OVER: {"ok":true,"machine":"search-order"}  <- the machine started
+HOOK website: {"service":"website","machine":"website-order","ok":true}
+HOOK logo-identity: {"service":"logo-identity","machine":"logo-order","ok":false,"code":"hook-pending","message":"logo-order is not built yet: unit U6"}
+HOOK organic-social: {"service":"organic-social","machine":"social-order","ok":true}
+HOOK paid-social: {"service":"paid-social","machine":"campaigns-order","ok":false,"code":"hook-pending","message":"campaigns-order is not built yet: unit W-J2"}
+
+JOB HISTORY (order-machine): [["C-0012-J001","website-order","website-order started from the signed intake"],["C-0012-J003","logo-order","logo-order: logo-order is not built yet: unit U6"],["C-0012-J004","social-order","social-order started from the signed intake"],["C-0012-J005","search-order","search-order started from the signed intake"],["C-0012-J006","campaigns-order","campaigns-order: campaigns-order is not built yet: unit W-J2"]]
+
+calls 12, cost USD 0.483 (stop at 0.80)
+-- checks: tools launch-services 18/18; client-api 62; marketing 2780;
+-- web service-flow 7, e2e services 3; signup 76; line length ok
+-- web baseline failures (10) identical on clean keen: not W-C6

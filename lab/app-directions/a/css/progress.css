@@ -1,0 +1,17 @@
+.hd{display:grid;gap:4px;margin-bottom:24px}
+.grid,.col{display:grid;gap:16px;align-content:start;min-width:0}
+.hh{margin-bottom:16px}
+.nowrow{display:flex;gap:16px;align-items:center;margin-top:24px;
+  padding:16px;border-radius:var(--r2);background:var(--s2)}
+.list2{display:grid;gap:8px}
+.row2{display:flex;align-items:center;gap:16px;min-height:64px;
+  padding:8px 0}
+.row2+.row2{box-shadow:inset 0 1px 0 var(--ln)}
+.row2 .grow{flex:1;min-width:0;display:grid;gap:4px}
+.row2 b{font-weight:500;font-size:var(--t2);line-height:var(--l2)}
+.row2 small{color:var(--tx2);font-size:var(--t2);line-height:var(--l2)}
+.card .help{margin-top:16px}
+@media (min-width:900px){
+  .grid{grid-template-columns:minmax(0,3fr) minmax(320px,2fr);gap:24px}
+  .col{gap:24px}
+}

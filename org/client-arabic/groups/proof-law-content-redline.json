@@ -11,7 +11,9 @@
       "without prejudice to any other right or remedy available to ",
       "the Buyer, "
     ],
-    "k009": "The supplier delivers the goods on the delivery date."
+    "k009": "for delivery of the goods on the delivery date ",
+    "k010": "or within a margin of that date",
+    "k011": "The supplier delivers the goods on the delivery date."
   },
   "ar": {
     "k001": "قلها مرة واحدة",
@@ -25,6 +27,8 @@
       "متاحاً للمشتري، "
     ],
     "k008": "ببذل العناية المعقولة ",
-    "k009": "يسلّم المورّد البضاعة في تاريخ التسليم."
+    "k009": "لتسليم البضاعة في تاريخ التسليم ",
+    "k010": "أو في حدود ذلك التاريخ",
+    "k011": "يسلّم المورّد البضاعة في تاريخ التسليم."
   }
 }

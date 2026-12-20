@@ -61,16 +61,17 @@ async function signIn(p: Page, email: string) {
 }
 
 async function signUp(p: Page, email: string, business: string) {
+  // the language switch is a form with a button too: name the form
   await p.goto(`${app.url}/sign-up`);
   await p.fill("#email", email);
-  await p.click("button[type=submit]");
+  await p.click("form:has(#email) button[type=submit]");
   const note = await p.locator("[data-testid=scripted-note]").innerText();
   await p.fill("#code", /\d{6}/.exec(note)![0]);
-  await p.click("button[type=submit]");
+  await p.click("form:has(#code) button[type=submit]");
   await p.fill("#business", business);
   await p.fill("#mobile", "050 000 0001");
   await p.check("input[name=accept]");
-  await p.click("button[type=submit]");
+  await p.click("form:has(#business) button[type=submit]");
   await p.waitForURL(/\/checkout\/[^/?]+$/);
 }
 
@@ -136,11 +137,14 @@ describe("the owner's views", () => {
             await shot(p, `${name}-${size}-${lang}`);
           }
         }
-        for (const v of ["clients", "orders", "health", "quality",
-          "standing", "agents", "rules"]) {
+        for (const v of ["clients", "orders", "health", "costs", "support",
+          "quality", "standing", "agents", "rules"]) {
           const r = await p.goto(`${app.url}/owner/${v}?lang=en`);
           expect(r?.status(), v).toBe(200);
           expect(await p.locator("main h1").count()).toBe(1);
+          // no VAT wording on any screen (LEDGER 4ru)
+          expect(await p.locator("body").innerText(), v)
+            .not.toMatch(/\bVAT\b/i);
         }
         await ctx.close();
       }

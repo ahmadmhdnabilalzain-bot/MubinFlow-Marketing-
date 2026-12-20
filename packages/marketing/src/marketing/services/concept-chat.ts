@@ -31,6 +31,9 @@ export type MarketingConceptAgentInput = {
   concepts: readonly MarketingConceptShown[];
   /** Sets of five made so far; there is no third (LEDGER 4rq). */
   setsMade: number;
+  /** The concept the client picked and the five minutes have locked
+   * (LEDGER 4rn, 4rk): changes stay within it. */
+  lockedTo?: string | undefined;
   notice?: string | undefined;
 };
 export type MarketingConceptAgentTurn = { say: string;
@@ -100,7 +103,8 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
    * filed here, on the client's yes, and nowhere else. */
   async function reply(client: string, job: string, words: string,
     by: { kind: "client"; id: string },
-    ctx: { concepts: readonly MarketingConceptShown[]; setsMade: number }):
+    ctx: { concepts: readonly MarketingConceptShown[]; setsMade: number;
+      lockedTo?: string | undefined }):
   Promise<Answer> {
     const at = await stamp();
     const said = marketingChatClean(words, 4000);
@@ -117,6 +121,7 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
         text: x.text })), pending: st.pending
         ? { concept: st.pending.concept, change: st.pending.change }
         : undefined, concepts: ctx.concepts, setsMade: ctx.setsMade,
+      ...(ctx.lockedTo ? { lockedTo: ctx.lockedTo } : {}),
       notice }).catch((e: unknown) =>
         e instanceof Error ? e : new Error(String(e)));
       if (t instanceof Error) {

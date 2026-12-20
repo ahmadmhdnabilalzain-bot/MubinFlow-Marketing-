@@ -13,8 +13,10 @@
     "k004": [
       "You have used both rounds of changes and we have not received ",
       "your approval. What exactly is the issue? Please reply and ",
-      "tell us. A senior member of our team will read your answer."
-    ]
+      "tell us. A senior member of our team will read your ",
+      "answer.{s0}"
+    ],
+    "k901": " You can also write to us here: {s0}"
   },
   "ar": {
     "k001": "الرد على سؤالنا الأخير",
@@ -30,7 +32,8 @@
     "k004": [
       "لقد استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة ",
       "بالتحديد؟ نرجو أن تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد ",
-      "كبار العاملين في فريقنا."
-    ]
+      "كبار العاملين في فريقنا.{s0}"
+    ],
+    "k901": " ويمكنك أيضًا مراسلتنا من هنا: {s0}"
   }
 }

@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { arabicIn } from './client-arabic.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REMIND_HOURS = 48;
@@ -75,22 +76,25 @@ const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 /** The bilingual body of the message for one question; a reminder
  * opens with a line saying it is the one reminder. */
 export function messageOf(q, reminder = false) {
+  const ar = arabicIn('tools-client-questions');
   const opt = (lang) => (q.options.length === 0 ? '' : `\n${q.options
     .map((o, i) => `${i + 1}. ${o[lang]}`).join('\n')}\n`);
   const hold = q.blocking ? { en: '\nSome of our work waits for your answer.',
-    ar: '\nيتوقف جزء من عملنا على إجابتكم.' } : { en: '', ar: '' };
-  const lead = reminder ? { en: 'Gentle reminder, still waiting for you.\n',
-    ar: 'تذكير لطيف: لا يزال هذا السؤال بانتظار ردكم.\n' }
+    ar: ar('hold', '\nSome of our work waits for your answer.') }
     : { en: '', ar: '' };
-  const tap = { en: q.options.length > 0 ? 'Tap one answer, or reply in '
-    + 'your own words.' : 'Reply in your own words.',
-  ar: q.options.length > 0 ? 'اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم '
-    + 'بكلماتكم.' : 'اكتبوا ردكم بكلماتكم.' };
+  const note = 'Gentle reminder, still waiting for you.\n';
+  const lead = reminder ? { en: note, ar: ar('reminder', note) }
+    : { en: '', ar: '' };
+  const tapEn = q.options.length > 0 ? 'Tap one answer, or reply in '
+    + 'your own words.' : 'Reply in your own words.';
+  const tap = { en: tapEn, ar: ar(q.options.length > 0 ? 'tap-options'
+    : 'tap-free', tapEn) };
   return {
     en: `${lead.en}Question about your order: ${q.question.en}\n`
       + `Why we ask: ${q.why.en}\n${opt('en')}${tap.en}${hold.en}`,
-    ar: `${lead.ar}سؤال عن طلبكم: ${q.question.ar}\n`
-      + `سبب السؤال: ${q.why.ar}\n${opt('ar')}${tap.ar}${hold.ar}` };
+    ar: `${lead.ar}${ar('question', 'Question about your order: ')}`
+      + `${q.question.ar}\n${ar('why', 'Why we ask: ')}${q.why.ar}\n`
+      + `${opt('ar')}${tap.ar}${hold.ar}` };
 }
 
 /** Fills the Arabic of a filed question: what the agent gave, else

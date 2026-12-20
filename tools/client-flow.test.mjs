@@ -1,5 +1,8 @@
 // The client-question artefact, the wider amend and the read-back seat
 // (audit of the post-intake flow). Model calls are stubbed throughout.
+// The messages are read in both languages, so the Arabic is shown
+// (LEDGER 4me, test runs only).
+process.env.MARKETING_ARABIC_TEST_SHOW = '1';
 import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -98,16 +101,22 @@ test('one reminder after 48 hours, never two', async () => {
   assert.match(messageOf(r.order.clientQuestions[0], true).en, /reminder/);
 });
 
+// LEDGER 4re: concept steps are held on an unpaid order, so these
+// holds are read on a paid one (the verified event, as the fixture)
+const PAID = { orderId: 'o-1', payments: [{ order: 'o-1', paid: true }] };
+
 test('a blocking question holds only the steps that need it', async () => {
   const q = { ...base, blocking: true, needs: ['website-concept'] };
-  const { order } = await fileQuestion({}, q, { translate });
+  const { order } = await fileQuestion(PAID, q, { translate });
   assert.equal(questionHolds(order, 'website-concept').length, 1);
   assert.deepEqual(questionHolds(order, 'website-copy'), []);
   assert.deepEqual(holdProblems(order, 'website-build'), []);
   assert.match(holdProblems(order, 'website-concept')[0], /held-by-question/);
-  const free = answerQuestion(order, 'q1', 'a', { said: 'the landline' });
+  const free = answerQuestion(order, 'q1', 'owner',
+    { said: 'the landline' });
   assert.deepEqual(holdProblems(free.order, 'website-concept'), []);
-  const soft = await fileQuestion({}, { ...base, point: 'p2' }, { translate });
+  const soft = await fileQuestion(PAID, { ...base, point: 'p2' },
+    { translate });
   assert.deepEqual(holdProblems(soft.order, 'website-concept'), [],
     'a question that does not block holds nothing');
 });
@@ -164,7 +173,8 @@ test('amendments are read back as the order\'s facts', () => {
     { kind: 'language', action: 'remove', name: 'en' }, { kind: 'brand',
       action: 'change', name: 'tagline', to: 'Calm', was: 'Loud' }] }] };
   assert.equal(launchDateOf(order), '2099-03-01');
-  assert.deepEqual(languagesOf(order).sort(), ['ar', 'ur']);
+  // LEDGER 4rs: English is never taken out of scope
+  assert.deepEqual(languagesOf(order).sort(), ['ar', 'en', 'ur']);
   assert.equal(brandChangesOf(order)[0].to, 'Calm');
   assert.match(amendmentsText(order), /\(to "Calm"\)/);
 });
@@ -185,9 +195,10 @@ const GOOD = { languages: ['en', 'ar'], colours: ['10151C', 'F7C948'],
   brandKind: 'existing', deliverableCount: 2, launchDate: null, live: [],
   coming: [] };
 const PAGE = { en: 'Your site has a Home page and a Contact page in English '
-  + 'and Arabic, using the colours 10151C and F7C948 from your own logo.',
-ar: 'موقعكم يضم صفحة رئيسية وصفحة تواصل بالعربية والإنجليزية بالألوان '
-  + '10151C و F7C948 من شعاركم.' };
+  + 'and Arabic, full right-to-left, using the colours 10151C and F7C948 '
+  + 'from your own logo.',
+ar: 'موقعكم يضم صفحة رئيسية وصفحة تواصل بالعربية والإنجليزية، من اليمين '
+  + 'إلى اليسار، بالألوان 10151C و F7C948 من شعاركم.' };
 const asking = (answer) => ({ ask: async () => ({ text: JSON.stringify(
   answer) }) });
 
@@ -243,7 +254,8 @@ test('read-back: a page that skips a fact or runs long is held', async () => {
 });
 
 test('an order with no read-back on file is never held by it', () => {
-  assert.deepEqual(holdProblems({ client: 'x' }, 'website-concept'), []);
+  assert.deepEqual(holdProblems({ client: 'x', ...PAID }, 'website-concept'),
+    []);
 });
 
 const tool = path.join(root, 'tools/visual-flow.mjs');

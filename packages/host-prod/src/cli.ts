@@ -8,12 +8,16 @@ import { parseConfig } from "./config";
 import { migrateAll } from "./migrate";
 import { startHealth } from "./serve";
 import { serveWorker } from "./worker";
+import { serveRunner } from "./runner";
+import { wiringOf } from "./runner-wiring";
+import { machinesOf, orderStarter } from "./order-machines";
 import { connectPg } from "@payroll/marketing-host-pg";
 
 const [cmd, file] = process.argv.slice(2);
 const path = file ?? process.env.MARKETING_HOST_CONFIG;
-if (!["migrate", "app", "worker"].includes(cmd ?? "") || !path) {
-  console.error("usage: marketing-host <migrate|app|worker> <config.json>");
+if (!["migrate", "app", "worker", "runner"].includes(cmd ?? "") || !path) {
+  console.error("usage: marketing-host "
+    + "<migrate|app|worker|runner> <config.json>");
   process.exit(2);
 }
 const parsed = parseConfig(JSON.parse(readFileSync(path, "utf8")));
@@ -41,6 +45,12 @@ if (!built.ok) { console.error(built.message); process.exit(1); }
 const host = built.host;
 const port = cmd === "app" ? config.health.appPort
   : config.health.workerPort;
+const wiring = await wiringOf(host);
+// the order machines: a verified payment's unit reaches them here
+host.useStartOrder(orderStarter(host, await machinesOf(host, wiring,
+  `${cmd}-${process.pid}`)));
+const ticker = (id: string) => serveRunner(host, stop.signal, { id,
+  wiring, log: (l) => console.log(l) });
 const health = await startHealth(host, port, cmd!);
 console.log(`${cmd} up; health on :${health.port}`);
 let child: ReturnType<typeof spawn> | undefined;
@@ -52,9 +62,15 @@ if (cmd === "app") {
         MARKETING_HOST_CONFIG: path } });
     child.on("exit", () => stop.abort());
   }
+  // the runner starts with the app's host: the clock's work needs no one
+  const tick = process.env.MARKETING_RUNNER === "off" ? undefined
+    : ticker(`app-${process.pid}`);
   await new Promise<void>((done) => stop.signal.addEventListener("abort",
     () => done(), { once: true }));
   child?.kill("SIGTERM");
+  await tick;
+} else if (cmd === "runner") {
+  await ticker(`runner-${process.pid}`);
 } else {
   await serveWorker(host, stop.signal, { log: (l) => console.log(l) });
 }

@@ -67,7 +67,7 @@ kappa is low because two codes dominate. Phrase: `chance-corrected
 agreement`.
 
 F3. Price the out-of-scope hours as a figure, not only a share.
-Method (`playbooks/scope-and-change-orders.md`, "Price the change",
+Method (`playbooks/scope-and-new-orders.md`, "Price the change",
 new step 6; Router already names this playbook):
 1. Split the logged hours line by line against the signed scope:
    in scope, in scope but over volume, out of scope. Done when each
@@ -87,7 +87,7 @@ hours`.
 F4. A margin memo is complete only with a check row in the model,
 a dependency risk, one change-order trigger, and an order limit
 handled without splitting.
-Method (`playbooks/scope-and-change-orders.md`, section "The memo to
+Method (`playbooks/scope-and-new-orders.md`, section "The memo to
 the Managing Director", new steps 7 to 10; Router words "margin
 memo", "order limit", "approval limit"):
 7. Model check row: a row in the model that recomputes the total two

@@ -68,8 +68,9 @@ Blind tests used: S1 3/3, S6 3/3, S14 3/3; senior probe strong.
 
 ### Commercial, Scope & Financial Control
 - **Scope definition & change control** - Matches - evidence:
-  skills/account-manager/playbooks/scope-change.md; templates/change-order.md;
-  examples/change-order-tharwa.md; worked change order; writing the SOW itself
+  skills/account-manager/playbooks/scope-change.md;
+  templates/request-routing.md; examples/request-routing-tharwa.md;
+  worked change order; writing the SOW itself
   sits with the Managing Director
 - **Estimation & resource planning** - Partial - evidence:
   skills/account-manager/playbooks/scope-change.md;

@@ -40,7 +40,7 @@ function header(l: Lang, prefix: string): string {
   return `<header class="top"><a class="brand" href="#top">` +
     `<b ${t(l, "brand")}</b><span ${t(l, "brand_sub")}</span></a>` +
     `<nav class="nav" aria-label="${l === "en" ? "Main" :
-      arIn("k001", "Main")}">` +
+      arIn("k001", "Home")}">` +
     ["process", "basis", "services", "contact"].map((k) =>
       `<a href="#${k}" ${t(l, "nav_" + k)}</a>`).join("") +
     `<a class="lang" href="${other}" hreflang="${ol}" lang="${ol}" ` +

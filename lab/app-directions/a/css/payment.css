@@ -1,0 +1,25 @@
+.hd{display:grid;gap:4px;margin-bottom:24px}
+.pg{display:grid;gap:16px;align-items:start}
+.sum,.pay-h{display:flex;align-items:center;gap:16px;margin-block:16px}
+.pay-h{margin-top:0}
+.inc{display:grid;gap:8px;margin:8px 0 24px}
+.inc li{display:flex;gap:16px;align-items:center;color:var(--tx2);
+  font-size:var(--t2);line-height:var(--l2)}
+.inc .ico{color:var(--ac-tx)}
+.price{display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:16px;border-radius:var(--r2);background:var(--s2);
+  border:1px dashed var(--ln2)}
+.bar-s{display:grid;gap:16px;margin-top:24px}
+.sk-s{display:grid;gap:8px;margin-top:24px}
+.proto{margin-top:32px;display:grid;gap:8px}
+.sims{display:flex;gap:8px;flex-wrap:wrap}
+@media (min-width:900px){
+  .pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .proto{margin-top:48px}
+}
+.rt{display:grid;gap:16px;align-content:start}
+@media (max-width:899px){
+  .rt.res{order:-1}
+  .pg{display:flex;flex-direction:column}
+}
+@media (min-width:900px){.rt{position:sticky;top:96px}}

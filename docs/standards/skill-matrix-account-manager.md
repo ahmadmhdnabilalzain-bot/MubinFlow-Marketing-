@@ -72,23 +72,23 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   packages/engine/tests/marketing/expectation.test.ts,
   skills/account-manager/frameworks/expectation-management.md
 
-### AM03. Scope change and change orders
+### AM03. Scope change and request routing
 
 - Mastery: prices added work, nets credits, holds the line on rounds,
   and keeps the client's goodwill.
-- Proof task: take the tharwa change order and run one that adds a
+- Proof task: take the tharwa request-routing record and run one that adds a
   platform after sign-off, and one that cuts a piece.
-- Measured by: engine proposal-change tests; the change order template.
+- Measured by: engine proposal-change tests; the request-routing template.
 - Pass line: added work is netted against the credit to the fil; a
   change under the floor is refused; every change has a signed order.
 - State: partly built
 - Backed by: packages/engine/src/marketing/proposal-change.ts,
   packages/engine/tests/marketing/proposal.test.ts,
   skills/account-manager/playbooks/scope-change.md,
-  skills/account-manager/templates/change-order.md
+  skills/account-manager/templates/request-routing.md
 - Taught in: the order of steps in `scope-change.md`; trades in
-  `negotiation-scope.md`; the document in `change-order.md` and the
-  `change-order-tharwa.md` example.
+  `negotiation-scope.md`; the document in `request-routing.md` and the
+  `request-routing-tharwa.md` example.
 - Gap: the sums are proven; the conversation has no scored run.
   `marketingChangeOrderPrice` is called by no service or agent tool,
   only by tests, so a client change cannot reach it yet.
@@ -241,7 +241,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   paid, a pending, a failed and a provider-reversed charge (we issue no
   refund, 4no); age an invoice.
 - Measured by: engine money-views and billing-rules tests; signup
-  and pay-telr tests.
+  and pay-stripe tests.
 - Pass line: net plus tax equals gross to the fil; a paid charge never
   changes state; an invoice at day 15 opens an escalation.
 - State: partly built
@@ -249,12 +249,12 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   packages/engine/src/marketing/billing-rules.ts,
   packages/engine/tests/marketing/billing-rules.test.ts,
   packages/signup/src/invoice.ts,
-  packages/pay-telr/src/verify.ts
+  packages/pay-stripe/src/index.ts
 - Taught in: terms, invoices and late payment in `commercial-basics.md`; payment
   customs in `uae.md`; the day-15 escalation in `escalation-talks.md`. The chase
   wording itself is not taught.
-- Gap: arithmetic and states are proven (signup 21, pay-telr 28
-  tests pass, 1 skipped); no payment was taken on a live account; no
+- Gap: arithmetic and states are proven (signup
+  and pay-stripe tests pass); no payment was taken on a live account; no
   tool writes the chase wording; the day-15 link to AM07 is by hand.
 
 ### AM12. The UAE campaign calendar with the client

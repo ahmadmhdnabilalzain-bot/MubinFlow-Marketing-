@@ -78,10 +78,12 @@ export async function linesOf(subject) {
   if (subject === "plain") return dc.marketingPlainArabicLines();
   const g = dc.MARKETING_GUIDES.find((x) => x.id === subject);
   if (g) return dc.marketingGuideArabicLines(g);
-  const dg = /^data:(service-chats|intake-[a-z-]+)$/.exec(subject ?? "");
+  const dg = /^data:(service-chats|social-client-lines|intake-[a-z-]+)$/
+    .exec(subject ?? "");
   if (dg) {
     const f = dg[1] === "service-chats" ? "org/service-chats.json"
-      : `org/intake/${dg[1].slice(7)}.json`;
+      : dg[1] === "social-client-lines" ? "org/social-client-lines.json"
+        : `org/intake/${dg[1].slice(7)}.json`;
     return dataPairs(JSON.parse(fs.readFileSync(path.join(ROOT, f),
       "utf8")), `data.${dg[1]}`);
   }

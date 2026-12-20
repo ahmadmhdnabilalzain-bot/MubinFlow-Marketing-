@@ -1,4 +1,5 @@
 import test from "node:test";
+import { plantBrief } from "./lib/brief-fixture.mjs";
 import assert from "node:assert/strict";
 import { estimateCall, isPaid, modelOf, priceRow, readAnswer,
   readRequest } from "./lib/usage-meter.mjs";
@@ -115,6 +116,7 @@ test("the gateway files a batch's results with model and cost",
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "batch-"));
   const dir = path.join(root, "internal", "INT-batch");
   fs.mkdirSync(dir, { recursive: true });
+  plantBrief(root, "o-1");
   writeCap(dir, 1);
   const real = globalThis.fetch;
   globalThis.fetch = async () => new Response(results([{
@@ -122,7 +124,7 @@ test("the gateway files a batch's results with model and cost",
       output_tokens: 100 } }]), { status: 200,
   headers: { "content-type": "application/x-jsonl" } });
   try {
-    await withUsage({ job: "INT-batch", step: "batch", role: "t", root,
+    await withUsage({ job: "INT-batch", step: "batch", role: "copywriter", root,
       order: "o-1" }, () => gatedFetch("https://api.anthropic.com/v1/"
       + "messages/batches/msgbatch_a1/results"));
   } finally { globalThis.fetch = real; }
