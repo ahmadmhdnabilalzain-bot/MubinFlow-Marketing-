@@ -102,6 +102,9 @@ describe("marketingScope", () => {
     expect(run().inScope).toContain("search-keywords");
     const s = run({ connections: scopeInput().connections
       .filter((c) => c.platform !== "google-ads") });
+    // once search optimisation is offered, it keeps them in scope
+    if (MARKETING_SERVICES.some((x) => x.id === "search-optimisation"
+      && x.available)) return;
     expect(s.inScope).not.toContain("search-keywords");
     expect(reason(s, "search-keywords")).toBeDefined();
   });

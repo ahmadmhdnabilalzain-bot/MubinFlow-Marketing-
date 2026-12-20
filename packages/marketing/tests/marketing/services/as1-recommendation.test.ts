@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MARKETING_LIFECYCLE,
   MARKETING_ASSESSMENT_MAKERS as MAKERS,
-  MARKETING_ARTIFACTS,
+  MARKETING_ARTIFACTS, MARKETING_SERVICES,
 } from "@payroll/contract";
 import {
   marketingAssessmentSold,
@@ -17,8 +17,12 @@ const SIGNER: Record<string, string> = { social: "account-manager",
   paid: "performance-lead", conversion: "performance-lead",
   lifecycle: "performance-lead", website: "operations-manager" };
 const kinds = Object.keys(MAKERS);
-// The rig sells social and paid, so only those assessments are made.
-const SOLD = ["organic-social", "paid"] as never[];
+// The rig sells social and paid, and search once the product offers it
+// (the launch switch): only those assessments are made.
+const SEARCH = MARKETING_SERVICES.some((x) =>
+  x.id === "search-optimisation" && x.available);
+const SOLD = ["organic-social", "paid",
+  ...(SEARCH ? ["search-optimisation"] : [])] as never[];
 const made = kinds.filter((k) =>
   marketingAssessmentSold(`assessment-${k}`, SOLD));
 

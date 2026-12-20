@@ -65,9 +65,15 @@ describe("the sector's verdict on advertising, in the scope", () => {
       expect(s.inScope).toContain("always");
     }
   });
+  /** The launch switch (4ri): services the product offers add to scope. */
+const OFFERED = (id: string) => MARKETING_SERVICES.some((x) =>
+  x.id === id && x.available);
   it("search keywords follow paid search, so they leave with it", () => {
     expect(run("allowed").inScope).toContain("search-keywords");
-    expect(run("prohibited").inScope).not.toContain("search-keywords");
+    // once search optimisation is offered, it keeps them in scope
+    if (!OFFERED("search-optimisation")) {
+      expect(run("prohibited").inScope).not.toContain("search-keywords");
+    }
   });
   it("refuses a verdict that is not one", () => {
     expect(marketingScope({ ...scopeInput(), paidAdvertising: "maybe" } as
