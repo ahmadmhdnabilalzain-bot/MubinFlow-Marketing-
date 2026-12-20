@@ -24,7 +24,7 @@ export { operatorService, OPERATOR, type OperatorService, type PriceRow }
 export { buildEngines, INSTALL, type Finishing } from "./finishing";
 export { hostServices, type HostServices, type ServicesOptions }
   from "./services";
-export { signupOf, PLACEHOLDER_SUPPLIER, type SignupWorld }
+export { signupOf, type SignupWorld }
   from "./signup";
 export { signInWithRows, syncRows, resyncPlatform, withCapabilities, rowsFor,
   type LimitOf, type Quota } from "./capabilities";

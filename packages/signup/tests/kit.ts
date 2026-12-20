@@ -15,9 +15,8 @@ import {
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const supplier: Supplier = { issuer: "operator-own",
-  tradeName: "Example Agency LLC", address: "Placeholder address",
-  contact: "placeholder@example.test", taxNumber: "100000000000003",
-  placeholder: true };
+  tradeName: "Example Agency LLC", address: "Dubai, United Arab Emirates",
+  contact: "billing@example.test", placeholder: true };
 
 export const standard = tierLinesFrom({
   tier: "standard", boostingForPeriod: "400.00",
