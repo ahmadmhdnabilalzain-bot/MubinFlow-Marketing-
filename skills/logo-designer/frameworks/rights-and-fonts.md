@@ -15,7 +15,9 @@ rights line.
    Noto Sans Arabic, SIL Open Font Licence 1.1 at the last read
    [unverified]); another face needs its licence read first.
 2. No image model touches a logo, not even as sketch input (4r, 4k,
-   4qg); the rule is in the [skill](../SKILL.md). A mock-up scene
+   4qg); the rule is in the [skill](../SKILL.md). A request to make
+   the mark in an image model is declined, with no offer to take its
+   picture back as a mood or proportion reference. A mock-up scene
    composites the finished vector.
 3. No bitmap is traced. A logo supplied as a bitmap is redrawn as
    shapes on a grid.

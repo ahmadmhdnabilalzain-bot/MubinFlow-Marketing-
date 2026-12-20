@@ -1,8 +1,10 @@
-// The full pool audit (LEDGER 4uo, W-PAUDIT): seven checks, each a
+// The full pool audit (LEDGER 4uo, W-PAUDIT): ten checks, each a
 // PASS or FAIL with a count, and the items the fix units work from.
 // Check 8 (door size) holds each service to a ceiling in
 // org/door-size.json; check 9 (door scope) fails on a door that holds
-// an owner rule scoped to another service or to the lead (4vn).
+// an owner rule scoped to another service or to the lead (4vn);
+// check 10 (revision rounds) fails when two sources in one service
+// give different round counts.
 // Nothing here fixes the pool and no check makes a model call.
 import fs from "node:fs";
 import path from "node:path";
@@ -19,6 +21,7 @@ import { ruleItems } from "./pool-audit-rules.mjs";
 import { doorSizes } from "./pool-audit-size.mjs";
 import { doorScopeItems } from "./pool-audit-door.mjs";
 import { isActive, loadScope } from "./ledger-scope.mjs";
+import { roundItems } from "./pool-audit-rounds.mjs";
 
 export const OUT_DIR = "lab/private/pool-audit";
 const LEDGERS = ["LEDGER.md", "docs/ledger/rules-in-force.md"];
@@ -127,7 +130,8 @@ const CHECKS = [
   [2, "duplication", duplication], [3, "scoping", scopeItems],
   [4, "contradictions", contradictions], [5, "model call paths",
     null, pathItems], [6, "staleness", null, staleness],
-  [7, "owner rules", ruleItems], [9, "door scope", doorScopeItems]];
+  [7, "owner rules", ruleItems], [9, "door scope", doorScopeItems],
+  [10, "revision rounds", roundItems]];
 
 /** The ctx of one service: only what that service's pool carries. */
 const narrow = (ctx, s) => ({ ...ctx, services: [s], entries: ctx.entries

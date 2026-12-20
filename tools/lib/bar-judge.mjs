@@ -17,6 +17,11 @@ export const JUDGE_SYSTEM = 'You are a world-class creative director '
   + 'judging landing-page concepts blind. You do not know who made '
   + 'which set. Judge only what is written.';
 
+/** The judge sits as its own seat: it has the creative director's
+ * knowledge but its reasons are never client copy, so org/model-door
+ * lists it in uncheckedSeats and the copy gate does not read them. */
+export const JUDGE_SEAT = 'judge';
+
 export function seatModel(root = new URL('../../', import.meta.url)) {
   const rt = JSON.parse(fs.readFileSync(new URL('org/runtime.json', root),
     'utf8'));
@@ -119,7 +124,7 @@ export async function barJudge(input, d = {}) {
   const { withUsage } = await import('./usage.mjs');
   const r = await withUsage({ job: input.job, step: 'bar-judge',
     service: input.service,
-    role: 'creative-director' }, () => ask({ model,
+    role: JUDGE_SEAT }, () => ask({ model,
     system: JUDGE_SYSTEM, task }));
   if (r.model && r.model !== model) {
     throw new Error(`the judge seat is ${model}; answered by ${r.model}`);

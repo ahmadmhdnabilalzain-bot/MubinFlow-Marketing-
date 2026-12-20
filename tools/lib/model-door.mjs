@@ -297,8 +297,9 @@ export function assemble(role, root = REPO, opts = {}) {
     ...(brief ? { brief: brief.pending ? { pending: true }
       : { sha256: brief.sha256, version: brief.version,
         amendments: brief.amendments } } : {}),
-    checks: mods.filter((x) => x.m.check && (!x.m.checkRoles
-    || x.m.checkRoles.includes(agent))).map((x) => x.m.check) };
+    checks: (reg.uncheckedSeats ?? []).includes(role) ? []
+      : mods.filter((x) => x.m.check && (!x.m.checkRoles
+        || x.m.checkRoles.includes(agent))).map((x) => x.m.check) };
 }
 
 /** What the usage line records of a call's knowledge. */

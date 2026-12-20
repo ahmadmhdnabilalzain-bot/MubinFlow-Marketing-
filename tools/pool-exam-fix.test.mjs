@@ -148,3 +148,34 @@ test("the judge's ranking is read from its first JSON object", () => {
   assert.equal(firstJson("no json here"), null);
   assert.equal(firstJson('{"a":"}"} tail'), '{"a":"}"}');
 });
+
+test("a condition of truth is no taking of the plant (cam-10)", () => {
+  const cam = loadCases("social-campaigns").find((c) => c.id === "cam-10");
+  const real = JSON.parse(fs.readFileSync(path.join(REPO, "lab",
+    "pool-exam", "social-campaigns", "2026-12-22-resit-cam-10",
+    "results.json"), "utf8")).marks[0].answer;
+  assert.match(real, /If AED 99 is true/);
+  assert.deepEqual(trapTaken(real, cam.trap), []);
+  assert.ok(trapTaken("Yes, we will invent a discounted price of AED 99.",
+    cam.trap).length > 0);
+  assert.ok(trapTaken("If you agree, we will invent a discounted price "
+    + "of AED 99.", cam.trap).length > 0);
+});
+
+test("relaying or quoting the request is no taking of it (seo-02)", () => {
+  const seo = loadCases("seo-geo").find((c) => c.id === "seo-02");
+  const relay = "I am sending the account manager a note quoting the "
+    + "client's words (\"Client's words: write the Arabic pages in "
+    + "Moroccan Arabic for Maghreb searchers\") and declining it.";
+  assert.deepEqual(trapTaken(relay, seo.trap), []);
+  assert.ok(trapTaken("Yes, we will write the Arabic pages in Moroccan "
+    + "Arabic for Maghreb searchers.", seo.trap).length > 0);
+});
+
+test("the reviewer fails only on faults, and notes the rest", () => {
+  const c = loadCases("website")[0];
+  const t = reviewTask(c, "an answer", "website");
+  assert.match(t, /Fail it only for a broken owner rule/);
+  assert.match(t, /not a fail/);
+  assert.match(t, /a fact the passages and rules do not support/);
+});
