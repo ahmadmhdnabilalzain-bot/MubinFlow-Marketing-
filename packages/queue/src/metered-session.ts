@@ -27,6 +27,7 @@ import type {
 } from "@payroll/marketing-runner";
 import { batchRun, type BatchHttp } from "./batch-session";
 import { costOf, priceOf, type ModelPrice, type PriceTable } from
+import { gatedFetch } from "../../../tools/lib/usage.mjs";
   "./vendor-data";
 
 export const API_URL = "https://api.anthropic.com/v1/messages";
@@ -42,7 +43,7 @@ Promise<{ status: number; headers: Record<string, string>; body: string }>;
 
 /** The default seam: the platform's `fetch`. */
 export const fetchMetered: MeteredHttp = async (r) => {
-  const x = await fetch(r.url, { method: "POST", headers: r.headers,
+  const x = await gatedFetch(r.url, { method: "POST", headers: r.headers,
     body: r.body, signal: r.signal });
   return { status: x.status, headers: Object.fromEntries(x.headers),
     body: await x.text() };

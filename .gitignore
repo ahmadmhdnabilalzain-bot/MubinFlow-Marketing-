@@ -106,3 +106,6 @@ lab/w-ui-motion/out/
 id_rsa
 id_ed25519
 credentials.json
+
+# Cost reports hold business figures from real orders (LEDGER 4ro).
+docs/cost/report-*
