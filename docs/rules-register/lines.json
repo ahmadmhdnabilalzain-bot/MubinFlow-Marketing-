@@ -40138,7 +40138,8 @@
    "file": "org/packages.json",
    "line": 39,
    "words": [
-    "\"connected accounts only, never ours.\""
+    "\"only, never ours. Paid ads management is a separate ",
+    "service with\","
    ],
    "kinds": "all",
    "check": "code",

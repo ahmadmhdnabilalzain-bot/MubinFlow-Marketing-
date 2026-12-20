@@ -18719,8 +18719,24 @@
    ]
   },
   {
-   "id": "packages/connect-zernio/src/rules.ts",
+   "id": "packages/connect-zernio/src/media.ts",
    "rules": 3,
+   "kinds": "all",
+   "words": [
+    "/** What a post to a platform must carry (the platform's ",
+    "own rule). */ ⏎ * bytes, in order (never the names alone). ",
+    "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/connect-zernio/src/rules.ts",
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* the consent screen never asks for ad rights unprompted. ",
@@ -23890,7 +23906,7 @@
   },
   {
    "id": "packages/host-prod/src/config.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// them. A value of a secret is never in it. `parseConfig` ",
@@ -24096,6 +24112,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/schedule-doors.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// must release a piece, the configuration's switch. Off, ",
+    "unnamed or ⏎ * read by the file's own name only, never a ",
+    "path, and nothing outside the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/schedule-doors.test.ts"
    ]
   },
   {
@@ -33924,6 +33954,37 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/schedule-core.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** The approval the client signed in to give; never ",
+    "silence. */ ⏎ /** The silence window in hours: the ",
+    "client's own, never below 48. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/schedule-media.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// file uploaded once (the same bytes are never uploaded ",
+    "twice, whatever"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/schedule-order-texts.ts",
    "rules": 1,
    "kinds": "all",
@@ -33940,12 +34001,12 @@
   },
   {
    "id": "packages/worker-service/src/schedule-order.ts",
-   "rules": 4,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// signed in to approve; silence never approves money. ",
-    "Each tick takes ⏎ /** The approval the client signed in to ",
-    "give; never silence. */"
+    "Each tick takes ⏎ // a failed read of the order never ",
+    "stops the other jobs of the client"
    ],
    "check": "code",
    "evidence": [
@@ -33965,6 +34026,22 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/schedule-ports.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/schedule-send.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// writes only the post's own record, never the order's, ",
+    "so a tick and a ⏎ * The handler writes only its own ",
+    "record, never the order's, so a tick"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
