@@ -1,0 +1,18 @@
+4rb live run: ambition gate on the real mubinflow.ae order
+no model call, no spend; files read only, none edited
+
+business-read.md: FAIL (1 fault(s))
+  - ambition: the read has no Ambition section (write it first: the biggest credible picture of what this client is and could become, in the client's own words where given) (4rb)
+
+website-concept.json (concept sheet): FAIL (1 fault(s))
+  - ambition: 2 of 5 headlines are process or guardrail lines (approve, cost, honest about what is live); a headline states the vision, checks come after (4rb)
+
+headlines checked:
+  approved: Arabic first, English its equal / بالعربية أولاً، وبالإنجليزية على قدم المساواة
+  approved: Live means live
+  approved: Approved.
+  approved: Quiet by design.
+  approved: Start where you stand
+  rejected: A Dubai maker, named
+  rejected: One sector at a time
+  rejected: Two scripts, one voice

@@ -606,17 +606,5 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
- },
- {
-  "id": "4rb",
-  "grade": "missing",
-  "unit": "ambition",
-  "plan": "ambition first in read and concepts; gate fails size framing",
-  "files": [
-   "tools/lib/make-read.mjs",
-   "tools/lib/copy-gate.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
  }
 ]

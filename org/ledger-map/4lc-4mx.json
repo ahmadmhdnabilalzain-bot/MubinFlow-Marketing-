@@ -1385,8 +1385,14 @@
  {
   "id": "4rb",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: big ambitious vision for every client; no lower bar"
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-4rb.test.mjs",
+   "test: 4rb a read that calls the client a small, simple system is caught",
+   "test: 4rb the real mubinflow.ae business read fails today: no Ambition",
+   "test: 4rb a concept set of process headlines is refused",
+   "test: 4rb the gate is wired into the read and the concept checks"
+  ],
+  "fix": "None needed"
  }
 ]

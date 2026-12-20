@@ -8,6 +8,7 @@ import { producedFaults } from './make-facts.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { changeListFaults, changeListProblems } from './change-list.mjs';
 import { intakeOf } from './order-context.mjs';
+import { conceptAmbitionFaults } from './ambition-gate.mjs';
 
 /** Every fault of the document `body` against the order: the kept five
  * (`kept`), the flow's design, signed-fact and review rules, then the
@@ -19,5 +20,5 @@ export function conceptGateFaults(m, order, body, kept) {
     ...changeListFaults(order, JSON.stringify(body ?? {}), {},
       intakeOf(order)),
     ...docProblems(body, order, suiteRecordOf(order)),
-    ...producedFaults(m, order, body)];
+    ...producedFaults(m, order, body), ...conceptAmbitionFaults(body)];
 }
