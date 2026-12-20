@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T18:25Z
+Updated: 2026-12-20T19:10Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -114,17 +114,31 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   catalogue plus main campaign can reach 150 per cent of a row (use
   rowLeft); `why` query text shown raw on start/ads; transactional
   mail for site-forms; exports for scene-chat, extrude, index-views.
-- Running now (18:25), cloud: gu-ads-wire; FIX-EXAM; FIX-SOCIAL-
-  ORDER; W-REVIEW ads-units; W-APPROVALS; FIX-SOCIAL-PRICES;
-  FIX-FOLLOWUPS-1; FIX-LEDGER-GATE; FIX-SOCIAL-COUNT; W-COST-TRUTH;
-  rival units rv-k-site-story (ingest lane), rv-front-walk, rv-tuner,
-  rv-mockup-video, rv-roi-content, rv-seo-fixes, rv-ads-crisis,
-  rv-ads-listen.
-  Waiting: rv-k-site-commerce, rv-k-seo-fix, rv-k-roi (ingest lane);
-  rv-site-wire; rv-ads-roi, rv-ads-dashboard; rv-combo-order;
-  rv-timing; rv-sched-labels; rv-model-upload; connect-meta guard;
-  reviews of gu-ads-meta/preview/run/replies, live-harness, exam-lift.
-  After FIX-EXAM: sit all six services for real and report marks.
+- 19:10 owner terms (LEDGER 4vi): launch every service but
+  ugc-photo-video; prices and the Opus review set by the owner at
+  launch; pictures resume, first case study is our own website
+  (order mubinflow-ae-site); Arabic checked by a tool, never a person;
+  Zernio is the owner's; deploy to the existing domain once the site
+  upgrade, the app and the visuals are done.
+- Merged 19:00: fix-ads-access, fix-web-tests, w-deploy-ready,
+  w-review-ads-units, rv-k-site-story, fix-ledger-gate, fix-exam,
+  w-launch-social, fix-followups-1, fix-social-prices. Red now:
+  worker-service ads-preflight order-step test; pnpm -r typecheck
+  (connect-snapchat review-clock, host-prod ads-accounts test);
+  no-mark-paid; npm run check (spend lines) -> FIX-GREEN.
+- Deploy blockers (W-DEPLOY-READY, docs/plan/deploy-runbook.md):
+  sign-up mail provider, Supabase sign-in keys, Postgres, object store,
+  Stripe keys and webhook, the invoice issuer's real details, model
+  key at go-live (4us). Owner decisions.
+- Running now (19:10), cloud: FIX-GREEN, FIX-SOCIAL-LAUNCH (SOC-L2..L5,
+  L3 blocks every paid post), FIX-ADS-DECISIONS (review items a-h),
+  FIX-EXAM-2 (trap matcher, service ids, six real sits), W-OWN-SITE-3
+  (capture fix, concept previews judged, cap USD 30), W-ARABIC-CHECK,
+  FIX-ROWS-3, RV-K-CHAIN (site-commerce, seo-fix, roi in one lane),
+  W-LAUNCH-WEBSITE, -LOGO, -SEO, -ADS, W-REVIEW ads-wire, W-DOOR-AB,
+  W-COST-TRUTH.
+  Next: W-REVIEW of signup/social billing after FIX-SOCIAL-LAUNCH;
+  study cards (U5), card select (U7), loop v2 (U8) after W-DOOR-AB.
   16:20: the lead-edit guard (4bw) wrongly blocked claude/gu-* and
   claude/fix-* workers; widened in 475bc1fa8, workers told to merge
   it. FIX-4FQ closed with no change (the flag was stale).
