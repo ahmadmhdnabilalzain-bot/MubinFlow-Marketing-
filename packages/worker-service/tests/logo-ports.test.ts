@@ -77,6 +77,19 @@ describe("the logo order job", () => {
     expect(r.ran).toEqual(["kit", "kit-gates", "approval"]);
     expect(logoState(r.events, iso(T0)).step).toBe("review");
   });
+  it("makes one more set of five when the client asks, not a third",
+    async () => {
+      const r = rig([...paid, five()]);
+      await r.tick();
+      expect(r.ran).toEqual([]);
+      r.events.push({ kind: "more-asked", at: iso(T0) });
+      await r.tick();
+      expect(r.ran).toEqual(["routes"]);
+      expect(r.events.filter((e) => e.kind === "routes")).toHaveLength(2);
+      r.events.push({ kind: "more-asked", at: iso(T0) });
+      await r.tick();
+      expect(r.ran).toEqual(["routes"]);
+    });
   it("starts no work inside the five minutes of the pick", async () => {
     const r = rig([...paid, five(), { kind: "picked", concept: "c1",
       at: iso(T0 - 60_000) }]);

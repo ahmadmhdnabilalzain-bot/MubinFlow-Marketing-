@@ -16,7 +16,7 @@ const pal = { ground: '#fbf8f1', ink: '#1f2a1c', primary: '#556b2f',
 
 export function compute() {
   const out = {};
-  for (const l of LIB.MARKETING_LOGOS) {
+  for (const l of [...LIB.MARKETING_LOGOS, ...LIB.MARKETING_KIT_LOGOS]) {
     if (!kitMark(l.draw, [...l.colours, '#000000'])) continue;
     const id = fitIdentity({ mark: l.id, palette: pal }, cafeSheet());
     if (!id) console.error(`${l.id}: no size passes`);

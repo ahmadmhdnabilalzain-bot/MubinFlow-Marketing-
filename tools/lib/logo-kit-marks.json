@@ -34,5 +34,53 @@
  "swash": {
   "iconPx": 128,
   "screenPx": 400
+ },
+ "date-palm": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "arch-door": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "dune-bands": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "coffee-bean": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "dhow-sails": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "petal-six": {
+  "iconPx": 128,
+  "screenPx": 400
+ },
+ "sun-wedges": {
+  "iconPx": 64,
+  "screenPx": 200
+ },
+ "step-tower": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "block-grid": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "leaf-duo": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "bold-ring": {
+  "iconPx": 24,
+  "screenPx": 96
+ },
+ "arc-trio": {
+  "iconPx": 24,
+  "screenPx": 96
  }
 }

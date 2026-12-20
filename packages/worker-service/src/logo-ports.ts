@@ -53,7 +53,8 @@ export function logoOrderPorts(ev: LogoEvents, m: LogoMakers,
 function work(m: LogoMakers, step: string, c: string, o: string,
   list: LogoEvent[]): Promise<Made & { languages?: string[] }> {
   switch (step) {
-    case "routes": return m.routes(c, o, setsMade(list) + 1);
+    case "routes":
+    case "routes-more": return m.routes(c, o, setsMade(list) + 1);
     case "adjust": return m.adjust(c, o);
     case "revise": return m.revise(c, o);
     case "fix": return m.fix(c, o);
@@ -69,7 +70,8 @@ function work(m: LogoMakers, step: string, c: string, o: string,
 function eventsAfter(step: string, list: LogoEvent[], at: string,
   r: { languages?: string[] }): LogoEvent[] {
   switch (step) {
-    case "routes": return [{ kind: "routes", set: setsMade(list) + 1,
+    case "routes":
+    case "routes-more": return [{ kind: "routes", set: setsMade(list) + 1,
       routes: 5, at }];
     case "adjust": return [{ kind: "adjusted", at }];
     case "revise": return [{ kind: "revision-made", at }];

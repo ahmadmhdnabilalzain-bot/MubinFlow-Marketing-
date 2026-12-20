@@ -15,7 +15,8 @@ test('a logo order runs end to end with no human on our side',
       '--out', out], { encoding: 'utf8' });
     assert.equal(r.status, 0, r.stdout + r.stderr);
     assert.match(r.stdout, /LIVE RUN COMPLETE/);
-    assert.match(r.stdout, /no-marks/);
+    assert.match(r.stdout, /no-third-set/);
+    assert.match(r.stdout, /the second set of five/);
     assert.match(r.stdout, /forged call-back: .*bad-signature/);
     assert.match(r.stdout, /signed Stripe test event: .*"paid":true/);
     assert.match(r.stdout, /pick-locked/);

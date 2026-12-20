@@ -29,7 +29,8 @@ export type LogoEvent =
 export const CLIENT_STEPS = ["intake", "brief-confirm", "payment",
   "pick", "review"] as const;
 /** Steps that spend on a paid call: held until the order is paid. */
-export const PAID_STEPS = ["routes", "adjust", "revise", "kit"] as const;
+export const PAID_STEPS = ["routes", "routes-more", "adjust", "revise",
+  "kit"] as const;
 
 const has = (ev: LogoEvent[], k: LogoEvent["kind"]) =>
   ev.some((e) => e.kind === k);
@@ -104,7 +105,9 @@ export function logoState(ev: LogoEvent[], now: string): OrderState {
     [!has(ev, "intake"), "intake"],
     [!has(ev, "brief-confirmed"), "brief-confirm"],
     [!has(ev, "paid"), "payment"],
-    [sets === 0 || owed, "routes"],
+    [sets === 0, "routes"],
+    // a different name: the job never runs the same slot twice in a row
+    [owed, "routes-more"],
     [count(ev, "feedback") > count(ev, "adjusted"), "adjust"],
     // the window is a wait for the client's pick: no work starts on a
     // pick before its five minutes are over (4rn)

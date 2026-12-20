@@ -77,11 +77,12 @@ export async function main() {
   const IDEAS = ['saffron dawn over the dunes', 'coffee cup as a lighthouse',
     'woven palm leaf craft heritage', 'bold monogram for a busy corner',
     'quiet geometric tile garden'];
-  const dryRoutes = () => {
+  const dryRoutes = (taken = []) => {
     const seen = new Set();
-    const first = OFFERED.filter((l) => !seen.has(l.family)
+    const pool = OFFERED.filter((l) => !taken.includes(l.id));
+  const first = pool.filter((l) => !seen.has(l.family)
       && seen.add(l.family));
-    const ms = [...first, ...OFFERED.filter((l) => !first.includes(l))]
+    const ms = [...first, ...pool.filter((l) => !first.includes(l))]
       .slice(0, 5);
     const hues = ['#d62828', '#2a9d8f', '#3a0ca3', '#e9c46a', '#6a994e'];
     const faces = ['inter', 'dm-serif', 'bebas', 'script', 'archivo'];
@@ -92,8 +93,10 @@ export async function main() {
         secondary: '#888888', accent: '#cccccc' },
       headline: { en: `Head ${i}`, ar: `عنوان ${i}` } })) };
   };
+  const takenIn = (t) => (/Do not reuse these marks: ([^.]*)\./.exec(t)?.[1]
+    ?? '').split(', ').filter(Boolean);
   const ask = DRY ? async (task) => JSON.stringify(/Make set/.test(task)
-    ? dryRoutes() : { route: { ...dryRoutes().routes[2] } })
+    ? dryRoutes(takenIn(task)) : { route: { ...dryRoutes().routes[2] } })
     : (task) => call('logo-routes', 'logo-designer', task);
   const dryRead = async () => cafeSheet().tradeName.en;
   const readBack = DRY ? dryRead : (png) => withUsage({ job: JOB,
@@ -194,13 +197,23 @@ export async function main() {
   const sets = st.get('sets.json');
   say(`routes: ${sets[0].routes.map((r) => `${r.name} (${r.mark})`)
     .join('; ')}`);
-  // 3. "None of these": the library has no more kit-ready marks.
-  const pool = markPool(sets.flatMap((x) => x.routes.map((r) => r.mark)));
-  const more = mayAsk(await events(), iso(), 'more', pool);
+  // 3. "None of these": one more set of five, once (4rf, not a round).
+  const taken = () => st.get('sets.json').flatMap((x) => x.routes
+    .map((r) => r.mark));
+  const more = mayAsk(await events(), iso(), 'more', markPool(taken()));
   say(`client asks for five more -> ${JSON.stringify(more)}`);
-  if (more.ok) fail('a second set should be refused with no marks left');
-  // 4. So the client gives feedback and one route is adjusted (4rq).
-  const target = sets[0].routes[2];
+  if (!more.ok) fail('one more set should be allowed');
+  await add({ kind: 'more-asked', at: iso() });
+  s = await tick('the second set of five');
+  const sets2 = st.get('sets.json');
+  say(`set 2: ${sets2[1].routes.map((r) => `${r.name} (${r.mark})`)
+    .join('; ')}`);
+  // 3b. A third set is refused; the client gives feedback instead (4rq).
+  const third = mayAsk(await events(), iso(), 'more', markPool(taken()));
+  say(`client asks for a third set -> ${JSON.stringify(third)}`);
+  if (third.ok) fail('a third set must be refused');
+  // 4. One route is adjusted from the feedback.
+  const target = sets2[1].routes[2];
   fs.writeFileSync(path.join(st.dir, 'feedback.txt'), 'I like the third '
     + 'one but it feels cold. Make it warmer, more olive and more hand-made.');
   st.put('target.json', { concept: target.id });
@@ -208,7 +221,7 @@ export async function main() {
   s = await tick('feedback: one route adjusted');
   // 5. The client picks it, changes the pick within five minutes, and
   //    then it locks.
-  await add({ kind: 'picked', concept: sets[0].routes[0].id, at: iso() });
+  await add({ kind: 'picked', concept: sets2[1].routes[0].id, at: iso() });
   clock += 120_000;
   await add({ kind: 'picked', concept: target.id, at: iso() });
   st.put('pick.json', { concept: target.id });

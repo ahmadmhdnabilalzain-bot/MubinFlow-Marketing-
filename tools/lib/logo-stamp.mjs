@@ -25,6 +25,9 @@ export function lineD(text, arabic, cx, cy, w, maxH) {
   return BK.toD(BK.place(s.cmds, k, tx, ty));
 }
 
+/** The thinnest line of a stamp, as a share of its width: 1.5% is 0.4 mm
+ * on a 27 mm stamp, which a rubber or laser stamp keeps. */
+export const MIN_LINE = 0.015;
 const ring = (cx, cy, r, w) => {
   const c = (rr) => `M${f2(cx - rr)} ${cy}A${rr} ${rr} 0 1 0 ${f2(cx + rr)} `
     + `${cy}A${rr} ${rr} 0 1 0 ${f2(cx - rr)} ${cy}Z`;
@@ -45,7 +48,7 @@ export function stampSvg(sheet, shape, colour) {
   const l = stampLines(sheet), ink = INKS[colour];
   const round = shape === 'round', S = round ? 300 : 400;
   const H = round ? 300 : 220;
-  const parts = round ? [ring(150, 150, 144, 8), ring(150, 150, 116, 3),
+  const parts = round ? [ring(150, 150, 144, 9), ring(150, 150, 114, 5),
     lineD(l.en, false, 150, 105, 170, 34), lineD(l.ar, true, 150, 150, 150, 44),
     lineD(`No. ${l.no}`, false, 150, 200, 110, 22)]
     : [frame(6, 6, 388, 208, 8), lineD(l.en, false, 200, 58, 330, 36),

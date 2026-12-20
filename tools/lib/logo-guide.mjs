@@ -19,6 +19,7 @@ const T = {
     intro: 'Everything in this zip is yours to use. Here is how to print '
       + 'the cards, set up your e-mail signature and order your stamp.',
     nav: 'Arabic', home: 'English',
+    made: 'Made for you by MubinFlow - Marketing.',
     inside: ['logo/: your logo as svg, pdf and png, in English, Arabic, '
       + 'bilingual and stacked versions, in colour, one colour, reversed '
       + 'and black',
@@ -60,6 +61,7 @@ const T = {
     intro: 'كل ما في هذا الملف المضغوط لك. إليك طريقة طباعة البطاقات '
       + 'وإعداد توقيع البريد الإلكتروني وطلب الختم.',
     nav: 'English', home: 'العربية',
+    made: 'أُعدّ لك عبر MubinFlow - Marketing.',
     inside: ['logo/: شعارك بصيغ svg وpdf وpng بنسخ إنجليزية وعربية وثنائية '
       + 'اللغة ومتراصة، بالألوان وبلون واحد ومعكوساً وبالأسود',
     'print/: بطاقات العمل والأوراق الرسمية بملفات PDF جاهزة للطباعة، '
@@ -103,6 +105,7 @@ export function guidePage(lang, name) {
     heading: t.h[i], items: items.map(H.esc), ordered: i === 2 }));
   return H.renderPage({ lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
     title: t.title(name), intro: t.intro, sections,
+    after: [`<p>${t.made}</p>`],
     nav: [{ href: lang === 'en' ? 'ar/index.html' : '../index.html',
       text: t.nav, lang: lang === 'en' ? 'ar' : 'en' }] });
 }
@@ -118,6 +121,8 @@ export function readme(name, paths) {
     'signature and your stamp. The Arabic guide is guide/ar/index.html.',
     '', `${name}: شعارك وحقيبة أعمالك`,
     'افتح guide/index.html أولاً: يشرح الطباعة وتوقيع البريد والختم.',
-    'الدليل العربي في guide/ar/index.html.', '', 'Files:',
+    'الدليل العربي في guide/ar/index.html.', '',
+    'Made for you by MubinFlow - Marketing.',
+    'أُعدّ لك عبر MubinFlow - Marketing.', '', 'Files:',
     ...paths.map((p) => `  ${p}`), ''].join('\n');
 }

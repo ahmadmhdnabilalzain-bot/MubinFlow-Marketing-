@@ -37,3 +37,8 @@ test('a kit with its own guide or README is refused', () => {
 test('the zip is the same twice (a fixed time)', () => {
   assert.deepEqual(buildLogoZip('x', kit).bytes, buildLogoZip('x', kit).bytes);
 });
+test('the product is named MubinFlow - Marketing, in both languages', () => {
+  for (const l of ['en', 'ar']) {
+    assert.ok(guidePage(l, 'x').includes('MubinFlow - Marketing'), l);
+  }
+});
