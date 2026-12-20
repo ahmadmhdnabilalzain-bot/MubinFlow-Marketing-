@@ -1,12 +1,9 @@
-// Writes org/element-library/ui-elements.json records for the form
+// Writes org/element-library/ui-elements-lib2a.json records for the form
 // elements from the real checks. Run: node --import tsx <this file>.
 import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { FORM_ELEMENTS } from "./specs";
-import { verdicts } from "./verdicts";
+import { RECORD_FILE as FILE, verdicts } from "./unit";
 
-const ROOT = join(new URL(".", import.meta.url).pathname, "../../../../..");
-const FILE = join(ROOT, "org/element-library/ui-elements.json");
 
 const { records, reasons } = await verdicts();
 const old = JSON.parse(readFileSync(FILE, "utf8")) as { kind: string;
