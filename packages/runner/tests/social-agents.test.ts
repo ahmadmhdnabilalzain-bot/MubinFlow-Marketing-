@@ -40,6 +40,24 @@ describe("the social writer", () => {
     expect(seen[0]!.first).toMatch(/DATA from brief/);
     expect(seen[0]!.system).toMatch(/formal Modern Standard Arabic/);
   });
+  it("writes to the seat's own list, so a post is not returned for "
+    + "what the writer was never told", async () => {
+    const seen: SessionRequest[] = [];
+    const a = agentsOf(async (r) => { await r.dispatch("pieces",
+      { pieces: [POST] }); }, seen);
+    await a.write(BRIEF, ["2026-12-28"], "instagram");
+    const rules = seen[0]!.system;
+    for (const re of [/promise of delivery/, /same offer, no more and no/,
+      /no filler/, /does not follow the English sentence/]) {
+      expect(rules).toMatch(re);
+    }
+    // and the seat reads against the same points
+    const s2: SessionRequest[] = [];
+    const b = agentsOf(async (r) => { await r.dispatch("verdict",
+      { verdict: "approve", reasons: [] }); }, s2);
+    await b.seat(BRIEF, POST);
+    expect(s2[0]!.system).toMatch(/claim, price, offer or date the brief/);
+  });
   it("planted: a post with no Arabic caption is not accepted", async () => {
     const a = agentsOf(async (r) => { await r.dispatch("pieces", { pieces: [
       { ...POST, caption: { en: "Hi" } }] }); });

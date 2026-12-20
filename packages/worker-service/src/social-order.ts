@@ -53,11 +53,11 @@ async function vetted(c: Ctx, piece: SocialPiece):
   let cur = piece;
   for (let tries = 0; tries < 2; tries++) {
     const a = await c.p.senior(c.client, c.order, cur);
-    if (a.ok) return cur;
+    if (a.ok) return a.piece ?? cur;
     cur = await c.p.repair(c.client, c.order, cur, a.reasons);
   }
   const last = await c.p.senior(c.client, c.order, cur);
-  return last.ok ? cur : null;
+  return last.ok ? last.piece ?? cur : null;
 }
 
 async function makeFirstSet(c: Ctx, count: number): Promise<JobResult> {

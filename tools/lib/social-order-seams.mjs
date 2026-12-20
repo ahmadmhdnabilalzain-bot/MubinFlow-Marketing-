@@ -92,8 +92,8 @@ export function socialSeams({ agents, briefOf, base, platform, job,
       } catch (e) { return { ok: false, message: String(e.message) }; }
     },
     async senior(c, o, p) {
-      const w = written(c, o, p.id), b = await briefOf(c, o);
-      const cur = { ...w, caption: p.caption };
+      const b = await briefOf(c, o);
+      let cur = { ...written(c, o, p.id), caption: p.caption };
       let reasons = [];
       const ask = async (i) => {
         if (i.kind === 'consult') return { stance: 'approve',
@@ -104,10 +104,17 @@ export function socialSeams({ agents, briefOf, base, platform, job,
         return a.ok ? { verdict: 'approve', reasons: ['read and passed'] }
           : { verdict: 'return', reasons: a.reasons };
       };
+      // a returned post goes back to the writer before the seat reads it
+      // again: the matrix's own rework step, not the same text twice
+      const rework = async (_artifact, why) => {
+        cur = await door('social-repair', 'copywriter', c, o,
+          () => agents.repair(b, cur, why));
+        keep(c, o, p.id, cur);
+      };
       const r = await approve({ artifact: 'copy-deliverable', matrix,
-        agents: names, ask });
-      return r.status === 'signed-off' ? { ok: true }
-        : { ok: false, reasons };
+        agents: names, ask, rework });
+      return r.status === 'signed-off' ? { ok: true,
+        piece: { ...p, caption: cur.caption } } : { ok: false, reasons };
     },
     async repair(c, o, p, reasons) {
       const w = await door('social-repair', 'copywriter', c, o,
