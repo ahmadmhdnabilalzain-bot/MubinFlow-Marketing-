@@ -133,13 +133,16 @@ test('the cap is set by the environment, before the call', async () => {
   } finally { delete process.env.MF_SEAT_REPLY_CAP_USD; }
 });
 
+const MEASURED_DOOR_CHARS = 43_320;
+
 test('4td: the estimate is within 1.5 times of what was measured', () => {
   // docs/verification/w-s9-picture-tokens.txt: the judge's call code
   // sent 0, 1, 2 and 4 of the app's own screenshots; and the seat's
   // and the judge's path with the same door, 20,385 tokens each
   // (docs/verification/w-s10-calibration.txt)
   const MEASURED = { 0: 20_316, 1: 21_174, 2: 22_100, 4: 27_973 };
-  const door = assemble('managing-director').text;
+  // the door as measured: 43,320 characters (it grows with the rules)
+  const door = 'x'.repeat(MEASURED_DOOR_CHARS);
   for (const [n, tokens] of Object.entries(MEASURED)) {
     const est = estimateSeatTokens(`Answer with one word.\n${door}`,
       'Reply with the single word OK. Do not describe anything.',
@@ -152,11 +155,18 @@ test('4td: the estimate is within 1.5 times of what was measured', () => {
 test('4td: the cold cost of a reply is estimated within 1.5 times', () => {
   // measured, cold cache, Sonnet, the same door: USD 0.0816 (both paths)
   const COLD = 0.0816;
-  const door = assemble('managing-director').text;
+  const door = 'x'.repeat(MEASURED_DOOR_CHARS);
   const est = estimateSeatUsd('sonnet', `Answer with one word.\n${door}`,
     'Reply with the single word OK.');
   assert.ok(est >= COLD, `${est} < ${COLD}`);
   assert.ok(est <= COLD * 1.5, `${est} > ${COLD * 1.5}`);
-  // so a cap of USD 0.10 holds a managing-director reply
+  // so a cap of USD 0.10 holds a managing-director reply of that door
   assert.equal(seatCostProblem('sonnet', `x\n${door}`, 'hi', 0.1), null);
+});
+
+test('4td: the door of today still fits a reply under its cap', () => {
+  // fails when the rules grow so far that a seat's reply cannot be made
+  const door = assemble('managing-director').text;
+  assert.equal(seatCostProblem('sonnet', `x\n${door}`, '{}'), null,
+    `door ${door.length} characters`);
 });
