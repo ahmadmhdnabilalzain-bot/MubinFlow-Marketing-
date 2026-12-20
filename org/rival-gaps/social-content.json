@@ -95,17 +95,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.feedbird.arabic",
@@ -315,17 +317,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.mixbloom.arabic",
@@ -533,17 +537,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.lyfemarketing.arabic",
@@ -756,17 +762,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.99dollarsocial.arabic",
@@ -976,17 +984,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.superside.arabic",
@@ -1190,17 +1200,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.vaynermedia.arabic",
@@ -1400,17 +1412,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.wearesocial.arabic",
@@ -1613,17 +1627,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.jellyfish.arabic",
@@ -1816,17 +1832,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.monks.arabic",
@@ -2022,17 +2040,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.whalar.arabic",
@@ -2227,17 +2247,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.viralnation.arabic",
@@ -2443,17 +2465,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.ignitesocialmedia.arabic",
@@ -2651,17 +2675,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.ogilvy.arabic",
@@ -2855,17 +2881,19 @@
     ]
    },
    "ours": [
-    "Messages tab with one thread, previews mailed at once with a",
-    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
-    "is no screen yet where the client approves or comments on a",
-    "piece."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The client approve and comment screen is not built; the",
-    "order's acts have no screen to write them."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.edelman.arabic",
@@ -3107,18 +3135,19 @@
     ]
    },
    "ours": [
-    "No post goes out unapproved: the client signs in to",
-    "approve, or 48 hours of silence approves it (the",
-    "engine's rule; never a regulated client's); one reminder",
-    "at 24 hours; the bytes sent are the bytes first seen.",
-    "Proven by planted-fault tests and a run on fakes."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The approval screen is the content front's, not walked",
-    "here."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.mixbloom.cap-approval-before-publish",
@@ -3141,18 +3170,19 @@
     ]
    },
    "ours": [
-    "No post goes out unapproved: the client signs in to",
-    "approve, or 48 hours of silence approves it (the",
-    "engine's rule; never a regulated client's); one reminder",
-    "at 24 hours; the bytes sent are the bytes first seen.",
-    "Proven by planted-fault tests and a run on fakes."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The approval screen is the content front's, not walked",
-    "here."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.99dollarsocial.cap-approval-before-publish",
@@ -3172,18 +3202,19 @@
     ]
    },
    "ours": [
-    "No post goes out unapproved: the client signs in to",
-    "approve, or 48 hours of silence approves it (the",
-    "engine's rule; never a regulated client's); one reminder",
-    "at 24 hours; the bytes sent are the bytes first seen.",
-    "Proven by planted-fault tests and a run on fakes."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The approval screen is the content front's, not walked",
-    "here."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.superside.cap-approval-before-publish",
@@ -3202,18 +3233,19 @@
     ]
    },
    "ours": [
-    "No post goes out unapproved: the client signs in to",
-    "approve, or 48 hours of silence approves it (the",
-    "engine's rule; never a regulated client's); one reminder",
-    "at 24 hours; the bytes sent are the bytes first seen.",
-    "Proven by planted-fault tests and a run on fakes."
+    "The client approves, says no or comments on each piece on a",
+    "signed-in screen, in English and Arabic; nothing goes out",
+    "unapproved."
    ],
    "gap": [
-    "The approval screen is the content front's, not walked",
-    "here."
+    "Closed 2026-12-20: the client front was walked on the real screens",
+    "(rv-front-walk): piece page approve, say no and comment, English",
+    "and Arabic, stored approval read back;",
+    "tests/journeys/front-walk.test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-content.feedbird.cap-period-report",
@@ -3233,16 +3265,18 @@
     ]
    },
    "ours": [
-    "A report 48 hours after the client's chosen period:",
-    "posts, reach, engagements and the change against the",
-    "period before, in English and Arabic. Proven on fakes."
+    "A report 48 hours after the client's period: posts, reach, clicks",
+    "and the enquiries they report, beside the period before; what is",
+    "not measured is said so; no claim of revenue; both languages."
    ],
    "gap": [
-    "Their reports also state ROI or attribution; ours does",
-    "not yet."
+    "Closed 2026-12-20: run for a December period through the jobs",
+    "table (rv-roi-content); test",
+    "packages/worker-service/tests/social-report-roi.test.ts."
    ],
    "unit": "rv-roi-content",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-roi-content.txt"
   },
   {
    "id": "social-content.mixbloom.cap-period-report",
@@ -3262,16 +3296,18 @@
     ]
    },
    "ours": [
-    "A report 48 hours after the client's chosen period:",
-    "posts, reach, engagements and the change against the",
-    "period before, in English and Arabic. Proven on fakes."
+    "A report 48 hours after the client's period: posts, reach, clicks",
+    "and the enquiries they report, beside the period before; what is",
+    "not measured is said so; no claim of revenue; both languages."
    ],
    "gap": [
-    "Their reports also state ROI or attribution; ours does",
-    "not yet."
+    "Closed 2026-12-20: run for a December period through the jobs",
+    "table (rv-roi-content); test",
+    "packages/worker-service/tests/social-report-roi.test.ts."
    ],
    "unit": "rv-roi-content",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-roi-content.txt"
   },
   {
    "id": "social-content.superside.cap-period-report",
@@ -3290,16 +3326,18 @@
     ]
    },
    "ours": [
-    "A report 48 hours after the client's chosen period:",
-    "posts, reach, engagements and the change against the",
-    "period before, in English and Arabic. Proven on fakes."
+    "A report 48 hours after the client's period: posts, reach, clicks",
+    "and the enquiries they report, beside the period before; what is",
+    "not measured is said so; no claim of revenue; both languages."
    ],
    "gap": [
-    "Their reports also state ROI or attribution; ours does",
-    "not yet."
+    "Closed 2026-12-20: run for a December period through the jobs",
+    "table (rv-roi-content); test",
+    "packages/worker-service/tests/social-report-roi.test.ts."
    ],
    "unit": "rv-roi-content",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-roi-content.txt"
   },
   {
    "id": "social-content.ignitesocialmedia.cap-period-report",
@@ -3318,16 +3356,18 @@
     ]
    },
    "ours": [
-    "A report 48 hours after the client's chosen period:",
-    "posts, reach, engagements and the change against the",
-    "period before, in English and Arabic. Proven on fakes."
+    "A report 48 hours after the client's period: posts, reach, clicks",
+    "and the enquiries they report, beside the period before; what is",
+    "not measured is said so; no claim of revenue; both languages."
    ],
    "gap": [
-    "Their reports also state ROI or attribution; ours does",
-    "not yet."
+    "Closed 2026-12-20: run for a December period through the jobs",
+    "table (rv-roi-content); test",
+    "packages/worker-service/tests/social-report-roi.test.ts."
    ],
    "unit": "rv-roi-content",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-roi-content.txt"
   },
   {
    "id": "social-content.viralnation.cap-period-report",
@@ -3346,16 +3386,18 @@
     ]
    },
    "ours": [
-    "A report 48 hours after the client's chosen period:",
-    "posts, reach, engagements and the change against the",
-    "period before, in English and Arabic. Proven on fakes."
+    "A report 48 hours after the client's period: posts, reach, clicks",
+    "and the enquiries they report, beside the period before; what is",
+    "not measured is said so; no claim of revenue; both languages."
    ],
    "gap": [
-    "Their reports also state ROI or attribution; ours does",
-    "not yet."
+    "Closed 2026-12-20: run for a December period through the jobs",
+    "table (rv-roi-content); test",
+    "packages/worker-service/tests/social-report-roi.test.ts."
    ],
    "unit": "rv-roi-content",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-roi-content.txt"
   },
   {
    "id": "social-content.whalar.cap-period-report",
@@ -3374,16 +3416,18 @@
     ]
    },
    "ours": [
-    "A report 48 hours after the client's chosen period:",
-    "posts, reach, engagements and the change against the",
-    "period before, in English and Arabic. Proven on fakes."
+    "A report 48 hours after the client's period: posts, reach, clicks",
+    "and the enquiries they report, beside the period before; what is",
+    "not measured is said so; no claim of revenue; both languages."
    ],
    "gap": [
-    "Their reports also state ROI or attribution; ours does",
-    "not yet."
+    "Closed 2026-12-20: run for a December period through the jobs",
+    "table (rv-roi-content); test",
+    "packages/worker-service/tests/social-report-roi.test.ts."
    ],
    "unit": "rv-roi-content",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-roi-content.txt"
   },
   {
    "id": "social-content.vaynermedia.cap-period-report",
@@ -3402,16 +3446,18 @@
     ]
    },
    "ours": [
-    "A report 48 hours after the client's chosen period:",
-    "posts, reach, engagements and the change against the",
-    "period before, in English and Arabic. Proven on fakes."
+    "A report 48 hours after the client's period: posts, reach, clicks",
+    "and the enquiries they report, beside the period before; what is",
+    "not measured is said so; no claim of revenue; both languages."
    ],
    "gap": [
-    "Their reports also state ROI or attribution; ours does",
-    "not yet."
+    "Closed 2026-12-20: run for a December period through the jobs",
+    "table (rv-roi-content); test",
+    "packages/worker-service/tests/social-report-roi.test.ts."
    ],
    "unit": "rv-roi-content",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-roi-content.txt"
   }
  ]
 }
