@@ -2539,9 +2539,15 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
+      '@payroll/marketing-connect-zernio':
+        specifier: workspace:*
+        version: link:../connect-zernio
       '@payroll/marketing-pilot':
         specifier: workspace:*
         version: link:../pilot
+      '@payroll/marketing-queue':
+        specifier: workspace:*
+        version: link:../queue
     devDependencies:
       '@types/node':
         specifier: 22.20.7
