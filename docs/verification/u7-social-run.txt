@@ -1,19 +1,19 @@
 U7 social content order: live scenario (LEDGER 4kg), 2026-12-20.
-Command: node --import tsx tools/social-order-scenario.mjs
-Picture step alone, when the Google key exists:
-  node --import tsx tools/social-order-scenario.mjs --pictures
+Command: NODE_USE_ENV_PROXY=1 node --import tsx tools/social-order-scenario.mjs
+Picture step alone: add --pictures.
 What is real: the order job (packages/worker-service/src/social-order.ts),
 the engine's silence and revision rules, the approvals matrix and runner
 (org/approvals.json), the Stripe verify path (packages/pay-stripe
 signatureOk and eventOf) on a signed test-mode event made at the HTTP
-edge, the delivery zip and its durable store, and the Gemini door.
+edge, the delivery zip and its durable store, and the three pictures:
+Nano Banana 3 on fal through packages/media-gen and the metered usage
+gateway (job INT-u7-social, cap USD 3, spent USD 0.1186 in this run).
 What is scripted: the copywriter and the seats' judgements (no model
-call), the Stripe event (no network call to Stripe).
-The Google door answered 401 "no key": every picture is a labelled
-stand-in (file name ends -standin, the guide says so, the piece says so).
-Cost of the run: USD 0 (the door refused before any charge).
+call), and the Stripe event (no call to Stripe).
 Fake clock: +0h is 2026-12-21 08:00 UTC; the run is 57 simulated hours.
 ==================================================================
+(node:19456) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
 UAE client Dune & Co. Bakery; start 2026-12-21T08:00:00.000Z
 +000h MESSAGE intake
     EN: Tell us about your business and what you want to post. Your brief is read back to you before anything is made.
@@ -78,18 +78,19 @@ README.txt
 usage-guide.txt
 2026-12-28-instagram-01/caption.txt
 2026-12-28-instagram-01/caption-ar.txt
-2026-12-28-instagram-01/p1-standin.png
+2026-12-28-instagram-01/p1.png
 2026-12-30-instagram-01/caption.txt
 2026-12-30-instagram-01/caption-ar.txt
-2026-12-30-instagram-01/p2-standin.png
+2026-12-30-instagram-01/p2.png
 2027-01-01-instagram-01/caption.txt
 2027-01-01-instagram-01/caption-ar.txt
-2027-01-01-instagram-01/p3-standin.png
+2027-01-01-instagram-01/p3.png
 schedule.csv
 --- pictures
-p1: STAND-IN, door said: door answered 401: no key
-p2: STAND-IN, door said: door answered 401: no key
-p3: STAND-IN, door said: door answered 401: no key
+spent: USD 0.1186 (cap 3)
+p1: made by Nano Banana 3
+p2: made by Nano Banana 3
+p3: made by Nano Banana 3
 reads back from the kept folder: yes
 zip kept under <run folder>/zips
 pieces approved by client: 1, by silence: 2

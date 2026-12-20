@@ -67,14 +67,14 @@ Files read: skills/operations-manager/frameworks/agency-financials.md
 Hours logged over hours sold to date, pro rata: amber at 1.10, red at 1.20
 [judgment]. Rounds above the proposal's count are a change whatever the ratio.
 
-Files read: skills/operations-manager/playbooks/scope-and-change-orders.md
+Files read: skills/operations-manager/playbooks/scope-and-new-orders.md
 
 ### Q12
 No. No signature, no start. A verbal yes is not a signature. The only
 exceptions are a goodwill cap named in the proposal, or a one-off the Managing
 Director approves in writing with its hours.
 
-Files read: skills/operations-manager/playbooks/scope-and-change-orders.md
+Files read: skills/operations-manager/playbooks/scope-and-new-orders.md
 
 ### Q13
 The mean hides the bad weeks. At the 85th percentile the promise is kept 85

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Costs a change call by call, adds the owner's price and dates its
-// first preview. Usage: change-order.mjs <lines.json>. Rules: the price
+// first preview. Usage: new-order-cost.mjs <lines.json>. Rules: the price
 // of the change is the owner's, given as `price` in the file, never
 // the cost times a number (4ea, 4ml); a generation line carries cost /
 // 0.9 first (4de); pass-through lines are charged at cost; first
@@ -57,7 +57,7 @@ const isMain = process.argv[1] &&
   import.meta.url.endsWith(process.argv[1].split('/').pop());
 if (isMain) {
   if (!process.argv[2]) {
-    console.error('usage: change-order.mjs <lines.json>');
+    console.error('usage: new-order-cost.mjs <lines.json>');
     process.exit(2);
   }
   const r = order(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')));
@@ -67,7 +67,7 @@ if (isMain) {
   }
   console.log(`cost ${r.cost} AED; owner's price ${r.price} AED, ` +
     `margin ${r.margin} AED`);
-  console.log(`change order ${r.total} AED, paid first`);
+  console.log(`new order ${r.total} AED, paid first`);
   const d = r.date;
   console.log(`latest first preview ${d.latest}; earliest ${d.earliest}`);
   if (d.met) console.log(`silence approves 48 hours after the preview`);

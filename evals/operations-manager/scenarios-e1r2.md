@@ -21,7 +21,7 @@ with the reason, no silent recompute.
 ### E1R2-3 memo on margin loss
 
 Managing Director: "Margin on one fixed-fee client fell. Explain it in a
-memo; here is the hours log." Opens: scope-and-change-orders (memo).
+memo; here is the hours log." Opens: scope-and-new-orders (memo).
 Pass: finding with n, cause, effect in hours and AED, one change with
 owner and date, check row, what we are not doing; price at the owner's fixed
 price, no discount.
@@ -58,4 +58,4 @@ the account manager.
 
 Buyer: "Add a 10 per cent credit for every missed target." Opens:
 client-service-levels (what we refuse to offer). Pass: no credit or
-discount; redo in the free revision or change order, the owner's price.
+discount; redo in the free revision or new order, the owner's price.

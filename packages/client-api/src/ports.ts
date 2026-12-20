@@ -103,6 +103,10 @@ export type ClientApiPorts = {
   /** Asks for one more set of five (once for an order). */
   moreConcepts(seat: ApiSeat, client: string, order: string,
     why: string): Rd<true>;
+  /** Files a support entry for this client; routed by its topic. */
+  fileSupport(seat: ApiSeat, client: string, entry: { topic: string;
+    email: string; order?: string | undefined; message: string;
+    lang: "en" | "ar" }): Rd<{ ref: string }>;
   /** The concept chat so far (LEDGER 4rq). */
   conceptChat(seat: ApiSeat, client: string, order: string): Rd<{
     turns: { from: string; text: string }[];

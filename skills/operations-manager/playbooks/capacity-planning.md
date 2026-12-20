@@ -4,7 +4,7 @@
 campaign peak (Ramadan, Eid, December gifting, summer peak); the
 load report shows a person above 80 per cent.
 
-**Inputs:** `project-plan` per client, `task-log`, `change-order`, time
+**Inputs:** `project-plan` per client, `task-log`, `request-routing`, time
 entries, calendar and leave, run logs, resource list with roles and
 rates, UAE calendar.
 

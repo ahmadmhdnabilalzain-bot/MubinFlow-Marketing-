@@ -7,9 +7,9 @@ when review cycles overrun. Skip it for a single quick asset.
 
 ## Round rules
 
-1. **One included revision, then a change order (4ea).** For the
-   client, one free revision with clear, workable feedback is
-   included; a rework or new direction is a change order, paid first.
+1. **Two included rounds, then a plain refusal (4qr).** For the client, two
+   rounds with clear, workable feedback are included; a third is refused, and
+   the pick is locked 5 minutes after it is made (4rn).
    Inside the agency, critique still runs in steps (idea and
    hierarchy, then execution, then named defects) [judgment]; those
    steps are internal and never promised as client rounds.

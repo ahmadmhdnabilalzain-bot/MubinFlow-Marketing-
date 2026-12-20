@@ -24,7 +24,7 @@ describe("minor revisions", () => {
     expect(decideRevision(s, "p2", "minor").ok).toBe(true);
     const r = decideRevision(s, "p1", "minor");
     expect(r).toMatchObject({ ok: false, reason: "revision-used",
-      changeOrder: true, offer: "new-piece" });
+      requestRouting: true, offer: "new-piece" });
     expect(decideRevision(s, "p1", "full")).toMatchObject({ ok: false,
       reason: "revision-used", offer: "new-piece" });
     expect(r.ok === false && r.message).toMatch(/new piece/);

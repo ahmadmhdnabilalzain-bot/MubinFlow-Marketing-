@@ -205,7 +205,7 @@
       "gesture": "Approve a change to scope, price or dates.",
       "documents": [
         {
-          "artifact": "change-order",
+          "artifact": "request-routing",
           "when": "always"
         }
       ]

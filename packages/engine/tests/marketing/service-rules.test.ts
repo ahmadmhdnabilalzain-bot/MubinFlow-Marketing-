@@ -130,10 +130,10 @@ describe("revision check", () => {
       .toBe("clarify");
     expect(chk([]).verdict).toBe("clarify");
   });
-  it("a new direction is a change order, not a revision", () => {
+  it("a new direction is a new order, not a revision", () => {
     expect(chk([{ target: "logo-primary",
       change: "we want a new direction with a lion" }]))
-      .toMatchObject({ verdict: "change-order",
+      .toMatchObject({ verdict: "request-routing",
         outside: ["logo-primary"] });
   });
   it("no round left: no revision", () => {

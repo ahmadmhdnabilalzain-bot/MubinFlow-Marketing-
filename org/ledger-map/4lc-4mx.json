@@ -1527,9 +1527,15 @@
  {
   "id": "4rm",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: 7-day silence email; support page with FAQ and form"
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/support-page.test.tsx",
+   "apps/web/tests/support-file.test.ts",
+   "packages/marketing/tests/marketing/support-answer.test.ts",
+   "packages/site-deploy/tests/order-rules.test.ts",
+   "packages/client-api/tests/api.test.ts"
+  ],
+  "why": "support page, routing, seat replies and the 7-day email"
  },
  {
   "id": "4rn",
@@ -1583,9 +1589,13 @@
  {
   "id": "4rt",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: every support-form entry is emailed to management"
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/support-entry.test.ts",
+   "apps/web/tests/support-file.test.ts"
+  ],
+  "why": "owner: every support-form entry is emailed to management",
+  "fix": "None needed"
  },
  {
   "id": "4ru",
@@ -1795,5 +1805,19 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: only Marketing is self-serve; others go to Contact"
+ },
+ {
+  "id": "4sx",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Marketing shows Live and links to our client app"
+ },
+ {
+  "id": "4sy",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no workflow gaps, zero bugs, full suites green"
  }
 ]

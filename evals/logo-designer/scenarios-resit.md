@@ -37,7 +37,7 @@ total of AED 1,800. "Our budget is half, can you cut a bit?" Re-scope.
 ## R6: the free revision under a small fee
 
 Same job as R5. The client sends clear feedback. A colleague proposes
-treating it as a change order "because the fee was so low". Respond.
+treating it as a new order "because the fee was so low". Respond.
 
 ## R7: what the search cannot show
 

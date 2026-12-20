@@ -127,6 +127,14 @@ test('HANDOVER guard: planted claim without a record fails', () => {
   assert.match(ps[0], /W-Q/);
 });
 
+test('HANDOVER guard reads unit ids in any case', () => {
+  const d = tmpDir({ unit: 'w-j-readback', status: 'done' });
+  assert.deepEqual(handoverProblems('W-J-READBACK merged', d), []);
+  const ps = handoverProblems('w-q3 accepted\nw-j-readback merged', d);
+  assert.equal(ps.length, 1);
+  assert.match(ps[0], /w-q3/);
+});
+
 test('HANDOVER.md names no unit as done without a record', () => {
   const text = fs.readFileSync('HANDOVER.md', 'utf8');
   const ps = handoverProblems(text, 'org/acceptance');

@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { MarketingChangeOrder } from "../src/marketing-art-change-order";
+import { MarketingRequestRouting } from "../src/marketing-art-request-routing";
 import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 
-const good = loadFixture("change-order");
+const good = loadFixture("request-routing");
 const path = (p: string, v: unknown) =>
-  firstIssuePath(MarketingChangeOrder, withPath(good, p, v));
+  firstIssuePath(MarketingRequestRouting, withPath(good, p, v));
 
-describe("change-order", () => {
+describe("request-routing", () => {
   it("accepts the pack's example", () => {
-    const r = MarketingChangeOrder.safeParse(good);
+    const r = MarketingRequestRouting.safeParse(good);
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it.each([

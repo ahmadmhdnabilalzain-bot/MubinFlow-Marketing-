@@ -1,7 +1,8 @@
 // The pictures of a social content order (LEDGER 4sg): every picture
-// is made by Nano Banana 3 through our Google door (gemini-door.mjs),
-// metered by the usage gateway under the order's job and its cap. When
-// the door refuses or does not answer (no key, no network), the order
+// is made by Nano Banana 3 on fal (packages/media-gen, as
+// tools/lib/preview-image.mjs does for concepts), metered by the usage
+// gateway under the order's job and its cap. When the call is refused
+// or does not answer (no key, no network, the cap), the order
 // does not stop: a labelled stand-in takes the picture's place, the
 // piece says so (`standIn`), the zip names the file `-standin`, and
 // the refusal is returned so the run can file it. `--pictures` of
@@ -9,11 +10,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { GEMINI_V1BETA, geminiFetch } from './gemini-door.mjs';
 
-const RELAY = `${GEMINI_V1BETA}/interactions`;
-// The door refuses Arabic letters in a body, so a prompt is English:
-// a picture holds no text of any language.
+export const ENDPOINT = 'google/nano-banana-3';
+// A prompt is English and a picture holds no text of any language.
 const TAIL = ' Editorial photograph, natural light, no text, no letters,'
   + ' no logos, no watermark, no people\'s faces.';
 
@@ -46,27 +45,37 @@ export function standInPng(size = 64) {
     chunk('IEND', Buffer.alloc(0))]);
 }
 
-/** One picture from the door, or the reason it was not made. */
-export async function makePicture({ prompt, ratio = '1:1', job, dir }) {
+/** One picture: Nano Banana 3 on fal through the typed path of
+ * packages/media-gen (the plan is checked and priced first, the call
+ * is metered and capped by the usage gateway), or the reason it was
+ * not made. */
+export async function makePicture({ prompt, ratio = '4:5', job, dir }) {
   try {
-    const { writeCap, withUsage } = await import('./usage.mjs');
+    const { writeCap, withUsage, gatedHttp } = await import('./usage.mjs');
     writeCap(dir, 3);
-    // The Interactions API body for Nano Banana 3 (org/gen-models.json,
-    // 4pc): one image out, a thinking level kept minimal.
-    const body = { model: 'nano-banana-3', input: prompt + TAIL,
-      response_format: { type: 'image', aspect_ratio: ratio,
-        resolution: '1K' } };
-    const r = await withUsage({ job, step: 'social-picture',
-      role: 'media-generation' }, () => geminiFetch(RELAY, {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body) }));
-    if (!r.ok) return { ok: false, why: `door answered ${r.status}: `
-      + `${(await r.text()).slice(0, 160)}` };
-    const j = await r.json();
-    const img = [j.output_image, ...(j.steps ?? []).flatMap(
-      (x) => x.content ?? [])].find((x) => x?.data);
-    return img ? { ok: true, bytes: Buffer.from(img.data, 'base64') }
-      : { ok: false, why: 'no picture came back' };
+    const m = await import(new URL('../../packages/media-gen/src/index.ts',
+      import.meta.url).href);
+    const { motionNoteCheck } = await import(new URL(
+      '../../packages/host-prod/src/note-source.ts',
+      import.meta.url).href);
+    const check = await motionNoteCheck()('agency');
+    if (!check) return { ok: false, why: 'the reference notes are not '
+      + 'on disk' };
+    const op = m.planFalEndpoint(ENDPOINT, { prompt: prompt + TAIL,
+      aspect_ratio: ratio, resolution: '1K', num_images: 1,
+      output_format: 'png' }, { check, uploads: [] });
+    if (op.ok === false) return { ok: false, why: `plan refused: ${
+      op.message}` };
+    const c = { client: 'agency', key: 'x', http: gatedHttp,
+      timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
+      sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+      references: [] };
+    const got = await withUsage({ job, step: 'social-picture',
+      role: 'media-generation' }, () => m.runFalOp(c, op));
+    if (got.ok === false) return { ok: false, why: got.message };
+    if (!got.files?.[0]) return { ok: false, why: 'no picture came back' };
+    return { ok: true, bytes: Buffer.from(got.files[0]),
+      costUsd: got.cost / 1e6 };
   } catch (e) {
     return { ok: false, why: String(e?.message ?? e).slice(0, 200) };
   }

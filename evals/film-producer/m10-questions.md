@@ -128,7 +128,7 @@ Multi-camera with ISO and a sync plan if a day is allowed for the edit;
 two cameras otherwise.
 `film-producer/library/m10/event-and-documentary-plan.md`
 
-### P27 Name the animation gate after which change is a change order.
+### P27 Name the animation gate after which change is a new order.
 The locked animatic.
 `film-producer/library/m10/animation-planning.md`
 

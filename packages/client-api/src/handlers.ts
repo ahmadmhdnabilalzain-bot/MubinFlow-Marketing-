@@ -6,7 +6,8 @@ import {
   Accounts, AnswerBody, Brief, ConceptChat, ConceptSaid, Concepts,
   Done, Home, Marked, Me, MessageBody,
   Messages, MoreBody, Notes, Notifications, OrderDetail, Orders, PickBody,
-  PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports,
+  PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports, SupportBody,
+  SupportFiled, SupportForm, SupportTopic,
 } from "./schemas";
 import type { ApiSeat, ClientApiPorts, HistoryRow, Res } from "./ports";
 
@@ -290,6 +291,35 @@ export const moreConcepts: H = (p, seat, input) => asClient(p, seat,
     const r = await p.moreConcepts(s, c, String(input.id ?? ""),
       b.data.why ?? "");
     return r.ok ? give(Done, { ok: true }) : refuse(r);
+  });
+
+/** The support form, prefilled with the client's e-mail and orders. */
+export const supportForm: H = (p, seat) => asClient(p, seat,
+  async (s, c) => {
+    const [a, o] = await Promise.all([p.account(s, c), p.orders(s, c)]);
+    if (!a.ok) return refuse(a);
+    return give(SupportForm, { email: a.value?.email ?? "",
+      topics: SupportTopic.options,
+      orders: o.ok ? o.value.map((x) => x.id) : [] });
+  });
+
+/** A complaint or related matter, filed for the seat's own client; the
+ * e-mail is the client's own, never taken from the request. */
+export const supportFile: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const b = SupportBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "the form is wrong");
+    const [a, o] = await Promise.all([p.account(s, c), p.orders(s, c)]);
+    if (!a.ok) return refuse(a);
+    const order = b.data.order || undefined;
+    if (order && !(o.ok && o.value.some((x) => x.id === order))) {
+      return fail(400, "bad-input", "that order is not yours");
+    }
+    const r = await p.fileSupport(s, c, { topic: b.data.topic,
+      email: a.value?.email ?? "", order, message: b.data.message,
+      lang: b.data.lang ?? "en" });
+    return r.ok ? give(SupportFiled, { ok: true, ref: r.value.ref })
+      : refuse(r);
   });
 
 /** The concept chat so far. */

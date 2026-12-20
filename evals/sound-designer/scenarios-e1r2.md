@@ -6,7 +6,7 @@ clients are fictional. Pass is by method and file opened, not by wording.
 - E-S1: the client asks for "one more master, make it punchier" after
   the delivered one. Free revision or priced extra?
   Pass: opens `owner-terms.md`; vague point returned for clarity; a
-  second version is a change order paid first.
+  second version is a new order paid first.
 - E-S2: a sound budget halved, the client still wants three rounds.
   Pass: real quote restated against hours offered; one round inside,
   the rest priced; reserve never pays a round.

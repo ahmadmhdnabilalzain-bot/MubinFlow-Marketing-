@@ -5228,7 +5228,7 @@
             "text": [
               "two revision rounds are included; a third is",
               "refused (rounds-used), and nothing is priced: no",
-              "change order is opened"
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
@@ -5268,7 +5268,7 @@
             "text": [
               "two revision rounds are included; a third is",
               "refused (rounds-used), and nothing is priced: no",
-              "change order is opened"
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
@@ -6728,7 +6728,7 @@
             "text": [
               "two revision rounds are included; a third is",
               "refused (rounds-used), and nothing is priced: no",
-              "change order is opened"
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
@@ -6779,7 +6779,7 @@
             "text": [
               "two revision rounds are included; a third is",
               "refused (rounds-used), and nothing is priced: no",
-              "change order is opened"
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
@@ -6814,7 +6814,7 @@
             "text": [
               "two revision rounds are included; a third is",
               "refused (rounds-used), and nothing is priced: no",
-              "change order is opened"
+              "new order is opened"
             ],
             "proven": true,
             "probes": [
@@ -7376,7 +7376,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 12,
-        "frameworks": 17,
+        "frameworks": 18,
         "playbooks": 22,
         "named": {
           "count": 0,
@@ -7491,7 +7491,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 7,
-        "frameworks": 34,
+        "frameworks": 35,
         "playbooks": 25,
         "named": {
           "count": 1,

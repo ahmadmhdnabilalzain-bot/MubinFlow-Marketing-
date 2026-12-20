@@ -28,7 +28,7 @@ and gates), the sector fields, the permits list and the delivery plan.
 ## Quality gate
 
 - Each moment that happens once has two recorders.
-- The animatic is locked in the schedule, with a change-order line.
+- The animatic is locked in the schedule, with a request-routing line.
 - Every permit has a trigger date and a fallback.
 - Each regulated claim has its compliance file named.
 

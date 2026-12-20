@@ -140,9 +140,10 @@ as a range tied to scope and to what the client gets to keep.
    ([production budgets](../frameworks/production-budgets.md)).
 2. **Price by scope, not by hour alone.** Build the estimate from the
    steps (brief, routes, development, kit, review rounds), with hours
-   for control, and state the rounds included. One free revision with
-   clear feedback is included; a rework or new direction is a change
-   order, paid first (4ea) (`change-order`). Done when the rounds are
+   for control, and state the rounds included. Two rounds with clear feedback
+   are included; a third is refused plainly, and a new direction after the pick
+   is refused because the pick is locked after 5 minutes (4qr, 4rk, 4rn)
+   (`request-routing`). Done when the rounds are
    in the proposal.
 3. **Price the rights.** Usage, territory, term, platforms and
    exclusivity are priced lines; buyouts cost more than licences.

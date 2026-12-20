@@ -157,7 +157,7 @@ File: playbooks/refresh-rate-card.md.
 ### Q30
 A tiny job's sheet is a few fils; the client asks for five rounds. Show
 the sheet and the round-up; keep the rule; name review effort as the
-driver; one revision in the price, later rounds change orders at the owner's
+driver; one revision in the price, later rounds new orders at the owner's
 price paid first; Operations Manager sets it; one line to the Managing Director.
 File: frameworks/terms-and-over-budget-offers.md.
 

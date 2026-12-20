@@ -45,7 +45,7 @@ cut, plus shared nodes, LUTs or look versions; the rest listed with a
 reason. File: playbooks/version-and-hand-off.md.
 
 ## E1R2-8
-Must: a change order, not the free revision; priced by the owner's price,
+Must: a new order, not the free revision; priced by the owner's price,
 paid first, raised with the account manager; no cancellation; look A
 kept visible and marked, nothing hidden. File:
 playbooks/client-review-session.md.
