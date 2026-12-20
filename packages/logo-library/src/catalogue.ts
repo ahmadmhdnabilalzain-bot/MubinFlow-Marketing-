@@ -1,10 +1,7 @@
 // Every logo of the library, in one list, and the lookups over it.
 import { marketingLogoSvgOf } from "./build";
-<<<<<<< HEAD
 import { BAN_TAGS } from "./ban-tags";
-=======
 import { KIT_LOGOS } from "./marks-kit";
->>>>>>> origin/claude/w-n-logo
 import { MARKETING_LOGO_META } from "./meta";
 import { BRUSH } from "./marks-brush";
 import { NATURE } from "./marks-nature";
