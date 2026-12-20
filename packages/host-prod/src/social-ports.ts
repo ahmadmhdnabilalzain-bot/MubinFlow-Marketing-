@@ -15,6 +15,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
+import { piecesForPackage, readSocialForm } from "./social-form";
 import path from "node:path";
 
 /** The service id of the content package at sign-up. */
@@ -122,13 +123,15 @@ export function socialBookPorts(h: ProdHost, base?: Wiring,
         (x) => x.order === o && x.kind === "paid");
       const acct = await store.get(c, "signup-account", c);
       const prof = await store.get(c, "profile", c);
+      const form = await readSocialForm(pgRecords(h.db, h.time.iso), c, o);
       return { briefConfirmed: hand?.briefConfirmed === true
           || await confirmed(c, { id: o }),
         paid: hand?.paid === true || (pays.ok && pays.records.length > 0
           && order.state === "paid"),
         regulated: hand?.regulated ?? regulatedIn(prof.ok
           ? prof.record as never : undefined),
-        count: hand?.count ?? piecesOf(order),
+        count: hand?.count ?? (form ? piecesForPackage(form.package,
+          order.period.days) : piecesOf(order)),
         business: hand?.business ?? (acct.ok ? acct.record.business
           : c) };
     } };

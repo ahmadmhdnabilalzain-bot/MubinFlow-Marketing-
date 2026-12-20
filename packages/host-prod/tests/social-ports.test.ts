@@ -111,6 +111,26 @@ describe("SOC-07: the writer's brief is the signed document", () => {
     }, 60_000);
 });
 
+describe("the order's form sets the size of the package", () => {
+  it("package 1 is four pieces a week, package 2 seven; no form, "
+    + "the smallest package of the book", async () => {
+    const w = await world({ pay: true });
+    const p = socialBookPorts(w.h);
+    expect((await p.facts(CLIENT, w.order)).count).toBe(12);
+    const rec = pgRecords(w.h.db, w.h.time.iso);
+    const put = (pkg: number) => rec.put("social-form",
+      `${CLIENT}/${w.order}`, { platforms: [{ platform: "instagram",
+        handle: "demo" }], goal: "orders", package: pkg, answers: {
+        music: "calm", voiceover: { voice: "female", language: "ar",
+          dialect: "Lebanese" } } });
+    await put(1);
+    expect((await p.facts(CLIENT, w.order)).count).toBe(25);
+    await put(2);
+    expect((await p.facts(CLIENT, w.order)).count).toBe(45);
+    await w.h.close();
+  }, 60_000);
+});
+
 describe("SOC-11 and SOC-12: the client's acts reach the machine", () => {
   it("approve and comment come from the app's act source; one free "
     + "change runs on a real comment, a second is refused", async () => {
