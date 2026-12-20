@@ -1,0 +1,13 @@
+[
+  {
+    "id": "4vh",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/door-ab-scope.test.mjs",
+      "tools/door-ab.test.mjs",
+      "tools/lean-door.test.mjs"
+    ],
+    "fix": "Judge opens for the door A/B only; lean door rules whole or named"
+  }
+]
