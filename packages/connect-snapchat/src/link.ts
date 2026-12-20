@@ -13,8 +13,8 @@ import { biz, isUuid, send, type Ans } from "./api";
 import { TOKEN_SECONDS, type SnapCtx } from "./ctx";
 import { capabilityRecords } from "./pages";
 import {
-  forgetSecret, liveSession, nowMs, openSession, renewNow, sealSession,
-  type Session,
+  clockMs, forgetSecret, liveSession, noClock, nowMs, openSession,
+  renewNow, sealSession, type Session,
 } from "./session";
 
 type Links = Pick<MarketingConnector, "link" | "refresh" | "unlink"
@@ -61,26 +61,29 @@ async function link(ctx: SnapCtx, client: string, i: In) {
   const me = await whoIs(ctx, client, i.credential);
   if (!me.ok) return me;
   const h = i.expectedHandle?.replace(/^@/, "").toLowerCase();
-  if (h !== undefined && (me.user ?? "").toLowerCase() !== h) {
+  if (h !== undefined && (h === "" || (me.user ?? "").toLowerCase()
+    !== h)) {
     return bad(`this token belongs to "${me.user}", not to what was entered`);
   }
+  const at = await clockMs(ctx);
+  if (at === undefined) return noClock();
   const secs = Number(i.expiresIn) > 0 ? Number(i.expiresIn) : TOKEN_SECONDS;
   const s: Session = { v: 1, access: i.credential, profile: me.id,
-    expiresAt: (await nowMs(ctx)) + secs * 1000,
+    expiresAt: at + secs * 1000,
     ...(i.refreshToken ? { refresh: i.refreshToken } : {}),
     ...(me.name ? { name: me.name } : {}) };
   ctx.known.add(i.credential);
   if (i.refreshToken) ctx.known.add(i.refreshToken);
   return store(ctx, client, i, s, `${given.data}${me.user
-    ? ` - @${me.user}` : ""}`.slice(0, 200));
+    ? ` - @${me.user}` : ""}`.slice(0, 200), at);
 }
 
 async function store(ctx: SnapCtx, client: string, i: In, s: Session,
-  label: string) {
+  label: string, atMs: number) {
   const sealed = await sealSession(ctx, client, s);
   if (!sealed.ok) return sealed;
   const old = await ctx.o.store.get(client, "connection", "snapchat");
-  const at = await iso(ctx);
+  const at = new Date(atMs).toISOString();
   const rec = MarketingConnection.safeParse({ client, platform: "snapchat",
     wayIn: i.wayIn, state: "linked", accountLabelData: label,
     secretRef: sealed.ref, consents: i.consents, updatedAt: at,
