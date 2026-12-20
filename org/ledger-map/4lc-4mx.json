@@ -1968,5 +1968,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: AI allowed for product integration only"
+ },
+ {
+  "id": "4tp",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: pre-make gate, refuse before spending"
  }
 ]

@@ -8272,3 +8272,14 @@ The owner's words are in
   that the product integrates with AI tools; everywhere else on the
   site "smart" stays (4kl). The word never describes our agency's
   own work to clients.
+- **4tp** (2026-12-20) Owner, on 4tn: "but the agent shouldnt even
+  generate them because there are guideliness. what is point if they
+  generate non accepted content and waste tokens and time while that
+  will be rejected anyway in the quality review". Rule: guidelines
+  are checked before making, not after. Every make tool first runs a
+  pre-make gate on the plan (kind, made-by path, inputs, prompt): a
+  plan that breaks a guideline is refused before any model, picture
+  or render call is made, and no tokens or money are spent on it.
+  Banned paths (code-drawn 3D shapes, raw model calls, stock, rival
+  inputs) are not offered by the tools at all. A worker's plan for a
+  new kind is checked the same way before its first batch.

@@ -1309,5 +1309,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4tp",
+  "grade": "missing",
+  "unit": "W-LIB",
+  "plan": "pre-make gate in every make tool; banned paths removed",
+  "files": [
+   "tools/lib/element-library.mjs"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
  }
 ]
