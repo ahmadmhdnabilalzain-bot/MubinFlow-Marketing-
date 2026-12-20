@@ -440,6 +440,15 @@ node tools/check-seo-geo.mjs <site folder or https address>
   robots, sitemap, llms, llms-full, 404, OpenGraph, Twitter, JSON-LD,
   descriptive picture names and the 80-column wrap, from facts in the
   order and the page only. The build command then runs the gates.
+- The build command also runs the lab vitals (item 9) on every build
+  that passes the gates: Lighthouse three times per home page, median,
+  against the budget. It needs `LIGHTHOUSE_BIN` (or `lighthouse` on the
+  PATH) and Chromium (`CHROME_PATH`); without them the build is refused.
+  Only `SEO_GEO_VITALS=off` skips it, for a test or a dry machine.
+- The copywriter's output is checked for the answer block under every
+  H1 and H2 (`docs/standards/seo-geo-answer-blocks.md`, door module
+  `seo-geo-answer-blocks`); the build maker tells its seat the rule and
+  refuses a page without it. Plans are checked by `seoPlanFaults`.
 - The deploy step: `packages/site-deploy` refuses to go live without the
   pre-launch check `seo-geo` passed; the caller runs
   `seoGeoPreLaunch(buildDir)` (`tools/lib/seo-geo-gates.mjs`).

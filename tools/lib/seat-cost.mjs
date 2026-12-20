@@ -4,21 +4,24 @@
 // that was safe to make. Default USD 0.25 for each reply; the host
 // sets another with MF_SEAT_REPLY_CAP_USD.
 export const DEFAULT_SEAT_CAP_USD = 0.25;
-/** USD per million input tokens written to the 1-hour cache (twice the
- * plain input price), and per million output tokens, by model. */
-const PRICE = { sonnet: { write: 6, out: 15 }, haiku: { write: 2, out: 5 },
-  opus: { write: 10, out: 25 } };
-/** What the command itself carries on a lean call (seen: about 4,200
- * tokens), with room; and the longest reply a seat is asked for. */
-const OVERHEAD_TOKENS = 6000;
-const OUT_TOKENS = 1000;
+/** USD per million input tokens written to the cache (measured on a
+ * cold call of Sonnet: USD 0.0816 for 20,383 tokens = 4.0), and per
+ * million output tokens, by model. A warm call reads the cache and
+ * costs a fifth of this: the estimate is the cold one, the worst. */
+const PRICE = { sonnet: { write: 4.0, out: 15 }, haiku: { write: 1.4,
+  out: 5 }, opus: { write: 10, out: 25 } };
+/** What the command itself carries on a lean call (measured: 4,239
+ * tokens), and the longest reply a seat is asked for (the measured
+ * replies were 260 to 280 tokens, English and Arabic together). */
+const OVERHEAD_TOKENS = 4300;
+const OUT_TOKENS = 600;
 /** What one picture sent to a judge may cost, in tokens: measured on
  * the app's own screenshots at 860 to 1,910 tokens each (the tall ones
  * most), with room (docs/verification/w-s9-picture-tokens.txt). */
 export const PICTURE_TOKENS = 2500;
-/** Characters to a token, held low: Arabic packs more into a token
- * less well than English. */
-const CHARS_PER_TOKEN = 2.5;
+/** Characters to a token of the door's rules and a message (measured:
+ * 43,342 characters, 20,385 tokens in all, so 2.67). */
+const CHARS_PER_TOKEN = 2.6;
 
 /** The cap of any other seat call (a judge, a reader, a gate seat):
  * larger, as these may carry pictures; MF_SEAT_CALL_CAP_USD. */

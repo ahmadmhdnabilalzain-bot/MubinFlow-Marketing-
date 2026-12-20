@@ -87,3 +87,20 @@ export const MarketingOwnerDecision = z.strictObject({
   state: z.enum(["open", "decided"]),
 });
 export type MarketingOwnerDecision = z.infer<typeof MarketingOwnerDecision>;
+
+/** The owner's typed answer to a decision (LEDGER 4td): approve,
+ * decline, or a reply in the owner's own words. It is the log: who
+ * decided, when, and the words the client was sent. Written once, so a
+ * decision is answered once. Key: its id. */
+export const MarketingOwnerAnswer = z.strictObject({
+  id: z.string().regex(/^oa-sp-[a-z0-9][a-z0-9-]{0,60}$/),
+  decision: z.string().regex(/^od-sp-[a-z0-9][a-z0-9-]{0,60}$/),
+  entry: z.string().regex(/^sp-[a-z0-9][a-z0-9-]{0,60}$/),
+  client: MarketingClientId,
+  kind: z.enum(["approve", "decline", "reply"]),
+  /** What the client was sent, in both languages. */
+  text: z.strictObject({ en: text(1, 1200), ar: text(1, 1200) }),
+  by: text(1, 80),
+  at: Timestamp,
+});
+export type MarketingOwnerAnswer = z.infer<typeof MarketingOwnerAnswer>;

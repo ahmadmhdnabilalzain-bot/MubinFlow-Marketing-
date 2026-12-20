@@ -51,6 +51,9 @@ export const ORDER_FACTS = [
   { id: 'copy-upgrade-rule', when: /rewritten and upgraded/,
     en: ALL(/rewritten|upgraded/i, /never carried over|not carried over/i),
     ar: ALL(/إعادة|ترقية|تحسين|يُكتب|تُكتب/, /لا (?:يُنقل|تُنقل|ننقل|نقل)/) },
+  { id: 'all-in-one', when: /all-in-one/,
+    en: ALL(/all-in-one/i, /every (?:part|aspect)/i, /smart/i),
+    ar: ALL(/شامل|متكامل|الكل في واحد/, /ذكي|ذكية/) },
   { id: 'privacy-terms-reedited', when: /re-edited/,
     en: ALL(/Privacy and Terms/, /re-?edited|legal substance/i),
     ar: ALL(/الخصوصية/, /الشروط/, /تحرير|تحرير|صياغة|جوهر/) },
@@ -91,12 +94,26 @@ export function amendmentCount(order) {
   return Array.isArray(order?.amendments) ? order.amendments.length : 0;
 }
 
+const CRM = /\b(?:CRM|ERP)\b/;
+const BEYOND = new RegExp('beyond|not (?:just|only)|never (?:only|just)|'
+  + 'more than|rather than|تتجاوز|ليس|لا فقط|أبعد', 'i');
+
+/** LEDGER 4tm: a product is never called only a CRM or an ERP. A
+ * sentence of the page that names either without saying it goes
+ * beyond it is a fault. */
+export function crmErpFaults(page, l = 'en') {
+  return String(page ?? '').split(/(?<=[.;؛\n])/).filter((x) =>
+    CRM.test(x) && !BEYOND.test(x)).map((x) => `the ${l} summary calls `
+    + `a product only a CRM or ERP: "${x.trim().slice(0, 50)}" (4tm)`);
+}
+
 /** Faults: a required fact missing from a page, an amendment missing,
  * a button named in English words on the Arabic page. */
 export function missingFacts(summary, required, amendments = 0) {
   const out = [];
   for (const l of ['en', 'ar']) {
     const t = String(summary?.[l] ?? '');
+    out.push(...crmErpFaults(t, l));
     for (const f of required) {
       if (!f[l](t)) out.push(`the ${l} summary drops a signed fact: ${f.id}`);
     }

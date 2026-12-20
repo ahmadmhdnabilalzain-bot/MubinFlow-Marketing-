@@ -1,0 +1,101 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import {
+  orderFiles, ownerOrder, ownerOrders, signOrder,
+} from "../src/server/sign/orders";
+import { ownerUserId } from "../src/server/directory";
+import { jobWorld } from "./job-world";
+
+// LEDGER 4te, 4tm: the owner signs what we will build, in the app, by
+// the typed word, on a copy of the real order. A non-owner is refused,
+// a wrong or missing word signs nothing, the act is in the job's
+// history and the door opens after the brief is signed.
+type W = Awaited<ReturnType<typeof jobWorld>>;
+let w: W;
+let root: string;
+const REPO = path.resolve(__dirname, "../../..");
+const ID = "mubinflow-ae-site";
+const OWNER = "boss@example.test";
+const owner = { session: "s", client: null, reader: "operator" as const,
+  signer: { userId: ownerUserId(OWNER), name: "Owner",
+    role: "operator" } } as never;
+const file = () => path.join(root, ID, "order.json");
+const text = () => fs.readFileSync(file(), "utf8");
+
+beforeAll(async () => {
+  w = await jobWorld();
+  root = fs.mkdtempSync(path.join(os.tmpdir(), "so-"));
+  const home = path.join(root, ID);
+  fs.cpSync(path.join(REPO, "jobs", ID), home, { recursive: true });
+  const o = JSON.parse(fs.readFileSync(file(), "utf8"));
+  o.awaiting = o.awaiting.map((a: { doc: string }) => ({ ...a,
+    doc: a.doc.replace(/^jobs\/mubinflow-ae-site\//, `${home}/`) }));
+  delete o.materials; // the source clones are this machine's, not CI's
+  fs.writeFileSync(file(), JSON.stringify(o, null, 2));
+  process.env["MF_JOBS_ROOT"] = root;
+  process.env["MARKETING_OWNER_EMAILS"] = OWNER;
+  process.env["MARKETING_REPO_ROOT"] = REPO;
+}, 120_000);
+afterAll(async () => {
+  delete process.env["MF_JOBS_ROOT"];
+  await w?.kit.close();
+});
+
+describe("the owner's page for signing", () => {
+  it("lists the file orders under the jobs root", async () => {
+    expect(orderFiles()).toEqual([file()]);
+    const r = await ownerOrders(owner);
+    expect(r.ok && r.value.map((o) => o.next)).toEqual(["sign-brief"]);
+  });
+  it("refuses a client's owner, a member and the operator", async () => {
+    for (const s of [w.owner, w.member, w.operator]) {
+      expect(await ownerOrders(s)).toMatchObject({ ok: false,
+        code: "not-found" });
+      expect(await ownerOrder(s, ID)).toMatchObject({ ok: false });
+      expect(await signOrder(s, ID, "brief", "Confirmed"))
+        .toMatchObject({ ok: false, code: "not-found" });
+    }
+  });
+  it("shows the brief and what changed, first", async () => {
+    const r = await ownerOrder(owner, ID);
+    expect(r.ok && r.value.next).toBe("sign-brief");
+    const b = r.ok ? r.value.brief : null;
+    expect(b?.version).toBe(7);
+    expect(b?.changes.length).toBeGreaterThanOrEqual(9);
+    expect(b?.changes.at(-1)?.said).toMatch(/all in one solution/);
+  });
+  it("planted: no word, a blank word or a wrong word signs nothing",
+    async () => {
+      const before = text();
+      for (const word of ["", "   ", "banana"]) {
+        expect(await signOrder(owner, ID, "brief", word))
+          .toMatchObject({ ok: false, code: "wrong-word" });
+      }
+      expect(text()).toBe(before);
+      const act = fs.readFileSync(path.join(__dirname,
+        "../src/app/sign/orders/[id]/actions.ts"), "utf8");
+      expect(act).toMatch(/form\.get\("word"\)/);
+      expect(act).toMatch(/requireOwner\(\)/);
+    });
+  it("the page cannot be confirmed before the brief", async () => {
+    expect(await signOrder(owner, ID, "readback", "Confirmed"))
+      .toMatchObject({ ok: false, code: "not-ready" });
+  });
+  it("the word signs the brief, logs it, and the door opens", async () => {
+    const door = await import(/* @vite-ignore */ pathToFileURL(path.join(
+      REPO, "tools/lib/model-door.mjs")).href);
+    expect(() => door.briefOf(ID, root, REPO)).toThrow(/not signed/);
+    expect(await signOrder(owner, ID, "brief", "Confirmed"))
+      .toEqual({ ok: true, value: true });
+    const log = fs.readFileSync(path.join(root, ID, "order.json.store",
+      "store", `${ID}.jsonl`), "utf8");
+    expect(log).toMatch(/approved client-brief/);
+    const b = door.briefOf(ID, root, REPO);
+    expect(b.version).toBe(7);
+    const v = await ownerOrder(owner, ID);
+    expect(v.ok && v.value.next).toBe("readback-pending");
+  });
+});

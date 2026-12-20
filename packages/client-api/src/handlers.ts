@@ -3,8 +3,8 @@
 // the web pages call the same ones (LEDGER 4qu).
 import type { z } from "zod";
 import {
-  Accounts, AnswerBody, Brief, ConceptChat, ConceptSaid, ConfirmBody,
-  Concepts, Done, OwnerConfirm, Home, Marked, Me, MessageBody,
+  Accounts, AnswerBody, Brief, ConceptChat, ConceptSaid, Concepts,
+  Done, Home, Marked, Me, MessageBody,
   Messages, MoreBody, Notes, Notifications, OrderDetail, Orders, PickBody,
   PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports, SupportBody,
   SupportFiled, SupportForm, SupportTopic,
@@ -21,8 +21,7 @@ const STATUS: Record<string, number> = { "wrong-role": 403,
   "bad-input": 400, "already-picked": 409, "locked": 409,
   "not-shown": 400, "unpaid": 409,
   "already-asked": 409, "nothing-to-refuse": 409,
-  "no-concepts": 409, "not-ready": 409, "wrong-word": 409,
-  "unavailable": 503 };
+  "no-concepts": 409, "unavailable": 503 };
 const refuse = (r: { code: string; message: string }): Out =>
   fail(STATUS[r.code] ?? 403, r.code, r.message);
 
@@ -262,24 +261,6 @@ export const concepts: H = (p, seat, input) => asClient(p, seat,
       : v.more === "asked" ? "more-asked" as const
         : v.concepts.length > 0 ? "ready" as const : "none" as const;
     return give(Concepts, { ...v, state });
-  });
-
-/** What the owner confirms on this order: the brief, then the page. */
-export const confirmView: H = (p, seat, input) => asClient(p, seat,
-  async (s, c) => {
-    const r = await p.confirmView(s, c, String(input.id ?? ""));
-    return r.ok ? give(OwnerConfirm, r.value) : refuse(r);
-  });
-
-/** The owner's typed word on one step. The port refuses anyone but the
- * client's owner; the flow judges the word and logs the act. */
-export const confirmSign = (step: "brief" | "readback"): H =>
-  (p, seat, input) => asClient(p, seat, async (s, c) => {
-    const b = ConfirmBody.safeParse(input.body);
-    if (!b.success) return fail(400, "bad-input", "type the word");
-    const r = await p.confirmSign(s, c, String(input.id ?? ""), step,
-      b.data.word);
-    return r.ok ? give(Done, { ok: true }) : refuse(r);
   });
 
 /** The client's own pick. The port refuses anyone but the client's

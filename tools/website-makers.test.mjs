@@ -169,9 +169,13 @@ test('floor-guidelines: no cap given, no run', async () => {
   assert.match((await m({ jobNumber: 'j' })).message, /none given/);
 });
 
+const ANSWER = 'Mubin is a marketing studio in Dubai that serves businesses '
+  + 'across the UAE. The team plans the work, makes each piece, and shows '
+  + 'it to the client for approval before anything is published, with the '
+  + 'scope and price model written down first.';
 const PAGE = `<!doctype html>\n<html lang="en" dir="ltr"><head><title>Mubin
-</title></head><body><header>Mubin</header><main><h1>Clear</h1>${'<p>x</p>'
-  .repeat(400)}</main></body></html>`;
+</title></head><body><header>Mubin</header><main><h1>Clear</h1>
+<p>${ANSWER}</p>${'<p>x</p>'.repeat(400)}</main></body></html>`;
 
 test('the build maker: dry calls nothing; live keeps a checked page',
   async () => {

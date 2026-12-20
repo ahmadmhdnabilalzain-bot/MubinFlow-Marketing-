@@ -20,8 +20,8 @@ import { jobsEnv } from "./runner-steps";
 
 /** What a machine says of a verified payment. */
 export type Started = { ok: boolean; first?: string; message?: string };
-export type Paid = { client: string; order: string; event: string;
-  at: string };
+export type Paid = { client: string; order: string;
+  event: { id: string; amountFils: number }; at: string };
 
 /** One order machine: it says whether an order is its own (by the
  * records it keeps, or the service the sign-up order names), and takes a
@@ -119,10 +119,17 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
   return async (client: string, order: string): Promise<Started> => {
     const o = await h.ports.store.get(client, "signup-order", order);
     const service = o.ok ? o.record.service ?? "" : "";
+    // only the verified event the call-back settled counts (4qx): its
+    // record is the one `signup-payment`; with none, nothing is paid
+    const pays = await h.ports.store.list(client, "signup-payment",
+      (x) => x.order === order && x.kind === "paid");
+    const ev = pays.ok ? pays.records[0]?.record : undefined;
     for (const m of machines) {
       if (!await m.owns(client, order, service)) continue;
-      const r = await m.paid({ client, order, event: `paid:${order}`,
-        at: h.time.iso() });
+      if (!ev) return { ok: true, message: "no verified payment event "
+        + "is on record for this order: nothing is paid" };
+      const r = await m.paid({ client, order, at: h.time.iso(),
+        event: { id: ev.id, amountFils: ev.amountFils } });
       return r.ok ? { ok: true, ...(r.message ? { message: r.message }
         : {}) } : { ok: false, message: r.message ?? "not started" };
     }
