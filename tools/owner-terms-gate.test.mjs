@@ -241,3 +241,9 @@ test('the order mail texts keep the owner terms, in both languages', () => {
     }
   }
 });
+
+test('data and domains are not faults; a brand at a full stop is', () => {
+  assert.deepEqual(idsOf('Faisal sends the price list by 2026-12-11.'), []);
+  assert.deepEqual(idsOf('Open mubinflow.ae to sign in.'), []);
+  assert.deepEqual(idsOf('Your site is live on MubinFlow.'), ['4sv']);
+});

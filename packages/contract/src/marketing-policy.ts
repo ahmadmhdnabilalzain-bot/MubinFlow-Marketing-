@@ -1955,7 +1955,7 @@ export const MARKETING_NEVER = [
   },
   {
     id: "take-or-store-a-password",
-    what: "Take or store a password or card",
+    what: "Take, store or use a client password; take or store a card",
     person: "no-one",
   },
   {
