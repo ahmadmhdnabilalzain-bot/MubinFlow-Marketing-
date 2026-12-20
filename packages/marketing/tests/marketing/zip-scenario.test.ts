@@ -13,7 +13,9 @@ import {
   marketingClientRecord, marketingDeliverZip, marketingFollowUpTick,
   marketingRecordHosting, MARKETING_GUIDE_PATHS,
 } from "../../src/marketing";
-import { agent, C, client, ready, readZip, world } from "./zip-kit";
+import {
+  agent, C, client, ready, readZip, reportsFor, world,
+} from "./zip-kit";
 
 function files(dir: string, rel = ""): { path: string; bytes: Buffer }[] {
   return readdirSync(path.join(dir, rel)).sort().flatMap((n) => {
@@ -45,6 +47,7 @@ it("4qt: live scenario: a stubbed client with no host gets a zip and "
   mkdirSync(out);
   const d = await marketingDeliverZip(w.env, agent, { client: C,
     job: w.job, version: 1, name: "Rimal Cafe", files: files(copy),
+    reports: reportsFor(files(copy)),
     keep: (n, b) => { writeFileSync(path.join(out, n), b);
       return path.join("delivered", n); } });
   expect(d.ok ? "" : d.message).toBe("");
@@ -75,6 +78,6 @@ it("4qt: live scenario: a stubbed client with no host gets a zip and "
     say(`${m.record.id} [${m.record.state}] EN: ${m.record.text.en}`);
     say(`    AR: ${m.record.text.ar}`);
   }
-  // the site's own files, the README and the set-up guide (4rx)
-  expect(zip.size).toBe(5 + MARKETING_GUIDE_PATHS.length);
+  // the site files, the README, the guide (4rx) and the 3 reports (WU-6)
+  expect(zip.size).toBe(5 + 3 + MARKETING_GUIDE_PATHS.length);
 }, 120000);

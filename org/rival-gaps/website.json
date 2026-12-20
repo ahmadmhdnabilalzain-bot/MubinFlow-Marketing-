@@ -3059,10 +3059,16 @@
      "  code. UAE service: none stated on the page read."
     ]
    },
-   "ours": "packages/marketing .../intake-licence.ts records licences.",
-   "gap": "Licence note must ship in the zip.",
+   "ours": [
+    "Every website zip carries reports/LICENCE.txt: a licence line for",
+    "every asset, and delivery is refused for an asset without one",
+    "(zip-reports.ts, zip-deliver.ts). Test: zip-reports.test.ts,",
+    "with a planted missing line."
+   ],
+   "gap": "None: the licence note ships in every zip.",
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-k-zip-reports.txt"
   },
   {
    "id": "website.unicorn-studio.cap11",
@@ -3491,10 +3497,16 @@
      "  read."
     ]
    },
-   "ours": "packages/site-check, site-audit.",
-   "gap": "Scan report in the delivery.",
+   "ours": [
+    "Every website zip carries reports/scan-report.md, made from the",
+    "finished site by site-check in a browser (site-reports.ts); a zip",
+    "without it is refused. Tests: zip-reports.test.ts,",
+    "site-reports.test.ts; live run filed."
+   ],
+   "gap": "None: the scan report ships in every zip.",
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-k-zip-reports.txt"
   },
   {
    "id": "website.lovable.cap28",
@@ -3835,10 +3847,16 @@
      "  money-back. UAE service: none stated on the page read."
     ]
    },
-   "ours": "packages/site-audit, ai-visibility, schema-ld.",
-   "gap": "Delivered with every site as a report.",
+   "ours": [
+    "Every website zip carries reports/audit-ai-visibility-schema.md:",
+    "site-audit, the ai-visibility readiness score and a schema-ld",
+    "check of every JSON-LD block; a zip without it is refused.",
+    "Tests: zip-reports.test.ts, site-reports.test.ts; live run filed."
+   ],
+   "gap": "None: the report ships in every zip.",
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-k-zip-reports.txt"
   },
   {
    "id": "website.wix.cap42",

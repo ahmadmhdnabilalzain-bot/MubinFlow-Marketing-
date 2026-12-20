@@ -59,7 +59,10 @@ describe("the host's delivery", () => {
       expect(none.ok).toBe(true);
       const k = { ports: { store: w.store } } as unknown as HostKit;
       const d = await deliverSiteZip(k, { client: C, job: w.job,
-        version: 1, name: "Rimal Cafe", files: SITE });
+        version: 1, name: "Rimal Cafe", files: SITE,
+        licences: [{ path: "assets/logo.svg", holder: "the client",
+          licence: "Made for this client; commercial use" }],
+        reports: { scan: "x".repeat(200), audit: "y".repeat(200) } });
       expect(d.ok ? "" : d.message).toBe("");
       if (!d.ok) return;
       const rec = d.delivery;
