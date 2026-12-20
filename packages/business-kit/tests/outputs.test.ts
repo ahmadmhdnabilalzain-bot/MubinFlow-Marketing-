@@ -7,7 +7,9 @@ import { tokensOf } from "../src/design";
 import { contrast } from "@payroll/marketing-brand-kit";
 import { docxCheck, pdfCheck, pptxCheck, printCheck, qrCheck,
   signatureCheck, vcardCheck } from "../src/file-checks";
-import { cardFace, letterhead, printPdf, BLEED } from "../src/print";
+import { cardFace, letterhead, printPdf, BLEED, CARD, SAFE } from
+  "../src/print";
+import { CARD_MM } from "../src/takumi-cards";
 import { chunks, deckPptx, MAX_CHARS } from "../src/pptx-out";
 import { profileDocx } from "../src/docx-out";
 import { encode, qrSvg } from "../src/qr";
@@ -122,13 +124,17 @@ describe("qr check", () => {
 });
 
 describe("print pieces", () => {
-  it("make a card 85 x 55 mm with 3 mm bleed and eight marks", async () => {
+  it("make a card 90 x 50 mm with 3 mm bleed and eight marks", async () => {
     const pc = cardFace(identity, en, 0);
     const out = printPdf(pc, "card");
     const d = await PDFDocument.load(out.rgb);
     const p = d.getPage(0);
-    expect(p.getTrimBox().width).toBeCloseTo(mm(85), 1);
-    expect(p.getBleedBox().width).toBeCloseTo(mm(91), 1);
+    expect(p.getTrimBox().width).toBeCloseTo(mm(90), 1);
+    expect(p.getTrimBox().height).toBeCloseTo(mm(50), 1);
+    expect(p.getBleedBox().width).toBeCloseTo(mm(96), 1);
+    expect(p.getBleedBox().height).toBeCloseTo(mm(56), 1);
+    expect(CARD).toEqual([90, 50]);
+    expect(CARD_MM).toEqual([90, 50]);
     expect((await printCheck("c", pc, out.rgb, false)).ok).toBe(true);
     expect(BLEED).toBe(3);
   });
@@ -151,7 +157,7 @@ describe("print pieces", () => {
     expect((await printCheck("c", near, rgb, false)).detail.join(" "))
       .toMatch(/safe margin/);
     const short = { ...pc, page: { ...pc.page, items: [rect(0, 0,
-      mm(85), mm(55), "#F6F2E9"), ...pc.page.items.slice(1)] } };
+      mm(90), mm(50), "#F6F2E9"), ...pc.page.items.slice(1)] } };
     expect((await printCheck("c", short, rgb, false)).detail.join(" "))
       .toMatch(/bleed/);
     const lh = letterhead(identity, en);
@@ -166,7 +172,7 @@ describe("print pieces", () => {
     const q = encode("https://kuthban.example");
     const pc = cardFace(identity, ar, 0, { qr: q, qrSideMm: 20 });
     const item = pc.art.at(-1)!;
-    const px = 6, w = Math.ceil(mm(85)) * px, h = Math.ceil(mm(55)) * px;
+    const px = 6, w = Math.ceil(mm(90)) * px, h = Math.ceil(mm(50)) * px;
     const data = new Uint8ClampedArray(w * h * 4).fill(255);
     for (let i = 0; i < item.cmds.length; i += 5) {
       const a = item.cmds[i] as any, c = item.cmds[i + 2] as any;
@@ -225,5 +231,23 @@ describe("pdf check and content order", () => {
       .toEqual(["about", "services", "contact"]);
     expect(ids(edit((r) => { r.sector = "contracting" as never; })))
       .toEqual(["about", "services", "team", "contact"]);
+  });
+});
+
+describe("the UAE card is 90 x 50 mm (matrix K03)", () => {
+  it("every face keeps its ink inside the 5 mm safe area", () => {
+    for (const face of ["front", "back"] as const) {
+      const pc = cardFace(identity, en, 0, face === "back"
+        ? { face, qr: encode("https://kuthban.example") } : { face });
+      expect(pc.trim).toEqual([90, 50]);
+      expect(pc.rec.trimMm).toEqual([90, 50]);
+      for (const l of pc.rec.lines) {
+        expect(l.baselineMm).toBeLessThanOrEqual(50 - SAFE + 0.5);
+      }
+      for (const b of pc.rec.boxes) {
+        expect(b.yMm).toBeGreaterThanOrEqual(SAFE - 0.5);
+        expect(b.yMm + b.hMm).toBeLessThanOrEqual(50 - SAFE + 0.5);
+      }
+    }
   });
 });
