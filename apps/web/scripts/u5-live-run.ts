@@ -43,7 +43,8 @@ const shot = async (size: keyof typeof SIZES, lang: string, url: string,
   if (act) await act(p);
   await p.screenshot({ path: `${OUT}/${name}-${size}-${lang}.png`,
     fullPage: true });
-  const cookie = (await ctx.cookies()).find((c: { name: string }) => c.name === "mf_session");
+  const all: { name: string; value: string }[] = await ctx.cookies();
+  const cookie = all.find((c) => c.name === "mf_session");
   await ctx.close();
   return cookie?.value ?? "";
 };
