@@ -27,6 +27,7 @@
 //   node tools/visual-flow.mjs answer <order.json> --id q1 --by <name>
 //     (--option <key> | --said "<words>")   remind <order.json>
 //     read-questions <order.json> (the read's open fields as questions)
+//     brief-arabic <order.json> (the Arabic seat drafts the brief)
 //     readback <order.json> (a second seat restates the signed brief;
 //     a fact mismatch holds the order)   readback-confirm <order.json>
 //     --typed <word> --by <name>   questions <order.json>
@@ -291,7 +292,7 @@ async function send(file, picture, opts) {
 }
 
 const CLIENT_TALK = ['ask', 'answer', 'remind', 'read-questions',
-  'readback', 'readback-confirm', 'questions'];
+  'readback', 'readback-confirm', 'brief-arabic', 'questions'];
 
 export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
