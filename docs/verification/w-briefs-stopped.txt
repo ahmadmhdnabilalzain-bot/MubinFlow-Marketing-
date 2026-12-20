@@ -1,0 +1,24 @@
+W-BRIEFS, 2026-12-20: first live run stopped at the spend cap (4kg).
+Service: organic-social. Command (apps/web):
+  MF_JOBS_ROOT=<dir> NODE_USE_ENV_PROXY=1 MARKETING_CHAT_MODEL=sonnet \
+  npx tsx scripts/w-briefs-run.ts organic-social 0.40
+Real: order (flow.choose), intake stages, the pool opened by chatSession,
+Sonnet through doorSession. Review step (Opus, 4ua) and judging (4sm)
+held. Scripted client: tools/fixtures/w-briefs-answers.mjs.
+
+Result: the opening call (START, before any client answer) ended
+"Reached maximum budget ($0.4)" with no answer. The door wrote one line:
+  intake-chat client-onboarding claude-sonnet-5-5 ok USD 0.420699
+  pool: social-content/rules sha 282680c18242cd8b
+Cause: chatSession puts the service's pool segment in the first message
+of every reply (tools/lib/gen-loop-chat.mjs `carried`). The segment
+social-content/rules is 677,601 bytes (org/knowledge-pool.json), about
+170k tokens; written to the cache once that costs about USD 0.42, which
+is above the per-run cap of USD 0.40 before the client has spoken.
+Later turns read the cache (cache-read 0.2 micro-USD a token, so about
+USD 0.04 for the segment plus the turn); the earlier W-C8 run
+(docs/verification/w-c8-chat-run.txt) shows 12 turns at 0.04 to 0.12.
+Every service's rules segment is 665 to 709 KB, so the same holds for
+the other three runs: a run to a ready brief is about USD 0.9 to 1.1,
+four runs about USD 3.6 to 4.4, against a cap of 0.40 and 1.80.
+Spent: USD 0.421. No brief was written, none is claimed.
