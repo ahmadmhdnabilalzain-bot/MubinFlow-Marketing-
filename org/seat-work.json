@@ -15,6 +15,13 @@
    "stepPrefix": "support-",
    "ledger": "4rm",
    "why": "a seat's reply to a client's support message"
+  },
+  {
+   "work": "social-post",
+   "stepPrefix": "social-",
+   "ledger": "4rr",
+   "pool": ["social-content"],
+   "why": "the copywriter's draft of a client's social posts"
   }
  ]
 }
