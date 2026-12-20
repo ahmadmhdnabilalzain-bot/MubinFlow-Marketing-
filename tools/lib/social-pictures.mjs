@@ -50,7 +50,7 @@ export function standInPng(size = 64) {
  * packages/media-gen (the plan is checked and priced first, the call
  * is metered and capped by the usage gateway): the loop's render port.
  * Returns { content, files, note, costUsd } or throws the reason. */
-async function render({ prompt, ratio, job, dir }) {
+async function render({ prompt, ratio, job, dir, planId }) {
   const { writeCap, withUsage, gatedHttp } = await import('./usage.mjs');
   writeCap(dir, 3);
   const m = await import(new URL('../../packages/media-gen/src/index.ts',
@@ -67,7 +67,8 @@ async function render({ prompt, ratio, job, dir }) {
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
   const got = await withUsage({ job, step: 'social-picture',
-    role: 'media-generation' }, () => m.runFalOp(c, op));
+    role: 'media-generation', planId },
+    () => m.runFalOp({ ...c, planId }, op));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
   const bytes = Buffer.from(got.files[0]);
@@ -103,14 +104,14 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     const ask = d.ask ?? ((c) => withUsage({ job, step: `social-picture-${
       c.step}`, role: 'media-generation', service: 'social-content' },
       () => seat(c)));
-    const shot = (plan, stage) => (d.render ?? render)({ prompt: plan,
-      stage, ratio, job, dir });
+    const shot = (plan, stage, planId) => (d.render ?? render)({
+      prompt: plan, stage, ratio, job, dir, planId });
     const r = await generateWith({ id: `${job}:picture`, kind: 'picture',
       service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
       task: 'Write the full prompt of one picture for this art direction. '
         + `Answer with the prompt only.\n\n${prompt}` }, ask,
     { config: d.config,
-      render: ({ plan, stage }) => shot(plan, stage) });
+      render: ({ plan, stage, planId }) => shot(plan, stage, planId) });
     if (r.held) return { ok: false, why: 'review held (4ts)',
       record: r.record };
     // `asset(where)` is the made asset's record for the store

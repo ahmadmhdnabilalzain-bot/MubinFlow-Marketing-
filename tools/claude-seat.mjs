@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-process.env.MF_USAGE_SERVICE ??= 'website';
 // One metered call of Claude, by the Claude command line, for a seat of
 // the agency (LEDGER 4me, 4mn). The call goes through the usage
 // gateway (tools/lib/usage.mjs, `gatedCommand`): it needs a job number

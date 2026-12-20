@@ -52,6 +52,11 @@ export type RunnerConfig = {
    * (LEDGER 4on). Unset or empty, a run is refused: no fallback. */
   services?: readonly string[]
     | ((t: MarketingTask) => Promise<readonly string[]>);
+  /** The services whose pool the call carries (LEDGER 4tz), when they
+   * are not the job's: a council sitting, which may open every pack,
+   * carries the rules once and the pool of the service in question
+   * only. Unset, the job's services. `[]` is refused by the door. */
+  doorServices?: readonly string[];
   /** The generation loop's config (a test's own); else org/gen-loop.json. */
   loop?: unknown;
   /** Text put before the first message of every run (the pool segments
@@ -135,16 +140,28 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
         agent = { ...agent, packs: packsInScope(cfg.root, agent.id,
           agent.packs, services) };
       } catch (e) {
-        return marketingRefuse("unavailable", "the job's services do not "
+        // a service the job names but the map does not know is a failed
+        // run with its reason, not a unit retried every minute for ever
+        // (LEDGER 4tz); a job that names none waits, as it always did
+        return marketingRefuse(services.length ? "pool-refused"
+          : "unavailable", "the job's services do not "
           + `give the agent its packs: ${e instanceof Error ? e.message
             : "failed"}`);
       }
       // the lifecycle form of the loop (LEDGER 4ty): the pool segments
       // join the shared block, a maker runs on Sonnet, a signer on Opus,
       // and while the owner's hold (4ua) stands no sign-off runs
-      const lc = lifecycleOf({ kind: t.step, artifact: t.artifact,
-        agent: t.agent, jobNumber: t.jobNumber ?? t.id },
-      { loop: cfg.loop }, [...services]);
+      let lc: ReturnType<typeof lifecycleOf>;
+      try {
+        lc = lifecycleOf({ kind: t.step, artifact: t.artifact,
+          agent: t.agent, jobNumber: t.jobNumber ?? t.id },
+        { loop: cfg.loop }, [...services]);
+      } catch (e) {
+        // not "unavailable": the unit would be retried every minute for
+        // ever; a refused pool is a failed run, with its reason (4tz)
+        return marketingRefuse("pool-refused", e instanceof Error
+          ? e.message : "the pool refused the job");
+      }
       if (lc.held) {
         return marketingRefuse("unavailable", "review held (4ua): the "
           + "document waits for its review, nothing is signed off");
@@ -205,7 +222,8 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     const session = sessionFor(agent.model, cfg);
     end = await withUsage({ job: t.jobNumber, step: t.artifact,
       role: t.agent, root: cfg.jobsRoot,
-      services: [...services], kind: t.step }, () => session.run({
+      services: [...(cfg.doorServices ?? services)],
+      kind: t.step }, () => session.run({
       system, first, model: agent.model,
       tools, native, limits: cfg.limits, signal: ctl.signal, dispatch,
       ...(marketingBatchable(t.artifact, tools.length, native.length)

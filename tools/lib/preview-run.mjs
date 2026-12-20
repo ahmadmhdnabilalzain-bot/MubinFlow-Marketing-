@@ -83,6 +83,7 @@ async function writePrompt(c, i, d, k) {
     const task = writerTask({ concept: c, shared: i.shared, pf: i.pf,
       context: i.context, refs: k.labels, limit: i.limit, fix });
     const r = await d.ask({ model: i.model, system: i.system, task });
+    k.planId = r.callId;
     spend(i, k, r.costUsd ?? 0);
     k.calls.writer += 1;
     const h = held(promptOf(r.text), c, i);
@@ -194,7 +195,8 @@ async function make(c, i, d, k) {
   const why = stopWhy(i, k);
   if (why) return { kind: 'stop', plain: [why] };
   if (w.faults) return { kind: 'gate', plain: w.faults };
-  const img = await d.image({ prompt: w.prompt, refs: k.refs });
+  const img = await d.image({ prompt: w.prompt, refs: k.refs,
+    planId: k.planId });
   k.calls.image += 1;
   spend(i, k, img.costUsd ?? 0);
   const png = path.join(k.dir, 'preview.png');

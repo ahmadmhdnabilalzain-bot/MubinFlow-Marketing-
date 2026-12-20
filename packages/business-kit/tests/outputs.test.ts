@@ -240,11 +240,13 @@ describe("the UAE card is 90 x 50 mm (matrix K03)", () => {
       const pc = cardFace(identity, en, 0, face === "back"
         ? { face, qr: encode("https://kuthban.example") } : { face });
       expect(pc.trim).toEqual([90, 50]);
-      expect(pc.rec.trimMm).toEqual([90, 50]);
-      for (const l of pc.rec.lines) {
+      const rec = pc.rec;
+      if (!rec) throw new Error(`the ${face} has no record`);
+      expect(rec.trimMm).toEqual([90, 50]);
+      for (const l of rec.lines) {
         expect(l.baselineMm).toBeLessThanOrEqual(50 - SAFE + 0.5);
       }
-      for (const b of pc.rec.boxes) {
+      for (const b of rec.boxes) {
         expect(b.yMm).toBeGreaterThanOrEqual(SAFE - 0.5);
         expect(b.yMm + b.hMm).toBeLessThanOrEqual(50 - SAFE + 0.5);
       }

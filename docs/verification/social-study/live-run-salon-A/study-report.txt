@@ -1,0 +1,64 @@
+# Study Report: [Name] ([handle])
+
+**Source limits:** I have the profile grid, six post views and the reel notes after frame-check corrections. Audio, lyrics, view counts, comments, captions, post dates and the bio are not visible. Where a note and the frame check disagreed, I used the frame-checked version.
+
+## Facts
+
+**Profile:** handle `[handle]`, name "[Name]", **8,712 followers**, **1,543 posts**. The avatar is a round logo reading "[Name]". Only 6 posts are visible, so 1,537 are unseen.
+
+| # | Grid position | Format | Hook | On-screen text (exact) | Language | Likes |
+|---|---|---|---|---|---|---|
+| 1 | Row 1, left | Photo, with a multi-slide arrow (other slides not seen) | Portrait of a boy with a spiky fade and a shaved line, shot in warm bokeh | None visible | None | 6 |
+| 2 | Row 1, centre | Video with a play icon, audio label "Infraction Music · Ready To Go". Note: 15s, no speech, no overlay text. | Fast cut from shopfront to the interior and haircut close-ups. Cover is the exterior with a stone-clad column. | No overlay. Signage only: "[Name]" on the shopfront, and "[Name]" with "Cafe" beneath it at the end. The cover shows a cropped "[Name] (cropped)". | No speech (audio not verifiable) | 7 |
+| 3 | Row 1, right | Video with a play icon and carousel markers. Note: 13s, with the video in a square, a cropped facade strip on the right and text below. | Close-up of a toddler, then the toy car and scissors, per the note | "MASTER CRAFTSMANSHIP SCALED DOWN FOR THE NEXT GENERATION." Facade strip reads "The BAR…", cropped. Boy's shirt shows "BECAUSE…" with an unreadable second line, only at about 10–12s. | English text. The note says English song, not verifiable. | 7 |
+| 4 | Row 2, left | Video with a play icon and carousel arrow. Note: 4s. | Close-up of a client's hair wash with lather | Watermark "[site]", small, white, top centre | English text. The note says English lyrics, not verifiable. | 7 |
+| 5 | Row 2, centre | Video with a play icon and carousel dots. Note: 10s, vertical video over a blurred copy of itself. | Empty interior, then tools, ceiling sign, wide shop and shopfront | No overlay. Signage only: "BARBER" (interior), "[Name]" (exterior). | No speech (note, not verifiable) | 10 |
+| 6 | Row 2, right | Carousel arrow, no play icon. I cannot confirm whether it is a still or a video. | Barber mid-cut with scissors on a curly-haired client | Watermark "[site]" and, in large type, "[NAME] & CAFE" with a small "[area]" beneath | English | 14 |
+
+**Corrections from the frame checks:**
+- Post 3: the note's "BARBER SHOP" window sticker, "SARI KANARYALAR" jersey text and "H-7888" plate are not supported by the frames. In the still I can see a small pole-like icon on the window, but no readable sticker text.
+- Post 4: the note's "Harley-Davidson", "EXIT" sign and flamingo artwork are unsupported. The shirt shows a small winged emblem with illegible text. The note's `[handle]` handle is not seen; the watermark reads [site].
+- Post 2: the note's "& Cafe" sign text, the "interior wood sign" and the "back-of-shirt logo" are unsupported. The note's "stone-clad building" is disputed by the frame check, yet the cover shows a stone column beside the sign.
+- Post 5: the note's shot and cut counts and its timestamps are unsupported. The frames show at least 6 shots. The toy car is only a small background object, not a dedicated shot.
+
+## Hooks
+- **Post 6 (the strongest hook seen):** a human at work, with the brand name large and the location "[area]" given.
+- **Post 4:** a close-up wash. It is sensory but has no hook text.
+- **Post 3:** a toddler's face and a toy car, with a tagline that states the proposition.
+- **Posts 2 and 5:** a shopfront or empty-shop opening. There is no person in the post 5 hook and no hook text in either.
+- **Post 1:** a portrait with no text.
+- None of the six uses a question, claim or number as a hook.
+
+## Visual quality
+- **Strong:** the warm golden lighting, shallow depth of field and well-lit interiors read as premium. Post 6's framing and the post 1 portrait are clean.
+- **Weak:** posts 3 and 5 are letterboxed. Post 3 puts the video in a small square with a cropped sign, and post 5 sits over a blurred copy of itself. Post 4's frame is a tight crop.
+- **Inconsistent:** only posts 4 and 6 carry the same watermark. The text styles differ across the six.
+
+## Cadence and formats
+- Dates are not visible, so I cannot state posting frequency.
+- The sample is 1 photo, 4 videos and 1 post of unconfirmed type, and 5 of the 6 carry multi-slide markers.
+- Video length is 4–15 seconds per the notes.
+- Only post 6 names the location. Only posts 4 and 6 carry a domain watermark.
+
+## What performs
+- Likes run 6 to 14, an average of 8.5 across the six. That is roughly 0.07–0.16% of followers.
+- **Post 6 leads with 14:** a person at work, bold branded text and the location named.
+- **Post 5 has 10:** the interior tour.
+- **Posts 2, 3 and 4 each have 7**, and the portrait has 6.
+- Six posts are too few to separate cause from chance. Views, comments, saves and shares are not visible, so I cannot rank reach.
+
+## Weaknesses
+- Likes are very low for a 8,712-follower account with 1,543 posts.
+- No call to action or booking route is visible in any piece. The notes confirm this for the videos.
+- No hook text on any video.
+- Post 3's cropped sign ("The BAR…") and its boxed layout.
+- Post 5 shows no people.
+- The location is stated only on post 6.
+- Inconsistent branding. Only two of the six carry a watermark.
+- The notes report music-only audio for the videos, with no speech or sound design. I cannot verify this.
+
+## The bar we must beat
+- **Engagement:** 14 likes is the best on this grid, and 6–7 is typical. Beating this account means passing roughly 14 likes in the same follower range. I cannot see views, so I have no reach benchmark.
+- **Production:** warm, shallow-depth interiors and clean close-ups of tools and hair, which is the level to match.
+- **Formula:** post 6, a named person at work with a large brand title and the location.
+- **Gaps to exploit:** a full-frame vertical layout, hook text in the first seconds, the location on every piece and a visible booking route.

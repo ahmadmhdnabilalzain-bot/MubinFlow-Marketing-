@@ -143,5 +143,6 @@ export function request(kind: Kind, over: Partial<MarketingMediaRequest>
   } as Record<string, any>;
   return { piece: "00000000-0000-4000-8000-0000000000a1", step: "generate",
     stepId: "shot-1-gen", component: "shot-1", kind,
+    planId: "plan-call-1",
     ...base[kind], ...over } as MarketingMediaRequest;
 }

@@ -1,92 +1,63 @@
 // The first content of org/knowledge-map.json (LEDGER 4tw, 4tx): which
 // services each source serves. After the first build the file is hand-
-// kept; this seed is used only when it lacks `sources`/`services`.
-export const SERVICES = ["website", "logo-and-identity", "social-content",
-  "seo-geo", "social-campaigns", "ugc-photo-video"];
+// kept; `node tools/build-pool.mjs --reseed` writes this seed over its
+// `sources` again. Packs follow org/pack-services.json (4on), their
+// scoped files org/pack-file-services.json; order steps pool-steps.mjs.
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { SERVICES, packRules } from "./pool-packs.mjs";
+import { stepRules } from "./pool-steps.mjs";
+
+export { SERVICES };
 export const SEGMENTS = ["rules", "craft", "taste", "studies",
   "review-bar", "order-steps"];
 
 const W = "website", L = "logo-and-identity", S = "social-content";
 const G = "seo-geo", C = "social-campaigns", U = "ugc-photo-video";
 const ALL = "all";
-const pack = (n, services, segment) => ({ match: `skills/${n}`, services,
-  ...(segment ? { segment } : {}) });
 const std = (n, services, segment) => ({ match: `docs/standards/${n}`,
   services, ...(segment ? { segment } : {}) });
 const VIS = [W, L, S, C, U];
 
-// What an order does, step by step: the service's own pack card and the
-// playbooks that open, present, round, hand over (LEDGER 4tz). Carried
-// whole by every call of the service (`inline: true`).
-const STEP = ["(^|/)SKILL\\.md$|/playbooks/",
-  "[^/]*(open|kickoff|brief|present|",
-  "route|concept|field|round|revision|",
-  "hand-?over|accept|deliver|approv|",
-  "schedule|calendar|order|step|plan)",
-  "[^/]*\\.md$"];
-const steps = (n, services) => ({ match: `skills/${n}`, pattern: STEP,
-  services, segment: "order-steps", inline: true });
-
-export const SOURCES = [
-  pack("account-manager", ALL),
-  pack("client-onboarding", ALL),
-  pack("project-manager", ALL),
-  pack("operations-manager", ALL),
-  pack("costing-analyst", ALL),
-  pack("managing-director", ALL),
-  pack("studio-catalogue", ALL), pack("arabic-editor", ALL),
-  pack("compliance", ALL), pack("gulf-reader", ALL),
-  pack("industry-playbooks", ALL), pack("uae-market", ALL),
-  pack("document-shapes", ALL), pack("creative-director", ALL),
-  pack("quality-reviewer", ALL, "review-bar"),
-  pack("judge-standards", ALL, "review-bar"),
-  { match: "LEDGER.md", services: ALL, segment: "rules", inline: false },
+/** The owner's rule files and the ledger, carried in every service. */
+const OWNER = [
+  // the ledger first, whole while it is small enough, else its digest
+  { match: "LEDGER.md", services: ALL, segment: "rules", first: true,
+    inline: "if-under", max: 120 * 1024 },
+  { match: "docs/ledger/rules-in-force.md", services: ALL,
+    segment: "rules", first: true, inline: "if-over", of: "LEDGER.md",
+    max: 120 * 1024 },
   { match: "org/mistakes-of-agents.json", services: ALL,
     segment: "rules", inline: false },
   { match: "org/product-names.json", services: ALL, segment: "rules" },
+  { match: "org/copy-gate.json", services: ALL, segment: "rules",
+    inline: false },
+  { match: "org/pre-make.json", services: ALL, segment: "rules",
+    inline: false },
+  { match: "org/gen-models.json", services: VIS, segment: "rules",
+    inline: false },
+  { match: "org/cd-rubric.json", services: ALL, segment: "review-bar" },
+  { match: "org/service-scope.json", services: ALL,
+    segment: "order-steps", inline: false },
   { match: "skills/client-onboarding/frameworks/scope-and-rounds",
     services: ALL, segment: "order-steps", inline: true },
-  steps("logo-designer", [L]), steps("business-kit-designer", [L]),
-  steps("web-developer", [W]), steps("website-guide", [W]),
-  steps("seo-specialist", [G, W]), steps("ai-search", [G, W]),
-  steps("social-media-manager", [S, C]), steps("zernio", [C]),
-  steps("marketing-strategist", [C, S]), steps("video-production", [U, S]),
-  steps("film-producer", [U]), steps("film-editor", [U]),
-  pack("taste", ALL),
-  { match: "skills/taste/library/cards", services: [L] },
-  { match: "skills/taste/library/logos", services: [L] },
-  { match: "skills/taste/library/social", services: [S, C] },
-  { match: "skills/taste/library/websites", services: [W] },
-  pack("ai-search", [G, W]), pack("seo-specialist", [G, W]),
-  pack("app-marketing", [W, C]), pack("blender", [U, W]),
-  pack("business-kit-designer", [L]), pack("logo-designer", [L]),
-  pack("colourist", [W, L, S, U]),
-  pack("community-manager", [S, C]), pack("compositor", [S, U]),
-  pack("copywriter", [W, S, G, C]), pack("crm-email-specialist", [C]),
-  pack("cro-specialist", [W]), pack("design-foundations", [W, L, S, U]),
-  pack("ecommerce", [W]), pack("elevenlabs", [U]), pack("ffmpeg", [U]),
-  pack("film-editor", [U]), pack("film-producer", [U]),
-  pack("sound-designer", [U]), pack("gemini", [S, U, L]),
-  pack("generation-specialist", [W, S, U, L]), pack("google-data", [G, C]),
-  pack("graphic-designer", [L, S, C]), pack("higgsfield", [U, S]),
-  pack("marketing-analyst", [G, C]), pack("marketing-strategist", [C, S]),
-  pack("measurement", [W, G, C]), pack("media-generation", [S, U, L]),
-  pack("motion-design", [U, W, S]), pack("out-of-home", [C]),
-  pack("performance-lead", [C]), pack("platform-specs", [S, C, L, U]),
-  pack("ppc-specialist", [C]), pack("scrapecreators", [C]),
-  pack("social-listening", [S, C]), pack("social-media-manager", [S, C]),
-  pack("trend-analyst", [S, C]), pack("uae-media-buying", [C]),
-  pack("video-editing", [U, S]), pack("video-production", [U, S]),
-  pack("web-developer", [W]), pack("web-library", [W]),
-  pack("website-guide", [W]), pack("zernio", [C]),
-  pack("external", [U, W, S]),
+];
+
+const MATRIX_ALL = ["account-manager", "arabic-editor", "client-onboarding",
+  "costing-analyst", "creative-director", "gulf-reader",
+  "managing-director", "operations-manager", "project-manager",
+  "quality-reviewer"];
+
+const STANDARDS = [
   std("ui-bans", VIS, "rules"), std("logo-bans", [L], "rules"),
-  std("seo-geo-bans", [G, W], "rules"),
+  std("seo-geo-bans", [G, W, S], "rules"),
   std("seo-geo-answer-blocks", [G, W], "rules"),
   std("product-policy", ALL, "rules"), std("quality-bar", ALL, "rules"),
-  std("app-design", [W, C], "rules"),
+  // our own app's look (4qu) leaves the website and campaigns rules
+  std("app-design", [W, C], "studies"),
   std("creative-director-matrix-part-2", ALL, "rules"),
-  std("video-sheets", [U, S], "rules"),
+  // a sheet of how videos are studied, not a rule of the services
+  std("video-sheets", [U, S], "studies"),
   ({ ...std("hand-offs", ALL, "order-steps"), inline: true }),
   std("automated-review", ALL, "review-bar"),
   std("skill-matrix-logo", [L], "craft"),
@@ -111,10 +82,7 @@ export const SOURCES = [
   std("skill-matrix-app-marketing", [W, C], "craft"),
   std("skill-matrix-marketing-analyst", [G, C], "craft"),
   std("skill-matrix-marketing-strategist", [C, S], "craft"),
-  ...["account-manager", "arabic-editor", "client-onboarding",
-    "costing-analyst", "creative-director", "gulf-reader",
-    "managing-director", "operations-manager", "project-manager",
-    "quality-reviewer"].map((n) => std(`skill-matrix-${n}`, ALL, "craft")),
+  ...MATRIX_ALL.map((n) => std(`skill-matrix-${n}`, ALL, "craft")),
   std("card-bans", [L], "rules"),
   // the judges' rubric is opened by judge seats, not inlined (4ty)
   std("ui-bans-judge", VIS, "review-bar"),
@@ -122,11 +90,28 @@ export const SOURCES = [
   std("knowledge-pack", ALL, "craft"), std("external-skills", ALL, "craft"),
   std("fixture-clients", ALL, "studies"),
   std("app-design-study", [W, C], "studies"),
+];
+
+const LIBRARY = [
+  { match: "skills/external", services: [U, W, S] },
+  { match: "skills/taste/library/cards", services: [L] },
+  { match: "skills/taste/library/logos", services: [L] },
+  { match: "skills/taste/library/social", services: [S, C] },
+  { match: "skills/taste/library/websites", services: [W] },
   { match: "docs/research/ai-film", services: [U], segment: "studies" },
   { match: "docs/research/media-repos", services: [U, S],
     segment: "studies" },
   { match: "docs/research", services: ALL, segment: "studies" },
   { match: "docs/references", services: [L, W], segment: "studies" },
-  { match: "docs/benchmarks", services: [W, L, S, C],
-    segment: "studies" },
+  { match: "docs/benchmarks", services: [W, L, S, C], segment: "studies" },
 ];
+
+/** Every rule of the map's `sources`, from the owner's files. */
+export function seedSources(root) {
+  return [...packRules(root), ...stepRules(root), ...OWNER, ...LIBRARY,
+    ...STANDARDS];
+}
+
+const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)),
+  "..", "..");
+export const SOURCES = seedSources(REPO);

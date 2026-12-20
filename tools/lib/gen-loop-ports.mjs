@@ -13,7 +13,8 @@ export function askPorts(ask, extra = {}) {
       task: c.task, files: c.files ?? [], step: c.step,
       carried: c.carried });
     cost.usd += r.costUsd ?? 0;
-    return { text: r.text, model: r.model ?? c.model };
+    return { text: r.text, model: r.model ?? c.model,
+      ...(r.callId ? { callId: r.callId } : {}) };
   } };
 }
 

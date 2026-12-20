@@ -32,6 +32,9 @@ export type MarketingClaudeMemberConfig = {
   client: string; clock: MarketingClock; ids: () => string;
   maxTurns: number; maxCostUsd: number; maxSeconds: number;
   exe?: string;
+  /** The service the sitting is for (LEDGER 4tz): the door carries its
+   * pool, not every service's. None: the door refuses the sitting. */
+  service?: string;
   /** Hold each ask to the limits of its phase and model in
    * org/council-claude-limits.json, not to `maxTurns`/`maxSeconds`. */
   perPhaseLimits?: boolean;
@@ -205,6 +208,7 @@ export function marketingClaudeCouncilMember(
       // a sitting is the agency's own work, in no job: every service
       const runner = createRunner({ root: c.root, clock: c.clock,
         services: serviceIds(c.root),
+        doorServices: c.service ? [c.service] : [],
         ids: c.ids, session: seat,
         sink: { event: (e) => { events.push(e); c.onEvent?.(c.id, e); } },
         limits: { ...askLimits(c, a.phase),

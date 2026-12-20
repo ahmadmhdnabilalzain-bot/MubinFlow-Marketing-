@@ -134,7 +134,7 @@ function sinkOf(dir, spec, events) {
 function metered(inner, spec, deps, lc) {
   const limits = deps.limits ?? LIMITS;
   return { run: (r) => withUsage({ job: spec.jobNumber,
-    service: spec.service ?? 'website',
+    service: spec.service,
     step: spec.name ?? spec.artifact, role: spec.agent,
     root: deps.jobsRoot, preBrief: spec.artifact === 'client-brief' },
   async () => {
@@ -161,7 +161,12 @@ export async function runStep(w, spec, deps = {}) {
     pkg('runner/src/index.ts'));
   const step = { kind: spec.kind, artifact: spec.artifact,
     version: spec.version, by: spec.agent };
-  const lc = lifecycleOf(spec, deps, SERVICES);
+  let lc;
+  try { lc = lifecycleOf(spec, deps, SERVICES); } catch (e) {
+    // a refused pool is a failed step with its reason (LEDGER 4tz)
+    return { ok: false, events: [], text: '', costUsd: 0,
+      why: `pool-refused: ${e.message}` };
+  }
   if (lc.held) return { ok: false, held: true, events: [], text: '',
     costUsd: 0, why: 'review held (4ua): the document waits for its '
       + 'review, nothing is signed off' };

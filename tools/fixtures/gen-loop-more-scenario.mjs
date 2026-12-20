@@ -71,7 +71,8 @@ async function model3d(title, config) {
   const log = [];
   writeCap(path.join(process.env.MF_JOBS_ROOT, "internal",
     `INT-more-3d-${title}`), 100);
-  const r = await makeModel3d("a baby cot", `J-3d-${title}`, { config,
+  const r = await makeModel3d("a baby cot", `J-3d-${title}`, {
+    service: "website", config,
     premake: unpausedGate(), ask: (a) => withUsage({ job: `INT-more-3d-${
       title}`, step: `model-3d-${a.step}`, role: "generation-specialist",
     service: "website" }, () => claudeAsk(a)),

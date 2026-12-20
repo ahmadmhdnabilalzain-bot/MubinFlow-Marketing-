@@ -15,7 +15,8 @@ import { marketingCheckCouncilSeats } from "./council-seats";
 import { marketingClaudeCouncilMember } from "./council-member";
 import { marketingMeteredSeat } from "./floor-seats";
 
-/** `service`: the council's service (LEDGER 4tz); the website's by default. */
+/** `service`: the council's service (LEDGER 4tz); none by default: a
+ * sitting with no service is refused at the door. */
 export type MarketingCouncilSeatsConfig = { root: string; dir?: string;
   service?: string };
 
@@ -56,7 +57,7 @@ function filed(m: MarketingCouncilMember, dir: string | undefined):
 
 /** The seat, every ask of it through the usage gateway. */
 function metered(job: string, agent: string, m: MarketingCouncilMember,
-  service: string): MarketingCouncilMember {
+  service: string | undefined): MarketingCouncilMember {
   return marketingMeteredSeat(m, { job, step: "council", role: agent,
     service,
     estimateUsd: 0.35, estimateOf: (a) => m.worstAskUsd?.(a.phase as never, 0)
@@ -78,11 +79,12 @@ export function marketingCouncilMembers(job: string,
     client: "mubinflow-council", clock: marketingTestClock().port,
     ids: () => randomUUID(), maxTurns: 20, maxCostUsd: 0.35,
     maxSeconds: 150, perPhaseLimits: true,
+    ...(c.service ? { service: c.service } : {}),
     ...(dir === undefined ? {} : { onEvent: (m, e) => fs.appendFileSync(
       path.join(dir, "agent-events", `${m}.jsonl`), `${JSON.stringify(
         e.kind === "start" ? { ...e, system: `[${e.system.length} chars: `
           + "the agent file]" } : e)}\n`) }) }),
-    c.service ?? "website");
+    c.service);
   const seats = [
     claude("claude-opus-creative-director", "creative-director",
       directorModel(c.root)),
