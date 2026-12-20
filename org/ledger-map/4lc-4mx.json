@@ -1847,5 +1847,19 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner seo and geo bans; gates and standard pending"
+ },
+ {
+  "id": "4td",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: hold scoped to judge calls; seats may draft"
+ },
+ {
+  "id": "4te",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: products section and pages; upgraded copy"
  }
 ]

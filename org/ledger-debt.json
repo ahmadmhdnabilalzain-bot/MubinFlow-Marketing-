@@ -1178,5 +1178,28 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4td",
+  "grade": "missing",
+  "unit": "W-S6",
+  "plan": "judging hold scoped to judge calls; drafts allowed; test",
+  "files": [
+   "tools/lib/judging-hold.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4te",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "amend order, new brief version, read-back test for products pages",
+  "files": [
+   "jobs/mubinflow-ae-site/order.json",
+   "tools/lib/read-back-facts.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
