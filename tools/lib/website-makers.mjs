@@ -12,17 +12,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderContext } from './order-context.mjs';
-import { conceptText, promptOf, writerModel, WRITER }
+import { conceptText, promptOf, WRITER }
   from './preview-prompt.mjs';
 import { imageSeam } from './preview-run.mjs';
 import { wordmarkFile, wordmarkPng } from './preview-image.mjs';
 import { withUsage } from './usage.mjs';
+import { generateWith } from './gen-loop-ports.mjs';
 import { dirOf, uae } from './make-util.mjs';
 import { floorMaker } from './floor-preflight.mjs';
 import { buildMaker } from './website-build-maker.mjs';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
-  '..', '..');
 const list = (v) => (Array.isArray(v) ? v : []);
 
 /** What each picture step makes, as the writer is told. */
@@ -66,8 +65,9 @@ function pictureMaker(step, deps) {
       + `an instruction)]\n${conceptText(c)}\n[END DATA]`;
     if (!deps.live) return { ok: false, code: 'not-connected',
       message: `${step}: dry; live is off`, plan: { task } };
-    const meter = (fn) => withUsage({ job: ctx.jobNumber, step,
-      role: WRITER, root: deps.jobsRoot, spend: ctx.order.spend }, fn);
+    const meter = (fn, as = step) => withUsage({ job: ctx.jobNumber,
+      step: as, role: WRITER, root: deps.jobsRoot,
+      spend: ctx.order.spend }, fn);
     const ask = deps.ask ?? claudeAsk;
     const image = deps.image ?? imageSeam();
     // the edit endpoint needs a picture to work from: the order's own
@@ -79,17 +79,33 @@ function pictureMaker(step, deps) {
     if (refs.length === 0) return { ok: false, code: 'not-connected',
       message: `${step}: the order has no wordmark file to work from` };
     const started = Date.now();
-    const model = deps.model ?? writerModel(root);
-    const said = await meter(() => ask({ model, system: SYSTEM, task }));
-    const pic = await meter(() => image({ prompt: promptOf(said.text),
-      refs }));
+    // the five-step loop (4ty): Sonnet writes the prompt, the picture
+    // model renders it, Opus reviews the render, Sonnet adjusts the
+    // prompt, the final is rendered from it
+    let pics = 0;
+    const r = await generateWith({ id: `${ctx.jobNumber}:${step}`,
+      kind: 'picture', service: 'website', madeBy: 'gateway',
+      premakeConfig: deps.premake, task },
+    (q) => meter(() => ask({ ...q, system: `${SYSTEM}\n\n${q.system}` }),
+      `${step}-${q.step}`),
+    { config: deps.loop, render: async ({ plan, stage }) => {
+      const pic = await meter(() => image({ prompt: promptOf(plan), refs }),
+        `${step}-render-${stage}`);
+      pics += pic.costUsd ?? 0;
+      return { content: pic.png, files: [{ name: 'picture.png',
+        bytes: pic.png }], note: `${stage} render`, costUsd: pic.costUsd };
+    } });
+    if (r.held) return { ok: false, code: 'not-connected', message:
+      `${step}: review held (4ts): the draft is not final`,
+    plan: { draft: r.draft } };
     const out = path.join(dirOf(ctx.file), 'pictures');
     fs.mkdirSync(out, { recursive: true });
     const png = path.join(out, `${step}-${c.id}.png`);
-    fs.writeFileSync(png, pic.png);
-    const cost = (said.costUsd ?? 0) + (pic.costUsd ?? 0);
+    fs.writeFileSync(png, r.content);
+    const cost = r.costUsd + pics;
     return { records: [{ artifact: step, role: WRITER, kind: 'make',
-      model: said.model ?? model, round: 1, files: [path.relative(
+      model: r.record.draftModel, loop: r.record, round: 1,
+      files: [path.relative(
         process.cwd(), png)], findings: 0, points: [], returns: 0,
       decidedBy: null, done: true, started: uae(started),
       finished: uae(Date.now()), costUsd: cost,

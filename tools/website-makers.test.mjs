@@ -49,8 +49,9 @@ const png = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
 const wm = path.join(dir, 'wm.png');
 fs.writeFileSync(wm, Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0]));
 const seams = (log, live = true) => ({ live, wordmark: wm,
-  ask: async (r) => { log.push(`ask:${r.model}`);
-    return { text: 'a prompt', costUsd: 0.1, model: 'm' }; },
+  loop: loopOf(false),
+  ask: stepAsk(async (r) => { log.push(`ask:${r.model}`);
+    return { text: 'a prompt', costUsd: 0.1, model: 'm' }; }),
   image: async (r) => { log.push(`image:${r.prompt}`);
     return { png, costUsd: 0.2 }; } });
 const flow = (file, log) => ({ main: async (argv) => {
@@ -94,11 +95,11 @@ test('live (stand-ins): one make record, the png written, then held',
       flow: flow(f, log), jobNumber: 'j', makers: makersFor(seams(log)) });
     assert.equal(r.ok, true, JSON.stringify(r));
     assert.deepEqual(log.map((x) => x.split(':')[0]),
-      ['ask', 'image', 'step']);
+      ['ask', 'image', 'image', 'step']);
     const o = JSON.parse(fs.readFileSync(f, 'utf8'));
     const rec = o.records.at(-1);
     assert.equal(rec.kind, 'make');
-    assert.equal(rec.costUsd, 0.30000000000000004);
+    assert.equal(rec.costUsd, 0.5);
     assert.ok(fs.existsSync(path.resolve(rec.files[0])));
     assert.equal(stateOf(o).step, 'ready-to-judge');
     assert.equal(stateOf(o).of, 'website-concept-pictures');

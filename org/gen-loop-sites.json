@@ -40,6 +40,13 @@
    ],
    "kind": "logo",
    "why": "logo routes (text plan)"
+  },
+  {
+   "files": [
+    "tools/lib/website-makers.mjs"
+   ],
+   "kind": "picture",
+   "why": "website picture makers"
   }
  ],
  "open": [
@@ -137,12 +144,6 @@
    "needs": "file-order host seats",
    "files": [
     "tools/lib/make-host.mjs"
-   ]
-  },
-  {
-   "needs": "the later website steps",
-   "files": [
-    "tools/lib/website-makers.mjs"
    ]
   },
   {
