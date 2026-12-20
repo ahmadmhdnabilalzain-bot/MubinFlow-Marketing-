@@ -1,0 +1,39 @@
+cm-ss-trend (closes T14): caption-over-image and 2x2 reaction grid
+Run date: 2026-12-20. Files: packages/social-templates/src/trend.ts,
+tests/trend.test.ts, one export line in src/index.ts.
+
+Tests (packages/social-templates, all files)
+  before (no trend.ts): trend.test.ts fails to load, 0 tests run
+    (Cannot find module ../src/trend); package otherwise 40 pass
+  after: 5 files, 55 tests pass (15 new in trend.test.ts)
+  tsc --noEmit (both tsconfigs): ok
+  node tools/check-lines.mjs: ok; node tools/pool.mjs ingest-check: ok
+
+Live proof (lab/cap-map/social-static/cm-ss-trend/, prove.mjs, run.txt)
+  Majlis Tea House (UAE cafe), 4:5, English and Arabic. Five pictures
+  by Nano Banana 3 through planFalOp and runFalOp (no people), each
+  tagged for the business (4og); four posts rendered, audit empty:
+  spend karak: USD 0.0572 (planned) id 01a29555-5f5d-73e3-a805-8910396f73ad
+  spend glass: USD 0.0572 (planned) id 01a29555-8a0c-7f12-ac46-b02879598df1
+  spend dates: USD 0.0572 (planned) id 01a29555-c716-7230-a627-8eef43f7ee9f
+  spend pot: USD 0.0572 (planned) id 01a29555-f4b4-7340-93f5-924e0f02e40a
+  spend table: USD 0.0572 (planned) id 01a29556-31ee-7bb0-8921-f026143150f1
+  ok 1-caption-en: 1080x1350 overflow=[]
+  ok 2-grid-en: 1080x1350 overflow=[]
+  ok 3-caption-ar: 1080x1350 overflow=[]
+  ok 4-grid-ar: 1080x1350 overflow=[]
+  REFUSED 5-refused-person: trend: the caption names a real person ("Mohammed Rahman"); a trend post never does. Rephrase, or list a place or product in allowNames
+  total fal spend: USD 0.2862 (cap 5)
+  A fifth post naming a real person is refused before render.
+
+Spend (planned cost per planFalOp, USD, no usage gateway on this path)
+  5 pictures x 0.0572 = 0.2862 (cap 5). One stray empty-body POST to
+  fal-ai/nano-banana was sent by hand while checking the link (no
+  prompt; expect no charge, unconfirmed).
+
+Limits named
+  - The real-name check is a heuristic (titles, handles, listed names,
+    runs of capitalised words unless the line is Title Case); not a
+    register of people. allowNames lets a place or product through.
+  - The 3:4 profile-grid crop numbers (135/945 on 1:1, 34/1046 on 4:5)
+    are my working figure, not read from a platform document.

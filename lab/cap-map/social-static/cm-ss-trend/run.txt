@@ -1,0 +1,11 @@
+spend karak: USD 0.0572 (planned) id 01a29555-5f5d-73e3-a805-8910396f73ad
+spend glass: USD 0.0572 (planned) id 01a29555-8a0c-7f12-ac46-b02879598df1
+spend dates: USD 0.0572 (planned) id 01a29555-c716-7230-a627-8eef43f7ee9f
+spend pot: USD 0.0572 (planned) id 01a29555-f4b4-7340-93f5-924e0f02e40a
+spend table: USD 0.0572 (planned) id 01a29556-31ee-7bb0-8921-f026143150f1
+ok 1-caption-en: 1080x1350 overflow=[]
+ok 2-grid-en: 1080x1350 overflow=[]
+ok 3-caption-ar: 1080x1350 overflow=[]
+ok 4-grid-ar: 1080x1350 overflow=[]
+REFUSED 5-refused-person: trend: the caption names a real person ("Mohammed Rahman"); a trend post never does. Rephrase, or list a place or product in allowNames
+total fal spend: USD 0.2862 (cap 5)

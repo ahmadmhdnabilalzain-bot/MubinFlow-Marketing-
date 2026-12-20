@@ -20,3 +20,9 @@ export type { MarketingSector, MarketingRole, MarketingShape, Lang
   as MarketingLang, SocialBrand as MarketingSocialBrand, SlideCopy as
   MarketingSlideCopy, SlideInput as MarketingSlideInput, FamilyDef as
   MarketingFamilyDef, Rendered as MarketingRendered } from "./types";
+export { renderTrend as marketingRenderTrend,
+  trendPageOf as marketingTrendPageOf, checkTrend as marketingCheckTrend,
+  realNameIn as marketingRealNameIn, FEED_CROP as MARKETING_FEED_CROP,
+  TREND_LIMITS as MARKETING_TREND_LIMITS }
+  from "./trend";
+export type { TrendInput as MarketingTrendInput } from "./trend";
