@@ -1,2 +1,3 @@
-REFUSED 4tr: visual making is paused (concept-preview); the lead lifts it on the owner's word
-REFUSED checklist: the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md
+REFUSED held-by-read-back: the client has not yet confirmed the page; concept-preview waits
+REFUSED unpaid-order: concept-preview is concept work and starts only when the order mubinflow-ae-site is paid in full by the verified Stripe event (LEDGER 4re)
+REFUSED make-needs: concept-preview needs the filed website-concept

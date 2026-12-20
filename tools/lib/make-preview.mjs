@@ -20,6 +20,7 @@ import { loopConfig } from './gen-loop-config.mjs';
 const POOL = (c = loopConfig()) => poolBlock(['website'], c);
 const withPool = (ctx, p) => `${ctx}\n\n[pool segments]\n${p.text}`;
 import { sharedOf } from './make-text.mjs';
+import { guidelinesOf } from './website-steps.mjs';
 import { dirOf, json, logEvent, refuse, rel, uae } from './make-util.mjs';
 import { limitsOf } from './spend-rule.mjs';
 import { jobDir, readUsage, withUsage } from './usage.mjs';
@@ -85,7 +86,8 @@ async function factsOf(w, order, opts, deps, model) {
   return { order, opts, m, root, model, sector: order.sector ?? sector,
     job: opts['job-number'], jobsRoot: deps.jobsRoot, judge: judgeOf(),
     docs: path.join(dirOf(deps.file), 'docs'),
-    system: buildSystem(WRITER).text, shared: sharedOf(order, text),
+    system: buildSystem(WRITER).text,
+    shared: `${sharedOf(order, text)}\n\n${guidelinesOf(deps.premake).text}`,
     context: withPool(orderContext(order), POOL()), pool: POOL().segments,
     suite: suiteRecordOf(order),
     pf: previewFactsOf(order, suiteRecordOf(order)),
