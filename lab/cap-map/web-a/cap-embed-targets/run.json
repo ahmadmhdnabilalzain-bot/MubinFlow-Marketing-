@@ -1,0 +1,194 @@
+{
+ "date": "2026-12-20T22:36:38.611Z",
+ "options": {
+  "scale": 0.5,
+  "dpi": 1,
+  "fps": 30,
+  "lazyLoad": false
+ },
+ "targets": {
+  "html": {
+   "files": [
+    "dune-wave.html"
+   ],
+   "mode": "shader",
+   "frames": 19,
+   "canvas": [
+    260,
+    160
+   ],
+   "framesGrew": true,
+   "png": 41720,
+   "moved": true,
+   "sha": "df5acb562ea2",
+   "gzip": 2042
+  },
+  "react": {
+   "files": [
+    "DuneWave.tsx"
+   ],
+   "mode": "shader",
+   "frames": 19,
+   "canvas": [
+    240,
+    135
+   ],
+   "framesGrew": true,
+   "png": 34894,
+   "moved": true,
+   "sha": "b683d2a14cb5",
+   "gzip": 2065
+  },
+  "next": {
+   "files": [
+    "DuneWave.tsx"
+   ],
+   "mode": "shader",
+   "frames": 19,
+   "canvas": [
+    240,
+    135
+   ],
+   "framesGrew": true,
+   "png": 34781,
+   "moved": true,
+   "sha": "3cb2fc92e6e8",
+   "gzip": 2071
+  },
+  "vue": {
+   "files": [
+    "DuneWave.ts"
+   ],
+   "mode": "shader",
+   "frames": 20,
+   "canvas": [
+    240,
+    135
+   ],
+   "framesGrew": true,
+   "png": 34819,
+   "moved": true,
+   "sha": "c0001b24f5a2",
+   "gzip": 2176
+  },
+  "svelte": {
+   "files": [
+    "DuneWave.svelte"
+   ],
+   "mode": "shader",
+   "frames": 19,
+   "canvas": [
+    240,
+    135
+   ],
+   "framesGrew": true,
+   "png": 34891,
+   "moved": true,
+   "sha": "478915b24661",
+   "gzip": 2063
+  },
+  "framer": {
+   "files": [
+    "DuneWave.tsx"
+   ],
+   "mode": "shader",
+   "frames": 19,
+   "canvas": [
+    240,
+    135
+   ],
+   "framesGrew": true,
+   "png": 34806,
+   "moved": true,
+   "sha": "0153a5fca093",
+   "gzip": 2268
+  },
+  "webflow": {
+   "files": [
+    "dune-wave.webflow.html"
+   ],
+   "mode": "shader",
+   "frames": 19,
+   "canvas": [
+    260,
+    160
+   ],
+   "framesGrew": true,
+   "png": 41445,
+   "moved": true,
+   "sha": "3b2fec7a3d26",
+   "gzip": 2191
+  },
+  "json": {
+   "files": [
+    "dune-wave.scene.json",
+    "dune-wave.loader.html"
+   ],
+   "mode": "shader",
+   "frames": 19,
+   "canvas": [
+    260,
+    160
+   ],
+   "framesGrew": true,
+   "png": 41568,
+   "moved": true,
+   "sha": "03d6ecccc891",
+   "gzip": 2037
+  }
+ },
+ "gate": {
+  "budget": 4096,
+  "built": [
+   {
+    "label": "runtime",
+    "gzip": 1561,
+    "ok": true
+   },
+   {
+    "label": "html",
+    "gzip": 1783,
+    "ok": true
+   },
+   {
+    "label": "react",
+    "gzip": 1809,
+    "ok": true
+   },
+   {
+    "label": "next",
+    "gzip": 1816,
+    "ok": true
+   },
+   {
+    "label": "vue",
+    "gzip": 1915,
+    "ok": true
+   },
+   {
+    "label": "svelte",
+    "gzip": 1806,
+    "ok": true
+   },
+   {
+    "label": "framer",
+    "gzip": 2002,
+    "ok": true
+   },
+   {
+    "label": "webflow",
+    "gzip": 1928,
+    "ok": true
+   },
+   {
+    "label": "json",
+    "gzip": 1778,
+    "ok": true
+   }
+  ],
+  "planted": {
+   "gzip": 10152,
+   "ok": false
+  }
+ }
+}
