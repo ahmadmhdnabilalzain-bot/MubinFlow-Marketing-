@@ -1688,7 +1688,7 @@
  },
  {
   "id": "4sj",
-  "class": "decision",
+  "class": "rule",
   "grade": "missing",
   "evidence": [],
   "why": "owner: real-phone testing tool chosen later"
