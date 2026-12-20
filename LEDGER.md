@@ -8013,3 +8013,10 @@ The owner's words are in
   outside the UAE (4fq), and UGC, influencer and photo or video
   shoots until enough talent is registered (4rw). Everything else a
   filed rival can do, each launch service must do too, and better.
+- **4sp** (2026-12-20) Owner, on the mubinflow.ae read-back: "we
+  serve all size. small, mid and big companies." Rule: MubinFlow's
+  audience is UAE businesses of every size, small, mid-sized and
+  large; no page, brief or pack for our own brand narrows it to small
+  or mid-sized. The site order takes this as amendment 3 through the
+  order's own amendment path, and the read-back is made again for the
+  owner's typed confirm.

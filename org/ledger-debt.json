@@ -1048,5 +1048,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4sp",
+  "grade": "missing",
+  "unit": "app-directions",
+  "plan": "amendment 3 on the site order; scan our brand text for SME-only",
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
