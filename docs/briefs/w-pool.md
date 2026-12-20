@@ -1,0 +1,125 @@
+ROLE: WORKER
+
+# W-POOL: one knowledge pool every agent can reach
+
+Branch: claude/w-pool. Report to the lead session with send_message
+(session_01CnH9worjd2ZkRvrkfhLwFb). Time limit: 4 hours of work, then
+report what is done and what is open. Spend: USD 0 (no paid model
+calls; a live run uses the fake model command or the seat's own
+estimate path only).
+
+## Why (owner, 20 December 2026)
+
+The owner: "combine all the knowledge we have for everything and kept
+it somewhere that its accesable by all agents. like a knowledge pool".
+Today each agent loads only its own packs (the creative director 22 of
+62), most of the 58 standards reach no agent, and makers never see the
+bar their work is judged by. Work is made that is sure to be refused.
+Earlier owner rule: everyone involved in a piece of work has the same
+guidelines and the same brief.
+
+## Decisions made (do not reopen)
+
+1. Two layers.
+   - RULES layer: every ban list, standard and owner rule that governs
+     output. It is inlined whole on every call that makes or judges
+     that kind of work (never sliced, 4su wholeSet). The rules register
+     (W-R, org/rules-register.json) is the list of what is a rule; use
+     it once it lands, until then read the door's modules.
+   - KNOWLEDGE layer: everything else (62 packs under skills/, 58 files
+     under docs/standards, taste library, examples, playbooks). It is
+     too big to inline (skills/ is 62 MB), so it is a pool every agent
+     can search and read, by any agent, for any task.
+2. Selection is by KIND OF WORK, not by role. A logo job gives the
+   logo designer, the creative director, the colourist, the copywriter
+   and the quality reviewer the SAME rules set and the SAME pool
+   starting slice. Kinds: logo, card, business kit, website, app,
+   social, campaign, video, picture, copy, SEO/GEO, report. Map each
+   kind to its rules and its starting knowledge in one file:
+   org/knowledge-pool.json.
+3. No copy of the content. The pool is an index over the files where
+   they live (path, kind tags, role tags, title, a short summary taken
+   from the file's own first lines, sha). Content is read from the real
+   file, so the pool can never drift from the packs.
+4. Access: one command and one library function every seat can call:
+   `node tools/pool.mjs search <words> [--kind k]` and
+   `node tools/pool.mjs read <path>`; tools/lib/knowledge-pool.mjs
+   exports search() and read(). The door tells every seat the pool
+   exists and how to call it, in the shared rules prefix (keep that
+   prefix byte-identical across roles so it stays cacheable).
+5. Nothing is removed from any agent's packs; this adds reach.
+
+## Done when
+
+- tools/build-pool.mjs generates org/knowledge-pool.json (the index)
+  from every file under skills/ and docs/standards/ and the taste
+  library; `--check` fails when the index is stale. Wire the check
+  into `npm run check`.
+- The door packs the rules layer by kind of work: a seat given a job
+  of kind K carries every rule mapped to K, whatever its role.
+- tools/knowledge-pool.test.mjs, with planted faults:
+  - a file added under skills/ and missing from the index fails;
+  - a logo job gives five different roles the identical rules set;
+  - a rule mapped to a kind and removed from a seat's call fails;
+  - search finds a planted term in a pack the role does not own.
+- A live scenario run the same day (4kg): build the door for a logo
+  job for the logo designer and the creative director, show the two
+  rules sets are identical, run a pool search from a seat command,
+  and file the output in docs/verification/w-pool.txt with the door
+  sizes before and after.
+
+## Files
+
+In scope: tools/build-pool.mjs, tools/pool.mjs,
+tools/lib/knowledge-pool.mjs, tools/knowledge-pool.test.mjs,
+org/knowledge-pool.json, the door's packing in tools/lib/model-door.mjs
+and org/model-door.json (coordinate: W-K5 is adding modules there; merge
+keen first and keep every module), package.json scripts,
+docs/verification/w-pool.txt, a short section in HANDOVER is the
+lead's, not yours.
+
+Out of scope: pack contents, agents/*/agent.md pack lists (W-K5), the
+rules register (W-R), any visual making (4tr pause).
+
+## Checks to run
+
+node tools/check-lines.mjs; node --test tools/model-door.test.mjs
+tools/knowledge-pool.test.mjs tools/ledger-map.test.mjs; npm run
+gen:agents -- --check; the full `node --test tools/*.test.mjs` before
+and after, with the failure count each time.
+
+## Constraints
+
+Lines at most 80 characters, files under about 300 lines, functions
+under about 30. British spelling. Public repo: no client names,
+figures or secrets. UAE only.
+
+## Addendum (owner, LEDGER 4tu): the pool is a map, not a pile
+
+The owner: "that pool has to be splitted into segments depending the
+sections it cover. it should feel like an organized map where any
+agent can access what is needed only instead of reading the whole
+pool".
+
+- Shape: sections, then segments, at most three levels, e.g.
+  design > logo > {bans, craft, taste, studies, references,
+  review-bar}; website > {seo-geo, build, taste, ...}; copy >
+  {voice, arabic, product-names, ...}; market > uae; money; process.
+  Sources are everything: packs, standards, ban lists, the taste
+  library, studies, references, guidelines.
+- Every segment has a short entry (what it holds, when to open it,
+  its size) in the map file `org/knowledge-map.json`, generated with
+  the index. Every file sits in exactly one segment.
+- Access: `node tools/pool.mjs map` prints the sections; `map <path>`
+  prints one level down; `open <segment>` lists its files with their
+  summaries; `read <file>` reads one. A seat's call carries only the
+  top of the map plus the rules segments for its kind of work (whole,
+  as decided); it opens anything else on demand. Nothing loads the
+  whole pool.
+- Tests with planted faults: an orphan file (in no segment) fails; a
+  file in two segments fails; an empty segment fails; a segment with
+  no entry fails; a seat's door that inlines a segment outside its
+  kind's rules fails; the map's top level stays under a set size.
+- The live run shows a logo seat navigating map > design > logo >
+  bans and reading one file, with the door size compared to loading
+  the packs whole.

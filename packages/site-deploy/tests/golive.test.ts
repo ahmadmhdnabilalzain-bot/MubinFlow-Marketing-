@@ -40,6 +40,15 @@ describe("the free checks before any write", () => {
       expect(preLaunchGate(bare)).toMatchObject({
         message: "no evidence: mail" });
     });
+  it("refuse a site that fails an SEO or GEO gate (4tc)", () => {
+    const bad = { ...pass, "seo-geo": { pass: false,
+      evidence: "robots-bots: OAI-SearchBot is blocked" } };
+    expect(preLaunchGate(bad)).toMatchObject({ ok: false,
+      message: "failed: seo-geo" });
+    const none = { ...pass }; delete none["seo-geo"];
+    expect(preLaunchGate(none)).toMatchObject({
+      message: "not run: seo-geo" });
+  });
   it("refuse each missing piece, each naming what to do", () => {
     const some = { ...pass }; delete some["phones"];
     const cases: [Partial<GoLiveInput>, string][] = [

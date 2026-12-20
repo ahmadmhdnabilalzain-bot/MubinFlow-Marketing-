@@ -11,11 +11,14 @@ import {
 import { FULL, freshDb, host } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
+import { signedPaid } from "./kit";
 
 export const SECRET = "whsec_0001";
 const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "wj-")),
   "prices.json");
-fs.writeFileSync(PRICES, JSON.stringify({ website: "2500.00" }));
+fs.writeFileSync(PRICES, JSON.stringify({ website: "2500.00",
+  "logo-identity": "1500.00", "organic-social": "900.00",
+  "search-optimisation": "1200.00", "paid-social": "1100.00" }));
 
 /** Stripe's session answer, the only outside call the journeys make. */
 const stripeHttp = async (r: { method: string; url: string }) => {
@@ -78,4 +81,41 @@ export async function confirmBrief(w: World, client: string, job: string) {
         date: "2026-12-20" }, clientApproval: { name: "Noor",
         role: "client-owner", date: "2026-12-20", proof: "chat" } },
     body: f["body"] } as never);
+}
+
+/** The walk every service shares after sign-up: the brief read back and
+ * confirmed, payment only by a SIGNED event (a forged one is refused),
+ * the unit the verified event puts, and what the production door did
+ * with it. Returns the unit's answer, for the journey to read. */
+export async function payAndStart(w: World, t: {
+  did(step: string): void }, up: { client: string; order: { id: string };
+  job: string }, secret = SECRET) {
+  const { client, order, job } = up;
+  const early = await w.s.flow.pay(client, order.id,
+    { success: "/ok", cancel: "/no" });
+  if (early.ok) throw new Error("payment was asked before the brief");
+  await confirmBrief(w, client, job);
+  t.did("readback-confirm");
+  const asked = await w.s.flow.pay(client, order.id,
+    { success: "/ok", cancel: "/no" });
+  if (!asked.ok) throw new Error(asked.message);
+  const kept = (await w.s.book.order(client, order.id))!;
+  const ev = signedPaid({ session: kept.session!, client, order: kept.id,
+    amount: kept.grossFils - kept.creditFils, secret,
+    nowMs: w.h.time.ms(), id: `j-${order.id}` });
+  if ((await w.s.callback(ev.body, "t=1,v1=00")).ok) {
+    throw new Error("a forged event was accepted");
+  }
+  if (!(await w.s.callback(ev.body, ev.header)).ok) {
+    throw new Error("the signed event was refused");
+  }
+  if ((await w.s.book.order(client, order.id))?.state !== "paid") {
+    throw new Error("the verified event did not pay the order");
+  }
+  t.did("payment-verified-event");
+  await w.round();
+  const u = await w.db.query("select state, result from queue_units "
+    + "where kind = $1 and payload->>$2 = $3", ["website-order-start", "order",
+    order.id]);
+  return JSON.stringify(u.rows[0] ?? null);
 }

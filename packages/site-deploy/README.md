@@ -46,7 +46,7 @@ benchmarks/web-hosting/`.
 
 ## Right first time (4eb) and no dead ends (4ea)
 
-`goLive` runs every free check first (all nine pre-launch checks with
+`goLive` runs every free check first (all ten pre-launch checks with
 evidence, staging read as a visitor, the owner's release for this
 exact file set, a restore point under an hour old) and writes nothing
 if one fails. Every refusal carries `next`: `retry`, `second-route`,

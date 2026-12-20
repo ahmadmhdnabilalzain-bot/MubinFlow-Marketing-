@@ -8,11 +8,16 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { main } from './claude-seat.mjs';
+import { writeCap } from './lib/usage.mjs';
 import { LEAN, spawnClaude } from './lib/claude-spawn.mjs';
+import { assemble } from './lib/model-door.mjs';
 import {
-  DEFAULT_SEAT_CAP_USD, estimateSeatUsd, seatCapUsd, seatCostProblem,
+  DEFAULT_SEAT_CAP_USD, estimateSeatTokens, estimateSeatUsd, seatCapUsd,
+  seatCostProblem,
 } from './lib/seat-cost.mjs';
 
+/** The caps applied: the flag read as false, whatever the file says. */
+const NOCAP = { uncapped: false };
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 
@@ -29,8 +34,10 @@ test('4td: the estimate grows with the packed input', () => {
   const big = estimateSeatUsd('sonnet', 'a'.repeat(200_000), 'hi');
   assert.ok(small < 0.25, `small ${small}`);
   assert.ok(big > 0.25, `big ${big}`);
-  assert.equal(seatCostProblem('sonnet', 'a'.repeat(20_000), 'hi'), null);
-  assert.match(seatCostProblem('sonnet', 'a'.repeat(200_000), 'hi'),
+  assert.equal(seatCostProblem('sonnet', 'a'.repeat(20_000), 'hi', undefined,
+    0, NOCAP), null);
+  assert.match(seatCostProblem('sonnet', 'a'.repeat(200_000), 'hi',
+    undefined, 0, NOCAP),
     /the cap is USD 0.25/);
 });
 
@@ -80,7 +87,7 @@ test('4td: a judge call over the call cap is refused before the model',
     assert.ok(dir);
   });
 
-function world() {
+function world(uncapped = false) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'seat-cost-'));
   const bin = path.join(dir, 'bin');
   fs.mkdirSync(bin);
@@ -94,6 +101,15 @@ function world() {
     + 'usage:{input_tokens:1,output_tokens:1}})));\n', { mode: 0o755 });
   process.env.PATH = `${bin}${path.delimiter}${process.env.PATH}`;
   process.env.MF_JOBS_ROOT = path.join(dir, 'jobs');
+  // the flag of org/claude-uncapped.json, as a planted file (tests only)
+  const flag = path.join(dir, 'uncapped.json');
+  fs.writeFileSync(flag, JSON.stringify({
+    CLAUDE_UNCAPPED_DURING_BUILD: uncapped }));
+  process.env.MF_CLAUDE_UNCAPPED_FILE = flag;
+  delete process.env.MF_RUN_BUDGET_USD;
+  // a job cap that is never the one that binds
+  writeCap(path.join(process.env.MF_JOBS_ROOT, 'internal',
+    'INT-seat-cost'), 100);
   return { dir, log };
 }
 const call = (dir, task, extra = []) => main(['--model',
@@ -130,3 +146,81 @@ test('the cap is set by the environment, before the call', async () => {
     assert.equal(fs.existsSync(log), false);
   } finally { delete process.env.MF_SEAT_REPLY_CAP_USD; }
 });
+
+// Measured (docs/verification/w-s9-picture-tokens.txt, w-s10-calibration):
+// a door of 43,320 characters, and calls of 0, 1, 2 and 4 screenshots.
+// The per-token constants below are applied to the LIVE door, so a rule
+// added to the door never breaks the test; it only moves what it expects.
+const MEASURED_DOOR_CHARS = 43_320;
+const MEASURED = { 0: 20_316, 1: 21_174, 2: 22_100, 4: 27_973 };
+const CHARS_PER_TOKEN_MEASURED = 2.67;
+const COLD_USD_PER_TOKEN = 0.0816 / 20_385;
+const door = () => assemble('managing-director').text;
+/** What the measured calls say a call of this door and n pictures costs
+ * in tokens: the measured total, moved by the door's change in length. */
+const expectTokens = (n, chars) => MEASURED[n] + Math.round(
+  (chars - MEASURED_DOOR_CHARS) / CHARS_PER_TOKEN_MEASURED);
+
+test('4td: the estimate is within 1.5 times of what was measured, on '
+  + 'the live door', () => {
+  const live = door();
+  for (const n of Object.keys(MEASURED)) {
+    const want = expectTokens(n, live.length);
+    const est = estimateSeatTokens(`Answer with one word.\n${live}`,
+      'Reply with the single word OK. Do not describe anything.',
+      Number(n));
+    assert.ok(est >= want, `${n} pictures: ${est} < ${want}`);
+    assert.ok(est <= want * 1.5, `${n} pictures: ${est} > 1.5 * ${want}`);
+  }
+});
+
+test('4td: the cold cost of a reply is within 1.5 times, on the live '
+  + 'door', () => {
+  const live = door();
+  const want = expectTokens(0, live.length) * COLD_USD_PER_TOKEN;
+  const est = estimateSeatUsd('sonnet', `Answer with one word.\n${live}`,
+    'Reply with the single word OK.');
+  assert.ok(est >= want, `${est} < ${want}`);
+  assert.ok(est <= want * 1.5, `${est} > 1.5 * ${want}`);
+});
+
+test('4td: the cap holds a reply of the door as measured', () => {
+  const measured = 'x'.repeat(MEASURED_DOOR_CHARS);
+  assert.equal(seatCostProblem('sonnet', `x\n${measured}`, 'hi', 0.1, 0,
+    NOCAP), null);
+  assert.equal(seatCostProblem('sonnet', `x\n${measured}`, 'hi',
+    undefined, 0, NOCAP), null);
+});
+
+test('4nd: with the flag true the seat caps do not apply', async () => {
+  const { dir, log } = world(true);
+  const task = path.join(dir, 't.md');
+  fs.writeFileSync(task, 'x'.repeat(400_000)); // far over 0.25
+  await call(dir, task);
+  assert.equal(fs.existsSync(log), true, 'the model was not called');
+  assert.equal(seatCostProblem('sonnet', 'a'.repeat(200_000), 'hi'),
+    null);
+});
+
+test('4nd: with the flag false the seat caps apply', async () => {
+  const { dir, log } = world(false);
+  const task = path.join(dir, 't.md');
+  fs.writeFileSync(task, 'x'.repeat(400_000));
+  await assert.rejects(() => call(dir, task), /seat spend refused/);
+  assert.equal(fs.existsSync(log), false);
+  assert.match(seatCostProblem('sonnet', 'a'.repeat(200_000), 'hi'),
+    /the cap is USD 0.25/);
+});
+
+for (const flag of [true, false]) {
+  test(`the run budget still refuses with the flag ${flag}`, async () => {
+    const { dir, log } = world(flag);
+    const task = path.join(dir, 't.md');
+    fs.writeFileSync(task, 'hello');
+    process.env.MF_RUN_BUDGET_USD = '0.01';
+    try {
+      await assert.rejects(() => call(dir, task), /run's budget/);
+      assert.equal(fs.existsSync(log), false, 'the model was called');
+    } finally { delete process.env.MF_RUN_BUDGET_USD; }
+  });
+}

@@ -1,0 +1,88 @@
+W-C8, 2026-12-20: why one intake chat needed 11+ calls, and a re-run to ready
+
+== FINDING ==
+Run A (before the fix, USD 0.505, stopped at the loop's limit, never ready):
+the agent asked 'Which route should we lean on first?' (set question,
+org/intake/search-optimisation.json) and, unanswered, asked it again in
+turns 4, 5, 6, 7 and 8, each time reworded, five asks in a row. Cause:
+no rule stopped a repeat; the agent kept waiting for that one answer.
+Fix: packages/runner/src/intake-stages.ts, a rule: never ask the same
+question a third time; offer a plain choice with a recommended answer;
+if still unanswered take it, say so, the client corrects at the read-back.
+(Stage pacing of 4pj, one stage a turn, stays: about 6 turns by design.)
+
+== RUN A transcript (before) ==
+CLIENT 1: We are Al Noor Furniture Workshop, a family business in Sharjah since 2009, making majlis furniture by hand. Our site is
+AGENT: Thank you. Al Noor Furniture Workshop, handmade majlis furniture in Sharjah since 2009, and your site is example.com. I have that noted. Sign-up gave me the contact as "Kestrel Bakery, +971500000000", which doesn't match yo
+[ok=true ready=false calls so far 3]
+CLIENT 2: I am Khalid, 050 123 4567. Families furnishing a majlis, and hotels and offices. More enquiries by phone and WhatsApp: a
+AGENT: Thank you, Khalid. I have your number as 050 123 4567. I have the rest too: enquiries by phone and WhatsApp from about 10 a month to 30 within six months, and Sharjah, Dubai and Ajman served from one Sharjah workshop. Your 
+[ok=true ready=false calls so far 4]
+CLIENT 3: I am Khalid, 050 123 4567. More enquiries by phone and WhatsApp: about 10 a month now, 30 within six months. Competitors
+AGENT: Thank you, Khalid. I have noted that every piece is handmade in your own workshop, that your main competitors are Majlis House and Sharjah Sofas, and that you like the warm, calm feel of example.com/cakes. I also have it th
+[ok=true ready=false calls so far 5]
+CLIENT 4: Competitors: Majlis House and Sharjah Sofas. We are different: every piece is handmade in our own workshop. I like examp
+AGENT: Thank you, Khalid. I have your priorities as majlis sets and custom cabinets, and the work in Arabic and English, with Arabic first (Modern Standard Arabic). One question is left before I read the plan back. Which route sho
+[ok=true ready=false calls so far 6]
+CLIENT 5: More enquiries by phone and WhatsApp: about 10 a month now, 30 within six months. Majlis sets and custom cabinets. Sharj
+AGENT: Thank you, Khalid. I have everything else, and your answers are all noted. One choice is left, and I may have worded it badly before. Please reply with just a number: 1 for local visibility (maps, reviews and pages for Shar
+[ok=true ready=false calls so far 7]
+CLIENT 6: I am Khalid, 050 123 4567. More enquiries by phone and WhatsApp: about 10 a month now, 30 within six months. Page copy a
+AGENT: Thank you, Khalid. Your details are all noted. One answer is still missing, and it is the last one before I read the plan back. Which route should we lean on first? Reply 1, 2 or 3. 1. Local visibility: maps, reviews and ar
+[ok=true ready=false calls so far 8]
+CLIENT 7: More enquiries by phone and WhatsApp: about 10 a month now, 30 within six months. Sharjah, Dubai and Ajman; one workshop
+AGENT: Thank you, Khalid. Your last message repeated answers I already have, so I think my question was unclear. I'll put it more simply. You want more phone and WhatsApp enquiries for majlis sets and custom cabinets. Which of the
+[ok=true ready=false calls so far 9]
+CLIENT 8: I am Khalid, 050 123 4567. More enquiries by phone and WhatsApp: about 10 a month now, 30 within six months. Page copy a
+AGENT: Thank you, Khalid. I have all your details, and I won't ask for them again. I only need one choice from you, and it can be a single word. Here are the three directions: - Local visibility first: maps, reviews and area pages
+[ok=true ready=false calls so far 10]
+
+== RUN B (after the fix): to ready, confirm, hand-over, brief ==
+START: {"ok":true}
+CLIENT 1: We are Al Noor Furniture Workshop, a family business in Sharjah since 2009, making majlis furniture by hand. Our site is
+AGENT: Thank you, that is clear. A family workshop in Sharjah making majlis furniture by hand since 2009. I have noted your site as example.com. Your sign-up shows the name as Kestrel Bakery with +971500000000, which doesn't match
+[ok=true ready=false calls so far 2]
+CLIENT 2: I am Khalid, 050 123 4567. Families furnishing a majlis, and hotels and offices. Sharjah, Dubai and Ajman; one workshop 
+AGENT: Thank you, Khalid. I have you as Khalid of Al Noor Furniture Workshop on 050 123 4567, and I'll correct the sign-up name. I've noted that you sell to families furnishing a majlis, and to hotels and offices. I've also noted 
+[ok=true ready=false calls so far 3]
+CLIENT 3: I am Khalid, 050 123 4567. More enquiries by phone and WhatsApp: about 10 a month now, 30 within six months. Competitors
+AGENT: Thank you, Khalid. I have your goal: 30 phone and WhatsApp enquiries a month within six months, up from about 10. I've noted that handmade in your own workshop is what sets you apart from Majlis House and Sharjah Sofas, and
+[ok=true ready=false calls so far 4]
+CLIENT 4: More enquiries by phone and WhatsApp: about 10 a month now, 30 within six months. I like example.com/cakes for its warm,
+AGENT: Thank you, Khalid. I have local visibility first, then guides, as your lead route. I've noted that you like the warm, calm feel of example.com/cakes. I've also noted that you need page copy and reviews written, and that you
+[ok=true ready=false calls so far 5]
+CLIENT 5: I like example.com/cakes for its warm, calm feel; no other sites. Arabic and English, Arabic first. WordPress; my nephew
+AGENT: Thank you, Khalid. I have the work in Arabic and English, with Arabic first. Your site runs on WordPress. Your nephew changes it and holds Search Console, analytics and the editor, and you hold the Google Business Profile. 
+[ok=true ready=false calls so far 6]
+CLIENT 6: I like example.com/cakes for its warm, calm feel; no other sites. Sharjah, Dubai and Ajman; one workshop in Sharjah with
+AGENT: Thank you, Khalid. One last choice, so I can read the plan back to you. Which pages should we work on first? 1. My recommendation: majlis sofas and seating for families in Sharjah first. Hotel and office orders and the Duba
+[ok=true ready=false calls so far 7]
+CLIENT 7: Sharjah, Dubai and Ajman; one workshop in Sharjah with a Google Business Profile. Start Sunday 3 January 2027, finished 
+AGENT: Thank you, Khalid. You haven't picked a page order, so I have taken my recommendation: family majlis furniture in Sharjah first. You can change it now. Here is the exact list of what we will deliver: 1. Priority pages: majl
+[ok=true ready=true calls so far 12]
+CONFIRM: {"ok":true}
+HAND-OVER: {"ok":true,"machine":"search-order"}
+
+THE DOOR'S USAGE LINES (/tmp/claude-0/s/100830029692/scratchpad/jobs-c8/internal/INT-intake-kestrel-bakery)
+{"step":"intake-chat","role":"client-onboarding","outcome":"ok","costUsd":0.116117,"packs":11,"rulesVersion":"67cba0fc46e1","briefHash":null}
+{"step":"intake-chat","role":"client-onboarding","outcome":"ok","costUsd":0.035507,"packs":11,"rulesVersion":"67cba0fc46e1","briefHash":null}
+{"step":"intake-chat","role":"client-onboarding","outcome":"ok","costUsd":0.042197,"packs":11,"rulesVersion":"67cba0fc46e1","briefHash":null}
+{"step":"intake-chat","role":"client-onboarding","outcome":"ok","costUsd":0.044528,"packs":11,"rulesVersion":"67cba0fc46e1","briefHash":null}
+{"step":"intake-chat","role":"client-onboarding","outcome":"ok","costUsd":0.04385,"packs":11,"rulesVersion":"67cba0fc46e1","briefHash":null}
+{"step":"intake-chat","role":"client-onboarding","outcome":"ok","costUsd":0.053183,"packs":11,"rulesVersion":"67cba0fc46e1","briefHash":null}
+{"step":"intake-chat","role":"client-onboarding","outcome":"ok","costUsd":0.056248,"packs":11,"rulesVersion":"67cba0fc46e1","briefHash":null}
+{"step":"intake-chat","role":"client-onboarding","outcome":"ok","costUsd":0.069993,"packs":11,"rulesVersion":"67cba0fc46e1","briefHash":null}
+{"step":"intake-chat","role":"client-onboarding","outcome":"ok","costUsd":0.072278,"packs":11,"rulesVersion":"67cba0fc46e1","briefHash":null}
+{"step":"intake-chat","role":"client-onboarding","outcome":"ok","costUsd":0.058384,"packs":11,"rulesVersion":"67cba0fc46e1","briefHash":null}
+{"step":"intake-chat","role":"client-onboarding","outcome":"ok","costUsd":0.072088,"packs":11,"rulesVersion":"67cba0fc46e1","briefHash":null}
+{"step":"intake-chat","role":"client-onboarding","outcome":"ok","costUsd":0.094723,"packs":11,"rulesVersion":"67cba0fc46e1","briefHash":null}
+{"step":"brief-check","role":"account-manager","outcome":"ok","costUsd":0.067316,"packs":13,"rulesVersion":"67cba0fc46e1","briefHash":"31774426960f5d2e064f5611c24ef888446dd23b09a5ff1e0e310584f03b9504"}
+
+chat calls 12, total USD 0.826 (cap 0.60)
+
+Cap: USD 0.60 was set but the run reached USD 0.826: the loop only checks
+before each client turn and the last turns (agent plus reviewer) cost
+0.06-0.17 each. The cap was overrun by 0.226; stated, not hidden.
+briefHash shows on the brief-check line (an order with its signed brief);
+the intake lines are null because the brief does not exist yet (preBrief).
+The brief file there is planted from the order id for this run.

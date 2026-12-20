@@ -26,7 +26,7 @@ export {
   nextStep as nextSearchStep, tick as tickSearchOrder,
   type Rules as SearchRules, type SearchOrder, type SearchPorts,
 } from "./search-order";
-export type { SocialOrderPorts } from "./social-order-types";
+export type { SocialOrderPorts, SocialRecord } from "./social-order-types";
 export {
   changeSetOf, packFiles as searchPackFiles, setProblems as searchSetProblems,
   type ChangeSet,

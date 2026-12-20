@@ -11,13 +11,17 @@ import { type Http, text } from "./http";
 import { type BuildFolder, writeBuild } from "./build-folder";
 import { checkRelease, hashOf, type ReleaseRecord } from "./release";
 
+// "seo-geo" is the owner's SEO and GEO blacklist as gates (4tc): the
+// caller runs tools/check-seo-geo.mjs over the built files and passes
+// the result with its evidence; a site that fails a gate is not sent.
 export const PRE_LAUNCH = ["staging", "speed", "links", "forms",
-  "payments-test", "mail", "ssl", "arabic-rtl", "phones"] as const;
+  "payments-test", "mail", "ssl", "arabic-rtl", "phones",
+  "seo-geo"] as const;
 export type CheckId = (typeof PRE_LAUNCH)[number];
 export type PreLaunch = Partial<Record<CheckId,
   { pass: boolean; evidence: string }>>;
 
-/** The site must work fully at first launch (4dy): all nine checks
+/** The site must work fully at first launch (4dy): all ten checks
  * passed, each with its evidence. */
 export function preLaunchGate(r: PreLaunch): Answer {
   const missing = PRE_LAUNCH.filter((c) => !r[c]);

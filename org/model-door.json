@@ -28,7 +28,10 @@
     {
       "id": "ui-bans",
       "files": [
-        "docs/standards/ui-bans.md"
+        "docs/standards/ui-bans.md",
+        "docs/standards/ui-bans-2.md",
+        "docs/standards/ui-bans-3.md",
+        "docs/standards/ui-bans-judge.md"
       ],
       "roles": "*",
       "inline": "whole"
@@ -58,6 +61,22 @@
       "inline": "whole"
     },
     {
+      "id": "seo-geo-bans",
+      "files": [
+        "docs/standards/seo-geo-bans.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "seo-geo-rubric",
+      "files": [
+        "skills/seo-specialist/checklists/seo-geo-rubric.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
       "id": "ambition-copy",
       "files": [
         "tools/lib/ambition-gate.mjs"
@@ -73,12 +92,28 @@
         "marketing-strategist",
         "social-media-manager"
       ]
+    },
+    {
+      "id": "seo-geo-answer-blocks",
+      "files": [
+        "docs/standards/seo-geo-answer-blocks.md"
+      ],
+      "roles": "*",
+      "inline": "whole",
+      "check": {
+        "file": "tools/lib/answer-block-gate.mjs",
+        "fn": "answerBlockFaults"
+      },
+      "checkRoles": [
+        "copywriter"
+      ]
     }
   ],
   "expectedStandards": [
     "docs/standards/ui-bans.md",
     "docs/standards/ui-bans-2.md",
     "docs/standards/ui-bans-3.md",
-    "docs/standards/logo-bans.md"
+    "docs/standards/logo-bans.md",
+    "docs/standards/seo-geo-bans.md"
   ]
 }

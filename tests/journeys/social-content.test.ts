@@ -21,7 +21,7 @@ import { contentZip } from "../../apps/web/src/server/content-zip";
 import { stripePay } from "../../packages/pay-stripe/src";
 import { serviceJobs } from "../../packages/host-prod/src";
 import { LANGS, signedPaid, Trail, wired, type Lang } from "./kit";
-import { signUp, world } from "./world";
+import { payAndStart, signUp, world } from "./world";
 
 const AR = /[\u0600-\u06FF]/;
 const HOUR = 3_600_000;
@@ -30,16 +30,19 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
   it("runs from sign-up on, or names the missing step", async () => {
     const t = new Trail("social-content", lang, "SOC-AR");
     const w = await world();
-    const up = await signUp(w, "social-content");
+    const up = await signUp(w, "organic-social");
     if (!up.order) {
       t.stop("sign-up", "SOC-01", `the order cannot be started: `
         + `${up.refused?.code} "${up.refused?.message}" (sign-up lists `
         + "only the website in MARKETING_SIGNUP_SERVICES)");
     }
     t.did("sign-up");
-    wired(t, serviceJobs(w.h), "socialOrders", "making", "SOC-07",
-      "the host's job ports give the clock no social order port, so the "
-      + "order machine runs in no production process");
+    const unit = await payAndStart(w, t, up as Required<typeof up>);
+    if (unit.includes("no order machine")) {
+      t.stop("making", "SOC-07", "the paid unit ended with no machine "
+        + `joined for the service (the social machine has no production doors for the writer, seats and pictures): ${unit.slice(0, 160)}`);
+    }
+    t.did("making");
     t.end();
   });
 });
