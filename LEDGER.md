@@ -8256,3 +8256,19 @@ The owner's words are in
   never as a promised result or a figure. The word for the
   integration follows 4kl ("smart", not "AI") unless the owner rules
   otherwise. Brief v7 and every product page carry this.
+- **4tn** (2026-12-20) Owner, on the first 3D model batch (code-made
+  primitive shapes, a floating lipstick): "so again for the 3rd time
+  they skip guidelines". Rule: a guideline is enforced in code before
+  any worker or agent makes the thing it governs. The element library
+  refuses a record whose made-by path is not the approved path for its
+  kind (3D models: gateway picture, image-to-3D through the gateway,
+  Blender clean-up; never code-drawn shapes); objects must touch
+  their base; every brief lists its guideline files and every report
+  answers each one. A batch that breaks one is not counted and the
+  check that let it through is fixed the same day.
+- **4to** (2026-12-20) Owner, on whether product pages may say "AI"
+  for the integration (4tm): "about the AI its fine for that purpose".
+  Rule: a product page may say "AI" (and its Arabic) where it states
+  that the product integrates with AI tools; everywhere else on the
+  site "smart" stays (4kl). The word never describes our agency's
+  own work to clients.

@@ -56,6 +56,24 @@ need a change elsewhere, stop and report it.
 - Lines at most 80 characters; files under about 300 lines;
   functions under about 30. British spelling. UAE only.
 
+## Guideline checklist (4tn)
+
+Your report answers each line with the file or test that proves it.
+A batch that breaks one is not counted.
+
+- Made-by path is the approved one for your kind (plan section 4);
+  3D models: gateway picture, image-to-3D through the gateway,
+  Blender clean-up. Never code-drawn primitive shapes.
+- Finish at the HorizonX bar: real materials, bevels, light, depth;
+  nothing reads as a toy or a placeholder.
+- Every object touches its base (ground-contact test).
+- ui-bans (4sh, `docs/standards/ui-bans*.md`), artwork rules (4sf),
+  Nano Banana 3 only (4sg), no Arabic in pictures or prompts (4mn).
+- Logo, card and SEO bans where your kind touches them (4ta, 4tb,
+  4tc).
+- A screenshot sheet of the batch is sent to the lead with the
+  report; the lead looks before you continue.
+
 ## Spend and time
 
 Gateway spend cap: USD 3 per unit unless your start message says

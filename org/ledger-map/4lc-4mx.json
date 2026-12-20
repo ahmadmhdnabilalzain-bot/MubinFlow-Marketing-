@@ -1954,5 +1954,19 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: all-in-one products, not only CRM or ERP"
+ },
+ {
+  "id": "4tn",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: guidelines enforced in code before making"
+ },
+ {
+  "id": "4to",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: AI allowed for product integration only"
  }
 ]
