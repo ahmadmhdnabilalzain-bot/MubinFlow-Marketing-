@@ -17925,7 +17925,7 @@
   },
   {
    "id": "packages/connect-snapchat/src/api.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** Refuses at once while Snapchat's \"come back\" time has ",
