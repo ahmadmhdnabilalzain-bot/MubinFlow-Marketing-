@@ -335,7 +335,9 @@ const PAID = new RegExp(['api\\.envato\\.com', 'elements\\.envato\\.com',
   'epidemicsound\\.com', 'motionarray\\.com'].join('|'), 'i');
 export function subscriptionProblems(src) {
   return src.list().filter((f) => /^(packages|apps|tools|org)\//.test(f)
-    && /\.(ts|tsx|mjs|json|py|sh)$/.test(f) && !/rules-u06/.test(f))
+    && /\.(ts|tsx|mjs|json|py|sh)$/.test(f) && !/rules-u06/.test(f)
+    // these tests name the services to prove the readers refuse them
+    && !/^packages\/web-(capture|read)\/tests\//.test(f))
     .filter((f) => PAID.test(src.read(f)))
     .map((f) => `${f}: reaches a template or asset subscription`);
 }

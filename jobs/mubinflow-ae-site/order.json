@@ -49,7 +49,6 @@
   "sectorWords": "We build business systems for UAE companies, one for each sector: a CRM and ERP platform with eight products, including a marketing agency service and a product for insurance brokers",
   "client": "mubinflow-ae-site",
   "signed": [
-    "client-brief",
     "assessment-website",
     "council-record"
   ],
@@ -90,64 +89,6 @@
     "logo": false
   },
   "records": [
-    {
-      "artifact": "client-brief",
-      "role": "client-onboarding",
-      "kind": "make",
-      "model": "claude-sonnet-5-5",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/client-brief.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-18T15:07:20.981+04:00",
-      "finished": "2026-12-18T15:09:47.517+04:00",
-      "costUsd": 0.584069,
-      "orderFileVersion": 1
-    },
-    {
-      "artifact": "client-brief",
-      "role": "account-manager",
-      "kind": "sign-off",
-      "model": "claude-sonnet-5-5",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/client-brief.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-18T15:09:47.674+04:00",
-      "finished": "2026-12-18T15:10:06.725+04:00",
-      "costUsd": 0.184085,
-      "orderFileVersion": 1,
-      "verdict": "approved"
-    },
-    {
-      "artifact": "client-brief",
-      "role": "owner",
-      "kind": "sign-off",
-      "verdict": "approved",
-      "typed": "Confirmed",
-      "round": 1,
-      "done": true,
-      "at": "2026-12-18T15:34:56.880+04:00",
-      "files": [
-        "jobs/mubinflow-ae-site/docs/client-brief.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "costUsd": 0,
-      "orderFileVersion": 1
-    },
     {
       "artifact": "assessment-website",
       "role": "web-developer",
@@ -242,6 +183,45 @@
       "done": true,
       "costUsd": 1.3507233,
       "orderFileVersion": 1
+    },
+    {
+      "artifact": "client-brief",
+      "role": "client-onboarding",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-20T10:55:55.327+04:00",
+      "finished": "2026-12-20T10:58:07.696+04:00",
+      "costUsd": 0.667485,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "client-brief",
+      "role": "account-manager",
+      "kind": "sign-off",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": "account-manager",
+      "done": true,
+      "started": "2026-12-20T10:58:07.852+04:00",
+      "finished": "2026-12-20T10:58:25.478+04:00",
+      "costUsd": 0.210144,
+      "orderFileVersion": 1,
+      "verdict": "approved"
     }
   ],
   "sent": [],
@@ -267,7 +247,14 @@
     "signedBy": "account-manager",
     "costUsd": 0.614975
   },
-  "awaiting": [],
+  "awaiting": [
+    {
+      "artifact": "client-brief",
+      "version": 6,
+      "since": "2026-12-20T10:58:25.490+04:00",
+      "doc": "jobs/mubinflow-ae-site/docs/client-brief.json"
+    }
+  ],
   "remakes": [
     {
       "at": "2026-12-18T10:20:58.454Z",
@@ -309,6 +296,20 @@
       "at": "2026-12-20T04:02:03.474Z",
       "artifact": "concept-preview",
       "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-20T06:42:21.120Z",
+      "artifact": "client-brief",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-42-21-120Z-client-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-42-21-120Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-20T06:58:25.485Z",
+      "artifact": "client-brief",
+      "version": 5,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-58-25-485Z-client-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-20T06-58-25-485Z-client-brief.records.json"
     }
   ],
   "amendments": [
@@ -435,6 +436,93 @@
           "kind": "service",
           "action": "change",
           "name": "MubinFlow - Marketing Start opens our client app (sign-in and start), not Contact"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "pages should have products and all apps should be there except the marketing since its treated differently. and within it there is a detailed explanation that is written professionally about every product. (Products section: the seven tailored products, each with its own detailed, professionally written page reached from it, each leading to Contact with the product preselected; MubinFlow - Marketing keeps its own treatment.)",
+      "changes": [
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "Products"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Insurance Brokers (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Projects Management (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Legal (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - F&B (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Event Management (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Facilities Management (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Factories (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Marketing (own page, Live, Start opens our client app)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "for content written, the agents should upgrade.",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "All site copy is rewritten and upgraded by the copy agents, never carried over; Privacy and Terms keep their legal substance but are re-edited",
+          "was": "Privacy and Terms carried over as they are"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "project management is half way built; factories almost built; \"its live of course\" (Insurance Brokers); \"for content written, the agents should upgrade.\"; \"for websites to me horizonx has the strongest library and kits and models\" (LEDGER 4te, 4tf, 4tg, 4th, 4tl)",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Product pages: our copy team writes every product page; facts come only from the filed order materials (the MubinFlow product repository, project.management and the factories repository), with names stripped. This closes the open item product-text (LEDGER 4te, 4tf, 4tg, 4th)"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Privacy and Terms: re-edited for language only, keeping their legal substance; the owner is the managing director; nothing is drafted beyond the existing substance. This closes the open item legal-text (LEDGER 4te)"
+        },
+        {
+          "kind": "service",
+          "action": "add",
+          "name": "Benchmark: horizonx.so is the website bar and the main aspirational benchmark, not only a taste reference (LEDGER 4tl)"
         }
       ]
     }
@@ -605,6 +693,36 @@
         "ar": "العقد الموقّع: MubinFlow، ترقية mubinflow.ae.\nالصانع: MubinFlow من صنع QuotesDone Technologies، دبي، الإمارات العربية المتحدة.\nالرخصة: DET Dubai Trader Licence No. 1633275. بلا TRN.\nالصفحات: الرئيسية، Insurance Brokers، من نحن، اتصل بنا، الخصوصية، الشروط، بالإنجليزية والعربية الفصحى، مع اتجاه كامل من اليمين إلى اليسار.\nالخصوصية والشروط: منقولتان كما هما.\nالنصوص والصور: نكتبها ونصنعها نحن، جاهزة، بلا نصوص مؤقتة.\nالشعارات: الشعارات الرسمية. الخطوط: من عندنا. لا أبيض صرفاً أبداً.\nالألوان: #10151C، #232B36، #F4F6F8، #434C59، #5B6471، #AEB7C4، #F7C948.\nمتاح الآن: MubinFlow - Insurance Brokers، MubinFlow - Marketing.\nقريباً: MubinFlow - Projects Management، MubinFlow - Legal، MubinFlow - F&B، MubinFlow - Event Management، MubinFlow - Facilities Management، MubinFlow - Factories.\nالأزرار: زر ابدأ في MubinFlow - Marketing يفتح تطبيق العميل، وMarketing وحده بخدمة ذاتية. كل منتج آخر يقود إلى صفحة اتصل بنا مع تحديد المنتج مسبقاً، وزر احجز عرضاً في MubinFlow - Insurance Brokers.\nالنموذج: بريد إلكتروني فقط.\nالإطلاق: بلا تاريخ ثابت؛ فريق العميل يوجّه mubinflow.ae بعد اعتماد المعاينة النهائية.\nالتعديلات:\n1. يغطي الموقع المنتجات الثمانية كلها.\n2. النبرة كبيرة وطموحة ودولية، وليست صوت أداة للأعمال الصغيرة.\n3. الجمهور أعمال بكل الأحجام: صغيرة ومتوسطة وكبيرة.\n4. تُسمّى المنتجات MubinFlow - <Name> بشعار واحد، وكلها غير Marketing تقود إلى اتصل بنا.\n5. يبقى Marketing متاحاً، وزر ابدأ يفتح تطبيق العميل."
       },
       "confirm": "the client confirms the page in en"
+    }
+  ],
+  "materials": [
+    {
+      "id": "ib-brochure",
+      "repo": "https://github.com/ahmadmhdnabilalzain-bot/MubinFlow",
+      "path": "docs/broker/brochure/brochure2.html",
+      "scope": "insurance-brokers",
+      "ledger": "4tf",
+      "commit": "58e0daba1c738371748c76dde2a15c126eb2f336",
+      "sha256": "76fb519c4816dde1a628f287a99d06ac5e670c3aa79a3bcda06fcf2e32ca88b1"
+    },
+    {
+      "id": "ib-vocabulary",
+      "repo": "https://github.com/ahmadmhdnabilalzain-bot/MubinFlow",
+      "path": "docs/broker/VOCABULARY.md",
+      "scope": "insurance-brokers",
+      "ledger": "4tf",
+      "commit": "58e0daba1c738371748c76dde2a15c126eb2f336",
+      "sha256": "d6d01c9887eb8c46036413842882e243eedebbdf4436ca1c22c597183637a902"
+    }
+  ],
+  "approvals": [
+    {
+      "kind": "approval",
+      "artifact": "client-brief",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-20T10:58:25.490+04:00"
     }
   ]
 }

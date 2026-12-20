@@ -2,26 +2,20 @@
   "envelope": {
     "artifact": "client-brief",
     "client": "mubinflow-ae-site",
-    "version": 4,
-    "date": "2026-12-18",
+    "version": 6,
+    "date": "2026-12-20",
     "author": "client-onboarding",
     "status": "signed-off",
     "builtFrom": [
       {
         "artifact": "client-brief",
-        "version": 3
+        "version": 5
       }
     ],
     "reviews": [],
     "signOff": {
       "by": "account-manager",
-      "date": "2026-12-18"
-    },
-    "clientApproval": {
-      "name": "mubinflow-ae-site",
-      "role": "owner",
-      "date": "2026-12-18",
-      "proof": "typed \"Confirmed\" at 2026-12-18T15:34:56.868+04:00 through the signoff command"
+      "date": "2026-12-20"
     },
     "openItems": [
       {
@@ -31,10 +25,10 @@
         "point": "form-inbox"
       },
       {
-        "item": "Client tells us when the Marketing app is live; until then it is not called live.",
+        "item": "Client gives the client app address for Marketing Start and confirms it is live.",
         "owner": "client",
         "due": "2026-12-23",
-        "point": "marketing-live"
+        "point": "marketing-app"
       },
       {
         "item": "Client confirms the four linked social accounts are its own.",
@@ -49,7 +43,13 @@
         "point": "approver"
       },
       {
-        "item": "Run a dated rival scan on three pages the buyer also sees.",
+        "item": "Confirm with the owner whether Insurance Brokers needs an insurance-sector overlay.",
+        "owner": "account-manager",
+        "due": "2026-12-23",
+        "point": "overlay"
+      },
+      {
+        "item": "Run a dated rival scan of three software leaders UAE buyers also see.",
         "owner": "marketing-strategist",
         "due": "2026-12-24",
         "point": "rival-scan"
@@ -61,7 +61,7 @@
         "point": "favicon"
       },
       {
-        "item": "Agency copy says 'smart', never 'AI'.",
+        "item": "Agency copy says 'smart', never 'AI'; old source copy not reused as it stands.",
         "owner": "copywriter",
         "due": "2026-12-24",
         "point": "smart-wording"
@@ -71,646 +71,668 @@
         "owner": "creative-director",
         "due": "2026-12-24",
         "point": "fonts"
+      },
+      {
+        "item": "Privacy and Terms: language-only re-edit; any change of legal substance is prepared, stopped; managing director decides.",
+        "owner": "managing-director",
+        "due": "2026-12-24",
+        "point": "legal-text"
       }
     ],
     "handOff": [
       {
         "to": "all",
-        "next": "Strategist: run the rival scan; no target, none promised. Analyst: one conversion, a Contact form request by product, source the team inbox; baseline after access. PM: no fixed launch date; client approves preview, then points domain; no work before terms and plan. Copy: 'smart', never 'AI'.",
+        "next": "Strategist: rival scan, no target promised. Analyst: one conversion, a Contact request by product. PM: no fixed date; client approves each step. Copy: 'smart', never 'AI'; we write product pages. Web: 8 products; horizonx.so is the bar.",
         "by": "2026-12-21"
       }
     ]
   },
   "body": {
-    "baseline": {
-      "numbers": [
-        {
-          "number": "Contact requests per month",
-          "sourceAndWindow": "Not known: taken after access; none stated by the client, 2026-12-18",
-          "trackingClass": "broken",
-          "value": {
-            "askedOf": "client",
-            "notKnown": "Not known: none stated by the client."
-          }
-        }
+    "sectorWords": "We build business systems for UAE companies, one for each sector: a CRM and ERP platform with eight products, including a marketing agency service and a product for insurance brokers",
+    "sector": "software",
+    "snapshot": {
+      "legalName": "QuotesDone Technologies",
+      "tradeName": "MubinFlow",
+      "licenceAuthority": "DET Dubai (Dubai Department of Economy and Tourism), as stated by the client in the footer line",
+      "licenceNumber": "1633275 (stated); no TRN",
+      "zone": {
+        "notKnown": "Not known: mainland or free zone is not stated; no licence paper was attached.",
+        "askedOf": "client"
+      },
+      "address": {
+        "notKnown": "Not known: only 'Dubai, United Arab Emirates' is stated; no street address.",
+        "askedOf": "client"
+      },
+      "phone": {
+        "notKnown": "Not known: no phone stated; the contact route is the form only.",
+        "askedOf": "client"
+      },
+      "website": "https://mubinflow.ae/",
+      "business": "MubinFlow is made by QuotesDone Technologies, Dubai. A multi-sector software and technology company building complete sector systems (CRM and ERP) for UAE businesses of every size, to read as an international technology leader. Eight products under one logo, named 'MubinFlow - [sector]': Insurance Brokers (live), Marketing (live, Start opens the client app), and six coming soon: Projects Management, Legal, F&B, Event Management, Facilities Management, Factories. Only Marketing lives on the site; the others are tailored systems sold to related companies and lead to Contact. Order: upgrade of mubinflow.ae. Pages: Home, Products, seven product pages written by our copy team from the filed order materials (Amendment 8), a Marketing page, About, Contact, Privacy, Terms; English and Arabic (MSA), full right-to-left. Site read 2026-12-18: 6 of 6 pages read, ar and en, 4 social accounts linked, no prices. Sources: signed intake v2, Amendments 1 to 8.",
+      "markets": [
+        "United Arab Emirates"
       ],
-      "takenOn": "2026-12-18"
+      "customerLanguages": [
+        "en",
+        "ar"
+      ],
+      "customerLanguageShare": {
+        "notKnown": "Not known: share of English against Arabic visitors.",
+        "askedOf": "client"
+      },
+      "serviceLines": [
+        "MubinFlow - Insurance Brokers (live)",
+        "MubinFlow - Marketing (live)",
+        "MubinFlow - Projects Management (coming soon)",
+        "MubinFlow - Legal (coming soon)",
+        "MubinFlow - F&B (coming soon)",
+        "MubinFlow - Event Management (coming soon)",
+        "MubinFlow - Facilities Management (coming soon)",
+        "MubinFlow - Factories (coming soon)"
+      ],
+      "contractStart": {
+        "notKnown": "Not known: start waits for accepted terms and an approved plan; no date given.",
+        "askedOf": "client"
+      },
+      "businessModel": "Tailored software systems sold by sector to UAE companies; demo or inquiry through a contact form; Marketing started in the client app (stated).",
+      "revenueDrivers": [
+        "Marketing starts in the client app",
+        "Demo and inquiry requests for Insurance Brokers and, as they arrive, the other tailored products"
+      ]
     },
-    "brandAndAssets": {
-      "approvalRoute": {
-        "askedOf": "client",
-        "notKnown": "Not known: who approves the final preview and how fast."
+    "people": {
+      "decisionMaker": {
+        "notKnown": "Not known: the MubinFlow owner gives the amendments; no named decision maker.",
+        "askedOf": "client"
       },
-      "forbiddenClaims": [
-        "Any price",
-        "Any compliance or certification claim",
-        "A 'live' claim for the Marketing app before the client says it is live",
-        "Rewritten legal text"
-      ],
-      "inventoryResultPerAsset": [
-        {
-          "asset": "Upload record",
-          "finding": "14 distinct files sent (32 sends in all, the same files more than once); 14 read, 0 could not be read. Files: two wordmark SVGs, favicon SVG, favicon 32px PNG, app icon 180 PNG, source.js and eight app screenshots.",
-          "result": "present"
-        },
-        {
-          "asset": "Logo wordmarks (ink and paper SVG)",
-          "finding": "Uploaded and confirmed by the client; official files.",
-          "result": "present"
-        },
-        {
-          "asset": "Favicon SVG and app icon 180",
-          "finding": "Uploaded and read; SVG favicon covers the site.",
-          "result": "present"
-        },
-        {
-          "asset": "Favicon 32px PNG",
-          "finding": "Read, but its content came back unreadable; the SVG covers it; check at build.",
-          "result": "poor"
-        },
-        {
-          "asset": "Colours",
-          "finding": "#10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948; never pure white. Confirmed by the client.",
-          "result": "present"
-        },
-        {
-          "asset": "Fonts",
-          "finding": "None supplied; we choose them.",
-          "result": "missing"
-        },
-        {
-          "asset": "Page copy",
-          "finding": "Client has none; we write finished EN and AR copy. Two product descriptions come from the client.",
-          "result": "missing"
-        },
-        {
-          "asset": "Photos and pictures",
-          "finding": "None; we make finished pictures including the Marketing card. No Marketing screenshots exist. No placeholders at launch.",
-          "result": "missing"
-        },
-        {
-          "asset": "Insurance Brokers app screenshots",
-          "finding": "Eight screenshot files (broker-home, broker-insurance, client-claims, client-cover, client-home, company-fleet, company-medical, company-overview), all read; fictional demo data.",
-          "result": "present"
-        },
-        {
-          "asset": "Privacy and Terms text",
-          "finding": "On the current site, EN and AR; carried over as they are.",
-          "result": "present"
-        }
-      ],
-      "reputation": "Not known: no reviews or press stated.",
-      "strategicPriorities": [
-        "Launch Marketing first once it is live",
-        "Insurance Brokers demo requests",
-        "Six further sectors, shown as coming soon"
-      ],
-      "toneOfVoiceObserved": "Ultra-luxury and minimal, calm and premium, never loud (stated). In the agency's own copy say 'smart', never 'AI'; the current source copy uses 'AI specialists'."
-    },
-    "budget": {
-      "agencyFee": {
-        "askedOf": "client",
-        "notKnown": "Fee is set by the price sheet, not in this brief."
+      "approver": {
+        "notKnown": "Not known: client approves the final preview; no name or turnaround.",
+        "askedOf": "client"
       },
-      "coverage": {
-        "assumption": "None made.",
-        "value": {
-          "askedOf": "client",
-          "notKnown": "Not known: not calculable without budget and target."
-        }
+      "dayToDayContact": {
+        "notKnown": "Not known: 'the MubinFlow team, through this order's account'; no name, language or hours.",
+        "askedOf": "client"
       },
-      "extraResultsNeeded": {
-        "arithmetic": "Not calculable: no target",
-        "results": {
-          "askedOf": "client",
-          "notKnown": "Not known: no target given."
-        }
+      "brandVoiceOwner": {
+        "notKnown": "Not known: the owner has spoken on tone (Amendment 2); no named voice owner.",
+        "askedOf": "client"
       },
-      "mediaMonthly": {
-        "askedOf": "client",
-        "notKnown": "Not known: no ad spend is part of this order; any media budget is the client's own and not stated."
-      },
-      "platformPayer": {
-        "askedOf": "client",
-        "notKnown": "Not known: no ad platform in scope."
-      },
-      "resultsBoughtAtCeiling": {
-        "arithmetic": "Not calculable: no media budget and no cost ceiling",
-        "results": {
-          "askedOf": "client",
-          "notKnown": "Not known: no ceiling given."
-        }
-      },
-      "vatBasis": {
-        "askedOf": "client",
-        "notKnown": "Not known: no media budget stated."
-      },
-      "verdict": {
-        "askedOf": "client",
-        "notKnown": "Not known: no verdict without a media budget, target and ceiling."
+      "veto": {
+        "notKnown": "Not known: not stated.",
+        "askedOf": "client"
       }
     },
     "businessGoal": {
-      "quote": "Primary: the Marketing card 'Start' opens Contact with Marketing preselected. Secondary: 'Book a demo' for Insurance Brokers goes to Contact with Insurance Brokers preselected. (Stated, signed intake 2026-12-18.)",
-      "successAtDay90": "No day-90 measure stated. Working test, for the client to confirm: a visitor sees the offer in seconds, in either language, and sends a request; the client's team answers every request. The client typed Confirmed on the final changed list (2026-12-18). Brand, palette, licence line (no TRN) and maintainer after launch (client's own team, text only, no prices) are settled; what remains is in the open items, each with an owner and date."
+      "quote": "Ambition (owner, 2026-12-20): \"we are a software solution company that is literally doing everything for different sectors\" and \"the vision should be always really big and ambition.\" Revenue event: a Contact request for a demo or inquiry, product preselected, for every product except MubinFlow - Marketing, whose Start opens the client app.",
+      "successAtDay90": "No day-90 measure stated. Working test, for the client to confirm: a visitor sees within seconds that this is a world-class technology company with a system for their sector, in either language, and can reach the team or start Marketing in one step; the team answers every request."
+    },
+    "goalTargetCeilingLeadDefinition": {
+      "metric": "Contact requests sent through the site form, by product",
+      "baselineValue": {
+        "notKnown": "Not known: no request count is held; taken after access.",
+        "askedOf": "client"
+      },
+      "baselineSource": "Not known: taken after access to the form inbox or analytics",
+      "targetValue": {
+        "notKnown": "Not known: no target given; none will be promised.",
+        "askedOf": "client"
+      },
+      "targetDate": {
+        "notKnown": "Not known: no fixed launch date; launch follows approval of the final preview.",
+        "askedOf": "client"
+      },
+      "costCeiling": {
+        "notKnown": "Not known: no ceiling given.",
+        "askedOf": "client"
+      },
+      "resultDefinition": "A contact request received in the team's inbox",
+      "leadDefinition": {
+        "counts": "A completed Contact form with a product chosen, sent to the team inbox.",
+        "doesNotCount": "Visits, scrolls, clicks on a card without a sent form, Marketing Start clicks into the client app, spam or test sends."
+      },
+      "valueFirstVisit": {
+        "notKnown": "Not known: not stated.",
+        "askedOf": "client"
+      },
+      "valueTwelveMonth": {
+        "notKnown": "Not known: not stated.",
+        "askedOf": "client"
+      },
+      "closeRates": [
+        {
+          "step": "Contact request to demo",
+          "rate": {
+            "notKnown": "Not known: not stated.",
+            "askedOf": "client"
+          }
+        }
+      ],
+      "capacityCeiling": {
+        "notKnown": "Not known: how many requests the team can answer.",
+        "askedOf": "client"
+      }
+    },
+    "budget": {
+      "mediaMonthly": {
+        "notKnown": "Not known: no ad spend is part of this order; any media budget is the client's own and not stated.",
+        "askedOf": "client"
+      },
+      "vatBasis": {
+        "notKnown": "Not known: no media budget stated.",
+        "askedOf": "client"
+      },
+      "agencyFee": {
+        "notKnown": "Fee is set by the price sheet, not in this brief.",
+        "askedOf": "client"
+      },
+      "platformPayer": {
+        "notKnown": "Not known: no ad platform in scope.",
+        "askedOf": "client"
+      },
+      "resultsBoughtAtCeiling": {
+        "results": {
+          "notKnown": "Not known: no ceiling given.",
+          "askedOf": "client"
+        },
+        "arithmetic": "Not calculable: no media budget and no cost ceiling"
+      },
+      "extraResultsNeeded": {
+        "results": {
+          "notKnown": "Not known: no target given.",
+          "askedOf": "client"
+        },
+        "arithmetic": "Not calculable: no target"
+      },
+      "coverage": {
+        "value": {
+          "notKnown": "Not known: not calculable without budget and target.",
+          "askedOf": "client"
+        },
+        "assumption": "None made."
+      },
+      "verdict": {
+        "notKnown": "Not known: no verdict without a media budget, target and ceiling.",
+        "askedOf": "client"
+      }
+    },
+    "customers": {
+      "idealCustomerWho": "UAE businesses of every size: small, mid-sized and large (Amendment 3). Owners and managers decide.",
+      "idealCustomerWhere": "United Arab Emirates",
+      "idealCustomerLanguage": [
+        "en",
+        "ar"
+      ],
+      "idealCustomerTrigger": "Not known: not stated; the strategist treats it as open.",
+      "idealCustomerObjection": "Not stated. Stated reasons to choose: marketing and operations in one place, built for UAE businesses, Arabic and English; the client approves every piece of work and sees what was done and its cost.",
+      "secondSegment": "Insurance brokers' staff and their clients use the demo screens.",
+      "buyerVersusUser": {
+        "notKnown": "Not known: owners and managers pay and decide; their teams and clients use the screens; not separated by the client.",
+        "askedOf": "client"
+      },
+      "sourceOfClaims": "stated",
+      "statedBy": [
+        {
+          "name": "MubinFlow owner",
+          "role": "Client, through the order account"
+        }
+      ]
+    },
+    "competitors": [
+      {
+        "name": "Rival scan not yet done",
+        "siteAddress": {
+          "notKnown": "Not known: no rivals named by the client.",
+          "askedOf": "client"
+        },
+        "kind": "direct",
+        "whyListed": "No rival named; strategist to scan three software leaders UAE buyers also see.",
+        "evidence": "assumed"
+      },
+      {
+        "name": "horizonx.so (main benchmark), lusion.co, obys.agency",
+        "siteAddress": {
+          "notApplicable": "Taste and quality references, not category rivals."
+        },
+        "kind": "aspirational",
+        "whyListed": "Amendment 8: horizonx.so is the website bar and main aspirational benchmark; lusion.co for 3D and scroll, obys.agency for type and space.",
+        "evidence": "stated"
+      }
+    ],
+    "offerAndSalesProcess": {
+      "pricePoints": [
+        {
+          "item": "Product prices (the site shows none)",
+          "amount": {
+            "notKnown": "Not known: price band not stated; the site shows no prices.",
+            "askedOf": "client"
+          }
+        }
+      ],
+      "marginPercent": {
+        "notKnown": "Not known: not stated.",
+        "askedOf": "client"
+      },
+      "enquiryChannels": [
+        "form"
+      ],
+      "whoAnswers": "The MubinFlow team answers every request (stated); form requests go by email to the team inbox, address set by the client in the order account.",
+      "openingHours": {
+        "notKnown": "Not known: not stated.",
+        "askedOf": "client"
+      },
+      "responseTime": {
+        "typical": {
+          "notKnown": "Not known: not stated.",
+          "askedOf": "client"
+        },
+        "range": "Not known"
+      },
+      "enquiryToSale": {
+        "notKnown": "Not known: steps from request to demo to sale, and decision time.",
+        "askedOf": "client"
+      },
+      "heroStock": [
+        {
+          "product": "MubinFlow - Insurance Brokers",
+          "inStock": true,
+          "source": "Signed intake and Amendment 4",
+          "date": "2026-12-20"
+        },
+        {
+          "product": "MubinFlow - Marketing",
+          "inStock": true,
+          "source": "Amendment 5: live, linked to the client app; app address is an open item for the client",
+          "date": "2026-12-20"
+        },
+        {
+          "product": "MubinFlow - Projects Management, Legal, F&B, Event Management, Facilities Management, Factories",
+          "inStock": false,
+          "source": "Amendment 1: coming soon, six products, each tailored and sold to related companies",
+          "date": "2026-12-20"
+        }
+      ],
+      "offerTerms": {
+        "eligibility": "Not stated by the client.",
+        "limits": "No prices on the site; no compliance or certification claims.",
+        "commercialTerms": "No commercial terms stated; tailored systems sold to related companies; demo or inquiry through Contact."
+      },
+      "competitivePosition": "Stated: marketing and operations in one place, built for UAE businesses, Arabic and English; client approves every piece of work and sees what was done and its cost; one platform standard across sectors.",
+      "categoryConventions": "Not known: depends on the rival scan."
+    },
+    "brandAndAssets": {
+      "inventoryResultPerAsset": [
+        {
+          "asset": "Upload record",
+          "result": "present",
+          "finding": "14 distinct files sent (32 sends in all); 14 read, 0 could not be read. Groups: 3 SVG, 2 PNG, 1 JS, 8 WEBP."
+        },
+        {
+          "asset": "Logo wordmarks (ink and paper SVG), favicon SVG, app icon 180",
+          "result": "present",
+          "finding": "Official files, confirmed. All products share the one logo; only the name after the dash differs (Amendment 4)."
+        },
+        {
+          "asset": "Favicon 32px PNG",
+          "result": "poor",
+          "finding": "Read, but its content came back unreadable; the SVG covers it; check at build."
+        },
+        {
+          "asset": "Colours",
+          "result": "present",
+          "finding": "#10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948; never pure white. Confirmed."
+        },
+        {
+          "asset": "Fonts",
+          "result": "missing",
+          "finding": "None supplied; our team chooses them."
+        },
+        {
+          "asset": "Page copy",
+          "result": "missing",
+          "finding": "Client has none to keep; our copy team writes all finished EN and AR copy (Amendment 7), never carried over."
+        },
+        {
+          "asset": "Product page text",
+          "result": "missing",
+          "finding": "Amendment 8: our copy team writes every product page; facts only from the filed order materials (MubinFlow product repository, project.management and factories repositories), names stripped. No client descriptions awaited."
+        },
+        {
+          "asset": "Photos and pictures",
+          "result": "missing",
+          "finding": "None; we make finished pictures including the Marketing card. No placeholders at launch."
+        },
+        {
+          "asset": "Insurance Brokers app screenshots",
+          "result": "present",
+          "finding": "Eight screenshot files, all read; fictional demo data. None for Marketing or the other six."
+        },
+        {
+          "asset": "Privacy and Terms text",
+          "result": "present",
+          "finding": "On the current site in EN and AR. Amendment 8: re-edited for language only, legal substance kept, nothing drafted beyond it; owner is the managing director."
+        }
+      ],
+      "toneOfVoiceObserved": "Amendment 2: a big, ambitious, international technology company; calm, ultra-luxury, minimal, never loud. Agency copy says 'smart', never 'AI'.",
+      "approvalRoute": {
+        "notKnown": "Not known: who approves the final preview and how fast.",
+        "askedOf": "client"
+      },
+      "reputation": "Not known: no reviews or press stated.",
+      "strategicPriorities": [
+        "Read as a large, international technology leader, never a small-business tool",
+        "Marketing app live and linked to the client app",
+        "Insurance Brokers demo requests",
+        "Six further sectors shown as a visible roadmap, coming soon",
+        "Website quality at the level of horizonx.so (Amendment 8)"
+      ],
+      "forbiddenClaims": [
+        "Any price",
+        "Any compliance or certification claim",
+        "Any promise of a result",
+        "Marketing Start leading to Contact (Amendment 5: it opens the client app)",
+        "Any small-business-only wording (Amendment 3)",
+        "The six coming-soon products shown as live",
+        "Legal substance drafted or changed without the managing director"
+      ]
     },
     "channelsAndHistory": {
       "accounts": [
         {
           "account": "Four social accounts linked from the site (names not read yet)",
-          "confirmation": "asked",
+          "owner": "MubinFlow team (to be confirmed)",
           "origin": "linked-from-site",
-          "owner": "MubinFlow team (to be confirmed)"
+          "confirmation": "asked"
         }
       ],
-      "claimedResults": {
-        "askedOf": "client",
-        "notKnown": "Not known: no results claimed."
-      },
-      "conversionEvents": "none",
-      "neverTried": [],
       "ranBefore": {
-        "askedOf": "client",
-        "notKnown": "Not known: past marketing not stated."
-      }
+        "notKnown": "Not known: past marketing not stated.",
+        "askedOf": "client"
+      },
+      "claimedResults": {
+        "notKnown": "Not known: no results claimed.",
+        "askedOf": "client"
+      },
+      "neverTried": [],
+      "conversionEvents": "none"
     },
-    "competitors": [
-      {
-        "evidence": "assumed",
-        "kind": "direct",
-        "name": "Rival scan not yet done",
-        "siteAddress": {
-          "askedOf": "client",
-          "notKnown": "Not known: no rivals named by the client."
-        },
-        "whyListed": "No rival named; strategist to run a dated scan on three pages the buyer also sees."
-      },
-      {
-        "evidence": "stated",
-        "kind": "aspirational",
-        "name": "lusion.co, obys.agency, horizonx.so",
-        "siteAddress": {
-          "notApplicable": "Taste references, not category rivals."
-        },
-        "whyListed": "Taste benchmarks given by the client: lusion.co real 3D and smooth scroll that feels engineered; obys.agency confident type, space, guiding motion; horizonx.so premium product presentation."
-      }
-    ],
-    "constraintsAndPermits": {
-      "blackoutDates": {
-        "askedOf": "client",
-        "notKnown": "Not known: none stated."
-      },
-      "capacityLimits": {
-        "askedOf": "client",
-        "notKnown": "Not known: not stated."
-      },
-      "claimsRestrictions": [
-        "No prices",
-        "No compliance, certification or regulator claims",
-        "No result promises",
-        "Privacy and Terms carried over unchanged; we draft no legal terms",
-        "Marketing not called live until the client says so",
-        "Footer lines as given: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies'; no TRN",
-        "Domain: client owns mubinflow.ae and its team points it after approving the final preview; no password is taken. After launch the client's team updates text; no prices"
-      ],
-      "permits": [
+    "baseline": {
+      "takenOn": "2026-12-20",
+      "numbers": [
         {
-          "number": "1633275 (stated by the client)",
-          "permit": "Trade licence (DET Dubai)",
-          "status": "held"
-        }
-      ],
-      "seasonality": "Not known: none stated."
-    },
-    "customers": {
-      "buyerVersusUser": {
-        "askedOf": "client",
-        "notKnown": "Not known: the intake does not separate buyer from user."
-      },
-      "idealCustomerLanguage": [
-        "en",
-        "ar"
-      ],
-      "idealCustomerObjection": "Not stated as an objection. Stated reasons to choose: marketing and operations in one place, built for UAE businesses, Arabic and English; the client approves every piece of work and sees what was done and its cost.",
-      "idealCustomerTrigger": "Not known: not stated by the client; the strategist treats it as open.",
-      "idealCustomerWhere": "United Arab Emirates; sectors: insurance brokers now, marketing next",
-      "idealCustomerWho": "Owners and managers of small and mid-sized UAE businesses (stated)",
-      "secondSegment": "Insurance brokers' staff and their clients use the demo screens (stated through the screenshots).",
-      "sourceOfClaims": "stated",
-      "statedBy": [
-        {
-          "name": "MubinFlow team",
-          "role": "Client, through the order account"
+          "number": "Contact requests per month",
+          "value": {
+            "notKnown": "Not known: none stated by the client.",
+            "askedOf": "client"
+          },
+          "sourceAndWindow": "Not known: taken after access; none stated by the client, 2026-12-20",
+          "trackingClass": "broken"
         }
       ]
     },
-    "goalTargetCeilingLeadDefinition": {
-      "baselineSource": "Not known: taken after access to the current site's form inbox or analytics",
-      "baselineValue": {
-        "askedOf": "client",
-        "notKnown": "Not known: no form-request count is held; taken after access."
-      },
-      "capacityCeiling": {
-        "askedOf": "client",
-        "notKnown": "Not known: how many requests the team can answer is not stated."
-      },
-      "closeRates": [
+    "constraintsAndPermits": {
+      "permits": [
         {
-          "rate": {
-            "askedOf": "client",
-            "notKnown": "Not known: not stated."
-          },
-          "step": "Contact request to demo"
+          "permit": "Trade licence (DET Dubai)",
+          "status": "held",
+          "number": "1633275 (stated by the client)"
         }
       ],
-      "costCeiling": {
-        "askedOf": "client",
-        "notKnown": "Not known: no cost per request ceiling given."
-      },
-      "leadDefinition": {
-        "counts": "A completed Contact form with a product chosen, sent to the team inbox.",
-        "doesNotCount": "Visits, scrolls, clicks on a card without a sent form, and spam or test sends."
-      },
-      "metric": "Contact requests sent through the site form, by product",
-      "resultDefinition": "A contact request received in the team's inbox",
-      "targetDate": {
-        "askedOf": "client",
-        "notKnown": "Not known: no fixed launch date; launch follows client approval of the final preview (stated, 2026-12-18)."
-      },
-      "targetValue": {
-        "askedOf": "client",
-        "notKnown": "Not known: no target given; none will be promised."
-      },
-      "valueFirstVisit": {
-        "askedOf": "client",
-        "notKnown": "Not known: not stated."
-      },
-      "valueTwelveMonth": {
-        "askedOf": "client",
-        "notKnown": "Not known: not stated."
-      }
-    },
-    "offerAndSalesProcess": {
-      "categoryConventions": "Not known: depends on the rival scan.",
-      "competitivePosition": "Stated: Marketing and operations in one place, built for UAE businesses, Arabic and English; client approves every piece of work and sees what was done and its cost; agency service plus software, one sector at a time.",
-      "enquiryChannels": [
-        "form"
+      "claimsRestrictions": [
+        "No prices; no compliance, certification or regulator claims; no result promises",
+        "Only Insurance Brokers and Marketing are live; the other six read Coming soon",
+        "Marketing Start opens the client app; link address is not known yet",
+        "Footer lines as given: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies'; no TRN",
+        "Privacy and Terms: language-only re-edit, legal substance kept; any change of substance stops with the managing director",
+        "Domain: client owns mubinflow.ae; its team points it after approving the final preview; no password is taken. After launch the client's team updates text; no prices",
+        "Client approves each step and the final preview before the domain is pointed; no work starts before terms are accepted and the plan approved"
       ],
-      "enquiryToSale": {
-        "askedOf": "client",
-        "notKnown": "Not known: steps from request to demo to sale, and decision time."
+      "seasonality": "Not known: none stated.",
+      "capacityLimits": {
+        "notKnown": "Not known: not stated.",
+        "askedOf": "client"
       },
-      "heroStock": [
-        {
-          "date": "2026-12-18",
-          "inStock": true,
-          "product": "MubinFlow for Insurance Brokers",
-          "source": "Signed intake; current site"
-        },
-        {
-          "date": "2026-12-18",
-          "inStock": false,
-          "product": "MubinFlow Marketing",
-          "source": "Client: Marketing app not live yet; link once the client says it is live"
-        }
-      ],
-      "marginPercent": {
-        "askedOf": "client",
-        "notKnown": "Not known: not stated."
-      },
-      "offerTerms": {
-        "commercialTerms": "Not known: Privacy and Terms are carried over as they are; none drafted by us.",
-        "eligibility": "Not known: not stated.",
-        "limits": "No prices on the site; no compliance or certification claims."
-      },
-      "openingHours": {
-        "askedOf": "client",
-        "notKnown": "Not known: not stated."
-      },
-      "pricePoints": [
-        {
-          "amount": {
-            "askedOf": "client",
-            "notKnown": "Not known: price band not stated; the site is to show no prices."
-          },
-          "item": "Product prices (the site shows none)"
-        }
-      ],
-      "responseTime": {
-        "range": "Not known",
-        "typical": {
-          "askedOf": "client",
-          "notKnown": "Not known: not stated."
-        }
-      },
-      "whoAnswers": "The MubinFlow team answers every request (stated); form requests go by email to the team inbox, address set by the client in the order account."
-    },
-    "people": {
-      "approver": {
-        "askedOf": "client",
-        "notKnown": "Not known: the client approves the final preview before launch; no name or turnaround in working days."
-      },
-      "brandVoiceOwner": {
-        "askedOf": "client",
-        "notKnown": "Not known: not stated."
-      },
-      "dayToDayContact": {
-        "askedOf": "client",
-        "notKnown": "Not known: contact is 'the MubinFlow team, through this order's account'; no name, language or hours."
-      },
-      "decisionMaker": {
-        "askedOf": "client",
-        "notKnown": "Not known: no named decision maker."
-      },
-      "veto": {
-        "askedOf": "client",
-        "notKnown": "Not known: not stated."
+      "blackoutDates": {
+        "notKnown": "Not known: none stated.",
+        "askedOf": "client"
       }
     },
     "questionsForClient": {
       "questions": [
         {
-          "ask": "Is the company licensed on the mainland or in a free zone?",
           "field": "snapshot.zone",
           "group": "business",
+          "ask": "Is the company licensed on the mainland or in a free zone?",
           "why": "Needed for the footer and legal lines."
         },
         {
-          "ask": "What street address should we use, if any?",
           "field": "snapshot.address",
           "group": "business",
+          "ask": "What street address should we use, if any?",
           "why": "Only if it should appear on the site."
         },
         {
-          "ask": "Should a phone number appear on the site?",
           "field": "snapshot.phone",
           "group": "business",
+          "ask": "Should a phone number appear on the site?",
           "why": "The form is the only route stated."
         },
         {
-          "ask": "Roughly what share of your buyers use Arabic and what share English?",
           "field": "snapshot.customerLanguageShare",
           "group": "customers",
+          "ask": "Roughly what share of your buyers use Arabic and what share English?",
           "why": "Sets which language leads."
         },
         {
-          "ask": "When can work start, once terms are accepted and the plan approved?",
           "field": "snapshot.contractStart",
           "group": "business",
+          "ask": "When can work start, once terms are accepted and the plan approved?",
           "why": "Sets the project start date."
         },
         {
-          "ask": "Who decides on the final design?",
           "field": "people.decisionMaker",
           "group": "people",
+          "ask": "Who decides on the final design?",
           "why": "Names the decision maker."
         },
         {
-          "ask": "Who approves the final preview, and in how many working days?",
           "field": "people.approver",
           "group": "people",
+          "ask": "Who approves the final preview, and in how many working days?",
           "why": "Launch depends on it."
         },
         {
-          "ask": "Who is the day-to-day contact, in which language, and when reachable?",
           "field": "people.dayToDayContact",
           "group": "people",
+          "ask": "Who is the day-to-day contact, in which language, and when reachable?",
           "why": "One route for questions."
         },
         {
-          "ask": "Who owns the brand voice?",
           "field": "people.brandVoiceOwner",
           "group": "people",
+          "ask": "Who owns the brand voice?",
           "why": "Settles tone questions."
         },
         {
-          "ask": "Does anyone hold a veto, and on what?",
           "field": "people.veto",
           "group": "people",
+          "ask": "Does anyone hold a veto, and on what?",
           "why": "Avoids late changes."
         },
         {
-          "ask": "How many contact requests does the current site get a month?",
           "field": "goalTargetCeilingLeadDefinition.baselineValue",
           "group": "access",
+          "ask": "How many contact requests does the current site get a month?",
           "why": "A baseline to judge the upgrade."
         },
         {
-          "ask": "Do you have a target for monthly requests?",
           "field": "goalTargetCeilingLeadDefinition.targetValue",
           "group": "business",
+          "ask": "Do you have a target for monthly requests?",
           "why": "We promise no result; a target only guides."
         },
         {
-          "ask": "Is there any date you want the site live by?",
           "field": "goalTargetCeilingLeadDefinition.targetDate",
           "group": "business",
+          "ask": "Is there any date you want the site live by?",
           "why": "Sets the plan."
         },
         {
-          "ask": "Only if you plan paid promotion: what cost per request is acceptable?",
           "field": "goalTargetCeilingLeadDefinition.costCeiling",
           "group": "money",
+          "ask": "Only if you plan paid promotion: what cost per request is acceptable?",
           "why": "Needed to test a budget."
         },
         {
-          "ask": "What is a first sale worth to you?",
           "field": "goalTargetCeilingLeadDefinition.valueFirstVisit",
           "group": "money",
+          "ask": "What is a first sale worth to you?",
           "why": "Gives context to requests."
         },
         {
-          "ask": "What is a customer worth over 12 months?",
           "field": "goalTargetCeilingLeadDefinition.valueTwelveMonth",
           "group": "money",
+          "ask": "What is a customer worth over 12 months?",
           "why": "Gives context to requests."
         },
         {
-          "ask": "What share of requests become demos?",
           "field": "goalTargetCeilingLeadDefinition.closeRates.0.rate",
           "group": "customers",
+          "ask": "What share of requests become demos?",
           "why": "Shows the step from request to demo."
         },
         {
-          "ask": "How many requests a month can your team answer?",
           "field": "goalTargetCeilingLeadDefinition.capacityCeiling",
           "group": "business",
+          "ask": "How many requests a month can your team answer?",
           "why": "Avoids unanswered requests."
         },
         {
-          "ask": "Do you plan any paid promotion, and what monthly amount?",
           "field": "budget.mediaMonthly",
           "group": "money",
+          "ask": "Do you plan any paid promotion, and what monthly amount?",
           "why": "Ad spend is your own budget."
         },
         {
-          "ask": "If you set a budget, is it with or without VAT?",
           "field": "budget.vatBasis",
           "group": "money",
+          "ask": "If you set a budget, is it with or without VAT?",
           "why": "Keeps figures consistent."
         },
         {
-          "ask": "Please confirm you have the fee from the price sheet for this order.",
           "field": "budget.agencyFee",
           "group": "money",
+          "ask": "Please confirm you have the fee from the price sheet for this order.",
           "why": "Fees follow the price sheet."
         },
         {
-          "ask": "If you run ads, whose card pays the platform?",
           "field": "budget.platformPayer",
           "group": "money",
+          "ask": "If you run ads, whose card pays the platform?",
           "why": "Spend stays with you."
         },
         {
-          "ask": "Only if you plan ads: what cost per request is acceptable?",
           "field": "budget.resultsBoughtAtCeiling.results",
           "group": "money",
+          "ask": "Only if you plan ads: what cost per request is acceptable?",
           "why": "Needed to test the budget."
         },
         {
-          "ask": "Only if you set a target: how many extra requests do you need?",
           "field": "budget.extraResultsNeeded.results",
           "group": "money",
+          "ask": "Only if you set a target: how many extra requests do you need?",
           "why": "Needed to test the budget."
         },
         {
-          "ask": "Only if you plan ads: what share of requests should paid cover?",
           "field": "budget.coverage.value",
           "group": "money",
+          "ask": "Only if you plan ads: what share of requests should paid cover?",
           "why": "Needed to test the budget."
         },
         {
-          "ask": "Please answer the budget questions above so we can judge fit.",
           "field": "budget.verdict",
           "group": "money",
+          "ask": "Please answer the budget questions above so we can judge fit.",
           "why": "No verdict without them."
         },
         {
-          "ask": "Is the person who buys the same person who uses the system?",
           "field": "customers.buyerVersusUser",
           "group": "customers",
+          "ask": "Is the person who buys the same person who uses the system?",
           "why": "Shapes the message."
         },
         {
-          "ask": "Which rival sites do your buyers also look at?",
           "field": "competitors.0.siteAddress",
           "group": "customers",
+          "ask": "Which software leaders do your buyers also look at?",
           "why": "Starts the rival scan."
         },
         {
-          "ask": "What price band do your products sit in? Prices will not show on the site.",
           "field": "offerAndSalesProcess.pricePoints.0.amount",
           "group": "money",
+          "ask": "What price band do your products sit in? Prices will not show on the site.",
           "why": "Frames the audience."
         },
         {
-          "ask": "Do you want to share a margin figure?",
           "field": "offerAndSalesProcess.marginPercent",
           "group": "money",
+          "ask": "Do you want to share a margin figure?",
           "why": "Optional context."
         },
         {
-          "ask": "When does your team answer requests?",
           "field": "offerAndSalesProcess.openingHours",
           "group": "business",
+          "ask": "When does your team answer requests?",
           "why": "Sets expectations on the Contact page."
         },
         {
-          "ask": "How fast does the team typically reply?",
           "field": "offerAndSalesProcess.responseTime.typical",
           "group": "business",
+          "ask": "How fast does the team typically reply?",
           "why": "Sets expectations on the Contact page."
         },
         {
-          "ask": "What are the steps from request to sale, and how long?",
           "field": "offerAndSalesProcess.enquiryToSale",
           "group": "customers",
+          "ask": "What are the steps from request to sale, and how long?",
           "why": "Shows decision time."
         },
         {
-          "ask": "How does your team approve pieces of work?",
           "field": "brandAndAssets.approvalRoute",
           "group": "people",
+          "ask": "How does your team approve pieces of work?",
           "why": "Keeps approvals fast."
         },
         {
-          "ask": "What marketing have you run before?",
           "field": "channelsAndHistory.ranBefore",
           "group": "business",
+          "ask": "What marketing have you run before?",
           "why": "Avoids repeating what failed."
         },
         {
-          "ask": "What results did earlier marketing give, if known?",
           "field": "channelsAndHistory.claimedResults",
           "group": "business",
+          "ask": "What results did earlier marketing give, if known?",
           "why": "Gives a reference point."
         },
         {
-          "ask": "Can you share monthly visits and requests for the current site?",
           "field": "baseline.numbers.0.value",
           "group": "access",
+          "ask": "Can you share monthly visits and requests for the current site?",
           "why": "Baseline taken after access."
         },
         {
-          "ask": "Does your team have any capacity limit?",
           "field": "constraintsAndPermits.capacityLimits",
           "group": "business",
+          "ask": "Does your team have any capacity limit?",
           "why": "Avoids overload."
         },
         {
-          "ask": "Are there dates when nothing should change on the site?",
           "field": "constraintsAndPermits.blackoutDates",
           "group": "business",
+          "ask": "Are there dates when nothing should change on the site?",
           "why": "Avoids clashes."
         }
       ]
-    },
-    "sector": "software",
-    "sectorWords": "We build business systems for UAE companies, one for each sector: a CRM and ERP platform with eight products, including a marketing agency service and a product for insurance brokers",
-    "snapshot": {
-      "address": {
-        "askedOf": "client",
-        "notKnown": "Not known: only 'Dubai, United Arab Emirates' is stated; no street address."
-      },
-      "business": "MubinFlow is made by QuotesDone Technologies, Dubai. It offers sector-specific CRM and ERP systems for UAE companies, to owners and managers of small and mid-sized businesses. Eight products: Insurance Brokers is live; Marketing is not yet live per the client; six are coming soon (cards only). Order: upgrade of mubinflow.ae with Home, Insurance Brokers, About, Contact, Privacy, Terms, in English and Arabic (MSA), full right-to-left. Source: signed intake, 2026-12-18. Site read 2026-12-18 at https://mubinflow.ae/: 6 of 6 pages read (2 home, 4 legal), languages ar and en, home page about 4,030 words, 2 pages with a form, 4 social accounts linked; the site states no prices.",
-      "businessModel": "Software products sold by sector to UAE businesses; demo request through a contact form (stated).",
-      "contractStart": {
-        "askedOf": "client",
-        "notKnown": "Not known: start waits for accepted terms and an approved plan; no date given."
-      },
-      "customerLanguageShare": {
-        "askedOf": "client",
-        "notKnown": "Not known: share of English against Arabic visitors."
-      },
-      "customerLanguages": [
-        "en",
-        "ar"
-      ],
-      "legalName": "QuotesDone Technologies",
-      "licenceAuthority": "DET Dubai (Dubai Department of Economy and Tourism), as stated by the client in the footer line",
-      "licenceNumber": "1633275 (stated); no TRN",
-      "markets": [
-        "United Arab Emirates"
-      ],
-      "phone": {
-        "askedOf": "client",
-        "notKnown": "Not known: no phone is stated; the contact route is the form only."
-      },
-      "revenueDrivers": [
-        "Contact requests for the Marketing product",
-        "Demo requests for Insurance Brokers"
-      ],
-      "serviceLines": [
-        "Insurance Brokers system (live)",
-        "Marketing system (not yet live)",
-        "Six sector products (coming soon, cards only)"
-      ],
-      "tradeName": "MubinFlow",
-      "website": "https://mubinflow.ae/",
-      "zone": {
-        "askedOf": "client",
-        "notKnown": "Not known: mainland or free zone is not stated; no licence paper was attached. Asked of the MubinFlow team through the account manager."
-      }
     }
   }
 }

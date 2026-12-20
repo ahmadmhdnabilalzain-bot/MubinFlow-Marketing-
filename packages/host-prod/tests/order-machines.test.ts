@@ -118,6 +118,50 @@ describe("a signed paid event reaches each order machine", () => {
       expect(calls).toEqual(["website-build"]);
       await w.h.close();
     }, 60_000);
+  it("website: the concept step waits for payment and runs after it, "
+    + "with the order's real id (never the client's)", async () => {
+    const flowCalls: string[][] = [];
+    const w = await world("website", (dir, tools) => ({ env: {},
+      order: { files: filesIn(dir), tools, makers: {},
+        flow: { main: async (a: string[]) => { flowCalls.push(a); } } } }));
+    expect(w.order).not.toBe(CLIENT);
+    const file = path.join(w.dir, CLIENT, "order.json");
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify({ client: CLIENT, job: "client",
+      jobNumber: "J-1", orderId: w.order, pictures: 5, shortlist: ["a",
+        "b", "c", "d", "e"], brand: { kind: "existing" }, orderVersion: 1,
+      signed: ["floor-guidelines", "council-record"],
+      records: [{ artifact: "council-record" }] }));
+    const { runJobs } = await import("@payroll/marketing-worker-service");
+    const { jobsEnv } = await import("../src/runner-steps");
+    const env = jobsEnv(w.h, { env: {}, order: { files: filesIn(w.dir),
+      tools: (await loadTools())!, makers: {},
+      flow: { main: async (a: string[]) => { flowCalls.push(a); } } } }, "w");
+    await runJobs(env, CLIENT, new Date().toISOString());
+    expect(flowCalls).toEqual([]); // unpaid: no concept is made
+    expect((await w.s.callback(w.ev.body, w.ev.signature)).ok).toBe(true);
+    await w.round();
+    expect(flowCalls.map((a) => a[2])).toEqual(["website-concept"]);
+    const o = JSON.parse(fs.readFileSync(file, "utf8"));
+    expect(o.payments[0]).toMatchObject({ order: w.order, paid: true });
+    const { queuedMessages } = await import(
+      "../../worker-service/src/client-messages");
+    const said = await queuedMessages(pgRecords(w.h.db, w.h.time.iso),
+      CLIENT);
+    expect(said.length).toBeGreaterThan(0);
+    // both languages for the client: the Arabic is shown once the
+    // group `order` has a passing record (the gate); until then the
+    // client is sent the English in both fields, by the store's rule
+    const { marketingClientArabicShown } = await import(
+      "@payroll/contract");
+    for (const m of said) {
+      expect(m.en.length).toBeGreaterThan(5);
+      if (marketingClientArabicShown("order")) {
+        expect(m.ar).toMatch(/[\u0600-\u06FF]/);
+      } else expect(m.ar).toBe(m.en);
+    }
+    await w.h.close();
+  }, 60_000);
   it("social: the payment runs the first set", async () => {
     const made: string[] = [];
     const piece = { id: "p1", kind: "post" as const, platform: "instagram",

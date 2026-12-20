@@ -6,8 +6,9 @@
 import {
   intervalBeat, releasePaidHeld, runWorker,
 } from "@payroll/marketing-queue";
+import path from "node:path";
 import {
-  createService, spendGates,
+  createService, spendGates, supportHook,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { releaseBudgetHeld } from "./budget";
@@ -39,8 +40,12 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
   o: { id?: string; log?: (l: string) => void } = {}): Promise<void> {
   const now = h.time.ms;
   const id = o.id ?? `worker-${process.pid}`;
-  const service = createService({ host: serviceHost(h),
+  const host = serviceHost(h);
+  const root = path.resolve(import.meta.dirname, "../../..");
+  const service = createService({ host,
     jobs: serviceJobs(h), records: pgRecords(h.db, h.time.iso), owner: id,
+    support: supportHook(host, { root, jobs: process.env["MF_JOBS_ROOT"]
+      ?? path.join(root, "jobs") }),
     ...(o.log ? { log: o.log } : {}) });
   const passes = (async () => {
     while (!signal.aborted) {

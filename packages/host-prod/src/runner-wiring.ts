@@ -42,6 +42,26 @@ async function deliverOf(h: ProdHost): Promise<RunnerWiring["deliver"]> {
     i as never);
 }
 
+/** The address of the support page, named in the note that asks what
+ * the issue is (LEDGER 4rm): the app's origin and base path; none when
+ * the origin is not set (the note then names no link). */
+export function supportLinkOf(env: Env): string | undefined {
+  const origin = env.APP_ORIGIN?.trim().replace(/\/+$/, "");
+  if (!origin) return undefined;
+  const raw = env.MARKETING_BASE_PATH;
+  const base = raw === undefined ? "/marketing"
+    : raw.trim().replace(/^\/+|\/+$/g, "");
+  return `${origin}${base && !base.startsWith("/") ? "/" : ""}${base}`
+    + "/support";
+}
+
+/** The order watch with the support page's address on it. */
+export function withSupportLink<W extends object>(w: W, env: Env):
+W & { supportLink?: string } {
+  const supportLink = supportLinkOf(env);
+  return supportLink ? Object.assign(w, { supportLink }) : w;
+}
+
 /** The social content order's ports (LEDGER 4rr, 4sk): the job's own
  * over the host's records, the agents through the knowledge door. Only
  * when `MARKETING_SOCIAL_MODEL` and the folder for the pictures
@@ -80,5 +100,5 @@ Promise<RunnerWiring> {
     ...(env.MARKETING_HOST_IP ? { hostIp: env.MARKETING_HOST_IP } : {}),
     ...(env.MARKETING_BASE_PATH !== undefined ? { base:
       env.MARKETING_BASE_PATH.replace(/\/+$/, "") } : {}),
-    ...(orders ? { orders } : {}) };
+    ...(orders ? { orders: withSupportLink(orders, env) } : {}) };
 }

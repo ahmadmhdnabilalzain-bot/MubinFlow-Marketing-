@@ -1,6 +1,7 @@
 // The confirmed brief, read back to the client in plain words (LEDGER
 // 4qp): what we make, the pages, the languages and the vision, from
 // the intake chat the client already had. Only the seat's own client.
+import { marketingChatKey } from "@payroll/contract";
 import type { Seat } from "../seat";
 import { no, seatFor, yes, type Result } from "./common";
 
@@ -38,11 +39,13 @@ export function readBrief(c: Chat): BriefView {
 }
 
 /** The client's brief, or "none" when no chat was opened. */
-export async function briefOf(seat: Seat, client: string):
+export async function briefOf(seat: Seat, client: string,
+  service = "website"):
 Promise<Result<BriefView>> {
   const k = await seatFor(seat, client, OWN);
   if (!k.ok) return k;
-  const g = await k.value.ports.store.get(client, "intake-chat", client);
+  const g = await k.value.ports.store.get(client, "intake-chat",
+    marketingChatKey(client, service));
   if (!g.ok) {
     return g.code === "not-found" ? yes({ state: "none" as const,
       make: [], pages: [], languages: [], vision: "",

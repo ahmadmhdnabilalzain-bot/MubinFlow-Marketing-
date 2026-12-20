@@ -6,6 +6,7 @@
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
+import { MarketingAgentId } from "./marketing-org";
 import { MarketingOrderId } from "./marketing-order-id";
 import { MarketingClientId } from "./marketing-product-ids";
 import { marketingClientBoth, marketingClientLine }
@@ -176,7 +177,8 @@ export const MarketingStepRecord = z.strictObject({
   findings: z.number().int().min(0),
   points: z.array(MarketingStepPoint).max(200),
   returns: z.number().int().min(0),
-  decidedBy: z.enum(["signer", "signer-lead", "owner"]).nullable(),
+  /** The agent seat that decided (LEDGER 4rd): never a person. */
+  decidedBy: MarketingAgentId.nullable(),
   done: z.boolean(),
   /** The business read the agent worked from (LEDGER 4jz). */
   businessRead: z.strictObject({

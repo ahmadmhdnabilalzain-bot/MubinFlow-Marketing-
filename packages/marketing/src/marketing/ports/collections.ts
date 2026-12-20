@@ -52,7 +52,7 @@ import {
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
   MarketingClientNumberRow, MarketingClientFile, MarketingJob,
   MarketingJobEvent, MarketingConceptPick, marketingConceptPickKey,
-  MarketingConceptMore, marketingConceptMoreKey,
+  MarketingConceptMore, marketingConceptMoreKey, marketingChatKey,
   MarketingStepRecord, MarketingJobReview,
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
@@ -84,7 +84,8 @@ function def<S extends z.ZodType>(
 export const MARKETING_COLLECTIONS = {
   profile: def(MarketingClientProfile, (r) => r.client),
   intake: def(MarketingClientIntake, (r) => r.client),
-  "intake-chat": def(MarketingIntakeChatState, (r) => r.client),
+  "intake-chat": def(MarketingIntakeChatState,
+    (r) => marketingChatKey(r.client, r.service)),
   "brand-sheet": def(MarketingBrandSheet, (r) => String(r.version)),
   settings: def(MarketingClientSettings, (r) => r.client),
   terms: def(MarketingTermsAcceptance, (r) => r.termsVersion, true),

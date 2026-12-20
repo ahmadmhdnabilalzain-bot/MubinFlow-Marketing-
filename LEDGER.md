@@ -8185,3 +8185,60 @@ The owner's words are in
   not carried over; Privacy and Terms keep their legal substance.
   The order takes this as amendments 6 and 7 and a new brief version,
   and the owner confirms the new read-back in the app.
+- **4tf** (2026-12-20) Owner, on whether Insurance Brokers is live:
+  "its live of course. this repo has it
+  https://github.com/ahmadmhdnabilalzain-bot/MubinFlow". MubinFlow -
+  Insurance Brokers shows Live; like the other tailored products it
+  leads to Contact or Book a demo, never to self-serve sign-up (4sw).
+  Its product page draws its facts only from that repository (public;
+  docs/broker, docs/marketing, docs/catalogue), never invented; any
+  figure or claim not found there is left out. No client names or
+  demo-company names on our site.
+- **4tg** (2026-12-20) Owner: "project management is half way
+  built: https://github.com/ahmadmhdnabilalzain-bot/project.management".
+  MubinFlow - Projects Management stays Coming soon (half built); its
+  product page draws its facts only from that repository and says
+  nothing it does not show; it leads to Contact for a demo or early
+  interest (4sw).
+- **4th** (2026-12-20) Owner: "factories almost buitl
+  https://github.com/ahmadmhdnabilalzain-bot/Manar-One". MubinFlow -
+  Factories stays Coming soon (almost built); its product page draws
+  its facts only from that repository; the repository's own name and
+  any company or client name in it never appear on our site; it
+  leads to Contact (4sw).
+- **4ti** (2026-12-20) Owner, on the rival plug-in apps: "figma is a
+  competitor for us. of course we wont connect to it. and no about
+  chat gpt of course". We build no Figma or ChatGPT app or plug-in
+  and connect to neither; those rival rows are exceptions, not gaps.
+  Also on 4tf-4th: products not finished are never shown as live;
+  their repositories are background for us, and pages may describe
+  them only as coming soon.
+- **4tj** (2026-12-20) Owner, on rival sector sites: "no ready made
+  sites. the whole point is that we tailor designs for our clients as
+  per their need. if we do ready templates then what is special
+  about us? there are many established companies who does that". We
+  sell no templates, theme packs or ready-made sector sites; every
+  design is made for its client from their brief. Rival rows for
+  templates or ready-made sites are exceptions, not gaps; a sector's
+  knowledge may inform a bespoke design but never ships as a layout.
+- **4tk** (2026-12-20) Owner: "skip game assets" and "skip
+  courses", then "newsletter and labs skipped also". We make no game
+  assets, sell no courses, and run no labs page or newsletter of our
+  own; those rival rows are exceptions, not gaps (as 4so).
+- **4tl** (2026-12-20) Owner, typed by mistake in the W-W session
+  (confirmed to the lead: "i was texting w-w sub session by mistake
+  instead of you"): "for websites to me horizonx has the strongest
+  library and kits and models. so if you beat them, most of the
+  others will be beaten already i think"; "its true we dont do
+  templates, but the elements they have is massive, so they have many
+  options when it comes to designs and creativity thats why i want to
+  have a stronger library"; "forget about previous judgement. it was
+  all wrong"; "yea by previous judgement i meant that score were you
+  said we won. its absolutely not true"; "i think you didnt browse
+  horizonx.so and thats why you dont understand how strong in the
+  visuals they are". Rules: HorizonX is the website bar; we build an
+  element library (shapes, 3D models, textures, icons, effects,
+  cursors) broader than theirs, made by us, drawn on by our makers
+  for bespoke designs and never sold as a pack (4tj); every earlier
+  "we won" verdict is void and no such claim stands until a fresh
+  side by side under the lifted judging (4sm).

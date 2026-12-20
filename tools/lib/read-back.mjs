@@ -143,10 +143,18 @@ export function taskOf(order) {
     + 'its Start opens our client app; only Marketing is self-serve, the '
     + 'other products lead to Contact with the product preselected. '
     + 'Keep every signed fact, in both languages, in this compact form: '
-    + 'the maker, the licence line, Privacy and Terms carried over, copy '
+    + 'the maker, the licence line, Privacy and Terms (carried over, or '
+    + 're-edited keeping their legal substance where an amendment says '
+    + 'so), copy '
     + 'and pictures written and made by us with no placeholders, the '
     + 'official logos, fonts ours, never pure white, the email form, the '
-    + 'pages, the launch, and one numbered line per amendment ("1.", '
+    + 'pages, the launch, a Products section naming each of the seven '
+    + 'tailored products with its own detailed product page, the rule '
+    + 'that all copy is rewritten and upgraded, never carried over, '
+    + 'one line per filed product source ("Insurance Brokers: Live; '
+    + 'facts from the MubinFlow product repository"; Coming soon for '
+    + 'Projects Management and Factories; never the source\'s own name), '
+    + 'and one numbered line per amendment ("1.", '
     + '"2."). One language per page: the English page names the buttons '
     + 'Start and Book a demo, with no Arabic script at all; the Arabic '
     + 'page names them ابدأ and احجز عرضاً, never in English. '
@@ -191,7 +199,8 @@ export function signedOf(order) {
   const i = intakeOf(order) ?? {};
   const text = JSON.stringify({ brief: i.brief ?? {}, d: i.deliverables
     ?.list ?? [] });
-  return { required: requiredFacts(text),
+  return { required: requiredFacts(text, JSON.stringify(
+    order.amendments ?? []), order.materials ?? []),
     amendments: amendmentCount(order) };
 }
 

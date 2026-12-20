@@ -4,7 +4,7 @@
 // amendment filed between the two calls explains the new brief. A call
 // with no rules, a sliced rule set or no brief is a fault too.
 import { readUsageRaw } from "./usage.mjs";
-import { registry, REPO } from "./agent-door.mjs";
+import { registry, REPO } from "./model-door.mjs";
 
 const day = (at) => String(at ?? "").slice(0, 10);
 

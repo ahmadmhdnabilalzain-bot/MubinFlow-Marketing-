@@ -10,6 +10,7 @@ import {
   GAPS, makersFor, PICTURE_MAKERS,
 } from './lib/website-makers.mjs';
 import { runBound } from './lib/website-steps.mjs';
+import { banFaults } from './lib/website-build-maker.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 
@@ -182,7 +183,8 @@ test('the build maker: dry calls nothing; live keeps a checked page',
     const dry = makersFor({ live: false, ask })['website-build'];
     assert.match((await dry({ order, file: f })).message, /dry/);
     assert.deepEqual(log, []);
-    const m = makersFor({ live: true, ask, model: 'sonnet-x' })[
+    const m = makersFor({ live: true, ask, model: 'sonnet-x',
+      clip: async () => [] })[
       'website-build'];
     const r = await m({ order, file: f, jobNumber: 'j' });
     assert.deepEqual(log, ['sonnet-x']);
@@ -196,8 +198,53 @@ test('the build maker refuses a page that fails its checks', async () => {
   const order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const ask = async () => ({ text: '<html><h1>a</h1><h1>b</h1>',
     costUsd: 0.1 });
-  const r = await makersFor({ live: true, ask })['website-build']({
-    order, file: f, jobNumber: 'j' });
+  const r = await makersFor({ live: true, ask, clip: async () => [] })[
+    'website-build']({ order, file: f, jobNumber: 'j' });
   assert.equal(r.ok, false);
   assert.match(r.message, /no doctype.*not one h1/);
 });
+
+test('a clipped page gets one repair round, then is dropped', async () => {
+  const f = put(base({ spend: { cap: 3 }, ...PAID }));
+  const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const asks = [];
+  const ask = async (r) => { asks.push(r.task.includes('refused'));
+    return { text: PAGE, costUsd: 0.1 }; };
+  const clip = async () => ['360 px ltr: text "Business" is clipped'];
+  const m = makersFor({ live: true, ask, clip })['website-build'];
+  const r = await m({ order, file: f, jobNumber: 'j' });
+  assert.deepEqual(asks, [false, true]);
+  assert.equal(r.ok, false);
+  assert.match(r.message, /clipped/);
+  assert.ok(!fs.existsSync(path.join(path.dirname(f), 'build',
+    'index.html')));
+  let n = 0;
+  const heal = async () => (n++ === 0 ? ['x is clipped'] : []);
+  const ok = await makersFor({ live: true, ask, clip: heal })[
+    'website-build']({ order, file: f, jobNumber: 'j' });
+  assert.ok(ok.records, JSON.stringify(ok));
+  assert.equal(ok.records[0].costUsd, 0.2);
+});
+
+test('the build maker runs the ui bans: a drawn svg is repaired once',
+  async () => {
+    const f = put(base({ spend: { cap: 3 }, ...PAID }));
+    const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const art = PAGE.replace('<header>', '<svg viewBox="0 0 200 200" '
+      + 'width="200" height="200"><g/></svg><header>');
+    assert.deepEqual(banFaults(PAGE), []);
+    assert.match(banFaults(art)[0], /^svg-art/);
+    const tasks = [];
+    const ask = async (r) => { tasks.push(r.task);
+      return { text: tasks.length === 1 ? art : PAGE, costUsd: 0.1 }; };
+    const m = makersFor({ live: true, ask, clip: async () => [] })[
+      'website-build'];
+    const r = await m({ order, file: f, jobNumber: 'j' });
+    assert.ok(r.records, JSON.stringify(r));
+    assert.equal(tasks.length, 2);
+    assert.match(tasks[0], /No hand-drawn SVG illustration/);
+    assert.match(tasks[1], /refused: svg-art/);
+    const kept = fs.readFileSync(path.resolve(r.records[0].files[0]),
+      'utf8');
+    assert.ok(!/<svg/.test(kept));
+  });

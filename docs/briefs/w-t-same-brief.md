@@ -14,7 +14,7 @@ order carries the same full rule set and the same signed brief.
 
 ## Done when
 
-1. The agent door (tools/lib/agent-door.mjs, org/agent-door.json)
+1. The agent door (tools/lib/model-door.mjs, org/model-door.json)
    attaches to every model call:
    - the FULL rule set: docs/standards/ui-bans.md, ui-bans-2.md and
      ui-bans-3 text once W-K lands them (read whatever of these exists
@@ -51,7 +51,7 @@ tools/check-ui-bans.mjs (W-K owns it), the judging hold.
 ## Checks
 
 - node tools/check-lines.mjs
-- node --test tools/agent-door.test.mjs tools/order-consistency.test.mjs
+- node --test tools/model-door.test.mjs tools/order-consistency.test.mjs
   tools/done-gate.test.mjs
 - packages/runner vitest; apps/web tsc
 

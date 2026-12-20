@@ -40,6 +40,8 @@ export {
 export type {
   ClientAct, PieceState, SocialFacts, SocialPiece,
 } from "./social-order-types";
+export { supportHook, type SupportHookOptions } from "./support-hook";
+export { claudeSeatDrafter } from "./support-draft";
 export {
   recordClientStep as recordSearchStep, searchJobs,
   startSearchOrder,

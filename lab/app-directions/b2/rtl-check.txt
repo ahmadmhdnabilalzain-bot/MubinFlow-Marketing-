@@ -1,0 +1,10 @@
+signin: arrows 1, unmirrored 0, two-tone 0, english [] ok
+home: arrows 7, unmirrored 0, two-tone 0, english [] ok
+chat: arrows 1, unmirrored 0, two-tone 0, english [] ok
+concepts: arrows 0, unmirrored 0, two-tone 0, english [] ok
+payment: arrows 0, unmirrored 0, two-tone 0, english [] ok
+progress: arrows 1, unmirrored 0, two-tone 0, english [] ok
+approval: arrows 0, unmirrored 0, two-tone 0, english [] ok
+delivery: arrows 0, unmirrored 0, two-tone 0, english [] ok
+support: arrows 3, unmirrored 0, two-tone 0, english [] ok
+rtl check passed
