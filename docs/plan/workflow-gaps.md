@@ -3,7 +3,7 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 37 open, 89 proven.
+All journeys: 36 open, 90 proven.
 
 ## Website (website): 6 open, 13 proven
 
@@ -463,7 +463,7 @@ All journeys: 37 open, 89 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Paid ads campaign management (social-campaigns): 18 open, 10 proven
+## Paid ads campaign management (social-campaigns): 17 open, 11 proven
 
 - **CAM-01** sign-up (the ads service id is paid-social): proven, unit W-Z3
   - code:
@@ -476,14 +476,12 @@ All journeys: 37 open, 89 proven.
   - test: apps/web/tests/service-chats.test.ts:starts for the service named,
     not only the website
   - live: docs/verification/w-z-journeys.txt
-- **CAM-03** ads order form: platforms, accounts, goal, budget, package: open,
-    unit gu-ads-form
-  - code: packages/contract/src/marketing-intake-chat.ts:paid-social
-  - test: none found
-  - gap: 4uo: the ads service has its own order form and workflow. None
-    exists: sign-up lists the service id but the order is not a form and no
-    record of the ticked platforms, ad accounts, goal and monthly ad budget is
-    written. The package slot stays unpriced (4ro)
+- **CAM-03** ads order form: platforms, accounts, goal, budget, package:
+    proven, unit gu-ads-form
+  - code: packages/host-prod/src/ads-form.ts
+  - test: apps/web/tests/ads-form.test.ts:writes the record and it reads
+    back, with no price
+  - live: docs/verification/gu-ads-form.txt
 - **CAM-04** read-back of the form and plan, and the client's confirm: proven,
     unit W-Z3
   - code: packages/signup/src/brief-confirmed.ts:storeBriefConfirmed
@@ -506,12 +504,14 @@ All journeys: 37 open, 89 proven.
     plan, with campaigns starting paused
 - **CAM-08** campaign build on Meta: campaign, ad sets, creatives, ads
     (paused): open, unit gu-ads-meta
-  - code: packages/connect-meta/src/ads-build.ts:build
-  - test: packages/connect-meta/tests/ads.test.ts:is made paused, with one
-    ad set and two ads
-  - gap: Meta has the campaign writer (starts paused, never raises a limit)
-    but no order step calls it for a paid ads order. A live run on a real ad
-    account waits (4uo): the recorded connector stands in
+  - code: packages/host-prod/src/ads-ports-meta.ts
+  - test: packages/host-prod/tests/ads-ports-meta.test.ts:makes campaign, ad
+    set, creatives and ads, all paused
+  - live: docs/verification/gu-ads-meta.txt
+  - gap: Built and run on the recorded Meta door (gu-ads-meta): the paid
+    order builds the campaign paused, within the budget and the account limit.
+    The live wire (gu-ads-wire, not merged) still has to give the host the
+    Meta deps and the post id per creative. A real account waits (4uo)
 - **CAM-09** senior approval of the plan and creatives: open, unit W-J2
   - code: tools/lib/approval-run.mjs:approve
   - test: tools/approval-run.test.mjs:4rd: a seat sends it back with
@@ -520,11 +520,14 @@ All journeys: 37 open, 89 proven.
     a recorded stand-in until the owner lifts the hold
 - **CAM-10** client previews the plan, creatives and budget before launch:
     open, unit gu-ads-preview
-  - code: packages/worker-service/src/client-messages.ts:queueClientMessage
-  - test: packages/signup/tests/parts.test.ts:finishes only with the proof
-    that proved the address
-  - gap: no ads step mails the plan or an ad with a preview link; the mail
-    door exists (queueClientMessage) but nothing calls it for ads
+  - code: packages/worker-service/src/ads-preview.ts
+  - test: packages/worker-service/tests/ads-preview.test.ts:queues one mail
+    with the link, the budget and each ad
+  - live: docs/verification/gu-ads-preview.txt
+  - gap: Built and run on the mail queue (gu-ads-preview): the plan, budget
+    and each ad are mailed once with a preview link. The live wire
+    (gu-ads-wire, not merged) still has to add the preview page and the
+    signed-in door that reaches recordAdsAct
 - **CAM-11** silence never approves spend; 48 h reminder for creatives only:
     open, unit gu-ads-machine
   - code: packages/worker-service/src/silence.ts:approveBySilence
@@ -533,10 +536,13 @@ All journeys: 37 open, 89 proven.
   - gap: the silence rule and the money refusal work on the scheduling
     order; the ads order does not use them yet
 - **CAM-12** two revision rounds on ad creatives: open, unit gu-ads-preview
-  - code: packages/engine/src/marketing/revisions.ts:decideRevision
-  - test: packages/engine/tests/marketing/revisions.test.ts:4qr: two
-    revision rounds per piece
-  - gap: no ads step applies the revision rule to a creative
+  - code: packages/worker-service/src/ads-preview.ts
+  - test: packages/worker-service/tests/ads-preview.test.ts:grants two
+    rounds and refuses the third, politely
+  - live: docs/verification/gu-ads-preview.txt
+  - gap: Built and run (gu-ads-preview): two rounds per creative, the third
+    is refused. The live wire (gu-ads-wire, not merged) still has to reach it
+    from the client's approve and change buttons
 - **CAM-13** launch, only after the client approves the budget: open, unit
     gu-ads-machine
   - code: packages/worker-service/src/schedule-ports.ts:approveCampaign
@@ -576,45 +582,59 @@ All journeys: 37 open, 89 proven.
     group
 - **CAM-17** ad accounts connected, one button per platform, no password:
     open, unit gu-ads-accounts
-  - code: packages/connect-zernio/src/accounts.ts
-  - test: packages/connect-zernio/tests/zernio.test.ts:asks for posting
-    rights only by default
-  - gap: the connect page and the Zernio account reader exist, but they ask
-    for posting rights by default; ads, comments and messages rights, the
-    check that the account is the client's own, and one button per ticked
-    platform are missing. Real accounts wait (4uo)
+  - code: packages/host-prod/src/ads-accounts.ts
+  - test: packages/host-prod/tests/ads-accounts.test.ts:gives one button for
+    each ticked platform
+  - live: docs/verification/gu-ads-accounts.txt
+  - gap: Built and run on the recorded door (gu-ads-accounts): one button
+    per ticked platform, ads, comments and messages rights, no password. The
+    live wire (gu-ads-wire, not merged) still has to pass it to the machine,
+    set ads on the saved account in the return handler and add the consent
+    wording (en, ar). Real accounts wait (4uo)
 - **CAM-18** campaign writer: TikTok: proven, unit gu-ads-tiktok
   - code: packages/connect-tiktok/src/ads-write.ts
   - test: packages/connect-tiktok/tests/ads-write.test.ts
   - live: docs/verification/gu-ads-tiktok.txt
 - **CAM-19** daily spend watch: warn at 80 per cent, pause at the total: open,
     unit gu-ads-run
-  - code: packages/engine/src/marketing/spend-watch.ts
-  - test: packages/engine/tests/marketing/spend-watch.test.ts:is ahead and
-    behind outside it, with the figures
-  - gap: the watch and the pause rule exist (engine, and the boost monitor
-    in schedule-campaign.ts); nothing runs them for an ads order on every
-    ticked platform
+  - code: packages/worker-service/src/ads-run.ts
+  - test: packages/worker-service/tests/ads-run.test.ts:reads what each
+    started campaign spent, for each Gulf day
+  - live: docs/verification/gu-ads-run.txt
+  - gap: Built and run on a month of recorded days (gu-ads-run): the daily
+    read, the 80 per cent warning and the pause at the total. The live wire
+    (gu-ads-wire, not merged) still has to add the jobs-table row that runs it
+    for each ads order
 - **CAM-20** tuning live campaigns: budgets, pauses, creative swaps: open,
     unit gu-ads-run
-  - code: packages/connect-meta/src/ads-update.ts
-  - test: packages/connect-meta/tests/ads-more.test.ts
-  - gap: Meta can update and switch a campaign; no step decides a change
-    within the approved limits, and no other platform can be changed
+  - code: packages/worker-service/src/ads-run.ts
+  - test: packages/worker-service/tests/ads-run.test.ts:calls no door but
+    spend and pause, and pauses only its own
+  - live: docs/verification/gu-ads-run.txt
+  - gap: Only the pause is proven (gu-ads-run): it pauses a platform at its
+    total and raises nothing. No step yet decides a budget change or a
+    creative swap within the approved limits. The live wire (gu-ads-wire, not
+    merged) adds the jobs-table row
 - **CAM-21** answers to comments and messages (moved here by 4uo): open, unit
     gu-ads-replies
-  - code: packages/connect-meta/src/comments.ts
-  - test: packages/connect-meta/tests/comments.test.ts:replies once, to a
-    listed conversation only
-  - gap: the platform doors exist (Meta comments and messages, X and
-    LinkedIn comments); no step reads what came in, answers alone within
-    written limits and holds the sensitive ones for the client
+  - code: packages/worker-service/src/ads-replies.ts
+  - test: packages/worker-service/tests/ads-replies.test.ts:thanks, in the
+    person's language
+  - live: docs/verification/gu-ads-replies.txt
+  - gap: Built and run on recorded comments and messages (gu-ads-replies,
+    rules in ads-reply-rules.ts): thanks and approved facts answered,
+    sensitive ones held. The live wire (gu-ads-wire, not merged) still has to
+    supply the reply doors, the facts reader and the held digest
 - **CAM-22** monthly report: figures before us beside figures now: open, unit
     gu-ads-run
-  - code: packages/ad-report/src/join.ts
-  - test: packages/ad-report/tests/join.test.ts
-  - gap: the spend-to-revenue join exists; no step builds the month's report
-    for an ads order and sends it
+  - code: packages/worker-service/src/ads-report.ts
+  - test: packages/worker-service/tests/ads-report.test.ts:sets the figures
+    from before beside the figures of the month
+  - live: docs/verification/gu-ads-run.txt
+  - gap: Built and run (gu-ads-run): the month report sets the figures from
+    before beside now, made once, told once in both languages. The live wire
+    (gu-ads-wire, not merged) still has to add the jobs-table row that builds
+    it
 - **CAM-23** monthly fee in full in advance; renewal opens a new order (4uo):
     proven, unit gu-monthly-billing
   - code: packages/signup/src/period.ts:monthPeriod
@@ -780,7 +800,6 @@ All journeys: 37 open, 89 proven.
 - w-social-beat: 1
 - gu-profile-study: 1
 - W-J3: 1
-- gu-ads-form: 1
 - gu-ads-meta: 1
 - W-J2: 1
 - gu-ads-accounts: 1

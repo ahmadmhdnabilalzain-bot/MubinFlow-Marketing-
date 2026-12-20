@@ -1,0 +1,74 @@
+fix-rows-2: rows closed by merged units, 2026-12-20
+
+== workflow gaps, before (HEAD) ==
+website            open   6  proven  13
+logo               open   2  proven  15
+social-content     open   6  proven  19
+seo-geo            open   2  proven  16
+social-campaigns   open  18  proven  10
+support            open   2  proven   5
+dashboard          open   0  proven   5
+site               open   1  proven   6
+all                open  37  proven  89
+
+== workflow gaps, after: node tools/workflow-gaps.mjs --check ==
+website            open   6  proven  13
+logo               open   2  proven  15
+social-content     open   6  proven  19
+seo-geo            open   2  proven  16
+social-campaigns   open  17  proven  11
+support            open   2  proven   5
+dashboard          open   0  proven   5
+site               open   1  proven   6
+all                open  36  proven  90
+exit 0
+
+== rival gaps, before (index at HEAD) ==
+A service launches only with no open or building row (LEDGER 4sl).
+- **website**: 145 rows
+  - open 87, building 13
+  - closed 33, excepted 12
+- **logo**: 63 rows
+  - open 39, building 0
+  - closed 22, excepted 2
+- **social-content**: 112 rows
+  - open 70, building 42
+  - closed 0, excepted 0
+- **seo-geo**: 35 rows
+  - open 1, building 26
+  - closed 8, excepted 0
+- **social-campaigns**: 128 rows
+  - open 29, building 93
+  - closed 0, excepted 6
+
+== rival gaps, after: node tools/rival-gaps-index.mjs --check ==
+exit 0
+A service launches only with no open or building row (LEDGER 4sl).
+- **website**: 145 rows
+  - open 86, building 13
+  - closed 34, excepted 12
+- **logo**: 63 rows
+  - open 36, building 0
+  - closed 22, excepted 5
+- **social-content**: 112 rows
+  - open 56, building 28
+  - closed 28, excepted 0
+- **seo-geo**: 35 rows
+  - open 1, building 21
+  - closed 13, excepted 0
+- **social-campaigns**: 128 rows
+  - open 29, building 93
+  - closed 0, excepted 6
+
+== node --test tools/rival-gaps*.test.mjs tools/workflow-gaps*.test.mjs ==
+# pass 41
+# fail 0
+
+== node tools/check-lines.mjs ==
+line length ok (max 80)
+
+== rows ==
+CAM-03 proven (gu-ads-form.txt).
+CAM-08 10 12 17 19 20 21 22: pointers filled, still open: the live wire (gu-ads-wire, not merged) is named in each gap.
+CAM-20: only the pause is proven; no budget change or creative swap step exists.
+Rival: 37 met rows closed (34 closed-with-proof, 3 logo rows exception 4tj templates); 363 unit values replaced.

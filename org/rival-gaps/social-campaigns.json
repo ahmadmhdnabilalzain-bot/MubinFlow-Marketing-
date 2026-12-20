@@ -35,7 +35,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -61,7 +61,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -90,7 +90,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -117,7 +117,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -144,7 +144,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -174,7 +174,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -204,7 +204,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -235,7 +235,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -261,7 +261,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -290,7 +290,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -317,7 +317,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -344,7 +344,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -373,7 +373,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -401,7 +401,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -428,7 +428,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -453,7 +453,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -478,7 +478,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -504,7 +504,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -531,7 +531,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -557,7 +557,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -586,7 +586,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -618,7 +618,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -644,7 +644,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -670,7 +670,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -697,7 +697,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -725,7 +725,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -755,7 +755,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -784,7 +784,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -814,7 +814,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -842,7 +842,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -867,7 +867,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -893,7 +893,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -922,7 +922,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -950,7 +950,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -979,7 +979,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1009,7 +1009,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -1034,7 +1034,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -1059,7 +1059,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -1085,7 +1085,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -1114,7 +1114,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -1139,7 +1139,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -1166,7 +1166,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1193,7 +1193,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -1218,7 +1218,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -1243,7 +1243,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -1269,7 +1269,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -1295,7 +1295,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -1320,7 +1320,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -1344,7 +1344,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1374,7 +1374,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -1399,7 +1399,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -1424,7 +1424,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -1450,7 +1450,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -1479,7 +1479,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -1507,7 +1507,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -1531,7 +1531,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1558,7 +1558,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -1583,7 +1583,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -1608,7 +1608,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -1634,7 +1634,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -1660,7 +1660,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -1685,7 +1685,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -1709,7 +1709,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1736,7 +1736,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -1761,7 +1761,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -1786,7 +1786,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -1812,7 +1812,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -1841,7 +1841,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -1866,7 +1866,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -1890,7 +1890,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1917,7 +1917,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -1942,7 +1942,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -1967,7 +1967,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -1993,7 +1993,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -2022,7 +2022,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -2047,7 +2047,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2075,7 +2075,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -2103,7 +2103,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -2128,7 +2128,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2153,7 +2153,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -2179,7 +2179,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -2209,7 +2209,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -2235,7 +2235,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2262,7 +2262,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -2288,7 +2288,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -2312,7 +2312,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2336,7 +2336,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -2361,7 +2361,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -2386,7 +2386,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -2410,7 +2410,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2437,7 +2437,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -2464,7 +2464,7 @@
     "blind side-by-side yet."
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -2489,7 +2489,7 @@
     "after 48 hours. Timings proven on fakes only."
    ],
    "gap": "Not measured against their figure on a real account.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2514,7 +2514,7 @@
     "screen belongs to the content unit (U7); not seen here."
    ],
    "gap": "Approval screen is another unit's; not walked here.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -2540,7 +2540,7 @@
     "(4sm)."
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -2566,7 +2566,7 @@
     "call or chat in this unit."
    ],
    "gap": "Report has no ROI or attribution; no human call.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:human-call",
    "status": "building"
   },
   {
@@ -2591,7 +2591,7 @@
     "retried, then the client is told."
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2615,7 +2615,7 @@
     "before it."
    ],
    "gap": "Price list not set (4ro): cannot compare.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -2645,7 +2645,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "ads management service (parked, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2674,7 +2674,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "ads management service (parked, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2704,7 +2704,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "ads management service (parked, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2733,7 +2733,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "ads management service (parked, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2762,7 +2762,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "ads management service (parked, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2791,7 +2791,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "ads management service (parked, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2820,7 +2820,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "ads management service (parked, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2849,7 +2849,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "ads management service (parked, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2878,7 +2878,7 @@
     "Zernio's ads paths are not checked against the live",
     "service; the ad creative is the content unit's."
    ],
-   "unit": "ads management service (parked, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -2902,7 +2902,7 @@
     "sales."
    ],
    "gap": "Needs the conversions package wired to this order.",
-   "unit": "ads management service (parked, 4un)",
+   "unit": "rv-ads-roi",
    "status": "open"
   },
   {
@@ -2926,7 +2926,7 @@
     "sales."
    ],
    "gap": "Needs the conversions package wired to this order.",
-   "unit": "ads management service (parked, 4un)",
+   "unit": "rv-ads-roi",
    "status": "open"
   },
   {
@@ -2950,7 +2950,7 @@
     "sales."
    ],
    "gap": "Needs the conversions package wired to this order.",
-   "unit": "ads management service (parked, 4un)",
+   "unit": "rv-ads-roi",
    "status": "open"
   },
   {
@@ -2974,7 +2974,7 @@
     "read."
    ],
    "gap": "Needs the comments and messages area and a reply seat.",
-   "unit": "ads management service: replies (4uo)",
+   "unit": "gu-ads-replies",
    "status": "open"
   },
   {
@@ -2998,7 +2998,7 @@
     "read."
    ],
    "gap": "Needs the comments and messages area and a reply seat.",
-   "unit": "ads management service: replies (4uo)",
+   "unit": "gu-ads-replies",
    "status": "open"
   },
   {
@@ -3022,7 +3022,7 @@
     "order."
    ],
    "gap": "Wire it to the order and prove it on a case.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-ads-listen",
    "status": "open"
   },
   {
@@ -3046,7 +3046,7 @@
     "order."
    ],
    "gap": "Wire it to the order and prove it on a case.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-ads-listen",
    "status": "open"
   },
   {
@@ -3070,7 +3070,7 @@
     "order."
    ],
    "gap": "Wire it to the order and prove it on a case.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-ads-listen",
    "status": "open"
   },
   {
@@ -3094,7 +3094,7 @@
     "order."
    ],
    "gap": "Wire it to the order and prove it on a case.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-ads-listen",
    "status": "open"
   },
   {
@@ -3118,7 +3118,7 @@
     "order."
    ],
    "gap": "Wire it to the order and prove it on a case.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-ads-listen",
    "status": "open"
   },
   {
@@ -3317,7 +3317,7 @@
     "Not an exception (4sn): to be built; unit to be named by",
     "the lead."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-ads-crisis",
    "status": "open"
   },
   {
@@ -3345,7 +3345,7 @@
     "Not an exception (4sn): to be built; unit to be named by",
     "the lead."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-ads-dashboard",
    "status": "open"
   },
   {
@@ -3370,7 +3370,7 @@
     "no predictive test."
    ],
    "gap": "No predictive creative test.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-ads-preflight",
    "status": "open"
   },
   {
@@ -3394,7 +3394,7 @@
     "Not an exception (4sn): to be built; unit to be named by",
     "the lead."
    ],
-   "unit": "W-J2 social-campaigns",
+   "unit": "rv-ads-commerce",
    "status": "open"
   },
   {
@@ -3416,7 +3416,7 @@
    },
    "ours": "Not built; no follower-buying (never).",
    "gap": "Needs a lawful growth method, decided with the owner.",
-   "unit": "W-J2 social-campaigns",
+   "unit": "owner:lawful-growth",
    "status": "open"
   }
  ]
