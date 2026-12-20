@@ -12,6 +12,10 @@
 //   node tools/arabic-gate.mjs run <subject> --job INT-w-arabic
 //        --jobs-root <dir> [--out dir] [--log file] [--apply yes]
 //        [--brand name]   (the brand kept in Latin letters, LEDGER 4pu)
+//   node tools/arabic-gate.mjs run client:<group> --tier tools   (4vq:
+//        the open-source checkers alone, no seat, no spend; files the
+//        record and writes gated.json)
+//   node tools/arabic-gate.mjs gated   (gated.json from passing records)
 // Subjects: a guide id, `common`, `plain`, `messages:<file>:<prefix>`
 // (the strings of an apps/web messages file under a key prefix), or
 // `client:<group>` (a group of org/client-arabic/, the client-facing
@@ -21,6 +25,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { applyToFiles } from "./lib/arabic-apply.mjs";
+import { runToolsTier, writeGated } from "./lib/arabic-tools-gate.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = (p) => pathToFileURL(path.join(ROOT, p)).href;
@@ -231,12 +236,14 @@ export async function main(argv) {
     return 0;
   }
   if (cmd === "verify") return verify();
+  if (cmd === "gated") return writeGated();
   if (cmd === "index") return writeIndex();
   if (cmd === "lines") {
     for (const l of await linesOf(subject)) console.log(JSON.stringify(l));
     return 0;
   }
   if (cmd === "run") {
+    if (flags.tier === "tools") return runToolsTier(subject);
     if (!flags.job) throw new Error("--job is required (INT-<name>)");
     return run(subject, flags);
   }

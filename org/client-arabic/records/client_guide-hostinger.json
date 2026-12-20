@@ -1,0 +1,252 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:guide-hostinger",
+ "textHash": [
+  "eab1deb7209f2f81754a6a0f6496361dbc1719eeed40c6ac68c8",
+  "16354fe238bd"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-hostinger.title",
+   "ar": "Hostinger: رفع موقعك وتوجيه اسم نطاقك",
+   "en": [
+    "Hostinger: upload your website and point your ",
+    "domain name"
+   ]
+  },
+  {
+   "id": "client.guide-hostinger.intro",
+   "ar": [
+    "Hostinger شركة تسجيل نطاقات وجهة استضافة في آن ",
+    "واحد. تغطي هذه الصفحة رفع الموقع إلى خطة استضافة ",
+    "لدى Hostinger وتوجيه اسم نطاق مسجَّل لديها."
+   ],
+   "en": [
+    "Hostinger is both a registrar and a host. This page ",
+    "covers uploading the website to a Hostinger hosting ",
+    "plan and pointing a domain name that is registered ",
+    "with Hostinger."
+   ]
+  },
+  {
+   "id": "client.guide-hostinger.s1",
+   "ar": [
+    "أنشئ ملف ضغط (zip) يضم ملفات موقعك ومجلداته فقط، ",
+    "واستثنِ المجلد `guide` والملف `README.txt`."
+   ],
+   "en": [
+    "Make a zip file of your website files and folders ",
+    "only. Leave out the `guide` folder and `README.txt`."
+   ]
+  },
+  {
+   "id": "client.guide-hostinger.s2",
+   "ar": [
+    "سجّل الدخول إلى لوحة تحكم Hostinger وافتح `File ",
+    "Manager` ضمن القسم `Files`."
+   ],
+   "en": [
+    "Sign in to the Hostinger dashboard and open `File ",
+    "Manager` under `Files`."
+   ]
+  },
+  {
+   "id": "client.guide-hostinger.s3",
+   "ar": "افتح المجلد `public_html`.",
+   "en": "Open the `public_html` folder."
+  },
+  {
+   "id": "client.guide-hostinger.s4",
+   "ar": [
+    "اختر أيقونة `Upload Files` في القائمة العلوية ",
+    "اليمنى وارفع ملف الضغط."
+   ],
+   "en": [
+    "Select the `Upload Files` icon in the upper-right ",
+    "menu and upload your zip file."
+   ]
+  },
+  {
+   "id": "client.guide-hostinger.s5",
+   "ar": [
+    "انقر الملف المرفوع بزر الفأرة الأيمن واختر ",
+    "`Extract` لتستقر الملفات مباشرة داخل `public_html`."
+   ],
+   "en": [
+    "Right-click the uploaded file and choose `Extract`, ",
+    "so that the files sit directly in `public_html`."
+   ]
+  },
+  {
+   "id": "client.guide-hostinger.s6",
+   "ar": [
+    "لتوجيه اسم نطاق مسجَّل لدى Hostinger افتح الصفحة ",
+    "`Domain portfolio`، واختر `Manage` بجانبه، ثم اختر ",
+    "`DNS / Nameservers`."
+   ],
+   "en": [
+    "To point a domain name registered with Hostinger, ",
+    "open the `Domain portfolio` page, select `Manage` ",
+    "next to it and choose `DNS / Nameservers`."
+   ]
+  },
+  {
+   "id": "client.guide-hostinger.s7",
+   "ar": [
+    "احذف سجلات `A` أو `AAAA` أو `CNAME` القديمة للاسمين ",
+    "`@` و`www`، ثم أضف سجلات `A` بعنوان الخادم الذي ",
+    "تعرضه Hostinger لخطتك."
+   ],
+   "en": [
+    "Delete old `A`, `AAAA` or `CNAME` records for `@` ",
+    "and `www`, then add the `A` records with the server ",
+    "address Hostinger shows for your plan."
+   ]
+  },
+  {
+   "id": "client.guide-hostinger.s8",
+   "ar": [
+    "انتظر؛ فقد يستغرق وصول التغيير إلى الجميع حتى 24 ",
+    "ساعة."
+   ],
+   "en": [
+    "Wait. The change can take up to 24 hours to reach ",
+    "everyone."
+   ]
+  },
+  {
+   "id": "client.guide-hostinger.n1",
+   "ar": [
+    "وللرفع ببرنامج FTP مثل FileZilla بدلًا من ذلك، ستجد ",
+    "اسم مضيف FTP واسم المستخدم وكلمة المرور ضمن `FTP ",
+    "Accounts` في القسم `Files`، ثم ارفع الملفات إلى ",
+    "`public_html`."
+   ],
+   "en": [
+    "To upload with an FTP program such as FileZilla ",
+    "instead, find the FTP host name, user name and ",
+    "password under `FTP Accounts` in the `Files` ",
+    "section, and upload into `public_html`."
+   ]
+  },
+  {
+   "id": "client.guide-hostinger.n2",
+   "ar": [
+    "تقبل أداة `Import Website` في لوحة التحكم ملفات ",
+    "`.zip` و`.tar` و`.tar.gz` حتى 256 ميغابايت، ",
+    "وتستخرجها داخل `public_html`."
+   ],
+   "en": [
+    "The `Import Website` tool in the dashboard accepts ",
+    "`.zip`, `.tar` and `.tar.gz` files up to 256 MB and ",
+    "extracts them into `public_html`."
+   ]
+  },
+  {
+   "id": "client.guide-hostinger.n3",
+   "ar": [
+    "تصف صفحة Hostinger التي قرأناها سجلات `A` لخطة ",
+    "الخادم الافتراضي (VPS). أما في خطة أخرى فاستخدم ",
+    "العنوان المعروض في صفحة خطتك."
+   ],
+   "en": [
+    "The Hostinger page we read describes the `A` ",
+    "records for a VPS plan. For another plan, use the ",
+    "address shown in your plan's page."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 4
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 3
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.guide-hostinger.intro",
+   "excerpt": "نطاقات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "نطافات",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-hostinger.intro",
+   "excerpt": "خطة",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي ",
+    "يختطها الإنسان لنفسه"
+   ],
+   "fix": "خِطَّة",
+   "clearedBecause": "correct: خطة (plan) is standard"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-hostinger.s5",
+   "excerpt": "مباشرة",
+   "message": [
+    "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+    "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+    "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+    "تهاونًا بها"
+   ],
+   "fix": "قاصدًا",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.guide-hostinger.n3",
+   "excerpt": "خطة",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي ",
+    "يختطها الإنسان لنفسه"
+   ],
+   "fix": "خِطَّة",
+   "clearedBecause": "correct: خطة (plan) is standard"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-hostinger.intro",
+   "excerpt": "نطاقات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-hostinger.s4",
+   "excerpt": "أيقونة",
+   "message": "spelling: the lexicon writes this word as إيقونة",
+   "fix": "إيقونة",
+   "clearedBecause": "correct, standard spelling"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-hostinger.s5",
+   "excerpt": "الفأرة الأيمن",
+   "message": "agreement: gender does not agree",
+   "clearedBecause": "misread: the word belongs to another word"
+  }
+ ]
+}
