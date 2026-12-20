@@ -1,0 +1,485 @@
+{
+ "version": 1,
+ "subject": "client:guide-porkbun",
+ "textHash": [
+  "c8003d5c2bf8c5b495dc30d427ff42d68bc58d859c5b44c885ad",
+  "a857e177bcfc"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-porkbun.title",
+   "ar": "‏Porkbun: توجيه اسم النطاق إلى موقعك الإلكتروني",
+   "en": "Porkbun: point your domain name to your website"
+  },
+  {
+   "id": "client.guide-porkbun.intro",
+   "ar": [
+    "استخدم هذه الصفحة إذا كان اسم نطاقك مسجَّلًا لدى ",
+    "Porkbun وتحتفظ بسجلات DNS الخاصة به لديها."
+   ],
+   "en": [
+    "Use this page when your domain name is registered ",
+    "with Porkbun and you keep its DNS records at ",
+    "Porkbun."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.s1",
+   "ar": [
+    "سجّل الدخول إلى Porkbun، واختر «ACCOUNT» في الزاوية ",
+    "العلوية اليمنى ثم اختر «Domain Management»."
+   ],
+   "en": [
+    "Log in to Porkbun, choose `ACCOUNT` in the ",
+    "top-right corner and select `Domain Management`."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.s2",
+   "ar": [
+    "ابحث عن اسم نطاقك وافتح القائمة المنسدلة «Details» ",
+    "الخاصة به ثم انقر أيقونة التعديل بجانب «DNS ",
+    "Records»."
+   ],
+   "en": [
+    "Find your domain name, open its `Details` drop-down ",
+    "list and click the edit icon next to `DNS Records`."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.s3",
+   "ar": [
+    "في القسم «Current Records» احذف أي سجل `ALIAS` أو ",
+    "`CNAME` أو `A` يشير إلى جهة أخرى، بالنقر على أيقونة ",
+    "سلة المهملات."
+   ],
+   "en": [
+    "In the `Current Records` section, delete any ",
+    "`ALIAS`, `CNAME` or `A` record that points ",
+    "somewhere else, using the trash can icon."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.s4",
+   "ar": [
+    "في الأعلى أضف سجلًا: اختر في «Type» القيمة «A - ",
+    "Address record»، واترك خانة «Host» فارغة، وأدخل ",
+    "العنوان الذي زوّدتك به جهة الاستضافة في خانة ",
+    "«Answer». ثم انقر «Add»."
+   ],
+   "en": [
+    "At the top, add a record: `Type` is `A - Address ",
+    "record`, leave `Host` blank and enter the address ",
+    "from your host as the `Answer`. Click `Add`."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.s5",
+   "ar": [
+    "أضف سجلًا ثانيًا: النوع نفسه، و`www` في خانة ",
+    "«Host»، والعنوان نفسه في خانة «Answer». ثم انقر ",
+    "«Add»."
+   ],
+   "en": [
+    "Add a second record: the same type, `www` as the ",
+    "`Host` and the same address as the `Answer`. Click ",
+    "`Add`."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.s6",
+   "ar": [
+    "أغلق نافذة «Manage DNS Records» بالنقر على أيقونة ",
+    "`X`."
+   ],
+   "en": [
+    "Close the `Manage DNS Records` window with the `X` ",
+    "icon."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.n1",
+   "ar": [
+    "إذا زوّدتك جهة الاستضافة بسجل `CNAME` بدلًا من ",
+    "عنوان، فأدخل ما زوّدتك به كما هو تمامًا."
+   ],
+   "en": [
+    "If your host gives you a `CNAME` record instead of ",
+    "an address, enter exactly what your host gave you."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.n2",
+   "ar": "تبدأ التغييرات عادةً بالعمل بعد نحو خمس دقائق.",
+   "en": [
+    "Changes usually start to work after about five ",
+    "minutes."
+   ]
+  }
+ ],
+ "date": "2026-12-20T22:30:25.979Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "a0437986660716c0028c39cc2c8af87f62163f55049628b43871",
+    "81d5626aa065"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-porkbun.n2",
+       "excerpt": "خمس",
+       "message": [
+        "number_under_10_masculine: أتقصد \"خمسة\"؟\nالأعداد ",
+        "المفردة من ثلاثة إلى تسعة، تكون مؤنثة قبل الأسماء ",
+        "المذكرة.  قل ثلاثة رجال، ولا تقل ثلاث رجال.\n      "
+       ],
+       "fix": "خمسة",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-porkbun.s2",
+       "excerpt": "المنسدلة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F2"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-porkbun.s2",
+       "excerpt": "أيقونة",
+       "message": "spelling: the lexicon writes this word as إيقونة",
+       "fix": "إيقونة",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-porkbun.s3",
+       "excerpt": "أيقونة",
+       "message": "spelling: the lexicon writes this word as إيقونة",
+       "fix": "إيقونة",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-porkbun.s6",
+       "excerpt": "أيقونة",
+       "message": "spelling: the lexicon writes this word as إيقونة",
+       "fix": "إيقونة",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-porkbun.s1",
+       "fault": [
+        "سجّل الدخول إلى Porkbun، واختر «ACCOUNT» في الزاوية ",
+        "العلوية اليمنى ثم اختر «Domain Management»."
+       ]
+      },
+      {
+       "line": "client.guide-porkbun.s2",
+       "fault": [
+        "ابحث عن اسم نطاقك وافتح القائمة المنسدلة «Details» ",
+        "الخاصة به ثم انقر أيقونة التعديل بجانب «DNS ",
+        "Records»."
+       ]
+      },
+      {
+       "line": "client.guide-porkbun.s4",
+       "fault": [
+        "في الأعلى أضف سجلًا: النوع «A - Address record»، ",
+        "واترك خانة «Host» فارغة، وأدخل العنوان الذي زوّدتك ",
+        "به جهة الاستضافة في خانة «Answer». ثم انقر «Add»."
+       ]
+      },
+      {
+       "line": "client.guide-porkbun.s1",
+       "fault": [
+        "`ACCOUNT` is a label on the provider's screen, so ",
+        "the house rule requires « », but it is written in ",
+        "backticks."
+       ],
+       "fix": [
+        "سجّل الدخول إلى Porkbun، واختر «ACCOUNT» في الزاوية ",
+        "العلوية اليمنى ثم اختر «Domain Management»."
+       ]
+      },
+      {
+       "line": "client.guide-porkbun.s2",
+       "fault": [
+        "`DNS Records` is a screen label, so the house rule ",
+        "requires « », but it is written in backticks."
+       ],
+       "fix": [
+        "ابحث عن اسم نطاقك وافتح القائمة المنسدلة «Details» ",
+        "الخاصة به ثم انقر أيقونة التعديل بجانب «DNS ",
+        "Records»."
+       ]
+      },
+      {
+       "line": "client.guide-porkbun.s4",
+       "fault": [
+        "the field name `Type` is translated as «النوع» ",
+        "instead of being written in Latin letters inside « ",
+        "», and the option label `A - Address record` is in ",
+        "backticks instead of « »."
+       ],
+       "fix": [
+        "في الأعلى أضف سجلًا: اختر في «Type» القيمة «A - ",
+        "Address record»، واترك خانة «Host» فارغة، وأدخل ",
+        "العنوان الذي زوّدتك به جهة الاستضافة في خانة ",
+        "«Answer». ثم انقر «Add»."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"خمس دقائق\" is correct. The checker's rule applies ",
+        "to masculine nouns only. CLEAR F2 ",
+        "[client.guide-porkbun.s2] \"القائمة المنسدلة\" is the ",
+        "standard term for a drop-down list. A missing ",
+        "lexicon entry is not a fault. CLEAR F3 ",
+        "[client.guide-porkbun.s2] \"أيقونة\" is an accepted ",
+        "spelling in Modern Standard Arabic and is the one ",
+        "in common use. The checker's suggested form is a ",
+        "variant, not a correction. CLEAR F4 ",
+        "[client.guide-porkbun.s3] \"أيقونة\" is an accepted ",
+        "spelling, as in F3. CLEAR F5 ",
+        "[client.guide-porkbun.s6] \"أيقونة\" is an accepted ",
+        "spelling, as in F3."
+       ]
+      },
+      {
+       "ref": "F1",
+       "because": [
+        "\"خمس دقائق\" is correct. \"دقيقة\" is feminine, so the ",
+        "numeral 3 to 10 takes the masculine-looking form ",
+        "without the ta marbuta. The tool's suggestion ",
+        "\"خمسة\" would be wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"القائمة المنسدلة\" is the standard Modern Standard ",
+        "Arabic term for a drop-down list. The lexicon ",
+        "simply lacks the word."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"أيقونة\" is the common, accepted spelling and is ",
+        "correct. The form \"إيقونة\" is a variant, and using ",
+        "the other spelling is a preference, not an error."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "same as F3. \"أيقونة\" is a correct, accepted ",
+        "spelling, and the sentence is otherwise correct."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "same as F3. \"أيقونة\" is a correct, accepted ",
+        "spelling, and the sentence is otherwise correct."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:29:23.369Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "c8003d5c2bf8c5b495dc30d427ff42d68bc58d859c5b44c885ad",
+    "a857e177bcfc"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-porkbun.n2",
+       "excerpt": "خمس",
+       "message": [
+        "number_under_10_masculine: أتقصد \"خمسة\"؟\nالأعداد ",
+        "المفردة من ثلاثة إلى تسعة، تكون مؤنثة قبل الأسماء ",
+        "المذكرة.  قل ثلاثة رجال، ولا تقل ثلاث رجال.\n      "
+       ],
+       "fix": "خمسة",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-porkbun.s2",
+       "excerpt": "المنسدلة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F2"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-porkbun.s2",
+       "excerpt": "أيقونة",
+       "message": "spelling: the lexicon writes this word as إيقونة",
+       "fix": "إيقونة",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-porkbun.s3",
+       "excerpt": "أيقونة",
+       "message": "spelling: the lexicon writes this word as إيقونة",
+       "fix": "إيقونة",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-porkbun.s6",
+       "excerpt": "أيقونة",
+       "message": "spelling: the lexicon writes this word as إيقونة",
+       "fix": "إيقونة",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"دقائق\" is feminine, so \"خمس\" is the correct form. ",
+        "The checker's rule applies to masculine nouns only."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"القائمة المنسدلة\" is the standard term for a ",
+        "drop-down list. The lexicon simply lacks it."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"أيقونة\" is the established, widely used spelling. ",
+        "The lexicon's alternative is not required."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"أيقونة\" is the established, widely used spelling. ",
+        "The lexicon's alternative is not required."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"أيقونة\" is the established, widely used spelling. ",
+        "The lexicon's alternative is not required."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:30:01.475Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«خمس دقائق» is correct. A number from three to ten ",
+        "takes the opposite gender of the singular of its ",
+        "noun. The singular here, «دقيقة», is feminine, so ",
+        "the number takes the masculine-form «خمس». The ",
+        "checker's rule applies to masculine nouns only, and ",
+        "«خمسة دقائق» would be the error."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«المنسدلة» is the active participle of «انسدل». ",
+        "«القائمة المنسدلة» is the established Modern ",
+        "Standard Arabic term for a drop-down list. The word ",
+        "is missing from the lexicon, but it is not ",
+        "misspelled."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«أيقونة» is the established written form in Modern ",
+        "Standard Arabic and in UI use. «إيقونة» is a ",
+        "variant spelling, so this is a preference, not an ",
+        "error."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": "«أيقونة» is correct, for the same reason as F3."
+      },
+      {
+       "ref": "F5",
+       "because": "«أيقونة» is correct, for the same reason as F3."
+      }
+     ],
+     "at": "2026-12-20T22:30:25.979Z"
+    }
+   ]
+  }
+ ]
+}

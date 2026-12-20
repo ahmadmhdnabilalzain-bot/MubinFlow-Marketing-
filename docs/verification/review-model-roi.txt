@@ -1,0 +1,38 @@
+review-model-roi (w-review, LEDGER 4vd)
+
+Bugs found and fixed
+1. packages/site-runtime/vitest.config.ts: no hookTimeout, so vitest's
+   10 s default applied to the beforeAll of tests/browser.test.ts (builds
+   the demo, starts Chromium). On a busy machine the hook timed out and
+   all 18 tests after it were skipped. Run: 6 copies at once, every copy
+   "10 passed | 18 skipped". Fix: hookTimeout 120000. Test:
+   tests/review-hook-limit.test.ts.
+2. tests/browser.test.ts "draws on a desktop and stays in budget or
+   steps down": sampled frameMs once, 4 frames in, before the meter's
+   30-frame window could step the block down. Failed in 5 of 6 loaded
+   runs. Now waits for the rule to hold (30 s limit).
+3. tests/browser.test.ts "steps down when the model fails to load": the
+   wait ended when data-tier was "not scene", which is also true before
+   the page script sets it; the test then read data-why "full". Now waits
+   for data-why to contain "scene failed". Failed in 2 of 6 loaded runs.
+   Also: the off-screen pause check used fixed 500/600 ms waits (now lets
+   the frame count settle first) and a 5 s wait is now 15 s.
+   Proof: 4 copies of browser.test.ts + gpu.browser.test.ts at once on 4
+   cores: 28 passed (28) in every copy (before: failures in every copy).
+4. packages/worker-service/src/ads-roi.ts shares(): a place that first
+   gets credit in a later method (google only in the middle of paths)
+   had no 0 for the earlier methods, so the shown range started at its
+   linear share (33%) instead of 0%. Fixed: one value per method for
+   every place. Test: tests/review-ads-roi.test.ts (failed before:
+   expected 33 to be 0).
+5. ads-roi.ts wording: "1 records were left out" and "showed 1 results"
+   (and the Arabic "1 سجلات"). Singular now. Same test file.
+
+Checks
+site-runtime: vitest 20 files, 223 passed (before 19 files, 222); tsc ok.
+apps/web tests/model-upload.test.ts: 7 passed (route unchanged).
+worker-service: vitest 494 passed, 1 failed (tests/ads-preflight.test.ts,
+  known, other owner), 2 skipped (before: 489+, no review file); tsc ok.
+check-lines: ok.
+Model upload fuzz (truncated/odd glb and gltf, BOM, empty asset): none
+  throws out of checkModel; each is refused in plain words or accepted.

@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { material, noiseTexture, partMaterial } from "/engine/materials.js";
 import { makeMirror } from "/engine/mirror.js";
+import { GLTFLoader } from "/vendor/three-addons/loaders/GLTFLoader.js";
 
 const col = (hex) => new THREE.Color(hex);
 
@@ -92,6 +93,44 @@ function withBounce(job) {
       color: "#" + base }] };
 }
 
+/** A supplied GLB: its own materials, clip played at the frame's time. */
+async function glbItem(job, o, mine) {
+  const spec = job.glbs[o.id];
+  const bytes = Uint8Array.from(atob(spec.data), (c) => c.charCodeAt(0));
+  const gltf = await new GLTFLoader().parseAsync(bytes.buffer, "");
+  const root = gltf.scene;
+  root.scale.setScalar(spec.scale);
+  root.position.set(...spec.offset);
+  root.traverse((n) => {
+    if (!n.isMesh) return;
+    n.castShadow = n.receiveShadow = true;
+    n.frustumCulled = false;
+  });
+  const holder = new THREE.Group();
+  holder.matrixAutoUpdate = false;
+  holder.add(root);
+  const item = { mine, group: holder, bounds: new THREE.Box3()
+    .setFromObject(root),
+  mesh: { instanceMatrix: { needsUpdate: false },
+    setMatrixAt(_k, m) {
+      holder.matrix.copy(m);
+      holder.matrixWorldNeedsUpdate = true;
+    } } };
+  const clip = gltf.animations.find((a) => a.name === spec.clip);
+  if (clip) {
+    const mixer = new THREE.AnimationMixer(root);
+    const act = mixer.clipAction(clip);
+    if (!spec.loop) {
+      act.setLoop(THREE.LoopOnce, 1);
+      act.clampWhenFinished = true;
+    }
+    act.play();
+    item.at = (f) => mixer.setTime(Math.max(0, f)
+      / job.shot.canvas.fps * spec.rate);
+  }
+  return item;
+}
+
 export async function build(job, renderer, texBase) {
   const shot = job.shot;
   const scene = new THREE.Scene();
@@ -104,6 +143,12 @@ export async function build(job, renderer, texBase) {
   const items = [];
   const mine = (id) => job.instances.filter((i) => i.object === id);
   for (const o of shot.objects) {
+    if (job.glbs?.[o.id]) {
+      const it = await glbItem(job, o, mine(o.id));
+      scene.add(it.group);
+      items.push(it);
+      continue;
+    }
     const geo = geometry(job.meshes[o.id].mesh);
     const m = o.material;
     const rep = o.model.kind === "bean" ? o.model.length / m.bumpScale : 4;

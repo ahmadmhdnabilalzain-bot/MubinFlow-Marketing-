@@ -1,0 +1,31 @@
+va-animatic: live proof, 20 December 2026 (cap map video-a, T19)
+
+What ran: packages/media-gen storyboard() on the video-a script (the
+dates stall and the marina promenade) gave six shots, 20 seconds.
+For each shot, planFalOp and runFalOp made one Nano Banana 3 still
+(16:9, 1K). Then animatic() in packages/video-tools made one MP4
+from the six stills at the shot seconds, shot ids burned in, no
+scratch audio.
+Script: lab/cap-map/video-a/va-animatic/proof.mts
+
+Outputs (lab/cap-map/video-a/va-animatic/):
+  s1-1.png s1-2.png s1-3.png s1-4.png s2-1.png s2-2.png
+  animatic.mp4 (h264, 1280x720, 30 fps)
+  animatic.out.json (the result and an ffprobe of the file)
+  spend.json (one line a still: prompt, endpoint, fal id, cost)
+
+Facts, from animatic.out.json:
+  shot seconds added up   20
+  animatic seconds        20 (ffprobe duration 20.000000)
+  spans  s1-1 0-3, s1-2 3-7, s1-3 7-9, s1-4 9-12.5, s2-1 12.5-15.5,
+         s2-2 15.5-20
+
+Spend: six Nano Banana 3 stills, USD 0.343368 in all (limit USD 5).
+No video model was called. No claim is made about how any of the
+pictures or the animatic looks; the proof is the files made and the
+checks passed.
+
+Tests (packages/video-tools/tests/animatic.test.ts): 6, all pass;
+without src/animatic.ts all 6 fail. Whole package: 24 passed, 4
+skipped (skipped before this change too). tsc --noEmit passes for
+both tsconfigs.

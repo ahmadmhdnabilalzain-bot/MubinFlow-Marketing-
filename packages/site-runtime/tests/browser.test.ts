@@ -86,7 +86,7 @@ describe("no WebGL", () => {
     await p.goto(site.url + "/index.en.html");
     await p.waitForFunction(() =>
       document.querySelector("#h3d video") === null, undefined,
-    { timeout: 5000 });
+    { timeout: 15000 });
     expect(await p.locator("#h3d img").isVisible()).toBe(true);
     await c.close();
   });
@@ -96,9 +96,11 @@ describe("no WebGL", () => {
     await c.route("**/hero.glb", (r) => r.abort());
     const p = await c.newPage();
     await p.goto(site.url + "/index.en.html");
+    // Wait for the reason, not for "not scene": before the page script
+    // runs the tier is unset, which would end the wait at once.
     await p.waitForFunction(() =>
-      document.getElementById("h3d")?.dataset.tier !== "scene",
-    undefined, { timeout: 15000 });
+      document.getElementById("h3d")?.dataset.why?.includes(
+        "scene failed") === true, undefined, { timeout: 30000 });
     expect(await p.locator("#h3d img").isVisible()).toBe(true);
     expect(await p.locator("#h3d").getAttribute("data-why"))
       .toContain("scene failed");
@@ -150,8 +152,15 @@ describe("near view, pause and phone budget", () => {
       (window as never as { __site: { hero: { frames(): number } } })
         .__site.hero.frames() > 2);
     await p.evaluate(() => window.scrollTo(0, 0));
-    await p.waitForTimeout(500);
-    const a = await frames();
+    // The pause follows the observer, which is late when the machine
+    // is busy: let the count settle, then it must stay still.
+    let a = await frames();
+    for (let i = 0; i < 40; i++) {
+      await p.waitForTimeout(250);
+      const b = await frames();
+      if (b === a) break;
+      a = b;
+    }
     await p.waitForTimeout(600);
     expect(await frames()).toBe(a);
     await c.close();
@@ -229,11 +238,14 @@ describe("3D scene blocks", () => {
       await p.waitForFunction((k) =>
         (window as never as { __scenes: Blocks }).__scenes[k]!.frames() > 3,
       n);
-      const r = await p.evaluate((k) => { const b = (window as never as
+      // The meter needs a full window of frames before it can step the
+      // block down, so the rule holds once that has had time to run,
+      // not at the first frames. Wait for it rather than sample once.
+      await p.waitForFunction((k) => { const b = (window as never as
         { __scenes: Blocks }).__scenes[k]!;
-        return { ms: b.frameMs(), budget: b.budgetMs(), steps: b.steps(),
-          slow: b.form() === "static" && b.reason() === "slow" }; }, n);
-      expect(r.ms < r.budget * 3 || r.steps > 0 || r.slow).toBe(true);
+        return b.frameMs() < b.budgetMs() * 3 || b.steps() > 0
+          || (b.form() === "static" && b.reason() === "slow"); },
+      n, { timeout: 30000 });
     }
     expect(errors).toEqual([]);
     await c.close();

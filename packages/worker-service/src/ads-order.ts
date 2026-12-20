@@ -31,7 +31,7 @@ export async function openAdsOrder(e: JobEnv, p: { client: string;
   order: string; at: string; event: { id: string; amountFils?: number } },
 joined = true): Promise<AdsOrderRecord> {
   const id = (p.event as { id?: unknown } | null | undefined)?.id;
-  if (typeof id !== "string" || id === "") {
+  if (typeof id !== "string" || id.trim() === "") {
     throw new Error("the order opens only on a verified payment event");
   }
   const key = `${p.client}/${p.order}`;

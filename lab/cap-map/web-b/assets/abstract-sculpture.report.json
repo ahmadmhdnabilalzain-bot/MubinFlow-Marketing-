@@ -1,0 +1,50 @@
+{
+  "name": "abstract-sculpture",
+  "tier": "desktop",
+  "measure": {
+    "triangles": 15652,
+    "drawCalls": 3,
+    "textureBytes": 0,
+    "fileBytes": 24968
+  },
+  "lines": [
+    {
+      "key": "triangles",
+      "used": 15652,
+      "limit": 150000,
+      "ok": true
+    },
+    {
+      "key": "drawCalls",
+      "used": 3,
+      "limit": 60,
+      "ok": true
+    },
+    {
+      "key": "textureBytes",
+      "used": 0,
+      "limit": 67108864,
+      "ok": true
+    },
+    {
+      "key": "fileBytes",
+      "used": 24968,
+      "limit": 3145728,
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "steps": [
+    "dedup, instance repeats, prune, weld",
+    "geometry: draco"
+  ],
+  "licences": [
+    {
+      "source": "procedural",
+      "id": "made-in-code",
+      "licence": "MIT",
+      "url": "https://github.com/mrdoob/three.js",
+      "file": "(generated)"
+    }
+  ]
+}

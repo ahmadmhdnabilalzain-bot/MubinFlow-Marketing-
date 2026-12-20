@@ -19,9 +19,12 @@ const AUDIT = `(() => {
   const story = document.body.classList.contains("role-story");
   const name = (e) => e.tagName.toLowerCase() + (e.className ?
     "." + String(e.className).split(" ")[0] : "");
+  // A headline's run spans (.rn) are one block with their parent: the
+  // block is measured, the spans inside it are not blocks of their own.
   const leaves = [...document.querySelectorAll(".s *")].filter((e) =>
-    !e.closest(".ph,.bleed,svg") && e.textContent &&
-    e.textContent.trim() && !e.children.length);
+    !e.closest(".ph,.bleed,svg,.rn") && e.textContent &&
+    e.textContent.trim() && [...e.children].every((c) =>
+      c.classList.contains("rn")));
   for (const e of leaves) {
     const r = e.getBoundingClientRect();
     if (!r.width) continue;

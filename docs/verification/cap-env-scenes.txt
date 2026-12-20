@@ -1,0 +1,40 @@
+cap-env-scenes: live proof (T12)
+run 2026-12-20T22:33:50.703Z
+Tool: packages/env-scenes (envRenderer over three.js 0.187), headless
+Chromium with software WebGL2 (SwiftShader, CPU), real renderer.
+Spend: USD 0 (no model, picture or voice call).
+Files: lab/cap-map/web-a/cap-env-scenes/ (frames, strips, clips, run.json)
+Command: pnpm --filter @payroll/marketing-env-scenes live
+
+Phone form: 390x844 css screen at device ratio 3, capped by budgetSize to
+ratio 1.35 and to 600000 pixels: canvas 526x1139 (599114 px).
+Clips: 144 frames at 24 fps = 6 s, camera path progress 0 to 1, H.264.
+Frame ms is the median of 12 frames drawn and forced to finish, on CPU.
+
+family    frame(960x540)        tris(desk)  colours  clip(phone 6 s)            tris(phone)  frame_ms
+sky       sky-dusk.png               9600      451  sky-phone-6s.mp4                 5280        14
+coast     coast-noon.png            35704      220  coast-phone-6s.mp4               6584        16
+terrain   terrain-dusk.png          33728      412  terrain-phone-6s.mp4             5568        15
+interior  interior-night.png         1505      161  interior-phone-6s.mp4            1505        23
+abstract  abstract-noon.png          1280      983  abstract-phone-6s.mp4             320         2
+
+Times of day (960x540 PNG, mean luminance 0..255), one set per family:
+  sky      dawn 84.1  noon 156.2  dusk 65.4  night 5
+  coast    dawn 53.6  noon 88.7  dusk 42.9  night 5.5
+  terrain  dawn 63.2  noon 155.6  dusk 51.5  night 5.1
+  interior dawn 96.6  noon 118.5  dusk 92.2  night 79.5
+  abstract dawn 67.4  noon 83.8  dusk 54.4  night 14
+
+sha256 (first 12) of each clip:
+  sky-phone-6s.mp4  87a3b195ae6c  6 s
+  coast-phone-6s.mp4  7ecf36e44936  6 s
+  terrain-phone-6s.mp4  e265f9079345  6 s
+  interior-phone-6s.mp4  c25e622c8bf6  6 s
+  abstract-phone-6s.mp4  3c9a706cdef3  6 s
+
+Checks the run rests on: tests/browser.test.ts draws every family in
+Chromium at the phone budget (not blank: more than 60 colours, spread
+above 8), noon and night differ, the path changes the picture and a still
+repeats byte for byte.
+Not judged: whether the frames or clips are good (4tr). Rows cap06 and
+cap51 stay held; this unit builds the maker only.

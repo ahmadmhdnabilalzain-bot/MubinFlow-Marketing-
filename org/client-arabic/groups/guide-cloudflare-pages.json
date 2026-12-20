@@ -51,7 +51,7 @@
       "فُكَّ ضغط الملف الذي تسلّمته. أنشئ مجلدًا جديدًا وانسخ إليه كل ",
       "ملف ومجلد باستثناء `guide` و`README.txt`."
     ],
-    "s2": "في لوحة تحكم Cloudflare انتقل إلى `Workers & Pages`.",
+    "s2": "في لوحة تحكم Cloudflare انتقل إلى «Workers & Pages».",
     "s3": [
       "اختر «Create application»، ثم «Get started»، ثم «Drag and drop ",
       "your files»."

@@ -52,8 +52,17 @@ export function rulingOf(body, max = RULING_MAX) {
     rule ? max : Math.min(max, BODY_MAX), true);
 }
 
+/** The entry's own `Rule:` line, whole, or null when it has none or
+ * it runs past `max` characters (a card never shortens a rule). */
+export function ruleLineOf(body, max = 160) {
+  const m = /\bRule:\s*(.*)$/.exec(body);
+  const t = m ? m[1].split(/\s(?:Fact|Unit|Source):/)[0].trim() : "";
+  return t && t.length <= max ? t : null;
+}
+
 /** [{id, title, rule}] in ledger order; `rule` is the ruling (the
- * title when the entry has no body). */
+ * title when the entry has no body); `ruleLine` the whole short
+ * `Rule:` line or null. */
 export function ledgerRows(text) {
   const rows = [];
   let cur = null;
@@ -71,7 +80,7 @@ export function ledgerRows(text) {
     const title = r.title || cut(body.replace(/\bRule:.*$/, "").trim()
       || body, 90);
     return { id: r.id, title, derived: !r.title,
-      rule: body ? rulingOf(body) : title };
+      rule: body ? rulingOf(body) : title, ruleLine: ruleLineOf(body) };
   });
 }
 

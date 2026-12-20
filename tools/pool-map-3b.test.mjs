@@ -15,6 +15,7 @@ import { stepFaults, repoFaults } from "./lib/pool-checks.mjs";
 import { ledgerIds, digestOf } from "./lib/ledger-digest.mjs";
 import { ledgerCuts } from "./lib/pool-ledger-cuts.mjs";
 import { assemble } from "./lib/model-door.mjs";
+import { cardsFor, isActive, loadScope } from "./lib/ledger-scope.mjs";
 
 const map = () => structuredClone(loadMap(REPO));
 const door = () => JSON.parse(fs.readFileSync(path.join(REPO,
@@ -202,9 +203,13 @@ test("7: every ledger id that governs a service is in its prefix", () => {
     const cut = k.prefix.slice(k.prefix.indexOf("### docs/ledger/rules-in"));
     const gone = new Set(cuts.filter((c) => !c.services.includes(s))
       .map((c) => c.item));
+    const cards = new Set(cardsFor(REPO, s).map((c) => c.id));
     for (const id of ids) {
       const there = cut.includes(`\n- ${id}: `);
-      assert.equal(there, !gone.has(`- ${id}:`), `${s} ${id}`);
+      // switched (4vn): the door holds the service's own rule cards
+      const want = isActive(loadScope(REPO)) ? cards.has(id)
+        : !gone.has(`- ${id}:`);
+      assert.equal(there, want, `${s} ${id}`);
     }
   }
 });

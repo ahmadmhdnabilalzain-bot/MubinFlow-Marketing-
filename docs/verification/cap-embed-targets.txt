@@ -1,0 +1,44 @@
+cap-embed-targets: live proof, 2026-12-20
+
+Unit: embed targets and runtime size gate (T39), in
+packages/embed-targets. Run: pnpm --filter
+@payroll/marketing-embed-targets live (tsx live/run.ts). Spend: none
+(no model step; no fal call; no text step, so no stand-in used).
+
+Path: one scene of our own (a sand-and-teal wave, "Dune wave"), built
+through embedTarget for all eight targets with scale 0.5, dpi 1, fps 30,
+lazyLoad off; each loaded in headless Chromium with software WebGL2 at
+520x320. Components (react, next, vue, svelte, framer) are bundled with
+esbuild (svelte through its compiler, framer against a stub of its own
+module) and mounted for real; html, webflow and json are served as pages
+(json fetches its scene file). Each box is screenshotted twice 400 ms
+apart.
+
+Checks printed by the run (lab/cap-map/web-a/cap-embed-targets/run.json):
+  every target: mode=shader (not the fallback), frames drawn 19 to 20
+  within the run, frame count grew, the two screenshots differ (it moves)
+  canvas size follows scale: components 240x135 (480x270 box x 0.5);
+    html, webflow, json 260x160 (520x320 page box x 0.5)
+  size gate, gzip bytes against the 4096 budget: runtime 1561 (ok); html
+    1783, react 1809, next 1816, vue 1915, svelte 1806, framer 2002,
+    webflow 1928, json 1778: all ok
+  size gate on a planted bloat (the runtime plus 8 KiB of random text):
+    10149 gzip bytes, ok=false (the gate fails it)
+
+Browser tests (tests/browser.test.ts, same Chromium) also prove: lazy
+load builds nothing until the box scrolls in, and lazyLoad off builds at
+once; scale 0.5 halves the canvas; dpi caps a 2x screen to 1, 1.5 or 3;
+fps 5 draws at most 7 frames in a second against more than twice that at
+60; reduced motion keeps one still frame; no WebGL2 keeps the CSS
+fallback and warns nothing in production; production off warns on a bad
+shader; it pauses off screen and stops cleanly; Next renders on the
+server (react-dom/server) with no canvas and no error.
+
+Limits, named: Next is a client component bundled with React, not run
+inside a Next build; Framer's module is a stub; Webflow is the snippet in
+a page, not the Webflow Designer. Vue ships as a render-function
+component (.ts), so it needs no SFC compiler.
+
+Outputs (lab/cap-map/web-a/cap-embed-targets/): one folder per target
+with the generated file(s), <target>.png, run.json.
+Rows closed: T39 (cap-embed-targets).

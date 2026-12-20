@@ -1,0 +1,50 @@
+[
+ {
+  "id": "s1-1",
+  "prompt": "Storyboard frame, wide shot, eye-level: Establishing view of SOUQ STALL, day Dubai, photorealistic, cinematic light, 16:9.",
+  "endpoint": "google/nano-banana-3",
+  "usdMillionths": 57225,
+  "bytes": 2388089,
+  "fal": "01a2954f-cc01-73d3-aa9f-b130fe1b151c"
+ },
+ {
+  "id": "s1-2",
+  "prompt": "Storyboard frame, medium shot, eye-level: Mariam arranges a tray of Khalas dates on the counter. Dubai, photorealistic, cinematic light, 16:9.",
+  "endpoint": "google/nano-banana-3",
+  "usdMillionths": 57234,
+  "bytes": 1693608,
+  "fal": "01a2954f-f5ca-7963-94e4-d5634bba94d3"
+ },
+ {
+  "id": "s1-3",
+  "prompt": "Storyboard frame, close-up shot, eye-level: Omar speaks, curious Dubai, photorealistic, cinematic light, 16:9.",
+  "endpoint": "google/nano-banana-3",
+  "usdMillionths": 57220,
+  "bytes": 1577443,
+  "fal": "01a29550-32a1-7722-919a-473dc1980f1f"
+ },
+ {
+  "id": "s1-4",
+  "prompt": "Storyboard frame, over-shoulder shot, eye-level: Mariam speaks, smiling Dubai, photorealistic, cinematic light, 16:9.",
+  "endpoint": "google/nano-banana-3",
+  "usdMillionths": 57223,
+  "bytes": 1600024,
+  "fal": "01a29550-5baf-7481-a1f8-437f7726a3e1"
+ },
+ {
+  "id": "s2-1",
+  "prompt": "Storyboard frame, wide shot, eye-level: Establishing view of MARINA PROMENADE, outdoors, dusk Dubai, photorealistic, cinematic light, 16:9.",
+  "endpoint": "google/nano-banana-3",
+  "usdMillionths": 57232,
+  "bytes": 2303916,
+  "fal": "01a29550-9ab2-7263-942b-85e6ff99c942"
+ },
+ {
+  "id": "s2-2",
+  "prompt": "Storyboard frame, medium shot, eye-level: Omar walks along the water holding a small box of dates. Dubai, photorealistic, cinematic light, 16:9.",
+  "endpoint": "google/nano-banana-3",
+  "usdMillionths": 57234,
+  "bytes": 1792120,
+  "fal": "01a29550-c4af-7721-9cee-bc2b592286e2"
+ }
+]

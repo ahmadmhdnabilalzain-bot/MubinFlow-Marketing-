@@ -1,0 +1,57 @@
+cm-b-explode: exploded product view on scroll, with labels and an
+outline layer (closes I07)
+Run: 20 December 2026, headless Chromium (software GL), real three.js,
+the real mountExplode on a tall page. The test model is made in code
+(scripts/make-explode-glb.ts): a four-part incense burner (base, bowl,
+grate, lid) plus one node that is not a part, each part labelled in
+English and Arabic in its extras. No model step, no fal call: spend
+USD 0.00 (no spend lines to file).
+
+Code: packages/site-runtime/src/web-b/explode/{index,parts,outline}.ts,
+scripts/make-explode-glb.ts, one export line in src/index.ts.
+Tests: tests/web-b-explode.test.ts (18, node), tests/web-b-explode.
+browser.test.ts (6, Chromium; page script tests/web-b-explode-entry.ts).
+Outputs: lab/cap-map/web-b/cm-b-explode/ (numbers.json, stop-0, 25, 50,
+75, 100 pictures, outline-off and outline-on, stop-100-rtl).
+
+Before: both test files fail on the base (module ../src/web-b/explode
+not found, 0 tests ran). After: 18 of 18 and 6 of 6 pass; whole package
+34 files, 385 tests pass (one run of consent.browser timed out under
+load and passes alone, on the base too); tsc --noEmit passes (both
+configs); check-lines and pool ingest-check pass.
+
+1. Parts found by node name prefix (default part_, any case, own prefix
+   allowed, empty prefix refused); a part inside a part is one part;
+   label from extras, else made from the name.
+2. Each part moves along its own axis: extras axis wins, else the
+   straight axis from the model centre to the part. At scroll 0 every
+   part rests; at 1 each has travelled one model radius (times spread
+   and its own reach) and nothing moved off its axis. Order: parts
+   leave one after another, all arrive together. Holds on a turned,
+   scaled model inside a scaled parent. Dispose puts parts back.
+3. Outline layer: one inverted hull per mesh, off by default, toggles
+   on and off, follows its part, removed on dispose.
+4. A model with no named parts is refused: "no parts named part_*:
+   name each part in the model before it can open"; in the page the
+   block falls back to its poster with that reason. No WebGL, data
+   saver and low memory keep the poster. Reduced motion rests closed
+   whatever the scroll, labels stay up.
+5. Labels mirror in right-to-left: one column at the inline-end edge
+   (x = width - 16 in English, x = 16 in Arabic, text aligned the
+   other way), same heights, same part points; close labels are pushed
+   24 px apart and kept inside the view. In the page the Arabic boxes
+   carry dir=rtl lang=ar and sit left of 100 px; English ones sit right
+   of 700 px.
+6. Live scroll at 800 x 600, stops 0, 25, 50, 75, 100 per cent. Vertical
+   ink span in px: 187, 221, 328, 436, 480 (it only grows). Pixels
+   differing between every pair of the five frames: 12007 to 42725.
+   Back to the first stop reproduces its frame (0 differing). Nothing
+   has moved on load (progress 0.000). Labels are invisible shut and
+   fully opaque open, four boxes. Outline on against off at the 50 per
+   cent stop: 1662 pixels differ; off again reproduces the first (0).
+
+Rows closed: I07 (named for the lead to close; no row file edited).
+Left open: the outline is a back-face hull, so it is thin on a flat
+face seen straight on; the made model is boxes, not a product from a
+tool; the cage and part-by-part highlight on hover are not built. No
+picture is judged.

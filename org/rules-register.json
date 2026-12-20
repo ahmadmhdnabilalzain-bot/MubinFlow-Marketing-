@@ -26975,7 +26975,8 @@
     "green; no spend"
    ],
    "applies": [
-    "process"
+    "arabic",
+    "flow"
    ],
    "check": "review",
    "reasonKey": "open",

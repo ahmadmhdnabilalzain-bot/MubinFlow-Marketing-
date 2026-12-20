@@ -1,0 +1,85 @@
+{
+  "text": {
+    "EN": "Dubai Marina Residences 2026",
+    "AR": "مرحبا بكم في دبي ٢٠٢٦",
+    "EN2": "Viewings open in Abu Dhabi 2027"
+  },
+  "atlasGlyphs": 165,
+  "atlasPixels": [
+    512,
+    512
+  ],
+  "atlasPngBytes": 170748,
+  "forms": {
+    "en": "full",
+    "ar": "full"
+  },
+  "english": {
+    "msdfInk": {
+      "x0": 26,
+      "y0": 47,
+      "x1": 938,
+      "y1": 96
+    },
+    "domInk": {
+      "x0": 26,
+      "y0": 46,
+      "x1": 938,
+      "y1": 95
+    },
+    "shift": {
+      "dx": 0,
+      "dy": 1
+    },
+    "inkWidth": [
+      913,
+      913
+    ],
+    "inkHeight": [
+      50,
+      50
+    ],
+    "meanAbsDiff": 0.633,
+    "pixelsOver64": 95,
+    "pixelsOver64Pct": 0.063,
+    "inkIoU": 0.9758
+  },
+  "arabic": {
+    "msdfInk": {
+      "x0": 382,
+      "y0": 50,
+      "x1": 975,
+      "y1": 122
+    },
+    "domInk": {
+      "x0": 382,
+      "y0": 49,
+      "x1": 975,
+      "y1": 121
+    },
+    "shift": {
+      "dx": 0,
+      "dy": 1
+    },
+    "inkWidth": [
+      594,
+      594
+    ],
+    "inkHeight": [
+      73,
+      73
+    ],
+    "meanAbsDiff": 0.318,
+    "pixelsOver64": 56,
+    "pixelsOver64Pct": 0.037,
+    "inkIoU": 0.971
+  },
+  "textChange": {
+    "texBefore": 2,
+    "texAfter": 2,
+    "bufBefore": 1,
+    "bufAfter": 2,
+    "glyphs": 26,
+    "missing": []
+  }
+}

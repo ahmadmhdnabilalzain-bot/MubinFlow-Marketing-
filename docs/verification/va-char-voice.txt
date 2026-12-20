@@ -1,0 +1,48 @@
+va-char-voice: a voice bound to a character (map: video-a, T13)
+
+Date: 2026-12-20
+
+BUILT
+  packages/media-gen/src/continuity.ts: a character may hold one
+    voice (id, language en or ar, note on dialect); products and
+    places may not.
+  packages/media-gen/src/storyboard-voice.ts: planVoices reads each
+    speaking shot's voice, makes one request sheet per line, refuses
+    all or none before spend.
+
+TESTS (packages/media-gen)
+  Before the change: 8 of 18 new tests fail (new module and voice field
+    absent). After: 18 of 18 pass. Whole package: 524 passed, 1 skipped.
+  tsc --noEmit (both configs), check-lines and pool ingest-check pass.
+
+FREE PROOF (run today, through the real storyboard)
+  lab/cap-map/video-a/va-char-voice/plan-voices.mts, output in
+  plan-voices.out.txt: the stall script gives two speaking shots, each
+  bound to its character's voice; with Mariam's voice unset the plan
+  is refused naming shot s1-4; with Omar's voice set to Arabic his
+  English line is refused naming s1-3. No request sent, no spend.
+
+LIVE PROOF: NOT RUN. BLOCKED.
+  The brief needs the ElevenLabs key on the host (4kr). This session
+  has none: a text-to-speech call answers 401 "Neither authorization
+  header nor xi-api-key received"; a dummy key answers "Invalid API
+  key". The proxy injects keys for render and fal only. No spend was
+  made. Open: voices made by the real adapter for both speakers and
+  measured with take-check, to be run where the key exists.
+  Gulf dialect is by voice choice and is not claimed.
+
+FAL-PROOF UPDATE 2026-12-20 (fix-proof-paths): voice route built, live run NOT run
+  Built: packages/media-gen/src/fal-speech.ts (planFalSpeech, runFalSpeech,
+    falVoice adapter, voiceProvider). Chosen when no ElevenLabs key is named
+    and a fal key is (prepare.ts). Endpoint fal-ai/elevenlabs/tts/eleven-v3
+    (fal page read 2026-12-20; English and Arabic; USD 0.1 per 1000
+    characters, 100 millionths a character in prices-fal.ts; 5,000
+    characters is ElevenLabs' own limit for eleven_v3). Tests:
+    tests/fal-speech.test.ts (6) pass; package 539 passed, 1 skipped.
+  Live run: NOT RUN. Ready: lab/cap-map/video-a/va-char-voice/live-voice.mts
+    (both speakers, take-check, Scribe on fal). Blocked: the plan call through
+    tools/claude-seat.mjs is refused while the owner's judging hold stands
+    (4oj): "ensureReferences not run (no order named; only the owner lifts
+    the hold)". Only seat work named in org/seat-work.json passes, and no row
+    covers a voice or picture plan. Naming it as another kind of work was
+    not done. No spend made.

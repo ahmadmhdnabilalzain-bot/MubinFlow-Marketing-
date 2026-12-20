@@ -1,0 +1,8 @@
+en: shaped 5 glyphs, 0 joined forms, one path of 2791 characters, width 582.4
+en: 72 frames, 1725464 bytes, 14.715s
+en: frame 54 and frame 71 are byte for byte the same file
+en: last frame against the plain outline drawn by another path: mean difference 0.1013 of 255, 2256 of 2073600 pixels differ by more than 32
+ar: shaped 5 glyphs, 2 joined forms, one path of 2621 characters, width 326.8
+ar: 72 frames, 1736788 bytes, 15.378s
+ar: frame 54 and frame 71 are byte for byte the same file
+ar: last frame against the plain outline drawn by another path: mean difference 0.1095 of 255, 2571 of 2073600 pixels differ by more than 32

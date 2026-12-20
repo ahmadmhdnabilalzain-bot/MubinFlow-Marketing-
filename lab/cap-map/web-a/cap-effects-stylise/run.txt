@@ -1,0 +1,8 @@
+source: reused source.png
+source: 640x801
+guilloche: 640x801, 226 ms, from source 0.4478, {"rings":46,"segments":1103}
+recursive-grid: 640x801, 96 ms, from source 0.1028, {"cells":3679}
+mondrian: 640x801, 37 ms, from source 0.4805, {"blocks":26}
+tracking: 640x801, 116 ms, from source 0.0922, {"blobs":7,"marks":21}
+pixel-stretch: 640x801, 52 ms, from source 0.1396, {"streaks":368}
+RESULT: five stills, each different from the source and from each other (mean abs diff >= 0.02)

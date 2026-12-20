@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "fps": 24,
+  "frames": 97,
+  "faceFrames": 97,
+  "faceShare": 1,
+  "audio": {
+    "present": true,
+    "peakDb": -5.320019114017056
+  },
+  "mouthSpread": 0.20202772448543296,
+  "correlationAtZero": -0.17314190728807838,
+  "bestOffsetMs": 506.7223200069706,
+  "bestCorrelation": 0.048601965900486495,
+  "curve": [
+    {
+      "offsetMs": -583.3333333333334,
+      "correlation": -0.3110149172442374
+    },
+    {
+      "offsetMs": -541.6666666666666,
+      "correlation": -0.2860929952329297
+    },
+    {
+      "offsetMs": -500,
+      "correlation": -0.2393310331712172
+    },
+    {
+      "offsetMs": -458.3333333333333,
+      "correlation": -0.21766446739644515
+    },
+    {
+      "offsetMs": -416.6666666666667,
+      "correlation": -0.24956956703220506
+    },
+    {
+      "offsetMs": -375,
+      "correlation": -0.26681862754470614
+    },
+    {
+      "offsetMs": -333.3333333333333,
+      "correlation": -0.24932443071858612
+    },
+    {
+      "offsetMs": -291.6666666666667,
+      "correlation": -0.19196344247330738
+    },
+    {
+      "offsetMs": -250,
+      "correlation": -0.07580434361772208
+    },
+    {
+      "offsetMs": -208.33333333333334,
+      "correlation": 0.007112133572537078
+    },
+    {
+      "offsetMs": -166.66666666666666,
+      "correlation": -0.10574366618936128
+    },
+    {
+      "offsetMs": -125,
+      "correlation": -0.2843147520723892
+    },
+    {
+      "offsetMs": -83.33333333333333,
+      "correlation": -0.3780463505228634
+    },
+    {
+      "offsetMs": -41.666666666666664,
+      "correlation": -0.30699975951259484
+    },
+    {
+      "offsetMs": 0,
+      "correlation": -0.17314190728807838
+    },
+    {
+      "offsetMs": 41.666666666666664,
+      "correlation": -0.09247481278243
+    },
+    {
+      "offsetMs": 83.33333333333333,
+      "correlation": -0.13580353248152294
+    },
+    {
+      "offsetMs": 125,
+      "correlation": -0.26743747799889594
+    },
+    {
+      "offsetMs": 166.66666666666666,
+      "correlation": -0.3254047847287568
+    },
+    {
+      "offsetMs": 208.33333333333334,
+      "correlation": -0.2287703641801438
+    },
+    {
+      "offsetMs": 250,
+      "correlation": -0.089523520217355
+    },
+    {
+      "offsetMs": 291.6666666666667,
+      "correlation": -0.04146955290823025
+    },
+    {
+      "offsetMs": 333.3333333333333,
+      "correlation": -0.06768553799638262
+    },
+    {
+      "offsetMs": 375,
+      "correlation": -0.09869604638816837
+    },
+    {
+      "offsetMs": 416.6666666666667,
+      "correlation": -0.07473526797845383
+    },
+    {
+      "offsetMs": 458.3333333333333,
+      "correlation": 0.009529023025870326
+    },
+    {
+      "offsetMs": 500,
+      "correlation": 0.048601965900486495
+    },
+    {
+      "offsetMs": 541.6666666666666,
+      "correlation": 0.028593047556406403
+    },
+    {
+      "offsetMs": 583.3333333333334,
+      "correlation": -0.036036331633181456
+    }
+  ],
+  "file": "lab/cap-map/video-a/shot1-speaks.mp4",
+  "verdict": "fail",
+  "reason": "mouth does not follow: best offset 507 ms, correlation 0.05"
+}

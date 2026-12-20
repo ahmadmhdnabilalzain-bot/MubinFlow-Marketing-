@@ -1,0 +1,80 @@
+{
+ "stamp": "2026-12-20T22:04:27.310Z",
+ "mode": "webgl2",
+ "size": [
+  800,
+  450
+ ],
+ "depth": {
+  "flippedToNearBright": false,
+  "correlation": 705.2693333773108
+ },
+ "fal": {
+  "endpoint": "google/nano-banana-3/dense-perception",
+  "task": "metric_depth",
+  "usdMillionths": 57170,
+  "id": "01a2957b-15f3-7330-b253-2677007628e9"
+ },
+ "litPairDiffs": [
+  {
+   "pair": "left/top",
+   "diff": 0.05379648148148148
+  },
+  {
+   "pair": "left/right",
+   "diff": 0.07815966775599129
+  },
+  {
+   "pair": "left/window",
+   "diff": 0.05378398692810458
+  },
+  {
+   "pair": "top/right",
+   "diff": 0.059920234204793026
+  },
+  {
+   "pair": "top/window",
+   "diff": 0.056859885620915034
+  },
+  {
+   "pair": "right/window",
+   "diff": 0.07450194444444445
+  }
+ ],
+ "parallaxEndsDiff": 0.05374699891067538,
+ "shaderVsCpuMeanDiff": 0.0007662290608624711,
+ "files": [
+  {
+   "f": "lit-left.png",
+   "sha256": "502c1b7d606440228d2e788a11a174150b27c24bb1ea964c6be40a25552f9970"
+  },
+  {
+   "f": "lit-top.png",
+   "sha256": "8917ffea302b4762b0efb436c2196e58c27bde337dc439da0b0ddedb51e937a9"
+  },
+  {
+   "f": "lit-right.png",
+   "sha256": "9102d1b89b9e4a0f87b28bde7fbe13176971d504c601f9b69fd824e76ac2435f"
+  },
+  {
+   "f": "lit-window.png",
+   "sha256": "e974338ca5a36bb8a560a3f0a7822169b80b9026d3e09a025491722a1b9837f1"
+  },
+  {
+   "f": "parallax-left-light.mp4",
+   "sha256": "505b9b68a4d6b81fc509f503c510734cb62589ab5111ed92e728d87cdee61414"
+  },
+  {
+   "f": "fal-depth.png",
+   "sha256": "2b6ef8e1918a1240235c53f86ca592fd892145a8b2109964c30c7e91b41d4b7f"
+  },
+  {
+   "f": "depth-used.png",
+   "sha256": "70feb2a296e92b2396d1491bab3cec3483d85fed5d46931724b986591ae5344a"
+  },
+  {
+   "f": "depth-stand-in.png",
+   "sha256": "6a151a51a700b8ed1557aaf8ec0ebf28df9b87a8141f12b078de65b011358622"
+  }
+ ]
+}

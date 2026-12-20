@@ -1,0 +1,34 @@
+cap-particle-form: live proof (T31)
+run 2026-12-20T22:00:35.565Z
+Tool: packages/particle-form (formFromWord, mountParticleForm), headless Chromium 800x320, a real mouse.
+Spend: USD 0 (no model, picture or voice call).
+Frames and run.json: lab/cap-map/web-a/cap-particle-form/
+
+## arabic: الإمارات (hamza below the alef)
+particles 3600, built in 74 ms; font noto-kufi-arabic-bold, 10 glyphs shaped as one run, 4 in a joined form
+outline box   x 19.2..780.8, y 46.2..273.8
+lit on canvas x 17.0..782.0, y 44.0..275.0  (dot radius 1.5 px + edge)
+frame                          mean px from home  loop  sha256
+arabic-1-start-scattered            292.1         true  c94af33e85d7
+arabic-2-assembling                 199.2         true  1df9992d6cfc
+arabic-3-formed                       0.0        false  24a2d4d9f2bc
+arabic-4-pointer-scatter              4.6         true  78c3d50019d8
+arabic-5-returning                    2.2         true  cfd6b3a6d9c3
+arabic-6-returned                     0.0        false  24a2d4d9f2bc
+returned frame byte-identical to formed frame: true
+reduced motion: still true, loop false, mean 0 px from home, frame equals the formed frame: true, unchanged after the pointer moved over it: true
+
+## english: Jewellery (J and y descend)
+particles 3600, built in 106 ms; font noto-sans-bold, 9 glyphs shaped as one run, 0 in a joined form
+outline box   x 19.2..780.8, y 78.0..242.0
+lit on canvas x 17.0..782.0, y 76.0..243.0  (dot radius 1.5 px + edge)
+frame                          mean px from home  loop  sha256
+english-1-start-scattered           280.9         true  c94af33e85d7
+english-2-assembling                191.5         true  85976a0a0b2b
+english-3-formed                      0.0        false  ab31e58a4148
+english-4-pointer-scatter             6.3         true  31bbc5ee5dae
+english-5-returning                   2.9         true  44147ceba602
+english-6-returned                    0.0        false  ab31e58a4148
+returned frame byte-identical to formed frame: true
+reduced motion: still true, loop false, mean 0 px from home, frame equals the formed frame: true, unchanged after the pointer moved over it: true
+

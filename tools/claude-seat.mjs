@@ -162,9 +162,15 @@ export function fileDraft(a, text, record, env = process.env) {
  * itself, for this job only; every other job stays held. */
 export const ARABIC_GATE_JOB = "INT-arabic-gate";
 
+/** Whether a call is the gate's own: its job, a gate step, and no
+ * `--work` drafting. The job is a flag, so the step and the kind of
+ * call are held to the scope too: any other call of that job stays held. */
+export const inGateScope = (a) => a.job === ARABIC_GATE_JOB
+  && !a.work && /^gate-/.test(a.step ?? "");
+
 export async function main(argv, d = {}) {
   const a = parse(argv);
-  return a.job === ARABIC_GATE_JOB
+  return inGateScope(a)
     ? withScope("arabic-gate", () => seat(a, d)) : seat(a, d);
 }
 

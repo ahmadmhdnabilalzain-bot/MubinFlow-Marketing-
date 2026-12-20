@@ -1,0 +1,18 @@
+cap-fx-blur-lens live proof (LEDGER 4vy)
+Real stack and real effects, headless Chromium, software WebGL2 (SwiftShader, no GPU). No model call, no fal call, no spend. Nothing judged (4tr).
+One scene, 390 x 844 (a phone), a dusk street drawn in the page.
+Each effect alone, then eight in a chain (the stack allows eight a layer).
+
+source               source.png
+gaussian-blur         gaussian-blur.png        mode webgl, 5 stack passes, 66 reads a pixel, differs 11.18 of 255, spread 31.5, 196 levels, 85 ms a frame: pass
+fast-blur             fast-blur.png            mode webgl, 8 stack passes, 20 reads a pixel, differs 11.59 of 255, spread 31.4, 197 levels, 44 ms a frame: pass
+bokeh-blur            bokeh-blur.png           mode webgl, 4 stack passes, 96 reads a pixel, differs 15.04 of 255, spread 31.6, 197 levels, 216 ms a frame: pass
+progressive-blur      progressive-blur.png     mode webgl, 5 stack passes, 50 reads a pixel, differs 2.60 of 255, spread 41.5, 228 levels, 60 ms a frame: pass
+radial-blur           radial-blur.png          mode webgl, 4 stack passes, 64 reads a pixel, differs 13.17 of 255, spread 30.6, 196 levels, 90 ms a frame: pass
+zoom-blur             zoom-blur.png            mode webgl, 4 stack passes, 64 reads a pixel, differs 19.46 of 255, spread 32.8, 213 levels, 52 ms a frame: pass
+bloom                 bloom.png                mode webgl, 4 stack passes, 97 reads a pixel, differs 8.23 of 255, spread 42.7, 230 levels, 224 ms a frame: pass
+halation              halation.png             mode webgl, 4 stack passes, 97 reads a pixel, differs 3.58 of 255, spread 43.0, 230 levels, 226 ms a frame: pass
+chromatic-aberration  chromatic-aberration.png mode webgl, 4 stack passes, 9 reads a pixel, differs 6.06 of 255, spread 39.0, 227 levels, 26 ms a frame: pass
+chain of eight        chain.png                mode webgl, 13 stack passes, differs 12.80 of 255, spread 33.0, 203 levels, 821 ms a frame: pass
+
+checks failed: 0

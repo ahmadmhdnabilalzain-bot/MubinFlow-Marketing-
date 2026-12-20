@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { render } from "../build-pool.mjs";
 import { digestOf } from "./ledger-digest.mjs";
+import { loadScope, mapServices, scopeFaults } from "./ledger-scope.mjs";
 import { MAP_FILE, loadMap, sha16, walkKnowledge } from "./pool-map.mjs";
 
 export const INGESTS = "org/pool-ingests.json";
@@ -97,9 +98,22 @@ function leaveOut(root) {
 export function ledgerFaults(root) {
   const l = path.join(root, LEDGER), d = path.join(root, GENERATED[0]);
   if (!fs.existsSync(l) || !fs.existsSync(d)) return [];
-  return digestOf(fs.readFileSync(l, "utf8")) === fs.readFileSync(d, "utf8")
-    ? [] : [`${LEDGER}: changed while ${GENERATED[0]} is stale: `
+  const text = fs.readFileSync(l, "utf8");
+  const stale = digestOf(text) === fs.readFileSync(d, "utf8") ? []
+    : [`${LEDGER}: changed while ${GENERATED[0]} is stale: `
       + "run npm run gen and node tools/build-pool.mjs"];
+  return [...stale, ...scopeGaps(root, text)];
+}
+
+/** A new ledger id enters the pool with a scope (LEDGER 4vn, 4uv): the
+ * ids of the ledger with no entry in org/ledger-scope.json. */
+function scopeGaps(root, text) {
+  const scope = loadScope(root);
+  if (!scope) return [];
+  return scopeFaults(scope, text, mapServices(root))
+    .filter((f) => /: no scope$|not an id/.test(f))
+    .map((f) => `${LEDGER}: ${f.replace(/^org\/ledger-scope\.json /, "")}; `
+      + "add the id to org/ledger-scope.json (lead, all or services)");
 }
 
 /** Faults: files added or changed outside an ingest. The ledger is

@@ -321,7 +321,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: اجعل العناوين المجهولة تُرجع 404؛ الخادم يُخفي كل الأخطاء.
 - `search.title.orphan-page`
   EN: Pages in the sitemap no page links to
-  AR: صفحات في خريطة الموقع لا تربط بها صفحة
+  AR: صفحات في خريطة الموقع لا تشير إليها أي صفحة
 - `search.fix.orphan-page`
   EN: Link to each from a page that fits, or drop it from the sitemap.
   AR: اربط بكل صفحة من صفحة مناسبة، أو احذفها من خريطة الموقع.
@@ -477,7 +477,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: يجب أن تذكر كل نسخة نفسها وكل النسخ الأخرى بعناوين كاملة.
 - `search.title.hreflang-no-return`
   EN: hreflang with no link back
-  AR: hreflang بلا رابط عودة
+  AR: ‏hreflang بلا رابط عودة
 - `search.fix.hreflang-no-return`
   EN: Make each language version link back to the page that links to it.
   AR: اجعل كل نسخة لغوية تربط بالصفحة التي تربط بها.
@@ -495,7 +495,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: أضف x-default يسمّي الصفحة المخصصة لبقية الزوار.
 - `search.title.hreflang-lang-mismatch`
   EN: hreflang says one language, the page another
-  AR: hreflang يذكر لغة والصفحة بلغة أخرى
+  AR: ‏hreflang يذكر لغة والصفحة بلغة أخرى
 - `search.fix.hreflang-lang-mismatch`
   EN: Make the html lang match the hreflang code.
   AR: اجعل lang في html يطابق رمز hreflang.
@@ -592,7 +592,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: أصلح الأخطاء المذكورة.
 - `search.title.phone-overflow`
   EN: The phone page scrolls sideways
-  AR: صفحة الهاتف تتمرر أفقيًا
+  AR: يمكن تمرير صفحة الهاتف أفقيًا
 - `search.fix.phone-overflow`
   EN: Find the element wider than the screen and constrain it.
   AR: ابحث عن العنصر الأعرض من الشاشة وقيّده.
@@ -984,8 +984,8 @@ then add the group to `org/client-arabic/gated.json`.
   EN: More visitors to my shop
   AR: زوار أكثر لمتجري
 - `search.form.goal.ai-answers`
-  EN: Be named in AI answers
-  AR: أن يُذكر نشاطي في إجابات الذكاء الاصطناعي
+  EN: Be named in smart assistant answers
+  AR: أن يُذكر نشاطي في إجابات المساعد الذكي
 - `search.pages.title`
   EN: Pages to write
   AR: صفحات للكتابة
@@ -1043,7 +1043,8 @@ then add the group to `org/client-arabic/gated.json`.
   AR: صفحة أسئلة وأجوبة
 - `search.pages.goal.ai-answers.fix`
   EN: Answer the ten questions customers ask most. Start each answer with a
-  plain sentence that an AI assistant can quote, and name your business in it.
+  plain sentence that a smart assistant can quote, and name your business in
+  it.
   AR: أجب عن الأسئلة العشرة التي يطرحها العملاء أكثر من غيرها. ابدأ كل جواب
   بجملة بسيطة يستطيع المساعد الذكي اقتباسها، واذكر اسم نشاطك فيها.
 - `search.report.gsc.read`
@@ -1054,31 +1055,32 @@ then add the group to `org/client-arabic/gated.json`.
 - `search.report.gsc.empty`
   EN: Google Search Console, {from} to {to}: your site has not shown in any
   search yet.
-  AR: Google Search Console، من {from} إلى {to}: لم يظهر موقعك في أي بحث بعد.
+  AR: ‏Google Search Console، من {from} إلى {to}: لم يظهر موقعك في أي بحث بعد.
 - `search.report.gsc.none`
   EN: Google Search Console is not connected, so there are no clicks,
   impressions or positions to show. Connect it in your account and next
   month's report will include them.
-  AR: Google Search Console غير مربوط بحسابك، لذلك لا توجد نقرات أو ظهور أو
+  AR: ‏Google Search Console غير مربوط بحسابك، لذلك لا توجد نقرات أو ظهور أو
   ترتيب لعرضها. اربطه من حسابك وسيتضمنها تقرير الشهر القادم.
 - `search.report.gsc.failed`
   EN: Google Search Console is connected but could not be read this month, so
   no figures are shown. We will try again next month.
-  AR: Google Search Console مربوط لكن تعذّرت قراءته هذا الشهر، لذلك لا نعرض أي
-  أرقام. سنحاول مرة أخرى الشهر القادم.
+  AR: ‏Google Search Console مربوط لكن تعذّرت قراءته هذا الشهر، لذلك لا نعرض
+  أي أرقام. سنحاول مرة أخرى الشهر القادم.
 - `search.report.ai.line`
-  EN: We put {asked} of your agreed questions to an AI assistant; it named
+  EN: We put {asked} of your agreed questions to a smart assistant; it named
   your business in {named}.
   AR: طرحنا {asked} من أسئلتك المتفق عليها على مساعد ذكي، وذكر نشاطك في
   {named} منها.
 - `search.report.ai.none`
-  EN: No AI answer check was made this month.
-  AR: لم يُجرَ فحص لإجابات الذكاء الاصطناعي هذا الشهر.
+  EN: No smart assistant check was made this month.
+  AR: لم يُجرَ فحص لإجابات المساعد الذكي هذا الشهر.
 - `search.report.ai.failed`
-  EN: The AI answer check could not be made this month, so no result is shown.
-  AR: تعذّر إجراء فحص إجابات الذكاء الاصطناعي هذا الشهر، لذلك لا نعرض نتيجة.
+  EN: The smart assistant check could not be made this month, so no result is
+  shown.
+  AR: تعذّر إجراء فحص إجابات المساعد الذكي هذا الشهر، لذلك لا نعرض نتيجة.
 
-### logo (28 lines, waiting)
+### logo (28 lines, gated)
 
 - `logo.msg.concept`
   EN: Logo concept {n} is ready to look at. Open it to pick it, or tell us
@@ -1095,7 +1097,7 @@ then add the group to `org/client-arabic/gated.json`.
   to change. If we hear nothing, we will treat it as approved at the
   {hours}-hour mark.
   AR: حقيبة شعارك بانتظارك. افتحها لاعتمادها أو أخبرنا بما نغيّره. إن لم نسمع
-  منك شيئاً فسنعدّها معتمدة عند بلوغ {hours} ساعة.
+  منك شيئًا فسنعدّها معتمدة عند بلوغ {hours} ساعة.
 - `logo.msg.reminder-regulated`
   EN: Your logo kit is waiting for you. Open it to approve it or tell us what
   to change. We will not treat silence as approval: your kit waits for your
@@ -1105,8 +1107,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `logo.msg.silence`
   EN: We heard nothing for {hours} hours, so we have treated your logo kit as
   approved and will deliver it now.
-  AR: لم نسمع منك شيئاً طوال {hours} ساعة، فاعتبرنا حقيبة شعارك معتمدة
-  وسنسلّمها الآن.
+  AR: لم نسمع منك شيئًا طوال {hours} ساعة، فعددنا حقيبة شعارك معتمدة وسنسلّمها
+  الآن.
 - `logo.msg.revising`
   EN: We are making the change you asked for. You will get the new version to
   look at.
@@ -1125,11 +1127,11 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Your logo kit is ready to download. It holds your logo, business cards,
   email signature, stamp artwork and guides for your domain registrar and
   host.
-  AR: حقيبة شعارك جاهزة للتنزيل. تضمّ شعارك وبطاقات العمل وتوقيع البريد وملف
-  الختم ودليلين لمسجّل النطاق والاستضافة.
+  AR: حقيبة شعارك جاهزة للتنزيل. تضمّ شعارك وبطاقات العمل وتوقيع البريد
+  الإلكتروني وملف الختم وأدلّةً لمسجّل النطاق ومزوّد الاستضافة.
 - `logo.msg.working`
   EN: We are now working on {what}. Expect it by {by}.
-  AR: نعمل الآن على {what}. توقّع وصوله بحلول {by}.
+  AR: نعمل الآن على {what}. توقّع أن يصلك ذلك بحلول {by}.
 - `logo.msg.needs-you`
   EN: Your turn: please {step}. We carry on within a day of your reply, and
   expect to finish by {by}.
@@ -1137,7 +1139,7 @@ then add the group to `org/client-arabic/gated.json`.
   بحلول {by}.
 - `logo.msg.finished`
   EN: Your logo kit is complete. Thank you for working with us.
-  AR: حقيبة شعارك مكتملة. شكراً لتعاملك معنا.
+  AR: حقيبة شعارك مكتملة. شكرًا لتعاملك معنا.
 - `logo.ask.default`
   EN: take the next step
   AR: اتخاذ الخطوة التالية
@@ -1149,7 +1151,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: قراءة ملخص طلبك وتأكيده
 - `logo.ask.payment`
   EN: pay in full, so the design work can start
-  AR: الدفع كاملاً ليبدأ العمل على التصميم
+  AR: الدفع كاملًا ليبدأ العمل على التصميم
 - `logo.ask.pick`
   EN: choose the logo concept you like best
   AR: اختيار مفهوم الشعار الذي يعجبك أكثر
@@ -1185,7 +1187,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: الفحص الأخير لحقيبتك
 - `logo.auto.delivery`
   EN: the zip with your guides
-  AR: الملف المضغوط وأدلّتك
+  AR: الملف المضغوط الذي يضم أدلتك
 
 ### ads (2 lines, gated)
 
@@ -1206,7 +1208,57 @@ then add the group to `org/client-arabic/gated.json`.
   درهمًا إجمالًا. تتوقف الحملات تلقائيًا عند هذا المبلغ ولا يُصرف شيء فوقه.
   الأرقام أعلاه كما تعلنها المنصات.
 
-### guide-ae (10 lines, waiting)
+### ads-order (9 lines, waiting)
+
+- `ads-order.held`
+  EN: We could not finish a step of your ads set-up and are fixing it. Nothing
+  is spent beyond what you approved.
+  AR: لم نتمكن من إتمام خطوة في إعداد إعلاناتكم ونعمل على إصلاحها. لن يُصرف
+  شيء يتجاوز ما وافقتم عليه.
+- `ads-order.launched`
+  EN: Your campaigns have started within the AED {total} you approved. They
+  pause by themselves at that amount.
+  AR: بدأت حملاتكم ضمن {total} درهمًا التي وافقتم عليها. تتوقف تلقائيًا عند
+  هذا المبلغ.
+- `ads-order.linkAccounts`
+  EN: To start, link your own ad accounts with one tap each: {links}. We never
+  ask for a password.
+  AR: للبدء، اربطوا حساباتكم الإعلانية الخاصة بنقرة واحدة لكل حساب: {links}.
+  لا نطلب كلمة مرور أبدًا.
+- `ads-order.moneyAsk`
+  EN: Your campaigns are built and paused. To start them, sign in and approve
+  AED {total} in all, up to AED {daily} a day at most per platform. It is your
+  own budget, paid to the platforms. Nothing is spent until you approve.
+  AR: حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا ووافقوا على {total} درهمًا إجمالًا،
+  وبحد أقصى {daily} درهمًا يوميًا لكل منصة. هذه ميزانيتكم الخاصة وتُدفع
+  للمنصات. لن يُصرف شيء قبل موافقتكم.
+- `ads-order.needForm`
+  EN: Your payment is received, but your ads form is not filled in yet. Please
+  fill it in, so we can start your ads service.
+  AR: وصلنا دفعكم، لكن نموذج إعلاناتكم لم يُملأ بعد. يرجى ملؤه حتى نتمكن من
+  بدء خدمة إعلاناتكم.
+- `ads-order.notYours`
+  EN: The {platform} ad account you linked is not one of your own, so we have
+  not used it and nothing is started or spent. Please link an ad account that
+  belongs to you.
+  AR: حساب إعلانات {platform} الذي ربطتموه ليس حسابًا خاصًا بكم، لذلك لم
+  نستخدمه ولم يبدأ أو يُصرف شيء. يرجى ربط حساب إعلانات يخصكم.
+- `ads-order.paidAndStarting`
+  EN: Your payment is received. We are setting up your ads service now and
+  will ask you to link your own ad accounts.
+  AR: وصلنا دفعكم. نجهّز الآن خدمة إعلاناتكم وسنطلب منكم ربط حساباتكم
+  الإعلانية الخاصة.
+- `ads-order.payFirst`
+  EN: Your ads service starts once the payment is made. Nothing is started or
+  spent before then.
+  AR: تبدأ خدمة الإعلانات بعد إتمام الدفع. لن يبدأ شيء ولن يُصرف شيء قبل ذلك.
+- `ads-order.silenceReminder`
+  EN: Your ads wait for you. If we hear nothing by {by} the wording goes ahead
+  as shown. The money is never approved this way: you approve it yourself.
+  AR: إعلاناتكم بانتظاركم. إن لم نسمع منكم قبل {by} نعتمد الصياغة كما عُرضت.
+  أما المبلغ فلا يُعتمد بهذه الطريقة أبدًا: أنتم من توافقون عليه.
+
+### guide-ae (10 lines, gated)
 
 - `guide-ae.title`
   EN: .ae domain names: point your domain name to your website
@@ -1227,8 +1279,8 @@ then add the group to `org/client-arabic/gated.json`.
   AR: حدّد شركة التسجيل لديك. وإن لم تكن لديك شركة بعد، فتنشر الهيئة العامة
   لتنظيم قطاع الاتصالات والحكومة الرقمية (TDRA) قائمة بالشركات المعتمدة في
   صفحات `aeDA`. وتُظهر القائمة الإماراتية التي قرأناها (آخر تحديث 20/08/2025)
-  du، Etisalat، BUZINESSWARE، Gate Hills، Host Arabia، AEserver، وفيها تبويبات
-  أخرى لحماة العلامات التجارية والشركات الدولية. والقائمة ليست توصية.
+  du، وEtisalat، وBUZINESSWARE، وGate Hills، وHost Arabia، وAEserver، وفيها
+  تبويبات أخرى لحماة العلامات التجارية والشركات الدولية. والقائمة ليست توصية.
 - `guide-ae.s2`
   EN: Sign in to your registrar's client area and open the list of your domain
   names.
@@ -1240,7 +1292,7 @@ then add the group to `org/client-arabic/gated.json`.
   Management`, your host's `Zone Editor` in cPanel, or another provider such
   as Cloudflare.
   AR: افتح اسم نطاقك `.ae` وابحث عن موضع تعديل سجلات DNS الخاصة به. ويتوقف ذلك
-  على الجهة التي تشير إليها خوادم الأسماء: أداة `DNS Management` لدى شركة
+  على الجهة التي تشير إليها خوادم الأسماء: أداة «DNS Management» لدى شركة
   التسجيل، أو «Zone Editor» في cPanel لدى جهة الاستضافة، أو مزوّد آخر مثل
   Cloudflare.
 - `guide-ae.s4`
@@ -1263,13 +1315,13 @@ then add the group to `org/client-arabic/gated.json`.
   or email offline. If you are not sure, ask your registrar's support to add
   the records for you.
   AR: قد يؤدي تعديل سجل `A` أو `MX` الخاطئ أو حذفه إلى توقف موقعك أو بريدك
-  الإلكتروني. وإن لم تكن متأكدًا فاطلب من دعم شركة التسجيل أن تضيف السجلات
+  الإلكتروني. وإن لم تكن متأكدًا فاطلب من دعم شركة التسجيل أن يضيف السجلات
   نيابةً عنك.
 - `guide-ae.n2`
   EN: Each registrar has its own screens. If yours is not shown here, look for
   `DNS`, `DNS Management` or `Zone Editor` in the settings of the domain name.
   AR: لكل شركة تسجيل شاشاتها الخاصة. فإن لم تكن شركتك مذكورة هنا فابحث عن
-  `DNS` أو `DNS Management` أو «Zone Editor» في إعدادات اسم النطاق.
+  «DNS» أو «DNS Management» أو «Zone Editor» في إعدادات اسم النطاق.
 
 ### guide-check (11 lines, gated)
 
@@ -1324,7 +1376,7 @@ then add the group to `org/client-arabic/gated.json`.
   change.
   AR: لا تقلق إن لم يعمل الموقع فورًا؛ فالانتظار أمر طبيعي بعد تغيير DNS.
 
-### guide-cloudflare-pages (12 lines, waiting)
+### guide-cloudflare-pages (12 lines, gated)
 
 - `guide-cloudflare-pages.title`
   EN: Cloudflare Pages: publish your website and add your domain
@@ -1342,7 +1394,7 @@ then add the group to `org/client-arabic/gated.json`.
   باستثناء `guide` و`README.txt`.
 - `guide-cloudflare-pages.s2`
   EN: In the Cloudflare dashboard go to `Workers & Pages`.
-  AR: في لوحة تحكم Cloudflare انتقل إلى `Workers & Pages`.
+  AR: في لوحة تحكم Cloudflare انتقل إلى «Workers & Pages».
 - `guide-cloudflare-pages.s3`
   EN: Select `Create application`, then `Get started`, then `Drag and drop
   your files`.
@@ -1381,7 +1433,7 @@ then add the group to `org/client-arabic/gated.json`.
   new folder.
   AR: لنشر تحديث اختر «Create a new deployment» ثم اسحب المجلد الجديد وأفلته.
 
-### guide-cloudflare (9 lines, waiting)
+### guide-cloudflare (9 lines, gated)
 
 - `guide-cloudflare.title`
   EN: Cloudflare Registrar: point your domain name to your website
@@ -1396,24 +1448,25 @@ then add the group to `org/client-arabic/gated.json`.
   AR: سجّل الدخول إلى لوحة تحكم Cloudflare واختر اسم نطاقك.
 - `guide-cloudflare.s2`
   EN: Open the `DNS Records` page and select `Add record`.
-  AR: افتح الصفحة `DNS Records` ثم اختر «Add record».
+  AR: افتح الصفحة «DNS Records» ثم اختر «Add record».
 - `guide-cloudflare.s3`
   EN: Choose `A` as the `Type`, enter `@` as the name (your main name) and the
   address from your host as the content.
-  AR: اختر `A` نوعًا، وأدخل `@` اسمًا (وهو الاسم الرئيس)، وأدخل العنوان الذي
-  زوّدتك به جهة الاستضافة في خانة المحتوى.
+  AR: في خانة «Type» اختر `A`، وفي خانة «Name» أدخل `@` (وهو الاسم الرئيس)،
+  وأدخل العنوان الذي زوّدتك به جهة الاستضافة في خانة «Content».
 - `guide-cloudflare.s4`
   EN: Select `Save`. Add a second record: type `CNAME`, name `www`, target the
   name your host gave you.
-  AR: اختر «Save». ثم أضف سجلًا ثانيًا: النوع `CNAME` والاسم `www` والوجهة هي
-  الاسم الذي زوّدتك به جهة الاستضافة.
+  AR: اختر «Save». ثم أضف سجلًا ثانيًا: في خانة «Type» اختر `CNAME`، وفي خانة
+  «Name» أدخل `www`، وفي خانة «Target» أدخل الاسم الذي زوّدتك به جهة
+  الاستضافة.
 - `guide-cloudflare.s5`
   EN: Look at `Proxy status`. It decides whether visitors' traffic goes
   through Cloudflare. If your host's instructions ask for the record to point
   straight to it, choose `DNS only`. Then select `Save`.
   AR: انظر إلى «Proxy status»؛ فهو يحدد ما إذا كانت حركة الزوّار تمر عبر
   Cloudflare. وإذا طلبت تعليمات جهة الاستضافة أن يشير السجل إليها مباشرة فاختر
-  `DNS only`. ثم اختر «Save».
+  «DNS only». ثم اختر «Save».
 - `guide-cloudflare.n1`
   EN: To change a record later, select `Edit` on it, make the change and
   select `Save`.
@@ -1434,8 +1487,8 @@ then add the group to `org/client-arabic/gated.json`.
   cPanel and your user name and password. You can upload with File Manager or
   with FTP.
   AR: تستخدم كثير من خطط الاستضافة المشتركة لوحة cPanel. وتزوّدك جهة الاستضافة
-  بعنوان cPanel واسم المستخدم وكلمة المرور. ويمكنك الرفع بأداة File Manager أو
-  ببروتوكول FTP.
+  بعنوان cPanel واسم المستخدم وكلمة المرور. ويمكنك الرفع بأداة «File Manager»
+  أو ببروتوكول FTP.
 - `guide-cpanel.s1`
   EN: Make a zip file of your website files and folders only. Leave out the
   `guide` folder and `README.txt`.
@@ -1460,30 +1513,31 @@ then add the group to `org/client-arabic/gated.json`.
 - `guide-cpanel.s6`
   EN: To use FTP instead, open `FTP Accounts` in cPanel, type a user name,
   choose the domain name, set a password and select `Create FTP Account`.
-  AR: للرفع عبر FTP بدلًا من ذلك افتح `FTP Accounts` في cPanel، واكتب اسم
+  AR: للرفع عبر FTP بدلًا من ذلك افتح «FTP Accounts» في cPanel، واكتب اسم
   مستخدم، واختر اسم النطاق، وعيّن كلمة مرور، ثم اختر «Create FTP Account».
 - `guide-cpanel.s7`
   EN: In an FTP program such as FileZilla, connect with that user name and
   password and the host name your host gives you, and upload your files into
   the document root.
-  AR: في برنامج FTP مثل FileZilla اتصل باسم المستخدم وكلمة المرور تلك واسم
-  المضيف الذي تزوّدك به جهة الاستضافة، وارفع ملفاتك إلى المجلد الجذري.
+  AR: في برنامج FTP مثل FileZilla اتصل باسم المستخدم وكلمة المرور اللذين
+  أنشأتهما، واسم المضيف الذي تزوّدك به جهة الاستضافة، وارفع ملفاتك إلى المجلد
+  الجذري.
 - `guide-cpanel.s8`
   EN: Open your domain name in a browser and check the pages.
   AR: افتح اسم نطاقك في المتصفح وتحقق من الصفحات.
 - `guide-cpanel.n1`
   EN: File Manager cannot upload a folder, only files, so upload the zip file
   and extract it.
-  AR: لا تستطيع File Manager رفع مجلد، بل ملفات فقط؛ لذلك ارفع ملف الضغط ثم
-  استخرجه.
+  AR: لا تستطيع أداة «File Manager» رفع مجلد، بل ملفات فقط؛ لذلك ارفع ملف
+  الضغط ثم استخرجه.
 - `guide-cpanel.n2`
   EN: If your host has not turned FTP on for your account, use File Manager.
-  AR: إذا لم تفعّل جهة الاستضافة FTP لحسابك فاستخدم File Manager.
+  AR: إذا لم تفعّل جهة الاستضافة FTP لحسابك فاستخدم «File Manager».
 - `guide-cpanel.n3`
   EN: If your name servers point to your host, DNS records are edited in `Zone
   Editor` in cPanel. Otherwise edit them at your registrar.
-  AR: إذا كانت خوادم أسمائك تشير إلى جهة الاستضافة فتُعدَّل سجلات DNS في «Zone
-  Editor» داخل cPanel، وإلا فعدّلها لدى شركة التسجيل.
+  AR: إذا كانت خوادم أسماء نطاقك تشير إلى جهة الاستضافة فتُعدَّل سجلات DNS في
+  «Zone Editor» داخل cPanel، وإلا فعدّلها لدى شركة التسجيل.
 
 ### guide-dns (12 lines, gated)
 
@@ -1551,7 +1605,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: أبقِ مدة الصلاحية (`TTL`) على قيمتها الافتراضية ما لم تطلب جهة الاستضافة
   غير ذلك.
 
-### guide-github-pages (11 lines, waiting)
+### guide-github-pages (11 lines, gated)
 
 - `guide-github-pages.title`
   EN: GitHub Pages: publish your website and add your domain
@@ -1608,7 +1662,7 @@ then add the group to `org/client-arabic/gated.json`.
   else publishing a site under your name.
   AR: إضافة اسم النطاق إلى GitHub قبل سجلات DNS تمنع غيرك من نشر موقع باسمك.
 
-### guide-godaddy (11 lines, waiting)
+### guide-godaddy (11 lines, gated)
 
 - `guide-godaddy.title`
   EN: GoDaddy: point your domain name to your website
@@ -1625,7 +1679,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: سجّل الدخول إلى «Domain Portfolio» في حسابك لدى GoDaddy.
 - `guide-godaddy.s2`
   EN: Select your domain name to open `Domain Settings`, then select `DNS`.
-  AR: اختر اسم النطاق لفتح «Domain Settings»، ثم اختر `DNS`.
+  AR: اختر اسم النطاق لفتح «Domain Settings»، ثم اختر «DNS».
 - `guide-godaddy.s3`
   EN: Delete any old `A` or `CNAME` record for the same name, such as a
   temporary page. Two records for one name conflict.
@@ -1634,8 +1688,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `guide-godaddy.s4`
   EN: Select `Add New Record` and choose `A` as the `Type`. Enter `@` as the
   `Name` and the address from your host as the `Value`.
-  AR: اختر «Add New Record» ثم اختر النوع `A`. أدخل `@` في خانة «Name»
-  والعنوان الذي زوّدتك به جهة الاستضافة في خانة «Value».
+  AR: اختر «Add New Record» ثم اختر `A` في خانة «Type». أدخل `@` في خانة
+  «Name» والعنوان الذي زوّدتك به جهة الاستضافة في خانة «Value».
 - `guide-godaddy.s5`
   EN: Select `Add New Record` again and choose `CNAME`. Enter `www` as the
   `Name` and the name your host gave you as the `Value`.
@@ -1651,8 +1705,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `guide-godaddy.n1`
   EN: To make `www` open the same page as your main name, use `@` as the
   `Value` of the `www` record.
-  AR: لكي يفتح `www` الصفحة نفسها التي يفتحها الاسم الرئيس، استخدم `@` قيمةً
-  لسجل `www`.
+  AR: لكي يفتح `www` الصفحة نفسها التي يفتحها الاسم الرئيس، أدخل `@` في خانة
+  «Value» لسجل `www`.
 - `guide-godaddy.n2`
   EN: These steps apply when your domain name uses GoDaddy name servers. If it
   does not, edit the records where the name servers point, as the DNS records
@@ -1661,7 +1715,7 @@ then add the group to `org/client-arabic/gated.json`.
   يكن كذلك فعدّل السجلات في الجهة التي تشير إليها خوادم الأسماء، كما تبيّن
   صفحة سجلات DNS.
 
-### guide-hostinger (13 lines, waiting)
+### guide-hostinger (13 lines, gated)
 
 - `guide-hostinger.title`
   EN: Hostinger: upload your website and point your domain name
@@ -1698,7 +1752,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: To point a domain name registered with Hostinger, open the `Domain
   portfolio` page, select `Manage` next to it and choose `DNS / Nameservers`.
   AR: لتوجيه اسم نطاق مسجَّل لدى Hostinger افتح الصفحة «Domain portfolio»،
-  واختر «Manage» بجانبه، ثم اختر `DNS / Nameservers`.
+  واختر «Manage» بجانبه، ثم اختر «DNS / Nameservers».
 - `guide-hostinger.s7`
   EN: Delete old `A`, `AAAA` or `CNAME` records for `@` and `www`, then add
   the `A` records with the server address Hostinger shows for your plan.
@@ -1712,7 +1766,7 @@ then add the group to `org/client-arabic/gated.json`.
   host name, user name and password under `FTP Accounts` in the `Files`
   section, and upload into `public_html`.
   AR: وللرفع ببرنامج FTP مثل FileZilla بدلًا من ذلك، ستجد اسم مضيف FTP واسم
-  المستخدم وكلمة المرور ضمن `FTP Accounts` في القسم «Files»، ثم ارفع الملفات
+  المستخدم وكلمة المرور ضمن «FTP Accounts» في القسم «Files»، ثم ارفع الملفات
   إلى `public_html`.
 - `guide-hostinger.n2`
   EN: The `Import Website` tool in the dashboard accepts `.zip`, `.tar` and
@@ -1725,7 +1779,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تصف صفحة Hostinger التي قرأناها سجلات `A` لخطة الخادم الافتراضي (VPS).
   أما في خطة أخرى فاستخدم العنوان المعروض في صفحة خطتك.
 
-### guide-https (11 lines, waiting)
+### guide-https (11 lines, gated)
 
 - `guide-https.title`
   EN: HTTPS: the padlock that keeps visitors safe
@@ -1766,7 +1820,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: cPanel hosting: open `SSL/TLS Status` to see which domain names are
   secured, and run `AutoSSL` if your host offers it. If a domain name shows
   `Unsecured`, ask your host to help.
-  AR: استضافة cPanel: افتح `SSL/TLS Status` لترى أسماء النطاقات المؤمَّنة،
+  AR: استضافة cPanel: افتح «SSL/TLS Status» لترى أسماء النطاقات المؤمَّنة،
   وشغّل «AutoSSL» إذا وفّرته جهة الاستضافة. وإذا ظهر اسم نطاق بحالة
   «Unsecured» فاطلب المساعدة من جهة الاستضافة.
 - `guide-https.s7`
@@ -1890,7 +1944,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تصدر Netlify شهادة مجانية لاسم نطاقك من تلقاء نفسها. وتجد التفاصيل في
   صفحة HTTPS.
 
-### guide-porkbun (10 lines, waiting)
+### guide-porkbun (10 lines, gated)
 
 - `guide-porkbun.title`
   EN: Porkbun: point your domain name to your website
@@ -1903,13 +1957,13 @@ then add the group to `org/client-arabic/gated.json`.
 - `guide-porkbun.s1`
   EN: Log in to Porkbun, choose `ACCOUNT` in the top-right corner and select
   `Domain Management`.
-  AR: سجّل الدخول إلى Porkbun، واختر `ACCOUNT` في الزاوية العلوية اليمنى ثم
+  AR: سجّل الدخول إلى Porkbun، واختر «ACCOUNT» في الزاوية العلوية اليمنى ثم
   اختر «Domain Management».
 - `guide-porkbun.s2`
   EN: Find your domain name, open its `Details` drop-down list and click the
   edit icon next to `DNS Records`.
   AR: ابحث عن اسم نطاقك وافتح القائمة المنسدلة «Details» الخاصة به ثم انقر
-  أيقونة التعديل بجانب `DNS Records`.
+  أيقونة التعديل بجانب «DNS Records».
 - `guide-porkbun.s3`
   EN: In the `Current Records` section, delete any `ALIAS`, `CNAME` or `A`
   record that points somewhere else, using the trash can icon.
@@ -1918,9 +1972,9 @@ then add the group to `org/client-arabic/gated.json`.
 - `guide-porkbun.s4`
   EN: At the top, add a record: `Type` is `A - Address record`, leave `Host`
   blank and enter the address from your host as the `Answer`. Click `Add`.
-  AR: في الأعلى أضف سجلًا: النوع `A - Address record`، واترك خانة «Host»
-  فارغة، وأدخل العنوان الذي زوّدتك به جهة الاستضافة في خانة «Answer». ثم انقر
-  «Add».
+  AR: في الأعلى أضف سجلًا: اختر في «Type» القيمة «A - Address record»، واترك
+  خانة «Host» فارغة، وأدخل العنوان الذي زوّدتك به جهة الاستضافة في خانة
+  «Answer». ثم انقر «Add».
 - `guide-porkbun.s5`
   EN: Add a second record: the same type, `www` as the `Host` and the same
   address as the `Answer`. Click `Add`.
@@ -2171,6 +2225,230 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Vercel can only issue the certificate once the DNS records have been
   added and have spread.
   AR: لا تستطيع Vercel إصدار الشهادة إلا بعد إضافة سجلات DNS وانتشارها.
+
+### schedule-order (12 lines, waiting)
+
+- `schedule-order.calendarReady`
+  EN: Your posting calendar is ready: {n} posts, the first on {first}. Each
+  one goes out only after you approve it.
+  AR: جدول النشر جاهز: {n} منشورات، أولها بتاريخ {first}. لا يُنشر أي منها إلا
+  بعد موافقتكم.
+- `schedule-order.campaignAsk`
+  EN: We suggest boosting one post for {days} days at AED {aed} a day, from
+  your own ad account. Nothing is spent until you approve it.
+  AR: نقترح الترويج لمنشور واحد لمدة {days} أيام بمبلغ {aed} درهمًا يوميًا من
+  حسابكم الإعلاني. لن يُصرف شيء قبل موافقتكم.
+- `schedule-order.campaignNear`
+  EN: Your campaign has used AED {spent} of the AED {total} you approved. It
+  stops at the full amount.
+  AR: استهلكت حملتكم {spent} درهمًا من أصل {total} درهمًا وافقتم عليها. ستتوقف
+  عند المبلغ كاملًا.
+- `schedule-order.campaignStopped`
+  EN: Your campaign reached the AED {total} you approved and was paused.
+  AR: بلغت حملتكم {total} درهمًا التي وافقتم عليها وتم إيقافها.
+- `schedule-order.held`
+  EN: The post "{id}" was not sent: {why}. We are fixing it.
+  AR: لم يُرسل المنشور "{id}": {why}. نعمل على إصلاحه.
+- `schedule-order.linkAccounts`
+  EN: To start, link your own accounts with one tap each: {links}. We only ask
+  for the right to post.
+  AR: للبدء، اربطوا حساباتكم الخاصة بنقرة واحدة لكل حساب: {links}. نطلب فقط
+  صلاحية النشر.
+- `schedule-order.paidAndStarting`
+  EN: Your payment is received. We are setting up your posting calendar now
+  and will ask you to link your accounts.
+  AR: وصلنا دفعكم. نجهّز الآن جدول النشر وسنطلب منكم ربط حساباتكم.
+- `schedule-order.paidAndWaiting`
+  EN: Your payment is received. Your scheduling service starts as soon as the
+  connection to your accounts is ready; we will tell you.
+  AR: وصلنا دفعكم. تبدأ خدمة الجدولة فور جاهزية الاتصال بحساباتكم، وسنخبركم.
+- `schedule-order.payFirst`
+  EN: Your scheduling service starts once the payment is made. Nothing is
+  posted before then.
+  AR: تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء قبل ذلك.
+- `schedule-order.posted`
+  EN: The post "{id}" is scheduled for {when} (Gulf time) on your own account.
+  AR: المنشور "{id}" مجدول في {when} (بتوقيت الخليج) على حسابكم.
+- `schedule-order.report`
+  EN: Your report for {from} to {to}: {posts} posts, reach {reach},
+  {engagements} engagements; reach changed by {reachChange} per cent against
+  the period before we started.
+  AR: تقريركم عن الفترة من {from} إلى {to}: {posts} منشورات، الوصول {reach}،
+  {engagements} تفاعلًا؛ تغيّر الوصول بنسبة {reachChange} بالمئة مقارنة
+  بالفترة التي سبقت بدايتنا.
+- `schedule-order.silenceReminder`
+  EN: The post "{id}" waits for you. If we hear nothing by {by} it goes out as
+  approved. Sign in to approve it or ask for a change.
+  AR: المنشور "{id}" بانتظاركم. إن لم نسمع منكم قبل {by} سيُنشر كما هو. ادخلوا
+  للموافقة أو لطلب تعديل.
+
+### social (42 lines, waiting)
+
+- `social.lines.intake`
+  EN: Tell us about your business and what you want to post. Your brief is
+  read back to you before anything is made.
+  AR: أخبرنا عن نشاطك التجاري وما تريد نشره. نعرض عليك ملخص طلبك قبل البدء بأي
+  عمل.
+- `social.lines.payment`
+  EN: Your brief is confirmed. Pay for your content package to start: your
+  first posts are ready minutes after payment.
+  AR: تم تأكيد طلبك. ادفع ثمن باقة المحتوى لنبدأ: تصلك أولى منشوراتك بعد دقائق
+  من الدفع.
+- `social.lines.making`
+  EN: Payment received. We are writing and designing your first {count} posts
+  now, in English and Arabic.
+  AR: وصلنا الدفع. نكتب ونصمم الآن أولى منشوراتك وعددها {count}، بالإنجليزية
+  والعربية.
+- `social.lines.preview`
+  EN: Your post for {day} on {platform} is ready. Sign in to approve it or
+  tell us what to change. Posts with no answer in {hours} hours are approved
+  for you.
+  AR: منشورك ليوم {day} على {platform} جاهز. سجّل الدخول لاعتماده أو لإخبارنا
+  بما تريد تغييره. المنشور الذي لا يصلنا ردٌّ عليه خلال {hours} ساعة نعتمده
+  نيابةً عنك.
+- `social.lines.reminder`
+  EN: A reminder: your post for {day} on {platform} is waiting for you. With
+  no answer it is approved for you in {left} hours.
+  AR: تذكير: منشورك ليوم {day} على {platform} بانتظارك. إن لم يصلنا ردّ
+  فسنعتمده نيابةً عنك بعد {left} ساعة.
+- `social.lines.silence`
+  EN: You did not answer in {hours} hours, so your post for {day} on
+  {platform} was approved as agreed.
+  AR: لم يصلنا ردّ خلال {hours} ساعة، فاعتمدنا منشورك ليوم {day} على
+  {platform} كما هو متفق عليه.
+- `social.lines.revising`
+  EN: Thank you. We are changing your post for {day} on {platform} as you
+  asked. This is one of your two revision rounds for it.
+  AR: شكرًا لك. نعدّل الآن منشورك ليوم {day} على {platform} كما طلبت. هذه إحدى
+  جولتَي التعديل المشمولتين لهذا المنشور.
+- `social.lines.revised`
+  EN: Your changed post for {day} on {platform} is ready. Sign in to approve
+  it. With no answer it is approved for you in {hours} hours.
+  AR: منشورك المعدَّل ليوم {day} على {platform} جاهز. سجّل الدخول لاعتماده. إن
+  لم يصلنا ردّ فسنعتمده نيابةً عنك بعد {hours} ساعة.
+- `social.lines.revision-used`
+  EN: This post has had its two revision rounds. We would be glad to make you
+  a new post instead.
+  AR: استُخدمت جولتا التعديل المشمولتان على هذا المنشور. يسعدنا أن نصنع لك
+  منشورًا جديدًا بدلًا منه.
+- `social.lines.delivery`
+  EN: All your posts are approved. Download your content package from your
+  order page. It holds every post, its pictures, a schedule and a short guide
+  on using them. We make your content; we do not post it.
+  AR: اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. تضم كل منشور
+  وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. نحن نصنع المحتوى ولا ننشره.
+- `social.lines.done`
+  EN: Your content order is complete. Thank you.
+  AR: اكتمل طلب المحتوى الخاص بك. شكرًا لك.
+- `social.lines.hold`
+  EN: We are polishing your post for {day} on {platform} before you see it. It
+  will reach you shortly.
+  AR: نصقل منشورك ليوم {day} على {platform} قبل أن تراه. سيصلك قريبًا.
+- `social.lines.busy-revising`
+  EN: We are already changing your post for {day} on {platform}. Your second
+  message came after the change began. When the new version reaches you, you
+  can approve it or tell us what else to change.
+  AR: نعدّل بالفعل منشورك ليوم {day} على {platform}، ووصلتنا رسالتك الثانية
+  بعد بدء التعديل. حين تصلك النسخة الجديدة يمكنك اعتمادها أو إخبارنا بما تريد
+  تغييره أيضًا.
+- `social.lines.busy-approved`
+  EN: Your post for {day} on {platform} is already approved. Nothing more is
+  needed from you on it.
+  AR: تم اعتماد منشورك ليوم {day} على {platform} بالفعل. لا يلزمك أي شيء آخر
+  بشأنه.
+- `social.guide.title`
+  EN: How to use your content package
+  AR: كيف تستخدم باقة المحتوى
+- `social.guide.inside`
+  EN: What is inside
+  AR: محتويات الباقة
+- `social.guide.folders`
+  EN: One folder for each post, named by its day and network. Each holds the
+  caption in English (caption-en.txt) and in Arabic (caption-ar.txt), and the
+  pictures.
+  AR: مجلد لكل منشور باسم يومه وشبكته. يضم كل مجلد النص بالإنجليزية
+  (caption-en.txt) وبالعربية (caption-ar.txt) والصور.
+- `social.guide.schedule`
+  EN: schedule.csv: every post with its day, network, folder and both
+  captions, to load into any scheduling tool you use.
+  AR: schedule.csv: كل منشور مع يومه وشبكته ومجلده والنصّين، لتحميله في أي
+  أداة جدولة تستخدمها.
+- `social.guide.steps_title`
+  EN: To use a post
+  AR: لاستخدام منشور
+- `social.guide.step1`
+  EN: 1. Open the post's folder and copy the caption in the language you want
+  to post.
+  AR: 1. افتح مجلد المنشور وانسخ النص باللغة التي تريد النشر بها.
+- `social.guide.step2`
+  EN: 2. Upload the pictures from the same folder in the order of their names.
+  AR: 2. ارفع الصور من المجلد نفسه بحسب ترتيب أسمائها.
+- `social.guide.step3`
+  EN: 3. Post it on its day, or schedule it in your tool for that day.
+  AR: 3. انشر المنشور في يومه، أو جدوله في أداتك لذلك اليوم.
+- `social.guide.own`
+  EN: We make your content; we do not post it. Every post is yours to use as
+  you wish.
+  AR: نحن نصنع المحتوى ولا ننشره. كل منشور ملك لك تستخدمه كما تشاء.
+- `social.guide.changes`
+  EN: Want another post? Ask for it in your messages: we will make it for you.
+  AR: تريد منشورًا آخر؟ اطلبه من صفحة الرسائل وسنصنعه لك.
+- `social.guide.standin`
+  EN: Files whose name ends in -standin hold a labelled stand-in, not a
+  finished picture; ask us to make it again.
+  AR: الملفات التي ينتهي اسمها بالرمز standin- صورة مؤقتة معلَّمة لا صورة
+  نهائية؛ اطلب منا صنعها من جديد.
+- `social.ui.title`
+  EN: Your post for {day}
+  AR: منشورك ليوم {day}
+- `social.ui.captionEn`
+  EN: Caption in English
+  AR: النص بالإنجليزية
+- `social.ui.captionAr`
+  EN: Caption in Arabic
+  AR: النص بالعربية
+- `social.ui.approve`
+  EN: Approve this post
+  AR: اعتمد هذا المنشور
+- `social.ui.change`
+  EN: Ask for a change
+  AR: اطلب تغييرًا
+- `social.ui.hint`
+  EN: Tell us what to change. Each post has two revision rounds.
+  AR: أخبرنا بما تريد تغييره. لكل منشور جولتا تعديل.
+- `social.ui.send`
+  EN: Send the change
+  AR: أرسل التعديل
+- `social.ui.standIn`
+  EN: This picture is a placeholder; the final one is made for you.
+  AR: هذه الصورة مؤقتة؛ تُصنع لك الصورة النهائية.
+- `social.ui.waiting`
+  EN: Waiting for you
+  AR: بانتظارك
+- `social.ui.approved`
+  EN: Approved
+  AR: معتمد
+- `social.ui.revising`
+  EN: Being changed
+  AR: قيد التعديل
+- `social.ui.held`
+  EN: Being polished
+  AR: قيد الصقل
+- `social.ui.open`
+  EN: Open the post
+  AR: افتح المنشور
+- `social.ui.done`
+  EN: Thank you. We have it.
+  AR: شكرًا لك. وصلنا ردّك.
+- `social.ui.noPicture`
+  EN: Picture
+  AR: الصورة
+- `social.labels.piece`
+  EN: Your post
+  AR: منشورك
+- `social.labels.notice`
+  EN: Your order
+  AR: طلبك
 
 ## B. In the app messages (apps/web/src/messages/)
 
@@ -2486,7 +2764,177 @@ Queued by tools/lib/arabic-scope.mjs. The English is the nearest
 English text in the same file (a reading aid, not a guarantee).
 Large site sets are gated per site, not per string.
 
-### app pages and labels (not edited here) (219 strings in 13 files)
+### ads order messages to clients (113 strings in 11 files)
+
+- `packages/worker-service/src/ads-close.ts`: 2 strings
+    ask us for a new one. | تم إغلاق طلب الإعلانات، فأوقفنا كل إعلان كان يعمل.
+    لن يُصرف 
+    ask us for a new one. | أي مبلغ آخر. لن يبدأ شيء من جديد إلا إذا طلبتم منا
+    طلباً جديداً.
+- `packages/worker-service/src/ads-commerce.ts`: 2 strings
+    and it stays paused until you ask us to start it. | سعراً أو صورة أو
+    مخزوناً صالحاً
+    and it stays paused until you ask us to start it. | زيادة، ويبقى متوقفاً
+    إلى أن تطلبوا منا بدأه.
+- `packages/worker-service/src/ads-core.ts`: 4 strings
+    link your own ad accounts | ربط حساباتكم الإعلانية الخاصة
+    approve your ads or tell us what to change | الموافقة على إعلاناتكم أو
+    إخبارنا بما نغيّره
+    approve your ad budget | الموافقة على ميزانية 
+    approve your ad budget | إعلاناتكم
+- `packages/worker-service/src/ads-crisis.ts`: 29 strings
+    never again | أسوأ
+    never again | اسوأ
+    never again | مقرف
+    never again | فاشل
+    never again | لن أعود
+    your Facebook and Instagram ads | إعلانات فيسبوك 
+    your Facebook and Instagram ads | وإنستغرام
+    your TikTok ads | إعلانات 
+    your TikTok ads | تيك توك
+    your Google ads | إعلانات جوجل
+    your Snapchat ads | إعلانات سناب شات
+    your LinkedIn ads | إعلانات لينكدإن
+    your X ads | إعلانات إكس
+    your Pinterest ads | إعلانات بنترست
+    your ads and pages | إعلاناتكم وصفحاتكم
+    before anything is said in public. | يتضمن ادعاءات جدية. لا يُصرف شيء جديد
+    ولا يخرج أي رد تلقائي. 
+    before anything is said in public. | خطتنا الآن: صوت هادئ واحد وعبارة
+    واضحة واحدة؛ لا نخفي النقد 
+    before anything is said in public. | الصادق (نخفي فقط الإساءة والرسائل
+    المزعجة والبيانات الشخصية)؛ 
+    before anything is said in public. | ونحفظ الأدلة مع أوقاتها. نرجو أن
+    تقرؤوا التعليقات وتخبرونا 
+    (none) | بالعبارة التي تريدونها. لا يعود شيء من تلقاء نفسه: حين يهدأ 
+    (none) | الوضع أخبرونا من التطبيق فتعود إعلاناتكم وردودكم. الصمت لا 
+    (none) | يعيدها أبداً.
+    (none) | الارتفاع كبير، فنرجو أن تردوا علينا اليوم.
+    (none) | الموضوع حساس: نرجو أن تحدثونا قبل أي كلام علني.
+    and are trying again. We will tell you when it is done. | ونعيد المحاولة.
+    سنخبركم عند الانتهاء.
+    amount you approved, and automatic replies resume. | شكراً لكم: رفعتم
+    الإيقاف. تعود إعلاناتكم ضمن المبلغ الذي وافقتم 
+    amount you approved, and automatic replies resume. | عليه وتُستأنف الردود
+    التلقائية.
+    nothing restarts yet. | شكراً لكم: رُفع ذلك الإيقاف. ما زال آخر مفتوحاً،
+    فلا يعود شيء 
+    nothing restarts yet. | بعد.
+- `packages/worker-service/src/ads-listen.ts`: 12 strings
+    No share of voice this week: nothing was | لا حصة حضور بعد: سمّوا منافساً
+    واحداً على الأقل.
+    No share of voice this week: nothing was | لا حصة حضور هذا الأسبوع: بحث
+    أحد المنافسين لم يُختبر بعد.
+    No share of voice this week: nothing was | لا حصة حضور هذا الأسبوع: لم
+    يُحصَ شيء.
+    Against last week this is within normal weekly movement. | مقارنة بالأسبوع
+    الماضي، هذا ضمن التذبذب الأسبوعي المعتاد.
+    Against last week this is within normal weekly movement. | ارتفعت
+    Against last week this is within normal weekly movement. | انخفضت
+    reliable enough yet. | لا نعرض تقسيماً للمشاعر هذا الأسبوع: قراءتنا ليست
+    موثوقة بعد.
+    (read by hand: this is a guide, not a count) | (تُقرأ يدوياً: هذا مؤشر
+    وليس 
+    (read by hand: this is a guide, not a count) | عدّاً)
+    no public mentions this week. | إشارة عامة هذا الأسبوع.
+    mentions we could find, not every mention. | عدد الإشارات العامة لعلامتكم
+    ولمنافسيكم الذين سمّيتموهم: 
+    mentions we could find, not every mention. | إشارات عامة استطعنا إيجادها،
+    وليست كل ما قيل.
+- `packages/worker-service/src/ads-order-texts.ts`: 22 strings
+    and will ask you to link your own ad accounts. | وصلنا دفعكم. نجهّز الآن
+    خدمة إعلاناتكم وسنطلب منكم ربط حساباتكم 
+    and will ask you to link your own ad accounts. | الإعلانية الخاصة.
+    To start, link your own ad accounts with one tap each: | للبدء، اربطوا
+    حساباتكم الإعلانية الخاصة بنقرة واحدة لكل حساب: 
+    started or spent before then. | تبدأ خدمة الإعلانات بعد إتمام الدفع. لن
+    يبدأ شيء ولن يُصرف شيء 
+    started or spent before then. | قبل ذلك.
+    approved this way: you approve it yourself. | كما عُرضت. أما المبلغ فلا
+    يُعتمد بهذه الطريقة أبدًا: أنتم من 
+    approved this way: you approve it yourself. | توافقون عليه.
+    Nothing is spent until you approve. | حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا
+    ووافقوا على 
+    Nothing is spent until you approve. | منصة. هذه ميزانيتكم الخاصة وتُدفع
+    للمنصات. لن يُصرف شيء قبل 
+    Nothing is spent until you approve. | موافقتكم.
+    They pause by themselves at that amount. | تلقائيًا عند هذا المبلغ.
+    Nothing is spent beyond what you approved. | لم نتمكن من إتمام خطوة في
+    إعداد إعلاناتكم ونعمل على إصلاحها. 
+    Nothing is spent beyond what you approved. | لن يُصرف شيء يتجاوز ما وافقتم
+    عليه.
+    Please fill it in, so we can start your ads service. | وصلنا دفعكم، لكن
+    نموذج إعلاناتكم لم يُملأ بعد. يرجى ملؤه حتى 
+    Please fill it in, so we can start your ads service. | نتمكن من بدء خدمة
+    إعلاناتكم.
+    Facebook and Instagram | فيسبوك وإنستغرام
+    Facebook and Instagram | تيك توك
+    Facebook and Instagram | غوغل
+    Facebook and Instagram | سناب شات
+    Facebook and Instagram | لينكدإن
+    Facebook and Instagram | بنترست
+    link an ad account that belongs to you. | لم نستخدمه ولم يبدأ أو يُصرف
+    شيء. يرجى ربط حساب إعلانات يخصكم.
+- `packages/worker-service/src/ads-preflight.ts`: 6 strings
+    will show what works. You decide which ads to approve. | قبل صرف أي مبلغ،
+    قرأت إعلاناتكم قارئات آلية.
+    will show what works. You decide which ads to approve. | تُعرض الإعلانات
+    في كل منصة من الأفضل إلى الأقل.
+    will show what works. You decide which ads to approve. | الإعلان الذي
+    يتضمن ادعاءً لا نقبل نشره، مثل 
+    will show what works. You decide which ads to approve. | وعد بنتائج، يُعرض
+    أخيراً، ونقترح أن تطلبوا منا تغييره.
+    will show what works. You decide which ads to approve. | هذه نصيحة وليست
+    وعداً بنتائج: القارئات آليات، وأرقامكم أنتم 
+    (none) | وحدها تبيّن ما ينفع. القرار لكم في أي الإعلانات توافقون عليه.
+- `packages/worker-service/src/ads-preview.ts`: 11 strings
+    Fresh and made for you. Order | طازج ومصنوع لكم. اطلبوا اليوم.
+    (none) | ميتا
+    (none) | تيك توك
+    (none) | غوغل
+    (none) | سناب شات
+    (none) | لينكدإن
+    (none) | بينترست
+    the platforms; nothing is spent until you approve it. | للموافقة على إعلان
+    أو إخبارنا بما نغيّره. الميزانية ميزانيتكم 
+    the platforms; nothing is spent until you approve it. | الخاصة وتُدفع
+    للمنصات، ولن يُصرف شيء قبل موافقتكم.
+    new ad instead. | استُخدم تعديلا هذا الإعلان. يسعدنا أن نصنع لكم إعلاناً
+    جديداً 
+    new ad instead. | بدلاً منه.
+- `packages/worker-service/src/ads-replies.ts`: 1 strings
+    Thank you, we are glad you wrote. | شكرا لك، يسعدنا تواصلك.
+- `packages/worker-service/src/ads-report.ts`: 13 strings
+    Facebook and Instagram | فيسبوك وإنستغرام
+    Facebook and Instagram | تيك توك
+    Facebook and Instagram | جوجل
+    Facebook and Instagram | سناب شات
+    Facebook and Instagram | لينكدإن
+    Facebook and Instagram | بنترست
+    people reached | وصلنا إلى
+    people reached | نقرات
+    people reached | نتائج
+    people reached | جديد
+    people reached | ارتفاع
+    people reached | انخفاض
+    show none. | حيث تغيب أرقام سابقة لا نعرض شيئاً.
+- `packages/worker-service/src/ads-run.ts`: 11 strings
+    Facebook and Instagram | فيسبوك وإنستغرام
+    Facebook and Instagram | تيك توك
+    Facebook and Instagram | جوجل
+    Facebook and Instagram | سناب شات
+    Facebook and Instagram | لينكدإن
+    Facebook and Instagram | بنترست
+    They pause by themselves at that amount; nothing goes beyond it. | تتوقف
+    الحملات تلقائياً عند هذا المبلغ ولا يُصرف شيء فوقه.
+    you before they start again. | ميزانيتكم. نعمل على إصلاح ذلك وسنخبركم قبل
+    أن تعود.
+    when one more day could pass the amount. | هذه المنصة لا تستطيع الالتزام
+    بمبلغ إجمالي بنفسها، فنوقفها 
+    when one more day could pass the amount. | حين قد يتجاوز يوم آخر المبلغ.
+    (none) | درهماً التي وافقتم عليها. لن يُصرف شيء آخر.
+
+### app pages and labels (not edited here) (215 strings in 12 files)
 
 - `apps/web/src/app/client/finish/[job]/page.tsx`: 3 strings
 - `apps/web/src/app/client/orders/page.tsx`: 1 strings
@@ -2500,9 +2948,8 @@ Large site sets are gated per site, not per string.
 - `apps/web/src/components/app/language-switch.tsx`: 1 strings
 - `apps/web/src/components/lang-switch.tsx`: 1 strings
 - `apps/web/src/lib/pwa.ts`: 2 strings
-- `packages/finish-editor/src/controls.ts`: 4 strings
 
-### intake questions and options (533 strings in 17 files)
+### intake questions and options (528 strings in 15 files)
 
 - `org/intake/conversion.json`: 43 strings
 - `org/intake/email-and-messaging.json`: 44 strings
@@ -2516,11 +2963,57 @@ Large site sets are gated per site, not per string.
 - `org/intake/website.json`: 53 strings
 - `org/service-chats.json`: 8 strings
 - `org/services.json`: 13 strings
-- `packages/contract/src/marketing-ads-form.ts`: 0 strings
 - `packages/contract/src/marketing-product-client.ts`: 25 strings
 - `packages/contract/src/marketing-product.ts`: 13 strings
 - `packages/engine/src/marketing/expectation.ts`: 4 strings
+
+### messages and labels the code writes to clients (26 strings in 6 files)
+
+- `packages/contract/src/marketing-ads-form.ts`: 0 strings
+- `packages/finish-editor/src/controls.ts`: 4 strings
+    (none) | السطوع
+    (none) | التباين
+    Colour strength | قوة اللون
+    Colour strength | الدفء
+- `packages/host-prod/src/ads-replies-door.ts`: 2 strings
+    A message on your ads needs | هناك رسالة على إعلاناتكم تحتاج
+    A message on your ads needs | عليها. يرجى قراءتها والرد بكلماتكم.
 - `packages/marketing/src/marketing/services/scene-chat.ts`: 5 strings
+    (none) | اللون
+    (none) | السرعة
+    (none) | الكثافة
+    density of the scene. I cannot change that here. | هذه المحادثة تغيّر لون
+    المشهد وسرعته وكثافته فقط، ولا يمكنني 
+    density of the scene. I cannot change that here. | تغيير هذا الطلب هنا.
+- `packages/worker-service/src/logo-readme.ts`: 8 strings
+    guide/ how to point your domain and set up hosting. | حقيبة شعارك
+    guide/ how to point your domain and set up hosting. | logo/ شعارك. استخدمه
+    على لافتتك وعبواتك وموقعك وصفحاتك.
+    guide/ how to point your domain and set up hosting. | business-cards/
+    مسودات بطاقات العمل. سلّمها إلى المطبعة.
+    guide/ how to point your domain and set up hosting. | signature/ توقيع
+    بريدك الإلكتروني. الصقه في إعدادات بريدك.
+    guide/ how to point your domain and set up hosting. | stamp/ تصميم ختم
+    شركتك، دائري ومستطيل، بالأزرق وبالأسود.
+    guide/ how to point your domain and set up hosting. | سلّمه إلى صانع
+    الأختام الذي تختاره؛ وهو ليس ختمًا
+    (none) | رسميًا.
+    (none) | guide/ كيفية ربط نطاقك وإعداد الاستضافة.
+- `packages/worker-service/src/social-report-roi.ts`: 7 strings
+    reach: not measurable yet, the platforms have sent no count | الوصول: لا
+    يمكن قياسه بعد، فلم ترسل المنصات أي رقم
+    link clicks: not measurable yet, nothing was posted in the period | نقرات
+    الروابط: لا يمكن قياسها بعد، فلم يُنشر شيء في الفترة
+    link clicks: the platforms recorded none | نقرات الروابط: لم تسجّل المنصات
+    أي نقرة
+    us about; send us the number you counted and we will add it. |
+    الاستفسارات: لا يمكن قياسها بعد، فنحن لا نعرف إلا ما تخبروننا به؛ 
+    us about; send us the number you counted and we will add it. | أرسلوا لنا
+    العدد الذي سجلتموه ونضيفه.
+    earned, and they cannot show that a post caused an enquiry. | هذه أعداد
+    للنشاط وليست مبالغ محصّلة، ولا تثبت أن منشوراً بعينه 
+    earned, and they cannot show that a post caused an enquiry. | جلب
+    استفساراً.
 
 ### messages the flow tools write (6 strings in 2 files)
 
@@ -2535,28 +3028,104 @@ Large site sets are gated per site, not per string.
 - `tools/lib/watermark.mjs`: 1 strings
     (none) | مبين فلو · معاينة
 
-### notices and reminders to clients (191 strings in 18 files)
+### notices and reminders to clients (70 strings in 5 files)
 
-- `packages/host-prod/src/ads-replies-door.ts`: 2 strings
 - `packages/notify/src/words.ts`: 28 strings
+    Your team has written to you. | تصاميمك جاهزة
+    Your team has written to you. | ألقِ نظرة واختر التصميم الذي يعجبك.
+    Your team has written to you. | نحتاج إجابة واحدة منك
+    Your team has written to you. | هناك سؤال ينتظرك حتى يستمر العمل.
+    (none) | ملخص مشروعك جاهز للاعتماد
+    (none) | اقرأه وأكّد، ثم نبدأ العمل.
+    (none) | اكتملت جولة التعديلات
+    (none) | اطّلع على ما تغيّر وأخبرنا إن كان مناسباً.
+    (none) | موقعك جاهز للتحميل
+    (none) | يصلك ملفاً مضغوطاً مع خطوات بسيطة لنشره.
+    (none) | موقعك أصبح مباشراً
+    (none) | الموقع متاح الآن للجميع. تفضّل بزيارته.
+    (none) | تذكير بسيط
+    (none) | ما زال هناك أمر ينتظرك.
+    (none) | أخبرنا ما الذي لا يناسبك
+    (none) | نودّ أن نعرف بالضبط ما هي المشكلة.
+    (none) | لديك رسالة جديدة
+    (none) | فريقك كتب إليك.
+    Mark all read | أخبرني عندما يحتاج أمر إلى انتباهي
+    Mark all read | الإشعارات مفعّلة
+    Mark all read | تفعيل الإشعارات
+    Mark all read | جارٍ التفعيل...
+    Mark all read | الإشعارات محظورة في هذا المتصفح. 
+    Mark all read | اسمح بها من إعدادات الموقع.
+    Mark all read | هذا المتصفح لا يعرض الإشعارات.
+    Mark all read | الإشعارات
+    Mark all read | لا جديد.
+    Mark all read | تعليم الكل كمقروء
 - `packages/site-deploy/src/scheduler-words.ts`: 8 strings
-- `packages/worker-service/src/ads-close.ts`: 2 strings
-- `packages/worker-service/src/ads-commerce.ts`: 2 strings
-- `packages/worker-service/src/ads-core.ts`: 4 strings
-- `packages/worker-service/src/ads-crisis.ts`: 29 strings
-- `packages/worker-service/src/ads-listen.ts`: 12 strings
-- `packages/worker-service/src/ads-order-texts.ts`: 22 strings
-- `packages/worker-service/src/ads-preflight.ts`: 6 strings
-- `packages/worker-service/src/ads-preview.ts`: 11 strings
-- `packages/worker-service/src/ads-replies.ts`: 1 strings
-- `packages/worker-service/src/ads-report.ts`: 13 strings
-- `packages/worker-service/src/ads-roi.ts`: 17 strings
-- `packages/worker-service/src/ads-run.ts`: 11 strings
+    reply to our last question | الرد على سؤالنا الأخير
+    reply to our last question | مرة كل يوم إلى أن يتم ذلك.
+    To go ahead, please place a new order. | تم إغلاق طلبك: لم نتلقَّ ردًّا
+    منك منذ 30 يومًا من تاريخ الدفع. 
+    To go ahead, please place a new order. | وكما تنص الشروط، لا يوجد استرداد
+    للمبلغ. للمتابعة، يرجى تقديم 
+    To go ahead, please place a new order. | طلب جديد.
+    us. A senior member of our team will read your answer. | لقد استخدمتَ
+    جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة 
+    us. A senior member of our team will read your answer. | بالتحديد؟ نرجو أن
+    تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار 
+    us. A senior member of our team will read your answer. | العاملين في
+    فريقنا.
+- `packages/worker-service/src/ads-roi.ts`: 18 strings
+    Facebook and Instagram | فيسبوك وإنستغرام
+    Facebook and Instagram | تيك توك
+    Facebook and Instagram | جوجل
+    Facebook and Instagram | سناب شات
+    Facebook and Instagram | لينكدإن
+    Facebook and Instagram | بنترست
+    other places | أماكن أخرى
+    (none) | عملية شراء واحدة
+    (none) | استفسار واحد
+    recorded customer paths to share the credit between places. | عدد مسارات
+    العملاء المسجلة قليل جداً لتوزيع الفضل بين الأماكن.
+    caused the sale or enquiry. | الطريق، لا ما تسبب في الشراء أو الاستفسار.
+    we will read it after four weeks. | المبيعات والاستفسارات غير قابلة للقياس
+    بعد: لم نجد سجلاً صالحاً 
+    we will read it after four weeks. | لها لهذا الشهر. لجعلها قابلة للقياس،
+    ستسجلون كل عملية بيع 
+    we will read it after four weeks. | واستفسار وكيف عرفكم كل عميل، ابتداءً
+    من 
+    after next month's figures. | النتائج قليلة جداً فلا نستطيع تمييزها عن
+    الصدفة. سننظر فيها 
+    after next month's figures. | مجدداً بعد أرقام الشهر القادم.
+    from the ads. | لا نستطيع القول كم جاء من هذا من الإعلانات.
+    left out: not valid, outside this month or repeated. | تُرك سجل واحد: غير
+    صالح أو خارج هذا الشهر أو مكرر.
 - `packages/worker-service/src/logo-watch.ts`: 5 strings
+    answer our questions about your business | الإجابة عن أسئلتنا حول نشاطك
+    confirm your brief | تأكيد ملخص طلبك
+    complete your payment | إتمام الدفع
+    pick your logo | اختيار شعارك
+    approve your logo kit or tell us what to change | اعتماد حقيبة شعارك أو
+    إخبارنا بما نغيّره
 - `packages/worker-service/src/schedule-order-texts.ts`: 11 strings
-- `packages/worker-service/src/social-report-roi.ts`: 7 strings
+    To start, link your own accounts with one tap each: | للبدء، اربطوا
+    حساباتكم الخاصة بنقرة واحدة لكل حساب: 
+    is posted before then. | تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء
+    قبل ذلك.
+    Each one goes out only after you approve it. | لا يُنشر أي منها إلا بعد
+    موافقتكم.
+    goes out as approved. Sign in to approve it or ask for a change. | كما هو.
+    ادخلوا للموافقة أو لطلب تعديل.
+    from your own ad account. Nothing is spent until you approve it. | يوميًا
+    من حسابكم الإعلاني. لن يُصرف شيء قبل موافقتكم.
+    approved. It stops at the full amount. | ستتوقف عند المبلغ كاملًا.
+    before we started | لا توجد فترة سابقة للمقارنة
+    before we started | سبقت بدايتنا
+    now and will ask you to link your accounts. | وصلنا دفعكم. نجهّز الآن جدول
+    النشر وسنطلب منكم ربط حساباتكم.
+    as the connection to your accounts is ready; we will tell you. | وصلنا
+    دفعكم. تبدأ خدمة الجدولة فور جاهزية الاتصال بحساباتكم، 
+    as the connection to your accounts is ready; we will tell you. | وسنخبركم.
 
-### printed deliverables (274 strings in 12 files)
+### printed deliverables (265 strings in 10 files)
 
 - `org/packages.json`: 1 strings
 - `packages/brand-kit/src/guide-ar.ts`: 106 strings
@@ -2566,9 +3135,7 @@ Large site sets are gated per site, not per string.
 - `packages/business-kit/src/labels.ts`: 30 strings
 - `packages/email-build/src/footer.ts`: 1 strings
 - `packages/signup/src/invoice.ts`: 14 strings
-- `packages/signup/src/issuer.ts`: 1 strings
 - `packages/signup/src/terms-plain.ts`: 24 strings
-- `packages/worker-service/src/logo-readme.ts`: 8 strings
 - `tools/lib/logo-guide.mjs`: 67 strings
 
 ### sector, city and occasion names (329 strings in 9 files)
@@ -2583,7 +3150,85 @@ Large site sets are gated per site, not per string.
 - `packages/field-library/src/map/retail.ts`: 36 strings
 - `packages/field-library/src/map/services.ts`: 73 strings
 
-### site templates and samples (1388 strings in 38 files)
+### site blocks: forms, booking, blog, shop (65 strings in 7 files)
+
+- `packages/site-blog/src/render.ts`: 1 strings
+    (none) | المدونة
+- `packages/site-booking/src/confirm.ts`: 32 strings
+    (none) | الأحد
+    (none) | الاثنين
+    (none) | الثلاثاء
+    (none) | الأربعاء
+    (none) | الخميس
+    (none) | الجمعة
+    (none) | السبت
+    (none) | يناير
+    (none) | فبراير
+    (none) | مارس
+    (none) | أبريل
+    (none) | مايو
+    (none) | يونيو
+    (none) | يوليو
+    (none) | أغسطس
+    (none) | سبتمبر
+    (none) | أكتوبر
+    (none) | نوفمبر
+    (none) | ديسمبر
+    You can already change or cancel it: | تم تأكيد حجزك
+    You can already change or cancel it: | تم تأكيد حجزك يوم
+    You can already change or cancel it: | هل تحتاج إلى موعد آخر؟
+    You can already change or cancel it: | تم نقل حجزك
+    You can already change or cancel it: | تم نقل حجزك إلى يوم
+    You can already change or cancel it: | هل تحتاج إلى تغيير آخر؟
+    You can already change or cancel it: | تم إلغاء حجزك
+    You can already change or cancel it: | تم إلغاء حجزك. كان الموعد يوم
+    (none) | استلمنا طلبك
+    (none) | نحجز لك هذا الموعد وسنؤكده قريباً:
+    (none) | يمكنك تغيير الموعد أو إلغاؤه من الآن:
+    (none) | تغيير الموعد
+    (none) | إلغاء الموعد
+- `packages/site-forms/src/block.ts`: 6 strings
+    Leave this empty | الاسم
+    Leave this empty | البريد الإلكتروني
+    Leave this empty | رقم الهاتف
+    Leave this empty | رسالتك
+    Leave this empty | إرسال
+    Leave this empty | اتركه فارغًا
+- `packages/site-forms/src/consent.ts`: 2 strings
+    ask them to stop at any time. | ورقم هاتفي للرد على هذا الاستفسار
+    ومتابعته، ويمكنني أن أطلب 
+    ask them to stop at any time. | منها التوقف عن ذلك في أي وقت.
+- `packages/site-forms/src/notices.ts`: 8 strings
+    Thank you. We have your message and will reply | شكرًا لك. وصلتنا رسالتك
+    وسنرد عليك قريبًا.
+    Please tick the box to agree before sending. | يرجى وضع علامة في المربع
+    للموافقة قبل الإرسال.
+    check them and send again. | بعض البيانات ناقصة أو غير 
+    check them and send again. | صحيحة. يرجى مراجعتها ثم الإرسال مرة أخرى.
+    We could not accept this message. | تعذّر قبول هذه الرسالة.
+    it again in a few minutes. | تعذّر إيصال رسالتك الآن. 
+    it again in a few minutes. | يرجى إرسالها مرة أخرى بعد دقائق.
+    This form is not available. | هذا النموذج غير متاح.
+- `packages/site-shop/src/card-guard.ts`: 0 strings
+- `packages/site-shop/src/render.ts`: 16 strings
+    Your cart | أضف إلى السلة
+    Your cart | المجموع
+    Your cart | الاسم الكامل
+    Your cart | رقم الجوال الإماراتي
+    Your cart | الإمارة
+    Your cart | عنوان التوصيل
+    Your cart | ادفع في الصفحة الآمنة
+    Your cart | سياسة الاسترداد
+    Your cart | التوصيل
+    Your cart | سلتك
+    Your cart | أبوظبي
+    (none) | الشارقة
+    (none) | عجمان
+    (none) | أم القيوين
+    (none) | رأس الخيمة
+    (none) | الفجيرة
+
+### site templates and samples (1323 strings in 31 files)
 
 - `packages/page-templates/src/blocks-site.ts`: 11 strings
 - `packages/page-templates/src/copy-ai.ts`: 90 strings
@@ -2607,16 +3252,9 @@ Large site sets are gated per site, not per string.
 - `packages/proof-law/src/content-home.ts`: 69 strings
 - `packages/proof-law/src/content-redline.ts`: 12 strings
 - `packages/proof-scroll/src/copy.ts`: 31 strings
-- `packages/site-blog/src/render.ts`: 1 strings
-- `packages/site-booking/src/confirm.ts`: 32 strings
 - `packages/site-editor/src/i18n.ts`: 33 strings
 - `packages/site-editor/src/page.ts`: 1 strings
-- `packages/site-forms/src/block.ts`: 6 strings
-- `packages/site-forms/src/consent.ts`: 2 strings
-- `packages/site-forms/src/notices.ts`: 8 strings
 - `packages/site-runtime/src/consent/texts.ts`: 20 strings
-- `packages/site-shop/src/card-guard.ts`: 0 strings
-- `packages/site-shop/src/render.ts`: 16 strings
 - `packages/ui-library/src/elements/forms/words.ts`: 26 strings
 - `packages/ui-library/src/elements/index-views/sample.ts`: 12 strings
 - `packages/ui-library/src/elements/index-views/words.ts`: 4 strings
@@ -2658,7 +3296,7 @@ Large site sets are gated per site, not per string.
     إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد {hours} ساعة.
     you a new post instead. | استُخدمت جولتا التعديل المشمولتان على هذا
     المنشور. يسعدنا أن نصنع 
-    you a new post instead. | لك منشورًا جديدًا بدلاً منه.
+    you a new post instead. | لك منشورًا جديدًا بدلًا منه.
     post it. | اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. تضم كل 
     post it. | منشور وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. نحن نصنع المحتوى
     post it. | ولا ننشره.
@@ -2694,8 +3332,8 @@ Large site sets are gated per site, not per string.
     use as you wish. | نحن نصنع المحتوى ولا ننشره. كل منشور ملك لك تستخدمه كما
     تشاء.
     for you. | تريد منشورًا آخر؟ اطلبه من صفحة الرسائل وسنصنعه لك.
-    a finished picture; ask us to make it again. | الملفات التي ينتهي اسمها بـ
-    standin- صورة مؤقتة معلَّمة لا صورة 
+    a finished picture; ask us to make it again. | الملفات التي ينتهي اسمها
+    بالرمز standin- صورة مؤقتة معلَّمة لا صورة 
     a finished picture; ask us to make it again. | نهائية؛ اطلب منا صنعها من
     جديد.
     Your post for {day} | منشورك ليوم {day}

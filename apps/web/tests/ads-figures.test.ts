@@ -155,7 +155,7 @@ describe("the client's ads figures", () => {
     async () => {
       const rivals = new Set<string>();
       for (const f of readdirSync("../../org/rival-gaps")
-        .filter((x) => x.endsWith(".json"))) {
+        .filter((n) => n.endsWith(".json"))) {
         const rows = JSON.parse(readFileSync(path.join("../../org/rival-gaps",
           f), "utf8"));
         for (const x of (rows.rows ?? rows) as { rival?: string }[]) {

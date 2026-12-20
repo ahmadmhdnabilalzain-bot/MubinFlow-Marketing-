@@ -128,7 +128,7 @@ vi.mock("../src/app/actions", () => ({ setLocale: async () => {} }));
 vi.mock("../src/app/client/job/[job]/actions", () => Object.fromEntries(
   ["saveHosting", "askChange", "checkConnected", "approveFinal",
     "connectCloudflare", "adjustSay", "keepLogin", "startAssisted",
-    "sendCode"].map((n) => [n, async () => undefined])));
+    "sendCode", "chooseMotionAction"].map((n) => [n, async () => undefined])));
 const jobView = {
   job: { kind: "website", title: "Your website", number: "C-0042-J001" },
   gate: { ok: true, code: null, waiting: [] }, order: "o-1", paid: true,
@@ -144,11 +144,10 @@ const jobView = {
     bytes: 10, at: "2026-12-20" }, next: null, tickets: [] };
 vi.mock("../src/server/data/mine-job", () => ({
   jobOf: async () => ok(jobView) }));
-// the motion card reads the order file on the machine: none here, so
-// the card is closed (the page then shows no motion choice)
+// the motion card is open, so its Arabic words are held to the test too
 vi.mock("../src/server/data/mine-motion", () => ({
-  motionCard: async () => ok({ open: false, chosen: null, offered: [],
-    motionOffered: false }) }));
+  motionCard: async () => ok({ open: true, chosen: null,
+    offered: ["static", "3d", "animated"], motionOffered: false }) }));
 vi.mock("../src/components/shell", () => ({ Shell: () => null }));
 vi.mock("../src/server/signup", () => ({ signupWorld: async () => ({}) }));
 import ClientHome from "../src/app/client/page";

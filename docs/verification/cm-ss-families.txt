@@ -1,0 +1,30 @@
+cm-ss-families: keepsake card (T12) and listing strip (T13)
+Run: node --import tsx lab/cap-map/social-static/cm-ss-families/prove.mjs
+Date: 2026-12-20. Real renderSet through Chromium, proof: true (both
+families are held until the social floor judges them, 4nt). Pictures:
+none made; every slide uses the brand's own art. No fal call, spend USD 0.
+
+Case 1, a Dubai gift shop (made-up name), keepsake: post 4:5 English,
+carousel of 4 in Arabic, story of 3 frames English.
+Case 2, a Dubai Marina listing (made-up agency), listing: post 4:5
+English, carousel of 4 in Arabic, story of 3 frames English.
+
+Result (lab/cap-map/social-static/cm-ss-families/out/run.txt):
+ok  keepsake-post-en: 1080x1350; spill: 0
+ok  keepsake-carousel-ar: 4 x 1080x1350; spill: 0
+ok  keepsake-story-en: 3 x 1080x1920; spill: 0
+ok  listing-post-en: 1080x1350; spill: 0
+ok  listing-carousel-ar: 4 x 1080x1350; spill: 0
+ok  listing-story-en: 3 x 1080x1920; spill: 0
+"spill" is the render audit: text inside 24 px of the edge, no overlap,
+nothing under a picture, 26 px minimum (30 for body), story bands clear.
+
+Tests: packages/social-templates/tests/keepsake-listing.test.ts, 24
+tests. On the base: 21 fail, 3 pass. With the change: 24 pass. Whole
+package: 5 files, 64 tests pass. tsc --noEmit (both configs) clean.
+check-lines and pool ingest-check pass.
+
+Change outside the named files: src/page.ts gains two lines and a new
+src/cells.ts turns a body of 2 to 4 values split by "|" into the
+listing's icon cells (a script in the layout broke the "no words, no
+digits in a layout" rules in pages.test.ts). Any other body stays plain.

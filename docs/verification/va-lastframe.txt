@@ -1,0 +1,30 @@
+va-lastframe: last and first frame of a clip (cap map video-a, T09)
+Run on 2026-12-20 through our own code; no spend (nothing was sent).
+
+Tool: packages/video-tools/src/frames.ts (lastFrame, firstFrame,
+frameAt), FFmpeg 6.1.1.
+Script: lab/cap-map/video-a/va-lastframe/proof.mts
+Outputs: lab/cap-map/video-a/va-lastframe/ (first.png, last.png,
+plan.out.json).
+
+Clip: lab/cap-map/video-a/shot1-speaks.mp4 (854x480, 24 fps, 97 frames).
+1. lastFrame gave a PNG (signature 89504e47 0d0a1a0a, 903218 bytes,
+   854x480).
+2. Cross-check by exact frame index with FFmpeg select: last.png has
+   the same pixel hash (md5 d7a3041fb94fa381b46133a93447ef06) as frame
+   96, the final frame of 97. first.png matches frame 0 (md5
+   af89324a7424ea562d5745d94ff6418a).
+3. planFalOp("happy_wan", "image-to-video") with last.png as
+   start_image_url (data address, one upload, sha256 7426de38...c904f)
+   returned a valid plan: endpoint alibaba/happy-wan/image-to-video,
+   duration 5. The plan is in plan.out.json. It was not sent.
+
+Not judged: whether the next shot looks continuous. This file only
+shows the frame was taken and the plan accepts it.
+
+Tests (packages/video-tools/tests/frames.test.ts, 10): counter clip
+last/first/at, one-frame clip, variable-rate clip, a last frame far
+from the end, missing file, non-clip file, sound-only file, time out of
+range. Before the module: file fails to import (0 of 10 run). After: 10
+pass. Package: 28 pass, 4 skipped (already skipped). tsc --noEmit
+passes; check-lines and pool ingest-check pass.

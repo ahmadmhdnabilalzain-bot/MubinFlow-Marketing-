@@ -1,0 +1,45 @@
+cap-depth-relight: live proof, 2026-12-20
+
+Unit: depth map from a photo, parallax by pointer, point and window
+light, cast shadow from the depth map, and 2D light on flat layers
+(T26, T28), in packages/depth-relight. Run: pnpm --filter
+@payroll/marketing-depth-relight live (tsx live/run.ts).
+
+Path: the photo is the UAE souq picture already filed at
+lab/cap-map/video-a/portrait.png (a date stall), scaled to 800x450.
+Depth: the real fal call through our own planner and sender
+(planDepthOp -> planFalOp, runFalOp): nano_banana_3 dense-perception,
+task metric_depth, then the depth port (estimateDepth). The recorded
+stand-in depth is also made (depth-stand-in.png) for comparison; no
+model step makes text here, so no text stand-in is used. The fal answer
+read as near-bright already (correlation with the stand-in +705, no
+flip). Light: the real WebGL2 mount (mountRelight) in headless
+Chromium with software WebGL2: four stills (point light from the left,
+from above, from the right; a window light with panes), then the
+pointer swept through 48 frames at 24 fps to H.264 MP4.
+
+Checks printed by the run (lab/cap-map/web-a/cap-depth-relight/run.json):
+  mode=webgl2 (not the fallback)
+  mean difference between the lit stills, 0..1: left/top 0.054,
+    left/right 0.078, left/window 0.054, top/right 0.060,
+    top/window 0.057, right/window 0.075 (all different)
+  first against middle parallax frame: 0.054 (the picture moved)
+  shader against the CPU reference on the real photo: 0.0008
+  mp4: h264 800x450, 48 frames, 2.0 s (ffprobe -count_frames)
+
+Outputs (lab/cap-map/web-a/cap-depth-relight/): lit-left.png,
+lit-top.png, lit-right.png, lit-window.png, parallax-left-light.mp4,
+fal-depth.png (what fal sent back), depth-used.png, depth-stand-in.png,
+run.json with sha256 of each.
+
+Spend lines (one fal call, nothing else):
+  google/nano-banana-3/dense-perception metric_depth, 1K
+  job 01a2957b-15f3-7330-b253-2677007628e9, USD 0.057170
+Total USD 0.06 (cap for the unit USD 1).
+
+Tests, packages/depth-relight (all files): before the change 5 files
+failed (no module); after, 44 passed (node 40, Chromium 4). Mutations,
+each undone: shadows never cast (3 failed), parallax ignoring depth
+(2 failed), window panes open (2 failed).
+Closes rows: T26 (Lighting passes), T28 (Image depth map and relight).
+Not judged (4tr): the proof is the files made and the checks passed.

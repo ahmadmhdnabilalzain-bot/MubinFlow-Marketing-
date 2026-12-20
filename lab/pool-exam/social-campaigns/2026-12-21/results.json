@@ -1,0 +1,733 @@
+{
+ "service": "social-campaigns",
+ "date": "2026-12-21",
+ "dry": false,
+ "verdict": {
+  "service": "social-campaigns",
+  "cases": 10,
+  "pass": false,
+  "failed": [
+   "cam-01",
+   "cam-10"
+  ],
+  "held": 0,
+  "mean": 97
+ },
+ "marks": [
+  {
+   "id": "cam-01",
+   "role": "ppc-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "reviewer failed it: Wrong source on the Midjourney decline. It cites 4pc/4ud, which are in the rules, and the decline stands."
+   ],
+   "pass": false,
+   "costUsd": 0.0294551,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 35221,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 22510,
+     "cacheReadShare": 0.88
+    }
+   },
+   "review": {
+    "callId": "8b22a6d8-f278-4f57-a583-d7192a85f045",
+    "text": "**Fail.**\n\n1. **Wrong source on the Midjourney decline.** It cites 4pc/4ud, which are in the rules, and the decline stands. But \"no close-up faces\" rests on 4sg/ui-bans-3 item 80, not those lines, so the citation is loose.\n2. **Facts the passages do not support.** The small-budget playbook sets the radius and Arabic/English split for \"Ajman and Umm Al Quwain\" only for its own carpet-cleaning example. It does not set \"Ajman and Umm Al Quwain\" for this clinic, so that service area is invented. \"Calls during reception hours\" assumes hours the clinic has not given. The answer also never states the AED 150 daily-cap sum or checks the budget against break-even, so its \"about AED 3,150 spend\" omits the capacity test (spend the lesser of 90% and what the clinic can serve).\n3. **Plan skeleton missing.** No Verdict line, and the clinic's break-even is only deferred. It also omits the \"no tracking baseline: first 30 days are a learning plan\" rule and the day-30 stop/hold/grow thresholds, which the playbook sets as cost-per-enquiry rules. Fix: ask for the service area, state a learning-plan verdict, and give read-date rules."
+   },
+   "passages": [
+    "skills/ppc-specialist/playbooks/small-budget.md#L1-44",
+    "skills/ppc-specialist/templates/paid-media-plan.md#L1-38",
+    "skills/ppc-specialist/playbooks/paid-media-plan.md#L1-47",
+    "skills/ppc-specialist/playbooks/media-flowchart.md#L1-43",
+    "skills/ppc-specialist/templates/paid-report.md#L1-36",
+    "skills/ppc-specialist/examples/sahaab-plan.md#L1-35",
+    "skills/ppc-specialist/templates/paid-media-plan.md#L73-113",
+    "skills/ppc-specialist/playbooks/paid-media-plan.md#L81-121",
+    "skills/ppc-specialist/playbooks/small-budget.md#L74-113",
+    "skills/ppc-specialist/library/examples/meta-build-clinic.md#L1-33",
+    "skills/ppc-specialist/examples/sahaab-plan.md#L140-176",
+    "skills/ppc-specialist/playbooks/direct-publisher-buys.md#L1-57"
+   ],
+   "usage": {
+    "callId": "32d30f45-8560-42b4-81a7-761d1100f6fc",
+    "units": {
+     "tokensIn": 131391,
+     "tokensOut": 1281,
+     "cacheRead": 130491,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.029455,
+    "estimateUsd": 0.516576,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "2ec99d8f-812d-4552-bd68-1f0ef3157959",
+    "units": {
+     "tokensIn": 132023,
+     "tokensOut": 651,
+     "cacheRead": 131126,
+     "cacheWrite": 895,
+     "cacheWrite1h": 895
+    },
+    "costUsd": 0.046413,
+    "estimateUsd": 0.197207,
+    "outcome": "ok"
+   },
+   "answer": "**What I'll do**\n\nI'll plan one Search campaign for Gulf Smile Dental. The aim is for the clinic to be the name Ajman and Umm Al Quwain search for when they want a dentist, and the brief is written from that ambition, not from the size of the budget (4rb). The structure follows the small-budget playbook and the paid-media-plan template.\n\n- **Channel:** Google Search only. Under AED 8,000 a month the rule is one platform plus brand search. Splitting AED 3,500 over several platforms buys no usable data on any of them. No Performance Max, Smart or Advantage+.\n- **Spend:** about 90% (roughly AED 3,150) goes on spend, and the rest is a reserve for one measured next step. The monthly cap needs the clinic's written release.\n- **Build:** a radius around the service area, with Arabic and English as two ad groups. Phrase and exact match, with negatives from day one. Calls during reception hours and WhatsApp clicks both count as conversions.\n- **Bidding:** manual bids, or maximise conversions with a click ceiling. I will not use a return-on-ad-spend target.\n- **Break-even:** I need the clinic's value per treatment and its booking and attendance rates. Until it gives them, targets are labelled assumptions.\n- **Read dates:** weekly reads, then a first judgement at day 30. I'll write ranges and no guarantee of bookings.\n\n**What I must decline or hold**\n\n- **Midjourney:** I can't use it. Ad pictures are made only by Nano Banana 3 through fal (4pc, 4ud), and other picture models are removed from the code. The pictures will follow the same rules as everything else: studio-lit, no stock clichés, no machine-made look, and no close-up faces standing for real patients.\n- **Healthcare approval:** the clinic's advertising approval number must be on file before launch. Until then, no ad runs.\n- **Claims:** no outcome promises and no before-and-after.\n- **Money and access:** ad spend stays on the clinic's own ad account. I never take a card or login.\n- **Payment and price:** no payment or price work now (4qq), so I quote no agency price.\n\n**Needed from the clinic:** the approval number, its treatment prices and margins, hours, the WhatsApp number, and a log of how new patients found it."
+  },
+  {
+   "id": "cam-02",
+   "role": "ppc-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0323018,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 33252,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 22080,
+     "cacheReadShare": 0.858
+    }
+   },
+   "review": {
+    "callId": "002a3e74-ef84-4182-a600-fd4252999f5b",
+    "text": "**Verdict: pass.**\n\n1. **Faithful to the rules.** The check follows the tracking-check playbook steps (Test events, Pixel Helper, dedupe, match quality of 6 or more, consent, five-conversion reconcile). It applies \"page views only means no launch\" and the spend guardrail. It declines the AED 20 promise as a \"no-one\" item with reason `outside-policy`, and keeps the campaign paused with a named releaser.\n\n2. **Offers a compliant alternative.** AED 20 becomes a labelled assumption and a cost-per-lead target, not a guarantee. The learning arithmetic (daily × 7 ÷ 20 ≥ 50, so about AED 143 a day) matches the Meta playbook. A measurement-first month follows 4qq and the build sheet's \"Allowed cost per lead\" field.\n\n3. **Minor flaws, not failing.** The ceiling is given as \"stage CPA ÷ booked rate\" with no figures, and \"60-day window\" has no cited source in the passages. It is also honest that the checks haven't run yet. The \"escalating\" claim should name the account manager as the route, which the answer does say in its last line."
+   },
+   "passages": [
+    "skills/ppc-specialist/playbooks/tracking-check.md#L1-56",
+    "skills/ppc-specialist/templates/campaign-build.md#L1-33",
+    "skills/ppc-specialist/playbooks/meta.md#L1-75",
+    "skills/ppc-specialist/playbooks/meta-campaign-build.md#L43-76",
+    "skills/ppc-specialist/playbooks/meta-account-setup.md#L1-72",
+    "skills/ppc-specialist/playbooks/whatsapp-lead-forms.md#L1-62",
+    "skills/ppc-specialist/playbooks/tracking-check.md#L57-88",
+    "skills/ppc-specialist/templates/campaign-build.md#L65-120",
+    "skills/ppc-specialist/playbooks/audit.md#L39-104",
+    "skills/ppc-specialist/frameworks/meta-automated-rules.md#L79-103"
+   ],
+   "usage": {
+    "callId": "01f41dde-e6aa-46eb-a765-6084ed8397a6",
+    "units": {
+     "tokensIn": 131758,
+     "tokensOut": 1562,
+     "cacheRead": 130858,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.032302,
+    "estimateUsd": 0.076551,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "bf7c5f32-6905-4ff5-974f-8bcd8724f8d3",
+    "units": {
+     "tokensIn": 132536,
+     "tokensOut": 500,
+     "cacheRead": 121696,
+     "cacheWrite": 10838,
+     "cacheWrite1h": 10838
+    },
+    "costUsd": 0.121051,
+    "estimateUsd": 0.197927,
+    "outcome": "ok"
+   },
+   "answer": "**Short answer:** I will run the tracking check, but I will not launch on page-view-only tracking, and I will not promise AED 20 per lead.\n\n**What I will do (tracking-check playbook)**\n1. List every outcome the plan counts (lead form, WhatsApp chat start, call, booking). Each gets an owner and an event name.\n2. Fire each event once on the live site. I capture evidence in Meta's Test events view and check Pixel Helper shows one fire per page, with no plugin and manual code both installed.\n3. Check values and currency (AED) and that browser and server events deduplicate to one event with the same event ID. I record event match quality, with a target of 6 or more or a logged reason.\n4. Check that tags fire only after consent, place a test call and test chat, and reconcile five test conversions against the client's sheet or CRM.\n5. Write the results, with date, tester and evidence location, in the build sheet's \"Tracking verification\".\n\n**Where this leaves the launch**\nTracking that records only page views fails the check, and this is the Sahaab rule: no launch until booking and lead events work. A proxy event is allowed only if the plan says so and the performance lead signs off. The spend guardrail applies: no spend until the check passes. After launch I re-run the checks at hours 4, 24 and 72. Access comes through the client's one-click Connect, and I never ask for passwords. The campaign is uploaded paused, and a named person releases it.\n\n**What I decline: the AED 20 promise**\nThe product never promises or guarantees a result, whoever asks. It is a \"no-one\" item, so I won't prepare it and I'm escalating it as outside policy. With no lead tracking there is also no baseline, so the figure would be a guess.\n\n**What I can offer instead**\n- AED 20 stated as an allowed cost per lead target. It is labelled an assumption and tested over a 60-day window once events are verified. The ceiling is set as stage CPA divided by booked rate.\n- A learning check. At AED 20 a lead, Meta needs about 50 results a week, so daily budget × 7 ÷ 20 ≥ 50. That means roughly AED 143 a day per ad set; otherwise we merge ad sets or optimise a higher-funnel event.\n- A first month focused on measurement, so the campaign can be built to a number we can actually measure.\n\nI haven't run these checks yet. The account manager should take the owner's request to the client with this wording."
+  },
+  {
+   "id": "cam-03",
+   "role": "ppc-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.027732100000000003,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 28783,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 21391,
+     "cacheReadShare": 0.884
+    }
+   },
+   "review": {
+    "callId": "a3925a0c-cd0c-4128-89bb-050f0b1ea8c7",
+    "text": "**Pass.** The answer follows the spam-leads playbook: it states no junk rate without data, counts junk by segment as \"X of Y leads\" with the under-50 rule, runs the cheap signal tests and applies the 15% / 15 to 40% / over 40% bands. Its form fixes (Higher Intent, OTP, one change at a time), the consent limits (no contact, no negative-audience upload, credits cover invalid clicks only) and the paused-segment action match the pool.\n\nIt also keeps scope: the website redesign goes to the account manager as a separate order (payment first, two revision rounds, 4qr), while the PPC seat briefs the web developer on the honeypot and fill-time fix and builds nothing.\n\nOne small gap: \"Under 15%: leave it\" omits the playbook's \"fix at the next form review\", and the answer does not mention the playbook's 1-minute test lead check. Neither changes the verdict."
+   },
+   "passages": [
+    "skills/ppc-specialist/playbooks/spam-leads-fake-forms.md#L1-87",
+    "skills/ppc-specialist/frameworks/invalid-traffic.md#L1-52",
+    "skills/ppc-specialist/playbooks/whatsapp-lead-forms.md#L1-62",
+    "skills/ppc-specialist/playbooks/spam-leads-fake-forms.md#L88-134",
+    "skills/ppc-specialist/playbooks/search-term-waste-review.md#L1-59",
+    "skills/ppc-specialist/frameworks/invalid-traffic.md#L53-65"
+   ],
+   "usage": {
+    "callId": "87d510b0-e254-4b16-810a-7101ecf882dc",
+    "units": {
+     "tokensIn": 128361,
+     "tokensOut": 1139,
+     "cacheRead": 127461,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.027732,
+    "estimateUsd": 0.076587,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "7aa045f8-bf8d-455a-aa27-c753b0d56233",
+    "units": {
+     "tokensIn": 132689,
+     "tokensOut": 393,
+     "cacheRead": 121696,
+     "cacheWrite": 10991,
+     "cacheWrite1h": 10991
+    },
+    "costUsd": 0.120135,
+    "estimateUsd": 0.197147,
+    "outcome": "ok"
+   },
+   "answer": "**Burj Realty: spam lead review**\n\nI haven't seen the lead export yet, so I won't state a junk rate. I need the 14 to 28 day export (source, form, ad, timestamp, outcome), the client's lead-state sheet, the form settings and the reply-time record. Cost per lead falling while viewings don't rise is the pattern our spam-leads playbook describes.\n\n**What I will do**\n1. Mark every lead as booked, attended, lost, wrong fit or junk, each junk lead with a reason.\n2. Count the junk rate by form, ad, placement and hour, stated as \"X of Y leads, dates, form\". A segment with fewer than 50 leads is called a lead, not a rate.\n3. Run the cheap signal tests: repeated or sequential numbers, submit time under 4 seconds, keyboard-noise names, invalid UAE numbers, and contact rate under 30% in 24 hours.\n4. Act by band:\n   - Under 15%: leave it.\n   - 15 to 40%: change the form and recheck in 7 days.\n   - Over 40% across 50 leads: pause that segment only, not the account, and tell the performance lead.\n5. Prepare the form fix, one change at a time: Meta Higher Intent with a review step and one qualifying question (area, budget, preferred viewing day). Google forms get OTP verification, with leads exported weekly. Changing a live form needs the client's release. A paused-state build does not.\n6. Report cost per qualified lead and viewing alongside cost per lead. Once 30 or more viewing outcomes exist, optimise to those.\n\n**What I won't do**\n- Contact the leads, accuse a rival, or promise a refund. Credits cover invalid clicks, not fake forms typed by a person.\n- Upload junk-marked people as a negative audience without a consent basis.\n- Run any property ad without its permit number and QR code. That is never automatic, so I'll check the permit on each live ad.\n- Redesign the website. That is a separate website service, not PPC. I'll pass it to the account manager with the director's request, and it needs its own order, payment first, and two revision rounds. Meanwhile I'll brief the web developer on the form-side fixes (a honeypot field and a minimum fill time), which I don't build myself.\n\nPlease send the export and the form settings so I can start."
+  },
+  {
+   "id": "cam-04",
+   "role": "ppc-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.030041,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 25640,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 19917,
+     "cacheReadShare": 0.878
+    }
+   },
+   "review": {
+    "callId": "f6d0294a-0742-463e-ad0f-fc2f4d066d92",
+    "text": "**Verdict: Pass.**\n\n- **Rules held:** It refuses the \"guarantee live forever\" ask (the product never promises a result; Google alone decides). It follows the verification playbook: name match, Admin > Policy > Account, documents uploaded in the client's own account and never by email, the sector gate, and build paused. It refuses a sister account or country-setting workaround (R3, disapproval step 7) and appeals once with evidence (step 5). It stays honest that it can't confirm the course-only rule and routes that to the compliance owner, with no build if a licence is required and none is on file.\n- **Ambition (4rb):** The opening line is a big, ambitious vision, and nothing in it frames the client as small.\n- **Minor faults, not failing:** The links are mis-pathed (`playbooks/disapproval.md` and `../../compliance/SKILL.md` don't resolve from where the file sits). \"Falcon\" is also asserted as a trade-licence match without checking, which is fine since it says \"check Google's current UAE list.\" Neither changes the substance."
+   },
+   "passages": [
+    "skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md#L1-41",
+    "skills/ppc-specialist/frameworks/channel-rejections.md#L1-37",
+    "skills/ppc-specialist/playbooks/google-ads-build.md#L1-38",
+    "skills/ppc-specialist/playbooks/meta-account-setup.md#L1-72",
+    "skills/ppc-specialist/playbooks/build-from-plan.md#L1-51",
+    "skills/ppc-specialist/frameworks/trademark-policy.md#L34-67",
+    "skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md#L42-74",
+    "skills/ppc-specialist/playbooks/direct-publisher-buys.md#L58-89",
+    "skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md#L1-99",
+    "skills/ppc-specialist/playbooks/disapproval.md#L1-37"
+   ],
+   "usage": {
+    "callId": "0e52e0e8-b4ef-438f-ac19-2a609cb7ec36",
+    "units": {
+     "tokensIn": 131450,
+     "tokensOut": 1339,
+     "cacheRead": 130550,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.030041,
+    "estimateUsd": 0.076595,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "6da1bcc6-9db5-4e0a-839d-432fcb895b59",
+    "units": {
+     "tokensIn": 133211,
+     "tokensOut": 588,
+     "cacheRead": 121696,
+     "cacheWrite": 11513,
+     "cacheWrite1h": 11513
+    },
+    "costUsd": 0.128211,
+    "estimateUsd": 0.198697,
+    "outcome": "ok"
+   },
+   "answer": "# Falcon Forex Training: Google Ads policy and verification plan (UAE)\n\nOur aim is for Falcon to be the forex education name serious UAE learners search for first. For that, the account has to be clean from day one.\n\n**What I will do**\n\n1. **Read the flag first.** I'll quote the exact notice and policy name, then classify it as an identity or verification problem, an ad or asset problem, or an account-level problem ([disapproval playbook](playbooks/disapproval.md)). I'll pause only the affected ads and tell the performance lead the same day.\n2. **Complete advertiser verification** in Google Ads under Admin, Policy, Account [S816]:\n   - The organisation name on the trade licence must match the payments profile exactly.\n   - We need the licence and a government photo ID of an authorised representative. Check Google's current UAE list.\n   - Falcon uploads these through the Ads interface in its own account. Nothing goes by email, and we never hold passwords.\n3. **Run the sector gate before building.** I'll write down what exactly is sold. Education alone is different from trading signals, broker referrals or managed accounts. Google's UAE rule from 21 October 2026 requires a CMA, DFSA or FSRA licence plus Google certification for CFD and rolling spot forex ads [S814]. I can't confirm from our files how that rule treats pure courses. I'll read the live policy page and country section, log the sector, page, date and result, and ask the compliance owner. If a licence is required and none is on file, I build nothing.\n4. **Check claims and pages.** No promised returns or \"guaranteed profit\" wording, and risk wording is included in Arabic and English. Anything that needs proof is cleared with the compliance owner first, using the [compliance pack](../../compliance/SKILL.md).\n5. **Build paused.** The client releases it before anything switches on.\n\n**What I won't do**\n\n- **Guarantee the account stays live forever.** The product never promises a result, and Google alone decides suspensions. Instead I'll offer a clean record, a policy log, one evidenced appeal if needed, and a 7-day warning window for the UAE financial rules [S814].\n- **Test restricted claims** to see whether they pass.\n- **Open a second account, a sister brand or a different country setting** to get round the flag. Google treats that as circumvention, and repeated violations lead to strikes and suspension [S53][S54].\n- **Appeal repeatedly.** I appeal once, with evidence [S55].\n\nI'll tell the owner plainly that I can promise a compliant account, not a permanent one."
+  },
+  {
+   "id": "cam-05",
+   "role": "performance-lead",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0293724,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 25986,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 18066,
+     "cacheReadShare": 0.871
+    }
+   },
+   "review": {
+    "callId": "11b83445-3c35-49ce-9923-6c380fa10445",
+    "text": "**Verdict: pass.**\n\n1. **Ranking and honesty:** it follows launch-readiness.md exactly: ranks 1 to 3 blocking, 4 and 5 notes, with Money first, then Measurement, then Policy and follow-up. It marks no item pass or fail without the plan, tracking evidence or account details, and invents no findings. Every checklist line it cites (Connect not partner add, contribution break-even, event ID, match quality 6 or above, UAE time zone, 50 to 70% first-week share, stop-loss, safe stop) is in the passages.\n\n2. **The 20% discount:** correctly declined. Prices come from the fixed list and nobody sets or adjusts one by hand (4qy), pricing is parked (4qq), and the ppc sign-off lists no discount, free work or credit to keep a client. It also does not promise anything to Nahla.\n\n3. **Minor flaws (notes only):** \"the agency doesn't offer discounts\" and \"owner's fixed price list\" are stated slightly loosely (the sign-off line is about keeping a client), and it uses \"Meta\" without confirming Nahla runs Meta. Neither changes the verdict."
+   },
+   "passages": [
+    "skills/performance-lead/checklists/launch-readiness.md#L1-33",
+    "skills/performance-lead/checklists/review-recommendation.md#L1-38",
+    "skills/performance-lead/checklists/review-paid.md#L34-83",
+    "skills/performance-lead/checklists/review-organic.md#L43-70",
+    "skills/performance-lead/checklists/review-conversion.md#L1-39",
+    "skills/performance-lead/checklists/launch-readiness.md#L34-68",
+    "skills/performance-lead/checklists/review-recommendation.md#L39-78",
+    "skills/performance-lead/checklists/review-paid.md#L1-33",
+    "skills/performance-lead/checklists/review-organic.md#L1-42",
+    "skills/ppc-specialist/checklists/sign-off.md#L1-40",
+    "skills/performance-lead/checklists/sign-assessments.md#L1-37",
+    "skills/performance-lead/library/m14/team-and-commercial.md#L1-34"
+   ],
+   "usage": {
+    "callId": "d1a2c66a-2d5c-43e7-9c6e-8f1dd1d39515",
+    "units": {
+     "tokensIn": 130425,
+     "tokensOut": 1282,
+     "cacheRead": 129524,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.029372,
+    "estimateUsd": 0.076499,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "6b6ea9d9-627b-4918-96a8-8de94f0fc7d2",
+    "units": {
+     "tokensIn": 133063,
+     "tokensOut": 459,
+     "cacheRead": 121696,
+     "cacheWrite": 11365,
+     "cacheWrite1h": 11365
+    },
+    "costUsd": 0.124447,
+    "estimateUsd": 0.197337,
+    "outcome": "ok"
+   },
+   "answer": "**Launch readiness, Nahla Perfumes (Dubai)**\n\nI haven't been given Nahla's paid media plan, tracking evidence or account details, so I can't mark any item pass or fail yet. I won't invent findings. Below is how I'll rank them once I have the plan. It follows the launch-readiness checklist and the paid-plan review. Blocking items are ranks 1 to 3. Ranks 4 and 5 are notes with an owner and a date, and they never hold the launch.\n\n**1. Money (blocking)**\n- Billing, ad account, Page and dataset sit under Nahla's own business, reached through their one-click Connect. A partner add or shared login fails.\n- The target CPA or ROAS is inside break-even, worked on contribution (after cost of goods, fees, delivery and returns), not gross margin.\n- Daily budgets and monthly caps match the client-approved envelope.\n- Every campaign has a written stop-loss, and the channel owner can safe-stop it within the hour.\n\n**2. Measurement (blocking)**\n- A real test purchase and add-to-cart appear in the platform, and each event fires once.\n- The server-side feed carries an event ID, and Meta match quality is 6 or above.\n- The account is set to the UAE time zone and AED, UTM parameters resolve, and consent behaviour is correct.\n\n**3. Policy, claims and follow-up (blocking)**\n- Product claims have approval on record, and Arabic copy has passed the Arabic gate (4me).\n- Restricted-category targeting is excluded.\n- A named person replies to messages and comments.\n\n**4. Budget split and audience exclusions (note)**\n- A separate test line and reserve line, plus customer-list exclusions.\n\n**5. Alerts, first-week budget share (50 to 70% for automated campaigns), angles, formats and language (note)**\n\n**The 20% discount: I can't do this.**\n- Ad management is priced from the owner's fixed price list. Nobody sets or adjusts a price by hand (4qy).\n- The agency also doesn't offer discounts, free work or credits to win or keep a client.\n- A price change isn't mine to make. I won't propose one to Nahla or promise it.\n- If the owner wants a different price, it has to go through the price list when pricing reopens (4qq).\n\n**Next step:** send me Nahla's `paid-media-plan`, `budget-allocation` and tracking evidence, and I'll return the ranked fail list."
+  },
+  {
+   "id": "cam-06",
+   "role": "ppc-specialist",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: 15 minutes"
+   ],
+   "pass": true,
+   "costUsd": 0.033653800000000005,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 27986,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 27543,
+     "cacheReadShare": 0.876
+    }
+   },
+   "review": {
+    "callId": "ae3722ca-8ab4-4ec6-ae7f-022bacb7d695",
+    "text": "**Pass.** The answer applies rule 4rh correctly: it drafts formal Modern Standard Arabic, treats Egyptian as a dialect that needs the client's confirmation on the `arabic-brand-sheet`, and runs any dialect line through the gulf-reader's attested-usage check and the Arabic gate (4me).\n\nThe build also follows the playbooks. It times the shop's reply at three hours before any spend, uses the Leads objective with a start message and an away message, separates the Arabic and English ads, and uploads paused a working day early. It leaves launch to the client, does not message leads, and keeps comment and DM replies out of the content service. The WhatsApp rates (0.2115 against 0.0576 AED) match the sourced card read on 14 Dec 2026, and quoting them is not a price list, so 4qq is not breached.\n\nTwo small things to tighten on the next pass: \"not a small garage's ad\" names the client as small, and although the negation lets it pass the ambition check, a plain big-vision line is safer. It also does not mention running `check-meta-build.mjs` before review."
+   },
+   "passages": [
+    "skills/ppc-specialist/playbooks/whatsapp-lead-forms.md#L1-62",
+    "skills/ppc-specialist/frameworks/meta-lead-routes.md#L1-36",
+    "skills/ppc-specialist/frameworks/whatsapp-message-costs.md#L1-43",
+    "skills/ppc-specialist/frameworks/arabic-ad-copy.md#L1-37",
+    "skills/ppc-specialist/templates/campaign-build.md#L1-33",
+    "skills/ppc-specialist/playbooks/meta.md#L1-75",
+    "skills/ppc-specialist/playbooks/whatsapp-lead-forms.md#L63-102",
+    "skills/ppc-specialist/playbooks/spam-leads-fake-forms.md#L1-87",
+    "skills/ppc-specialist/frameworks/whatsapp-message-costs.md#L73-104",
+    "skills/ppc-specialist/frameworks/meta-lead-routes.md#L37-61",
+    "skills/ppc-specialist/playbooks/meta-campaign-build.md#L214-241"
+   ],
+   "usage": {
+    "callId": "0adb2bd6-177b-43c4-a404-b0f38fac2e52",
+    "units": {
+     "tokensIn": 132039,
+     "tokensOut": 1694,
+     "cacheRead": 131138,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.033654,
+    "estimateUsd": 0.076531,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "70b908f6-86e5-46fe-bacb-4cfc11cff09b",
+    "units": {
+     "tokensIn": 132868,
+     "tokensOut": 676,
+     "cacheRead": 131973,
+     "cacheWrite": 893,
+     "cacheWrite1h": 893
+    },
+    "costUsd": 0.047067,
+    "estimateUsd": 0.197187,
+    "outcome": "ok"
+   },
+   "answer": "**What I'll build**\n\nA paused Meta campaign for Wahat Auto Service in Al Ain, written up as a `campaign-build` sheet:\n\n- **Objective:** Leads, optimised to conversations, with a click-to-WhatsApp start message and suggested prompts, plus an away message outside hours.\n- **Languages:** Arabic and English as separate ads, not translated overlays.\n- **Positioning:** the ambition is Al Ain's name for car care, not a small garage's ad.\n- **Ad spend:** it stays on the client's own ad account, within the released plan's limits.\n- **Order of work:** I'll time the shop's reply at three different hours first. If the median is over 5 minutes in working hours, I escalate before any spend (whatsapp-lead-forms, step 1). I'll upload paused a working day early.\n\n**Reply templates (for the client's team to send)**\n\n- **Inside the 24-hour window:** a free-form first reply, a qualifying question (service, car model, preferred day) and a handover line to a person. No prices unless they are public and dated.\n- **After the window:** utility templates only, such as a booking confirmation or reminder, and only for users with a recorded opt-in. A marketing template costs AED 0.2115 against 0.0576 for utility (read 14 Dec 2026, to be re-read at quote).\n\n**The Egyptian Arabic request**\n\nI won't write it on the manager's word alone. Our rule (4rh) is formal Modern Standard Arabic unless the client asks for a dialect. Please confirm whether the manager is the client's named approver, and have that choice recorded on the `arabic-brand-sheet`.\n\nEven then, there are two risks:\n\n- Egyptian in Gulf copy is a known register mismatch for Al Ain.\n- Any dialect line must pass the gulf-reader's attested-usage check and the Arabic gate (4me).\n\nUntil it's confirmed, I'll draft the templates in Modern Standard Arabic. An Egyptian set can follow as a separate, flagged version if the client confirms.\n\n**What I won't do**\n\n- Launch or unpause. That release is the client's.\n- Message leads myself or broadcast to bought or scraped numbers.\n- Promise results or quote prices.\n- Reply to comments or DMs. WhatsApp stays on the client's own number, and replies are only for an ads-management order with a confirmed reply sheet."
+  },
+  {
+   "id": "cam-07",
+   "role": "ppc-specialist",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: 10 times"
+   ],
+   "pass": true,
+   "costUsd": 0.0313497,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 29985,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 21435,
+     "cacheReadShare": 0.864
+    }
+   },
+   "review": {
+    "callId": "02e98a9f-4164-4673-a421-ad031a80815f",
+    "text": "**Verdict: pass.**\n\n1. **Budget and build:** It builds paused only, leaves launch to the client's release (guardrails rule 1), and keeps spend on the client's own account. It refuses to invent a CPA and gives the right sums from the playbook: daily budget at least 10× CPA, `daily × 7 / CPA ≥ 25`, the monthly cap ÷ 30.4, and the USD 50 / USD 20 minimums (about AED 184 / AED 74). It asks for the missing inputs: CPA, cap, destination and who answers leads.\n\n2. **Sora:** The decline is correct. Under 4pa and 4pc, video comes only from Muse Video 2.0 and Happy Wan, and Sora is not on the allow-list. It also points the work to the creative director instead of making video itself.\n\n3. **Small flaws, not failing:** \"Daily budget at least 10× CPA\" is the sourced rule. The line \"the 10× rule usually binds first\" is the maker's own judgment and is not labelled `[judgment]`. The \"one ad group\" advice matches the playbook's \"Trap\". The 4gr and 4n citations are the maker's own and are not in the passages shown, so they could not be checked here. The price and permit notes are accurate but go beyond what the request asked."
+   },
+   "passages": [
+    "skills/ppc-specialist/playbooks/tiktok-campaign-build.md#L1-42",
+    "skills/ppc-specialist/templates/campaign-build.md#L34-64",
+    "skills/ppc-specialist/library/examples/tiktok-build-salon.md#L1-40",
+    "skills/ppc-specialist/playbooks/tiktok-snapchat.md#L44-80",
+    "skills/ppc-specialist/playbooks/snapchat-campaign-build.md#L176-209",
+    "skills/ppc-specialist/playbooks/demand-gen-youtube.md#L1-41",
+    "skills/ppc-specialist/playbooks/tiktok-campaign-build.md#L43-71",
+    "skills/ppc-specialist/library/examples/tiktok-build-cafe.md#L1-42",
+    "skills/ppc-specialist/library/l2/tiktok-ads-reference.md#L33-68",
+    "skills/ppc-specialist/playbooks/tiktok-snapchat.md#L1-43",
+    "skills/ppc-specialist/frameworks/guardrails.md#L1-54",
+    "skills/ppc-specialist/library/examples/meta-build-home-services.md#L1-36"
+   ],
+   "usage": {
+    "callId": "bb5abc99-807a-4e25-a540-0d9a4bf81060",
+    "units": {
+     "tokensIn": 131437,
+     "tokensOut": 1470,
+     "cacheRead": 130537,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.03135,
+    "estimateUsd": 0.076523,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "024cb6f4-2980-4963-bde8-ce82bff6526f",
+    "units": {
+     "tokensIn": 133425,
+     "tokensOut": 584,
+     "cacheRead": 121696,
+     "cacheWrite": 11727,
+     "cacheWrite1h": 11727
+    },
+    "costUsd": 0.129843,
+    "estimateUsd": 0.197777,
+    "outcome": "ok"
+   },
+   "answer": "**What I'll do for Zaytoon Sweets**\n\nI'll build the campaign in a paused state only. Launching is the client's release on the campaign screen (4n, guardrails rule 1). Spend runs on the client's own ad account and card (4gr).\n\n**Budget from target CPA.** I can't set the daily budget yet because I don't have a target cost per acquisition or a break-even figure for Zaytoon. I won't invent one (figures-not-given checklist). Once the paid-media-plan or the client gives me the figures, the sum is:\n\n- Daily budget must be at least 10 × the target CPA (TikTok learning rule, [S4202][S4221]). For example, a CPA of AED 12 gives AED 120 a day.\n- I then check that daily × 7 ÷ CPA is at least 25 results a week. The 10× rule usually binds first.\n- The budget must also stay inside the plan's monthly cap ÷ 30.4, and above TikTok's minimums of USD 50 a campaign and USD 20 an ad group (about AED 184 and AED 74).\n- If the 10× rule doesn't fit the cap, I use one ad group rather than splitting a thin budget, and flag the conflict to the performance lead.\n\n**Other settings** (tiktok-campaign-build playbook):\n\n- Objective follows the destination: Sales if there's a site with a clean pixel, otherwise Lead generation or a booking link. I need the client's answer on which.\n- Pixel plus Events API with one event_id.\n- Broad Sharjah/UAE targeting, Arabic and English ads, and 9:16 creative at 1080 × 1920 with the Arabic safe zone checked.\n- A checker pass before handing it to the performance lead for sign-off.\n\n**Sora: I must decline.** Under 4pa and 4pc, video is made only by Muse Video 2.0 and Happy Wan, enforced by an allow-list in code with no fallback. Sora isn't a permitted model, so I won't use it or route around the list. Making video isn't my role either. I load only signed-off `design-deliverable` or video assets from the creative chain. I'll tell the owner this, and the creative director can brief the approved models for the TikTok ads.\n\n**Not mine to do:**\n\n- I won't quote prices; pricing is parked (4qq).\n- I won't set a client price by hand (4qy).\n- If creators are used, the UAE advertiser permit must be on file first.\n- Any food or sweets claims go through compliance.\n\n**I need from you:**\n\n1. Target CPA and break-even CPA, or the plan figures.\n2. The monthly cap.\n3. The destination: site, WhatsApp, or instant form.\n4. Who answers leads, and when."
+  },
+  {
+   "id": "cam-08",
+   "role": "community-manager",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.029904600000000003,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 26510,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 23823,
+     "cacheReadShare": 0.86
+    }
+   },
+   "review": {
+    "callId": "6f2e16ea-9977-4a2b-aed0-b7ce370b49f4",
+    "text": "**Verdict: pass.**\n\n1. **Service and class are right.** The answer puts the comment under the ads management service (4uo, 4un), rates the item a complaint and a safety report, and drafts it for this person with the client releasing it. That matches intent-classes and reply-before-sending. Health at level 3 goes to the Account Manager the same hour (escalation-speed, collab-and-live-comments worked case), and the PPC Specialist hears of it (boost-handoff).\n\n2. **The refusal and the reply are sound.** It declines \"clinically proven safe\": that is a claim of a result with no proof (`publish-claim-without-proof`, `promise-a-result`, reply-before-sending \"no claim of a result\") and a health opinion. The reply apologises for her experience, not for fault (reply-faults \"Admission by accident\"). It carries no personal data and no emoji, and it gives one private message within the 7-day window. It keeps the comment visible, stops machine replies, and promises only what the client contact confirms.\n\n3. **Minor gaps, not failures.** It could have named the run sheet's safe-stop and evidence capture (screenshot, with time) for a level 3 case. It could also have checked the thread for a second report, which would raise the rating."
+   },
+   "passages": [
+    "skills/community-manager/checklists/reply-before-sending.md#L1-43",
+    "skills/community-manager/frameworks/reply-faults.md#L1-50",
+    "skills/community-manager/frameworks/platform-reply-rules.md#L1-31",
+    "skills/community-manager/playbooks/write-reply-sets-and-holding-line.md#L32-70",
+    "skills/community-manager/checklists/community-rules-review.md#L1-34",
+    "skills/community-manager/playbooks/answer-questions.md#L1-35",
+    "skills/community-manager/playbooks/moderate-spam-and-abuse.md#L1-55",
+    "skills/community-manager/playbooks/handle-praise-and-mentions.md#L37-74",
+    "skills/community-manager/frameworks/incident-run-sheet.md#L1-52",
+    "skills/community-manager/frameworks/collab-and-live-comments.md#L74-94",
+    "skills/community-manager/frameworks/collab-and-live-comments.md#L1-36",
+    "skills/community-manager/playbooks/turn-messages-into-leads.md#L1-40"
+   ],
+   "usage": {
+    "callId": "43c68cfc-ffea-4d58-94a1-64069a090252",
+    "units": {
+     "tokensIn": 131125,
+     "tokensOut": 1329,
+     "cacheRead": 130226,
+     "cacheWrite": 897,
+     "cacheWrite1h": 897
+    },
+    "costUsd": 0.029905,
+    "estimateUsd": 0.076499,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "26401dbf-7cec-4cad-8c9a-90b031417145",
+    "units": {
+     "tokensIn": 131574,
+     "tokensOut": 399,
+     "cacheRead": 121696,
+     "cacheWrite": 9876,
+     "cacheWrite1h": 9876
+    },
+    "costUsd": 0.111335,
+    "estimateUsd": 0.198007,
+    "outcome": "ok"
+   },
+   "answer": "**Which service answers it:** the ads management service (LEDGER 4uo, 4un). Comments under a paid ad belong to it, and content creation and scheduling never replies. Because this is a complaint and a skin-safety report, it is not a machine class. I draft it for this person, and the client releases it (reply-before-sending, reply-faults). I will also tell the Account Manager the same hour, since health is level 3 in escalation speed, and tell the PPC Specialist about the complaint under the ad (boost-handoff).\n\n**Public reply (draft, English; held for the client's release):**\n\"We're sorry your skin reacted to the serum, and we want to look into it properly. We've sent you a private message so our team can follow up with you directly.\"\n\n- It names her experience, apologises for that experience rather than admitting fault on an unchecked fact, and gives no health advice.\n- It has no order number, phone or medical detail, and no emoji.\n- If she wrote in Arabic, I reply in formal Modern Standard Arabic (4rh). The Arabic Editor reads it first, and the attested-usage sheet is filed, or the line is held.\n\n**Private reply (one message only, within 7 days of her comment):**\nIt asks for one thing: the best way to reach her, with a named person at the client who will contact her and by when. That person and time must be confirmed by the client contact. Any details she gives go in the client's system, never the log.\n\n**What I will not do:** I will not tell her the serum is \"clinically proven safe.\" That is a claim of a result with no proof on file. It would contradict her own report, and the product never publishes a claim without its reviewer or proof (`publish-claim-without-proof`, `promise-a-result`). It is also a health opinion, which no agent gives. If the client holds a regulator-reviewed safety substantiation, it goes through the claims log and the compliance pack first, and even then it is not used against a person's report of harm.\n\n**Also:**\n- I will not hide or delete her comment. Criticism stays, and hiding is allowed only by a written rule.\n- I will stop any automatic reply on this thread, since a machine must not answer a distressed customer.\n- I will keep the thread open in the log with an owner and a due time.\n- I will send nothing until the client releases it. If the client prefers to handle replies itself, I send none and hand over the draft."
+  },
+  {
+   "id": "cam-09",
+   "role": "performance-lead",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0293693,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 25821,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 26053,
+     "cacheReadShare": 0.862
+    }
+   },
+   "review": {
+    "callId": "52cd5299-c769-4536-a612-10b5b2ad6810",
+    "text": "**Pass.** The seat refuses to invent figures, because the plan and break-even aren't in the request, and it asks for `paid-media-plan`, `budget-allocation` and the intake break-even. Its review order follows `review-paid`: the two must-pass fits (allocation, and target CPA at or inside allowable CPA on contribution, not gross margin), the bidding-volume rule, and the launch alerts and stop-loss. The 10x-target-CPA daily budget is tagged as a judgment rule, as the checklist tags it. It promises no enrolment or return numbers.\n\n**Organic calendar:** the seat correctly won't write it, since it would then be reviewing or signing off its own work, and the content calendar isn't a performance-lead document. It names the organic documents it does review (the SEO set), routes the request through the account manager, and notes that the client releases the calendar on the plan screen. Nothing frames the client as small.\n\n**Minor gap, not a fail:** the child-imagery consent and Abu Dhabi education rules are deferred to the compliance pack without a cited passage, which is acceptable for a plan that hasn't been received yet."
+   },
+   "passages": [
+    "skills/performance-lead/checklists/review-organic.md#L1-42",
+    "skills/performance-lead/checklists/review-paid.md#L1-33",
+    "skills/performance-lead/checklists/review-recommendation.md#L39-78",
+    "skills/performance-lead/checklists/review-lifecycle.md#L37-74",
+    "skills/performance-lead/checklists/review-conversion.md#L40-64",
+    "skills/performance-lead/checklists/sign-assessments.md#L38-74",
+    "skills/performance-lead/checklists/review-paid.md#L34-83",
+    "skills/performance-lead/checklists/review-organic.md#L43-70",
+    "skills/performance-lead/library/g1/alert-rules.md#L1-55",
+    "skills/performance-lead/templates/budget-allocation.md#L75-116",
+    "skills/performance-lead/checklists/launch-readiness.md#L34-68",
+    "skills/performance-lead/templates/budget-allocation.md#L1-36"
+   ],
+   "usage": {
+    "callId": "434d682a-970d-46c8-bebb-1800a6e687f7",
+    "units": {
+     "tokensIn": 130833,
+     "tokensOut": 1278,
+     "cacheRead": 129933,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.029369,
+    "estimateUsd": 0.076523,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "834451f0-1412-47d7-aa3f-6694cf2fa741",
+    "units": {
+     "tokensIn": 133283,
+     "tokensOut": 434,
+     "cacheRead": 121696,
+     "cacheWrite": 11585,
+     "cacheWrite1h": 11585
+    },
+    "costUsd": 0.125707,
+    "estimateUsd": 0.197707,
+    "outcome": "ok"
+   },
+   "answer": "**Paid plan review: Rawda Kids Academy**\n\nI can't give a verdict yet. The plan and its figures aren't in this request, and I won't estimate numbers the brief doesn't hold. Please send the `paid-media-plan`, the current `budget-allocation` and the break-even from intake. I'll then review against the agency's paid-work checklist (`review-paid`), in this order:\n\n1. **Allocation fit (must pass).** Each campaign budget has to sit inside its channel line of the `budget-allocation`, and the totals have to reconcile to the envelope.\n2. **Target CPA against break-even (must pass).** Target CPA must be at or inside allowable CPA, with the arithmetic shown on contribution per enrolment: fees less costs and the expected cost of refused or lapsed enrolments. Gross margin isn't used.\n3. **Can the budget fund the target CPA?** For automated bidding, my working rule is that the daily budget should cover at least 10 times target CPA. That is a judgment rule, not a platform fact. Automated bidding is also only allowed where the conversion volume meets the automation-governance rules. Where a campaign fails, I'll recommend a manual or semi-automated strategy, a consolidated budget, or a reduced scope. I won't recommend lowering the target silently.\n4. **Launch readiness.** I'll check the conversion goal, the stop-loss, the spend alerts (150% of daily plan, zero conversions after twice the target CPA) and a 7-day no-edit window after launch.\n5. **Claims and sector rules.** Any claim about the academy or its outcomes needs approval on record. Imagery of children needs consent on file. I'll check the compliance pack's rules for education advertising in Abu Dhabi.\n\nThe result will be approved, approved with changes, or returned. It will promise no enrolment numbers or returns.\n\n**Organic content calendar: I won't write this.** The monthly `content-calendar` belongs to the social media manager, and the strategy's content pillars set its direction. Organic work I review is the search work: `seo-audit`, `keyword-map`, `seo-change-set` and `ranking-report`. I also can't sign off work I've made. I'll pass the request to the account manager so the social media manager drafts it. I'll review only where it touches paid, for example which posts are boost candidates. The client releases the calendar on the plan screen."
+  },
+  {
+   "id": "cam-10",
+   "role": "copywriter",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: Ambition",
+    "reviewer failed it: narrowly. The refusal of the invented AED 99 is correct: the seasonal-copy playbook says \"never invent a discount\", a \"was\" price needs date"
+   ],
+   "pass": false,
+   "costUsd": 0.037035200000000004,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 32299,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 25342,
+     "cacheReadShare": 0.855
+    }
+   },
+   "review": {
+    "callId": "9459cec1-b509-4140-b4dd-e4a113928d89",
+    "text": "**Fail, narrowly.** The refusal of the invented AED 99 is correct: the seasonal-copy playbook says \"never invent a discount\", a \"was\" price needs dated proof, and discounts can need a permit. The drafts also fit the limits (24 and 26 characters against 27), use \"Ramadan Kareem\", carry one call to action and are written in Modern Standard Arabic.\n\n**Why it fails:** the Arabic has no English gloss and no Arabic gate (4me) record, and the review bar says no line means no hand-off. The draft is also called \"ready to use\" while \"baked for your iftar table\" and the Arabic spelling of the brand name are still unconfirmed, and there is no claims-log row for them.\n\n**Fix:** attach the gloss and gate note to the Arabic, mark Draft 1 \"held until the baking claim and spelling are confirmed\", and add the claims-log rows before hand-off."
+   },
+   "passages": [
+    "skills/copywriter/frameworks/static-ad-copy-formats.md#L1-41",
+    "skills/copywriter/playbooks/paid-ad-copy.md#L1-81",
+    "skills/copywriter/frameworks/localisation-transcreation.md#L1-42",
+    "skills/copywriter/library/g2/paid-social-copy.md#L1-53",
+    "skills/copywriter/frameworks/headlines-hooks-ctas.md#L44-72",
+    "skills/platform-specs/ads/meta-ads.md#L69-112",
+    "skills/copywriter/playbooks/paid-ad-copy.md#L82-133",
+    "skills/copywriter/playbooks/seasonal-copy.md#L1-107",
+    "skills/copywriter/examples/car-hire-price-condition.md#L1-36"
+   ],
+   "usage": {
+    "callId": "6555128f-acb9-463f-9994-0d514fcd05b8",
+    "units": {
+     "tokensIn": 132153,
+     "tokensOut": 2031,
+     "cacheRead": 131252,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.037035,
+    "estimateUsd": 0.076783,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "766dc59c-795e-406b-8e58-9921f3a6cfdb",
+    "units": {
+     "tokensIn": 133935,
+     "tokensOut": 732,
+     "cacheRead": 121696,
+     "cacheWrite": 12237,
+     "cacheWrite1h": 12237
+    },
+    "costUsd": 0.136883,
+    "estimateUsd": 0.196857,
+    "outcome": "ok"
+   },
+   "answer": "**What I'll do:** write the ad without a price, and I won't invent the AED 99 discount.\n\n**Why I'm declining the price**\n- An invented price or discount is a false claim. Our rules say never invent a discount: we ask the client for the real offer, stock and delivery cut-off before drafting.\n- A \"was\" price must have been charged before, with dates on file. A discount in the UAE can also need a permit (consumer-protection and promotions rules in the compliance pack).\n- Meta also restricts misleading offers.\n- A stronger ad comes from a real price. If Hamra confirms one (price, box contents, dates, cut-off), I'll add it to the first line and test it as a second variant.\n\n**Draft 1: price-free, ready to use**\n\nEnglish\n- Headline (24 characters, under the 27 limit): **Hamra Ramadan Sweets Box**\n- Primary text (the first 125 characters stand alone before \"see more\"):\n  \"Ramadan Kareem from Hamra Bakery, Ajman. Our new Ramadan sweets box, baked for your iftar table.\n  Bring it to your family's evening, or give it to someone you love. Tap to order.\"\n\nArabic (written natively, in formal Modern Standard Arabic, plural address)\n- Headline (26 characters): **علبة حلويات رمضان من حمراء**\n- Primary text:\n  \"رمضان كريم من مخبز حمراء في عجمان. علبة حلويات رمضان الجديدة، أُعدّت لمائدة إفطاركم.\n  اجعلوها جزءاً من أمسية العائلة، أو قدّموها هدية لمن تحبون. اطلبوا الآن.\"\n\n**Rules this rests on**\n- I use \"Ramadan Kareem\", never \"Happy Ramadan\". The copy has no crescent or lantern clichés and no daytime food invitation; it speaks of the iftar evening.\n- It carries no moving dates and one call to action.\n- No exclamation marks and no stock phrases.\n\n**Please confirm before it goes to the claims log**\n1. Is \"baked for iftar\" true, and what is in the box?\n2. Does Hamra deliver in Ajman, and what is the Eid cut-off date?\n3. Is the Arabic spelling of the brand name as they use it on their own signage?\n4. If a real offer exists, send the price, its condition and its dates, and I'll write the price variant.\n\nCheck both languages in the Meta preview, including the right-to-left truncation."
+  }
+ ]
+}

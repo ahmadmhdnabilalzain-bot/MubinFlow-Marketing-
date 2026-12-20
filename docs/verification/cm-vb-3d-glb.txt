@@ -1,0 +1,53 @@
+cm-vb-3d-glb: a supplied GLB in a 3D shot, with clips (closes t20)
+Run on 2026-12-20, Three.js engine in headless Chromium (SwiftShader),
+Blender 5.3.0 (bpy) for the bounds test.
+
+What was run (real code, not a stand-in)
+- packages/asset-pipe: buildSample(product-bottle) with compression none
+  made product-bottle.glb (29,220 bytes, 1,248 triangles) and its licence
+  record (source procedural, licence MIT: asset-pipe has no CC0 model
+  source, only HDRI and material fetchers, so this is the model it makes).
+- The same bottle exported with a 2 s clip "turn" (three GLTFExporter),
+  then passed through asset-pipe optimise (compression none):
+  bottle-turn.glb, 29,660 bytes; the clip survived the pipe.
+- Both GLBs went into a shot as model kind glb (size 24 cm) and were
+  rendered by threeRenderer.render (the code render-shot calls). The CLI
+  was not used: it fails on the Three.js engine in this container (the
+  panel page error FIX-INTEG-1 is fixing), so the proof goes through the
+  render API and the three-d test harness.
+- Script: lab/cap-map/video-b/cm-vb-3d-glb/proof.ts
+
+Output (lab/cap-map/video-b/cm-vb-3d-glb/)
+- orbit.mp4: 3 s, 72 frames at 24 fps, 360x640, camera orbit 120 deg round
+  the bottle. Frames orbit-0001, -0036, -0072 (PNG).
+  Compile facts: bounds min [-3.69, 0, -3.69] max [3.69, 24, 3.69] cm
+  (24 cm tall, base on the floor, centred), 1,248 triangles, no clips.
+  Render time 178.4 s.
+- clip.mp4: 2 s, 48 frames, fixed camera, clip "turn" played by the
+  Three.js engine from the file's own animation. Frames clip-0001, -0024,
+  -0048. Compile facts: clips [turn, 2 s].
+- licences.json: the licence record asset-pipe wrote for the bottle.
+- Whole run: 5 min 17 s.
+
+Spend
+- fal: USD 0.00 (no picture, video or voice model was called).
+- No model step; no text stand-in used.
+
+Checks (see the worker report for counts)
+- tests/model-glb.test.ts: 12 pass (licence, 20 MB, 500,000 triangles,
+  unknown clip, missing file, non-GLB, compressed model, copies refused in
+  words; same compile for the same seed; same frame twice, pixel for
+  pixel; clip moves a later frame and a model without the clip does not;
+  Three's own loader, the Three.js render and Blender agree with compile
+  on the bounds).
+
+Known limits (named, not fixed)
+- Blender draws the compiled mesh with the object's material, still, at
+  the file's rest pose: it does not play clips or keep the GLB's
+  materials. The Three.js engine keeps the GLB's materials and plays the
+  clip. Blender's scene_build.py is outside this unit's files.
+- One placement per object (count above 1 is refused in words).
+- Meshopt, Draco and quantised files are refused in words; supply the
+  file uncompressed (asset-pipe compression none).
+- Contact shadow (AO) applies to physical materials only; a GLB's
+  standard materials do not take it.

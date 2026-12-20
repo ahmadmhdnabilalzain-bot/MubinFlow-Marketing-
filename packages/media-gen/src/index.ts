@@ -36,6 +36,10 @@ export {
 export { falCost } from "./fal-cost";
 export type { CostFacts } from "./fal-cost";
 export { falAdapter, falSpec } from "./adapter-fal";
+export {
+  falVoice, planFalDub, planFalSpeech, runFalDub, runFalSpeech,
+  voiceProvider, FAL_VOICE_MODEL,
+} from "./fal-speech";
 export { planFal } from "./fal-plan";
 export { planFalEndpoint, planFalOp, runFalOp } from "./fal-run";
 export type { FalInputs } from "./fal-run";
@@ -311,3 +315,14 @@ export {
   applyUploads, makeUpload, sniff, UPLOAD_CAPS, uploadRecords,
 } from "./fal-upload";
 export type { Upload, UploadKind, UploadRecord } from "./fal-upload";
+export { findSpeaker, lineLanguage, planVoices } from "./storyboard-voice";
+export type { VoiceJob, VoicePlan } from "./storyboard-voice";
+export {
+  dubAudio, dubThenRelip, planRelip, RELIP_PROMPT, relipFilmCheck,
+  relipLimits,
+} from "./dub-relip";
+export type { DubAudioArgs, DubRelipArgs, RelipArgs } from "./dub-relip";
+export { joinVoices } from "./film-voice-join";
+export type {
+  JoinOptions, JoinOut, VoicedBoard, VoicedTake, VoiceSlice,
+} from "./film-voice-join";

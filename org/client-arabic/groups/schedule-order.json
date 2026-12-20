@@ -1,0 +1,108 @@
+{
+  "en": {
+    "calendarReady": [
+      "Your posting calendar is ready: {n} posts, the first on ",
+      "{first}. Each one goes out only after you approve it."
+    ],
+    "campaignAsk": [
+      "We suggest boosting one post for {days} days at AED ",
+      "{aed} a day, from your own ad account. Nothing is spent ",
+      "until you approve it."
+    ],
+    "campaignNear": [
+      "Your campaign has used AED {spent} of the AED {total} ",
+      "you approved. It stops at the full amount."
+    ],
+    "campaignStopped": [
+      "Your campaign reached the AED {total} you approved and ",
+      "was paused."
+    ],
+    "held": [
+      "The post \"{id}\" was not sent: {why}. We are fixing it."
+    ],
+    "linkAccounts": [
+      "To start, link your own accounts with one tap each: ",
+      "{links}. We only ask for the right to post."
+    ],
+    "paidAndStarting": [
+      "Your payment is received. We are setting up your ",
+      "posting calendar now and will ask you to link your ",
+      "accounts."
+    ],
+    "paidAndWaiting": [
+      "Your payment is received. Your scheduling service ",
+      "starts as soon as the connection to your accounts is ",
+      "ready; we will tell you."
+    ],
+    "payFirst": [
+      "Your scheduling service starts once the payment is ",
+      "made. Nothing is posted before then."
+    ],
+    "posted": [
+      "The post \"{id}\" is scheduled for {when} (Gulf time) on ",
+      "your own account."
+    ],
+    "report": [
+      "Your report for {from} to {to}: {posts} posts, reach ",
+      "{reach}, {engagements} engagements; reach changed by ",
+      "{reachChange} per cent against the period before we ",
+      "started."
+    ],
+    "silenceReminder": [
+      "The post \"{id}\" waits for you. If we hear nothing by ",
+      "{by} it goes out as approved. Sign in to approve it or ",
+      "ask for a change."
+    ]
+  },
+  "ar": {
+    "calendarReady": [
+      "جدول النشر جاهز: {n} منشورات، أولها بتاريخ {first}. لا ",
+      "يُنشر أي منها إلا بعد موافقتكم."
+    ],
+    "campaignAsk": [
+      "نقترح الترويج لمنشور واحد لمدة {days} أيام بمبلغ {aed} ",
+      "درهمًا يوميًا من حسابكم الإعلاني. لن يُصرف شيء قبل ",
+      "موافقتكم."
+    ],
+    "campaignNear": [
+      "استهلكت حملتكم {spent} درهمًا من أصل {total} درهمًا ",
+      "وافقتم عليها. ستتوقف عند المبلغ كاملًا."
+    ],
+    "campaignStopped": [
+      "بلغت حملتكم {total} درهمًا التي وافقتم عليها وتم ",
+      "إيقافها."
+    ],
+    "held": [
+      "لم يُرسل المنشور \"{id}\": {why}. نعمل على إصلاحه."
+    ],
+    "linkAccounts": [
+      "للبدء، اربطوا حساباتكم الخاصة بنقرة واحدة لكل حساب: ",
+      "{links}. نطلب فقط صلاحية النشر."
+    ],
+    "paidAndStarting": [
+      "وصلنا دفعكم. نجهّز الآن جدول النشر وسنطلب منكم ربط ",
+      "حساباتكم."
+    ],
+    "paidAndWaiting": [
+      "وصلنا دفعكم. تبدأ خدمة الجدولة فور جاهزية الاتصال ",
+      "بحساباتكم، وسنخبركم."
+    ],
+    "payFirst": [
+      "تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء قبل ذلك."
+    ],
+    "posted": [
+      "المنشور \"{id}\" مجدول في {when} (بتوقيت الخليج) على ",
+      "حسابكم."
+    ],
+    "report": [
+      "تقريركم عن الفترة من {from} إلى {to}: {posts} منشورات، ",
+      "الوصول {reach}، {engagements} تفاعلًا؛ تغيّر الوصول ",
+      "بنسبة {reachChange} بالمئة مقارنة بالفترة التي سبقت ",
+      "بدايتنا."
+    ],
+    "silenceReminder": [
+      "المنشور \"{id}\" بانتظاركم. إن لم نسمع منكم قبل {by} ",
+      "سيُنشر كما هو. ادخلوا للموافقة أو لطلب تعديل."
+    ]
+  }
+}

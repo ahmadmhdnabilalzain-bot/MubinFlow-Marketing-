@@ -1,0 +1,77 @@
+{
+  "source": [
+    "City-centre coordinates of the United Arab Emirates, WGS84",
+    "decimal degrees to two places. Geographic facts, entered by hand; no",
+    "third-party map, drawing or dataset is copied."
+  ],
+  "licence": "public domain (CC0): facts and coordinates, no expression",
+  "country": "AE",
+  "bounds": {
+    "lat": [
+      22.6,
+      26.1
+    ],
+    "lon": [
+      51.5,
+      56.4
+    ]
+  },
+  "cities": [
+    {
+      "id": "dubai",
+      "en": "Dubai",
+      "ar": "دبي",
+      "lat": 25.2,
+      "lon": 55.27
+    },
+    {
+      "id": "abu-dhabi",
+      "en": "Abu Dhabi",
+      "ar": "أبوظبي",
+      "lat": 24.45,
+      "lon": 54.38
+    },
+    {
+      "id": "sharjah",
+      "en": "Sharjah",
+      "ar": "الشارقة",
+      "lat": 25.35,
+      "lon": 55.39
+    },
+    {
+      "id": "ajman",
+      "en": "Ajman",
+      "ar": "عجمان",
+      "lat": 25.41,
+      "lon": 55.44
+    },
+    {
+      "id": "umm-al-quwain",
+      "en": "Umm Al Quwain",
+      "ar": "أم القيوين",
+      "lat": 25.56,
+      "lon": 55.55
+    },
+    {
+      "id": "ras-al-khaimah",
+      "en": "Ras Al Khaimah",
+      "ar": "رأس الخيمة",
+      "lat": 25.79,
+      "lon": 55.94
+    },
+    {
+      "id": "fujairah",
+      "en": "Fujairah",
+      "ar": "الفجيرة",
+      "lat": 25.13,
+      "lon": 56.33
+    },
+    {
+      "id": "al-ain",
+      "en": "Al Ain",
+      "ar": "العين",
+      "lat": 24.21,
+      "lon": 55.76
+    }
+  ]
+}

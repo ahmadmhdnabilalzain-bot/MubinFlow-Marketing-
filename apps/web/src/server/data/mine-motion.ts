@@ -38,7 +38,9 @@ const fileOf = (env: Env, client: string) => env["MARKETING_ORDERS_DIR"]
 function orderOf(env: Env, client: string, job: string) {
   const f = fileOf(env, client);
   if (!f || !fs.existsSync(f)) return null;
-  const o = JSON.parse(fs.readFileSync(f, "utf8")) as Order;
+  let o: Order;
+  try { o = JSON.parse(fs.readFileSync(f, "utf8")) as Order; }
+  catch { return null; } // an unreadable file is no order: a refusal
   return o.jobNumber === job ? { f, o } : null;
 }
 

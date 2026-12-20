@@ -11,22 +11,29 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)),
 const SRC = (p) => pathToFileURL(path.join(ROOT, p)).href;
 const DIR = path.join(ROOT, "org/client-arabic");
 export const GATED_FILE = path.join(DIR, "gated.json");
-const recordOf = (g) => path.join(DIR, "records", `client_${g}.json`);
-const toolsRecordOf = (g) => path.join(DIR, "records",
+const recordOf = (g, dir = DIR) => path.join(dir, "records",
+  `client_${g}.json`);
+const toolsRecordOf = (g, dir = DIR) => path.join(dir, "records",
   `client_${g}.tools.json`);
 
 /** The groups of the store whose records pass for the text now: both
  * tiers (LEDGER 4vr), the tools tier and the seat tier. */
-export async function passingGroups() {
+export async function passingGroups(dir = DIR) {
   const gate = await import(SRC("packages/arabic-gate/src/index.ts"));
   const st = await import(SRC(
     "packages/contract/src/marketing-client-arabic.ts"));
   const out = [];
   for (const g of st.marketingClientArabicGroups()) {
     const lines = st.marketingClientArabicLines(g);
-    const ok = [recordOf(g), toolsRecordOf(g)].every((f) => fs.existsSync(f)
-      && gate.marketingArabicRecordProblems(JSON.parse(fs.readFileSync(f,
-        "utf8")), lines).length === 0);
+    // each file must be of its own tier: a tools record copied to the
+    // seat file (or the reverse) must not stand for the other tier
+    const ok = [[recordOf(g, dir), false], [toolsRecordOf(g, dir), true]]
+      .every(([f, tools]) => {
+        if (!fs.existsSync(f)) return false;
+        const rec = JSON.parse(fs.readFileSync(f, "utf8"));
+        return (rec?.tier === "tools") === tools
+          && gate.marketingArabicRecordProblems(rec, lines).length === 0;
+      });
     if (ok) out.push(g);
   }
   return out.sort();

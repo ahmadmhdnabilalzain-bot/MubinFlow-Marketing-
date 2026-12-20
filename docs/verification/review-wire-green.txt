@@ -1,0 +1,58 @@
+W-REVIEW wire-green (independent bug hunt, 2026-12-20)
+Scope: W-WIRE-SITE, FIX-GREEN, ads-figures, order-timing.
+
+BUGS FOUND, TESTED, FIXED
+1 tools/lib/scheduler-wiring.mjs:13,17  `gatedFetch` imported twice: the
+  module did not load, so the order watch (reminders, close) was off for
+  every host and wiringOf swallowed the error.
+  test: packages/host-prod/tests/review-wire-green.test.ts (order watch)
+2 packages/host-prod/src/runner-orders.ts applyPayments: one client's
+  unreadable order.json threw and held back every later client's payment.
+  Now the payment is kept and the loop goes on.
+  test: host-prod review-wire-green (payments kept across clients)
+3 packages/host-prod/src/site-bar-step.ts served(): a malformed address
+  (%E0..), a folder path, or a sibling folder sharing the build's name
+  start (j1-secret) threw inside the request handler (ends the process)
+  or was served. Now 404 for all.
+  test: host-prod review-wire-green (the site bar's own server)
+4 apps/web/src/server/data/mine-motion.ts orderOf: unreadable order.json
+  threw and broke the job page and the choice. Now it is no order.
+  test: apps/web/tests/review-wire-green.test.ts
+5 tools/order-timing.mjs firstDeliverable: an event with no `at` gave
+  status ok and minutes NaN. Now bad-deliverable-stamp.
+  test: tools/review-wire-green.test.mjs
+6 tools/lib/pool-exam-run.mjs fileSpend: a C-nnnn-Jnnn job with no folder
+  made jobDir null and threw (inside a finally, masking the sit's result).
+  Now files nothing.
+  test: tools/review-wire-green.test.mjs
+7 packages/worker-service/src/ads-order.ts openAdsOrder: an event id of
+  blank spaces counted as a verified payment. Now refused.
+  test: packages/worker-service/tests/review-wire-green.test.ts
+8 tools/lib/website-build-maker.mjs pageFaults: any `placeholder="..."`
+  form attribute (and words holding "todo", e.g. mastodon) refused the
+  built page as placeholder text. Attribute stripped, `todo` whole word.
+  test: tools/review-wire-green.test.mjs
+9 apps/web/tests/ads-figures.test.ts read org/rival-gaps/pending (a
+  folder) as a file (EISDIR). Test now reads .json files only.
+10 apps/web/tests/client-ar-latin.test.tsx: job page now calls
+  motionCard (kit), unmocked, so the Arabic screen test crashed; mocked
+  open, so the motion card's Arabic words are held to the test too.
+
+CHECKS (after fixes)
+host-prod vitest: 319 tests, 303 pass, 13 fail, 3 skipped. 12 failures
+  are the stale ads tests (below, same 12 before my changes: 304 pass, 12
+  fail, with 4 of mine now added); 1 is parts.test.ts, a 60 s timeout
+  under machine load, 5/5 pass alone. tsc --noEmit: clean.
+worker-service vitest: 496 pass, 2 skipped, 0 fail. tsc: clean.
+apps/web vitest: 898 pass, 13 fail: 10 are tests/e2e/client.test.ts
+  (needs a live server on port 3122: ERR_CONNECTION_REFUSED), 2 are
+  ads-form-own-order and review-ads-host (fail on the base as well: the
+  Meta destination rule refuses the test's form), 1 was client-ar-latin
+  (fixed above, 12/12 pass). tsc: clean.
+tools: node --test tools/*.test.mjs sample (review, order-timing,
+  pool-exam, pool-exam-spend): 34 pass. check-lines: ok.
+
+STALE TESTS NOT MINE TO FIX (FIX-INTEG-1's files)
+host-prod tests ads-decisions, ads-doors, review-ads-wire, wire-ads call
+openAdsOrder with no event (12 failures: "opens only on a verified
+payment event"); they must pass { id, amountFils }.

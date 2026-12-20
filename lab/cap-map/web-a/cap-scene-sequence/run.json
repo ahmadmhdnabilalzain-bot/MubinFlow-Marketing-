@@ -1,0 +1,61 @@
+{
+  "sequence-1080p.mp4": {
+    "planned": 240,
+    "plannedSeconds": 10,
+    "codec": "h264",
+    "size": "1920x1080",
+    "fps": "24/1",
+    "frames": 240,
+    "seconds": 10,
+    "bytes": 1201974,
+    "sha256": "a365c18d8cbbf7dffcf07a1b39bb7f769414c4d7e0bf4ffcab884365743e216e",
+    "took": 50
+  },
+  "sequence-720p.webm": {
+    "planned": 240,
+    "plannedSeconds": 10,
+    "codec": "vp9",
+    "size": "1280x720",
+    "fps": "24/1",
+    "frames": 240,
+    "seconds": 10,
+    "bytes": 897523,
+    "sha256": "59058efc8d3695edca6510e520c95f87bee834c7e05fe077b3234ae09c2eefa9",
+    "took": 27
+  },
+  "sequence-120fps.mp4": {
+    "planned": 600,
+    "plannedSeconds": 5,
+    "codec": "h264",
+    "size": "1280x720",
+    "fps": "120/1",
+    "frames": 600,
+    "seconds": 5,
+    "bytes": 3305901,
+    "sha256": "c1b10b040f29f1c43efa2c5b53bae64599520f5f1ceeb1b60553a53705cb99d8",
+    "took": 56
+  },
+  "still-3840.jpg": {
+    "width": 3840,
+    "height": 2160,
+    "look": "ember-rays-011",
+    "bytes": 1497256,
+    "codec": "mjpeg",
+    "size": "3840x2160",
+    "fps": "25/1",
+    "frames": 1,
+    "seconds": 0.04,
+    "sha256": "ae46534def77660381ae1343c4d1449189f5c1333bf184226e8bea1ff80cb71c"
+  },
+  "refusals": [
+    [
+      "width 4096 is outside 320 to 3840"
+    ],
+    [
+      "3840x2160 at 120 fps is over the pixel budget (995 of 500 megapixels a second); lower the width to 1920 for 120 fps"
+    ],
+    [
+      "fps 90 is not offered; use one of 12, 15, 24, 30, 60, 120"
+    ]
+  ]
+}

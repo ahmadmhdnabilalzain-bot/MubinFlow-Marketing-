@@ -1,0 +1,10 @@
+architectural-block-webp-desktop (desktop) within budget
+  ok   triangles            156 / 150000
+  ok   drawCalls              3 / 60
+  ok   textureBytes   5461.3 KB / 65536.0 KB
+  ok   fileBytes       366.1 KB / 3072.0 KB
+  - dedup, instance repeats, prune, weld
+  - textures: webp, at most 2048px
+  - geometry: meshopt
+  licences:
+  MIT procedural:made-in-code

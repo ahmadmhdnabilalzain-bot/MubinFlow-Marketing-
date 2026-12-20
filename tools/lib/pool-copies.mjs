@@ -8,6 +8,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { POOL_DIR, header, parseCopy, sha16, isJson, sidecar,
   stripScoped } from "./pool-map.mjs";
+import { DIGEST_FILE } from "./ledger-digest.mjs";
+import { serviceDigest } from "./ledger-scope.mjs";
 
 const want = (root, entries) => {
   const m = new Map();
@@ -23,6 +25,11 @@ const want = (root, entries) => {
 /** The body of a service's copy: the source without the items that
  * bind other services only (the map's `scoped`, LEDGER 4tz). */
 const bodyOf = (root, c, e) => {
+  if (e.source === DIGEST_FILE) {
+    // a service's digest holds only the rule cards its work needs (4vn)
+    const own = serviceDigest(root, c.split("/")[1]);
+    if (own) return Buffer.from(own);
+  }
   const src = fs.readFileSync(path.join(root, e.source));
   if (!e.cuts?.length || isJson(e.source)) return src;
   const svc = c.split("/")[1];

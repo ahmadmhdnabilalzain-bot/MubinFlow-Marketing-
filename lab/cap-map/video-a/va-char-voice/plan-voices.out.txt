@@ -1,0 +1,22 @@
+with both voices: [
+ {
+  "shot": "s1-3",
+  "who": "Omar",
+  "voice": "voice-omar-0001",
+  "language": "en",
+  "chars": 23
+ },
+ {
+  "shot": "s1-4",
+  "who": "Mariam",
+  "voice": "voice-mariam-01",
+  "language": "ar",
+  "chars": 29
+ }
+]
+Mariam without a voice: [
+ "shot s1-4: Mariam has no voice set"
+]
+Omar's voice set to Arabic only: [
+ "shot s1-3: the line is English and the voice of Omar speaks ar"
+]

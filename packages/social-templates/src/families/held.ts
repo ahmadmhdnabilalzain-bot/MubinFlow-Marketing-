@@ -12,6 +12,8 @@ const SINGLE = "below the social floor in a single judge run; not yet "
 // family. These four held their pass; they wait to be judged again.
 const VOID = "not judged (4op): the earlier social-floor pass is void "
   + "(the owner's ruling); held until judged again";
+// New families wait for their first social-floor judging (4nt).
+const NEW = "not yet judged: a new family waits for the social floor";
 export const HELD: Record<string, string> = {
   atelier: VOID, monolith: VOID, arch: VOID, leaf: VOID,
   hearth: `${R} (imagery, originality)`,
@@ -23,4 +25,5 @@ export const HELD: Record<string, string> = {
   panel: `${R} (imagery, originality)`,
   blueprint: `${R} (imagery)`,
   mirror: `${R} (imagery, originality)`,
+  keepsake: NEW, listing: NEW,
 };

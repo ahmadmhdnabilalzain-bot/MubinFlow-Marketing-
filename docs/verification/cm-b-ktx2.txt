@@ -1,0 +1,57 @@
+cm-b-ktx2: KTX2 textures, a loader and a fallback (closes I02)
+Run: 20 December 2026, headless Chromium (software GL), real toktx
+(KTX-Software 4.3.2, Apache-2.0, installed from the project's release
+package; encoder version string "toktx v4.3.0~28"). No model step, no
+fal call: spend USD 0.00 (no spend lines to file).
+
+Code: packages/asset-pipe/src/ktx2.ts (encoder, map kind, header reader),
+packages/asset-pipe/src/optimise.ts (calls ktx2 when textures: "ktx2"),
+packages/site-runtime/src/web-b/ktx2/{loader,index}.ts,
+src/scenes/turntable.ts and src/hero-scene.ts (use the loader).
+Tests: asset-pipe src/ktx2.test.ts (6), site-runtime
+tests/web-b-ktx2.test.ts (5, node) and tests/web-b-ktx2.browser.test.ts
+(2, Chromium; page script tests/web-b-ktx2-entry.ts).
+Proof script: packages/site-runtime/scripts/proof-web-b-ktx2.ts.
+Outputs: lab/cap-map/web-b/cm-b-ktx2/ (sizes.json, run reports and
+four .glb files, numbers.json, ktx2.png, fallback.png).
+
+Before: all four new test files fail on the base (module not found, no
+tests ran). After: asset-pipe 3 files, 17 tests pass; site-runtime 24
+files, 259 tests pass; tsc --noEmit passes for both (both configs);
+node tools/check-lines.mjs and node tools/pool.mjs ingest-check pass.
+
+1. Codec by map kind (test): colour map -> ETC1S, sRGB; normal map ->
+   UASTC, linear; occlusion/roughness/metal -> ETC1S, linear. The files
+   written are read back (header + data format block): the normal map
+   file says UASTC, linear; the colour file says ETC1S, sRGB, 11 mips.
+2. Missing encoder (test): MUBINFLOW_TOKTX pointed at nothing -> the run
+   report has encoder.available false, fellBackTo "webp", and the step
+   "ktx2 asked for but toktx is not installed: used webp"; the texture
+   is image/webp. Not silent, not a throw.
+3. Sizes recorded, architectural-block, one 1024 px concrete colour map:
+   texture 1,071,999 bytes (png) -> 141,662 bytes (ktx2 etc1s).
+   whole .glb, meshopt geometry:  webp 374,916 B -> ktx2 147,832 B.
+   decoded GPU estimate:          webp 5,592,405 B -> ktx2 1,398,101 B.
+   Phone tier caps the map at 1024 px (test, from a 2048 px source).
+4. Real renderer (Chromium, WebGL2; extensions found: astc, etc2, bptc,
+   s3tc; not pvrtc). Model loaded through our loadModel with the Basis
+   transcoder served from three's own files:
+   ktx2 file  : via ktx2, map texture isCompressedTexture true,
+                format 36492 "BPTC RGBA", 11 mips, 1024x1024
+   GPU without compressed formats (renderer.extensions.has forced
+   false, the real loader code path): via fallback, file
+   /block-webp.glb, map texture RGBA8 uncompressed, 0 mips.
+   Both frames drew (alpha 255 at the centre pixel); see ktx2.png and
+   fallback.png. The format is read from the loaded texture object the
+   renderer uploads (format and isCompressedTexture), not from the file.
+
+Rows closed: I02 (named for the lead to close; no row file edited).
+Left open / notes:
+- The encoder is not in the runner image. toktx must be installed there
+  (KTX-Software 4.3.x release package, Apache-2.0). Without it the unit
+  still works but reports the webp fallback; the toktx-dependent tests
+  skip themselves (describe.skipIf) when it is absent.
+- hero3d.ts does not yet pass basisPath to buildScene (outside this
+  unit's files); turntable takes basisPath and fallbackUrl as options.
+  Without basisPath KTX2 is not wired and loading behaves as before.
+- Pictures are not judged (4tr); the checks are the numbers above.

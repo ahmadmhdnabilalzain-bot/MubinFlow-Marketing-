@@ -1,0 +1,39 @@
+cap-shader-author: live proof, 2026-12-20
+
+Unit: brief to GLSL ES 3.00 shaders with a model port (T36), in
+packages/shader-author. Run: pnpm --filter @payroll/marketing-shader-author
+live (tsx live/run.ts). Path: the real author path (authorShader: parse,
+static check, compile, render, judge) in headless Chromium with software
+WebGL2 (SwiftShader, CPU). The model step is the recorded stand-in
+(recordings/replies.ts, written by hand to the prompt's contract; no
+Anthropic key, 4us): this run proves our code, not a model.
+
+Accepted only if it compiled, was not blank, moved and looped (limits:
+spread at least 0.02, loop change at least 0.003, a
+seam within 3x a step, a frame under 250 ms).
+Each accepted shader was then drawn as a 12 s loop (12 frames a second,
+480x270), encoded to MP4 and probed. No picture is called good here.
+
+dubai-dunes-haze: accepted in 1 attempt(s), 1 pass(es)
+  attempt 1: accepted
+  luminance spread 0.158, loop change 0.022,
+  seam 0.0014 against 0.0035 a step, frame 4.2 ms at 320x180
+  loop.mp4: h264 480x270, 144 frames, 12.00 s (ffprobe)
+
+gold-souk-shimmer: accepted in 1 attempt(s), 2 pass(es)
+  attempt 1: accepted
+  luminance spread 0.252, loop change 0.261,
+  seam 0.0573 against 0.0574 a step, frame 5.3 ms at 320x180
+  loop.mp4: h264 480x270, 144 frames, 12.00 s (ffprobe)
+
+mashrabiya-light: accepted in 2 attempt(s), 1 pass(es)
+  attempt 1: refused: blank, static
+  attempt 2: accepted
+  luminance spread 0.086, loop change 0.041,
+  seam 0.0066 against 0.0070 a step, frame 1.6 ms at 320x180
+  loop.mp4: h264 480x270, 144 frames, 12.00 s (ffprobe)
+
+Spend: USD 0.00 (no picture, video or voice call; no model call).
+Files: lab/cap-map/web-a/cap-shader-author/<brief>/ holds each pass's
+full GLSL (pass1-<name>.frag), strip.jpg (six frames of the loop),
+loop.mp4; run.json holds the numbers.
