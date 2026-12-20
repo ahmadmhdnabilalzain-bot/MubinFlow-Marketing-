@@ -1105,5 +1105,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4sv",
+  "grade": "missing",
+  "unit": "W-I4",
+  "plan": "product-name check and rename in client-facing text",
+  "files": [
+   "tools/check-product-names.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

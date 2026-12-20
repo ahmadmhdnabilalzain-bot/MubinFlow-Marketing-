@@ -1781,5 +1781,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: every agent on an order carries the same rules and brief"
+ },
+ {
+  "id": "4sv",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every product is named MubinFlow - <Product>"
  }
 ]
