@@ -331,9 +331,14 @@ const PAID = new RegExp(['api\\.envato\\.com', 'elements\\.envato\\.com',
   'shutterstock\\.com', 'stock\\.adobe\\.com', 'freepik\\.com',
   'canva\\.com', 'placeit\\.net', 'storyblocks\\.com', 'artlist\\.io',
   'epidemicsound\\.com', 'motionarray\\.com'].join('|'), 'i');
+// Tests of the host deny list (4et) name a shut-out service on purpose,
+// to prove it is refused before any request: they reach nothing.
+const DENY_TESTS = ['packages/web-capture/tests/capture.test.ts',
+  'packages/web-read/tests/read.test.ts'];
 export function subscriptionProblems(src) {
   return src.list().filter((f) => /^(packages|apps|tools|org)\//.test(f)
-    && /\.(ts|tsx|mjs|json|py|sh)$/.test(f) && !/rules-u06/.test(f))
+    && /\.(ts|tsx|mjs|json|py|sh)$/.test(f) && !/rules-u06/.test(f)
+    && !DENY_TESTS.includes(f))
     .filter((f) => PAID.test(src.read(f)))
     .map((f) => `${f}: reaches a template or asset subscription`);
 }

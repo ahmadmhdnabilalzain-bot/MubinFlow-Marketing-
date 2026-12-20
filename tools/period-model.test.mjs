@@ -41,6 +41,12 @@ export const CALENDAR = {
     'a calendar slot id names the month it falls in; read against the '
     + 'period it may touch',
 };
+// A view that filters finished pieces by the calendar month of their
+// due date: a read-only filter, not a plan, an order or a price row.
+export const VIEW = {
+  'packages/marketing/src/marketing/services/library.ts':
+    'the library filters pieces by the calendar month of their due date',
+};
 // A banned name that is about the client's own figure, not our plan.
 export const CLIENT_FIGURE = {
   'packages/contract/src/marketing-art-budget-allocation.ts':
@@ -83,7 +89,8 @@ export function faults(file, text) {
     if (SLICE.test(line) && !/gulf-calendar|publishing/.test(file)) {
       out.push(['slice', i + 1, line]);
     }
-    if (sale && KEY.test(line) && !/month:\s*Mon/.test(line)) {
+    if (sale && !(file in VIEW) && KEY.test(line)
+      && !/month:\s*Mon/.test(line)) {
       out.push(['key', i + 1, line]);
     }
   });
@@ -106,6 +113,10 @@ test('4nr: every reviewed calendar file still exists and still reads '
   for (const f of Object.keys(CALENDAR)) {
     const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
     assert.ok(SLICE.test(text), `${f} no longer needs its listing`);
+  }
+  for (const f of Object.keys(VIEW)) {
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    assert.ok(KEY.test(text), `${f} no longer needs its listing`);
   }
 });
 

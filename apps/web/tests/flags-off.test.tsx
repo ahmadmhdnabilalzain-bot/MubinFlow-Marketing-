@@ -74,6 +74,15 @@ vi.mock("../src/server/data/mine-money", () => ({
   offeredTiers: async () => ok({ version: 1, tiers: [tier] }),
   priced: async () => [tier],
 }));
+// the orders list comes through the client API's handler (LEDGER 4qu);
+// its rows give the stage, the money stays with the data mock above
+vi.mock("../src/server/api-call", async (orig) => {
+  const real = await orig<typeof import("../src/server/api-call")>();
+  const api = await import("@payroll/marketing-client-api");
+  return { readApi: ((run: unknown, seat: never, input: never) =>
+    run === api.orders ? ok({ orders: [{ id: "o-1", stage: "in-progress" }] })
+      : real.readApi(run as never, seat, input)) as typeof real.readApi };
+});
 vi.mock("../src/server/data/mine-ask", () => ({
   asksOf: async () => ok([
     { type: "piece", action: "a-1", hash: "h", why: "", post: piece },

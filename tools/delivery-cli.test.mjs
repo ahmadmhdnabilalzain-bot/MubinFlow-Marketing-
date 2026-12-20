@@ -60,7 +60,7 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
   const none = run(['hosting', order, put('h1.json',
     { host: 'none-yet', registrar: '', dnsHolder: 'unknown' })]);
   assert.match(none, /RECORDED hosting none-yet/);
-  assert.match(none, /STEP Pick a registrar/);
+  assert.match(none, /STEP We deliver your finished website as a zip/);
   assert.match(run(['hosting', order, put('h2.json', { host: 'cloudflare',
     registrar: 'Cloudflare', dnsHolder: 'cloudflare' })]),
   /REFUSED name the domain/);

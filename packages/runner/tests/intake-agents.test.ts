@@ -26,7 +26,7 @@ const state = { turns: [], floor: {}, brief: {}, uploads: [],
   scenario: null, service: "website", benchmarks: [] } as never;
 const input = { state, floorMissing: ["contact"], open: ["no brief"],
   sectors: ["health"],
-  siteFacts: [], turnFiles: [] };
+  siteFacts: [], prefilled: [], turnFiles: [] };
 
 describe("the intake agent over the runner", () => {
   it("reads its pack, answers with reply and is counted", async () => {

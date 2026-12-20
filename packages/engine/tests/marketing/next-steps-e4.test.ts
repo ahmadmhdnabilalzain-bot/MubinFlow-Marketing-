@@ -50,12 +50,12 @@ describe("a document is moved by an agent or a person on a screen", () => {
   it("a document no screen lists is released on the queue", () => {
     const lone = rows((id) => rowOf(id)!.release
       && entryOf(id)!.signOff !== null && entryOf(id)!.approval === null
-      && rowOf(id)!.clientApproval === "none"
-      && rowOf(id)!.releasedBy === "person"
+      && rowOf(id)!.releasedBy === "client"
       && !Object.values(MARKETING_SCREENS).some((s) =>
         ((s as { documents?: { artifact: string }[] }).documents ?? [])
           .some((d) => d.artifact === id)))[0]!;
-    expect(stepsOf([signed(lone.id)]).find((x) => x.artifact === lone.id))
+    expect(stepsOf([signed(lone.id, { clientApproved: true })])
+      .find((x) => x.artifact === lone.id))
       .toMatchObject({ kind: "release", screen: "queue" });
   });
 });

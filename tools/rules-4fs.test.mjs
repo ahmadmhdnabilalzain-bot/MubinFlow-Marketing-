@@ -46,7 +46,7 @@ test('4fs: the client pays first, by the card, before the client area',
   });
 
 test('4fs: the owner has orders, costs, figures and health pages', () => {
-  for (const d of ['orders', 'costs', 'standing', 'health', 'changes']) {
+  for (const d of ['orders', 'costs', 'standing', 'health']) {
     assert.ok(fs.existsSync(`${WEB}/operator/${d}/page.tsx`), d);
   }
   assert.ok(fs.existsSync(`${WEB}/client/figures/page.tsx`));

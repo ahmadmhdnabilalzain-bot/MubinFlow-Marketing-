@@ -31,6 +31,12 @@ const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/floor-run.mjs',
     why: 'shared helpers of the floor tools; they ask nothing themselves' },
+  { file: 'tools/lib/bar-fresh.mjs',
+    why: 'the blind bar test baseline (4qn): deliberately no order, '
+      + 'pack or rule, only what a person would paste' },
+  { file: 'tools/lib/bar-judge.mjs',
+    why: 'the blind bar test judge (4qn): sees two unlabelled makes, '
+      + 'no order, pack or rule' },
   { file: 'tools/lib/reference-consumers.mjs',
     why: 'a list of paid calls the references check scans for' },
   ...['cursors-beat', 'effects-beat', 'interface-beat', 'logo-beat',
