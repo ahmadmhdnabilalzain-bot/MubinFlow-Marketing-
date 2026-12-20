@@ -1,14 +1,16 @@
 // The price table (LEDGER 4qq, 4qs, 4qy): the full price of each
-// service, in whole fils, set by the owner and nowhere else. It is
-// empty today, so no order has a price and none can be paid. There is
-// no deposit and no manual adjustment: an order is for the price here.
+// service, in whole fils, set by the owner and nowhere else. Today it
+// holds the two social content packages and nothing more (4vf, the one
+// lift of 4ro: texts/prices.json); every other service has no price
+// and cannot be paid. There is no deposit and no manual adjustment: an
+// order is for the price here.
 import { readFileSync } from "node:fs";
 import { toFils, type Fils } from "./money";
 
 /** Service -> net price in fils. */
 export type PriceTable = Readonly<Record<string, Fils>>;
 
-/** The table of the product: empty until the owner sets prices. */
+/** The built-in table is empty: the owner's file sets the prices. */
 export const MARKETING_PRICE_TABLE: PriceTable = Object.freeze({});
 
 /** The net price of a service, or null when none is set. */
@@ -38,4 +40,19 @@ export function loadPriceTable(file: string): PriceTable {
   } catch {
     return MARKETING_PRICE_TABLE;
   }
+}
+
+/** The service id of the social content order (LEDGER 4uk). */
+export const SOCIAL_CONTENT_SERVICE = "organic-social";
+
+/** The row of the table that prices an order: a content order is
+ * priced by its package, `organic-social-1` or `organic-social-2`
+ * (4vf); a content order with no package has no row; any other
+ * service is priced by its own id. */
+export function priceKeyOf(o: { service?: string | undefined;
+  package?: number | undefined }): string | null {
+  if (o.service === undefined) return null;
+  if (o.service !== SOCIAL_CONTENT_SERVICE) return o.service;
+  return o.package === 1 || o.package === 2
+    ? `${SOCIAL_CONTENT_SERVICE}-${o.package}` : null;
 }

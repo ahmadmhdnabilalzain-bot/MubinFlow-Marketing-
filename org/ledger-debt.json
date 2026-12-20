@@ -1533,5 +1533,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4vg",
+  "grade": "missing",
+  "unit": "lead report",
+  "plan": "a report to the owner first; no code can test it",
+  "files": [
+   "LEDGER.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

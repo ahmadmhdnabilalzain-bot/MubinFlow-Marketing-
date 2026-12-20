@@ -6,6 +6,8 @@ import {
 import { POSTING, type Posting } from "../../../lib/platforms";
 import { filedForm, ordersOf } from "../../../server/data/social-form-write";
 import { requireSeat } from "../../../server/seat";
+import { signupWorld } from "../../../server/signup";
+import { startPayment } from "../../checkout/[client]/actions";
 import { sendSocialForm } from "./actions";
 
 type L = "en" | "ar";
@@ -49,6 +51,11 @@ const W: Record<string, Record<L, string>> = {
   goal: { en: "Your goal", ar: "هدفك" },
   pack: { en: "How many posts", ar: "عدد المنشورات" },
   send: { en: "Save", ar: "حفظ" },
+  price: { en: "Your price", ar: "السعر" },
+  month: { en: "a month, paid in advance", ar: "شهريًا، يُدفع مقدّمًا" },
+  pay: { en: "Pay now", ar: "ادفع الآن" },
+  payWait: { en: "You can pay once your brief is confirmed.",
+    ar: "يمكنك الدفع بعد تأكيد الملخص." },
   done: { en: "Saved", ar: "تم الحفظ" },
   doneBody: { en: "We have your choices. The next step is a short chat "
     + "about your photos, music and voice.", ar: "وصلتنا اختياراتك. الخطوة "
@@ -77,7 +84,8 @@ function Mark({ p }: { p: Posting }) {
 }
 
 /** The content order's form (SOC-17): platforms with handles, a preset
- * goal, package 1 or 2. It names no price. */
+ * goal, package 1 or 2. The price of the picked package comes last
+ * (4vf), from the one price table, and the client pays on this page. */
 export default async function SocialStart({ searchParams }:
   { searchParams: Promise<Q> }) {
   const q = await searchParams;
@@ -90,6 +98,13 @@ export default async function SocialStart({ searchParams }:
     : orders[0];
   const filed = order ? await filedForm(seat, order) : null;
   const done = q["r"] === "ok" || (filed?.ok && filed.value !== undefined);
+  const world = await signupWorld();
+  const cost = (n: number) => { const f = world.socialPrice(n);
+    return f === null ? null : world.showAed(f); };
+  const picked = Number(filed?.ok && filed.value ? filed.value.package
+    : q["package"]);
+  const payable = done && order && seat.client
+    ? (await world.flow.payState(seat.client, order)).ok : false;
   const e = q["e"] ? (q["e"] in W ? q["e"] : "other") : null;
   const at = q["p"] && (POSTING as readonly string[]).includes(q["p"])
     ? NAME[q["p"] as Posting][lang] : "";
@@ -99,7 +114,17 @@ export default async function SocialStart({ searchParams }:
     <p className="app-t-lead mt-1">{w("lead")}</p>
     {!order ? <p className="mt-6" data-testid="none">{w("none")}</p>
       : done ? <Card className="mt-6" role="status" data-testid="done">
-        <CardHeader title={w("done")} hint={w("doneBody")} /></Card>
+        <CardHeader title={w("done")} hint={w("doneBody")} />
+        {cost(picked) ? <p className="mt-3" data-testid="price">
+          {w("price")}: <b dir="ltr">{cost(picked)}</b> {w("month")}</p>
+          : null}
+        {cost(picked) ? payable ? <form action={startPayment}
+          className="mt-3" data-testid="pay">
+          <input type="hidden" name="client" value={seat.client ?? ""} />
+          <input type="hidden" name="order" value={order} />
+          <Button type="submit" size="lg" block>{w("pay")}</Button></form>
+          : <p className="app-t-small mt-2" data-testid="pay-wait">
+            {w("payWait")}</p> : null}</Card>
         : <Card className="mt-6"><form action={sendSocialForm}
           className="grid gap-6" data-testid="social-form">
           <input type="hidden" name="order" value={order} />
@@ -130,9 +155,17 @@ export default async function SocialStart({ searchParams }:
             {PACKAGES.map(([k, n, d]) => <label key={k}
               className="flex min-h-11 items-center gap-3">
               <input type="radio" name="package" value={k} required
+                id={`pkg-${k}`}
                 defaultChecked={q["package"] === k} />
               <span><strong>{n[lang]}</strong> {d[lang]}</span></label>)}
           </fieldset>
+          {PACKAGES.some(([k]) => cost(Number(k))) ? <div
+            data-testid="price">
+            <p className="app-t-h3">{w("price")}</p>
+            {PACKAGES.map(([k, n]) => <p key={k} id={`price-${k}`}
+              data-picked={String(picked) === k ? "1" : undefined}>
+              {n[lang]}: <b dir="ltr">{cost(Number(k))}</b>{" "}
+              {w("month")}</p>)}</div> : null}
           <Button type="submit" size="lg" block>{w("send")}</Button>
         </form></Card>}
   </main>;

@@ -17,9 +17,13 @@ import { signedPaid } from "./kit";
 export const SECRET = "whsec_0001";
 const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "wj-")),
   "prices.json");
-fs.writeFileSync(PRICES, JSON.stringify({ website: "2500.00",
-  "logo-identity": "1500.00", "organic-social": "900.00",
-  "search-optimisation": "1200.00", "paid-social": "1100.00" }));
+// the owner's own file prices the two content packages (LEDGER 4vf);
+// the other services have test prices only here
+const OWN = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..",
+  "packages", "signup", "texts", "prices.json"), "utf8"));
+fs.writeFileSync(PRICES, JSON.stringify({ ...OWN, website: "2500.00",
+  "logo-identity": "1500.00", "search-optimisation": "1200.00",
+  "paid-social": "1100.00" }));
 
 /** Stripe's session answer, the only outside call the journeys make. */
 const stripeHttp = async (r: { method: string; url: string }) => {
@@ -74,6 +78,10 @@ export async function signUp(w: World, service = "website") {
     { start: "2026-12-20", days: 45 }, service);
   if (!o.ok) return { client: c.client, refused: { code: o.code,
     message: o.message } };
+  // the form's package names a content order's price (4vf): package 1
+  if (service === "organic-social") {
+    await w.s.book.saveOrder({ ...o.order, package: 1 });
+  }
   return { client: c.client, order: o.order, job: o.job };
 }
 

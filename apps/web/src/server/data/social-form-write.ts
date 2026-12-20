@@ -2,10 +2,12 @@
 // 4uk, 4ul): which platforms and handles, the preset goal, package 1 or
 // 2. The checks and the writer are the host's own (host-prod), loaded
 // by file address as Node loads it, never bundled; this file holds the
-// seat checks and the order check. The record holds no price (4ro).
+// seat checks and the order check. The form record holds no price: the
+// order's package names it (4vf).
 import { loadServer } from "../load";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
+import { signupWorld } from "../signup";
 import { moneyOf } from "./mine-money";
 import { no, seatFor, yes, type Result } from "./common";
 
@@ -74,6 +76,9 @@ export async function fileSocialForm(seat: Seat, order: string,
   }
   if (!w.ok) return { ...no(w.code, w.message),
     ...(w.field ? { field: w.field } : {}) };
+  // the package names the order's price at checkout and at renewal (4vf)
+  await (await signupWorld()).stampPackage(o.value.client, order,
+    w.form.package);
   await startStudy(o.value.kit, o.value.client, order);
   return yes(w.form);
 }

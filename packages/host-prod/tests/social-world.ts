@@ -10,7 +10,9 @@ import { CLIENT, freshDb, host } from "./kit";
 
 const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "sp-")),
   "prices.json");
-fs.writeFileSync(PRICES, JSON.stringify({ "organic-social": "900.00" }));
+// the owner's own file: the two content packages (LEDGER 4vf)
+fs.copyFileSync(path.join(__dirname, "..", "..", "signup", "texts",
+  "prices.json"), PRICES);
 
 /** A client with a sign-up order for the content package, its brief. */
 export async function world(opts: { brief?: boolean; pay?: boolean } = {}) {
@@ -31,6 +33,8 @@ export async function world(opts: { brief?: boolean; pay?: boolean } = {}) {
   const c = await s.flow.choose(CLIENT, "standard",
     { start: "2026-12-20", days: 45 }, "organic-social");
   if (!c.ok) throw new Error(c.message);
+  // the form's package names the price (4vf): package 1 here
+  await s.book.saveOrder({ ...c.order, package: 1 });
   if (opts.brief !== false) await signBrief(h, c.job!);
   if (opts.pay) await pay(h, s, c.order.id);
   return { h, s, order: c.order.id, job: c.job };

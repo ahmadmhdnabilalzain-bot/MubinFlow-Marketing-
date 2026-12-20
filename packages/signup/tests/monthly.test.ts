@@ -9,10 +9,15 @@ import { keyOf, payByEvent, signedUp, world } from "./kit";
 // LEDGER 4uo, 4nr, 4no, 4ro: the two social services are sold by the
 // month, a month in full paid in advance; a renewal is a new order,
 // never a refund or a credit; other services keep their day count.
-// The price here is a test price: the owner's list stays empty.
+// The prices here are test prices, except the content packages (4vf).
 const PRICES = marketingPriceTableOf({
-  "organic-social": "1200.00", "paid-social": "900.00",
-  website: "2500.00" });
+  "organic-social-1": "5000.00", "organic-social-2": "8000.00",
+  "paid-social": "900.00", website: "2500.00" });
+const pick = async (w: ReturnType<typeof world>, o: { id: string;
+  client: string }, pkg: 1 | 2) => {
+  const kept = (await w.book.order(o.client, o.id))!;
+  await w.book.saveOrder({ ...kept, package: pkg });
+};
 
 describe("a month runs to the day before the same day next month", () => {
   it("is 31 days from 20 December, 28 from 20 February", () => {
@@ -78,6 +83,7 @@ describe("a month is taken in full in advance", () => {
           { start: "2026-12-20", end: "2027-01-19", days: 31 });
         expect(o.order.state).toBe("awaiting-payment");
         expect(o.order.creditFils).toBe(0);
+        if (service === "organic-social") await pick(w, o.order, 1);
         w.brief.confirmed = true;
         await payByEvent(w, client, o.order.id);
         const kept = await w.book.order(client, o.order.id);
@@ -95,6 +101,7 @@ describe("a renewal opens a new order (4no)", () => {
       const first = await w.flow.choose(client, "standard",
         choiceFor("organic-social", "2026-12-20")!, "organic-social");
       if (!first.ok) throw new Error(first.message);
+      await pick(w, first.order, 2);
       w.brief.confirmed = true;
       await payByEvent(w, client, first.order.id);
       const paidFirst = (await w.book.order(client, first.order.id))!;
@@ -106,6 +113,8 @@ describe("a renewal opens a new order (4no)", () => {
       expect(keyOf(again.order)).toBe("2027-01-20-31d");
       expect(again.order.state).toBe("awaiting-payment");
       expect(again.order.creditFils).toBe(0);
+      // the renewal takes the package of the first month (4vf)
+      expect(again.order.package).toBe(2);
       const left = (await w.book.order(client, first.order.id))!;
       expect(left).toEqual(paidFirst);
     });
