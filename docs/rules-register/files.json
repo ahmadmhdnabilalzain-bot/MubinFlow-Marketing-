@@ -25946,11 +25946,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-apply.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// the turn, and refuses with the reason when it must. A ",
-    "refused turn"
+    "refused turn ⏎ /** The brief's \"Still to settle\" is the ",
+    "system's, never the agent's: it"
    ],
    "check": "review",
    "reasonKey": "guidance",

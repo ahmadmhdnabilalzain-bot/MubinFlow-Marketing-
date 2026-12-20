@@ -13,11 +13,8 @@ import {
 import type { ProdHost } from "./build";
 import { releaseBudgetHeld } from "./budget";
 import { pgRecords } from "./kv";
-<<<<<<< HEAD
 import { socialOf } from "./runner-wiring";
-=======
 import { registerSchedule } from "./schedule-doors";
->>>>>>> 2328eef701ce48a0720cdbe77b8ccea3f84d7dce
 import { serviceHost, serviceJobs } from "./service-host";
 
 const MIN = 60_000;
