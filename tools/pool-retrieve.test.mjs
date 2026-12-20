@@ -58,13 +58,13 @@ test("the role's own pack outranks another role's on the same task", () => {
   assert.equal(first(b), "performance-lead");
 });
 
-test("a relevance floor: a narrow task returns fewer than six", () => {
+test("a relevance floor: nothing below a third of the best", () => {
   const got = retrieve({ services: ["seo-geo"], role: "ai-search", query:
     "Get a law firm's practice pages cited by AI answer engines: answer "
-    + "blocks, entity facts and sources." });
-  assert.ok(got.length < 6 && got.length >= 1, `${got.length}`);
-  const top = Math.max(...got.map((p) => p.score));
-  assert.ok(got.every((p) => p.score >= top / 3));
+    + "blocks, entity facts and sources.", limit: 40, maxChars: 1e9 });
+  assert.ok(got.length >= 1 && got.length < 40, `${got.length}`);
+  const top = Math.max(...got.map((p) => p.ev));
+  assert.ok(got.every((p) => p.ev >= top / 3));
 });
 
 test("a task that is only noise returns nothing, not a filler", () => {

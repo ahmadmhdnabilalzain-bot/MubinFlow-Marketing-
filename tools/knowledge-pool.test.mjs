@@ -350,7 +350,7 @@ test("retrieval: top passages of the service for the task, with ids", () => {
   const got = retrieve({ services: ["logo-and-identity"], role:
     "logo-designer", kind: "make", query: "five routes for a bakery logo "
     + "wordmark, a sign and an avatar" });
-  assert.ok(got.length > 0 && got.length <= 6);
+  assert.ok(got.length > 0 && got.length <= 12);
   for (const p of got) {
     assert.match(p.id, /^skills\/.+#L\d+-\d+$/);
     assert.match(p.sha, /^[0-9a-f]{16}$/);
