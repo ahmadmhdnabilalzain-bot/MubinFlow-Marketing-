@@ -10,6 +10,10 @@ import { sizeFaults } from './lib/logo-ban-size.mjs';
 import { strokeFaults } from './lib/logo-ban-stroke.mjs';
 import { svgHygieneFaults } from './lib/logo-ban-svg.mjs';
 import { rimalDelivery } from './lib/logo-bans-live.mjs';
+import { kitBanFaults, libraryOf } from './lib/logo-ban-adapter.mjs';
+import { makeKit, slugOf } from './lib/logo-kit.mjs';
+import { drawRoute, markPool, OFFERED } from './lib/logo-routes.mjs';
+import { cafeSheet } from './lib/logo-fixture.mjs';
 
 const lib = await import('../packages/logo-library/src/index');
 const code = (f) => /^ban-\d+ [\w-]+/.exec(f)[0];
@@ -72,5 +76,35 @@ async function partC(d) {
   }
 }
 
+async function partD() {
+  console.log('\nPART D: the kit of the logo order (no model call): the '
+    + 'route maker, then the kit the order builds, under every gate');
+  const sheet = cafeSheet();
+  for (const sector of [sheet.sector, 'security-hardware']) {
+    const p = markPool([], sector);
+    console.log(`  route maker, sector ${sector}: ${p.left} clean marks `
+      + `in ${p.families} families; a set needs 5 in 4: ${p.enough ? 'ok'
+        : 'NO SET CAN BE MADE (the order stops at its routes)'}`);
+  }
+  const route = { mark: 'flourish', palette: { ground: '#f8edd3',
+    ink: '#3a2f14', primary: '#566421', secondary: '#c5c885',
+    accent: '#8b3a2b' } };
+  route.svg = drawRoute(route, sheet.tradeName.en);
+  const kit = await makeKit(route, sheet);
+  const f = await kitBanFaults(kit.files, route, sheet,
+    slugOf(sheet.tradeName.en), { library: libraryOf(OFFERED.map(
+      (l) => l.id)) });
+  const by = {};
+  for (const x of f) (by[code(x)] ??= []).push(x);
+  console.log(`  kit of ${kit.files.length} files, ${kit.checks.length} `
+    + `of its own checks ok: ${kit.checks.every((c) => c.ok)}`);
+  console.log(`  faults under the logo bans: ${f.length} (the order's gates `
+    + 'step now stops on every one)');
+  for (const [c, xs] of Object.entries(by).sort()) {
+    console.log(`    ${c} x${xs.length}: ${xs[0].slice(c.length + 2, 110)}`);
+  }
+}
+
 await partA();
 await partC(await partB());
+await partD();

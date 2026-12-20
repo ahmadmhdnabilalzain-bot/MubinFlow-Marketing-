@@ -19,7 +19,10 @@ export function viewBoxOf(svg) {
  * Returns { rgba, w, h }. */
 export async function render(svg, w, h, bg) {
   const { createCanvas, loadImage } = canvas();
-  const sized = svg.replace(/<svg\b/, `<svg width="${w}" height="${h}"`);
+  const root = /<svg\b[^>]*>/.exec(svg)[0]
+    .replace(/\s(?:width|height)="[^"]*"/g, '');
+  const sized = svg.replace(/<svg\b[^>]*>/, root.replace('<svg',
+    `<svg width="${w}" height="${h}"`));
   const img = await loadImage(Buffer.from(sized));
   const c = createCanvas(w, h);
   const g = c.getContext('2d');

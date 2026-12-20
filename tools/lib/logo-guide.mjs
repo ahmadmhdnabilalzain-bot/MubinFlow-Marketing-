@@ -52,8 +52,18 @@ const T = {
       + 'rules about stamps with the stamp maker and with the authority '
       + 'that issued your licence: we lay out what you gave us and do not '
       + 'confirm what a stamp may say.'],
+    dos: ['Use the logo files exactly as supplied.', 'Keep clear space '
+      + 'around the logo of at least a quarter of the mark\'s width.',
+    'Use the reversed version on dark grounds.', 'Use the one-colour or '
+      + 'black version when only one ink is available.', 'Keep the Arabic '
+      + 'and English lockups at equal visual weight.'],
+    donts: ['Do not stretch, squeeze, rotate or recolour the logo.',
+      'Do not add shadows, glows, outlines or other effects.',
+      'Do not place it over a busy photograph without the white version.',
+      'Do not rebuild the logo or the name in another typeface.',
+      'Do not use it smaller than the minimum size stated in the kit.'],
     h: ['What is inside', 'Printing your cards', 'Your e-mail signature',
-      'Ordering your stamp'],
+      'Ordering your stamp', 'Do', 'Don\'t'],
   },
   ar: {
     title: (n) => `شعار ${n} وحقيبة الأعمال: كيف تستخدمها`,
@@ -91,15 +101,26 @@ const T = {
       + 'رخصتك التجارية. راجع صياغة الختم وأي قواعد تخصه مع صانع الأختام '
       + 'ومع الجهة التي أصدرت رخصتك: نحن نرتّب ما قدّمته لنا ولا نؤكد '
       + 'ما يجوز أن يحمله الختم.'],
+    dos: ['استخدم ملفات الشعار كما سُلّمت دون تعديل.', 'اترك حول الشعار '
+      + 'مساحة فارغة لا تقل عن ربع عرض العلامة.', 'استخدم النسخة '
+      + 'المعكوسة على الخلفيات الداكنة.', 'استخدم نسخة اللون الواحد أو '
+      + 'الأسود حين يتوفر حبر واحد فقط.', 'أبقِ النسختين العربية '
+      + 'والإنجليزية متكافئتين في الحضور البصري.'],
+    donts: ['لا تمدّد الشعار ولا تضغطه ولا تُدِره ولا تغيّر ألوانه.',
+      'لا تضف إليه ظلالاً أو توهجاً أو حدوداً أو أي مؤثرات.',
+      'لا تضعه فوق صورة مزدحمة دون النسخة البيضاء.',
+      'لا تُعد رسم الشعار أو الاسم بخط آخر.',
+      'لا تستخدمه بحجم أصغر من الحد الأدنى المذكور في الحقيبة.'],
     h: ['ما في الملف', 'طباعة البطاقات', 'توقيع بريدك الإلكتروني',
-      'طلب الختم'],
+      'طلب الختم', 'افعل', 'لا تفعل'],
   },
 };
 
 /** One page of the guide, in one language. */
 export function guidePage(lang, name) {
   const t = T[lang];
-  const sections = [t.inside, t.print, t.sig, t.stamp].map((items, i) => ({
+  const lists = [t.inside, t.print, t.sig, t.stamp, t.dos, t.donts];
+  const sections = lists.map((items, i) => ({
     heading: t.h[i], items: items.map(H.esc), ordered: i === 2 }));
   return H.renderPage({ lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
     title: t.title(name), intro: t.intro, sections,

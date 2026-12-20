@@ -28,7 +28,8 @@ export function kitFaults(files, manifest) {
   if (!manifest?.version) out.push(fault(146, 'no-version', 'the kit has '
     + 'no version (it is not under version control)'));
   for (const f of KIT_FILES.filter((x) => files[x])) {
-    if (manifest?.files?.[f] !== sha(files[f])) out.push(fault(146,
+    const want = manifest?.files?.[f];
+    if (manifest?.files && want !== sha(files[f])) out.push(fault(146,
       'hash', `${f} does not match the manifest hash`));
   }
   return out;

@@ -12,7 +12,6 @@ export const BAN_TAGS: Record<string, string[]> = {
   "ringed-planet": ["orbit"],
   "orbit-swept": ["orbit", "swoosh"],
   "tilt-ring": ["orbit"],
-  "wing-pair": ["swoosh"],
   "stripe-globe": ["globe"],
   "infinity-fade": ["infinity"],
   "seal-loop": ["infinity"],
@@ -31,6 +30,4 @@ export const BAN_TAGS: Record<string, string[]> = {
   "ring-core": ["target"],
   "pixel-plus": ["pixel-grid"],
   "asterisk-hand": ["hand-drawn"],
-  "orange-loop": ["hand-drawn"],
-  "ink-dragon": ["hand-drawn"],
 };

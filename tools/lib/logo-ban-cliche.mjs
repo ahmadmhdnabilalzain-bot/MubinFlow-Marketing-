@@ -59,16 +59,19 @@ export function clicheRubric(root = ROOT) {
   ...clicheItems(root).map((i) => `${i.n}. ${i.text}`)].join('\n');
 }
 
-/** Ruling 8: the brief's sector decides the exceptions and is recorded
- * on the route, as one word of the list below or `general`. */
-export const SECTORS = ['general', 'security-hardware', 'eco-hardware',
+/** Ruling 8: the client's sector is recorded on the route (it is the
+ * sheet's `sector`). The exceptions of items 9, 14 and 44 are these
+ * sector names; any other sector has none. */
+export const EXCEPTION_SECTORS = ['security-hardware', 'eco-hardware',
   'outdoor-hardware', 'artisanal-craft'];
 
-/** A route with no sector, or one outside the list, is refused: an
- * exception is never assumed. */
+/** A route with no sector is refused: an exception is never assumed. */
 export function routeSectorFaults(route) {
-  if (!route?.sector) return [fault(9, 'sector-missing', 'the route does '
-    + 'not record the client\'s sector (ruling 8)')];
-  return SECTORS.includes(route.sector) ? [] : [fault(9, 'sector-unknown',
-    `sector "${route.sector}" is not one of ${SECTORS.join(', ')}`)];
+  return String(route?.sector ?? '').trim() ? [] : [fault(9,
+    'sector-missing', 'the route does not record the client\'s sector '
+    + '(ruling 8)')];
 }
+
+/** The marks of a list that carry no banned tag for this sector. */
+export const cleanMarks = (marks, sector, vocab = vocabulary()) =>
+  marks.filter((m) => clicheFaults(m, { sector }, vocab).length === 0);

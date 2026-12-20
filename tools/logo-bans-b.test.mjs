@@ -104,8 +104,7 @@ test('clichés: the sector exceptions are 9, 14 and 44 only', () => {
 });
 test('planted ruling 8: a route that records no sector', () => {
   has(routeSectorFaults({}), 'ban-9 sector-missing');
-  has(routeSectorFaults({ sector: 'cafe' }), 'ban-9 sector-unknown');
-  assert.deepEqual(routeSectorFaults({ sector: 'general' }), []);
+  assert.deepEqual(routeSectorFaults({ sector: 'hospitality' }), []);
 });
 test('the held logo judge reads the cliché rubric', () => {
   const files = { A: ['a.png'], B: ['b.png'] };

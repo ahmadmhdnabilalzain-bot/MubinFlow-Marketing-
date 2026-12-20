@@ -1,6 +1,6 @@
 W-N3 live run, 2026-12-20 (LEDGER 4ta, 4kg)
 command: node --import tsx tools/logo-bans-run.mjs
-node v22.23.5; real tools: library svgs, vector-kit outlines (Noto Sans, Noto Sans Arabic), canvas renderer, the ten gates of tools/lib/logo-bans.mjs. No paid model call was made (USD 0); no picture model draws any letter or logo (LEDGER 4mn).
+node v22.23.5; real tools: library svgs, vector-kit outlines (Noto Sans, Noto Sans Arabic), the real route maker and kit of the logo order (tools/lib/logo-routes.mjs, logo-kit.mjs), the canvas renderer, the ten gates of tools/lib/logo-bans.mjs. No paid model call was made (USD 0 of the USD 3 cap); no picture model draws any letter or logo (LEDGER 4mn).
 
 PART A: the 75 library marks (flat, still, mark only)
 marks passing every single-mark gate: 0 of 75
@@ -21,7 +21,7 @@ marks failing, and the rules they break (listed, none hidden):
   loop-cross: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-61 alpha, ban-51 colour-only-seam
   seal-loop: ban-50 unexpanded-stroke, ban-125 mixed-caps, ban-137 loose-viewbox, ban-33 stroke-too-thin, ban-11 tag-infinity
   chain-nodes: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-51 colour-only-seam
-  wing-pair: ban-137 loose-viewbox, ban-4 tag-swoosh
+  wing-pair: ban-137 loose-viewbox
   fold-pair: ban-50 duplicate-path, ban-137 loose-viewbox, ban-51 colour-only-seam, ban-130 grey-merge, ban-24 tag-ribbon-letter
   ripple-twin: ban-50 unexpanded-stroke, ban-137 loose-viewbox
   drop-arcs: ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-33 stroke-too-thin, ban-121 vanishes, ban-14 tag-drop
@@ -55,9 +55,9 @@ marks failing, and the rules they break (listed, none hidden):
   script-letter: ban-116 fractional, ban-50 unexpanded-stroke, ban-137 loose-viewbox, ban-33 stroke-too-thin, ban-106 smudges, ban-144 smudges, ban-121 vanishes
   current-three: ban-116 fractional, ban-137 loose-viewbox, ban-58 too-many-colours, ban-61 alpha
   spiral-wind: ban-116 fractional, ban-137 loose-viewbox, ban-61 alpha, ban-51 colour-only-seam, ban-33 stroke-too-thin, ban-33 gap-too-thin
-  orange-loop: ban-116 fractional, ban-137 loose-viewbox, ban-33 stroke-too-thin, ban-44 tag-hand-drawn
+  orange-loop: ban-116 fractional, ban-137 loose-viewbox, ban-33 stroke-too-thin
   orbit-swept: ban-116 fractional, ban-137 loose-viewbox, ban-61 alpha, ban-51 colour-only-seam, ban-33 stroke-too-thin, ban-4 tag-orbit, ban-4 tag-swoosh
-  ink-dragon: ban-116 fractional, ban-137 loose-viewbox, ban-51 colour-only-seam, ban-33 stroke-too-thin, ban-44 tag-hand-drawn
+  ink-dragon: ban-116 fractional, ban-137 loose-viewbox, ban-51 colour-only-seam, ban-33 stroke-too-thin
   flourish: ban-116 fractional, ban-137 loose-viewbox, ban-33 stroke-too-thin
   swash: ban-116 fractional, ban-137 loose-viewbox, ban-33 stroke-too-thin
   ringed-planet: ban-116 fractional, ban-50 unexpanded-stroke, ban-50 duplicate-path, ban-137 loose-viewbox, ban-58 too-many-colours, ban-61 alpha, ban-51 colour-only-seam, ban-4 tag-orbit
@@ -103,8 +103,8 @@ marks that break each rule:
   ban-33 gap-too-thin: 7
   ban-33 stroke-too-thin: 18
   ban-4 tag-orbit: 3
-  ban-4 tag-swoosh: 2
-  ban-44 tag-hand-drawn: 3
+  ban-4 tag-swoosh: 1
+  ban-44 tag-hand-drawn: 1
   ban-5 tag-globe: 1
   ban-5 tag-pixel-grid: 2
   ban-50 duplicate-path: 13
@@ -133,10 +133,30 @@ PART C: faults planted in the real delivery
   no sector (ruling 8): ban-9 sector-missing
   light version on the void (60): ban-60 low-contrast
 
+PART D: the kit of the logo order (no model call): the route maker, then the kit the order builds, under every gate
+  route maker, sector hospitality: 7 clean marks in 3 families; a set needs 5 in 4: NO SET CAN BE MADE (the order stops at its routes)
+  route maker, sector security-hardware: 7 clean marks in 3 families; a set needs 5 in 4: NO SET CAN BE MADE (the order stops at its routes)
+  kit of 122 files, 55 of its own checks ok: true
+  faults under the logo bans: 18 (the order's gates step now stops on every one)
+    ban-105 missing x4: logo-stacked-ar.svg is not in the kit
+    ban-115 not-square x1: logo-stacked-en.svg is 1.98:1; a social avatar needs 0.75 to 1.25
+    ban-116 fractional x1: off the 0.5 grid: anchor 38.13 108.64, anchor 37.21 106.11, anchor 35.81 102.73, anchor 34
+    ban-137 loose-viewbox x1: wasted margin: left 18.3%, right 18.3%, top 18.6%, bottom 18.8%
+    ban-143 no-bespoke-cut x1: no bespoke optical cut or proportion is recorded for this client
+    ban-146 missing x2: favicon.svg is not in the kit
+    ban-146 no-version x1: the kit has no version (it is not under version control)
+    ban-33 stroke-too-thin x3: a stroke under 1.5 pt at business-card size (429 px near 173,171)
+    ban-74 cmyk x2: #566421: CMYK missing or not near 14,0,67,61
+    ban-74 pantone x2: #566421: no Pantone reference
+
 TESTS
 command: node --test tools/agent-door.test.mjs tools/logo-bans.test.mjs tools/logo-bans-b.test.mjs
 # tests 52
 # pass 52
+# fail 0
+command: node --import tsx --test tools/logo-bans-routes.test.mjs tools/logo-routes.test.mjs tools/logo-kit.test.mjs tools/logo-zip.test.mjs tools/logo-live-run.test.mjs
+# tests 28
+# pass 28
 # fail 0
 command: pnpm --filter @payroll/marketing-logo-library test
  Test Files  4 passed (4)
@@ -144,4 +164,4 @@ command: pnpm --filter @payroll/marketing-logo-library test
 command: node tools/check-lines.mjs
 line length ok (max 80)
 
-KNOWN: node --test tools/*.test.mjs fails 29 files and 2 arabic-bypass tests; the same fail on the base commit c7666c62 (not caused by this unit).
+KNOWN: node --test tools/*.test.mjs fails 29 files and 2 arabic-bypass tests on the base commit c7666c62 too (not caused by this unit).
