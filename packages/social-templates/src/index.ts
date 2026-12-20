@@ -20,3 +20,10 @@ export type { MarketingSector, MarketingRole, MarketingShape, Lang
   as MarketingLang, SocialBrand as MarketingSocialBrand, SlideCopy as
   MarketingSlideCopy, SlideInput as MarketingSlideInput, FamilyDef as
   MarketingFamilyDef, Rendered as MarketingRendered } from "./types";
+export { reflowSlide as marketingReflowSlide, reflowSet as
+  marketingReflowSet, reflowPage as marketingReflowPage, REFLOW_SHAPES as
+  MARKETING_REFLOW_SHAPES, REFLOW_PLACEMENTS as MARKETING_REFLOW_PLACEMENTS }
+  from "./reflow";
+export type { ReflowShape as MarketingReflowShape, ReflowInput as
+  MarketingReflowInput, ReflowRendered as MarketingReflowRendered, Focus as
+  MarketingFocus } from "./reflow";
