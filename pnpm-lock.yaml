@@ -2402,6 +2402,9 @@ importers:
       cannon-es:
         specifier: 0.20.0
         version: 0.20.0
+      harfbuzzjs:
+        specifier: 1.6.4
+        version: 1.6.4
       pngjs:
         specifier: 7.0.0
         version: 7.0.0
