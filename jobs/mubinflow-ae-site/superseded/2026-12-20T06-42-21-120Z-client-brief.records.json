@@ -1,0 +1,63 @@
+{
+  "records": [
+    {
+      "artifact": "client-brief",
+      "role": "client-onboarding",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T15:07:20.981+04:00",
+      "finished": "2026-12-18T15:09:47.517+04:00",
+      "costUsd": 0.584069,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "client-brief",
+      "role": "account-manager",
+      "kind": "sign-off",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T15:09:47.674+04:00",
+      "finished": "2026-12-18T15:10:06.725+04:00",
+      "costUsd": 0.184085,
+      "orderFileVersion": 1,
+      "verdict": "approved"
+    },
+    {
+      "artifact": "client-brief",
+      "role": "owner",
+      "kind": "sign-off",
+      "verdict": "approved",
+      "typed": "Confirmed",
+      "round": 1,
+      "done": true,
+      "at": "2026-12-18T15:34:56.880+04:00",
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "costUsd": 0,
+      "orderFileVersion": 1
+    }
+  ],
+  "awaiting": null
+}
