@@ -49,11 +49,9 @@ Arabic script without vowel marks hides the gender in some forms:
   shows (a verb or an address word). A line made only of hidden forms
   ("موعدك مع بشرتك") is gender-neutral on the page, and that is
   acceptable only if the brief asks for neutral [judgment].
-- **Gulf spoken feminine**: Khaleeji speech marks the feminine possessive with
-  ـج in some areas (بشرتج، حياتج) [unverified]. Use it only in a spoken script a
-  Gulf woman will voice, and only after the attested-usage check confirms it
-  fits the audience; written MSA or the white dialect (احجزي) is the safe form
-  for ads and pages.
+- **Dialect feminine forms**: written MSA (احجزي) is the form for ads,
+  pages and scripts. A dialect form only when the client asked (4rh),
+  and only after the Arabic gate (4me) confirms it.
 
 ## Method
 
@@ -85,7 +83,7 @@ section. A draft reads "احجز موعدك الآن لجلسة الليزر".
   hidden form "موعدك" does not help. The line states no personal
   condition, as [copy refusals](copy-rejections.md) requires.
 - Fix: "احجزي موعدك الآن لجلسة الليزر" (Book your appointment now for
-  a laser session). Marked for the attested-usage check.
+  a laser session). Marked for the Arabic gate (4me).
 - Deliverable line: `Address: feminine singular (women's evening, per
   brief)`. The male laser audience gets its own asset: "الليزر للرجال:
   احجز استشارتك" with `Address: masculine singular`.
@@ -117,7 +115,7 @@ say so in the hand-off; do not guess.
 ## Done when
 
 The Arabic block states its address; each line matches it; one form that shows
-is present in every line to a woman; the attested-usage check has run on it
+is present in every line to a woman; the Arabic gate (4me) has run on it
 ([Arabic review](../checklists/arabic-review.md)).
 
 ## Published practice, read 2026-12-14

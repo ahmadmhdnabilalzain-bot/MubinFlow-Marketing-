@@ -91,7 +91,7 @@ route, the time stamp on every fact that can change.
 ## Attention case
 
 The case is in the `creative-brief`; each row adds the hook as written.
-Every Arabic hook below is `[AU pending]` (4cx).
+Every Arabic hook below goes through the Arabic gate (4me).
 
 - `ham_recall_wa_en_v1`, `ham_recall_wa_ar_v1`
   - Case of: `creative-brief` v1.

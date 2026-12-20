@@ -128,7 +128,7 @@ line; a note that says "stiff, optional" hands the work back undone.
    broken: they are the sheet's decisions, not the editor's.
 3. **Leave decoys alone.** A natural phrase that looks like a tell is
    not changed. Test it: would a Gulf customer message say it? Check it
-   against the attested-usage sheet; if it is attested, it stays.
+   against the Arabic gate (4me); if it is attested, it stays.
 4. **Hand back in this order:** the edited text, then the list of
    changes, one row each with a gloss. A line left as it was is listed
    as "kept" with the reason.

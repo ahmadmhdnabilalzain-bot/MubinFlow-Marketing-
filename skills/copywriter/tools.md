@@ -10,7 +10,7 @@ respect. Limits for ad fields live in
 
 - **Spell and grammar checkers**: set the language to English (UK). Use them for
   typos, not for voice; they push toward generic text. For Arabic, a checker
-  catches spelling and spacing but not naturalness; the attested-usage check is
+  catches spelling and spacing but not naturalness; the Arabic gate (4me) is
   the check.
 - **Readability scoring** (Flesch-style): a smoke alarm. The Flesch
   formula weights word and sentence length only and is built for
@@ -40,7 +40,7 @@ respect. Limits for ad fields live in
 - **SERP preview**: paste title and description to see truncation;
   confirm in the live result.
 - **Arabic keyword tools**: check variants in the tool the SEO Specialist uses;
-  verify spellings through the attested-usage check [judgment].
+  verify spellings through the Arabic gate (4me) [judgment].
 
 ## Ad platform copy fields
 
@@ -119,8 +119,8 @@ field list; this pack does not restate limits.
   disguise it as utility to dodge the category [S17509].
 - A search ad that must carry a legal line: pin it to description 1,
   not headline 3, which may not show [S17500].
-- A title for search: write for the first 50 to 60 characters of the
-  phone view; length is not a rule, the cut is [S17510] [judgment].
+- A title for search: write to the 55 to 60 character limit and the meta to 150
+  to 155 (`docs/standards/seo-geo-bans.md`, item 87).
 - Email under 5,000 a day to Gmail: the same 0.3% bar applies [S17507].
 
 ## Pitfalls

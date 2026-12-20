@@ -184,7 +184,7 @@ Western digits. Event 3, shown 1.8 seconds: `هيل ٢٠٪ في القهوة ا�
   already shows the roasted beans.
 - Break: one line fits; no break needed.
 - Person to confirm: that the Latin `%` does not jump to the left end in the
-  export; the date wording through the attested-usage check.
+  export; the date wording through the Arabic gate (4me).
 
 ## Method of a senior, in more detail
 

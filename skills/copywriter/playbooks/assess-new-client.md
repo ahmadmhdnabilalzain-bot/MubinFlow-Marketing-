@@ -33,7 +33,7 @@ seen). Nothing from analytics, ad accounts or the client's inbox.
    Record what a stranger gets in five seconds: what is sold, to whom,
    and what to do next. Cover the logo and the menu and ask whether the
    headline alone says what the business sells. Done when one finding
-   quotes the headline (at most twelve words) and the page it sits on.
+   quotes the headline (at most seven words) and the page it sits on.
 4. Take the words from the facts, not from memory: title, description,
    headings, button words, form labels. Count the claims in the first
    screen and a half that carry a number, name, place or date, against

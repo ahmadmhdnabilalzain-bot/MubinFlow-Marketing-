@@ -1,14 +1,13 @@
 # Checklist: Arabic review
 
-Run before submitting anything with Arabic, with the gulf-reader's
-attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
+Run before submitting anything with Arabic, the Arabic gate (4me).
 
 ## Language
 
 - [ ] The route for each item is labelled: translated, localised,
       transcreated or original.
-- [ ] The register (MSA, light Khaleeji, Khaleeji) matches the voice
-      guide and the channel.
+- [ ] The register is formal MSA unless the client asked for a dialect
+      (4rh); a dialect line is checked by the Arabic gate (4me).
 - [ ] A reader who has not seen the English finds each line natural.
 - [ ] No calques or word-for-word idioms.
 - [ ] Spelling, hamza and ta marbuta forms are standard and consistent.
@@ -19,14 +18,14 @@ attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
       carries a form that shows (a verb or address word).
 - [ ] Arabic punctuation (، ؛ ؟) used inside Arabic text.
 - [ ] Every Arabic line, including each headline, body line, button,
-      error and confirmation, carries `[AU pending]` or its checked
-      result; no Arabic line is left unmarked.
+      error and confirmation, goes through the Arabic gate (4me); no
+      Arabic line ships without its gate record.
 - [ ] A line meant to be gender-neutral is searched for hidden ـك
       forms (بك، موعدك، بشرتك، نتصل بك، احجز... ـك) and for
       masculine imperatives (احصل، أدخل، اختر); each hit is either
       rewritten as a noun or impersonal form, or kept as a stated
       masculine address. See [address and gender](
-      ../frameworks/arabic-address-gender.md). `[AU pending]`
+      ../frameworks/arabic-address-gender.md).
 
 ## Numbers, names and direction
 
@@ -51,9 +50,8 @@ attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
 
 - [ ] Facts, prices and dates match the English version.
 - [ ] Greeting matches the occasion and the season (see `uae.md`).
-- [ ] Nothing offends religious or national sensitivities; attested-usage check
+- [ ] Nothing offends religious or national sensitivities; Arabic gate (4me)
       passed.
 - [ ] English gloss attached for each Arabic field.
-- [ ] Reader-panel result recorded: the three blind readers and the
-      date, marked "checked by automated readers"; a piece that fails
-      twice is refused, not escalated.
+- [ ] Arabic gate record filed (4me); a piece that fails twice is
+      refused.

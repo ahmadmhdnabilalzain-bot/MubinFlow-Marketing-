@@ -62,11 +62,9 @@ you never clear (see [compliance](../../compliance/SKILL.md)).
    needs explaining or has two Arabic readings. Done when at most
    five remain.
 5. **Screen the meaning.** Run each survivor against the lexicon
-   sensitive list (`packages/engine/src/marketing/lexicon-sensitive.ts`)
-   and the `gulf-reader` pack.
-   Then run the `reader-panel` package: the Arabic editor, the Gulf
-   reader and the back-translation reader, blind, all three must pass.
-   A disagreement goes back for a rewrite at most twice, then the name
+   sensitive list (`packages/engine/src/marketing/lexicon-sensitive.ts`).
+   Then run the Arabic gate (4me); the name must pass.
+   A failure goes back for a rewrite at most twice, then the name
    is dropped. Done when each name has one meaning in every reading.
 6. **Screen the clash.** Search the public trade mark registers for
    the names and near spellings: the UAE register and the registers
@@ -115,7 +113,7 @@ The flag is a prompt for the adviser, not a finding.
 1. **Name sheet.** For each finalist: Latin spelling, Arabic spelling
    chosen once, spoken test (said once, written by a listener), meaning
    in Arabic and in the client's other audience languages, and any
-   negative or accidental reading found by two native readers.
+   negative or accidental reading found by the Arabic gate (4me).
 2. **Call for a search, never a verdict.** The deliverable lists "needs
    trademark search and a business-name check by the client's adviser"
    for every finalist; the pack makes no claim of availability.

@@ -103,13 +103,12 @@ over B. A rewrite the client did not ask for costs more trust than a
 light edit they wanted heavier. [judgment]
 
 ## Arabic
-
-The same three hold, and the pull to over-edit is stronger. A
-client's Khaleeji line is a voice choice, not an error to be raised
-into formal Arabic; their chosen form of address and their numerals
-stay. In situation C on an Arabic line, change that line only and
-send any wider register worry to the Arabic Editor with the quoted
-words ([Arabic craft](arabic-craft.md)).
+ The same three hold, and the pull to over-edit is stronger. A client's own
+dialect line, where they asked for one (4rh), is a voice choice, not an error to
+be raised into formal Arabic; their chosen form of address and their numerals
+stay. In situation C on an Arabic line, change that line only and send any wider
+register worry to the Arabic Editor with the quoted words ([Arabic
+craft](arabic-craft.md)).
 
 ## Worked mini-example
 

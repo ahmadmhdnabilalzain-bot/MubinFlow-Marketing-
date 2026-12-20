@@ -20,7 +20,7 @@ director picks the format; you write the words inside it.
 
 ## Big-type headline statics
 
-- Write ten headlines under ten words for one angle, then keep the
+- Write ten headlines of at most seven words for one angle, then keep the
   best three. The cheapest test of an angle [judgment].
 - One idea per line; a number or a named problem beats an adjective.
 - Arabic: write the Arabic line natively; do not set it in smaller
@@ -133,7 +133,7 @@ and exclusives in the text, match the ad to the landing page, and use
 specific calls to action rather than generic ones [S14115].
 
 ## Methods
-1. **Ten-headline sprint.** Write ten under ten words for one angle in
+1. **Ten-headline sprint.** Write ten of at most seven words for one angle in
    ten minutes, then cut to three by the rule "a fact the client can
    prove today". Trap: ten rewordings of one idea. Check: read the ten
    first words aloud; five identical openers mean one idea.
