@@ -111,7 +111,7 @@ function springAngle(
 export function anglesAt(
   rig: Rig, tracks: readonly Track[], frame: number, fps: number,
 ): Record<string, number> {
-  const out: Record<string, number> = {};
+  const out: Record<string, number> = Object.create(null);
   for (const j of rig.joints) {
     const base = driven(rig, tracks, j, frame);
     out[j.id] = j.spring
