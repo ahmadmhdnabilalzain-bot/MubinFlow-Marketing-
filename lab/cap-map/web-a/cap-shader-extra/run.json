@@ -1,0 +1,86 @@
+{
+ "stamp": "2026-12-20T21:32:42.301Z",
+ "spendUsd": 0,
+ "rows": [
+  {
+   "id": "melt-metaballs",
+   "mode": "shader",
+   "reason": null,
+   "frames": 130,
+   "moved": 26.294701646090534,
+   "mp4": {
+    "file": "melt-metaballs-loop.mp4",
+    "codec_name": "h264",
+    "width": 800,
+    "height": 450,
+    "nb_read_frames": "288",
+    "duration": 12,
+    "sha256": "df31b7571daa6e657d37924a67591eb1ff197c0be2599e67816a22599ab10412"
+   }
+  },
+  {
+   "id": "slide-colour-panels",
+   "mode": "shader",
+   "reason": null,
+   "frames": 130,
+   "moved": 56.27628858024692,
+   "mp4": {
+    "file": "slide-colour-panels-loop.mp4",
+    "codec_name": "h264",
+    "width": 800,
+    "height": 450,
+    "nb_read_frames": "288",
+    "duration": 12,
+    "sha256": "8707a2c8400cf617ba11a824626a2d17d336df59417a5bf9eede14cdd9d95989"
+   }
+  },
+  {
+   "id": "grid-dot-orbit",
+   "mode": "shader",
+   "reason": null,
+   "frames": 130,
+   "moved": 18.928379629629628,
+   "mp4": {
+    "file": "grid-dot-orbit-loop.mp4",
+    "codec_name": "h264",
+    "width": 800,
+    "height": 450,
+    "nb_read_frames": "288",
+    "duration": 12,
+    "sha256": "f70bb5266f2ed31696009e79a39a3a76f8bf494ceadf2e7c1a22e7496b2450d7"
+   }
+  },
+  {
+   "id": "frame-pulsing-border",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "moved": 13.028305041152263,
+   "mp4": {
+    "file": "frame-pulsing-border-loop.mp4",
+    "codec_name": "h264",
+    "width": 800,
+    "height": 450,
+    "nb_read_frames": "288",
+    "duration": 12,
+    "sha256": "46254e66f47ca8ee1d171261f96c326ad6d02a43c43afcffad73cc5eda615d25"
+   }
+  },
+  {
+   "id": "facet-gem-smoke",
+   "mode": "shader",
+   "reason": null,
+   "frames": 123,
+   "moved": 92.49210905349794,
+   "mp4": {
+    "file": "facet-gem-smoke-loop.mp4",
+    "codec_name": "h264",
+    "width": 800,
+    "height": 450,
+    "nb_read_frames": "288",
+    "duration": 12,
+    "sha256": "92a0e287335710b58b81b2dba42184781e692e81017a7b72a4eb42f969b7ab35"
+   }
+  }
+ ]
+}
