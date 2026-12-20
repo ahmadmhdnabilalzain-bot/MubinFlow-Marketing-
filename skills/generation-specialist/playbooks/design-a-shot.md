@@ -48,7 +48,7 @@ catalogue](../frameworks/fault-catalogue.md), the recipes for the subject
    walking away [judgment].
 5. Put motion where the model is good: slow camera, steam, light, cloth,
    water in a slow short close shot, a single slow turn; put speed in the
-   edit [S7][judgment].
+   edit [judgment].
 6. Give the shot a safe ending: a still, held frame, so the editor can cut
    cleanly.
 7. Write the shot's accept rows next to the design, so the check is the
@@ -85,7 +85,7 @@ The shot lines and `risks` of the `generation-plan`.
 - Designing from the brief's mood, not from what the model holds.
 - Rescuing a 3-point shot with a long prompt.
 - Counting the faults of the average model, not of the one chosen: check
-  the model's own guide for what it says it cannot do [S7].
+  the model's own guide for what it says it cannot do [judgment].
 
 ## Effort
 

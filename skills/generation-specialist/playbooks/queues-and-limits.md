@@ -1,12 +1,12 @@
 # Playbook: queues, refusals and limits
 
-Verified: 2026-12-06
+Verified: 2026-12-20
 
 ## Trigger
 
 A request waits, is rejected, ends `failed` or `nsfw`, or the account's
-limits slow a piece. The interface is Higgsfield's; the host submits the
-paid requests for you, within the signed plan.
+limits slow a piece. The host submits the paid requests for you, within the
+signed plan.
 
 ## Inputs
 
@@ -14,49 +14,41 @@ The request's status and error from the host, the asset row, the plan's
 `after` order. The facts of the interface are in
 [tools](../tools.md); each is dated.
 
-## What the interface does
+## What the queue does
 
-- A request is asynchronous. States: `queued` (waiting, may be cancelled),
-  `in_progress` (cannot be cancelled), `completed`, `failed`, `nsfw`,
-  `canceled` [S15].
-- Concurrency is the limit: how many requests process at once, per
-  account and for some models per model. Above it requests are accepted
-  and wait; they start by themselves [S17][S18].
-- The queue is bounded, a multiple of the concurrency, and each output of a
-  batch counts. When full, a new request is rejected with 429
-  `account_queue_full` and a `Retry-After`; nothing is created or charged
-  [S17].
-- Other codes: 400 invalid input; 401 credentials; 403 insufficient
-  balance; 404 model not found for this account; 409 still running; 422
-  validation or an idempotency key reused with different parameters; 423
-  model temporarily blocked; 500 and 503 retry with backoff [S16].
-- `failed` and `nsfw` requests are not charged and any reserved amount is
-  refunded; a cancelled queued request is refunded [S16][S19].
-- The `nsfw` status means the input or the output failed moderation; the
-  rules differ by model [S21].
+- A request is asynchronous: waiting (may be cancelled), in progress
+  (cannot be cancelled), completed, failed, or refused by moderation
+  [S31].
+- Concurrency is the limit: how many requests process at once. Above it
+  requests are accepted and wait; they start by themselves [judgment].
+- The queue is bounded. When it is full a new request is rejected and
+  nothing is created or charged [judgment].
+- A failed or moderated request is not charged; a cancelled queued request
+  is refunded [S31].
+- A moderation refusal means the input or the output failed moderation;
+  the rules differ by model [S31].
 
 ## Steps
 
 1. Submit in the plan's order and no faster than the concurrency: anchors
    and stills first, because they gate the rest through `after`. Do not
    fill the queue with every film at once; a still refused would have
-   wasted them [S18][judgment]. Done when the first wave holds only assets
+   wasted them [judgment]. Done when the first wave holds only assets
    with an empty `after`.
 2. Track every accepted request until it ends. Do not resubmit a queued or
    running request; a duplicate is a second paid attempt. After an
    ambiguous timeout repeat the same request with the same idempotency
-   key so no duplicate is created [S16].
-3. On 429 `account_queue_full`: wait the `Retry-After` and resubmit with
-   the same key; nothing was charged [S17]. Tell the project manager when
-   the delay moves the delivery date.
-4. On 403 balance: stop; tell the Creative Director, who takes it to the
-   managing director (4gi), by the owner's standing rules; no workaround.
-5. On 423 or 503: wait with backoff; if a model stays blocked past the
+   key so no duplicate is created [judgment].
+3. On a full queue: wait and resubmit with the same key; nothing was
+   charged [judgment]. Tell the project manager when the delay moves the
+   delivery date.
+4. On a refusal for balance: stop; tell the Creative Director; no
+   workaround.
+5. On a blocked model or a server error: wait with backoff; if a model stays
+   blocked past the
    day, use the plan's named fall-back and record that the model was
-   blocked. A 404 (model not found for this account) is not a wait: the
-   account does not offer it, so go to the fall-back at once. Write the
-   fall-back's prompt for its own guide; a prompt does not carry between
-   models [S23]. Tell the Creative Director the same day if the
+   blocked. A model the account does not offer is not a wait: go to the
+   fall-back at once. Tell the Creative Director the same day if the
    fall-back is not named in the signed plan.
 6. On `nsfw`: read it as a signal that the input or output tripped
    moderation. Do not reword to evade it, do not split a prompt to slip
@@ -64,19 +56,20 @@ The request's status and error from the host, the asset row, the plan's
    refusal. Change the shot to remove the cause if the cause is plain (an
    exposed arm in a swim-wear brief; a real person's likeness); otherwise
    hold the asset and report to the Creative Director [judgment].
-   Earlier filter observations are not a standing exemption [S23].
+   Earlier filter observations are not a standing exemption [judgment].
 7. Download the accepted outputs to the host's storage: files are kept seven
-   days after the request finishes, then deleted [S19].
+   days after the request finishes, then deleted [judgment].
 8. Record the request id, the correlation id and the status in the asset's
-   note for support [S16].
+   note for support [judgment].
 
 ## Choosing
 
 - Batch by dependency level: many assets and low concurrency; tell the
   project manager a time, never a duration no page states.
 - One at a time: a first asset whose acceptance decides the rest.
-- Another model: only where the plan names the fall-back, and a model
-  that is blocked or retired is replaced by plan amendment.
+- Another model: only where the plan names the fall-back (a film model
+  for the other film model), and a model that is blocked or retired is
+  replaced by plan amendment. A picture is never moved to another model.
 Near alternative: a second account to widen concurrency; never, since
 the limits are the host's.
 
@@ -85,25 +78,12 @@ the limits are the host's.
 - Many assets, low concurrency: batch by dependency level and tell the
   project manager the time it will take; do not claim a duration that no
   page states (generation time per clip is not given on the pages read).
-- A client's file as input: the host supplies a short-lived address;
-  accepted types are JPEG, PNG, WebP, GIF, WAV and MP4 [S20].
-- Training: an account setting can exclude inputs and outputs from
-  Higgsfield's model training; confirm it is on before a client's pictures
-  are sent [S22]. That setting is the agency's, not yours.
+- A client's file as input: the host supplies a short-lived address.
 
-## A model blocked, retired or dearer
+## A model blocked or retired
 
-Words: "retired", "old version", "premium", "prepayment".
-
-1. The managing director settles a version premium or a prepayment
-   credit by the owner's standing rules (4gi). Send one line to the
-   Creative Director: the model, the figure, the date. Done when the
-   answer is on the plan.
-2. The client's authorised user gives the client's approvals (a
-   changed look, a changed date); the managing director, through the
-   Creative Director, settles what the agency pays.
-3. A canary re-run after a model change is the agency's cost, never a
-   client line. Done when the re-run is logged against the agency.
+A canary re-run after a model change is the agency's cost, never a client
+line. Done when the re-run is logged against the agency.
 
 ## Time for a batch
 
@@ -111,7 +91,7 @@ Read when asked how long a batch will take. Count whole waves; never
 divide minutes.
 
 1. The batch is r requests. Count every output of a batch as a request.
-2. Concurrency c: the number that process at once [S17][S18].
+2. Concurrency c: the number that process at once [judgment].
 3. Rounds = ceil(r / c), never a fraction: a wave ends when its slowest
    request ends, and the next wave starts then.
 4. Time = rounds x the slowest request's time in a wave. Take that time
@@ -144,7 +124,7 @@ A note on each asset with request id, status and what was done.
 
 ## Failure modes
 
-- Retrying a validation error unchanged [S16].
+- Retrying a validation error unchanged [judgment].
 - Submitting the whole plan at once and meeting 429.
 - Rewording a refused prompt until it passes.
 - Leaving accepted files on the interface past retention.

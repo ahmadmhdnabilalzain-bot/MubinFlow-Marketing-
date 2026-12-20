@@ -23,7 +23,7 @@ Sharjah. A film of three shots. Figures are invented.
    measured" later failure means the stricter reading: use 0.5 x 0.8.
 3. Stop numbers use the full p, written before the first attempt. Shot
    1: 1 - 0.19^n reaches 0.9 at n = 2; stop after 2. Shot 3: p = 0.4,
-   1 / 0.4 = 2.5, above 2: not ready; take the hand out of shot.
+   1 / 0.4 is above 2: not ready; take the hand out of shot.
 4. Upload tool per shot: only shot 1 uploads a reference photo and
    needs the file tool. Shots 2 and 3 need no upload.
 
