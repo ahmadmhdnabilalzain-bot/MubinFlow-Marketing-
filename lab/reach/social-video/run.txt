@@ -1,0 +1,34 @@
+R3 live proof: a social order with two posts and two reels
+business Dune Bakery; start 2026-12-21T08:00:00.000Z
+payment: a signed Stripe test-mode event, verified; order paid
+first set: p1:post:waiting p2:reel:waiting p3:post:waiting p4:reel:waiting
+final: p1:post:approved p2:reel:approved p3:post:approved p4:reel:approved done=true
+
+--- the pieces
+p1 post 2026-12-23 standIn=true files=p1.png
+  EN: Wednesday morning in Al Quoz. Come by before your day starts and take a loaf with you. Dune Bakery.
+  AR: قبل أن يبدأ يومكم في صباح الأربعاء، زورونا في القوز وخذوا رغيفًا معكم. مخبز ديون.
+p2 reel 2026-12-25 standIn=true files=p2.mp4,p2.png
+  EN: Friday morning, before the day gets going: the tray comes out, the loaves go on the counter. If you pass through Al Quoz, stop in. Dune Bakery.
+  AR: صباح الجمعة قبل أن ينشغل اليوم: تخرج الصينية من الفرن وتوضع الأرغفة على الطاولة. إن كان طريقكم عبر القوز، فمرّوا بنا. مخبز ديون.
+  film: {"file":"p2.mp4","contactSheet":"p2-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950]}
+p3 post 2026-12-28 standIn=true files=p3.png
+  EN: Monday again. Start the week with a loaf from Dune Bakery in Al Quoz. Walk in on your way to work; we are glad to see you.
+  AR: الاثنين من جديد. ابدؤوا أسبوعكم برغيف من مخبز ديون في القوز. ادخلوا في طريقكم إلى العمل، ويسعدنا أن نراكم.
+p4 reel 2026-12-30 standIn=true files=p4.mp4,p4.png
+  EN: Wednesday, 30 December. The door is open and the bread is waiting. Dune Bakery, Al Quoz: walk in on a weekday morning.
+  AR: الأربعاء، 30 ديسمبر. الباب مفتوح والخبز بانتظاركم. مخبز ديون في القوز: تفضّلوا بزيارتنا صباح أي يوم عمل.
+  film: {"file":"p4.mp4","contactSheet":"p4-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950]}
+--- ffprobe of each film
+p2.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+p4.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+--- the creative director's verdicts (the film it was given)
+post 2026-12-23 by creative-director: {"ok":false,"reasons":["The Arabic caption is not fully formal Modern Standard Arabic. «مرّوا علينا» is a colloquial Gulf idiom, and the brief did not ask for a dialect. Rewrite it in MSA, for example «زورونا قبل أن يبدأ يومكم وخذوا رغيفًا معكم». Check the whole line for the same register.","The picture is a generated scene (a bakery counter with loaves, a bag and early light). The caption speaks as if it is the real shop: «the bread is on the counter, the door is open». A generated image must not stand as the client's real place. Either use or label the client's own photo, or keep the caption off claims about this exact scene.","The wording is plain and fits the warm, local tone. It holds no price, offer or hours, and the day matches (23 Dec 2026 is a Wednesday). The English reads natively and has none of the machine-made tells. Once the Arabic register is fixed and the picture question is settled, send it back for another read."]}; film: undefined; sheet: -
+post 2026-12-23 by creative-director: {"ok":true}; film: undefined; sheet: -
+reel 2026-12-25 by creative-director: {"ok":true}; film: /tmp/r3-live-Q1rZ7x/base/pieces/dune-bakery/o-r3/p2.mp4; sheet: /tmp/r3-live-Q1rZ7x/base/pieces/dune-bakery/o-r3/p2-sheet.png
+post 2026-12-28 by creative-director: {"ok":true}; film: undefined; sheet: -
+reel 2026-12-30 by creative-director: {"ok":true}; film: /tmp/r3-live-Q1rZ7x/base/pieces/dune-bakery/o-r3/p4.mp4; sheet: /tmp/r3-live-Q1rZ7x/base/pieces/dune-bakery/o-r3/p4-sheet.png
+repairs sent back to the writer: 1 (The Arabic caption is not fully formal Modern Standard Arabic. «مرّوا علينا» is a colloquial Gulf idiom, and the brief did not ask for a dialect. Rewrite it in )
+model steps on the session; usage lines 14; metered cost reported USD 2.6889 (session, no API key)
+pictures: stand-in plates (no fal spend)
+delivery zip kept: 8ca0d148164c5610463e58a99b85b717c5af906ffbe12272fbcd1b8445d1a329.zip
