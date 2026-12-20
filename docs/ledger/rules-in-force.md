@@ -1623,3 +1623,7 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4vm: "Portal covers it dont worry" / "Ya i know about vat so dont worry". The
   licence activities are settled and VAT watching is the owner's; neither is
   raised again.
+- 4vn: a service's door carries only the owner rules that bind that service's
+  client work, written as short rule cards; lead and process rules never enter a
+  door. After the split is proven, one Fable sub-session audits the knowledge
+  and writes an upgrade plan (owner's own call, beside 4ge).

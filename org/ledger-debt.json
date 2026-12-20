@@ -1588,5 +1588,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4vn",
+  "grade": "partial",
+  "unit": "W-DOOR-SPLIT",
+  "plan": "per-service rule cards, a check, live A/B; then Fable audit",
+  "files": [
+   "org/ledger-scope.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

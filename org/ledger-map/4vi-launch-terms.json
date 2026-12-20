@@ -42,5 +42,14 @@
       "tools/ledger-map.test.mjs"
     ],
     "why": "owner settled licence scope and VAT; nothing to build"
+  },
+  {
+    "id": "4vn",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "door split per service by W-DOOR-SPLIT"
   }
 ]

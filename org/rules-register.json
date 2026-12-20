@@ -26704,6 +26704,50 @@
    "kinds": "all"
   },
   {
+   "id": "L-4vm",
+   "source": {
+    "ledger": "4vm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Portal covers it dont worry\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): owner settled licence scope and VAT; ",
+    "nothing to build"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vn",
+   "source": {
+    "ledger": "4vn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Fine so supabase\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "per-service rule cards, a check, live A/B; then Fable ",
+    "audit"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

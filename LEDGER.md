@@ -3758,3 +3758,16 @@ The owner's words are in
 - **4vm** (2026-12-20) Owner: "Portal covers it dont worry" / "Ya i
   know about vat so dont worry". The licence activities are settled
   and VAT watching is the owner's; neither is raised again.
+- **4vn** (2026-12-20) Owner: "Fine so supabase" / "For the knowledge
+  you gotta find a way. Maybe its pretty long but no in the write
+  format. Also i said it should be split by service so the agent
+  doesnt need to read social media related knowledge when the service
+  request from the client is website." / "Also once the split is
+  confirmed this way. Create a sub session with fable and ask him about
+  an upgrade plan to the knowledge and a proper audit". Supabase
+  project mubinflow-marketing created in Frankfurt on the free plan,
+  Pro at launch. Rule: a service's door carries only the owner rules
+  that bind that service's client work, written as short rule cards;
+  lead and process rules never enter a door. After the split is
+  proven, one Fable sub-session audits the knowledge and writes an
+  upgrade plan (owner's own call, beside 4ge).
