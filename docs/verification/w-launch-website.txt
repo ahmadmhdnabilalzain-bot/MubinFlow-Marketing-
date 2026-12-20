@@ -154,7 +154,8 @@ WEB-AR Arabic lines          every order line and the delivery         org/clien
 HOLD   judging (4sm)         the director's approval of the concept    org judging hold; recorded as `judgedBy` on    owner's hold; stood in
                              and the picture judging have no seat      the file                                       and named
                              on the door
-PRE    not mine, on the base: worker-service tests/ads-preflight.test.ts (1 failing); host-prod tsconfig.node.json
+PRE    not mine, on the base: worker-service tests/ads-preflight.test.ts (1 failing); host-prod tests/ads-doors.test.ts
+       (1 failing); host-prod tsconfig.node.json
        errors in tests/ads-accounts.test.ts:27 and tests/live-fix-social-order.test.ts:44; tests/journeys/
        website-concepts.test.ts:34 (type). The first baseline failure of the brief, WEB-AR, is the held gate above.
 
