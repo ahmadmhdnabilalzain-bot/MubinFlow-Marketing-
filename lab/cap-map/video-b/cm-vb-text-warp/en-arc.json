@@ -1,0 +1,74 @@
+{
+  "title": "text-warp en arc",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 60
+  },
+  "safe": {
+    "top": 269,
+    "bottom": 672,
+    "left": 65,
+    "right": 65
+  },
+  "fonts": [
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 400,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSans-Regular.woff2",
+      "scale": 1
+    },
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 700,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSans-Bold.woff2",
+      "scale": 1
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 400,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSansArabic-Regular.woff2",
+      "scale": 1.17
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 700,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSansArabic-Bold.woff2",
+      "scale": 1.17
+    }
+  ],
+  "sources": [],
+  "tracks": [
+    {
+      "id": "main",
+      "clips": [
+        {
+          "id": "warp",
+          "component": "text-warp",
+          "from": 0,
+          "to": 59,
+          "layer": 5,
+          "props": {
+            "text": {
+              "text": "Dubai after dark",
+              "lang": "en"
+            },
+            "size": 130,
+            "y": 0.45,
+            "kind": "arc",
+            "amount": 0.8,
+            "cycles": 1.5,
+            "period": 45,
+            "buildIn": 20
+          }
+        }
+      ]
+    }
+  ],
+  "cues": []
+}
