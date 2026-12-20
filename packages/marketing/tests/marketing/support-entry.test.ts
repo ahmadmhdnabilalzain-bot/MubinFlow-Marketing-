@@ -1,11 +1,13 @@
 // LEDGER 4rm, 4rd: a support entry is filed once, routed to the senior
 // agent for its matter, and acknowledged in the outbox; no person.
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { MARKETING_SUPPORT_TOPICS } from "@payroll/contract";
 import {
-  MARKETING_SUPPORT_ROUTES, marketingFileSupport, marketingMemoryStore,
+  MARKETING_SUPPORT_ROUTES, marketingFileSupport, marketingFolderChannel,
+  marketingMemoryChannel, marketingMemoryStore, marketingSendQueued,
 } from "../../src/marketing";
 
 const org = JSON.parse(readFileSync(path.resolve(import.meta.dirname,
@@ -104,5 +106,46 @@ describe("filing an entry", () => {
       topic: "other", message: "  " });
     expect(bad.ok).toBe(false);
     expect(empty.ok).toBe(false);
+  });
+});
+
+describe("the copies go to the address they name", () => {
+  it("hands a forward to the owner's address, a reply to the sender, "
+    + "and a note to the client", async () => {
+    const e = { ...env(), forwardTo: "forward@placeholder.example" };
+    await e.store.create("operator-own", "client-number", { client:
+      "operator-own", n: 1, owner: "operator-own", at: e.now() });
+    await marketingFileSupport(e, { ...base, client: null,
+      topic: "other" });
+    await e.store.create("operator-own", "client-message", { id: "note-1",
+      client: "operator-own", direction: "out", state: "queued",
+      reason: "reminder", text: { en: "Hello", ar: "مرحبا" },
+      at: e.now() });
+    const ch = marketingMemoryChannel();
+    const r = await marketingSendQueued({ store: e.store, now: e.now },
+      "operator-own", ch, async () => "operator@placeholder.example");
+    expect(r.ok && r.sent).toHaveLength(3);
+    const to = (id: string) => ch.sent.find((m) => m.id.includes(id))?.to;
+    expect(to("fwd-")).toBe("forward@placeholder.example");
+    expect(to("msg-sp-")).toBe("noor@example.com");
+    expect(to("note-1")).toBe("operator@placeholder.example");
+    expect(ch.sent.find((m) => m.id.startsWith("fwd-"))?.subject)
+      .toBe("A support entry");
+  });
+  it("sends nothing twice, and writes a dry run to a folder", async () => {
+    const e = { ...env(), forwardTo: "forward@placeholder.example" };
+    await marketingFileSupport(e, { ...base, client: null, topic: "other" });
+    const dir = mkdtempSync(path.join(tmpdir(), "support-mail-"));
+    const ch = marketingFolderChannel(dir);
+    const send = () => marketingSendQueued({ store: e.store, now: e.now },
+      "operator-own", ch, async () => null);
+    const a = await send();
+    const b = await send();
+    expect(a.ok && a.sent).toHaveLength(2);
+    expect(b.ok && b.sent).toHaveLength(0);
+    const text = readdirSync(dir).map((f) =>
+      readFileSync(path.join(dir, f), "utf8")).join("\n");
+    expect(text).toContain("To: forward@placeholder.example");
+    expect(text).toContain("To: noor@example.com");
   });
 });

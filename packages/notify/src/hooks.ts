@@ -41,7 +41,8 @@ export function pushChannel(inner: MarketingSendChannel, tell: Tell):
 MarketingSendChannel {
   return { async send(m) {
     const r = await inner.send(m);
-    if (r.ok) {
+    // the owner's copy of a support entry is no news for the client
+    if (r.ok && m.reason !== "support-forward") {
       try {
         await tell(m.client, kindOfReason(m.reason ?? ""), `msg:${m.id}`,
           m.id);

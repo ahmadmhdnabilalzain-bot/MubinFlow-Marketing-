@@ -1591,13 +1591,6 @@
         "a1": "With a one-time code that we send to your email.",
         "a2": "There are no passwords."
       }
-    },
-    "services": {
-      "website": "Website",
-      "logo": "Logo",
-      "social-content": "Social content",
-      "seo-geo": "Search and answer-engine visibility",
-      "social-campaigns": "Social campaigns"
     }
   }
 }

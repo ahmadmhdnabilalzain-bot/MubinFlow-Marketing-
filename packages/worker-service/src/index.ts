@@ -31,6 +31,8 @@ export {
   changeSetOf, packFiles as searchPackFiles, setProblems as searchSetProblems,
   type ChangeSet,
 } from "./search-set";
+export { supportHook, type SupportHookOptions } from "./support-hook";
+export { claudeSeatDrafter } from "./support-draft";
 export {
   recordClientStep as recordSearchStep, searchJobs,
   startSearchOrder,
