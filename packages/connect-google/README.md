@@ -34,8 +34,9 @@ that is not an https address throws.
 ## Google Ads (read only)
 
 `src/gads-*.ts`, API v26 (read 2026-12-10; sunset November 2027). Same
-OAuth path as the other readers (scope `adwords`), plus a sealed
-developer token (`developerTokenRef`) and an optional
+OAuth path as the other readers (scope `adwords`), plus an optional
+sealed developer token (`developerTokenRef`; Google ended developer
+tokens on 2026-09-09, so it is sent only when set) and an optional
 `loginCustomerId`. Only two calls can leave: the account list and a
 `googleAds:search` of a fixed query (`gads-query.ts`). Reads: accounts,
 a manager's client tree, campaigns, ad groups, keywords, search terms,

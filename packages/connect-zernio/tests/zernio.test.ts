@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  connectRequest, createZernio, postOutcome, postRequest, POSTING_ONLY,
+  adsConnectIn, adsPlatformOf, connectRequest, createZernio,
+  postOutcome, postRequest, POSTING_ONLY,
   type Http, type Req,
 } from "../src";
 
@@ -20,6 +21,23 @@ describe("connect", () => {
   it("leaves scopes off for a platform that refuses them", () => {
     expect(scopes(connectRequest("k", { ...IN, platform: "snapchat" })))
       .toBe(null);
+  });
+  it("connects TikTok ads as tiktokads at /connect/tiktok/ads", () => {
+    const c = adsConnectIn({ platform: "tiktok", profileId: "p1",
+      redirectUrl: "https://app.test/back" });
+    expect(c.platform).toBe("tiktokads");
+    const r = connectRequest("k", c);
+    expect(new URL(r.url).pathname).toBe("/v2/connect/tiktok/ads");
+    expect(new URL(r.url).pathname).not.toContain("%2F");
+    expect(scopes(r)).toBe(null);
+    expect(adsConnectIn({ platform: "meta", profileId: "p1",
+      redirectUrl: "https://app.test/back" }).platform).toBe("metaads");
+  });
+  it("reads a tiktokads account as TikTok ads, not posting", () => {
+    const a = (platform: string, ads: boolean) => ({ accountId: "a",
+      platform, username: "u", profileId: "p1", ads });
+    expect(adsPlatformOf(a("tiktokads", true))).toBe("tiktok");
+    expect(adsPlatformOf(a("tiktok", false))).toBeNull();
   });
   it("refuses a handoff without the welcome screen", () => {
     expect(() => connectRequest("k", { ...IN, handoff: true,
