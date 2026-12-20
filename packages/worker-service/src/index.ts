@@ -30,3 +30,11 @@ export {
   changeSetOf, packFiles as searchPackFiles, setProblems as searchSetProblems,
   type ChangeSet,
 } from "./search-set";
+export {
+  recordClientStep as recordSearchStep, searchJobs,
+  startSearchOrder,
+} from "./search-jobs";
+export type { SearchJobPorts } from "./search-jobs";
+export {
+  folderStore, gateApprover, searchJobPorts, searchRules, siteAuditPort,
+} from "./search-adapters";

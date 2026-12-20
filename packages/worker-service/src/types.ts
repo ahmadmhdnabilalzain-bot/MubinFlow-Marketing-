@@ -74,6 +74,8 @@ export interface JobPorts {
   Promise<JobResult | null>;
   /** The website orders of a client; absent: none are run. */
   websiteOrders?: WebsiteOrderPorts;
+  /** The search orders' adapters and approval rules; absent: none run. */
+  searchOrders?: import("./search-jobs").SearchJobPorts;
 }
 
 /** Where a website order stands, as the order's own records say. */

@@ -4,6 +4,7 @@
 // growing wait, and the third failure goes to the auto-triage seat.
 import { triage } from "./triage";
 import { orderJobs } from "./website-order";
+import { searchJobs } from "./search-jobs";
 import {
   dueSlot, JOBS, postReadyAt, yesterdayOf, type JobRow,
 } from "./jobs-table";
@@ -158,7 +159,9 @@ export async function runJobs(e: JobEnv, client: string, at: string):
   for (const row of JOBS) {
     if (row.every === "tick") continue;
     if (row.every === "order") {
-      out.push(...await orderJobs(e, row, client, at, zone));
+      out.push(...row.id === "search-order"
+        ? await searchJobs(e, row, client, at)
+        : await orderJobs(e, row, client, at, zone));
       continue;
     }
     if (row.every === "after-post") {
