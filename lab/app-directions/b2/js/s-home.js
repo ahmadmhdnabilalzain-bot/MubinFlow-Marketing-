@@ -101,7 +101,7 @@
   MF.route('home', function (root) {
     var st = MF.state;
     MFScene.set({ stage: st ? 0 : STAGE, concept: st ? 0 : 3, rounds: 0,
-      clock: 0, show: [1, 1, 0, 0], focus: [.5, innerWidth < 700 ? .3 : .42],
+      clock: 0, show: [1, 1, 0, 0], focus: [.5, innerWidth < 700 ? .66 : .42],
       glow: 1 });
     if (st === 'loading') {
       root.innerHTML = '<section class="glass pad hero"><div class="skel" '
@@ -141,5 +141,16 @@
       + jump('approval', 'j.plan', 1) + jump('delivery', 'j.ord', 0)
       + jump('support', 'j.sup', '') + '</nav>';
     track(root.querySelector('.track'));
+    var hero = root.querySelector('.hero'), bar = document.querySelector('.bar');
+    hero.prepend(bar);
+    function aim() {
+      var r = hero.getBoundingClientRect();
+      MFScene.set({ panel: [(r.left + r.width / 2) / innerWidth,
+        1 - (r.top + r.height / 2) / innerHeight, r.width / 2 / innerWidth,
+        r.height / 2 / innerHeight] });
+    }
+    setTimeout(aim, 450);
+    document.getElementById('view').onscroll = aim;
+    addEventListener('resize', aim);
   });
 })();
