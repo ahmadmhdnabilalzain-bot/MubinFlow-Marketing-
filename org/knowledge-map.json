@@ -2172,7 +2172,8 @@
    "segment": "order-steps",
    "inline": true,
    "services": [
-    "social-content"
+    "social-content",
+    "social-campaigns"
    ]
   },
   {
@@ -2848,8 +2849,7 @@
   {
    "match": "docs/standards/app-design",
    "services": [
-    "website",
-    "social-campaigns"
+    "website"
    ],
    "segment": "studies"
   },
@@ -3142,8 +3142,7 @@
   {
    "match": "docs/standards/app-design-study",
    "services": [
-    "website",
-    "social-campaigns"
+    "website"
    ],
    "segment": "studies"
   }

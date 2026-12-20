@@ -107,9 +107,6 @@ const FREE_RE = new RegExp('\\bone free (?:change|revision|round)|\\b'
   + '(?:your|its|the) free (?:change|revision)|free revision (?:is|of)'
   + '|one minor revision|only one revision', 'gi');
 const quoted = (l, at) => (l.slice(0, at).match(/"/g) ?? []).length % 2 === 1;
-// W-SOCPACK owns tools/lib/build-role.mjs and the owner-terms it
-// generates; remove this list when it lands (they then pass the scan).
-export const SOCPACK_OWNS = /(^|\/)owner-terms\.md$/;
 export function oneFreeFaults(text) {
   return lines(text).filter((l) => [...l.matchAll(FREE_RE)]
     .some((m) => !quoted(l, m.index)));
@@ -124,7 +121,6 @@ export function codeFiles() {
       const r = `${rel}/${e.name}`;
       if (/node_modules|\.next|\/tests?(\/|$)|dist/.test(r)) continue;
       if (r.endsWith('lib/contra-pool.mjs')) continue; // its own words
-      if (r.endsWith('lib/build-role.mjs')) continue; // W-SOCPACK's
       if (e.isDirectory()) walk(r);
       else if (/\.(ts|tsx|mjs)$/.test(e.name) && !/\.test\./.test(e.name)) {
         out.push([r, fs.readFileSync(path.join(ROOT, r), 'utf8')]);
