@@ -1,0 +1,248 @@
+import { describe, expect, it } from "vitest";
+import {
+  fakeZernio, type Http, type LinkedAccount,
+} from "@payroll/marketing-connect-zernio";
+import { memoryRecords } from "../src/records";
+import { SERVICE_DEFAULTS } from "../src/settings";
+import {
+  approveCampaign, ORDERS, schedulePorts, type ScheduleDoors,
+  type ScheduleOrderRecord,
+} from "../src/schedule-ports";
+import { postHandler } from "../src/schedule-post-handler";
+import { scheduleOrderJobs } from "../src/schedule-order";
+import type { SocialRecord } from "../src/social-order-types";
+import { spendGates } from "../src/spend-gate";
+import { ACCOUNTS } from "./schedule-kit";
+import { addClient, movingClock, open } from "./kit";
+
+const NOW = "2026-12-21T06:00:00Z";
+const REC: ScheduleOrderRecord = { profileId: "p1",
+  platforms: ["instagram"], campaign: true, periodStart: "2026-12-01",
+  periodDays: 30, contentOrder: "s1", campaignBudget: { dailyAed: 50,
+    days: 4, sendsTo: "https://bakery.example/menu", objective:
+    "engagement" } };
+const piece = (id: string, o: Record<string, unknown> = {}) => ({ id,
+  kind: "post", platform: "instagram", day: "2026-12-23", caption: {
+    en: "Fresh bread", ar: "خبز طازج" }, files: [`${id}.png`],
+  standIn: false, status: "waiting", stage: "first", reminded: false,
+  revised: false, shownAt: "2026-12-20T08:00:00Z", ...o });
+
+function setup(o: { live?: boolean; key?: string | undefined; pay?: boolean;
+  pieces?: unknown[]; regulated?: boolean;
+  more?: LinkedAccount[]; platforms?: string[] } = {}) {
+  const records = memoryRecords();
+  const fake = fakeZernio([...ACCOUNTS, ...(o.more ?? [])]);
+  const seen: { auth: string; method: string }[] = [];
+  const http: Http = async (r) => { seen.push({ auth:
+    r.headers.authorization ?? "", method: r.method }); return fake.http(r); };
+  const queue: { uniqueKey?: string | undefined }[] = [];
+  const d: ScheduleDoors = { records, http, now: () => NOW,
+    settings: { agencyAccountIds: ["ours1"], zernio: { keySecret: "zernio-key",
+      redirectUrl: "https://app.example/linked", live: o.live ?? true } },
+    secrets: { get: async (n) => n === "zernio-key"
+      ? ("key" in o ? o.key : "sekret-123") : undefined },
+    socialFacts: async () => ({ regulated: o.regulated ?? false }),
+    maySpend: async () => o.pay === false ? { ok: false, reason: "unpaid" }
+      : { ok: true },
+    enqueue: async (u) => { queue.push(u); } };
+  const seed = async () => {
+    await records.put(ORDERS, "demo-bakery/o1", { ...REC,
+      ...(o.platforms ? { platforms: o.platforms } : {}) });
+    await records.put("social-order", "demo-bakery/s1", { step: "x",
+      since: NOW, pieces: o.pieces ?? [piece("a", { status: "approved",
+        approvedBy: "client" })] } as unknown as SocialRecord);
+  };
+  return { d, records, fake, seen, queue, seed };
+}
+
+describe("the real doors, over fakes", () => {
+  it("reads the order, its config and the social order's pieces",
+    async () => {
+      const t = setup({ pieces: [piece("a", { status: "approved",
+        approvedBy: "client" }), piece("b"), piece("c", { status: "held",
+        shownAt: undefined }), piece("d", { platform: "tumblr" })] });
+      await t.seed();
+      const p = await schedulePorts(t.d);
+      expect(await p.orders("demo-bakery")).toEqual(["o1"]);
+      expect(await p.orders("other-co")).toEqual([]);
+      const cfg = await p.config("demo-bakery", "o1");
+      expect(cfg.agencyAccountIds).toEqual(["ours1"]);
+      expect(cfg.silenceHours).toBe(24);
+      const c = await p.content("demo-bakery", "o1");
+      expect(c.map((x) => x.id)).toEqual(["a", "b"]); // held, unknown out
+      expect(c[0]!.approval?.how).toBe("client-signed-in");
+      expect(c[1]!.approval).toBeUndefined();
+      expect(c[0]!.caption).toContain("خبز طازج");
+      expect(c[0]!.fingerprint).toMatch(/^[0-9a-f]{32}$/);
+    });
+  it("planted: silence approval of the social order is carried as silence",
+    async () => {
+      const t = setup({ pieces: [piece("a", { status: "approved",
+        approvedBy: "silence" })], regulated: true });
+      await t.seed();
+      const c = await (await schedulePorts(t.d)).content("demo-bakery", "o1");
+      expect(c[0]!.approval?.how).toBe("silence");
+      expect(c[0]!.regulated).toBe(true); // the gate then refuses it
+    });
+  it("the key comes from the secret the config names, never the code",
+    async () => {
+      const t = setup();
+      await t.seed();
+      const p = await schedulePorts(t.d);
+      await p.zernio.accounts("p1");
+      expect(t.seen[0]!.auth).toBe("Bearer sekret-123");
+      await expect(schedulePorts(setup({ key: undefined }).d))
+        .rejects.toThrow(/zernio-key is not stored/);
+    });
+  it("planted: while live is off nothing that posts or spends is sent",
+    async () => {
+      const t = setup({ live: false });
+      await t.seed();
+      const p = await schedulePorts(t.d);
+      await expect(p.zernio.post({ content: "x", idempotencyKey: "k",
+        platforms: [{ platform: "instagram", accountId: "ig1" }],
+        scheduledFor: "2026-12-22T15:30:00Z" })).rejects.toThrow(/live/);
+      await expect(p.zernio.pauseCampaign("c")).rejects.toThrow(/live/);
+      expect(t.seen.some((x) => x.method === "POST")).toBe(false);
+      expect(await p.zernio.accounts("p1")).toHaveLength(2); // reading ok
+    });
+  it("maps the spend rule's answer", async () => {
+    const t = setup({ pay: false });
+    await t.seed();
+    const p = await schedulePorts(t.d);
+    expect(await p.maySpend("demo-bakery", "o1", "post")).toEqual({
+      ok: false, reason: "unpaid" });
+  });
+});
+
+describe("the spend rule is the run budget's", () => {
+  it("an unpaid client's order is held by the real gate over a store",
+    async () => {
+      const c = movingClock("2026-12-07T06:00:00Z");
+      const pilot = await open({ clock: c.clock });
+      await addClient(pilot, "demo-bakery");
+      const t = setup();
+      await t.seed();
+      const gate = spendGates(pilot.ports.store, () => Date.parse(c.at()));
+      const p = await schedulePorts({ ...t.d, maySpend: gate.unit });
+      const m = await p.maySpend("demo-bakery", "o1", "post");
+      expect(m.ok).toBe(false);
+      expect(!m.ok && m.reason).toMatch(/payment/);
+      await pilot.close();
+    }, 60_000);
+});
+
+describe("the campaign's approval state on the order", () => {
+  const A = { client: "demo-bakery", order: "o1", campaign: "o1-c1",
+    by: "Mariam", signedInAs: "demo-bakery", at: NOW };
+  const posted = ["post-1"];
+  it("proposes once, only the client's signed-in tap approves it",
+    async () => {
+      const t = setup();
+      await t.seed();
+      const p = await schedulePorts(t.d);
+      const linked = await p.zernio.accounts("p1");
+      const plan = await p.proposeCampaign("demo-bakery", "o1", linked,
+        posted);
+      expect(plan).toMatchObject({ id: "o1-c1", adAccountId: "ad1",
+        dailyAed: 50, days: 4 });
+      expect(await p.proposeCampaign("demo-bakery", "o1", linked,
+        ["post-9"])).toEqual(plan); // the same plan, not a new one
+      expect(await p.campaignApproval("demo-bakery", "o1", "o1-c1"))
+        .toBeUndefined();
+      expect(await approveCampaign(t.records, { ...A, signedInAs: "x" }))
+        .toMatchObject({ ok: false });
+      expect(await approveCampaign(t.records, { ...A, by: " " }))
+        .toMatchObject({ ok: false });
+      expect(await approveCampaign(t.records, { ...A, campaign: "zz" }))
+        .toMatchObject({ ok: false });
+      expect(await approveCampaign(t.records, A)).toEqual({ ok: true });
+      expect(await approveCampaign(t.records, A)).toMatchObject({
+        ok: false });
+      expect(await p.campaignApproval("demo-bakery", "o1", "o1-c1"))
+        .toMatchObject({ how: "client-signed-in", totalAed: 200,
+          adAccountId: "ad1" });
+    });
+  it("no budget on the order, no proposal", async () => {
+    const t = setup();
+    await t.seed();
+    await t.records.put(ORDERS, "demo-bakery/o1", { ...REC,
+      campaignBudget: undefined });
+    const p = await schedulePorts(t.d);
+    expect(await p.proposeCampaign("demo-bakery", "o1",
+      await p.zernio.accounts("p1"), posted)).toBeUndefined();
+  });
+});
+
+describe("the chain: social order to clock to handler to the account",
+  () => {
+    const ENV = (t: ReturnType<typeof setup>) => ({ records: t.records,
+      settings: SERVICE_DEFAULTS, owner: "t", ports: {}, host: { run: {},
+        ports: { notify: { put: async () => ({ ok: true }) },
+          store: { get: async () => ({ ok: false }) } } } } as never);
+    it("an approved piece is scheduled on the client's own account, once",
+      async () => {
+        const t = setup();
+        await t.seed();
+        const p = await schedulePorts(t.d);
+        const e = ENV(t);
+        const ran = await scheduleOrderJobs(e, p, "demo-bakery", NOW);
+        expect(ran[0]!.state).not.toBe("retrying");
+        expect(t.queue).toHaveLength(1);
+        const h = postHandler(e, p, () => NOW);
+        const unit = { client: "demo-bakery", payload: (t.queue[0] as
+          unknown as { payload: unknown }).payload } as never;
+        expect(await h.run(unit, {} as never)).toMatchObject({ ok: true });
+        expect(t.fake.posts.size).toBe(1);
+        const sent = t.fake.calls.find((c) => c.url.includes("/posts"))!
+          .body as { platforms: { accountId: string }[] };
+        expect(sent.platforms[0]!.accountId).toBe("ig1");
+        await h.run(unit, {} as never); // a second run: same key, one post
+        expect(t.fake.posts.size).toBe(1);
+      });
+    it("planted: a piece the client never approved is not sent",
+      async () => {
+        const t = setup({ pieces: [piece("a")] });
+        await t.seed();
+        const p = await schedulePorts(t.d);
+        await scheduleOrderJobs(ENV(t), p, "demo-bakery", NOW);
+        expect(t.queue).toHaveLength(0);
+        expect(t.fake.posts.size).toBe(0);
+      });
+    it("planted: the handler refuses what the gate refuses, no retry",
+      async () => {
+        const t = setup({ pieces: [piece("a", { status: "approved",
+          approvedBy: "client" })] });
+        await t.seed();
+        const p = await schedulePorts(t.d);
+        const e = ENV(t);
+        await scheduleOrderJobs(e, p, "demo-bakery", NOW);
+        // the social order's piece changes after approval
+        await t.records.put("social-order", "demo-bakery/s1", { step: "x",
+          since: NOW, pieces: [piece("a", { status: "approved",
+            approvedBy: "client", caption: { en: "Other", ar: "آخر" } })] });
+        const h = postHandler(e, p, () => NOW);
+        const unit = { client: "demo-bakery", payload: (t.queue[0] as
+          unknown as { payload: unknown }).payload } as never;
+        const out = await h.run(unit, {} as never);
+        expect(out).toMatchObject({ ok: false, retryable: false });
+        expect(String((out as { cause: string }).cause)).toMatch(
+          /file-changed/);
+        expect(t.fake.posts.size).toBe(0);
+      });
+    it("TikTok pieces are held until the AI label can be sent (a gap)",
+      async () => {
+        const t = setup({ platforms: ["instagram", "tiktok"], more: [{
+          accountId: "tt1", platform: "tiktok", username: "bakery",
+          profileId: "p1", ads: false }], pieces: [piece("a", { platform:
+          "tiktok", status: "approved", approvedBy: "client" })] });
+        await t.seed();
+        const p = await schedulePorts(t.d);
+        const ran = await scheduleOrderJobs(ENV(t), p, "demo-bakery", NOW);
+        expect(t.queue).toHaveLength(0);
+        const s = await t.records.get<{ held: Record<string, string[]> }>(
+          "schedule-order", "demo-bakery/o1");
+        expect(s!.held.a).toEqual(["label"]);
+        expect(ran[0]!.state).not.toBe("retrying");
+      });
+  });
