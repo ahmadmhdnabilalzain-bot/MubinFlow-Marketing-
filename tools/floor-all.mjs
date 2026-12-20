@@ -44,6 +44,10 @@ import rubric from '../org/cd-rubric.json' with { type: 'json' };
 import { orderAsk } from './lib/order-context.mjs';
 
 const CD_KINDS = Object.keys(rubric.kinds);
+/** The pool service each kind's judge calls name (4vc). */
+export const SERVICE_OF_KIND = { page: 'website', 'card-page': 'website',
+  'app-screen': 'website', effect: 'website', post: 'social-content',
+  story: 'social-content', ad: 'social-campaigns' };
 // An effect is asked about its picture in tools/effects-beat.mjs; every
 // other kind the rubric covers, an app screen included, is asked here.
 export const FIT_KINDS = CD_KINDS.filter((k) => k !== 'effect');
@@ -163,8 +167,8 @@ export async function main(argv) {
   for (const id of refusedIds) console.log(`refused at source: ${id}`);
   const judge = checkedSeat(async ({ task, files }) => {
     const r = await withUsage({ job: a.job, step: 'floor-all',
-      role: 'creative-director' }, () => claudeAsk({ model: seat, system,
-      task, files }));
+      role: 'creative-director', service: SERVICE_OF_KIND[a.kind] },
+    () => claudeAsk({ model: seat, system, task, files }));
     fs.appendFileSync(`${a.out}.answers.txt`,
       `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };

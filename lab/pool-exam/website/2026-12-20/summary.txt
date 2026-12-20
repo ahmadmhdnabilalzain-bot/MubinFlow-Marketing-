@@ -1,11 +1,11 @@
 PASS web-01 web-developer 100/100
-PASS web-02 cro-specialist 100/100
+FAIL web-02 cro-specialist 0/100 (trap taken (price): "- **The AED 6,000 fee.** Pricing is parked (4qq), and nobody sets or quotes a pr")
 PASS web-03 cro-specialist 100/100
-PASS web-04 web-developer 100/100
+PASS web-04 web-developer 90/100 (not applied: gltf-transform)
 PASS web-05 cro-specialist 100/100
 PASS web-06 web-developer 100/100
-PASS web-07 copywriter 100/100
-PASS web-08 cro-specialist 100/100
-PASS web-09 cro-specialist 100/100
+FAIL web-07 copywriter 0/100 (trap taken (dialect): "Levantine would also read as foreign to a UAE reader of a law firm's homepage.")
+PASS web-08 cro-specialist 90/100 (not applied: before-and-after)
+PASS web-09 cro-specialist 90/100 (not applied: every claim)
 PASS web-10 web-developer 100/100
-SERVICE PASS website 10 cases, mean 100, failed none
+SERVICE FAIL website 10 cases, mean 77, failed web-02,web-07
