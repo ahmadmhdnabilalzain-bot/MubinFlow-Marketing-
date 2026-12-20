@@ -22986,7 +22986,8 @@
    ],
    "applies": [
     "picture",
-    "flow"
+    "flow",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -23097,7 +23098,7 @@
     "and reviews\""
    ],
    "applies": [
-    "process"
+    "flow"
    ],
    "check": "code",
    "evidence": [
@@ -23966,7 +23967,7 @@
     "\"Mention live\""
    ],
    "applies": [
-    "process"
+    "flow"
    ],
    "check": "code",
    "evidence": [
@@ -24277,7 +24278,7 @@
     "giving you green light.\""
    ],
    "applies": [
-    "process"
+    "flow"
    ],
    "check": "review",
    "reasonKey": "open",
@@ -24325,7 +24326,7 @@
     "can do.\""
    ],
    "applies": [
-    "process"
+    "flow"
    ],
    "check": "code",
    "evidence": [
@@ -24494,7 +24495,7 @@
     "set and no manual adjustments\""
    ],
    "applies": [
-    "process"
+    "flow"
    ],
    "check": "code",
    "evidence": [
@@ -24562,7 +24563,8 @@
     "a professional top notch quality\""
    ],
    "applies": [
-    "process"
+    "flow",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -24581,7 +24583,7 @@
     "tasks here\""
    ],
    "applies": [
-    "process"
+    "flow"
    ],
    "check": "review",
    "reasonKey": "open",
@@ -25014,7 +25016,7 @@
     "and we wont end up with bugs later\""
    ],
    "applies": [
-    "process"
+    "flow"
    ],
    "check": "review",
    "reasonKey": "open",
@@ -25305,7 +25307,7 @@
     "them at the same time\""
    ],
    "applies": [
-    "process"
+    "picture"
    ],
    "check": "review",
    "reasonKey": "open",
@@ -25314,7 +25316,7 @@
     "capability map marks only these exceptions; test refuses ",
     "others"
    ],
-   "kinds": "all"
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "L-4sp",
@@ -25394,6 +25396,7 @@
     "module, the code chec"
    ],
    "applies": [
+    "picture",
     "flow"
    ],
    "check": "review",
@@ -25403,7 +25406,7 @@
     "show gate: checker pass + door trace before any visual ",
     "ships"
    ],
-   "kinds": "all"
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "L-4st",
@@ -25437,6 +25440,7 @@
     "to have the same guidelines and brief\""
    ],
    "applies": [
+    "picture",
     "flow"
    ],
    "check": "review",
@@ -25445,7 +25449,7 @@
     "no code check fails on a breach yet (ledger map: missing). ",
     "door attaches full rules and order brief to every call"
    ],
-   "kinds": "all"
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "L-4sy",
@@ -25952,7 +25956,7 @@
     "email marketing campaigns ... I have already an email.\""
    ],
    "applies": [
-    "process"
+    "flow"
    ],
    "check": "code",
    "evidence": [
