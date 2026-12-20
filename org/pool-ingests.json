@@ -183,6 +183,37 @@
     "8": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "docs/references/website/cm-b-know.md",
+   "sha": "4ab47e2f0a0cabe9",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-20",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity"
+   ]
   }
  ]
 }
