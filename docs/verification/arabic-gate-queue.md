@@ -165,7 +165,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Only you can approve this.
   AR: الاعتماد منكم أنتم فقط.
 
-### order (25 lines, waiting)
+### order (27 lines, waiting)
 
 - `order.step.intake`
   EN: tell us about your business in the short chat
@@ -179,9 +179,12 @@ then add the group to `org/client-arabic/gated.json`.
 - `order.step.website-motion-choice`
   EN: choose how much movement the site has
   AR: اختر مقدار الحركة في الموقع
+- `order.step.brief-confirm`
+  EN: read your brief and confirm it
+  AR: اقرأ ملخص طلبك وأكّد صحته
 - `order.step.payment`
-  EN: complete the payment so we can build your site
-  AR: أكمل الدفع لنبدأ ببناء موقعك
+  EN: pay in full, so the design work can start
+  AR: أكمل الدفع كاملًا ليبدأ العمل على التصميم
 - `order.step.approve`
   EN: check the site and give your final approval
   AR: راجع الموقع واعتمده نهائيًا
@@ -245,6 +248,11 @@ then add the group to `org/client-arabic/gated.json`.
 - `order.finished`
   EN: Your website is complete. Thank you for working with us.
   AR: اكتمل موقعك. شكرًا لتعاونك معنا.
+- `order.pick-locked`
+  EN: You picked your concept. You can change it for five minutes (until
+  {time} UTC); then we start building.
+  AR: اخترت تصميمك. يمكنك تغييره خلال خمس دقائق (حتى {time} بالتوقيت العالمي)،
+  ثم نبدأ البناء.
 
 ### piece (2 lines, waiting)
 
@@ -259,6 +267,560 @@ then add the group to `org/client-arabic/gated.json`.
   your comments. After {hours} hours of silence we approve it.
   AR: تذكير: هناك مادة بانتظارك. سجّل الدخول لاعتمادها أو إرسال ملاحظاتك. بعد
   {hours} ساعة من الصمت نعتمدها.
+
+### search (178 lines, waiting)
+
+- `search.title.home-unreachable`
+  EN: The home page could not be read
+  AR: تعذّر فتح الصفحة الرئيسية
+- `search.fix.home-unreachable`
+  EN: Restore the home page; nothing else can be judged until it loads.
+  AR: أعد الصفحة الرئيسية للعمل؛ لا يمكن تقييم أي شيء قبل أن تُفتح.
+- `search.title.page-error`
+  EN: Pages that return an error
+  AR: صفحات تُرجع خطأً
+- `search.fix.page-error`
+  EN: Restore each page, or redirect it to the page that replaced it.
+  AR: أعد كل صفحة للعمل، أو حوّلها إلى الصفحة التي حلّت محلها.
+- `search.title.broken-link`
+  EN: Internal links that lead nowhere
+  AR: روابط داخلية تؤدي إلى لا شيء
+- `search.fix.broken-link`
+  EN: Fix or remove each link, or redirect the old address.
+  AR: أصلح كل رابط أو احذفه، أو حوّل العنوان القديم.
+- `search.title.redirect-chain`
+  EN: Redirect chains of two or more hops
+  AR: سلاسل تحويل من خطوتين أو أكثر
+- `search.fix.redirect-chain`
+  EN: Link straight to the final address; make old addresses redirect once.
+  AR: اربط مباشرة بالعنوان النهائي، واجعل العناوين القديمة تتحوّل مرة واحدة.
+- `search.title.redirect-loop`
+  EN: Redirects that loop forever
+  AR: تحويلات تدور بلا نهاية
+- `search.fix.redirect-loop`
+  EN: Break the loop: each old address must end at one live page.
+  AR: اكسر الحلقة: يجب أن ينتهي كل عنوان قديم عند صفحة واحدة حيّة.
+- `search.title.redirect-temporary`
+  EN: Temporary redirects (302, 303, 307)
+  AR: تحويلات مؤقتة (302 و303 و307)
+- `search.fix.redirect-temporary`
+  EN: Use a 301 or 308 where the move is permanent.
+  AR: استخدم 301 أو 308 حيث يكون الانتقال دائماً.
+- `search.title.soft-404`
+  EN: Missing pages that answer 200
+  AR: صفحات مفقودة تردّ بالرمز 200
+- `search.fix.soft-404`
+  EN: Return a real 404 or 410, or restore or redirect the page.
+  AR: أرجع 404 أو 410 حقيقياً، أو أعد الصفحة أو حوّلها.
+- `search.title.soft-404-probe`
+  EN: Any address answers 200
+  AR: أي عنوان يردّ بالرمز 200
+- `search.fix.soft-404-probe`
+  EN: Make unknown addresses return 404; the server hides every error.
+  AR: اجعل العناوين المجهولة تُرجع 404؛ الخادم يُخفي كل الأخطاء.
+- `search.title.orphan-page`
+  EN: Pages in the sitemap no page links to
+  AR: صفحات في خريطة الموقع لا تربط بها صفحة
+- `search.fix.orphan-page`
+  EN: Link to each from a page that fits, or drop it from the sitemap.
+  AR: اربط بكل صفحة من صفحة مناسبة، أو احذفها من خريطة الموقع.
+- `search.title.no-https-redirect`
+  EN: The http address does not move to https
+  AR: عنوان http لا ينتقل إلى https
+- `search.fix.no-https-redirect`
+  EN: Redirect every http address to its https twin with a 301.
+  AR: حوّل كل عنوان http إلى نظيره https بتحويل 301.
+- `search.title.robots-blocks-all`
+  EN: robots.txt blocks every crawler
+  AR: ملف robots.txt يمنع كل الزواحف
+- `search.fix.robots-blocks-all`
+  EN: Remove the blanket Disallow unless the site is meant to be hidden.
+  AR: احذف المنع الشامل إلا إذا كان الموقع مقصوداً أن يكون مخفياً.
+- `search.title.robots-unreachable`
+  EN: robots.txt could not be read
+  AR: تعذّرت قراءة robots.txt
+- `search.fix.robots-unreachable`
+  EN: Make /robots.txt answer 200 or 404; a server error bars crawlers.
+  AR: اجعل /robots.txt يردّ بالرمز 200 أو 404؛ خطأ الخادم يمنع الزواحف.
+- `search.title.robots-missing`
+  EN: No robots.txt
+  AR: لا يوجد ملف robots.txt
+- `search.fix.robots-missing`
+  EN: Add a robots.txt that names the sitemap.
+  AR: أضف ملف robots.txt يذكر خريطة الموقع.
+- `search.title.sitemap-missing`
+  EN: No sitemap found
+  AR: لم نجد خريطة للموقع
+- `search.fix.sitemap-missing`
+  EN: Publish /sitemap.xml and name it in robots.txt.
+  AR: انشر /sitemap.xml واذكرها في robots.txt.
+- `search.title.sitemap-problems`
+  EN: The sitemap has faults
+  AR: أخطاء في خريطة الموقع
+- `search.fix.sitemap-problems`
+  EN: Fix the entries named so the sitemap follows the protocol.
+  AR: أصلح الإدخالات المذكورة لتتبع الخريطة البروتوكول.
+- `search.title.sitemap-bad-urls`
+  EN: Sitemap pages that fail or move
+  AR: صفحات في الخريطة تفشل أو تنتقل
+- `search.fix.sitemap-bad-urls`
+  EN: List only live, final, indexable addresses in the sitemap.
+  AR: اذكر في الخريطة العناوين الحيّة النهائية القابلة للفهرسة فقط.
+- `search.title.title-missing`
+  EN: Pages with no title
+  AR: صفحات بلا عنوان
+- `search.fix.title-missing`
+  EN: Give every page a unique title that names what it is.
+  AR: امنح كل صفحة عنواناً فريداً يسمّي ما هي.
+- `search.title.title-length`
+  EN: Titles too short or too long
+  AR: عناوين قصيرة جداً أو طويلة جداً
+- `search.fix.title-length`
+  EN: Keep titles between about 20 and 65 characters.
+  AR: اجعل العناوين بين 20 و65 حرفاً تقريباً.
+- `search.title.title-duplicate`
+  EN: Pages that share a title
+  AR: صفحات تتشارك العنوان نفسه
+- `search.fix.title-duplicate`
+  EN: Write a distinct title for each page.
+  AR: اكتب عنواناً مختلفاً لكل صفحة.
+- `search.title.desc-missing`
+  EN: Pages with no meta description
+  AR: صفحات بلا وصف
+- `search.fix.desc-missing`
+  EN: Write a description of about 70 to 160 characters for each page.
+  AR: اكتب وصفاً من 70 إلى 160 حرفاً تقريباً لكل صفحة.
+- `search.title.desc-length`
+  EN: Descriptions too short or too long
+  AR: أوصاف قصيرة جداً أو طويلة جداً
+- `search.fix.desc-length`
+  EN: Keep descriptions between about 70 and 160 characters.
+  AR: اجعل الأوصاف بين 70 و160 حرفاً تقريباً.
+- `search.title.desc-duplicate`
+  EN: Pages that share a description
+  AR: صفحات تتشارك الوصف نفسه
+- `search.fix.desc-duplicate`
+  EN: Write a distinct description for each page.
+  AR: اكتب وصفاً مختلفاً لكل صفحة.
+- `search.title.h1-missing`
+  EN: Pages with no h1
+  AR: صفحات بلا عنوان رئيسي h1
+- `search.fix.h1-missing`
+  EN: Give each page one h1 that states its subject.
+  AR: امنح كل صفحة h1 واحداً يذكر موضوعها.
+- `search.title.h1-multiple`
+  EN: Pages with more than one h1
+  AR: صفحات فيها أكثر من h1
+- `search.fix.h1-multiple`
+  EN: Keep one h1 per page; use h2 and below for the rest.
+  AR: أبقِ h1 واحداً في كل صفحة، واستخدم h2 وما دونه للباقي.
+- `search.title.canonical-missing`
+  EN: Pages with no canonical link
+  AR: صفحات بلا رابط canonical
+- `search.fix.canonical-missing`
+  EN: Add a self-referencing canonical link to each page.
+  AR: أضف رابط canonical يشير إلى الصفحة نفسها.
+- `search.title.canonical-offsite`
+  EN: Canonical points to another site
+  AR: رابط canonical يشير إلى موقع آخر
+- `search.fix.canonical-offsite`
+  EN: Point the canonical at this site unless the page is a copy.
+  AR: وجّه canonical إلى هذا الموقع إلا إذا كانت الصفحة نسخة.
+- `search.title.canonical-elsewhere`
+  EN: Canonical points to another page
+  AR: رابط canonical يشير إلى صفحة أخرى
+- `search.fix.canonical-elsewhere`
+  EN: Check that each of these pages is meant to defer to its canonical.
+  AR: تأكد أن كل صفحة منها مقصود أن تُحيل إلى canonical.
+- `search.title.noindex-home`
+  EN: The home page tells search engines to skip it
+  AR: الصفحة الرئيسية تطلب من محركات البحث تجاهلها
+- `search.fix.noindex-home`
+  EN: Remove noindex from the home page.
+  AR: احذف noindex من الصفحة الرئيسية.
+- `search.title.noindex`
+  EN: Pages that tell search engines to skip them
+  AR: صفحات تطلب من محركات البحث تجاهلها
+- `search.fix.noindex`
+  EN: Remove noindex from pages that should be found.
+  AR: احذف noindex من الصفحات التي يجب أن تُوجد في البحث.
+- `search.title.no-structured-data`
+  EN: No structured data on the home page
+  AR: لا بيانات مهيكلة في الصفحة الرئيسية
+- `search.fix.no-structured-data`
+  EN: Add JSON-LD (Organization or LocalBusiness) to the home page.
+  AR: أضف JSON-LD (Organization أو LocalBusiness) إلى الصفحة الرئيسية.
+- `search.title.jsonld-invalid`
+  EN: Structured data that does not parse
+  AR: بيانات مهيكلة لا يمكن قراءتها
+- `search.fix.jsonld-invalid`
+  EN: Fix the JSON so the block can be read.
+  AR: أصلح JSON ليصبح الجزء قابلاً للقراءة.
+- `search.title.jsonld-issues`
+  EN: Structured data missing required fields
+  AR: بيانات مهيكلة ينقصها حقول مطلوبة
+- `search.fix.jsonld-issues`
+  EN: Add the fields named for each type.
+  AR: أضف الحقول المذكورة لكل نوع.
+- `search.title.hreflang-missing`
+  EN: Arabic and English pages not tied
+  AR: صفحات عربية وإنجليزية غير مرتبطة
+- `search.fix.hreflang-missing`
+  EN: Add hreflang links between each English page and its Arabic twin.
+  AR: أضف روابط hreflang بين كل صفحة إنجليزية ونظيرتها العربية.
+- `search.title.hreflang-faults`
+  EN: hreflang links with faults
+  AR: روابط hreflang فيها أخطاء
+- `search.fix.hreflang-faults`
+  EN: Each version must list itself and all others, with full addresses.
+  AR: يجب أن تذكر كل نسخة نفسها وكل النسخ الأخرى بعناوين كاملة.
+- `search.title.hreflang-no-return`
+  EN: hreflang with no link back
+  AR: hreflang بلا رابط عودة
+- `search.fix.hreflang-no-return`
+  EN: Make each language version link back to the page that links to it.
+  AR: اجعل كل نسخة لغوية تربط بالصفحة التي تربط بها.
+- `search.title.hreflang-language-code`
+  EN: hreflang codes that are wrong
+  AR: رموز hreflang خاطئة
+- `search.fix.hreflang-language-code`
+  EN: Use a two-letter language, then an optional region: en, ar-AE.
+  AR: استخدم حرفين للغة ثم منطقة اختيارية: en أو ar-AE.
+- `search.title.hreflang-no-x-default`
+  EN: English and Arabic with no x-default
+  AR: عربي وإنجليزي بلا x-default
+- `search.fix.hreflang-no-x-default`
+  EN: Add an x-default alternate naming the page for everyone else.
+  AR: أضف x-default يسمّي الصفحة المخصصة لبقية الزوار.
+- `search.title.hreflang-lang-mismatch`
+  EN: hreflang says one language, the page another
+  AR: hreflang يذكر لغة والصفحة بلغة أخرى
+- `search.fix.hreflang-lang-mismatch`
+  EN: Make the html lang match the hreflang code.
+  AR: اجعل lang في html يطابق رمز hreflang.
+- `search.title.viewport-missing`
+  EN: Pages with no viewport meta
+  AR: صفحات بلا وسم viewport
+- `search.fix.viewport-missing`
+  EN: Add <meta name="viewport" content="width=device-width,
+  initial-scale=1">.
+  AR: أضف وسم viewport بعرض الجهاز وتكبير أولي 1.
+- `search.title.lang-missing`
+  EN: Pages with no lang on the html element
+  AR: صفحات بلا lang في عنصر html
+- `search.fix.lang-missing`
+  EN: Set lang on html (en or ar) on every page.
+  AR: اضبط lang في html (en أو ar) في كل صفحة.
+- `search.title.mixed-content-active`
+  EN: Scripts or styles loaded over http
+  AR: سكربتات أو أنماط تُحمَّل عبر http
+- `search.fix.mixed-content-active`
+  EN: Load every script, style and frame over https.
+  AR: حمّل كل سكربت وأنماط وإطار عبر https.
+- `search.title.mixed-content`
+  EN: Images or media loaded over http
+  AR: صور أو وسائط تُحمَّل عبر http
+- `search.fix.mixed-content`
+  EN: Load every image and media file over https.
+  AR: حمّل كل صورة وملف وسائط عبر https.
+- `search.title.image-alt-missing`
+  EN: Images with no alt attribute
+  AR: صور بلا نص بديل
+- `search.fix.image-alt-missing`
+  EN: Describe each meaningful image; use alt="" for pure decoration.
+  AR: صف كل صورة مهمة، واستخدم alt فارغاً للزينة فقط.
+- `search.title.image-no-size`
+  EN: Images with no width and height
+  AR: صور بلا عرض وارتفاع
+- `search.fix.image-no-size`
+  EN: Set width and height so the page does not jump as images load.
+  AR: حدّد العرض والارتفاع حتى لا تقفز الصفحة أثناء التحميل.
+- `search.title.image-heavy`
+  EN: Images over 300 KB
+  AR: صور أكبر من 300 كيلوبايت
+- `search.fix.image-heavy`
+  EN: Resize and compress; serve WebP or AVIF.
+  AR: صغّر الحجم واضغط، وقدّم WebP أو AVIF.
+- `search.title.image-broken`
+  EN: Images that do not load
+  AR: صور لا تُحمَّل
+- `search.fix.image-broken`
+  EN: Fix or remove each image address.
+  AR: أصلح عنوان كل صورة أو احذفها.
+- `search.title.no-contact-route`
+  EN: No way to get in touch on home
+  AR: لا طريقة للتواصل في الصفحة الرئيسية
+- `search.fix.no-contact-route`
+  EN: Put a phone number, WhatsApp link, email or form on the home page.
+  AR: ضع رقم هاتف أو رابط واتساب أو بريداً أو نموذجاً في الصفحة الرئيسية.
+- `search.title.lcp-slow`
+  EN: Slow Largest Contentful Paint on a phone
+  AR: أكبر عنصر يظهر ببطء على الهاتف
+- `search.fix.lcp-slow`
+  EN: Find what is largest above the fold and make it load first.
+  AR: اعرف أكبر عنصر فوق الطيّة واجعله يُحمَّل أولاً.
+- `search.title.cls-high`
+  EN: Layout shifts while loading
+  AR: اهتزاز في التخطيط أثناء التحميل
+- `search.fix.cls-high`
+  EN: Reserve space for images, fonts and banners before they load.
+  AR: احجز مساحة للصور والخطوط واللافتات قبل تحميلها.
+- `search.title.inp-slow`
+  EN: Slow response to taps and clicks
+  AR: بطء الاستجابة للمس والنقر
+- `search.fix.inp-slow`
+  EN: Break up long scripts; defer what is not needed at first paint.
+  AR: قسّم السكربتات الطويلة وأجّل ما لا يلزم عند أول عرض.
+- `search.title.page-heavy`
+  EN: Heavy pages
+  AR: صفحات ثقيلة
+- `search.fix.page-heavy`
+  EN: Cut what is loaded: images, scripts, fonts and video.
+  AR: قلّل ما يُحمَّل: الصور والسكربتات والخطوط والفيديو.
+- `search.title.fps-low`
+  EN: Choppy scrolling
+  AR: تمرير متقطع
+- `search.fix.fps-low`
+  EN: Look for heavy effects and large paints (software rendering here).
+  AR: ابحث عن مؤثرات ثقيلة ومساحات رسم كبيرة.
+- `search.title.console-errors`
+  EN: Script errors in the console
+  AR: أخطاء سكربت في وحدة التحكم
+- `search.fix.console-errors`
+  EN: Fix the errors named.
+  AR: أصلح الأخطاء المذكورة.
+- `search.title.phone-overflow`
+  EN: The phone page scrolls sideways
+  AR: صفحة الهاتف تتمرر أفقياً
+- `search.fix.phone-overflow`
+  EN: Find the element wider than the screen and constrain it.
+  AR: ابحث عن العنصر الأعرض من الشاشة وقيّده.
+- `search.title.browser-failed`
+  EN: A page could not be measured
+  AR: تعذّر قياس صفحة
+- `search.fix.browser-failed`
+  EN: Check the page loads for a visitor with scripts on.
+  AR: تأكد أن الصفحة تُحمَّل للزائر مع تشغيل السكربتات.
+- `search.title.arabic-missing`
+  EN: No Arabic pages found
+  AR: لا صفحات عربية
+- `search.fix.arabic-missing`
+  EN: Plan Arabic pages for the main journeys; have a person write them.
+  AR: خطّط لصفحات عربية للمسارات الرئيسية، ودع كاتباً يكتبها.
+- `search.title.arabic-unlinked`
+  EN: Arabic pages exist but are not linked
+  AR: صفحات عربية موجودة لكنها غير مرتبطة
+- `search.fix.arabic-unlinked`
+  EN: Add a visible language switch on every page to its twin.
+  AR: أضف مبدّل لغة ظاهراً في كل صفحة إلى نظيرتها.
+- `search.title.arabic-lang`
+  EN: Arabic pages not marked lang=ar
+  AR: صفحات عربية بلا lang=ar
+- `search.fix.arabic-lang`
+  EN: Set lang="ar" on the html element of Arabic pages.
+  AR: اضبط lang=ar في عنصر html للصفحات العربية.
+- `search.title.arabic-dir`
+  EN: Arabic pages not set to right to left
+  AR: صفحات عربية ليست من اليمين إلى اليسار
+- `search.fix.arabic-dir`
+  EN: Set dir="rtl" on the html element of Arabic pages.
+  AR: اضبط dir=rtl في عنصر html للصفحات العربية.
+- `search.title.arabic-mirror`
+  EN: Arabic layout does not look mirrored
+  AR: التخطيط العربي لا يبدو معكوساً
+- `search.fix.arabic-mirror`
+  EN: Check the layout in right-to-left; fix elements that stay left.
+  AR: افحص التخطيط من اليمين إلى اليسار، وأصلح العناصر التي بقيت على اليسار.
+- `search.title.arabic-digits`
+  EN: Arabic pages mix two kinds of digits
+  AR: صفحات عربية تخلط نوعين من الأرقام
+- `search.fix.arabic-digits`
+  EN: Choose one digit style for the Arabic pages and apply it throughout.
+  AR: اختر نمط أرقام واحداً للصفحات العربية وطبّقه في كل مكان.
+- `search.title.arabic-unread`
+  EN: The Arabic has not been read by a machine reader
+  AR: لم يقرأ قارئ آلي النص العربي
+- `search.fix.arabic-unread`
+  EN: Run the Arabic check and the reader panel over these pages.
+  AR: شغّل فحص العربية ولجنة القراءة على هذه الصفحات.
+- `search.title.ai-robots-unreachable`
+  EN: robots.txt cannot be read, so AI crawlers stay out
+  AR: تعذّرت قراءة robots.txt فتبقى زواحف الذكاء خارج الموقع
+- `search.fix.ai-robots-unreachable`
+  EN: Make /robots.txt answer 200 or 404 so answer engines may read the site.
+  AR: اجعل /robots.txt يردّ بالرمز 200 أو 404 ليتمكّن محركا الإجابة من قراءة
+  الموقع.
+- `search.title.ai-crawler-blocked`
+  EN: An AI search crawler is blocked
+  AR: زاحف بحث بالذكاء الاصطناعي محجوب
+- `search.fix.ai-crawler-blocked`
+  EN: Let the crawlers that fetch pages for answers read the public pages.
+  AR: اسمح للزواحف التي تجلب الصفحات للإجابات بقراءة الصفحات العامة.
+- `search.title.ai-crawler-partly`
+  EN: An AI search crawler is blocked on some pages
+  AR: زاحف بحث بالذكاء الاصطناعي محجوب عن بعض الصفحات
+- `search.fix.ai-crawler-partly`
+  EN: Open the pages that should be quoted to the crawlers that fetch for
+  answers.
+  AR: افتح الصفحات التي يجب الاقتباس منها أمام الزواحف التي تجلب للإجابات.
+- `search.title.ai-h1`
+  EN: Pages without exactly one h1
+  AR: صفحات ليس فيها h1 واحد فقط
+- `search.fix.ai-h1`
+  EN: Give each page one h1 that says what the page is about.
+  AR: امنح كل صفحة h1 واحداً يقول ما موضوعها.
+- `search.title.ai-thin-html`
+  EN: Pages with very little text in the served HTML
+  AR: صفحات فيها نص قليل جداً في HTML المُقدَّم
+- `search.fix.ai-thin-html`
+  EN: Put the main text in the HTML itself, not only in scripts.
+  AR: ضع النص الأساسي في HTML نفسه لا في السكربتات فقط.
+- `search.title.ai-answer-first`
+  EN: The first paragraph is too long to quote
+  AR: الفقرة الأولى أطول من أن تُقتبس
+- `search.fix.ai-answer-first`
+  EN: Open with a short direct answer of under 70 words.
+  AR: ابدأ بجواب مباشر قصير أقل من 70 كلمة.
+- `search.title.ai-no-list`
+  EN: No list or table on the page
+  AR: لا قائمة ولا جدول في الصفحة
+- `search.fix.ai-no-list`
+  EN: Set facts in a list or a table so they are easy to lift.
+  AR: اعرض الحقائق في قائمة أو جدول ليسهل اقتباسها.
+- `search.title.ai-lang`
+  EN: No language set on the page
+  AR: لم تُحدَّد لغة الصفحة
+- `search.fix.ai-lang`
+  EN: Set lang on the html element (en or ar).
+  AR: اضبط lang في عنصر html (en أو ar).
+- `search.title.ai-dir`
+  EN: An Arabic page without right to left
+  AR: صفحة عربية ليست من اليمين إلى اليسار
+- `search.fix.ai-dir`
+  EN: Set dir=rtl on the html element of Arabic pages.
+  AR: اضبط dir=rtl في عنصر html للصفحات العربية.
+- `search.title.ai-no-jsonld`
+  EN: The business is not stated in structured data
+  AR: النشاط غير مذكور في بيانات مهيكلة
+- `search.fix.ai-no-jsonld`
+  EN: Add JSON-LD that names the business, its address and its services.
+  AR: أضف JSON-LD يذكر النشاط وعنوانه وخدماته.
+- `search.title.ai-canonical`
+  EN: No canonical link on the page
+  AR: لا رابط canonical في الصفحة
+- `search.fix.ai-canonical`
+  EN: Add a canonical link to each page.
+  AR: أضف رابط canonical إلى كل صفحة.
+- `search.title.ai-no-date`
+  EN: No date on the page
+  AR: لا تاريخ في الصفحة
+- `search.fix.ai-no-date`
+  EN: Show and mark up the date a page was last changed.
+  AR: أظهر تاريخ آخر تعديل للصفحة وضعه في وسم مهيكل.
+- `search.sec.technical`
+  EN: Technical health
+  AR: سلامة الموقع التقنية
+- `search.sec.onpage`
+  EN: On-page search
+  AR: البحث داخل الصفحات
+- `search.sec.local`
+  EN: Local search in the UAE (English and Arabic)
+  AR: البحث المحلي في الإمارات (بالإنجليزية والعربية)
+- `search.sec.geo`
+  EN: Visibility in AI answer engines
+  AR: الظهور في محركات الإجابة بالذكاء الاصطناعي
+- `search.level.high`
+  EN: High
+  AR: مرتفع
+- `search.level.medium`
+  EN: Medium
+  AR: متوسط
+- `search.level.low`
+  EN: Low
+  AR: منخفض
+- `search.owner.seo-specialist`
+  EN: Search specialist
+  AR: أخصائي البحث
+- `search.owner.web-developer`
+  EN: Web developer
+  AR: مطوّر الويب
+- `search.owner.cro-specialist`
+  EN: Conversion specialist
+  AR: أخصائي التحويل
+- `search.owner.arabic-editor`
+  EN: Arabic editor
+  AR: محرّر العربية
+- `search.set.title`
+  EN: Your search and AI visibility change set
+  AR: حزمة تغييرات البحث والظهور في الذكاء الاصطناعي
+- `search.set.lead`
+  EN: Each change below is written for your site, ranked by impact, with where
+  it was seen.
+  AR: كل تغيير أدناه مكتوب لموقعك ومرتّب حسب الأثر، مع موضع ظهوره.
+- `search.guide.title`
+  EN: How to apply the changes
+  AR: كيف تطبّق التغييرات
+- `search.guide.intro`
+  EN: We guide you; we do not host your site or sell domains. Give each change
+  to whoever manages your site, in this order.
+  AR: نحن نرشدك ولا نستضيف موقعك ولا نبيع النطاقات. أعطِ كل تغيير لمن يدير
+  موقعك بهذا الترتيب.
+- `search.guide.step`
+  EN: Apply the change, then open the page to check it.
+  AR: طبّق التغيير ثم افتح الصفحة للتأكد منه.
+- `search.guide.verify`
+  EN: When you are done, tell us in the chat and we read the site again.
+  AR: عند الانتهاء أخبرنا في المحادثة ونقرأ الموقع من جديد.
+- `search.report.title`
+  EN: Monthly search and AI visibility report
+  AR: التقرير الشهري للبحث والظهور في الذكاء الاصطناعي
+- `search.pack.readme`
+  EN: Everything in this pack, and how to use it.
+  AR: كل ما في هذه الحزمة وكيف تستخدمها.
+- `search.msg.brief`
+  EN: Tell us about your site and what you want from search.
+  AR: أخبرنا عن موقعك وما تريده من البحث.
+- `search.msg.readback`
+  EN: Read our summary of your brief and confirm it.
+  AR: اقرأ ملخصنا لطلبك وأكّد صحته.
+- `search.msg.payment`
+  EN: Pay to start the audit of your site.
+  AR: ادفع لنبدأ فحص موقعك.
+- `search.msg.working`
+  EN: We are reading your site and writing your changes.
+  AR: نقرأ موقعك ونكتب تغييراتك.
+- `search.msg.done`
+  EN: Your changes and guide are ready in your pack.
+  AR: تغييراتك ودليلك جاهزة في حزمتك.
+- `search.msg.preview`
+  EN: Your change set is ready to read. Sign in to see it, then approve it or
+  send your comments. You have one free revision. If we hear nothing in
+  {hours} hours, we approve it.
+  AR: مجموعة التغييرات جاهزة للقراءة. سجّل الدخول لتراها، ثم اعتمدها أو أرسل
+  ملاحظاتك. لك مراجعة واحدة مجانية. إن لم نسمع منك خلال {hours} ساعة
+  اعتمدناها.
+- `search.msg.reminder`
+  EN: A reminder: your change set is waiting for you. Sign in to approve it or
+  send your comments. After {hours} hours of silence we approve it.
+  AR: تذكير: مجموعة التغييرات بانتظارك. سجّل الدخول لاعتمادها أو أرسل
+  ملاحظاتك. بعد {hours} ساعة من الصمت نعتمدها.
+- `search.msg.silence`
+  EN: We heard nothing in {hours} hours, so your change set is approved and
+  your pack is being prepared.
+  AR: لم نسمع منك خلال {hours} ساعة، فاعتُمدت مجموعة التغييرات ونُجهّز حزمتك.
+- `search.msg.revising`
+  EN: We are changing your change set as you asked. You will see it again to
+  approve.
+  AR: نعدّل مجموعة التغييرات كما طلبت. ستراها مرة أخرى لتعتمدها.
+- `search.msg.revision-used`
+  EN: Your free revision is used. We would be glad to make you a new change
+  set instead.
+  AR: استُخدمت مراجعتك المجانية. يسعدنا أن نُعدّ لك مجموعة تغييرات جديدة.
+- `search.msg.delivery`
+  EN: Your pack is ready: the change set, the guide and the set-up steps for
+  your domain and host, in English and Arabic.
+  AR: حزمتك جاهزة: مجموعة التغييرات والدليل وخطوات الإعداد لنطاقك واستضافتك،
+  بالإنجليزية والعربية.
 
 ### guide-ae (10 lines, waiting)
 
@@ -1227,15 +1789,17 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-161 lines sit in gated parts; 946 lines sit in parts with no gate record at
+160 lines sit in gated parts; 1187 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 53
 - appBrief: 15
-- appConcepts: 27
-- appServiceChat: 2
+- appConceptChat: 7
+- appConcepts: 28
+- appServiceChat: 3
 - client: 2
 - costs: 38
+- decide: 22
 - docKeys: 76
 - firstShot: 24
 - health: 73
@@ -1248,7 +1812,7 @@ all and are served as they are. Lines per part:
 - me.home: 12
 - me.jobProgress: 33
 - me.kept: 1
-- me.money: 26
+- me.money: 24
 - me.orders: 16
 - me.piece: 30
 - me.plan: 13
@@ -1259,6 +1823,9 @@ all and are served as they are. Lines per part:
 - me.thread: 25
 - me.tier: 9
 - me.waiting: 11
+- operator: 84
+- orderConfirm: 34
+- payFirst: 9
 - refusal: 32
 - services: 3
 - shell: 8
@@ -1266,7 +1833,8 @@ all and are served as they are. Lines per part:
 - signup: 59
 - standing: 12
 - states: 8
-- titles: 16
+- support: 84
+- titles: 17
 - unsubscribe: 8
 
 ### B1. Named in apps/web/arabic-attest.md as awaiting the gate
@@ -1493,6 +2061,9 @@ all and are served as they are. Lines per part:
 - `titles.clientAccount`
   EN: Your account
   AR: حسابك
+- `titles.support`
+  EN: Support
+  AR: الدعم
 
 ### B2. A gated part whose record is stale
 
@@ -1515,7 +2086,7 @@ Queued by tools/lib/arabic-scope.mjs. The English is the nearest
 English text in the same file (a reading aid, not a guarantee).
 Large site sets are gated per site, not per string.
 
-### app pages and labels (not edited here) (94 strings in 6 files)
+### app pages and labels (not edited here) (95 strings in 7 files)
 
 - `apps/web/src/app/client/setup/page.tsx`: 4 strings
     What to expect | اختياراتك
@@ -1609,8 +2180,10 @@ Large site sets are gated per site, not per string.
     (none) | إخفاء
     (none) | عائشة الرحمن، Omar، نورة العلي
     (none) | اللغة
+- `apps/web/src/app/owner/layout.tsx`: 1 strings
+    (none) | توقيع
 - `apps/web/src/app/owner/reports/page.tsx`: 1 strings
-    text-2xl font-semibold tracking-tight | التقارير
+    app-rise grid grid-cols-[minmax(0,1fr)] gap-8 | التقارير
 - `apps/web/src/components/app/language-switch.tsx`: 1 strings
     (none) | العربية
 - `apps/web/src/components/lang-switch.tsx`: 1 strings
@@ -1619,7 +2192,7 @@ Large site sets are gated per site, not per string.
     MubinFlow - Marketing | مبين فلو - التسويق
     MubinFlow - Marketing | مبين فلو
 
-### intake questions and options (520 strings in 14 files)
+### intake questions and options (528 strings in 15 files)
 
 - `org/intake/conversion.json`: 43 strings
 - `org/intake/email-and-messaging.json`: 44 strings
@@ -1631,8 +2204,8 @@ Large site sets are gated per site, not per string.
 - `org/intake/search-keywords.json`: 43 strings
 - `org/intake/search-optimisation.json`: 49 strings
 - `org/intake/website.json`: 53 strings
+- `org/service-chats.json`: 8 strings
 - `org/services.json`: 13 strings
-- `org/service-chats.json`: 8 strings (service names)
 - `packages/contract/src/marketing-product-client.ts`: 25 strings
 - `packages/contract/src/marketing-product.ts`: 13 strings
 - `packages/engine/src/marketing/expectation.ts`: 4 strings
@@ -1650,9 +2223,9 @@ Large site sets are gated per site, not per string.
 - `tools/lib/watermark.mjs`: 1 strings
     (none) | مبين فلو · معاينة
 
-### notices and reminders to clients (36 strings in 2 files)
+### notices and reminders to clients (49 strings in 4 files)
 
-- `apps/web/src/lib/notify-words.ts`: 28 strings
+- `packages/notify/src/words.ts`: 28 strings
     Your team has written to you. | تصاميمك جاهزة
     Your team has written to you. | ألقِ نظرة واختر التصميم الذي يعجبك.
     Your team has written to you. | نحتاج إجابة واحدة منك
@@ -1689,23 +2262,46 @@ Large site sets are gated per site, not per string.
     To go ahead, please place a new order. | وكما تنص الشروط، لا يوجد استرداد
     للمبلغ. للمتابعة، يرجى تقديم 
     To go ahead, please place a new order. | طلب جديد.
-    and tell us. A senior member of our team will read your answer. | لقد
-    استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة 
-    and tell us. A senior member of our team will read your answer. |
-    بالتحديد؟ نرجو أن تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار 
-    and tell us. A senior member of our team will read your answer. | العاملين
-    في فريقنا.
+    us. A senior member of our team will read your answer. | لقد استخدمتَ
+    جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة 
+    us. A senior member of our team will read your answer. | بالتحديد؟ نرجو أن
+    تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار 
+    us. A senior member of our team will read your answer. | العاملين في
+    فريقنا.
+- `packages/worker-service/src/logo-watch.ts`: 5 strings
+    answer our questions about your business | الإجابة عن أسئلتنا حول نشاطك
+    confirm your brief | تأكيد ملخص طلبك
+    complete your payment | إتمام الدفع
+    pick your logo | اختيار شعارك
+    approve your logo kit or tell us what to change | اعتماد حقيبة شعارك أو
+    إخبارنا بما نغيّره
+- `packages/worker-service/src/schedule-order-texts.ts`: 8 strings
+    To start, link your own accounts with one tap each: | للبدء، اربطوا
+    حساباتكم الخاصة بنقرة واحدة لكل حساب: 
+    is posted before then. | تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء
+    قبل ذلك.
+    Each one goes out only after you approve it. | لا يُنشر أي منها إلا بعد
+    موافقتكم.
+    goes out as approved. Sign in to approve it or ask for a change. | كما هو.
+    ادخلوا للموافقة أو لطلب تعديل.
+    from your own ad account. Nothing is spent until you approve it. | يومياً
+    من حسابكم الإعلاني. لن يُصرف شيء قبل موافقتكم.
+    approved. It stops at the full amount. | ستتوقف عند المبلغ كاملاً.
+    before we started | لا توجد فترة سابقة للمقارنة
+    before we started | سبقت بدايتنا
 
-### printed deliverables (200 strings in 8 files)
+### printed deliverables (266 strings in 10 files)
 
+- `org/packages.json`: 1 strings
 - `packages/brand-kit/src/guide-ar.ts`: 106 strings
 - `packages/business-kit/src/forms-commercial.ts`: 3 strings
 - `packages/business-kit/src/forms-labels.ts`: 18 strings
 - `packages/business-kit/src/forms-letter.ts`: 1 strings
 - `packages/business-kit/src/labels.ts`: 30 strings
 - `packages/email-build/src/footer.ts`: 1 strings
-- `packages/signup/src/invoice.ts`: 17 strings
+- `packages/signup/src/invoice.ts`: 15 strings
 - `packages/signup/src/terms-plain.ts`: 24 strings
+- `tools/lib/logo-guide.mjs`: 67 strings
 
 ### sector, city and occasion names (329 strings in 9 files)
 
@@ -1719,7 +2315,7 @@ Large site sets are gated per site, not per string.
 - `packages/field-library/src/map/retail.ts`: 36 strings
 - `packages/field-library/src/map/services.ts`: 73 strings
 
-### site templates and samples (1270 strings in 27 files)
+### site templates and samples (1296 strings in 28 files)
 
 - `packages/page-templates/src/copy-ai.ts`: 90 strings
 - `packages/page-templates/src/copy-clinic.ts`: 97 strings
@@ -1745,12 +2341,108 @@ Large site sets are gated per site, not per string.
 - `packages/site-editor/src/i18n.ts`: 33 strings
 - `packages/site-editor/src/page.ts`: 1 strings
 - `packages/site-runtime/src/consent/texts.ts`: 20 strings
+- `packages/ui-library/src/elements/forms/words.ts`: 26 strings
 - `packages/ui-library/src/samples-ar.ts`: 296 strings
 - `packages/ui-library/src/samples.ts`: 1 strings
 - `packages/ui-library/src/strings.ts`: 31 strings
 
-### social order lines and guide (1 file)
+### social order lines and guide (55 strings in 1 files)
 
-- `org/social-client-lines.json`: the lines of the social content
-  order (messages, usage guide, screen labels), English and Arabic.
-  Waiting for the gate; move into org/client-arabic/ when gated.
+- `org/social-client-lines.json`: 55 strings
+    brief is read back to you before anything is made. | أخبرنا عن نشاطك
+    التجاري وما تريد نشره. نعرض عليك ملخص طلبك قبل 
+    brief is read back to you before anything is made. | البدء بأي عمل.
+    your first posts are ready minutes after payment. | تم تأكيد طلبك. ادفع
+    ثمن باقة المحتوى لنبدأ: تصلك أولى منشوراتك 
+    your first posts are ready minutes after payment. | بعد دقائق من الدفع.
+    {count} posts now, in English and Arabic. | وصلنا الدفع. نكتب ونصمم الآن
+    أولى منشوراتك وعددها {count}، 
+    {count} posts now, in English and Arabic. | بالإنجليزية والعربية.
+    hours are approved for you. | منشورك ليوم {day} على {platform} جاهز. سجّل
+    الدخول لاعتماده أو 
+    hours are approved for you. | لإخبارنا بما تريد تغييره. المنشور الذي لا
+    يصلنا ردٌّ عليه خلال 
+    hours are approved for you. | {hours} ساعة نعتمده نيابةً عنك.
+    you. With no answer it is approved for you in {left} hours. | تذكير:
+    منشورك ليوم {day} على {platform} بانتظارك. إن لم يصلنا 
+    you. With no answer it is approved for you in {left} hours. | ردّ فسنعتمده
+    نيابةً عنك بعد {left} ساعة.
+    {platform} was approved as agreed. | لم يصلنا ردّ خلال {hours} ساعة،
+    فاعتمدنا منشورك ليوم {day} على 
+    {platform} was approved as agreed. | {platform} كما هو متفق عليه.
+    you asked. This is your one free change for it. | شكرًا لك. نعدّل الآن
+    منشورك ليوم {day} على {platform} كما طلبت. 
+    you asked. This is your one free change for it. | هذا تعديلك المجاني
+    الوحيد عليه.
+    approve it. With no answer it is approved for you in {hours} | منشورك
+    المعدَّل ليوم {day} على {platform} جاهز. سجّل الدخول 
+    approve it. With no answer it is approved for you in {hours} | لاعتماده.
+    إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد {hours} ساعة.
+    you a new post instead. | استُخدم التعديل المجاني الوحيد على هذا المنشور.
+    يسعدنا أن نصنع 
+    you a new post instead. | لك منشورًا جديدًا بدلاً منه.
+    post it. | اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. تضم كل 
+    post it. | منشور وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. نحن نصنع المحتوى
+    post it. | ولا ننشره.
+    Your content order is complete. Thank you. | اكتمل طلب المحتوى الخاص بك.
+    شكرًا لك.
+    see it. It will reach you shortly. | نصقل منشورك ليوم {day} على {platform}
+    قبل أن تراه. سيصلك قريبًا.
+    How to use your content package | كيف تستخدم باقة المحتوى
+    What is inside | محتويات الباقة
+    (caption-ar.txt), and the pictures. | مجلد لكل منشور باسم يومه وشبكته. يضم
+    كل مجلد النص بالإنجليزية 
+    (caption-ar.txt), and the pictures. | (caption-en.txt) وبالعربية
+    (caption-ar.txt) والصور.
+    captions, to load into any scheduling tool you use. | schedule.csv: كل
+    منشور مع يومه وشبكته ومجلده والنصّين، لتحميله 
+    captions, to load into any scheduling tool you use. | في أي أداة جدولة
+    تستخدمها.
+    To use a post | لاستخدام منشور
+    you want to post. | 1. افتح مجلد المنشور وانسخ النص باللغة التي تريد النشر
+    بها.
+    their names. | 2. ارفع الصور من المجلد نفسه بحسب ترتيب أسمائها.
+    3. Post it on its day, or schedule it in your tool for that day. | 3. انشر
+    المنشور في يومه، أو جدوله في أداتك لذلك اليوم.
+    use as you wish. | نحن نصنع المحتوى ولا ننشره. كل منشور ملك لك تستخدمه كما
+    تشاء.
+    for you. | تريد منشورًا آخر؟ اطلبه من صفحة الرسائل وسنصنعه لك.
+    a finished picture; ask us to make it again. | الملفات التي ينتهي اسمها بـ
+    standin- صورة مؤقتة معلَّمة لا صورة 
+    a finished picture; ask us to make it again. | نهائية؛ اطلب منا صنعها من
+    جديد.
+    Your post for {day} | منشورك ليوم {day}
+    Caption in English | النص بالإنجليزية
+    Caption in Arabic | النص بالعربية
+    Approve this post | اعتمد هذا المنشور
+    Ask for a change | اطلب تغييرًا
+    Tell us what to change. Each post has one free change. | أخبرنا بما تريد
+    تغييره. لكل منشور تعديل مجاني واحد.
+    Send the change | أرسل التعديل
+    This picture is a placeholder; the final one is made for you. | هذه الصورة
+    مؤقتة؛ تُصنع لك الصورة النهائية.
+    Waiting for you | بانتظارك
+    Waiting for you | معتمد
+    Being changed | قيد التعديل
+    Being polished | قيد الصقل
+    Open the post | افتح المنشور
+    Thank you. We have it. | شكرًا لك. وصلنا ردّك.
+    Thank you. We have it. | الصورة
+    Your post | منشورك
+    Your order | طلبك
+
+### support replies to clients (6 strings in 3 files)
+
+- `packages/marketing/src/marketing/services/support-answer.ts`: 2 strings
+    1 working day | يوم عمل واحد
+    1 working day | يومَي عمل
+- `packages/marketing/src/marketing/services/support-decide.ts`: 3 strings
+    it out and write to you with the details. | وافقت الإدارة على طلبك. سنقوم
+    بتنفيذه ونراسلك بالتفاصيل.
+    approve it. Everything agreed in your order stays as it is. | نظرت الإدارة
+    في طلبك وتعذّرت الموافقة عليه. ويبقى كل ما اتُّفق 
+    approve it. Everything agreed in your order stays as it is. | عليه في طلبك
+    كما هو.
+- `packages/marketing/src/marketing/services/support-entry.ts`: 1 strings
+    We have your message and will reply by e-mail. | استلمنا رسالتك وسنرد عليك
+    عبر البريد الإلكتروني.

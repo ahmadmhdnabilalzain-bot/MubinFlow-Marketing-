@@ -2,7 +2,7 @@
 
 - Link: https://www.socreative.co.uk/portfolio/luxury-book-designer/
 - Kind: 120-page anniversary book and postal wrap; in effect a
-  premium company profile. Studio: SO Creative, London.
+  premium company profile. Studio: SO Creative.
 - Business and audience: a maker of architectural models;
   architects, developers and past clients.
 - Seen: 2026-12-11, studio portfolio page, desktop capture.

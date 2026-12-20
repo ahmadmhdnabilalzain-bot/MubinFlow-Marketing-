@@ -27,8 +27,8 @@ read first and bind every item below; this file holds no never items.
 ## Scroll choreography
 - [ ] Scroll drives camera, type and section changes on a written
       path (Theatre.js, Motion, CSS scroll-driven; never GSAP, T1).
-- [ ] Smooth scroll on the 3D page only; keyboard, find-in-page and
-      anchors still work.
+- [ ] Native scroll only, never taken over; keyboard, find-in-page and
+      anchors work.
 - [ ] Reduced motion: no smoothing, no scrub, each section a still.
 - [ ] No scroll jank on the throttled phone trace
       (scroll and frames
@@ -62,7 +62,8 @@ read first and bind every item below; this file holds no never items.
 - [ ] The quality reviewer judges the capture in a fresh context.
 
 ## Performance gates
-- [ ] Text-first LCP, phone 2.5 s or less; CLS 0.1 or less.
+- [ ] Text-first LCP within 1 s unthrottled, pages under 2 MB; CLS
+  0.1 or less.
 - [ ] Canvas lazy; shell script within the page budget.
 - [ ] Reduced motion, Save-Data and weak GPU get the poster.
 - [ ] A failed gate has a measured fix; the scene is not dropped.

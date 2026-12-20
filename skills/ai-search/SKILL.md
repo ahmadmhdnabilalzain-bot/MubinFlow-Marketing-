@@ -66,7 +66,7 @@ pack; UAE facts to the [uae-market](../uae-market/SKILL.md) pack.
 - [The access decision](access-decision.md): read when a client asks
   whether to allow or block AI crawlers.
 - [Signposts](signposts.md): read when working on structured data,
-  sitemaps, feeds or an llms.txt file.
+  sitemaps, feeds or the llms files.
 - [Content that gets cited](content-that-gets-cited.md): read when
   briefing or editing pages meant to be quoted by AI answers.
 - [Entity and brand signals](entity-and-brand-signals.md): read when

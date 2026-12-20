@@ -17,16 +17,11 @@
    "why": "a seat's reply to a client's support message"
   },
   {
-   "work": "logo-making",
-   "stepPrefix": "logo-",
-   "ledger": "4sm",
-   "why": "the logo designer makes and adjusts routes; judges nothing"
-  },
-  {
-   "work": "picture-making",
-   "stepPrefix": "profile-picture",
-   "ledger": "4sm",
-   "why": "pictures of the client's world for its profile; none is judged"
+   "work": "social-post",
+   "stepPrefix": "social-",
+   "ledger": "4rr",
+   "pool": ["social-content"],
+   "why": "the copywriter's draft of a client's social posts"
   }
  ]
 }

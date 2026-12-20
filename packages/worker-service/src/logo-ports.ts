@@ -11,6 +11,8 @@ import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { CLIENT_STEPS, PAID_STEPS } from "./logo-order";
 import type { JobResult, WebsiteOrderPorts } from "./types";
+import { logoClientSteps } from "./logo-client";
+import { logoWords } from "./logo-words";
 import { ordersOf } from "./website-order";
 
 export interface LogoEvents {
@@ -85,11 +87,20 @@ function eventsAfter(step: string, list: LogoEvent[], at: string,
   }
 }
 
-/** Takes each logo order of a client forward as far as it goes. */
-export const logoJobs = (e: JobEnv, row: JobRow, client: string,
-  at: string, zone: string): Promise<JobRan[]> => ordersOf(e, row,
-  e.ports.logoOrders ? { record: "logo-order", ports: e.ports.logoOrders,
-    isClient: (s) => (CLIENT_STEPS as readonly string[]).includes(s),
-    paid: PAID_STEPS } : null, client, at, zone);
+/** Takes each logo order of a client forward as far as it goes: the
+ * client's own steps first (silence may approve), then the machine,
+ * then what the machine made is mailed and the delivery told. */
+export async function logoJobs(e: JobEnv, row: JobRow, client: string,
+  at: string, zone: string): Promise<JobRan[]> {
+  const c = e.ports.logoClient;
+  if (c) await logoClientSteps(e, c.events, client, at);
+  const out = await ordersOf(e, row,
+    e.ports.logoOrders ? { record: "logo-order",
+      ports: e.ports.logoOrders,
+      isClient: (s) => (CLIENT_STEPS as readonly string[]).includes(s),
+      paid: PAID_STEPS, words: logoWords } : null, client, at, zone);
+  if (c) await logoClientSteps(e, c.events, client, at);
+  return out;
+}
 
 export { MAX_ROUNDS };

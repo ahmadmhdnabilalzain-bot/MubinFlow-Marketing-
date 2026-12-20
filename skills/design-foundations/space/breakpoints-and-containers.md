@@ -6,17 +6,16 @@ a modal and a full page, or when a layout breaks between sizes.
 Map: breakpoints from "Breakpoints"; container queries from
 "Containers"; limits from "Floors"; method from "Method".
 
-Verified: 2026-12-14. Read today: GOV.UK tablet breakpoint 640 px [S51];
-MDN container queries, where `inline-size` applies layout, style and
-inline-size containment [S16]; WCAG reflow at 320 px [S7].
+Verified: 2026-12-14. Read today: MDN container queries, where `inline-size`
+applies layout, style and inline-size containment [S16]; WCAG reflow at 320 px
+[S7].
 
 ## Breakpoints
 
 Mobile-first with `min-width`. Default set: [judgment]
 
 - base: 0 and up, designed at 360 and checked at 320.
-- 640: large phones in landscape, small tablets (GOV.UK's tablet
-  breakpoint is also 640 px [S51]).
+- 640: large phones in landscape, small tablets.
 - 768: tablet portrait; 8-column grid.
 - 1024: laptop; 12-column grid and a visible desktop nav.
 - 1280: large laptop; wider container.

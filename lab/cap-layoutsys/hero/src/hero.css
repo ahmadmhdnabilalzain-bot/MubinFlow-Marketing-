@@ -28,7 +28,7 @@ body {
   text-align: start; pointer-events: none;
   will-change: transform, opacity;
 }
-:root[lang='ar'] .headline { letter-spacing: 0; line-height: 1.12;
+:root[lang='ar'] .headline { letter-spacing: 0; line-height: 1.6;
   font-weight: 700; }
 .headline:not(.fitted) { visibility: hidden; }
 .line { display: block; overflow: hidden; white-space: nowrap;

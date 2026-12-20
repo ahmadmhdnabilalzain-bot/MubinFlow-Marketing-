@@ -16,21 +16,20 @@ calendar-moving). Nothing here is legal advice.
 A voice is chosen, written for, timed and confirmed; it is not
 requested by a dialect word [judgment].
 
-1. **Register first.** MSA for finance, health, legal, government-linked
-   and anything a regulator may read; Gulf colloquial for retail, food and
-   social; mixed with one colloquial phrase at most. The register is
-   written into the intent and the script, not left to the voice.
+1. **Register first.** Formal Arabic (MSA) by default for every piece; a
+   dialect only when the client asks for it (`LEDGER.md` 4rh). The
+   register is written into the intent and the script, not left to the
+   voice.
 2. **Accent comes from the voice, not the setting.** The provider lists
    Arabic but states no Gulf selector, and says a voice whose sample is in
    another language speaks Arabic fluently without its original accent,
    while an Arabic sample keeps its accent (`elevenlabs`,
-   arabic-and-gulf). So the method is: the Gulf reader's panel shortlists voices
-   whose own sample is the wanted Arabic, hears each on the client's own line,
-   and records the register each was approved for.
-3. **No claim without a hearing.** "Gulf" is not written on a sheet until
-   the voice step of the gulf-reader's attested-usage check has passed
-   (a transcript, an accent rating, then the reader panel). Without a pass the
-   sheet says "dialect not verified" and the piece uses MSA.
+   elevenlabs pack). So the method is: shortlist voices whose own sample is
+   the wanted Arabic, test each on the client's own line, and record the
+   register each was approved for.
+3. **No claim without a hearing.** A dialect is not written on a sheet
+   until the line has passed the Arabic gate (`LEDGER.md` 4me). Without a
+   pass the piece uses MSA.
 4. **Write for the ear.** Short sentences, subject first, one breath
    each; numbers as Arabic words; names in a pronunciation dictionary the
    client has confirmed; marks only where a word reads two ways; one
@@ -46,10 +45,10 @@ requested by a dialect word [judgment].
 6. **Where the voice lives.** Spoken lines come from the speech tool,
    chosen by the plan; a film model's own audio is turned off or kept
    for ambience only when the line must be exact (see
-   [film prompt anatomy](film-prompt-anatomy.md)).
+   [film prompt anatomy](prompt-method.md)).
 7. **Dubbing.** A dub from English keeps the number words, the register
    and the pauses of the Arabic script, not a literal transcript; the
-   reader panel reads it before release.
+   Arabic gate (4me) reads it before release.
 
 Accept rows: the words heard are the words on the sheet; names and
 numbers are pronounced as the client says them; the register is the one
@@ -144,7 +143,7 @@ method behind it, for any piece:
 - The register, voice, confirmation status and the month are written on
   the sheet.
 - The script has been through `arabic-editor` and the attested-usage
-  check; the speech-to-text read-back and the reader panel have passed it.
+  check; the speech-to-text read-back and the Arabic gate (4me) have passed it.
 - Any dated or religious line is rendered, never generated.
 - The accept rows above pass, plus the rows in
   [accept rows](accept-rows.md).

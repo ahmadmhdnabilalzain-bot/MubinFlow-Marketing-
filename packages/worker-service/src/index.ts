@@ -31,6 +31,7 @@ export {
   changeSetOf, packFiles as searchPackFiles, setProblems as searchSetProblems,
   type ChangeSet,
 } from "./search-set";
+export { logoEventsOver, recordLogoPayment } from "./logo-events";
 export { socialOrderJobs } from "./social-order";
 export {
   confirmSocialBrief, markSocialPaid, openSocialOrder, recordSocialAct,
@@ -43,13 +44,26 @@ export type {
 export { supportHook, type SupportHookOptions } from "./support-hook";
 export { claudeSeatDrafter } from "./support-draft";
 export {
-  recordClientStep as recordSearchStep, searchJobs,
-  startSearchOrder,
+  recordClientAct as recordSearchAct,
+  recordClientStep as recordSearchStep, searchJobs, startSearchOrder,
 } from "./search-jobs";
+export { queuedMessages } from "./client-messages";
+export { searchPreviewLink } from "./search-client";
 export type { SearchJobPorts } from "./search-jobs";
 export {
   folderStore, gateApprover, searchJobPorts, searchRules, siteAuditPort,
 } from "./search-adapters";
+export {
+  logoOrderPorts, logoJobs, type LogoEvents, type LogoMakers,
+} from "./logo-ports";
+export { logoOrderWatch } from "./logo-watch";
+export {
+  logoEvents, logoFileOf, markLogoPaid, openLogoOrder, type LogoFile,
+} from "./logo-store";
+export { standInMakers, workOf as logoWorkOf, STAND_IN } from "./logo-standin";
+export { logoAct, LOGO_PIECES, type ActAnswer, type LogoAct }
+  from "./logo-acts";
+export { stampFiles, type Licence } from "./logo-stamp";
 export {
   approveCampaign, ORDERS as SCHEDULE_ORDERS, schedulePorts,
   type ScheduleDoors, type ScheduleOrderRecord, type ScheduleSettings,

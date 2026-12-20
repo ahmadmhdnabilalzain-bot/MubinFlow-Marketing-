@@ -4,7 +4,7 @@ Verified: 2026-12-10 (Meta's newsroom text only; every other claim
 carries its own tag).
 
 Read when a piece passes through more than one tool and you must say
-what tells the viewer it is AI-made, and what will not survive the
+what tells the viewer it is smart-made, and what will not survive the
 trip. Not for deciding whether a label is due: that rule lives in
 [compliance](../../compliance/SKILL.md), file `ai-generated-content`.
 

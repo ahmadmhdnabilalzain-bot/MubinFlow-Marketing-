@@ -187,7 +187,7 @@ name is spelled wrong, and a figure "ثلاثة أسابيع" came back as "3". 
 against the voice, the name is corrected from the approved copy, the figure
 set to the brand sheet's form. Claims on screen equal the claims log; no
 caption adds one. Every Arabic line is listed as `automated check`
-(arabic-check and the reader panel); the claims approver's turnaround
+(arabic-check and the Arabic gate, 4me); the claims approver's turnaround
 is the client's.
 
 ## Output

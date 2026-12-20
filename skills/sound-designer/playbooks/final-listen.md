@@ -24,7 +24,7 @@ and the read-back below stands in for the ear. Never write "heard".
    meaning carried under 200 Hz is flagged.
 5. Run the continuity check: the level of each line against its
    neighbours, the seams of every loop, the first and last 0.5 s.
-6. For Arabic, the reader panel judges the transcript's meaning and
+6. For Arabic, the Arabic gate (4me) judges the transcript's meaning and
    dialect against the script (see the
    `docs/standards/automated-review.md`);
    a licensed track is read against the brief by its licence line.

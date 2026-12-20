@@ -29,7 +29,7 @@ Nothing here is a prompt to reuse. Build each piece through the
 ### Shots that land
 
 1. A static hero: the client's own photograph as the still, a slow push-in
-   or a 90-degree orbit of 5 seconds, light constant [S11][S8].
+   or a 90-degree orbit of 5 seconds, light constant [judgment].
 2. A plate and composite: the road, the dusk sky or the showroom generated
    empty, the real car laid in with shadow and reflection (the compositor).
 3. A detail close-up: a wheel arch, a headlamp, a stitched seat, slow.
@@ -64,7 +64,7 @@ Nothing here is a prompt to reuse. Build each piece through the
 ### Shots that land
 
 1. The garment on an invented model, standing or in a slow half-turn, from
-   the garment's own flat-lay or packshot references [S7][S3].
+   the garment's own flat-lay or packshot references [judgment][S3].
 2. Fabric in slow motion: a hem, a sleeve, a scarf moving in a gentle
    breeze, close, 4 to 5 seconds.
 3. A stills sequence of poses for the edit to cut: stills are cheaper and
@@ -87,7 +87,8 @@ Nothing here is a prompt to reuse. Build each piece through the
 
 - Name the garment as the maker does (kandura with ghutra and agal, an
   abaya with open front, a shayla), its fabric, cut and colour, and bind
-  it to a reference image [S7]. Dress is described in plain, specific terms (see
+  it to a reference image [judgment]. Dress is described in plain, specific
+  terms (see
   [dress and settings](emirates-dress-settings.md)).
 - Pose and gaze in words; hands at the sides, holding a bag by its handle,
   or out of frame.

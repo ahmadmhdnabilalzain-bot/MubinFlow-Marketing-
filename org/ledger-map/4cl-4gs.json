@@ -1,1095 +1,1094 @@
 [
-  {
-    "id": "4cl",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/spec-cost/tests/spec-cost.test.ts",
-      "packages/engine/tests/marketing/proposal.test.ts",
-      "packages/spec-cost/src/sheet.ts"
-    ],
-    "fix": "test 4hj fixed package prices"
-  },
-  {
-    "id": "4cm",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u05.test.mjs: 4cm"
-    ]
-  },
-  {
-    "id": "4cn",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u05.test.mjs: 4cn",
-      "tools/rules-u05.test.mjs: 4cn"
-    ],
-    "fix": [
-      "Allow-list: INT jobs and C-0001 only; one 1-character",
-      "lab voice line of 2026-12-16 is listed apart."
-    ]
-  },
-  {
-    "id": "4co",
-    "class": "rule",
-    "grade": "text only",
-    "evidence": [
-      "CLAUDE.md"
-    ],
-    "fix": "none (lead conduct)"
-  },
-  {
-    "id": "4cp",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u05.test.mjs: 4cp"
-    ]
-  },
-  {
-    "id": "4cq",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u05.test.mjs: 4cq"
-    ]
-  },
-  {
-    "id": "4cr",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u05.test.mjs: 4cr"
-    ]
-  },
-  {
-    "id": "4cs",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u05.test.mjs: 4cs"
-    ]
-  },
-  {
-    "id": "4ct",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u05.test.mjs: 4ct"
-    ]
-  },
-  {
-    "id": "4cu",
-    "class": "fact",
-    "grade": "n/a",
-    "why": "Record of a USD 20 top-up already spent",
-    "evidence": [],
-    "fix": "none"
-  },
-  {
-    "id": "4cv",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u05.test.mjs: 4cv"
-    ],
-    "fix": [
-      "Held as a ratchet: 10 of 13 fields still have no study",
-      "listed in the test; fails if a field is added unlisted",
-      "or the uncovered count rises."
-    ]
-  },
-  {
-    "id": "4cw",
-    "class": "fact",
-    "grade": "n/a",
-    "why": "Owner declined a purchase; nothing to build",
-    "evidence": [],
-    "fix": "none"
-  },
-  {
-    "id": "4cx",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/marketing/tests/marketing/services/gate.test.ts",
-      "packages/arabic-check/tests/readback.test.ts",
-      "packages/reader-panel/tests/blind.test.ts"
-    ],
-    "fix": "test two-source dialect rule"
-  },
-  {
-    "id": "4cy",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u05.test.mjs: 4cy",
-      "tools/rules-u05.test.mjs: 4cy"
-    ]
-  },
-  {
-    "id": "4cz",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u06.test.mjs: 4cz tests",
-      "docs/benchmarks/routes/README-gc1.md"
-    ]
-  },
-  {
-    "id": "4da",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/media-gen/tests/first-shot.test.ts",
-      "packages/media-gen/src/film-plan.ts",
-      "tools/landed-film-producer.test.mjs",
-      "tools/landed-generation-specialist.test.mjs"
-    ]
-  },
-  {
-    "id": "4db",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/media-gen/tests/route-guard.test.ts",
-      "packages/media-gen/tests/first-shot.test.ts",
-      "packages/media-gen/tests/route-table.test.ts"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4dc",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/spec-cost/tests/spec-cost.test.ts",
-      "packages/media-gen/tests/route-guard.test.ts"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4dd",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u06.test.mjs: 4dd tests"
-    ]
-  },
-  {
-    "id": "4de",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/spec-cost/tests/spec-cost.test.ts",
-      "packages/marketing/tests/marketing/services/sampling.test.ts",
-      "packages/media-gen/src/takes-rate.ts"
-    ],
-    "fix": "Proved: line cap 1/0.9 (spec-cost, sampling tests)"
-  },
-  {
-    "id": "4df",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/spec-cost/tests/spec-cost.test.ts",
-      "packages/spec-cost/src/sheet.ts"
-    ],
-    "fix": "Proved: one generation, resize per platform (spec-cost)"
-  },
-  {
-    "id": "4dg",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u06.test.mjs: 4dg tests",
-      "docs/briefs/build-in-code.md"
-    ]
-  },
-  {
-    "id": "4dh",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/media-gen/tests/fal.test.ts",
-      "packages/media-gen/src/adapter-fal.ts"
-    ],
-    "fix": "Higgsfield's tools that make pictures or film left with 4pc"
-  },
-  {
-    "id": "4di",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u06.test.mjs: 4di tests",
-      "docs/benchmarks/launch-gate.md"
-    ]
-  },
-  {
-    "id": "4dj",
-    "class": "superseded",
-    "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
-    "evidence": [
-      "CLAUDE.md"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4dk",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/media-gen/tests/prompt-grammar.test.ts",
-      "packages/media-gen/tests/prompt-reverse.test.ts",
-      "packages/media-gen/tests/prompt-dialect.test.ts"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4dl",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/secret-scan.test.mjs"
-    ]
-  },
-  {
-    "id": "4dm",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/landed-g1.test.mjs: 4dm tests",
-      "skills/higgsfield/mcp-and-console.md"
-    ]
-  },
-  {
-    "id": "4dn",
-    "class": "superseded",
-    "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
-    "evidence": [
-      "CLAUDE.md"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4do",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/media-proofs.test.mjs",
-      "packages/media-gen/src/adapter-fal.ts",
-      "skills/generation-specialist/library/m9/tools-outside-the-route.md"
-    ]
-  },
-  {
-    "id": "4dp",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/landed-g1.test.mjs: 4dp tests",
-      "docs/briefs/round-12.md"
-    ]
-  },
-  {
-    "id": "4dq",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/landed-copywriter.test.mjs: 4dq tests",
-      "tools/landed-creative-director.test.mjs"
-    ]
-  },
-  {
-    "id": "4dr",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u06.test.mjs: 4dr tests",
-      "packages/marketing/tests/marketing/services/mt1-meeting.test.ts",
-      "packages/marketing/tests/marketing/services/p19-consult.test.ts",
-      "packages/marketing/tests/marketing/services/rounds-meter.test.ts"
-    ]
-  },
-  {
-    "id": "4ds",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/web-read/tests/read.test.ts",
-      "packages/web-read/tests/site.test.ts",
-      "packages/web-capture/tests/capture.test.ts"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4dt",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/marketing/tests/marketing/services/lesson-loop.test.ts",
-      "packages/marketing/tests/marketing/services/lesson-return.test.ts"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4du",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "apps/web/tests/brand.test.ts",
-      "apps/web/src/messages/en.json",
-      "apps/web/src/messages/ar.json"
-    ]
-  },
-  {
-    "id": "4dv",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/services.test.mjs",
-      "org/services.json"
-    ]
-  },
-  {
-    "id": "4dw",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/marketing/tests/marketing/services/billing-order.test.ts",
-      "packages/engine/tests/marketing/service-rules.test.ts"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4dx",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/site-workspace/tests/allowlist.test.ts",
-      "packages/site-workspace/src/allowlist.ts"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4dy",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/site-deploy/tests/golive.test.ts",
-      "packages/site-deploy/tests/dns.test.ts",
-      "packages/engine/tests/marketing/service-rules.test.ts"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4dz",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/services.test.mjs",
-      "apps/web/tests/plain-words.test.ts",
-      "org/services.json",
-      "packages/contract/src/marketing-product.ts"
-    ]
-  },
-  {
-    "id": "4ea",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/marketing/tests/marketing/services/billing-order.test.ts",
-      "packages/marketing/tests/marketing/services/pay-and-revisions.test.ts",
-      "packages/marketing/tests/marketing/services/paid-request.test.ts",
-      "packages/signup/tests/terms-plain.test.ts",
-      "packages/contract/src/marketing-product.ts"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4eb",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/media-gen/tests/first-shot.test.ts",
-      "packages/host-file/tests/first-shot-restart.test.ts",
-      "packages/marketing/tests/marketing/services/mk-first-shot.test.ts"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4ec",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/web-capture/tests/glance.test.ts",
-      "packages/marketing/tests/marketing/services/as2-glance.test.ts",
-      "packages/marketing/tests/marketing/services/web-tools.test.ts"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4ed",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u06.test.mjs: 4ed, 4ee tests",
-      "skills/business-kit-designer/sources.md"
-    ]
-  },
-  {
-    "id": "4ee",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u06.test.mjs: 4ed, 4ee tests",
-      "skills/business-kit-designer/sources.md"
-    ]
-  },
-  {
-    "id": "4ef",
-    "class": "superseded",
-    "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
-    "evidence": [],
-    "fix": "none"
-  },
-  {
-    "id": "4ef-c",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/web-read/tests/read.test.ts",
+ {
+  "id": "4cl",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/spec-cost/tests/spec-cost.test.ts",
+   "packages/engine/tests/marketing/proposal.test.ts",
+   "packages/spec-cost/src/sheet.ts"
+  ],
+  "fix": "test 4hj fixed package prices"
+ },
+ {
+  "id": "4cm",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u05.test.mjs: 4cm"
+  ]
+ },
+ {
+  "id": "4cn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u05.test.mjs: 4cn",
+   "tools/rules-u05.test.mjs: 4cn"
+  ],
+  "fix": [
+   "Allow-list: INT jobs and C-0001 only; one 1-character",
+   "lab voice line of 2026-12-16 is listed apart."
+  ]
+ },
+ {
+  "id": "4co",
+  "class": "rule",
+  "grade": "text only",
+  "evidence": [
+   "CLAUDE.md"
+  ],
+  "fix": "none (lead conduct)"
+ },
+ {
+  "id": "4cp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u05.test.mjs: 4cp"
+  ]
+ },
+ {
+  "id": "4cq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u05.test.mjs: 4cq"
+  ]
+ },
+ {
+  "id": "4cr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u05.test.mjs: 4cr"
+  ]
+ },
+ {
+  "id": "4cs",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u05.test.mjs: 4cs"
+  ]
+ },
+ {
+  "id": "4ct",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u05.test.mjs: 4ct"
+  ]
+ },
+ {
+  "id": "4cu",
+  "class": "fact",
+  "grade": "n/a",
+  "why": "Record of a USD 20 top-up already spent",
+  "evidence": [],
+  "fix": "none"
+ },
+ {
+  "id": "4cv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u05.test.mjs: 4cv"
+  ],
+  "fix": [
+   "Held as a ratchet: 10 of 13 fields still have no study",
+   "listed in the test; fails if a field is added unlisted",
+   "or the uncovered count rises."
+  ]
+ },
+ {
+  "id": "4cw",
+  "class": "fact",
+  "grade": "n/a",
+  "why": "Owner declined a purchase; nothing to build",
+  "evidence": [],
+  "fix": "none"
+ },
+ {
+  "id": "4cx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/services/gate.test.ts",
+   "packages/arabic-check/tests/readback.test.ts",
+   "packages/reader-panel/tests/blind.test.ts"
+  ],
+  "fix": "test two-source dialect rule"
+ },
+ {
+  "id": "4cy",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u05.test.mjs: 4cy",
+   "tools/rules-u05.test.mjs: 4cy"
+  ]
+ },
+ {
+  "id": "4cz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u06.test.mjs: 4cz tests",
+   "docs/benchmarks/routes/README-gc1.md"
+  ]
+ },
+ {
+  "id": "4da",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/media-gen/tests/first-shot.test.ts",
+   "packages/media-gen/src/film-plan.ts",
+   "tools/landed-film-producer.test.mjs",
+   "tools/landed-generation-specialist.test.mjs"
+  ]
+ },
+ {
+  "id": "4db",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/media-gen/tests/route-guard.test.ts",
+   "packages/media-gen/tests/first-shot.test.ts",
+   "packages/media-gen/tests/route-table.test.ts"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4dc",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/spec-cost/tests/spec-cost.test.ts",
+   "packages/media-gen/tests/route-guard.test.ts"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4dd",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u06.test.mjs: 4dd tests"
+  ]
+ },
+ {
+  "id": "4de",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/spec-cost/tests/spec-cost.test.ts",
+   "packages/marketing/tests/marketing/services/sampling.test.ts",
+   "packages/media-gen/src/takes-rate.ts"
+  ],
+  "fix": "Proved: line cap 1/0.9 (spec-cost, sampling tests)"
+ },
+ {
+  "id": "4df",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/spec-cost/tests/spec-cost.test.ts",
+   "packages/spec-cost/src/sheet.ts"
+  ],
+  "fix": "Proved: one generation, resize per platform (spec-cost)"
+ },
+ {
+  "id": "4dg",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u06.test.mjs: 4dg tests",
+   "docs/briefs/build-in-code.md"
+  ]
+ },
+ {
+  "id": "4dh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/media-gen/tests/fal.test.ts",
+   "packages/media-gen/src/adapter-fal.ts"
+  ],
+  "fix": "Higgsfield's tools that make pictures or film left with 4pc"
+ },
+ {
+  "id": "4di",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u06.test.mjs: 4di tests",
+   "docs/benchmarks/launch-gate.md"
+  ]
+ },
+ {
+  "id": "4dj",
+  "class": "superseded",
+  "grade": "n/a",
+  "why": "Marked superseded in the 4lc audit; later entries govern",
+  "evidence": [
+   "CLAUDE.md"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4dk",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/media-gen/tests/prompt-grammar.test.ts",
+   "packages/media-gen/tests/prompt-reverse.test.ts",
+   "packages/media-gen/tests/prompt-dialect.test.ts"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4dl",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/secret-scan.test.mjs"
+  ]
+ },
+ {
+  "id": "4dm",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/landed-g1.test.mjs: 4dm tests",
+   "skills/higgsfield/mcp-and-console.md"
+  ]
+ },
+ {
+  "id": "4dn",
+  "class": "superseded",
+  "grade": "n/a",
+  "why": "Marked superseded in the 4lc audit; later entries govern",
+  "evidence": [
+   "CLAUDE.md"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4do",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/media-proofs.test.mjs",
+   "packages/media-gen/src/adapter-fal.ts"
+  ]
+ },
+ {
+  "id": "4dp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/landed-g1.test.mjs: 4dp tests",
+   "docs/briefs/round-12.md"
+  ]
+ },
+ {
+  "id": "4dq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/landed-copywriter.test.mjs: 4dq tests",
+   "tools/landed-creative-director.test.mjs"
+  ]
+ },
+ {
+  "id": "4dr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u06.test.mjs: 4dr tests",
+   "packages/marketing/tests/marketing/services/mt1-meeting.test.ts",
+   "packages/marketing/tests/marketing/services/p19-consult.test.ts",
+   "packages/marketing/tests/marketing/services/rounds-meter.test.ts"
+  ]
+ },
+ {
+  "id": "4ds",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/web-read/tests/read.test.ts",
+   "packages/web-read/tests/site.test.ts",
+   "packages/web-capture/tests/capture.test.ts"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4dt",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/services/lesson-loop.test.ts",
+   "packages/marketing/tests/marketing/services/lesson-return.test.ts"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4du",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/brand.test.ts",
+   "apps/web/src/messages/en.json",
+   "apps/web/src/messages/ar.json"
+  ]
+ },
+ {
+  "id": "4dv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/services.test.mjs",
+   "org/services.json"
+  ]
+ },
+ {
+  "id": "4dw",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/services/billing-order.test.ts",
+   "packages/engine/tests/marketing/service-rules.test.ts"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4dx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/site-workspace/tests/allowlist.test.ts",
+   "packages/site-workspace/src/allowlist.ts"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4dy",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/site-deploy/tests/golive.test.ts",
+   "packages/site-deploy/tests/dns.test.ts",
+   "packages/engine/tests/marketing/service-rules.test.ts"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4dz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/services.test.mjs",
+   "apps/web/tests/plain-words.test.ts",
+   "org/services.json",
+   "packages/contract/src/marketing-product.ts"
+  ]
+ },
+ {
+  "id": "4ea",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/services/billing-order.test.ts",
+   "packages/marketing/tests/marketing/services/pay-and-revisions.test.ts",
+   "packages/marketing/tests/marketing/services/paid-request.test.ts",
+   "packages/signup/tests/terms-plain.test.ts",
+   "packages/contract/src/marketing-product.ts"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4eb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/media-gen/tests/first-shot.test.ts",
+   "packages/host-file/tests/first-shot-restart.test.ts",
+   "packages/marketing/tests/marketing/services/mk-first-shot.test.ts"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4ec",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/web-capture/tests/glance.test.ts",
+   "packages/marketing/tests/marketing/services/as2-glance.test.ts",
+   "packages/marketing/tests/marketing/services/web-tools.test.ts"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4ed",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u06.test.mjs: 4ed, 4ee tests",
+   "skills/business-kit-designer/sources.md"
+  ]
+ },
+ {
+  "id": "4ee",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u06.test.mjs: 4ed, 4ee tests",
+   "skills/business-kit-designer/sources.md"
+  ]
+ },
+ {
+  "id": "4ef",
+  "class": "superseded",
+  "grade": "n/a",
+  "why": "Marked superseded in the 4lc audit; later entries govern",
+  "evidence": [],
+  "fix": "none"
+ },
+ {
+  "id": "4ef-c",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/web-read/tests/read.test.ts",
    "test: 4ef-c: %s is refused before any request",
-      "tools/rules-u03.test.mjs"
-    ],
-    "fix": [
-      "Shut-out sites are recorded tier X. web-read has no host deny",
-      "list; packages/web-read/src is not in U03."
-    ]
-  },
-  {
-    "id": "4eg",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u06.test.mjs: 4eg tests",
-      "packages/package-plan/tests/live.test.ts: off with only the shared key"
-    ]
-  },
-  {
-    "id": "4eh",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u06.test.mjs: 4eh tests"
-    ]
-  },
-  {
-    "id": "4ei",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u06.test.mjs: 4ei tests",
-      "docs/link/mubinflow.md"
-    ]
-  },
-  {
-    "id": "4ej",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/vector-kit/tests/wordmark.test.ts: app wordmark (4ej)"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4ek",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u07-b.test.mjs"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4el",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/site-bar-check.test.mjs",
-      "tools/site-bar-check-page.test.mjs",
-      "packages/marketing/tests/marketing/job-launch.test.ts: site bar gate"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4em",
-    "class": "superseded",
-    "grade": "n/a",
-    "evidence": [
-      "HANDOVER.md"
-    ],
-    "fix": "none",
-    "why": "Overtaken by 4ky (client zero opened) and 4pq (judging lifted)"
-  },
-  {
-    "id": "4en",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/skill-matrix.test.mjs: 4en",
-      "docs/standards/skill-matrix-web.md"
-    ],
-    "fix": "a matrix cannot be all built without the owner stamp"
-  },
-  {
-    "id": "4eo",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "docs/standards/skill-matrix-web.md",
-      "tools/skill-matrix.test.mjs: 4eo"
-    ],
-    "fix": "Lovable, Figma and Wix rows exist; no app rows"
-  },
-  {
-    "id": "4ep",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/site-workspace/tests/allowlist.test.ts",
-      "tools/landed-web-w2.test.mjs"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4eq",
-    "class": "fact",
-    "grade": "n/a",
-    "why": "One-off logo test request, run and filed",
-    "evidence": [],
-    "fix": "none"
-  },
-  {
-    "id": "4er",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/marketing/tests/marketing/services/gate.test.ts",
-      "packages/arabic-check/tests/readback.test.ts",
-      "packages/stranger-test/tests/run.test.ts"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4es",
-    "class": "superseded",
-    "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
-    "evidence": [
-      "org/runtime.json",
-      "packages/host-prod/src/config.ts"
-    ],
-    "fix": "host default vs runtime.json"
-  },
-  {
-    "id": "4et",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/web-capture/tests/capture.test.ts",
+   "tools/rules-u03.test.mjs"
+  ],
+  "fix": [
+   "Shut-out sites are recorded tier X. web-read has no host deny",
+   "list; packages/web-read/src is not in U03."
+  ]
+ },
+ {
+  "id": "4eg",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u06.test.mjs: 4eg tests",
+   "packages/package-plan/tests/live.test.ts: off with only the shared key"
+  ]
+ },
+ {
+  "id": "4eh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u06.test.mjs: 4eh tests"
+  ]
+ },
+ {
+  "id": "4ei",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u06.test.mjs: 4ei tests",
+   "docs/link/mubinflow.md"
+  ]
+ },
+ {
+  "id": "4ej",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/vector-kit/tests/wordmark.test.ts: app wordmark (4ej)"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4ek",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u07-b.test.mjs"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4el",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/site-bar-check.test.mjs",
+   "tools/site-bar-check-page.test.mjs",
+   "packages/marketing/tests/marketing/job-launch.test.ts: site bar gate"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4em",
+  "class": "superseded",
+  "grade": "n/a",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "fix": "none",
+  "why": "Overtaken by 4ky (client zero opened) and 4pq (judging lifted)"
+ },
+ {
+  "id": "4en",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/skill-matrix.test.mjs: 4en",
+   "docs/standards/skill-matrix-web.md"
+  ],
+  "fix": "a matrix cannot be all built without the owner stamp"
+ },
+ {
+  "id": "4eo",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "docs/standards/skill-matrix-web.md",
+   "tools/skill-matrix.test.mjs: 4eo"
+  ],
+  "fix": "Lovable, Figma and Wix rows exist; no app rows"
+ },
+ {
+  "id": "4ep",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/site-workspace/tests/allowlist.test.ts",
+   "tools/landed-web-w2.test.mjs"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4eq",
+  "class": "fact",
+  "grade": "n/a",
+  "why": "One-off logo test request, run and filed",
+  "evidence": [],
+  "fix": "none"
+ },
+ {
+  "id": "4er",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/services/gate.test.ts",
+   "packages/arabic-check/tests/readback.test.ts",
+   "packages/stranger-test/tests/run.test.ts"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4es",
+  "class": "superseded",
+  "grade": "n/a",
+  "why": "Marked superseded in the 4lc audit; later entries govern",
+  "evidence": [
+   "org/runtime.json",
+   "packages/host-prod/src/config.ts"
+  ],
+  "fix": "host default vs runtime.json"
+ },
+ {
+  "id": "4et",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/web-capture/tests/capture.test.ts",
    "test: 4et: a shut-out site is refused without opening a browser",
-      "tools/rules-u03.test.mjs"
-    ],
-    "fix": "See 4ef-c: the same deny list is needed in web-capture/src."
-  },
-  {
-    "id": "4eu",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/media-gen/tests/first-shot.test.ts: 4eu",
-      "org/gate.json"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4ev",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/check-external-skills.test.mjs 4ev ratchet"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4ew",
-    "class": "superseded",
-    "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
-    "evidence": [
-      "org/runtime.json"
-    ],
-    "fix": "see 4es"
-  },
-  {
-    "id": "4ex",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u07.test.mjs"
-    ],
-    "fix": "film-producer stretch paper (evals/film-producer, not U07's)"
-  },
-  {
-    "id": "4ey",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/check-org.test.mjs",
-      "org/artifacts.json"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4ez",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "packages/social-chain/tests/ez.test.ts",
-      "packages/engine/tests/marketing/ez-gate-revisions.test.ts",
-      "tools/rules-u07-b.test.mjs"
-    ],
-    "fix": "wire chain into host (packages/marketing, not U07's)"
-  },
-  {
-    "id": "4fa",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/ig-fetch/tests/source.test.ts",
-      "packages/ig-study/tests/list.test.ts",
-      "packages/social-chain/tests/chain.test.ts"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4fb",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/heldout-leak.test.mjs"
-    ]
-  },
-  {
-    "id": "4fc",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u07.test.mjs: 4fc 4fi index holds every role",
-      "HANDOVER.md"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4fd",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u07.test.mjs: 4fd 50 questions, 60 for content",
-      "HANDOVER.md"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4fe",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/rules-u07-b.test.mjs"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4ff",
-    "class": "superseded",
-    "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
-    "evidence": [
-      "CLAUDE.md"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4fg",
-    "class": "rule",
-    "grade": "text only",
-    "evidence": [
-      "HANDOVER.md"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4fh",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u07.test.mjs: 4fh 4fi no answer tracked",
-      "tools/rules-u07.test.mjs: 4fh answers stay private",
-      "HANDOVER.md"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4fi",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u07.test.mjs: 4fc 4fi index holds every role",
-      "tools/rules-u07.test.mjs: 4fh 4fi no answer tracked",
-      "HANDOVER.md"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4fj",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/media-gen/tests/first-shot.test.ts",
-      "org/gate.json"
-    ]
-  },
-  {
-    "id": "4fk",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u08.test.mjs: 4fk: no mark sheet or marking key is tracked"
-    ]
-  },
-  {
-    "id": "4fl",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u08.test.mjs: 4fl: the lead step \"check the toolbox\" stays"
-    ]
-  },
-  {
-    "id": "4fm",
-    "class": "superseded",
-    "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
-    "evidence": [
-      "CLAUDE.md"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4fn",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u08.test.mjs: 4fn: no brief asks for the fast mode",
-      "tools/claude-only.test.mjs"
-    ]
-  },
-  {
-    "id": "4fo",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u08.test.mjs: 4fo: report only when done"
-    ]
-  },
-  {
-    "id": "4fp",
-    "class": "superseded",
-    "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
-    "evidence": [
-      "HANDOVER.md"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4fq",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u08.test.mjs"
-    ],
-    "fix": "repo-wide UAE-only check"
-  },
-  {
-    "id": "4fr",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u08.test.mjs: 4fr: Opus is for the named set",
-      "tools/claude-only.test.mjs"
-    ]
-  },
-  {
-    "id": "4fs",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-4fs.test.mjs"
-    ],
-    "fix": "see 4ft"
-  },
-  {
-    "id": "4ft",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "packages/worker-service/tests/silence.test.ts"
-    ],
-    "fix": "wire stage final and the 5 day and 24 h revision times"
-  },
-  {
-    "id": "4fu",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/marketing/tests/marketing/services/intake-guard.test.ts"
-    ],
-    "fix": "Proved: gaps lists all missing, closes when empty"
-  },
-  {
-    "id": "4fv",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u08.test.mjs: 4fv: keeps the order, gate closed"
-    ]
-  },
-  {
-    "id": "4fw",
-    "class": "fact",
-    "grade": "n/a",
-    "why": "Hand-over of exams to another account, done",
-    "evidence": [
-      "HANDOVER.md"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4fx",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/spec-cost/tests/quote.test.ts"
-    ],
-    "fix": "Spec-cost call by call, proved; engine quote not wired (open)"
-  },
-  {
-    "id": "4fy",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/lib/intake-plain.mjs",
-      "tools/rules-u08b.test.mjs"
-    ],
-    "fix": "recorded intake eval"
-  },
-  {
-    "id": "4fz",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u08b.test.mjs",
-      "skills/costing-analyst/scripts/field-work-quote.test.mjs",
-      "skills/client-onboarding/templates/client-brief.md"
-    ],
-    "fix": "test media source field"
-  },
-  {
-    "id": "4ga",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/rules-u08b.test.mjs"
-    ],
-    "fix": "build creator sign-up"
-  },
-  {
-    "id": "4gb",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u09b.test.mjs",
-      "packages/engine/tests/marketing/ugc-4gb.test.ts"
-    ],
-    "fix": "build UGC chat and clocks"
-  },
-  {
-    "id": "4gc",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/rules-u08b.test.mjs"
-    ],
-    "fix": "build shooter sign-up"
-  },
-  {
-    "id": "4gd",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/e2e-agency/tests/agency.test.ts: approvals resolve (4gd)",
-      "HANDOVER.md"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4ge",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u09.test.mjs: 4ge no brief gives a worker Opus",
-      "CLAUDE.md"
-    ]
-  },
-  {
-    "id": "4gf",
-    "class": "fact",
-    "grade": "n/a",
-    "why": "Exam run method for exams already sat",
-    "evidence": [
-      "HANDOVER.md"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4gg",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/spec-cost/tests/spec-cost.test.ts",
-      "packages/engine/tests/marketing/cost-parts.test.ts",
-      "packages/marketing/tests/marketing/services/billing-order.test.ts"
-    ],
-    "fix": "Proved: no revision line (spec-cost, engine, billing-order)"
-  },
-  {
-    "id": "4gh",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u01.test.mjs: 4gh no refusal over the licence",
-      "packages/marketing/tests/marketing/services/intake-licence.test.ts: 4gh"
-    ]
-  },
-  {
-    "id": "4gi",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u01.test.mjs: 4gi no escalation to the owner"
-    ]
-  },
-  {
-    "id": "4gj",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "org/services.json",
-      "tools/leftovers.test.mjs: 4gj, 4gk UGC is a service"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4gk",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/build-agents.test.mjs",
-      "tools/leftovers.test.mjs: 4gj, 4gk UGC is a service"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4gl",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "apps/web/tests/content-zip.test.ts: the content zip"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4gm",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u01.test.mjs: 4gm one-click Connect pinned"
-    ]
-  },
-  {
-    "id": "4gn",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u09b.test.mjs",
-      "packages/connect-zernio/tests/zernio.test.ts"
-    ],
-    "fix": "see 4go"
-  },
-  {
-    "id": "4go",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u09b.test.mjs",
-      "packages/connect-zernio/tests/zernio.test.ts"
-    ],
-    "fix": "build connect-zernio"
-  },
-  {
-    "id": "4gp",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/landed-fix-0.test.mjs",
-      "tools/landed-g1.test.mjs",
-      "tools/landed-m1.test.mjs"
-    ],
-    "fix": "none"
-  },
-  {
-    "id": "4gq",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/piece-post/tests/post.test.ts: posting-only scope",
-      "tools/landed-t1.test.mjs: posting-only scope",
-      "tools/landed-scheduling-bundles.test.mjs",
-      "packages/piece-post/tests/post.test.ts"
-    ]
-  },
-  {
-    "id": "4gr",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/landed-scheduling-bundles.test.mjs: no pack prices at x 20 (4gr)",
-      "tools/landed-scheduling-bundles.test.mjs"
-    ]
-  },
-  {
-    "id": "4gs",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u09.test.mjs: 4gs no exam question file sets a practical",
-      "evals/blender/questions-4.md"
-    ]
-  }
+   "tools/rules-u03.test.mjs"
+  ],
+  "fix": "See 4ef-c: the same deny list is needed in web-capture/src."
+ },
+ {
+  "id": "4eu",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/media-gen/tests/first-shot.test.ts: 4eu",
+   "org/gate.json"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4ev",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/check-external-skills.test.mjs 4ev ratchet"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4ew",
+  "class": "superseded",
+  "grade": "n/a",
+  "why": "Marked superseded in the 4lc audit; later entries govern",
+  "evidence": [
+   "org/runtime.json"
+  ],
+  "fix": "see 4es"
+ },
+ {
+  "id": "4ex",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u07.test.mjs"
+  ],
+  "fix": "film-producer stretch paper (evals/film-producer, not U07's)"
+ },
+ {
+  "id": "4ey",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-org.test.mjs",
+   "org/artifacts.json"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4ez",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/social-chain/tests/ez.test.ts",
+   "packages/engine/tests/marketing/ez-gate-revisions.test.ts",
+   "tools/rules-u07-b.test.mjs"
+  ],
+  "fix": "wire chain into host (packages/marketing, not U07's)"
+ },
+ {
+  "id": "4fa",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/ig-fetch/tests/source.test.ts",
+   "packages/ig-study/tests/list.test.ts",
+   "packages/social-chain/tests/chain.test.ts"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4fb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/heldout-leak.test.mjs"
+  ]
+ },
+ {
+  "id": "4fc",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u07.test.mjs: 4fc 4fi index holds every role",
+   "HANDOVER.md"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4fd",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u07.test.mjs: 4fd 50 questions, 60 for content",
+   "HANDOVER.md"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4fe",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-u07-b.test.mjs"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4ff",
+  "class": "superseded",
+  "grade": "n/a",
+  "why": "Marked superseded in the 4lc audit; later entries govern",
+  "evidence": [
+   "CLAUDE.md"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4fg",
+  "class": "rule",
+  "grade": "text only",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4fh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u07.test.mjs: 4fh 4fi no answer tracked",
+   "tools/rules-u07.test.mjs: 4fh answers stay private",
+   "HANDOVER.md"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4fi",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u07.test.mjs: 4fc 4fi index holds every role",
+   "tools/rules-u07.test.mjs: 4fh 4fi no answer tracked",
+   "HANDOVER.md"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4fj",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/media-gen/tests/first-shot.test.ts",
+   "org/gate.json"
+  ]
+ },
+ {
+  "id": "4fk",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u08.test.mjs: 4fk: no mark sheet or marking key is tracked"
+  ]
+ },
+ {
+  "id": "4fl",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u08.test.mjs: 4fl: the lead step \"check the toolbox\" stays"
+  ]
+ },
+ {
+  "id": "4fm",
+  "class": "superseded",
+  "grade": "n/a",
+  "why": "Marked superseded in the 4lc audit; later entries govern",
+  "evidence": [
+   "CLAUDE.md"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4fn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u08.test.mjs: 4fn: no brief asks for the fast mode",
+   "tools/claude-only.test.mjs"
+  ]
+ },
+ {
+  "id": "4fo",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u08.test.mjs: 4fo: report only when done"
+  ]
+ },
+ {
+  "id": "4fp",
+  "class": "superseded",
+  "grade": "n/a",
+  "why": "Marked superseded in the 4lc audit; later entries govern",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4fq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u08.test.mjs"
+  ],
+  "fix": "repo-wide UAE-only check"
+ },
+ {
+  "id": "4fr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u08.test.mjs: 4fr: Opus is for the named set",
+   "tools/claude-only.test.mjs"
+  ]
+ },
+ {
+  "id": "4fs",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-4fs.test.mjs"
+  ],
+  "fix": "see 4ft"
+ },
+ {
+  "id": "4ft",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/worker-service/tests/silence.test.ts"
+  ],
+  "fix": "wire stage final and the 5 day and 24 h revision times"
+ },
+ {
+  "id": "4fu",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/services/intake-guard.test.ts"
+  ],
+  "fix": "Proved: gaps lists all missing, closes when empty"
+ },
+ {
+  "id": "4fv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u08.test.mjs: 4fv: keeps the order, gate closed"
+  ]
+ },
+ {
+  "id": "4fw",
+  "class": "fact",
+  "grade": "n/a",
+  "why": "Hand-over of exams to another account, done",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4fx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/spec-cost/tests/quote.test.ts"
+  ],
+  "fix": "Spec-cost call by call, proved; engine quote not wired (open)"
+ },
+ {
+  "id": "4fy",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/intake-plain.mjs",
+   "tools/rules-u08b.test.mjs"
+  ],
+  "fix": "recorded intake eval"
+ },
+ {
+  "id": "4fz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u08b.test.mjs",
+   "skills/costing-analyst/scripts/field-work-quote.test.mjs",
+   "skills/client-onboarding/templates/client-brief.md"
+  ],
+  "fix": "test media source field"
+ },
+ {
+  "id": "4ga",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-u08b.test.mjs"
+  ],
+  "fix": "build creator sign-up"
+ },
+ {
+  "id": "4gb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u09b.test.mjs",
+   "packages/engine/tests/marketing/ugc-4gb.test.ts"
+  ],
+  "fix": "build UGC chat and clocks"
+ },
+ {
+  "id": "4gc",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-u08b.test.mjs"
+  ],
+  "fix": "build shooter sign-up"
+ },
+ {
+  "id": "4gd",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/e2e-agency/tests/agency.test.ts: approvals resolve (4gd)",
+   "HANDOVER.md"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4ge",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u09.test.mjs: 4ge no brief gives a worker Opus",
+   "CLAUDE.md"
+  ]
+ },
+ {
+  "id": "4gf",
+  "class": "fact",
+  "grade": "n/a",
+  "why": "Exam run method for exams already sat",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4gg",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/spec-cost/tests/spec-cost.test.ts",
+   "packages/engine/tests/marketing/cost-parts.test.ts",
+   "packages/marketing/tests/marketing/services/billing-order.test.ts"
+  ],
+  "fix": "Proved: no revision line (spec-cost, engine, billing-order)"
+ },
+ {
+  "id": "4gh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u01.test.mjs: 4gh no refusal over the licence",
+   "packages/marketing/tests/marketing/services/intake-licence.test.ts: 4gh"
+  ]
+ },
+ {
+  "id": "4gi",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u01.test.mjs: 4gi no escalation to the owner"
+  ]
+ },
+ {
+  "id": "4gj",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/services.json",
+   "tools/leftovers.test.mjs: 4gj, 4gk UGC is a service"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4gk",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/build-agents.test.mjs",
+   "tools/leftovers.test.mjs: 4gj, 4gk UGC is a service"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4gl",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/content-zip.test.ts: the content zip"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4gm",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u01.test.mjs: 4gm one-click Connect pinned"
+  ]
+ },
+ {
+  "id": "4gn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u09b.test.mjs",
+   "packages/connect-zernio/tests/zernio.test.ts"
+  ],
+  "fix": "see 4go"
+ },
+ {
+  "id": "4go",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u09b.test.mjs",
+   "packages/connect-zernio/tests/zernio.test.ts"
+  ],
+  "fix": "build connect-zernio"
+ },
+ {
+  "id": "4gp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/landed-fix-0.test.mjs",
+   "tools/landed-g1.test.mjs",
+   "tools/landed-m1.test.mjs"
+  ],
+  "fix": "none"
+ },
+ {
+  "id": "4gq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/piece-post/tests/post.test.ts: posting-only scope",
+   "tools/landed-t1.test.mjs: posting-only scope",
+   "tools/landed-scheduling-bundles.test.mjs",
+   "packages/piece-post/tests/post.test.ts"
+  ]
+ },
+ {
+  "id": "4gr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/landed-scheduling-bundles.test.mjs: no pack prices at x 20 (4gr)",
+   "tools/landed-scheduling-bundles.test.mjs"
+  ]
+ },
+ {
+  "id": "4gs",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u09.test.mjs: 4gs no exam question file sets a practical",
+   "evals/blender/questions-4.md"
+  ]
+ }
 ]

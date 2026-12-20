@@ -49,10 +49,10 @@ export function writeBrief(jobsRoot, order, brief, date) {
  * it is made under the order's job, step, role and order id, so the
  * usage line records the rules and the brief it carried. */
 export function socialSeams({ agents, briefOf, base, platform, job,
-  jobsRoot }) {
+  jobsRoot, capUsd = 3 }) {
   const jobOf = typeof job === 'function' ? job : () => job;
   const door = async (step, role, c, o, fn) => {
-    writeCap(jobDir(jobsRoot, jobOf(o)), 3);
+    writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
     writeBrief(jobsRoot, o, await briefOf(c, o),
       new Date().toISOString().slice(0, 10));
     return withUsage({ job: jobOf(o), step, role, order: o,

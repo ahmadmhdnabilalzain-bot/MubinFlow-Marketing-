@@ -2,7 +2,7 @@
 
 - Link: https://madegood.space/
 - Kind: builder's site with a drawn 3D house and a describe-it search
-- Business and audience: a London firm doing extensions, lofts and
+- Business and audience: a firm doing extensions, lofts and
   refurbishments; home owners planning building work
 - Source: Awwwards 3D collection (awwwards.com/websites/3d/); credited there
   to OFF+BRAND.

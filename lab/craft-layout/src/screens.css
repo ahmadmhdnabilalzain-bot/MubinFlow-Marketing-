@@ -50,3 +50,6 @@
 .scrub.flat .scrub-stage { position: static; height: auto; padding-block: 40px; }
 .scrub.flat .deck { aspect-ratio: auto; display: grid; gap: 16px; }
 .scrub.flat .deck .frame { position: static; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .persp .frame { transition: none; }
+}

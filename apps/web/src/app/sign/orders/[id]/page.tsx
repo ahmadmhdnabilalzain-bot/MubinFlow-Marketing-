@@ -6,6 +6,7 @@ import { Shell } from "../../../../components/shell";
 import { requireOwner } from "../../../../server/owner/access";
 import { ownerOrder } from "../../../../server/sign/orders";
 import { notFound } from "next/navigation";
+import { getLocale } from "next-intl/server";
 import { signStep } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -19,6 +20,7 @@ export default async function SignOrder({ params, searchParams }: {
   const { id } = await params;
   const q = await searchParams;
   const t = await getTranslations("orderConfirm");
+  const arabicUi = (await getLocale()) === "ar";
   const r = await ownerOrder(seat, id);
   if (!r.ok) notFound();
   const v = r.value;
@@ -41,6 +43,20 @@ export default async function SignOrder({ params, searchParams }: {
       <ol className="mt-1 grid gap-1.5" data-testid="brief-changes">
         {v.brief.changes.map((c) => <li key={c.n} dir="auto"
           className="app-t-small">{c.n}. {c.said}</li>)}</ol>
+      <h2 className="app-t-label mt-4">{t("fullBrief")}</h2>
+      {arabicUi && v.brief.ar ? <>
+        <div dir="rtl" tabIndex={0} data-testid="brief-text" className={
+          "app-t-small mt-1 max-h-96 overflow-auto whitespace-pre-wrap "
+          + "rounded-app-control p-3 shadow-app-ring-strong"}>
+          {v.brief.ar.text}</div></>
+        : arabicUi ? <p className="mt-1"
+          data-testid="brief-ar-pending" />
+        : <>
+          <p className="app-t-small">{t("inEnglish")}</p>
+          <div dir="ltr" tabIndex={0} data-testid="brief-text" className={
+            "app-t-small mt-1 max-h-96 overflow-auto whitespace-pre-wrap "
+            + "rounded-app-control p-3 shadow-app-ring-strong"}>
+            {v.brief.text}</div></>}
       {v.brief.open.length > 0 ? <><h2 className="app-t-label mt-4">
         {t("open")}</h2><ul className="mt-1 grid gap-1.5">
         {v.brief.open.map((o) => <li key={o} dir="auto"

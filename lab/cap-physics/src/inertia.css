@@ -36,5 +36,5 @@
   .follower { display: none !important; }
 }
 @media (min-width: 900px) {
-  .hero, .plates, .outro { padding-left: 56px; padding-right: 56px; }
+  .hero, .plates, .outro { padding-inline: 56px; }
 }

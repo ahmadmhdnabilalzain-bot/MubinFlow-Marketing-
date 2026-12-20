@@ -7,7 +7,7 @@ generated video fall in the families a public benchmark measures:
 identity inconsistency, motion smoothness, flicker, spatial
 relationships; the benchmark splits quality into 16 dimensions
 (read 2026-12-14) [S18607]. Tiers are in
-[severity](severity-and-the-budget.md); inputs are the host's (frames,
+[severity](severity-and-the-budget.md); inputs are the host's (the Gemini note,
 shot boundaries, difference scores, measured sound, timed transcript,
 the viewer's report).
 
@@ -55,7 +55,7 @@ is the model, the cure is the plan's fall-back, not a prompt.
 ## Film, in motion
 
 - `MOT-JUMP` objects appear, vanish or jump. Shows in difference
-  scores and sampled frames; small jumps between samples need the
+  scores and the Gemini note; small jumps need the
   viewer. Major; critical in the product moment.
 - `MOT-WEIGHT` things fall, pour or settle without weight. Viewer or
   person. Major; below the bar even when clean. Cure: name the
@@ -64,12 +64,12 @@ is the model, the cure is the plan's fall-back, not a prompt.
   frame rate; smoothness is the viewer's. Major. Check the flash
   limit of three a second where a flash is large [S18602][S5].
 - `DRIFT-ID` face, product or garment changes between frames or
-  shots. Shows in first, middle and last samples; in motion, the
+  shots. Shows in the Gemini note; in motion, the
   viewer. Critical for a product; major for a face.
 - `BG-SHIFT` the background changes inside a shot or between shots of
-  one place. First and last samples against the continuity sheet.
+  one place. The Gemini note against the continuity sheet.
 - `MORPH` shapes melt or merge (steam into hand, cup into table).
-  Sampled frames at edges of moving things; the viewer. Major.
+  The Gemini note on moving edges. Major.
 - `CAM-UNASKED` a camera move not in the request (a push, a swing).
   Sampled framing and shot boundaries. Major if it breaks the cut.
 - `FAST-ACTION` blur or smear in quick action; the usual cause is a

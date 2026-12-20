@@ -112,7 +112,7 @@ describe("silence approves a piece", () => {
           id: randomUUID(), client: CLIENT, by: { userId: "u-owner-1",
             name: "Owner", role: "client-owner" },
           about: { type: "piece", post: marketingPieceIdOf(CLIENT,
-            d.record.key, "slot"), action: randomUUID() },
+            d.record.key ?? "", "slot"), action: randomUUID() },
           revision: "minor", wordsData: "colour", at: NOW } as never);
         expect(r.ok, JSON.stringify(r)).toBe(true);
       }

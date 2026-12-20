@@ -4,35 +4,21 @@ Read from each maker's own pages on 2026-12-11 (study files of that
 date). "Not found" means the pages do not state it. No fact here
 promises a Gulf-quality result: every Arabic claim below is untested.
 
-- Background removal: [makers-finish-cutout.md](makers-finish-cutout.md).
-- Dubbing, voice changer, isolator and lip-sync:
+- Dubbing, voice changer and isolator:
   [makers-finish-voice-sync.md](makers-finish-voice-sync.md).
 
 ## Choosing (by the job)
 
-- Product cut-out with alpha: Bria RMBG 3.0 via its API (USD 0.018 a
-  picture per Bria's blog, an estimate) or Photoroom `/v1/segment`
-  (price not read). Avoid remove.bg claims: its page was not readable.
-- Cut-out needing a shadow, region of interest or alpha-only mask:
-  Leonardo `remove-bg` has those fields.
-- Dub into another language: ElevenLabs dubbing v2 project flow, USD
-  2.20 per source minute per language. Avoid it as proof of a Gulf
-  accent: only one non-Gulf locale (`ar-EG`) is tagged.
+- A cut-out with alpha: Nano Banana 3 with a transparent background, or
+  the compositor's cut-out playbook; check the decoded alpha.
 - Make a voice sound like another: ElevenLabs voice changer v2. Avoid
   promising an Arabic or Gulf accent: none is offered.
-- Match mouths to new audio: Sync, `sync-3` for hard shots, `lipsync-2`
-  for plain talking heads. Avoid it for animals, tiny faces, still frames
-  on the lipsync-2 family, or several faces with no speaker choice.
 
 ## Refuse or flag
 
-- Refuse to send media of a real person to a dub, voice-change or
-  lip-sync job without the person's written consent held on file.
-- Refuse a Gulf-accent promise from any of these tools.
-- Flag any price from a third-party page: use only the maker's, or mark
-  the figure an estimate and run the maker's estimate call first.
-- Flag licences: Bria RMBG 3.0 weights are CC BY-NC 4.0, so use the API
-  for client work, not the weights.
+- Refuse to send media of a real person to a dub or voice-change job without
+  the person's written consent held on file.
+- Refuse an accent promise from any of these tools.
 - Never put keys, account names or client names in a plan.
 
 ## Order of work for a spoken Arabic piece
@@ -40,5 +26,6 @@ promises a Gulf-quality result: every Arabic claim below is untested.
 1. Clean the audio (voice isolator) if recorded in the field.
 2. Dub or change the voice, then run the speech-to-text read-back and the reader
   panel.
-3. Lip-sync last, on the final audio, one job per scene.
+3. Keep the mouth out of frame or closed on the cut ([speech to
+   camera](../playbooks/speech-to-camera.md)).
 4. Re-check the whole piece with `viewer-av` and `audio-check` before release.

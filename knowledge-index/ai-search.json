@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"65e6ea8e13",
+   "hash":"d0e4863245",
    "tags":[
    "read","client","playbooks","product","search","answer","arabic",
    "facts"
@@ -86,9 +86,9 @@
   ]},
   {"file":
    "content-that-gets-cited.md",
-   "hash":"a9b1d6ff44",
+   "hash":"cffea522be",
    "tags":[
-   "pages","s12201","content","google","sourcing","judgment","brief",
+   "pages","s12201","content","google","sourcing","answer","brief",
    "facts"
   ],"sections":[
    [1,1,"Content that gets cited"],
@@ -96,9 +96,9 @@
    [21,2,"What research shows"],
    [35,2,"Writing rules for a citable page"],
    [59,2,"What Google says you can ignore"],
-   [81,2,"Choosing"],
-   [101,2,"What not to do"],
-   [112,2,"Checking a page before it is prepared for release"]
+   [86,2,"Choosing"],
+   [106,2,"What not to do"],
+   [117,2,"Checking a page before it is prepared for release"]
   ]},
   {"file":
    "crawlers-and-access.md",
@@ -134,7 +134,7 @@
   ]},
   {"file":
    "evidence-table.md",
-   "hash":"ce8d889c07",
+   "hash":"0475ac43fe",
    "tags":[
    "firm","claims","google","hype","unproven","search","test","pages"
   ],"sections":[
@@ -163,9 +163,9 @@
   ]},
   {"file":
    "how-ai-search-works.md",
-   "hash":"73df4dace0",
+   "hash":"ac56f692ba",
    "tags":[
-   "search","pages","answer","google","s12201","chatgpt","read",
+   "search","answer","pages","google","s12201","chatgpt","read",
    "training"
   ],"sections":[
    [1,1,"How AI search works"],
@@ -218,19 +218,19 @@
   ]},
   {"file":
    "products.md",
-   "hash":"10ddfe647b",
+   "hash":"996d6d56c5",
    "tags":[
-   "searches","site","products","google","mode","page","arabic",
-   "assistants"
+   "searches","site","products","google","page","arabic","assistants",
+   "bing"
   ],"sections":[
    [1,1,"The products that matter"],
    [7,2,"Google AI Overviews and AI Mode"],
-   [20,2,"ChatGPT (search, shopping, business profiles, agent)"],
-   [32,2,"Claude"],
-   [41,2,"Perplexity"],
-   [47,2,"Microsoft Copilot and Bing"],
-   [54,2,"Apple and Meta"],
-   [61,2,"Choosing where to spend effort"]
+   [19,2,"ChatGPT (search, shopping, business profiles, agent)"],
+   [31,2,"Claude"],
+   [40,2,"Perplexity"],
+   [46,2,"Microsoft Copilot and Bing"],
+   [53,2,"Apple and Meta"],
+   [60,2,"Choosing where to spend effort"]
   ]},
   {"file":
    "shopping-and-local.md",
@@ -250,9 +250,9 @@
   ]},
   {"file":
    "signposts.md",
-   "hash":"e78678e8a9",
+   "hash":"49b40758bb",
    "tags":[
-   "sitemaps","search","google","data","file","page","read","brief"
+   "sitemaps","search","google","data","file","page","llms","read"
   ],"sections":[
    [1,1,"Machine-readable signposts"],
    [7,2,"Sitemaps and freshness"],
@@ -412,7 +412,7 @@
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"7724e91e05",
+   "hash":"0ea9c41b3d",
    "tags":[
    "days","pages","brief","reports","access","bing","citations","change"
   ],"sections":[

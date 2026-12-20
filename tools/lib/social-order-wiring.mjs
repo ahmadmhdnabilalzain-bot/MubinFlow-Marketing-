@@ -9,18 +9,20 @@ import { socialSeams } from './social-order-seams.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 
-/** The job's ports. `records` is the host's (the database in
- * production, files in a trial); `base` holds the pieces' pictures;
+/** The job's ports. `agents` (a test's own writer and seats, at the
+ * seat boundary) replaces the model's; nothing else changes.
+ * `records` is the host's (the database in production, files in a
+ * trial); `base` holds the pieces' pictures;
  * `jobsRoot` holds the metered job folders and the signed briefs. */
 export async function socialOrderWiring({ records, model, base, jobsRoot,
-  platform = 'instagram' }) {
+  platform = 'instagram', agents: given }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
   const { sdkSession, doorSession, runnerSocialAgents } = await import(
     runner);
   const { recordsPorts } = await import(store);
-  const agents = runnerSocialAgents({ root,
+  const agents = given ?? runnerSocialAgents({ root,
     session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
     model, limits: { maxTurns: 12, maxSeconds: 240,
       maxCostMicros: 400_000 } });

@@ -2,7 +2,8 @@
 // real runner, media and viewer when given, the demo connector and
 // payments, a real clock. The run folder is outside the repository.
 import {
-  MarketingOperatorSettings, type MarketingTask,
+  MarketingOperatorSettings, type MarketingContentKind,
+  type MarketingTask,
 } from "@payroll/contract";
 import {
   marketingFixture, marketingFlagger, marketingOk, marketingRefuse,
@@ -54,6 +55,10 @@ export type PilotOptions = {
   /** Path of the model client, if not on the path. */
   claude?: string;
   limits?: RunLimits;
+  /** The owner's price of a piece of each kind, in fils (4ml). Unset: no
+   * price is set, and the sizing is unavailable (4ro: prices wait). Only
+   * a test of the sizing sets it. */
+  ownerPriceFils?: Partial<Record<MarketingContentKind, number>>;
   /** The media and viewer ports. Unset: the studio's media and the
    * frame viewer, over this host's files. `false`: the "off" form. */
   media?: MarketingMedia | false | ((f: MarketingFiles) => MarketingMedia);
@@ -133,12 +138,14 @@ export function realClock(): MarketingClock {
 
 /** What the tool host knows of prices: the rate of the day, from the
  * rates port. The owner sets no per-piece price here (4ml). */
-function pricingOf(ports: MarketingPorts, clock: MarketingClock) {
+function pricingOf(ports: MarketingPorts, clock: MarketingClock,
+  owner?: Partial<Record<MarketingContentKind, number>>) {
   return async () => {
     const day = await clock.localDate();
     if (!day.ok) return null;
     const r = await ports.rates.rateOn(day.date);
-    return r.ok ? { rate: r.rate } : null;
+    return r.ok ? { rate: r.rate,
+      ...(owner ? { ownerPriceFils: owner } : {}) } : null;
   };
 }
 
@@ -202,7 +209,7 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
     ?? marketingScriptedClassifier(() => undefined);
   const flagger = marketingFlagger({ ...ports, classifier });
   const tools = withPictures(marketingToolHost(ports, flagger,
-    { pricing: pricingOf(ports, clock),
+    { pricing: pricingOf(ports, clock, o.ownerPriceFils),
       finish: { runner: o.finishRunner
         ?? finishRunner({ files: ports.files }) },
       ...(src.speed ? { speed: src.speed } : {}) }), ports.files,

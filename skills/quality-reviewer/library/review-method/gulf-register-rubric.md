@@ -6,7 +6,7 @@ review. This file gives a score the reviewer can defend and a second
 reviewer can repeat. Verified: 2026-12-14.
 
 Tags: [S#] source; [judgment] pack rule; [unverified] not read. Nothing
-here needed a run; the rubric was not scored by two native readers here.
+here needed a run; the rubric was not run on a live piece here.
 
 Scope: UAE readers and the Gulf Arabic they read and hear. A request to
 score a line for another country is declined, never averaged in
@@ -24,11 +24,12 @@ point for clichés
 
 ## 1. The registers
 
-- **Modern Standard:** full grammar, no regional words; safe for news,
-  law, health, finance and official notices.
-- **White dialect:** standard spelling and grammar with everyday words and
-  an easy rhythm; no region-marked words. The default for adverts, apps
-  and service replies.
+- **Modern Standard:** full grammar, no regional words; the default for
+  every placement (4rh): adverts, apps, service replies, news, law,
+  health, finance and official notices.
+- **Easy standard:** standard spelling and grammar with everyday words
+  and an easy rhythm; still no region-marked words. A dialect is used
+  only when the client asks for it.
 - **Gulf:** spoken Gulf Arabic written down: for example أبي or أبغي for
   "I want", وايد for "very", الحين for "now", the prefix بـ for the
   future. No standard spelling, so a word may be written several ways.
@@ -43,7 +44,7 @@ Rule: score each criterion 0 (fails), 1 (partly), 2 (fits); total 16;
 never score a line you wrote.
 
 1. **Register for the placement.** A legal line in Modern Standard, an
-   Instagram caption in white dialect, a voice-over in a speakable
+   Instagram caption in easy standard Arabic, a voice-over in a speakable
    register. 0 when a placement meets the wrong register (slang in a
    disclaimer; a stiff formal line in a story).
 2. **Steadiness.** One register throughout. 0 when markers of two
@@ -81,10 +82,9 @@ average. Calibrate on three anchor lines first
 
 ## 3. Who scores, and how many
 
-- At least two readers who read Gulf Arabic natively; where the piece is
-  for Emirati citizens, one of them Emirati. A reviewer who is not a
-  native reader scores the structure rows and sends the register scoring
-  out; it is not guessed.
+- Arabic is scored by the Arabic gate (4me); the second check is Claude
+  Opus, with no human and no Gemini (4mn). The structure rows are scored
+  by the reviewer seat; the register scoring is not guessed.
 - Independent first, then a short discussion of every criterion where they
   differ by 2, then a third reader on any remaining 2-point gap.
 - A line passed by one scorer and returned by the other is returned until
@@ -114,7 +114,7 @@ Dar Al Noor Dental, an Instagram caption for a Saturday clinic day:
   scored most strictly; dialect there is a return.
 - **A brand voice for a year of posts:** build the sheet once from three
   anchor lines, then score each month's sample.
-- **A line for a tourist-facing or mixed audience:** white dialect; Gulf or
-  Emirati markers only where the brand sheet lists them.
+- **A line for a tourist-facing or mixed audience:** formal Arabic; a dialect
+  only where the client asked for it (4rh).
 - Rejected here: a single "sounds natural" tick. It cannot be repeated,
   hides which register failed, and moves with the reviewer's mood.

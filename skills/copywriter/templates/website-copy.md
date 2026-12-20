@@ -7,8 +7,8 @@ one website, written from the signed `website-concept` and the
 `arabic-brand-sheet`. Arabic is Modern Standard Arabic, no dialect.
 Fill every field; write "Not known:" and how it will be found, or "Not
 applicable:" and why, rather than leave one empty.
-The client approves the copy and a person releases the site; nothing
-releases itself.
+The client approves the copy and the senior agent approves the
+release; nothing releases itself.
 
 ```
 # Website copy (`website-copy`)

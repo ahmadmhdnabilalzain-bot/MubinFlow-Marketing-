@@ -63,9 +63,9 @@ them, live; a diff list with before and after evidence and a
   the ad's message; ask the ppc-specialist before changing.
 - **Noindex on thin or duplicate pages**: remove from the sitemap too.
 - **Large migrations**: separate project; ask the operations-manager.
-- **FAQ markup requested**: FAQ rich results ended on 7 May 2026; tell
-  the seo-specialist and offer on-page FAQ content without promising
-  rich results. [S133]
+- **FAQ markup**: FAQ rich results ended on 7 May 2026, so promise no
+  rich result; every visible FAQ still carries FAQPage JSON-LD that
+  matches the page (4tc item 48). [S133]
 - **Review stars requested for the business's own reviews**: not
   eligible for LocalBusiness or Organization; decline. [S135]
 

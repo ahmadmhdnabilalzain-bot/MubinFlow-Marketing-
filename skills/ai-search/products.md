@@ -11,8 +11,7 @@ about how it picks sources and what a site owner controls.
   related searches [S5].
 - Eligibility: indexed, snippet-eligible, and the site is not excluded
   by the Search generative AI control in Search Console [S3][S30].
-- Arabic: AI Mode rolled out in Modern Standard Arabic, and English AI
-  Mode had already launched in the Middle East and North Africa [S39].
+- Arabic: AI Mode rolled out in Modern Standard Arabic [S39].
 - Controls: `nosnippet`, `data-nosnippet`, `max-snippet`, `noindex`,
   the Search Console setting [S4][S30].
 - Official stance: "AEO" and "GEO" are SEO from Google's view [S3].

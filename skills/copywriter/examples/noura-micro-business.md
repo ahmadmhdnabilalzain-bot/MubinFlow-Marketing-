@@ -84,7 +84,7 @@ route.
 ## Attention case
 
 The case is in the `creative-brief`; each row adds the hook as written.
-Every Arabic hook below is `[AU pending]` (4cx).
+Every Arabic hook below goes through the Arabic gate (4me).
 
 - `nou_flyer_en_v1`, `nou_flyer_ar_v1`
   - Case of: `creative-brief` v1.

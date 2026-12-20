@@ -1,9 +1,7 @@
-.flex, .big, .opsz, .ch {
+.flex, .big, .note, .ch {
   font-family: var(--flex);
   font-variation-settings:
-    "wght" var(--wght, 400), "wdth" var(--wdth, 100),
-    "opsz" var(--opsz, 144);
-  font-optical-sizing: none;
+    "wght" var(--wght, 400), "wdth" var(--wdth, 100);
 }
 .hero { height: 340svh; background: var(--tomato); }
 .pin {
@@ -32,7 +30,7 @@
   line-height: 0.95;
   white-space: nowrap;
 }
-.opsz { max-width: 38ch; margin: 8vh 0 0; font-size: 15px; line-height: 1.5; }
+.note { max-width: 38ch; margin: 8vh 0 0; font-size: 15px; line-height: 1.5; }
 @media (max-width: 600px) {
   .big { font-size: 13vw; }
   .hint { max-width: none; }

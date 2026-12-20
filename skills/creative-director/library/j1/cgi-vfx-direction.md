@@ -87,6 +87,6 @@ frame.
   setting; costs a matched lighting and a lot of tracking.
 - **Generated video.** Fits a quick mood piece; not a legally exact
   product, because details drift
-    ([AI assets](../../frameworks/ai-asset-direction.md)).
+    ([smart assets](../../frameworks/ai-asset-direction.md)).
 - **Real-time engine.** Fits configurators and many variants; not a
   cinema-grade hero. Why not offline: queue time on the render.

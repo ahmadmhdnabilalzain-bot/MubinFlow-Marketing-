@@ -25,6 +25,8 @@ import { pgRecords } from "./kv";
 import { allOrderWatch } from "./order-watch";
 import { outboxChannel } from "./runner-outbox";
 import { serviceHost, serviceJobs } from "./service-host";
+import { drainOutbox, reportMail } from "./runner-mail";
+import type { MailTransport } from "./mail-transport";
 
 const MIN = 60_000;
 
@@ -65,6 +67,9 @@ export type RunnerWiring = {
   env?: Record<string, string | undefined>;
   /** Replaces the push sender (tests); else web push when keyed. */
   port?: PushPort;
+  /** Where the client's e-mail goes from the outbox; none (the owner
+   * has not chosen a provider) keeps it queued and the report says so. */
+  mail?: { transport: MailTransport | null; why: string };
 };
 
 /** The notification deps of this host: keys from the environment (push
@@ -162,12 +167,26 @@ function deliveryStep(h: ProdHost, w: RunnerWiring): RunnerStep {
   } };
 }
 
+/** The mail sender: drains the outbox into the transport; with none
+ * it sends nothing, keeps the rows and says so in the report. */
+function mailStep(h: ProdHost, w: RunnerWiring): RunnerStep {
+  return { id: "mail-outbox", everyMs: MIN, run: async () => {
+    const m = w.mail ?? { transport: null, why: "wiring not read" };
+    await reportMail(h, m.transport, m.why);
+    if (!m.transport) return { sent: 0, note: "mail not sent: no "
+      + "provider configured" };
+    const out = await drainOutbox(h, m.transport);
+    await reportMail(h, m.transport, m.why);
+    return out;
+  } };
+}
+
 /** Every step of the runner for this host. */
 export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   owner = "runner"): RunnerStep[] {
   const nd = notifyDepsOf(h, w);
   return [schedulerStep(h, w, nd), paidStep(h, w, owner),
-    jobsStep(h, w, owner), deliveryStep(h, w),
+    jobsStep(h, w, owner), deliveryStep(h, w), mailStep(h, w),
     { id: "notify-watch", everyMs: 5 * MIN, run: () => runNotifyWatch({
       ...nd, ops: h.ports.store, clients: clientsOf(h) }) },
     ...(w.steps ?? [])];

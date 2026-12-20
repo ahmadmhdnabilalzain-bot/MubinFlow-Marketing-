@@ -2,17 +2,22 @@
 // of the logo order's fixture client (Zaytoon Cafe, made up) are made by
 // the real generator, judged by every card gate, and both faces of both
 // languages are rendered as PDF and PNG into a folder to look at.
-//   node --import tsx tools/card-bans-run.mjs <out-dir>
+//   node --import tsx tools/card-bans-run.mjs <out-dir> [--records-only]
+// `--records-only` runs the gates and writes no PDF or PNG (LEDGER 4dd).
+// The digital card pages and signatures are judged the same run.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { cardBansGate } from './lib/card-bans.mjs';
+import { cardBansGate, surfaceBansGate, SURFACE_GATES } from
+  './lib/card-bans.mjs';
+import { plantFires } from './lib/card-ban-plants.mjs';
 import { cafeSheet } from './lib/logo-fixture.mjs';
 import { fitIdentity } from './lib/logo-kit.mjs';
 import { LIB } from './lib/logo-lib.mjs';
 
+const only = process.argv.includes('--records-only');
 const out = path.resolve(process.argv[2] ?? 'card-run');
-fs.mkdirSync(out, { recursive: true });
+if (!only) fs.mkdirSync(out, { recursive: true });
 const KIT = await import('../packages/business-kit/src/index.ts');
 const PR = await import('../packages/business-kit/src/print.ts');
 const QP = await import('../packages/business-kit/src/kit-print.ts');
@@ -20,7 +25,10 @@ const { createCanvas } = createRequire(new URL(
   '../packages/logo-library/package.json', import.meta.url))(
   '@napi-rs/canvas');
 
-const sheet = KIT.parseSheet(cafeSheet());
+// the cafe is a shop, so its street address may show (ban 43); the
+// signature carries a hosted logo, as a real client's would
+const sheet = KIT.parseSheet({ ...cafeSheet(),
+  logoUrl: 'https://zaytoon-cafe-dubai.com/logo.png' });
 const route = { mark: 'flourish', palette: { ground: '#f8edd3',
   ink: '#3a2f14', primary: '#566421', secondary: '#c5c885',
   accent: '#8b3a2b' } };
@@ -59,6 +67,7 @@ for (const [front, back] of [['en', 'ar'], ['ar', 'en']]) {
     for (const f of gate) say(`    ${f}`);
   }
   results.push(g.faults.length);
+  if (only) continue;
   const faces = [['front', views[front], {}], ['back', views[back],
     plan ? { qr: plan.qr, qrSideMm: plan.sideMm } : {}]];
   for (const [face, v, o] of faces) {
@@ -69,7 +78,8 @@ for (const [front, back] of [['en', 'ar'], ['ar', 'en']]) {
     fs.writeFileSync(path.join(out, `${base}.png`), png(pc, 12));
   }
 }
-say(`\nfaults in all: ${results.join(' + ')}; files in ${out}`);
+say(`\nfaults in all: ${results.join(' + ')}; ${only ? 'no files written'
+  : `files in ${out}`}`);
 
 say('\nPLANTED faults in the real records of the same card');
 const code = (f) => /ban-\d+ [\w-]+/.exec(f)[0];
@@ -92,4 +102,28 @@ for (const [name, edit] of Object.entries(plants)) {
   const f = cardBansGate([c]).faults;
   say(`  ${name}: ${[...new Set(f.map((x) => code(x)))].join(', ')}`);
 }
+
+// the digital card pages and the email signatures (ruling 1)
+const recs = KIT.surfaceRecords(identity, sheet);
+const sg = surfaceBansGate(recs, !!sheet.store);
+say('\nSURFACES, Zaytoon Cafe: every card page and signature, en and ar');
+for (const [name, gate] of Object.entries(sg.byGate)) {
+  say(`  gate ${name}: ${gate.length ? '' : 'pass'}`);
+  for (const f of gate) say(`    ${f}`);
+}
+say(`  address without a store: ${[...new Set(surfaceBansGate(recs, false)
+  .faults.map(code))].join(', ')}`);
+say(`faults in all: ${sg.faults.length}`);
+let missed = 0;
+for (const key of ['digital', 'signature']) {
+  const items = [...SURFACE_GATES[key].page].map((n) => [n, {}]);
+  items.push(...SURFACE_GATES[key].pair.filter((n) => !(key === 'signature'
+    && n === 69)).map((n) => [n, { pair: true }]));
+  const bad = items.filter(([n, o]) => !plantFires(key, recs, n, o));
+  missed += bad.length;
+  say(`PLANTED faults in the real ${key} records: ${items.length - bad.length}`
+    + ` of ${items.length} fire${bad.length ? `; MISSED ${bad.map((b) =>
+      b[0]).join(', ')}` : ''}`);
+}
+if (missed || results.some(Boolean) || sg.faults.length) process.exitCode = 1;
 void LIB;

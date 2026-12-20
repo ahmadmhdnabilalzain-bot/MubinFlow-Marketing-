@@ -81,7 +81,7 @@ reads a grid from a file in `src/audio.ts`. The research note
 - A picture frame rate change: re-derive the grid at the new rate;
   scaling the old frame numbers fails.
 
-## Limits in a broadcast chain (EBU R 37)
+## Limits in a broadcast chain
 
 Read before a master goes to a broadcaster or station. The 45 ms and
 125 ms above say when a viewer notices; these say what a chain may

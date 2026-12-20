@@ -22,7 +22,7 @@ of its category (`org/category-rivals.json`), `competitor-watch` and
 - A shot with a source row: planned.
 - A shot with none: cut, or a test with a budget cap.
 - Take the structure and the reason from a rival piece, not its picture
-  (see [reverse](../frameworks/prompt-reverse.md)).
+  (see [reverse](../frameworks/prompt-method.md)).
 Near alternative: plan from taste; not allowed, since no generation is
 speculative.
 
@@ -40,7 +40,7 @@ speculative.
    row, what it beats. A shot with no source row is cut or marked as a
    test with a budget cap.
 4. Keep ideas, not copies. Take the structure and the reason, not the
-   rival's picture ([reverse](../frameworks/prompt-reverse.md)); a
+   rival's picture ([reverse](../frameworks/prompt-method.md)); a
    rival's face, product or brand mark is never a reference.
 5. Check the plan against the client's own data: what the audience
    returned to, what it skipped. A shot style that failed on the client's

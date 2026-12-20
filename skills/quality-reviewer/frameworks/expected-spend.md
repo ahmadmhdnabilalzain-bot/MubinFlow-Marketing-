@@ -8,7 +8,7 @@ the review shows both, and the room left. Verified: 2026-12-11.
 
 - **Ceiling**: assets x attempts allowed x cost of an attempt. The
   most the plan can spend if every asset uses every attempt. It is
-  the money rule: no third attempt is ever paid
+  the money rule: two attempts at most (4k), so no third attempt is ever paid
   ([severity](severity-and-the-budget.md)).
 - **Expected spend**: assets x cost x (1 + redo share), where the redo
   share is 1 minus the first-attempt share, and no asset gets more

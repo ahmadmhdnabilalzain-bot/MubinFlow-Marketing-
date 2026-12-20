@@ -34,7 +34,7 @@ back to the `copywriter`.
 - **C. A real person on camera, dubbed with another voice or a generated
   voice.** A person's face with a voice they did not speak is a likeness
   question first. Stop and ask the Creative Director to rule with
-  compliance (AI-generated content and people-in-media files in
+  compliance (generated content and people-in-media files in
   [compliance](../../compliance/SKILL.md)); a real doctor, founder or
   customer is never dubbed or lip-synced without their written consent on
   record. Cut nothing until the answer.

@@ -54,9 +54,9 @@ heroes are for content-heavy, form-heavy or very-low-budget work.
    scene blocked, and on a slow connection. Done when the still
    poster, the headline and the action alone still say the idea.
 4. **Request a cold review, then stop.** You cannot start a fresh
-   agent. Ask the lead or the orchestrator for one, and hand over the
-   pictures (phone and desktop, both languages) with the five
-   questions; stop after the hero until the answers come back. The
+   agent. The flow assigns a reviewer seat (4qp); hand over the pictures
+   (phone and desktop, both languages) with the five questions; do
+   not start a second section until the answers come back. The
    reviewer has no brief, no notes and no material sheet, is given
    only the rendered pictures, and answers five questions:
    - What is this business and who is it for?
@@ -71,7 +71,7 @@ heroes are for content-heavy, form-heavy or very-low-budget work.
    A reviewer who answers "a modern, clean website for a company" has
    seen the default.
 6. **Change or switch.** One failed answer: change the hero,
-   hand over the new pictures and ask the lead for a new reviewer. A
+   hand over the new pictures for a new reviewer seat. A
    second failure on the idea question: switch to the second route
    from the direction list. Never argue the review down. [judgment]
 7. **Record it.** The pictures, the five answers and what changed go

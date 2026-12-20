@@ -1,12 +1,13 @@
 // The scheduler's order rules over every service's orders (LEDGER 4rg,
 // 4rm, 4sy). The website's watch reads the flow's order files; the
-// social and search orders keep their own records, read here; any other
-// machine adds its watch through `RunnerWiring.watches`.
+// social, search and logo orders keep their own records, read here;
+// any other machine adds its watch through `RunnerWiring.watches`.
 import {
   combineWatches, keptOrderWatch, type KeptOrder, type OrderWatch,
 } from "@payroll/marketing-site-deploy";
 import {
-  nextSearchStep, type SearchOrder, type SocialRecord,
+  logoEvents, logoOrderWatch, nextSearchStep, type SearchOrder,
+  type SocialRecord,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
@@ -71,10 +72,16 @@ OrderWatch | null {
   });
 }
 
+/** The logo orders of this host, over its own records. */
+export function logoWatch(h: ProdHost): OrderWatch {
+  const records = pgRecords(h.db, h.time.iso);
+  return logoOrderWatch(logoEvents(records), records, h.time.iso);
+}
+
 /** Every watch of this host, as one. */
 export function allOrderWatch(h: ProdHost, w: RunnerWiring):
 OrderWatch | undefined {
-  const list = [w.orders, socialWatch(h, w), searchWatch(h, w),
+  const list = [w.orders, socialWatch(h, w), searchWatch(h, w), logoWatch(h),
     ...(w.watches ?? [])].filter((x): x is OrderWatch => !!x);
   return list.length > 0 ? combineWatches(list) : undefined;
 }

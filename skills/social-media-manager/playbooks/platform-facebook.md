@@ -115,6 +115,5 @@ Two to three hours a week.
   not their location (third-party guide; Meta's page not reached).
 - Reels multi-language limit: third-party claim, not confirmed.
 
-No platform gives dialect advice; the dialect choice is ours
-(`copywriter` dialect files). Search summaries only; re-read the
-official page before quoting. Arabic lines stay `[4cx pending]`.
+Arabic register and dialect: see
+[arabic register](../frameworks/arabic-register.md).

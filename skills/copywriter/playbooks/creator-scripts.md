@@ -178,11 +178,10 @@ winning hook with a second creator before calling it a pattern
   other language for them; write the captions in it.
 
 ## Worked example: Rimal Roastery, 25-second reel (fictional)
-
-Creator: Noura (fictional), home brewer, Khaleeji Arabic, posts in
-Arabic with English product words. Must-says: the label and "ad"
-(compliance rules), and the roast-to-door promise, which Omar confirms
-as five days. Level A.
+ Creator: Noura (fictional), home brewer, posts in Arabic (MSA) with English
+product words in Latin letters. Must-says: the label and "ad" (compliance
+rules), and the roast-to-door promise, which Omar confirms as five days. Level
+A.
 
 - Hook (confession): "ما كنت أصدّق إن القهوة تفرق... لين شفت التاريخ على
   الكيس." (I did not believe coffee made a difference, until I saw the

@@ -1,12 +1,11 @@
 # Template: ranking-report
 
-Artifact `ranking-report`: monthly organic search ranking and traffic
-report. Built with [the report playbook](../playbooks/monitoring-report.md).
-The client reads the headline and next steps; the marketing-analyst
-reads the scorecard and method note. KPI names and definitions come from
-the measurement pack. The optimisation plan is written from this
-report and also useful here as context. The whole structure is in the
-block below.
+Artifact `ranking-report`: organic search ranking and traffic report for an
+order. Built with [the report playbook](../playbooks/monitoring-report.md). The
+client reads the headline and next steps; the marketing-analyst reads the
+scorecard and method note. KPI names and definitions come from the measurement
+pack. The optimisation plan is written from this report and also useful here as
+context. The whole structure is in the block below.
 
 ```
 # Organic search ranking and traffic report (`ranking-report`)

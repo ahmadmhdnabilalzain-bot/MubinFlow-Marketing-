@@ -36,7 +36,7 @@ export async function PostsView({ posts }: { posts: PostCard[] }) {
                 {v === null || v === undefined ? <span
                   className="text-sm font-normal text-ink-2">
                   {t("notGiven")}</span> : num(locale, v, 0)}</dd>
-              <dt className="text-[11px] text-ink-2">
+              <dt className="text-xs text-ink-2">
                 {t(`measure.${k}`)}</dt></div>;
           })}
         </dl>

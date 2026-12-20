@@ -10,6 +10,7 @@
 import { type Identity, lockupSvg }
   from "@payroll/marketing-brand-kit";
 import { bandSvg, coverArt, cutOf, cutSvg } from "./card-art";
+import { cardPageRec } from "./card-rec";
 import { cardCss } from "./card-style";
 import { drawn } from "./card-type";
 import { ICONS } from "./card-icons";
@@ -100,6 +101,14 @@ export function cardPage(id: Identity, v: View, en: View,
     `<div class="qr">${qrSvg(encode(vc, "M"), t.ink, "#FFFFFF")}<p>` +
     `${esc(label("scanToSave", L))}</p></div></div></details></div>` +
     `</main></body></html>\n`;
+}
+
+/** The record of the page `cardPage` writes, for the card gates. */
+export function cardRecOf(id: Identity, v: View, i: number,
+  layout?: Layout) {
+  const p = v.people[i]!, lay = layout ?? layoutFor(v, i);
+  return cardPageRec(id, v, i, lay === "portrait" && !!(p.photoLarge ??
+    p.photo));
 }
 
 /** The NFC tag record: the vCard as a MIME record, and the web URL. */

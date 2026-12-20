@@ -55,7 +55,7 @@ A long Arabic talk can travel: its host and one guest in an
 unhurried talk is the format, not a script. Where the speaker is
 unscripted, write the cold open, the chapter questions and the
 sponsor read; leave the middle as questions, not lines. Arabic lines
-are marked for the attested-usage check.
+are marked for the Arabic gate (4me).
 
 ## Measures and test plan (every plan names them)
 

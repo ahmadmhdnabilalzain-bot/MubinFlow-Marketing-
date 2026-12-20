@@ -6,7 +6,7 @@ Read this when a site needs moving type or a page-to-page morph. The
 working code is the starter `skills/web-developer/templates/kinetic-starter/`
 (its README says how to adapt it). Work in a workspace made with
 `site_workspace`, check with `site_check` at all eight widths, and make
-every image with `media_make`. No GSAP: Motion, Lenis and the browser
+every image with `media_make`. No GSAP: Motion and the browser
 do all of it.
 
 ## Technique
@@ -80,13 +80,12 @@ animate(lines, { transform: ['translateY(110%)', 'translateY(0%)'] },
 
 ## 3. Velocity-reactive marquee (starter: `src/lib/marquee.js`)
 
-Each row holds its content twice; the offset wraps by one copy width.
-Speed is `base + |velocity| * 38` and skew `clamp(-0.35 * velocity,
--14, 14)deg`, both smoothed by `1 - exp(-dt * 6)`. Lenis supplies
-velocity; one `requestAnimationFrame` drives Lenis, marquee and the
-lens (`src/lib/loop.js`). `data-dir` is the visual direction (1 moves
-left, -1 right); the offset logic also handles right-to-left rows.
-Reduced motion: no transform at all.
+Each row holds its content twice; the offset wraps by one copy width. Speed is
+`base + |velocity| * 38` and skew `clamp(-0.35 * velocity, -14, 14)deg`, both
+smoothed by `1 - exp(-dt * 6)`. The loop reads velocity from native scroll; one
+`requestAnimationFrame` drives the marquee and the lens (`src/lib/loop.js`).
+`data-dir` is the visual direction (1 moves left, -1 right); the offset logic
+also handles right-to-left rows. Reduced motion: no transform at all.
 
 ## 4. Axis lens on variable fonts
 

@@ -39,8 +39,9 @@ function qrBox(v: View, q: CardQr): string {
 
 export type Face = "front" | "back";
 
-/** The front is the main colour with the brand device and the reversed
- *  lockup; the back is paper with a quiet crop of the device. */
+/** The front is the main colour with the reversed lockup; the back is
+ *  paper. No arc, device, background image or ruled band (4tb card
+ *  bans 12, 20, 86): the card is ground, lockup and text. */
 export function cardHtml(id: Identity, v: View, i: number, qr?: CardQr,
   face: Face = qr ? "back" : "front"): string {
   const t = tokensOf(id), p = v.people[i]!, dark = face === "front";
@@ -52,18 +53,13 @@ export function cardHtml(id: Identity, v: View, i: number, qr?: CardQr,
       `style="font-size:9px;line-height:1.5;text-align:${side};` +
       `color:${fg}">${esc(r)}</div>`).join("");
   const ground = dark ? t.primary : t.paper;
-  const dev = dataUri("image/png", devicePng(id, "crop",
-    Math.round(w * 3), Math.round(h * 3), ground, dark ? 0.17 : 0.1));
   const nameC = dark ? light : t.primary;
   const titleC = dark && contrast(t.accent, t.primary) >= 3 ? t.accent : fg;
-  const band = dark ? `${t.accent}` : `${t.primary}`;
   return `<div dir="${v.dir}" lang="${v.lang}" style="display:flex;` +
     `flex-direction:column;width:${w}px;height:${h}px;` +
-    `background-color:${ground};background-image:url(${dev});` +
-    `background-size:${Math.round(w)}px ${Math.round(h)}px;color:${fg};` +
+    `background-color:${ground};color:${fg};` +
     `padding:${pxOfMm(7)}px ${pxOfMm(7)}px ${pxOfMm(3.5)}px;` +
-    `align-items:stretch;border-bottom:` +
-    `${dark ? 5 : 8}px solid ${band}">` +
+    `align-items:stretch">` +
     `<div style="display:flex">${mark(id, v, 34, dark ? light : undefined)}` +
     `</div><div style="font-size:15px;color:${nameC};margin-top:14px">` +
     `${esc(p.name)}</div><div style="font-size:10px;color:${titleC};` +

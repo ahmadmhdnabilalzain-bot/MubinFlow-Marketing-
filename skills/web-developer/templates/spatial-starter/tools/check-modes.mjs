@@ -31,9 +31,9 @@ page = await open('motion=reduce', 'shots/mode-reduced.jpg');
 check('reduced: html.reduced set',
   await page.evaluate(() => document.documentElement.classList
     .contains('reduced')));
-check('reduced: no lenis class',
+check('reduced: no smooth-scroll class',
   !(await page.evaluate(() => document.documentElement.classList
-    .contains('lenis'))));
+    .contains('smooth'))));
 check('reduced: all three headlines in flow',
   (await page.locator('.stop .headline').count()) === 3);
 

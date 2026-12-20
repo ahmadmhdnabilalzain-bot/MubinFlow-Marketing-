@@ -24,9 +24,11 @@ side (products, citations, prompt sets).
   shows a featured snippet. Looks differ by device, country and query
   language. [S46135][S46133]
 - Google publishes no minimum length for a featured snippet. The 40 to
-  60 word block below is a working habit, not a rule. [judgment]
+  60 word block below is the owner's rule (4tc item 21; see
+  `docs/standards/seo-geo-answer-blocks.md`).
 - FAQ rich results stopped appearing in 2026 [S4001]: a real FAQ is for
-  readers, not a search tactic. Do not add FAQ markup to chase a box.
+  readers. Every visible FAQ carries FAQPage JSON-LD (4tc item 48);
+  it is not added to chase a box.
 - `speakable` is beta and tied to news queries on Assistant devices
   [S46134]; most UAE service sites gain nothing from it. Do not sell it.
 - No answer is promised. A box can appear, change owner or vanish
@@ -70,9 +72,9 @@ choice; our taste does not. [judgment]
 ## The answer block
 
 1. Put the question as a heading (H2 or H3) in the visitor's own words.
-2. Directly under it, one self-contained answer of about 40 to 60 words
+2. Directly under it, one self-contained answer of 40 to 60 words
    that makes sense with no context, names the subject and holds the
-   fact, number or step. [judgment]
+   fact, number or step (`docs/standards/seo-geo-answer-blocks.md`).
 3. Under that, the depth: reasons, exceptions, a table, evidence, the
    expert's name and a review date ([trust](clusters-eeat.md)).
 4. Then the next step: a booking, quote, call or WhatsApp link.

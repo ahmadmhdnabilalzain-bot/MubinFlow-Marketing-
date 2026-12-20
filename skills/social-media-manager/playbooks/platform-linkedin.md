@@ -184,6 +184,5 @@ commenting and logging.
   2026-12-11 returned no LinkedIn Help page; not reached. Use Modern
   Standard Arabic for formal posts `[judgment]`.
 
-No platform gives dialect advice; the dialect choice is ours
-(`copywriter` dialect files). Search summaries only; re-read the
-official page before quoting. Arabic lines stay `[4cx pending]`.
+Arabic register and dialect: see
+[arabic register](../frameworks/arabic-register.md).

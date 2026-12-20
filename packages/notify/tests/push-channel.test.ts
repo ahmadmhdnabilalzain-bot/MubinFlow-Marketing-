@@ -13,6 +13,7 @@ describe("pushChannel", () => {
       const told: string[] = [];
       const ch = pushChannel(marketingMemoryChannel(), async (_c, _k, key) => {
         told.push(key);
+        return true;
       });
       await ch.send(m("reminder"));
       await ch.send(m("support-forward"));

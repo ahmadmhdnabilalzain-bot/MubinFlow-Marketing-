@@ -233,8 +233,10 @@ function run(scope: MarketingNextFacts["scope"], last: boolean) {
 describe("a client with only organic social", () => {
   const scope = scopeOf({ budgets: { contentCreating: "1000.00",
     boostingAndOthers: "0.00" } });
-  it("is in scope for organic social and always only", () => {
-    expect(scope).toEqual(["always", "organic-social"]);
+  it("is in scope for organic social, always and the launch services", () => {
+    expect(scope).toEqual(["always", "organic-social",
+      "search-optimisation", "search-keywords", "logo-identity"]);
+    expect(scope).not.toContain("paid");
   });
   it.each([false, true])("reaches its monthly report (last: %s)", (last) => {
     const have = run(scope, last);

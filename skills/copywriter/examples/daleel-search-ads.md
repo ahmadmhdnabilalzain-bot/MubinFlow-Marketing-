@@ -12,7 +12,7 @@
   director signs off after review
 - Client approval: Not known: Khalid, owner, requested with this
   deliverable; the reply is filed with the claims log
-- Release: Not known: a person releases after sign-off, at level 1
+- Release: Not known: after sign-off, at level 1; senior agent approves
 
 ## Brief
 - Job: paid ad copy, variant matrix (search).
@@ -81,7 +81,7 @@
   limits as for the English ad; the rule for counting Arabic is read in
   `platform-specs` and checked in the ad preview; no pinning.
 - Language: ar.
-- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
+- Arabic check: every Arabic line goes through the Arabic gate (4me).
 - Headline: 6 headlines, counts in brackets, with an English gloss:
   1. صيانة تكييف في أبوظبي (21), "AC maintenance in Abu Dhabi"
   2. فني يتصل بك قبل الوصول (22), "The technician calls before arriving"
@@ -107,7 +107,7 @@
 
 The case is in the `creative-brief`; each row adds the hook as written.
 
-Every Arabic hook below is `[AU pending]` (4cx).
+Every Arabic hook below goes through the Arabic gate (4me).
 
 - `dal_c0412_rsa_en_v1`, `dal_c0412_rsa_ar_v1`
   - Case of: `creative-brief` v1.
@@ -166,13 +166,13 @@ Every Arabic hook below is `[AU pending]` (4cx).
   The `ppc-specialist` reads asset ratings as hints only.
 
 ## Self-check
-- Pre-handoff checklist: passed except the attested-usage check and the three
+- Pre-handoff checklist: passed except the Arabic gate (4me) and the three
   claims marked needs document. Do not load until they arrive.
 
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Attested-usage check of the six headlines | `account-manager` | - |
+| Arabic gate of the six headlines | `account-manager` | - |
 | Confirm call-first, window, shoe covers | Khalid, owner | 2026-12-13 |
 | Supply the 8-week same-day slot log | Mariam, dispatcher | 2026-12-13 |
 | Choose the challenger test | `creative-director` | - |

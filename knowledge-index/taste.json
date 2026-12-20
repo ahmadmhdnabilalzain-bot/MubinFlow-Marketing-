@@ -200,65 +200,65 @@
   ]},
   {"file":
    "slop-arabic.md",
-   "hash":"1affca3e35",
+   "hash":"9a00010d7f",
    "tags":[
-   "tells","arabic","check","words","attested-usage","gulf","line",
-   "brief"
+   "tells","arabic","check","words","attested-usage","gulf","lines",
+   "briefed"
   ],"sections":[
    [1,1,"Arabic writing slop"],
-   [10,2,"Register"],
-   [22,2,"Calques and translated idioms"],
-   [34,2,"Over-vowelling and diacritics"],
-   [41,2,"Rhythm and shape"],
-   [50,2,"Typography and mixing scripts"],
-   [58,2,"Cultural check"],
-   [65,2,"The attested-usage note"],
-   [74,2,"Failure modes"],
-   [84,2,"Choosing"]
+   [11,2,"Register"],
+   [23,2,"Calques and translated idioms"],
+   [35,2,"Over-vowelling and diacritics"],
+   [42,2,"Rhythm and shape"],
+   [51,2,"Typography and mixing scripts"],
+   [59,2,"Cultural check"],
+   [66,2,"The attested-usage note"],
+   [75,2,"Failure modes"],
+   [85,2,"Choosing"]
   ]},
   {"file":
    "slop-design-sound.md",
-   "hash":"8d1a4eb1e4",
+   "hash":"b781364964",
    "tags":[
    "tell","voice","every","music","arabic","cards","check","design"
   ],"sections":[
    [1,1,"Design and sound slop"],
-   [3,2,"Design"],
-   [35,2,"Sound, music and voice"],
-   [54,2,"Failure modes"],
-   [61,2,"Choosing"]
+   [6,2,"Design"],
+   [38,2,"Sound, music and voice"],
+   [57,2,"Failure modes"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "slop-english.md",
-   "hash":"4794cb367d",
+   "hash":"8f4cf822ae",
    "tags":[
-   "tell","every","list","name","line","reader","editing","fact"
+   "tell","list","every","name","line","reader","editing","fact"
   ],"sections":[
    [1,1,"English writing slop"],
-   [9,2,"Staging instead of stating"],
-   [23,2,"Rhythm by rule"],
-   [36,2,"Inflation and borrowed authority"],
-   [54,2,"Formatting by rule"],
-   [62,2,"Leftovers"],
-   [72,2,"Wrong reader"],
-   [77,2,"Brand voice check"],
-   [83,2,"When not to edit"],
-   [88,2,"Failure modes"],
-   [95,2,"Choosing"]
+   [12,2,"Staging instead of stating"],
+   [26,2,"Rhythm by rule"],
+   [39,2,"Inflation and borrowed authority"],
+   [57,2,"Formatting by rule"],
+   [65,2,"Leftovers"],
+   [75,2,"Wrong reader"],
+   [80,2,"Brand voice check"],
+   [86,2,"When not to edit"],
+   [91,2,"Failure modes"],
+   [98,2,"Choosing"]
   ]},
   {"file":
    "slop-picture-film.md",
-   "hash":"77226f2034",
+   "hash":"645423c48d",
    "tags":[
-   "tells","frame","every","hands","method","models","first","grade"
+   "tells","frame","method","every","hands","models","first","grade"
   ],"sections":[
    [1,1,"Picture and film slop"],
-   [9,2,"Stills"],
-   [32,2,"Clips"],
-   [46,2,"Edit and grade"],
-   [55,2,"Review method"],
-   [65,2,"Failure modes"],
-   [73,2,"Choosing"]
+   [10,2,"Stills"],
+   [33,2,"Clips"],
+   [47,2,"Edit and grade"],
+   [56,2,"Review method"],
+   [66,2,"Failure modes"],
+   [74,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -1829,7 +1829,7 @@
   ]},
   {"file":
    "blacksun-rightmove.md",
-   "hash":"bfc57eed53",
+   "hash":"c937f168e9",
    "tags":[
    "page","look","report","accents","business","charts","data","mint"
   ],"sections":[
@@ -2014,7 +2014,7 @@
   ]},
   {"file":
    "park-st-george.md",
-   "hash":"6c48337e30",
+   "hash":"fe142d06c3",
    "tags":[
    "plans","page","print","tint","flat","paper","stock","suits"
   ],"sections":[
@@ -2214,7 +2214,7 @@
   ]},
   {"file":
    "so-3dd-book.md",
-   "hash":"6aaa8593e0",
+   "hash":"3a1e93f4e5",
    "tags":[
    "white","models","works","book","clients","company","cover","profile"
   ],"sections":[
@@ -2229,7 +2229,7 @@
   ]},
   {"file":
    "so-bombardier-above.md",
-   "hash":"8e07f6838b",
+   "hash":"6280381571",
    "tags":[
    "book","feeling","page","suits","word","clients","cover","debossed"
   ],"sections":[
@@ -2244,9 +2244,9 @@
   ]},
   {"file":
    "so-trafalgar-one.md",
-   "hash":"0db63a5018",
+   "hash":"35148b99f0",
    "tags":[
-   "page","clock","feature","property","single","suits","agents",
+   "page","property","clock","feature","single","suits","agents",
    "brochure"
   ],"sections":[
    [1,1,"Trafalgar One penthouse brochure (SO Creative)"],
@@ -3283,7 +3283,7 @@
   ]},
   {"file":
    "made-good.md",
-   "hash":"6f9fa1a2f9",
+   "hash":"ba1f54747b",
    "tags":[
    "house","stage","photographs","building","colour","duration",
    "finished","home"

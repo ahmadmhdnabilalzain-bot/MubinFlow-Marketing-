@@ -91,10 +91,9 @@ make.
    Arabic check on the Arabic text alone and clear every flag. Done
    when no Latin run sits bare in an Arabic line and the check shows
    no flag.
-17. **Read a stated budget as media plus the agency price,** the
-   price being the owner's fixed price (4ml; "Pricing creative" in the
-   [pitch](pitch-and-defend-an-idea.md)). Say what share is left for
-   media. Done when the brief shows price, media and the share.
+17. **Record a stated budget as the client's own figure.** Pricing is
+   parked (4qq, 4qy): the brief quotes no price. Done when the brief
+   shows the client's figure and no price of ours.
 18. **Order the client's questions:** scope and what is being made
    come first, then formats, then audience, then dates. Straight
    questions (4gj), one each. Done when no question asks for

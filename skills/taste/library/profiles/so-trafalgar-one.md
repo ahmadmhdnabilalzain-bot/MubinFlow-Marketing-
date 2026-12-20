@@ -3,8 +3,8 @@
 - Link:
   https://www.socreative.co.uk/portfolio/luxury-property-brochure-design-agency/
 - Kind: hardback property brochure for a single penthouse,
-  with its own mark. Studio: SO Creative (Jo Stedman), London.
-- Business and audience: a central London developer; a handful
+  with its own mark. Studio: SO Creative (Jo Stedman).
+- Business and audience: a property developer; a handful
   of very wealthy buyers and their agents.
 - Seen: 2026-12-11, studio portfolio page, desktop capture.
 
