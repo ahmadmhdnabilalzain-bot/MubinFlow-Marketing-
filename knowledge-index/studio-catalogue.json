@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"a330d787db",
+   "hash":"0934e50c7a",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -21,7 +21,11 @@
    [307,3,"Finish"],
    [331,3,"Graphics and data"],
    [350,3,"Brand"],
-   [358,3,"Recipes"]
+   [358,3,"Recipes"],
+   [389,3,"Write-on"],
+   [395,3,"Path and shape morph"],
+   [402,3,"Data race"],
+   [409,3,"Warped type"]
   ]},
   {"file":
    "brand.md",
@@ -46,6 +50,15 @@
    [134,2,"dolly-zoom (camera move)"],
    [174,2,"handheld (camera move)"],
    [225,2,"focus-pull (camera move)"]
+  ]},
+  {"file":
+   "data-race.md",
+   "hash":"ad73c38922",
+   "tags":[
+   "text","default","colour","numbers","lang","steps","whole","frames"
+  ],"sections":[
+   [1,1,"Studio catalogue: Data race"],
+   [6,2,"data-bar-race"]
   ]},
   {"file":
    "finish-2.md",
@@ -119,6 +132,15 @@
    [219,2,"flash-and-leak (join)"]
   ]},
   {"file":
+   "path-morph.md",
+   "hash":"9d5088e737",
+   "tags":[
+   "default","number","path","outline","circle","colour","safe","back"
+  ],"sections":[
+   [1,1,"Studio catalogue: Path and shape morph"],
+   [6,2,"path-morph"]
+  ]},
+  {"file":
    "picture-2.md",
    "hash":"7ea7d6519d",
    "tags":[
@@ -169,6 +191,15 @@
    [214,2,"recipe-key-word"]
   ]},
   {"file":
+   "text-warp.md",
+   "hash":"20dc247caa",
+   "tags":[
+   "default","line","wave","text","number","bulge","flag","whole"
+  ],"sections":[
+   [1,1,"Studio catalogue: Warped type"],
+   [6,2,"text-warp"]
+  ]},
+  {"file":
    "type-in-motion-2.md",
    "hash":"8d0fae2463",
    "tags":[
@@ -212,6 +243,15 @@
    [63,2,"kinetic-line"],
    [117,2,"highlight"],
    [173,2,"counter"]
+  ]},
+  {"file":
+   "write-on.md",
+   "hash":"78b600303a",
+   "tags":[
+   "default","number","text","word","required","edge","outline","writes"
+  ],"sections":[
+   [1,1,"Studio catalogue: Write-on"],
+   [6,2,"write-on"]
   ]}
  ]}
 ]}

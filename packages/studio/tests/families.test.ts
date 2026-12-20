@@ -10,12 +10,13 @@ import {
 const DIR = path.join(import.meta.dirname, '..', 'src', 'families');
 
 describe('the families', () => {
-  it('are the eight folders, each exporting its own id', () => {
+  it('are the twelve folders, each exporting its own id', () => {
     const dirs = fs.readdirSync(DIR, { withFileTypes: true })
       .filter((e) => e.isDirectory()).map((e) => e.name).sort();
     expect(FAMILIES.map((f) => f.id).sort()).toEqual(dirs);
-    expect(dirs).toEqual(['brand', 'camera', 'finish', 'graphics', 'joins',
-      'picture', 'recipes', 'type-in-motion']);
+    expect(dirs).toEqual(['brand', 'camera', 'data-race', 'finish',
+      'graphics', 'joins', 'path-morph', 'picture', 'recipes',
+      'text-warp', 'type-in-motion', 'write-on']);
   });
 
   it('own only kinds that name them as their family', () => {

@@ -42,3 +42,15 @@ Known limits, named
   update that count. Not touched here.
 - Scores are fictional; no real brand, figure or source.
 Closes: t06
+
+Re-run with the family registered (2026-12-20, fix-studio-families)
+  src/families/index.ts now lists data-race, so the registration line
+  and the "are the eight folders" note above are done. From
+  packages/studio: node make.mjs (in the lab folder; comp-en.json and
+  comp-ar.json came out byte for byte as committed), then
+  npx tsx src/cli.ts render <comp-en|comp-ar>.json <out>.mp4
+  rendered 150 frames in 21.7 s, 2383833 bytes (en)
+  rendered 150 frames in 23.0 s, 2338351 bytes (ar)
+  ffprobe of the en file: 1080x1920, 150 frames.
+  tests/rendered.test.ts cases "bar race en" and "bar race ar" ran and
+  passed in the full studio suite. Spend: USD 0.00. Look not judged.
