@@ -12,6 +12,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+// HANDOVER.md plus its archive (4up moved older sections out).
+const readHand = () => read('HANDOVER.md') + '\n'
+  + read('docs/history/handover-archive.md');
 const tracked = (dir) => execFileSync('git', ['ls-files', '-z', dir],
   { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }).split('\0')
   .filter((f) => f && fs.existsSync(path.join(ROOT, f)));
@@ -140,7 +143,7 @@ test('4fe: a cause file or a key correction in a pack is caught', () => {
 
 test('4fe: HANDOVER keeps "never copy" and "stated as generic topics"',
   () => {
-    const t = read('HANDOVER.md').replace(/\s+/g, ' ');
+    const t = readHand().replace(/\s+/g, ' ');
     assert.match(t, /Never copy anything from it/);
     assert.match(t, /fixes are stated as generic topics/);
   });

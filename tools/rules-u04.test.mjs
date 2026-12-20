@@ -7,6 +7,9 @@ import { execFileSync } from 'node:child_process';
 
 const ROOT = new URL('../', import.meta.url);
 const read = (f) => fs.readFileSync(new URL(f, ROOT), 'utf8');
+// HANDOVER.md plus its archive (4up moved older sections out).
+const readHand = () => read('HANDOVER.md') + '\n'
+  + read('docs/history/handover-archive.md');
 const tracked = () => execFileSync('git', ['ls-files', '-z'],
   { cwd: ROOT, maxBuffer: 1 << 26 }).toString().split('\0')
   .filter(Boolean);
@@ -195,12 +198,12 @@ export function phaseProblems(md, handover) {
 
 test('4bd: every phase has a proof on the example client', () => {
   assert.deepEqual(phaseProblems(read('docs/plan/phases.md'),
-    read('HANDOVER.md')), []);
+    readHand()), []);
 });
 
 test('4bd, 4bj, 4bk: the phase check fails when the plan is cut', () => {
   const md = read('docs/plan/phases.md');
-  const hand = read('HANDOVER.md');
+  const hand = readHand();
   const has = (m, h, needle) => assert.ok(phaseProblems(m, h)
     .some((p) => p.includes(needle)), needle);
   has(md.replace(/^## Phase 3\b/m, '## Part 3'), hand,
@@ -234,6 +237,6 @@ test('4bk: every phase lists what waits on a key, and builds on', () => {
     assert.match(body, /\*\*Needs from the owner\.\*\*/, n);
   }
   const bad = phaseProblems(read('docs/plan/phases.md').replace(
-    /\*\*Needs from the owner\.\*\*/g, '**Wants.**'), read('HANDOVER.md'));
+    /\*\*Needs from the owner\.\*\*/g, '**Wants.**'), readHand());
   assert.equal(bad.filter((p) => p.endsWith('no Needs')).length, 6);
 });

@@ -10,13 +10,16 @@ import { execFileSync } from 'node:child_process';
 import { runtimeProblems } from './lib/claude-only.mjs';
 
 const read = (f) => fs.readFileSync(f, 'utf8');
+// HANDOVER.md plus its archive (4up moved older sections out).
+const readHand = () => read('HANDOVER.md') + '\n'
+  + read('docs/history/handover-archive.md');
 const flat = (t) => t.replace(/\*/g, '').replace(/\s+/g, ' ');
 const missing = (text, pats) => pats.filter((p) => !p.test(flat(text)));
 const runtime = () => JSON.parse(read('org/runtime.json'));
 
 // 4fn, 4sq: Opus writes exams, up to 30 sessions, no fast mode, workers on
-// Sonnet 5.5 (CLAUDE.md lead step 3 and the handover section F).
-const WORKERS = [/up to 30 \(4fn, 4sq\)/, /No sub-session runs Opus/,
+// Sonnet 5.5; 4up: up to 6 (CLAUDE.md lead step 3 and the handover section F).
+const WORKERS = [/up to 6 \(4up\)/, /No sub-session runs Opus/,
   /Never the fast mode/, /Sonnet 5\.5/];
 const HANDOVER_WORKERS = [
   /Sonnet workers \(never Opus, never fast mode, up to 20\)/,
@@ -24,15 +27,15 @@ const HANDOVER_WORKERS = [
 
 test('4fn: CLAUDE.md and HANDOVER.md hold the worker rules', () => {
   assert.deepEqual(missing(read('CLAUDE.md'), WORKERS), []);
-  assert.deepEqual(missing(read('HANDOVER.md'), HANDOVER_WORKERS), []);
+  assert.deepEqual(missing(readHand(), HANDOVER_WORKERS), []);
 });
 
 test('4fn: dropping "up to 20" or "never fast mode" is caught', () => {
   const c = read('CLAUDE.md');
-  assert.ok(missing(c.replace('up to 30 (4fn, 4sq)', 'up to 5'),
+  assert.ok(missing(c.replace('up to 6 (4up)', 'up to 5'),
     WORKERS).length);
   assert.ok(missing(c.replace('Never the fast mode.', ''), WORKERS).length);
-  const h = read('HANDOVER.md');
+  const h = readHand();
   assert.ok(missing(h.replace('never fast mode', 'fast mode ok'),
     HANDOVER_WORKERS).length);
 });
@@ -81,8 +84,8 @@ test('4fr: Opus is for the named set; every other agent is Sonnet', () => {
 
 const CONDUCT = [/Haiku for mechanical work/, /Never fast mode/];
 test('4fr: HANDOVER.md keeps "Haiku for mechanical work"', () => {
-  assert.deepEqual(missing(read('HANDOVER.md'), CONDUCT), []);
-  const bad = read('HANDOVER.md').replace('Haiku for mechanical', 'Opus for');
+  assert.deepEqual(missing(readHand(), CONDUCT), []);
+  const bad = readHand().replace('Haiku for mechanical', 'Opus for');
   assert.ok(missing(bad, CONDUCT).length);
 });
 
@@ -112,15 +115,15 @@ test('4fl: the lead step "check the toolbox" stays, with its order', () => {
   assert.deepEqual(missing(read('CLAUDE.md'), TOOLBOX), []);
   const bad = read('CLAUDE.md').replace('Check the toolbox.', 'Ask first.');
   assert.ok(missing(bad, TOOLBOX).length);
-  assert.match(read('HANDOVER.md'), /4fl/);
+  assert.match(readHand(), /4fl/);
 });
 
 // 4fo: the owner hears only when a whole step is done.
 const ONLY_DONE = [/Report to the owner only when a whole step is done/,
   /which decision, if any, is theirs \(4fo\)/];
 test('4fo: HANDOVER.md tells the lead to report only when done', () => {
-  assert.deepEqual(missing(read('HANDOVER.md'), ONLY_DONE), []);
-  const bad = read('HANDOVER.md')
+  assert.deepEqual(missing(readHand(), ONLY_DONE), []);
+  const bad = readHand()
     .replace('only when a whole step is done', 'after every step');
   assert.ok(missing(bad, ONLY_DONE).length);
   assert.match(read('CLAUDE.md'), /Report in short plain text/);
@@ -131,8 +134,8 @@ const ORDER = [
   /App features \(4fs, 4ft, 4fu\) and visuals \| only after the gate/,
   /The gate: all exams pass/];
 test('4fv: HANDOVER.md keeps the order, and the gate is closed', () => {
-  assert.deepEqual(missing(read('HANDOVER.md'), ORDER), []);
-  const bad = read('HANDOVER.md').replace('only after the gate', 'now');
+  assert.deepEqual(missing(readHand(), ORDER), []);
+  const bad = readHand().replace('only after the gate', 'now');
   assert.ok(missing(bad, ORDER).length);
   assert.equal(JSON.parse(read('org/gate.json')).paidGeneration, 'closed');
 });
@@ -155,7 +158,7 @@ test('4fk: no mark sheet or marking key is tracked in this repository', () => {
     ['skills/a/answer-key.md']);
 });
 test('4fk: HANDOVER.md records the Sonnet markers and the private repo', () => {
-  assert.match(flat(read('HANDOVER.md')), /4fk/);
+  assert.match(flat(readHand()), /4fk/);
   // The lead's text of 4fk sits in docs/ledger/readings (LEDGER 4uh).
   const readings = fs.readdirSync('docs/ledger/readings')
     .map((f) => read(`docs/ledger/readings/${f}`)).join('\n');
