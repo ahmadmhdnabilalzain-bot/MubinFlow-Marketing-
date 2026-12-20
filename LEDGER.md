@@ -3815,3 +3815,10 @@ The owner's words are in
   seat that wrote no direction reads the five against the brief and
   the rules (the director's own work is not its only judge). Proven by
   one A/B on our own site before it replaces the current step.
+- **4vv** (2026-12-20) Owner: "you can hold the work on our website
+  ... We finish all those first and then we go back to the website. It
+  will be much more efficient as a proper test, because now what you
+  test is not gonna be the actual final code." Order of work: the
+  builds, the pool declared done, the Fable audit and its upgrades,
+  all the gaps; then our own site (order mubinflow-ae-site) and the
+  4vu A/B run on the final code. The brief's sign-off waits with it.

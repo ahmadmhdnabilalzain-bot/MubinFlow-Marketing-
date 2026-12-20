@@ -1646,3 +1646,5 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4vu: "Instead of having the brief directly being designed as per just the
   knowledge, how about that the creative director actually gives the 5 concepts
   and the other agent will apply them, and then the...
+- 4vv: "you can hold the work on our website ... We finish all those first and
+  then we go back to the website.

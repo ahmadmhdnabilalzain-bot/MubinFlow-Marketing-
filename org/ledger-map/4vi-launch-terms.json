@@ -115,5 +115,14 @@
       "tools/ledger-map.test.mjs"
     ],
     "why": "director-led concepts, unit W-DIRECTOR-LED"
+  },
+  {
+    "id": "4vv",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "own site held until builds, pool, audit and gaps are done"
   }
 ]

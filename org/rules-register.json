@@ -26908,6 +26908,32 @@
    "kinds": "all"
   },
   {
+   "id": "L-4vv",
+   "source": {
+    "ledger": "4vv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"you can hold the work on our website ... We finish all ",
+    "those first and then we go back to the website. It will be ",
+    "much more efficient as a proper test, because now what you ",
+    "test is not gonna be the actual final code.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "start the own-site unit once the work before it is done"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
