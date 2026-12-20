@@ -242,7 +242,7 @@ Role files: [UAE angle](uae.md) (RTL, season), [Tools](tools.md),
 [uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
 [measurement](../measurement/SKILL.md), [video](../video-production/SKILL.md),
 [editing](../video-editing/SKILL.md), [media](../media-generation/SKILL.md),
-[higgsfield](../higgsfield/SKILL.md), [motion](../motion-design/SKILL.md),
+[motion](../motion-design/SKILL.md),
 [ffmpeg](../ffmpeg/SKILL.md), [out-of-home](../out-of-home/SKILL.md),
 [design-foundations](../design-foundations/SKILL.md),
 [website order](../industry-playbooks/website-order.md).

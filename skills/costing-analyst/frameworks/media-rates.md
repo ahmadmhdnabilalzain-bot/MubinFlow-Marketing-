@@ -17,8 +17,8 @@ quote.
 - Meta, UAE, median CPC about USD 0.71 over the same period; monthly
   0.52 to 0.98 [S16].
 - Both are modelled from advertiser accounts by a vendor [S15][S16]
-  (tier X) and swing a lot by month; a second page quoting AED 35 to
-  75 per thousand for Meta is unsourced and is not used. Never plan
+  (tier X) and swing a lot by month; a second page quoting a
+  dirham range per thousand for Meta is unsourced and is not used. Never plan
   on one of these as a quote: use the platform's own estimate for the
   client's audience, and tag any figure `[unverified]`.
 

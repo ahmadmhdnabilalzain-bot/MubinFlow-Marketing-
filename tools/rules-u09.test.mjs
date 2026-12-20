@@ -178,11 +178,14 @@ export function packageFaults(pkg, files, cost, price) {
 }
 
 const files = (p) => read(p);
-const money = (re) => Number(re.exec(read(
-  'skills/costing-analyst/frameworks/service-costs.md'))[1]
-  .replace(',', ''));
-const COST = money(/Logo package, once \| [\d,]+ \| ([\d,]+)/);
-const PRICE = money(/Logo package, once \| ([\d,]+)/);
+// The costing file shows cost only, in USD (pricing is parked, 4qq);
+// the price is the owner's row in org/prices.json, in AED.
+const USD = Number(/3 Logo package \| - \(-\) \| - \(-\) \| ([\d.]+)/
+  .exec(read('skills/costing-analyst/frameworks/service-costs.md'))[1]);
+const COST = Math.round(USD * 3.6725);
+const PRICES = JSON.parse(read('org/prices.json'));
+const PRICE = (PRICES.items ?? PRICES.prices ?? PRICES)
+  .find((p) => p.id === 'logo-identity').price;
 
 test('4ht/4hu/4hw: the real logo package passes its checks', () => {
   const pkg = JSON.parse(read(PKG));

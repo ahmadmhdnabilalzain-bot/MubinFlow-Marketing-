@@ -261,8 +261,7 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/landed-g1.test.mjs: 4dm tests",
-   "skills/higgsfield/mcp-and-console.md"
+   "tools/landed-g1.test.mjs: 4dm tests"
   ]
  },
  {

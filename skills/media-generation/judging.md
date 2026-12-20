@@ -58,7 +58,7 @@ the sheet.
 1. Delivered as asked: size, ratio, length, resolution.
 2. No text, lettering, logo, watermark or subtitle where none was
    asked (frames). Portrait video can show subtitles even when not
-   asked [S23]. Frames are sampled: a clean sample does not prove the
+   asked. Frames are sampled: a clean sample does not prove the
    frames between; say so.
 3. Product identity in the sampled frames (a hard rule: a frame in
    which the product's shape, label or colour is wrong is a failed

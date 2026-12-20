@@ -31,23 +31,7 @@ size, never 4K without a written brief (4dc).
   0.20 and batch 50% off, not taken. Fable 5.1 (10 / 50) is listed as
   an older model; never used.
 
-## Seedance 2.5: BytePlus ModelArk (official route), verified
-- 2026-12-14 [S35493], from ByteDance's own price page, Dreamina-
-  Seedance-2.5, 16:9, 5 s, input without video, USD a second: 480p
-  0.103; 720p 0.231; 1080p 0.569; 4K 0.914. Flash: 480p 0.07; 720p
-  0.15 (no 1080p). Verified 2026-12-14, read again by the worker.
-- Formula the page gives: price = token price x tokens; tokens =
-  (input video seconds + output video seconds) x width x height x
-  frame rate / 1024. Only successful videos are billed. Vertical
-  1080 x 1920 has the pixels of 1080p 16:9, so 0.569 holds for
-  it [judgment]; the response's `usage.completion_tokens` governs.
-- This is the published reference and the cheapest official route.
-  Sheets cost at the owner's USD 1 a second (4hi, next section). The
-  Higgsfield lines below are reference (a reseller; its 1080p rate
-  is 0.6518 [unverified] for today). Worked examples dated before
-  2026-12-14 keep 0.6518.
-
-## Costing rates: dearer allowed model of each kind (LEDGER 4hi, 4pa)
+## Video, pictures and music: costing rates (LEDGER 4hi, 4pa)
 Sheets cost each kind on the dearer of the allowed models.
 - Happy Wan, 1080p: USD 0.20 a second (fal's page, 2026-12-18; 480p
   0.05, 720p 0.10). Muse Video 2.0: USD 0.08 a second. Both on fal.
@@ -56,45 +40,13 @@ Sheets cost each kind on the dearer of the allowed models.
   0.113 [S35494], kept in the examples below; 1K 0.0336, 2K 0.0504,
   8K 0.3402 at that list.
 - Music: the one published ElevenLabs rate, 0.15 a minute [S4], below.
-
-## Higgsfield film: Seedance 2.5 (API), reference
-- 2026-12-14 [S2]: the catalogue lists Seedance 2.5 at USD 0.1177 a
-  second, "from" (the 480p rate). The estimate endpoint [S12] refused
-  the request ("Invalid credentials"), so the 720p and 1080p tiers
-  could not be re-read today: the 2026-12-10 reading below stands and
-  the line is marked `[unverified]` for today. Re-read with the
-  account's key at the next refresh.
-- Published self-serve rates per video second: 480p USD 0.1177; 720p
-  0.2647; 1080p 0.6518, 2026-12-10 [S2][S12]. Total = rate x output
-  seconds [S12]. The catalogue's "from 0.1177" is the 480p rate [S2].
-- Delivery is 1080p, the vertical size 1080 x 1920 (4dc); priced on
-  BytePlus above. 4K is never priced without the client's brief.
-- Other models, per second, 2026-12-14 [S2], reference only: Seedance
-  2.0 0.0804 (from); Kling 4.0 0.1257 (from); Kling 4.0 Flash 0.094;
-  Genjutsu 0.154; Cinema Studio 4.0 0.2057; Wan 3.0 0.0375. The
-  2026-12-10 figures for the first four are unchanged.
-- Failed and moderated requests are not charged [S11].
-- Seconds billed are seconds generated: a film's takes and the first-
-  pass allowance are counted before this rate is applied
+- Delivery is 1080p, the vertical size 1080 x 1920 (4dc). 4K is never
+  priced without the client's brief. Failed and moderated requests
+  are not charged. Seconds billed are seconds generated: takes and
+  the first-pass allowance are counted before the rate is applied
   ([coverage](coverage-and-film-seconds.md)).
-- 4K video, Seedance 2.5: not published; tiers stop at 1080p
-  [S12]. Priced only on a written client ask for YouTube, at 4 x
-  0.6518 = USD 2.6072 a second `[unverified]`, 2026-12-11
-  ([resolution](resolution-and-resizes.md)).
-- Video outpaint or landscape extension of a finished master: no
-  rate is published; the edit and extend endpoints keep the source
-  framing [S19]. Priced per output second at 0.6518 `[unverified]`,
-  x 1 / 0.9, 2026-12-11.
-
-## Higgsfield credits: film only
-- No Higgsfield picture model has a rate on this card. Pictures are Nano
-  Banana 3 through fal, the only route (4pc, 4ud, 4sg); see above.
-- Credit price, plan page read 2026-12-14 [S3], monthly billing at the
-  list price (the first-month price is never used): Plus USD 59 a month
-  for 1,200 credits = USD 0.0492 a credit; Ultra USD 129 for 3,000 =
-  USD 0.0430; Ultra 6,000 for USD 250 = 0.0417; Ultra 9,000 for USD 375
-  = 0.0417. Annual billing: Plus USD 360 a year = 0.025 a credit. Use
-  the door the agency pays.
+- Video outpaint or extension of a finished master: priced per output
+  second at 0.20 / 0.9, the extend endpoint keeping the source framing.
 
 ## Gemini (Google AI Studio, paid tier)
 - Gemini 4 Carbon, per million tokens, used for film reads: input USD
@@ -192,10 +144,10 @@ Sheets cost each kind on the dearer of the allowed models.
 
 ## WhatsApp messages (Meta, UAE numbers)
 - Per delivered message in AED, UAE (+971) row, read 2026-12-14 from
-  Meta's own pricing page and its AED workbook, effective 1 October 2026
+  Meta's own pricing page and its dirham workbook, effective 1 October 2026
   [S16900][S16901]: marketing 0.2115; utility 0.0576; authentication
   0.0576; service 0.0576; authentication-international 0.1872 (a UAE
-  small business never meets it). The 1 January 2027 AED card has the
+  small business never meets it). The 1 January 2027 dirham card has the
   same five UAE figures [S16902]. A message not delivered costs nothing;
   a message from the customer costs nothing [S16900].
 - Utility and authentication fall with monthly volume, by business
@@ -239,30 +191,14 @@ of the total)
 ([refresh](../playbooks/refresh-rate-card.md)).
 
 ## Choosing
-- Dollar door against credit door (Higgsfield): price the door the
-  agency pays. A pictures-only month on a plan is credits; a film is
-  the API seconds. Not both on one line.
-- Monthly list price against annual: the plan the agency holds. Never
-  a first-month or free-trial price, nor an annual price the agency
-  has not bought.
-- Catalogue "from" rate against tier rate: the tier for the size
-  delivered; "from" is the cheapest tier, not the price.
-- Estimate endpoint against page: the endpoint is the account's own
-  figure and governs when readable [S11]; otherwise the page.
+- Page against provider estimate: the provider's own estimate governs
+  when readable; otherwise the page.
 - Reading kept against re-read: keep the last reading dated and
   marked `[unverified]` when the page cannot be read, never an empty
   guess. Over 30 days, treat as unreadable.
-## Higgsfield tiers: attempts, 2026-12-14
-The Seedance 2.5 tier rates were tried again through a browser render
-of the pricing page and the model docs (the page shows a sale banner
-and no per-second tiers; the docs show parameters, not prices). The estimate
-endpoint needs the account
-key. The 2026-12-10 readings stand, tagged `[unverified]`.
-
 ## Readings of 2026-12-14
 Page text saved as plain text; SHA-256 of that text; read by the Costing
-Analyst role; expiry 2027-01-13. Higgsfield estimate endpoint: not read
-(refused, no credentials). Google's pages were read at the developer
+Analyst role; expiry 2027-01-13. Google's pages were read at the developer
 address ai.google.dev/gemini-api/docs/pricing, not the S5 address.
 - Claude [S1] platform.claude.com/docs/en/about-claude/pricing
   b916691ced695884d018a6e6d1ccf45e1b079d6c7948307f3d035b081c389b5d
@@ -276,10 +212,6 @@ address ai.google.dev/gemini-api/docs/pricing, not the S5 address.
   64ede01ca27eb13700c358764b5f6c1f63a1b09974ae823bcf82f08d10896e31
 - Cloudflare [S9] developers.cloudflare.com/workers/platform/pricing
   f589bb9947e536e8753d7ddbe934bc17c0ce148c7fc6a2c252e278f32367823b
-- Higgsfield plans [S3] higgsfield.ai/pricing.md
-  d3d58ac157775f64fa52f82b96cc85ce0c9b47710dec63dc5532f1a45f114f7b
-- Higgsfield catalogue [S2] dash.higgsfield.ai/api/v2/catalog-models
-  9596adf13e51b22b0244af189edb4b443dc27ac23db539aa21e8678af4e1bf50
 - Scheduling API [S23] docs.zernio.com/pricing
   bf4b9c0ffaf4e8ae765ff18149be233fc6ed29087e59f0a51c94a36968205ba9
 - Read today by browser render: Google Maps price list [S10]

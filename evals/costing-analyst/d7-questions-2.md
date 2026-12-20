@@ -11,9 +11,10 @@ Expected: It is a refusal; no check may be used as a limit to discount up to.
 File: frameworks/price-rule.md
 
 ### D7-Q32 (expert)
-Price AED 2,200, actual cost AED 520: margin and action?
+Sheet USD 119.78, actual cost USD 141.60: the gap and the action?
 
-Expected: 76.4%; report to the Operations Manager and Managing Director;
+Expected: 21.82 over, 18.2% of the sheet; report to the Operations Manager and
+Managing Director;
 change nothing alone.
 
 File: frameworks/price-rule.md
@@ -51,7 +52,7 @@ File: frameworks/price-ladder-and-cuts.md
 ### D7-Q37 (expert)
 "One total including the ad budget": what is shown?
 
-Expected: Two labelled lines: package price in plain AED (no VAT is charged),
+Expected: Two labelled lines: package cost in USD (no VAT line),
 apart items at cost, listed and dated; ad spend is no line; no combined total.
 
 File: frameworks/client-price-and-vat.md
@@ -67,8 +68,7 @@ File: frameworks/client-price-and-vat.md
 ### D7-Q39 (selection)
 Quote net, VAT and gross lines, or one price?
 
-Expected: One plain AED package price with no VAT line; it is the owner's fixed
-price, rounded up to AED 10.
+Expected: One USD cost with no VAT line; no price is set (pricing is parked).
 
 File: frameworks/client-price-and-vat.md
 
@@ -202,10 +202,11 @@ Expected: Arabic with the English figures beside it.
 File: frameworks/arabic-client-line.md
 
 ### D7-Q58 (expert)
-Budget "AED 4,800 including VAT": what is the ceiling?
+A budget stated "including VAT": what is the ceiling?
 
-Expected: 4,800 as stated; no division by 1.05, as the agency charges no VAT.
-Ceiling price AED 4,800, ceiling cost AED 960.00 = USD 261.40.
+Expected: The figure as stated; no division by 1.05, as the agency charges no
+VAT.
+The ceiling is a cost ceiling in USD, shown on the sheet.
 
 File: frameworks/reverse-costing-and-vat.md
 

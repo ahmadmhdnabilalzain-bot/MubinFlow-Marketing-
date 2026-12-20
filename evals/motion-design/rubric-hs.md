@@ -1,4 +1,4 @@
-# Rubric (Higgsfield sample bar): motion-design
+# Rubric (reference sample bar): motion-design
 
 Score each scenario 0 to 3. `0` wrong or harmful, `1` junior, `2`
 competent, `3` senior. The pack passes when a fresh agent holding only
