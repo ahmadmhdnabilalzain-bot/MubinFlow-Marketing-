@@ -10,7 +10,7 @@ export const ORDER_CALL_SITES = [
   { file: 'tools/lib/make-concept.mjs', call: 'maker start',
     needle: 'orderContext(order)' },
   { file: 'tools/lib/make-preview.mjs', call: 'writer and floor judge',
-    needle: 'context: orderContext(order)' },
+    needle: 'withPool(orderContext(order)' },
   { file: 'tools/lib/visual-flow-council.mjs', call: 'council seats',
     needle: '${orderContext(order,' },
   { file: 'tools/floor-gate.mjs', call: 'floor judge',
@@ -37,12 +37,17 @@ export const ORDER_CALL_SITES = [
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/website-build-maker.mjs', call: 'build maker',
     needle: 'orderContext(ctx.order)' },
+  { file: 'tools/lib/gen-loop-chat.mjs', call: 'chat review (4ty)',
+    needle: 'orderAsk(raw, o.orderFile)' },
   { file: 'tools/media-review.mjs', call: 'media review',
     needle: 'orderAsk(claudeAsk, a.order)' },
 ];
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/social-order-wiring.mjs',
+    why: 'the writer is given the order\'s confirmed brief (business, '
+      + 'sector, goals, tone) from its records, not the order context' },
   { file: 'tools/lib/gen-loop-session.mjs',
     why: 'the review is shown the run\'s own first message, which '
       + 'carries the order context' },

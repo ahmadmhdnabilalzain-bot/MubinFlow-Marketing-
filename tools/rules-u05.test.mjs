@@ -311,9 +311,12 @@ export function fieldProblems(ledgerFields, map, exists) {
   return e;
 }
 const ledgerFields = () => {
-  const t = flat(read('LEDGER.md'));
+  // The lead's text of 4cv sits in docs/ledger/readings (LEDGER 4uh).
+  const dir = 'docs/ledger/readings';
+  const t = flat(fs.readdirSync(path.join(ROOT, dir))
+    .map((f) => read(`${dir}/${f}`)).join('\n'));
   const m = /### 4cv\..*?Fields: (.*?)\. Needs more/.exec(t);
-  assert.ok(m, 'the 4cv field list was not found in LEDGER.md');
+  assert.ok(m, 'the 4cv field list was not found in the ledger readings');
   return m[1].split(', ');
 };
 test('4cv: every ledger field is tracked, covered or listed uncovered',

@@ -244,6 +244,6 @@ Shared: [taste](../taste/SKILL.md), [reference
 first](../taste/reference-first.md), [uae-market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),
 [design-foundations](../design-foundations/SKILL.md),
-[platform-specs](../platform-specs/SKILL.md).
+[platform-specs](../platform-specs/SKILL.md); [owner terms](owner-terms.md).
 - [Concept, strategy, families](library/j6/index.md): signs, types, scope;
   [words, pictures, history](library/m15/index.md): voice, imagery.

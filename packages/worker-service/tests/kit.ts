@@ -1,5 +1,6 @@
 // What the proofs share: a moving clock, a pilot over a run folder, made-up
 // clients, and a recording stand-in for the readers of platform figures.
+import "../../../tools/lib/gen-loop-open-testkit.mjs";
 import { marketingGulfDate, type MarketingClock }
   from "@payroll/marketing/marketing";
 import { openPilot, type Pilot, type PilotOptions }

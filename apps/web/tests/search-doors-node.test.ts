@@ -9,7 +9,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import {
   actOnSearch, outboxOf, searchIdOf, searchViewOf,
-} from "../src/server/search-doors";
+} from "../src/server/search-doors-node";
 
 const approvals = JSON.parse(readFileSync(new URL(
   "../../../org/approvals.json", import.meta.url), "utf8"));

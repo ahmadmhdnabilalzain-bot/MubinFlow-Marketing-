@@ -1,33 +1,653 @@
 {
  "version": 2,
+ "owners": {
+  "account-manager": [
+   "account-manager"
+  ],
+  "compliance": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "document-shapes": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "ecommerce": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "industry-playbooks": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "judge-standards": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "web-developer"
+  ],
+  "measurement": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "out-of-home": [
+   "account-manager",
+   "colourist",
+   "copywriter",
+   "creative-director",
+   "film-editor",
+   "graphic-designer",
+   "marketing-strategist",
+   "project-manager",
+   "quality-reviewer"
+  ],
+  "platform-specs": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "taste": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "colourist",
+   "compositor",
+   "copywriter",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "web-developer"
+  ],
+  "uae-market": [
+   "account-manager",
+   "arabic-editor",
+   "business-kit-designer",
+   "client-onboarding",
+   "colourist",
+   "community-manager",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "crm-email-specialist",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "logo-designer",
+   "managing-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "operations-manager",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "social-media-manager",
+   "sound-designer",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "website-guide": [
+   "account-manager",
+   "arabic-editor",
+   "client-onboarding",
+   "copywriter",
+   "creative-director",
+   "cro-specialist",
+   "generation-specialist",
+   "graphic-designer",
+   "gulf-reader",
+   "marketing-strategist",
+   "operations-manager",
+   "project-manager",
+   "quality-reviewer",
+   "seo-specialist",
+   "web-developer"
+  ],
+  "zernio": [
+   "account-manager",
+   "community-manager",
+   "costing-analyst",
+   "social-media-manager"
+  ],
+  "arabic-editor": [
+   "arabic-editor"
+  ],
+  "business-kit-designer": [
+   "business-kit-designer",
+   "creative-director",
+   "quality-reviewer"
+  ],
+  "design-foundations": [
+   "business-kit-designer",
+   "colourist",
+   "compositor",
+   "copywriter",
+   "creative-director",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "logo-designer",
+   "social-media-manager",
+   "sound-designer",
+   "web-developer"
+  ],
+  "media-generation": [
+   "business-kit-designer",
+   "colourist",
+   "compositor",
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "quality-reviewer",
+   "social-media-manager",
+   "sound-designer"
+  ],
+  "studio-catalogue": [
+   "business-kit-designer",
+   "colourist",
+   "compositor",
+   "compositor",
+   "copywriter",
+   "creative-director",
+   "creative-director",
+   "cro-specialist",
+   "film-editor",
+   "film-editor",
+   "film-producer",
+   "film-producer",
+   "generation-specialist",
+   "generation-specialist",
+   "graphic-designer",
+   "graphic-designer",
+   "logo-designer",
+   "social-media-manager",
+   "social-media-manager",
+   "sound-designer",
+   "web-developer"
+  ],
+  "client-onboarding": [
+   "client-onboarding"
+  ],
+  "ai-search": [
+   "client-onboarding",
+   "copywriter",
+   "cro-specialist",
+   "marketing-analyst",
+   "marketing-strategist",
+   "ppc-specialist",
+   "seo-specialist",
+   "trend-analyst",
+   "web-developer"
+  ],
+  "google-data": [
+   "client-onboarding",
+   "marketing-analyst",
+   "seo-specialist",
+   "trend-analyst"
+  ],
+  "colourist": [
+   "colourist",
+   "creative-director",
+   "quality-reviewer"
+  ],
+  "blender": [
+   "colourist",
+   "compositor",
+   "costing-analyst",
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "sound-designer",
+   "web-developer"
+  ],
+  "ffmpeg": [
+   "colourist",
+   "compositor",
+   "creative-director",
+   "film-editor",
+   "generation-specialist",
+   "graphic-designer",
+   "quality-reviewer",
+   "social-media-manager",
+   "sound-designer"
+  ],
+  "video-editing": [
+   "colourist",
+   "compositor",
+   "copywriter",
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "graphic-designer",
+   "quality-reviewer",
+   "social-media-manager",
+   "sound-designer"
+  ],
+  "video-production": [
+   "colourist",
+   "compositor",
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "marketing-strategist",
+   "quality-reviewer",
+   "social-media-manager",
+   "sound-designer"
+  ],
+  "community-manager": [
+   "community-manager"
+  ],
+  "scrapecreators": [
+   "community-manager",
+   "costing-analyst",
+   "marketing-analyst",
+   "trend-analyst"
+  ],
+  "social-listening": [
+   "community-manager",
+   "gulf-reader",
+   "marketing-analyst",
+   "marketing-strategist",
+   "social-media-manager",
+   "trend-analyst"
+  ],
+  "compositor": [
+   "compositor",
+   "creative-director",
+   "quality-reviewer"
+  ],
+  "motion-design": [
+   "compositor",
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "social-media-manager"
+  ],
+  "copywriter": [
+   "copywriter",
+   "creative-director",
+   "quality-reviewer"
+  ],
+  "elevenlabs": [
+   "copywriter",
+   "costing-analyst",
+   "creative-director",
+   "film-editor",
+   "generation-specialist",
+   "operations-manager",
+   "quality-reviewer",
+   "sound-designer"
+  ],
+  "costing-analyst": [
+   "costing-analyst"
+  ],
+  "gemini": [
+   "costing-analyst",
+   "creative-director",
+   "film-editor",
+   "generation-specialist",
+   "quality-reviewer"
+  ],
+  "higgsfield": [
+   "costing-analyst",
+   "creative-director",
+   "graphic-designer",
+   "quality-reviewer"
+  ],
+  "uae-media-buying": [
+   "costing-analyst",
+   "creative-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "performance-lead",
+   "ppc-specialist"
+  ],
+  "creative-director": [
+   "creative-director"
+  ],
+  "film-editor": [
+   "creative-director",
+   "film-editor",
+   "quality-reviewer"
+  ],
+  "film-producer": [
+   "creative-director",
+   "film-producer",
+   "quality-reviewer"
+  ],
+  "generation-specialist": [
+   "creative-director",
+   "generation-specialist",
+   "quality-reviewer"
+  ],
+  "graphic-designer": [
+   "creative-director",
+   "graphic-designer",
+   "quality-reviewer"
+  ],
+  "logo-designer": [
+   "creative-director",
+   "logo-designer",
+   "quality-reviewer"
+  ],
+  "sound-designer": [
+   "creative-director",
+   "quality-reviewer",
+   "sound-designer"
+  ],
+  "web-developer": [
+   "creative-director",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "web-library": [
+   "creative-director",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "crm-email-specialist": [
+   "crm-email-specialist"
+  ],
+  "app-marketing": [
+   "crm-email-specialist",
+   "cro-specialist",
+   "marketing-analyst",
+   "marketing-strategist",
+   "performance-lead",
+   "ppc-specialist",
+   "seo-specialist"
+  ],
+  "cro-specialist": [
+   "cro-specialist"
+  ],
+  "gulf-reader": [
+   "gulf-reader"
+  ],
+  "managing-director": [
+   "managing-director"
+  ],
+  "marketing-analyst": [
+   "marketing-analyst"
+  ],
+  "marketing-strategist": [
+   "marketing-strategist"
+  ],
+  "operations-manager": [
+   "operations-manager"
+  ],
+  "performance-lead": [
+   "performance-lead"
+  ],
+  "ppc-specialist": [
+   "ppc-specialist"
+  ],
+  "project-manager": [
+   "project-manager"
+  ],
+  "quality-reviewer": [
+   "quality-reviewer"
+  ],
+  "seo-specialist": [
+   "seo-specialist"
+  ],
+  "social-media-manager": [
+   "social-media-manager"
+  ],
+  "trend-analyst": [
+   "trend-analyst"
+  ]
+ },
  "segments": {
   "website/rules": {
    "files": 27,
-   "bytes": 667053
+   "bytes": 418261
   },
   "logo-and-identity/rules": {
    "files": 26,
-   "bytes": 671138
+   "bytes": 422346
   },
   "social-content/rules": {
    "files": 25,
-   "bytes": 639678
+   "bytes": 390886
   },
   "seo-geo/rules": {
    "files": 23,
-   "bytes": 627306
+   "bytes": 378514
   },
   "social-campaigns/rules": {
    "files": 25,
-   "bytes": 640145
+   "bytes": 391353
   },
   "ugc-photo-video/rules": {
    "files": 25,
-   "bytes": 639678
+   "bytes": 390886
   },
   "website/studies": {
    "files": 2380,
-   "bytes": 12923245
+   "bytes": 12923237
   },
   "logo-and-identity/studies": {
    "files": 2097,
@@ -47,63 +667,63 @@
   },
   "seo-geo/studies": {
    "files": 635,
-   "bytes": 3605047
+   "bytes": 3605039
   },
   "website/review-bar": {
    "files": 219,
-   "bytes": 1223297
+   "bytes": 1223287
   },
   "logo-and-identity/review-bar": {
    "files": 202,
-   "bytes": 1176042
+   "bytes": 1176032
   },
   "social-content/review-bar": {
    "files": 224,
-   "bytes": 1233459
+   "bytes": 1233449
   },
   "seo-geo/review-bar": {
    "files": 205,
-   "bytes": 1194078
+   "bytes": 1194068
   },
   "social-campaigns/review-bar": {
    "files": 242,
-   "bytes": 1290213
+   "bytes": 1290203
   },
   "ugc-photo-video/review-bar": {
    "files": 207,
-   "bytes": 1190805
+   "bytes": 1190795
   },
   "website/craft": {
-   "files": 1398,
-   "bytes": 9684859
+   "files": 1402,
+   "bytes": 9691974
   },
   "logo-and-identity/craft": {
-   "files": 1001,
-   "bytes": 6513296
+   "files": 1004,
+   "bytes": 6518615
   },
   "social-content/craft": {
-   "files": 1535,
-   "bytes": 9982415
+   "files": 1538,
+   "bytes": 9987786
   },
   "seo-geo/craft": {
-   "files": 883,
-   "bytes": 6246567
+   "files": 885,
+   "bytes": 6250111
   },
   "social-campaigns/craft": {
-   "files": 1506,
-   "bytes": 9688890
+   "files": 1510,
+   "bytes": 9696084
   },
   "ugc-photo-video/craft": {
-   "files": 1365,
-   "bytes": 9046240
+   "files": 1367,
+   "bytes": 9049801
   },
   "website/order-steps": {
    "files": 23,
-   "bytes": 174427
+   "bytes": 174577
   },
   "logo-and-identity/order-steps": {
    "files": 30,
-   "bytes": 198188
+   "bytes": 198250
   },
   "social-content/order-steps": {
    "files": 31,
@@ -111,7 +731,7 @@
   },
   "seo-geo/order-steps": {
    "files": 13,
-   "bytes": 105367
+   "bytes": 105442
   },
   "social-campaigns/order-steps": {
    "files": 30,
@@ -119,7 +739,7 @@
   },
   "ugc-photo-video/order-steps": {
    "files": 28,
-   "bytes": 202093
+   "bytes": 202168
   },
   "website/taste": {
    "files": 93,
@@ -149,10 +769,10 @@
  "tree": {
   "LEDGER.md": [
    "Project Ledger",
-   "The record of the owner's decisions, standing i...",
-   "e9f290d64bf2697c",
+   "The owner's decisions and standing instructions...",
+   "1043a59d7d1e5027",
    "rules",
-   428763
+   179971
   ],
   "docs": {
    "benchmarks": {
@@ -13643,9 +14263,9 @@
     "SKILL.md": [
      "Business Kit Designer",
      "You design a company's profile and every printe...",
-     "ce06ee8b6d20f0da",
+     "155ac9e7e6c32052",
      "order-steps",
-     15431
+     15462
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -14277,6 +14897,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "build-the-data-sheet.md": [
       "Playbook: build the client data sheet",
@@ -14496,7 +15123,7 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "f26b0bec26faa92c",
+     "c3bac113d8a42723",
      "craft",
      13424
     ],
@@ -15750,9 +16377,9 @@
     "SKILL.md": [
      "Community Manager",
      "You answer the client's audience: comments, men...",
-     "224664a40e932a0e",
+     "7ba8cdf1f946f8b5",
      "craft",
-     15016
+     15047
     ],
     "checklists": {
      "community-rules-review.md": [
@@ -16454,6 +17081,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "answer-questions.md": [
       "Playbook: answer questions",
@@ -17694,9 +18328,9 @@
     "SKILL.md": [
      "Copywriter",
      "then the [copy run](playbooks/website-order-cop...",
-     "cfb034291bad8142",
+     "17ccf1aa326ebe89",
      "craft",
-     15282
+     15313
     ],
     "ambition-index.md": [
      "Ambition first: how the best write",
@@ -18505,6 +19139,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [
       "Playbook: Arabic copy and transcreation",
@@ -23395,9 +24036,9 @@
     "SKILL.md": [
      "Film Editor",
      "flicker: [final film audit](checklists/final-fi...",
-     "55ade79e42148df2",
+     "6988659ad8e4355a",
      "order-steps",
-     14293
+     14368
     ],
     "checklists": {
      "caption-check.md": [
@@ -23931,6 +24572,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "ai-assisted-post.md": [
       "Playbook: smart-assisted post, with judgment",
@@ -24786,9 +25434,9 @@
     "SKILL.md": [
      "Generation Specialist",
      "You turn a signed `production-plan` into a `gen...",
-     "7ca9de171205c90a",
+     "6a7c69611502f12d",
      "craft",
-     12894
+     12969
     ],
     "checklists": {
      "before-submit.md": [
@@ -25187,6 +25835,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "aerial-drone-and-time-lapse.md": [
       "Playbook: aerial, drone and time-lapse looks",
@@ -27707,9 +28362,9 @@
     "SKILL.md": [
      "Logo and Identity Designer",
      "You are the Logo and Identity Designer. You rep...",
-     "fd7dedd139e3c094",
+     "8cd3aa037d98ac7c",
      "order-steps",
-     13634
+     13665
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -28229,6 +28884,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "accept-and-build.md": [
       "Playbook: accept and build",
@@ -29942,7 +30604,7 @@
     "SKILL.md": [
      "Marketing Strategist",
      "You are the Strategy Agent and report to the Ac...",
-     "133c6c6809be99f2",
+     "275f9cbc6d837fcd",
      "order-steps",
      15745
     ],
@@ -33108,9 +33770,9 @@
     "SKILL.md": [
      "Performance Marketing Lead",
      "You report to the Managing Director and oversee...",
-     "b691ed25f7f15b74",
+     "bc555a80ec320612",
      "craft",
-     14578
+     14653
     ],
     "checklists": {
      "agency-vendor-contract.md": [
@@ -33630,6 +34292,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "accept-or-constrain-automation.md": [
       "Playbook: audit measurement and automation for...",
@@ -34179,9 +34848,9 @@
     "SKILL.md": [
      "PPC Specialist",
      "You build and run paid campaigns on Google, Met...",
-     "357bdf744cc99f0c",
+     "6396e175f422c954",
      "craft",
-     14902
+     14977
     ],
     "checklists": {
      "brief-edge-checks.md": [
@@ -34932,6 +35601,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "ai-max-and-search-automation.md": [
       "Playbook: AI Max and Search automation",
@@ -36550,9 +37226,9 @@
     "owner-terms.md": [
      "Owner terms for a reviewer facing a client push",
      "Verified: 2026-12-13",
-     "4dcfc53a3ec29ba1",
+     "ee951a80431c2c95",
      "review-bar",
-     2657
+     2647
     ],
     "playbooks": {
      "accept-a-picture.md": [
@@ -36929,9 +37605,9 @@
     "SKILL.md": [
      "SEO Specialist",
      "You report to the performance-lead. You grow qu...",
-     "70f34c37bc011f9b",
+     "019d1cce48844456",
      "order-steps",
-     14913
+     14988
     ],
     "checklists": {
      "change-set-review.md": [
@@ -37410,7 +38086,7 @@
       "rank-tracking-design.md": [
        "Rank tracking design",
        "Use when setting up or judging a rank report: w...",
-       "68ecb7e15364c261",
+       "b0eaa6a4f8f89893",
        "studies",
        4666
       ],
@@ -37503,9 +38179,9 @@
       "python-for-seo.md": [
        "Python for SEO work",
        "Use when a task is too big or too repetitive fo...",
-       "7129655ce53b4bf9",
+       "d05b95f832407561",
        "studies",
-       5230
+       5222
       ],
       "question-mining.md": [
        "Question mining at scale",
@@ -37537,6 +38213,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "assess-from-outside.md": [
       "Playbook: assess a new client from outside",
@@ -37590,9 +38273,9 @@
      "first-90-days.md": [
       "Playbook: first 90 days on a new client",
       "Trigger: signed client, access granted. Inputs:...",
-      "b50e07dc46fd2007",
+      "3e5725619b0e5b9d",
       "craft",
-      8913
+      8921
      ],
      "governance-and-training.md": [
       "Playbook: SEO governance, living playbooks and...",
@@ -37674,9 +38357,9 @@
      "monitoring-report.md": [
       "Playbook: monitoring and the ranking report",
       "Trigger: each order's report, light monitoring...",
-      "3c1623b17080dcbe",
+      "05763e4c567ea0e1",
       "craft",
-      5838
+      5845
      ],
      "multilingual-seo.md": [
       "Playbook: multilingual SEO (Arabic and English)",
@@ -37824,9 +38507,9 @@
     "tools.md": [
      "Tools the SEO specialist operates",
      "Verified: 2026-12-14. Quotas and plans change;...",
-     "7409a19514a1dddb",
+     "d904cbb99a925518",
      "craft",
-     12695
+     12697
     ],
     "uae.md": [
      "SEO in the UAE",
@@ -38710,9 +39393,9 @@
     "owner-terms.md": [
      "Owner terms: money, repeat orders and cancellation",
      "Verified: 2026-12-13",
-     "0529ad7e30dae03f",
+     "a5f2a435d13dd200",
      "craft",
-     4479
+     4469
     ],
     "playbooks": {
      "assess-new-client.md": [
@@ -39484,9 +40167,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "005b0ee55c46cdc4",
+     "500f697c2921b14f",
      "craft",
-     3196
+     3186
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -42959,9 +43642,9 @@
     "SKILL.md": [
      "Web Developer",
      "You design, build and maintain client websites,...",
-     "c841c3365eaa6302",
+     "916a911d4be589ca",
      "order-steps",
-     14935
+     15010
     ],
     "checklists": {
      "anti-patterns-2.md": [
@@ -45039,6 +45722,13 @@
       ]
      }
     },
+    "owner-terms.md": [
+     "Owner terms for a client push",
+     "Verified: 2026-12-20",
+     "ac914ad21a3e04fa",
+     "craft",
+     1748
+    ],
     "playbooks": {
      "assess-client-site.md": [
       "Playbook: assess a new client's website from ou...",

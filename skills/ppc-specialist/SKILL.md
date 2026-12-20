@@ -119,6 +119,7 @@ brand Search. Unsure of an account: audit; no access: assess outside.
 
 ## Router
 Client words: "they will not renew", "cancel the contract", "fee too
+- [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
 high", "discount or we leave", "give us a credit": Keeping a client.
 "also in Riyadh", "same plan for another country", "GCC", "split across
 countries": A foreign part. "created_at_utc", "the times look off",

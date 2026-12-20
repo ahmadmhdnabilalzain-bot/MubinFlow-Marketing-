@@ -1,0 +1,63 @@
+// LEDGER 4ty: a 3D model of a product runs the five steps; the picture
+// and the mesh come from the approved path, the pre-make gate asks first.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { openGate } from "./lib/pre-make.mjs";
+import { makeModel3d } from "./lib/asset-3d/photo-model.mjs";
+import { assetRecordOf } from "./lib/gen-loop.mjs";
+import { config, fakeModel } from "./lib/gen-loop-testkit.mjs";
+
+function seams(log) {
+  return {
+    call: async (model, input) => { log.push(`call:${model.split("/")[1]}`);
+      return /nano/.test(model) ? { images: [{ url: "https://x/p.png" }] }
+        : { model_glb: { url: "https://x/m.glb" } }; },
+    get: async (url) => { log.push(`get:${url.split("/").pop()}`);
+      return Buffer.from(url); },
+  };
+}
+
+test("picture, review on Opus, adjusted plan, final picture and mesh",
+  async () => {
+    const log = [];
+    const asked = [];
+    const model = fakeModel({}, asked);
+    const ask = async (c) => model({ ...c, segments: [...String(
+      c.carried).matchAll(/## segment (\S+)/g)].map((m) => ({
+        id: m[1] })) });
+    const r = await makeModel3d("a baby cot", "J-3d:1", { ...seams(log),
+      ask, config: config(false), premake: openGate() });
+    assert.equal(r.held, false);
+    assert.equal(r.record.status, "final");
+    assert.deepEqual(asked.map((c) => c.step), ["draft", "review",
+      "adjust"]);
+    assert.equal(log.filter((x) => x.startsWith("call:nano")).length, 2);
+    assert.equal(log.filter((x) => x.startsWith("call:hunyuan")).length, 2);
+    const where = { client: "c", jobNumber: "J", path: "assets/cot.glb",
+      at: "2026-12-20T10:00:00.000Z" };
+    const rec = assetRecordOf({ content: r.content, record: r.record },
+      where);
+    assert.equal(rec.model, "hunyuan-3d-v3.1");
+    assert.equal(rec.route, "fal");
+  });
+
+test("held (4ts): the draft picture is made, no model is final",
+  async () => {
+    const log = [];
+    const r = await makeModel3d("a baby cot", "J-3d:2", { ...seams(log),
+      ask: async (c) => fakeModel()({ ...c, segments: [] }),
+      config: config(true), premake: openGate() });
+    assert.equal(r.held, true);
+    assert.equal(r.content, null);
+    assert.equal(log.filter((x) => x.startsWith("call:hunyuan")).length, 1);
+  });
+
+test("the pre-make pause refuses before any render call", async () => {
+  const log = [];
+  await assert.rejects(() => makeModel3d("a baby cot", "J-3d:3", {
+    ...seams(log), ask: async (c) => fakeModel()({ ...c, segments: [] }),
+    config: config(false),
+    premake: { ...openGate(), visualMaking: { paused: true } } }),
+  /paused/);
+  assert.deepEqual(log, []);
+});

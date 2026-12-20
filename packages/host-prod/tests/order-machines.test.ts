@@ -19,6 +19,9 @@ import { pgRecords } from "../src/kv";
 import { recordSearchStep, startSearchOrder }
   from "@payroll/marketing-worker-service";
 import { CLIENT, freshDb, host } from "./kit";
+// the pre-make pause (LEDGER 4tr) holds every visual step; no variable
+// lifts it, so a test that makes with fakes opens the gate in code
+import "../../../tools/lib/gate-testkit.mjs";
 
 const OID = "00000000-0000-4000-8000-0000000000a1";
 const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pr-")),

@@ -871,15 +871,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4sb",
-  "grade": "missing",
-  "unit": "app-directions",
-  "plan": "brand-token test: app colours and wordmark match the brand",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4sc",
   "grade": "missing",
   "unit": "app-directions",
@@ -1423,24 +1414,67 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4ui",
-  "grade": "missing",
-  "unit": "W-NOCAP",
-  "plan": "no money cap stops a Claude call; expected vs actual logged",
-  "files": [
-   "tools/claude-seat.mjs",
-   "tools/lib/seat-cost.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4uj",
   "grade": "missing",
   "unit": "lead",
   "plan": "owner approves the social chat workflow; then build it",
   "files": [
    "docs/plan/social-chat-workflow.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4uk",
+  "grade": "missing",
+  "unit": "W-SOCPROD",
+  "plan": "build the 4uk social order flow once owner closes items",
+  "files": [
+   "packages/marketing/src/marketing/social-order.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ul",
+  "grade": "missing",
+  "unit": "W-SOCPROD",
+  "plan": "open briefing chat, visual profile study, story per piece",
+  "files": [
+   "packages/marketing/src/marketing/social-order.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4um",
+  "grade": "missing",
+  "unit": "W-STUDY",
+  "plan": "profile study model bake-off, access probe, scenario bank",
+  "files": [
+   "docs/verification/social-study-bakeoff.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4un",
+  "grade": "missing",
+  "unit": "lead",
+  "plan": "move scheduling out of the campaign service; ads on all platforms",
+  "files": [
+   "docs/plan/phases.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4uo",
+  "grade": "missing",
+  "unit": "lead",
+  "plan": "ads service form and replies; monthly advance billing",
+  "files": [
+   "docs/plan/phases.md"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"

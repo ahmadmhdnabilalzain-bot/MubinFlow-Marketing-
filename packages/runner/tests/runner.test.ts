@@ -25,11 +25,10 @@ describe("the prompt and tools", () => {
         expect(r.system).toContain(`\`${id}\``);
       }
       expect(r.system).not.toMatch(/CLAUDE\.md|Claude Code|HANDOVER/);
-      // The model is the one the agent's file names (LEDGER 4hg).
-      const file = readFileSync(new URL(
-        "../../../agents/client-onboarding/agent.md", import.meta.url),
-      "utf8");
-      expect(r.model).toBe(/^model: (\S+)$/m.exec(file)![1]);
+      // A maker's step runs on Sonnet (LEDGER 4ty), whatever the agent's
+      // file names; the pool segments go before the first message.
+      expect(r.model).toBe("claude-sonnet-5-5");
+      expect(r.first).toContain("## segment ");
       expect(r.first).toContain(TASK.id);
       expect(r.first).toContain("to do: Take the start step");
     });
@@ -193,13 +192,12 @@ describe("the run", () => {
       expect(r.ok && r.run).toMatchObject({ state: "failed",
         errorData: "limit: more than 10 turns" });
     });
-  it("ends past the cost limit as failed", async () => {
+  it("does not fail a run for its cost (LEDGER 4ui)", async () => {
     const { runner } = make(scripted(async () => ({
-      costMicros: 6_000_000 })));
+      reason: "finished" as const, costMicros: 6_000_000 })));
     const r = await runner.run(TASK.client, { task: TASK,
       tools: fakeHost().host });
-    expect(r.ok && r.run.state).toBe("failed");
-    expect(r.ok && r.run.errorData).toBe("limit: past the cost limit");
+    expect(r.ok && r.run.state).toBe("done");
   });
   it("aborts the session when time runs out", async () => {
     const s = scripted(async (r) => {

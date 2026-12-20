@@ -30,7 +30,8 @@ describe("m2a proof: a brief and no plan is walked to the people", () => {
     // the creative direction starts by itself, once the strategy and
     // the brand rules are signed.
     const waits = ["creative-brief"];
-    // The rig sells social and paid: no assessment is made of the rest.
+    // The rig sells social and paid: no assessment is made of the rest,
+    // and search and logo are in scope only when bought (4ri).
     const sold = (a: string) => marketingAssessmentSold(a,
       ["organic-social", "paid"] as never[]);
     expect(artifacts(await stateOf(r))).toEqual((await closureOf(r))

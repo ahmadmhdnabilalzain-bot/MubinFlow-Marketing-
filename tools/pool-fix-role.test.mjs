@@ -7,7 +7,9 @@ import test from 'node:test';
 import {
   ownerTermsBlock, TERMS_BEGIN, TERMS_END,
 } from './lib/build-role.mjs';
-import { TERMS_PACKS, termsFile, withBlock } from './gen-owner-terms.mjs';
+import {
+  ALL_PACKS, ORDER_PACKS, TERMS_PACKS, termsFile, withBlock,
+} from './gen-owner-terms.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const agents = () => fs.readdirSync(new URL('agents/', ROOT))
@@ -110,7 +112,7 @@ test('the owner-terms copies are the generated block of the source', () => {
     const text = fs.readFileSync(termsFile(id), 'utf8');
     assert.ok(text.includes(ownerTermsBlock()), `${id}: block differs`);
     assert.equal(withBlock(text), text, `${id}: not current`);
-    assert.match(text, /OWNER_TERMS in tools\/lib\/build-role\.mjs/);
+    assert.match(text, /OWNER_TERMS in build-role\.mjs/);
     assert.ok(text.indexOf(TERMS_BEGIN) < text.indexOf(TERMS_END));
   }
 });
@@ -153,4 +155,19 @@ test('the SEO artifacts are per order, not monthly (4nr)', () => {
   assert.equal(find(rp, 'ranking-report')[1], 'once');
   assert.equal(find({ a: { 'ranking-report': { cadence: 'monthly' } } },
     'ranking-report')[1], 'monthly', 'a planted monthly is read');
+});
+
+test('every order-taking pack carries the generated owner terms', () => {
+  assert.equal(ORDER_PACKS.length, 10);
+  for (const id of ALL_PACKS) {
+    const text = fs.readFileSync(termsFile(id), 'utf8');
+    assert.equal(withBlock(text), text, `${id}: block not current`);
+    assert.ok(text.includes(ownerTermsBlock()), `${id}: block differs`);
+    const skill = fs.readFileSync(new URL(`skills/${id}/SKILL.md`, ROOT),
+      'utf8');
+    assert.ok(skill.includes('(owner-terms.md)'), `${id}: not linked`);
+  }
+  const drift = fs.readFileSync(termsFile('copywriter'), 'utf8')
+    .replace('Payment in advance is final', 'Payment is flexible');
+  assert.ok(!drift.includes(ownerTermsBlock()), 'a drifted copy differs');
 });

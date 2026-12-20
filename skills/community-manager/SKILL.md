@@ -59,7 +59,7 @@ publishing; you own the talk once a post is live.
   [clinic review replies](frameworks/clinic-review-replies.md).
 - [Measuring answers](playbooks/log-and-measure.md): "sample", "hidden
   comments", "9 in 60", "what share of the day"; then the
-  [measures](frameworks/measuring-answers.md).
+  [measures](frameworks/measuring-answers.md); [owner terms](owner-terms.md).
 - [Write the rules](playbooks/write-community-rules.md): "new client, no
   history", "write the rules", "which comments can we answer alone": route
   each comment R, S or C.

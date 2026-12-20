@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { materialsText } from "./order-materials.mjs";
-import { open as openSegment, openPool, mapAt, PoolRefusal,
+import { open as openSegment, poolRecord, mapAt, PoolRefusal,
   SERVICES } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
 import { retrieve, passageBlock } from "./pool-retrieve.mjs";
@@ -132,10 +132,12 @@ export function servicesOf(raw, root = REPO) {
 /** The map of the call's services, the same for every seat (a stable
  * cache prefix): each segment's entry, and how to open one. */
 export function poolNotice(services, root = REPO) {
-  const lines = ["## The knowledge pool: a map, open what you need", "",
-    "Open the pool before you act. Rules are above, whole. Everything",
-    "else is one segment away: node tools/pool.mjs map [service],",
-    "open <service>/<segment>, read <file>, search <words>."];
+  const lines = ["## The knowledge pool: a map of what exists", "",
+    "Rules and order steps are above, whole. The segments below are what",
+    "else the pool holds for your service. The passages for this task",
+    "come after your packs. You work from what is given: if something",
+    "you need is not here, say what it is. A seat with a shell may open",
+    "a segment: node tools/pool.mjs open <service>/<segment>."];
   for (const s of services) {
     lines.push("", `### ${s}`);
     for (const g of mapAt(s, root)) {
@@ -144,12 +146,6 @@ export function poolNotice(services, root = REPO) {
     }
   }
   return lines.join("\n");
-}
-
-/** The pool record of a service's carried order steps. */
-function stepSegment(service, root) {
-  return openPool({ services: [service] }, { root, segment: "order-steps" })
-    .segments[0];
 }
 
 /** What every call of these services carries whole: the rules, then
@@ -268,8 +264,7 @@ export function assemble(role, root = REPO, opts = {}) {
   const rules = { version, services,
     modules: mods.map((x) => ({ id: x.m.id,
       sha256: x.hash.slice(0, 12) })) };
-  const pool = openPool({ services }, { root });
-  pool.segments.push(...services.map((s) => stepSegment(s, root)));
+  const pool = poolRecord(services, { root });
   // The stable part first, so a call can cache it: the rules (the same
   // for every agent, in the registry's order), then the order's brief
   // (the same for every agent on the order); the agent's own pack list

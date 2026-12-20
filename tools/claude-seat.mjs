@@ -10,14 +10,15 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 import { LEAN, spawnClaude } from "./lib/claude-spawn.mjs";
 export { LEAN };
 import fs from "node:fs";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { seatWorkProblem } from "./lib/seat-work.mjs";
 import { isWarm, markWarm } from "./lib/prefix-warmth.mjs";
-import { callCapUsd, estimateSeatUsd, seatCapUsd, seatCostProblem } from
+import { estimateSeatTokens, estimateSeatUsd } from
   "./lib/seat-cost.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
-import { gatedCommand, withUsage } from "./lib/usage.mjs";
+import { gatedCommand, jobDir, withUsage } from "./lib/usage.mjs";
 import { loopConfig } from "./lib/gen-loop-config.mjs";
 import {
   gateClientText, OwnerTermsRefusal,
@@ -69,24 +70,21 @@ function claude(alias, system, task) {
 /** The door's prefix and whether the API's cache holds it now. */
 const warmth = (k) => ({ prefix: k.prefix, warm: isWarm(k.prefix) });
 
-/** One metered call through the usage gateway; `cap` is the call's
- * own spend cap (a seat's reply the small one). */
-async function oneCall(a, { model, system, task, cap, step, base }) {
+/** One metered call through the usage gateway. No cap holds it
+ * (LEDGER 4ui): its expected and actual cost are logged, and a call
+ * over its expectation is flagged. */
+async function oneCall(a, { model, system, task, step }) {
   const alias = aliasOf(model);
   const r = await withUsage({ job: a.job, step: step ?? a.step,
     role: a.role ?? "arabic-seat", service: a.service }, () => gatedCommand({
     provider: "anthropic", model, query: task,
+    stepKind: step?.endsWith("-review") ? "review" : "make",
     // what the door packed decides it, so a run's budget is kept honest
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
-      task, 0, warmth(k)) }, async (k) => {
+      task, 0, warmth(k)),
+    expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
+      task) }, async (k) => {
     const full = withKnowledge(system, k);
-    // every call has a cap, held before it is made (4td)
-    // what the loop adds (4ty: pool segments, its form) is not counted
-    // in the seat's reply cap; the run's budget holds it
-    const over = seatCostProblem(alias, base
-      ? withKnowledge(base.system, k) : full, base?.task ?? task, cap, 0,
-    warmth(k));
-    if (over) throw new Error(`seat spend refused: ${over}`);
     const j = JSON.parse(await claude(alias, full, task));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix);
@@ -111,12 +109,12 @@ async function oneCall(a, { model, system, task, cap, step, base }) {
  * While the review is held (4ts) the draft is not final. */
 async function generated(a, system, task, d = {}) {
   const cfg = loopConfig(d.root);
-  const service = a.service ?? cfg.workServices?.[a.work];
+  // the work's own word ("support") is no service: the call names one
+  const service = a.service ?? process.env.MF_USAGE_SERVICE
+    ?? cfg.workServices?.[a.work];
   const r = await generateWith({ id: `${a.job}:${a.step}`, kind: "text",
     service, task }, (c) => oneCall(a, { ...c,
-    step: `${a.step}-${c.step}`, base: { system, task },
-    cap: c.model === cfg.models.review ? callCapUsd()
-      : seatCapUsd() }),
+    step: `${a.step}-${c.step}` }),
   { config: d.config ?? cfg });
   fs.writeFileSync(`${a.out}.loop.json`, JSON.stringify(r.record, null, 1));
   return r;
@@ -142,6 +140,22 @@ export function showDraft(a, text) {
   throw new Error(why);
 }
 
+/** The whole draft belongs to the filed run: with `--job` set, the
+ * draft (and the loop record) is also written into the job's folder,
+ * `drafts/<step>.md`, next to the usage lines that priced it. */
+export function fileDraft(a, text, record, env = process.env) {
+  if (!a.job || !env.MF_JOBS_ROOT) return null;
+  const dir = jobDir(env.MF_JOBS_ROOT, a.job);
+  if (!dir) return null;
+  const to = path.join(dir, "drafts");
+  fs.mkdirSync(to, { recursive: true });
+  const f = path.join(to, `${a.step ?? "draft"}.md`);
+  fs.writeFileSync(f, text);
+  if (record) fs.writeFileSync(`${f}.loop.json`, JSON.stringify(record,
+    null, 1));
+  return f;
+}
+
 export async function main(argv, d = {}) {
   const a = parse(argv);
   // `--work reply` names a seat's own drafting (LEDGER 4td), not
@@ -157,13 +171,14 @@ export async function main(argv, d = {}) {
   if (a.work) {
     const r = await generated(a, system, task, d);
     showDraft(a, r.held ? r.draft : r.content);
+    fileDraft(a, r.held ? r.draft : r.content, r.record);
     console.log(`wrote ${a.out}; ${r.held ? HELD_NOTE : "final"}; cost `
       + `USD ${r.costUsd.toFixed(4)}`);
     return;
   }
-  const r = await oneCall(a, { model: a.model, system, task,
-    cap: callCapUsd() });
+  const r = await oneCall(a, { model: a.model, system, task });
   fs.writeFileSync(a.out, r.text);
+  fileDraft(a, r.text);
   console.log(`wrote ${a.out}; cost USD ${r.costUsd.toFixed(4)}`);
 }
 

@@ -130,6 +130,7 @@ The client's switch sets the level (1 by default, 2 when off).
 
 ## Router
 ### Playbooks
+- [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
 - [Website order](../industry-playbooks/website-order.md): a whole-site order.
 - [Site order brief](playbooks/site-order-seo-brief.md): read for a new site.
 - [SEO tool build](playbooks/seo-tool-build.md): read first for any tool

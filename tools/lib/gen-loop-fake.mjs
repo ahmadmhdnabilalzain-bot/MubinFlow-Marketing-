@@ -10,7 +10,9 @@ const FULL = { sonnet: "claude-sonnet-5-5", opus: "claude-opus-5-5",
   haiku: "claude-haiku-5-5" };
 
 export function stepOf(system) {
-  if (/Review against the same segments/.test(system)) return "review";
+  if (/Review (against the same segments|this reply)/.test(system)) {
+    return "review";
+  }
   if (/Apply every adjustment/.test(system)) return "adjust";
   return "draft";
 }

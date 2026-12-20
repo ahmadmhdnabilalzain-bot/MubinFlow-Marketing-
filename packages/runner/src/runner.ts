@@ -10,7 +10,8 @@ import {
   marketingGuard, marketingOk, marketingParse, marketingRefuse,
   type MarketingClock, type MarketingRunner,
 } from "@payroll/marketing/marketing";
-import { Budget } from "./budget";
+import { lifecycleOf } from "../../../tools/lib/gen-loop-lifecycle.mjs";
+import { Budget, costFlag } from "./budget";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { packsInScope } from "./pack-scope";
@@ -51,6 +52,13 @@ export type RunnerConfig = {
    * (LEDGER 4on). Unset or empty, a run is refused: no fallback. */
   services?: readonly string[]
     | ((t: MarketingTask) => Promise<readonly string[]>);
+  /** The generation loop's config (a test's own); else org/gen-loop.json. */
+  loop?: unknown;
+  /** Text put before the first message of every run (the pool segments
+   * of the job, LEDGER 4ty, 4tz): not in the cached system prefix. */
+  preamble?: string;
+  /** Told the loop record of each run (LEDGER 4ty). */
+  onLoop?: (record: unknown) => void;
 };
 
 const sharedBlock = (text?: string): string => text
@@ -62,7 +70,6 @@ const EPOCH = "1970-01-01T00:00:00.000Z";
 function overLimit(e: SessionEnd, l: RunLimits, secs: number):
   string | undefined {
   if (e.turns > l.maxTurns) return `more than ${l.maxTurns} turns`;
-  if (e.costMicros > l.maxCostMicros) return "past the cost limit";
   if (secs > l.maxSeconds) return `past ${l.maxSeconds} seconds`;
   return undefined;
 }
@@ -90,7 +97,6 @@ function why(e: SessionEnd, l: RunLimits, secs: number, ok: boolean,
   const over = overLimit(e, l, secs);
   if (over) return `limit: ${over}`;
   if (e.reason === "max-turns") return `limit: ${l.maxTurns} turns`;
-  if (e.reason === "max-cost") return "limit: cost";
   if (e.reason === "aborted") return `limit: ${l.maxSeconds} seconds`;
   if (e.reason === "error") return `model session: ${e.error ?? "failed"}`;
   return ok ? undefined : "the run did not finish";
@@ -133,8 +139,22 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
           + `give the agent its packs: ${e instanceof Error ? e.message
             : "failed"}`);
       }
-      return marketingOk({ run: await one(cfg, stamp, agent, t, tools,
-        services) });
+      // the lifecycle form of the loop (LEDGER 4ty): the pool segments
+      // join the shared block, a maker runs on Sonnet, a signer on Opus,
+      // and while the owner's hold (4ua) stands no sign-off runs
+      const lc = lifecycleOf({ kind: t.step, artifact: t.artifact,
+        agent: t.agent, jobNumber: t.jobNumber ?? t.id },
+      { loop: cfg.loop }, [...services]);
+      if (lc.held) {
+        return marketingRefuse("unavailable", "review held (4ua): the "
+          + "document waits for its review, nothing is signed off");
+      }
+      agent = { ...agent, model: lc.modelFor(agent.model) };
+      const run = await one({ ...cfg, preamble: lc.block }, stamp, agent, t,
+        tools, services);
+      cfg.onLoop?.(lc.record({ ok: run.state === "done",
+        model: run.model }));
+      return marketingOk({ run });
     },
   };
   return marketingGuard(port, "unavailable");
@@ -153,8 +173,9 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const packs = new PackAccess(agent.packs, agent.body);
   const know = new Knowledge(cfg.root, agent.packs, agent.body);
   const system = buildSystemPrompt(agent) + sharedBlock(cfg.shared);
-  const first = buildFirstMessage(cfg.root, t, stepPreload(know, t,
-    artifactInfo(cfg.root, t.artifact)));
+  const first = `${cfg.preamble ? `${cfg.preamble}\n\n` : ""}${
+    buildFirstMessage(cfg.root, t, stepPreload(know, t,
+      artifactInfo(cfg.root, t.artifact)))}`;
   const only = toolNamesFor(cfg.root, agent.id, t);
   const tools = sessionTools(agent, only);
   const native = nativeTools(agent);
@@ -172,20 +193,15 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   }, cfg.limits.maxSeconds * 1000);
   const inner = makeDispatch({ agent, packs, knowledge: know, host, record,
     only, now: () => new Date().toISOString() });
-  // between turns: what the next turn would cost is checked before the
-  // model is asked again
+  // between turns: what the next turn carries is noted; no money cap
+  // stops a Claude run (LEDGER 4ui)
   const dispatch: typeof inner = async (name, input) => {
     const reply = await inner(name, input);
     budget.carry(reply.text.length);
-    if (!stop && budget.wouldPass()) { stop = budget.why(); ctl.abort(); }
     return reply;
   };
   let end: SessionEnd;
   try {
-    if (budget.wouldPass()) {
-      stop = budget.why();
-      throw new Error(stop);
-    }
     const session = sessionFor(agent.model, cfg);
     end = await withUsage({ job: t.jobNumber, step: t.artifact,
       role: t.agent, root: cfg.jobsRoot,
@@ -215,7 +231,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
           if (e.turns > cfg.limits.maxTurns) {
             stop ??= `limit: ${cfg.limits.maxTurns} turns`;
             ctl.abort();
-          } else if (e.costMicros > cfg.limits.maxCostMicros) ctl.abort();
+          }
         }
       } }));
   } catch (e) {
@@ -229,7 +245,12 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     budget.spentMicros()), usage: end.usage };
   const reason = why(end, cfg.limits, secs, end.reason === "finished", stop);
   const endedAt = await stamp();
+  const flag = costFlag(budget.expectedMicros(), end.costMicros, end.turns,
+    end.usage, end.cacheWriteTokens ?? 0);
   record({ kind: "end", at: endedAt, state: reason ? "failed" : "done",
+    ...(Number.isFinite(budget.expectedMicros())
+      ? { expectedCostMicros: budget.expectedMicros() } : {}),
+    ...(flag ? { costFlag: flag } : {}),
     reason: reason ?? "finished", turns: end.turns, usage: end.usage,
     costMicros: end.costMicros, cacheReadTokens: end.usage.cachedTokens,
     cacheWriteTokens: end.cacheWriteTokens ?? 0,
