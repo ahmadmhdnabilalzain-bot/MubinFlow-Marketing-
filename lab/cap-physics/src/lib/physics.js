@@ -102,7 +102,7 @@ export class Sim {
   }
 }
 
-// Rolling shapes (capsules, balls) creep below Rapier's sleep threshold
+// Rolling shapes (drums, coins) creep below Rapier's sleep threshold
 // for a long time, and one creeper keeps its whole island awake. Two
 // fixes: damp only when nearly still (throws stay lively), and force
 // the pile to sleep once every body has been calm for `calm` seconds.

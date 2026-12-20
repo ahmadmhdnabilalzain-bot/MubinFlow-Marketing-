@@ -1,0 +1,55 @@
+W-LOOP live scenario (LEDGER 4ty, 4kg), 2026-12-20, USD 0 spent.
+Command: node tools/gen-loop-scenario.mjs
+What runs for real: tools/claude-seat.mjs (--work reply), the usage
+gateway and the knowledge door, tools/lib/social-pictures.mjs, the five
+steps of tools/lib/gen-loop.mjs, the delivery check. What is faked: the
+model command (tools/lib/gen-loop-fake.mjs answers by step through
+useSpawn) and the picture render. Part B flips the review hold in a test
+config only; org/gen-loop.json still says held (4ts).
+Temporary folder names change on every run.
+----------------------------------------------------------------------
+PART A: the shipped hold (reviewHold.held true, 4ts)
+wrote /tmp/gen-loop-live-TFqTSZ/w-loop-text-held/o.md; review held (4ts); cost USD 0.0100
+TEXT job w-loop-text-held
+  status: review-held (review held (4ts))
+  pool: support / support/bar@9a71e66c
+  steps: pool:done draft:done review:held adjust:held final:held
+  models: draft claude-sonnet-5-5, review claude-opus-5-5
+  final hash: none
+  calls made: draft@claude-sonnet-5-5
+  out file: DRAFT v1 for: ated here. --- job --- {"message":"where is my logo zip?"}
+  delivery: refused: step review is held; step adjust is held; step final is held; status is review-held; final hash does not match the artefact
+PICTURE job w-loop-pic-held
+  calls made: draft@claude-sonnet-5-5; renders: draft
+  result: not made, "review held (4ts)"; status review-held
+
+PART B: hold flipped in a test config only (org/gen-loop.json unchanged)
+wrote /tmp/gen-loop-live-TFqTSZ/w-loop-text-open/o.md; final; cost USD 0.0300
+TEXT job w-loop-text-open
+  status: final
+  pool: support / support/bar@9a71e66c
+  steps: pool:done draft:done review:done adjust:done final:done
+  models: draft claude-sonnet-5-5, review claude-opus-5-5
+  adjustment: shorten the opening line -> applied
+  adjustment: name the brand once -> refused (the brand is already named in the brief (quality-bar))
+  final hash: 9b451e7da20e999effa38eaa3f17b09e4cce492327a367719752e8222efa21f1
+  calls made: draft@claude-sonnet-5-5 review@claude-opus-5-5 adjust@claude-sonnet-5-5
+  out file: ADJUSTED v2 (opening shortened)
+  delivery: accepted
+PICTURE job w-loop-pic-open
+  calls made: draft@claude-sonnet-5-5 review@claude-opus-5-5 adjust@claude-sonnet-5-5; renders: draft, final
+  steps: pool:done draft:done review:done adjust:done final:done
+  final: PNG(final): ADJUSTED v2 (opening shortened)
+  delivery: accepted (record whole)
+
+gateway: 8 metered calls, models claude-sonnet-5-5, claude-opus-5-5; opus calls 2
+----------------------------------------------------------------------
+Full node --test tools/*.test.mjs, same container (tsx and the package
+dependencies installed with --no-save), before and after:
+  before (48507d80): 3810 tests, 3650 pass, 159 fail, 1 skipped
+  after  (this branch): 3840 tests, 3680 pass, 159 fail, 1 skipped
+  the 159 failing names are identical before and after; 30 new tests
+  (tools/gen-loop*.test.mjs), all passing.
+Failures that stand on the base: modules missing in this container
+(@napi-rs/canvas path, logo-library catalogue) and the 147 KB door text
+over the 128 KB single-argument limit (seat-cost tests 7 and 12).

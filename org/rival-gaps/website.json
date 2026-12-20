@@ -21,7 +21,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -51,7 +55,12 @@
      "private:mubinflow-references/rival-captures/website/unicorn-studio/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.unicorn.studio/pricing",
+     "  Interactive graphics studio for the live web; works with",
+     "  Claude, Cursor, Codex via MCP; Free plan, paid from $14 a",
+     "  month billed yearly. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -81,7 +90,11 @@
      "private:mubinflow-references/rival-captures/website/lusion/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lusion.co",
+     "  3D and interactive web studio: design, motion, 3D and",
+     "  development for campaign launches and brand worlds. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -108,7 +121,10 @@
      "private:mubinflow-references/rival-captures/website/igloo/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.igloo.inc",
+     "  Page renders in a browser only; text read gave the name only",
+     "  (graphics page). UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -132,7 +148,11 @@
      "private:mubinflow-references/rival-captures/website/paper-shaders/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://shaders.paper.design",
+     "  Zero-dependency shaders for designs; npm i",
+     "  @paper-design/shaders-react. UAE service: none stated on the",
+     "  page read."
     ]
    },
    "ours": [
@@ -159,7 +179,10 @@
      "private:mubinflow-references/rival-captures/website/react-bits/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://reactbits.dev",
+     "  Free animated React components and backgrounds installed as",
+     "  source you own. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -186,7 +209,11 @@
      "private:mubinflow-references/rival-captures/website/aceternity/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://ui.aceternity.com",
+     "  119+ free animated components for React and Next.js; 17",
+     "  Next.js website templates. UAE service: none stated on the",
+     "  page read."
     ]
    },
    "ours": [
@@ -216,7 +243,11 @@
      "private:mubinflow-references/rival-captures/website/obys-agency/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://obys.agency",
+     "  Creative direction, web design and development, identity for",
+     "  fashion, architecture, photography, tech and education",
+     "  clients. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -243,7 +274,11 @@
      "private:mubinflow-references/rival-captures/website/apple-siri/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.apple.com/siri/",
+     "  Page now titled Apple Intelligence and Siri: next generation",
+     "  of Siri, private, in apps and with personal context. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -270,7 +305,10 @@
      "private:mubinflow-references/rival-captures/website/overrrides/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://overrrides.com",
+     "  Framer component and override library; Get it button shows",
+     "  $99. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -297,7 +335,12 @@
      "private:mubinflow-references/rival-captures/website/lovable/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lovable.dev/pricing",
+     "  Home page answered 403 (bot check, not bypassed); pricing",
+     "  page read: Free $0, Pro $25 a month with 100 credits,",
+     "  Business $50 a month. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -324,7 +367,12 @@
      "private:mubinflow-references/rival-captures/website/figma/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20:",
+     "  https://help.figma.com/hc/en-us/articles/45691199003799",
+     "  Figma Sites beta ends 1 Feb 2027; free migration tool to",
+     "  Figma Make; unmoved sites go offline on that date. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -354,7 +402,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -378,7 +430,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -404,7 +460,12 @@
      "private:mubinflow-references/rival-captures/website/unicorn-studio/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.unicorn.studio/pricing",
+     "  Interactive graphics studio for the live web; works with",
+     "  Claude, Cursor, Codex via MCP; Free plan, paid from $14 a",
+     "  month billed yearly. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -430,7 +491,11 @@
      "private:mubinflow-references/rival-captures/website/lusion/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lusion.co",
+     "  3D and interactive web studio: design, motion, 3D and",
+     "  development for campaign launches and brand worlds. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -456,7 +521,10 @@
      "private:mubinflow-references/rival-captures/website/igloo/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.igloo.inc",
+     "  Page renders in a browser only; text read gave the name only",
+     "  (graphics page). UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -482,7 +550,11 @@
      "private:mubinflow-references/rival-captures/website/paper-shaders/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://shaders.paper.design",
+     "  Zero-dependency shaders for designs; npm i",
+     "  @paper-design/shaders-react. UAE service: none stated on the",
+     "  page read."
     ]
    },
    "ours": [
@@ -508,7 +580,10 @@
      "private:mubinflow-references/rival-captures/website/react-bits/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://reactbits.dev",
+     "  Free animated React components and backgrounds installed as",
+     "  source you own. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -534,7 +609,11 @@
      "private:mubinflow-references/rival-captures/website/aceternity/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://ui.aceternity.com",
+     "  119+ free animated components for React and Next.js; 17",
+     "  Next.js website templates. UAE service: none stated on the",
+     "  page read."
     ]
    },
    "ours": [
@@ -560,7 +639,11 @@
      "private:mubinflow-references/rival-captures/website/obys-agency/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://obys.agency",
+     "  Creative direction, web design and development, identity for",
+     "  fashion, architecture, photography, tech and education",
+     "  clients. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -586,7 +669,11 @@
      "private:mubinflow-references/rival-captures/website/apple-siri/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.apple.com/siri/",
+     "  Page now titled Apple Intelligence and Siri: next generation",
+     "  of Siri, private, in apps and with personal context. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -612,7 +699,10 @@
      "private:mubinflow-references/rival-captures/website/overrrides/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://overrrides.com",
+     "  Framer component and override library; Get it button shows",
+     "  $99. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -638,7 +728,12 @@
      "private:mubinflow-references/rival-captures/website/lovable/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lovable.dev/pricing",
+     "  Home page answered 403 (bot check, not bypassed); pricing",
+     "  page read: Free $0, Pro $25 a month with 100 credits,",
+     "  Business $50 a month. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -667,7 +762,12 @@
      "private:mubinflow-references/rival-captures/website/figma/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20:",
+     "  https://help.figma.com/hc/en-us/articles/45691199003799",
+     "  Figma Sites beta ends 1 Feb 2027; free migration tool to",
+     "  Figma Make; unmoved sites go offline on that date. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -693,7 +793,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -722,7 +826,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -749,7 +857,12 @@
      "private:mubinflow-references/rival-captures/website/unicorn-studio/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.unicorn.studio/pricing",
+     "  Interactive graphics studio for the live web; works with",
+     "  Claude, Cursor, Codex via MCP; Free plan, paid from $14 a",
+     "  month billed yearly. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -776,7 +889,11 @@
      "private:mubinflow-references/rival-captures/website/lusion/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lusion.co",
+     "  3D and interactive web studio: design, motion, 3D and",
+     "  development for campaign launches and brand worlds. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -803,7 +920,10 @@
      "private:mubinflow-references/rival-captures/website/igloo/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.igloo.inc",
+     "  Page renders in a browser only; text read gave the name only",
+     "  (graphics page). UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -830,7 +950,11 @@
      "private:mubinflow-references/rival-captures/website/paper-shaders/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://shaders.paper.design",
+     "  Zero-dependency shaders for designs; npm i",
+     "  @paper-design/shaders-react. UAE service: none stated on the",
+     "  page read."
     ]
    },
    "ours": [
@@ -857,7 +981,10 @@
      "private:mubinflow-references/rival-captures/website/react-bits/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://reactbits.dev",
+     "  Free animated React components and backgrounds installed as",
+     "  source you own. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -884,7 +1011,11 @@
      "private:mubinflow-references/rival-captures/website/aceternity/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://ui.aceternity.com",
+     "  119+ free animated components for React and Next.js; 17",
+     "  Next.js website templates. UAE service: none stated on the",
+     "  page read."
     ]
    },
    "ours": [
@@ -911,7 +1042,11 @@
      "private:mubinflow-references/rival-captures/website/obys-agency/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://obys.agency",
+     "  Creative direction, web design and development, identity for",
+     "  fashion, architecture, photography, tech and education",
+     "  clients. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -938,7 +1073,11 @@
      "private:mubinflow-references/rival-captures/website/apple-siri/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.apple.com/siri/",
+     "  Page now titled Apple Intelligence and Siri: next generation",
+     "  of Siri, private, in apps and with personal context. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -965,7 +1104,10 @@
      "private:mubinflow-references/rival-captures/website/overrrides/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://overrrides.com",
+     "  Framer component and override library; Get it button shows",
+     "  $99. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -992,7 +1134,12 @@
      "private:mubinflow-references/rival-captures/website/lovable/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lovable.dev/pricing",
+     "  Home page answered 403 (bot check, not bypassed); pricing",
+     "  page read: Free $0, Pro $25 a month with 100 credits,",
+     "  Business $50 a month. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -1019,7 +1166,12 @@
      "private:mubinflow-references/rival-captures/website/figma/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20:",
+     "  https://help.figma.com/hc/en-us/articles/45691199003799",
+     "  Figma Sites beta ends 1 Feb 2027; free migration tool to",
+     "  Figma Make; unmoved sites go offline on that date. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1049,7 +1201,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1076,7 +1232,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1101,7 +1261,12 @@
      "private:mubinflow-references/rival-captures/website/unicorn-studio/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.unicorn.studio/pricing",
+     "  Interactive graphics studio for the live web; works with",
+     "  Claude, Cursor, Codex via MCP; Free plan, paid from $14 a",
+     "  month billed yearly. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -1126,7 +1291,11 @@
      "private:mubinflow-references/rival-captures/website/lusion/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lusion.co",
+     "  3D and interactive web studio: design, motion, 3D and",
+     "  development for campaign launches and brand worlds. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1151,7 +1320,10 @@
      "private:mubinflow-references/rival-captures/website/igloo/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.igloo.inc",
+     "  Page renders in a browser only; text read gave the name only",
+     "  (graphics page). UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1176,7 +1348,11 @@
      "private:mubinflow-references/rival-captures/website/paper-shaders/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://shaders.paper.design",
+     "  Zero-dependency shaders for designs; npm i",
+     "  @paper-design/shaders-react. UAE service: none stated on the",
+     "  page read."
     ]
    },
    "ours": [
@@ -1201,7 +1377,10 @@
      "private:mubinflow-references/rival-captures/website/react-bits/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://reactbits.dev",
+     "  Free animated React components and backgrounds installed as",
+     "  source you own. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1226,7 +1405,11 @@
      "private:mubinflow-references/rival-captures/website/aceternity/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://ui.aceternity.com",
+     "  119+ free animated components for React and Next.js; 17",
+     "  Next.js website templates. UAE service: none stated on the",
+     "  page read."
     ]
    },
    "ours": [
@@ -1251,7 +1434,11 @@
      "private:mubinflow-references/rival-captures/website/obys-agency/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://obys.agency",
+     "  Creative direction, web design and development, identity for",
+     "  fashion, architecture, photography, tech and education",
+     "  clients. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1276,7 +1463,11 @@
      "private:mubinflow-references/rival-captures/website/apple-siri/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.apple.com/siri/",
+     "  Page now titled Apple Intelligence and Siri: next generation",
+     "  of Siri, private, in apps and with personal context. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1301,7 +1492,10 @@
      "private:mubinflow-references/rival-captures/website/overrrides/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://overrrides.com",
+     "  Framer component and override library; Get it button shows",
+     "  $99. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1329,7 +1523,12 @@
      "private:mubinflow-references/rival-captures/website/lovable/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lovable.dev/pricing",
+     "  Home page answered 403 (bot check, not bypassed); pricing",
+     "  page read: Free $0, Pro $25 a month with 100 credits,",
+     "  Business $50 a month. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -1354,7 +1553,12 @@
      "private:mubinflow-references/rival-captures/website/figma/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20:",
+     "  https://help.figma.com/hc/en-us/articles/45691199003799",
+     "  Figma Sites beta ends 1 Feb 2027; free migration tool to",
+     "  Figma Make; unmoved sites go offline on that date. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1382,7 +1586,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1407,7 +1615,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1415,11 +1627,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.unicorn-studio.after-sale",
@@ -1432,7 +1646,12 @@
      "private:mubinflow-references/rival-captures/website/unicorn-studio/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.unicorn.studio/pricing",
+     "  Interactive graphics studio for the live web; works with",
+     "  Claude, Cursor, Codex via MCP; Free plan, paid from $14 a",
+     "  month billed yearly. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -1440,11 +1659,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.lusion.after-sale",
@@ -1457,7 +1678,11 @@
      "private:mubinflow-references/rival-captures/website/lusion/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lusion.co",
+     "  3D and interactive web studio: design, motion, 3D and",
+     "  development for campaign launches and brand worlds. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1465,11 +1690,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.igloo.after-sale",
@@ -1482,7 +1709,10 @@
      "private:mubinflow-references/rival-captures/website/igloo/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.igloo.inc",
+     "  Page renders in a browser only; text read gave the name only",
+     "  (graphics page). UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1490,11 +1720,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.paper-shaders.after-sale",
@@ -1507,7 +1739,11 @@
      "private:mubinflow-references/rival-captures/website/paper-shaders/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://shaders.paper.design",
+     "  Zero-dependency shaders for designs; npm i",
+     "  @paper-design/shaders-react. UAE service: none stated on the",
+     "  page read."
     ]
    },
    "ours": [
@@ -1515,11 +1751,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.react-bits.after-sale",
@@ -1532,7 +1770,10 @@
      "private:mubinflow-references/rival-captures/website/react-bits/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://reactbits.dev",
+     "  Free animated React components and backgrounds installed as",
+     "  source you own. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1540,11 +1781,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.aceternity.after-sale",
@@ -1557,7 +1800,11 @@
      "private:mubinflow-references/rival-captures/website/aceternity/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://ui.aceternity.com",
+     "  119+ free animated components for React and Next.js; 17",
+     "  Next.js website templates. UAE service: none stated on the",
+     "  page read."
     ]
    },
    "ours": [
@@ -1565,11 +1812,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.obys-agency.after-sale",
@@ -1582,7 +1831,11 @@
      "private:mubinflow-references/rival-captures/website/obys-agency/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://obys.agency",
+     "  Creative direction, web design and development, identity for",
+     "  fashion, architecture, photography, tech and education",
+     "  clients. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1590,11 +1843,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.apple-siri.after-sale",
@@ -1607,7 +1862,11 @@
      "private:mubinflow-references/rival-captures/website/apple-siri/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.apple.com/siri/",
+     "  Page now titled Apple Intelligence and Siri: next generation",
+     "  of Siri, private, in apps and with personal context. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1615,11 +1874,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.overrrides.after-sale",
@@ -1632,7 +1893,10 @@
      "private:mubinflow-references/rival-captures/website/overrrides/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://overrrides.com",
+     "  Framer component and override library; Get it button shows",
+     "  $99. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1640,11 +1904,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.lovable.after-sale",
@@ -1657,7 +1923,12 @@
      "private:mubinflow-references/rival-captures/website/lovable/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lovable.dev/pricing",
+     "  Home page answered 403 (bot check, not bypassed); pricing",
+     "  page read: Free $0, Pro $25 a month with 100 credits,",
+     "  Business $50 a month. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -1665,11 +1936,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.figma.after-sale",
@@ -1682,7 +1955,12 @@
      "private:mubinflow-references/rival-captures/website/figma/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20:",
+     "  https://help.figma.com/hc/en-us/articles/45691199003799",
+     "  Figma Sites beta ends 1 Feb 2027; free migration tool to",
+     "  Figma Make; unmoved sites go offline on that date. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1690,11 +1968,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.wix.after-sale",
@@ -1710,7 +1990,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1718,11 +2002,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form (4rm, 4rt) is missing;",
-    "no-refund terms need a public page."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.horizonx.delivery",
@@ -1738,7 +2024,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1746,11 +2036,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.unicorn-studio.delivery",
@@ -1763,7 +2056,12 @@
      "private:mubinflow-references/rival-captures/website/unicorn-studio/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.unicorn.studio/pricing",
+     "  Interactive graphics studio for the live web; works with",
+     "  Claude, Cursor, Codex via MCP; Free plan, paid from $14 a",
+     "  month billed yearly. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -1771,11 +2069,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.lusion.delivery",
@@ -1788,7 +2089,11 @@
      "private:mubinflow-references/rival-captures/website/lusion/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lusion.co",
+     "  3D and interactive web studio: design, motion, 3D and",
+     "  development for campaign launches and brand worlds. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1796,11 +2101,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.igloo.delivery",
@@ -1813,7 +2121,10 @@
      "private:mubinflow-references/rival-captures/website/igloo/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.igloo.inc",
+     "  Page renders in a browser only; text read gave the name only",
+     "  (graphics page). UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1821,11 +2132,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.paper-shaders.delivery",
@@ -1838,7 +2152,11 @@
      "private:mubinflow-references/rival-captures/website/paper-shaders/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://shaders.paper.design",
+     "  Zero-dependency shaders for designs; npm i",
+     "  @paper-design/shaders-react. UAE service: none stated on the",
+     "  page read."
     ]
    },
    "ours": [
@@ -1846,11 +2164,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.react-bits.delivery",
@@ -1863,7 +2184,10 @@
      "private:mubinflow-references/rival-captures/website/react-bits/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://reactbits.dev",
+     "  Free animated React components and backgrounds installed as",
+     "  source you own. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1871,11 +2195,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.aceternity.delivery",
@@ -1888,7 +2215,11 @@
      "private:mubinflow-references/rival-captures/website/aceternity/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://ui.aceternity.com",
+     "  119+ free animated components for React and Next.js; 17",
+     "  Next.js website templates. UAE service: none stated on the",
+     "  page read."
     ]
    },
    "ours": [
@@ -1896,11 +2227,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.obys-agency.delivery",
@@ -1913,7 +2247,11 @@
      "private:mubinflow-references/rival-captures/website/obys-agency/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://obys.agency",
+     "  Creative direction, web design and development, identity for",
+     "  fashion, architecture, photography, tech and education",
+     "  clients. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1921,11 +2259,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.apple-siri.delivery",
@@ -1938,7 +2279,11 @@
      "private:mubinflow-references/rival-captures/website/apple-siri/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.apple.com/siri/",
+     "  Page now titled Apple Intelligence and Siri: next generation",
+     "  of Siri, private, in apps and with personal context. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1946,11 +2291,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.overrrides.delivery",
@@ -1963,7 +2311,10 @@
      "private:mubinflow-references/rival-captures/website/overrrides/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://overrrides.com",
+     "  Framer component and override library; Get it button shows",
+     "  $99. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -1971,11 +2322,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.lovable.delivery",
@@ -1991,7 +2345,12 @@
      "private:mubinflow-references/rival-captures/website/lovable/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lovable.dev/pricing",
+     "  Home page answered 403 (bot check, not bypassed); pricing",
+     "  page read: Free $0, Pro $25 a month with 100 credits,",
+     "  Business $50 a month. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -1999,11 +2358,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.figma.delivery",
@@ -2016,7 +2378,12 @@
      "private:mubinflow-references/rival-captures/website/figma/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20:",
+     "  https://help.figma.com/hc/en-us/articles/45691199003799",
+     "  Figma Sites beta ends 1 Feb 2027; free migration tool to",
+     "  Figma Make; unmoved sites go offline on that date. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -2024,11 +2391,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.wix.delivery",
@@ -2041,7 +2411,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -2049,11 +2423,14 @@
     "registrar or host guides inside (4rx)."
    ],
    "gap": [
-    "Zip must carry the set-up guide for every common registrar",
-    "and host (4rx). Hosting itself is excluded (4rz, 4so)."
+    "Closed 2026-12-20: the zip carries a set-up guide for each",
+    "common registrar and host (4rx); test",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts,",
+    "live run filed."
    ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-v-run.txt"
   },
   {
    "id": "website.horizonx.price",
@@ -2069,7 +2446,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Not shown in the page text read. UAE service: none stated on",
+     "  the page read.",
+     "  price open: needs the owner's prices"
     ]
    },
    "ours": [
@@ -2094,7 +2475,10 @@
      "private:mubinflow-references/rival-captures/website/unicorn-studio/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.unicorn.studio/pricing",
+     "  Free $0; paid from $14 a month billed yearly ($168). UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -2119,7 +2503,11 @@
      "private:mubinflow-references/rival-captures/website/lusion/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lusion.co",
+     "  Studio work; not public. UAE service: none stated on the",
+     "  page read.",
+     "  price open: needs the owner's prices"
     ]
    },
    "ours": [
@@ -2144,7 +2532,10 @@
      "private:mubinflow-references/rival-captures/website/igloo/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.igloo.inc",
+     "  Not seen. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
     ]
    },
    "ours": [
@@ -2169,7 +2560,11 @@
      "private:mubinflow-references/rival-captures/website/paper-shaders/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://shaders.paper.design",
+     "  Open package; no price on the page read. UAE service: none",
+     "  stated on the page read.",
+     "  price open: needs the owner's prices"
     ]
    },
    "ours": [
@@ -2194,7 +2589,9 @@
      "private:mubinflow-references/rival-captures/website/react-bits/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://reactbits.dev",
+     "  Free. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -2219,7 +2616,10 @@
      "private:mubinflow-references/rival-captures/website/aceternity/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://ui.aceternity.com",
+     "  Components free; templates priced on their pages, not read.",
+     "  UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -2244,7 +2644,11 @@
      "private:mubinflow-references/rival-captures/website/obys-agency/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://obys.agency",
+     "  Studio work; not public. UAE service: none stated on the",
+     "  page read.",
+     "  price open: needs the owner's prices"
     ]
    },
    "ours": [
@@ -2269,7 +2673,10 @@
      "private:mubinflow-references/rival-captures/website/apple-siri/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.apple.com/siri/",
+     "  Not applicable on the page read. UAE service: none stated on",
+     "  the page read."
     ]
    },
    "ours": [
@@ -2294,7 +2701,10 @@
      "private:mubinflow-references/rival-captures/website/overrrides/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://overrrides.com",
+     "  $99 (as shown on the page). UAE service: none stated on the",
+     "  page read."
     ]
    },
    "ours": [
@@ -2319,7 +2729,10 @@
      "private:mubinflow-references/rival-captures/website/lovable/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lovable.dev/pricing",
+     "  Free $0; Pro $25 a month; Business $50 a month. UAE service:",
+     "  none stated on the page read."
     ]
    },
    "ours": [
@@ -2344,7 +2757,11 @@
      "private:mubinflow-references/rival-captures/website/figma/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20:",
+     "  https://help.figma.com/hc/en-us/articles/45691199003799",
+     "  Plans list $3 to $90 a month by seat type on the pricing",
+     "  page. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -2372,7 +2789,10 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Free plan; paid plans on the plans page, amounts not in the",
+     "  text read. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -2397,7 +2817,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "none sold: every design is made for its client (4tj).",
@@ -2425,7 +2849,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -2447,7 +2875,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "packages/image-effects (agent side).",
@@ -2469,7 +2901,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "packages/mockup-studio, tools/mockup-beat.mjs.",
@@ -2488,7 +2924,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "packages/cursor-library.",
@@ -2507,7 +2947,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "packages/scene-kit, site-runtime hero3d.",
@@ -2526,7 +2970,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "none",
@@ -2545,7 +2993,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "none (client app only)",
@@ -2572,7 +3024,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "none",
@@ -2596,13 +3052,23 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
-   "ours": "packages/marketing .../intake-licence.ts records licences.",
-   "gap": "Licence note must ship in the zip.",
+   "ours": [
+    "Every website zip carries reports/LICENCE.txt: a licence line for",
+    "every asset, and delivery is refused for an asset without one",
+    "(zip-reports.ts, zip-deliver.ts). Test: zip-reports.test.ts,",
+    "with a planted missing line."
+   ],
+   "gap": "None: the licence note ships in every zip.",
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-k-zip-reports.txt"
   },
   {
    "id": "website.unicorn-studio.cap11",
@@ -2618,7 +3084,12 @@
      "private:mubinflow-references/rival-captures/website/unicorn-studio/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.unicorn.studio/pricing",
+     "  Interactive graphics studio for the live web; works with",
+     "  Claude, Cursor, Codex via MCP; Free plan, paid from $14 a",
+     "  month billed yearly. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": "shader-library, scene-kit (code side).",
@@ -2640,7 +3111,12 @@
      "private:mubinflow-references/rival-captures/website/unicorn-studio/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.unicorn.studio/pricing",
+     "  Interactive graphics studio for the live web; works with",
+     "  Claude, Cursor, Codex via MCP; Free plan, paid from $14 a",
+     "  month billed yearly. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": "none",
@@ -2659,7 +3135,12 @@
      "private:mubinflow-references/rival-captures/website/unicorn-studio/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.unicorn.studio/pricing",
+     "  Interactive graphics studio for the live web; works with",
+     "  Claude, Cursor, Codex via MCP; Free plan, paid from $14 a",
+     "  month billed yearly. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": "intake file upload (chat), brand fonts in brand-kit.",
@@ -2678,13 +3159,22 @@
      "private:mubinflow-references/rival-captures/website/unicorn-studio/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.unicorn.studio/pricing",
+     "  Interactive graphics studio for the live web; works with",
+     "  Claude, Cursor, Codex via MCP; Free plan, paid from $14 a",
+     "  month billed yearly. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": "site delivered as files",
-   "gap": "None known.",
+   "gap": [
+    "Closed 2026-12-20: no gap; the site is delivered as files in",
+    "the zip."
+   ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "packages/marketing/src/marketing/services/zip-deliver.ts"
   },
   {
    "id": "website.lusion.cap15",
@@ -2697,7 +3187,11 @@
      "private:mubinflow-references/rival-captures/website/lusion/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lusion.co",
+     "  3D and interactive web studio: design, motion, 3D and",
+     "  development for campaign launches and brand worlds. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "tools/case-study.mjs",
@@ -2716,7 +3210,11 @@
      "private:mubinflow-references/rival-captures/website/lusion/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lusion.co",
+     "  3D and interactive web studio: design, motion, 3D and",
+     "  development for campaign launches and brand worlds. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "none",
@@ -2740,7 +3238,11 @@
      "private:mubinflow-references/rival-captures/website/lusion/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lusion.co",
+     "  3D and interactive web studio: design, motion, 3D and",
+     "  development for campaign launches and brand worlds. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "packages/motion-html, tools/walkthrough.mjs",
@@ -2759,7 +3261,11 @@
      "private:mubinflow-references/rival-captures/website/obys-agency/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://obys.agency",
+     "  Creative direction, web design and development, identity for",
+     "  fashion, architecture, photography, tech and education",
+     "  clients. UAE service: none stated on the page read."
     ]
    },
    "ours": "none",
@@ -2778,7 +3284,11 @@
      "private:mubinflow-references/rival-captures/website/obys-agency/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://obys.agency",
+     "  Creative direction, web design and development, identity for",
+     "  fashion, architecture, photography, tech and education",
+     "  clients. UAE service: none stated on the page read."
     ]
    },
    "ours": "logo service plus website service; no joint order.",
@@ -2797,13 +3307,21 @@
      "private:mubinflow-references/rival-captures/website/obys-agency/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://obys.agency",
+     "  Creative direction, web design and development, identity for",
+     "  fashion, architecture, photography, tech and education",
+     "  clients. UAE service: none stated on the page read."
     ]
    },
    "ours": "org/approvals.json creative seat.",
-   "gap": "None; ours is by seat.",
+   "gap": [
+    "Closed 2026-12-20: no gap; creative direction is held by the",
+    "creative seat."
+   ],
    "unit": "W-SHOW whole-site bar of the showcase studios",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "org/approvals.json"
   },
   {
    "id": "website.apple-siri.cap21",
@@ -2816,7 +3334,11 @@
      "private:mubinflow-references/rival-captures/website/apple-siri/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.apple.com/siri/",
+     "  Page now titled Apple Intelligence and Siri: next generation",
+     "  of Siri, private, in apps and with personal context. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "packages/scroll-kit pacing, scroll-timeline.",
@@ -2835,13 +3357,20 @@
      "private:mubinflow-references/rival-captures/website/apple-siri/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.apple.com/siri/",
+     "  Page now titled Apple Intelligence and Siri: next generation",
+     "  of Siri, private, in apps and with personal context. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "EN and AR by default (4rs); a third language is an extra.",
-   "gap": "None.",
+   "gap": [
+    "Closed 2026-12-20: no gap; EN and AR by default (4rs)."
+   ],
    "unit": "W-ARABIC Arabic read of every rival bar",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "LEDGER.md"
   },
   {
    "id": "website.lovable.cap23",
@@ -2854,13 +3383,23 @@
      "private:mubinflow-references/rival-captures/website/lovable/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lovable.dev/pricing",
+     "  Home page answered 403 (bot check, not bypassed); pricing",
+     "  page read: Free $0, Pro $25 a month with 100 credits,",
+     "  Business $50 a month. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": "none",
    "gap": "Web apps are not a launch service; lead to confirm scope.",
    "unit": "W-EDIT client editing and AI edits",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4ue",
+    "kind": "owner-exception",
+    "why": "Owner (4ue): web apps are not a launch service (4rw)."
+   }
   },
   {
    "id": "website.lovable.cap24",
@@ -2873,7 +3412,12 @@
      "private:mubinflow-references/rival-captures/website/lovable/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lovable.dev/pricing",
+     "  Home page answered 403 (bot check, not bypassed); pricing",
+     "  page read: Free $0, Pro $25 a month with 100 credits,",
+     "  Business $50 a month. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": "packages/connect-crm, connect-email, connect-wordpress ...",
@@ -2892,7 +3436,12 @@
      "private:mubinflow-references/rival-captures/website/lovable/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lovable.dev/pricing",
+     "  Home page answered 403 (bot check, not bypassed); pricing",
+     "  page read: Free $0, Pro $25 a month with 100 credits,",
+     "  Business $50 a month. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": "connect-shopify; pay-stripe is for our orders only.",
@@ -2911,7 +3460,12 @@
      "private:mubinflow-references/rival-captures/website/lovable/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lovable.dev/pricing",
+     "  Home page answered 403 (bot check, not bypassed); pricing",
+     "  page read: Free $0, Pro $25 a month with 100 credits,",
+     "  Business $50 a month. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": "never (4qt, 4rz)",
@@ -2935,13 +3489,24 @@
      "private:mubinflow-references/rival-captures/website/lovable/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lovable.dev/pricing",
+     "  Home page answered 403 (bot check, not bypassed); pricing",
+     "  page read: Free $0, Pro $25 a month with 100 credits,",
+     "  Business $50 a month. UAE service: none stated on the page",
+     "  read."
     ]
    },
-   "ours": "packages/site-check, site-audit.",
-   "gap": "Scan report in the delivery.",
+   "ours": [
+    "Every website zip carries reports/scan-report.md, made from the",
+    "finished site by site-check in a browser (site-reports.ts); a zip",
+    "without it is refused. Tests: zip-reports.test.ts,",
+    "site-reports.test.ts; live run filed."
+   ],
+   "gap": "None: the scan report ships in every zip.",
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-k-zip-reports.txt"
   },
   {
    "id": "website.lovable.cap28",
@@ -2954,7 +3519,12 @@
      "private:mubinflow-references/rival-captures/website/lovable/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://lovable.dev/pricing",
+     "  Home page answered 403 (bot check, not bypassed); pricing",
+     "  page read: Free $0, Pro $25 a month with 100 credits,",
+     "  Business $50 a month. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": "none",
@@ -2976,7 +3546,12 @@
      "private:mubinflow-references/rival-captures/website/figma/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20:",
+     "  https://help.figma.com/hc/en-us/articles/45691199003799",
+     "  Figma Sites beta ends 1 Feb 2027; free migration tool to",
+     "  Figma Make; unmoved sites go offline on that date. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "packages/site-editor.",
@@ -2995,7 +3570,12 @@
      "private:mubinflow-references/rival-captures/website/figma/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20:",
+     "  https://help.figma.com/hc/en-us/articles/45691199003799",
+     "  Figma Sites beta ends 1 Feb 2027; free migration tool to",
+     "  Figma Make; unmoved sites go offline on that date. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "tools/site-bar-check.mjs.",
@@ -3014,13 +3594,23 @@
      "private:mubinflow-references/rival-captures/website/figma/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20:",
+     "  https://help.figma.com/hc/en-us/articles/45691199003799",
+     "  Figma Sites beta ends 1 Feb 2027; free migration tool to",
+     "  Figma Make; unmoved sites go offline on that date. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "none",
    "gap": "Not needed; note the product is ending 1 Feb 2027.",
    "unit": "W-SHOW whole-site bar of the showcase studios",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4ue",
+    "kind": "owner-exception",
+    "why": "Owner (4ue): a tool for leaving a product that ends 1 Feb 2027."
+   }
   },
   {
    "id": "website.wix.cap32",
@@ -3033,7 +3623,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "chat intake plus concept councils; slower.",
@@ -3052,7 +3646,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "adjust-chat.ts (rounds only).",
@@ -3071,7 +3669,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "packages/site-editor (code side).",
@@ -3090,7 +3692,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "none sold: every design is made for its client (4tj).",
@@ -3114,7 +3720,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "connect-shopify, shop-read (read only).",
@@ -3133,7 +3743,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "none",
@@ -3152,7 +3766,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "packages/connect-crm; our own client CRM (4qt).",
@@ -3171,7 +3789,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "writing agents; no blog module.",
@@ -3190,7 +3812,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "none",
@@ -3214,13 +3840,23 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
-   "ours": "packages/site-audit, ai-visibility, schema-ld.",
-   "gap": "Delivered with every site as a report.",
+   "ours": [
+    "Every website zip carries reports/audit-ai-visibility-schema.md:",
+    "site-audit, the ai-visibility readiness score and a schema-ld",
+    "check of every JSON-LD block; a zip without it is refused.",
+    "Tests: zip-reports.test.ts, site-reports.test.ts; live run filed."
+   ],
+   "gap": "None: the report ships in every zip.",
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-k-zip-reports.txt"
   },
   {
    "id": "website.wix.cap42",
@@ -3233,7 +3869,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "other four launch services.",
@@ -3255,13 +3895,22 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "none",
    "gap": "Not in 4so; lead to recommend an owner exception.",
    "unit": "W-COMMERCE shop, booking, forms, blog on the site",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4ue",
+    "kind": "owner-exception",
+    "why": "Owner (4ue): no templates or sector packs (as 4tj)."
+   }
   },
   {
    "id": "website.wix.cap44",
@@ -3274,7 +3923,11 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "never (4qt, 4rz)",
@@ -3298,13 +3951,21 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "site delivered as files",
-   "gap": "None.",
+   "gap": [
+    "Closed 2026-12-20: no gap; the site is delivered as files in",
+    "the zip."
+   ],
    "unit": "U5 zip guides",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "packages/marketing/src/marketing/services/zip-deliver.ts"
   },
   {
    "id": "website.wix.cap46",
@@ -3317,13 +3978,22 @@
      "private:mubinflow-references/rival-captures/website/wix/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://www.wix.com/plans",
+     "  Website platform: 300M+ sites; AI site creation from a",
+     "  prompt, templates, custom domain, hosting, 24/7 care, 14-day",
+     "  money-back. UAE service: none stated on the page read."
     ]
    },
    "ours": "none",
    "gap": "Not a client service; confirm not needed.",
    "unit": "lead: price list (4ro)",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4ue",
+    "kind": "owner-exception",
+    "why": "Owner (4ue): no reseller or enterprise plans; we sell direct."
+   }
   },
   {
    "id": "website.horizonx.cap47",
@@ -3340,7 +4010,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -3370,7 +4044,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "tools/props-3d.mjs, scenes-3d.mjs, packages/scene-kit.",
@@ -3389,7 +4067,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "packages/ui-library icons.tsx, tools/texture-pack.mjs.",
@@ -3408,7 +4090,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -3440,7 +4126,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "packages/scene-kit terrain and textures; hero3d.",
@@ -3469,7 +4159,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "packages/mockup-studio, tools/mockup-beat.mjs.",
@@ -3498,7 +4192,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "packages/shader-library: 10 shaders and 18 looks.",
@@ -3526,7 +4224,11 @@
      "private:mubinflow-references/rival-captures/website/horizonx/",
      "refs branch w-w2-website-captures",
      "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20"
+     "read 2026-12-20",
+     "re-read 2026-12-20: https://horizonx.so",
+     "  Library of UI kits, templates, textures, shaders and",
+     "  mockups; tools configured in the browser and exported as",
+     "  code. UAE service: none stated on the page read."
     ]
    },
    "ours": "packages/ui-library: about 15 components; cursor-library.",

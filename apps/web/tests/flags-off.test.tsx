@@ -41,7 +41,7 @@ vi.mock("next-intl/server", async () => {
 
 vi.mock("../src/server/seat", () => ({
   requireClientPerson: async () => ({ client: "C-0042", person: "p-1",
-    role: "client-owner",
+    role: "client-owner", reader: "client" as const,
     signer: { name: "Noor Owner", role: "client-owner" } }),
 }));
 vi.mock("../src/app/client/actions", () => Object.fromEntries(
@@ -86,6 +86,15 @@ vi.mock("../src/server/data/mine-money", () => ({
       grossFils: 48_000, order: "o-1" }] }),
   offeredTiers: async () => ok({ version: 1, tiers: [tier] }),
   priced: async () => [tier],
+}));
+vi.mock("../src/server/api-call", () => ({
+  readApi: async (route: unknown) => ({ ok: true as const,
+    value: route === (await import("@payroll/marketing-client-api")).home
+      ? { firstName: "Noor", waiting: 0,
+      openQuestions: 0, setup: { done: 1, of: 4 }, targets: [] }
+      : { orders: [{ id: "o-1", tier: "standard",
+        period: { start: "2026-12-20", end: "2027-02-02" },
+        state: "paid", stage: "in-progress", job: null }] } }),
 }));
 vi.mock("../src/server/data/mine-ask", () => ({
   asksOf: async () => ok([

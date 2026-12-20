@@ -34,7 +34,8 @@ export function createStage(canvas, opts = {}) {
   const size = { w: 1, h: 1, k: 1, css: [1, 1] };
   const fit = () => {
     const r = canvas.getBoundingClientRect();
-    const s = renderSize(tier, r.width, r.height);
+    const dpr = Math.min(devicePixelRatio, 2);
+    const s = renderSize(tier, r.width, r.height, dpr);
     renderer.setPixelRatio(1);
     renderer.setSize(s.w, s.h, false);
     Object.assign(size, s, { css: [r.width, r.height] });
@@ -62,7 +63,8 @@ export function loop(stage, frame, frames = 3) {
 
 // Reduced motion / no GL: show the poster picture, skip the canvas.
 export function usePoster(stage) {
-  const show = stage.tier.name === 'poster';
+  const reducedMotion = stage.tier.reduce;
+  const show = reducedMotion || stage.tier.name === 'poster';
   document.documentElement.classList.toggle('poster', show);
   if (show) window.__ready = true;
   return show;

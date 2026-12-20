@@ -1,0 +1,169 @@
+{
+ "note": [
+  "Generation sites (LEDGER 4ty): routes (call generate) and open",
+  "(not yet routed: each names what is needed; the list may only",
+  "shrink). Files that make no generation are in gen-loop-skip.json.",
+  "A scan test fails on a file in none of the lists."
+ ],
+ "routes": [
+  {
+   "files": [
+    "tools/claude-seat.mjs"
+   ],
+   "kind": "text",
+   "why": "a seat's own drafting (--work)"
+  },
+  {
+   "files": [
+    "tools/lib/social-pictures.mjs"
+   ],
+   "kind": "picture",
+   "why": "social content pictures"
+  },
+  {
+   "files": [
+    "tools/lib/website-build-maker.mjs"
+   ],
+   "kind": "website",
+   "why": "website build page"
+  },
+  {
+   "files": [
+    "tools/profile-pictures.mjs"
+   ],
+   "kind": "picture",
+   "why": "profile pictures"
+  },
+  {
+   "files": [
+    "tools/logo-live-run.mjs"
+   ],
+   "kind": "logo",
+   "why": "logo routes (text plan)"
+  },
+  {
+   "files": [
+    "tools/lib/website-makers.mjs"
+   ],
+   "kind": "picture",
+   "why": "website picture makers"
+  }
+ ],
+ "open": [
+  {
+   "needs": "a runner step (tools, many turns): needs loopSession",
+   "files": [
+    "apps/web/scripts/w-c8-chat-run.ts"
+   ]
+  },
+  {
+   "needs": "a runner step: needs loopSession",
+   "files": [
+    "apps/web/src/server/chat-people.ts"
+   ]
+  },
+  {
+   "needs": "wires runner sessions: needs loopSession",
+   "files": [
+    "packages/host-prod/src/build.ts"
+   ]
+  },
+  {
+   "needs": "wires runner sessions: needs loopSession",
+   "files": [
+    "packages/pilot/src/host.ts"
+   ]
+  },
+  {
+   "needs": "the SDK seat under runner steps: needs loopSession",
+   "files": [
+    "packages/queue/src/metered-session.ts"
+   ]
+  },
+  {
+   "needs": "HTTP API call with retries: port its post to the loop",
+   "files": [
+    "packages/package-plan/src/live.ts"
+   ]
+  },
+  {
+   "needs": "two seats that write guidelines: needs loopSession",
+   "files": [
+    "packages/runner/src/floor-seats.ts"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "packages/image-effects/live/sources.mjs"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "tools/app-art.mjs"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "tools/card-art.mjs"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "tools/template-art.mjs"
+   ]
+  },
+  {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "tools/effects-imagery.mjs"
+   ]
+  },
+  {
+   "needs": "council runner steps: needs loopSession",
+   "files": [
+    "tools/lib/make-concept-run.mjs"
+   ]
+  },
+  {
+   "needs": "writer, image, judge rounds: lead decides review vs judge",
+   "files": [
+    "tools/lib/make-preview.mjs"
+   ]
+  },
+  {
+   "needs": "runStep: needs loopSession",
+   "files": [
+    "tools/lib/make-host.mjs"
+   ]
+  },
+  {
+   "needs": "liveAsk: route like claude-seat --work",
+   "files": [
+    "tools/lib/client-flow-commands.mjs"
+   ]
+  },
+  {
+   "needs": "render of the preview rounds (see make-preview)",
+   "files": [
+    "tools/lib/preview-image.mjs"
+   ]
+  },
+  {
+   "needs": "runner wiring: needs loopSession",
+   "files": [
+    "packages/host-prod/src/runner-wiring.ts",
+    "tools/lib/social-order-wiring.mjs"
+   ]
+  },
+  {
+   "needs": "3D from a picture: picture loop then image-to-3D render",
+   "files": [
+    "tools/lib/asset-3d/photo-model.mjs"
+   ]
+  }
+ ]
+}

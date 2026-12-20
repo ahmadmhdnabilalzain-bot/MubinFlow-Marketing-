@@ -8395,3 +8395,24 @@ The owner's words are in
   sessions". Rule: the lead runs more workers in parallel, up to the
   30 cap (4fn, 4sq), splitting work into units whose files do not
   overlap; read-only audit workers report by message only.
+- **4uc** (2026-12-20) Owner, on the pass mark: "pass mark 90". Rule:
+  one pass mark, 90 of 100, for every judged piece of every service;
+  the 80, 85 and 90 values in packs and standards collapse to 90 in
+  one source (org/cd-rubric.json). A hard ban hit fails at any score;
+  4tq (perfection, "fine or good" is returned) still governs.
+- **4ud** (2026-12-20) Owner, on models: "for pictures its nano banana
+  3 for generation through fal. for watching videos its google flash".
+  Rule: pictures are made only by Nano Banana 3 called through fal
+  (4pc, 4qi); videos are watched (described) by Gemini Flash (4or).
+  "Our Google door" in 4sg means the model, not the route; packs
+  teaching other picture models or routes are stale.
+- **4ue** (2026-12-20) Owner, on four rival rows the lead put to him
+  (Wix industry packages, Lovable web apps, Wix reseller and
+  enterprise plans, Figma's migration tool): "yea these are
+  exceptions". Rule: these four rival capabilities are owner
+  exceptions and are not built: website.wix.cap43 (no templates or
+  sector packs, as 4tj), website.lovable.cap23 (web apps are not a
+  launch service, 4rw), website.wix.cap46 (no reseller or
+  enterprise plans; we sell to UAE businesses directly) and
+  website.figma.cap31 (a tool for leaving a product that ends on
+  1 February 2027). The other Figma rows stay open as work.

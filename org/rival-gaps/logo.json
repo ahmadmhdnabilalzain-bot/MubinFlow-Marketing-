@@ -20,7 +20,10 @@
     ],
     "evidence": [
      "org/brand-rivals.json: looka.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://looka.com/",
+     "  Behind a bot check (403 / security page); not seen, nothing",
+     "  bypassed. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -50,7 +53,10 @@
     "what": "Instant: the logo appears as the page loads.",
     "evidence": [
      "org/brand-rivals.json: looka.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://looka.com/",
+     "  Behind a bot check (403 / security page); not seen, nothing",
+     "  bypassed. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -77,7 +83,10 @@
     ],
     "evidence": [
      "org/brand-rivals.json: looka.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://looka.com/",
+     "  Behind a bot check (403 / security page); not seen, nothing",
+     "  bypassed. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -102,7 +111,10 @@
     "what": "Arabic not shown on their public pages.",
     "evidence": [
      "org/brand-rivals.json: looka.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://looka.com/",
+     "  Behind a bot check (403 / security page); not seen, nothing",
+     "  bypassed. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -125,7 +137,10 @@
     "what": "Unlimited changes after purchase or on paid plans.",
     "evidence": [
      "org/brand-rivals.json: looka.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://looka.com/",
+     "  Behind a bot check (403 / security page); not seen, nothing",
+     "  bypassed. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -149,7 +164,10 @@
     "what": "Files downloaded at once from the account.",
     "evidence": [
      "org/brand-rivals.json: looka.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://looka.com/",
+     "  Behind a bot check (403 / security page); not seen, nothing",
+     "  bypassed. UAE service: none stated on the page read."
     ]
    },
    "ours": [
@@ -172,7 +190,11 @@
     "what": "logo only about $20 to $72 once; kit about $96 a year",
     "evidence": [
      "org/brand-rivals.json: looka.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://looka.com/",
+     "  Not seen: behind a bot check. UAE service: none stated on",
+     "  the page read.",
+     "  price open: needs the owner's prices"
     ]
    },
    "ours": [
@@ -197,7 +219,11 @@
     ],
     "evidence": [
      "org/brand-rivals.json: brandmark.io, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandmark.io/",
+     "  Pay once; unlimited revisions; logo files, brand guide,",
+     "  cards, social, presentations; AI logo tool. UAE service:",
+     "  none stated on the page read."
     ]
    },
    "ours": [
@@ -227,7 +253,11 @@
     "what": "Instant: the logo appears as the page loads.",
     "evidence": [
      "org/brand-rivals.json: brandmark.io, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandmark.io/",
+     "  Pay once; unlimited revisions; logo files, brand guide,",
+     "  cards, social, presentations; AI logo tool. UAE service:",
+     "  none stated on the page read."
     ]
    },
    "ours": [
@@ -254,7 +284,11 @@
     ],
     "evidence": [
      "org/brand-rivals.json: brandmark.io, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandmark.io/",
+     "  Pay once; unlimited revisions; logo files, brand guide,",
+     "  cards, social, presentations; AI logo tool. UAE service:",
+     "  none stated on the page read."
     ]
    },
    "ours": [
@@ -279,7 +313,11 @@
     "what": "Arabic not shown on their public pages.",
     "evidence": [
      "org/brand-rivals.json: brandmark.io, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandmark.io/",
+     "  Pay once; unlimited revisions; logo files, brand guide,",
+     "  cards, social, presentations; AI logo tool. UAE service:",
+     "  none stated on the page read."
     ]
    },
    "ours": [
@@ -302,7 +340,11 @@
     "what": "Unlimited changes after purchase or on paid plans.",
     "evidence": [
      "org/brand-rivals.json: brandmark.io, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandmark.io/",
+     "  Pay once; unlimited revisions; logo files, brand guide,",
+     "  cards, social, presentations; AI logo tool. UAE service:",
+     "  none stated on the page read."
     ]
    },
    "ours": [
@@ -326,7 +368,11 @@
     "what": "Files downloaded at once from the account.",
     "evidence": [
      "org/brand-rivals.json: brandmark.io, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandmark.io/",
+     "  Pay once; unlimited revisions; logo files, brand guide,",
+     "  cards, social, presentations; AI logo tool. UAE service:",
+     "  none stated on the page read."
     ]
    },
    "ours": [
@@ -349,7 +395,10 @@
     "what": "prices on the live page only",
     "evidence": [
      "org/brand-rivals.json: brandmark.io, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandmark.io/",
+     "  One price, pay once; amounts not in the page text read. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -374,7 +423,11 @@
     ],
     "evidence": [
      "org/brand-rivals.json: brandcrowd.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandcrowd.com/",
+     "  Home page: business card, social and letterhead makers;",
+     "  /pricing returned 404. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -404,7 +457,11 @@
     "what": "Instant: the logo appears as the page loads.",
     "evidence": [
      "org/brand-rivals.json: brandcrowd.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandcrowd.com/",
+     "  Home page: business card, social and letterhead makers;",
+     "  /pricing returned 404. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -431,7 +488,11 @@
     ],
     "evidence": [
      "org/brand-rivals.json: brandcrowd.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandcrowd.com/",
+     "  Home page: business card, social and letterhead makers;",
+     "  /pricing returned 404. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -456,7 +517,11 @@
     "what": "Arabic not shown on their public pages.",
     "evidence": [
      "org/brand-rivals.json: brandcrowd.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandcrowd.com/",
+     "  Home page: business card, social and letterhead makers;",
+     "  /pricing returned 404. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -479,7 +544,11 @@
     "what": "Unlimited changes after purchase or on paid plans.",
     "evidence": [
      "org/brand-rivals.json: brandcrowd.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandcrowd.com/",
+     "  Home page: business card, social and letterhead makers;",
+     "  /pricing returned 404. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -503,7 +572,11 @@
     "what": "Files downloaded at once from the account.",
     "evidence": [
      "org/brand-rivals.json: brandcrowd.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandcrowd.com/",
+     "  Home page: business card, social and letterhead makers;",
+     "  /pricing returned 404. UAE service: none stated on the page",
+     "  read."
     ]
    },
    "ours": [
@@ -526,7 +599,11 @@
     "what": "from about $4 a month billed yearly; logo package $65 once",
     "evidence": [
      "org/brand-rivals.json: brandcrowd.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://brandcrowd.com/",
+     "  No amount in the page text read; owner's prices needed. UAE",
+     "  service: none stated on the page read.",
+     "  price open: needs the owner's prices"
     ]
    },
    "ours": [
@@ -551,7 +628,11 @@
     ],
     "evidence": [
      "org/brand-rivals.json: blinq.me, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://blinq.me/",
+     "  AI contacts platform: digital cards, scan capture, CRM sync,",
+     "  email signatures; plan amounts not in text read. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -577,7 +658,11 @@
     "what": "Instant set-up by the user.",
     "evidence": [
      "org/brand-rivals.json: blinq.me, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://blinq.me/",
+     "  AI contacts platform: digital cards, scan capture, CRM sync,",
+     "  email signatures; plan amounts not in text read. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "Made with the order, in the zip within minutes of the pick.",
@@ -594,7 +679,11 @@
     "what": "An app: the client edits the card, shares by tap or QR.",
     "evidence": [
      "org/brand-rivals.json: blinq.me, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://blinq.me/",
+     "  AI contacts platform: digital cards, scan capture, CRM sync,",
+     "  email signatures; plan amounts not in text read. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -625,7 +714,11 @@
     "what": "Arabic not shown.",
     "evidence": [
      "org/brand-rivals.json: blinq.me, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://blinq.me/",
+     "  AI contacts platform: digital cards, scan capture, CRM sync,",
+     "  email signatures; plan amounts not in text read. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "Arabic card page, Arabic vcard name, right-to-left layout.",
@@ -643,7 +736,11 @@
     "what": "Edits any time in the app; team admin.",
     "evidence": [
      "org/brand-rivals.json: blinq.me, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://blinq.me/",
+     "  AI contacts platform: digital cards, scan capture, CRM sync,",
+     "  email signatures; plan amounts not in text read. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "Free corrections of the client's facts at any time (4rl).",
@@ -660,7 +757,11 @@
     "what": "Delivered inside the app; a link or QR.",
     "evidence": [
      "org/brand-rivals.json: blinq.me, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://blinq.me/",
+     "  AI contacts platform: digital cards, scan capture, CRM sync,",
+     "  email signatures; plan amounts not in text read. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "A zip with the card page, NFC record, vcard, QR and a guide.",
@@ -678,7 +779,11 @@
     "what": "Premium and Business plans; amounts not read.",
     "evidence": [
      "org/brand-rivals.json: blinq.me, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://blinq.me/",
+     "  No amount in the page text read; owner's prices needed. UAE",
+     "  service: none stated on the page read.",
+     "  price open: needs the owner's prices"
     ]
    },
    "ours": "Prices not set yet (4qq).",
@@ -699,7 +804,11 @@
     ],
     "evidence": [
      "org/brand-rivals.json: hihello.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://hihello.com/",
+     "  Free Personal plan with 2 cards; organisation plans from $5",
+     "  per user a month billed yearly; demo for 100+ people. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -725,7 +834,11 @@
     "what": "Instant set-up by the user.",
     "evidence": [
      "org/brand-rivals.json: hihello.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://hihello.com/",
+     "  Free Personal plan with 2 cards; organisation plans from $5",
+     "  per user a month billed yearly; demo for 100+ people. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "Made with the order, in the zip within minutes of the pick.",
@@ -742,7 +855,11 @@
     "what": "An app: the client edits the card, shares by tap or QR.",
     "evidence": [
      "org/brand-rivals.json: hihello.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://hihello.com/",
+     "  Free Personal plan with 2 cards; organisation plans from $5",
+     "  per user a month billed yearly; demo for 100+ people. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": [
@@ -773,7 +890,11 @@
     "what": "Arabic not shown.",
     "evidence": [
      "org/brand-rivals.json: hihello.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://hihello.com/",
+     "  Free Personal plan with 2 cards; organisation plans from $5",
+     "  per user a month billed yearly; demo for 100+ people. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "Arabic card page, Arabic vcard name, right-to-left layout.",
@@ -791,7 +912,11 @@
     "what": "Edits any time in the app; team admin.",
     "evidence": [
      "org/brand-rivals.json: hihello.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://hihello.com/",
+     "  Free Personal plan with 2 cards; organisation plans from $5",
+     "  per user a month billed yearly; demo for 100+ people. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "Free corrections of the client's facts at any time (4rl).",
@@ -808,7 +933,11 @@
     "what": "Delivered inside the app; a link or QR.",
     "evidence": [
      "org/brand-rivals.json: hihello.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://hihello.com/",
+     "  Free Personal plan with 2 cards; organisation plans from $5",
+     "  per user a month billed yearly; demo for 100+ people. UAE",
+     "  service: none stated on the page read."
     ]
    },
    "ours": "A zip with the card page, NFC record, vcard, QR and a guide.",
@@ -826,7 +955,10 @@
     "what": "$5 to $8 per user a month.",
     "evidence": [
      "org/brand-rivals.json: hihello.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://hihello.com/",
+     "  Free Personal plan; organisation from $5 per user a month",
+     "  billed yearly. UAE service: none stated on the page read."
     ]
    },
    "ours": "Prices not set yet (4qq).",
@@ -846,7 +978,10 @@
     ],
     "evidence": [
      "org/brand-rivals.json: skyne.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://skyne.com/",
+     "  Behind a bot check (403 / security page); not seen, nothing",
+     "  bypassed. UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -875,7 +1010,10 @@
     "what": "Not public; studio projects take weeks.",
     "evidence": [
      "org/brand-rivals.json: skyne.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://skyne.com/",
+     "  Behind a bot check (403 / security page); not seen, nothing",
+     "  bypassed. UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -896,7 +1034,10 @@
     "what": "A studio brief and meetings.",
     "evidence": [
      "org/brand-rivals.json: skyne.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://skyne.com/",
+     "  Behind a bot check (403 / security page); not seen, nothing",
+     "  bypassed. UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -916,7 +1057,10 @@
     "what": "Arabic not detailed on their pages.",
     "evidence": [
      "org/brand-rivals.json: skyne.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://skyne.com/",
+     "  Behind a bot check (403 / security page); not seen, nothing",
+     "  bypassed. UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -937,7 +1081,10 @@
     "what": "Not public.",
     "evidence": [
      "org/brand-rivals.json: skyne.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://skyne.com/",
+     "  Behind a bot check (403 / security page); not seen, nothing",
+     "  bypassed. UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -957,7 +1104,10 @@
     "what": "Not public; usually a brand book and files.",
     "evidence": [
      "org/brand-rivals.json: skyne.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://skyne.com/",
+     "  Behind a bot check (403 / security page); not seen, nothing",
+     "  bypassed. UAE: Dubai studio."
     ]
    },
    "ours": "A zip with every file and a bilingual guide.",
@@ -975,7 +1125,10 @@
     "what": "Not public.",
     "evidence": [
      "org/brand-rivals.json: skyne.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://skyne.com/",
+     "  Not seen: behind a bot check. UAE: Dubai studio.",
+     "  price open: needs the owner's prices"
     ]
    },
    "ours": "Prices not set yet (4qq).",
@@ -996,7 +1149,11 @@
     ],
     "evidence": [
      "org/brand-rivals.json: marrow.red, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://marrow.red/",
+     "  Dubai branding agency, trusted by 150+ brands; brand",
+     "  strategy, storytelling, packaging, content, PR and events.",
+     "  UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -1025,7 +1182,11 @@
     "what": "Not public; studio projects take weeks.",
     "evidence": [
      "org/brand-rivals.json: marrow.red, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://marrow.red/",
+     "  Dubai branding agency, trusted by 150+ brands; brand",
+     "  strategy, storytelling, packaging, content, PR and events.",
+     "  UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -1046,7 +1207,11 @@
     "what": "A studio brief and meetings.",
     "evidence": [
      "org/brand-rivals.json: marrow.red, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://marrow.red/",
+     "  Dubai branding agency, trusted by 150+ brands; brand",
+     "  strategy, storytelling, packaging, content, PR and events.",
+     "  UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -1066,7 +1231,11 @@
     "what": "Arabic not detailed on their pages.",
     "evidence": [
      "org/brand-rivals.json: marrow.red, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://marrow.red/",
+     "  Dubai branding agency, trusted by 150+ brands; brand",
+     "  strategy, storytelling, packaging, content, PR and events.",
+     "  UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -1087,7 +1256,11 @@
     "what": "Not public.",
     "evidence": [
      "org/brand-rivals.json: marrow.red, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://marrow.red/",
+     "  Dubai branding agency, trusted by 150+ brands; brand",
+     "  strategy, storytelling, packaging, content, PR and events.",
+     "  UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -1107,7 +1280,11 @@
     "what": "Not public; usually a brand book and files.",
     "evidence": [
      "org/brand-rivals.json: marrow.red, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://marrow.red/",
+     "  Dubai branding agency, trusted by 150+ brands; brand",
+     "  strategy, storytelling, packaging, content, PR and events.",
+     "  UAE: Dubai studio."
     ]
    },
    "ours": "A zip with every file and a bilingual guide.",
@@ -1125,7 +1302,11 @@
     "what": "Not public.",
     "evidence": [
      "org/brand-rivals.json: marrow.red, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://marrow.red/",
+     "  No amount in the page text read; owner's prices needed. UAE:",
+     "  Dubai studio.",
+     "  price open: needs the owner's prices"
     ]
    },
    "ours": "Prices not set yet (4qq).",
@@ -1145,7 +1326,11 @@
     ],
     "evidence": [
      "org/brand-rivals.json: vowels.ae, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://vowels.ae/",
+     "  Dubai branding agency; studio in India; four-step process:",
+     "  brand story, identity, guidelines, activation; /pricing 404.",
+     "  UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -1174,7 +1359,11 @@
     "what": "Not public; studio projects take weeks.",
     "evidence": [
      "org/brand-rivals.json: vowels.ae, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://vowels.ae/",
+     "  Dubai branding agency; studio in India; four-step process:",
+     "  brand story, identity, guidelines, activation; /pricing 404.",
+     "  UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -1195,7 +1384,11 @@
     "what": "A studio brief and meetings.",
     "evidence": [
      "org/brand-rivals.json: vowels.ae, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://vowels.ae/",
+     "  Dubai branding agency; studio in India; four-step process:",
+     "  brand story, identity, guidelines, activation; /pricing 404.",
+     "  UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -1215,7 +1408,11 @@
     "what": "Arabic not detailed on their pages.",
     "evidence": [
      "org/brand-rivals.json: vowels.ae, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://vowels.ae/",
+     "  Dubai branding agency; studio in India; four-step process:",
+     "  brand story, identity, guidelines, activation; /pricing 404.",
+     "  UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -1236,7 +1433,11 @@
     "what": "Not public.",
     "evidence": [
      "org/brand-rivals.json: vowels.ae, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://vowels.ae/",
+     "  Dubai branding agency; studio in India; four-step process:",
+     "  brand story, identity, guidelines, activation; /pricing 404.",
+     "  UAE: Dubai studio."
     ]
    },
    "ours": [
@@ -1256,7 +1457,11 @@
     "what": "Not public; usually a brand book and files.",
     "evidence": [
      "org/brand-rivals.json: vowels.ae, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://vowels.ae/",
+     "  Dubai branding agency; studio in India; four-step process:",
+     "  brand story, identity, guidelines, activation; /pricing 404.",
+     "  UAE: Dubai studio."
     ]
    },
    "ours": "A zip with every file and a bilingual guide.",
@@ -1274,7 +1479,11 @@
     "what": "Not public.",
     "evidence": [
      "org/brand-rivals.json: vowels.ae, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://vowels.ae/",
+     "  No amount in the page text read; owner's prices needed. UAE:",
+     "  Dubai studio.",
+     "  price open: needs the owner's prices"
     ]
    },
    "ours": "Prices not set yet (4qq).",
@@ -1291,7 +1500,11 @@
     "what": "branding strategy, visual identity and digital experiences",
     "evidence": [
      "org/brand-rivals.json: aimstyle.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://aimstyle.com/",
+     "  Branding agency in Dubai and Jordan; brand audit, identity,",
+     "  strategy, guidelines, management services. UAE: Dubai",
+     "  studio."
     ]
    },
    "ours": [
@@ -1320,7 +1533,11 @@
     "what": "Not public; studio projects take weeks.",
     "evidence": [
      "org/brand-rivals.json: aimstyle.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://aimstyle.com/",
+     "  Branding agency in Dubai and Jordan; brand audit, identity,",
+     "  strategy, guidelines, management services. UAE: Dubai",
+     "  studio."
     ]
    },
    "ours": [
@@ -1341,7 +1558,11 @@
     "what": "A studio brief and meetings.",
     "evidence": [
      "org/brand-rivals.json: aimstyle.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://aimstyle.com/",
+     "  Branding agency in Dubai and Jordan; brand audit, identity,",
+     "  strategy, guidelines, management services. UAE: Dubai",
+     "  studio."
     ]
    },
    "ours": [
@@ -1361,7 +1582,11 @@
     "what": "Arabic not detailed on their pages.",
     "evidence": [
      "org/brand-rivals.json: aimstyle.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://aimstyle.com/",
+     "  Branding agency in Dubai and Jordan; brand audit, identity,",
+     "  strategy, guidelines, management services. UAE: Dubai",
+     "  studio."
     ]
    },
    "ours": [
@@ -1382,7 +1607,11 @@
     "what": "Not public.",
     "evidence": [
      "org/brand-rivals.json: aimstyle.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://aimstyle.com/",
+     "  Branding agency in Dubai and Jordan; brand audit, identity,",
+     "  strategy, guidelines, management services. UAE: Dubai",
+     "  studio."
     ]
    },
    "ours": [
@@ -1402,7 +1631,11 @@
     "what": "Not public; usually a brand book and files.",
     "evidence": [
      "org/brand-rivals.json: aimstyle.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://aimstyle.com/",
+     "  Branding agency in Dubai and Jordan; brand audit, identity,",
+     "  strategy, guidelines, management services. UAE: Dubai",
+     "  studio."
     ]
    },
    "ours": "A zip with every file and a bilingual guide.",
@@ -1420,7 +1653,11 @@
     "what": "Not public.",
     "evidence": [
      "org/brand-rivals.json: aimstyle.com, public facts read",
-     "2026-12-17 (nothing bought or signed up for)"
+     "2026-12-17 (nothing bought or signed up for)",
+     "re-read 2026-12-20: https://aimstyle.com/",
+     "  No amount in the page text read; owner's prices needed. UAE:",
+     "  Dubai studio.",
+     "  price open: needs the owner's prices"
     ]
    },
    "ours": "Prices not set yet (4qq).",

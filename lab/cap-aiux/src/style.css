@@ -68,7 +68,7 @@ h1 { font: 700 clamp(2.75rem, 9.5vw, 8.5rem)/.95 var(--serif);
 .say { font: 600 clamp(1.9rem, 4.6vw, 3.9rem)/1.08 var(--serif);
   letter-spacing: -.02em; margin: 0 0 28px; max-width: 22ch;
   text-wrap: pretty; animation: in .5s var(--ease); }
-[dir='rtl'] .say { letter-spacing: 0; line-height: 1.3; }
+[dir='rtl'] .say { letter-spacing: 0; line-height: 1.6; }
 @keyframes in { from { transform: translateY(14px); opacity: 0; } }
 .say.streaming::after { content: ''; display: inline-block; width: .08em;
   height: .85em; margin-inline-start: .08em; background: var(--accent);
