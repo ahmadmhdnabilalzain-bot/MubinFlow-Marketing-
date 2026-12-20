@@ -95,3 +95,5 @@ export * as webBScreen from "./web-b/screen";
 export * as webBAudio from "./web-b/audio";
 // web-b shatter
 export * as webBShatter from "./web-b/shatter";
+// web-b explode
+export * as webBExplode from "./web-b/explode";
