@@ -93,8 +93,9 @@ export async function main() {
   let n = 0;
   const loopAsk = async (task) => {
     const r = await generateWith({ id: `${JOB}:logo-routes:${n += 1}`,
-      kind: 'logo', service: 'logo', task }, (c) => withUsage({ job: JOB,
-      step: `logo-routes-${c.step}`, role: 'logo-designer' }, async () => {
+      kind: 'logo', service: 'logo-and-identity', task }, (c) =>
+    withUsage({ job: JOB, step: `logo-routes-${c.step}`,
+      role: 'logo-designer' }, async () => {
       const { text: system } = buildSystem('logo-designer');
       return claudeAsk({ ...c, system: `${system}\n\n${c.system}` });
     }));

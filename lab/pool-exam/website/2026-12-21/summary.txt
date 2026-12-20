@@ -1,0 +1,12 @@
+mode: live; real seats: maker, reviewer, judge
+PASS web-01 web-developer 100/100
+FAIL web-02 cro-specialist 100/100 (reviewer failed it: Ambition rule (4rb, ambition-copy.md). The answer's own opening is fine, but its plan is built from guardrails and measurement steps ("I won)
+PASS web-03 cro-specialist 100/100
+PASS web-04 web-developer 100/100
+PASS web-05 cro-specialist 90/100 (not applied: guarantee)
+PASS web-06 web-developer 100/100
+HELD web-07 copywriter 75/100 (not applied: Ambition; judge held: rule breach by creative-director: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lower)
+HELD web-08 cro-specialist 85/100 (judge held: rule breach by creative-director: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lower)
+PASS web-09 cro-specialist 100/100
+PASS web-10 web-developer 100/100
+SERVICE FAIL website 10 cases, mean 95, failed web-02,web-07,web-08
