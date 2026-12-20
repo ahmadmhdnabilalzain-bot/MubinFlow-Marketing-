@@ -30,3 +30,19 @@ LIVE PROOF: NOT RUN. BLOCKED.
   made. Open: voices made by the real adapter for both speakers and
   measured with take-check, to be run where the key exists.
   Gulf dialect is by voice choice and is not claimed.
+
+FAL-PROOF UPDATE 2026-12-20 (fix-proof-paths): voice route built, live run NOT run
+  Built: packages/media-gen/src/fal-speech.ts (planFalSpeech, runFalSpeech,
+    falVoice adapter, voiceProvider). Chosen when no ElevenLabs key is named
+    and a fal key is (prepare.ts). Endpoint fal-ai/elevenlabs/tts/eleven-v3
+    (fal page read 2026-12-20; English and Arabic; USD 0.1 per 1000
+    characters, 100 millionths a character in prices-fal.ts; 5,000
+    characters is ElevenLabs' own limit for eleven_v3). Tests:
+    tests/fal-speech.test.ts (6) pass; package 539 passed, 1 skipped.
+  Live run: NOT RUN. Ready: lab/cap-map/video-a/va-char-voice/live-voice.mts
+    (both speakers, take-check, Scribe on fal). Blocked: the plan call through
+    tools/claude-seat.mjs is refused while the owner's judging hold stands
+    (4oj): "ensureReferences not run (no order named; only the owner lifts
+    the hold)". Only seat work named in org/seat-work.json passes, and no row
+    covers a voice or picture plan. Naming it as another kind of work was
+    not done. No spend made.

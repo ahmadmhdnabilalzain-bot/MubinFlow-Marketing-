@@ -37,6 +37,13 @@ export const FAL_PRICES: PriceTable = {
       source: `${P}fal-ai/hunyuan-3d/v3.1/pro/image-to-3d`,
       note: "USD 0.375 a generation; multi-view adds USD 0.15, a custom "
         + "face count USD 0.15; read 2026-12-20 (LEDGER 4tl pilot)" },
+    "fal-ai/elevenlabs/tts/eleven-v3": { micros: 100, unit: "character",
+      source: `${P}fal-ai/elevenlabs/tts/eleven-v3`,
+      note: "USD 0.1 per 1000 characters, read 2026-12-20 (speech route)" },
+    "fal-ai/elevenlabs/dubbing": { micros: 10_000, unit: "second of film",
+      source: `${P}fal-ai/elevenlabs/dubbing`,
+      note: "USD 0.6 a minute (page billing unit: minutes), counted by "
+        + "the second, read 2026-12-20" },
     "google/nano-banana-3:in": { micros: 1.764, unit: "input token",
       source: `${P}google/nano-banana-3`, note: "USD 1.764 a million" },
     "google/nano-banana-3:out-text": { micros: 8.82,

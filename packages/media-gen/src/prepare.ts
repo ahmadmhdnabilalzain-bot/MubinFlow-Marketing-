@@ -11,6 +11,7 @@ import { elevenMusic } from "./eleven-music";
 import { elevenSound } from "./eleven-sound";
 import { elevenVoice } from "./eleven-voice";
 import { falAdapter } from "./adapter-fal";
+import { falVoice, FAL_VOICE_MODEL } from "./fal-speech";
 import { chooseVideo } from "./video-routing";
 import { whyNotAllowed } from "./gen-models";
 import type {
@@ -19,7 +20,7 @@ import type {
 
 /** The adapters, in the order they are asked. */
 export const ADAPTERS: readonly MediaAdapter[] =
-  [falAdapter, elevenVoice, elevenMusic, elevenSound];
+  [falAdapter, falVoice, elevenVoice, elevenMusic, elevenSound];
 
 const refuse = (m: string) => marketingRefuse("invalid-input" as const, m);
 
@@ -74,8 +75,13 @@ export async function prepare(o: GeneratingMediaOptions, client: string,
   }
   const purpose: Purpose = s.sheet.purpose ?? "finished";
   const set = o.models?.[r0.kind as Kind]?.[purpose];
-  const r1 = set ? { ...r0, provider: set.provider, model: set.model }
+  const r1a = set ? { ...r0, provider: set.provider, model: set.model }
     : r0;
+  // no ElevenLabs key set, a fal key set: voice runs through fal
+  const viaFal = r1a.kind === "voice" && r1a.provider === "elevenlabs"
+    && !o.keys.slots.elevenlabs?.ref && !!o.keys.slots.fal?.ref;
+  const r1 = viaFal ? { ...r1a, provider: "fal" as const,
+    model: FAL_VOICE_MODEL } : r1a;
   const routed = await route(r1, s.sheet);
   if (!routed.ok) return routed;
   const r = routed.request;
