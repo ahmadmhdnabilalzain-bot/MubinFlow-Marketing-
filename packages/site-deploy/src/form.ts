@@ -21,7 +21,7 @@ const TOKENISH = /^[A-Za-z0-9_\-]{32,}$/;
 export function answerArgs(a: FormAnswer): Answer<{ facts: FormAnswer }> {
   if (!isHostType(a.hostType)) {
     return refuse("unknown-host", "that host type is not one we set up; "
-      + "the operator will arrange a package for you to upload", "operator");
+      + "we will arrange a package for you to upload", "triage");
   }
   if (a.submittedBy !== "client-owner") {
     return refuse("owner-must-submit", "a team member may prepare the "

@@ -95,14 +95,14 @@ async function watchLive(i: GoLiveInput, http: Http): Promise<string[]> {
 }
 
 /** Puts the site back; a failure of the rollback itself goes to the
- * operator with both reasons (4ea: never a dead end). */
+ * triage seat with both reasons (4ea: never a dead end). */
 async function putBack(
   a: HostAdapter, i: GoLiveInput, d: Deployed, bad: string[],
 ): Promise<never> {
   let tail = "";
   try { await a.rollback({ deployed: d, backup: i.backup }); } catch (e) {
     tail = `; the rollback itself failed (${e instanceof Error
-      ? e.message : "fault"}): the operator restores from the backup`;
+      ? e.message : "fault"}): the triage seat restores from the backup`;
   }
   throw new HostError("rolled-back", `${bad.join("; ")}${tail}`);
 }

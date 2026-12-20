@@ -6,7 +6,7 @@ import { daysBefore, localOf } from "./clock-time";
 
 export type JobRow = {
   id: string; what: string;
-  every: "day" | "week" | "quarter" | "after-post" | "tick";
+  every: "day" | "week" | "quarter" | "after-post" | "tick" | "order";
   /** Hour of the client's own day from which the job is due. */
   hour: number;
   /** After a post: hours after it went out. */
@@ -25,6 +25,8 @@ export const JOBS: readonly JobRow[] = [
     what: "Start the weekly trend watch (Mondays)" },
   { id: "rival-study", every: "quarter", hour: 5,
     what: "Refresh the study of the rivals, each quarter" },
+  { id: "website-order", every: "order", hour: 0,
+    what: "Take each website order to its next automatic step" },
   { id: "actions-due", every: "tick", hour: 0,
     what: "Run what the action worker has due" },
 ];
@@ -37,7 +39,7 @@ export function dueSlot(row: JobRow, now: string, zone: string):
   string | null {
   const l = localOf(now, zone);
   if (row.every === "tick") return now;
-  if (row.every === "after-post") return null;
+  if (row.every === "after-post" || row.every === "order") return null;
   if (row.every === "day") return l.hour >= row.hour ? l.date : null;
   if (row.every === "week") {
     return l.weekday === 1 && l.hour < row.hour ? null

@@ -75,7 +75,7 @@ async function shownAt(records: ServiceRecords, id: string, now: string):
   return times[times.length - 1]!;
 }
 
-async function ownerOf(ports: ServicePorts, client: string) {
+export async function ownerOf(ports: ServicePorts, client: string) {
   const sw = await ports.store.get(client, "switch", client);
   return sw.ok ? sw.record.changedBy.userId : undefined;
 }

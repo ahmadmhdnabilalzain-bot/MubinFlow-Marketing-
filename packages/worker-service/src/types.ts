@@ -68,4 +68,34 @@ export interface JobPorts {
   startTrendWatch(client: string, week: string): Promise<JobResult>;
   /** Refreshes the study of the rivals for a quarter. */
   refreshRivals(client: string, quarter: string): Promise<JobResult>;
+  /** One more try of a job that gave up, by another route; null when
+   * the job has none. Absent: no job has one. */
+  alternativeRoute?(client: string, job: string, slot: string):
+  Promise<JobResult | null>;
+  /** The website orders of a client; absent: none are run. */
+  websiteOrders?: WebsiteOrderPorts;
+}
+
+/** Where a website order stands, as the order's own records say. */
+export type OrderState = {
+  /** The step the order is at (the flow's own name for it). */
+  step: string;
+  /** Steps still to come before the next one the client must take, in
+   * order (the lifecycle's order); absent: the step alone. */
+  ahead?: string[];
+  /** The order is finished. */
+  done?: boolean;
+};
+
+/** The website flow's functions, as the job needs them. The real one
+ * is made over the flow's own functions (tools/lib); tests stand in. */
+export interface WebsiteOrderPorts {
+  orders(client: string): Promise<string[]>;
+  state(client: string, order: string): Promise<OrderState>;
+  /** Asks the spend rule before a paid step; a refusal holds it. */
+  maySpend(client: string, order: string, step: string):
+  Promise<{ ok: true } | { ok: false; reason: string }>;
+  /** Runs the step through the flow's function and records it. */
+  run(client: string, order: string, step: string, at: string):
+  Promise<JobResult>;
 }

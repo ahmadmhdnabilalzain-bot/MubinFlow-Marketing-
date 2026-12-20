@@ -46,7 +46,7 @@ benchmarks/web-hosting/`.
 evidence, staging read as a visitor, the owner's release for this
 exact file set, a restore point under an hour old) and writes nothing
 if one fails. Every refusal carries `next`: `retry`, `second-route`,
-`operator` or `client`; none ends in "undeliverable".
+`triage` (the automatic triage seat) or `client`; none ends in "undeliverable".
 
 ## What is never done
 

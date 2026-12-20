@@ -1,0 +1,197 @@
+import { describe, expect, it } from "vitest";
+import { JOBS } from "../src/jobs-table";
+import { orderJobs } from "../src/website-order";
+import { SERVICE_DEFAULTS } from "../src/settings";
+import { memoryRecords } from "../src/records";
+import { plainProblems, queuedMessages } from "../src/client-messages";
+import type {
+  JobPorts, OrderState, WebsiteOrderPorts,
+} from "../src/types";
+
+const gulf = (d: string, h: number) => new Date(Date.parse(
+  `${d}T00:00:00Z`) + (h - 4) * 3_600_000).toISOString();
+
+/** An order walking a fixed ladder; the client's steps wait for it. */
+function stubOrder(ladder: string[], opts: { spend?: boolean;
+  fail?: string } = {}) {
+  let i = 0;
+  const ran: string[] = [];
+  const ports: WebsiteOrderPorts = {
+    orders: async () => ["o1"],
+    state: async (): Promise<OrderState> => i >= ladder.length
+      ? { step: "done", done: true }
+      : { step: ladder[i]!, ahead: ladder.slice(i + 1) },
+    maySpend: async () => opts.spend === false
+      ? { ok: false, reason: "unpaid" } : { ok: true },
+    run: async (_c, _o, step) => {
+      ran.push(step);
+      if (step === opts.fail) return { ok: false, code: "failed",
+        message: "boom" };
+      i++; return { ok: true };
+    },
+  };
+  return { ports, ran, client: () => { i++; }, at: () => i };
+}
+
+/** The job over stand-in seams: no pilot, no clock but the test's. */
+function rig(order: ReturnType<typeof stubOrder>,
+  more: Partial<JobPorts> = {}) {
+  let t = Date.parse(gulf("2026-12-07", 8));
+  const notified: unknown[] = [];
+  const rec = memoryRecords();
+  const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
+    ports: { websiteOrders: order.ports, ...more } as JobPorts,
+    host: { run: {}, ports: {
+      notify: { put: async (_c: string, n: unknown) => {
+        notified.push(n); return { ok: true }; } },
+      store: { get: async () => ({ ok: false }),
+        acquireRunLease: async () => ({ ok: true }),
+        releaseRunLease: async () => ({ ok: true }) } } } } as never;
+  const row = JOBS.find((j) => j.id === "website-order")!;
+  const s = { tick: () => orderJobs(e, row, "demo-bakery",
+    new Date(t).toISOString(), "Asia/Dubai") };
+  const c = { hours: (h: number) => { t += h * 3_600_000; } };
+  return { s, rec, c, notified, p: { close: async () => {} } };
+}
+
+const LADDER = ["council-record", "website-concept", "concept-preview",
+  "pick", "website-design", "website-build", "approve"];
+
+describe("the website order job", () => {
+  it("a picked order goes through the automatic steps by itself",
+    async () => {
+      const o = stubOrder(LADDER.slice(3));
+      const { s, p, rec, notified } = rig(o);
+      await s.tick();
+      expect(o.ran).toEqual([]);
+      o.client();
+      await s.tick();
+      expect(o.ran).toEqual(["website-design", "website-build"]);
+      const r = await rec.get<{ step: string }>("website-order",
+        "demo-bakery/o1");
+      expect(r?.step).toBe("approve");
+      await p.close();
+    });
+
+  it("a step that asks the client waits on the client, not an operator",
+    async () => {
+      const o = stubOrder(LADDER.slice(2));
+      const { s, p, rec, notified } = rig(o);
+      await s.tick();
+      expect(o.ran).toEqual(["concept-preview"]);
+      const m = await queuedMessages(rec, "demo-bakery");
+      const ask = m.find((x) => x.key === "order/o1/pick");
+      expect(ask?.en).toContain("Your turn");
+      expect(ask?.ar.length).toBeGreaterThan(10);
+      expect(notified.filter((n) => (n as { to: { kind: string } }).to
+        .kind === "operator")).toEqual([]);
+      await p.close();
+    });
+
+  it("every message is plain: no id, rule number or jargon", async () => {
+    const o = stubOrder(LADDER, { spend: false });
+    const { s, p, rec, notified } = rig(o);
+    await s.tick();
+    const m = await queuedMessages(rec, "demo-bakery");
+    expect(m.length).toBeGreaterThan(1);
+    for (const x of m) {
+      expect(plainProblems(x.en)).toEqual([]);
+      expect(plainProblems(x.ar)).toEqual([]);
+    }
+    expect(plainProblems("order 1234 under rule 4lc")).not.toEqual([]);
+    await p.close();
+  });
+
+  it("a paid step the spend rule holds asks the client to pay",
+    async () => {
+      const o = stubOrder(["website-design"], { spend: false });
+      const { s, p, rec, notified } = rig(o);
+      await s.tick();
+      expect(o.ran).toEqual([]);
+      const m = await queuedMessages(rec, "demo-bakery");
+      expect(m.some((x) => x.key.includes("/payment/"))).toBe(true);
+      await p.close();
+    });
+
+  it("queues one message per stage change, with the date to expect",
+    async () => {
+      const o = stubOrder(LADDER.slice(0, 4));
+      const { s, p, rec, notified } = rig(o);
+      await s.tick();
+      await s.tick();
+      const keys = (await queuedMessages(rec, "demo-bakery"))
+        .map((x) => x.key).filter((k) => k.startsWith("order/"));
+      expect(new Set(keys).size).toBe(keys.length);
+      expect(keys).toContain("order/o1/website-concept");
+      const first = (await queuedMessages(rec, "demo-bakery")).find((x) =>
+        x.key === "order/o1/council-record");
+      expect(first?.en).toContain("2026-12-");
+      await p.close();
+    });
+
+  it("reminds after 3 and 7 days, parks after 14, each once",
+    async () => {
+      const o = stubOrder(["pick"]);
+      const { s, p, rec, c, notified } = rig(o);
+      const kinds = async () => (await queuedMessages(rec, "demo-bakery"))
+        .map((x) => x.kind);
+      await s.tick();
+      expect(await kinds()).toEqual(["stage"]);
+      c.hours(24 * 3 + 1); await s.tick(); await s.tick();
+      expect(await kinds()).toEqual(["stage", "reminder"]);
+      c.hours(24 * 4); await s.tick();
+      expect(await kinds()).toEqual(["stage", "reminder", "reminder"]);
+      c.hours(24 * 7); await s.tick(); await s.tick();
+      const k = await kinds();
+      expect(k).toEqual(["stage", "reminder", "reminder", "parked"]);
+      const r = await rec.get<{ parked: boolean }>("website-order",
+        "demo-bakery/o1");
+      expect(r?.parked).toBe(true);
+      await p.close();
+    });
+
+  it("a parked order wakes when the client acts", async () => {
+    const o = stubOrder(["pick", "website-design"]);
+    const { s, p, rec, c, notified } = rig(o);
+    await s.tick();
+    c.hours(24 * 15); await s.tick();
+    o.client();
+    await s.tick();
+    expect(o.ran).toEqual(["website-design"]);
+    const r = await rec.get<{ parked: boolean }>("website-order",
+      "demo-bakery/o1");
+    expect(r?.parked).toBe(false);
+    await p.close();
+  });
+
+  it("a step that keeps failing goes to triage and the client is told",
+    async () => {
+      const o = stubOrder(["website-design"], { fail: "website-design" });
+      const { s, p, rec, c, notified } = rig(o);
+      for (let n = 0; n < 4; n++) { await s.tick(); c.hours(5); }
+      const t = await rec.list("triage");
+      expect(t.length).toBe(1);
+      const d = (await queuedMessages(rec, "demo-bakery")).filter((x) =>
+        x.kind === "delay");
+      expect(d.length).toBe(1);
+      expect(d[0]!.en).toContain("delay");
+      expect(notified.filter((n) => (n as { to: { kind: string } }).to
+        .kind === "operator")).toEqual([]);
+      await p.close();
+    });
+
+  it("triage tries an alternative route once and still tells the client",
+    async () => {
+      const o = stubOrder(["website-design"], { fail: "website-design" });
+      const asked: string[] = [];
+      const { s, p, rec, c } = rig(o, { alternativeRoute:
+        async (_c, job) => { asked.push(job); return { ok: true }; } });
+      for (let n = 0; n < 4; n++) { await s.tick(); c.hours(5); }
+      expect(asked.length).toBe(1);
+      const t = await rec.list<{ alternative: string }>("triage");
+      expect(t[0]!.value.alternative).toBe("recovered");
+      expect((await queuedMessages(rec, "demo-bakery")).some((x) =>
+        x.kind === "delay")).toBe(true);
+      await p.close();
+    });
+});
