@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission control - prototype A</title>
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hub.css">
+</head>
+<body>
+<div class="bg"></div>
+<main class="hub">
+  <p class="k gold">Direction A · Prototype</p>
+  <h1 class="display">Mission <i>control</i></h1>
+  <p class="mute lead">The client watches their own studio work, live.
+    Fictional demo content. Open any screen in English or Arabic;
+    resize the window for phone or desktop.</p>
+  <ol class="flow" id="flow"></ol>
+</main>
+<script>
+(function () {
+  var S = [['signin.html', 'Sign in', 'One-time code by email'],
+    ['home.html', 'Client home', 'Live progress and studio floor'],
+    ['concepts.html', 'Concept pick', 'Five full-page concepts'],
+    ['job.html', 'The job', 'Preview, rounds, final approval'],
+    ['messages.html', 'Messages', 'Your team, one chat per service']];
+  document.getElementById('flow').innerHTML = S.map(function (s, i) {
+    return '<li class="rise" style="--i:' + i + '"><span class="k">0' +
+      (i + 1) + '</span><b>' + s[1] + '</b><small>' + s[2] + '</small>' +
+      '<span class="go"><a href="' + s[0] + '?lang=en">English</a>' +
+      '<a href="' + s[0] + '?lang=ar" lang="ar">العربية</a></span></li>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

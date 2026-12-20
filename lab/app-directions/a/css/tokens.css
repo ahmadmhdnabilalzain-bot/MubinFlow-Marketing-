@@ -1,0 +1,28 @@
+/* Mirrors tokens.json. Change both together. */
+:root{
+  --ink-0:#050608;--ink-1:#0a0c10;--ink-2:#10131a;--ink-3:#171b24;
+  --ink-4:#212733;
+  --line:rgba(255,255,255,.07);--line-2:rgba(255,255,255,.14);
+  --tx:#f1eee6;--tx-2:#a6a7b0;--tx-3:#6f727e;
+  --gold-200:#f8e2a8;--gold-300:#f4d58a;--gold-400:#e9bc52;
+  --gold-500:#d9a233;--gold-700:#7a5a1c;
+  --gold-a:rgba(233,188,82,.14);--gold-b:rgba(233,188,82,.35);
+  --glow:0 0 28px rgba(233,188,82,.38);
+  --bad:#e5726a;
+  --r-s:8px;--r-m:14px;--r-l:22px;--r-xl:32px;--r-pill:999px;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;
+  --sp-6:32px;--sp-7:48px;--sp-8:72px;
+  --ease:cubic-bezier(.2,.8,.2,1);--ease-io:cubic-bezier(.65,0,.35,1);
+  --d-fast:140ms;--d-base:280ms;--d-slow:620ms;--d-epic:1200ms;
+  --f-body:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-display:"Instrument Serif","IBM Plex Sans Arabic",Georgia,serif;
+  --f-mono:"JetBrains Mono","IBM Plex Sans Arabic",ui-monospace,monospace;
+  --e:right;--rail:236px;--gut:16px;
+}
+html[dir=rtl]{--e:left}
+html[lang=ar]{
+  --f-body:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif;
+  --f-display:"IBM Plex Sans Arabic",Inter,sans-serif;
+  --f-mono:"IBM Plex Sans Arabic",Inter,sans-serif;
+}
+@media (min-width:900px){:root{--gut:40px}}

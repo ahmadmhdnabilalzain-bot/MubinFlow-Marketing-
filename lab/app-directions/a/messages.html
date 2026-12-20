@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Messages - MubinFlow Marketing</title>
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/stream.css">
+<link rel="stylesheet" href="css/messages.css">
+</head>
+<body>
+<main>
+  <div class="msgs" id="msgs" data-view="thread">
+    <section class="threads pane rise" aria-label="Chats">
+      <div class="pane-h"><h1 class="h2" data-i="m_h"></h1></div>
+      <p class="fine dim" data-i="m_note"></p>
+      <ul id="tlist"></ul>
+    </section>
+    <section class="conv pane rise" style="--i:1">
+      <header class="ch">
+        <button class="bk" id="bk" data-ia="m_back"></button>
+        <span class="ev-i" id="ch-i"></span>
+        <div class="grow"><b data-i="t1"></b>
+          <small class="dim" data-i="m_who"></small></div>
+        <span class="chip"><i class="live"></i>
+          <span data-i="m_on"></span></span>
+      </header>
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="comp" id="comp">
+        <button type="button" class="ib" data-ia="m_att" id="att"></button>
+        <input id="txt" autocomplete="off" data-ip="m_ph" data-ia="m_ph">
+        <button class="send btn btn-gold" data-ia="m_send" id="sendb"
+          disabled></button>
+      </form>
+    </section>
+  </div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/core.js"></script>
+<script src="js/strings-messages.js"></script>
+<script src="js/messages.js"></script>
+</body>
+</html>
