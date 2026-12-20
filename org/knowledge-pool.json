@@ -3,27 +3,27 @@
  "segments": {
   "website/rules": {
    "files": 27,
-   "bytes": 665408
+   "bytes": 665648
   },
   "logo-and-identity/rules": {
    "files": 26,
-   "bytes": 669784
+   "bytes": 669804
   },
   "social-content/rules": {
    "files": 25,
-   "bytes": 638324
+   "bytes": 638344
   },
   "seo-geo/rules": {
    "files": 23,
-   "bytes": 625661
+   "bytes": 625901
   },
   "social-campaigns/rules": {
    "files": 25,
-   "bytes": 638791
+   "bytes": 638811
   },
   "ugc-photo-video/rules": {
    "files": 25,
-   "bytes": 638324
+   "bytes": 638344
   },
   "website/studies": {
    "files": 2121,
@@ -10822,9 +10822,9 @@
     "product-policy-4.md": [
      "The product policy map, part 4",
      "Send a reply of a listed class",
-     "2121056f0a7ecdb1",
+     "fc85ddcd23a26089",
      "rules",
-     8420
+     8446
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
@@ -10850,9 +10850,9 @@
     "product-policy-8.md": [
      "The product policy map, part 8",
      "Service: always. Cadence: weekly.",
-     "86a8b0769f1d93e6",
+     "f8ab3d08c6e7e45c",
      "rules",
-     8691
+     8685
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
@@ -10878,9 +10878,9 @@
     "seo-geo-answer-blocks.md": [
      "The answer block under every heading (owner, LE...",
      "Binds the copywriter on every page, article and...",
-     "1bf56c78742d2bc6",
+     "fa537e81f39e641b",
      "rules",
-     1804
+     2024
     ],
     "seo-geo-bans.md": [
      "SEO and GEO: 100 things top brands never do (ow...",
