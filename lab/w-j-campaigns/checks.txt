@@ -1,11 +1,11 @@
-Checks run 2026-12-20T09:58:42Z on branch claude/w-j-campaigns
+Checks run 2026-12-20T10:35:43Z on branch claude/w-j-campaigns
 
 $ (cd packages/connect-zernio && npx vitest run)
 
  Test Files  3 passed (3)
       Tests  36 passed (36)
-   Start at  09:58:42
-   Duration  163ms (import 37%, transform 36%, tests 21%, worker 6%)
+   Start at  10:35:43
+   Duration  193ms (import 40%, tests 28%, transform 26%, worker 7%)
 
 exit: 0
 
@@ -16,104 +16,85 @@ $ (cd packages/queue && npx vitest run)
 
  Test Files  12 passed | 1 skipped (13)
       Tests  51 passed | 2 skipped (53)
-   Start at  09:58:43
-   Duration  36.68s (tests 69%, import 25%, transform 6%)
+   Start at  10:35:45
+   Duration  38.48s (tests 69%, import 25%, transform 6%)
 
 exit: 0
 
 $ (cd packages/queue && npx tsc --noEmit)
-exit: 0
+../runner/src/sorter.ts(84,35): error TS2353: Object literal may only specify known properties, and 'query' does not exist in type '{ provider: string; model: string; estimateUsd: number; }'.
+../runner/src/sorter.ts(89,7): error TS2339: Property 'text' does not exist on type '{ costUsd: number; units?: object; requestId?: string; }'.
+exit: 1
 
 $ (cd packages/marketing && npx vitest run tests/marketing/services)
 
  Test Files  166 passed (166)
       Tests  1926 passed (1926)
-   Start at  09:59:26
-   Duration  145.11s (import 67%, tests 28%, transform 5%)
+   Start at  10:36:30
+   Duration  145.44s (import 69%, tests 29%, transform 2%)
 
 exit: 0
 
 $ (cd packages/marketing && npx tsc --noEmit)
-exit: 0
+../runner/src/sorter.ts(84,35): error TS2353: Object literal may only specify known properties, and 'query' does not exist in type '{ provider: string; model: string; estimateUsd: number; }'.
+../runner/src/sorter.ts(89,7): error TS2339: Property 'text' does not exist on type '{ costUsd: number; units?: object; requestId?: string; }'.
+exit: 1
 
 $ (cd packages/worker-service && npx vitest run)
 
  Test Files  32 passed | 1 skipped (33)
       Tests  218 passed | 1 skipped (219)
-   Start at  10:01:57
-   Duration  719.82s (tests 93%, import 6%, transform 1%)
+   Start at  10:39:02
+   Duration  307.48s (tests 82%, import 16%, transform 2%)
 
 exit: 0
 
 $ (cd packages/host-prod && npx vitest run)
 
- Test Files  3 failed | 32 passed | 2 skipped (37)
-      Tests  4 failed | 162 passed | 2 skipped (168)
-   Start at  10:13:58
-   Duration  89.68s (tests 55%, import 41%, transform 4%)
+ Test Files  4 failed | 31 passed | 2 skipped (37)
+      Tests  5 failed | 163 passed | 2 skipped (170)
+   Start at  10:44:10
+   Duration  107.36s (tests 60%, import 37%, transform 3%)
 
 exit: 1
 
 $ (cd packages/host-prod && npx tsc --noEmit)
-exit: 0
+../runner/src/sorter.ts(84,35): error TS2353: Object literal may only specify known properties, and 'query' does not exist in type '{ provider: string; model: string; estimateUsd: number; }'.
+../runner/src/sorter.ts(89,7): error TS2339: Property 'text' does not exist on type '{ costUsd: number; units?: object; requestId?: string; }'.
+exit: 1
 
 $ (cd packages/worker-service && npx tsc --noEmit)
-exit: 0
+../runner/src/sorter.ts(84,35): error TS2353: Object literal may only specify known properties, and 'query' does not exist in type '{ provider: string; model: string; estimateUsd: number; }'.
+../runner/src/sorter.ts(89,7): error TS2339: Property 'text' does not exist on type '{ costUsd: number; units?: object; requestId?: string; }'.
+exit: 1
 
 $ (cd packages/worker-service && npx tsc --noEmit -p tsconfig.node.json)
-exit: 0
+../runner/src/floor-seats.ts(39,9): error TS2353: Object literal may only specify known properties, and 'query' does not exist in type '{ provider: string; model: string; estimateUsd: number; }'.
+../runner/src/floor-seats.ts(48,14): error TS2339: Property 'answer' does not exist on type '{ costUsd: number; units?: object; requestId?: string; }'.
+../runner/src/sorter.ts(84,35): error TS2353: Object literal may only specify known properties, and 'query' does not exist in type '{ provider: string; model: string; estimateUsd: number; }'.
+../runner/src/sorter.ts(89,7): error TS2339: Property 'text' does not exist on type '{ costUsd: number; units?: object; requestId?: string; }'.
+exit: 1
 
 $ (cd . && node tools/check-lines.mjs)
 line length ok (max 80)
 exit: 0
 
-$ (cd . && npx vitest run tests/journeys/social-campaigns.test.ts tests/journeys/order-steps.test.ts -t social-campaigns)
-     55|     throw new MissingStep(this.journey, step, row,
-       |           ^
-     56|       `${why} (${this.lang}; ${seen}${also})`);
-     57|   }
- ❯ tests/journeys/order-steps.test.ts:127:13
+$ (cd . && npx vitest run tests/journeys/social-campaigns.test.ts tests/journeys/order-steps.test.ts tests/journeys/social-content.test.ts)
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
-
- FAIL  tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (ar) > CAM-10: a preview is mailed at once, its link opens a page of the app
-MissingStep: journey social-campaigns: first missing step "previews-by-email" (open row CAM-10): no preview mail is queued for the client after payment (ar; reached: readback-confirm > payment-verified-event)
- ❯ Trail.stop tests/journeys/kit.ts:55:11
-     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     54|       : "";
-     55|     throw new MissingStep(this.journey, step, row,
-       |           ^
-     56|       `${why} (${this.lang}; ${seen}${also})`);
-     57|   }
- ❯ tests/journeys/order-steps.test.ts:96:13
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
-
- FAIL  tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (ar) > CAM-08: the delivery is told to the client with a link that opens
-MissingStep: journey social-campaigns: first missing step "delivery" (open row CAM-08): no delivery message: nothing hands the finished work and its guides to the client (ar; reached: readback-confirm > payment-verified-event)
- ❯ Trail.stop tests/journeys/kit.ts:55:11
-     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     54|       : "";
-     55|     throw new MissingStep(this.journey, step, row,
-       |           ^
-     56|       `${why} (${this.lang}; ${seen}${also})`);
-     57|   }
- ❯ tests/journeys/order-steps.test.ts:127:13
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-
 
 
- Test Files  1 failed | 1 passed (2)
-      Tests  4 failed | 6 passed | 15 skipped (25)
-   Start at  10:15:51
-   Duration  18.49s (transform 58%, tests 25%, import 17%)
+ Test Files  3 passed (3)
+      Tests  21 passed | 4 skipped (25)
+   Start at  10:46:21
+   Duration  12.61s (import 38%, tests 36%, transform 27%)
 
-exit: 1
+exit: 0
 
-$ (cd . && node --test tools/rival-gaps.test.mjs)
+$ (cd . && node --test tools/rival-gaps.test.mjs tools/parked-journeys.test.mjs)
 # skipped 0
 # todo 0
-# duration_ms 126.330689
+# duration_ms 132.618092
 exit: 0
 
 $ (cd packages/worker-service && node --import tsx ../../lab/w-j-campaigns/live-run.ts)
