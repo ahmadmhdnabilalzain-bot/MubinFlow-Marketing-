@@ -6,8 +6,8 @@ import {
 const ctx = { now: "2026-12-21T06:00:00Z", profileId: "p1",
   linked: [{ accountId: "ig1", platform: "instagram", profileId: "p1" },
     { accountId: "ig2", platform: "instagram", profileId: "p2" }],
-  agencyAccountIds: ["ours1"], silenceHours: 48, taken: [] as {
-    accountId: string; at: string }[], clashMinutes: 30 };
+  agencyAccountIds: ["ours1"], silenceHours: 48 as number | "never",
+  taken: [] as { accountId: string; at: string }[], clashMinutes: 30 };
 const piece = (o: Partial<SchedulePiece> = {}): SchedulePiece => ({
   id: "s1", platform: "instagram", accountId: "ig1",
   publishAt: "2026-12-22T15:30:00Z", fingerprint: "f1",

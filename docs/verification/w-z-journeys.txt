@@ -1,4 +1,4 @@
-# W-Z journeys: live run of 2026-12-20T07:45:17.168Z
+# W-Z journeys: live run of 2026-12-20T08:11:04.236Z
 # (LEDGER 4sy, 4kg). Each block: the command, its exit code, its output.
 # Stand-ins: the payment provider's HTTP, the mail port, the model's
 # answers. The journeys that fail do so by design, at their first
@@ -9,13 +9,13 @@ $ (cd . && node tools/workflow-gaps.mjs)
 exit 0
 website            open   7  proven  12
 logo               open  11  proven   6
-social-content     open   9  proven   8
-seo-geo            open   8  proven  10
+social-content     open   8  proven   9
+seo-geo            open   3  proven  15
 social-campaigns   open  10  proven   6
 support            open   3  proven   4
 dashboard          open   0  proven   5
 site               open   1  proven   6
-all                open  49  proven  57
+all                open  43  proven  63
 
 ## journeys, English and Arabic (a journey that cannot go on fails with its first missing step named)
 $ (cd . && npx vitest run -c vitest.journeys.config.ts --reporter verbose)
@@ -23,50 +23,86 @@ exit 1
 
  RUN  v5.1.2 /home/user/MubinFlow-Marketing-
 
- × tests/journeys/logo.test.ts > logo journey (en) > runs from sign-up on, or names the missing step 1922ms
+ × tests/journeys/logo.test.ts > logo journey (en) > runs from sign-up on, or names the missing step 1902ms
    → journey logo: first missing step "making" (open row LOGO-06): the paid unit ended with no machine joined for the service (the logo-order hook is pending with W-N): {"state":"done","result":{"notConnected":"logo-identity: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
- × tests/journeys/logo.test.ts > logo journey (ar) > runs from sign-up on, or names the missing step 119ms
+ × tests/journeys/logo.test.ts > logo journey (ar) > runs from sign-up on, or names the missing step 113ms
    → journey logo: first missing step "making" (open row LOGO-06): the paid unit ended with no machine joined for the service (the logo-order hook is pending with W-N): {"state":"done","result":{"notConnected":"logo-identity: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
- ✓ tests/journeys/logo.test.ts > logo deliverables that exist (en) > makes cards and an e-mail signature in the language, checked 7561ms
- ✓ tests/journeys/logo.test.ts > logo deliverables that exist (ar) > makes cards and an e-mail signature in the language, checked 7107ms
- ✓ tests/journeys/website.test.ts > website journey (en) > runs from sign-up to the concepts, or names the missing step 1815ms
- × tests/journeys/website.test.ts > website journey (ar) > runs from sign-up to the concepts, or names the missing step 141ms
-   → journey website: first missing step "client-lines-in-arabic" (open row WEB-AR): the walk is whole but its Arabic is not (ar; reached: sign-up > readback-confirm > payment-verified-event > concepts-after-payment; also: payment: the Arabic line is served in English (row WEB-AR); pick: the Arabic line is served in English (row WEB-AR); approve: the Arabic line is served in English (row WEB-AR))
- ✓ tests/journeys/website.test.ts > website stretch after payment (en) > the first automatic step runs at once and the client is told 1ms
- ✓ tests/journeys/website.test.ts > website stretch after payment (en) > the pick holds for five minutes, then joins the order 1ms
- ✓ tests/journeys/website.test.ts > website stretch after payment (ar) > the first automatic step runs at once and the client is told 1ms
- ✓ tests/journeys/website.test.ts > website stretch after payment (ar) > the pick holds for five minutes, then joins the order 0ms
- × tests/journeys/seo-geo.test.ts > seo-geo journey (en) > runs from sign-up on, or names the missing step 1738ms
-   → journey seo-geo: first missing step "making" (open row SEO-07): the paid unit ended with no machine joined for the service (the search machine has no production doors for the audits and the senior seat): {"state":"done","result":{"notConnected":"search-optimisation: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
- × tests/journeys/seo-geo.test.ts > seo-geo journey (ar) > runs from sign-up on, or names the missing step 124ms
-   → journey seo-geo: first missing step "making" (open row SEO-07): the paid unit ended with no machine joined for the service (the search machine has no production doors for the audits and the senior seat): {"state":"done","result":{"notConnected":"search-optimisation: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
- ✓ tests/journeys/seo-geo.test.ts > seo-geo after sign-up (en) > pays on a signed event, audits, approves by the senior seat and hands over a pack with guides 5ms
- ✓ tests/journeys/seo-geo.test.ts > seo-geo after sign-up (ar) > pays on a signed event, audits, approves by the senior seat and hands over a pack with guides 1ms
- × tests/journeys/social-content.test.ts > social content journey (en) > runs from sign-up on, or names the missing step 1699ms
+ ✓ tests/journeys/logo.test.ts > logo deliverables that exist (en) > makes cards and an e-mail signature in the language, checked 6753ms
+ ✓ tests/journeys/logo.test.ts > logo deliverables that exist (ar) > makes cards and an e-mail signature in the language, checked 6383ms
+ × tests/journeys/order-steps.test.ts > logo: the steps after payment > (en) > LOGO-06: a machine takes the paid order to its first made step and tells the client 1811ms
+   → journey logo: first missing step "making" (open row LOGO-06): no machine is joined: the paid unit ends 'no order machine is joined' (en; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > logo: the steps after payment > (en) > LOGO-07: the client may change the pick for 5 minutes, then it locks 120ms
+   → journey logo: first missing step "pick-lock" (open row LOGO-07): no message names a pick or its lock; concepts are not offered for a pick (en; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > logo: the steps after payment > (en) > LOGO-10: a preview is mailed at once, its link opens a page of the app 107ms
+   → journey logo: first missing step "previews-by-email" (open row LOGO-10): no preview mail is queued for the client after payment (en; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > logo: the steps after payment > (en) > LOGO-13: the delivery is told to the client with a link that opens 105ms
+   → journey logo: first missing step "delivery" (open row LOGO-13): no delivery message: nothing hands the finished work and its guides to the client (en; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > logo: the steps after payment > (en) > LOGO-15, LOGO-16: the scheduler's order rules see the order 92ms
+   → journey logo: first missing step "reminders-and-close" (open row LOGO-15): the 24-hour reminder, the 30-day close and the 7-day question do not see this order: no watch is joined for the service (en; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > logo: the steps after payment > (ar) > LOGO-06: a machine takes the paid order to its first made step and tells the client 92ms
+   → journey logo: first missing step "making" (open row LOGO-06): no machine is joined: the paid unit ends 'no order machine is joined' (ar; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > logo: the steps after payment > (ar) > LOGO-07: the client may change the pick for 5 minutes, then it locks 99ms
+   → journey logo: first missing step "pick-lock" (open row LOGO-07): no message names a pick or its lock; concepts are not offered for a pick (ar; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > logo: the steps after payment > (ar) > LOGO-10: a preview is mailed at once, its link opens a page of the app 111ms
+   → journey logo: first missing step "previews-by-email" (open row LOGO-10): no preview mail is queued for the client after payment (ar; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > logo: the steps after payment > (ar) > LOGO-13: the delivery is told to the client with a link that opens 116ms
+   → journey logo: first missing step "delivery" (open row LOGO-13): no delivery message: nothing hands the finished work and its guides to the client (ar; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > logo: the steps after payment > (ar) > LOGO-15, LOGO-16: the scheduler's order rules see the order 117ms
+   → journey logo: first missing step "reminders-and-close" (open row LOGO-15): the 24-hour reminder, the 30-day close and the 7-day question do not see this order: no watch is joined for the service (ar; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (en) > CAM-06: a machine takes the paid order to its first made step and tells the client 103ms
+   → journey social-campaigns: first missing step "making" (open row CAM-06): no machine is joined: the paid unit ends 'no order machine is joined' (en; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (en) > CAM-10: a preview is mailed at once, its link opens a page of the app 98ms
+   → journey social-campaigns: first missing step "previews-by-email" (open row CAM-10): no preview mail is queued for the client after payment (en; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (en) > CAM-08: the delivery is told to the client with a link that opens 108ms
+   → journey social-campaigns: first missing step "delivery" (open row CAM-08): no delivery message: nothing hands the finished work and its guides to the client (en; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (en) > CAM-15, CAM-16: the scheduler's order rules see the order 117ms
+   → journey social-campaigns: first missing step "reminders-and-close" (open row CAM-15): the 24-hour reminder, the 30-day close and the 7-day question do not see this order: no watch is joined for the service (en; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (ar) > CAM-06: a machine takes the paid order to its first made step and tells the client 115ms
+   → journey social-campaigns: first missing step "making" (open row CAM-06): no machine is joined: the paid unit ends 'no order machine is joined' (ar; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (ar) > CAM-10: a preview is mailed at once, its link opens a page of the app 197ms
+   → journey social-campaigns: first missing step "previews-by-email" (open row CAM-10): no preview mail is queued for the client after payment (ar; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (ar) > CAM-08: the delivery is told to the client with a link that opens 121ms
+   → journey social-campaigns: first missing step "delivery" (open row CAM-08): no delivery message: nothing hands the finished work and its guides to the client (ar; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (ar) > CAM-15, CAM-16: the scheduler's order rules see the order 114ms
+   → journey social-campaigns: first missing step "reminders-and-close" (open row CAM-15): the 24-hour reminder, the 30-day close and the 7-day question do not see this order: no watch is joined for the service (ar; reached: readback-confirm > payment-verified-event)
+ × tests/journeys/social-content.test.ts > social content journey (en) > runs from sign-up on, or names the missing step 1806ms
    → journey social-content: first missing step "making" (open row SOC-07): the paid unit ended with no machine joined for the service (the social machine has no production doors for the writer, seats and pictures): {"state":"done","result":{"notConnected":"organic-social: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
- × tests/journeys/social-content.test.ts > social content journey (ar) > runs from sign-up on, or names the missing step 104ms
+ × tests/journeys/social-content.test.ts > social content journey (ar) > runs from sign-up on, or names the missing step 114ms
    → journey social-content: first missing step "making" (open row SOC-07): the paid unit ended with no machine joined for the service (the social machine has no production doors for the writer, seats and pictures): {"state":"done","result":{"notConnected":"organic-social: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
- ✓ tests/journeys/social-content.test.ts > social content after sign-up (en) > pays on a signed event, makes at once, previews, remembers, approves by silence, one free change, delivers 13ms
+ ✓ tests/journeys/social-content.test.ts > social content after sign-up (en) > pays on a signed event, makes at once, previews, remembers, approves by silence, one free change, delivers 18ms
  ✓ tests/journeys/social-content.test.ts > social content after sign-up (ar) > pays on a signed event, makes at once, previews, remembers, approves by silence, one free change, delivers 3ms
- × tests/journeys/social-content.test.ts > social content: the links it mails lead somewhere (en) > every link of a preview and of the delivery is a route of the app 2ms
-   → journey social-content: first missing step "previews-by-email" (open row SOC-10): the mail links lead to no page of the app: /client/messages, /client/messages?piece=o1%2Fp1, /client/messages?piece=o1%2Fp2 (en; reached: nothing)
- × tests/journeys/social-content.test.ts > social content: the links it mails lead somewhere (ar) > every link of a preview and of the delivery is a route of the app 1ms
-   → journey social-content: first missing step "previews-by-email" (open row SOC-10): the mail links lead to no page of the app: /client/messages, /client/messages?piece=o1%2Fp1, /client/messages?piece=o1%2Fp2 (ar; reached: nothing)
- × tests/journeys/social-campaigns.test.ts > social-campaigns journey (en) > runs from sign-up on, or names the missing step 1689ms
+ ✓ tests/journeys/social-content.test.ts > social content: the links it mails lead somewhere (en) > every link of a preview and of the delivery is a route of the app 2ms
+ ✓ tests/journeys/social-content.test.ts > social content: the links it mails lead somewhere (ar) > every link of a preview and of the delivery is a route of the app 1ms
+ × tests/journeys/social-campaigns.test.ts > social-campaigns journey (en) > runs from sign-up on, or names the missing step 1663ms
    → journey social-campaigns: first missing step "making" (open row CAM-06): the paid unit ended with no machine joined for the service (the campaigns-order hook is pending with W-J): {"state":"done","result":{"notConnected":"paid-social: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
- × tests/journeys/social-campaigns.test.ts > social-campaigns journey (ar) > runs from sign-up on, or names the missing step 111ms
+ × tests/journeys/social-campaigns.test.ts > social-campaigns journey (ar) > runs from sign-up on, or names the missing step 95ms
    → journey social-campaigns: first missing step "making" (open row CAM-06): the paid unit ended with no machine joined for the service (the campaigns-order hook is pending with W-J): {"state":"done","result":{"notConnected":"paid-social: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
  ✓ tests/journeys/social-campaigns.test.ts > scheduling that exists > schedules a paid, approved piece at its Gulf time, and confirms 6ms
  ✓ tests/journeys/social-campaigns.test.ts > scheduling that exists > refuses an unpaid period and an unapproved file 1ms
- ✓ tests/journeys/website-rounds.test.ts > the website's revision rounds (WEB-12) > refuses a change before there is a build 81ms
- ✓ tests/journeys/website-rounds.test.ts > the website's revision rounds (WEB-12) > round 1: asked, said back, confirmed, made, reviewed, back to the client 41ms
- ✓ tests/journeys/website-rounds.test.ts > the website's revision rounds (WEB-12) > a fact correction is made at once and uses no round (4rl) 10ms
- ✓ tests/journeys/website-rounds.test.ts > the website's revision rounds (WEB-12) > round 2 is the last included 23ms
- ✓ tests/journeys/website-rounds.test.ts > the website's revision rounds (WEB-12) > the third ask opens no round, says so in both languages and prices nothing 9ms
+ ✓ tests/journeys/website.test.ts > website journey (en) > runs from sign-up to the concepts, or names the missing step 1724ms
+ × tests/journeys/website.test.ts > website journey (ar) > runs from sign-up to the concepts, or names the missing step 120ms
+   → journey website: first missing step "client-lines-in-arabic" (open row WEB-AR): the walk is whole but its Arabic is not (ar; reached: sign-up > readback-confirm > payment-verified-event > concepts-after-payment; also: payment: the Arabic line is served in English (row WEB-AR); pick: the Arabic line is served in English (row WEB-AR); approve: the Arabic line is served in English (row WEB-AR))
+ ✓ tests/journeys/website.test.ts > website stretch after payment (en) > the first automatic step runs at once and the client is told 1ms
+ ✓ tests/journeys/website.test.ts > website stretch after payment (en) > the pick holds for five minutes, then joins the order 1ms
+ ✓ tests/journeys/website.test.ts > website stretch after payment (ar) > the first automatic step runs at once and the client is told 0ms
+ ✓ tests/journeys/website.test.ts > website stretch after payment (ar) > the pick holds for five minutes, then joins the order 0ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo journey (en) > runs from sign-up to the hand-over pack 1827ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo journey (ar) > runs from sign-up to the hand-over pack 130ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo after sign-up (en) > pays on a signed event, audits, approves by the senior seat and hands over a pack with guides 9ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo after sign-up (ar) > pays on a signed event, audits, approves by the senior seat and hands over a pack with guides 6ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo client steps (SEO-10 to SEO-13) > SEO-10: a preview link is mailed the moment the set waits 1ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo client steps (SEO-10 to SEO-13) > SEO-11: one reminder at 24 h, approval by silence after 48 h 6ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo client steps (SEO-10 to SEO-13) > SEO-12: one free revision, then a new set is offered 3ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo client steps (SEO-10 to SEO-13) > SEO-13: delivery is a zip with the set-up guides, both languages 7ms
+ ✓ tests/journeys/website-concepts.test.ts > website concepts after payment (en) > a signed paid event puts the payment on the order's file and the concept step runs, never before 1792ms
+ ✓ tests/journeys/website-concepts.test.ts > website concepts after payment (ar) > a signed paid event puts the payment on the order's file and the concept step runs, never before 137ms
+ ✓ tests/journeys/website-rounds.test.ts > the website's revision rounds (WEB-12) > refuses a change before there is a build 83ms
+ ✓ tests/journeys/website-rounds.test.ts > the website's revision rounds (WEB-12) > round 1: asked, said back, confirmed, made, reviewed, back to the client 48ms
+ ✓ tests/journeys/website-rounds.test.ts > the website's revision rounds (WEB-12) > a fact correction is made at once and uses no round (4rl) 6ms
+ ✓ tests/journeys/website-rounds.test.ts > the website's revision rounds (WEB-12) > round 2 is the last included 20ms
+ ✓ tests/journeys/website-rounds.test.ts > the website's revision rounds (WEB-12) > the third ask opens no round, says so in both languages and prices nothing 7ms
  ✓ tests/journeys/website-rounds.test.ts > the website's revision rounds (WEB-12) > seven days after round 2 with no approval the client is asked what exactly the issue is, once, for the senior seat 9ms
- ✓ tests/journeys/website-rounds.test.ts > the website's revision rounds (WEB-12) > a client who approves is never asked 29ms
- ✓ tests/journeys/website-concepts.test.ts > website concepts after payment (en) > a signed paid event puts the payment on the order's file and the concept step runs, never before 1839ms
- ✓ tests/journeys/website-concepts.test.ts > website concepts after payment (ar) > a signed paid event puts the payment on the order's file and the concept step runs, never before 143ms
+ ✓ tests/journeys/website-rounds.test.ts > the website's revision rounds (WEB-12) > a client who approves is never asked 27ms
  ✓ tests/journeys/site.test.ts > the site's Start for Marketing () > opens the app's own Start route, language named 1ms
  ✓ tests/journeys/site.test.ts > the site's Start for Marketing () > a visitor lands on sign-up with the language kept 0ms
  ✓ tests/journeys/site.test.ts > the site's Start for Marketing () > a signed-in client lands in the client area 0ms
@@ -74,18 +110,19 @@ exit 1
  ✓ tests/journeys/site.test.ts > the site's Start for Marketing (/ar) > a visitor lands on sign-up with the language kept 0ms
  ✓ tests/journeys/site.test.ts > the site's Start for Marketing (/ar) > a signed-in client lands in the client area 0ms
  ✓ tests/journeys/site.test.ts > every other product offers Contact only (4sw) > none leads to the app, and a coming one has no link 0ms
+ ↓ tests/journeys/seo-geo-live.test.ts > search order, live > runs from sign-up to the pack with the real doors
 
- Test Files  5 failed | 3 passed (8)
-      Tests  11 failed | 29 passed (40)
-   Start at  07:45:17
-   Duration  42.80s (tests 63%, import 32%, transform 5%)
+ Test Files  5 failed | 4 passed | 1 skipped (10)
+      Tests  25 failed | 37 passed | 1 skipped (63)
+   Start at  08:11:04
+   Duration  48.62s (tests 60%, import 35%, transform 5%)
 
-     Import  2498 modules were evaluated 3332 times · 13.48s total, 32% of tracked time
-             ~3.37s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+     Import  2526 modules were evaluated 3565 times · 16.92s total, 35% of tracked time
+             ~4.93s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
              learn more: https://vitest.dev/guide/improving-performance#test-isolation
 
 
-⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  tests/journeys/logo.test.ts > logo journey (en) > runs from sign-up on, or names the missing step
 MissingStep: journey logo: first missing step "making" (open row LOGO-06): the paid unit ended with no machine joined for the service (the logo-order hook is pending with W-N): {"state":"done","result":{"notConnected":"logo-identity: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
@@ -100,7 +137,7 @@ MissingStep: journey logo: first missing step "making" (open row LOGO-06): the p
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 Serialized Error: { journey: 'logo', step: 'making', row: 'LOGO-06' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
 
  FAIL  tests/journeys/logo.test.ts > logo journey (ar) > runs from sign-up on, or names the missing step
 MissingStep: journey logo: first missing step "making" (open row LOGO-06): the paid unit ended with no machine joined for the service (the logo-order hook is pending with W-N): {"state":"done","result":{"notConnected":"logo-identity: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
@@ -115,10 +152,10 @@ MissingStep: journey logo: first missing step "making" (open row LOGO-06): the p
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 Serialized Error: { journey: 'logo', step: 'making', row: 'LOGO-06' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
 
- FAIL  tests/journeys/seo-geo.test.ts > seo-geo journey (en) > runs from sign-up on, or names the missing step
-MissingStep: journey seo-geo: first missing step "making" (open row SEO-07): the paid unit ended with no machine joined for the service (the search machine has no production doors for the audits and the senior seat): {"state":"done","result":{"notConnected":"search-optimisation: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
+ FAIL  tests/journeys/order-steps.test.ts > logo: the steps after payment > (en) > LOGO-06: a machine takes the paid order to its first made step and tells the client
+MissingStep: journey logo: first missing step "making" (open row LOGO-06): no machine is joined: the paid unit ends 'no order machine is joined' (en; reached: readback-confirm > payment-verified-event)
  ❯ Trail.stop tests/journeys/kit.ts:55:11
      53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
      54|       : "";
@@ -126,14 +163,14 @@ MissingStep: journey seo-geo: first missing step "making" (open row SEO-07): the
        |           ^
      56|       `${why} (${this.lang}; ${seen}${also})`);
      57|   }
- ❯ tests/journeys/seo-geo.test.ts:56:9
+ ❯ tests/journeys/order-steps.test.ts:48:13
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'seo-geo', step: 'making', row: 'SEO-07' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+Serialized Error: { journey: 'logo', step: 'making', row: 'LOGO-06' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
 
- FAIL  tests/journeys/seo-geo.test.ts > seo-geo journey (ar) > runs from sign-up on, or names the missing step
-MissingStep: journey seo-geo: first missing step "making" (open row SEO-07): the paid unit ended with no machine joined for the service (the search machine has no production doors for the audits and the senior seat): {"state":"done","result":{"notConnected":"search-optimisation: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
+ FAIL  tests/journeys/order-steps.test.ts > logo: the steps after payment > (en) > LOGO-07: the client may change the pick for 5 minutes, then it locks
+MissingStep: journey logo: first missing step "pick-lock" (open row LOGO-07): no message names a pick or its lock; concepts are not offered for a pick (en; reached: readback-confirm > payment-verified-event)
  ❯ Trail.stop tests/journeys/kit.ts:55:11
      53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
      54|       : "";
@@ -141,11 +178,251 @@ MissingStep: journey seo-geo: first missing step "making" (open row SEO-07): the
        |           ^
      56|       `${why} (${this.lang}; ${seen}${also})`);
      57|   }
- ❯ tests/journeys/seo-geo.test.ts:56:9
+ ❯ tests/journeys/order-steps.test.ts:58:15
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'seo-geo', step: 'making', row: 'SEO-07' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+Serialized Error: { journey: 'logo', step: 'pick-lock', row: 'LOGO-07' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > logo: the steps after payment > (en) > LOGO-10: a preview is mailed at once, its link opens a page of the app
+MissingStep: journey logo: first missing step "previews-by-email" (open row LOGO-10): no preview mail is queued for the client after payment (en; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:68:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'logo', step: 'previews-by-email', row: 'LOGO-10' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > logo: the steps after payment > (en) > LOGO-13: the delivery is told to the client with a link that opens
+MissingStep: journey logo: first missing step "delivery" (open row LOGO-13): no delivery message: nothing hands the finished work and its guides to the client (en; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:85:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'logo', step: 'delivery', row: 'LOGO-13' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > logo: the steps after payment > (en) > LOGO-15, LOGO-16: the scheduler's order rules see the order
+MissingStep: journey logo: first missing step "reminders-and-close" (open row LOGO-15): the 24-hour reminder, the 30-day close and the 7-day question do not see this order: no watch is joined for the service (en; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:95:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'logo', step: 'reminders-and-close', row: 'LOGO-15' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > logo: the steps after payment > (ar) > LOGO-06: a machine takes the paid order to its first made step and tells the client
+MissingStep: journey logo: first missing step "making" (open row LOGO-06): no machine is joined: the paid unit ends 'no order machine is joined' (ar; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:48:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'logo', step: 'making', row: 'LOGO-06' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > logo: the steps after payment > (ar) > LOGO-07: the client may change the pick for 5 minutes, then it locks
+MissingStep: journey logo: first missing step "pick-lock" (open row LOGO-07): no message names a pick or its lock; concepts are not offered for a pick (ar; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:58:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'logo', step: 'pick-lock', row: 'LOGO-07' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > logo: the steps after payment > (ar) > LOGO-10: a preview is mailed at once, its link opens a page of the app
+MissingStep: journey logo: first missing step "previews-by-email" (open row LOGO-10): no preview mail is queued for the client after payment (ar; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:68:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'logo', step: 'previews-by-email', row: 'LOGO-10' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > logo: the steps after payment > (ar) > LOGO-13: the delivery is told to the client with a link that opens
+MissingStep: journey logo: first missing step "delivery" (open row LOGO-13): no delivery message: nothing hands the finished work and its guides to the client (ar; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:85:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'logo', step: 'delivery', row: 'LOGO-13' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > logo: the steps after payment > (ar) > LOGO-15, LOGO-16: the scheduler's order rules see the order
+MissingStep: journey logo: first missing step "reminders-and-close" (open row LOGO-15): the 24-hour reminder, the 30-day close and the 7-day question do not see this order: no watch is joined for the service (ar; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:95:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'logo', step: 'reminders-and-close', row: 'LOGO-15' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (en) > CAM-06: a machine takes the paid order to its first made step and tells the client
+MissingStep: journey social-campaigns: first missing step "making" (open row CAM-06): no machine is joined: the paid unit ends 'no order machine is joined' (en; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:48:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'social-campaigns', step: 'making', row: 'CAM-06' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (en) > CAM-10: a preview is mailed at once, its link opens a page of the app
+MissingStep: journey social-campaigns: first missing step "previews-by-email" (open row CAM-10): no preview mail is queued for the client after payment (en; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:68:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'social-campaigns', step: 'previews-by-email', row: 'CAM-10' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (en) > CAM-08: the delivery is told to the client with a link that opens
+MissingStep: journey social-campaigns: first missing step "delivery" (open row CAM-08): no delivery message: nothing hands the finished work and its guides to the client (en; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:85:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'social-campaigns', step: 'delivery', row: 'CAM-08' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (en) > CAM-15, CAM-16: the scheduler's order rules see the order
+MissingStep: journey social-campaigns: first missing step "reminders-and-close" (open row CAM-15): the 24-hour reminder, the 30-day close and the 7-day question do not see this order: no watch is joined for the service (en; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:95:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'social-campaigns', step: 'reminders-and-close', row: 'CAM-15' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (ar) > CAM-06: a machine takes the paid order to its first made step and tells the client
+MissingStep: journey social-campaigns: first missing step "making" (open row CAM-06): no machine is joined: the paid unit ends 'no order machine is joined' (ar; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:48:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'social-campaigns', step: 'making', row: 'CAM-06' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (ar) > CAM-10: a preview is mailed at once, its link opens a page of the app
+MissingStep: journey social-campaigns: first missing step "previews-by-email" (open row CAM-10): no preview mail is queued for the client after payment (ar; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:68:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'social-campaigns', step: 'previews-by-email', row: 'CAM-10' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (ar) > CAM-08: the delivery is told to the client with a link that opens
+MissingStep: journey social-campaigns: first missing step "delivery" (open row CAM-08): no delivery message: nothing hands the finished work and its guides to the client (ar; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:85:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'social-campaigns', step: 'delivery', row: 'CAM-08' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/25]⎯
+
+ FAIL  tests/journeys/order-steps.test.ts > social-campaigns: the steps after payment > (ar) > CAM-15, CAM-16: the scheduler's order rules see the order
+MissingStep: journey social-campaigns: first missing step "reminders-and-close" (open row CAM-15): the 24-hour reminder, the 30-day close and the 7-day question do not see this order: no watch is joined for the service (ar; reached: readback-confirm > payment-verified-event)
+ ❯ Trail.stop tests/journeys/kit.ts:55:11
+     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
+     54|       : "";
+     55|     throw new MissingStep(this.journey, step, row,
+       |           ^
+     56|       `${why} (${this.lang}; ${seen}${also})`);
+     57|   }
+ ❯ tests/journeys/order-steps.test.ts:95:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { journey: 'social-campaigns', step: 'reminders-and-close', row: 'CAM-15' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/25]⎯
 
  FAIL  tests/journeys/social-campaigns.test.ts > social-campaigns journey (en) > runs from sign-up on, or names the missing step
 MissingStep: journey social-campaigns: first missing step "making" (open row CAM-06): the paid unit ended with no machine joined for the service (the campaigns-order hook is pending with W-J): {"state":"done","result":{"notConnected":"paid-social: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
@@ -160,7 +437,7 @@ MissingStep: journey social-campaigns: first missing step "making" (open row CAM
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 Serialized Error: { journey: 'social-campaigns', step: 'making', row: 'CAM-06' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/25]⎯
 
  FAIL  tests/journeys/social-campaigns.test.ts > social-campaigns journey (ar) > runs from sign-up on, or names the missing step
 MissingStep: journey social-campaigns: first missing step "making" (open row CAM-06): the paid unit ended with no machine joined for the service (the campaigns-order hook is pending with W-J): {"state":"done","result":{"notConnected":"paid-social: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
@@ -175,7 +452,7 @@ MissingStep: journey social-campaigns: first missing step "making" (open row CAM
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 Serialized Error: { journey: 'social-campaigns', step: 'making', row: 'CAM-06' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/25]⎯
 
  FAIL  tests/journeys/social-content.test.ts > social content journey (en) > runs from sign-up on, or names the missing step
 MissingStep: journey social-content: first missing step "making" (open row SOC-07): the paid unit ended with no machine joined for the service (the social machine has no production doors for the writer, seats and pictures): {"state":"done","result":{"notConnected":"organic-social: no order machine is joined for it on this host"}} (en; reached: sign-up > readback-confirm > payment-verified-event)
@@ -190,7 +467,7 @@ MissingStep: journey social-content: first missing step "making" (open row SOC-0
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 Serialized Error: { journey: 'social-content', step: 'making', row: 'SOC-07' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/25]⎯
 
  FAIL  tests/journeys/social-content.test.ts > social content journey (ar) > runs from sign-up on, or names the missing step
 MissingStep: journey social-content: first missing step "making" (open row SOC-07): the paid unit ended with no machine joined for the service (the social machine has no production doors for the writer, seats and pictures): {"state":"done","result":{"notConnected":"organic-social: no order machine is joined for it on this host"}} (ar; reached: sign-up > readback-confirm > payment-verified-event)
@@ -205,37 +482,7 @@ MissingStep: journey social-content: first missing step "making" (open row SOC-0
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 Serialized Error: { journey: 'social-content', step: 'making', row: 'SOC-07' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
-
- FAIL  tests/journeys/social-content.test.ts > social content: the links it mails lead somewhere (en) > every link of a preview and of the delivery is a route of the app
-MissingStep: journey social-content: first missing step "previews-by-email" (open row SOC-10): the mail links lead to no page of the app: /client/messages, /client/messages?piece=o1%2Fp1, /client/messages?piece=o1%2Fp2 (en; reached: nothing)
- ❯ Trail.stop tests/journeys/kit.ts:55:11
-     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     54|       : "";
-     55|     throw new MissingStep(this.journey, step, row,
-       |           ^
-     56|       `${why} (${this.lang}; ${seen}${also})`);
-     57|   }
- ❯ tests/journeys/social-content.test.ts:187:11
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'social-content', step: 'previews-by-email', row: 'SOC-10' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
-
- FAIL  tests/journeys/social-content.test.ts > social content: the links it mails lead somewhere (ar) > every link of a preview and of the delivery is a route of the app
-MissingStep: journey social-content: first missing step "previews-by-email" (open row SOC-10): the mail links lead to no page of the app: /client/messages, /client/messages?piece=o1%2Fp1, /client/messages?piece=o1%2Fp2 (ar; reached: nothing)
- ❯ Trail.stop tests/journeys/kit.ts:55:11
-     53|     const also = this.notes.length ? `; also: ${this.notes.join("; ")}`
-     54|       : "";
-     55|     throw new MissingStep(this.journey, step, row,
-       |           ^
-     56|       `${why} (${this.lang}; ${seen}${also})`);
-     57|   }
- ❯ tests/journeys/social-content.test.ts:187:11
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-Serialized Error: { journey: 'social-content', step: 'previews-by-email', row: 'SOC-10' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/25]⎯
 
  FAIL  tests/journeys/website.test.ts > website journey (ar) > runs from sign-up to the concepts, or names the missing step
 MissingStep: journey website: first missing step "client-lines-in-arabic" (open row WEB-AR): the walk is whole but its Arabic is not (ar; reached: sign-up > readback-confirm > payment-verified-event > concepts-after-payment; also: payment: the Arabic line is served in English (row WEB-AR); pick: the Arabic line is served in English (row WEB-AR); approve: the Arabic line is served in English (row WEB-AR))
@@ -251,7 +498,7 @@ MissingStep: journey website: first missing step "client-lines-in-arabic" (open 
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 Serialized Error: { journey: 'website', step: 'client-lines-in-arabic', row: 'WEB-AR' }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/25]⎯
 
 ## worker-service: social, search, website, silence, support
 $ (cd packages/worker-service && npx vitest run tests/social-order.test.ts tests/search-order.test.ts tests/search-set.test.ts tests/website-order.test.ts tests/silence.test.ts tests/support-answer.test.ts)
@@ -261,9 +508,9 @@ exit 0
 
 
  Test Files  6 passed (6)
-      Tests  59 passed (59)
-   Start at  07:46:00
-   Duration  213.09s (tests 94%, transform 3%, import 3%)
+      Tests  61 passed (61)
+   Start at  08:11:53
+   Duration  250.71s (tests 96%, import 3%, transform 1%)
 
 ## signup: sign-up, brief gate, signed payment
 $ (cd packages/signup && npx vitest run tests/parts.test.ts tests/pay-first.test.ts)
@@ -274,8 +521,8 @@ exit 0
 
  Test Files  2 passed (2)
       Tests  29 passed (29)
-   Start at  07:49:34
-   Duration  5.85s (transform 73%, import 26%, tests 1%)
+   Start at  08:16:04
+   Duration  2.90s (import 51%, transform 46%, tests 3%)
 
 ## host-prod: the paid start unit and the payment record
 $ (cd packages/host-prod && npx vitest run tests/order-start.test.ts tests/runner-orders.test.ts)
@@ -286,8 +533,8 @@ exit 0
 
  Test Files  2 passed (2)
       Tests  9 passed (9)
-   Start at  07:49:40
-   Duration  12.18s (transform 61%, tests 21%, import 18%)
+   Start at  08:16:08
+   Duration  6.90s (tests 37%, transform 31%, import 31%)
 
 ## site-deploy: reminders, close, the 7-day question
 $ (cd packages/site-deploy && npx vitest run tests/order-rules.test.ts tests/order-rules-all.test.ts)
@@ -298,20 +545,50 @@ exit 0
 
  Test Files  2 passed (2)
       Tests  19 passed (19)
-   Start at  07:49:53
-   Duration  5.60s (transform 73%, import 25%, tests 2%)
+   Start at  08:16:15
+   Duration  2.72s (import 51%, transform 45%, tests 3%)
 
 ## host-prod: the order watches of every service
 $ (cd packages/host-prod && npx vitest run tests/order-watch.test.ts)
-exit 0
+exit 1
 
  RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/host-prod
 
+ ❯ tests/order-watch.test.ts (6 tests | 1 failed) 1802ms
+   ❯ the search order is watched (1)
+     × lists an open order with no record yet as waiting, and a paid whole one as not 66ms
 
- Test Files  1 passed (1)
-      Tests  6 passed (6)
-   Start at  07:49:59
-   Duration  5.29s (import 36%, tests 34%, transform 30%)
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  08:16:18
+   Duration  5.80s (import 37%, tests 32%, transform 31%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/order-watch.test.ts > the search order is watched > lists an open order with no record yet as waiting, and a paid whole one as not
+AssertionError: expected { order: 'q2', paid: true, …(5) } to match object { waiting: false, paid: true, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "approved": true,
++   "approved": false,
+    "paid": true,
+    "waiting": false,
+  }
+
+ ❯ tests/order-watch.test.ts:75:45
+     73|     expect(f.find((o) => o.order === "q1")).toMatchObject({ waiting: t…
+     74|       paid: false });
+     75|     expect(f.find((o) => o.order === "q2")).toMatchObject({
+       |                                             ^
+     76|       waiting: false, paid: true, approved: true });
+     77|     await x.h.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 
 ## engine: revisions and silence
 $ (cd packages/engine && npx vitest run tests/marketing/revisions.test.ts tests/marketing/silence.test.ts)
@@ -322,8 +599,8 @@ exit 0
 
  Test Files  2 passed (2)
       Tests  26 passed (26)
-   Start at  07:50:04
-   Duration  2.49s (transform 77%, import 22%, tests 1%)
+   Start at  08:16:24
+   Duration  1.08s (transform 51%, import 47%, tests 2%)
 
 ## marketing: zip guides, support, intake chat
 $ (cd packages/marketing && npx vitest run tests/marketing/zip-guide-scenario.test.ts tests/marketing/support-answer.test.ts tests/marketing/support-entry.test.ts tests/marketing/services/intake-chat-scenario.test.ts)
@@ -333,7 +610,7 @@ exit 0
 
 === DELIVERY (coded flow: marketingDeliverZip) ===
 zip: C-0042-J001-v1.zip, 48126 bytes
-No errors detected in compressed data of /tmp/scenario-4rx-m3M2re/delivered/C-0042-J001-v1.zip.
+No errors detected in compressed data of /tmp/scenario-4rx-29kbjv/delivered/C-0042-J001-v1.zip.
 files in the zip: 36 (site 3, guide 32, README 1)
 === FILE LIST ===
 README.txt  (653 bytes)
@@ -377,12 +654,12 @@ as delivered: 32 guide pages opened, 102 internal links followed, 74 links to pr
 === THE SAME ZIP WITH THE ARABIC PAGES WRITTEN IN ARABIC ===
 arabic written: 32 guide pages opened, 118 internal links followed, 74 links to provider help pages (not followed offline), 0 broken
 right-to-left Arabic pages: 16 of 16
-READY_DIRS /tmp/scenario-4rx-m3M2re/unzipped /tmp/scenario-4rx-m3M2re/unzipped-ar
+READY_DIRS /tmp/scenario-4rx-29kbjv/unzipped /tmp/scenario-4rx-29kbjv/unzipped-ar
 
  Test Files  4 passed (4)
       Tests  28 passed (28)
-   Start at  07:50:07
-   Duration  6.80s (transform 68%, import 30%, tests 1%)
+   Start at  08:16:26
+   Duration  3.93s (import 55%, transform 42%, tests 3%)
 
 ## business-kit and piece-post
 $ (cd packages/business-kit && npx vitest run tests/kit.test.ts)
@@ -393,8 +670,8 @@ exit 0
 
  Test Files  1 passed (1)
       Tests  14 passed (14)
-   Start at  07:50:14
-   Duration  21.09s (tests 89%, import 7%, transform 4%)
+   Start at  08:16:30
+   Duration  20.68s (tests 92%, import 7%, transform 1%)
 
 ## piece-post
 $ (cd packages/piece-post && npx vitest run tests/post.test.ts)
@@ -405,8 +682,8 @@ exit 0
 
  Test Files  1 passed (1)
       Tests  21 passed (21)
-   Start at  07:50:36
-   Duration  532ms (transform 73%, import 21%, tests 6%, worker 1%)
+   Start at  08:16:51
+   Duration  278ms (import 45%, transform 43%, tests 11%, worker 1%)
 
 ## web app: support, dashboard, content zip, service chats
 $ (cd apps/web && npx vitest run tests/support-page.test.tsx tests/support-file.test.ts tests/owner-readonly.test.ts tests/owner-export.test.ts tests/owner-access.test.ts tests/content-zip.test.ts tests/service-chats.test.ts tests/service-flow.test.ts)
@@ -417,11 +694,11 @@ exit 0
 
  Test Files  8 passed (8)
       Tests  66 passed (66)
-   Start at  07:50:37
-   Duration  12.69s (import 47%, transform 46%, tests 7%)
+   Start at  08:16:52
+   Duration  8.78s (import 65%, transform 27%, tests 8%)
 
-     Import  1454 modules were evaluated 2742 times · 5.63s total, 47% of tracked time
-             ~2.65s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+     Import  1462 modules were evaluated 2579 times · 5.27s total, 65% of tracked time
+             ~2.28s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
              learn more: https://vitest.dev/guide/improving-performance#test-isolation
 
 ## flow tools: pick lock, approvals, steps, rounds
@@ -431,174 +708,192 @@ TAP version 13
 # Subtest: 4rd: a seat sends it back with reasons, then approves
 ok 1 - 4rd: a seat sends it back with reasons, then approves
   ---
-  duration_ms: 1.657202
+  duration_ms: 1.510008
   type: 'test'
   ...
 # Subtest: 4rd: a consult is filed with the answer, then it decides
 ok 2 - 4rd: a consult is filed with the answer, then it decides
   ---
-  duration_ms: 0.284372
+  duration_ms: 0.265603
   type: 'test'
   ...
 # Subtest: 4rd: a consult of a seat outside the matter is refused
 ok 3 - 4rd: a consult of a seat outside the matter is refused
   ---
-  duration_ms: 0.390312
+  duration_ms: 0.323288
   type: 'test'
   ...
 # Subtest: 4rd: a disagreement escalates to the next senior seat
 ok 4 - 4rd: a disagreement escalates to the next senior seat
   ---
-  duration_ms: 0.395071
+  duration_ms: 0.339517
   type: 'test'
   ...
 # Subtest: 4rd: doubt escalates; two returns escalate
 ok 5 - 4rd: doubt escalates; two returns escalate
   ---
-  duration_ms: 0.283103
+  duration_ms: 0.271845
   type: 'test'
   ...
 # Subtest: 4rd: the final seat decides; two returns hold it
 ok 6 - 4rd: the final seat decides; two returns hold it
   ---
-  duration_ms: 0.224838
+  duration_ms: 0.160417
   type: 'test'
   ...
 # Subtest: 4rd: an unknown verdict or stance is refused
 ok 7 - 4rd: an unknown verdict or stance is refused
   ---
-  duration_ms: 0.188344
+  duration_ms: 0.104638
   type: 'test'
   ...
 # Subtest: 4rd: the seat call checks the model and parses the answer
 ok 8 - 4rd: the seat call checks the model and parses the answer
   ---
-  duration_ms: 0.490667
+  duration_ms: 0.513483
   type: 'test'
   ...
 # Subtest: a pick inside its five minutes is not on the order
 ok 9 - a pick inside its five minutes is not on the order
   ---
-  duration_ms: 0.584858
+  duration_ms: 0.463686
   type: 'test'
   ...
 # Subtest: the order waits for the lock; then the pick joins it
 ok 10 - the order waits for the lock; then the pick joins it
   ---
-  duration_ms: 2.027814
+  duration_ms: 1.705328
   type: 'test'
   ...
 # Subtest: no pick record: the order waits on the client as before
 ok 11 - no pick record: the order waits on the client as before
   ---
-  duration_ms: 0.289462
+  duration_ms: 0.277452
   type: 'test'
   ...
 # Subtest: a pick the flow refuses leaves the order waiting for a pick
 ok 12 - a pick the flow refuses leaves the order waiting for a pick
   ---
-  duration_ms: 0.433299
+  duration_ms: 0.249445
   type: 'test'
   ...
 # Subtest: the job ticks: waits and tells once, then builds on after lock
 ok 13 - the job ticks: waits and tells once, then builds on after lock
   ---
-  duration_ms: 2.988497
+  duration_ms: 3.11672
   type: 'test'
   ...
 # Subtest: 4iv/4iw: each lab/cap-* has a reference pair
 ok 14 - 4iv/4iw: each lab/cap-* has a reference pair
   ---
-  duration_ms: 1.267443
+  duration_ms: 1.575826
   type: 'test'
   ...
 # Subtest: 4iv: the shaders README points to the pair index
 ok 15 - 4iv: the shaders README points to the pair index
   ---
-  duration_ms: 0.138714
+  duration_ms: 0.350338
   type: 'test'
   ...
 # Subtest: 4jn: every manual rule maps to a pack heading
 ok 16 - 4jn: every manual rule maps to a pack heading
   ---
-  duration_ms: 2.509382
+  duration_ms: 2.327903
   type: 'test'
   ...
 # Subtest: 4jn: the web-developer entry links every guide file
 ok 17 - 4jn: the web-developer entry links every guide file
   ---
-  duration_ms: 0.208848
+  duration_ms: 0.164567
   type: 'test'
   ...
 # Subtest: every later step is bound, in the flow's order
 ok 18 - every later step is bound, in the flow's order
   ---
-  duration_ms: 2.567617
+  duration_ms: 0.993979
   type: 'test'
   ...
 # Subtest: ahead lists what follows, client moves included
 ok 19 - ahead lists what follows, client moves included
   ---
-  duration_ms: 0.432732
+  duration_ms: 0.423912
   type: 'test'
   ...
 # Subtest: no spend allowance: a bound step refuses, its maker never runs
 ok 20 - no spend allowance: a bound step refuses, its maker never runs
   ---
-  duration_ms: 0.533922
+  duration_ms: 1.010071
   type: 'test'
   ...
 # Subtest: with an allowance the maker runs and the flow files its records
 ok 21 - with an allowance the maker runs and the flow files its records
   ---
-  duration_ms: 1.119909
+  duration_ms: 1.427439
   type: 'test'
   ...
 # Subtest: a step out of sequence is refused before any call
 ok 22 - a step out of sequence is refused before any call
   ---
-  duration_ms: 0.398296
+  duration_ms: 0.607289
   type: 'test'
   ...
 # Subtest: the flow's refusal comes back as a failed step
 ok 23 - the flow's refusal comes back as a failed step
   ---
-  duration_ms: 0.571525
+  duration_ms: 0.986512
   type: 'test'
   ...
 # Subtest: no maker connected: refused, not faked
 ok 24 - no maker connected: refused, not faked
   ---
-  duration_ms: 0.316465
+  duration_ms: 0.864231
   type: 'test'
   ...
 # Subtest: a filed step is not run again (re-tick is idempotent)
 ok 25 - a filed step is not run again (re-tick is idempotent)
   ---
-  duration_ms: 0.188928
+  duration_ms: 0.363916
   type: 'test'
   ...
 # Subtest: the build waits for payment: the port holds it unpaid
 ok 26 - the build waits for payment: the port holds it unpaid
   ---
-  duration_ms: 0.442135
+  duration_ms: 0.643545
   type: 'test'
   ...
 # Subtest: dry mode runs nothing
 ok 27 - dry mode runs nothing
   ---
-  duration_ms: 0.418448
+  duration_ms: 0.41167
   type: 'test'
   ...
-1..27
-# tests 27
+# Subtest: 4tr: every visual step is refused by the pre-make gate while making is paused, before any spend
+ok 28 - 4tr: every visual step is refused by the pre-make gate while making is paused, before any spend
+  ---
+  duration_ms: 2.56021
+  type: 'test'
+  ...
+# Subtest: 4tn: the maker hands the guideline files to its seat and the plan lists them
+ok 29 - 4tn: the maker hands the guideline files to its seat and the plan lists them
+  ---
+  duration_ms: 0.475982
+  type: 'test'
+  ...
+# Subtest: the floor guidelines are not a visual step: no pause
+ok 30 - the floor guidelines are not a visual step: no pause
+  ---
+  duration_ms: 0.134119
+  type: 'test'
+  ...
+1..30
+# tests 30
 # suites 0
-# pass 27
+# pass 30
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2309.065609
+# duration_ms 2308.290896
 
 ## mubinflow.ae
 $ (cd . && node --test site-v2/tests/site.test.mjs)
@@ -607,25 +902,25 @@ TAP version 13
 # Subtest: 4kl: copy has no AI, in either language
 ok 1 - 4kl: copy has no AI, in either language
   ---
-  duration_ms: 2.602377
+  duration_ms: 2.433403
   type: 'test'
   ...
 # Subtest: 4kl: footer links lead to built pages
 ok 2 - 4kl: footer links lead to built pages
   ---
-  duration_ms: 0.789581
+  duration_ms: 0.86826
   type: 'test'
   ...
 # Subtest: 4kl: after the build, every internal link has a built file
 ok 3 - 4kl: after the build, every internal link has a built file
   ---
-  duration_ms: 505.88147
+  duration_ms: 552.595791
   type: 'test'
   ...
 # Subtest: 4kl: contact, terms, privacy pages exist in both languages
 not ok 4 - 4kl: contact, terms, privacy pages exist in both languages # TODO LEDGER 4ky: these pages come through our own site job in the coded flow, not built here
   ---
-  duration_ms: 0.473317
+  duration_ms: 0.398924
   type: 'test'
   location: '/home/user/MubinFlow-Marketing-/site-v2/tests/site.test.mjs:78:1'
   failureType: 'testCodeFailure'
@@ -647,43 +942,43 @@ not ok 4 - 4kl: contact, terms, privacy pages exist in both languages # TODO LED
 # Subtest: 4ih/4ir: the eight products, live flags, no HR product
 ok 5 - 4ih/4ir: the eight products, live flags, no HR product
   ---
-  duration_ms: 0.741807
+  duration_ms: 0.799523
   type: 'test'
   ...
 # Subtest: 4is: a coming-soon card is name and mark only
 ok 6 - 4is: a coming-soon card is name and mark only
   ---
-  duration_ms: 0.431406
+  duration_ms: 0.484142
   type: 'test'
   ...
 # Subtest: 4il/4is/4sx: Marketing leads to the app, others to contact
 ok 7 - 4il/4is/4sx: Marketing leads to the app, others to contact
   ---
-  duration_ms: 0.125443
+  duration_ms: 0.130462
   type: 'test'
   ...
 # Subtest: 4ii: footer carries the licence line, both languages
 ok 8 - 4ii: footer carries the licence line, both languages
   ---
-  duration_ms: 0.091899
+  duration_ms: 0.096623
   type: 'test'
   ...
 # Subtest: 4io: no VAT line and no price on the page
 ok 9 - 4io: no VAT line and no price on the page
   ---
-  duration_ms: 0.493697
+  duration_ms: 0.350611
   type: 'test'
   ...
 # Subtest: 4lg: the built page names all five search parts, both languages
 ok 10 - 4lg: the built page names all five search parts, both languages
   ---
-  duration_ms: 504.592648
+  duration_ms: 476.22952
   type: 'test'
   ...
 # Subtest: 4sx: Marketing is Live and its Start opens the client app, in both languages, never the placeholder or Contact
 ok 11 - 4sx: Marketing is Live and its Start opens the client app, in both languages, never the placeholder or Contact
   ---
-  duration_ms: 0.627009
+  duration_ms: 0.911331
   type: 'test'
   ...
 1..11
@@ -694,7 +989,7 @@ ok 11 - 4sx: Marketing is Live and its Start opens the client app, in both langu
 # cancelled 0
 # skipped 0
 # todo 1
-# duration_ms 1068.896563
+# duration_ms 1088.326356
 
 ## the gap tool and the done gate
 $ (cd . && node --import tsx --test tools/workflow-gaps.test.mjs tools/done-gate.test.mjs)
@@ -703,169 +998,169 @@ TAP version 13
 # Subtest: a complete record has no problems
 ok 1 - a complete record has no problems
   ---
-  duration_ms: 1.616727
+  duration_ms: 1.641895
   type: 'test'
   ...
 # Subtest: every missing field is named
 ok 2 - every missing field is named
   ---
-  duration_ms: 0.349903
+  duration_ms: 0.360469
   type: 'test'
   ...
 # Subtest: a referenced file that does not exist is a problem
 ok 3 - a referenced file that does not exist is a problem
   ---
-  duration_ms: 0.127791
+  duration_ms: 0.134133
   type: 'test'
   ...
 # Subtest: check output from another day is a problem
 ok 4 - check output from another day is a problem
   ---
-  duration_ms: 0.188743
+  duration_ms: 0.200819
   type: 'test'
   ...
 # Subtest: done with open gaps is a problem; not done may have gaps
 ok 5 - done with open gaps is a problem; not done may have gaps
   ---
-  duration_ms: 0.097391
+  duration_ms: 0.101236
   type: 'test'
   ...
 # Subtest: a failing count in a done record is a problem
 ok 6 - a failing count in a done record is a problem
   ---
-  duration_ms: 0.111791
+  duration_ms: 0.166736
   type: 'test'
   ...
 # Subtest: visual needs uiBans and doorTrace with a rules version
 ok 7 - visual needs uiBans and doorTrace with a rules version
   ---
-  duration_ms: 0.195353
+  duration_ms: 0.226705
   type: 'test'
   ...
 # Subtest: a not-done visual record may lack the evidence
 ok 8 - a not-done visual record may lack the evidence
   ---
-  duration_ms: 0.068935
+  duration_ms: 0.080835
   type: 'test'
   ...
 # Subtest: a JSON door trace with a rules version is accepted
 ok 9 - a JSON door trace with a rules version is accepted
   ---
-  duration_ms: 0.185367
+  duration_ms: 0.190846
   type: 'test'
   ...
 # Subtest: visual cannot be done while the ui-bans tool is absent
 ok 10 - visual cannot be done while the ui-bans tool is absent
   ---
-  duration_ms: 0.207944
+  duration_ms: 0.213517
   type: 'test'
   ...
 # Subtest: gateProblems and the CLI exit 1 on a bad record
 ok 11 - gateProblems and the CLI exit 1 on a bad record
   ---
-  duration_ms: 30.774424
+  duration_ms: 27.592438
   type: 'test'
   ...
 # Subtest: the CLI exits 0 on an empty register
 ok 12 - the CLI exits 0 on an empty register
   ---
-  duration_ms: 26.322781
+  duration_ms: 27.885807
   type: 'test'
   ...
 # Subtest: HANDOVER guard: planted claim without a record fails
 ok 13 - HANDOVER guard: planted claim without a record fails
   ---
-  duration_ms: 0.642564
+  duration_ms: 0.773328
   type: 'test'
   ...
 # Subtest: HANDOVER guard reads unit ids in any case
 ok 14 - HANDOVER guard reads unit ids in any case
   ---
-  duration_ms: 0.236
+  duration_ms: 0.265039
   type: 'test'
   ...
 # Subtest: HANDOVER.md names no unit as done without a record
 ok 15 - HANDOVER.md names no unit as done without a record
   ---
-  duration_ms: 1.249299
+  duration_ms: 1.355706
   type: 'test'
   ...
 # Subtest: the data is sound: paths, names, statuses, live runs
 ok 16 - the data is sound: paths, names, statuses, live runs
   ---
-  duration_ms: 8.921188
+  duration_ms: 10.62579
   type: 'test'
   ...
 # Subtest: the index is current (a stale index fails here)
 ok 17 - the index is current (a stale index fails here)
   ---
-  duration_ms: 1.293824
+  duration_ms: 1.181936
   type: 'test'
   ...
 # Subtest: every journey of the brief has rows, each step has an owner
 ok 18 - every journey of the brief has rows, each step has an owner
   ---
-  duration_ms: 0.306718
+  duration_ms: 0.371398
   type: 'test'
   ...
 # Subtest: counts add up to the rows
 ok 19 - counts add up to the rows
   ---
-  duration_ms: 0.178167
+  duration_ms: 0.336861
   type: 'test'
   ...
 # Subtest: the index fits the line limit
 ok 20 - the index fits the line limit
   ---
-  duration_ms: 1.289033
+  duration_ms: 4.189836
   type: 'test'
   ...
 # Subtest: planted: a code file that is not there
 ok 21 - planted: a code file that is not there
   ---
-  duration_ms: 0.275289
+  duration_ms: 0.371846
   type: 'test'
   ...
 # Subtest: planted: a test name that is not in the file
 ok 22 - planted: a test name that is not in the file
   ---
-  duration_ms: 0.236472
+  duration_ms: 0.380693
   type: 'test'
   ...
 # Subtest: planted: proven with no live run, or a live run not filed
 ok 23 - planted: proven with no live run, or a live run not filed
   ---
-  duration_ms: 0.111306
+  duration_ms: 0.130944
   type: 'test'
   ...
 # Subtest: planted: proven with no code or no test
 ok 24 - planted: proven with no code or no test
   ---
-  duration_ms: 0.343244
+  duration_ms: 0.663741
   type: 'test'
   ...
 # Subtest: planted: an open row that says nothing, a proven row with a gap
 ok 25 - planted: an open row that says nothing, a proven row with a gap
   ---
-  duration_ms: 0.28843
+  duration_ms: 0.403826
   type: 'test'
   ...
 # Subtest: planted: a duplicate id, an unknown journey, a journey with no row
 ok 26 - planted: a duplicate id, an unknown journey, a journey with no row
   ---
-  duration_ms: 0.650614
+  duration_ms: 0.470441
   type: 'test'
   ...
 # Subtest: a step with no code is an open row saying so
 ok 27 - a step with no code is an open row saying so
   ---
-  duration_ms: 0.097488
+  duration_ms: 0.080611
   type: 'test'
   ...
 # Subtest: every row a journey test names is a row of the list
 ok 28 - every row a journey test names is a row of the list
   ---
-  duration_ms: 0.448464
+  duration_ms: 0.512066
   type: 'test'
   ...
 1..28
@@ -876,7 +1171,7 @@ ok 28 - every row a journey test names is a row of the list
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 150.609738
+# duration_ms 150.516241
 
 ## line length
 $ (cd . && node tools/check-lines.mjs)
@@ -890,7 +1185,7 @@ line length ok (max 80)
   0  signup: sign-up, brief gate, signed payment
   0  host-prod: the paid start unit and the payment record
   0  site-deploy: reminders, close, the 7-day question
-  0  host-prod: the order watches of every service
+  1  host-prod: the order watches of every service
   0  engine: revisions and silence
   0  marketing: zip guides, support, intake chat
   0  business-kit and piece-post

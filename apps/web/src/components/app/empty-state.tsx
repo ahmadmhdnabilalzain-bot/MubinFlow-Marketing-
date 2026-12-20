@@ -10,7 +10,7 @@ export function EmptyState({ icon, title, body, action, className }: {
     {icon ? <span aria-hidden className={
       "grid size-11 place-items-center rounded-full "
       + "bg-app-sunken text-app-text-2"}>{icon}</span> : null}
-    <h3 className="app-t-h3">{title}</h3>
+    <h2 className="app-t-h3">{title}</h2>
     {body ? <p className="app-t-small max-w-[34ch]">{body}</p> : null}
     {action ? <div className="mt-1">{action}</div> : null}
   </div>;

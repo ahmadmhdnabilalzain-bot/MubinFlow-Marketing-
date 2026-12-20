@@ -54,7 +54,7 @@ async function signUp(host: Awaited<ReturnType<typeof openHost>>) {
   const texts = loadTexts(join(import.meta.dirname, "../../signup/texts"));
   const c = await flow.complete({
     mobile: "0500000001",
-    email, business: "Dune Bakery",
+    email, proof: s.proof, business: "Dune Bakery",
     terms: texts.terms.version, privacy: texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
   return c;

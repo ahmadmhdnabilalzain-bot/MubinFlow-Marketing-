@@ -30,10 +30,10 @@ export default async function Brief({ searchParams }: {
       <Status tone={v.state === "approved" ? "ok" : v.state === "ready"
         ? "info" : "warn"}>{t(v.state)}</Status>
       {rows.map(([k, items]) => <Card key={k}>
-        <CardHeader title={t(k)} />
+        <CardHeader title={t(k)} level={2} />
         <ul className="grid gap-1.5">{items.map((x) => <li key={x} dir="auto"
           className="app-t-body">{x}</li>)}</ul></Card>)}
-      <Card><CardHeader title={t("vision")} />
+      <Card><CardHeader title={t("vision")} level={2} />
         <p dir="auto" className="app-t-body">{v.vision}</p></Card>
       {v.state === "ready" ? <div className="grid gap-2 sm:grid-cols-2">
         <form action={approveBrief}><Button type="submit" size="lg" block
