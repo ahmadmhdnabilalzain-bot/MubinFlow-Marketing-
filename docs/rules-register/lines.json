@@ -38823,21 +38823,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:1068",
-   "file": "org/knowledge-map.json",
-   "line": 1068,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:1072",
    "file": "org/knowledge-map.json",
    "line": 1072,
@@ -38886,6 +38871,21 @@
    "id": "org/knowledge-map.json:1084",
    "file": "org/knowledge-map.json",
    "line": 1084,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/knowledge-pool.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:1088",
+   "file": "org/knowledge-map.json",
+   "line": 1088,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -40308,6 +40308,34 @@
    "evidence": [
     "packages/spec-cost/tests/spec-cost.test.ts",
     "packages/worker-service/tests/schedule-def.test.ts"
+   ]
+  },
+  {
+   "id": "org/pool-scope-allow.json:7",
+   "file": "org/pool-scope-allow.json",
+   "line": 7,
+   "words": [
+    "\"fragment of the line, never a line number. An entry whose ",
+    "text\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-audit-full.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-scope-allow.json:8",
+   "file": "org/pool-scope-allow.json",
+   "line": 8,
+   "words": [
+    "\"is gone from its file fails the check. Never allow a ",
+    "passage that\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-audit-full.test.mjs"
    ]
   },
   {

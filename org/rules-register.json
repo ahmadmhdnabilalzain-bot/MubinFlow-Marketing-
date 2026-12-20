@@ -26211,6 +26211,181 @@
    "kinds": "all"
   },
   {
+   "id": "L-4up",
+   "source": {
+    "ledger": "4up",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I dont know why suddenly the limit was burned so quick ",
+    "... There must be something that was eating up the ",
+    "account\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4uq",
+   "source": {
+    "ledger": "4uq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Try to find a way to optimize the tokens usage without ",
+    "affecting the output\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4ur",
+   "source": {
+    "ledger": "4ur",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I want the pool perfect / I want maximum optimization ",
+    "possible / I want the agents to use the pool properly\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "owner rule on the pool; unit FIX-MAP"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4us",
+   "source": {
+    "ledger": "4us",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"For now i dont wanna use the api. Only once we go live i ",
+    "will use it\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "owner rule on the pool; unit W-CACHE"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4ut",
+   "source": {
+    "ledger": "4ut",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"The knowledge is split correctly, stuff that are needed ",
+    "in multiple, like the common knowledge that is needed in ",
+    "every service is duplicated, and every service is then in ",
+    "terms of the pool audited fully for no conflicts and in ",
+    "the best way possible, and then we get it merged and green ",
+    "... It should pass the test. It should be accessible by ",
+    "agents in a optimized way so that they don't keep on ",
+    "burning so much tokens. So the prompt caching is really ",
+    "important and it has to be done perfectly.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "owner rule on the pool; unit FIX-MAP"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4uv",
+   "source": {
+    "ledger": "4uv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"once we finish with the pool, we will go back to the gaps ",
+    "... I asked for the rivals row comparison and there were ",
+    "many gaps and we need to finish them all. Maybe some of ",
+    "those gaps would also be injected to the knowledge, so ",
+    "when we inject anything after having the pool perfected, ",
+    "it has to be injected in the right way so that we don't ",
+    "keep on auditing with the new errors. So we inject things ",
+    "cleanly from now on.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "owner rule on the pool; unit W-INGEST"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4uw",
+   "source": {
+    "ledger": "4uw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Update the handover in the repo every 30 minutes so that ",
+    "if anything happens, the repo is always updated for any ",
+    "other claude account i have\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/check-handover-fresh.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4ux",
+   "source": {
+    "ledger": "4ux",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"And if the machine is loaded, add more tasks on sub ",
+    "sessions\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/pick-host.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

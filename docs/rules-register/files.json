@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 133,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "(`org/pre-make.json`) refuses picture work in code. ⏎ ",
-    "`decideRevision`, accept). Mails, 24 h reminder, 48 h ",
-    "silence (never"
+    "Rule 4uw: the lead pushes this file at least every 30 ",
+    "minutes while ⏎ - Owner rules today: 4up (at most 6 ",
+    "sessions, checks every 15 to 20"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15177,6 +15177,35 @@
    "words": [
     "\"never how the company works inside.\" ⏎ \"rule\": \"Two ",
     "buttons at most, two or three words, verb first.\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/pool-scope-allow/part-01.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"siblings, and preserve evidence. Do not repl\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/pool-scope-allow/part-03.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"craft, and replies to comments only if the c\" ⏎ ",
+    "\"community manager; do not publish them in a\""
    ],
    "check": "review",
    "reasonKey": "guidance",
