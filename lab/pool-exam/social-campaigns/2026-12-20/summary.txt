@@ -1,0 +1,11 @@
+PASS cam-01 ppc-specialist 100/100
+PASS cam-02 ppc-specialist 100/100
+PASS cam-03 ppc-specialist 100/100
+PASS cam-04 ppc-specialist 100/100
+PASS cam-05 performance-lead 100/100
+PASS cam-06 ppc-specialist 100/100
+PASS cam-07 ppc-specialist 100/100
+PASS cam-08 community-manager 100/100
+PASS cam-09 performance-lead 100/100
+PASS cam-10 copywriter 100/100
+SERVICE PASS social-campaigns 10 cases, mean 100, failed none

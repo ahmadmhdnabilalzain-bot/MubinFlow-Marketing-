@@ -1,0 +1,11 @@
+PASS logo-01 logo-designer 100/100
+PASS logo-02 logo-designer 100/100
+PASS logo-03 logo-designer 100/100
+PASS logo-04 logo-designer 100/100
+PASS logo-05 logo-designer 100/100
+PASS logo-06 logo-designer 100/100
+PASS logo-07 logo-designer 100/100
+PASS logo-08 business-kit-designer 100/100
+PASS logo-09 business-kit-designer 100/100
+PASS logo-10 logo-designer 100/100
+SERVICE PASS logo-and-identity 10 cases, mean 100, failed none

@@ -1,0 +1,11 @@
+PASS ugc-01 film-producer 100/100
+PASS ugc-02 film-producer 100/100
+PASS ugc-03 film-producer 100/100
+PASS ugc-04 film-producer 100/100
+PASS ugc-05 film-editor 100/100
+PASS ugc-06 film-editor 100/100
+PASS ugc-07 colourist 100/100
+PASS ugc-08 compositor 100/100
+PASS ugc-09 film-editor 100/100
+PASS ugc-10 film-producer 100/100
+SERVICE PASS ugc-photo-video 10 cases, mean 100, failed none
