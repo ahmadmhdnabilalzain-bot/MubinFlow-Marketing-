@@ -6,13 +6,6 @@
 // a request that none of these catches goes on as an ordinary change.
 export type ChangeKind = "concept" | "service" | "fact" | "ordinary";
 
-/** Where each other service's own chat is (a placeholder until the
- * service-link map exists). */
-export const SERVICE_CHAT_LINKS: Record<string, string> = {
-  "logo-identity": "/client/chat?service=logo-identity",
-  "organic-social": "/client/chat?service=organic-social",
-};
-
 const re = (...parts: string[]) => new RegExp(parts.join("|"), "iu");
 const V = "(?:chang|switch|replac|swap|redo|different|another|new)\\w*";
 const N = "\\b(?:concept|direction|idea)\\b";

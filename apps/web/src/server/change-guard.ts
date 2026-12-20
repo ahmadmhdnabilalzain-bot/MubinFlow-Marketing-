@@ -5,9 +5,10 @@ import { randomUUID } from "node:crypto";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
 import {
-  ANOTHER_SERVICE, FACT_DONE, LOCKED_WORDS, SERVICE_CHAT_LINKS,
-  USE_PICK_SCREEN, classifyChange,
+  ANOTHER_SERVICE, FACT_DONE, LOCKED_WORDS, USE_PICK_SCREEN,
+  classifyChange,
 } from "../lib/change-rules";
+import { chatRouteOf } from "../lib/service-chats";
 import { secondsLeft } from "../lib/concept-rules";
 
 export type Guarded = { ok: boolean; code?: string; message?: string;
@@ -45,6 +46,6 @@ export async function guardChange(k: HostKit, seat: Seat, client: string,
       : { ok: false, code: "locked", message: says(LOCKED_WORDS) };
   }
   if (c.kind === "service") return { ok: false, code: "other-service",
-    message: `${says(ANOTHER_SERVICE)} ${SERVICE_CHAT_LINKS[c.service!]}` };
+    message: `${says(ANOTHER_SERVICE)} ${chatRouteOf(c.service!)}` };
   return c.kind === "fact" ? fact(k, seat, client, job, words) : null;
 }

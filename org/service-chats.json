@@ -1,0 +1,95 @@
+{
+  "note": "Each service and its chat route; open = can be ordered now.",
+  "services": [
+    {
+      "id": "website",
+      "name": {
+        "en": "Website",
+        "ar": "الموقع الإلكتروني"
+      },
+      "route": "/client/chat?service=website",
+      "open": true
+    },
+    {
+      "id": "organic-social",
+      "name": {
+        "en": "Social media posts",
+        "ar": "منشورات التواصل الاجتماعي"
+      },
+      "route": "/client/chat?service=organic-social",
+      "open": false
+    },
+    {
+      "id": "paid",
+      "name": {
+        "en": "Paid advertising",
+        "ar": "الإعلانات المدفوعة"
+      },
+      "route": "/client/chat?service=paid",
+      "open": false
+    },
+    {
+      "id": "paid-social",
+      "name": {
+        "en": "Paid social ads",
+        "ar": "إعلانات التواصل المدفوعة"
+      },
+      "route": "/client/chat?service=paid-social",
+      "open": false
+    },
+    {
+      "id": "paid-search",
+      "name": {
+        "en": "Search ads",
+        "ar": "إعلانات البحث"
+      },
+      "route": "/client/chat?service=paid-search",
+      "open": false
+    },
+    {
+      "id": "search-keywords",
+      "name": {
+        "en": "Search keywords",
+        "ar": "كلمات البحث"
+      },
+      "route": "/client/chat?service=search-keywords",
+      "open": false
+    },
+    {
+      "id": "search-optimisation",
+      "name": {
+        "en": "Search visibility",
+        "ar": "الظهور في البحث"
+      },
+      "route": "/client/chat?service=search-optimisation",
+      "open": false
+    },
+    {
+      "id": "email-and-messaging",
+      "name": {
+        "en": "Email and messaging",
+        "ar": "البريد والرسائل"
+      },
+      "route": "/client/chat?service=email-and-messaging",
+      "open": false
+    },
+    {
+      "id": "conversion",
+      "name": {
+        "en": "Conversion",
+        "ar": "تحسين التحويل"
+      },
+      "route": "/client/chat?service=conversion",
+      "open": false
+    },
+    {
+      "id": "logo-identity",
+      "name": {
+        "en": "Logo and identity",
+        "ar": "الشعار والهوية"
+      },
+      "route": "/client/chat?service=logo-identity",
+      "open": false
+    }
+  ]
+}
