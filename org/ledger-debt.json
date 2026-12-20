@@ -1426,7 +1426,7 @@
   "id": "4ui",
   "grade": "missing",
   "unit": "W-NOCAP",
-  "plan": "remove call-stopping caps on Claude calls; log expected vs actual; flag over-expected with reason",
+  "plan": "no money cap stops a Claude call; expected vs actual logged",
   "files": [
    "tools/claude-seat.mjs",
    "tools/lib/seat-cost.mjs"
@@ -1438,7 +1438,7 @@
   "id": "4uj",
   "grade": "missing",
   "unit": "lead",
-  "plan": "owner approves the social chat workflow; then a unit builds it with a journey test",
+  "plan": "owner approves the social chat workflow; then build it",
   "files": [
    "docs/plan/social-chat-workflow.md"
   ],
