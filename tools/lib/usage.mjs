@@ -26,7 +26,7 @@ import { isRender, planProblem } from "./render-plan.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
 import { heldReason } from "./usage-vendors.mjs";
-import { recordSpend } from "./spend.mjs";
+import { assertClaude, recordSpend, withTruth } from "./spend.mjs";
 import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
 } from "./model-door.mjs";
@@ -357,10 +357,15 @@ function lost(e, r, status) {
  * cost carries a `flag` with the reasons (LEDGER 4ui); nothing refuses. */
 function append(dir, line) {
   let out = line;
+  if (line.provider === "anthropic") {
+    const c = usageContext();
+    out = withTruth(line, c.services ?? c.service ?? readService(dir));
+    assertClaude(out); // before any line is written (cost truth)
+  }
   if (line.provider === "anthropic" && line.outcome !== "pending") {
     const before = readUsage(dir).filter((l) => l.step === line.step
       && l.job === line.job && l.callId !== line.callId).length;
-    out = withFlag(line, before);
+    out = withFlag(out, before);
   }
   fs.appendFileSync(path.join(dir, USAGE_FILE),
     `${JSON.stringify(out)}\n`);

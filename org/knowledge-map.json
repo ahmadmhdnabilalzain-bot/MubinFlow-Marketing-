@@ -3396,6 +3396,10 @@
    "why": "a verdict, baseline or gap list that may only shrink"
   },
   {
+   "match": "org/door-size.json",
+   "why": "the audit's ceiling of the door's size, a number to guard"
+  },
+  {
    "match": "org/cursor-verdicts.json",
    "why": "a verdict, baseline or gap list that may only shrink"
   },

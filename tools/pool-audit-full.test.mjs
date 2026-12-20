@@ -53,10 +53,37 @@ const clean = (n) => test(`check ${n} passes on a clean root`, () => {
 });
 [1, 2, 3, 4, 5, 6, 7].forEach(clean);
 
-test("check 8 is information and never fails", () => {
-  const x = get(root(), 8);
+const ceil = (r, v) => put(r, "org/door-size.json", JSON.stringify(
+  { ceilings: Object.fromEntries(SERVICES.map((s) => [s, v])) }));
+
+test("check 8 passes under every ceiling", () => {
+  const r = root(); ceil(r, 1e9);
+  const x = get(r, 8);
   assert.equal(x.pass, true);
-  assert.match(lineOf(x), /^check 8 door size: INFO /);
+  assert.match(lineOf(x), /^check 8 door size: PASS 0 \[/);
+});
+
+test("check 8 fails over a ceiling and names service, size, ceiling",
+  () => {
+    const r = root(); ceil(r, 1);
+    const x = get(r, 8);
+    assert.equal(x.pass, false);
+    assert.equal(x.count, SERVICES.length);
+    assert.match(x.items[0],
+      /^website: door is \d+ tokens, over its ceiling of 1 /);
+    assert.match(lineOf(x), /^check 8 door size: FAIL 6 - website: /);
+  });
+
+test("check 8 fails when the ceiling file is missing", () => {
+  const x = get(root(), 8);
+  assert.equal(x.pass, false);
+  assert.match(x.items[0], /org\/door-size\.json is missing/);
+});
+
+test("check 8 passes on the real repository's ceilings", () => {
+  const x = runFull({ root: REPO, only: [8] })[0];
+  assert.equal(x.items.length, 0);
+  assert.equal(x.pass, true);
 });
 
 test("planted: a knowledge file in no rule fails check 1", () => {

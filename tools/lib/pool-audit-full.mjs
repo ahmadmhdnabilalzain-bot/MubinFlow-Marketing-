@@ -1,6 +1,7 @@
 // The full pool audit (LEDGER 4uo, W-PAUDIT): seven checks, each a
 // PASS or FAIL with a count, and the items the fix units work from.
-// Check 8 (door size) is information only. Nothing here fixes the pool
+// Check 8 (door size) holds each service to a ceiling in
+// org/door-size.json. Nothing here fixes the pool
 // and no check makes a model call.
 import fs from "node:fs";
 import path from "node:path";
@@ -151,14 +152,21 @@ export function runFull(opts = {}) {
   });
   if (!opts.only || opts.only.includes(8)) {
     const sizes = doorSizes(base);
-    results.push({ n: 8, name: "door size", info: true, pass: true,
-      perService: {}, global: [], count: sizes.line, items: sizes.items });
+    const items = Object.assign([...sizes.over], { notes: sizes.items });
+    results.push({ n: 8, name: "door size", pass: !items.length,
+      perService: {}, global: [], items, count: items.length,
+      sizes: sizes.line });
   }
   return results;
 }
 
 export const lineOf = (r, s) => {
   if (r.info) return `check ${r.n} ${r.name}: INFO ${r.count}`;
+  if (r.n === 8) { // sizes always; a failure names service, size, ceiling
+    return `check 8 door size: ${r.items.length ? "FAIL" : "PASS"} `
+      + `${r.items.length}${r.items.length ? ` - ${r.items.join("; ")}`
+        : ""} [${r.sizes}]`;
+  }
   const items = s ? r.perService[s] : r.items;
   return `check ${r.n} ${r.name}${s ? ` ${s}` : ""}: ${items.length
     ? "FAIL" : "PASS"} ${items.length}`;
