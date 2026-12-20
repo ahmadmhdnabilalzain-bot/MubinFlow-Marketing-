@@ -90,6 +90,17 @@ describe("sign-in by e-mailed code only", () => {
     expect(codes).toContain(429);
     expect(codes[0]).toBe(200);
   });
+  it("says in a Retry-After header when to try again", async () => {
+    let last: Response | null = null;
+    for (let i = 0; i < 12 && last?.status !== 429; i++) {
+      last = await handleApi(new Request(`${URL0}/auth/code`, {
+        method: "POST", body: JSON.stringify({ email: "wait@x.example" }),
+        headers: { "content-type": "application/json",
+          "x-forwarded-for": "10.9.9.10" } }), ["auth", "code"]);
+    }
+    expect(last?.status).toBe(429);
+    expect(last?.headers.get("retry-after")).toBe("600");
+  });
 });
 
 describe("every endpoint, with a bearer token", () => {

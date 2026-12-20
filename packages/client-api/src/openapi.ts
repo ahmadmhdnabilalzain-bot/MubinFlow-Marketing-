@@ -10,6 +10,12 @@ const WORDS: Record<number, string> = { 200: "Done", 400: "Bad request",
   401: "Not signed in", 403: "Not allowed", 404: "Not found",
   409: "Refused by the service", 429: "Too many tries" };
 
+/** Every 429 says when to try again, in whole seconds. */
+export const RETRY_AFTER_SECONDS = 600;
+const RETRY = { "Retry-After": { required: true,
+  description: "Seconds to wait before trying again",
+  schema: { type: "integer", minimum: 1 } } };
+
 function operation(r: Route) {
   const params = [...(r.path.match(/\{(\w+)\}/g) ?? []).map((m) => ({
     name: m.slice(1, -1), in: "path", required: true,
@@ -24,6 +30,7 @@ function operation(r: Route) {
       content: json(r.body) } } : {}),
     responses: Object.fromEntries(r.statuses.map((c) => [String(c),
       { description: WORDS[c] ?? String(c),
+        ...(c === 429 ? { headers: RETRY } : {}),
         content: json(c === 200 ? r.response : ApiError) }])) };
 }
 
