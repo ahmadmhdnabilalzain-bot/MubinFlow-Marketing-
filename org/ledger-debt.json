@@ -1599,5 +1599,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4vo",
+  "grade": "partial",
+  "unit": "W-DOOR-SPLIT",
+  "plan": "pool.mjs report per service with a shape test",
+  "files": [
+   "docs/verification/pool-report.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

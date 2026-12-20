@@ -3771,3 +3771,9 @@ The owner's words are in
   lead and process rules never enter a door. After the split is
   proven, one Fable sub-session audits the knowledge and writes an
   upgrade plan (owner's own call, beside 4ge).
+- **4vo** (2026-12-20) Owner: "Eventually i need a breakdown for every
+  section. What was upgraded, what does it include, what is duplicated
+  knowledge that is in every section, how does the agent use it, what
+  cant be used if any? How big is context in every section?" A
+  generated pool report per service (`pool.mjs report`, W-DOOR-SPLIT
+  item 8) answers each question and is sent to the owner as a page.

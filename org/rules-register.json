@@ -26748,6 +26748,33 @@
    "kinds": "all"
   },
   {
+   "id": "L-4vo",
+   "source": {
+    "ledger": "4vo",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Eventually i need a breakdown for every section. What was ",
+    "upgraded, what does it include, what is duplicated ",
+    "knowledge that is in every section, how does the agent use ",
+    "it, what cant be used if any? How big is context in every ",
+    "section?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "pool.mjs report per service with a shape test"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

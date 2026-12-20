@@ -1627,3 +1627,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   client work, written as short rule cards; lead and process rules never enter a
   door. After the split is proven, one Fable sub-session audits the knowledge
   and writes an upgrade plan (owner's own call, beside 4ge).
+- 4vo: "Eventually i need a breakdown for every section. What was upgraded, what
+  does it include, what is duplicated knowledge that is in every section, how
+  does the agent use it, what cant be used if...
