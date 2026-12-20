@@ -85,19 +85,21 @@ const RUNS: Record<string, Rec[]> = {
       "2026-12-20", 90000)],
 };
 
-const entry = (id: string, kind: string, subject: string, state: string,
-  at: string): Rec => ({ id, kind, subject, state, at, channel: "form" });
+const entry = (id: string, kind: string, words: string, state: string,
+  at: string, page: string): Rec => ({ id, kind, words, state, at, page,
+  lang: "en", heldForPerson: kind === "complaint" });
 
 const SUPPORT: Record<string, Rec[]> = {
-  "harbour-loaf": [entry("s1", "complaint", "A post went out with the "
-    + "wrong opening hours", "open", "2026-12-19T09:30:00.000Z")],
+  "harbour-loaf": [entry("tk-1", "complaint", "A post went out with the "
+    + "wrong opening hours", "open", "2026-12-19T09:30:00.000Z",
+  "/client/job/C-0001-J001")],
   "meridian-smile": [
-    entry("s2", "form", "How do I change the sign-in e-mail?", "closed",
-      "2026-12-12T11:00:00.000Z"),
-    entry("s3", "complaint", "The first draft arrived a day late", "new",
-      "2026-12-20T06:45:00.000Z")],
-  "dune-atelier": [entry("s4", "form", "Can the posts be in Arabic "
-    + "only?", "open", "2026-12-20T07:30:00.000Z")],
+    entry("tk-2", "stuck", "How do I change the sign-in e-mail?",
+      "closed", "2026-12-12T11:00:00.000Z", "/client/account"),
+    entry("tk-3", "complaint", "The first draft arrived a day late",
+      "open", "2026-12-20T06:45:00.000Z", "/client/job/C-0002-J001")],
+  "dune-atelier": [entry("tk-4", "stuck", "Can the posts be in Arabic "
+    + "only?", "open", "2026-12-20T07:30:00.000Z", "/client")],
 };
 
 const AT = "2026-12-20T08:00:00.000Z";
@@ -113,7 +115,7 @@ export function demoStore(): FixtureStore {
   for (const c of DEMO_CLIENTS.map((x) => x.client)) {
     const per: Partial<Record<Kind, unknown[]>> = {
       "signup-order": ORDERS.filter((r) => r.client === c),
-      "agent-run": RUNS[c] ?? [], "support-entry": SUPPORT[c] ?? [],
+      "agent-run": RUNS[c] ?? [], "help-ticket": SUPPORT[c] ?? [],
       "cost-entry": [] };
     records[c] = per;
   }
@@ -127,7 +129,11 @@ export function demoStore(): FixtureStore {
     standing: [standingRow(0, "behind", 2), standingRow(1, "on-the-path",
       0), standingRow(2, "not-read", 0)] as FixtureStore["standing"],
     firstShot: base.firstShot, health: base.health === null ? null
-      : { ...base.health, snapshot: { ...base.health.snapshot, at: AT },
+      : { ...base.health, snapshot: { ...base.health.snapshot, at: AT,
+        grants: [{ client: "harbour-loaf", connector: "meta",
+          expiresAt: "2027-01-28T00:00:00.000Z" },
+        { client: "meridian-smile", connector: "google",
+          expiresAt: "2026-12-30T00:00:00.000Z" }] },
         alerts: base.health.alerts.map((a) => ({ ...a,
           client: "harbour-loaf" })) },
     records };

@@ -1,5 +1,5 @@
-// The support view (LEDGER 4rt): every support-form entry and every
-// complaint, as the `support-entry` records hold them. The owner also
+// The support view (LEDGER 4rt): every help request and complaint,
+// as the `help-ticket` records hold them. The owner also
 // gets each one by e-mail; this is the same list, read only.
 import type { Cell, Dataset } from "./model";
 import { col, l } from "./model";
@@ -18,8 +18,8 @@ export function support(x: Facts): Dataset {
   s.channel]);
   return { subject: "support", asOf: x.asOf,
     title: l("Support", "الدعم"),
-    lead: l("Support-form entries and complaints, newest first.",
-      "رسائل نموذج الدعم والشكاوى، الأحدث أولًا."),
+    lead: l("Help requests and complaints from the help widget, newest first.",
+      "طلبات المساعدة والشكاوى من أداة المساعدة، الأحدث أولًا."),
     kpis: [kpi("all", "Entries", "الرسائل", all.length),
       kpi("open", "Not closed", "غير مغلقة", live.length, "int",
         live.length > 0 ? "warn" : "good"),
@@ -32,5 +32,5 @@ export function support(x: Facts): Dataset {
         col("client", "Client", "العميل"),
         col("kind", "Kind", "النوع"), col("subject", "Subject", "الموضوع"),
         col("state", "State", "الحالة"),
-        col("channel", "Channel", "القناة")], rows)] };
+        col("channel", "Page", "الصفحة")], rows)] };
 }

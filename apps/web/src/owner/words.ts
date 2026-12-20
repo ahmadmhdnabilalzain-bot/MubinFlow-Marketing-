@@ -53,11 +53,11 @@ const SERVICE: Record<string, L> = {
   "search-keywords": l("Search keywords", "الكلمات المفتاحية للبحث"),
 };
 const SUPPORT_KIND: Record<string, L> = {
-  form: l("Support form", "نموذج الدعم"),
+  stuck: l("Needs help", "طلب مساعدة"),
   complaint: l("Complaint", "شكوى"),
 };
 const SUPPORT_STATE: Record<string, L> = {
-  new: l("New", "جديد"), open: l("Open", "مفتوح"),
+  open: l("Open", "مفتوح"),
   closed: l("Closed", "مغلق"),
 };
 

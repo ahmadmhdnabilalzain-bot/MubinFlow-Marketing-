@@ -102,6 +102,21 @@ describe("support (LEDGER 4rt)", () => {
   });
 });
 
+describe("the per-client console and the grants list", () => {
+  it("shows a client's orders with cost, reviews and tickets", () => {
+    const d = ds("client", "harbour-loaf");
+    const ids = d.tables.map((t) => t.id);
+    for (const t of ["orders", "reviews", "tickets"]) {
+      expect(ids).toContain(t);
+    }
+    expect(tbl(d, "orders").rows).toHaveLength(3);
+    expect(tbl(d, "tickets").rows).toHaveLength(1);
+  });
+  it("lists the connection grants on the health view", () => {
+    expect(tbl(ds("health"), "grants").rows).toHaveLength(2);
+  });
+});
+
 describe("no VAT wording anywhere (LEDGER 4ru)", () => {
   const VAT = /\bvat\b|value[- ]added|ضريبة القيمة المضافة|ض\.ق\.م/i;
   it("is absent from every dataset in both languages", () => {

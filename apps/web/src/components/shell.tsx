@@ -12,19 +12,23 @@ import { Avatar, Button, LanguageSwitch } from "./app";
  * the operator's pages still use. */
 export async function Shell(p: {
   seat: Seat; home: string; children: React.ReactNode; wide?: boolean;
-  nav?: React.ReactNode; account?: string; kit?: boolean }) {
+  nav?: React.ReactNode; account?: string; kit?: boolean;
+  obsidian?: boolean }) {
   return p.kit ? <KitShell {...p} /> : <PlainShell {...p} />;
 }
 
-async function KitShell({ seat, home, children, nav, account, wide }: {
+async function KitShell({ seat, home, children, nav, account, wide,
+  obsidian }: {
   seat: Seat; home: string; children: React.ReactNode;
-  nav?: React.ReactNode; account?: string; wide?: boolean }) {
+  nav?: React.ReactNode; account?: string; wide?: boolean;
+  obsidian?: boolean }) {
   const t = await getTranslations("shell");
   const a = await getTranslations("app");
   const locale = (await getLocale()) === "ar" ? "ar" as const : "en" as const;
   const frame = `mx-auto w-full ${wide ? "max-w-7xl" : "max-w-4xl"} `
     + "px-4 md:px-8";
-  return <div className="app-scope min-h-dvh bg-app-canvas text-app-ink">
+  return <div className={`app-scope min-h-dvh bg-app-canvas text-app-ink${
+    obsidian ? " owner-scope" : ""}`}>
     <a href="#main" className={
       "app-focus fixed start-3 top-3 z-30 inline-flex min-h-11 "
       + "-translate-y-20 items-center rounded-app-control bg-app-ink px-4 "

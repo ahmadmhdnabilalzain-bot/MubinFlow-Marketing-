@@ -86,10 +86,10 @@ export function seeded(): Facts {
     support: [
       { id: "s1", client: "c-bakery", kind: "complaint",
         subject: "A post went out with the wrong opening hours",
-        state: "open", at: "2026-12-19T09:30:00.000Z", channel: "form" },
-      { id: "s2", client: "c-clinic", kind: "form",
+        state: "open", at: "2026-12-19T09:30:00.000Z", channel: "/client" },
+      { id: "s2", client: "c-clinic", kind: "stuck",
         subject: "How do I change the sign-in e-mail?", state: "closed",
-        at: "2026-12-12T11:00:00.000Z", channel: "form" },
+        at: "2026-12-12T11:00:00.000Z", channel: "/client" },
     ],
     standing: [
       { client: "c-bakery", nameEn: "Kestrel Bakery",

@@ -76,7 +76,8 @@ export default async function Reports({ searchParams }:
         {(["pdf", "xlsx", "csv"] as const).map((fmt) => <Button key={fmt}
           asChild variant="secondary"><a
             href={`/owner/reports/file?${qs}&format=${fmt}`}
-            data-format={fmt}><Download size={16} aria-hidden />
+            data-format={fmt}>
+            <Download size={16} strokeWidth={1.25} aria-hidden />
             {fmt === "xlsx" ? "Excel (XLSX)" : fmt.toUpperCase()}</a>
         </Button>)}
       </div></section>

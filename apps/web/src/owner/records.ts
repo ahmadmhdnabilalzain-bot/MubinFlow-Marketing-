@@ -6,7 +6,7 @@ import type { CostFact, OrderFact, RunFact, SupportFact }
 
 /** The record kinds the owner's screens read. */
 export const KINDS = ["signup-order", "agent-run", "cost-entry",
-  "support-entry"] as const;
+  "help-ticket"] as const;
 export type Kind = (typeof KINDS)[number];
 
 type Rec = Record<string, unknown>;
@@ -38,10 +38,12 @@ export function costFact(client: string, r: Rec): CostFact {
     day: day(r.recordedAt), costMicros: num(r.cost) };
 }
 
-/** A support-form entry or a complaint (LEDGER 4rt). */
+/** A help ticket (LEDGER 4np, 4rt): "stuck" or a complaint from the
+ * client's help widget. The words are the client's own, cut short. */
 export function supportFact(client: string, r: Rec): SupportFact {
+  const words = str(r.words);
   return { id: str(r.id), client, kind: r.kind === "complaint"
-    ? "complaint" : "form", subject: str(r.subject),
-  state: str(r.state) || "new", at: str(r.at),
-  channel: strOr(r.channel) };
+    ? "complaint" : "stuck",
+  subject: words.length > 140 ? `${words.slice(0, 139)}…` : words,
+  state: str(r.state) || "open", at: str(r.at), channel: strOr(r.page) };
 }

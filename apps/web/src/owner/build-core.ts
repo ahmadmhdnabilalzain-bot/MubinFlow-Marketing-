@@ -5,7 +5,7 @@ import { col, l } from "./model";
 import type { Facts } from "./facts";
 import { STAGES } from "./facts";
 import { costKindL, orderStateL, runStateL, serviceL, severityL, stageL,
-  yesNo }
+  supportKindL, supportStateL, yesNo }
   from "./words";
 
 export const table = (id: string, en: string, ar: string,
@@ -130,6 +130,30 @@ export function client(x: Facts, id: string): Dataset | null {
         v.documents.map((d): Cell[] => [d.name, d.version, d.status,
           stageL(d.stage), d.author, d.date,
           yesNo(d.released)])),
+      table("orders", "Orders and what each cost", "الطلبات وكلفة كل منها",
+        [col("id", "Order", "الطلب"), col("svc", "Service", "الخدمة"),
+          col("st", "Payment", "الدفع"), col("stage", "Work stage",
+            "مرحلة العمل"), col("n", "Cost lines", "بنود الكلفة", "int"),
+          col("c", "Cost", "الكلفة", "usd")],
+        x.orders.filter((o) => o.client === id).map((o): Cell[] => {
+          const cs = x.costs.filter((c) => c.order === o.id);
+          return [o.id, serviceL(o.service), orderStateL(o.state),
+            stageL(o.stage ?? ""), cs.length,
+            sum(cs.map((c) => c.costMicros))];
+        }),
+        { links: x.orders.filter((o) => o.client === id)
+          .map((o) => `/owner/orders/${o.id}`) }),
+      table("reviews", "Reviews of its documents", "مراجعات مستنداته",
+        [col("doc", "Document", "المستند"), col("by", "By", "بواسطة"),
+          col("verdict", "Verdict", "الحكم"), col("note", "Note", "الملاحظة")],
+        v.documents.flatMap((d) => d.reviews.map((r): Cell[] =>
+          [d.name, r.by, r.verdict, r.note ?? null]))),
+      table("tickets", "Help requests and complaints", "طلبات المساعدة "
+        + "والشكاوى", [col("at", "When", "متى", "date"),
+        col("kind", "Kind", "النوع"), col("w", "Words", "الكلمات"),
+        col("st", "State", "الحالة")],
+      x.support.filter((t) => t.client === id).map((t): Cell[] =>
+        [t.at, supportKindL(t.kind), t.subject, supportStateL(t.state)])),
       table("waiting", "What waits", "ما ينتظر",
         [col("for", "For", "لمن"), col("what", "What", "ماذا"),
           col("why", "Why", "السبب")],

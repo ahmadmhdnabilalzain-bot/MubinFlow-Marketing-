@@ -12,7 +12,7 @@ import type { OwnerData } from "../../server/owner/page";
 const STATES: Partial<Record<Subject, [string[], (s: string) => {
   en: string; ar: string }]>> = {
   orders: [["awaiting-payment", "payment-failed", "paid"], orderStateL],
-  support: [["new", "open", "closed"], supportStateL],
+  support: [["open", "closed"], supportStateL],
 };
 
 /** The frame every owner's view shares: title, as-of, a way to make a
@@ -34,7 +34,8 @@ export function OwnerPage({ x, subject, action, filters, id, agents }: {
           <span>{say(UI.asOf, lang)} {show(lang, "date", d.asOf)}</span></p>
       </div>
       <Button asChild variant="secondary"><Link href={report}>
-        <FileText size={16} aria-hidden />{say(UI.report, lang)}</Link>
+        <FileText size={16} strokeWidth={1.25} aria-hidden />
+        {say(UI.report, lang)}</Link>
       </Button>
     </div>
     {filters ? <div className="mt-8"><FilterBar lang={lang} f={f}

@@ -6,20 +6,24 @@ import { say, show, type Dataset, type Lang, type Table, type Tone }
   from "../../owner/model";
 import { UI } from "../../owner/ui-words";
 
-const TONE: Record<Tone, string> = { plain: "text-app-ink",
+const DOT: Record<Tone, string> = { plain: "text-app-text-3",
   good: "text-app-ok", warn: "text-app-warn", bad: "text-app-bad" };
 
-/** The figures of a dataset: one calm strip of cards. */
+/** The figures of a dataset: open figures on the canvas under a
+ * hairline, not boxes. State is a 4 px glowing dot and neutral text. */
 export function Kpis({ d, lang }: { d: Dataset; lang: Lang }) {
   if (d.kpis.length === 0) return null;
-  return <dl className={"grid grid-cols-2 gap-3 sm:grid-cols-3 "
+  return <dl className={"grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 "
     + "lg:grid-cols-4 xl:grid-cols-5"} data-testid="kpis">
-    {d.kpis.map((k) => <Card key={k.id} className="p-4 md:p-5">
-      <dt className="app-t-small">{say(k.label, lang)}</dt>
-      <dd className={cn("app-t-h2 mt-1 tabular-nums",
-        TONE[k.tone ?? "plain"])}
-      data-kpi={k.id}>{show(lang, k.kind, k.value)}</dd>
-    </Card>)}
+    {d.kpis.map((k) => <div key={k.id} className={
+      "owner-hair min-w-0 pt-4"}>
+      <dt className="app-t-small flex items-center gap-2">
+        <span aria-hidden className={cn("owner-dot shrink-0",
+          DOT[k.tone ?? "plain"])} style={{ background: "currentColor" }} />
+        {say(k.label, lang)}</dt>
+      <dd className="owner-fig app-t-h2 mt-1.5 font-medium"
+        data-kpi={k.id}>{show(lang, k.kind, k.value)}</dd>
+    </div>)}
   </dl>;
 }
 
@@ -34,17 +38,18 @@ export function DataTable({ t, lang }: { t: Table; lang: Lang }) {
     <h2 id={`t-${t.id}`} className="app-t-h3 mb-1">{say(t.title, lang)}</h2>
     {t.note ? <p className="app-t-small mb-3">{say(t.note, lang)}</p>
       : <div className="mb-3" />}
-    {t.rows.length === 0 ? <EmptyState icon={<Inbox size={20} />}
-      title={say(UI.empty, lang)} /> : <Card className="overflow-x-auto p-0">
+    {t.rows.length === 0 ? <EmptyState title={say(UI.empty, lang)}
+      icon={<Inbox size={20} strokeWidth={1.25} />} />
+      : <Card className="owner-scroll overflow-x-auto p-0">
       <table className="app-t-body w-full min-w-max">
-        <thead><tr className="bg-app-sunken">
+        <thead><tr className="bg-app-sunken/70">
           {t.columns.map((c) => <th key={c.key} scope="col"
             className={cn("app-t-label whitespace-nowrap px-4 py-3",
               num(c.kind) ? "text-end" : "text-start")}>
             {say(c.label, lang)}</th>)}
         </tr></thead>
         <tbody>{t.rows.map((r, n) => <tr key={n}
-          className="shadow-[0_-1px_0_var(--app-line)] hover:bg-app-sunken/60">
+          className="owner-hair hover:bg-app-sunken/60">
           {t.columns.map((c, i) => <td key={c.key}
             className={cn("whitespace-nowrap px-4 py-3",
               num(c.kind) ? "text-end tabular-nums" : "text-start")}>

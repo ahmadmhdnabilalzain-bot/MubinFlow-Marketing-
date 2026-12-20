@@ -27,7 +27,7 @@ export type CostFact = {
   costMicros: number;
 };
 export type SupportFact = {
-  id: string; client: string; kind: "form" | "complaint";
+  id: string; client: string; kind: "stuck" | "complaint";
   subject: string; state: string; at: string; channel: string | null;
 };
 export type TaskFact = TaskRow & { client: string; stage: string };

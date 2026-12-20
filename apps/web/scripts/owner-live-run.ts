@@ -74,7 +74,9 @@ try {
   const args = ["tools/app-judge.mjs", "--base", app.url, "--routes",
     ROUTES.join(","), "--out", shots];
   // the judge sets the language itself: leave the locale cookie out
-  for (const c of cookies.filter((x) => x.name !== "mf_locale")) {
+  const keep = cookies.filter((x: { name: string }) =>
+    x.name !== "mf_locale");
+  for (const c of keep) {
     args.push("--cookie", `${c.name}=${c.value}`);
   }
   say(`app-judge on ${ROUTES.length} routes, phone and desktop, en and ar`);

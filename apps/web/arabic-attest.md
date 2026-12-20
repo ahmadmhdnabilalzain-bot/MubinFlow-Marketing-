@@ -71,3 +71,12 @@ in `src/owner/` (read only, shown on `/owner` and in its reports):
   Modern Standard wording, no native reader yet. The rounds lines in
   `app.job` replace the gated store's lines on this page, so the page
   reads in Arabic while that group has no passing record.
+
+## Added by the owner dashboard second pass (W-U2), awaiting the gate
+
+Formal Modern Standard Arabic (4rh), no native reader yet. In
+`src/owner/`: the support view now reads the help tickets (4np):
+طلب مساعدة; طلبات المساعدة والشكاوى من أداة المساعدة، الأحدث أولًا.;
+الصفحة. The client console (`build-core.ts`): الطلبات وكلفة كل منها;
+مراجعات مستنداته; طلبات المساعدة والشكاوى; الكلمات; الحكم; الملاحظة.
+The health view (`build-ops.ts`): صلاحيات الربط; الربط; تنتهي.
