@@ -129,6 +129,7 @@ import { signoffPreviewProblems } from './lib/preview-flow.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
+import { seoGeoRefusals, vitalsRefusals } from './lib/build-seo-gate.mjs';
 import {
   brandKept, brandStartProblems, designBrandProblems, nextStep,
   sourceShapeProblems,
@@ -247,12 +248,14 @@ function step(file, recFile, opts) {
   console.log(`RECORDED ${rec.artifact} ${rec.kind} by ${rec.role}`);
 }
 
-function build(file, recFile) {
+async function build(file, recFile) {
   const order = read(file);
   const rec = read(recFile);
   const { needs, row } = needsOf('website-build', order);
   const bad = [...startProblems('website-build', order.signed, needs),
-    ...payProblems(row, order)];
+    ...payProblems(row, order), ...seoGeoRefusals(rec, file)];
+  // 4tc: the lab vitals run, only on a build that passed every gate
+  if (bad.length === 0) bad.push(...await vitalsRefusals(rec, file));
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
     process.exitCode = 1;
@@ -353,7 +356,7 @@ export async function main(argv) {
   else if (cmd === 'pick') pick(file, rec);
   else if (cmd === 'motion') motion(file, rec);
   else if (cmd === 'build') {
-    build(file, rec);
+    await build(file, rec);
     if (opts.doc && !process.exitCode) {
       await deliveryCommand('file-build', file, opts.doc, opts);
     }

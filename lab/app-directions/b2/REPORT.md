@@ -47,3 +47,20 @@ Not done
 - Concept 2 (grove) is the softest picture.
 - Arabic copy has not been read by a native reader.
 - Skeletons are static.
+
+## Home: the three shortfalls closed
+
+1. Rings in the home capture. Cause was layout, not headless WebGL: a
+   `tools/capture.mjs` capture with `--gpu` and one without it are the
+   same picture, rings and glow both drawn. The rings sat behind the
+   panel. On a phone the ring is now wider and lower, so its lower arc
+   shows under the panel.
+2. The header (wordmark, language switch, avatar) now sits inside the glass
+   panel on Home, with a 0.5px hairline under it, as in the owner's image.
+   On other screens it stays at the top of the page.
+3. Warm plinth and rim light: the backdrop shader now draws an amber rim
+   light behind and below the panel (it follows the panel as it scrolls)
+   and a light pool on the plinth under it.
+
+Checks: `node tools/check-ui-bans.mjs lab/app-directions` 0 breaches;
+whole repo 0 new; `rtl-check.mjs` passed; `contrast.mjs` passed.

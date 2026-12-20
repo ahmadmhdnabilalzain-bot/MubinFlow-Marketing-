@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import {
   evidenceFile, verdictFile, visualVerdictFile,
 } from './lib/floor-testkit.mjs';
+import { goodFiles, today, writeSite } from './lib/seo-geo-fixture.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tool = path.join(root, 'tools', 'visual-flow.mjs');
@@ -20,7 +21,8 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'delivery-cli-'));
 const order = path.join(tmp, 'order.json');
 const run = (args) => {
   const r = spawnSync(process.execPath, ['--import', 'tsx', tool, ...args],
-    { cwd: root, encoding: 'utf8' });
+    { cwd: root, encoding: 'utf8',
+      env: { ...process.env, SEO_GEO_VITALS: 'off' } });
   return r.stdout + r.stderr;
 };
 const put = (name, v) => {
@@ -47,7 +49,9 @@ test('our own site opens a job; launch lists every open record', () => {
   fs.writeFileSync(brief, '# the lead\'s written brief');
   run(['init', order, '--job', 'agency-only', '--stand-in', brief,
     '--sector', 'consultancy', '--client', 'ownsite', '--signed', SIGNED]);
-  const rec = put('rec.json', { role: 'web-developer', kind: 'make' });
+  const rec = put('rec.json', { role: 'web-developer', kind: 'make',
+    buildDir: path.relative(tmp, writeSite(goodFiles(today()))),
+    origin: 'https://example.test' });
   assert.match(run(['build', order, rec, '--doc', buildDoc()]),
     /FILED the build as .*website-build.*v2/);
   const out = run(['launch', order]);

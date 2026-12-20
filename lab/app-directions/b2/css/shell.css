@@ -2,6 +2,9 @@
   display:flex;align-items:center;gap:16px;padding:20px var(--gut)}
 .mark{block-size:16px;inline-size:auto;display:block}
 .sp{margin-inline-start:auto}
+.hero .bar{position:static;padding:0 0 20px;margin-block-end:8px;
+  border-block-end:.5px solid var(--hair)}
+.hero .mark{block-size:14px}
 .sw{position:relative;display:flex;border-radius:var(--r-p);padding:4px;
   block-size:44px}
 .sw button{position:relative;z-index:1;padding-inline:16px;font-size:var(--fs-2);
@@ -44,3 +47,7 @@
 .fade{position:fixed;inset-inline:0;inset-block-end:0;block-size:200px;
   pointer-events:none;z-index:10;background:radial-gradient(90% 100% at 50%
   100%,#08080A 35%,transparent 100%)}
+.hero{grid-template-columns:minmax(0,1fr)}
+@media (max-width:700px){
+  .hero .bar{gap:8px}.hero .sw button{padding-inline:12px}
+}

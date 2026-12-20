@@ -176,6 +176,7 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Governance](playbooks/governance-and-training.md): for playbooks, training.
 - [First 90 days](playbooks/first-90-days.md): read when a client starts.
 - [Assess from outside](playbooks/assess-from-outside.md): with no access yet.
+- [SEO and GEO blacklist](checklists/seo-geo-rubric.md): the owner's 100 (4tc).
 ### Frameworks
 - [3D and scroll sites](frameworks/seo-for-3d-and-scroll-sites.md): canvas.
 - [B2B software SEO](frameworks/b2b-software-site-seo.md): page set, demos.

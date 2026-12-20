@@ -1,9 +1,11 @@
 // LEDGER 4rm, 4qp: open support entries are given to their seat, who
 // drafts a reply for the outbox; a seat that cannot settle it passes it
-// up; the last seat holds with a plain line. No person in the loop.
+// up; the last seat sends the owner what only the owner may decide, with
+// the honest line to the client. No person in the loop.
 import { describe, expect, it } from "vitest";
 import {
-  marketingAnswerSupport, marketingFileSupport, marketingMemoryStore,
+  marketingAnswerSupport, marketingFileSupport, marketingManagementLine,
+  marketingMemoryStore,
   type MarketingSupportDrafter,
 } from "../../src/marketing";
 
@@ -48,7 +50,7 @@ describe("seats answer entries", () => {
     const w = await world();
     await marketingAnswerSupport(w.env, settles);
     const again = await marketingAnswerSupport(w.env, settles);
-    expect(again).toEqual({ answered: 0, escalated: 0, held: 0,
+    expect(again).toEqual({ answered: 0, escalated: 0, held: 0, owner: 0,
       failed: 0, deferred: 0 });
     expect((await out(w)).filter((m) => m.reason === "support-reply"))
       .toHaveLength(1);
@@ -65,18 +67,46 @@ describe("seats answer entries", () => {
         "managing-director:2"]);
       expect(r).toMatchObject({ escalated: 1, answered: 1 });
     });
-  it("holds with a plain line when the last seat cannot settle it",
-    async () => {
-      const w = await world();
-      const r = await marketingAnswerSupport(w.env, never);
-      expect(r).toMatchObject({ escalated: 1, held: 1 });
-      const m = (await out(w)).find((x) => x.reason === "support-reply");
-      expect(m?.text.en).toContain("looking into");
+  it("sends the owner what the last seat cannot settle, with its real "
+    + "draft and the honest line, never the plain line alone", async () => {
+    const w = await world();
+    const seen: boolean[] = [];
+    const r = await marketingAnswerSupport(w.env, async (a) => {
+      seen.push(a.final === true);
+      return { ok: true, en: "I understand you want your money back.",
+        ar: "فهمت أنك تريد استرداد مبلغك.", settled: false };
     });
-  it("the final seat has no one above: it holds at once", async () => {
+    expect(r).toMatchObject({ escalated: 1, owner: 1, held: 0 });
+    expect(seen).toEqual([false, true]);
+    const m = (await out(w)).find((x) => x.reason === "support-reply");
+    expect(m?.text.en).toBe("I understand you want your money back. This "
+      + "needs a decision from MubinFlow's management; you will hear back "
+      + "within 2 working days.");
+    expect(m?.text.ar).toContain("فهمت أنك تريد استرداد مبلغك.");
+    expect(m?.text.ar).toContain("إدارة MubinFlow");
+    expect(m?.text.ar).toContain("خلال يومَي عمل");
+    expect(m?.text.en).not.toContain("looking into");
+    const od = await w.store.list("operator-own", "owner-decision");
+    expect(od.ok && od.records[0]?.record).toMatchObject({
+      id: `od-${w.id}`, entry: w.id, topic: "delivery", promisedDays: 2,
+      state: "open", message: "Where is my file?" });
+  });
+  it("the final seat has no one above: a refund goes to the owner at "
+    + "once", async () => {
     const w = await world("payment");
-    const r = await marketingAnswerSupport(w.env, never);
-    expect(r).toMatchObject({ escalated: 0, held: 1 });
+    const r = await marketingAnswerSupport({ ...w.env, ownerDays: 3 },
+      never);
+    expect(r).toMatchObject({ escalated: 0, owner: 1, held: 0 });
+    const m = (await out(w)).find((x) => x.reason === "support-reply");
+    expect(m?.text.en).toContain("within 3 working days");
+    const od = await w.store.list("operator-own", "owner-decision");
+    expect(od.ok && od.records[0]?.record.promisedDays).toBe(3);
+  });
+  it("a seat that settles it files nothing for the owner", async () => {
+    const w = await world("payment");
+    await marketingAnswerSupport(w.env, settles);
+    const od = await w.store.list("operator-own", "owner-decision");
+    expect(od.ok && od.records).toEqual([]);
   });
   it("leaves the entry open when the drafter fails, and retries",
     async () => {
@@ -131,17 +161,31 @@ describe("seats answer entries", () => {
       const r = await marketingAnswerSupport(e, settles);
       expect(r.answered).toBe(1);
     });
-    it("is held with the plain line after the last wait", async () => {
+    it("goes to the owner with the honest line after the last wait",
+      async () => {
       const w = await world();
       const e = later(w, 3_600_000 * 30);
-      let held = 0, deferred = 0;
+      let owner = 0, deferred = 0;
       for (let i = 0; i < 7; i += 1) {
         const r = await marketingAnswerSupport(e, capped);
-        held += r.held; deferred += r.deferred;
+        owner += r.owner; deferred += r.deferred;
       }
-      expect([deferred, held]).toEqual([4, 1]);
+      expect([deferred, owner]).toEqual([4, 1]);
       const m = (await out(w)).find((x) => x.reason === "support-reply");
-      expect(m?.text.en).toContain("looking into");
+      expect(m?.text.en).toBe("This needs a decision from MubinFlow's "
+        + "management; you will hear back within 2 working days.");
     });
+  });
+});
+
+describe("the line about management", () => {
+  it("counts the days right in both languages", () => {
+    const at = (n: number) => marketingManagementLine(n);
+    expect(at(1).en).toContain("within 1 working day.");
+    expect(at(1).ar).toContain("خلال يوم عمل واحد.");
+    expect(at(2).ar).toContain("خلال يومَي عمل.");
+    expect(at(3).ar).toContain("خلال 3 أيام عمل.");
+    expect(at(12).ar).toContain("خلال 12 يوم عمل.");
+    expect(at(5).en).toContain("within 5 working days.");
   });
 });

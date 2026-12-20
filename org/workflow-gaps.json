@@ -606,45 +606,35 @@
       "journey": "social-content",
       "step": "7-day silence: ask the exact issue",
       "code": [
-        "packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_M",
-        "S"
+        "packages/site-deploy/src/scheduler-orders-multi.ts:",
+        "combineWatches"
       ],
       "test": [
-        "packages/site-deploy/tests/order-rules.test.ts:",
-        "sends once, files it for the senior seat, never ",
-        "accepts"
+        "packages/site-deploy/tests/order-rules-all.test.ts:",
+        "asks once after the last round with no approval"
       ],
-      "live": null,
-      "unit": "w-site-mubinflow",
-      "status": "open",
-      "gap": [
-        "the scheduler's order rules read website order files only",
-        "(tools/lib/scheduler-wiring.mjs flowWatch); a social order",
-        "is never seen by them"
-      ]
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "W-Z2",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SOC-16",
       "journey": "social-content",
       "step": "24-hour reminders and the 30-day close",
       "code": [
-        "packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_M",
-        "S"
+        "packages/site-deploy/src/scheduler-orders-multi.ts:",
+        "combineWatches"
       ],
       "test": [
-        "packages/site-deploy/tests/order-rules.test.ts:",
-        "files a system close record, no refund, one closing ",
-        "email"
+        "packages/site-deploy/tests/order-rules-all.test.ts:",
+        "closes the paid social order, once, with no refund, ",
+        "and tells its own machine"
       ],
-      "live": null,
-      "unit": "w-site-mubinflow",
-      "status": "open",
-      "gap": [
-        "social-order waits on the client with one message; the",
-        "daily reminder and the 30-day close are the scheduler's,",
-        "which does not read social orders, so a silent client is",
-        "never closed"
-      ]
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "W-Z2",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SOC-AR",
@@ -914,42 +904,35 @@
       "journey": "seo-geo",
       "step": "7-day silence: ask the exact issue",
       "code": [
-        "packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_M",
-        "S"
+        "packages/site-deploy/src/scheduler-orders-multi.ts:",
+        "combineWatches"
       ],
       "test": [
-        "packages/site-deploy/tests/order-rules.test.ts:",
-        "sends once, files it for the senior seat, never ",
-        "accepts"
+        "packages/site-deploy/tests/order-rules-all.test.ts:",
+        "asks once after the last round with no approval"
       ],
-      "live": null,
-      "unit": "w-site-mubinflow",
-      "status": "open",
-      "gap": [
-        "the scheduler reads website order files only; a search",
-        "order is never seen by it"
-      ]
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "W-Z2",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-16",
       "journey": "seo-geo",
       "step": "24-hour reminders and the 30-day close",
       "code": [
-        "packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_M",
-        "S"
+        "packages/site-deploy/src/scheduler-orders-multi.ts:",
+        "combineWatches"
       ],
       "test": [
-        "packages/site-deploy/tests/order-rules.test.ts:",
-        "files a system close record, no refund, one closing ",
-        "email"
+        "packages/site-deploy/tests/order-rules-all.test.ts:",
+        "closes the paid social order, once, with no refund, ",
+        "and tells its own machine"
       ],
-      "live": null,
-      "unit": "w-site-mubinflow",
-      "status": "open",
-      "gap": [
-        "the scheduler reads website order files only; a silent",
-        "search client is never reminded or closed"
-      ]
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "W-Z2",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-17",
@@ -1241,19 +1224,20 @@
       "journey": "logo",
       "step": "7-day silence: ask the exact issue",
       "code": [
-        "packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_M",
-        "S"
+        "packages/site-deploy/src/scheduler-orders-multi.ts:",
+        "combineWatches"
       ],
       "test": [
-        "packages/site-deploy/tests/order-rules.test.ts:",
-        "sends once, files it for the senior seat, never ",
-        "accepts"
+        "packages/site-deploy/tests/order-rules-all.test.ts:",
+        "asks once after the last round with no approval"
       ],
       "live": null,
-      "unit": "w-site-mubinflow",
+      "unit": "W-N2",
       "status": "open",
       "gap": [
-        "the scheduler reads website order files only"
+        "the rules read every watch joined through",
+        "RunnerWiring.watches (tested); this service has no machine",
+        "yet, so it adds its watch when the machine lands"
       ]
     },
     {
@@ -1261,19 +1245,20 @@
       "journey": "logo",
       "step": "24-hour reminders and the 30-day close",
       "code": [
-        "packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_M",
-        "S"
+        "packages/site-deploy/src/scheduler-orders-multi.ts:",
+        "combineWatches"
       ],
       "test": [
-        "packages/site-deploy/tests/order-rules.test.ts:",
-        "files a system close record, no refund, one closing ",
-        "email"
+        "packages/site-deploy/tests/order-rules-all.test.ts:",
+        "reminds a social and a search order, and the website's"
       ],
       "live": null,
-      "unit": "w-site-mubinflow",
+      "unit": "W-N2",
       "status": "open",
       "gap": [
-        "the scheduler reads website order files only"
+        "the rules read every watch joined through",
+        "RunnerWiring.watches (tested); this service has no machine",
+        "yet, so it adds its watch when the machine lands"
       ]
     },
     {
@@ -1531,19 +1516,20 @@
       "journey": "social-campaigns",
       "step": "7-day silence: ask the exact issue",
       "code": [
-        "packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_M",
-        "S"
+        "packages/site-deploy/src/scheduler-orders-multi.ts:",
+        "combineWatches"
       ],
       "test": [
-        "packages/site-deploy/tests/order-rules.test.ts:",
-        "sends once, files it for the senior seat, never ",
-        "accepts"
+        "packages/site-deploy/tests/order-rules-all.test.ts:",
+        "asks once after the last round with no approval"
       ],
       "live": null,
-      "unit": "w-site-mubinflow",
+      "unit": "W-J2",
       "status": "open",
       "gap": [
-        "the scheduler reads website order files only"
+        "the rules read every watch joined through",
+        "RunnerWiring.watches (tested); this service has no machine",
+        "yet, so it adds its watch when the machine lands"
       ]
     },
     {
@@ -1551,19 +1537,20 @@
       "journey": "social-campaigns",
       "step": "24-hour reminders and the 30-day close",
       "code": [
-        "packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_M",
-        "S"
+        "packages/site-deploy/src/scheduler-orders-multi.ts:",
+        "combineWatches"
       ],
       "test": [
-        "packages/site-deploy/tests/order-rules.test.ts:",
-        "files a system close record, no refund, one closing ",
-        "email"
+        "packages/site-deploy/tests/order-rules-all.test.ts:",
+        "reminds a social and a search order, and the website's"
       ],
       "live": null,
-      "unit": "w-site-mubinflow",
+      "unit": "W-J2",
       "status": "open",
       "gap": [
-        "the scheduler reads website order files only"
+        "the rules read every watch joined through",
+        "RunnerWiring.watches (tested); this service has no machine",
+        "yet, so it adds its watch when the machine lands"
       ]
     },
     {
@@ -1802,18 +1789,13 @@
       "step": "Start links to the client app, not Contact (4sx)",
       "code": "site-v2/src/content/products.js:hrefFor",
       "test": [
-        "site-v2/tests/site.test.mjs:4il/4is: Marketing ",
-        "leads to its home, others to contact"
+        "site-v2/tests/site.test.mjs:4sx: Marketing is ",
+        "Live and its Start opens the client app"
       ],
-      "live": null,
-      "unit": "w-site-mubinflow",
-      "status": "open",
-      "gap": [
-        "hrefFor sends Marketing to \"/marketing/\", a placeholder,",
-        "not to the app's sign-in and start",
-        "no check fails when the target is anything but the app",
-        "(4sx)"
-      ]
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "W-Z2",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SITE-03",
@@ -1867,14 +1849,15 @@
         "privacy pages exist in both languages"
       ],
       "live": null,
-      "unit": "w-site-mubinflow",
+      "unit": "lead (decision)",
       "status": "open",
       "gap": [
-        "the test is marked TODO (LEDGER 4ky) and fails:",
-        "/en/contact/ is not built here; the pages are to come",
-        "through the site job",
-        "every other product sends its visitor to Contact (4sw), so",
-        "the demo-booking page must exist before launch"
+        "blocked, not built: no Arabic terms or privacy text exists",
+        "(only plain English in packages/signup/texts, Arabic needs",
+        "its gate, 4me); Contact needs a form endpoint and the",
+        "management address, which lives in configuration (4rt);",
+        "LEDGER 4ky says these pages come through the site job, not",
+        "by hand. Needs an owner or lead decision"
       ]
     },
     {

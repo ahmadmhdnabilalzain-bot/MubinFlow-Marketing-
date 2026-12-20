@@ -1,0 +1,61 @@
+// The website-build step's SEO and GEO gate (LEDGER 4tc): the flow
+// refuses a build record whose built folder fails any gate, or that
+// names no folder to check. The folder is `buildDir`, relative to the
+// order file; `origin` (optional) is the site's public address.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { checkSeoGeoDir } from './seo-geo-gates.mjs';
+
+const SHOWN = 25;
+
+/** Refusal lines for a build record; [] when the gates pass. */
+export function seoGeoRefusals(rec, orderFile, opts = {}) {
+  if (!rec.buildDir) return ['website-build: the record names no buildDir, '
+    + 'so the SEO and GEO gates (4tc) have no site to check'];
+  const dir = path.resolve(path.dirname(orderFile), rec.buildDir);
+  if (!fs.existsSync(dir)) return [`website-build: buildDir ${rec.buildDir} `
+    + 'does not exist'];
+  const r = checkSeoGeoDir(dir, { origin: rec.origin,
+    config: { ...(rec.seoGeo ?? {}), ...(opts.config ?? {}) },
+    lighthouse: rec.lighthouse && path.resolve(path.dirname(orderFile),
+      rec.lighthouse) });
+  const lines = r.problems.slice(0, SHOWN).map((p) => `website-build: SEO `
+    + `and GEO gate ${p.gate} (items ${p.items.join(', ')}) ${p.where}: `
+    + p.message);
+  if (r.problems.length > SHOWN) lines.push(`website-build: and `
+    + `${r.problems.length - SHOWN} more SEO and GEO problems`);
+  return lines;
+}
+
+const CHROMES = ['/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',
+  '/usr/bin/google-chrome', '/usr/bin/chromium'];
+
+/** The lab vitals run of a build (item 9): Lighthouse on this machine,
+ * three visits per page, median, against the budget. It needs
+ * LIGHTHOUSE_BIN (or lighthouse on the PATH) and Chromium (CHROME_PATH);
+ * without them the build is refused, never passed unmeasured. Only a
+ * test or a dry machine sets SEO_GEO_VITALS=off, and says so. */
+export async function vitalsRefusals(rec, orderFile, env = process.env) {
+  if (env.SEO_GEO_VITALS === 'off' || !rec.buildDir) return [];
+  const dir = path.resolve(path.dirname(orderFile), rec.buildDir);
+  const { checkSiteVitals } = await import('./site-vitals.mjs');
+  const chrome = env.CHROME_PATH ?? CHROMES.find((c) => fs.existsSync(c));
+  const bin = env.LIGHTHOUSE_BIN ?? 'lighthouse';
+  if (!chrome) return ['website-build: the lab vitals run needs Chromium '
+    + '(set CHROME_PATH)'];
+  const homes = ['/', '/en/', '/ar/'].filter((p) => fs.existsSync(
+    path.join(dir, p, 'index.html')));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'build-vitals-'));
+  try {
+    const bad = await checkSiteVitals({ root: dir, paths: homes.length
+      ? homes : ['/'], bin, chrome, tmp, cpu: env.LIGHTHOUSE_CPU,
+    runs: Number(env.LIGHTHOUSE_RUNS) || 3,
+    ignore: (env.LIGHTHOUSE_IGNORE ?? '').split(',').filter(Boolean) });
+    return bad.map((m) => `website-build: lab vitals (item 9): ${m}`);
+  } catch (e) {
+    return [`website-build: the lab vitals run could not run (${String(
+      e.message).split('\n')[0]}): needs Lighthouse (LIGHTHOUSE_BIN) and `
+      + 'Chromium'];
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}

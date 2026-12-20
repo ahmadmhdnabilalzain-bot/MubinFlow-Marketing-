@@ -1,0 +1,31 @@
+$ node --test tools/seat-cost.test.mjs tools/seat-work.test.mjs tools/judging-hold.test.mjs tools/reference-consumers.test.mjs tools/ledger-map.test.mjs tools/model-door.test.mjs tools/leftovers.test.mjs tools/usage-command.test.mjs
+# pass 108
+# fail 0
+
+$ node tools/check-lines.mjs
+line length ok (max 80)  [after fixing one long line]
+
+$ cd packages/marketing && npx vitest run tests/marketing/support-entry.test.ts tests/marketing/support-answer.test.ts
+ Test Files  2 passed (2)
+      Tests  26 passed (26)
+
+$ cd packages/worker-service && npx vitest run tests/support-answer.test.ts tests/support-hosts.test.ts
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+
+$ cd packages/contract && npx vitest run
+ Test Files  160 passed (160)
+      Tests  3746 passed (3746)
+
+$ cd packages/client-api && npx vitest run
+ Test Files  2 passed (2)
+      Tests  62 passed (62)
+
+$ cd packages/site-deploy && npx vitest run
+ Test Files  17 passed (17)
+      Tests  116 passed (116)
+
+$ cd apps/web && npx vitest run (13 owner, support, start, message-keys, client-words, client-api files)
+ Test Files  13 passed (13)
+      Tests  146 passed (146)
+  [first run failed 3 files only for a missing workspace link after the keen merge; pnpm install fixed it]
