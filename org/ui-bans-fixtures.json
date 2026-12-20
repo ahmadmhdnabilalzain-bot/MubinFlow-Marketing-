@@ -1,0 +1,10 @@
+{
+ "note": "Client-supplied inputs a run uploads. Exempt from svg-art only.",
+ "fixtures": [
+  {
+   "path": "lab/w-intake-stages/assets/pearl-logo.svg",
+   "reason": "The made-up client's own logo, uploaded in the intake run.",
+   "usedBy": "lab/w-intake-stages/live-run.ts"
+  }
+ ]
+}

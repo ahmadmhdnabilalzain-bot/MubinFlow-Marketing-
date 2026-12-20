@@ -40,7 +40,8 @@ export function darkCss(t: Tokens): string {
     rule("img.dm-show", imp("display", "block")),
   ];
   const phone = [
-    rule(".px", imp("padding-left", "20px"), imp("padding-right", "20px")),
+    rule(".px", imp("padding-inline-start", "20px"),
+      imp("padding-inline-end", "20px")),
     rule(".stack img", imp("max-width", "none")),
     rule(".h1", imp("font-size", "30px")),
     rule(".stack", imp("display", "block"), imp("width", "100%"),

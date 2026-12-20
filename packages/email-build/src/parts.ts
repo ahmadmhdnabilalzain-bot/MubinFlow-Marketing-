@@ -4,13 +4,13 @@
 import { legibleOn, mix, type Tokens } from "./tokens";
 
 export type Ctx = {
-  t: Tokens; rtl: boolean; start: "left" | "right"; end: "left" | "right";
+  t: Tokens; rtl: boolean; start: "start" | "end"; end: "start" | "end";
   body: string; display: string; accentText: string; line: string;
 };
 
 export function ctxOf(t: Tokens, rtl: boolean): Ctx {
   return {
-    t, rtl, start: rtl ? "right" : "left", end: rtl ? "left" : "right",
+    t, rtl, start: "start", end: "end",
     body: rtl ? t.arabicStack : t.latinStack,
     display: rtl ? t.arabicStack : t.displayStack,
     accentText: legibleOn(t.accent, t.canvas, 4.5),
@@ -62,8 +62,11 @@ export function button(c: Ctx, text: string, url: string, bg: string,
     `</td></tr></table>`;
 }
 
-export const image = (src: string, alt: string, w: number,
+/** `h` is the picture's height at width `w`, so the space is held
+ * before it loads; omit it only when the ratio is unknown. */
+export const image = (src: string, alt: string, w: number, h?: number,
   extra = ""): string =>
   `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" ` +
+  `${h ? `height="${h}" ` : ""}` +
   `style="display:block;width:100%;max-width:${w}px;height:auto;` +
-  `border:0;outline:none${extra}">`;
+  `border:0${extra}">`;
