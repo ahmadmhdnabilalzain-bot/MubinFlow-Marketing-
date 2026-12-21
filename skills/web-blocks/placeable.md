@@ -106,12 +106,23 @@ first time.
 
 ## Blocks you may place
 
+- alpha-loop: A cut-out product loop that keeps its transparency, with a
+  still, an image sequence and a clean fall back. props: alt:string="Product",
+  poster:string="/media/product.png", webm:string="/media/product.webm",
+  mov:string="/media/product.mov". Budget: 3.0 KB gzip. RTL: yes.
+- atmos-hero: Height fog, light shafts and smoke ribbons over a 3D hero.
+  props: fog:boolean=true, rays:boolean=true, ribbons:boolean=true. Budget:
+  9.0 KB gzip. RTL: yes.
 - blur-lens-effects: Nine blur, glow and lens effects a layer of the stack
   may carry: gaussian, fast, bokeh, progressive, radial, zoom, bloom, halation
   and chromatic aberration. props: effect:gaussian-blur | fast-blur |
   bokeh-blur | progressive-blur | radial-blur | zoom-blur | bloom | halation |
   chromatic-aberration="gaussian-blur", params:object={} the mount holds <img
   src=(a file of the order) alt=...>: that is its picture. Budget: 6.0 KB
+  gzip. RTL: yes.
+- clip-scrub: A glTF animation clip scrubbed by scroll or played by click.
+  props: glbUrl:string="/models/product.glb", clip:string="", trigger:scroll |
+  click="scroll", mode:pin | pass="pin", maxSeconds:number=10. Budget: 4.5 KB
   gzip. RTL: yes.
 - cloth-layer: A banner, photo or video frame hung as cloth that falls,
   leans in the wind and folds under the pointer. props: cols:number=24,
@@ -141,9 +152,23 @@ first time.
   accent:string="#2b3fff", seed:number=1 draws a world behind the mount's
   text; keep the text light and short, on the mount. Budget: 9.0 KB gzip. RTL:
   yes.
+- explode-product: A multi-part model whose named parts slide apart on
+  scroll, each with a label and an optional outline. props:
+  glbUrl:string="/models/product.glb", prefix:string="",
+  outline:boolean=false, spread:number=1, stagger:number=0.5, mode:pin |
+  pass="pin". Budget: 10.0 KB gzip. RTL: yes.
 - fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
   sim:integer=192, dye:integer=768, ink:string="#7a5cff",
   base:string="#0b1020", force:number=1. Budget: 8.0 KB gzip. RTL: yes.
+- hls-film: An adaptive muted looping film that pauses off screen and keeps
+  its poster as the floor. props: base:string="/media/film/",
+  master:string="master.m3u8", poster:string="poster.jpg", lang:en | ar="en",
+  bufferSeconds:number=6. Budget: 3.0 KB gzip. RTL: yes.
+- ktx2-model: Loads a glTF with compressed KTX2 textures and falls back to a
+  plain file where the GPU lacks the format. props:
+  url:string="/models/product.glb",
+  fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL:
+  yes.
 - layer-stack: Layers of picture, video, text or colour laid over one canvas
   with blend modes, masks and effect passes. props: width:number=1280,
   height:number=720, layers:array=[{"id":"base", "kind":"solid",
@@ -162,6 +187,14 @@ first time.
   Budget: 2.5 KB gzip. RTL: yes. Rule: Place it only when the concept asks for
   it, and only to form the brand's own word or mark (the `word` prop) or the
   content; particles never fill a section as a field (owner ban 4se).
+- portal-scene: A stencil frame with one scene inside another, growing to
+  fill the view as the page scrolls. props: innerColour:string="#0b1020",
+  mode:pin | pass="pin", width:number=0.4, height:number=0.5,
+  radius:number=0.05. Budget: 4.5 KB gzip. RTL: yes.
+- post-grade: Colour grade, dither, reflections, bloom and depth of field as
+  one post chain on a scene. props: lut:boolean=true, dither:blue |
+  ordered="blue", reflect:boolean=false, bloom:boolean=true,
+  dof:boolean=false. Budget: 9.0 KB gzip. RTL: yes.
 - scene-events: Binds appear, scroll, hover, mouse move, stages and
   breakpoints to a scene's parameters. props: specs:array=[{"kind":"appear",
   "param":"amount", "from":0, "to":1, "duration":400}] writes the CSS variable
@@ -174,6 +207,11 @@ first time.
   "min":0, "max":1.5, "default":0.8}] writes --mf-v-<name> on the mount; an
   <input type=range data-mf-set=<name>> inside the mount drives it; style with
   var(--mf-v-<name>,<value>). Budget: 1.0 KB gzip. RTL: yes.
+- screen-device: A video on the screen of a 3D device, with a poster where
+  video or WebGL is missing. props: glbUrl:string="/models/phone.glb",
+  screen:string="Screen", video:string="/media/screen.mp4",
+  videoPhone:string="/media/screen-s.mp4", poster:string="/media/screen.png",
+  sway:number=0. Budget: 4.5 KB gzip. RTL: yes.
 - sdf-solid: A raymarched 3D solid in clay, lacquer, metal, glass or matcap,
   drawn in one WebGL2 shader over the page picture. props: shape:sphere |
   torus | gem | blob | star | link | ribbon="sphere", material:clay | lacquer
@@ -232,6 +270,13 @@ first time.
   ink-marble="caustic-lagoon", speed:number=1, scale:number=1,
   intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
   colour2:string="#d9822b". Budget: 31.0 KB gzip. RTL: yes.
+- shatter-shards: A model that bursts into shards as the page scrolls.
+  props: glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin |
+  pass="pin". Budget: 9.0 KB gzip. RTL: yes.
+- strands-hair: Hair or fur strands on a dome or plane that sway with wind
+  and bend away from the pointer. props: count:integer=2000, points:integer=8,
+  length:number=1, width:number=0.01, root:string="#3a2a20",
+  tip:string="#c9a27a", seed:integer=1. Budget: 9.0 KB gzip. RTL: yes.
 - stylise-picture: Turns a picture into a guilloche, recursive grid,
   Mondrian, tracking-marker or pixel-stretch picture and an editable SVG.
   props: effect:guilloche | recursive-grid | mondrian | tracking |

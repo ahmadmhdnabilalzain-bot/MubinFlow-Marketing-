@@ -9,7 +9,8 @@ import type { Env } from "../../capabilities";
 import { frameLoop, makeBudget } from "../../interact/budget";
 import type { Lang, Store } from "../../consent";
 import { createCameraGate, type CameraState } from "./consent";
-import { cellPx, drawGrid, gridFor, quantise, sampleGrid, type Cells,
+import { cellPx, drawGrid, gridFor, quantise, resampleCells, sampleGrid,
+  type Cells,
   type GridSpec } from "./grid";
 import { stillCells } from "./still";
 import { textsFor, type CamTexts } from "./texts";
@@ -92,7 +93,9 @@ export function mountWebcamGrid(host: HTMLElement,
   function fit() {
     const w = Math.max(160, Math.round(view.clientWidth || 320));
     const dpr = Math.min(2, o.env.dpr || 1);
-    spec = gridFor(w, cellPx({ ...o.env, width: w }));
+    const next = gridFor(w, cellPx({ ...o.env, width: w }));
+    if (cells.length) cells = resampleCells(cells, spec, next);
+    spec = next;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(w * 0.75 * dpr);
     small.width = spec.cols; small.height = spec.rows;
@@ -158,7 +161,8 @@ export function mountWebcamGrid(host: HTMLElement,
 
 export { createCameraGate, CAMERA_CONSTRAINTS, isDenial }
   from "./consent";
-export { drawGrid, gridFor, quantise, reflectionAlpha, sampleGrid }
+export { drawGrid, gridFor, quantise, reflectionAlpha, resampleCells,
+  sampleGrid }
   from "./grid";
 export { stillCells } from "./still";
 export { AR, EN, textsFor } from "./texts";

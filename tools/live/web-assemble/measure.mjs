@@ -56,9 +56,13 @@ const READ = () => [...document.querySelectorAll('[data-mf-block]')]
       why: e.dataset.mfWhy ?? null, text: t.length, h: Math.round(r.height),
       w: Math.round(r.width), shown: s.visibility === 'visible'
         && s.display !== 'none' && Number(s.opacity) > 0,
-      canvases: e.querySelectorAll('canvas').length }; });
+      canvases: e.querySelectorAll('canvas').length,
+      data: { ...e.dataset, hls: e.querySelector('.mf-hls')?.dataset.state,
+        video: (v => v ? `${v.readyState}/${v.paused ? 'paused' : 'playing'}/`
+          + `${v.currentTime.toFixed(2)}s` : null)(e.querySelector('video')) },
+    }; });
 
-export async function measure(dir, shots, say) {
+export async function measure(dir, shots, say, opts = {}) {
   const req = createRequire(path.resolve('packages/site-runtime/package.json'));
   const { chromium } = req('playwright-core');
   const { findChromium } = await import(
@@ -79,6 +83,8 @@ export async function measure(dir, shots, say) {
       const errs = [];
       page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
       page.on('pageerror', (e) => errs.push(String(e)));
+      page.on('response', (r) => r.status() >= 400 && errs.push(
+        `${r.status()} ${r.url().replace(/^https?:\/\/[^/]+/, '')}`));
       if (mode !== 'no-script') await page.addInitScript(COUNT);
       await page.goto(base, { waitUntil: 'load' });
       if (mode !== 'no-script') {
@@ -86,18 +92,66 @@ export async function measure(dir, shots, say) {
           { timeout: 20000 }).catch(() => {});
         await page.waitForTimeout(1500);
       }
+      const seen = opts.visit && mode !== 'no-script'
+        ? await visit(page) : null;
       const mounts = await page.evaluate(READ);
       const stats = mode === 'no-script' ? null : await page.evaluate(
         () => ({ ...window.__draw(), mf: window.__mf }));
       await page.screenshot({ path: path.join(shots,
         `${w}-${mode}.png`), fullPage: true });
-      rows.push({ w, mode, errs, mounts, stats });
+      rows.push({ w, mode, errs, mounts, stats, seen });
       await ctx.close();
     }
   }
   await browser.close();
   srv.close();
   report(rows, dir, say);
+}
+
+/** Brings each mount into view in turn and reads what it draws then:
+ * a block that draws only while seen is measured while it is seen. */
+async function visit(page) {
+  const out = [];
+  const n = await page.evaluate(() =>
+    document.querySelectorAll('[data-mf-block]').length);
+  for (let i = 0; i < n; i += 1) {
+    await page.evaluate((k) => {
+      const e = document.querySelectorAll('[data-mf-block]')[k];
+      e.scrollIntoView({ block: 'center' });
+      window.__before = window.__draw().draws;
+    }, i);
+    await page.waitForTimeout(1800);
+    const moved = await scrolled(page, i);
+    out.push(await page.evaluate((k) => {
+      const e = document.querySelectorAll('[data-mf-block]')[k];
+      const v = e.querySelector('video');
+      const d = window.__draw();
+      return { id: e.dataset.mfBlock, draws: d.draws - window.__before,
+        lastSecond: d.last, progress: e.dataset.explodeProgress ?? null,
+        video: v ? `${v.readyState}/${v.paused ? 'paused' : 'playing'}/`
+          + `${v.currentTime.toFixed(2)}s` : null,
+        hls: e.querySelector('.mf-hls')?.dataset.state ?? null };
+    }, i).then((r) => ({ ...r, moved })));
+  }
+  return out;
+}
+
+/** A pinned block's progress at three places down its section. */
+async function scrolled(page, i) {
+  const at = (k) => document.querySelectorAll('[data-mf-block]')[k]
+    .dataset.explodeProgress ?? null;
+  if (await page.evaluate(at, i) === null) return null;
+  const top = await page.evaluate((k) => {
+    const e = document.querySelectorAll('[data-mf-block]')[k];
+    return Math.round(scrollY + e.parentElement.getBoundingClientRect().top);
+  }, i);
+  const got = [];
+  for (const y of [0, 900, 1800]) {
+    await page.evaluate((v) => window.scrollTo(0, v), top + y);
+    await page.waitForTimeout(600);
+    got.push(await page.evaluate(at, i));
+  }
+  return got.join(' / ');
 }
 
 function report(rows, dir, say) {
@@ -108,9 +162,15 @@ function report(rows, dir, say) {
       + `${r.stats.frames}, in the last second ${r.stats.last}; mounted `
       + `${r.stats.mf?.mounted}/${r.stats.mf?.total}, runtime says reduced=`
       + `${r.stats.mf?.reduced}`);
+    for (const v of r.seen ?? []) say(`  in view: ${v.id}: draws ${
+      v.draws}, frames in the last second ${v.lastSecond}${v.progress
+      ? `, explode progress ${v.progress}, at 0, 900, 1800 px down: ${v.moved}`
+      : ''}${v.video ? `, video ${v.video}` : ''}${v.hls ? `, film ${
+        v.hls}` : ''}`);
     for (const m of r.mounts) say(`  ${m.id}: state ${m.state}, canvases `
       + `${m.canvases}, text ${m.text} chars, ${m.w}x${m.h}px, shown ${
-        m.shown}${m.why ? `, why ${m.why}` : ''}`);
+        m.shown}${m.why ? `, why ${m.why}` : ''}${m.data && r.mode !==
+        'no-script' ? `, data ${JSON.stringify(m.data)}` : ''}`);
   }
   const all = filesOf(dir);
   const total = all.reduce((n, f) => n + gz(path.join(dir, f)), 0);

@@ -62,6 +62,11 @@ export function createCameraGate(o: GateOptions = {}): CameraGate {
       const s = await media.getUserMedia(CAMERA_CONSTRAINTS);
       if (mine !== ticket) { end(s); return null; }
       live = s; set("live");
+      // The device ends on its own (unplugged, or permission withdrawn
+      // in the browser): leave "live" and stop, don't show a frozen frame.
+      s.getTracks().forEach((t) => t.addEventListener?.("ended", () => {
+        if (live === s) stop();
+      }, { once: true }));
       return s;
     } catch (e) {
       if (mine === ticket) set(isDenial(e) ? "denied" : "unavailable");
