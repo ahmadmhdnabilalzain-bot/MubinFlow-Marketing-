@@ -38,6 +38,8 @@
     "council-record",
     "website-concept",
     "concept-preview",
+    "concept-cards",
+    "card-preview",
     "website-concept-pictures",
     "website-motion-choice",
     "website-copy",
@@ -88,6 +90,22 @@
       "release": true,
       "releasedBy": "client",
       "feeds": ["website-copy", "website-concept-pictures"]
+    },
+    "concept-cards": {
+      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "needsPaid": true,
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["card-preview", "website-concept"]
+    },
+    "card-preview": {
+      "needs": [{ "artifact": "concept-cards", "status": "signed-off" }],
+      "needsPaid": true,
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-concept"]
     },
     "concept-preview": {
       "needs": [{ "artifact": "council-record", "status": "signed-off" }],

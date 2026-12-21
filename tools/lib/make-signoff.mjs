@@ -2,10 +2,12 @@
 // confirming word alone.
 import fs from 'node:fs';
 import path from 'node:path';
+import { conceptDocFaults } from './concept-set.mjs';
 import { signoffProblems } from './make-rules.mjs';
 import { returnSiteDoc } from './site-return.mjs';
 import { SITE_APPROVAL, siteApproval, staleShown }
   from './site-approval.mjs';
+import { readText } from './read-text.mjs';
 import {
   approveDoc, confirmWordOf, docOf, json, logEvent, openMakeHost, refuse,
   uae,
@@ -48,6 +50,14 @@ async function signSiteDocuments(fileName, opts, deps) {
   }
 }
 
+/** A waiting concept that is not the picked card's is never signed. */
+function cardFaults(order, artifact) {
+  const mark = (order.awaiting ?? []).find((a) => a.artifact === artifact);
+  if (artifact !== 'website-concept' || !mark) return [];
+  const text = readText(path.resolve(mark.doc));
+  return conceptDocFaults(order, text ? JSON.parse(text).body : undefined);
+}
+
 /** `signoff <order> <artifact> --typed <word> [--by name]`: the
  * client's approval, by the typed confirming word alone. */
 export async function signoffCommand(fileName, artifact, opts, deps) {
@@ -60,8 +70,9 @@ export async function signoffCommand(fileName, artifact, opts, deps) {
   }
   const order = deps.read(fileName);
   const isWord = await confirmWordOf(order);
-  const bad = signoffProblems(order, artifact, opts.typed, opts.by,
-    { isWord, agents: deps.agents, ownSite: order.ownSite === true });
+  const bad = [...signoffProblems(order, artifact, opts.typed, opts.by,
+    { isWord, agents: deps.agents, ownSite: order.ownSite === true }),
+  ...cardFaults(order, artifact)];
   if (bad.length > 0) return refuse(bad);
   await signOne(fileName, artifact, opts, deps);
 }

@@ -13,6 +13,7 @@ import { withClientRecord } from './client-memory-hooks.mjs';
 import {
   addSector, sectorProblem,
 } from './reference-index.mjs';
+import { CARD_MARK } from './card-path.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
@@ -99,7 +100,12 @@ export function openedOrder(opts) {
   const cross = signed ? brandCrossProblems(signed.brandSource,
     optionBrand(opts)) : [];
   if (cross.length > 0) return { problems: cross };
+  const route = opts['concept-path'];
+  if (route !== undefined && route !== CARD_MARK) {
+    return { problems: [`order: unknown concept path ${route}`] };
+  }
   return { order: { ...brandOf(opts, signed), sector,
+    conceptPath: route,
     sectorWords: signed?.sectorWords ?? opts['sector-words'],
     sectorNew: sectorNew || undefined,
     client,

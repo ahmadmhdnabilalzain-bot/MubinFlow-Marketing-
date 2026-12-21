@@ -3,6 +3,7 @@
 // refused) puts the start unit; the unit's handler is the production
 // starter; it hands the verified payment to the machine of the order's
 // service, which marks the order paid and makes its first step.
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";

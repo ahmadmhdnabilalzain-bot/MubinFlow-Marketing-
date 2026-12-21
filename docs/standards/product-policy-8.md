@@ -262,6 +262,18 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: council-record.
 
+#### `concept-cards`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `card-preview`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: concept-cards.
+
 #### `council-record`
 Service: website. Cadence: once.
 Client approval: none. Release: no.
@@ -274,15 +286,3 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: website-concept, concept-preview, logo-routes (brand-is-none),
 brand-guidelines (brand-guidelines-ordered).
-
-#### `website-motion-choice`
-Service: website. Cadence: once.
-Client approval: always. Release: yes, by client.
-Screen: queue, with the action it feeds.
-Needs: website-concept-pictures.
-
-#### `website-copy`
-Service: website. Cadence: once.
-Client approval: always. Release: yes, by client.
-Screen: queue, with the action it feeds.
-Needs: website-concept, arabic-brand-sheet.

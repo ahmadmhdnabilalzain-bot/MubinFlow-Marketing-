@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { nextStep } from './brand-source.mjs';
 import { orderIsPaid } from './order-wiring.mjs';
+import { CARD_SEQUENCE, onCardPath } from './card-path.mjs';
 import { askProblems, CONCEPT_STEPS, paymentOwed } from './pay-first.mjs';
 import { readText } from './read-text.mjs';
 
@@ -31,8 +32,8 @@ export function stateOf(order, floorReady = true) {
   // the brief is confirmed
   if (CONCEPT_STEPS.includes(flow) && paymentOwed(order)) {
     step = askProblems(order).length === 0 ? 'payment' : 'brief-confirm';
-    const at = SEQUENCE.indexOf(step);
-    return { step, ahead: SEQUENCE.slice(at + 1) };
+    const seq = sequenceOf(order);
+    return { step, ahead: seq.slice(seq.indexOf(step) + 1) };
   }
   const picked = list(order.picks).length > 0;
   const pictured = list(order.records).some((r) =>
@@ -52,19 +53,22 @@ export function stateOf(order, floorReady = true) {
     && r.kind === 'make') && !signed.includes(step);
   if (made && PICTURES.includes(step)) {
     return { step: 'ready-to-judge', of: step,
-      ahead: aheadOf(order, SEQUENCE.indexOf(step)) };
+      ahead: aheadOf(order, step) };
   }
-  const at = SEQUENCE.indexOf(step);
-  return { step, ahead: at < 0 ? [] : aheadOf(order, at) };
+  return { step, ahead: aheadOf(order, step) };
 }
 
-/** The steps after position `at`; a static site holds no film, so its
- * time never counts the motion step (LEDGER 4lo, 4xm). */
-function aheadOf(order, at) {
-  const out = SEQUENCE.slice(at + 1);
+/** The steps after `step`; a static site holds no film, so its time
+ * never counts the motion step (LEDGER 4lo, 4xm). */
+function aheadOf(order, step) {
+  const seq = sequenceOf(order);
+  const at = seq.indexOf(step);
+  const out = at < 0 ? [] : seq.slice(at + 1);
   return order.motion?.motion === 'static'
     ? out.filter((s) => s !== 'website-motion') : out;
 }
+const sequenceOf = (order) => (onCardPath(order) ? CARD_SEQUENCE
+  : SEQUENCE);
 const PICTURES = ['website-concept-pictures', 'website-visuals',
   'website-design', 'website-motion'];
 const PICK_FOR = ['website-visuals', 'website-design', 'website-motion'];

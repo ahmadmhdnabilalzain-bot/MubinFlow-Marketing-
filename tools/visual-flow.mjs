@@ -101,9 +101,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { trailProblems } from './lib/approval-gate.mjs';
 import { approveCommand } from './lib/approve-command.mjs';
+import { onCardPath } from './lib/card-path.mjs';
 import { countsOf } from './lib/concept-expand.mjs';
 import {
-  cardDesignFaults, conceptSetFaults, withCardPick,
+  benchOfFive, cardDesignFaults, conceptDocFaults, conceptSetFaults,
+  withCardPick,
 } from './lib/concept-set.mjs';
 import { cardsExpandCommand } from './lib/cards-expand-command.mjs';
 import { cardsCommand } from './lib/cards-command.mjs';
@@ -187,13 +189,15 @@ export function refusals(order, rec, doc, needs, producer, row) {
     r.artifact !== rec.artifact);
   const out = [...gateProblems(rec, { orderVersion: order.orderVersion,
     businessRead: order.businessRead, agents,
-    businessVersion: order.businessRead?.version }),
+    businessVersion: order.businessRead?.version,
+    cardPicked: Boolean(order.ownerPick?.card) }),
   ...judgementProblems(approves(rec, doc) ? { ...rec, judgement: true } : rec,
     readText),
   ...sectorReadyProblems(order), ...payHolds(order, rec.artifact),
   ...startProblems(rec.artifact, order.signed, needs),
     ...(rec.artifact === 'council-record' ? []
-      : chainProblems(rec.artifact, order.signed, order.scenario)),
+      : chainProblems(rec.artifact, order.signed, order.scenario,
+        onCardPath(order))),
     ...onlyWhenProblems(rec.artifact, row, order),
     ...brandStartProblems(rec.artifact, row, order),
     ...(rec.artifact === 'council-record' && !doc?.preflight
@@ -215,6 +219,10 @@ export function refusals(order, rec, doc, needs, producer, row) {
   if (rec.artifact === 'website-concept-pictures' && doc) {
     out.push(...conceptSetFaults(order, doc.body));
   }
+  if (rec.artifact === 'website-concept' && rec.kind === 'sign-off'
+    && doc) {
+    out.push(...conceptDocFaults(order, doc.body));
+  }
   out.push(...cardDesignFaults(order, rec));
   const whole = rec.artifact === 'website-concept'
     && order.job === 'agency-only';
@@ -226,7 +234,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
       suite: suiteRecordOf(order) }),
     ...citeProblems(doc?.body, order.signed),
     ...conceptReviewProblems(doc?.body, order.job));
-    if (order.job === 'agency-only' && !ownerJudges(order)) {
+    if (order.job === 'agency-only' && benchOfFive(order)) {
       out.push(...benchProblems(doc?.body?.conceptReview?.bench, readText));
     }
   }

@@ -36,7 +36,8 @@ export function cardFacts(order) {
   const file = order.intake?.file;
   const intake = file ? readJson(file) : {};
   const t = slotTable(order);
-  return { products: t.products.map((p) => p.name),
+  return { brand: t.brand || order?.client,
+    products: t.products.map((p) => p.name),
     marks: [...new Set(t.products.map((p) => p.mark))],
     actions: [t.actions.primary, t.actions.secondary],
     footer: footerOf(intake), rivals: rivalNames(order), brand: t.brand,
@@ -59,14 +60,23 @@ export function markNameOf(card) {
   return m && luma(m[1]) < 0.4 ? MARKS.paper : MARKS.ink;
 }
 
+/** True when the order's kept logo is our own two-ground wordmark. */
+const ownMarks = (order) => [order?.brand?.logo?.file].flat()
+  .some((f) => String(f ?? '').includes('mubinflow-wordmark'));
+
 /** The references and why the card has none of them. */
 export function cardRefs(card, order, opts = {}) {
   const reasons = [];
   const logo = markNameOf(card);
-  const wmFile = wordmarkFile(order, opts, { logo });
+  const wmFile = wordmarkFile(order, opts, { logo })
+    ?? (ownMarks(order) ? undefined : wordmarkFile(order, opts));
   if (!wmFile) reasons.push(`no wordmark file ${logo} (--brand-dir)`);
-  const ids = screenIdsOf(card);
-  if (ids.length === 0) reasons.push('the card names no real screen');
+  // an order with no screens on file is never asked for one
+  const onFile = SCREEN_IDS.some((id) => screenFile(id, order, opts));
+  const ids = onFile || ownMarks(order) ? screenIdsOf(card) : [];
+  if (ids.length === 0 && (onFile || ownMarks(order))) {
+    reasons.push('the card names no real screen');
+  }
   const screens = ids.map((id) => ({ id,
     file: screenFile(id, order, opts) }));
   const lost = screens.filter((s) => !s.file).map((s) => s.id);
@@ -86,8 +96,10 @@ const noArabic = (s) => String(s ?? '')
  * year that is drawn to the records. */
 const lettering = (card, f) => [
   `Headline: "${card.headline}"`, `Lead: "${card.lead}"`,
-  `Product names: ${f.products.map((p) => `"${p}"`).join(' and ')}`,
-  `Status marks: ${f.marks.map((m) => `"${m}"`).join(', ')}`,
+  ...(f.products.length ? [`Product names: ${f.products.map((p) => `"${p}"`)
+    .join(' and ')}`] : []),
+  ...(f.marks.length ? [`Status marks: ${f.marks.map((m) => `"${m}"`)
+    .join(', ')}`] : []),
   `Actions (buttons): ${f.actions.map((a) => `"${a}"`).join(' and ')}`];
 
 /** The image prompt of one card; `fix`: the last picture's faults. */
@@ -102,9 +114,9 @@ export function cardPrompt(card, facts, screenIds, fix = []) {
   ...lettering(card, facts),
   'Reference 1 is the official wordmark: place it exactly as supplied, '
     + 'never redrawn.',
-  `References 2 to ${screenIds.length + 1} are the real app screens (${
-    screenIds.join(', ')}): place each as supplied, never redrawn or `
-    + 'relabelled.',
+  ...(screenIds.length ? [`References 2 to ${screenIds.length + 1} are the `
+    + `real app screens (${screenIds.join(', ')}): place each as supplied, `
+    + 'never redrawn or relabelled.'] : []),
   'Colour codes and font names are instructions, never written. No other '
     + 'words, logos or company names, no prices, no Arabic lettering.',
   ...(fix.length ? ['The last picture was wrong. Correct exactly these '

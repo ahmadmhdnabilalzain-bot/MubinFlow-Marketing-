@@ -22,7 +22,9 @@ export default async function Concepts({ params, searchParams }: {
   const order = await orderOfJob(seat, seat.client, job);
   const r = order ? await conceptsOf(seat, seat.client, order) : null;
   const v = r?.ok ? r.value : null;
-  const cr = order && v && v.concepts.length > 0
+  // the account manager's chat adjusts written concepts; a card set
+  // has none until the pick is written out
+  const cr = order && v && !v.cards && v.concepts.length > 0
     ? await conceptChatOf(seat, seat.client, order) : null;
   return <div className={"app-scope rise mx-auto max-w-5xl px-4 pb-24 "
     + "pt-6 md:px-8"}>

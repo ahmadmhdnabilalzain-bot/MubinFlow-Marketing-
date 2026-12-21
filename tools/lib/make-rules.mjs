@@ -172,10 +172,13 @@ export function makeProblems(order, artifact, ctx) {
     ...nameProblems(order, ctx.opts ?? {}),
     ...modelProblems(ctx.opts?.model));
   if (artifact === READ) return [...out, ...readExistsProblems(order)];
-  const read = businessReadProblems(artifact, order.businessRead,
-    order.businessRead?.version).map((p) => `make-no-read: ${p}`);
+  // a card pick is written from its card and brief, not a business read
+  const picked = Boolean(order.ownerPick?.card);
+  const read = picked ? [] : businessReadProblems(artifact,
+    order.businessRead, order.businessRead?.version)
+    .map((p) => `make-no-read: ${p}`);
   const sector = sectorReadyProblems(order);
-  const stale = artifact === 'website-concept'
+  const stale = artifact === 'website-concept' && !picked
     ? staleReadProblems(order, ctx.file) : [];
   return [...out, ...existsProblems(order, artifact), ...read, ...stale,
     ...previewStartProblems(order, artifact),

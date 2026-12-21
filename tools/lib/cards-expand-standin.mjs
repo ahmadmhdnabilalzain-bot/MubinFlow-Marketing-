@@ -3,6 +3,7 @@
 // picked concept filled out as a maker would, and a review that
 // approves. They prove the wiring and the gates, not the writing.
 import { cardPickOf } from './card-pick.mjs';
+import { reviewOf } from './make-concept.mjs';
 import { figureScreens } from './concept-expand.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
@@ -17,7 +18,7 @@ const cite = (source) => ({ source, cited: `The ${source} was read.` });
 
 /** The fields the maker writes around the card, the fixes applied. */
 function written(order, c, suite) {
-  const none = cardPickOf(order).fixes.noFigures.join(', ');
+  const none = (cardPickOf(order).fixes.noFigures ?? []).join(', ');
   const screens = c.screenIds.join(', ');
   const live = suite.live.join(' and ');
   const bare = cardPickOf(order).fixes.noFigures;
@@ -52,7 +53,7 @@ export function standInBody(order, concept, brand) {
     'product-screen-inventory'].map(cite), lessonsShown: [], brand,
   landingConcepts: [written(order, concept, suite)], conceptComments: [],
   cardPick: { id: cardPickOf(order).id },
-  conceptReview: { job: order.job } };
+  conceptReview: reviewOf(undefined, undefined, order.job) };
 }
 
 /** The maker's session: checks the document the order's facts give, as

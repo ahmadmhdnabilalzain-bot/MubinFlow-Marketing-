@@ -20857,6 +20857,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-art-concept-cards.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "/** A ready set shows only cards it kept, and at least ",
+    "one. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-art-concept-preview.ts",
    "rules": 1,
    "kinds": "all",
@@ -40323,8 +40338,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/no-days-promised.test.ts",
-    "packages/worker-service/tests/step-times.test.ts"
+    "packages/worker-service/tests/card-steps-words.test.ts",
+    "packages/worker-service/tests/no-days-promised.test.ts"
    ]
   },
   {
@@ -40927,12 +40942,11 @@
   },
   {
    "id": "packages/worker-service/src/website-order.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
     "// client. A step the client takes is never \"waiting on an ",
-    "operator\": ⏎ // a pre-make refusal (4tr, the pause) is ",
-    "ours to lift, never a"
+    "operator\":"
    ],
    "check": "code",
    "evidence": [
@@ -70254,6 +70268,21 @@
     "A `production-plan` is signed and holds at least one ",
     "generated part. For ⏎ production plan is served by at ",
     "least one asset and no asset serves no"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/generation-specialist/templates/card-preview.md",
+   "rules": 1,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "never shown. The image carries English only. Where ",
+    "something does not"
    ],
    "check": "review",
    "reasonKey": "guidance",

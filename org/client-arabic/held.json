@@ -316,6 +316,12 @@
    ]
   },
   "order": {
+   "auto.concept-cards": [
+    "your website ideas"
+   ],
+   "auto.card-preview": [
+    "a first screen for each idea"
+   ],
    "working-time": [
     "We are now working on {what}. We expect it in {time}."
    ],
