@@ -1819,6 +1819,302 @@ then add the group to `org/client-arabic/gated.json`.
   EN: No camera is available. Showing a sample picture.
   AR: لا توجد كاميرا متاحة. تظهر صورة نموذجية.
 
+### consent (17 lines, gated)
+
+- `consent.title`
+  EN: Your choice about cookies
+  AR: خيارك بشأن ملفات تعريف الارتباط
+- `consent.description`
+  EN: We use cookies the site needs to work. With your agreement we also
+  measure visits and show relevant adverts. Nothing else runs until you
+  choose.
+  AR: نستخدم ملفات تعريف الارتباط اللازمة لعمل الموقع. وبموافقتك نقيس الزيارات
+  ونعرض إعلانات مناسبة. لا يعمل شيء آخر حتى تختار.
+- `consent.acceptAll`
+  EN: Accept all
+  AR: قبول الكل
+- `consent.rejectAll`
+  EN: Reject all
+  AR: رفض الكل
+- `consent.manage`
+  EN: Manage choices
+  AR: إدارة الخيارات
+- `consent.prefsTitle`
+  EN: Cookie choices
+  AR: خيارات ملفات تعريف الارتباط
+- `consent.save`
+  EN: Save my choices
+  AR: حفظ خياراتي
+- `consent.close`
+  EN: Close
+  AR: إغلاق
+- `consent.accept`
+  EN: Accept all
+  AR: قبول الكل
+- `consent.necessary.title`
+  EN: Needed for the site
+  AR: ما يلزم لعمل الموقع
+- `consent.necessary.description`
+  EN: Keeps the site working and remembers this choice. Always on.
+  AR: تُبقي الموقع يعمل وتحفظ هذا الاختيار. مفعّلة دائمًا.
+- `consent.analytics.title`
+  EN: Measuring visits
+  AR: قياس الزيارات
+- `consent.analytics.description`
+  EN: Counts visits and pages so we can improve the site.
+  AR: تحصي الزيارات والصفحات لنحسّن الموقع.
+- `consent.marketing.title`
+  EN: Adverts
+  AR: الإعلانات
+- `consent.marketing.description`
+  EN: Lets us measure our adverts and show you relevant ones, including by
+  sending sign-up and purchase events to advertising platforms.
+  AR: تتيح لنا قياس إعلاناتنا وعرض إعلانات مناسبة لك، ومنها إرسال أحداث
+  التسجيل والشراء إلى منصات الإعلان.
+- `consent.preferences.title`
+  EN: Your settings
+  AR: إعداداتك
+- `consent.preferences.description`
+  EN: Remembers choices such as language.
+  AR: تحفظ خيارات مثل اللغة.
+
+### editor-words (34 lines, gated)
+
+- `editor-words.title`
+  EN: Live editor
+  AR: المحرر المباشر
+- `editor-words.preset`
+  EN: Effect
+  AR: التأثير
+- `editor-words.language`
+  EN: Language
+  AR: اللغة
+- `editor-words.section`
+  EN: Edit as a page section
+  AR: التحرير كقسم في الصفحة
+- `editor-words.panel`
+  EN: Settings
+  AR: الإعدادات
+- `editor-words.preview`
+  EN: Live preview
+  AR: معاينة مباشرة
+- `editor-words.exported`
+  EN: Goes into the export
+  AR: يدخل في التصدير
+- `editor-words.previewOnly`
+  EN: Preview only
+  AR: للمعاينة فقط
+- `editor-words.copy`
+  EN: Copy export
+  AR: نسخ التصدير
+- `editor-words.copied`
+  EN: Copied
+  AR: تم النسخ
+- `editor-words.export`
+  EN: Export
+  AR: تصدير
+- `editor-words.code`
+  EN: Exported code
+  AR: الشيفرة المصدّرة
+- `editor-words.reset`
+  EN: Reset
+  AR: إعادة الضبط
+- `editor-words.on`
+  EN: On
+  AR: مفعّل
+- `editor-words.off`
+  EN: Off
+  AR: معطّل
+- `editor-words.colour`
+  EN: Colour
+  AR: اللون
+- `editor-words.scrollRate`
+  EN: Scroll rate
+  AR: معدل التمرير
+- `editor-words.maxDpr`
+  EN: Sharpness
+  AR: الحدّة
+- `editor-words.budget`
+  EN: Slow-device guard
+  AR: حماية الأجهزة البطيئة
+- `editor-words.atlas`
+  EN: Card pictures
+  AR: صور البطاقات
+- `editor-words.titleText`
+  EN: Headline
+  AR: العنوان
+- `editor-words.lead`
+  EN: Lead line
+  AR: السطر التمهيدي
+- `editor-words.layout`
+  EN: Layout
+  AR: التخطيط
+- `editor-words.dark`
+  EN: Dark page
+  AR: صفحة داكنة
+- `editor-words.paused`
+  EN: Pause preview
+  AR: إيقاف المعاينة مؤقتًا
+- `editor-words.time`
+  EN: Time (seconds)
+  AR: الزمن (بالثواني)
+- `editor-words.pointerX`
+  EN: Pointer, across
+  AR: المؤشر، أفقيًا
+- `editor-words.pointerY`
+  EN: Pointer, up
+  AR: المؤشر، عموديًا
+- `editor-words.band`
+  EN: Band
+  AR: شريط
+- `editor-words.side`
+  EN: Side
+  AR: جانبي
+- `editor-words.full`
+  EN: Full
+  AR: كامل
+- `editor-words.size`
+  EN: Size
+  AR: الحجم
+- `editor-words.noWebgl`
+  EN: This browser cannot draw the preview.
+  AR: لا يستطيع هذا المتصفح رسم المعاينة.
+- `editor-words.langArabic`
+  EN: Arabic
+  AR: العربية
+
+### ui-words (37 lines, gated)
+
+- `ui-words.menu`
+  EN: Menu
+  AR: القائمة
+- `ui-words.closeMenu`
+  EN: Close menu
+  AR: إغلاق القائمة
+- `ui-words.close`
+  EN: Close
+  AR: إغلاق
+- `ui-words.previous`
+  EN: Previous
+  AR: السابق
+- `ui-words.next`
+  EN: Next
+  AR: التالي
+- `ui-words.play`
+  EN: Play
+  AR: تشغيل
+- `ui-words.pause`
+  EN: Pause
+  AR: إيقاف مؤقت
+- `ui-words.skip`
+  EN: Skip to content
+  AR: انتقل إلى المحتوى
+- `ui-words.mostChosen`
+  EN: Most chosen
+  AR: الأكثر اختيارًا
+- `ui-words.required`
+  EN: required
+  AR: مطلوب
+- `ui-words.sent`
+  EN: Thank you. We received it.
+  AR: شكرًا لك. استلمنا طلبك.
+- `ui-words.dismiss`
+  EN: Dismiss
+  AR: تجاهل
+- `ui-words.breadcrumb`
+  EN: Breadcrumb
+  AR: مسار التصفح
+- `ui-words.pages`
+  EN: Pages
+  AR: الصفحات
+- `ui-words.page`
+  EN: Page
+  AR: صفحة
+- `ui-words.slide`
+  EN: Slide
+  AR: شريحة
+- `ui-words.of`
+  EN: of
+  AR: من
+- `ui-words.zoom`
+  EN: View larger
+  AR: عرض أكبر
+- `ui-words.compare`
+  EN: Compare before and after
+  AR: قارن بين قبل وبعد
+- `ui-words.accept`
+  EN: Accept
+  AR: موافق
+- `ui-words.decline`
+  EN: Decline
+  AR: رفض
+- `ui-words.days`
+  EN: days
+  AR: أيام
+- `ui-words.hours`
+  EN: hours
+  AR: ساعات
+- `ui-words.minutes`
+  EN: minutes
+  AR: دقائق
+- `ui-words.seconds`
+  EN: seconds
+  AR: ثوانٍ
+- `ui-words.ends`
+  EN: Offer ends in
+  AR: ينتهي العرض بعد
+- `ui-words.language`
+  EN: Language
+  AR: اللغة
+- `ui-words.included`
+  EN: Included
+  AR: مشمول
+- `ui-words.notIncluded`
+  EN: Not included
+  AR: غير مشمول
+- `ui-words.stepOf`
+  EN: Step
+  AR: الخطوة
+- `ui-words.total`
+  EN: Total
+  AR: المجموع
+- `ui-words.before`
+  EN: Before
+  AR: قبل
+- `ui-words.after`
+  EN: After
+  AR: بعد
+- `ui-words.oneDay`
+  EN: for 1 day
+  AR: لمدة يوم واحد
+- `ui-words.twoDays`
+  EN: for 2 days
+  AR: لمدة يومين
+- `ui-words.fewDays`
+  EN: for {n} days
+  AR: لمدة {n} أيام
+- `ui-words.manyDays`
+  EN: for {n} days
+  AR: لمدة {n} يومًا
+
+### element-words (5 lines, gated)
+
+- `element-words.switchLabel`
+  EN: Show the index as
+  AR: عرض الفهرس على شكل
+- `element-words.listLabel`
+  EN: Index
+  AR: الفهرس
+- `element-words.view.vertical`
+  EN: List
+  AR: قائمة
+- `element-words.view.horizontal`
+  EN: Row
+  AR: صف
+- `element-words.view.grid`
+  EN: Grid
+  AR: شبكة
+
 ### ads-order (9 lines, gated)
 
 - `ads-order.held`
@@ -3724,7 +4020,7 @@ Large site sets are gated per site, not per string.
 - `packages/field-library/src/map/retail.ts`: 36 strings
 - `packages/field-library/src/map/services.ts`: 73 strings
 
-### site templates and samples (1323 strings in 31 files)
+### site templates and samples (1234 strings in 26 files)
 
 - `packages/page-templates/src/blocks-site.ts`: 11 strings
 - `packages/page-templates/src/copy-ai.ts`: 90 strings
@@ -3748,15 +4044,10 @@ Large site sets are gated per site, not per string.
 - `packages/proof-law/src/content-home.ts`: 69 strings
 - `packages/proof-law/src/content-redline.ts`: 12 strings
 - `packages/proof-scroll/src/copy.ts`: 31 strings
-- `packages/site-editor/src/i18n.ts`: 33 strings
-- `packages/site-editor/src/page.ts`: 1 strings
-- `packages/site-runtime/src/consent/texts.ts`: 20 strings
 - `packages/ui-library/src/elements/forms/words.ts`: 26 strings
 - `packages/ui-library/src/elements/index-views/sample.ts`: 12 strings
-- `packages/ui-library/src/elements/index-views/words.ts`: 4 strings
 - `packages/ui-library/src/samples-ar.ts`: 296 strings
 - `packages/ui-library/src/samples.ts`: 1 strings
-- `packages/ui-library/src/strings.ts`: 31 strings
 
 ### social order lines and guide (60 strings in 1 files)
 

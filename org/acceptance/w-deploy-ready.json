@@ -14,7 +14,7 @@
   ],
   "live": "docs/verification/w-deploy-ready.txt",
   "visual": false,
-  "review": "lead 2026-12-21: typecheck exits 0 across the repo after FIX-GREEN-2 item 8 and spend.d.mts",
+  "review": "lead 2026-12-21: typecheck exits 0 across the repo",
   "gaps": [],
   "status": "done"
 }

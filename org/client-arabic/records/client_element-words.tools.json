@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:element-words",
+ "textHash": [
+  "96df023391a837c354d1988081c9c80c1d2fe802888b6be02385",
+  "e529ab32f8ce"
+ ],
+ "lines": [
+  {
+   "id": "client.element-words.switchLabel",
+   "ar": "عرض الفهرس على شكل",
+   "en": "Show the index as"
+  },
+  {
+   "id": "client.element-words.listLabel",
+   "ar": "الفهرس",
+   "en": "Index"
+  },
+  {
+   "id": "client.element-words.view.vertical",
+   "ar": "قائمة",
+   "en": "List"
+  },
+  {
+   "id": "client.element-words.view.horizontal",
+   "ar": "صف",
+   "en": "Row"
+  },
+  {
+   "id": "client.element-words.view.grid",
+   "ar": "شبكة",
+   "en": "Grid"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}
