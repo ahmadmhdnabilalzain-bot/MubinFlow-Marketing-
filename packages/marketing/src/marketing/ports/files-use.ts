@@ -1,6 +1,10 @@
 // Small things a caller does with a stored file without holding it
 // whole: ask whether it is there, and take its SHA-256.
 import { createHash } from "node:crypto";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { open } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type { MarketingFiles } from "./files";
 
 /** Whether the file is there for this client; the file is opened and
@@ -34,4 +38,37 @@ export async function marketingFileSha256(files: MarketingFiles,
     return null;
   }
   return h.digest("hex");
+}
+
+/** A stored file made a local file in a private work folder, for a
+ * program that reads a path (a checker, an uploader); `done` removes
+ * the folder. A store with no `readToFile` is read whole instead (a
+ * small file only). */
+export async function marketingLocalFile(
+  files: Pick<MarketingFiles, "read"> & Partial<Pick<MarketingFiles,
+  "readToFile">>, client: string, ref: string, root?: string):
+  Promise<{ ok: true; path: string; size: number; done: () => void }
+  | { ok: false; message: string }> {
+  const dir = mkdtempSync(join(root ?? tmpdir(), "local-"));
+  const path = join(dir, `file.${ref.split(".").pop() ?? "bin"}`);
+  const done = () => rmSync(dir, { recursive: true, force: true });
+  const got = files.readToFile ? await files.readToFile(client, ref, path)
+    : await files.read(client, ref).then((r) => {
+      if (r.ok) writeFileSync(path, r.bytes);
+      return r.ok ? { ok: true as const, size: r.bytes.length } : r;
+    });
+  if (!got.ok) { done(); return { ok: false, message: got.message }; }
+  return { ok: true, path, size: got.size, done };
+}
+
+/** Bytes `start` up to `end` of a file, read from disk: one chunk of a
+ * film, never the whole. */
+export async function marketingReadRange(path: string, start: number,
+  end: number): Promise<Uint8Array> {
+  const fh = await open(path, "r");
+  try {
+    const out = Buffer.alloc(end - start);
+    const { bytesRead } = await fh.read(out, 0, out.length, start);
+    return out.subarray(0, bytesRead);
+  } finally { await fh.close(); }
 }

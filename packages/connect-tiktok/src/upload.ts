@@ -47,12 +47,13 @@ async function addressNow(ctx: TtCtx, client: string, steps: Steps):
 
 /** Sends the chunks not yet sent. */
 export async function sendFilm(ctx: TtCtx, client: string,
-  bytes: Uint8Array, ref: string, plan: { chunk: number; count: number },
+  film: { path: string; size: number }, ref: string,
+  plan: { chunk: number; count: number },
   steps: Steps): Ans<object> {
   const a = await addressNow(ctx, client, steps);
   if (!a.ok) return a;
   for (let i = Number(steps.get("sent") ?? 0); i < plan.count; i += 1) {
-    const c = chunkOf(bytes, plan, i);
+    const c = await chunkOf(film, plan, i);
     const r = await send(ctx, { client }, "", { method: "PUT",
       url: a.url, noAuth: true, bytes: { data: c.data, headers: {
         "content-type": mimeOf(ref), "content-range": c.range,

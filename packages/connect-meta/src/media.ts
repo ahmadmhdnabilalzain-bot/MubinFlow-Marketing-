@@ -1,7 +1,9 @@
 // How a file reaches the platform: what kind it is, whether it passes
 // the checker (before any upload), its bytes, or a short-lived public
 // address where the platform takes only an address.
-import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
+import {
+  marketingLocalFile, marketingOk, marketingRefuse,
+} from "@payroll/marketing/marketing";
 import type { MetaCtx } from "./ctx";
 import type { Ans } from "./graph";
 
@@ -31,6 +33,37 @@ export function limitOf(ctx: MetaCtx, platform: "instagram" | "facebook",
   kind: string): number {
   const k = kind === "video" ? "video" : "image";
   return ctx.o.fileLimits?.[platform]?.[k] ?? LIMITS[platform][k];
+}
+
+/** A film made a local file, within the platform's limit, and passed by
+ * the checker (given the path): never held whole. The caller calls
+ * `done` after sending it. */
+export async function filmOf(ctx: MetaCtx, client: string,
+  platform: "instagram" | "facebook", ref: string):
+  Ans<{ path: string; size: number; done: () => void }> {
+  if (!ctx.o.files) {
+    return marketingRefuse("operation-not-offered", "no file store was "
+      + "given, so no file can be sent");
+  }
+  if (!ctx.o.check) {
+    return marketingRefuse("operation-not-offered", "no file checker was "
+      + "given, so no file can be sent");
+  }
+  const f = await marketingLocalFile(ctx.o.files, client, ref);
+  if (!f.ok) return marketingRefuse("invalid-input",
+    `the file ${ref} could not be read: ${f.message}`);
+  const max = limitOf(ctx, platform, "video");
+  const c = f.size > max ? null : await ctx.o.check({ client, platform,
+    kind: "video", file: ref, path: f.path });
+  const why = f.size > max ? `the file ${ref} is ${f.size} bytes; `
+    + `${platform} takes at most ${max} for this kind`
+    : c && !c.ok ? `the file ${ref} fails its profile: `
+      + c.differences.join("; ") : null;
+  if (why) {
+    f.done();
+    return marketingRefuse("invalid-input", why);
+  }
+  return marketingOk(f);
 }
 
 /** The bytes of a file, after the checker has passed it. */

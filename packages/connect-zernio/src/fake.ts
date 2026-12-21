@@ -2,6 +2,7 @@
 // it answers the way the pack says the service does and records every
 // call, so a test can see that nothing went to an account of ours.
 // Nothing here leaves the process.
+import { createReadStream } from "node:fs";
 import type { Http } from "./client";
 import type { LinkedAccount } from "./accounts";
 import type { Totals } from "./insights";
@@ -48,7 +49,8 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     }
     if (u.hostname === "upload.fake" && r.method === "PUT") {
       uploads.set(u.pathname, { type: r.headers["content-type"] ?? "",
-        bytes: r.bytes?.length ?? 0, auth: r.headers.authorization });
+        bytes: r.file ? await counted(r.file.path) : r.bytes?.length ?? 0,
+        auth: r.headers.authorization });
       return { status: 200, body: null };
     }
     if (/\/accounts\/[^/]+\/tiktok\/creator-info$/.test(path)) {
@@ -86,4 +88,11 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
   };
   return { http, calls, posts, campaigns, totals, uploads,
     failNext: (p, s) => { fails.set(p, s); } };
+}
+
+/** The bytes of a file, counted as they are read in pieces. */
+async function counted(path: string): Promise<number> {
+  let n = 0;
+  for await (const p of createReadStream(path)) n += p.length;
+  return n;
 }
