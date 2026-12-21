@@ -11,7 +11,7 @@ const { chromium } = req('playwright-core');
 const { findChromium } = await import(
   '../../packages/site-look/src/chromium.ts');
 const browser = await chromium.launch({ executablePath: await findChromium() });
-const CASES = [['scroll-pin', { steps: true, length: 3 }, KIDS],
+const CASES = [['scroll-pin', { steps: true }, KIDS],
   ['scroll-hscroll', {}, HKIDS], ['clip-reveal', { kind: 'up' }, KIDS],
   ['marquee', {}, WORDS]];
 const PROBE = () => {

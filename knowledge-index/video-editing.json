@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"63ea2758bf",
+   "hash":"763308c8b1",
    "tags":[
    "read","check","editing","input","sheet","sound","cutting","files"
   ],"sections":[
@@ -282,6 +282,18 @@
    [179,2,"Choosing"]
   ]},
   {"file":
+   "edit-bench-steps.md",
+   "hash":"5c12a23018",
+   "tags":[
+   "clip","measured","seconds","colour","edit","freeze","join","kind"
+  ],"sections":[
+   [1,1,"Edit bench steps"],
+   [10,2,"freeze"],
+   [24,2,"join"],
+   [41,2,"clean"],
+   [56,2,"key"]
+  ]},
+  {"file":
    "export-and-delivery.md",
    "hash":"2ff483f13c",
    "tags":[
@@ -539,6 +551,74 @@
    [117,2,"Failure modes"]
   ]},
   {"file":
+   "performance-action.md",
+   "hash":"1a98a86765",
+   "tags":[
+   "moves","frames","beats","hand","second","action","body","product"
+  ],"sections":[
+   [1,1,"Action beats and body physics for generated movement"],
+   [11,2,"What is allowed in client work"],
+   [21,2,"The four beats of every action"],
+   [43,2,"Reaction and reflex timing"],
+   [56,2,"Weight, speed and ground"],
+   [78,2,"Dance and choreography"],
+   [92,2,"Product action"],
+   [105,2,"Safe framing for movement"]
+  ]},
+  {"file":
+   "performance-faces.md",
+   "hash":"dd871a4965",
+   "tags":[
+   "steps","breath","eyes","blink","face","smile","brow","head"
+  ],"sections":[
+   [1,1,"Face, gaze, blink and breath for generated people"],
+   [11,2,"The rule behind every cue"],
+   [29,2,"The ladder: five steps for any emotion"],
+   [42,2,"Emotions: face cues at three steps"],
+   [46,3,"Joy and warmth (customers, owners, family)"],
+   [55,3,"Gratitude and trust"],
+   [62,3,"Relief"],
+   [68,3,"Pride (a finished job, a first sale)"],
+   [76,3,"Worry and nerves (the problem the product solves)"],
+   [84,3,"Sadness and disappointment"],
+   [92,3,"Anger and irritation (keep it controlled)"],
+   [100,3,"Surprise and delight"],
+   [107,2,"Gaze"],
+   [119,2,"Blink"],
+   [128,2,"Breath"],
+   [138,2,"Micro-expressions"],
+   [146,2,"Modest dress and the UAE"]
+  ]},
+  {"file":
+   "performance-failures.md",
+   "hash":"fe9ac906fe",
+   "tags":[
+   "checks","frame","frames","shot","faces","names","signs","first"
+  ],"sections":[
+   [1,1,"Performance failure signs: the review checks for genera…"],
+   [12,2,"Faces"],
+   [33,2,"Bodies and hands"],
+   [58,2,"Props, cloth and world"],
+   [71,2,"Cultural and policy checks (UAE)"],
+   [80,2,"How to score"]
+  ]},
+  {"file":
+   "performance-prompts.md",
+   "hash":"b6e18a1110",
+   "tags":[
+   "shot","action","words","camera","builder","faces","performance",
+   "beats"
+  ],"sections":[
+   [1,1,"Saying performance in a prompt: Muse Video 2.0 and Happ…"],
+   [11,2,"Two models, one habit"],
+   [25,2,"The performance line"],
+   [41,2,"The action line"],
+   [57,2,"What Meta adds for Muse (official)"],
+   [64,2,"Which model for which job"],
+   [72,2,"Sound for performance"],
+   [79,2,"What the builder flags (review checks)"]
+  ]},
+  {"file":
    "problem-solving.md",
    "hash":"394328c809",
    "tags":[
@@ -655,7 +735,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"21bd56e3b4",
+   "hash":"588972a959",
    "tags":[
    "supports","published","https","publisher","retrieved","tier","title",
    "loudness"
@@ -728,7 +808,11 @@
    [611,2,"S17660"],
    [621,2,"S17661"],
    [631,2,"S17662"],
-   [640,2,"S17818"]
+   [640,2,"S17818"],
+   [651,2,"S17831"],
+   [661,2,"S17832"],
+   [671,2,"S17833"],
+   [681,2,"S17834"]
   ]},
   {"file":
    "storytelling.md",

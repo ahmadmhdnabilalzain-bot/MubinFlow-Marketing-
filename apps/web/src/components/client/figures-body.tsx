@@ -10,6 +10,7 @@ import { Badge } from "../ui/badge";
 import { Inbox } from "lucide-react";
 import { Empty } from "../states/empty";
 import { Card, SectionTitle } from "../ui/card";
+import { CompareView } from "./figures-compare";
 import { AlarmsView, NoteView, UnreadView } from "./figures-more";
 import { PostsView } from "./figures-posts";
 import { TargetView } from "./figures-target";
@@ -42,6 +43,9 @@ export async function FiguresBody({ v, operator, base }:
       : <div className="grid gap-4 xl:grid-cols-2">
       {v.targets.map((c) => <TargetView key={c.key} c={c}
         operator={operator} />)}</div>}
+    <SectionTitle hint={t("compare.lead")}>{t("compare.title")}
+    </SectionTitle>
+    <CompareView cards={v.comparisons} pacing={v.pacing} />
     <SectionTitle>{t("unread.title")}</SectionTitle>
     <UnreadView days={v.unread} operator={operator} />
     <SectionTitle hint={t("posts.lead")}>{t("posts.title")}

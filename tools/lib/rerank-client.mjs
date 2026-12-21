@@ -14,7 +14,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const SCRIPT = path.join(HERE, '..', 'rerank.py');
 export const CANDIDATES = 30;
 const FIRST_MS = 120_000;
-const NEXT_MS = 20_000;
+const NEXT_MS = 60_000;
 
 /** The Python that has the runtime: RERANK_PYTHON (a venv, in the
  * production image) or python3. */
@@ -36,13 +36,16 @@ export function runtimeStatus() {
   return probed;
 }
 
-/** A running reranker process. */
-export class Reranker {
-  constructor() { this.waiting = []; this.proc = null; this.warm = false; }
+/** A python server of this folder, one JSON line in, one out. */
+export class PyServer {
+  constructor(script = SCRIPT) {
+    this.script = script; this.waiting = []; this.proc = null;
+    this.warm = false;
+  }
 
   start() {
     if (this.proc) return;
-    const p = spawn(python(), [SCRIPT, '--serve'], {
+    const p = spawn(python(), [this.script, '--serve'], {
       stdio: ['pipe', 'pipe', 'inherit'] });
     this.proc = p;
     let buf = '';
@@ -57,10 +60,12 @@ export class Reranker {
     });
     const end = (why) => {
       this.proc = null;
+      this.warm = false;
       for (const w of this.waiting.splice(0)) w({ error: why });
     };
-    p.on('exit', () => end('the reranker process ended'));
-    p.on('error', (e) => end(`the reranker did not start: ${e.message}`));
+    p.on('exit', () => end('the python server ended'));
+    p.on('error', (e) => end(`the python server did not start: ${
+      e.message}`));
     p.unref();
     p.stdout.unref();
     p.stdin.unref();
@@ -68,23 +73,30 @@ export class Reranker {
     this.waiting.push(() => { this.warm = true; });
   }
 
-  /** Scores of each text for a query; throws with the reason. */
-  async scores(query, texts) {
+  /** One request, one answer; throws with the reason. */
+  async call(req) {
     this.start();
     const ask = new Promise((resolve, reject) => {
-      const t = setTimeout(() => reject(new Error('the reranker timed out')),
-        this.warm ? NEXT_MS : FIRST_MS);
+      const t = setTimeout(() => reject(new Error('the python server '
+        + 'timed out')), this.warm ? NEXT_MS : FIRST_MS);
       this.waiting.push((r) => {
         clearTimeout(t);
-        if (r.error) reject(new Error(r.error)); else resolve(r.scores);
+        if (r.error) reject(new Error(r.error)); else resolve(r);
       });
     });
-    this.proc.stdin.write(`${JSON.stringify({ q: query, cands: texts.map((
-      text, id) => ({ id, text })) })}\n`);
+    this.proc.stdin.write(`${JSON.stringify(req)}\n`);
     return ask;
   }
 
   stop() { this.proc?.kill(); this.proc = null; }
+}
+
+/** The reranker: scores of texts against a query. */
+export class Reranker extends PyServer {
+  async scores(query, texts) {
+    return (await this.call({ q: query, cands: texts.map((text, id) => ({
+      id, text })) })).scores;
+  }
 }
 
 let shared;
@@ -97,7 +109,8 @@ export function sharedReranker() {
 }
 
 /** The text a section is judged by: heading and the start of its body. */
-export const textOf = (doc) => `${doc.heading}\n${doc.text}`.slice(0, 1500);
+export const textOf = (doc) => `${doc.id?.split('#')[1] ?? doc.heading}\n${
+  doc.text}`.slice(0, 1500);
 
 /** Puts `hits` ({ doc, score }) in reranked order. `cache` is a Map for
  * one order: (query, section sha) -> score, so a repeated question or

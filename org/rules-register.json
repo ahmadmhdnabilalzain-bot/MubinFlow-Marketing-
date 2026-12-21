@@ -27213,6 +27213,12 @@
     "Client media files of 500 MB and more: streamed to ",
     "storage, a test with a generated file over 500 MB."
    ],
+   "also": [
+    "packages/marketing/tests/marketing/services/result-lessons.test.ts",
+    "tools/result-lessons.test.mjs",
+    "packages/worker-service/tests/result-lessons-job.test.ts",
+    "packages/host-prod/tests/result-lessons-clock.test.ts"
+   ],
    "kinds": "all"
   },
   {
@@ -27401,6 +27407,201 @@
    ],
    "also": [
     "tools/retrieval.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wu",
+   "source": {
+    "ledger": "4wu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"For any matter that i didnt share, feel free to add what ",
+    "will help our agents. Cgin, vfx , sfx, motion ",
+    "graphics,,,etc\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Craft files for CGI/VFX, sound, motion graphics and camera ",
+    "ingested; step plans cite them; a test per slice."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wv",
+   "source": {
+    "ledger": "4wv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Keep the 80 characters limit\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/check-lines.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4ww",
+   "source": {
+    "ledger": "4ww",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner: \"Fine\" to a private staging deploy on the existing ",
+    "Render account at the free size, no domain, nothing ",
+    "public; the paid size (Standard, about USD 25 a month) ",
+    "comes back to the owner before launch. Unit: W-STAGING."
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Free private Render staging service built from the repo ",
+    "image; health check passes; nothing public."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4wx",
+   "source": {
+    "ledger": "4wx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"But the app visuals I need them done from our agents\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "App screens made by our agents through the website order ",
+    "flow from the library, judged to 4sb and 4sd."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4wy",
+   "source": {
+    "ledger": "4wy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"exclude all four from the logo service at launch, because ",
+    "they are separate services and we don't offer them\""
+   ],
+   "applies": [
+    "logo",
+    "card"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Add exception kind logo-scope for 4wy, a planted test, and ",
+    "mark the card, naming, strategy, packaging rows."
+   ],
+   "also": [
+    "tools/rival-gaps.test.mjs"
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-4wz",
+   "source": {
+    "ledger": "4wz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yea exclude human call.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Report shows cost per result, return and platform share; ",
+    "14 after-sale rows to exception human-calls."
+   ],
+   "also": [
+    "tools/rival-gaps.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xa",
+   "source": {
+    "ledger": "4xa",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"48 hours. And build it ya. Basically 2 working days. ",
+    "Weekends or holidays don't count\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Plan and scripts first, 2 working days to approve, first ",
+    "day 5 UAE working days after payment."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xb",
+   "source": {
+    "ledger": "4xb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"So now its of 72 hours we change it to 5 working days\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Plan and scripts first, 2 working days to approve, first ",
+    "day 5 UAE working days after payment."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
    ],
    "kinds": "all"
   },

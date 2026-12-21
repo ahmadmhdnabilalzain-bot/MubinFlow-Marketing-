@@ -34,6 +34,16 @@
           "mov": {
             "type": "string",
             "default": "/media/product.mov"
+          },
+          "frames": {
+            "type": "string",
+            "default": ""
+          },
+          "fps": {
+            "type": "number",
+            "default": 24,
+            "minimum": 1,
+            "maximum": 60
           }
         },
         "additionalProperties": false
@@ -307,8 +317,9 @@
       "kind": "mount",
       "mount": "mountBgLiquid",
       "what": [
-        "A slow liquid background behind the words: metaballs or",
-        "a ferrofluid, in the brand brass."
+        "A slow liquid background behind the words: metaballs, a",
+        "ferrofluid, or metal paint that fills the mount's own",
+        "words."
       ],
       "props": {
         "type": "object",
@@ -318,7 +329,8 @@
             "default": "metaballs",
             "enum": [
               "metaballs",
-              "ferro"
+              "ferro",
+              "metal"
             ]
           },
           "seed": {
@@ -359,7 +371,8 @@
       "mount": "mountBgRetro",
       "what": [
         "A retro screen behind the words: CRT glass, a radar",
-        "scope or a dithered field that loops without a seam."
+        "scope, grey glyph columns or a dithered field that loops",
+        "without a seam."
       ],
       "props": {
         "type": "object",
@@ -370,6 +383,7 @@
             "enum": [
               "crt",
               "radar",
+              "glyphs",
               "dither"
             ]
           },
@@ -472,8 +486,7 @@
       "kind": "mount",
       "mount": "mountClipReveal",
       "what": [
-        "Each child of the mount is uncovered by a clip as it",
-        "scrolls into view."
+        "Clip reveal."
       ],
       "props": {
         "type": "object",
@@ -483,23 +496,9 @@
             "default": "up",
             "enum": [
               "up",
-              "down",
               "start",
-              "end",
               "circle"
             ]
-          },
-          "duration": {
-            "type": "integer",
-            "default": 800,
-            "minimum": 200,
-            "maximum": 2000
-          },
-          "stagger": {
-            "type": "integer",
-            "default": 80,
-            "minimum": 0,
-            "maximum": 300
           }
         },
         "additionalProperties": false
@@ -757,9 +756,7 @@
       "kind": "mount",
       "mount": "marketingMountCursor",
       "what": [
-        "One of 41 cursors (pointers, trails, physics, fields,",
-        "lenses, text) drawn over the mount; the native cursor",
-        "stays on touch screens and under reduced motion."
+        "A cursor."
       ],
       "props": {
         "type": "object",
@@ -1246,7 +1243,11 @@
               "dunes",
               "skyline",
               "studio",
-              "arcade"
+              "arcade",
+              "oasis",
+              "creek",
+              "fort",
+              "gallery"
             ]
           },
           "time": {
@@ -1339,6 +1340,10 @@
             "default": ""
           },
           "outline": {
+            "type": "boolean",
+            "default": false
+          },
+          "hover": {
             "type": "boolean",
             "default": false
           },
@@ -1504,8 +1509,7 @@
       "kind": "mount",
       "mount": "mount",
       "what": [
-        "A live 3D piece behind the mount; tunnel, helix and tilt",
-        "show the mount's own pictures as cards."
+        "A 3D piece."
       ],
       "props": {
         "type": "object",
@@ -2471,29 +2475,11 @@
       "kind": "mount",
       "mount": "mountMarquee",
       "what": [
-        "The mount's children run as a looping strip; it pauses",
-        "on hover and focus."
+        "Looping strip."
       ],
       "props": {
         "type": "object",
-        "properties": {
-          "speed": {
-            "type": "integer",
-            "default": 60,
-            "minimum": 10,
-            "maximum": 200
-          },
-          "reverse": {
-            "type": "boolean",
-            "default": false
-          },
-          "gap": {
-            "type": "integer",
-            "default": 32,
-            "minimum": 0,
-            "maximum": 96
-          }
-        },
+        "properties": {},
         "additionalProperties": false
       },
       "budget": {
@@ -2522,9 +2508,9 @@
       "kind": "mount",
       "mount": "mountHold",
       "what": [
-        "A press-and-hold button or a slide-to-confirm track; the",
-        "mount's text is the label, a confirmed press opens a",
-        "page."
+        "A press-and-hold button, a slide-to-confirm track, a",
+        "squish switch over the mount's checkbox or a scrub",
+        "control over its range; the mount's text is the label."
       ],
       "props": {
         "type": "object",
@@ -2534,7 +2520,9 @@
             "default": "hold",
             "enum": [
               "hold",
-              "slide"
+              "slide",
+              "squish",
+              "scrub"
             ]
           },
           "ms": {
@@ -3816,19 +3804,11 @@
       "kind": "mount",
       "mount": "mountHScroll",
       "what": [
-        "The mount's children sit in a track that slides sideways",
-        "as the page scrolls down."
+        "Sideways track."
       ],
       "props": {
         "type": "object",
-        "properties": {
-          "gap": {
-            "type": "integer",
-            "default": 24,
-            "minimum": 0,
-            "maximum": 96
-          }
-        },
+        "properties": {},
         "additionalProperties": false
       },
       "budget": {
@@ -3857,18 +3837,11 @@
       "kind": "mount",
       "mount": "mountPin",
       "what": [
-        "The mount pins to the screen while the page scrolls;",
-        "with steps its children appear one after another."
+        "Pinned section."
       ],
       "props": {
         "type": "object",
         "properties": {
-          "length": {
-            "type": "number",
-            "default": 3,
-            "minimum": 1.5,
-            "maximum": 6
-          },
           "steps": {
             "type": "boolean",
             "default": false
@@ -5393,8 +5366,9 @@
       "what": [
         "A small page utility on the mount: a reading progress",
         "bar, a header that hides on scroll down, a share button,",
-        "squircle corners or single-key shortcuts that move down,",
-        "up and to search."
+        "squircle corners, single-key shortcuts or one calm exit",
+        "prompt of the mount's words, shown once after cookie",
+        "consent."
       ],
       "props": {
         "type": "object",
@@ -5407,7 +5381,8 @@
               "hide",
               "share",
               "squircle",
-              "keys"
+              "keys",
+              "exit"
             ]
           },
           "colour": {

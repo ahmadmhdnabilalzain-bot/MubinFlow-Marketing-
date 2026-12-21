@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d35e8bc79f",
+   "hash":"1e5437b322",
    "tags":[
-   "reads","sound","voice","music","playbook","frameworks","film",
+   "reads","sound","voice","frameworks","music","playbook","film",
    "arabic"
   ],"sections":[
    [15,1,"Sound Designer and Mixer"],
@@ -209,6 +209,19 @@
    [37,2,"How to write the finding"]
   ]},
   {"file":
+   "sound-craft-review-bar.md",
+   "hash":"92cb4c2ed1",
+   "tags":[
+   "fail","measured","check","sound","heard","accent","piece","never"
+  ],"sections":[
+   [1,1,"Sound craft review bar for short ads"],
+   [11,2,"The twelve checks"],
+   [38,2,"Verdicts"],
+   [48,2,"Fix map (check to fix)"],
+   [69,2,"Common failures that reach a reviewer"],
+   [80,2,"Using the list"]
+  ]},
+  {"file":
    "voice-session-brief.md",
    "hash":"9db066382c",
    "tags":[
@@ -307,6 +320,22 @@
  ]},
  {"dir":"frameworks","files":[
   {"file":
+   "ad-mix-recipes-and-ducking.md",
+   "hash":"abfa8bfd18",
+   "tags":[
+   "voice","ducking","speech","lines","effects","loudness","levels",
+   "phone"
+  ],"sections":[
+   [1,1,"Mix recipes for short ads and ducking"],
+   [12,2,"Three kinds of ad, three recipes"],
+   [29,2,"Side-chain ducking with ffmpeg"],
+   [55,2,"Effects against the voice"],
+   [67,2,"Generated voice"],
+   [78,2,"Order of work"],
+   [93,2,"Choosing"],
+   [102,2,"Failure modes"]
+  ]},
+  {"file":
    "beat-grid-and-sync.md",
    "hash":"d968e9070b",
    "tags":[
@@ -362,6 +391,24 @@
    [110,2,"Layering and slots"],
    [118,2,"Choosing"],
    [130,2,"When an effect is wrong"]
+  ]},
+  {"file":
+   "foley-and-spot-kits-uae.md",
+   "hash":"918e0c8815",
+   "tags":[
+   "events","sound","shot","close","soft","room","trap","music"
+  ],"sections":[
+   [1,1,"Spot kits for UAE ad scenes"],
+   [12,2,"How to use a kit"],
+   [29,2,"Café and bakery (Dubai, Sharjah, Abu Dhabi)"],
+   [42,2,"Clinic and dental (health: restrained)"],
+   [54,2,"Real estate and interiors (villa, apartment, showroom)"],
+   [67,2,"Retail and jewellery (mall, boutique, souq-style stall)"],
+   [79,2,"App and software"],
+   [91,2,"Gym and fitness"],
+   [99,2,"Car and showroom"],
+   [107,2,"Choosing"],
+   [114,2,"Failure modes"]
   ]},
   {"file":
    "generated-audio-faults.md",
@@ -454,6 +501,22 @@
    [96,2,"Choosing"]
   ]},
   {"file":
+   "music-bed-and-cut-to-beat.md",
+   "hash":"73520b8adf",
+   "tags":[
+   "beat","tempo","frame","last","first","frames","music","whole"
+  ],"sections":[
+   [1,1,"Music beds and cutting to the beat"],
+   [12,2,"Pick the tempo before the track"],
+   [30,2,"The shape of a short bed"],
+   [49,2,"Cutting to the beat"],
+   [68,2,"Fitting a bed to a new length"],
+   [85,2,"UAE taste and timing [judgment]"],
+   [102,2,"Checks a reviewer can apply"],
+   [112,2,"Choosing"],
+   [121,2,"Failure modes"]
+  ]},
+  {"file":
    "pace-and-breath.md",
    "hash":"0e82369f31",
    "tags":[
@@ -480,6 +543,51 @@
    [41,2,"Fixing for the phone"],
    [50,2,"Choosing"],
    [62,2,"Failure modes"]
+  ]},
+  {"file":
+   "platform-loudness-and-sound-off.md",
+   "hash":"52819858e8",
+   "tags":[
+   "loudness","file","peak","sound","delivery","first","hold",
+   "integrated"
+  ],"sections":[
+   [1,1,"Loudness by placement and the sound-off first three sec…"],
+   [12,2,"Working targets in this product"],
+   [35,2,"Measuring"],
+   [57,2,"Sound off and the first three seconds"],
+   [80,2,"Phone check"],
+   [91,2,"Checks"],
+   [103,2,"Failure modes"]
+  ]},
+  {"file":
+   "sfx-whooshes-risers-impacts.md",
+   "hash":"147e591be8",
+   "tags":[
+   "risers","whooshes","frame","impacts","moves","picture","piece",
+   "reveal"
+  ],"sections":[
+   [1,1,"Whooshes, risers, impacts and stings"],
+   [13,2,"What each sound is for"],
+   [32,2,"Anatomy of a whoosh"],
+   [51,2,"Anatomy of a riser"],
+   [65,2,"Anatomy of an impact"],
+   [81,2,"Matching the sound to the brand"],
+   [97,2,"Choosing"],
+   [108,2,"Failure modes"]
+  ]},
+  {"file":
+   "sound-prompt-patterns-by-model.md",
+   "hash":"2d100d53aa",
+   "tags":[
+   "sound","prompt","door","instrumental","shot","event","music","file"
+  ],"sections":[
+   [1,1,"Sound prompt patterns by model"],
+   [11,2,"The effect door (text to sound effect)"],
+   [40,2,"The music door (text to music)"],
+   [67,2,"The picture models (Muse Video 2.0, Happy Wan)"],
+   [92,2,"The sound steps of the product"],
+   [105,2,"Choosing"],
+   [113,2,"Failure modes"]
   ]},
   {"file":
    "sound-rights-and-consent.md",

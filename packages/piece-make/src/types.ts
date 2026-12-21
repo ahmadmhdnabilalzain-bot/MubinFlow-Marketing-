@@ -101,6 +101,10 @@ export interface Refs {
    * the beat gate refuses and gives fixes (LEDGER 4oi). Default
    * PIECE_MAKES_MAX. */
   makes?: number;
+  /** Most vendor calls of one piece in flight at once (takes of a
+   * clip, shots, slides); 1 is one after another. Default
+   * PIECE_PARALLEL. */
+  parallel?: number;
 }
 
 export interface LogEntry { at: string; step: string; note: string }

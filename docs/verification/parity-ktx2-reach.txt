@@ -1,0 +1,19 @@
+parity-ktx2-reach: NOT closed (row left open)
+Run: 21 December 2026, headless Chromium. No code changed for this row.
+
+Needs a KTX2 fixture with Basis textures; there is no toktx here (not
+installable: GitHub releases are blocked, no apt package) and no new
+package may be added (lead's ruling), so no texture decode could be
+proved.
+
+Finding that moves the row: the Basis transcoder does NOT need
+unsafe-eval. In a same-origin worker file (importScripts of
+basis_transcoder.js, then BASIS()), on a page whose policy is
+default-src 'self'; script-src 'self' 'wasm-unsafe-eval';
+worker-src 'self', it started and KTX2File was a function; no policy
+violation. (A control without wasm-unsafe-eval also started, because a
+worker file served without its own policy is not bound by the page's.)
+The blocker is three's KTX2Loader, which builds its worker from a Blob;
+a Blob worker takes the page's policy and 'self' does not allow blob:.
+What is left: a same-origin worker file copied beside the page by the
+build and a loader that uses it, then a real ETC1S and UASTC fixture.

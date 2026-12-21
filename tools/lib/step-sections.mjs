@@ -7,7 +7,8 @@ import { hashOf } from './knowledge-search.mjs';
 import { filterOf, passes } from './knowledge-meta.mjs';
 import { indexOf } from './retrieval-set.mjs';
 import { loadCorpus } from './retrieval-corpus.mjs';
-import { CANDIDATES, rerankHits } from './rerank-client.mjs';
+import { rerankHits } from './rerank-client.mjs';
+import { denseKit, hybridCandidates } from './hybrid.mjs';
 
 const BLOCK_CAP = 1200;
 
@@ -26,24 +27,31 @@ export function stepSearch(query, step = {}, o = {}) {
     || passes(d.meta, f)).map((h) => ({ ...h, q }));
 }
 
-/** The sections for a step, reranked: the top 30 of the filtered,
- * labelled search put in the reranker's order, the best `limit` kept.
- * Done once; the list goes on the step record and the reviewer reads
- * that list (4vc), so the two never rank apart. `o.cache` is the
- * order's score cache. Where the runtime is missing the filtered BM25
- * order stands and `rerank.warning` says why. Returns { hits, rerank }. */
+/** The sections for a step: the filtered, labelled BM25 list and the
+ * meaning search fused, then reranked, the best `limit` kept. Done
+ * once; the list goes on the step record and the reviewer reads that
+ * list (4vc), so the two never rank apart. `o.cache` is the order's
+ * cache. Where the model, the index or the reranker is missing, the
+ * stage is skipped and its warning is returned. Returns { hits, rerank,
+ * dense }. */
 export async function stepSearchRanked(query, step = {}, o = {}) {
-  const pool = stepSearch(query, step, { ...o, limit: CANDIDATES });
-  const r = await rerankHits(query, pool, { cache: o.cache,
+  const docs = o.docs ?? loadCorpus();
+  const f = filterOf(step);
+  const h = await hybridCandidates(query, { docs,
+    bm: indexOf(docs, { label: true }), keep: (d) => !d.meta
+      || passes(d.meta, f), kit: o.kit ?? denseKit(o.root ?? process.cwd()),
+    cache: o.cache });
+  const r = await rerankHits(query, h.hits, { cache: o.cache,
     reranker: o.reranker, why: o.why });
-  return { hits: r.hits.slice(0, o.limit ?? 5), rerank: r.rerank };
+  return { hits: r.hits.slice(0, o.limit ?? 5), rerank: r.rerank,
+    dense: h.dense };
 }
 
 /** A step record with the sections its maker retrieved, and whether
  * they were reranked (with the warning when they could not be). */
-export const withSections = (rec, hits, rerank) => ({ ...rec,
+export const withSections = (rec, hits, rerank, dense) => ({ ...rec,
   sections: hits.map((h) => refOf(h.doc)),
-  ...(rerank ? { rerank } : {}) });
+  ...(rerank ? { rerank } : {}), ...(dense ? { dense } : {}) });
 
 /** The same sections as text for the reviewer: a data block, in the
  * maker's order, cut from the corpus by id. A section the corpus no

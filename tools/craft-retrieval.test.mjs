@@ -1,51 +1,60 @@
-// Retrieval check for the camera, light, colour and cut craft: ten
-// paraphrased questions each reach the craft file that holds the answer
-// in the top 3 passages, in every service that makes video. Needs the
-// built pool (node tools/build-pool.mjs); skipped when it is absent.
-import { test } from 'node:test';
+// Retrieval check for the motion graphics craft (W-CRAFT-PACK): ten
+// paraphrased questions a seat asks while planning a reel's titles,
+// marks, figures, plates and joins. Each must reach the motion
+// graphics material (the motion pack or the studio catalogue) in its
+// first three files, and at least six must reach one of the four new
+// craft files there. Seats are those that own the motion pack.
+import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { retrieve } from './lib/pool-retrieve.mjs';
 
-const ROOT = new URL('../', import.meta.url).pathname;
-const has = fs.existsSync(`${ROOT}pool/social-content`);
-const SERVICES = ['social-content', 'social-campaigns',
-  'ugc-photo-video', 'website'];
-// [question, kind, a file name that must be in the top 3]
-export const QUESTIONS = [
-  ['what shot size should the hook of a 9:16 reel be, close-up or wide',
-    'make', /craft-shot-size-and-lens/],
-  ['which lens look suits a face so it does not look swollen',
-    'make', /craft-shot-size-and-lens/],
-  ['how do I ask for a slow push-in and where should the move end',
-    'make', /craft-camera-moves-by-model/],
-  ['what light set-up gives soft flattering skin for a clinic video',
-    'make', /craft-light-setups/],
-  ['how do I keep the same person across five generated shots',
-    'make', /craft-continuity/],
-  ['which side of the axis should the camera stay on between two people',
-    'make', /craft-continuity|craft-camera-moves/],
-  ['how long should each shot be on screen and how much longer should '
-    + 'the clip be made',
-    'make', /craft-cutting-rhythm/],
-  ['how do I ask models for footage that grades well across clips',
-    'make', /craft-colour-and-looks/],
-  ['review checklist for the camera, light and colour of a film',
-    'review', /camera-colour-review|craft-camera-colour-index/],
-  ['what is a J-cut or an L-cut and when do I use one to join shots',
-    'make', /craft-cutting-rhythm/]];
+const ASKS = [
+  ['film-editor', 'Plan the lower third and name card for a clinic reel: '
+    + 'timing, size and placement'],
+  ['generation-specialist', 'Ask for a transparent element to animate '
+    + 'over footage and a plate with an empty clean zone for the '
+    + 'headline: what never goes in the picture'],
+  ['graphic-designer', 'Animate a counter figure and a chart for a '
+    + 'property reel without misleading the viewer'],
+  ['graphic-designer', 'Set the kinetic type for an Arabic and English '
+    + 'hook: unit, reveal and reading time'],
+  ['creative-director', 'Design the logo reveal and sting for the end '
+    + 'card of a clinic reel'],
+  ['social-media-manager', 'Lay out the vertical reel grid: safe zone, '
+    + 'bands, type sizes and margins'],
+  ['generation-specialist', 'Brief a looping backdrop clip with a '
+    + 'locked camera for text over it'],
+  ['film-editor', 'Choose transitions and joins between scenes: cut, '
+    + 'dissolve or wipe, with frames and easing'],
+  ['creative-director', 'Review the motion graphics for faults: text '
+    + 'over a busy plate, blur on the logo hold, flicker'],
+  ['graphic-designer', 'Set easing curves and durations for the '
+    + 'entrances and exits of the titles'],
+];
+const SLICE = /^skills\/(motion-design|studio-catalogue)\//;
+const NEW = /^skills\/motion-design\/craft-/;
 
-for (const service of SERVICES) {
-  test(`${service}: ten questions reach the craft in the top 3`,
-    { skip: !has && 'the pool is not built' }, () => {
-      const missed = [];
-      for (const [q, kind, want] of QUESTIONS) {
-        const got = retrieve({ services: [service], kind, query: q,
-          root: ROOT, role: 'generation-specialist' });
-        const top = got.slice(0, 3).map((p) => p.path);
-        if (!top.some((p) => want.test(p))) missed.push(`${q} -> `
-          + top.map((p) => p.split('/').pop()).join(', '));
-      }
-      assert.deepEqual(missed, []);
-    });
-}
+const first3 = ([role, query]) => [...new Set(retrieve({
+  services: ['social-content'], role, query, limit: 12 })
+  .map((p) => p.path))].slice(0, 3);
+
+test('every question reaches the motion material in the top three', () => {
+  for (const a of ASKS) {
+    const top = first3(a);
+    assert.ok(top.some((p) => SLICE.test(p)), `${a[1]} -> ${top}`);
+  }
+});
+
+test('most questions reach a new craft file in the top three', () => {
+  const n = ASKS.filter((a) => first3(a).some((p) => NEW.test(p))).length;
+  assert.ok(n >= 6, `${n} of ${ASKS.length}`);
+});
+
+test('the craft files serve every video service', () => {
+  for (const s of ['social-content', 'social-campaigns',
+    'ugc-photo-video', 'website']) {
+    const got = retrieve({ services: [s], role: 'graphic-designer',
+      query: 'craft lines for a lower third, a counter and a join' });
+    assert.ok(got.length > 0, s);
+  }
+});

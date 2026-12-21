@@ -1,0 +1,28 @@
+CLIENT MEMORY WIRING DRY RUN: FIXTURE client (invented), fakes for model and pictures; no paid call
+social order seams, four orders in a row (cases: tools/lib/client-memory-seams-cases.mjs):
+{
+  "order1": {
+    "ok": true,
+    "filed": [
+      "o1/p1"
+    ],
+    "hashed": true,
+    "newClient": true
+  },
+  "order2": {
+    "ok": true,
+    "repairs": 1,
+    "why": "client memory: concept o2/p1: the same big idea as the earlier piece o1/p1 (2026-12-28, instagram: \"Loaves on marble in morning light\"): the idea, hook, visuals and copy never repeat for a returning client (a winning format may)",
+    "resultsAttached": true,
+    "writerReadHistory": true,
+    "seatReadHistory": true
+  },
+  "order3": {
+    "ok": false,
+    "message": "the post p1 repeats the client's earlier work: concept o3/p1: the same big idea as the earlier piece o1/p1 (2026-12-28, instagram: \"Loaves on marble in morning light\"): the idea, hook, visuals and copy never repeat for a returning client (a winning format may)"
+  },
+  "order4": {
+    "ok": false,
+    "message": "concept o4/p1: picture p1.png is near-identical to p1.png (0 of 64 hash bits differ, at most 10 is the same picture) as the earlier piece o1/p1 (2026-12-28, instagram: \"Loaves on marble in morning light\"): the idea, hook, visuals and copy never repeat for a returning client (a winning format may)"
+  }
+}

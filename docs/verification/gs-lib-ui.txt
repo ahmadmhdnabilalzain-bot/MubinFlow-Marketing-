@@ -1,0 +1,32 @@
+gs-lib-ui proof (21 December 2026) - row website.horizonx.cap47
+Free run, no paid call. Real Chromium (/opt/pw-browsers/chromium).
+
+Count reached: 358 elements in 43 families (was 32 in 20).
+  bank-press   66  (button looks, links, chip looks)
+  bank-control 86  (switches, tick boxes, choices, fields, segments,
+                    progress, sliders)
+  bank-motion  50  (loader looks, word motion)
+  bank-surface 123 (card looks, surfaces, badges, dividers, figures,
+                    quotes, callouts, lists, breadcrumbs, people,
+                    timelines)
+Their figure: 354. Ours counts UI elements only; shaders, looks,
+icons and 3D stay in their own kinds.
+
+Commands run today:
+  node --import tsx packages/ui-library/src/elements/bank-<unit>/records.ts
+    -> each: N records written; 0 reasons (bans scan, Arabic, 390 and
+       1440 wide, light and dark, reduced motion, contrast, targets)
+  cd packages/ui-library && npx vitest run src/elements
+    -> all pass (every element checked per unit; planted faults caught;
+       style gates pass on each unit's CSS read as a .css file)
+  cd packages/marketing && npx vitest run tests/marketing/concept-pick
+    -> 21 pass: the picker answers bank families and moods
+  npx tsc --noEmit (ui-library): clean
+  node tools/check-lines.mjs: ok; node tools/pool.mjs ingest-check: ok
+  node tools/check-ui-bans.mjs packages/ui-library/src/elements:
+    one breach, in check/sheet.ts, already there before this unit.
+
+Records: org/element-library/ui-elements-bank-{press,control,motion,
+surface}.json. Sheets: docs/verification/gs-lib-ui/*.png.
+Quality is held for every record (4tr, 4vx): no visual is called good.
+No picture, svg art or 3D: CSS only. No price, no rival name.

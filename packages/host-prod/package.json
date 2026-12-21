@@ -44,6 +44,7 @@
     "@payroll/marketing-media-gen": "workspace:*",
     "@payroll/marketing-media-studio": "workspace:*",
     "@payroll/marketing-notify": "workspace:*",
+    "@payroll/marketing-piece-make": "workspace:*",
     "@payroll/marketing-pay-stripe": "workspace:*",
     "@payroll/marketing-public-provider": "workspace:*",
     "@payroll/marketing-queue": "workspace:*",

@@ -14,6 +14,7 @@ import {
 } from "@payroll/engine/marketing";
 import { afterDay, afterPost72 } from "./figures-after";
 import type { FigureDeps } from "./figures-deps";
+import { pacingFor } from "./figures-pacing";
 import { upsert } from "./figures-store";
 import { dayPlus, gulfDay } from "./figures-time";
 import type { JobPorts, JobResult } from "./types";
@@ -178,7 +179,7 @@ async function readPost(d: FigureDeps, client: string, post: string,
 
 /** The joined readers; the others of `JobPorts` stay as they were. */
 export function figuresJobs(d: FigureDeps): Pick<JobPorts,
-  "platforms" | "readDay" | "posts"> & { readPost: (client: string,
+  "platforms" | "readDay" | "posts" | "pacing"> & { readPost: (client: string,
     post: string, mark?: MarketingReadMark) => Promise<JobResult> } {
   return {
     platforms: async (client) => {
@@ -187,6 +188,7 @@ export function figuresJobs(d: FigureDeps): Pick<JobPorts,
       return l.ok ? l.records.map((x) => x.record.platform) : [];
     },
     readDay: (client, platform, day) => readDay(d, client, platform, day),
+    pacing: (client, today) => pacingFor(d, client, today),
     posts: async (client) => {
       const l = await d.store.list(client, "post",
         (p) => p.state === "public");

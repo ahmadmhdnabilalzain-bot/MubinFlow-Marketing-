@@ -1,0 +1,50 @@
+Concat survey: live run of the four new edit steps, 2026-12-21
+
+What ran: docs/verification/concat-gap-live.mts, through the real
+edit service (edit_try, edit_render) and the studio renderer, on two
+40 s clips. Material: the repo's own rendered footage (lab/reach/
+soc-film/real, a 540x960 clip looped) and its recorded speech
+(p1-voice.mp3, looped, with pauses). talk40.mp4 has 50 Hz hum and
+white hiss added; screen40.mp4 is a clip moving over a green field.
+Run: node --import tsx docs/verification/concat-gap-live.mts <in> <out>
+
+Inputs (ffprobe):
+  talk40.mp4: codec_name=h264|width=540|height=960|r_frame_rate=25/1 | codec_name=aac|sample_rate=44100|channels=2|r_frame_rate=0/0 | duration=40.000000|size=5615640
+  screen40.mp4: codec_name=h264|width=540|height=960|r_frame_rate=25/1 | duration=40.000000|size=3150141
+
+Timeline built by four edit_try calls (timeline.json here):
+  clean c-talk 7 | freeze c-talk at 8 s for 2 s | key c-screen #00b140
+  | join c-screen whip-blur-push 0.48 s
+
+Output: concat-gap/film-draft.mp4 (edit_render draft, 938 frames)
+  ffprobe: codec_name=h264|width=270|height=480|r_frame_rate=25/1 | codec_name=aac|sample_rate=48000|channels=2|r_frame_rate=0/0 | duration=37.520000|size=1431301
+  sha256: b29b1992bcfa741a6176737a4f28ea3c4f94a3feb350ef42198525a1412fcd22
+  render took 53 s; film loudness -14 LUFS
+
+freeze (mean absolute pixel gap, 0 to 255, on 54x96 frames of the film)
+  film 8.1 s vs 9.0 s: 0.16; vs 9.9 s: 0.19;
+  9.9 s vs 10.5 s (running again): 30.58
+  Before the fix to compose.ts the same gaps were 8.9 and 14.7: the
+  studio pushed in 6 percent over every clip, a held frame included.
+
+key (share of green pixels; source frame 8 s, film frame 24 s)
+  source: 75.9 %; film: 0.0 %;
+  corner pixel RGB [15, 32, 44] = the chosen #0f202c behind
+  the screen was 76.1 % of the frame, so the op accepted it; the unit
+  test shows it refuses a frame with no screen
+
+join (whip-blur-push, 0.48 s = 12 frames; mid-join frame, 21.76 s)
+  mid vs 0.5 s before: 74.4; mid vs 0.5 s after: 20.4;
+  before vs after: 79.5. The mid frame is neither clip.
+  A first try at 0.6 s was refused by the studio (a whip takes 5 to
+  14 frames); the join op now refuses that length by itself.
+
+clean (strength 7; floor measured from the clip's own pauses)
+  noise floor before -39.7 dB, after -48.0 dB
+  (the film is levelled to -14 LUFS after the mix, so compare the
+  speech against its own pauses)
+  speech over pauses: before 16.1 dB, after 29.2 dB
+
+Not checked: how the cleaned voice sounds, how the key edge looks in
+motion, how the whip reads. Those are viewer-or-check. clean-sheet.png
+and key-sheet.png show the stills before and after.

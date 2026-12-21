@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { Bm25 } from './knowledge-search.mjs';
 import { filterOf, passes } from './knowledge-meta.mjs';
 import { loadCorpus } from './retrieval-corpus.mjs';
+import { hybridCandidates } from './hybrid.mjs';
 
 const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -66,13 +67,21 @@ export function retrieve(q, docs, o = {}) {
 }
 
 /** The hard questions (paraphrase, or none of the section's words) are
- * split two to one by their id: "train" may be read to write the
- * synonym list, "held" never is; it is only scored. Others: "exact". */
+ * held out and only scored, never tuned on. Set 1 (ids lg- to wb-) holds
+ * out a third by id hash; set 2 (ids nl- to nw-, the asks an agent sends
+ * at an order step) holds out 40%. Returns "exact", "train", "held",
+ * "ntrain" or "nheld". */
 export function splitOf(q) {
   if (q.type === 'exact') return 'exact';
-  return parseInt(createHash('sha1').update(q.id).digest('hex')
-    .slice(0, 4), 16) % 3 === 0 ? 'held' : 'train';
+  const h = parseInt(createHash('sha1').update(q.id).digest('hex')
+    .slice(0, 4), 16);
+  if (/^n[a-z]-/.test(q.id)) return h % 5 < 2 ? 'nheld' : 'ntrain';
+  return h % 3 === 0 ? 'held' : 'train';
 }
+
+export const SPLITS = { train: 'hard train (set 1)',
+  held: 'hard held-out (set 1)', ntrain: 'hard train (set 2)',
+  nheld: 'hard HELD-OUT (set 2)' };
 
 const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length
   : 0);
@@ -103,8 +112,8 @@ export function score(questions, docs, o = {}) {
     .sort().map((k) => [k, sum(rows.filter((r) => r[key] === k))]));
   const rows2 = rows;
   return { overall: sum(rows), byService: by('service'),
-    byType: by('type'), bySplit: Object.fromEntries(['train', 'held']
-      .map((k) => [`hard ${k}`, sum(rows2.filter((r) => r.split === k))])),
+    byType: by('type'), bySplit: Object.fromEntries(Object.keys(SPLITS)
+      .map((k) => [SPLITS[k], sum(rows2.filter((r) => r.split === k))])),
     rows };
 }
 
@@ -137,4 +146,29 @@ export async function rerankedLists(questions, docs, rerank) {
     lists.set(q.id, r.hits.map((h) => h.doc));
   }
   return { lists, used, warnings: [...warnings] };
+}
+
+/** The hybrid list of every question: words and meaning fused, and,
+ * with `rerank`, reranked. Returns { lists, dense, reranked, warnings }
+ * and counts the questions each stage was used for. */
+export async function hybridLists(questions, docs, { rerank, kit }) {
+  const lists = new Map();
+  const bm = indexOf(docs, { label: true });
+  const cache = new Map();
+  const out = { lists, dense: 0, reranked: 0, warnings: new Set() };
+  for (const q of questions) {
+    const keep = (d) => passes(d.meta, filterFor(q));
+    const h = await hybridCandidates(q.q, { docs, bm, keep, kit, cache });
+    if (h.dense.used) out.dense += 1; else out.warnings.add(h.dense.warning);
+    let hits = h.hits;
+    if (rerank) {
+      const r = await rerank(q.q, hits, { cache });
+      if (r.rerank.used) out.reranked += 1;
+      else out.warnings.add(r.rerank.warning);
+      hits = r.hits;
+    }
+    lists.set(q.id, hits.map((x) => x.doc));
+  }
+  out.warnings = [...out.warnings];
+  return out;
 }

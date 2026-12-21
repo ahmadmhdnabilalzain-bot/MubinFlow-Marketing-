@@ -647,3 +647,43 @@
 - supports: the ideas of a pace review of a rough cut, a review of a
   delivered file, and the timing trials of the pace note; idea source
   only, no code or wording copied
+
+## S17831
+- title: HappyWan prompt guide: prompting and settings that work
+- publisher: Higgsfield (maker's guide)
+- url: https://higgsfield.ai/blog/happy-wan-prompt-guide
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: Happy Wan order of a prompt, one move per shot, placing
+  people, naming sounds, strengths and weak spots (hands, small detail)
+
+## S17832
+- title: Muse Video 2 API prompting guide
+- publisher: PoYo (relays Meta's video prompting guide)
+- url: https://poyo.ai/hub/muse-video-2-api-prompting-guide
+- published: 2026-12-17
+- retrieved: 2026-12-21
+- tier: X
+- supports: Muse Video 2.0 beats of 3 to 6 s, about 10 s clips, plain
+  visible wording; second-hand, Meta's own guide not read
+
+## S17833
+- title: facial-expression-prompting
+- publisher: zhouwei713 (GitHub, MIT licence)
+- url: https://github.com/zhouwei713/facial-expression-prompting
+- published: 2026-07-20
+- retrieved: 2026-12-21
+- tier: X
+- supports: the ideas of staggered face channels, three dials and a
+  trigger-to-residue arc; idea source only, our own wording
+
+## S17834
+- title: fight-prompt-director
+- publisher: irenerachel (GitHub, MIT licence)
+- url: https://github.com/irenerachel/fight-prompt-director
+- published: 2026-09-02
+- retrieved: 2026-12-21
+- tier: X
+- supports: the idea of a cause for each move and a carried state;
+  idea source only, no fight content taken

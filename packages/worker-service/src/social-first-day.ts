@@ -10,13 +10,18 @@ import {
   BEFORE_PAYMENT, earliestFirstDay, firstDayFault, floorOf,
 } from "./social-calendar";
 import type { FactsRecord } from "./social-order-store";
-import { capacityOf, type Load } from "./social-window";
-import { mixOf } from "./social-calendar";
+import { capacityOf, type Capacity, type Load } from "./social-window";
+import { mixOf, type Mix } from "./social-calendar";
 import { splitOf, withSplit } from "./social-split";
 
 export const CAPACITY = "social-capacity";
 export const FIRST_DAY = "social-first-day";
 const key = (c: string, o: string) => `${c}/${o}`;
+
+/** What decides whether the queue can make a month in 24 hours: the
+ * work-unit load, or a function over the month's mix (W-CAPACITY's
+ * model, tools/lib/capacity.mjs, through the app's adapter). */
+export type Cap = Load | ((mix: Mix, now: string) => Capacity);
 
 export type Offer = { earliest: string; floor: string; paid: boolean;
   /** What the picker shows as its note before payment. */
@@ -25,19 +30,21 @@ export type Offer = { earliest: string; floor: string; paid: boolean;
 /** The floor of an order now: payment plus 72 hours (or, before
  * payment, now plus 72 hours), later when the queue is too long. */
 export function floorFor(f: { payment?: { at: string }; count: number;
-  perMonth?: Partial<import("./social-calendar").Mix> },
-  now: string, load?: Load): { floor: string; why?: string;
+  perMonth?: Partial<Mix> },
+  now: string, load?: Cap): { floor: string; why?: string;
     firstDay?: string } {
   const paidAt = f.payment?.at;
   if (paidAt || !load) return { floor: floorOf(paidAt ?? now) };
-  const c = capacityOf(now, mixOf(f.count, f.perMonth), load);
+  const mix = mixOf(f.count, f.perMonth);
+  const c = typeof load === "function" ? load(mix, now)
+    : capacityOf(now, mix, load);
   return c.ok ? { floor: floorOf(now) }
     : { floor: floorOf(now, c.readyAt), why: c.why, firstDay: c.firstDay };
 }
 
 /** The picker's earliest day and its note. */
 export async function offerFirstDay(r: ServiceRecords, client: string,
-  order: string, now: string, load?: Load): Promise<Offer> {
+  order: string, now: string, load?: Cap): Promise<Offer> {
   const f = await r.get<FactsRecord>("social-facts", key(client, order));
   const mix = f ? withSplit(f.perMonth, await splitOf(r, client, order))
     : undefined;
@@ -55,7 +62,7 @@ export type Chosen = { ok: true; day: string }
 
 /** Keeps the day the client chose, or refuses it in words. */
 export async function setFirstDay(r: ServiceRecords, client: string,
-  order: string, day: string, now: string, load?: Load): Promise<Chosen> {
+  order: string, day: string, now: string, load?: Cap): Promise<Chosen> {
   const o = await offerFirstDay(r, client, order, now, load);
   const why = firstDayFault(day, o.floor, o.paid);
   if (why) return { ok: false, message: why, earliest: o.earliest };

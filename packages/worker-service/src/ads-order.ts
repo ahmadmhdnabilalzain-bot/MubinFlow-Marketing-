@@ -6,8 +6,10 @@
 // order as far as it goes; every outside door is a port (`ads-ports`).
 import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
+  requiredScriptReasons,
 } from "@payroll/engine/marketing";
 import { queueClientMessage } from "./client-messages";
+import { fileHandOver, openClientRecord } from "./client-memory";
 import {
   addDays, COLL, fresh, gulfDate, HOLDS, HOUR, makePlan, MAX_TRIES, NO_FORM,
   ORDERS, tell, type AdsOrderRecord, type AdsRun, type AdsState,
@@ -42,6 +44,7 @@ joined = true): Promise<AdsOrderRecord> {
   // The record is the order's own file, written on that proof only.
   const rec: AdsOrderRecord = { paid: true, paidAt: p.at, event: id };
   await e.records.put(ORDERS, key, rec);
+  await openClientRecord(e.records, p.client);
   if (joined) await queueClientMessage(e, { client: p.client, key:
     `ads/${p.order}/paid`, kind: "stage", at: p.at,
   ...say.paidAndStarting() });
@@ -106,7 +109,12 @@ async function plan(r: AdsRun): Promise<Go> {
       && a.dailyAed === b.dailyAed && a.days === b.days;
   };
   for (const x of Object.keys(r.s.built) as AdsPlatform[]) {
-    if (!same(x)) delete r.s.built[x];
+    if (same(x)) continue;
+    // never deleted: the old paused campaign is kept on the record
+    (r.s.retired ??= []).push({ platform: x, campaignId:
+      r.s.built[x]!.campaignId, plan: old.id, replacedBy: next.id,
+    at: r.at });
+    delete r.s.built[x];
   }
   const kept = next.platforms.map((p) => p.platform);
   for (const [id, c] of Object.entries(r.s.creatives)) {
@@ -173,6 +181,12 @@ async function creatives(r: AdsRun): Promise<Go> {
       .some((c) => c.platform === x.platform));
     if (bare.length > 0) throw new Error("no creatives were made for "
       + bare.map((x) => x.platform).join(", "));
+    const bent = shown.creatives.filter((c) =>
+      requiredScriptReasons(c.shape, c.script).length > 0);
+    if (bent.length > 0) throw new Error("a creative's script fails the "
+      + "script check, so the client is not shown it: " + bent.map((c) =>
+      `${c.id}: ${requiredScriptReasons(c.shape, c.script)
+        .join("; ")}`).join(" | "));
     r.s.link = shown.link;
     for (const c of shown.creatives) r.s.creatives[c.id] ??= { creative: c,
       shownAt: r.at, status: "shown", rounds: 0 };
@@ -263,6 +277,13 @@ async function launch(r: AdsRun): Promise<Go> {
       r.s.built[pp.platform]!, m);
     r.s.launched[pp.platform] = { at: r.at };
   }
+  // client memory: the approved creatives are what was delivered
+  await fileHandOver(r.e.records, r.client, Object.values(r.s.creatives)
+    .filter((c) => c.status === "approved").map((c) => ({
+      id: `${r.order}/${c.creative.id}`, date: gulfDate(r.at),
+      channel: c.creative.platform, format: "ad",
+      idea: c.creative.text.en.slice(0, 120),
+      hook: c.creative.text.en.split(/(?<=[.!?])\s/)[0]!.slice(0, 120) })));
   await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
   r.s.step = "running";
   return "next";

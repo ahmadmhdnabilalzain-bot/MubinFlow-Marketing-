@@ -3,10 +3,14 @@
 import { createReadStream } from "node:fs";
 import { Readable } from "node:stream";
 import { accountsRequest, profileRequest, readAccounts } from "./accounts";
-import { analyticsRequest, readTotals } from "./insights";
 import {
-  campaignRequest, insightsRequest, pauseRequest, readInsights,
-  readSpend, spendRequest,
+  analyticsRequest, bestTimeRequest, readBestSlots, readTotals,
+} from "./insights";
+import {
+  accountMetricsRequest, boostedCampaign, campaignMetricsRequest,
+  campaignRequest, campaignTotalRequest, jobRequest, pausedOk,
+  pauseRequest, readAccountTotals, readCampaignDay, readCampaignTotal,
+  readJob,
   type CampaignApproval, type CampaignPlan,
 } from "./campaign";
 import { setSlotsRequest, type QueueSlot } from "./calendar";
@@ -36,8 +40,34 @@ export const fetchHttp: Http = async (r) => {
 };
 
 /** The agency's Zernio client; `apiKey` comes from Secrets. */
-export function createZernio(o: { apiKey: string; http?: Http }) {
+export function createZernio(o: { apiKey: string; http?: Http;
+  /** Waits between two reads of a job (tests pass none). */
+  wait?: () => Promise<void>; tries?: number }) {
   const http = o.http ?? fetchHttp;
+  const sleep = o.wait ?? (() => new Promise<void>((ok) =>
+    setTimeout(ok, 1000)));
+  /** Follows a job the service accepted (`202`) until it ends. */
+  const settle = async (r: { status: number; body: unknown }) => {
+    if (r.status !== 200 && r.status !== 201 && r.status !== 202) {
+      return null;
+    }
+    let j = readJob(r.body);
+    for (let n = 0; j && (j.status === "queued" || j.status === "running")
+      && n < (o.tries ?? 30); n += 1) {
+      await sleep();
+      const next = await http(jobRequest(o.apiKey, j.id));
+      j = next.status === 200 ? readJob(next.body) : null;
+    }
+    return j && (j.status === "succeeded" || j.status === "failed")
+      ? j : null;
+  };
+  /** One day of one campaign; a day that is not read is an error. */
+  const campaignDay = async (id: string, day: string) => {
+    const r = await http(campaignMetricsRequest(o.apiKey, id, day, day));
+    const f = r.status === 200 ? readCampaignDay(r.body, id, day) : null;
+    if (!f) throw new Error(`campaign figures failed: ${r.status}`);
+    return f;
+  };
   return {
     /** The address the client's browser is sent to, posting only
      * unless the areas say more. */
@@ -74,30 +104,50 @@ export function createZernio(o: { apiKey: string; http?: Http }) {
       if (r.status !== 200) throw new Error(`analytics failed: ${r.status}`);
       return readTotals(r.body);
     },
+    /** The slots of the profile's best times on one platform. */
+    async bestTime(i: { profileId: string; platform: string }) {
+      const r = await http(bestTimeRequest(o.apiKey, i));
+      if (r.status !== 200) throw new Error(`best time failed: ${r.status}`);
+      return readBestSlots(r.body);
+    },
     /** Refuses before sending unless the client approved this plan. */
     async startCampaign(p: CampaignPlan, a: CampaignApproval | undefined,
       linked: readonly LinkedAccount[], agency: readonly string[] = []) {
       const r = await http(campaignRequest(o.apiKey, p, a, linked, agency));
-      const id = (r.body as { id?: unknown } | null)?.id;
-      if (r.status !== 201 && r.status !== 200 || typeof id !== "string") {
-        throw new Error(`campaign failed: ${r.status}`);
-      }
+      const j = await settle(r);
+      const id = j && j.status === "succeeded" ? boostedCampaign(j) : null;
+      if (!id) throw new Error(`campaign failed: ${r.status}`);
       return id;
     },
-    async pauseCampaign(id: string) {
-      const r = await http(pauseRequest(o.apiKey, id));
-      return r.status === 200;
+    /** Pauses one campaign and waits for the job to say so. */
+    async pauseCampaign(id: string, platform = "facebook") {
+      const r = await http(pauseRequest(o.apiKey, id, platform));
+      const j = await settle(r);
+      return j !== null && pausedOk(j);
     },
-    async campaignSpend(id: string) {
-      const r = await http(spendRequest(o.apiKey, id));
-      if (r.status !== 200) throw new Error(`spend failed: ${r.status}`);
-      return readSpend(r.body);
+    /** One day's spend, or the whole spend so far without a day. */
+    async campaignSpend(id: string, day?: string) {
+      if (day) {
+        const f = await campaignDay(id, day);
+        return { spentAed: f.spentAed, results: f.results };
+      }
+      const r = await http(campaignTotalRequest(o.apiKey, id));
+      const t = r.status === 200 ? readCampaignTotal(r.body, id) : null;
+      if (!t) throw new Error(`spend failed: ${r.status}`);
+      return t;
     },
     async campaignInsights(id: string, day: string) {
-      const r = await http(insightsRequest(o.apiKey, id, day));
-      const x = r.status === 200 ? readInsights(r.body) : null;
-      if (!x) throw new Error(`insights failed: ${r.status}`);
-      return x;
+      const f = await campaignDay(id, day);
+      return { clicks: f.clicks, impressions: f.impressions };
+    },
+    /** The account's figures over a range, all in dirhams. */
+    async accountTotals(adAccountId: string, platform: string,
+      from: string, to: string) {
+      const r = await http(accountMetricsRequest(o.apiKey, adAccountId,
+        platform, from, to));
+      const t = r.status === 200 ? readAccountTotals(r.body) : null;
+      if (!t) throw new Error(`totals failed: ${r.status}`);
+      return t;
     },
     /** One upload per asset: presign, then the bytes with no key sent. */
     async upload(f: MediaFile) {

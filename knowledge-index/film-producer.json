@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"6b316f67ef",
+   "hash":"663b52834d",
    "tags":[
    "planned","read","shot","playbooks","films","every","frameworks",
    "attempts"
@@ -22,7 +22,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"fa3a914eb9",
+   "hash":"c38b7c74c9",
    "tags":[
    "supports","https","tier","title","published","publisher","retrieved",
    "wikipedia"
@@ -78,7 +78,10 @@
    [510,2,"S38804"],
    [521,2,"S38805"],
    [533,2,"S38806"],
-   [545,2,"S38807"]
+   [545,2,"S38807"],
+   [554,2,"S17839"],
+   [563,2,"S17840"],
+   [574,2,"S17841"]
   ]},
   {"file":
    "tools.md",
@@ -349,6 +352,18 @@
    [177,2,"Traps"],
    [185,2,"Choosing"],
    [197,2,"Sources used in this file"]
+  ]},
+  {"file":
+   "short-film-concepts.md",
+   "hash":"d83d72c45b",
+   "tags":[
+   "turn","first","seconds","three","beat","face","idea","brand"
+  ],"sections":[
+   [1,1,"Short-film concepts that work in 15 to 60 seconds"],
+   [10,2,"Principles"],
+   [38,2,"Fit with the two video models"],
+   [46,2,"UAE brand ideas (illustrative, no real client)"],
+   [71,2,"Failure modes"]
   ]},
   {"file":
    "studio-standards.md",

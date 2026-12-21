@@ -7,7 +7,7 @@
 // is refused in, and the plan of shots (which model, which start, how
 // long). Nothing here sends a call. No file is read.
 import { sceneFaults } from './social-people.mjs';
-import { craftOf } from './craft-lines.mjs';
+import { craftOf, camRefusal } from './craft-lines.mjs';
 import { takesFaults } from './social-genfilm-takes.mjs';
 import { scoreFaults } from './social-genfilm-finish.mjs';
 import { lookRefusal } from './social-genfilm-look.mjs';
@@ -84,6 +84,7 @@ export function filmRefusal(film) {
     + 'made once and fitted to one shot'];
   const lang = film.speaker?.voice?.language;
   const out = [...speakerFaults(film.speaker, spoken),
+    ...camRefusal(film.craft),
     ...film.shots.flatMap((s, i) => shotFaults(s, i, lang)),
     ...refsFaults(film), ...extendFaults(film)];
   out.push(...takesFaults(film), ...scoreFaults(film));
@@ -151,7 +152,10 @@ export function planShots(film) {
 /** The film's cheapest honest price in USD millionths, from the table
  * `rate` (millionths a second at 480p) and the speech and picture
  * prices; shown to the order's cap check, never charged by this. */
-export function priceOf(plan, { rate = 50_000, speech = 100,
+export const RATE = 50_000;
+/** ElevenLabs music, micros a minute (media-gen prices-eleven). */
+export const MUSIC_MICROS = 150_000;
+export function priceOf(plan, { rate = RATE, speech = 100,
   picture = 57_000, chars = 0 } = {}) {
   const speaker = plan.shots.some((s) => s.spoken) ? picture : 0;
   return (plan.total + sourceSeconds(plan)) * rate + chars * speech

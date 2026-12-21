@@ -1015,5 +1015,104 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4wu",
+  "grade": "partial",
+  "unit": "w-craft-pack",
+  "plan": [
+   "Craft files for CGI/VFX, sound, motion graphics and camera",
+   "ingested; step plans cite them; a test per slice."
+  ],
+  "files": [
+   "docs/briefs/w-craft-pack.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4ww",
+  "grade": "partial",
+  "unit": "w-staging",
+  "plan": [
+   "Free private Render staging service built from the repo",
+   "image; health check passes; nothing public."
+  ],
+  "files": [
+   "docs/briefs/w-staging.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4wx",
+  "grade": "partial",
+  "unit": "w-app-visuals",
+  "plan": [
+   "App screens made by our agents through the website",
+   "order flow from the library, judged to 4sb and 4sd."
+  ],
+  "files": [
+   "docs/briefs/w-staging.md"
+  ],
+  "due": "2026-12-23",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4wy",
+  "grade": "partial",
+  "unit": "w-logo-scope",
+  "plan": [
+   "Add exception kind logo-scope for 4wy, a planted test,",
+   "and mark the card, naming, strategy, packaging rows."
+  ],
+  "files": [
+   "tools/lib/rival-gaps.mjs",
+   "org/rival-gaps/logo.json"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4wz",
+  "grade": "partial",
+  "unit": "w-ads-roi",
+  "plan": [
+   "Report shows cost per result, return and platform share;",
+   "14 after-sale rows to exception human-calls."
+  ],
+  "files": [
+   "packages/worker-service/src/ads-report.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xa",
+  "grade": "partial",
+  "unit": "w-script-first",
+  "plan": [
+   "Plan and scripts first, 2 working days to approve,",
+   "first day 5 UAE working days after payment."
+  ],
+  "files": [
+   "packages/worker-service/src/social-first-day.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xb",
+  "grade": "partial",
+  "unit": "w-script-first",
+  "plan": [
+   "Plan and scripts first, 2 working days to approve,",
+   "first day 5 UAE working days after payment."
+  ],
+  "files": [
+   "packages/worker-service/src/social-first-day.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]

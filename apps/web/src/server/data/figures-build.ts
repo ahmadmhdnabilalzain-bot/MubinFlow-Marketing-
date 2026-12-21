@@ -11,6 +11,7 @@ import {
   type ReadingRow, type Span, type Standing, type TargetCard,
   type TargetDay, type UnreadDay,
 } from "../../client/figures";
+import { compareCards, pacingCards } from "./figures-compare";
 import { dayPlus, type Loaded } from "./figures-load";
 
 export type Audience = "client" | "operator";
@@ -132,6 +133,8 @@ export function buildFigures(l: Loaded, a: Audience, today: string,
     .sort((x, y) => x.raisedAt < y.raisedAt ? 1 : -1);
   return { today, span, alarms,
     targets: l.rows.map((r) => targetCard(r, l, today, span)),
+    comparisons: compareCards(l, today, span),
+    pacing: pacingCards(l, today),
     unread: unreadOf(l, today, span),
     posts: postsOf(l, a, today, span), note: noteOf(l, a),
     ...(a === "operator" ? { readings: readingRows(l, today) } : {}) };

@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ffmpeg } from "./ff";
 import { detectShake, fixFilters } from "./fix";
+import { keyGraph } from "./key";
 import { lookGraph } from "./lut";
 import { gradeFilter, type Grade, type Mask } from "./grade";
 import type { Placed } from "./layout";
@@ -47,15 +48,20 @@ export function reframeFilter(c: Clip): string[] {
   return [`crop=iw/${z}:ih/${z}:${at("iw", r.x)}:${at("ih", r.y)}`];
 }
 
-/** The picture filters up to the colour, as one chain. */
-function headOf(t: Timeline, c: Clip, fix: string[]): string[] {
-  const { width: w, height: h } = t.canvas;
+/** The colour filters of a clip: its grade, then the film's. */
+function colourOf(t: Timeline, c: Clip): string[] {
   const grade = c.grade ? gradeFilter(c.grade) : "";
   const film = t.grade ? gradeFilter(t.grade) : "";
+  return [...(grade ? [grade] : []), ...(film ? [film] : [])];
+}
+
+/** The picture filters up to the colour, as one chain. A keyed clip
+ * stops before the colour: it is keyed first, then graded. */
+function headOf(t: Timeline, c: Clip, fix: string[]): string[] {
+  const { width: w, height: h } = t.canvas;
   return ["setpts=PTS-STARTPTS", ...fix, ...reframeFilter(c),
     `scale=${w}:${h}:force_original_aspect_ratio=increase`,
-    `crop=${w}:${h}`, "setsar=1", ...(grade ? [grade] : []),
-    ...(film ? [film] : [])];
+    `crop=${w}:${h}`, "setsar=1", ...(c.key ? [] : colourOf(t, c))];
 }
 
 /** The time filters: speed, reverse, hold, then the rate and format. */
@@ -81,6 +87,13 @@ Promise<Plan> {
     denoise: c.fix?.denoise, trf });
   const parts = [`[0:v]${headOf(t, c, fix).join(",")}[s0]`];
   let at = "s0";
+  if (c.key) {
+    parts.push(keyGraph(c.key, t.canvas, at, "sk"));
+    at = "sk";
+    const col = colourOf(t, c);
+    if (col.length) parts.push(`[sk]${col.join(",")}[sc]`);
+    if (col.length) at = "sc";
+  }
   if (c.local) {
     parts.push(localGraph(c.local.grade, c.local.mask, at, "s1"));
     at = "s1";

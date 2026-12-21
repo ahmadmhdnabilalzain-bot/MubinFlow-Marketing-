@@ -33,13 +33,13 @@ in any file. I cannot hear dialect quality; a native ear must (section 3).
    upbeat / other, voice male or female, language, dialect. A check fails
    any piece whose audio breaks it (U4).
 
-**Cost per month per client, every reel voiced.** Package 1 (4 pieces a
-week) has 2 reels, about 8.7 a month; package 2 (7 pieces) has 3, about
-13; stories reuse the reel's audio (4uk). Package 1: voice about USD 1.2,
-music about USD 2, total about USD 3 (AED 11). Package 2: voice about USD
-1.8, music about USD 3, total about USD 5 (AED 17). About 0.2 per cent of
-the AED 5,000 and 8,000 prices; five takes a reel instead of three stays
-under USD 8. Working in section 6.
+**Cost per month per client, every reel voiced.** Package 1 (16 pieces
+a month) has 8 videos, about 8 a month; package 2 (30 pieces) has 16,
+about 16; stories reuse the reel's audio (4uk, 4wn). Package 1: voice
+about USD 1.1, music about USD 1.8, total about USD 3 (AED 11). Package
+2: voice about USD 2.2, music about USD 3.7, total about USD 6 (AED 21).
+About 0.2 to 0.3 per cent of the AED 5,000 and 8,000 prices; five takes
+a reel instead of three stays under USD 8. Working in section 6.
 
 **Decisions that are yours (money or public effect).**
 
@@ -232,12 +232,12 @@ is told. The agent never marks Arabic delivery approved itself.
 
 ## 6. Costs worked and build units
 
-**Working.** 4.33 weeks a month. Reels: package 1, 2 a week gives 8.7;
-package 2, 3 a week gives 13. A script is about 450 characters (30
-seconds), three takes: 1,350 a reel, so 11.7 and 17.5 thousand a month.
-At USD 0.10 per 1,000: USD 1.2 and 1.8 (xAI rate: 0.2 and 0.3). Music: 30
+**Working.** A month holds the videos of the package: package 1, 8;
+package 2, 16 (default 8 and 8). A script is about 450 characters (30
+seconds), three takes: 1,350 a reel, so 10.8 and 21.6 thousand a month.
+At USD 0.10 per 1,000: USD 1.1 and 2.2 (xAI rate: 0.2 and 0.4). Music: 30
 seconds at USD 0.15 a minute is 0.075, three candidates a reel is 0.23,
-so USD 2.0 and 2.9 (ElevenLabs direct price; fal's music price not
+so USD 1.8 and 3.7 (ElevenLabs direct price; fal's music price not
 read). AED at 3.6725 to the dollar. Spend in this run: about USD 1.2,
 from price tables (fal returns no cost); logged, no cap, nothing unusual.
 

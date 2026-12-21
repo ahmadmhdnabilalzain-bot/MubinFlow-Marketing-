@@ -14,91 +14,51 @@ import { REAL, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion, seatFacts } from './social-film.mjs';
 import { withUsage, writeCap } from './usage.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
-import { gateClientText } from './owner-terms-gate.mjs';
-import { designReasons, finishPost, gateDesign, peopleFrames }
+import { requiredScriptReasons }
+  from '../../packages/engine/src/marketing/ad-script.ts';
+import { carryRetrieved, fileSheet, missingReasons, pictureReasons }
+  from './plan-trace-seams.mjs';
+import { picturePromptFaults } from './plan-picture.mjs';
+import { designReasons, finishPost, peopleFrames }
   from './social-order-design.mjs';
 import { makeDesign } from './social-design.mjs';
 import { defaultBrand, normaliseDesign } from './social-design-spec.mjs';
 import { seedLines, winnersOf } from './social-winners.mjs';
+import { socialMemory } from './social-order-memory.mjs';
+import { gateCopy, postingDays, writeBrief }
+  from './social-order-text.mjs';
+
+export { gateCopy, postingDays, writeBrief };
 import { asImages, socialLook } from './seat-eyes.mjs';
 import { describeFilm, MOTION_ROLE } from './motion-gemini.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
 // The job calls deliver only once the order is paid (never before).
 const afterPayment = true;
 import { keepZip } from '../../apps/web/src/server/zip-store.ts';
-import { checkHashtags } from
-  '../../packages/worker-service/src/social-hashtags.ts';
 import { formWords, mixOf, slotsOf } from
   '../../packages/worker-service/src/social-calendar.ts';
 import { inParallel } from './parallel.mjs';
+import { formOfWritten, makeTagged, PARALLEL }
+  from './social-order-form.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
-const DAY = 86_400_000;
-
-/** The next `n` working days (Monday to Friday, the UAE week) from
- * `at`, every second day, starting two days on. */
-export function postingDays(at, n) {
-  const out = [];
-  let t = Date.parse(at) + 2 * DAY;
-  while (out.length < n) {
-    const wd = new Date(t).getUTCDay();
-    if (wd !== 0 && wd !== 6) { out.push(new Date(t).toISOString()
-      .slice(0, 10)); t += 2 * DAY; } else t += DAY;
-  }
-  return out;
-}
-
-/** How many pieces of the month are made at once (LEDGER 4wm). */
-const PARALLEL = 6;
-
-/** The package form a written piece is made as (4wm). */
-const formOfWritten = (w) => isFilm(w)
-  ? (w.film !== undefined ? 'cinematic' : 'motion')
-  : w.kind === 'carousel' ? 'carousel' : 'static';
-
-/** The words the copywriter is given to choose hashtags from. */
-const basisOf = (b) => ({ business: b.business, sector: b.sector,
-  words: String(b.goals ?? '').split(/[^\p{L}\p{N}]+/u)
-    .filter((x) => x.length > 3) });
-
-/** The signed brief the knowledge door reads for an order (LEDGER 4sk,
- * 4su): the brief the client confirmed after the read-back, as the
- * signed-off document the door's briefOf accepts. Written once. */
-export function writeBrief(jobsRoot, order, brief, date) {
-  const file = path.join(jobsRoot, order, 'docs', 'client-brief.json');
-  if (fs.existsSync(file)) return;
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify({ envelope: { status: 'signed-off',
-    version: 1, date, signOff: { by: 'account-manager', date },
-    clientApproval: { name: brief.business, role: 'client-owner', date,
-      proof: 'read-back confirmed' } }, body: brief }, null, 1));
-}
-
 /** The social order's seams. Every model call goes through the door:
  * it is made under the order's job, step, role and order id, so the
  * usage line records the rules and the brief it carried. */
-/** The post copy leaves the writer only when it keeps the owner terms
- * (the one gate of every client-facing text, `post-copy`); a refused
- * post is thrown, never kept, shown or sent. English and Arabic. */
-export function gateCopy(w) {
-  gateClientText(w.caption.en, 'post-copy');
-  gateClientText(w.caption.ar, 'post-copy');
-  gateDesign(w.design);
-  return w;
-}
-
 const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
   === JSON.stringify(b.design ?? null);
 
-export function socialSeams({ agents, briefOf, base, platform, job,
-  jobsRoot, capUsd = 3, catalogue, motion = REAL,
+export function socialSeams({ agents: given, briefOf: plainBrief, base,
+  platform, job, jobsRoot, capUsd = 3, catalogue, motion = REAL,
   pictures = pictureOrStandIn, describe = describeFilm, genPorts,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
-  peopleDoor, metric, hashtags = false }) {
+  peopleDoor, metric, hashtags = false, memory = false,
+  describePicture }) {
+  const agents = carryRetrieved(given);
   const jobOf = typeof job === 'function' ? job : () => job;
   const door = async (step, role, c, o, fn) => {
     writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
-    writeBrief(jobsRoot, o, await briefOf(c, o),
+    writeBrief(jobsRoot, o, await plainBrief(c, o),
       new Date().toISOString().slice(0, 10));
     return withUsage({ job: jobOf(o), step, role, order: o,
       service: 'social-content', root: jobsRoot }, fn);
@@ -110,28 +70,18 @@ export function socialSeams({ agents, briefOf, base, platform, job,
   const sidecar = (c, o, id) => path.join(dir(c, o), `${id}.json`);
   const written = (c, o, id) => JSON.parse(fs.readFileSync(
     sidecar(c, o, id), 'utf8'));
+  // client memory (rules 4vc, 4vy): the agents read the history
+  const mem = socialMemory({ on: memory, base, dir, written });
+  const briefOf = mem.briefWith(plainBrief);
   const brandFor = async (c, o) => (await brandOf?.(c, o))
     ?? defaultBrand((await briefOf(c, o)).business);
-  // (on in the production wiring) hashtags are checked in words;
-  // faults go back to the copywriter twice, then the piece is refused
-  const tagged = async (c, o, w) => {
-    if (!hashtags) return w;
-    let cur = w;
-    const b = await briefOf(c, o);
-    for (let tries = 0; ; tries++) {
-      const v = checkHashtags(cur.hashtags, cur.platform, basisOf(b));
-      if (v.ok) return { ...cur, hashtags: v.tags };
-      if (tries === 2) throw new Error(`the hashtags for ${cur.day} `
-        + `are refused: ${v.faults.join(' ')}`);
-      cur = gateCopy(await door('social-repair', 'copywriter', c, o,
-        async () => agents.repair(b, cur, v.faults.map(
-          (x) => `hashtags: ${x}`), catalogue)));
-    }
-  };
+  const tagged = makeTagged({ hashtags, agents, door, briefOf,
+    catalogue });
   // the picture, then its layout: `pre` is a picture already in hand
   const picture = async (c, o, id, w, pre) => {
     const r = pre ?? await pictures({ prompt: w.picture,
       ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
+      planCheck: (full) => picturePromptFaults(w, full),
       dir: jobDir(jobsRoot, jobOf(o)) });
     const f = await finishPost({ id, w, r, dir: dir(c, o), draw,
       brand: await brandFor(c, o), proof,
@@ -188,13 +138,19 @@ export function socialSeams({ agents, briefOf, base, platform, job,
   const vetted = async (c, o, w) => {
     let cur = w;
     for (let tries = 0; ; tries++) {
-      const why = await motionReasons(cur, motion);
+      // a reel or story that carries `adScript` is checked on the script
+      // rules (W-AD-SCRIPTS) with the motion's; one that names a `shape`
+      // MUST carry it; both go back together
+      const why = [...(await motionReasons(cur, motion)).map((x) =>
+        `motion: ${x}`),
+        ...requiredScriptReasons(cur.shape, cur.adScript).map((x) =>
+          `script: ${x}`)];
       if (!why.length) return cur;
       if (tries === 2) throw new Error(`the ${cur.kind} for ${cur.day} `
         + `cannot be made as a video: ${why.join('; ')}`);
       cur = gateCopy(await door('social-repair', 'copywriter', c, o,
-        async () => agents.repair(await briefOf(c, o), cur,
-          why.map((x) => `motion: ${x}`), catalogue)));
+        async () => agents.repair(await briefOf(c, o), cur, why,
+          catalogue)));
     }
   };
   const platePng = (c, o, id) => fs.readFileSync(path.join(dir(c, o),
@@ -225,6 +181,8 @@ export function socialSeams({ agents, briefOf, base, platform, job,
       keep(c, o, id, w);
     }
   };
+  const { fresh, samePicture } = mem.guards({ agents, door, briefOf,
+    catalogue });
   return {
     async makeSet(c, o, n, at, firstDay, mix) {
       try {
@@ -232,14 +190,17 @@ export function socialSeams({ agents, briefOf, base, platform, job,
         // seeds the writer's brief (traits only)
         const win = await winnersOf(await performanceOf?.(c, o), { metric });
         if (win) keep(c, o, 'winners', win);
+        // results read for earlier posts join the client's record
+        mem.results(c, await performanceOf?.(c, o), at.slice(0, 7));
         // the month's days and forms from the client's first day
         const plan = firstDay ? slotsOf(firstDay, mixOf(n, mix), n) : null;
         const days = plan ? plan.map((x) => x.day) : postingDays(at, n);
         const ws = await door('social-write', 'copywriter', c, o,
           async () => agents.write(await briefOf(c, o), days, platform,
             catalogue, seedLines(win), plan?.map((x) => formWords(x.form))));
-        const made = await inParallel(ws, PARALLEL, async (w0) => tagged(c,
-          o, await designed(c, o, await vetted(c, o, gateCopy(w0)))));
+        const made = await inParallel(ws, PARALLEL, async (w0, i) => tagged(
+          c, o, await designed(c, o, await vetted(c, o,
+            await fresh(c, o, gateCopy(w0), `p${i + 1}`)))));
         const b = await briefOf(c, o);
         // one invented character across the posts that show a person
         const people = await peopleFrames({ ws: made, business: b.business,
@@ -250,6 +211,7 @@ export function socialSeams({ agents, briefOf, base, platform, job,
           const id = `p${i + 1}`;
           keep(c, o, id, gateCopy(w));
           const r = await picture(c, o, id, w, people[i]);
+          await samePicture(c, o, id);
           const m = await madeFilm(c, o, id, w, r.bytes);
           return asPiece(id, m.w, r, m.film);
         });
@@ -262,6 +224,7 @@ export function socialSeams({ agents, briefOf, base, platform, job,
       let now = p;
       let film = p.film;
       let reasons = [];
+      let sheet;
       const ask = async (i) => {
         if (i.kind === 'consult') return { stance: 'approve',
           reasons: [] };
@@ -271,7 +234,13 @@ export function socialSeams({ agents, briefOf, base, platform, job,
         const facts = await seatFacts(dir(c, o), film, (file) => describe(
           file, { usage: { job: jobOf(o), step: 'social-describe',
             role: MOTION_ROLE, order: o, service: 'social-content',
-            root: jobsRoot } }));
+            root: jobsRoot } }), cur);
+        sheet = fileSheet(dir(c, o), p.id, facts) ?? sheet;
+        // a shot of the plan the film does not show returns the piece
+        const bad = [...missingReasons(facts), ...await pictureReasons({
+          describePicture, w: cur, file: path.join(dir(c, o),
+            `${p.id}.png`), film })];
+        if (bad.length) return { verdict: 'return', reasons: (reasons = bad) };
         const pics = asImages(socialLook({ picture: path.join(dir(c, o),
           `${p.id}.png`) }));
         const a = await door('social-seat', i.seat, c, o,
@@ -296,14 +265,19 @@ export function socialSeams({ agents, briefOf, base, platform, job,
         keep(c, o, p.id, cur);
         now = await redesign(c, o, p.id, cur, was, now);
         if (isFilm(cur) && !sameMotion(cur, was)) {
-          film = await filmOf(c, o, p.id, cur);
+          // a render the studio refuses goes back to the writer, as in
+          // the first make (madeFilm), not onto the piece as an error
+          const m = await madeFilm(c, o, p.id, cur);
+          cur = m.w;
+          film = m.film;
         }
       };
       const r = await approve({ artifact: 'copy-deliverable', matrix,
         agents: names, ask, rework });
       return r.status === 'signed-off' ? { ok: true, piece: { ...now,
         caption: cur.caption, files: film ? filesOf(p.id, film)
-          : now.files, ...(film ? { film } : {}) } }
+          : now.files, ...(film ? { film: sheet ? { ...film,
+          planSheet: sheet } : film } : {}) } }
         : { ok: false, reasons };
     },
     async repair(c, o, p, reasons) {
@@ -313,10 +287,12 @@ export function socialSeams({ agents, briefOf, base, platform, job,
           agents.repair(await briefOf(c, o), { ...old, caption: p.caption },
             reasons, catalogue))))));
       keep(c, o, p.id, w);
-      const film = isFilm(w) && !sameMotion(w, old)
-        ? await filmOf(c, o, p.id, w) : p.film;
-      const now = await redesign(c, o, p.id, w, old, p);
-      return { ...now, caption: w.caption, files: film
+      // a render the studio refuses goes back to the writer (madeFilm)
+      const made = isFilm(w) && !sameMotion(w, old)
+        ? await madeFilm(c, o, p.id, w) : { w, film: p.film };
+      const { film } = made;
+      const now = await redesign(c, o, p.id, made.w, old, p);
+      return { ...now, caption: made.w.caption, files: film
         ? filesOf(p.id, film) : now.files, ...(film ? { film } : {}) };
     },
     async revise(c, o, p, request) {
@@ -334,9 +310,9 @@ export function socialSeams({ agents, briefOf, base, platform, job,
           return { files: q.files, design: q.design };
         })()) };
       const remake = isFilm(w) && (again.bytes || !sameMotion(w, old));
-      const film = remake ? await filmOf(c, o, p.id, w, again.bytes)
-        : isFilm(w) ? p.film : undefined;
-      return { ...asPiece(p.id, w, again, film), day: p.day };
+      const made = remake ? await madeFilm(c, o, p.id, w, again.bytes)
+        : { w, film: isFilm(w) ? p.film : undefined };
+      return { ...asPiece(p.id, made.w, again, made.film), day: p.day };
     },
     async deliver(c, o, pieces) {
       const z = contentZip({ paid: afterPayment, pieces: pieces.map((p) => ({
@@ -345,6 +321,7 @@ export function socialSeams({ agents, briefOf, base, platform, job,
           bytes: fs.readFileSync(path.join(dir(c, o), f)),
           standIn: p.standIn })) })) });
       if (!z.ok) return { ok: false, message: z.reason };
+      await mem.delivered(c, o, pieces);
       return { ok: true, ref: keepZip(c, z.zip), sha256: createHash(
         'sha256').update(z.zip).digest('hex'), bytes: z.zip.length };
     },

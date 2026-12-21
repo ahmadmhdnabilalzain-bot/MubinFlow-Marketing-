@@ -4015,3 +4015,59 @@ The owner's words are in
   wording scores prove nothing alone. Target for launch: held-out
   paraphrase top-3 recall of at least 85 per cent, by meaning-based
   (embedding) search joined with keyword search and the reranker.
+- **4wu** (2026-12-21) Owner: "For any matter that i didnt share,
+  feel free to add what will help our agents. Cgin, vfx , sfx, motion
+  graphics,,,etc". Rule: the lead adds senior craft knowledge the
+  owner did not send, wherever it helps the makers, reviewers and
+  judges (CGI, VFX, sound, music, motion graphics, camera, colour and
+  more), through ingest only, used by the order steps. Units:
+  W-CRAFT-PACK slices, W-CONCAT-SURVEY.
+- **4wv** (2026-12-21) Owner: "Keep the 80 characters limit". The
+  80-character line rule (2026-11-25 engineering standard) stands.
+- **4ww** (2026-12-21) Owner: "Fine" to a private staging deploy on
+  the existing Render account at the free size, no domain, nothing
+  public; the paid size (Standard, about USD 25 a month) comes back to
+  the owner before launch. Unit: W-STAGING.
+- **4wx** (2026-12-21) Owner: "But the app visuals I need them done from
+  our agents"; "Since we have a massive library and knowledge there, it
+  would be smart to use them". Rule: the client app's visuals (screens,
+  pictures, motion) are made by our own agents through the coded order
+  flow (4lc), from our block library and knowledge pool, to the 4sb
+  pass mark and the 4sd bans, like our own site (4wq). Never drawn by
+  hand or by a side brief. Runs after the builds freeze, beside the
+  own-site order.
+- **4wy** (2026-12-21) Owner, on rival rows for naming, brand strategy,
+  packaging design and digital business-card platforms: "exclude all
+  four from the logo service at launch, because they are separate
+  services and we don't offer them". Rule: the logo service makes no
+  names, strategy, packaging or digital cards (wallet passes included).
+  Rival rows for those are exceptions of kind `logo-scope`: every row
+  of the card platforms, and the work rows of the naming, strategy and
+  packaging studios (their price rows stay under 4ro). Unit
+  W-LOGO-SCOPE.
+- **4wz** (2026-12-21) Owner: "Yea exclude human call." Rule: the ads
+  package has no monthly review call or other human call; the client
+  has the live dashboard and the written monthly report. Rival rows for
+  it are exceptions of kind `human-calls`, once the report shows return
+  on spend (unit W-ADS-ROI).
+- **4xa** (2026-12-21) Owner, on sharing social media scripts for
+  approval before making: "48 hours. And build it ya. Basically 2
+  working days. Weekends or holidays don't count". Rule: in the social
+  media packages, after payment the client first gets the month plan
+  (every piece with date, time, hook, caption and hashtags) and the
+  script of every video. Video is made only from an approved script.
+  The client has 2 UAE working days to approve or edit (Saturday,
+  Sunday and UAE public holidays do not count); a script not answered
+  by then counts as approved. Static posts and carousels are made at
+  once without a script step. The calendar never places a video before
+  its script deadline plus the making and the client's content review,
+  so the first days are filled by statics and carousels. Unit
+  W-SCRIPT-FIRST.
+- **4xb** (2026-12-21) Owner: "So now its of 72 hours we change it to 5
+  working days". Rule: the earliest first publishing day of a social
+  order is 5 UAE working days after payment (Saturday, Sunday and UAE
+  public holidays do not count), in place of the 72 hours of 4wm. The
+  script window of 4xa fits inside it: plan and scripts at once, 2
+  working days to approve, then the videos are made, then the client
+  reviews the finished content before the first day. Unit
+  W-SCRIPT-FIRST.

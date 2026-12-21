@@ -30,7 +30,7 @@ test('a mount with no children is refused, naming the rule', async () => {
 test('a wrong prop is refused and a full set is placed', async () => {
   assert.match(await faults('clip-reveal', { kind: 'zig' }, KIDS),
     /not one of the listed values/);
-  assert.match(await faults('marquee', { speed: 900 }, WORDS), /high/);
+  assert.match(await faults('marquee', { speed: 90 }, WORDS), /not allowed/);
   for (const [id, [props, kids]] of Object.entries(IDS)) {
     assert.equal(await faults(id, props, kids), '', id);
   }
@@ -80,7 +80,7 @@ test('with the script off the page is the page as written',
 
 test('pin: the pinned element holds its place; steps are reachable '
   + 'by keyboard and never trap it', { skip: !chrome }, async () => {
-  const pg = await open('scroll-pin', { steps: true, length: 3 }, KIDS);
+  const pg = await open('scroll-pin', { steps: true }, KIDS);
   const probe = () => pg.evaluate(() => {
     const h = document.querySelector('#blk'), i = h.firstElementChild;
     return { top: Math.round(i.getBoundingClientRect().top),
@@ -154,6 +154,26 @@ async () => {
     anims: document.getAnimations().length,
     clones: document.querySelectorAll('#blk [aria-hidden="true"]').length }));
   assert.equal(run.anims, 1); assert.ok(run.clones >= 8);
+  // a visible, labelled, keyboard-reachable button stops it, and the
+  // pointer leaving or focus moving on does not start it again
+  const btn = live.locator('#blk > button');
+  assert.equal(await btn.count(), 1);
+  assert.equal(await btn.innerText(), 'Pause moving text');
+  assert.ok(await btn.isVisible());
+  await live.focus('a[href="/before"]');
+  await live.keyboard.press('Tab');
+  assert.equal(await live.evaluate(() => document.activeElement.tagName),
+    'BUTTON');
+  await live.keyboard.press('Enter');
+  const state = () => live.evaluate(() => document.getAnimations()
+    .map((a) => a.playState));
+  assert.deepEqual(await state(), ['paused']);
+  assert.equal(await btn.innerText(), 'Play moving text');
+  await live.mouse.move(5, 5); await live.mouse.move(700, 300);
+  await live.mouse.move(5, 5); await live.waitForTimeout(150);
+  assert.deepEqual(await state(), ['paused']);
+  await live.keyboard.press('Enter');
+  assert.deepEqual(await state(), ['running']);
   await live.close2();
   const still = await open('marquee', {}, WORDS, { reducedMotion: 'reduce' });
   const st = await still.evaluate(() => ({
@@ -161,6 +181,8 @@ async () => {
     clones: document.querySelectorAll('#blk [aria-hidden="true"]').length,
     x: getComputedStyle(document.querySelector('#blk > div')).overflowX }));
   assert.equal(st.anims, 0); assert.equal(st.clones, 0);
+  assert.equal(await still.locator('#blk > button').count(), 0,
+    'nothing moves, so nothing to stop');
   assert.equal(st.x, 'auto');
   await still.close2();
 });

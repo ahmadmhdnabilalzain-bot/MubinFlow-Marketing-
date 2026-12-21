@@ -1,0 +1,1391 @@
+{
+ "kind": "ui-elements",
+ "records": [
+  {
+   "id": "bank-press.btn-solid",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-outline",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-tonal",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-ghost",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-lift",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-press",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-plate",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-sink",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-pill",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-square",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-dashed",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-ring",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-hero",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-fill-start",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-fill-up",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-fill-down",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-fill-centre",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-fill-slant",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-underline",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-arrow",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-arrow-reveal",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-split",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-swap-up",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-swap-down",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-shine",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-stripes",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-dots",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-brackets",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-offset",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-plus",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-dot",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-busy",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-done",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-quiet",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-block",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.btn-hairline",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-grow",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-centre",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-rest",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-thick",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-strike",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-over",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-highlight",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-block",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-dotted",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-fade",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-accent",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-nudge",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-arrow",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-arrow-pop",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-bracket",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-swap",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-weight",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-chip",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-index",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.lnk-long",
+   "kind": "ui-elements",
+   "family": "links",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.chip-plain",
+   "kind": "ui-elements",
+   "family": "chips",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.chip-fill",
+   "kind": "ui-elements",
+   "family": "chips",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.chip-tonal",
+   "kind": "ui-elements",
+   "family": "chips",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.chip-check",
+   "kind": "ui-elements",
+   "family": "chips",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.chip-dot",
+   "kind": "ui-elements",
+   "family": "chips",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.chip-underline",
+   "kind": "ui-elements",
+   "family": "chips",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.chip-square",
+   "kind": "ui-elements",
+   "family": "chips",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.chip-ghost",
+   "kind": "ui-elements",
+   "family": "chips",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.chip-lift",
+   "kind": "ui-elements",
+   "family": "chips",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-press.chip-ring",
+   "kind": "ui-elements",
+   "family": "chips",
+   "madeBy": "code: packages/ui-library/src/elements/bank-press",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  }
+ ]
+}

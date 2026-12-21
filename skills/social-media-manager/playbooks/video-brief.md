@@ -47,7 +47,15 @@ location, client approver for claims.
    light in the list has its line.
 6. Plan sound: voice, location sound, music from a library cleared for
    business use (TikTok business accounts use the Commercial Music
-   Library [S88]); plan captions in each language.
+   Library [S88]); plan captions in each language. Write the sound plan
+   from the sound craft files and name the line ids it used (`SFX`,
+   `KIT`, `MUS`, `MIX`, `LUD`, `PRM`): the bed's tempo as a whole
+   number of frames a beat and its length in whole beats (MUS2, MUS4);
+   accents only where the picture moves or reveals, within the cap
+   (SFX1, SFX2, SFX10); voice-led or music-led balance (MIX1, MIX2);
+   -14 LUFS, -1 dBTP (LUD1); the piece working muted (LUD11, LUD12).
+   Done when every sound has a visible event and an id, and the review
+   bar (sound craft review bar) has its measured checks listed.
 7. List risks: claims and their approvers, talent releases, minors,
    disclosure, AI use, sensitive content in the UAE (religion, dress,
    alcohol, gambling, medical outcomes).

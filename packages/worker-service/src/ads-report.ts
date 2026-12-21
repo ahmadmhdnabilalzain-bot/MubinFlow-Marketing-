@@ -9,6 +9,8 @@ import {
 } from "./ads-core";
 import { addRoi, type RoiBlock } from "./ads-roi";
 import { queueClientMessage } from "./client-messages";
+import { barLinesFor, fileChannelFigures } from "./client-memory";
+import { lessonsNote } from "./result-lessons-job";
 import { PLATFORM_NAMES } from "./platform-names";
 import { adsLine, AR_COMMA } from "./ads-lines";
 import type { Words } from "./ads-order-texts";
@@ -101,6 +103,21 @@ export function reportWords(r: MonthReport): Words {
     { ...v, lines: lines("ar"), gap: gap.ar, roi: r.roi?.words.ar ?? "" });
 }
 
+/** The month's report states the bar (client memory): the month's
+ * totals join the client's record, and each channel's figure is said
+ * beside last period's. Arabic is held (4wa): the English line is added
+ * to the English only. */
+async function barOf(e: JobEnv, client: string, rep: MonthReport):
+Promise<string> {
+  const period = rep.from.slice(0, 7);
+  for (const r of rep.rows) {
+    await fileChannelFigures(e.records, client, period, r.platform,
+      { reach: r.now.reach, clicks: r.now.clicks, results: r.now.results });
+  }
+  const lines = await barLinesFor(e.records, client, period);
+  return lines.length ? `Against last period: ${lines.join("; ")}.` : "";
+}
+
 /** Makes each due report once. It is due the day after the month ends;
  * the record keeps it, so the figures are read once and the client is
  * told once. A read that fails leaves no record: the next pass tries. */
@@ -143,9 +160,14 @@ async function due(e: JobEnv, p: AdsPorts, client: string, order: string,
       rep = await addRoi(e, rep, at);
       await e.records.put(REPORT, key, rep);
     }
+    const w = reportWords(rep);
+    const bar = await barOf(e, client, rep);
     await queueClientMessage(e, { client, key: `ads/${order}/report`,
-      kind: "stage", at, ...reportWords(rep) });
+      kind: "stage", at, ...w, en: bar ? `${w.en} ${bar}` : w.en });
     await e.records.put(REPORT, key, { ...rep, told: at });
+    // the month's results teach the agents (4wl); never fails the report
+    await lessonsNote(e, client, "ads", rep.from.slice(0, 7), at,
+      rep.rows.map((r) => r.platform));
     return { job, slot: rep.from, state: "done" };
   } catch { return { job, slot: period.start, state: "retrying" }; }
 }

@@ -185,6 +185,9 @@
     "monthly budget so every platform you chose reaches its ",
     "minimum, or drop {name}. We will then make a new plan and ",
     "ask you to approve it."
+   ],
+   "retired": [
+    "Stopped, replaced by the new plan."
    ]
   },
   "ads-run": {
@@ -208,6 +211,14 @@
     "or 1920) and the frames a second (24, 30, 60 or 120). Big, fast ",
     "files make the build much longer and heavier (1920 at 120 is the ",
     "most we make). Say none if you do not need one."
+   ]
+  },
+  "fx-marquee": {
+   "pause": [
+    "Pause moving text"
+   ],
+   "play": [
+    "Play moving text"
    ]
   }
  }

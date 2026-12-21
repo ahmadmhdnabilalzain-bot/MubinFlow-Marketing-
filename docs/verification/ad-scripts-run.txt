@@ -1,0 +1,87 @@
+# W-AD-SCRIPTS free proof, run 2026-12-21 (no paid call)
+# 1. the checker on the three good scripts (fictional business)
+ok good-cafe.json
+ok good-clinic.json
+ok good-ugc.json
+
+# 2. the checker on a planted bad script for each rule
+bad-1-missing-field.json: missing-field at person.whyNow: `person.whyNow` is empty or absent
+bad-1-missing-field.json: missing-field at hooks.H3.say: `hooks.H3.say` is empty or absent
+bad-2-no-proof.json: no-proof at body[1]: a claim names a proof ref listed in `proofRefs`
+bad-3-no-proof.json: no-proof at lead[2]: proof P1 is never: only a quotable, dated file backs a claim
+bad-4-long-sentence.json: long-sentence at body[1]: 28 words (at most 18): "The order is poured while you are still ..."
+bad-5-no-open-question.json: no-open-question at 0s to 40s: 40 seconds with no open question (at most 20)
+bad-6-many-asks.json: many-asks at cta: 2 asks in the call to action (call, book): one ask, one place
+bad-7-no-picture.json: no-picture at body[2]: every line has a picture
+bad-8-bad-picture-source.json: bad-picture-source at body[0]: the picture is own, licensed or built, not "celebrity" (no celebrity photo, no film still)
+bad-9-onscreen-length.json: onscreen-length at onScreen: 9 words on screen (4 to 6)
+
+# 3. the real social script step on fakes (JSON of the cases)
+{
+ "good": {
+  "ok": true,
+  "pieces": 3,
+  "repairs": 0
+ },
+ "planted": [
+  {
+   "rule": "missing-field",
+   "ok": true,
+   "repairs": 1,
+   "named": true
+  },
+  {
+   "rule": "no-proof",
+   "ok": true,
+   "repairs": 1,
+   "named": true
+  },
+  {
+   "rule": "no-proof",
+   "ok": true,
+   "repairs": 1,
+   "named": true
+  },
+  {
+   "rule": "long-sentence",
+   "ok": true,
+   "repairs": 1,
+   "named": true
+  },
+  {
+   "rule": "no-open-question",
+   "ok": true,
+   "repairs": 1,
+   "named": true
+  },
+  {
+   "rule": "many-asks",
+   "ok": true,
+   "repairs": 1,
+   "named": true
+  },
+  {
+   "rule": "no-picture",
+   "ok": true,
+   "repairs": 1,
+   "named": true
+  },
+  {
+   "rule": "bad-picture-source",
+   "ok": true,
+   "repairs": 1,
+   "named": true
+  },
+  {
+   "rule": "onscreen-length",
+   "ok": true,
+   "repairs": 1,
+   "named": true
+  }
+ ],
+ "stuck": {
+  "ok": false,
+  "repairs": 2,
+  "message": "the reel for 2026-12-23 cannot be made as a video: script: missing-field at person.whyNow: `person.whyNow` is empty or absent; script: missing-field at hooks.H3.say: `hooks.H3.say` is empty or absent; script: missing-field at hooks.H3.visual: `hooks.H3.visual` is empty or absent; script: missing-field at hooks.H3.onScreen: `hooks.H3.onScreen` is empty or absent"
+ }
+}

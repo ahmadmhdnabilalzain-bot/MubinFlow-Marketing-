@@ -35,6 +35,13 @@ const WORLDS: Record<FamilyId, [string, Mood[]]> = {
     ["precise", "quiet"]],
   arcade: ["A colonnade of pointed arches into the distance.",
     ["editorial", "calm"]],
+  oasis: ["Palms round a still pool in the sand.", ["calm", "playful"]],
+  creek: ["A creek of moored dhows between wind-tower houses.",
+    ["editorial", "calm"]],
+  fort: ["A sand-coloured fort: walls, round towers and a keep.",
+    ["bold", "editorial"]],
+  gallery: ["A white hall of plinths and framed panels.",
+    ["quiet", "bold"]],
 };
 const RIG_ROWS: Record<RigId, [string, Mood[]]> = {
   daylight: ["The hour's own light, untouched.", ["calm", "precise"]],

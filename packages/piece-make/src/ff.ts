@@ -1,14 +1,26 @@
 // FFmpeg and ffprobe, run as separate programs (free local tools).
 import { execFile } from "node:child_process";
 import { resolve } from "node:path";
+import { cpus } from "node:os";
 import { promisify } from "node:util";
+import { Pool } from "./par";
 
 const exec = promisify(execFile);
 const BUF = 1 << 28;
 
+/** Most encodes of this process at once: one a core, unless the
+ * operator sets `MARKETING_FFMPEG_MAX`. Pieces side by side must not
+ * crowd the machine they share (W-CAPACITY). */
+export function encodeLimit(env: NodeJS.ProcessEnv = process.env): number {
+  const n = Number(env.MARKETING_FFMPEG_MAX);
+  return Number.isInteger(n) && n >= 1 ? n : Math.max(1, cpus().length);
+}
+
+const encodes = new Pool(encodeLimit());
+
 export async function ffmpeg(args: string[]): Promise<void> {
-  await exec("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y",
-    ...args], { maxBuffer: BUF });
+  await encodes.run(() => exec("ffmpeg", ["-hide_banner", "-loglevel",
+    "error", "-y", ...args], { maxBuffer: BUF }));
 }
 
 export interface Probed {

@@ -313,7 +313,7 @@
   ]},
   {"file":
    "signoff-recommendation.md",
-   "hash":"78d79ded19",
+   "hash":"e93a9b3b17",
    "tags":[
    "client","sign","fails","reads","says","chosen","client's","every"
   ],"sections":[
@@ -409,7 +409,7 @@
   ]},
   {"file":
    "positioning-and-catalogue-case.md",
-   "hash":"60dc4b636d",
+   "hash":"2f708e1acc",
    "tags":[
    "clients","brand","builds","line","catalogue","content","paid","four"
   ],"sections":[
@@ -495,20 +495,20 @@
   ]},
   {"file":
    "ai-agency-pricing.md",
-   "hash":"280a344bb0",
+   "hash":"0fd5090f06",
    "tags":[
    "price","cost","sheet","client","never","package","pricing","period"
   ],"sections":[
    [1,1,"Pricing an agency run by agents"],
    [16,2,"1. Sort services by repeatability and measurability"],
    [35,2,"2. The price rule and the output packages"],
-   [82,2,"2b. When a brief gives other costs"],
-   [121,2,"3. Actual spend against the sheet"],
-   [139,2,"3b. Cost to serve against the rule price"],
-   [169,2,"4. The reply to \"AI made it cheaper, so discount it\""],
-   [184,2,"5. Hybrid fee with a base"],
-   [211,2,"6. Context: the holding companies and outcome pricing"],
-   [230,2,"Failure modes"]
+   [83,2,"2b. When a brief gives other costs"],
+   [122,2,"3. Actual spend against the sheet"],
+   [140,2,"3b. Cost to serve against the rule price"],
+   [170,2,"4. The reply to \"AI made it cheaper, so discount it\""],
+   [185,2,"5. Hybrid fee with a base"],
+   [212,2,"6. Context: the holding companies and outcome pricing"],
+   [231,2,"Failure modes"]
   ]},
   {"file":
    "ai-operated-agency.md",
@@ -1524,26 +1524,26 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"5f1328be80",
+   "hash":"2527429887",
    "tags":[
-   "price","sheet","package","costing","periods","pricing","fixed",
-   "owner's"
+   "price","sheet","package","costing","periods","pricing","client",
+   "fixed"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
    [27,2,"Steps"],
-   [68,2,"Decision points"],
-   [85,2,"Services and the two all-in-one packages (4gq, 4gr)"],
-   [117,2,"Internal sheet"],
-   [124,2,"Sign off a request-routing"],
-   [135,2,"The small-client ladder"],
-   [167,3,"Equity for fees"],
-   [175,3,"Food and health claims at small scale"],
-   [186,3,"The reply"],
-   [192,2,"Quality gate"],
-   [199,2,"Output"],
-   [204,2,"Failure modes"],
-   [213,2,"Effort"],
-   [217,2,"Choosing"]
+   [69,2,"Decision points"],
+   [86,2,"Services and the two all-in-one packages (4gq, 4gr)"],
+   [118,2,"Internal sheet"],
+   [125,2,"Sign off a request-routing"],
+   [136,2,"The small-client ladder"],
+   [168,3,"Equity for fees"],
+   [176,3,"Food and health claims at small scale"],
+   [187,3,"The reply"],
+   [193,2,"Quality gate"],
+   [200,2,"Output"],
+   [205,2,"Failure modes"],
+   [214,2,"Effort"],
+   [218,2,"Choosing"]
   ]},
   {"file":
    "process-and-tooling.md",

@@ -55,6 +55,12 @@ asked, what came back and why a second attempt was or was not made.
   and the start state this shot inherits (references-consistency.md).
 - For a transformation, repair, upscale or transcription step: the
   fields listed for it in transformations.md.
+- For a Nano Banana 3 still, three elements are required, and a
+  sheet without one is not sent (the prompt builder flags it): the
+  aspect ratio as a field, the light (direction and source), and a
+  role for every reference (what to take, what not to take). Also
+  set: `resolution`, `thinking_level`, the keep clause and, for an
+  edit, `mask_url`'s size (still-requests.md, makers-picture-nano-banana.md).
 - `preflight`: items passed.
 - `expected`: one line.
 - `changed` and `cause` (attempt 2 only): one change.

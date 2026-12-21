@@ -10,8 +10,19 @@ import { UNIT as FEEDBACK, verdicts as feedback } from "./feedback/unit";
 import { FEEDBACK_ELEMENTS } from "./feedback";
 import { UNIT as LAYOUT, verdicts as layout } from "./layout/unit";
 import { LAYOUT_ELEMENTS } from "./layout";
+import { UNIT as PRESS, verdicts as press } from "./bank-press/unit";
+import { PRESS_ELEMENTS } from "./bank-press";
+import { UNIT as CONTROL, verdicts as control } from "./bank-control/unit";
+import { CONTROL_ELEMENTS } from "./bank-control";
+import { UNIT as MOTION, verdicts as motion } from "./bank-motion/unit";
+import { MOTION_ELEMENTS } from "./bank-motion";
+import { UNIT as SURFACE, verdicts as surface } from "./bank-surface/unit";
+import { SURFACE_ELEMENTS } from "./bank-surface";
 import { FORM_ELEMENTS } from "./forms";
 import { K } from "./kit-words";
+import { UNIT as CHARTS, verdicts as charts } from "./charts/unit";
+import { CHART_ELEMENTS } from "./charts";
+import { CW } from "./charts/words";
 
 const ROOT = join(new URL(".", import.meta.url).pathname, "../../../..");
 const UNITS = [
@@ -19,6 +30,13 @@ const UNITS = [
   { name: "actions", unit: ACTIONS, run: actions, specs: ACTION_ELEMENTS },
   { name: "feedback", unit: FEEDBACK, run: feedback,
     specs: FEEDBACK_ELEMENTS },
+  { name: "press", unit: PRESS, run: press, specs: PRESS_ELEMENTS },
+  { name: "control", unit: CONTROL, run: control,
+    specs: CONTROL_ELEMENTS },
+  { name: "motion", unit: MOTION, run: motion, specs: MOTION_ELEMENTS },
+  { name: "surface", unit: SURFACE, run: surface,
+    specs: SURFACE_ELEMENTS },
+  { name: "charts", unit: CHARTS, run: charts, specs: CHART_ELEMENTS },
 ] as const;
 const FORM_FAMILIES = new Set<string>(FORM_ELEMENTS.map((s) => s.family));
 
@@ -98,6 +116,8 @@ describe("the catalogue a maker asks", () => {
 
   it("has Arabic for every English word the samples use", () => {
     expect(Object.keys(K["ar"]!).sort()).toEqual(Object.keys(K["en"]!)
+      .sort());
+    expect(Object.keys(CW["ar"]!).sort()).toEqual(Object.keys(CW["en"]!)
       .sort());
   });
 });

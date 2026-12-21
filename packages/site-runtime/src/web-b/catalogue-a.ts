@@ -17,6 +17,9 @@ export const WEB_B_A: WebBlockDescriptor[] = [
       poster: str("/media/product.png", "The still, also the first frame"),
       webm: str("/media/product.webm", "A WebM file that carries alpha"),
       mov: str("/media/product.mov", "A HEVC file that carries alpha"),
+      frames: str("", "A folder of the order's PNG frames with alpha; " +
+        "the build makes the WebM, the sequence and, where it can, the mov"),
+      fps: num(24, 1, 60, "Frames a second for the folder in frames"),
     }),
     budget: { gzipBytes: 3000 },
     reducedMotion: "The still stays; the loop never starts.",
@@ -106,6 +109,7 @@ export const WEB_B_A: WebBlockDescriptor[] = [
       glbUrl: str("/models/product.glb", "A model with named parts"),
       prefix: str("", "Only parts whose name starts with this"),
       outline: bool(false, "Draw the outline layer"),
+      hover: bool(false, "Light one part and dim the rest on hover or tap"),
       spread: num(1, 0, 3, "How far the parts travel"),
       stagger: num(0.5, 0, 1, "How much the parts start one by one"),
       mode: pick("pin", ["pin", "pass"], "How scroll maps to progress"),

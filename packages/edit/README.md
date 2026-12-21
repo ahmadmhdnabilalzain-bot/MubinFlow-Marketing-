@@ -171,7 +171,13 @@ and `at` (a position; omitted, it follows the last clip).
   kept as they were; a local correction is an ellipse or rectangle
   with a feather, inside or outside.
 - **Repair** (draft engine): `steady` (two-pass), `denoise`
-  (`hqdn3d`).
+  (`hqdn3d`), `clean` (a voice's hum and hiss, the floor measured from
+  the clip's pauses).
+- **Cut, time and picture** (from the Concat survey, see
+  `docs/plan/concat-gap.md`): `freeze` (hold a frame mid-clip), `join`
+  (a studio transition by name, refused outside its frame window),
+  `key` (a colour key for footage shot on a screen, refused when no
+  screen is there).
 - **Before and after**: every change returns a sheet (before above,
   after below) and both sets of measures.
 
@@ -202,7 +208,8 @@ its task (`render` also once the production plan is signed).
 
 `op` is one of `grade`, `expose`, `match`, `steady`, `denoise`,
 `local`, `look`, `takes`, `choose`, `split`, `trim`, `order`,
-`remove`, `beat-cut`, or `refuse` (a need from the list below).
+`remove`, `beat-cut`, `clean`, `key`, `freeze`, `join`, or `refuse` (a
+need from the list below).
 
 Bounds (`MARKETING_EDIT_LIMITS`): 12 sources, 200 clips, 12 stills,
 600 seconds, 6 takes; per task 20 looks, 30 tries, 6 stills, 3

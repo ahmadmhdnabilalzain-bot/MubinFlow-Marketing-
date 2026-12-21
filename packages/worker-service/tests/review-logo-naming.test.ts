@@ -2,7 +2,8 @@
 // step holds with a message; it never throws a TypeError out of the
 // order's run.
 import { describe, expect, it } from "vitest";
-import { namingBriefOf, runNaming, type NamingAgent } from "../src";
+import { namingBriefOf, namingProblems, runNaming, type NamingAgent }
+  from "../src";
 
 const brief = namingBriefOf({ client: "c", order: "o", opened: "t",
   regulated: false, business: "Sidra", intake: { name: "Sidra",
@@ -33,5 +34,31 @@ describe("a malformed naming draft holds the step", () => {
     const r = await runNaming(draft({ positioning: { en: 4, ar: [] },
       names: names({}) }), brief);
     expect(r.ok).toBe(false);
+  });
+});
+
+describe("the claim bar lets ordinary words through (b)", () => {
+  const draftWith = (line: string) => ({ positioning: { en: line,
+    ar: "موقع" }, names: names({}) });
+  const held = (line: string) => namingProblems(draftWith(line) as never,
+    brief).some((p) => p.startsWith("domain, registration or price"));
+  it("passes plain use of registered, available, domain, trademark", () => {
+    for (const line of [
+      "Warm and welcoming, like a registered nurse who knows you by name",
+      "The names are available in English and Arabic",
+      "Built on domain expertise in tea",
+      "Chosen with trademark law in mind, checked by your own adviser",
+      "A name taken from the date palm tree",
+      "Free of clutter, easy to say"]) expect(held(line)).toBe(false);
+  });
+  it("bars claims of legal status, availability and price", () => {
+    for (const line of [
+      "A registered trademark for the tea house",
+      "The name is registered in the UAE",
+      "Sidra is available as a .ae domain",
+      "The domain is free to take today",
+      "sidra.com is yours",
+      "A free name, nobody holds it",
+      "It will cost AED 500"]) expect(held(line)).toBe(true);
   });
 });

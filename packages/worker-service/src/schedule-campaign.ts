@@ -9,6 +9,7 @@ import {
   HOUR, tell, type Run,
 } from "./schedule-core";
 import * as say from "./schedule-order-texts";
+import { lessonsNote } from "./result-lessons-job";
 import { readReported, roiReport } from "./social-report-roi";
 
 export const wants = (r: Run) => r.cfg.campaign;
@@ -47,7 +48,10 @@ export async function monitor(r: Run): Promise<"next" | "wait"> {
   const { spentAed } = await r.p.zernio.campaignSpend(c.id);
   const act = monitorAction(spentAed, a);
   if (act === "pause") {
-    await r.p.zernio.pauseCampaign(c.id);
+    // a pause that did not happen is never recorded as one
+    if (!await r.p.zernio.pauseCampaign(c.id)) {
+      throw new Error("the campaign could not be paused");
+    }
     c.stopped = true;
     await tell(r, `campaign-stop/${c.plan.id}`,
       say.campaignStopped(totalOf(c.plan)));
@@ -76,4 +80,7 @@ export async function report(r: Run): Promise<void> {
     { ...range, before: r.s.baseline, after: now, change: d.reach,
       reported: told, at: r.at });
   await tell(r, `report/${start}`, roiReport(range, now, d, told));
+  // the month's results teach the agents (4wl); never fails the report
+  await lessonsNote(r.e, r.client, "social", start.slice(0, 7), r.at,
+    r.s.linked.map((a) => a.platform));
 }

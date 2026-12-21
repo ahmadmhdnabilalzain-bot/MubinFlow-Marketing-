@@ -8,17 +8,17 @@ order of work. Read to its end.
 
 ## Part one, the agents' work
 Copy the stored month figure of the package from
-[agent work](average-agent-work.md): P1 USD 45.78, P2 67.35, the
+[agent work](average-agent-work.md): P1 USD 45.10, P2 75.81, the
 agents' talk from understanding the business to the proposal and its
 sign-off, down to the final generation prompts (LEDGER 4he), and the
 work after acceptance. Priced at the models of `org/runtime.json`:
 Sonnet 5.5 for every agent, Opus 5.5 for the Managing Director and
 the three prompt writers ([token counts](token-budgets.md)). Do not
 recount playbook characters.
-- **Two packages, per week** (LEDGER 4hi). P1: 1 static post, 1
-  carousel, 1 motion reel, 1 cinematic reel. P2: 1 post, 1 carousel,
-  2 motion reels, 2 cinematic reels. A month is four weeks: 16 and
-  24 pieces.
+- **Two packages, per month** (LEDGER 4hi, 4wn). P1: 4 static
+  posts, 4 carousels, 4 motion reels, 4 cinematic reels = 16 pieces.
+  P2: 6 static posts, 8 carousels and 16 videos = 30 pieces; the
+  client picks the videos, 8 motion and 8 cinematic by default.
 - **P2 is planned once**, before the quote. P1 is a subset of its
   pieces and takes only its own at the same per-piece planning
   figures, never a new plan ([spreading rule](
@@ -81,7 +81,7 @@ Unit costs:
 | Static post | 0.45 |
 | Carousel | 2.26 |
 | Motion-graphics reel, 45 s | 9.35 |
-| Cinematic reel, 45 s | 124.75 |
+| Cinematic reel, 45 s | 28.76 |
 
 - **Static post**: 4 generations x 0.113 = 0.452.
 - **Carousel**: 5 slides x 4 generations x 0.113 = 2.26.
@@ -91,27 +91,32 @@ Unit costs:
   min 0.45; voice, 2 languages 0.36; effects 2 min 0.24. Total 3.39 +
   4.905 + 0.45 + 0.36 + 0.24 = 9.345.
 - **Cinematic reel, 45 s**: about 9 shots x 5 s x 2.5 takes = about
-  120 s generated, x 1 = 120.00 (the owner's two minutes for 45 s
-  clean; takes cover the failures, so no 0.9 is added). 27 keyframe
-  pictures x 0.113 = 3.051. Audio as above 1.05. Edit and composite
-  0.5 h x 1.09 = 0.545, + 20% = 0.654. Total 120 + 3.051 + 1.05 +
-  0.654 = 124.755.
+  120 s generated, x 0.20 = 24.00 (Happy Wan 1080p; the owner's two
+  minutes for 45 s clean; takes cover the failures, so no 0.9 is
+  added). 27 keyframe pictures x 0.113 = 3.051. Audio as above 1.05.
+  Edit and composite 0.5 h x 1.09 = 0.545, + 20% = 0.654. Total 24 +
+  3.051 + 1.05 + 0.654 = 28.755.
 - Audio quantities (music 3 min, voice 2 languages, effects 2 min)
   are the lead's working [judgment]; film is billed by the second
   at the allowed models' rates ([rate card](rate-card.md)).
 
-### Packages, per week, then a month of four weeks
-- P1 week: 0.452 + 2.26 + 9.345 + 124.755 = 136.81; month 547.25.
-- P2 week: 0.452 + 2.26 + 2 x 9.345 + 2 x 124.755 = 270.91; month
-  1,083.65.
-- Generation only: add part one (P1 45.78, P2 67.35).
+### Packages, a month
+- P1: 4 x (0.452 + 2.26 + 9.345 + 28.755) = 4 x 40.812 = 163.25.
+- P2, default 8 and 8: 6 x 0.452 + 8 x 2.26 + 8 x 9.345 + 8 x
+  28.755 = 2.712 + 18.08 + 74.76 + 230.04 = 325.59.
+- P2, other splits: each motion reel swapped for a cinematic one adds
+  28.755 - 9.345 = 19.41. All 16 videos motion: 20.792 + 16 x 9.345
+  = 170.31. All cinematic: 20.792 + 16 x 28.755 = 480.87. Part one
+  also moves a little with the split (batch size); re-run it.
+- Add part one (P1 45.10, P2 75.81).
 
 ### No price, no margin, no flag (LEDGER 4qq, 4qy)
-The standard plans' cost today, in USD: P1 593.03 (547.25 + 45.78) and
-P2 1,151.00 (1,083.65 + 67.35). Cinematic footage is most of the cost
-and the line to watch. The sheet shows cost in USD, the rate card
-date and the lines; the owner sets what the client pays. Never change
-a model or a pass rate to bring a cost down: change the plan ([price
+The standard plans' cost today, in USD: P1 208.35 (163.25 + 45.10) and
+P2 401.40 (325.59 + 75.81, the default video split). Cinematic footage
+is still the largest line (230.04 of P2's generation) and the one to
+watch. The sheet shows cost in USD, the rate
+card date and the lines; the owner sets what the client pays. Never change a
+model or a pass rate to bring a cost down: change the plan ([price
 rule](price-rule.md)).
 
 ### Not on the card; read before use

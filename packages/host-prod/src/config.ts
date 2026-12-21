@@ -130,7 +130,17 @@ export const HostConfigSchema = z.strictObject({
     /** What one agent run reserves of the day's budget before it starts
      * (its ceiling); data, to follow the model's measured cost. */
     runCeilingMicros: z.number().int().min(1).default(5_000_000),
-    slots: z.number().int().min(1).max(64).default(4),
+    /** Units one process runs at once. A unit waiting for a vendor
+     * holds its place, so this follows the vendors' in-flight limits
+     * (docs/plan/capacity.md): 16 a process, two processes for 50
+     * clients. */
+    slots: z.number().int().min(1).max(64).default(16),
+    /** Where nothing else waits within its caps, one client may run
+     * this many units at once: a big order uses idle slots and gives
+     * them back at once. Unset: three quarters of `slots`. 0: the caps
+     * are hard. Over three quarters of `slots` is refused, so that a
+     * new client never waits for a lent place. */
+    lendClient: z.number().int().min(0).max(64).optional(),
     idleMs: z.number().int().min(50).default(2000),
     /** How long a caller waits for a run to leave the queue before it
      * records "not started" (the run stays queued). */
@@ -139,7 +149,7 @@ export const HostConfigSchema = z.strictObject({
      * for them; a later pass keeps what they made. Off: a walk waits. */
     background: z.boolean().default(false),
   }).default({ leaseMs: 120_000, dailyBudgetMicros: 20_000_000,
-    runCeilingMicros: 5_000_000, slots: 4, idleMs: 2000,
+    runCeilingMicros: 5_000_000, slots: 16, idleMs: 2000,
     runWaitMs: 30 * 60_000, background: false }),
   notifier: z.discriminatedUnion("kind", [
     z.strictObject({ kind: z.literal("off") }),
@@ -185,10 +195,14 @@ export const DEFAULT_KINDS: readonly z.infer<typeof KindRow>[] = [
   { kind: "grant-renewal", priority: 3, perClient: 2 },
   { kind: "payment-callback", priority: 6, perClient: 2 },
   { kind: "website-order-start", priority: 6, perClient: 2 },
-  { kind: "finish-act", priority: 3, perClient: 2 },
+  // pictures, takes and joins of one order go side by side (W-CAPACITY)
+  { kind: "finish-act", priority: 3, perClient: 6 },
   { kind: "profile-study", priority: 3, perClient: 2 },
   { kind: "social-post", priority: 6, perClient: 2 },
 ];
+
+/** Most a client may be lent: three quarters of the slots. */
+export const lendMax = (slots: number): number => Math.floor(slots * 0.75);
 
 /** Checks a configuration; says plainly what is wrong. */
 export function parseConfig(raw: unknown):
@@ -196,6 +210,12 @@ export function parseConfig(raw: unknown):
   const r = HostConfigSchema.safeParse(raw);
   if (!r.success) return { ok: false, message: r.error.issues.map((i) =>
     `${i.path.join(".") || "config"}: ${i.message}`).join("; ") };
+  const q = r.data.queue;
+  if ((q.lendClient ?? 0) > lendMax(q.slots)) {
+    return { ok: false, message: `queue.lendClient: ${q.lendClient} is `
+      + `over three quarters of the ${q.slots} slots; a new client would `
+      + "wait for a lent place" };
+  }
   const names = new Set(Object.keys(r.data.secrets));
   const used = usedSecrets(r.data).filter((n) => !names.has(n));
   if (used.length > 0) return { ok: false, message: "a secret is named "

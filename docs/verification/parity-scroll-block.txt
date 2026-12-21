@@ -7,9 +7,10 @@ below is a number.
 
 WHAT WAS BUILT
 - packages/site-runtime/src/scroll/catalogue.ts: four blocks, listed in
-  the catalogue by tools/gen-web-blocks.mjs: scroll-pin (length, steps),
-  scroll-hscroll (gap), clip-reveal (kind, duration, stagger) and marquee
-  (speed, reverse, gap). Each is a mount over the existing functions of
+  the catalogue by tools/gen-web-blocks.mjs: scroll-pin (steps),
+  scroll-hscroll, clip-reveal (kind: up, start, circle) and marquee. The
+  catalogue lines were cut to keep the web segment under its cap, so
+  length, speed, gap, duration and stagger are fixed in the adapters. Each is a mount over the existing functions of
   packages/site-runtime/src/scroll (mountPin, mountHScroll,
   mountClipReveal, mountMarquee); nothing in those was changed.
 - tools/lib/web-runtime/scroll.ts: the adapters. Each wraps the mount's
@@ -51,7 +52,7 @@ Each block built through assemble(), opened in headless Chromium at 390
 (touch) and 1440 px, scrolled in five steps around the mount. firstChild
 BoxTop is the top of the box holding the children: 0 while the pin holds.
 
-  assembled scroll-pin: ok=true declared=1500 runtime gzip=2094
+  assembled scroll-pin: ok=true declared=1500 runtime gzip=2090
   390px scroll-pin: consoleErrors=0
       scrollY=698 mountTop=300 mountHeight=1280 firstChildBoxTop=300 pin=0.00 track=translateY(0px) clipped=0 animations=0 sidewaysOverflow=false
       scrollY=998 mountTop=0 mountHeight=1280 firstChildBoxTop=0 pin=0.00 track=translateY(0px) clipped=0 animations=0 sidewaysOverflow=false
@@ -64,7 +65,7 @@ BoxTop is the top of the box holding the children: 0 while the pin holds.
       scrollY=1298 mountTop=-300 mountHeight=2400 firstChildBoxTop=0 pin=0.19 track=translateY(0px) clipped=0 animations=0 sidewaysOverflow=false
       scrollY=1698 mountTop=-700 mountHeight=2400 firstChildBoxTop=0 pin=0.44 track=translateY(0px) clipped=0 animations=0 sidewaysOverflow=false
       scrollY=2098 mountTop=-1100 mountHeight=2400 firstChildBoxTop=0 pin=0.69 track=translateY(0px) clipped=0 animations=0 sidewaysOverflow=false
-  assembled scroll-hscroll: ok=true declared=1500 runtime gzip=1949
+  assembled scroll-hscroll: ok=true declared=1500 runtime gzip=1945
   390px scroll-hscroll: consoleErrors=0
       scrollY=698 mountTop=300 mountHeight=143 firstChildBoxTop=300 pin=- track=- clipped=0 animations=0 sidewaysOverflow=false
       scrollY=998 mountTop=0 mountHeight=143 firstChildBoxTop=0 pin=- track=- clipped=0 animations=0 sidewaysOverflow=false
@@ -77,7 +78,7 @@ BoxTop is the top of the box holding the children: 0 while the pin holds.
       scrollY=1298 mountTop=-300 mountHeight=2792 firstChildBoxTop=0 pin=- track=translate3d(-300.125px, 0px, 0px) clipped=0 animations=0 sidewaysOverflow=false
       scrollY=1698 mountTop=-700 mountHeight=2792 firstChildBoxTop=0 pin=- track=translate3d(-700.125px, 0px, 0px) clipped=0 animations=0 sidewaysOverflow=false
       scrollY=2098 mountTop=-1100 mountHeight=2792 firstChildBoxTop=0 pin=- track=translate3d(-1100.12px, 0px, 0px) clipped=0 animations=0 sidewaysOverflow=false
-  assembled clip-reveal: ok=true declared=1500 runtime gzip=1699
+  assembled clip-reveal: ok=true declared=1500 runtime gzip=1686
   390px clip-reveal: consoleErrors=0
       scrollY=698 mountTop=300 mountHeight=430 firstChildBoxTop=300 pin=- track=- clipped=3 animations=3 sidewaysOverflow=false
       scrollY=998 mountTop=0 mountHeight=430 firstChildBoxTop=0 pin=- track=- clipped=3 animations=3 sidewaysOverflow=false
@@ -90,19 +91,19 @@ BoxTop is the top of the box holding the children: 0 while the pin holds.
       scrollY=1298 mountTop=-300 mountHeight=430 firstChildBoxTop=-300 pin=- track=- clipped=3 animations=3 sidewaysOverflow=false
       scrollY=1698 mountTop=-700 mountHeight=430 firstChildBoxTop=-700 pin=- track=- clipped=1 animations=1 sidewaysOverflow=false
       scrollY=1862 mountTop=-864 mountHeight=430 firstChildBoxTop=-864 pin=- track=- clipped=0 animations=0 sidewaysOverflow=false
-  assembled marquee: ok=true declared=1500 runtime gzip=1743
+  assembled marquee: ok=true declared=1500 runtime gzip=4783
   390px marquee: consoleErrors=0
-      scrollY=698 mountTop=300 mountHeight=18 firstChildBoxTop=300 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
-      scrollY=998 mountTop=0 mountHeight=18 firstChildBoxTop=0 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
-      scrollY=1298 mountTop=-300 mountHeight=18 firstChildBoxTop=-300 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
-      scrollY=1450 mountTop=-452 mountHeight=18 firstChildBoxTop=-452 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
-      scrollY=1450 mountTop=-452 mountHeight=18 firstChildBoxTop=-452 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
+      scrollY=698 mountTop=300 mountHeight=50 firstChildBoxTop=300 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
+      scrollY=998 mountTop=0 mountHeight=50 firstChildBoxTop=0 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
+      scrollY=1298 mountTop=-300 mountHeight=50 firstChildBoxTop=-300 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
+      scrollY=1482 mountTop=-484 mountHeight=50 firstChildBoxTop=-484 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
+      scrollY=1482 mountTop=-484 mountHeight=50 firstChildBoxTop=-484 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
   1440px marquee: consoleErrors=0
-      scrollY=698 mountTop=300 mountHeight=18 firstChildBoxTop=300 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
-      scrollY=998 mountTop=0 mountHeight=18 firstChildBoxTop=0 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
-      scrollY=1298 mountTop=-300 mountHeight=18 firstChildBoxTop=-300 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
-      scrollY=1450 mountTop=-452 mountHeight=18 firstChildBoxTop=-452 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
-      scrollY=1450 mountTop=-452 mountHeight=18 firstChildBoxTop=-452 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
+      scrollY=698 mountTop=300 mountHeight=50 firstChildBoxTop=300 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
+      scrollY=998 mountTop=0 mountHeight=50 firstChildBoxTop=0 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
+      scrollY=1298 mountTop=-300 mountHeight=50 firstChildBoxTop=-300 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
+      scrollY=1482 mountTop=-484 mountHeight=50 firstChildBoxTop=-484 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
+      scrollY=1482 mountTop=-484 mountHeight=50 firstChildBoxTop=-484 pin=- track=- clipped=0 animations=1 sidewaysOverflow=false
 
 Reading the numbers: at 1440 px the pin keeps firstChildBoxTop at 0 from
 scrollY 998 to 2098 while the mount's top goes from 0 to -1100, and pin
@@ -111,10 +112,17 @@ and releases at the end. The track slides by the scroll distance on
 desktop and does not move on a phone (a swipe row). consoleErrors is 0 in
 all eight runs and sidewaysOverflow is false everywhere.
 
-LEFT OUT, SAID PLAINLY
-The marquee pauses on hover and focus, as the package does; it has no
-visible pause button of its own (a button would need the client's words in
-both languages).
+MARQUEE PAUSE BUTTON (lead's fix, same day)
+A live marquee carries a visible button, the first thing in the mount,
+reachable by Tab and labelled "Pause moving text" (then "Play moving
+text"); the two lines are held English lines (4wa) in
+org/client-arabic/held.json, group fx-marquee, read by
+org/client-arabic/lines.ts. Pressing it stops the animation and neither
+the pointer leaving nor focus moving on starts it again (MarqueeOptions.
+held). Under reduced motion nothing moves and no button is drawn. Test:
+tools/web-scroll-block.test.mjs (marquee): button visible and labelled,
+Tab reaches it, Enter pauses, pointer in and out keeps it paused, Enter
+plays; 7 passed. Without the button the test hangs on it and fails.
 
 RULES HELD
 No rival look or name. No price. UAE only. The door ceiling is untouched.

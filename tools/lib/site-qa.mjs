@@ -82,13 +82,29 @@ async function linkFaults(ctx, base, controls, hrefs) {
   return out;
 }
 
+/** The page's own apple-touch-icon addresses. They are on the site's
+ * live address (share-meta, 4sh-93), which this machine does not serve,
+ * so the page's own `img-src 'self'` blocks them here and only here. */
+export function ownIcons(html) {
+  return [...html.matchAll(/<link\b[^>]*\brel="apple-touch-icon"[^>]*>/gi)]
+    .map((m) => /\bhref="([^"]+)"/i.exec(m[0])?.[1]).filter(Boolean);
+}
+
+/** Whether a console error is only the page's own touch icon blocked by
+ * its policy; any other blocked or failing load is still a fault. */
+export function isOwnIconBlock(text, icons) {
+  return /violates the following Content Security Policy directive: "img-src/
+    .test(text) && icons.some((u) => text.includes(`'${u}'`));
+}
+
 /** Listeners for errors and failed requests; the fault list they fill. */
-function watch(page, base) {
+function watch(page, base, icons = []) {
   const out = [];
   const here = (u) => u.startsWith(`${base}/`);
   page.on('pageerror', (e) => out.push(`page error: ${e.message}`));
   page.on('console', (m) => {
-    if (m.type() === 'error' && !/Failed to load resource/.test(m.text()))
+    if (m.type() === 'error' && !/Failed to load resource/.test(m.text())
+      && !isOwnIconBlock(m.text(), icons))
       out.push(`console error: ${m.text()}`);
   });
   page.on('requestfailed', (r) => here(r.url()) && out.push(
@@ -106,7 +122,7 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
     ...(width < 500 ? { isMobile: true } : {}) });
   try {
     const page = await ctx.newPage();
-    const out = watch(page, base);
+    const out = watch(page, base, ownIcons(fs.readFileSync(file, 'utf8')));
     await page.goto(`${base}/${path.basename(file)}`);
     await page.evaluate(() => document.getAnimations().forEach((a) => {
       try { a.finish(); } catch { /* an endless animation stays */ } }));

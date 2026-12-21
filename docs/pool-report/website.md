@@ -5,39 +5,38 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-98 commits touched the pool's map, scope, cards or door in the last day:
-- Camera, light, colour and cut craft: lines cited by order steps, plan craft
-  field, dry run, tests
-- wip: ingest records
-- Camera, light, colour and cut craft files for generated film (draft before
-  ingest)
-- Regenerate after the review-logo, social-calendar and merge-film merges
-- Regenerate after the web chain-e merge
-- Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
-  a mount's children
-- LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
-- Block props and long enums to enums.md, exports question held in English,
-  Arabic scope, README setup
-- parity-fx-block: pool files regenerated after the base merge
-- Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
-- Build parity-fx-block: the live 3D pieces of the shader package placeable by
-  an order
-- LEDGER 4ws: Zernio for the test; HANDOVER 09:02
+168 commits touched the pool's map, scope, cards or door in the last day:
+- Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
+- W-AD-SCRIPTS: explainer and launch shapes, required check when a shape is
+  named
+- LEDGER 4wy logo scope; brief W-LOGO-SCOPE
+- Effects craft: ingests, index, dry run and retrieval file
+- Merge review-film r3, fix-suite-3, concat, motion craft; 4ww, 4wx
+- Review bar: reflow
+- W-AD-SCRIPTS: ad and video script craft, hook bank, script check, analyst
+  reading
+- Regenerate after chain-e web segment, video-acting follow-up and capacity r2
+- Fix review bar line length; retrieval prefix
+- Motion craft: short step text for the craft key; regenerate reel segment and
+  pool pages
+- Move more props to enums.md for the new blocks; list the first-day and split
+  inputs
+- Review bar: wording for floating products and hand-over checks
 
-Ingest journal: 282 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 386 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4893 sources, 27383 KB.
+4907 sources, 27520 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 265 KB |
-| craft | 1713 | 10872 KB |
+| rules | 30 | 262 KB |
+| craft | 1722 | 10977 KB |
 | taste | 93 | 292 KB |
-| studies | 2758 | 14312 KB |
-| review-bar | 239 | 1246 KB |
-| order-steps | 60 | 396 KB |
+| studies | 2760 | 14334 KB |
+| review-bar | 241 | 1256 KB |
+| order-steps | 61 | 399 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -48,8 +47,8 @@ Ingest journal: 282 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10531 KB) are common to every service and copied into this one;
-2364 (12303 KB) are shared with some services; 753 (4550 KB) are this
+1779 sources (10555 KB) are common to every service and copied into this one;
+2375 (12411 KB) are shared with some services; 753 (4554 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 454 KB | 116127 |
-| review | 276 KB | 70668 |
-| plan | 241 KB | 61681 |
-| study | 594 KB | 151966 |
-| all | 234 KB | 59791 |
+| make | 452 KB | 115584 |
+| review | 273 KB | 69932 |
+| plan | 238 KB | 60915 |
+| study | 591 KB | 151238 |
+| all | 230 KB | 58999 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 374752 | 93688 |
+| stable door prefix (cached) | 371582 | 92896 |
 | pack list after it | 462 | 116 |
 
-By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.1 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

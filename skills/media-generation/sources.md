@@ -220,3 +220,159 @@ Every source below was opened on the retrieval date.
 - tier: P
 - supports: keyterm prompting up to 1,000; diarisation up to 32 speakers
 
+
+## S17630
+- title: The ultimate Nano Banana prompting guide (Nano Banana 3 edition)
+- publisher: Google Cloud blog
+- url: https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: official: prompt order, keep clause, references, masks,
+  HEX, sizes, thinking levels
+
+## S17631
+- title: How to use Nano Banana 3: prompts and workflows
+- publisher: fal
+- url: https://fal.ai/learn/tools/how-to-use-nano-banana-3
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: official: fal endpoints, fields, limits, queue
+
+## S17632
+- title: Nano Banana 3 cheat guide
+- publisher: The Ai Impact
+- url: https://www.theaiimpact.co/guides/nano-banana-3
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: edit prompts, transparent PNG checks, fake layers
+
+## S17633
+- title: Nano Banana 3 prompt guide (nine tests)
+- publisher: Martini
+- url: https://www.martini.film/models/nano-banana-3/prompting-guide
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: tested resolution, masks, chained edits,
+  references, text, transparency
+
+## S17634
+- title: Nano Banana 3 guide
+- publisher: Morphic
+- url: https://morphic.com/resources/how-to/nano-banana-3-guide
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: HEX colours, transparent kit, edit wording
+
+## S17635
+- title: How to build layered AI websites with Nano Banana 3
+- publisher: MindStudio
+- url: https://www.mindstudio.ai/blog/nano-banana-3-layered-web-design
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: set consistency across variants
+
+## S17835
+- title: Video Generation Prompting: Best Practices (Muse Video 2)
+- publisher: Meta (dev.meta.ai)
+- url: https://dev.meta.ai/docs/skills/muse-video-2-guide.md
+- published: 2026-12-16
+- retrieved: 2026-12-21
+- tier: P
+- supports: Muse Video 2.0 prompt rules, length approach, sound, references,
+  edit, extend and troubleshooting; read in full
+
+## S17836
+- title: Introducing Muse Video 2 and Muse Image 2
+- publisher: Meta (research.meta.ai)
+- url: https://research.meta.ai/blog/muse-video2-and-image2
+- published: 2026-12-16
+- retrieved: 2026-12-21
+- tier: P
+- supports: up to 30 s from a prompt; image, video and audio references;
+  edit and previs modes; example prompts
+
+## S17837
+- title: Realistic AI video: 5 Muse Video 2 prompts
+- publisher: Vibelets
+- url: https://www.vibelets.ai/blogs/realistic-ai-video-prompts/
+- published: 2026-12
+- retrieved: 2026-12-21
+- tier: X
+- supports: realism habits and what still broke; a claim, not official
+
+## S17838
+- title: Meta Muse Video 2: examples, prompts and specs
+- publisher: VisionStory
+- url: https://www.visionstory.ai/models/muse-video
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: timed sound cue and extend examples; a claim, not official
+## S18101
+- title: Visual effects
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Visual_effects
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: effects read as real when light, camera, scale and plate agree
+
+## S18102
+- title: Match moving
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Match_moving
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: feature tracking then camera solve; locked or planar plates
+
+## S18103
+- title: Motion blur
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Motion_blur
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: shutter time and blur; a fast element with none looks pasted
+
+## S18104
+- title: Digital compositing
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Digital_compositing
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: layer order, alpha, matching blacks, colour, grain, edges
+
+## S18105
+- title: Physically based rendering
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Physically_based_rendering
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: surfaces read real by what they reflect
+
+## S18106
+- title: Fluid animation
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Fluid_animation
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: liquid and smoke read by scale, speed and breakup
+
+## S18107
+- title: Cloth modeling
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Cloth_modeling
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: cloth moves by weight, gravity and pinned points

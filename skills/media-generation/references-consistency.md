@@ -14,8 +14,44 @@ for files it stores; the agent never uploads a client's file itself
   references; no start or end frame.
 - Happy Wan: up to 50 pictures, 10 videos and 10 audio files; first
   and last frame.
-- Nano Banana 3: up to 14 references with an optional hard mask.
-  Fields: `generation-specialist`, `frameworks/model-facts.md`.
+- Nano Banana 3: up to 14 references with an optional hard mask
+  [S17630] (official). Fields: `generation-specialist`,
+  `frameworks/model-facts.md`.
+
+### Nano Banana 3 reference roles
+
+- Give each reference one role and say what not to copy: talent,
+  palette, props, location; otherwise the wrong background or light
+  bleeds in [S17630] (official). Name them "image 1", "image 2".
+- Keeping a product the same: one clean, evenly lit photograph of the
+  real product as the anchor, a straight-on studio shot where it
+  exists [S17631] (official). Name the colour, fabric and strap, the
+  details that make it recognisable, in every scene [S17634] (reported).
+- Keeping a character the same: approve one master, then branch in
+  one or two hops, pasting the same keep clause [S17630] (official).
+  A swapped-out character came back different from round 3 in a
+  chained test, and a distinctive mark (an ear notch) survived in 2 of
+  15 takes [S17633] (reported): check likeness every time.
+
+### A set that keeps one product and one person
+
+For a carousel, a story run or an ad set in many sizes:
+
+- Make two masters first and have them accepted: a clean product shot
+  and a person (headshot plus full body). Every frame is made from
+  those two, never from the previous frame; at most two hops
+  [S17630] (official).
+- Label them in every frame: image 1 the product, image 2 the person,
+  with what not to copy; repeat the same keep clause word for word.
+- Fix the camera, lens and light words across the set and change one
+  thing a frame (scene, pose or crop) [S17630] (official).
+- One ratio per placement: recompose a finished post into a 9:16 story
+  by editing, keeping the product whole and space above and below for
+  app overlays [S17632] (reported); upscale last.
+- A walkthrough reports a face and a product held across many
+  variants [S17635] (reported); a test saw a character change by
+  round 3 [S17633] (reported). Lay the frames side by side and check.
+- Words on frames are laid by the renderer (4qg), the same type on all.
 
 ## Counting
 

@@ -12,7 +12,8 @@ import {
   vapidOf, webPushPort, type NotifyDeps, type PushPort,
 } from "@payroll/marketing-notify";
 import {
-  runJobs, serviceSettings, type JobPorts, type SchedulePorts,
+  exportMonthly, insightsFromSchedule, runJobs, serviceSettings, type JobPorts,
+  type SchedulePorts,
   type SocialOrderPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
@@ -131,7 +132,8 @@ export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
   const orders = { ...(w.order ? { websiteOrders: websiteOrders(h,
     w.order) } : {}), ...(w.search ? { searchOrders: { ...w.search.ports,
     rules: w.search.rules } } : {}),
-  ...(w.schedule ? { scheduleOrders: w.schedule } : {}) };
+  ...(w.schedule ? { scheduleOrders: w.schedule,
+    insightsSync: insightsFromSchedule(w.schedule) } : {}) };
   return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
     ports: { ...serviceJobs(h, w.social), ...orders, ...w.jobs } as JobPorts,
     settings: serviceSettings(), owner };
@@ -145,6 +147,18 @@ RunnerStep {
       out.push(...await runJobs(env, c, h.time.iso()));
     }
     return out;
+  } };
+}
+
+/** Once a month, the traits held by three clients of a sector and
+ * channel are written as agency candidates for the lead to review
+ * (LEDGER 4wl); nothing enters a pack from here, only `pool.mjs ingest`
+ * after the lead's review. The step is cheap and writes once a month. */
+function lessonsExportStep(h: ProdHost): RunnerStep {
+  return { id: "lessons-export", everyMs: 6 * 60 * MIN, run: async () => {
+    const got = await exportMonthly(pgRecords(h.db, h.time.iso),
+      await clientsOf(h)(), h.time.iso());
+    return got === null ? [] : [{ candidates: got }];
   } };
 }
 
@@ -189,7 +203,8 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   owner = "runner"): RunnerStep[] {
   const nd = notifyDepsOf(h, w);
   return [schedulerStep(h, w, nd), paidStep(h, w, owner),
-    jobsStep(h, w, owner), siteBarStep(h, w), deliveryStep(h, w),
+    jobsStep(h, w, owner), lessonsExportStep(h), siteBarStep(h, w),
+    deliveryStep(h, w),
     mailStep(h, w),
     renewalStep(h),
     { id: "notify-watch", everyMs: 5 * MIN, run: () => runNotifyWatch({
