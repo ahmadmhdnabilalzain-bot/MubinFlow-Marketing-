@@ -1,0 +1,23 @@
+NO-4K LIVE PROOF (LEDGER 4wf, 21 Dec 2026)
+Clients cannot select 4K: the export question names 1280 and 1920;
+an answer asking for 4K is made at 1920 and the record says why.
+
+Command: node --import tsx tools/web-reach-bake-live.mjs \
+           lab/reach/bake/no4k c
+Order: Marsa Roasters, the fictional stand-in roastery (not a
+client), driven through the flow's own port at website-build.
+Intake answer (seed EXPORT_ANSWER): "WebM, 4K, 120 frames a second"
+Real Sonnet draft and shader calls on the session. Wall time 4 min 2 s.
+
+state before: {"step":"website-build","ahead":["approve","hosting","launch"]}
+spend: {"ok":true}
+run: {"ok":true,"doc":{"envelope":{"artifact":"website-build","client":"stand-in-marsa","version":1,"date":"2026-12-21","author":"web-developer","status":"in-review","builtFrom":[],"reviews":[],"openI
+state after: {"step":"approve","ahead":["hosting","launch"]}
+
+ffprobe of the export file:
+scene-612db3a985-1920w-120fps.webm: vp9,1920,1080,120/1  (codec,width,height,fps)
+
+handoff/exports/scene-612db3a985-1920w-120fps.webm (16873055 bytes): vp9 1920x1080, 120/1 fps, 204 frames, 1.70 s; frames at 10, 50, 90 % differ: true (27a9975d84 fd4b8023d7 57e5d349eb)
+
+Export record in the order's website-build record:
+{"file":"handoff/exports/scene-612db3a985-1920w-120fps.webm","format":"webm","width":1920,"height":1080,"fps":120,"frames":204,"seconds":1.7,"bytes":16873055,"reason":"4K is not offered yet; made at 1920"}

@@ -52,7 +52,8 @@ async function bakeExports({ e, spec, seq, src, source, dir, key }) {
     const [w, h] = seq.sizeOf(x.width);
     out.push({ file: rel, format: x.format, width: w, height: h,
       fps: x.fps, frames: r.plan.totalFrames, seconds: r.plan.seconds,
-      bytes: fs.statSync(path.join(dir, rel)).size });
+      bytes: fs.statSync(path.join(dir, rel)).size,
+      ...(e.reason ? { reason: e.reason } : {}) });
   }
   return { exports: out };
 }
