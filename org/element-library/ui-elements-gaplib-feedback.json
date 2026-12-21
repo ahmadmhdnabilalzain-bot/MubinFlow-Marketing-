@@ -1,0 +1,173 @@
+{
+ "kind": "ui-elements",
+ "records": [
+  {
+   "id": "feedback.status-dot",
+   "kind": "ui-elements",
+   "family": "status",
+   "madeBy": "code: packages/ui-library/src/elements/feedback",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "feedback.tip",
+   "kind": "ui-elements",
+   "family": "tooltips",
+   "madeBy": "code: packages/ui-library/src/elements/feedback",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "feedback.toast",
+   "kind": "ui-elements",
+   "family": "toasts",
+   "madeBy": "code: packages/ui-library/src/elements/feedback",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "feedback.bar-meters",
+   "kind": "ui-elements",
+   "family": "meters",
+   "madeBy": "code: packages/ui-library/src/elements/feedback",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "feedback.ring-meter",
+   "kind": "ui-elements",
+   "family": "meters",
+   "madeBy": "code: packages/ui-library/src/elements/feedback",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "feedback.assistant-pill",
+   "kind": "ui-elements",
+   "family": "assistants",
+   "madeBy": "code: packages/ui-library/src/elements/feedback",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "feedback.skeleton-lines",
+   "kind": "ui-elements",
+   "family": "skeletons",
+   "madeBy": "code: packages/ui-library/src/elements/feedback",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "feedback.filter-chips",
+   "kind": "ui-elements",
+   "family": "chips",
+   "madeBy": "code: packages/ui-library/src/elements/feedback",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  }
+ ]
+}

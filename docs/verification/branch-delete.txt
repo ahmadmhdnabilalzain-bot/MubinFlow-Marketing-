@@ -1,0 +1,14 @@
+$ node tools/branch-delete.mjs claude/agent-breakdown --reason "stale, merged" --dry-run
+branch-delete: dry run, nothing deleted
+{"date":"2026-12-21T05:50:12.594Z","branch":"claude/agent-breakdown","reason":"stale, merged","head":"99a1565ca56f76709951b70c4b812bde05449835"}
+exit 0
+
+$ node tools/branch-delete.mjs main --reason x
+branch-delete: refusing to delete main
+exit 1
+
+$ node tools/branch-delete.mjs claude/agent-breakdown
+branch-delete: a non-empty --reason is required
+exit 1
+1
+ls: cannot access 'org/branch-deletes.jsonl': No such file or directory
