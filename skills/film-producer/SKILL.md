@@ -195,8 +195,7 @@ Playbooks:
 
 Frameworks:
 
-- [Short-film concepts](frameworks/short-film-concepts.md): read for
-  one-turn story ideas.
+- [Short-film concepts](frameworks/short-film-concepts.md): story ideas.
 - [Camera and lens language](frameworks/camera-and-lens-language.md):
   read to choose focal length, lens family and movement.
 - [Light design](frameworks/light-design.md): read to set light ratio,
