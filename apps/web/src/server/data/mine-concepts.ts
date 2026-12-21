@@ -108,7 +108,8 @@ export async function conceptsOf(seat: Seat, client: string,
   const nowAt = now.ok ? now.instant : new Date().toISOString();
   const waiting = more !== null && more.seenVersion >= shown.version;
   const show = paid && !waiting ? shown.rows : [];
-  return yes({ order, job, cards: shown.cards === true, pick: paid && p ? { concept: p.pick,
+  return yes({ order, job, cards: shown.cards === true,
+    pick: paid && p ? { concept: p.pick,
     comments: p.comments, at: p.at, by: p.by.name,
     changeUntil: p.lockedAt,
     secondsLeft: secondsLeft(p.firstAt, nowAt) } : null,

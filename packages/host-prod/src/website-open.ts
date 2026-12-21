@@ -88,7 +88,8 @@ export async function openWebsiteOrder(h: ProdHost, d: OrderDeps,
     fs.mkdirSync(path.dirname(file), { recursive: true });
     const r = await through(flow, ["init", file, "--intake", signed,
       "--client", p.client, "--order-id", p.order,
-      "--signed", "client-brief", "--concept-path", "cards"]);
+      "--signed", "client-brief", ...(d.conceptPath === "council" ? []
+        : ["--concept-path", "cards"])]);
     if (r.refused) {
       fs.rmSync(file, { force: true });
       return { ok: false, code: "refused", message: r.lines

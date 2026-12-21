@@ -56,7 +56,10 @@ export const filesIn = (dir: string): Files => (c) => {
 };
 
 export type OrderDeps = { files: Files; tools: Tools; makers?: object;
-  flow?: unknown; dry?: boolean };
+  flow?: unknown; dry?: boolean;
+  /** The concept path new orders open on: the five cards (LEDGER 4yg)
+   * unless a walk of the older council path names it. */
+  conceptPath?: "cards" | "council" };
 
 /** The jobs table's website-order port, over every client's order file,
  * with the client's own pick joined at its lock. */
