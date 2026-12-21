@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-60 commits touched the pool's map, scope, cards or door in the last day:
+61 commits touched the pool's map, scope, cards or door in the last day:
+- f-extend: a shot may continue the shot before through extend-video (row T08)
 - f-refs: place, second character, tagged references and end frames in the
   film ask (rows T03, T04, T05)
 - Merge signage, packaging, naming, seo-weekly, mockup-still, image-look,
@@ -21,20 +22,19 @@ measured.
 - Adopt pace review, export review and transition timings
 - Build parity-particle-path: particles form an SVG path of the client's mark
 - Build parity-video-fx-extra: motion blur and CRT on a clip
-- Card fidelity: cards carry the dropped clauses; noise list; supersedes rows
 
-Ingest journal: 33 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 35 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4448 sources, 24563 KB.
+4451 sources, 24581 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 235 KB |
-| craft | 1559 | 10049 KB |
+| craft | 1560 | 10055 KB |
 | taste | 76 | 224 KB |
-| studies | 2502 | 12487 KB |
+| studies | 2504 | 12499 KB |
 | review-bar | 233 | 1231 KB |
 | order-steps | 48 | 337 KB |
 
@@ -48,7 +48,7 @@ Ingest journal: 33 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10532 KB) are common to every service and copied into this one;
-2360 (12411 KB) are shared with some services; 312 (1633 KB) are this
+2363 (12429 KB) are shared with some services; 312 (1633 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 402 KB | 102987 |
+| make | 402 KB | 103023 |
 | review | 245 KB | 62780 |
 | plan | 210 KB | 53829 |
-| study | 530 KB | 135634 |
+| study | 530 KB | 135694 |
 | all | 204 KB | 52284 |
 
 - make opens: rules, craft, taste

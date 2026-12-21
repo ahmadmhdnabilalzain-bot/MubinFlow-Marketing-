@@ -16,6 +16,7 @@
 // no door shows or stores our fee. All doors are plain async functions:
 // tests and recorded runs stand in for each one.
 import type { MarketingAdsForm } from "@payroll/contract";
+import type { AdsForecast } from "./ads-forecast";
 import type { NewUnit } from "@payroll/marketing-queue";
 
 export type AdsPlatform = MarketingAdsForm["platforms"][number]["platform"];
@@ -57,7 +58,9 @@ export type AdsPlatformPlan = { platform: AdsPlatform; adAccountId: string;
 /** The proposed plan: the client's own monthly budget, split. The sum of
  * the platforms' totals never exceeds `monthlyAed`. */
 export type AdsPlan = { id: string; monthlyAed: number; totalAed: number;
-  startDate: string; platforms: AdsPlatformPlan[] };
+  startDate: string; platforms: AdsPlatformPlan[];
+  /** Sourced estimate ranges, never promises (`ads-forecast`). */
+  forecast?: AdsForecast };
 
 /** What a seat sees of a creative (LEDGER 4or, 4vc): a still is a file
  * path to its picture; a video is the written description of the film

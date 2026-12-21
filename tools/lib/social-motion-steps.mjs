@@ -6,6 +6,9 @@
 // refuses what the studio would refuse, in words, before any render,
 // and builds the composition pieces. Run under tsx.
 import { dialogueRefusal } from './social-genfilm-plan.mjs';
+import { reframeRefusal } from './reframe.mjs';
+import { beatsRefusal } from './beat-cuts.mjs';
+import { RATIOS, captionsRefusal } from './captions-spec.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -17,7 +20,8 @@ const repoDir = new URL('../../', import.meta.url).pathname;
 
 /** The steps a motion may carry, and the props the seam fills itself. */
 export const STEP_KEYS = ['finish', 'then', 'lottie', 'rive', 'alpha',
-  'loop', 'batch', 'dialogue'];
+  'loop', 'batch', 'dialogue', 'reframe', 'beats', 'handoff',
+  'captions'];
 /** Props of a component that the seam makes; the writer gives none. */
 export const SEAM_PROPS = { 'write-on': ['outline', 'outlineWidth',
   'outlineAscent', 'outlineDescent'] };
@@ -53,6 +57,23 @@ export const STEPS_TEXT = [
   '- dialogue: { line, scene }: plan one spoken take for the line '
   + '(its length is fitted before any spend); a call is planned only '
   + 'when the client\'s locked speaker and voice are on the order.',
+  '- reframe: { subject, ratios }: the film cropped to 9:16, 4:5 and '
+  + '1:1 (ratios: some of them) with the subject followed and kept in '
+  + 'frame; subject is "auto" or its box { x, y, w, h } on the first '
+  + 'frame as shares 0 to 1. Refused in words when the subject cannot '
+  + 'stay inside a crop.',
+  '- beats: { bed, cuts, within, every }: the beats of a music bed '
+  + '(pulse-120 or pulse-96) found, and the cut times asked (seconds) '
+  + 'moved to the nearest beat within `within` seconds; a cut offer '
+  + 'every `every` beats (4, a bar).',
+  '- handoff: true: the edit also written as OpenTimelineIO (.otio) '
+  + 'for a human editor: the master, and each crop, with beat markers.',
+  '- captions: { lang, audio, ratio?, model?, burn? }: timed captions '
+  + 'for a voice-over file kept beside the film (`audio`, a file name): '
+  + 'heard locally, grouped to reading speed, written as SRT and ASS '
+  + '(Arabic right to left), the sound set to -14 LUFS, and burned in '
+  + 'inside the frame\'s safe zone. lang is en or ar; ratio 9:16 (the '
+  + 'film\'s own), 4:5 or 1:1 with burn false.',
 ].join('\n');
 
 const obj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -104,12 +125,18 @@ export async function stepsRefusal(motion) {
   if (motion.dialogue && typeof motion.dialogue.line !== 'string') {
     bad('dialogue is { line, scene }: the line is the words spoken');
   } else if (motion.dialogue) out.push(...dialogueRefusal(motion.dialogue));
+  if (motion.reframe) out.push(...reframeRefusal(motion.reframe));
+  if (motion.beats) out.push(...beatsRefusal(motion.beats));
+  if (motion.captions !== undefined) out.push(...captionsRefusal(
+    motion.captions, RATIOS['9:16']));
   if (motion.alpha !== undefined && !Object.hasOwn(ALPHA_KINDS, motion.alpha)) {
     bad('alpha is true (WebM with alpha), "prores" (ProRes 4444) or '
       + 'left out');
   }
-  if (motion.loop !== undefined && motion.loop !== true) {
-    bad('loop is true or left out');
+  for (const k of ['loop', 'handoff']) {
+    if (motion[k] !== undefined && motion[k] !== true) {
+      bad(`${k} is true or left out`);
+    }
   }
   const rv = motion.rive;
   if (rv && !RIVE_FILES[rv.file]) {

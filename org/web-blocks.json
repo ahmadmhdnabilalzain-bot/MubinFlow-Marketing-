@@ -700,12 +700,45 @@
       "kind": "mount",
       "mount": "mountRelight",
       "what": [
-        "Gives a flat photo depth: pointer depth shift, point and",
-        "window light and shadows cast from a depth map."
+        "Gives a flat photo depth: pointer depth shift, point,",
+        "window or cone (tri) light and shadows cast from a depth",
+        "map."
       ],
       "props": {
         "type": "object",
         "properties": {
+          "light": {
+            "type": "string",
+            "default": "point",
+            "enum": [
+              "point",
+              "window",
+              "tri"
+            ]
+          },
+          "angle": {
+            "type": "number",
+            "default": 30,
+            "minimum": 5,
+            "maximum": 85
+          },
+          "colour": {
+            "type": "string",
+            "default": "#ffeecc",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "lightX": {
+            "type": "number",
+            "default": 0.3,
+            "minimum": 0,
+            "maximum": 1
+          },
+          "lightY": {
+            "type": "number",
+            "default": 0.25,
+            "minimum": 0,
+            "maximum": 1
+          },
           "heightScale": {
             "type": "number",
             "default": 0.08,
@@ -1921,8 +1954,9 @@
       "kind": "mount",
       "mount": "mountStack",
       "what": [
-        "Layers of picture, video, text or colour laid over one",
-        "canvas with blend modes, masks and effect passes."
+        "Layers of picture, video, 3D scene, text or colour laid",
+        "over one canvas with blend modes, masks and effect",
+        "passes."
       ],
       "props": {
         "type": "object",
@@ -1966,13 +2000,38 @@
                     "image",
                     "video",
                     "text",
-                    "solid"
+                    "solid",
+                    "scene"
                   ]
                 },
                 "colour": {
                   "type": "string",
                   "default": "#10151c",
                   "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "scene": {
+                  "type": "string",
+                  "default": "sdf-solid",
+                  "enum": [
+                    "sdf-solid",
+                    "env-scene"
+                  ]
+                },
+                "family": {
+                  "type": "string",
+                  "default": "sky"
+                },
+                "shape": {
+                  "type": "string",
+                  "default": "gem"
+                },
+                "material": {
+                  "type": "string",
+                  "default": "glass"
+                },
+                "effect": {
+                  "type": "string",
+                  "default": ""
                 },
                 "blend": {
                   "type": "string",
@@ -2554,8 +2613,9 @@
       "kind": "mount",
       "mount": "mountFlip",
       "what": [
-        "A card that flips between two faces, or a card with a",
-        "perforated stub that tears off."
+        "A card that flips between two faces, a card with a",
+        "perforated stub that tears off, or a sticker whose",
+        "corner peels."
       ],
       "props": {
         "type": "object",
@@ -2565,7 +2625,8 @@
             "default": "flip",
             "enum": [
               "flip",
-              "tear"
+              "tear",
+              "corner"
             ]
           },
           "ms": {
@@ -2591,6 +2652,12 @@
             "default": 7,
             "minimum": 1,
             "maximum": 99
+          },
+          "flap": {
+            "type": "string",
+            "default": "#e4e7eb",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "maxLength": 7
           }
         },
         "additionalProperties": false
@@ -2599,7 +2666,8 @@
         "gzipBytes": 3500
       },
       "reducedMotion": [
-        "The faces swap at once; the stub is removed at once."
+        "The faces swap at once; the stub is removed at once; the",
+        "sticker lies flat."
       ],
       "rtl": {
         "supported": true,
@@ -4609,8 +4677,9 @@
       "mount": "mountProgress",
       "what": [
         "A small page utility on the mount: a reading progress",
-        "bar, a header that hides on scroll down, a share button",
-        "or squircle corners."
+        "bar, a header that hides on scroll down, a share button,",
+        "squircle corners or single-key shortcuts that move down,",
+        "up and to search."
       ],
       "props": {
         "type": "object",
@@ -4622,7 +4691,8 @@
               "progress",
               "hide",
               "share",
-              "squircle"
+              "squircle",
+              "keys"
             ]
           },
           "colour": {
@@ -5040,7 +5110,8 @@
             "default": "highlight",
             "enum": [
               "highlight",
-              "underline"
+              "underline",
+              "strike"
             ]
           },
           "duration": {

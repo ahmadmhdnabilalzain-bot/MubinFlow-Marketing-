@@ -95,6 +95,7 @@ Relight {
     gl.uniform1iv(u("uKind[0]"), p.kind);
     gl.uniform3fv(u("uPos[0]"), p.pos); gl.uniform3fv(u("uCol[0]"), p.col);
     gl.uniform4fv(u("uPar[0]"), p.par);
+    gl.uniform3fv(u("uAxis[0]"), p.axis);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   draw();

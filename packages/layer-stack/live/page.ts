@@ -5,10 +5,12 @@ import { mountStack, registerEffect, getEffect, ensureBuiltins,
   type Mounted,
   type MountOptions, type SourceSpec, type StackSpec, type LayerSpec,
   type MaskSpec } from "../src/index";
-import { duskScene, halfMask, movie, quad, ramp, spot } from "./scenes";
+import { duskScene, halfMask, movie, pulse, quad, ramp, spot }
+  from "./scenes";
 
 type NamedSource = SourceSpec | { kind: "image"; name: string }
-  | { kind: "video"; name: "movie" };
+  | { kind: "video"; name: "movie" }
+  | { kind: "canvas"; name: "pulse"; size?: number };
 type D = Omit<MaskSpec, "source"> & { source: NamedSource };
 type DLayer = Omit<LayerSpec, "source" | "mask"> & {
   source: NamedSource; mask?: D };
@@ -17,12 +19,18 @@ type DStack = Omit<StackSpec, "layers"> & { layers: DLayer[] };
 const PICS: Record<string, () => HTMLCanvasElement> = {
   dusk: duskScene, quad, half: halfMask, ramp, spot };
 let video: HTMLVideoElement | null = null;
+let pulsing: ReturnType<typeof pulse> | null = null;
 
 function hydrate(s: NamedSource): SourceSpec {
   if (s.kind === "image" && "name" in s) return { kind: "image",
     image: PICS[s.name]!() };
   if (s.kind === "video" && "name" in s) return { kind: "video",
     video: video! };
+  if (s.kind === "canvas" && "name" in s) {
+    pulsing = pulse(s.size ?? 64);
+    return { kind: "canvas", canvas: pulsing.canvas,
+      paint: pulsing.paint };
+  }
   return s as SourceSpec;
 }
 
@@ -184,6 +192,15 @@ function addFlipRed(): void {
 }` });
 }
 
+/** Draws the stack mounted last again at time t (a later frame). */
+function redraw(t: number) {
+  const m = current!;
+  const before = pulsing?.paints() ?? 0;
+  m.draw(t);
+  return { px: pixels(m.canvas), painted: (pulsing?.paints() ?? 0)
+    - before };
+}
+
 async function loadMovie(): Promise<boolean> {
   video = await movie();
   return video.readyState >= 2;
@@ -191,4 +208,4 @@ async function loadMovie(): Promise<boolean> {
 
 (globalThis as unknown as { LIVE: unknown }).LIVE = { mount, mountNoGl,
   mountAfterGl, mountBroken, mountDispose, mountPng, meanDiff, png, addFlipRed,
-  loadMovie };
+  loadMovie, redraw, paints: () => pulsing?.paints() ?? 0 };

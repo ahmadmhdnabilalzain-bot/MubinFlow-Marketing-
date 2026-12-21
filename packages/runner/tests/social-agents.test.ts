@@ -204,6 +204,13 @@ describe("a reel or a story is a video (R3)", () => {
     const got = await a.write(BRIEF, ["2026-12-28"], "instagram");
     expect(got[0]!.motion).toEqual({ ...MOTION, ...steps });
   });
+  it("keeps the captions step of a motion (W-CAPTIONS)", async () => {
+    const captions = { lang: "ar", audio: "voice.wav", model: "small" };
+    const a = agentsOf(async (r) => { await r.dispatch("pieces", { pieces: [
+      { ...REEL, motion: { ...MOTION, captions } }] }); });
+    const got = await a.write(BRIEF, ["2026-12-28"], "instagram");
+    expect(got[0]!.motion).toEqual({ ...MOTION, captions });
+  });
   it("planted: a reel with no motion is not accepted", async () => {
     const a = agentsOf(async (r) => { await r.dispatch("pieces",
       { pieces: [{ ...POST, kind: "reel" }] }); });

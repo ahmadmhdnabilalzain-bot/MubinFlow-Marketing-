@@ -20,16 +20,16 @@ measured.
 - Regenerate after fix-ui-bans-orders
 - Record the proposal-draft pool ingests
 
-Ingest journal: 17 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 18 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2779 sources, 16866 KB.
+2780 sources, 16869 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 188 KB |
-| craft | 1472 | 9743 KB |
+| craft | 1473 | 9747 KB |
 | taste | 40 | 125 KB |
 | studies | 983 | 5370 KB |
 | review-bar | 222 | 1205 KB |
@@ -45,7 +45,7 @@ Ingest journal: 17 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10532 KB) are common to every service and copied into this one;
-810 (5068 KB) are shared with some services; 193 (1283 KB) are this service's
+810 (5068 KB) are shared with some services; 194 (1286 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -65,7 +65,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 339 KB | 86692 |
+| make | 339 KB | 86728 |
 | review | 192 KB | 49066 |
 | plan | 161 KB | 41183 |
 | study | 285 KB | 73046 |

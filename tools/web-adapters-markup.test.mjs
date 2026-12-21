@@ -99,8 +99,36 @@ test('a file that is not on the order\'s list is refused', async () => {
     '<p>Caption</p>')), /must be a file of this order/);
   assert.match(await said(mount('mockup-screen-clip', { recording: 'x.mp4' },
     '<p>Caption</p>')), /must be a file of this order/);
-  assert.match(await said(mount('layer-stack', { layers: [{ id: 'v',
-    kind: 'video' }] }, '<p>x</p>')), /video layer/);
+});
+
+test('a video layer is placed from a clip of the order, and only that',
+  async () => {
+    const v = (src) => mount('layer-stack', { layers: [{ id: 'v',
+      kind: 'video' }] }, `<video src="${src}"></video><p>The roast</p>`);
+    const files = [PICTURE, 'assets/roast.mp4'];
+    assert.match(await said(v('assets/other.mp4'), files),
+      /"assets\/other.mp4" is not a file of this order/);
+    assert.equal(await said(v('assets/roast.mp4'), files), undefined);
+    assert.equal(await said(mount('layer-stack', { layers: [{ id: 'v',
+      kind: 'video' }] }, '<video><source src="assets/roast.mp4">'
+      + '</video><p>The roast</p>'), files), undefined);
+    assert.match(await said(mount('layer-stack', { layers: [{ id: 'v',
+      kind: 'video' }] }, '<p>x</p>'), files), /video layer.*<video src/);
+  });
+
+test('a scene layer and an effect on a layer reach the page', async () => {
+  const ground = { id: 'g', kind: 'solid', colour: '#10151c' };
+  const with_ = (layer, inner = '<p>x</p>') => mount('layer-stack',
+    { layers: [ground, layer] }, inner);
+  assert.equal(await said(with_({ id: 's', kind: 'scene',
+    scene: 'sdf-solid', shape: 'gem', material: 'glass',
+    effect: 'gaussian-blur' })), undefined);
+  assert.equal(await said(with_({ id: 's', kind: 'scene',
+    scene: 'env-scene', family: 'sky', effect: 'bloom' })), undefined);
+  assert.match(await said(with_({ id: 's', kind: 'scene',
+    scene: 'sdf-solid', effect: 'no-such-effect' })), /no effect/);
+  assert.match(await said(with_({ id: 's', kind: 'scene',
+    scene: 'fireworks' })), /one of the listed values|sdf-solid or env/);
 });
 
 test('a viewer with no model of the order is refused in words', async () => {

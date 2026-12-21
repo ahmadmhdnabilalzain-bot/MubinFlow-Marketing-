@@ -83,7 +83,7 @@ async function baseline(r: AdsRun, platforms: AdsPlatform[]) {
 /** The plan is made once and kept, so the client approves the same one. */
 async function plan(r: AdsRun): Promise<Go> {
   r.s.plan ??= makePlan(r.order, r.cfg.form, r.s.linked,
-    addDays(gulfDate(r.at), 1));
+    addDays(gulfDate(r.at), 1), r.at);
   return "next";
 }
 

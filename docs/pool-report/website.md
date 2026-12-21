@@ -19,18 +19,18 @@ token is counted as four characters unless a line says it was measured.
 - Regenerate after fix-ui-bans-orders
 - Record the proposal-draft pool ingests
 
-Ingest journal: 204 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 215 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4848 sources, 27190 KB.
+4849 sources, 27198 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 270 KB |
-| craft | 1683 | 10738 KB |
+| rules | 30 | 272 KB |
+| craft | 1683 | 10739 KB |
 | taste | 93 | 292 KB |
-| studies | 2744 | 14250 KB |
+| studies | 2745 | 14256 KB |
 | review-bar | 238 | 1243 KB |
 | order-steps | 60 | 397 KB |
 
@@ -44,7 +44,7 @@ Ingest journal: 204 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10532 KB) are common to every service and copied into this one;
-2320 (12120 KB) are shared with some services; 752 (4538 KB) are this
+2321 (12126 KB) are shared with some services; 752 (4540 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -64,11 +64,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 456 KB | 116673 |
-| review | 282 KB | 72106 |
-| plan | 247 KB | 63153 |
-| study | 598 KB | 152987 |
-| all | 239 KB | 61263 |
+| make | 457 KB | 117038 |
+| review | 283 KB | 72471 |
+| plan | 248 KB | 63518 |
+| study | 599 KB | 153388 |
+| all | 241 KB | 61628 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -99,7 +99,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 381845 | 95461 |
+| stable door prefix (cached) | 383305 | 95826 |
 | pack list after it | 462 | 116 |
 
 By size, 93.3 per cent of a call is the stable prefix, which a warm call reads

@@ -1834,16 +1834,18 @@
     ]
    },
    "ours": [
-    "packages/mockup-studio holds card, bag, garment and box",
-    "models and an image export, with tests. No logo order step",
-    "calls it."
+    "packages/brand-kit/src/mockups.ts draws card, bag, shirt and",
+    "box scenes (four, the image cap) and kit-extra.ts writes them to",
+    "mockups/ in the kit zip, Arabic right to left, checks as written."
    ],
    "gap": [
-    "BUILT-UNREACHED (docs/plan/parity/other-services.md L18):",
-    "the kit writes no scene. Unit adds scenes to the kit zip."
+    "Closed 2026-12-21. Scenes are flat drawings from the kit",
+    "raster, not 3D; the sign scene is not made (cap of four)."
    ],
    "unit": "parity-logo-mockups",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-logo-mockups.txt",
+   "test": "packages/brand-kit/tests/mockups.test.ts"
   },
   {
    "id": "logo.skyne.com.cap-packaging",
