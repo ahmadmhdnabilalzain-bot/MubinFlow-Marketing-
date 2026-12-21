@@ -122,3 +122,12 @@ describe("paper share", () => {
     expect(s).toBeLessThan(0.9);
   });
 });
+
+describe("the slow step-down", () => {
+  it("holds while frames are slow and lets go after the hold", async () => {
+    const { stepDown, SLOW_HOLD_MS } = await import("./burn-through");
+    expect(stepDown(1000, 1000 + SLOW_HOLD_MS - 1)).toBe(true);
+    expect(stepDown(1000, 1000 + SLOW_HOLD_MS)).toBe(false);
+    expect(stepDown(null, 5)).toBe(false);
+  });
+});

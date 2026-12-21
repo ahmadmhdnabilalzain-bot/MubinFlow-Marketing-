@@ -1,6 +1,7 @@
 // The words the components themselves speak (labels for assistive
 // technology and controls). Arabic is Modern Standard Arabic.
 import type { MarketingLang } from "./theme";
+import { clientLine } from "../../../org/client-arabic/lines";
 
 export type MarketingStrings = {
   menu: string; closeMenu: string; close: string; previous: string;
@@ -15,39 +16,29 @@ export type MarketingStrings = {
   before: string; after: string;
 };
 
-const en: MarketingStrings = {
-  menu: "Menu", closeMenu: "Close menu", close: "Close",
-  previous: "Previous", next: "Next", play: "Play", pause: "Pause",
-  skip: "Skip to content",
-  forDays: (n) => `for ${n} ${n === 1 ? "day" : "days"}`,
-  mostChosen: "Most chosen",
-  required: "required", sent: "Thank you. We received it.",
-  dismiss: "Dismiss", breadcrumb: "Breadcrumb", pages: "Pages",
-  page: "Page", slide: "Slide", of: "of", zoom: "View larger",
-  compare: "Compare before and after", accept: "Accept",
-  decline: "Decline", days: "days", hours: "hours", minutes: "minutes",
-  seconds: "seconds", ends: "Offer ends in", language: "Language",
-  included: "Included", notIncluded: "Not included", stepOf: "Step",
-  total: "Total", before: "Before", after: "After",
-};
+// Lines of the gated store (group `ui-words`, LEDGER 4me): the Arabic
+// shows only once the group has a passing gate record.
+const KEYS = ["menu", "closeMenu", "close", "previous", "next", "play",
+  "pause", "skip", "mostChosen", "required", "sent", "dismiss",
+  "breadcrumb", "pages", "page", "slide", "of", "zoom", "compare",
+  "accept", "decline", "days", "hours", "minutes", "seconds", "ends",
+  "language", "included", "notIncluded", "stepOf", "total", "before",
+  "after"] as const;
 
-const ar: MarketingStrings = {
-  menu: "القائمة", closeMenu: "إغلاق القائمة", close: "إغلاق",
-  previous: "السابق", next: "التالي", play: "تشغيل", pause: "إيقاف مؤقت",
-  skip: "انتقل إلى المحتوى",
-  forDays: (n) => n === 1 ? "لمدة يوم واحد" : n === 2 ? "لمدة يومين"
-    : n <= 10 ? `لمدة ${n} أيام` : `لمدة ${n} يومًا`,
-  mostChosen: "الأكثر اختيارًا",
-  required: "مطلوب", sent: "شكرًا لك. استلمنا طلبك.",
-  dismiss: "تجاهل", breadcrumb: "مسار التصفح", pages: "الصفحات",
-  page: "صفحة", slide: "شريحة", of: "من", zoom: "عرض أكبر",
-  compare: "قارن بين قبل وبعد", accept: "موافق", decline: "رفض",
-  days: "أيام", hours: "ساعات", minutes: "دقائق", seconds: "ثوانٍ",
-  ends: "ينتهي العرض بعد", language: "اللغة", included: "مشمول",
-  notIncluded: "غير مشمول", stepOf: "الخطوة", total: "المجموع",
-  before: "قبل", after: "بعد",
-};
+const line = (key: string, l: MarketingLang, n = 0): string =>
+  clientLine(`ui-words.${key}`, { n })[l];
+
+// Arabic counts: one day, two days, three to ten, eleven and over.
+const dayKey = (l: MarketingLang, n: number): string =>
+  l === "ar" ? (n === 1 ? "oneDay" : n === 2 ? "twoDays"
+    : n <= 10 ? "fewDays" : "manyDays")
+    : (n === 1 ? "oneDay" : "fewDays");
+
+const build = (l: MarketingLang): MarketingStrings => ({
+  ...Object.fromEntries(KEYS.map((k) => [k, line(k, l)])),
+  forDays: (n: number) => line(dayKey(l, n), l, n),
+} as MarketingStrings);
 
 export const MARKETING_STRINGS: Record<MarketingLang, MarketingStrings> = {
-  en, ar,
+  en: build("en"), ar: build("ar"),
 };

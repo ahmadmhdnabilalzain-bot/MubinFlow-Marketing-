@@ -2190,6 +2190,41 @@
     "10": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/SKILL.md",
+   "sha": "b2a29cd610ebd3df",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": []
   }
  ]
 }

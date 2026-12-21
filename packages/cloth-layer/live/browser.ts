@@ -36,6 +36,19 @@ const api = {
     return { mode: live.layer.mode, frames: live.layer.frames() };
   },
   frames: () => live.layer!.frames(),
+  /** Puts the canvas off screen (a tall page, scrolled down) or back. */
+  scroll(away: boolean) {
+    document.body.style.cssText = "margin:0;min-height:6000px";
+    window.scrollTo(0, away ? 5000 : 0);
+  },
+  /** The canvas's own loss and restore events; true if the loss was
+   * handled (the page called preventDefault, as it must to be restored). */
+  context(kind: "contextlost" | "contextrestored") {
+    const c = document.getElementById("c") as HTMLCanvasElement;
+    const e = new Event(kind, { cancelable: true });
+    c.dispatchEvent(e);
+    return e.defaultPrevented;
+  },
   sum() {
     const c = document.getElementById("c") as HTMLCanvasElement;
     const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height)

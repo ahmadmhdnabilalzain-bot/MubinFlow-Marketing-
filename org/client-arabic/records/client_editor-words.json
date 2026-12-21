@@ -1,0 +1,320 @@
+{
+ "version": 1,
+ "subject": "client:editor-words",
+ "textHash": [
+  "4799cbe4617b4f199f33b4d5afcae9d7e3daa47400fbc6bba9f5",
+  "8f71c9f9b63a"
+ ],
+ "lines": [
+  {
+   "id": "client.editor-words.title",
+   "ar": "المحرر المباشر",
+   "en": "Live editor"
+  },
+  {
+   "id": "client.editor-words.preset",
+   "ar": "التأثير",
+   "en": "Effect"
+  },
+  {
+   "id": "client.editor-words.language",
+   "ar": "اللغة",
+   "en": "Language"
+  },
+  {
+   "id": "client.editor-words.section",
+   "ar": "التحرير كقسم في الصفحة",
+   "en": "Edit as a page section"
+  },
+  {
+   "id": "client.editor-words.panel",
+   "ar": "الإعدادات",
+   "en": "Settings"
+  },
+  {
+   "id": "client.editor-words.preview",
+   "ar": "معاينة مباشرة",
+   "en": "Live preview"
+  },
+  {
+   "id": "client.editor-words.exported",
+   "ar": "يدخل في التصدير",
+   "en": "Goes into the export"
+  },
+  {
+   "id": "client.editor-words.previewOnly",
+   "ar": "للمعاينة فقط",
+   "en": "Preview only"
+  },
+  {
+   "id": "client.editor-words.copy",
+   "ar": "نسخ التصدير",
+   "en": "Copy export"
+  },
+  {
+   "id": "client.editor-words.copied",
+   "ar": "تم النسخ",
+   "en": "Copied"
+  },
+  {
+   "id": "client.editor-words.export",
+   "ar": "تصدير",
+   "en": "Export"
+  },
+  {
+   "id": "client.editor-words.code",
+   "ar": "الشيفرة المصدّرة",
+   "en": "Exported code"
+  },
+  {
+   "id": "client.editor-words.reset",
+   "ar": "إعادة الضبط",
+   "en": "Reset"
+  },
+  {
+   "id": "client.editor-words.on",
+   "ar": "مفعّل",
+   "en": "On"
+  },
+  {
+   "id": "client.editor-words.off",
+   "ar": "معطّل",
+   "en": "Off"
+  },
+  {
+   "id": "client.editor-words.colour",
+   "ar": "اللون",
+   "en": "Colour"
+  },
+  {
+   "id": "client.editor-words.scrollRate",
+   "ar": "معدل التمرير",
+   "en": "Scroll rate"
+  },
+  {
+   "id": "client.editor-words.maxDpr",
+   "ar": "الحدّة",
+   "en": "Sharpness"
+  },
+  {
+   "id": "client.editor-words.budget",
+   "ar": "حماية الأجهزة البطيئة",
+   "en": "Slow-device guard"
+  },
+  {
+   "id": "client.editor-words.atlas",
+   "ar": "صور البطاقات",
+   "en": "Card pictures"
+  },
+  {
+   "id": "client.editor-words.titleText",
+   "ar": "العنوان",
+   "en": "Headline"
+  },
+  {
+   "id": "client.editor-words.lead",
+   "ar": "السطر التمهيدي",
+   "en": "Lead line"
+  },
+  {
+   "id": "client.editor-words.layout",
+   "ar": "التخطيط",
+   "en": "Layout"
+  },
+  {
+   "id": "client.editor-words.dark",
+   "ar": "صفحة داكنة",
+   "en": "Dark page"
+  },
+  {
+   "id": "client.editor-words.paused",
+   "ar": "إيقاف المعاينة مؤقتًا",
+   "en": "Pause preview"
+  },
+  {
+   "id": "client.editor-words.time",
+   "ar": "الزمن (بالثواني)",
+   "en": "Time (seconds)"
+  },
+  {
+   "id": "client.editor-words.pointerX",
+   "ar": "المؤشر، أفقيًا",
+   "en": "Pointer, across"
+  },
+  {
+   "id": "client.editor-words.pointerY",
+   "ar": "المؤشر، عموديًا",
+   "en": "Pointer, up"
+  },
+  {
+   "id": "client.editor-words.band",
+   "ar": "شريط",
+   "en": "Band"
+  },
+  {
+   "id": "client.editor-words.side",
+   "ar": "جانبي",
+   "en": "Side"
+  },
+  {
+   "id": "client.editor-words.full",
+   "ar": "كامل",
+   "en": "Full"
+  },
+  {
+   "id": "client.editor-words.size",
+   "ar": "الحجم",
+   "en": "Size"
+  },
+  {
+   "id": "client.editor-words.noWebgl",
+   "ar": "لا يستطيع هذا المتصفح رسم المعاينة.",
+   "en": "This browser cannot draw the preview."
+  },
+  {
+   "id": "client.editor-words.langArabic",
+   "ar": "العربية",
+   "en": "Arabic"
+  }
+ ],
+ "date": "2026-12-21T02:47:01.403Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "4799cbe4617b4f199f33b4d5afcae9d7e3daa47400fbc6bba9f5",
+    "8f71c9f9b63a"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.editor-words.preview",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.editor-words.code",
+       "excerpt": "الشيفرة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F2"
+      },
+      {
+       "source": "camel",
+       "line": "client.editor-words.noWebgl",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"مباشرة\" in \"معاينة مباشرة\" is the standard Arabic ",
+        "rendering of \"live\" (a live preview, as in ",
+        "broadcast). The LanguageTool rule targets ",
+        "\"المباشرة\" meaning \"intention or purpose\", which is ",
+        "not the sense here. It matches the English \"Live ",
+        "preview\" and is not a fault."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"الشيفرة\" is the established, widely used word for ",
+        "\"code\" in software, and it is accepted in Arabic ",
+        "technical usage. It is correct in MSA and the UAE. ",
+        "The CAMeL lexicon is a general-purpose word list ",
+        "that does not cover technical terms, so \"unknown\" ",
+        "is not an error. \"الشيفرة المصدّرة\" agrees in ",
+        "gender and definiteness and matches \"Exported code\"."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"المتصفح\" (the browser) is the standard Arabic term ",
+        "for a web browser. It is correctly spelled and in ",
+        "common use, and the lexicon's silence on this ",
+        "technical word is not an error. The sentence \"لا ",
+        "يستطيع هذا المتصفح رسم المعاينة\" is grammatical and ",
+        "matches the English. No house rule is involved: ",
+        "there are no provider screen labels or placeholders ",
+        "in this line."
+       ]
+      }
+     ],
+     "at": "2026-12-21T02:46:47.896Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«مباشرة» here is an adjective that describes the ",
+        "preview (\"live, real-time\"). The checker's rule ",
+        "targets the misuse of «مباشرة» to mean \"intending\" ",
+        "or \"proceeding to\". That use does not occur here. ",
+        "«معاينة مباشرة» is standard Modern Standard Arabic ",
+        "for \"Live preview\"."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«الشيفرة» is the established Modern Standard Arabic ",
+        "term for programming code. It is spelled correctly, ",
+        "and it agrees in gender with «المصدّرة». The ",
+        "lexicon simply does not contain the word."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«المتصفح» is the settled Modern Standard Arabic ",
+        "term for a web browser and is used in UAE ",
+        "technology terminology. The word is correct; the ",
+        "lexicon is missing it."
+       ]
+      }
+     ],
+     "at": "2026-12-21T02:47:01.403Z"
+    }
+   ]
+  }
+ ]
+}

@@ -17,6 +17,7 @@ import { orderContext } from './order-context.mjs';
 import { keptProblems } from './make-concept-kept.mjs';
 import { signedProblems, SIGNED_NOTE } from './concept-signed.mjs';
 import { designProblems } from './make-concept-design.mjs';
+import { conceptCopyProblems } from './concept-copy.mjs';
 import {
   earlierBlock, REVIEW_FIRST, REVIEW_LATER,
 } from './make-concept-reviews.mjs';
@@ -112,6 +113,7 @@ export function docProblems(body, order, suite) {
     ...citeProblems(body, order.signed),
     ...conceptReviewProblems(body, order.job, true),
     ...signedProblems(body, order, suite), ...designProblems(approved),
+    ...conceptCopyProblems(body, order.job),
     ...benchProblems(body?.conceptReview?.bench, readText)];
 }
 

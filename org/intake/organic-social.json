@@ -4,192 +4,302 @@
   "Each text is an array of lines, joined by a space (the",
   "80-column rule). The contract mirrors the stage and field",
   "ids (marketing-intake-stages.ts); a test fails when the two",
-  "differ. `source` is the pack file the question came from."
+  "differ. `source` is the pack file the question came from.",
+  "The Arabic is kept in the gated store:",
+  "org/client-arabic/groups/intake-organic-social.json."
  ],
  "service": "organic-social",
- "name": { "en": "Organic social",
-   "ar": "التواصل الاجتماعي العضوي" },
- "needs": {"site": false, "brandSource": false},
+ "name": {
+  "en": "Organic social"
+ },
+ "needs": {
+  "site": false,
+  "brandSource": false
+ },
  "stages": [
-  { "id": "business-goal",
-    "title": { "en": "Business and goal",
-      "ar": "النشاط والهدف" },
-    "questions": [
-    { "id": "contact",
-      "field": "contact", "required": true,
-      "source": "social-media-manager/playbooks/assess-new-client.md",
-      "en": ["What is your name, and what is the best number or email",
-            "to reach you on?"],
-      "ar": ["ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"] },
-    { "id": "offer",
-      "field": "offer", "required": true,
-      "source": "social-media-manager/playbooks/assess-new-client.md",
-      "en": ["In one plain sentence, what do you sell and who is your",
-            "ideal buyer?"],
-      "ar": ["في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي",
-            "لديك؟"] },
-    { "id": "goal",
-      "field": "goal", "required": true,
-      "source": "social-media-manager/playbooks/assess-new-client.md",
-      "en": ["What should your social media do for the business first:",
-            "enquiries, bookings, sales, awareness or trust?"],
-      "ar": ["ما الذي تريد من حساباتك على التواصل الاجتماعي أن تحققه",
-            "أولًا للنشاط: استفسارات، حجوزات، مبيعات، وعيًا بالعلامة",
-            "أم ثقة؟"] },
-    { "id": "audience",
-      "field": "audience", "required": true,
-      "source": "social-media-manager/playbooks/assess-new-client.md",
-      "en": ["Who do you want to reach, in which emirates, and on",
-            "which platforms do they spend time?"],
-      "ar": ["من الذي تريد الوصول إليه، وفي أي إمارات، وعلى أي منصات",
-            "يقضي وقته؟"] },
-    { "id": "whyUs",
-      "field": "whyUs", "required": true,
-      "source": ["social-media-manager/playbooks/",
-        "competitor-and-benchmark-watch.md"],
-      "en": ["Why do your best customers choose you over your top two",
-            "competitors? Name them if you can."],
-      "ar": ["لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟",
-            "اذكرهما إن أمكن."] }
-    ] },
-  { "id": "taste-references",
-    "title": { "en": "Taste and references",
-      "ar": "الذوق والمراجع" },
-    "questions": [
-    { "id": "references",
-      "records": "benchmarks", "required": true,
-      "source": ["social-media-manager/playbooks/",
-        "competitor-and-benchmark-watch.md"],
-      "en": ["Share two or three social accounts you love, even",
-            "outside your industry, and tell me in a few words what",
-            "you like about each.",
-            "No sites in mind? Say: show me three directions."],
-      "ar": ["شاركنا حسابين أو ثلاثة على التواصل الاجتماعي تعجبك، حتى",
-            "من خارج مجالك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها.",
-            "ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."] },
-    { "id": "feel",
-      "field": "feel", "required": true,
-      "source": "social-media-manager/frameworks/brand-safety.md",
-      "choices": [
-        { "en": "polished and premium",
-          "ar": "أنيق وراقٍ" },
-        { "en": "playful, fast and trend-aware",
-          "ar": "مرح وسريع ويواكب الاتجاهات" },
-        { "en": "warm, helpful and community-minded",
-          "ar": "دافئ ومفيد ومهتم بمجتمعه" }],
-      "en": ["If your feed were a person, how would it come across?"],
-      "ar": ["لو كان حسابك شخصًا، فكيف سيبدو للناس؟"] },
-    { "id": "assets",
-      "records": "assets", "required": true,
-      "source": ["social-media-manager/playbooks/",
-        "content-system-and-batching.md"],
-      "en": ["Do you already have a logo, brand colours, photos or",
-            "videos and written captions we can use, or are we",
-            "creating them from scratch?"],
-      "ar": ["هل لديك شعار وألوان وصور أو مقاطع فيديو ونصوص منشورات",
-            "يمكننا استخدامها، أم سننشئها من الصفر؟"] }
-    ] },
-  { "id": "scope",
-    "title": { "en": "Scope",
-      "ar": "النطاق" },
-    "questions": [
-    { "id": "channels",
-      "field": "channels", "required": true,
-      "source": "social-media-manager/playbooks/platform-strategy.md",
-      "en": ["Which platforms do you use or want (Instagram, TikTok,",
-            "LinkedIn, Facebook, YouTube, Snapchat), and what are",
-            "your handles?"],
-      "ar": ["ما المنصات التي تستخدمها أو تريدها (إنستغرام، تيك توك،",
-            "لينكدإن، فيسبوك، يوتيوب، سناب شات)، وما أسماء حساباتك؟"] },
-    { "id": "cadence",
-      "field": "cadence", "required": true,
-      "source": "social-media-manager/playbooks/monthly-calendar.md",
-      "en": ["How many posts a week do you want, and in which formats:",
-            "photos, carousels, reels, stories, live?"],
-      "ar": ["كم عدد المنشورات التي تريدها أسبوعيًا، وبأي صيغ: صور،",
-            "منشورات متعددة الصور، ريلز، قصص، بث مباشر؟"] },
-    { "id": "language",
-      "field": "language", "required": true,
-      "source": "social-media-manager/frameworks/bilingual-posting.md",
-      "en": ["Which language should the work be in: English, Arabic or",
-            "both? Arabic is written in Modern Standard Arabic."],
-      "ar": ["بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟",
-            "تُكتب العربية بالفصحى المعاصرة."] },
-    { "id": "community",
-      "field": "community", "required": true,
-      "source": "social-media-manager/playbooks/community-management.md",
-      "en": ["Who answers comments and direct messages, and during",
-            "which hours?"],
-      "ar": ["من يردّ على التعليقات والرسائل المباشرة، وفي أي ساعات؟"] },
-    { "id": "deliverables",
-      "records": "deliverables", "required": true, "askLast": true,
-      "source": ["social-media-manager/playbooks/",
-        "content-package-handoff.md"],
-      "en": ["Here is the exact list of what we will deliver. Please",
-            "read it, then press Approve or say yes."],
-      "ar": ["هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم",
-            "الضغط على «موافقة» أو كتابة: نعم."] }
-    ] },
-  { "id": "technical-launch",
-    "title": { "en": "Technical and launch",
-      "ar": "الجوانب التقنية والإطلاق" },
-    "questions": [
-    { "id": "access",
-      "field": "access", "required": true,
-      "source": "client-onboarding/playbooks/collect-access-assets.md",
-      "en": ["Who holds the admin login of each account, and can they",
-            "add us as a partner?"],
-      "ar": ["من يحتفظ بصلاحية الإدارة لكل حساب، وهل يمكنه إضافتنا",
-            "شريكًا؟"] },
-    { "id": "approvals",
-      "field": "approvals", "required": true,
-      "source": "social-media-manager/playbooks/signoff-workflow.md",
-      "en": ["Who approves posts before they go live, and how fast can",
-            "they answer?"],
-      "ar": ["من يعتمد المنشورات قبل نشرها، وما سرعة ردّه؟"] },
-    { "id": "launch",
-      "field": "launch", "required": true,
-      "source": "social-media-manager/playbooks/monthly-calendar.md",
-      "en": ["By what date should the first posts go live?"],
-      "ar": ["في أي تاريخ يجب أن تُنشر أولى المنشورات؟"] }
-    ] },
-  { "id": "local-details",
-    "title": { "en": "Local details",
-      "ar": "التفاصيل المحلية" },
-    "questions": [
-    { "id": "licence",
-      "field": "licence", "required": false,
-      "requiredFor": ["health", "property", "finance", "law",
-        "education", "construction", "hotels-hospitality",
-        "travel-tourism", "food-drink", "beauty-salons",
-        "fitness-wellness"],
-      "source": "social-media-manager/frameworks/brand-safety.md",
-      "en": ["Does your sector need a licence, permit or approval",
-            "number shown on your posts (for example a trade licence",
-            "or a sector permit)? We only show what you give us and",
-            "never claim compliance."],
-      "ar": ["هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على",
-            "منشوراتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط",
-            "ما تزوّدنا به ولا ندّعي الامتثال."] }
-    ] }
+  {
+   "id": "business-goal",
+   "title": {
+    "en": "Business and goal"
+   },
+   "questions": [
+    {
+     "id": "contact",
+     "field": "contact",
+     "required": true,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": [
+      "What is your name, and what is the best number or email",
+      "to reach you on?"
+     ]
+    },
+    {
+     "id": "offer",
+     "field": "offer",
+     "required": true,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": [
+      "In one plain sentence, what do you sell and who is your",
+      "ideal buyer?"
+     ]
+    },
+    {
+     "id": "goal",
+     "field": "goal",
+     "required": true,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": [
+      "What should your social media do for the business first:",
+      "enquiries, bookings, sales, awareness or trust?"
+     ]
+    },
+    {
+     "id": "audience",
+     "field": "audience",
+     "required": true,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": [
+      "Who do you want to reach, in which emirates, and on",
+      "which platforms do they spend time?"
+     ]
+    },
+    {
+     "id": "whyUs",
+     "field": "whyUs",
+     "required": true,
+     "source": [
+      "social-media-manager/playbooks/",
+      "competitor-and-benchmark-watch.md"
+     ],
+     "en": [
+      "Why do your best customers choose you over your top two",
+      "competitors? Name them if you can."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taste-references",
+   "title": {
+    "en": "Taste and references"
+   },
+   "questions": [
+    {
+     "id": "references",
+     "records": "benchmarks",
+     "required": true,
+     "source": [
+      "social-media-manager/playbooks/",
+      "competitor-and-benchmark-watch.md"
+     ],
+     "en": [
+      "Share two or three social accounts you love, even",
+      "outside your industry, and tell me in a few words what",
+      "you like about each.",
+      "No sites in mind? Say: show me three directions."
+     ]
+    },
+    {
+     "id": "feel",
+     "field": "feel",
+     "required": true,
+     "source": "social-media-manager/frameworks/brand-safety.md",
+     "choices": [
+      {
+       "en": "polished and premium"
+      },
+      {
+       "en": "playful, fast and trend-aware"
+      },
+      {
+       "en": "warm, helpful and community-minded"
+      }
+     ],
+     "en": [
+      "If your feed were a person, how would it come across?"
+     ]
+    },
+    {
+     "id": "assets",
+     "records": "assets",
+     "required": true,
+     "source": [
+      "social-media-manager/playbooks/",
+      "content-system-and-batching.md"
+     ],
+     "en": [
+      "Do you already have a logo, brand colours, photos or",
+      "videos and written captions we can use, or are we",
+      "creating them from scratch?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scope",
+   "title": {
+    "en": "Scope"
+   },
+   "questions": [
+    {
+     "id": "channels",
+     "field": "channels",
+     "required": true,
+     "source": "social-media-manager/playbooks/platform-strategy.md",
+     "en": [
+      "Which platforms do you use or want (Instagram, TikTok,",
+      "LinkedIn, Facebook, YouTube, Snapchat), and what are",
+      "your handles?"
+     ]
+    },
+    {
+     "id": "cadence",
+     "field": "cadence",
+     "required": true,
+     "source": "social-media-manager/playbooks/monthly-calendar.md",
+     "en": [
+      "How many posts a week do you want, and in which formats:",
+      "photos, carousels, reels, stories, live?"
+     ]
+    },
+    {
+     "id": "language",
+     "field": "language",
+     "required": true,
+     "source": "social-media-manager/frameworks/bilingual-posting.md",
+     "en": [
+      "Which language should the work be in: English, Arabic or",
+      "both? Arabic is written in Modern Standard Arabic."
+     ]
+    },
+    {
+     "id": "community",
+     "field": "community",
+     "required": true,
+     "source": "social-media-manager/playbooks/community-management.md",
+     "en": [
+      "Who answers comments and direct messages, and during",
+      "which hours?"
+     ]
+    },
+    {
+     "id": "deliverables",
+     "records": "deliverables",
+     "required": true,
+     "askLast": true,
+     "source": [
+      "social-media-manager/playbooks/",
+      "content-package-handoff.md"
+     ],
+     "en": [
+      "Here is the exact list of what we will deliver. Please",
+      "read it, then press Approve or say yes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technical-launch",
+   "title": {
+    "en": "Technical and launch"
+   },
+   "questions": [
+    {
+     "id": "access",
+     "field": "access",
+     "required": true,
+     "source": "client-onboarding/playbooks/collect-access-assets.md",
+     "en": [
+      "Who holds the admin login of each account, and can they",
+      "add us as a partner?"
+     ]
+    },
+    {
+     "id": "approvals",
+     "field": "approvals",
+     "required": true,
+     "source": "social-media-manager/playbooks/signoff-workflow.md",
+     "en": [
+      "Who approves posts before they go live, and how fast can",
+      "they answer?"
+     ]
+    },
+    {
+     "id": "launch",
+     "field": "launch",
+     "required": true,
+     "source": "social-media-manager/playbooks/monthly-calendar.md",
+     "en": [
+      "By what date should the first posts go live?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "local-details",
+   "title": {
+    "en": "Local details"
+   },
+   "questions": [
+    {
+     "id": "licence",
+     "field": "licence",
+     "required": false,
+     "requiredFor": [
+      "health",
+      "property",
+      "finance",
+      "law",
+      "education",
+      "construction",
+      "hotels-hospitality",
+      "travel-tourism",
+      "food-drink",
+      "beauty-salons",
+      "fitness-wellness"
+     ],
+     "source": "social-media-manager/frameworks/brand-safety.md",
+     "en": [
+      "Does your sector need a licence, permit or approval",
+      "number shown on your posts (for example a trade licence",
+      "or a sector permit)? We only show what you give us and",
+      "never claim compliance."
+     ]
+    }
+   ]
+  }
  ],
  "guardrails": {
   "directions": [
-   { "id": "polished-premium-feed",
-     "en": ["Polished premium feed: a calm grid, strong",
-            "photography, few words."],
-     "ar": ["حساب أنيق وراقٍ: شبكة هادئة وتصوير قوي وكلمات",
-            "قليلة."] },
-   { "id": "playful-short-video",
-     "en": ["Playful short-video first: reels, trends and fast",
-            "cuts."],
-     "ar": ["فيديو قصير مرح أولًا: ريلز واتجاهات ومقاطع سريعة."] },
-   { "id": "warm-community",
-     "en": ["Warm community: people, behind the scenes and",
-            "replies."],
-     "ar": ["مجتمع دافئ: وجوه الناس وكواليس العمل والردود."] }
+   {
+    "id": "polished-premium-feed",
+    "en": [
+     "Polished premium feed: a calm grid, strong",
+     "photography, few words."
+    ]
+   },
+   {
+    "id": "playful-short-video",
+    "en": [
+     "Playful short-video first: reels, trends and fast",
+     "cuts."
+    ]
+   },
+   {
+    "id": "warm-community",
+    "en": [
+     "Warm community: people, behind the scenes and",
+     "replies."
+    ]
+   }
   ],
-  "assetKinds": ["copy", "photos", "logo"],
-  "confirmWords": ["Confirmed", "تم التأكيد"]
+  "assetKinds": [
+   "copy",
+   "photos",
+   "logo"
+  ],
+  "confirmWords": [
+   "Confirmed"
+  ]
  }
 }

@@ -168,6 +168,12 @@
  ],
  "notGeneration": [
   {
+   "why": "local open-source checkers; no model call, no work made",
+   "files": [
+    "tools/lib/arabic-tools-tier.mjs"
+   ]
+  },
+  {
    "why": "an exam or live-proof run: it tests the pool, makes no work",
    "files": [
     "tools/lib/live-run-exec.mjs",
@@ -382,6 +388,7 @@
     "tools/web-assemble-live.mjs",
     "tools/web-adapters-live.mjs",
     "tools/web-reach-stage-live.mjs",
+    "tools/web-capc-wire-live.mjs",
     "tools/fixtures/w-reach-pool-live.mjs",
     "tools/live/web-media/live.mjs"
    ]

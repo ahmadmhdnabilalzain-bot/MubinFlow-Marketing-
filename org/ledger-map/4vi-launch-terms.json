@@ -13,9 +13,12 @@
   {
     "id": "4vj",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "why": "accounts set up by the lead; no code can test it (debt)"
+    "grade": "enforced",
+    "evidence": [
+      "tools/licence-file.test.mjs: 4vj: no trade licence document is tracked",
+      "tools/licence-file.test.mjs: planted 4vj: a licence scan or PDF is",
+      "apps/web/tests/invoice-issuer.test.ts: the invoice issuer"
+    ]
   },
   {
     "id": "4vk",
@@ -101,11 +104,12 @@
   {
     "id": "4vt",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/ledger-map.test.mjs"
-    ],
-    "why": "the invoice brief carries the HELD line until the pool is done"
+      "tools/invoice-hold.test.mjs: 4vt: the real repository honours the",
+      "tools/invoice-hold.test.mjs: planted 4vt: an invoice order under a HELD",
+      "tools/invoice-hold.test.mjs: planted 4vt: an acceptance record under a"
+    ]
   },
   {
     "id": "4vu",
@@ -146,10 +150,11 @@
   {
     "id": "4vy",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/ledger-map.test.mjs"
-    ],
-    "why": "capability maps per technique, then builds, then judging"
+      "tools/rival-gaps.test.mjs: planted: closed without proof, or with a",
+      "tools/rival-gaps.test.mjs: planted: both or neither of aspect and",
+      "tools/rival-gaps.test.mjs: the gate refuses a service with an open row"
+    ]
   }
 ]

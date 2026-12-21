@@ -1,0 +1,324 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:intake-search-keywords",
+ "textHash": [
+  "392d9b67028d7ceed65a77ad8e79d9b3f6f4bf9f941743c77bde",
+  "43c48e76d075"
+ ],
+ "lines": [
+  {
+   "id": "client.intake-search-keywords.name",
+   "ar": "الكلمات المفتاحية للبحث",
+   "en": "Search keywords"
+  },
+  {
+   "id": "client.intake-search-keywords.stage.business-goal",
+   "ar": "النشاط والهدف",
+   "en": "Business and goal"
+  },
+  {
+   "id": "client.intake-search-keywords.q.contact",
+   "ar": "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟",
+   "en": [
+    "What is your name, and what is the best number or ",
+    "email to reach you on?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.offer",
+   "ar": [
+    "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري ",
+    "المثالي لديك؟"
+   ],
+   "en": [
+    "In one plain sentence, what do you sell and who is ",
+    "your ideal buyer?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.goal",
+   "ar": [
+    "ماذا يجب أن يفعل من يبحث عنك بعد ذلك: الاتصال، ",
+    "الحجز، الشراء أم القراءة، وما أهم عمليات البحث لديك؟"
+   ],
+   "en": [
+    "What should people searching for you do next: call, ",
+    "book, buy or read, and which searches matter most?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.whyUs",
+   "ar": [
+    "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+    "اذكرهما إن أمكن."
+   ],
+   "en": [
+    "Why do your best customers choose you over your top ",
+    "two competitors? Name them if you can."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.stage.taste-references",
+   "ar": "الذوق والمراجع",
+   "en": "Taste and references"
+  },
+  {
+   "id": "client.intake-search-keywords.q.references",
+   "ar": [
+    "اذكر موقعين أو ثلاثة تظهر جيدًا في البحث في مجالك ",
+    "أو تعجبك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ",
+    "ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."
+   ],
+   "en": [
+    "Name two or three sites that show up well in search ",
+    "for your field, or that you admire, and tell me ",
+    "what you like about each. No sites in mind? Say: ",
+    "show me three directions."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.feel",
+   "ar": "أي نوع من عمليات البحث نبدأ به أولًا؟",
+   "en": "Which kind of search should we go after first?"
+  },
+  {
+   "id": "client.intake-search-keywords.q.feel.c0",
+   "ar": "مشترون مستعدون للشراء",
+   "en": "buyers ready to act"
+  },
+  {
+   "id": "client.intake-search-keywords.q.feel.c1",
+   "ar": "أسئلة يطرحها الناس أثناء المقارنة",
+   "en": "questions people ask while they compare"
+  },
+  {
+   "id": "client.intake-search-keywords.q.feel.c2",
+   "ar": "عمليات البحث القريبة والمحلية",
+   "en": "near-me and local searches"
+  },
+  {
+   "id": "client.intake-search-keywords.q.assets",
+   "ar": [
+    "هل لديك قائمة بالكلمات المفتاحية وصفحات خدمات وشعار ",
+    "للاستخدام، أم سنبدأ من الصفر؟"
+   ],
+   "en": [
+    "Do you already have a keyword list, service pages ",
+    "and a logo to use, or are we starting from scratch?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.stage.scope",
+   "ar": "النطاق",
+   "en": "Scope"
+  },
+  {
+   "id": "client.intake-search-keywords.q.services",
+   "ar": [
+    "اذكر منتجاتك أو خدماتك الرئيسية، وأي مصطلحات أو ",
+    "علامات تجارية يجب ألا نستهدفها أبدًا."
+   ],
+   "en": [
+    "List your main products or services, and any terms ",
+    "or brands we must never target."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.areas",
+   "ar": [
+    "ما الإمارات أو المناطق المهمة، وهل تخدم مكانًا ",
+    "واحدًا أم عدة أماكن؟"
+   ],
+   "en": [
+    "Which emirates or areas matter, and do you serve ",
+    "one place or several?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.language",
+   "ar": [
+    "بأي لغة يكون العمل: الإنجليزية أم العربية أم ",
+    "كلتاهما؟ تُكتب العربية بالفصحى المعاصرة."
+   ],
+   "en": [
+    "Which language should the work be in: English, ",
+    "Arabic or both? Arabic is written in Modern ",
+    "Standard Arabic."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.deliverables",
+   "ar": [
+    "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ",
+    "ثم الضغط على «موافقة» أو كتابة: نعم."
+   ],
+   "en": [
+    "Here is the exact list of what we will deliver. ",
+    "Please read it, then press Approve or say yes."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.stage.technical-launch",
+   "ar": "الجوانب التقنية والإطلاق",
+   "en": "Technical and launch"
+  },
+  {
+   "id": "client.intake-search-keywords.q.site",
+   "ar": [
+    "ما عنوان موقعك، وهل لديك أداة Search Console ",
+    "والتحليلات مفعّلة؟"
+   ],
+   "en": [
+    "What is your website address, and do you have ",
+    "Search Console and analytics set up?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.tools",
+   "ar": [
+    "ما الأدوات أو التقارير التي تستخدمها حاليًا للكلمات ",
+    "المفتاحية؟"
+   ],
+   "en": [
+    "Which tools or reports do you already use for ",
+    "keywords?"
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.q.launch",
+   "ar": "في أي تاريخ تحتاج إلى خريطة الكلمات المفتاحية؟",
+   "en": "By what date do you need the keyword map?"
+  },
+  {
+   "id": "client.intake-search-keywords.stage.local-details",
+   "ar": "التفاصيل المحلية",
+   "en": "Local details"
+  },
+  {
+   "id": "client.intake-search-keywords.q.spellings",
+   "ar": [
+    "هل يكتب مشتروك اسمك أو خدماتك بأكثر من صيغة ",
+    "بالعربية أو الإنجليزية؟ اذكر ما تعرفه منها."
+   ],
+   "en": [
+    "Do your buyers spell your name or services in ",
+    "several ways in Arabic or English? List the ones ",
+    "you know."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.dir.buyer-intent-first",
+   "ar": "نية الشراء أولًا: عمليات بحث تنتهي بمكالمة أو بيع.",
+   "en": [
+    "Buyer-intent first: searches that end in a call or ",
+    "a sale."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-search-keywords.dir.questions-and-topi",
+    "cs"
+   ],
+   "ar": [
+    "الأسئلة والموضوعات: ما يسأل عنه الناس قبل أن ",
+    "يختاروا."
+   ],
+   "en": [
+    "Questions and topics: what people ask before they ",
+    "choose."
+   ]
+  },
+  {
+   "id": "client.intake-search-keywords.dir.near-me-local",
+   "ar": "القريب والمحلي: أسماء المناطق وساعات العمل والخرائط.",
+   "en": "Near-me and local: area names, opening hours, maps."
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 2
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 5
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.intake-search-keywords.q.contact",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-search-keywords.q.feel.c1",
+   "excerpt": "أثناء",
+   "message": [
+    "collo_0086_fi_athnaa: ويفضل أن يقال: \"في أثناء\" ",
+    "\"خلال\" لأن \"أثناء\" ليست ظرفًا ولا مضافة إلى ما تكسب ",
+    "منه الظرفية، ولهذا يجب أن تقترن بحرف الجر، أما خلال ",
+    "فهي ظرفية. جاء في القرآن ﴿فجاسوا خلال الديار﴾[17:5]."
+   ],
+   "fix": "في أثناء",
+   "clearedBecause": "correct, current Arabic; a style choice"
+  },
+  {
+   "tool": "camel",
+   "line": "client.intake-search-keywords.name",
+   "excerpt": "المفتاحية",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct MSA word; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.intake-search-keywords.q.feel.c2",
+   "excerpt": "البحث القريبة",
+   "message": "agreement: gender does not agree",
+   "clearedBecause": "misfire: the phrase agrees"
+  },
+  {
+   "tool": "camel",
+   "line": "client.intake-search-keywords.q.assets",
+   "excerpt": "المفتاحية",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct MSA word; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.intake-search-keywords.q.tools",
+   "excerpt": "المفتاحية",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct MSA word; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.intake-search-keywords.q.launch",
+   "excerpt": "المفتاحية",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct MSA word; not in the CAMeL lexicon"
+  }
+ ]
+}

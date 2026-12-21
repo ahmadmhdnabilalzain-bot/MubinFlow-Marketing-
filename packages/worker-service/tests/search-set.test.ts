@@ -41,13 +41,22 @@ describe("the change set", () => {
     expect(files["change-set.en.md"]).toContain(
       "Visibility in smart answer engines");
     expect(files["guide.en.md"]).toContain("we do not host");
+    // the pack's own note reads in both languages, not English alone
+    expect(files["README.md"]).toMatch(/Everything in this pack/);
+    expect(files["README.md"]).toMatch(/[\u0600-\u06FF]/);
+    for (const f of ["change-set.ar.md", "guide.ar.md"]) {
+      expect(files[f]).toMatch(/[\u0600-\u06FF]/);
+      expect(files[f]).not.toContain("Technical health");
+    }
   });
-  it("shows English where the Arabic group has no passing record "
+  it("shows the Arabic line once the group has a passing gate record "
     + "(LEDGER 4me)", () => {
     const s = changeSetOf("https://client.example/", "2026-12-20",
       [f("title-missing", "high")]);
-    expect(s.arabicShown).toBe(false);
-    expect(s.items[0]!.title.ar).toBe(s.items[0]!.title.en);
+    expect(s.arabicShown).toBe(true);
+    expect(s.items[0]!.title.ar).toBe("صفحات بلا عنوان");
+    expect(s.items[0]!.title.ar).not.toBe(s.items[0]!.title.en);
+    expect(s.items[0]!.fix.ar).toMatch(/^[\u0600-\u06FF]/);
   });
   it("maps the AI reading's levels to impact", () => {
     expect([levelOfGeo("fix"), levelOfGeo("check"), levelOfGeo("note")])
@@ -114,12 +123,14 @@ describe("pages to write (SEO-L2)", () => {
   it("is written in the pack, English and Arabic", () => {
     const files = packFiles(changeSetOf(site, "2026-12-20",
       [f("title-missing", "high")], brief));
-    for (const lang of ["en", "ar"]) {
+    const words = { en: ["Pages to write", "Food and drink in Dubai",
+      "A questions and answers page"], ar: ["صفحات للكتابة",
+      "الأغذية والمشروبات في دبي", "صفحة أسئلة وأجوبة"] };
+    for (const lang of ["en", "ar"] as const) {
       const md = files[`change-set.${lang}.md`]!;
-      expect(md).toContain("Pages to write");
-      expect(md).toContain("Food and drink in Dubai");
-      expect(md).toContain("A questions and answers page");
+      for (const w of words[lang]) expect(md).toContain(w);
     }
+    expect(files["change-set.ar.md"]).not.toContain("Pages to write");
     expect(files["guide.en.md"]).toContain("Food and drink in Sharjah");
   });
   it("is refused when a page has no Arabic words in the store", () => {

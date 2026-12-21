@@ -1,0 +1,432 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:intake-search-optimisation",
+ "textHash": [
+  "42e256e9784831413b9050e77eb4e437ff9ff6638da7781f28f5",
+  "1ce7a7cddee1"
+ ],
+ "lines": [
+  {
+   "id": "client.intake-search-optimisation.name",
+   "ar": "SEO وGEO وAEO وAIO وSXO",
+   "en": "SEO, GEO, AEO, AIO and SXO"
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.stage.business-goa",
+    "l"
+   ],
+   "ar": "النشاط والهدف",
+   "en": "Business and goal"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.contact",
+   "ar": "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟",
+   "en": [
+    "What is your name, and what is the best number or ",
+    "email to reach you on?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.offer",
+   "ar": [
+    "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري ",
+    "المثالي لديك؟"
+   ],
+   "en": [
+    "In one plain sentence, what do you sell and who is ",
+    "your ideal buyer?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.goal",
+   "ar": [
+    "ما الذي تريد أن يحققه تحسين الظهور في البحث وفي ",
+    "الإجابات الذكية: مكالمات، حجوزات، مبيعات أم ثقة، ",
+    "وما عددها شهريًا اليوم؟"
+   ],
+   "en": [
+    "What should better search and smart-answer ",
+    "visibility bring you: calls, bookings, sales or ",
+    "trust, and how many per month today?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.whyUs",
+   "ar": [
+    "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+    "اذكرهما إن أمكن."
+   ],
+   "en": [
+    "Why do your best customers choose you over your top ",
+    "two competitors? Name them if you can."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.stage.taste-refere",
+    "nces"
+   ],
+   "ar": "الذوق والمراجع",
+   "en": "Taste and references"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.references",
+   "ar": [
+    "اذكر موقعين أو ثلاثة تحتل مراتب جيدة أو يُستشهد بها ",
+    "في مجالك أو تعجبك، وأخبرنا بكلمات قليلة ما يعجبك في ",
+    "كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة ",
+    "اتجاهات."
+   ],
+   "en": [
+    "Name two or three sites that rank or get cited well ",
+    "in your field, or that you admire, and tell me what ",
+    "you like about each. No sites in mind? Say: show me ",
+    "three directions."
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.feel",
+   "ar": "أي مسار نعتمد عليه أولًا؟",
+   "en": "Which route should we lean on first?"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.feel.c0",
+   "ar": "الظهور المحلي: الخرائط والتقييمات وصفحات المناطق",
+   "en": "local visibility: maps, reviews and area pages"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.feel.c1",
+   "ar": "أدلة موثوقة وإجابات مباشرة",
+   "en": "authority guides and direct answers"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.feel.c2",
+   "ar": "صفحات خدمات ومنتجات تحقق التحويل",
+   "en": "service and product pages that convert"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.assets",
+   "ar": [
+    "هل لديك نصوص صفحات ودراسات حالة وتقييمات وصور وشعار ",
+    "يمكننا استخدامها، أم يجب كتابتها أو إنشاؤها؟"
+   ],
+   "en": [
+    "Do you already have page copy, case studies, ",
+    "reviews, photos and a logo we can use, or must they ",
+    "be written or made?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.stage.scope",
+   "ar": "النطاق",
+   "en": "Scope"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.site",
+   "ar": [
+    "ما عنوان موقعك الإلكتروني؟ اكتب لا يوجد إن لم يكن ",
+    "لديك موقع بعد."
+   ],
+   "en": [
+    "What is your website address? Say none if you have ",
+    "no site yet."
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.priorities",
+   "ar": [
+    "ما الخدمات أو المنتجات أو الصفحات الأهم للظهور، وما ",
+    "التي يمكن تأجيلها؟"
+   ],
+   "en": [
+    "Which services, products or pages matter most to ",
+    "rank, and which can wait?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.locations",
+   "ar": [
+    "ما عدد فروعك أو المناطق التي تخدمها، وهل لكل منها ",
+    "ملف نشاط تجاري على Google؟"
+   ],
+   "en": [
+    "How many branches or areas do you serve, and do you ",
+    "have a Google Business Profile for each?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.language",
+   "ar": [
+    "بأي لغة يكون العمل: الإنجليزية أم العربية أم ",
+    "كلتاهما؟ تُكتب العربية بالفصحى المعاصرة."
+   ],
+   "en": [
+    "Which language should the work be in: English, ",
+    "Arabic or both? Arabic is written in Modern ",
+    "Standard Arabic."
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.deliverables",
+   "ar": [
+    "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ",
+    "ثم الضغط على «موافقة» أو كتابة: نعم."
+   ],
+   "en": [
+    "Here is the exact list of what we will deliver. ",
+    "Please read it, then press Approve or say yes."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.stage.technical-la",
+    "unch"
+   ],
+   "ar": "الجوانب التقنية والإطلاق",
+   "en": "Technical and launch"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.access",
+   "ar": [
+    "من يستطيع منحنا صلاحية Search Console والتحليلات ",
+    "ومحرر الموقع؟"
+   ],
+   "en": [
+    "Who can give us Search Console, analytics and ",
+    "website editor access?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.developer",
+   "ar": [
+    "من يعدّل موقعك (وكالة أم مطوّر أم أنت)، وهل هناك ",
+    "تصميم جديد أو نقل مخطط له؟"
+   ],
+   "en": [
+    "Who changes your website (an agency, a developer or ",
+    "you), and are any redesigns or moves planned?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.launch",
+   "ar": "في أي تاريخ يجب أن يبدأ العمل؟",
+   "en": "By what date should the work begin?"
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.stage.local-detail",
+    "s"
+   ],
+   "ar": "التفاصيل المحلية",
+   "en": "Local details"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.licence",
+   "ar": [
+    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
+    "على صفحاتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
+    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
+   ],
+   "en": [
+    "Does your sector need a licence, permit or approval ",
+    "number shown on your pages (for example a trade ",
+    "licence or a sector permit)? We only show what you ",
+    "give us and never claim compliance."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.dir.local-visibili",
+    "ty-first"
+   ],
+   "ar": [
+    "الظهور المحلي أولًا: الخرائط والتقييمات وصفحات ",
+    "المناطق."
+   ],
+   "en": [
+    "Local visibility first: maps, reviews and area ",
+    "pages."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.dir.authority-and-",
+    "answers"
+   ],
+   "ar": [
+    "الموثوقية والإجابات: أدلة تستشهد بها محركات البحث ",
+    "والمساعدات الذكية."
+   ],
+   "en": [
+    "Authority and answers: guides that search and smart ",
+    "assistants cite."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.dir.service-pages-",
+    "first"
+   ],
+   "ar": [
+    "صفحات الخدمات أولًا: نحسّن الصفحات التي تجلب ",
+    "الاستفسارات."
+   ],
+   "en": [
+    "Service pages first: fix the pages that earn the ",
+    "enquiry."
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 1
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 9
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 3
+  }
+ ],
+ "findings": [
+  {
+   "tool": "hunspell",
+   "line": [
+    "client.intake-search-optimisation.dir.local-visibili",
+    "ty-first"
+   ],
+   "excerpt": "الموثوقية",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "ألموثوقيه",
+   "clearedBecause": "correct word; not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-search-optimisation.name",
+   "excerpt": "وGEO",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "clearedBecause": "correct word or Latin acronym; not in dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-search-optimisation.name",
+   "excerpt": "وAEO",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "clearedBecause": "correct word or Latin acronym; not in dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-search-optimisation.name",
+   "excerpt": "وAIO",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "clearedBecause": "correct word or Latin acronym; not in dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-search-optimisation.name",
+   "excerpt": "وSXO",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "clearedBecause": "correct word or Latin acronym; not in dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-search-optimisation.q.contact",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-search-optimisation.q.goal",
+   "excerpt": "حجوزات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "كجوزات",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-search-optimisation.q.feel.c1",
+   "excerpt": "مباشرة",
+   "message": [
+    "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+    "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+    "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+    "تهاونًا بها"
+   ],
+   "fix": "قاصدًا",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-search-optimisation.q.licence",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": [
+    "client.intake-search-optimisation.dir.authority-and-",
+    "answers"
+   ],
+   "excerpt": "الموثوقية",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "ألموثوقيه",
+   "clearedBecause": "correct word or Latin acronym; not in dictionary"
+  },
+  {
+   "tool": "camel",
+   "line": "client.intake-search-optimisation.q.goal",
+   "excerpt": "حجوزات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": [
+    "client.intake-search-optimisation.dir.authority-and-",
+    "answers"
+   ],
+   "excerpt": "الموثوقية",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct MSA word; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": [
+    "client.intake-search-optimisation.dir.service-pages-",
+    "first"
+   ],
+   "excerpt": "الخدمات أولًا",
+   "message": [
+    "agreement: plural noun with a masculine singular ",
+    "adjective"
+   ],
+   "clearedBecause": "misfire: أولًا is an adverb; the phrase agrees"
+  }
+ ]
+}

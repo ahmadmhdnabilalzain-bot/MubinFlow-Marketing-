@@ -1,0 +1,151 @@
+{
+ "en": {
+  "name": "Search keywords",
+  "stage.business-goal": "Business and goal",
+  "q.contact": [
+   "What is your name, and what is the best number or email to ",
+   "reach you on?"
+  ],
+  "q.offer": [
+   "In one plain sentence, what do you sell and who is your ",
+   "ideal buyer?"
+  ],
+  "q.goal": [
+   "What should people searching for you do next: call, book, ",
+   "buy or read, and which searches matter most?"
+  ],
+  "q.whyUs": [
+   "Why do your best customers choose you over your top two ",
+   "competitors? Name them if you can."
+  ],
+  "stage.taste-references": "Taste and references",
+  "q.references": [
+   "Name two or three sites that show up well in search for ",
+   "your field, or that you admire, and tell me what you like ",
+   "about each. No sites in mind? Say: show me three ",
+   "directions."
+  ],
+  "q.feel": "Which kind of search should we go after first?",
+  "q.feel.c0": "buyers ready to act",
+  "q.feel.c1": "questions people ask while they compare",
+  "q.feel.c2": "near-me and local searches",
+  "q.assets": [
+   "Do you already have a keyword list, service pages and a ",
+   "logo to use, or are we starting from scratch?"
+  ],
+  "stage.scope": "Scope",
+  "q.services": [
+   "List your main products or services, and any terms or ",
+   "brands we must never target."
+  ],
+  "q.areas": [
+   "Which emirates or areas matter, and do you serve one place ",
+   "or several?"
+  ],
+  "q.language": [
+   "Which language should the work be in: English, Arabic or ",
+   "both? Arabic is written in Modern Standard Arabic."
+  ],
+  "q.deliverables": [
+   "Here is the exact list of what we will deliver. Please ",
+   "read it, then press Approve or say yes."
+  ],
+  "stage.technical-launch": "Technical and launch",
+  "q.site": [
+   "What is your website address, and do you have Search ",
+   "Console and analytics set up?"
+  ],
+  "q.tools": [
+   "Which tools or reports do you already use for keywords?"
+  ],
+  "q.launch": "By what date do you need the keyword map?",
+  "stage.local-details": "Local details",
+  "q.spellings": [
+   "Do your buyers spell your name or services in several ways ",
+   "in Arabic or English? List the ones you know."
+  ],
+  "dir.buyer-intent-first": [
+   "Buyer-intent first: searches that end in a call or a sale."
+  ],
+  "dir.questions-and-topics": [
+   "Questions and topics: what people ask before they choose."
+  ],
+  "dir.near-me-local": [
+   "Near-me and local: area names, opening hours, maps."
+  ]
+ },
+ "ar": {
+  "name": "الكلمات المفتاحية للبحث",
+  "stage.business-goal": "النشاط والهدف",
+  "q.contact": [
+   "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"
+  ],
+  "q.offer": [
+   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
+   "لديك؟"
+  ],
+  "q.goal": [
+   "ماذا يجب أن يفعل من يبحث عنك بعد ذلك: الاتصال، الحجز، ",
+   "الشراء أم القراءة، وما أهم عمليات البحث لديك؟"
+  ],
+  "q.whyUs": [
+   "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+   "اذكرهما إن أمكن."
+  ],
+  "stage.taste-references": "الذوق والمراجع",
+  "q.references": [
+   "اذكر موقعين أو ثلاثة تظهر جيدًا في البحث في مجالك أو ",
+   "تعجبك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء ",
+   "في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."
+  ],
+  "q.feel": "أي نوع من عمليات البحث نبدأ به أولًا؟",
+  "q.feel.c0": "مشترون مستعدون للشراء",
+  "q.feel.c1": "أسئلة يطرحها الناس أثناء المقارنة",
+  "q.feel.c2": "عمليات البحث القريبة والمحلية",
+  "q.assets": [
+   "هل لديك قائمة بالكلمات المفتاحية وصفحات خدمات وشعار ",
+   "للاستخدام، أم سنبدأ من الصفر؟"
+  ],
+  "stage.scope": "النطاق",
+  "q.services": [
+   "اذكر منتجاتك أو خدماتك الرئيسية، وأي مصطلحات أو علامات ",
+   "تجارية يجب ألا نستهدفها أبدًا."
+  ],
+  "q.areas": [
+   "ما الإمارات أو المناطق المهمة، وهل تخدم مكانًا واحدًا أم ",
+   "عدة أماكن؟"
+  ],
+  "q.language": [
+   "بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ ",
+   "تُكتب العربية بالفصحى المعاصرة."
+  ],
+  "q.deliverables": [
+   "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط ",
+   "على «موافقة» أو كتابة: نعم."
+  ],
+  "stage.technical-launch": "الجوانب التقنية والإطلاق",
+  "q.site": [
+   "ما عنوان موقعك، وهل لديك أداة Search Console والتحليلات ",
+   "مفعّلة؟"
+  ],
+  "q.tools": [
+   "ما الأدوات أو التقارير التي تستخدمها حاليًا للكلمات ",
+   "المفتاحية؟"
+  ],
+  "q.launch": "في أي تاريخ تحتاج إلى خريطة الكلمات المفتاحية؟",
+  "stage.local-details": "التفاصيل المحلية",
+  "q.spellings": [
+   "هل يكتب مشتروك اسمك أو خدماتك بأكثر من صيغة بالعربية أو ",
+   "الإنجليزية؟ اذكر ما تعرفه منها."
+  ],
+  "dir.buyer-intent-first": [
+   "نية الشراء أولًا: عمليات بحث تنتهي بمكالمة أو بيع."
+  ],
+  "dir.questions-and-topics": [
+   "الأسئلة والموضوعات: ما يسأل عنه الناس قبل أن يختاروا."
+  ],
+  "dir.near-me-local": [
+   "القريب والمحلي: أسماء المناطق وساعات العمل والخرائط."
+  ]
+ }
+}

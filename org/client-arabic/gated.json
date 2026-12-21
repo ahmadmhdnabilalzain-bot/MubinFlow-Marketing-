@@ -16,7 +16,10 @@
     "ads-report",
     "ads-run",
     "client-questions",
+    "consent",
     "delay",
+    "editor-words",
+    "element-words",
     "finish-controls",
     "guide-ae",
     "guide-check",
@@ -50,6 +53,7 @@
     "support-answer",
     "support-decide",
     "support-entry",
+    "ui-words",
     "watermark",
     "zip"
   ]
