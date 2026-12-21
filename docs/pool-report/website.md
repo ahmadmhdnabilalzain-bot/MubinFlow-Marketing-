@@ -5,11 +5,16 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-165 commits touched the pool's map, scope, cards or door in the last day:
+168 commits touched the pool's map, scope, cards or door in the last day:
+- Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
+- W-AD-SCRIPTS: explainer and launch shapes, required check when a shape is
+  named
 - LEDGER 4wy logo scope; brief W-LOGO-SCOPE
 - Effects craft: ingests, index, dry run and retrieval file
 - Merge review-film r3, fix-suite-3, concat, motion craft; 4ww, 4wx
 - Review bar: reflow
+- W-AD-SCRIPTS: ad and video script craft, hook bank, script check, analyst
+  reading
 - Regenerate after chain-e web segment, video-acting follow-up and capacity r2
 - Fix review bar line length; retrieval prefix
 - Motion craft: short step text for the craft key; regenerate reel segment and
@@ -17,23 +22,20 @@ token is counted as four characters unless a line says it was measured.
 - Move more props to enums.md for the new blocks; list the first-day and split
   inputs
 - Review bar: wording for floating products and hand-over checks
-- Concat survey: freeze, join, clean and key edit steps
-- Add the CGI and effects craft pack, craft lines on effect shots, dry run
-- Motion craft: name a clean zone by position; retrieval check; fresh proof
 
-Ingest journal: 357 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 368 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4897 sources, 27458 KB.
+4900 sources, 27479 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 261 KB |
-| craft | 1716 | 10936 KB |
+| craft | 1717 | 10946 KB |
 | taste | 93 | 292 KB |
-| studies | 2758 | 14321 KB |
-| review-bar | 239 | 1249 KB |
+| studies | 2759 | 14329 KB |
+| review-bar | 240 | 1252 KB |
 | order-steps | 61 | 399 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -45,7 +47,7 @@ Ingest journal: 357 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10534 KB) are common to every service and copied into this one;
+1779 sources (10555 KB) are common to every service and copied into this one;
 2368 (12371 KB) are shared with some services; 753 (4553 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
@@ -66,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 451 KB | 115361 |
-| review | 273 KB | 69831 |
+| make | 451 KB | 115394 |
+| review | 273 KB | 69863 |
 | plan | 238 KB | 60875 |
-| study | 590 KB | 151134 |
+| study | 590 KB | 151168 |
 | all | 230 KB | 58959 |
 
 - make opens: rules, craft, taste

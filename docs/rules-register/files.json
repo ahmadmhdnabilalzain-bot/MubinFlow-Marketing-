@@ -16752,6 +16752,22 @@
    ]
   },
   {
+   "id": "org/rival-gaps/logo.json",
+   "rules": 5,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"Card platforms are a separate service we do not offer ",
+    "(4wy).\" ⏎ \"Card platforms are a separate service we do not ",
+    "offer (4wy).\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/rival-gaps/seo-geo.json",
    "rules": 2,
    "kinds": "seo-geo",
@@ -23545,6 +23561,37 @@
    "words": [
     "// scene, must stay under a gzip budget. A bloated runtime ",
     "fails it."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/ad-script-shapes.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// to action, timed for 30, 45 or 60 seconds, one idea a ",
+    "scene, at most"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/ad-script.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** What a piece that names a shape must pass; with no ",
+    "shape, a script ⏎ * is checked only if it is there ",
+    "(optional for now). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -39518,6 +39565,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/ads-creative-note.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// (4uo: the order may pause a campaign by its own rules, ",
+    "never delete)."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-creative-note.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/ads-crisis.ts",
    "rules": 5,
    "kinds": "all",
@@ -39533,11 +39593,12 @@
   },
   {
    "id": "packages/worker-service/src/ads-figures.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// and a day not yet read is never guessed. The words are ",
-    "the `ads`"
+    "the `ads` ⏎ // the team's weekly reading: advice only, ",
+    "never a pause or a delete"
    ],
    "check": "code",
    "evidence": [
@@ -39620,7 +39681,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-ports.ts",
-   "rules": 8,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "/** The client's own silence window in hours, or never. */ ",
@@ -53714,6 +53775,37 @@
    ]
   },
   {
+   "id": "skills/copywriter/frameworks/ad-script-craft.md",
+   "rules": 18,
+   "kinds": "website social-content seo-geo",
+   "words": [
+    "fields the script step must return are in the ⏎ never ",
+    "both. Reach is judged by who watched and stayed; revenue ",
+    "by the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/copywriter/frameworks/ad-script-fields.md",
+   "rules": 4,
+   "kinds": "website social-content seo-geo",
+   "words": [
+    "`not-yet` or `never`; an empty list if there is no claim. ",
+    "⏎ a piece that names one MUST carry this script."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/copywriter/frameworks/arabic-address-gender.md",
    "rules": 12,
    "kinds": "website social-content seo-geo",
@@ -53863,6 +53955,21 @@
    "words": [
     "## What a first line must do ⏎ Avoid: cleverness the ",
     "reader must decode; puns in Arabic that depend on"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/copywriter/frameworks/hook-starter-bank.md",
+   "rules": 8,
+   "kinds": "website social-content seo-geo",
+   "words": [
+    "The visual must differ from the words, and the on-screen ",
+    "text (4 to 6 ⏎ words) must say a third thing."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54173,7 +54280,7 @@
   },
   {
    "id": "skills/copywriter/frameworks/verbal-hooks-retention.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "website social-content seo-geo",
    "words": [
     "## What the first seconds must do ⏎ their words, a ",
@@ -54640,6 +54747,22 @@
    ]
   },
   {
+   "id": "skills/copywriter/library/l8/ad-script-shapes.md",
+   "rules": 7,
+   "kinds": "website social-content seo-geo",
+   "words": [
+    "the beat rules of two shapes. A piece that names a shape ",
+    "MUST carry its ⏎ script; the check refuses a script of ",
+    "another shape."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/copywriter/library/l8/app-store-copy.md",
    "rules": 1,
    "kinds": "website social-content seo-geo",
@@ -55035,7 +55158,7 @@
   },
   {
    "id": "skills/copywriter/playbooks/creator-scripts.md",
-   "rules": 21,
+   "rules": 23,
    "kinds": "website social-content seo-geo",
    "words": [
     "languages, and three words they never use. Done when you ",
@@ -55335,7 +55458,7 @@
   },
   {
    "id": "skills/copywriter/playbooks/video-and-reel-scripts.md",
-   "rules": 15,
+   "rules": 17,
    "kinds": "website social-content seo-geo",
    "words": [
     "`story-structures.md`); use its names and do not invent a ",
@@ -58481,7 +58604,7 @@
   },
   {
    "id": "skills/creative-director/playbooks/creative-testing.md",
-   "rules": 10,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "or language [S43]. Never test a new idea against an old ",
@@ -76266,7 +76389,7 @@
   },
   {
    "id": "skills/marketing-analyst/frameworks/creative-test-reading.md",
-   "rules": 6,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "by hand do not. [judgment] ⏎ They suggest a reason; they ",
@@ -97034,7 +97157,7 @@
   },
   {
    "id": "skills/studio-catalogue/reel-summary.md",
-   "rules": 3,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "Generated by `npm run gen` from the studio catalogue. Do ",
