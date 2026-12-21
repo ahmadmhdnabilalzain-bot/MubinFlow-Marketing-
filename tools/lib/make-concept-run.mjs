@@ -75,6 +75,16 @@ async function bench(job, five, deps, file, order) {
   return rec;
 }
 
+const COUNCIL_FIELDS = /differs from the council's|corrections/;
+/** Restated in the one gate revision: the revising maker otherwise gets
+ * the reasons but not the rule the first brief gave. */
+export const COUNCIL_RULE = 'Rule restated: every field of a concept '
+  + 'that differs from the council pick (lookAndFeel, heroTreatment, '
+  + 'productAndWork, motion, type, layout and the rest) must be listed '
+  + 'in that concept\'s `corrections` as {field, was, now, rule}, or be '
+  + 'left exactly as the council wrote it. Fix only what the reasons name; '
+  + 'do not rewrite other fields.';
+
 const JUDGE_FILE = /^website-concept: the distinctness judge/;
 
 /** The blind pairwise distinctness judge (LEDGER 4rf), a metered Sonnet
@@ -160,7 +170,11 @@ async function judge(w, order, base, deps, c) {
     await distinctJudge(base.job, order, body, deps, c.distinctAbs);
     bad = conceptGateFaults(w.m, order, body, c.kept);
   }
-  if (bad.length > 0) return { kind: 'gate', fix: bad, whole: bad };
+  if (bad.length > 0) {
+    const fix = [...bad, ...(bad.some((f) => COUNCIL_FIELDS.test(f))
+      ? [COUNCIL_RULE] : [])];
+    return { kind: 'gate', fix, whole: fix };
+  }
   const n = c.reviews.length + 1;
   const r = await review(order, base.job, c.doc, deps,
     reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text), c);

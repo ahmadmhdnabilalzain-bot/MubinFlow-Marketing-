@@ -1,0 +1,59 @@
+// 4xl lead's fix: the one gate revision restates the council-fields rule.
+// A revision that rewrites a council field without listing it in
+// `corrections` is refused; the revising maker is handed the rule.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { inOrder, read, session } from './lib/make-testkit.mjs';
+import { scriptedAsk } from './lib/concept-testkit.mjs';
+import { COUNCIL_RULE } from './lib/make-concept-run.mjs';
+import {
+  good, keptOf, make, prepare,
+} from './lib/concept-flow-kit.mjs';
+
+const rewrite = (b) => {
+  b.landingConcepts[2].lookAndFeel = 'A look the council never wrote.';
+  return b;
+};
+const spy = (seen, input) => session(async (r) => {
+  seen.push(`${r.system}\n${r.first}`);
+  await r.dispatch('artifact_submit', input());
+  r.emit({ kind: 'message', text: 'Submitted for review.' });
+});
+const versioned = (w, kept, plan) => {
+  let v = 0;
+  return () => {
+    v += 1;
+    const i = good(w, structuredClone(kept), plan[v - 1])();
+    i.document.envelope.version = v;
+    return i;
+  };
+};
+
+test('a council field rewritten and unlisted is revised once with the '
+  + 'rule restated, then files', async () => {
+  const w = await prepare('council-rule-1');
+  const seen = [];
+  const input = versioned(w, await keptOf(), [rewrite, undefined]);
+  const r = await make(w, {}, inOrder(spy(seen, input), spy(seen, input)),
+    scriptedAsk(['approved']).ask);
+  assert.equal(r.code, 0, r.out);
+  assert.equal(seen.length, 2);
+  assert.doesNotMatch(seen[0], /Rule restated/);
+  assert.ok(seen[1].includes(COUNCIL_RULE), 'the revision lacks the rule');
+  assert.ok(read(w.file).records.some((x) => x.artifact
+    === 'website-concept'));
+});
+
+test('a revision that still rewrites an unlisted council field is '
+  + 'refused and nothing is filed', async () => {
+  const w = await prepare('council-rule-2');
+  const seen = [];
+  const input = versioned(w, await keptOf(), [rewrite, rewrite]);
+  const r = await make(w, {}, inOrder(spy(seen, input), spy(seen, input)),
+    scriptedAsk(['approved']).ask);
+  assert.equal(r.code, 1);
+  assert.match(r.out, /differs from the council's|gate revision/);
+  assert.ok(seen[1].includes(COUNCIL_RULE));
+  assert.equal(read(w.file).records.filter((x) => x.artifact
+    === 'website-concept').length, 0);
+});
