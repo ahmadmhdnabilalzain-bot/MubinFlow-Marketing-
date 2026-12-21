@@ -113,7 +113,7 @@ export function mayChange(c: ComboOrder, half: Half,
 }
 
 const PRE = ["intake", "brief-confirm", "payment"];
-const MAKING = ["routes", "routes-more", "adjust"];
+const MAKING = ["naming", "routes", "routes-more", "adjust"];
 type Lane = { half: Half; state: OrderState };
 const stepOf = (l: Lane) => `${l.half}:${l.state.step}`;
 const aheadOf = (l: Lane) => (l.state.ahead ?? []).map((s) =>

@@ -105,6 +105,31 @@ Promise<AnswerFacts> {
     named: questions.filter((q) => q.named).length, questions };
 }
 
+/** One week's Search Console figures (the weekly note): the same
+ * reader as the month report, over the week's days. */
+export function weekFacts(o: FactsOpts) {
+  return async (order: SearchOrder, r: { from: string; to: string }):
+  Promise<ConsoleFacts> => {
+    const link = o.gsc ? await o.gsc.connected(order.client)
+      .catch(() => null) : null;
+    if (!o.gsc || !link) return { state: "not-connected" };
+    const to = day(o.now()) < r.to ? day(o.now()) : r.to;
+    try {
+      const q = await o.gsc.query(order.client, { site: link.property,
+        startDate: r.from, endDate: to, rowLimit: 1 });
+      const row = q?.ok ? q.report?.rows?.[0] : undefined;
+      if (!q?.ok) return { state: "failed", why: String(q?.message
+        ?? "not read").slice(0, 200) };
+      return { state: "read", from: r.from, to,
+        clicks: row?.clicks ?? 0, impressions: row?.impressions ?? 0,
+        ...(typeof row?.position === "number" ? { position: row.position }
+          : {}) };
+    } catch (e) {
+      return { state: "failed", why: (e as Error).message.slice(0, 200) };
+    }
+  };
+}
+
 /** The facts of one month's report. */
 export function reportFacts(o: FactsOpts) {
   return async (order: SearchOrder): Promise<ReportFacts> => ({

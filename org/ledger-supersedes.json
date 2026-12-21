@@ -10,7 +10,10 @@
  ],
  "supersedes": {
   "4dc": {
-   "by": ["4vz", "4wf"],
+   "by": [
+    "4vz",
+    "4wf"
+   ],
    "gone": [
     "unless[^.]*\\b4 ?k\\b",
     "\\b4 ?k\\b[^.]*unless",
@@ -19,9 +22,38 @@
    "why": "4K is not offered or made now, and no client can choose it"
   },
   "4fz": {
-   "by": ["4gc"],
-   "gone": ["AED ?[24],?000"],
+   "by": [
+    "4gc"
+   ],
+   "gone": [
+    "AED ?[24],?000"
+   ],
    "why": "the shoot margin is a fixed 20 per cent of the shooter's price"
+  },
+  "4hi": {
+   "by": [
+    "4uk",
+    "4pa",
+    "4pc"
+   ],
+   "gone": [
+    "motion-graphics reels? and cinematic",
+    "both kinds",
+    "Seedance 2\\.5 for footage",
+    "dearer of GPT Image 2\\.6"
+   ],
+   "why": "reel style is the client's pick (4uk); models follow 4pa, 4pc"
+  },
+  "4mb": {
+   "by": [
+    "4qt",
+    "4rz"
+   ],
+   "gone": [
+    "grant us access",
+    "does the domain, hosting and link"
+   ],
+   "why": "going live is guidance only: no access taken, no set-up done"
   }
  }
 }

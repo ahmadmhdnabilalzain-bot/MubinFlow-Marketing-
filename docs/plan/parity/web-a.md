@@ -25,13 +25,13 @@ V/w-cap-web-bake.txt, V/w-reach-adapters-{markup,stage,media}.txt
 ## Counts
 
 Rows 52 (a split technique has a letter).
-BARRED 4, BUILT 35, BUILT-UNREACHED 9, DEFERRED 2, MISSING 2.
+BARRED 4, BUILT 36, BUILT-UNREACHED 8, DEFERRED 2, MISSING 2.
 At the start of the audit T07b stood MISSING and T31b stood
-BUILT-UNREACHED (3 MISSING, 30 BUILT, 13 BUILT-UNREACHED). U3 and U11
-were built the same day, so they count BUILT now, and U12 (T33b,
+BUILT-UNREACHED (3 MISSING, 30 BUILT, 13 BUILT-UNREACHED). U2, U3 and
+U11 were built the same day, so they count BUILT now, and U12 (T33b,
 T34b) and U1 (T02) the same.
-Units: 12 specified, 4 built here (U3, U11, U12, U1), 8 left,
-covering 11 rows.
+Units: 12 specified, 5 built here (U1, U2, U3, U11, U12), 7 left,
+covering 10 rows.
 
 ## Verdicts
 
@@ -43,7 +43,7 @@ covering 11 rows.
 | T04 | Live tuner and code export | BUILT | E-T04 | - |
 | T05 | Shader scene to MP4, WebM, 120 fps | BUILT | E-T05 | - |
 | T05b | 4K export | DEFERRED | E-T05b | - |
-| T06 | Image texture filters on site pictures | BUILT-UNREACHED | E-T06 | U2 |
+| T06 | Image texture filters on site pictures | BUILT | E-T06 | U2 |
 | T07a | Slit scan, VHS, trace on a clip | BUILT | E-T07a | - |
 | T07b | Motion blur and CRT on a clip | BUILT | E-T07b | U3 |
 | T08 | Tuned cursors (41) | BUILT-UNREACHED | E-T08 | U4 |
@@ -99,7 +99,8 @@ covering 11 rows.
 - **E-T04** looks/editor.ts, export.ts; P/library-mcp; row cap02.
 - **E-T05** P/scene-sequence; scene-sequence block; V/cap-scene-sequence.
 - **E-T05b** 4wf: L/web-exports.mjs CLIENT_MAX_WIDTH 1920.
-- **E-T06** stylise-picture places 5 of 84 presets (L/web-bake-blocks.mjs).
+- **E-T06** was unreached (5 of 84 presets); built here: image-look block;
+  V/parity-image-look; tools/web-image-look.test.mjs.
 - **E-T07a** P/video-fx; video-fx-clip block; V/w-cap-web-bake.
 - **E-T07b** was MISSING; built here: motion-blur and crt presets; V/parity-
   video-fx-extra; tools/web-bake-video-fx.test.mjs.
@@ -181,8 +182,9 @@ chains share nothing and can run at once.
 - Free proof: Chromium, software GL: two frames with the pointer left
   and right differ in pixels; filed.
 
-### U2 parity-image-look (T06, 2.5 h)
+### U2 parity-image-look (T06, 2.5 h) BUILT
 
+- Built 21 December 2026; proof `docs/verification/parity-image-look.txt`.
 - Files: new `packages/image-effects/src/web-blocks.ts` (block
   `image-look`, kind bake, `look` is one of the 84 preset slugs, a
   strength, the picture is a file of the order), the maker in

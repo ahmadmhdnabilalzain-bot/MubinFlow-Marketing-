@@ -35,6 +35,9 @@ Promise<LogoIntake | undefined> {
   const f = st.floor ?? {};
   return { name: f["names"]?.value ?? "", feelings: f["feel"]?.value ?? "",
     uses: f["usages"]?.value ?? "",
+    // the brief's naming and old-mark lines, when the chat took them
+    ...(f["naming"]?.value ? { naming: f["naming"].value } : {}),
+    ...(f["oldmark"]?.value ? { oldMark: f["oldmark"].value } : {}),
     ...(st.sector ? { sector: st.sector } : {}),
     ...(st.directionPicked ? { direction: st.directionPicked } : {}) };
 }

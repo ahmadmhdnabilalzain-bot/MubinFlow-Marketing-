@@ -12,6 +12,8 @@ import { marketingGuideFiles, marketingZip }
 import { SET_SIZE, type LogoEvent } from "./logo-order";
 import type { LogoMakers } from "./logo-ports";
 import { logoKitReadme } from "./logo-readme";
+import { namingBriefOf, runNaming, standInNaming, POSITIONING_PATH,
+  type NamingAgent } from "./logo-naming";
 import { logoFileOf, type LogoFile } from "./logo-store";
 import { stampFiles, type Licence } from "./logo-stamp";
 import type { ServiceRecords } from "./records";
@@ -23,7 +25,9 @@ export const CARD_DRAFTS = 3;
 export type Concept = { id: string; name: string; standIn: true;
   note: string };
 export type Work = { sets: { set: number; concepts: Concept[] }[];
-  kit?: Record<string, string>; adjusted: number; zip?: Delivery };
+  kit?: Record<string, string>; adjusted: number; zip?: Delivery;
+  /** The naming step's pages, kept for the kit's strategy/ folder. */
+  naming?: Record<string, string> };
 export type Delivery = { name: string; sha256: string; bytes: number;
   base64: string; paths: string[] };
 
@@ -96,7 +100,9 @@ const fail = (message: string) => ({ ok: false as const,
 export function standInMakers(r: ServiceRecords,
   events: (c: string, o: string) => Promise<LogoEvent[]>,
   /** Where the host keeps a delivered zip: answers its reference. */
-  keepZipFile?: (client: string, bytes: Buffer) => string): LogoMakers {
+  keepZipFile?: (client: string, bytes: Buffer) => string,
+  /** The naming agent; the labelled stand-in until a host gives one. */
+  naming: NamingAgent = standInNaming): LogoMakers {
   const picked = async (c: string, o: string) => (await events(c, o))
     .filter((e): e is Extract<LogoEvent, { kind: "picked" }> =>
       e.kind === "picked").at(-1)?.concept;
@@ -104,6 +110,18 @@ export function standInMakers(r: ServiceRecords,
     async maySpend(c, o) {
       return (await events(c, o)).some((e) => e.kind === "paid") ? ok
         : { ok: false, reason: "payment comes first (4rp)" };
+    },
+    async naming(c, o) {
+      // no brief line, no step: the order never asks for it either
+      const b = namingBriefOf(await logoFileOf(r, c, o));
+      if (!b) return ok;
+      const out = await runNaming(naming, b);
+      if (!out.ok) return fail(out.message);
+      const w = await workOf(r, c, o);
+      const mark = naming === standInNaming ? `${STAND_IN}\n` : "";
+      await keepWork(r, c, o, { ...w, naming: Object.fromEntries(
+        Object.entries(out.files).map(([p, t]) => [p, mark + t])) });
+      return ok;
     },
     async routes(c, o, set) {
       const w = await workOf(r, c, o);
@@ -122,13 +140,16 @@ export function standInMakers(r: ServiceRecords,
       const p = await picked(c, o);
       if (!p) return fail("no concept is picked");
       const w = await workOf(r, c, o);
-      await keepWork(r, c, o, { ...w, kit: await kitFiles(r, c, o, p) });
+      // the naming pages, when the brief asked for them, ride in strategy/
+      await keepWork(r, c, o, { ...w, kit: { ...await kitFiles(r, c, o, p),
+        ...w.naming } });
       return { ok: true, languages: ["en", "ar"] };
     },
     async gates(c, o) {
       const w = await workOf(r, c, o);
       const want = ["logo/logo.txt", "signature/signature.txt",
         ...cardDraftIds().map((id) => `business-cards/${id}.txt`)];
+      if (w.naming) want.push(POSITIONING_PATH);
       const gone = want.filter((p) => !w.kit?.[p]);
       const stamps = Object.keys(w.kit ?? {}).filter((p) =>
         p.startsWith("stamp/")).length;

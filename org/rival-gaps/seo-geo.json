@@ -1005,14 +1005,15 @@
     ]
    },
    "ours": [
-    "search-report.ts writes a monthly report only."
+    "search-weekly.ts: a one-page weekly note, four a month for a",
+    "monthly order, queued by the order job from recorded Search",
+    "Console facts; a week with no data says so, no figure",
+    "without its source (tests/search-weekly.test.ts)."
    ],
-   "gap": [
-    "MISSING (S18). Unit adds a one-page weekly update from",
-    "recorded facts."
-   ],
+   "gap": "None: the weekly note is built and wired through the order job.",
    "unit": "parity-seo-weekly",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-seo-weekly.txt"
   },
   {
    "id": "seo-geo.ayrank.cap-placements",

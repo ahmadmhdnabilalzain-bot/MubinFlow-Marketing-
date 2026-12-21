@@ -24,6 +24,6 @@ export function fixtureRoot(o) {
   if (o.supersedes) put(root, "org/ledger-supersedes.json",
     JSON.stringify({ supersedes: o.supersedes }));
   if (o.known) put(root, "org/card-fidelity-known.json",
-    JSON.stringify({ known: o.known }));
+    JSON.stringify({ known: o.known, noise: o.noise }));
   return root;
 }

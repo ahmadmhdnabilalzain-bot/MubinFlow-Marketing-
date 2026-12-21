@@ -54,6 +54,9 @@ export {
 } from "./search-jobs";
 export { queuedMessages } from "./client-messages";
 export { searchPreviewLink } from "./search-client";
+export { runWeekly, startWeekly, weekRange, weeklyNote, weeksDue, WEEKS }
+  from "./search-weekly";
+export type { WeekFacts, WeeklyPorts, WeeklyState } from "./search-weekly";
 export type { SearchJobPorts } from "./search-jobs";
 export type { FixDoors, FixState, FixTools } from "./search-fix-step";
 export {
@@ -67,6 +70,9 @@ export {
   logoEvents, logoFileOf, markLogoPaid, openLogoOrder, type LogoFile,
   type LogoIntake,
 } from "./logo-store";
+export { namingBriefOf, namingFiles, namingProblems, runNaming,
+  standInNaming, NAME_COUNT, type NamingAgent, type NamingBrief,
+  type NamingDraft } from "./logo-naming";
 export { standInMakers, workOf as logoWorkOf, STAND_IN } from "./logo-standin";
 export { logoAct, LOGO_PIECES, type ActAnswer, type LogoAct }
   from "./logo-acts";

@@ -6517,15 +6517,18 @@
     ]
    },
    "ours": [
-    "image-effects has 84 presets; the website bake places 5",
-    "of them."
+    "The image-look block puts any of the 84 image-effects",
+    "looks on a picture of the order, baked at build time."
    ],
    "gap": [
-    "Built, unreached: no block takes a preset slug. Parity",
-    "audit 2026-12-21: docs/plan/parity/web-a.md T06."
+    "Closed 2026-12-21: the block takes a look slug and a",
+    "strength; built through the order's assemble step; tests:",
+    "tools/web-image-look.test.mjs. Parity audit:",
+    "docs/plan/parity/web-a.md T06."
    ],
    "unit": "parity-image-look",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-image-look.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t07b",
@@ -6596,14 +6599,20 @@
     ]
    },
    "ours": [
-    "mockup-studio has 46 recipes; blocks place screens only."
+    "mockup-studio has 46 recipes; the mockup-still block",
+    "prints the client's own picture on any of them",
+    "(parity-mockup-still)."
    ],
    "gap": [
-    "Built, unreached: no still-mockup block. Parity audit",
-    "2026-12-21: docs/plan/parity/web-a.md T09."
+    "Closed 2026-12-21: the block takes a recipe, a design and",
+    "a pose; built through the order's assemble step and run",
+    "in Chromium; tests: tools/web-bake-mockup-still.test.mjs,",
+    "packages/mockup-studio/tests/still.test.ts.",
+    "Parity audit: docs/plan/parity/web-a.md T09."
    ],
    "unit": "parity-mockup-still",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-mockup-still.txt"
   },
   {
    "id": "website.horizonx.parity-t13",

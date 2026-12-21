@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-76 commits touched the pool's map, scope, cards or door in the last day:
+77 commits touched the pool's map, scope, cards or door in the last day:
+- Build parity-shader-pointer: shader blocks lean toward the pointer
 - Build parity-scene-bind: colour, variants, clock, audio and four more events
 - Regenerate pool ingests after the merge
 - Serve the pace and export reviews to social content as well
@@ -18,22 +19,21 @@ token is counted as four characters unless a line says it was measured.
 - Regenerate after merging six units
 - Split the proposal step: proposal-draft (scope) then costed proposal after
   cost-model
-- Regenerate after gap-cursors and gap-ban-fit-a
 
-Ingest journal: 201 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 208 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4848 sources, 27187 KB.
+4848 sources, 27195 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 268 KB |
-| craft | 1683 | 10739 KB |
+| rules | 30 | 271 KB |
+| craft | 1683 | 10743 KB |
 | taste | 93 | 292 KB |
 | studies | 2744 | 14250 KB |
 | review-bar | 238 | 1243 KB |
-| order-steps | 60 | 395 KB |
+| order-steps | 60 | 397 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -44,8 +44,8 @@ Ingest journal: 201 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10530 KB) are common to every service and copied into this one;
-2320 (12120 KB) are shared with some services; 752 (4536 KB) are this
+1776 sources (10532 KB) are common to every service and copied into this one;
+2320 (12120 KB) are shared with some services; 752 (4543 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -58,18 +58,18 @@ service's own.
 The door: every call of the service carries 38 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 132 cards of 125 owner rules (11934 characters) bind this service;
+Rule cards: 147 cards of 125 owner rules (13539 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 453 KB | 116035 |
-| review | 279 KB | 71468 |
-| plan | 244 KB | 62514 |
-| study | 595 KB | 152349 |
-| all | 237 KB | 60625 |
+| make | 456 KB | 116817 |
+| review | 282 KB | 72249 |
+| plan | 247 KB | 63296 |
+| study | 598 KB | 153130 |
+| all | 240 KB | 61406 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,10 +100,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 377567 | 94392 |
+| stable door prefix (cached) | 382418 | 95605 |
 | pack list after it | 462 | 116 |
 
-By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.3 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

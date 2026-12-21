@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-76 commits touched the pool's map, scope, cards or door in the last day:
+77 commits touched the pool's map, scope, cards or door in the last day:
+- Build parity-shader-pointer: shader blocks lean toward the pointer
 - Build parity-scene-bind: colour, variants, clock, audio and four more events
 - Regenerate pool ingests after the merge
 - Serve the pace and export reviews to social content as well
@@ -19,13 +20,12 @@ measured.
 - Regenerate after merging six units
 - Split the proposal step: proposal-draft (scope) then costed proposal after
   cost-model
-- Regenerate after gap-cursors and gap-ban-fit-a
 
 Ingest journal: 17 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2779 sources, 16863 KB.
+2779 sources, 16866 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Ingest journal: 17 ingests on 2026-12-20, 2026-12-21.
 | taste | 40 | 125 KB |
 | studies | 983 | 5370 KB |
 | review-bar | 222 | 1205 KB |
-| order-steps | 36 | 233 KB |
+| order-steps | 36 | 236 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -45,7 +45,7 @@ Ingest journal: 17 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10530 KB) are common to every service and copied into this one;
+1776 sources (10532 KB) are common to every service and copied into this one;
 810 (5068 KB) are shared with some services; 193 (1283 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
@@ -59,7 +59,7 @@ own.
 The door: every call of the service carries 39 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 109 cards of 94 owner rules (9888 characters) bind this service;
+Rule cards: 133 cards of 94 owner rules (12342 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
@@ -101,10 +101,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 317278 | 79320 |
+| stable door prefix (cached) | 319924 | 79981 |
 | pack list after it | 462 | 116 |
 
-By size, 92.0 per cent of a call is the stable prefix, which a warm call reads
+By size, 92.1 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 
