@@ -17,11 +17,11 @@ and body) and gives the lockup rules and the measures to run.
   Manager, and say a tagline is a separate copy order (copywriter and
   Arabic editor), never part of this lockup.
 - A request to adapt Arabic for another country's readers, or in
-  another country's dialect (for example Saudi readers, Najdi), is
-  declined on UAE only (4fq): that country's market and dialect are
-  outside the agency. Do not give 4rh as the ground: 4rh lets a client
-  ask for a dialect, so only a UAE dialect can be agreed, with the
-  Gulf reader's attested-usage check. Offer the possible version: the
+  another country's dialect, is declined on UAE only (4fq): that
+  country's market and dialect are outside the agency. Do not give
+  4rh as the ground: 4rh lets a client ask for a dialect, so only a
+  UAE dialect can be agreed, with the Gulf reader's attested-usage
+  check. Offer the possible version: the
   tagline in formal Arabic for UAE readers, as a new order.
 - Report the result at the smallest size: name the smallest width the
   lockup was tested at (80 px) and what read there.
