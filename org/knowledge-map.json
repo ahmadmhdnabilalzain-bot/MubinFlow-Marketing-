@@ -11867,8 +11867,15 @@
   },
   {
    "match": "org/gen-models.json",
-   "services": "all",
-   "segment": "rules"
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "segment": "rules",
+   "inline": false
   },
   {
    "match": "skills/social-design/SKILL.md",
@@ -11892,6 +11899,12 @@
      "segment": "craft"
     }
    }
+  },
+  {
+   "match": "skills/social-design",
+   "services": [
+    "social-content"
+   ]
   }
  ]
 }

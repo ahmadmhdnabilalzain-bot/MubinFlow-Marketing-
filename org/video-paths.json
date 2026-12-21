@@ -302,6 +302,11 @@
    "why": "code pixel check; judge gets the film note"
   },
   {
+   "path": "tools/lib/social-design-cases.mjs",
+   "status": "not-claude",
+   "why": "makes one test image with ffmpeg; no video, no model call"
+  },
+  {
    "path": "tools/lib/social-film.mjs",
    "status": "notes",
    "why": "the creative director reads paths and measures, never the bytes"
@@ -345,6 +350,11 @@
    "path": "tools/social-3d-live.mjs",
    "status": "not-claude",
    "why": "makes a stand-in plate frame with ffmpeg; no model call"
+  },
+  {
+   "path": "tools/social-design-live.mjs",
+   "status": "not-claude",
+   "why": "makes one plate image with ffmpeg; no model sees a film cut"
   },
   {
    "path": "tools/social-video-live.mjs",
