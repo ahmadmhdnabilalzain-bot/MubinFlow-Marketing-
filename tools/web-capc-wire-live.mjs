@@ -9,6 +9,7 @@ import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { guardStub } from './lib/stub-guard.mjs';
 import { makersFor } from './lib/website-makers.mjs';
+import { standInGate } from './lib/arabic-headlines.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 import { summaryOf } from './lib/web-assemble.mjs';
 import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
@@ -30,6 +31,7 @@ const flow = await import('./visual-flow.mjs');
 const draft = stub ? (await import('./live/web-capc-wire/stub.mjs')).draft
   : claudeAsk;
 const makers = makersFor({ live: true, ask: stepAsk(draft),
+  ...(stub ? { arabicGate: standInGate } : {}),
   loop: loopOf(false), jobsRoot: path.join(out, 'jobs'),
   blocks: summaryOf(), assets: [picture], origin: STAND_IN.origin,
   now: '2026-12-21' });

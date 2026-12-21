@@ -148,3 +148,17 @@ tools/lib/owner-pick.mjs. Neither exists. The real path is below.
     then move them out of org/client-arabic/held.json (no code change; a
     time-phrase function of about 15 lines for the Arabic words). A TODO
     test (4wa) fails until then.
+
+ Gate wiring notes. The real seats are opt-in: the host passes
+ arabicLive (packages/host-prod/src/website-makers.ts); a test or a
+ --stub run passes arabicGate (standInGate, recorded, no seat). The gate
+ is carried under a symbol key of the makers map, so code that walks the
+ makers never calls it (a test found the first version did, and it
+ would have been a paid call). The four web-*-live --stub scripts now
+ pass the stand-in and their seed concept carries a bilingual headline.
+ Suite: second full run 6465 tests; the only differences from the first
+ run were the four stub scripts (fixed, pass) and the browser test that
+ passed this time. Remaining failures are the same 37 media and
+ register tests as in section 6. typecheck: worker-service, apps/web and
+ host-prod clean; the repo-wide typecheck stops earlier on
+ packages/shader-library (dpr-cap.test.ts, not touched here).

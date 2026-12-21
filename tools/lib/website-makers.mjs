@@ -142,8 +142,8 @@ export function makersFor(deps = {}) {
   for (const s of PICTURE_MAKERS) out[s] = pictureMaker(s, deps);
   out['website-build'] = buildMaker(deps);
   // 4qg, 4mn: the Arabic editor's gate, Claude only; a recorded
-  // stand-in in a test, the real seats when live
-  const gate = deps.arabicGate ?? (deps.live ? liveGate({ root: repo,
+  // stand-in in a test, the real seats where the host asks (arabicLive)
+  const gate = deps.arabicGate ?? (deps.arabicLive ? liveGate({ root: repo,
     jobNumber: deps.jobNumber, jobsRoot: deps.jobsRoot }) : null);
   if (gate) out[ARABIC_GATE] = gate;
   out['floor-guidelines'] = floorMaker({ live: deps.live,
