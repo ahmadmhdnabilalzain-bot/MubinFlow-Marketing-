@@ -392,6 +392,12 @@
    "file": "ads-figures-node.ts",
    "export": "adsShownOf",
    "why": "a yes or no: whether the ads service shows; offers no choice"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "recipe-check.mjs",
+   "export": "optionsOf",
+   "why": "reads option names from a recipe call; no client choice"
   }
  ]
 }
