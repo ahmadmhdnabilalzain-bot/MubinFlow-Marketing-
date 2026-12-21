@@ -62,3 +62,14 @@ describe("a draft the door refuses", () => {
     expect(seen).toHaveLength(1);
   });
 });
+
+describe("the repair note", () => {
+  it("names a safe length for a too-long field", async () => {
+    const { repairNote } = await import("../../src/marketing/services/"
+      + "council-repair");
+    const n = repairNote("the answer is not the asked shape: concepts.0."
+      + "layout.1 Too big: expected string to have <=80 characters");
+    expect(n).toContain("at most 56");
+    expect(repairNote("did not read x")).not.toContain("aim for");
+  });
+});
