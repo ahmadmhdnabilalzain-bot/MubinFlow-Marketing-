@@ -112,6 +112,45 @@ Props (JSON):
   100 to 1200
 - `single` (boolean, default `true`): Panels: only one open at a time
 
+## image-look
+
+Puts one of 84 texture looks (ASCII, dither, halftone, riso, CRT,
+stipple and more) on a picture of the order, as a baked picture.
+
+**Package:** `@payroll/marketing-image-effects`, `image-look` (bake)
+**Needs:** picture
+**Budget:** 64500 bytes gzip
+**Reduced motion:** The result is a still picture; nothing moves.
+**Right to left:** yes; A picture has no text direction.
+**No-script fallback:** The order's own picture, with the client's alt
+text, under the baked one.
+
+Props (JSON):
+
+- `look` (string, default `halftone-generator`): Which look is put on the
+  picture (a preset slug). values: arena-glyph, ascii-art-generator,
+  braille-gradient, code-mist, cross-stitch, grid-signal,
+  halftone-generator, lantern-grid, nectar-scan, tulip-study,
+  winged-reverie, zero-bloom, bit-plate, cyanotype-grain, film-grain-effect,
+  flare-stipple, grain-gradient, graphite-plate, image-dithering, marquee,
+  mezzotint, newsprint-type, numeral-field, press-screen, silt-grain,
+  silver-hound, sky-lattice, stardust-rim, xerox, astral-dust, black-ice,
+  gilded-weave, holo-default-look, liquid-code, luminous-surge,
+  opaline-echo, prism-strands, prismatic-veil, silver-moire, fluted-glass,
+  fluted-dusk, frosted-glass, glass-block-default-look, liquid-glass-strips,
+  glass-drift-default-look, riso-offset, riso-glow-default-look, satin-dots,
+  screen-print, echo-blur, fading-blur, engraving, linocut, wave-lines,
+  anaglyph-3d, chroma-shift, light-leak, pixel-sort, slit-scan,
+  vhs-tracking, thermal, infrared, solarize, emboss, crt-filter,
+  ink-crosshatch, blueprint, letterpress, knit, amber-oil, stained-glass,
+  jumbotron, retro-matrix-default-look, vignette-bloom, pixel-art-converter,
+  contour-map-default-look, contour-type-default-look,
+  drift-lines-default-look, ivory-melt, chrome-scales-default-look,
+  pool-light-default-look, rain-reveal-default-look,
+  spectral-split-default-look, trace-motion-default-look
+- `strength` (number, default `1`): 0 keeps the picture, 1 is the full
+  look. values: 0 to 1
+
 ## mockup-screen-clip
 
 A screen recording played on the screen of a posed, lit device and
@@ -132,6 +171,44 @@ Props (JSON):
 - `recording` (string, default `recording.mp4`): The screen recording
 - `longEdge` (number, default `1280`): Longest edge in pixels. values: 320
   to 3840
+
+## mockup-still
+
+The client's own picture printed on a posed, lit mockup (a box, a bag,
+a phone, a shirt and 42 more) and written as a PNG.
+
+**Package:** `@payroll/marketing-mockup-studio`, `marketingStill`
+(bake)
+**Needs:** picture
+**Budget:** 1000 bytes gzip
+**Reduced motion:** A still picture; there is no motion to reduce.
+**Right to left:** yes; No text of its own; the design is printed as
+given.
+**No-script fallback:** The baked PNG as an <img> with the client's
+own alt text; it needs no script.
+
+Props (JSON):
+
+- `recipe` (string, default `device`): One of the 46 mockup recipes; a
+  recipe outside them is refused. values: device, phone-duo, rock-phone,
+  hand, fold, wide-fold, laptop, night-laptop, slim-laptop, rock-laptop,
+  tablet, rock-tablet, slate-tablet, daylight, desktop, home-display,
+  smart-display, watch, credit-card, card, dune-card, id-badge, lanyard,
+  glass-tile, cube-box, ajar-box, open-box, gable-box, matchbox,
+  shipping-box, carrier, mailer, chips-bag, coffee-bag, coffee-pouch,
+  coffee-bean-bed, tote-bag, t-shirt, cap, billboard, signboard, banner,
+  stage, vial, lighter, chopsticks
+- `design` (string, default `design.png`): The picture to print on it;
+  must be a file of the order (png, jpg or webp)
+- `pose` (string, default `standing`): The pose; the recipe must offer it
+  or it is refused. values: hero, front, angled, side, back, top, overhead,
+  high, low, standing, leaning, tilt, table, tabletop, flat, studio, turned,
+  held, cover, lifted, corner, above, close-up, wide, photo, full, cap,
+  patch
+- `frame` (string, default `4:5`): Shape of the picture. values: 4:5, 1:1,
+  9:16, 16:9
+- `longEdge` (number, default `1000`): Longest edge in pixels. values: 320
+  to 2000
 
 ## scene-sequence
 

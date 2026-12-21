@@ -11,6 +11,7 @@ import type { ServiceRecords } from "./records";
 import { clientApprove, clientComment, type CommentAnswer }
   from "./search-client";
 import { fixAct } from "./search-fix-step";
+import { runWeekly, weeksDue } from "./search-weekly";
 import {
   clientStep, newOrder, nextStep, tick, type Rules, type SearchBrief,
   type SearchOrder, type SearchPorts,
@@ -103,6 +104,18 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   else rec("done", nextStep(o)?.id ?? "whole");
 }
 
+/** The weekly notes of a monthly order that are due (S18): made from
+ * what was read, queued once each, kept on the order. */
+async function weekly(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
+  at: string, out: JobRan[]) {
+  const made = await runWeekly(o, { tell: outbox(e), ...(p.week
+    ? { week: p.week } : {}) }, at);
+  if (made.length === 0) return;
+  await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
+  for (const n of made) out.push({ job: `search-order:${o.id}`,
+    slot: `weekly-${n}`, state: "done" });
+}
+
 /** Takes each open search order of a client forward as far as it goes. */
 export async function searchJobs(e: JobEnv, _row: JobRow, client: string,
   at: string): Promise<JobRan[]> {
@@ -111,8 +124,9 @@ export async function searchJobs(e: JobEnv, _row: JobRow, client: string,
   const out: JobRan[] = [];
   for (const { value: o } of await e.records.list<SearchOrder>(
     COLLECTION)) {
-    if (o.client !== client || o.stuck || !nextStep(o)) continue;
-    await one(e, p, o, at, out);
+    if (o.client !== client || o.stuck) continue;
+    if (nextStep(o)) await one(e, p, o, at, out);
+    if (weeksDue(o, at).length > 0) await weekly(e, p, o, at, out);
   }
   return out;
 }

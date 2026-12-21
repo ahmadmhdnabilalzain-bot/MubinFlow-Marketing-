@@ -1865,12 +1865,15 @@
     "packaging row, code 0)."
    ],
    "gap": [
-    "MISSING (L19). Not an exception under 4so. Unit writes a",
-    "label and a carton sleeve as vector flats with bleed and",
-    "fold lines."
+    "Closed (L19). packages/brand-kit/src/packaging.ts and",
+    "packaging-pdf.ts write a label and a carton sleeve as SVG",
+    "and PDF flats (3 mm bleed, cut and fold lines) into the kit",
+    "folder packaging/. Test: packages/brand-kit/tests/",
+    "packaging.test.ts."
    ],
    "unit": "parity-logo-packaging",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-logo-packaging.txt"
   },
   {
    "id": "logo.skyne.com.cap-naming",
@@ -1888,17 +1891,16 @@
     ]
    },
    "ours": [
-    "Method packs only (skills/marketing-strategist,",
-    "logo-designer); the logo order has no naming or",
-    "positioning step."
+    "The logo order's naming step (worker-service/src/logo-naming.ts):",
+    "from the brief's naming line, a positioning page and ten names",
+    "in English and Arabic; an old-to-new page when the brief names",
+    "an old mark. Words only, no domain work (4rz). Test:",
+    "packages/worker-service/tests/logo-naming.test.ts."
    ],
-   "gap": [
-    "MISSING (L20, L31). Unit adds one agent step: a",
-    "positioning page, a ten-name shortlist and an old-to-new",
-    "map, no domain work (4rz)."
-   ],
+   "gap": "None: built and reached through the order (L20, L31).",
    "unit": "parity-logo-naming",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-logo-naming.txt"
   },
   {
    "id": "logo.marrow.red.cap-signage",

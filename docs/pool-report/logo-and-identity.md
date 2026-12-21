@@ -6,27 +6,25 @@ measured.
 
 ## What was upgraded (from git)
 
-100 commits touched the pool's map, scope, cards or door in the last day:
+104 commits touched the pool's map, scope, cards or door in the last day:
+- Build parity-image-look: any of the 84 looks on a picture of the order
+- Build parity-mockup-still: the client's picture printed on a mockup recipe
+- Card fidelity: 65 clauses carried, 41 left under the website digest limit
 - Regenerate pool ingests after the merge
 - Serve the pace and export reviews to social content as well
 - Adopt pace review, export review and transition timings
 - Build parity-particle-path: particles form an SVG path of the client's mark
 - Build parity-video-fx-extra: motion blur and CRT on a clip
+- Card fidelity: cards carry the dropped clauses; noise list; supersedes rows
 - Pool checks: card fidelity, superseded rules, token-true door sizes
 - Regenerate after fix-ui-bans-orders
 - Record the proposal-draft pool ingests
-- Regenerate after merging six units
-- Split the proposal step: proposal-draft (scope) then costed proposal after
-  cost-model
-- Regenerate after gap-cursors and gap-ban-fit-a
-- Adopt three external skills so leadership, operations and performance hold
-  one (4ev)
 
 Ingest journal: 15 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-3540 sources, 18841 KB.
+3540 sources, 18843 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -35,7 +33,7 @@ Ingest journal: 15 ingests on 2026-12-20, 2026-12-21.
 | taste | 140 | 387 KB |
 | studies | 2245 | 10930 KB |
 | review-bar | 207 | 1145 KB |
-| order-steps | 34 | 213 KB |
+| order-steps | 34 | 216 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,7 +44,7 @@ Ingest journal: 15 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10530 KB) are common to every service and copied into this one;
+1776 sources (10532 KB) are common to every service and copied into this one;
 1437 (6775 KB) are shared with some services; 327 (1555 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
@@ -60,7 +58,7 @@ own.
 The door: every call of the service carries 42 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 94 cards of 88 owner rules (8410 characters) bind this service;
+Rule cards: 117 cards of 88 owner rules (10461 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
@@ -102,10 +100,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 350987 | 87747 |
+| stable door prefix (cached) | 353222 | 88306 |
 | pack list after it | 462 | 116 |
 
-By size, 92.7 per cent of a call is the stable prefix, which a warm call reads
+By size, 92.8 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

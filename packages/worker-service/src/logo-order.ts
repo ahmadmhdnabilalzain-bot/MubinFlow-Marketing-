@@ -15,6 +15,9 @@ export const LANGUAGES = ["en", "ar"] as const;
 
 export type LogoEvent =
   | { kind: "intake" } | { kind: "brief-confirmed" } | { kind: "paid" }
+  // the brief carries a naming or an old-mark line (LEDGER 4rz: words
+  // only, no domain work): the naming step is owed, once
+  | { kind: "naming-asked"; rebrand: boolean } | { kind: "naming-made" }
   | { kind: "routes"; set: number; routes: number; at: string }
   | { kind: "more-asked"; at: string }
   | { kind: "picked"; concept: string; at: string }
@@ -29,8 +32,8 @@ export type LogoEvent =
 export const CLIENT_STEPS = ["intake", "brief-confirm", "payment",
   "pick", "review"] as const;
 /** Steps that spend on a paid call: held until the order is paid. */
-export const PAID_STEPS = ["routes", "routes-more", "adjust", "revise",
-  "kit"] as const;
+export const PAID_STEPS = ["naming", "routes", "routes-more", "adjust",
+  "revise", "kit"] as const;
 
 const has = (ev: LogoEvent[], k: LogoEvent["kind"]) =>
   ev.some((e) => e.kind === k);
@@ -105,6 +108,9 @@ export function logoState(ev: LogoEvent[], now: string): OrderState {
     [!has(ev, "intake"), "intake"],
     [!has(ev, "brief-confirmed"), "brief-confirm"],
     [!has(ev, "paid"), "payment"],
+    // positioning and names come before the routes, and only when the
+    // brief asked for them: no brief line, no step
+    [has(ev, "naming-asked") && !has(ev, "naming-made"), "naming"],
     [sets === 0, "routes"],
     // a different name: the job never runs the same slot twice in a row
     [owed, "routes-more"],

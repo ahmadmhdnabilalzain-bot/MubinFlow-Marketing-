@@ -235,6 +235,32 @@ first time.
   its poster as the floor. props: base:string="/media/film/",
   master:string="master.m3u8", poster:string="poster.jpg", lang:en | ar="en",
   bufferSeconds:number=6. Budget: 3.0 KB gzip. RTL: yes.
+- image-look: Puts one of 84 texture looks (ASCII, dither, halftone, riso,
+  CRT, stipple and more) on a picture of the order, as a baked picture. props:
+  look:arena-glyph | ascii-art-generator | braille-gradient | code-mist |
+  cross-stitch | grid-signal | halftone-generator | lantern-grid | nectar-scan
+  | tulip-study | winged-reverie | zero-bloom | bit-plate | cyanotype-grain |
+  film-grain-effect | flare-stipple | grain-gradient | graphite-plate |
+  image-dithering | marquee | mezzotint | newsprint-type | numeral-field |
+  press-screen | silt-grain | silver-hound | sky-lattice | stardust-rim |
+  xerox | astral-dust | black-ice | gilded-weave | holo-default-look |
+  liquid-code | luminous-surge | opaline-echo | prism-strands | prismatic-veil
+  | silver-moire | fluted-glass | fluted-dusk | frosted-glass |
+  glass-block-default-look | liquid-glass-strips | glass-drift-default-look |
+  riso-offset | riso-glow-default-look | satin-dots | screen-print | echo-blur
+  | fading-blur | engraving | linocut | wave-lines | anaglyph-3d |
+  chroma-shift | light-leak | pixel-sort | slit-scan | vhs-tracking | thermal
+  | infrared | solarize | emboss | crt-filter | ink-crosshatch | blueprint |
+  letterpress | knit | amber-oil | stained-glass | jumbotron |
+  retro-matrix-default-look | vignette-bloom | pixel-art-converter |
+  contour-map-default-look | contour-type-default-look |
+  drift-lines-default-look | ivory-melt | chrome-scales-default-look |
+  pool-light-default-look | rain-reveal-default-look |
+  spectral-split-default-look |
+  trace-motion-default-look="halftone-generator", strength:number=1 FALLBACK:
+  the order's own picture as <img src="an order file" alt="client words">;
+  "look" is one of the 84 look slugs; the page gets the picture with that
+  look, the original underneath. Budget: 64.5 KB gzip. RTL: yes.
 - keys-scroll: Many elements with three or more stops each on one scroll
   timeline, sharing named anchors. props: range:cover | contain="cover",
   force:native | motion="native", tracks:array=[], anchors:object={}
@@ -284,6 +310,23 @@ first time.
   recording:string="recording.mp4", longEdge:number=1280 FALLBACK: a <p>
   caption in the client's words; "recording" must be an order video file; the
   page gets a clip. Budget: 1.0 KB gzip. RTL: yes.
+- mockup-still: The client's own picture printed on a posed, lit mockup (a
+  box, a bag, a phone, a shirt and 42 more) and written as a PNG. props:
+  recipe:device | phone-duo | rock-phone | hand | fold | wide-fold | laptop |
+  night-laptop | slim-laptop | rock-laptop | tablet | rock-tablet |
+  slate-tablet | daylight | desktop | home-display | smart-display | watch |
+  credit-card | card | dune-card | id-badge | lanyard | glass-tile | cube-box
+  | ajar-box | open-box | gable-box | matchbox | shipping-box | carrier |
+  mailer | chips-bag | coffee-bag | coffee-pouch | coffee-bean-bed | tote-bag
+  | t-shirt | cap | billboard | signboard | banner | stage | vial | lighter |
+  chopsticks="device", design:string="design.png", pose:hero | front | angled
+  | side | back | top | overhead | high | low | standing | leaning | tilt |
+  table | tabletop | flat | studio | turned | held | cover | lifted | corner |
+  above | close-up | wide | photo | full | cap | patch="standing", frame:4:5 |
+  1:1 | 9:16 | 16:9="4:5", longEdge:number=1000 FALLBACK: a <p> in the
+  client's own words, used as the alt text; "design" must be an order picture
+  (png, jpg or webp), "recipe" one of the 46 and "pose" one that recipe
+  offers; the page gets a PNG of the mockup. Budget: 1.0 KB gzip. RTL: yes.
 - msdf-text: Sharp text and numbers drawn inside a 3D scene from a
   signed-distance atlas. props: text:string="Dubai", size:number=1,
   maxWidth:number=8, dir:auto | ltr | rtl="auto", align:start | center |

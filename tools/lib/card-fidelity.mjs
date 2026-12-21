@@ -125,17 +125,27 @@ export function loadKnown(root) {
   return new Map(Object.entries(known).map(([k, v]) => [k, new Set(v)]));
 }
 
-/** The drops of the repository at `root`: [] when it has no ledger. */
+/** The noise of the file: {id: {fp: reason}}. A hit that is only a
+ * fragment of a split owner quote is marked here, with its reason. */
+export function loadNoise(root) {
+  const f = path.join(root, KNOWN_FILE);
+  return fs.existsSync(f)
+    ? JSON.parse(fs.readFileSync(f, "utf8")).noise ?? {} : {};
+}
+
+/** The drops of the repository at `root`: [] when it has no ledger.
+ * A drop marked as noise in the known file is not counted. */
 export function repoDrops(root) {
   const scope = loadScope(root), f = path.join(root, "LEDGER.md");
   if (!scope || !fs.existsSync(f)) return [];
+  const noise = loadNoise(root);
   return droppedClauses(ledgerRows(fs.readFileSync(f, "utf8")), scope,
-    loadSupersedes(root));
+    loadSupersedes(root)).filter((d) => !noise[d.id]?.[d.fp]);
 }
 
 /** The text of the known list for these drops (ids and fingerprints
  * only: no clause text is kept in the repository). */
-export function knownText(drops) {
+export function knownText(drops, noise = {}) {
   const known = {};
   for (const d of drops) (known[d.id] ??= []).push(d.fp);
   return `${JSON.stringify({ note: [
@@ -144,7 +154,9 @@ export function knownText(drops) {
     "only. Check 11 fails on a drop not listed here, and on a row here",
     "that the card now carries (remove it). The list only shrinks:",
     "`node tools/pool.mjs fidelity` lists the clauses behind it for the",
-    "lead; fix the card, then drop the row."], known }, null, 1)}\n`;
+    "lead; fix the card, then drop the row. `noise` holds the hits that",
+    "are only fragments of a split owner quote: id, fingerprint, reason."],
+  known, ...(Object.keys(noise).length ? { noise } : {}) }, null, 1)}\n`;
 }
 
 /** Faults: a card that drops a clause not on the known list, and a
