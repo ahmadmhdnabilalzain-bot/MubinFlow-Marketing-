@@ -1,0 +1,12 @@
+ok  crt    1440          mode=live frames=278 steps=0 scale=0.75 text-contrast>=14.5:1 (second frame filed 4 s later) errors=0
+ok  crt    375           mode=live frames=275 steps=0 scale=0.50 text-contrast>=14.7:1 (second frame filed 4 s later) errors=0
+ok  crt    1440-reduced  mode=still frames=0 steps=0 scale=0.75 text-contrast>=13.7:1 (n/a) errors=0
+ok  radar  1440          mode=live frames=280 steps=0 scale=0.75 text-contrast>=15.3:1 (second frame filed 4 s later) errors=0
+ok  radar  375           mode=live frames=275 steps=0 scale=0.50 text-contrast>=13.9:1 (second frame filed 4 s later) errors=0
+ok  radar  1440-reduced  mode=still frames=0 steps=0 scale=0.75 text-contrast>=15.3:1 (n/a) errors=0
+ok  glyphs 1440          mode=live frames=279 steps=0 scale=0.75 text-contrast>=13.6:1 (second frame filed 4 s later) errors=0
+ok  glyphs 375           mode=live frames=275 steps=0 scale=0.50 text-contrast>=15.2:1 (second frame filed 4 s later) errors=0
+ok  glyphs 1440-reduced  mode=still frames=0 steps=0 scale=0.75 text-contrast>=12.5:1 (n/a) errors=0
+ok  dither 1440          mode=live frames=279 steps=0 scale=0.75 text-contrast>=6.1:1 (second frame filed 4 s later) errors=0
+ok  dither 375           mode=live frames=275 steps=0 scale=0.50 text-contrast>=9.1:1 (second frame filed 4 s later) errors=0
+ok  dither 1440-reduced  mode=still frames=0 steps=0 scale=0.75 text-contrast>=6.2:1 (n/a) errors=0

@@ -151,3 +151,7 @@ export * as fxElectric from "./fx/electric";
 export * as paperFx from "./fx/paper-fx";
 // capc-globe: dotted globe and flat UAE map with arcs and pins
 export * as fxGlobe from "./fx/globe";
+export {
+  RETRO_KINDS, bgRetroPoster, mountBgRetro, planBgRetro, retroGradientCss,
+  type RetroKind, type RetroMount, type RetroPlan, type RetroWant,
+} from "./fx/bg-retro";
