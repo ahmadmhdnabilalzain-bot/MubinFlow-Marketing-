@@ -130,7 +130,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.feedbird.after-sale",
@@ -340,7 +342,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.mixbloom.after-sale",
@@ -537,7 +541,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.lyfemarketing.after-sale",
@@ -740,7 +746,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.99dollarsocial.after-sale",
@@ -946,7 +954,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.superside.after-sale",
@@ -1148,7 +1158,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.vaynermedia.after-sale",
@@ -1342,7 +1354,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.wearesocial.after-sale",
@@ -1533,7 +1547,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.jellyfish.after-sale",
@@ -1727,7 +1743,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.monks.after-sale",
@@ -1915,7 +1933,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.whalar.after-sale",
@@ -2106,7 +2126,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.viralnation.after-sale",
@@ -2302,7 +2324,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.ignitesocialmedia.after-sale",
@@ -2494,7 +2518,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.ogilvy.after-sale",
@@ -2683,7 +2709,9 @@
    ],
    "gap": "Arabic gate held (4sm); no rival states Arabic.",
    "unit": "owner:4me",
-   "status": "building"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-campaigns.edelman.after-sale",

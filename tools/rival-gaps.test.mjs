@@ -16,6 +16,7 @@ const closed = (d) => { // a file with every row closed, for faults
   for (const r of c.rows) {
     if (r.exception) continue; // an exception stays one (4so)
     r.status = 'closed-with-proof'; r.proof = 'LEDGER.md';
+    delete r.deferredBy; delete r.due; // after-launch rows too (4wa)
   }
   return c;
 };

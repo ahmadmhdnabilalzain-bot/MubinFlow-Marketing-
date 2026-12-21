@@ -137,7 +137,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.feedbird.after-sale",
@@ -359,7 +361,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.mixbloom.after-sale",
@@ -579,7 +583,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.lyfemarketing.after-sale",
@@ -805,7 +811,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.99dollarsocial.after-sale",
@@ -1025,7 +1033,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.superside.after-sale",
@@ -1241,7 +1251,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.vaynermedia.after-sale",
@@ -1454,7 +1466,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.wearesocial.after-sale",
@@ -1668,7 +1682,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.jellyfish.after-sale",
@@ -1873,7 +1889,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.monks.after-sale",
@@ -2081,7 +2099,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.whalar.after-sale",
@@ -2288,7 +2308,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.viralnation.after-sale",
@@ -2507,7 +2529,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.ignitesocialmedia.after-sale",
@@ -2718,7 +2742,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.ogilvy.after-sale",
@@ -2922,7 +2948,9 @@
     "and a blind read."
    ],
    "unit": "owner:4me",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wa",
+   "due": "2027-01-31"
   },
   {
    "id": "social-content.edelman.after-sale",
@@ -4049,7 +4077,9 @@
     "Needs a model outside 4pa and 4pc (T06). A lead decision."
    ],
    "unit": "owner:4pc",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wh",
+   "due": "2027-01-31"
   },
   {
    "id": "video-a.runway.enlarge-new-frames",
@@ -4075,7 +4105,9 @@
     "allowed model does it (T25). A lead decision."
    ],
    "unit": "owner:4pa",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wh",
+   "due": "2027-01-31"
   },
   {
    "id": "video-a.primordial-soup.relight-hybrid",
@@ -4101,7 +4133,9 @@
     "decision."
    ],
    "unit": "owner:4pa",
-   "status": "open"
+   "status": "after-launch",
+   "deferredBy": "4wh",
+   "due": "2027-01-31"
   },
   {
    "id": "video-b.remotion.t06",
