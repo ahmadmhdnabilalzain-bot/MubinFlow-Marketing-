@@ -1,0 +1,42 @@
+node --import tsx lab/w-cards-4/rehearse.mjs (LIGHTHOUSE_BIN set, 12.8.2)
+Stand-ins only, USD 0.
+== card path: copy of the real order ==
+RECORDED website-concept make by creative-director (USD 0.0001)
+AWAITING the creative director's sign-off: signoff <order> website-concept (LEDGER 4ld, 4qp)
+REHEARSAL (USD 0) in a copy
+expansion                          -> next: website-concept
+concepts in the document: 1
+sign-off website-concept           -> next: website-concept-pictures
+pictures document passes the contract: 1 concept(s)
+sign-off website-concept-pictures  -> next: website-visuals
+RECORDED the motion choice static by owner
+motion choice: static              -> next: website-visuals
+picks on file: 1 (card-s-3)
+website-copy: marked signed by hand (no make step exists)
+website-visuals made (design card-s-3) -> next: ready-to-judge
+sign-off website-visuals           -> next: website-design
+website-design made (design card-s-3) -> next: ready-to-judge
+sign-off website-design            -> next: website-build
+marked signed by hand: measurement-plan, website-brief
+website-build made (design card-s-3) -> next: approve
+review: the order waits at "approve"
+built page: build/index.html
+== five concepts: the same later steps ==
+five signed concepts               -> next: website-concept-pictures
+pictures document passes the contract: 5 concept(s)
+sign-off website-concept-pictures  -> next: pick
+RECORDED the owner's pick drum-glow
+owner picks among five             -> next: website-visuals
+RECORDED the motion choice static by owner
+motion choice: static              -> next: website-visuals
+picks on file: 1 (drum-glow)
+website-copy: marked signed by hand (no make step exists)
+website-visuals made (design drum-glow) -> next: ready-to-judge
+sign-off website-visuals           -> next: website-design
+website-design made (design drum-glow) -> next: ready-to-judge
+sign-off website-design            -> next: website-build
+marked signed by hand: measurement-plan, website-brief
+website-build made (design drum-glow) -> next: approve
+review: the order waits at "approve"
+built page: build/index.html
+real order unchanged: true

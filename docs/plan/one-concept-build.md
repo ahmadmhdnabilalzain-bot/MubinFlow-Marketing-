@@ -54,3 +54,11 @@ Fixed to S1 on the card path. Readers: the breadth count (skipped for one
 concept), the fingerprint (identity only) and the council's own gates,
 which the card path does not run. `conceptText`, the only concept text the
 makers get, does not include it. It changes nothing in the design.
+
+## Proof (lab/w-cards-4/rehearsal.txt)
+
+Stand-ins only. Not proved: the `step` sign-off, `pick` and `motion`
+commands (held by 4oj; their gate and filing functions ran instead);
+website copy (no make step on any path); concept pictures made by the
+pictures maker (the document is the pack's example cut to the card);
+the owner's approval of the built page.
