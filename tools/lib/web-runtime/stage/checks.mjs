@@ -1,0 +1,73 @@
+// What the assembler checks for the stage blocks before it builds:
+// each refusal is a sentence the model can act on. The picture is the
+// mount's own <img> and must be a file of the order; the page's
+// parameters must be names a style sheet can read.
+import path from 'node:path';
+import { PICTURE_HOST } from '../registry.mjs';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
+  '..', '..', '..', '..');
+const NAME = /^[a-z][A-Za-z0-9_]{0,39}$/;
+const FX = { 'blur-lens-effects': ['fx-blur-lens/src/register',
+  'registerBlurLens'], 'distort-effects': ['fx-distort/src/effects',
+  'registerDistort'] };
+
+function pictures(d, inner, files) {
+  const re = /<img\b[^>]*\ssrc\s*=\s*("([^"]*)"|'([^']*)')/gi;
+  const srcs = [...inner.matchAll(re)]
+    .map((m) => (m[2] ?? m[3]).replace(/^\//, ''));
+  if (!srcs.length) return [`${d.id}: the mount must hold an <img> of a `
+    + 'file of this order; it is the picture the block works on'];
+  return srcs.filter((s) => !files.includes(s)).map((s) => `${d.id}: the `
+    + `picture "${s}" is not a file of this order`);
+}
+
+const names = (list, what, id) => list.filter((n) => !NAME.test(n))
+  .map((n) => `${id}: "${n}" is not a usable ${what} name (a letter, `
+    + 'then letters, digits or _, at most 40)');
+
+function events(d, props) {
+  const bad = names(props.specs.map((s) => s.param), 'parameter', d.id);
+  const hover = props.specs.filter((s) => s.kind === 'hover' && !s.duration);
+  return [...bad, ...hover.map(() => `${d.id}: a hover needs a duration`)];
+}
+
+function variables(d, props) {
+  const vs = props.variables;
+  const out = names(vs.map((v) => v.name), 'variable', d.id);
+  if (new Set(vs.map((v) => v.name)).size !== vs.length) {
+    out.push(`${d.id}: two variables share a name`);
+  }
+  for (const v of vs) {
+    if (v.kind === 'colour') out.push(`${d.id}: "${v.name}" is a colour; `
+      + 'the block takes number and boolean variables only');
+    else if (v.kind === 'number' && !(v.min < v.max)) out.push(`${d.id}: `
+      + `"${v.name}" needs min below max`);
+  }
+  if (props.variant) out.push(`${d.id}: no variants are defined; leave `
+    + '"variant" empty');
+  return out;
+}
+
+/** Faults of effect params, from the layer stack's own check. */
+async function effect(d, props) {
+  const [file, fn] = FX[d.id];
+  const mod = await import(path.join(root, 'packages', `${file}.ts`));
+  const stack = await import(path.join(root,
+    'packages/layer-stack/src/plan.ts'));
+  mod[fn]();
+  const v = stack.checkStack({ width: 64, height: 64, layers: [{
+    id: 'p', source: { kind: 'solid', colour: '#000000' },
+    effects: [{ id: props.effect, params: props.params ?? {} }] }] });
+  return v.ok ? [] : [`${d.id}: ${v.reason}`];
+}
+
+/** Faults of one stage mount; [] for a block with no stage rule. */
+export async function stageFaults(d, props, inner, files) {
+  const out = [];
+  if (PICTURE_HOST.includes(d.id)) out.push(...pictures(d, inner, files));
+  if (d.id === 'scene-events') out.push(...events(d, props));
+  if (d.id === 'scene-variables') out.push(...variables(d, props));
+  if (FX[d.id]) out.push(...await effect(d, props));
+  return out;
+}
