@@ -53,6 +53,10 @@ report except W-REPO-SURVEY-2. Fresh Sonnet workers started:
   sessions. W-BUILD-REHEARSAL started (session_01VEtrwkErvouN7xWa8EAZEL,
   branch claude/w-build-rehearsal, brief docs/briefs/
   w-build-rehearsal.md, on the MubinFlow-Marketing environment).
+- 17:08Z: owner asked for a Fable sub-session (LEDGER 4xz): unit
+  W-CONVERGE, session_01VEtrwneEv2jtJ2cRwEMVMz, branch
+  claude/w-converge from claude/w-own-site-3, brief
+  docs/briefs/w-converge.md (gates as data, pre-submit check tool).
 - Keys: a card "Save the MubinFlow keys" was offered to the owner; a
   session the lead starts cannot ask for keys, one the owner starts can.
 - Own site: attempt 11 of website-concept was refused by the flow's
