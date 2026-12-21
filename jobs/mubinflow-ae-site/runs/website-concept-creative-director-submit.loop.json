@@ -9,11 +9,11 @@
   "segments": [
    {
     "id": "website/rules",
-    "sha": "caf783dc4cc81263"
+    "sha": "1572e22b27154811"
    },
    {
     "id": "website/order-steps",
-    "sha": "626f5fc0e370e800"
+    "sha": "1e4bb9ef2c7d21a3"
    }
   ]
  },

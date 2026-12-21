@@ -1,97 +1,41 @@
 make-out-of-step: website-concept still fails after its gate revision, so nothing is filed
 
-1. concept council-1: MubinFlow - Projects Management, Legal, F&B, Event Managemen is next in the signed brief and the concept leaves it out
+1. concept council-4: logo is not the council's; it is kept as given
 
-2. concept council-1: MubinFlow is coming soon and the concept leaves it out
+2. concept council-6: lookAndFeel differs from the council's and is not listed in `corrections` (field, was, now, rule)
 
-3. concept council-1: MubinFlow is coming soon and the concept leaves it out
+3. concept council-6: heroTreatment differs from the council's and is not listed in `corrections` (field, was, now, rule)
 
-4. concept council-1: MubinFlow is coming soon and the concept leaves it out
+4. concept council-6: productAndWork differs from the council's and is not listed in `corrections` (field, was, now, rule)
 
-5. concept council-1: MubinFlow is coming soon and the concept leaves it out
+5. concept council-6: rejectedWhy differs from the council's and is not listed in `corrections` (field, was, now, rule)
 
-6. concept council-1: MubinFlow is coming soon and the concept leaves it out
+6. concept council-1: layout names no language switch; the signed brief has english and arabic
 
-7. concept council-1: MubinFlow is coming soon and the concept leaves it out
+7. concept council-2: layout names no language switch; the signed brief has english and arabic
 
-8. concept council-1: the live products MubinFlow - Insurance Brokers, MubinFlow - Marketing carry no Live mark; say in `suite.how` that each live product shows a Live mark
+8. concept council-3: layout names no language switch; the signed brief has english and arabic
 
-9. concept council-1: the signed brief says 12 are coming
+9. concept council-4: layout names no language switch; the signed brief has english and arabic
 
-10. concept council-2: MubinFlow - Projects Management, Legal, F&B, Event Managemen is next in the signed brief and the concept leaves it out
+10. concept council-5: layout names no language switch; the signed brief has english and arabic
 
-11. concept council-2: MubinFlow is coming soon and the concept leaves it out
+11. concept council-1: the concept rests on one product's features (MubinFlow - Insurance Brokers); it must present the whole offer (4xr)
 
-12. concept council-2: MubinFlow is coming soon and the concept leaves it out
+12. concept council-2: a feature of MubinFlow - Insurance Brokers is claimed for the family: "One line runs through your company's work in MubinFlow: the enquiry, the quote, the payment, the renewal, the payslip an"; say it of Insurance Brokers by name (4xr)
 
-13. concept council-2: MubinFlow is coming soon and the concept leaves it out
+13. concept council-3: a note rests on one product's feature (MubinFlow - Insurance Brokers) without naming it: "A photoreal render of eight objects on one glass slab over honed basalt, lit from beneath: a policy folio, a proof print" (4xr)
 
-14. concept council-2: MubinFlow is coming soon and the concept leaves it out
+14. concept council-3: a note rests on one product's feature (MubinFlow - Insurance Brokers) without naming it: "The real client-home screen, the customer app home with policies, payments and claims, tagged 'Example: demo with fictio" (4xr)
 
-15. concept council-2: MubinFlow is coming soon and the concept leaves it out
+15. concept council-1: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-catalogue, proof-wall, authority-badge, ai-front-door (4xt)
 
-16. concept council-2: MubinFlow is coming soon and the concept leaves it out
+16. concept council-2: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-catalogue, proof-wall, authority-badge, ai-front-door (4xt)
 
-17. concept council-2: the live products MubinFlow - Insurance Brokers, MubinFlow - Marketing carry no Live mark; say in `suite.how` that each live product shows a Live mark
+17. concept council-3: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-catalogue, proof-wall, authority-badge, ai-front-door (4xt)
 
-18. concept council-2: the signed brief says 12 are coming
+18. concept council-4: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-catalogue, proof-wall, authority-badge, ai-front-door (4xt)
 
-19. concept council-3: MubinFlow - Projects Management, Legal, F&B, Event Managemen is next in the signed brief and the concept leaves it out
+19. concept council-5: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-catalogue, proof-wall, authority-badge, ai-front-door (4xt)
 
-20. concept council-3: MubinFlow is coming soon and the concept leaves it out
-
-21. concept council-3: MubinFlow is coming soon and the concept leaves it out
-
-22. concept council-3: MubinFlow is coming soon and the concept leaves it out
-
-23. concept council-3: MubinFlow is coming soon and the concept leaves it out
-
-24. concept council-3: MubinFlow is coming soon and the concept leaves it out
-
-25. concept council-3: MubinFlow is coming soon and the concept leaves it out
-
-26. concept council-3: the live products MubinFlow - Insurance Brokers, MubinFlow - Marketing carry no Live mark; say in `suite.how` that each live product shows a Live mark
-
-27. concept council-3: the signed brief says 12 are coming
-
-28. concept council-4: MubinFlow - Projects Management, Legal, F&B, Event Managemen is next in the signed brief and the concept leaves it out
-
-29. concept council-4: MubinFlow is coming soon and the concept leaves it out
-
-30. concept council-4: MubinFlow is coming soon and the concept leaves it out
-
-31. concept council-4: MubinFlow is coming soon and the concept leaves it out
-
-32. concept council-4: MubinFlow is coming soon and the concept leaves it out
-
-33. concept council-4: MubinFlow is coming soon and the concept leaves it out
-
-34. concept council-4: MubinFlow is coming soon and the concept leaves it out
-
-35. concept council-4: the live products MubinFlow - Insurance Brokers, MubinFlow - Marketing carry no Live mark; say in `suite.how` that each live product shows a Live mark
-
-36. concept council-4: the signed brief says 12 are coming
-
-37. concept council-5: heroTreatment makes a claim ("Approved by")
-
-38. concept council-5: MubinFlow - Projects Management, Legal, F&B, Event Managemen is next in the signed brief and the concept leaves it out
-
-39. concept council-5: MubinFlow is coming soon and the concept leaves it out
-
-40. concept council-5: MubinFlow is coming soon and the concept leaves it out
-
-41. concept council-5: MubinFlow is coming soon and the concept leaves it out
-
-42. concept council-5: MubinFlow is coming soon and the concept leaves it out
-
-43. concept council-5: MubinFlow is coming soon and the concept leaves it out
-
-44. concept council-5: MubinFlow is coming soon and the concept leaves it out
-
-45. concept council-5: the live products MubinFlow - Insurance Brokers, MubinFlow - Marketing carry no Live mark; say in `suite.how` that each live product shows a Live mark
-
-46. concept council-5: the signed brief says 12 are coming
-
-47. concept council-4: The headline only makes sense after reading the page: it has no word for the offer, the audience or the outcome. (4qm)
-
-48. concept council-5: Neither the headline nor the lead says who it is for or what they get (businesses, companies, sectors...). (4qm)
+20. Rule restated: every field of a concept that differs from the council pick (lookAndFeel, heroTreatment, productAndWork, motion, type, layout and the rest) must be listed in that concept's `corrections` as {field, was, now, rule}, or be left exactly as the council wrote it. Fix only what the reasons name; do not rewrite other fields.
