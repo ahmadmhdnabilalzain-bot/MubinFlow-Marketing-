@@ -1,0 +1,44 @@
+FIX-SEAT-FILM: seats judge a film from its written description
+(LEDGER 4or, 4os, 4vc). Work of 21 December 2026.
+
+WHAT CHANGED
+- tools/lib/motion-gemini.mjs: describeFilm(file): the film's
+  description is made by Gemini Flash once, kept beside the film as
+  <film>.description.txt (the note under the film's folder) and
+  reused; a film with a valid note is never asked again. A description
+  that falls short of 4os (words, 2 s gaps) is a gap and is thrown.
+- tools/lib/seat-eyes.mjs: filmFrames is gone; socialLook gives the
+  post's own picture only; filmFacts gives a seat the measured figures
+  and the description (no contact sheet, no frame times) and refuses a
+  film with no description in words; assertNoFrames (also inside
+  asImages) refuses any frame or contact sheet; adLook reads the new
+  creative picture (a still's file, or a video's description).
+- tools/lib/social-film.mjs, social-order-seams.mjs: the creative
+  director's seat gets seatFacts (figures + description); the
+  description is made once per film through the `describe` seam
+  (usage: job of the order, step social-describe, role motion-notes).
+- tools/lib/order-look.mjs: orderLook never shows a film as frames;
+  orderFilms gives its description.
+- packages/runner/src/social-agents.ts: the seat's FilmFacts has a
+  `description`, no contact sheet; a reel or story with no description
+  is refused in words before any model; a frame or contact sheet in
+  the pictures is refused; the prompt says the film is read as words.
+- packages/worker-service/src/ads-ports.ts: AdsCreative.picture =
+  { kind: "still", file } | { kind: "video", description }.
+
+TESTS (fail before, pass after)
+- tools/seat-sees.test.mjs (9): no frame or contact sheet reaches a
+  film seat; the description meets 4os, is filed beside the film and
+  made once for three seats; a short one is refused; the cached prefix
+  is the same for maker, reviewer and judge and holds no description.
+- tools/social-film.test.mjs updated (seat gets description, no sheet).
+- packages/runner tests/social-agents.test.ts: film as words, refusals.
+
+LIVE (4kg): NOT RUN. No Gemini key is configured for this session:
+the relay (mf-gemini-relay.mubinflow.workers.dev) answers "no key"
+(HTTP 401), and the session's injected credentials hold no Google
+host. The brief says stop and report; frames are not a fallback.
+Nothing was spent (USD 0). To run it once a key exists:
+  SEAT_FILM=<a studio reel .mp4> NODE_USE_ENV_PROXY=1 \
+    node --import tsx tools/seat-sees-social-live.mjs
+(it makes the Gemini description, then runs the social seat on it).

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glow surfaces</title>
+<style>
+:root{--ink:#e8ebf0;--mute:#a4abb8;--bg:#12151b;--card:#14171e;
+  --hair:rgb(232 235 240/.06);color-scheme:dark light}
+:root[data-theme=light]{--ink:#181c24;--mute:#4a5262;--bg:#e9ecf1;
+  --card:#eef0f4;--hair:rgb(24 28 36/.06);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.5 Inter,system-ui,sans-serif;padding:48px 24px}
+main{max-width:1200px;margin:0 auto}
+h1,h2,h3{text-wrap:balance}
+h1{font-size:32px;letter-spacing:-.02em;margin:0 0 8px;font-weight:600}
+h2{font-size:14px;letter-spacing:.02em;color:var(--mute);margin:56px 0 16px;
+  font-weight:500}
+.lede{max-width:60ch;color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--card);border-radius:16px;padding:24px;
+  min-height:168px;border:.5px solid var(--hair)}
+.card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em;font-weight:600}
+.card p{margin:0;color:var(--ink);font-size:15px;max-width:42ch}
+.card small{display:block;margin-top:16px;color:var(--mute);
+  font-variant-numeric:tabular-nums}
+.r-sharp{border-radius:4px}.r-round{border-radius:28px}
+.r-odd{border-radius:4px 28px 16px 28px}
+@media (max-width:720px){body{padding:32px 16px}.grid{grid-template-columns:1fr;
+  gap:16px}}
+</style>
+<script>
+if(new URLSearchParams(location.search).get("theme")==="light")
+  document.documentElement.dataset.theme="light";
+</script>
+</head>
+<body>
+<main>
+<h1>Showroom enquiries, Deira and Business Bay</h1>
+<p class="lede">One trade shop, three ways a card answers the pointer.
+Each row uses a different treatment on the same three cards.</p>
+
+<h2>Pointer spotlight</h2>
+<div class="grid" id="spotlight">
+  <article class="card" data-glow="spotlight"><h3>Gold counter</h3>
+    <p>Walk-in enquiries from the Gold Souk, answered the same day.</p>
+    <small>Open 10:00 to 22:00</small></article>
+  <article class="card" data-glow="spotlight"><h3>Trade desk</h3>
+    <p>Wholesale lists for buyers in Business Bay and Jebel Ali.</p>
+    <small>Orders close 17:00</small></article>
+  <article class="card" data-glow="spotlight"><h3>Repairs</h3>
+    <p>Resizing and stone setting, collected from the Deira shop.</p>
+    <small>Ready in 3 working days</small></article>
+</div>
+
+<h2>Travelling border light</h2>
+<div class="grid" id="beam">
+  <article class="card r-sharp" data-beam><h3>Gold counter</h3>
+    <p>Walk-in enquiries from the Gold Souk, answered the same day.</p>
+    <small>Corner radius 4 px</small></article>
+  <article class="card r-round" data-beam><h3>Trade desk</h3>
+    <p>Wholesale lists for buyers in Business Bay and Jebel Ali.</p>
+    <small>Corner radius 28 px</small></article>
+  <article class="card r-odd" data-beam><h3>Repairs</h3>
+    <p>Resizing and stone setting, collected from the Deira shop.</p>
+    <small>Corners 4, 28, 16 and 28 px</small></article>
+</div>
+
+<h2>Glare</h2>
+<div class="grid" id="glare">
+  <article class="card" data-glow="glare"><h3>Gold counter</h3>
+    <p>Walk-in enquiries from the Gold Souk, answered the same day.</p>
+    <small>Open 10:00 to 22:00</small></article>
+  <article class="card" data-glow="glare"><h3>Trade desk</h3>
+    <p>Wholesale lists for buyers in Business Bay and Jebel Ali.</p>
+    <small>Orders close 17:00</small></article>
+  <article class="card" data-glow="glare"><h3>Repairs</h3>
+    <p>Resizing and stone setting, collected from the Deira shop.</p>
+    <small>Ready in 3 working days</small></article>
+</div>
+</main>
+<script src="glow.js"></script>
+</body>
+</html>

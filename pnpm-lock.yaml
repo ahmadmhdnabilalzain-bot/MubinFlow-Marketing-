@@ -2494,6 +2494,9 @@ importers:
 
   packages/site-runtime:
     dependencies:
+      '@dimforge/rapier3d-compat':
+        specifier: 0.21.0
+        version: 0.21.0
       hls.js:
         specifier: 1.7.4
         version: 1.7.4

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navigation effects lab</title>
+<style>
+  :root { --ink: #111; --paper: #f6f3ee; --gold: #f4c542; }
+  body { margin: 0; padding: 24px 16px 48px; background: var(--paper);
+    color: var(--ink); font: 16px/1.4 system-ui, sans-serif; }
+  h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    margin: 28px 0 10px; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+  #dock { display: flex; gap: 8px; align-items: flex-end; height: 120px;
+    padding: 0 12px 10px; background: #e4ded4; border-radius: 18px;
+    width: fit-content; max-width: 100%; box-sizing: border-box; }
+  #dock a { display: grid; place-items: center; min-width: 52px;
+    height: 48px; padding: 0 10px; background: #fff; border-radius: 12px;
+    box-shadow: 0 1px 3px #0003; font-size: 14px; }
+  #goo { display: flex; gap: 4px; padding: 6px; background: #e4ded4;
+    border-radius: 999px; width: fit-content; max-width: 100%;
+    box-sizing: border-box; flex-wrap: wrap; --nf-blob: var(--gold); }
+  #goo a { padding: 10px 16px; border-radius: 999px; font-size: 15px; }
+  #flow { border-top: 1px solid var(--ink); --nf-flow-bg: var(--ink);
+    --nf-flow-fg: var(--paper); }
+  #flow a { display: block; padding: 18px 8px; font-size: 28px;
+    border-bottom: 1px solid var(--ink); }
+  #flow .nf-flow-track span { font-size: 28px; }
+  @media (max-width: 480px) {
+    #dock { gap: 4px; padding: 0 8px 10px; }
+    #dock a { min-width: 0; padding: 0 7px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<h2 id="t-dock">Dock</h2>
+<nav id="dock" aria-labelledby="t-dock"></nav>
+<h2 id="t-goo">Gooey</h2>
+<nav id="goo" aria-labelledby="t-goo"></nav>
+<h2 id="t-flow">Flowing menu</h2>
+<nav id="flow" aria-labelledby="t-flow"></nav>
+<script src="./nav-fx.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const ar = q.get("lang") === "ar";
+  document.documentElement.lang = ar ? "ar" : "en";
+  document.documentElement.dir = ar ? "rtl" : "ltr";
+  const names = ar ?
+    ["الرئيسية", "الخدمات", "أعمالنا", "الأسعار", "تواصل معنا"] :
+    ["Home", "Services", "Work", "Pricing", "Contact"];
+  for (const id of ["dock", "goo", "flow"]) {
+    document.getElementById(id).innerHTML = names.map((n, i) =>
+      `<a href="#${id}-${i}"${id === "goo" && i === 0 ?
+        ' aria-current="page"' : ""}>${n}</a>`).join("");
+  }
+  const env = NavFx.detectEnv();
+  window.__nf = {
+    env,
+    dock: NavFx.mountDock(document.getElementById("dock"), env),
+    goo: NavFx.mountGooey(document.getElementById("goo"), env),
+    flow: NavFx.mountFlowing(document.getElementById("flow"), env),
+  };
+</script>
+</body>
+</html>

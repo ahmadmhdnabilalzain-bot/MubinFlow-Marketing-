@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Globe and UAE map proof</title>
+<style>
+  :root { --fx-globe-ink: #8aa0b8; --fx-globe-accent: #f2b84b;
+    --fx-globe-pin: #fff; --fx-globe-land: #16222f; }
+  html, body { margin: 0; background: #0b121a; }
+  #globe { width: 100vw; height: min(70vw, 720px); }
+  @media (max-width: 600px) { #globe { height: 100vw; } }
+</style>
+</head>
+<body>
+<div id="globe"></div>
+<script type="module" src="./globe.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+capc-site-utils live proof (LEDGER 4kg, 4vy)
+Real modules on the lab page, headless Chromium. No model call, no fal, no spend. Nothing judged (4tr).
+
+1440: progress bar 0 at top, 0.50 at half, 1 at the bottom (page 2829px scrollable)
+1440: header hidden after scroll down true, hidden after scroll up false
+1440: share result "shared" with a share sheet; "copied" with none, link copied: http://127.0.0.1:44183/?nonative=1
+1440: J moved the page 720px, / focused the search; typing "jjj/" in it gave "jjj/" and moved the page 0px
+1440: card clip-path is a polygon of 52 points
+1440: exit prompts before consent 0, after the choice and two exits 1
+375: progress bar 0 at top, 0.50 at half, 1 at the bottom (page 2555px scrollable)
+375: header hidden after scroll down true, hidden after scroll up false
+375: share result "shared" with a share sheet; "copied" with none, link copied: http://127.0.0.1:44183/?nonative=1
+375: J moved the page 560px, / focused the search; typing "jjj/" in it gave "jjj/" and moved the page 0px
+375: card clip-path is a polygon of 52 points
+375: exit prompts before consent 0, after the choice and two exits 1
+reduced motion: bar transition 0s, header transition 0s, header hidden true, bar at the bottom 1.00
+
+Tests (packages/site-runtime, src/fx/site-utils, 2 files):
+  site-utils.test.ts          20 passed (before the change: 0, the module
+                              was missing and the file failed to load)
+  site-utils.browser.test.ts  13 passed (Chromium, 1440 and 375 wide, and
+                              reduced motion)
+Package: 651 passed, 1 failed (tests/post-chain.test.ts, which also fails
+on the base), 2 skipped. tsc --noEmit clean for src. tsc on
+tsconfig.node.json reports tests/web-b-alpha-review.test.ts (51, 58), also
+on the base. check-lines ok. pool ingest-check ok.
+
+Outputs: lab/cap-map/web-c/site-utils/ (index.html, run-log.txt, frames/:
+progress, hidden, share, squircle, exit at 1440 and 375; reduced-motion).
+Exit-intent module (exit.ts) was added beside the five named files: the
+section's test list needs it and no named file holds it.
+spend: USD 0.00 (no fal call, no model call)
+RESULT: every check for this unit passed

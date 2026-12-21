@@ -1,0 +1,24 @@
+{
+  "desk-1440": {
+    "form": "live",
+    "errors": [],
+    "ropeLengthDragged": 1.200000954285528,
+    "ropeLengthAfterThrow": 1.1858151066300062,
+    "settleSecondsAfterRelease": 3.123,
+    "restLength": 1.1999837823388284,
+    "designLength": 1.2
+  },
+  "phone-375": {
+    "form": "live",
+    "errors": [],
+    "ropeLengthDragged": 1.1999765321454952,
+    "ropeLengthAfterThrow": 1.1523550678825947,
+    "settleSecondsAfterRelease": 3.156,
+    "restLength": 1.2000004658886083,
+    "designLength": 1.2
+  },
+  "reduced-1440": {
+    "form": "still",
+    "errors": []
+  }
+}

@@ -1,0 +1,6 @@
+filed: 2026-12-21
+cmd: npx vitest run -c vitest.journeys.config.ts tests/journeys/seo-launch.test.ts
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Duration  6.99s (import 36%, tests 36%, transform 28%)
+exit: 0

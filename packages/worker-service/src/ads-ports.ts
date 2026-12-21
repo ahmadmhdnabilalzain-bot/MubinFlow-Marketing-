@@ -59,9 +59,15 @@ export type AdsPlatformPlan = { platform: AdsPlatform; adAccountId: string;
 export type AdsPlan = { id: string; monthlyAed: number; totalAed: number;
   startDate: string; platforms: AdsPlatformPlan[] };
 
-/** One ad the client is shown. */
+/** What a seat sees of a creative (LEDGER 4or, 4vc): a still is a file
+ * path to its picture; a video is the written description of the film
+ * (Gemini Flash, with the figures code measured), never frames. */
+export type AdsPicture = { kind: "still"; file: string }
+  | { kind: "video"; description: string };
+/** One ad the client is shown. `picture` is what the campaign-build
+ * seat looks at; a creative without it is refused by the seat. */
 export type AdsCreative = { id: string; platform: AdsPlatform;
-  text: { en: string; ar: string } };
+  text: { en: string; ar: string }; picture?: AdsPicture };
 export type AdsShown = { link: string; creatives: AdsCreative[] };
 
 /** What the client did in the app. The act source (signed-in) fills
