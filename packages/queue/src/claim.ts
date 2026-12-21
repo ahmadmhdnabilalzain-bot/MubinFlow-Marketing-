@@ -62,6 +62,21 @@ export async function reclaimLapsed(tx: SqlQuery, now: number,
   return r.rows.length;
 }
 
+/** One unit by the caps; when none fits and the settings lend, one
+ * more under the lent cap: nobody else waits within their caps (the
+ * first pass found none), so a big order may use the idle slots. */
+async function takeOne(tx: SqlQuery, t: number, worker: string,
+  s: QueueSettings): Promise<Unit | null> {
+  const pass = (perClient: number, perKind: number, kinds: object) =>
+    tx.query(TAKE, [t, perClient, perKind, JSON.stringify(kinds),
+      randomUUID(), worker, t + s.leaseMs]);
+  let r = await pass(s.perClient, s.perKind, s.kinds);
+  if (!r.rows[0] && s.lendClient && s.lendClient > s.perClient) {
+    r = await pass(s.lendClient, s.lendClient, {});
+  }
+  return r.rows[0] ? unitOf(r.rows[0]) : null;
+}
+
 /** Takes up to `n` units for a worker, each with a lease of its own. */
 export async function claim(db: SqlRunner, now: Clock, worker: string,
   n = 1, s: QueueSettings = QUEUE_DEFAULTS): Promise<Unit[]> {
@@ -71,10 +86,8 @@ export async function claim(db: SqlRunner, now: Clock, worker: string,
     await reclaimLapsed(tx, t, s.leaseLossRetries);
     const out: Unit[] = [];
     for (let i = 0; i < n; i++) {
-      const u = await tx.query(TAKE, [t, s.perClient, s.perKind,
-        JSON.stringify(s.kinds), randomUUID(), worker, t + s.leaseMs]);
-      if (!u.rows[0]) break;
-      const unit = unitOf(u.rows[0]);
+      const unit = await takeOne(tx, t, worker, s);
+      if (!unit) break;
       out.push(unit);
     }
     return out;

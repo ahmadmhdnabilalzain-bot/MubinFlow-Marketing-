@@ -28,6 +28,9 @@ export type QueueSettings = {
   perClient: number;
   /** Running at once for one client of one kind; `kinds` overrides. */
   perKind: number; kinds: Record<string, number>;
+  /** Where nothing else waits within its caps, one client may run up
+   * to this many at once (all kinds); unset, the caps are hard. */
+  lendClient?: number;
   /** Milliseconds a lease lasts without a heartbeat. */
   leaseMs: number;
   /** A failed unit is tried again after these delays; then it fails. */
