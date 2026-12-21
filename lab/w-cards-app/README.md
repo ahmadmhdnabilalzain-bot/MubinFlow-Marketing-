@@ -1,0 +1,44 @@
+# Card path in the live app: rehearsal proof
+
+Free run (USD 0) of the real app and worker over a real PostgreSQL, from
+a signed brief to the concept written for the client's pick.
+
+## Real
+
+Sign-up, intake chat, confirmed brief, signed payment event, order file
+opened by the flow's `init`, worker order machines, card code gates,
+store documents, the sign-in and pick pages in a browser, the flow's
+`make website-concept` for the pick.
+
+## Stand-ins
+
+- Writers, ranking and picture reader: recorded answers.
+- Pictures: made-up pages drawn by code, 3 s apart.
+- Concept writer and its review: the `cards-expand --rehearse` answers.
+- Payment provider: its one outside call.
+
+## Done by hand by the harness
+
+- The brief read-back is confirmed by `harness/readback.ts`. The app has
+  no page for it on a website order.
+- The first tick meets that hold and backs off 15 minutes;
+  `harness/start.sh` drops that one job row (an operator's retry).
+
+## Run it
+
+PostgreSQL on 127.0.0.1:5439, then from the repository root:
+
+    bash lab/w-cards-app/harness/start.sh
+    bash lab/w-cards-app/harness/kill-run.sh
+    bash lab/w-cards-app/harness/web.sh &
+    npx tsx lab/w-cards-app/harness/shots.ts before-pick --pick
+    npx tsx lab/w-cards-app/harness/shots.ts picked
+
+The pick locks after 5 minutes; the running worker then writes it out.
+
+## Files
+
+- `run/`: stand-in call log, the log at the kill, the pick, the order's
+  records and the store's documents.
+- `shots/`: pick page before and after the pick, 1440 and 390 px,
+  English and Arabic.

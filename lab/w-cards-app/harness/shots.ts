@@ -31,6 +31,9 @@ async function open(p: Page, lang: string) {
     { timeout: 120_000 });
   await p.waitForSelector("[data-testid=concepts-form], "
     + "[data-testid=concepts-picked]", { timeout: 120_000 });
+  // the dev server's own badge is no part of the app
+  await p.evaluate(() =>
+    document.querySelectorAll("nextjs-portal").forEach((e) => e.remove()));
   // every picture loaded before the shot, lazy ones included
   await p.evaluate(async () => {
     for (const i of document.querySelectorAll("img")) {
