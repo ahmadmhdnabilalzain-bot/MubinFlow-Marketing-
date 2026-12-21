@@ -1,0 +1,22 @@
+{
+  "unit": "GAP-BAN-FIT-B",
+  "branch": "claude/gap-ban-fit-b",
+  "sha": "1e1355e4",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy",
+    "4sd",
+    "4sf"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test web-gap-ban-fit-b, web-orders, rival-gaps",
+      "output": "org/acceptance/runs/gap-ban-fit-b-tests.txt"
+    }
+  ],
+  "live": "docs/verification/gap-ban-fit-b.txt",
+  "visual": true,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [],
+  "status": "done"
+}
