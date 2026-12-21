@@ -34,7 +34,8 @@ export function FilmUpload({ words, base = "", locale = "en" }: {
       size: size(locale, r.size) }) } : { ok: false, text: r.why });
   }
   return <div className="grid gap-2">
-    <input type="file" aria-label={words.choose} className="w-full min-w-0 max-w-full py-2"
+    <input type="file" aria-label={words.choose}
+      className="w-full min-w-0 max-w-full py-2"
       accept={ACCEPT}
       disabled={pct !== null}
       onChange={(e) => void pick(e.target.files?.[0])} />

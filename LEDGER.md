@@ -4236,3 +4236,25 @@ The owner's words are in
   https://mubinflow-marketing-staging.onrender.com/marketing is set in
   the Supabase project's URL configuration (site URL or redirect
   list) for sign-in links.
+- **4xw** (2026-12-21) Lead, technical: the mubinflow.ae unit's spend
+  cap rises from USD 55 to USD 70 (hard stop) for the council remake
+  under 4xs-4xu; a council draft that breaks a shape limit or the
+  ambition door gets one coded repair pass before it counts as a
+  failure; no gate is loosened. Client words in jobs/ stay verbatim.
+- **4xx** (2026-12-21) Owner: "Remove the spending cap. I don't want
+  the work to stop suddenly just because there's a cap and then we
+  repeat things over and over again ... what's the solution? ... Are
+  we gonna keep on doing attempts after attempts?" Rule: no spend cap
+  stops a unit's run (supersedes the USD 70 of 4xw); every paid call
+  is still logged and reported. The flow converges instead of
+  retrying: a gate fault sends back only the faulty sentence or field
+  for repair, and a refused run keeps every part that passed and reruns
+  only the failed part. A blind rerun of a whole step is refused.
+- **4xy** (2026-12-21) Owner: "let's wrap up the work here. I want to
+  switch to my other account, save a checkpoint here, do a proper
+  handover, full one, make sure even the chat is included in the repo
+  somewhere so that the other session is not lost anywhere and I don't
+  have to repeat myself." Done: HANDOVER.md rewritten for the next lead;
+  the chat of 20 and 21 December is in
+  docs/history/chat-2026-12-20-21.md (emails, ids and keys removed, the
+  repository being public). The next lead reads it before acting.

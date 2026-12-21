@@ -56,7 +56,8 @@ export async function Files({ v }: { v: SetupView }) {
   </form>
   <section aria-labelledby="film-title" className="mt-6 grid gap-2">
     <h3 id="film-title" className="text-sm font-medium">{t("film.title")}</h3>
-    <FilmUpload base={BASE_PATH} locale={locale} words={{ choose: t("film.choose"),
+    <FilmUpload base={BASE_PATH} locale={locale}
+      words={{ choose: t("film.choose"),
       hint: t("film.hint"), sending: t("film.sending"),
       done: t("film.done") }} />
   </section></>;
