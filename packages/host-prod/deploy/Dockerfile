@@ -13,17 +13,23 @@ RUN apt-get update \
 # now (about 23 MB) so a start never downloads it. The cache is under
 # /opt so every user of the image reads the same copy.
 ENV RERANK_PYTHON=/opt/rerank/venv/bin/python HF_HOME=/opt/rerank/hf
-COPY tools/rerank-requirements.txt tools/rerank.py /opt/rerank/src/
+COPY tools/rerank-requirements.txt tools/rerank.py tools/embed.py \
+     /opt/rerank/src/
 RUN python3 -m venv /opt/rerank/venv \
     && /opt/rerank/venv/bin/pip install --no-cache-dir \
          -r /opt/rerank/src/rerank-requirements.txt \
     && /opt/rerank/venv/bin/python /opt/rerank/src/rerank.py --prefetch \
-    && /opt/rerank/venv/bin/python /opt/rerank/src/rerank.py --check
+    && /opt/rerank/venv/bin/python /opt/rerank/src/rerank.py --check \
+    && /opt/rerank/venv/bin/python /opt/rerank/src/embed.py --prefetch \
+    && /opt/rerank/venv/bin/python /opt/rerank/src/embed.py --check
 
 RUN corepack enable
 WORKDIR /app
 COPY . .
 RUN pnpm install --frozen-lockfile
+# The meaning index, built once for every section (about 10 minutes on
+# four cores, 19 MB): lab/private/embeddings/ is generated, not committed.
+RUN node tools/build-embeddings.mjs
 
 # The reframe, caption and video tools (runbook section 3b): one venv
 # with the three pinned requirement files, the three python variables,

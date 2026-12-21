@@ -1,7 +1,7 @@
 // Types of the reranker client (tools/lib/rerank-client.mjs).
 export const CANDIDATES: number;
 export function runtimeStatus(): { ok: boolean; why?: string };
-export class Reranker {
+export class Reranker extends PyServer {
   scores(query: string, texts: string[]): Promise<number[]>;
   stop(): void;
 }
@@ -15,3 +15,5 @@ export function rerankHits<H extends { doc: { heading: string;
 export function startupCheck(o?: { log?: { warn(m: string): void;
   info(m: string): void }; probe?: () => Promise<void> }): Promise<string>;
 export function resetStartupCheck(): void;
+export class PyServer { constructor(script?: string);
+  call(req: unknown): Promise<any>; stop(): void; }

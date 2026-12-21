@@ -299,6 +299,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     packFilesRead: packs.filesRead(), knowledgeHits: know.filesHit(),
     knowledgeSections: know.sectionsHit(),
     ...(know.rerank ? { knowledgeRerank: know.rerank } : {}),
+    ...(know.dense ? { knowledgeDense: know.dense } : {}),
     seconds: secs });
   await chain;
   return MarketingAgentRun.parse({ id: cfg.ids(), client: t.client,
