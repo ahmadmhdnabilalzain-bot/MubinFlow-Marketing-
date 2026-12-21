@@ -11,7 +11,8 @@ import { createRequire } from 'node:module';
 import { assemble } from './lib/web-assemble.mjs';
 
 const FAMILIES = ['sky', 'coast', 'terrain', 'interior', 'abstract',
-  'dunes', 'skyline', 'studio', 'arcade'];
+  'dunes', 'skyline', 'studio', 'arcade', 'oasis', 'creek', 'fort',
+  'gallery'];
 const RIGS = ['daylight', 'golden', 'overcast', 'softbox', 'moonlit',
   'lamplit'];
 const FINISHES = ['matte', 'satin', 'gloss', 'chrome', 'frosted',
@@ -27,7 +28,7 @@ const run = (props) => assemble(page(props), { dir: tmp(), files: FILES });
 const prop = (id) => JSON.parse(fs.readFileSync('org/web-blocks.json',
   'utf8')).blocks.find((b) => b.id === 'env-scene').props.properties[id];
 
-test('the catalogue lists the nine families, six rigs, six finishes',
+test('the catalogue lists the thirteen families, six rigs, six finishes',
   () => {
     assert.deepEqual(prop('family').enum, FAMILIES);
     assert.deepEqual(prop('rig').enum, RIGS);

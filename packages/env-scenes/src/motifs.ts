@@ -10,6 +10,13 @@ const poly = (pts: number[][], fill: string) =>
   `<polygon points="${pts.map((p) => p.map(f).join(",")).join(" ")}" `
   + `fill="${fill}"/>`;
 
+/** Ground colour, the x of three shapes, their colour per new world. */
+const SETS_MOTIF: Partial<Record<FamilyId, [string, number[], string]>> = {
+  oasis: ["#e2b67c", [0.2, 0.5, 0.75], "#3f7d3a"],
+  creek: ["#1d5f78", [0.25, 0.5, 0.7], "#e4cfa8"],
+  fort: ["#dcb988", [0.15, 0.45, 0.78], "#cfb085"],
+  gallery: ["#d9d5cc", [0.2, 0.5, 0.75], "#f2efe8"] };
+
 function arch(x: number, w: number, h: number, fill: string): string {
   const top = h * 0.3, base = h * 0.78;
   return `<path d="M${f(x)} ${f(base)}V${f(top + w * 0.5)}Q${f(x)} `
@@ -35,5 +42,9 @@ export function extraMotif(family: FamilyId, w: number, h: number,
     [w * 0.58, y]], c);
   if (family === "arcade") return [0.12, 0.38, 0.64].map((x) =>
     arch(w * x, w * 0.24, h, sun)).join("");
-  return "";
+  const set = SETS_MOTIF[family];
+  if (!set) return "";
+  return rect(0, y, w, h - y, set[0]) + set[1].map((x, i) => poly([
+    [w * x, y], [w * x + w * 0.05, h * (0.34 + i * 0.05)],
+    [w * x + w * 0.1, y]], set[2])).join("");
 }

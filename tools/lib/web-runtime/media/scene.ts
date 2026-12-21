@@ -19,7 +19,8 @@ const kept = (h: HTMLElement) => [...h.children];
 export const explode: Adapter = (host, p, env) => {
   const k = kept(host), s = section(host, p["mode"]);
   return settle(mountExplode(host, env, { glbUrl: href(p["glbUrl"]),
-    outline: p["outline"], spread: p["spread"], stagger: p["stagger"],
+    outline: p["outline"], hover: p["hover"], spread: p["spread"],
+    stagger: p["stagger"],
     mode: p["mode"], section: s, ...(p["prefix"] ? { prefix: p["prefix"] }
       : {}) }), k);
 };

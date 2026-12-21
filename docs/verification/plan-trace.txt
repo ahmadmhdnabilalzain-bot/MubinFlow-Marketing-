@@ -1,0 +1,38 @@
+W-PLAN-TRACE: proof without spend (dry run through the coded flow)
+Date: 2026-12-21
+Command: node --import tsx tools/lib/plan-trace-cases.mjs
+Scope: the real writer loop (loopWriter, scripted ask, no model), the real
+order seams (socialSeams: makeSet, senior), the film doors faked
+(genfilm-fakes.mjs), the describer faked. No paid call, nothing sent.
+The describer of case 2 is faked with a description that leaves the
+fourth shot out; case 1 plants a rule id the writer's step did not read
+and a plan without its cta beat; case 3 plants a prompt that gained a
+crowd and a banner; case 4 plants a picture prompt that gained a crowd
+and lettering, and a made picture that does not show the plan.
+
+--- transcript ---
+1. a plan that names a rule its step did not read, and has no cta beat, goes back to the writer before any call:
+   - motion: shot 2: applied[0]: "social/invented-rule" is not a section this step retrieved
+   - motion: the ad shape has the beats hook, problem, solution, proof, cta in that order; the plan has hook, problem, solution, proof
+   after the repair: made=true, doors called=true
+2. the film is made; its description leaves out the fourth shot:
+   shot ids on the calls: s1 s2 s3 s4 s5
+   the seat is not asked; the piece goes back: film: shot s4 of the plan is missing from the film: the description has nothing between 11 and 15 s
+   after the repair the sheet reads: s1:match s2:match s3:match s4:match s5:match
+   signed off=true, sheet filed=true; rows:
+   s1 | match | coverage 1 | length 3 s of 3, mouth pass
+   s2 | match | coverage 1 | length 4 s of 4
+   s3 | match | coverage 1 | length 4 s of 4
+   s4 | match | coverage 0.83 | length 4 s of 4
+   s5 | match | coverage 1 | length 5 s of 5
+3. a prompt that gained a crowd and a banner is refused:
+   - shot s1: the prompt adds 2 person word(s) the plan did not ask for (no extra people)
+   - shot s1: the prompt asks for words on screen the plan did not (banner, slogan)
+4. a post: a full picture prompt that adds a crowd and lettering, then one that keeps to the plan:
+   - the picture prompt adds a person the plan did not ask for
+   - the picture prompt asks for words in the picture the plan did not (sign, letter)
+   the clean prompt: 0 faults
+   the made picture does not show the plan: picture: the plan's picture is missing from the picture: the description of the picture does not show what the plan asked for
+   after the repair signed off=true
+
+Tests: node --test tools/plan-trace.test.mjs tools/plan-trace-seams.test.mjs

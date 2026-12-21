@@ -267,3 +267,38 @@ describe("the cost rule: the forecast's pause after the first days", () => {
     expect(r.paused()).toEqual([]);
   });
 });
+
+describe("pauses are made together", () => {
+  it("a slow pause on one platform does not hold another's", async () => {
+    const r = await running(["meta", "tiktok"]);
+    // each pause waits until the other has begun: made one after the
+    // other, neither would ever end
+    const began: string[] = [];
+    let open!: () => void;
+    const both = new Promise<void>((ok) => { open = ok; });
+    r.ports.run = { ...r.ports.run, pause: async (_c, _o, x) => {
+      began.push(x);
+      if (began.length === 2) open();
+      await Promise.race([both, new Promise((_, no) => setTimeout(() =>
+        no(new Error("pauses were made one after the other")), 1500))]);
+    } };
+    r.t.spend = (_x, d) => d === D1 ? 6000 : 0;
+    await r.run(day(1));
+    expect(began.sort()).toEqual(["meta", "tiktok"]);
+    const rs = (await r.rs())!;
+    expect(Object.keys(rs.paused).sort()).toEqual(["meta", "tiktok"]);
+  });
+  it("one that fails does not keep the other from being paused",
+    async () => {
+      const r = await running(["meta", "tiktok"]);
+      const was = r.ports.run.pause;
+      r.ports.run = { ...r.ports.run, pause: async (c, o, x, k) => {
+        if (x === "meta") throw new Error("the platform did not answer");
+        return was(c, o, x, k);
+      } };
+      r.t.spend = (_x, d) => d === D1 ? 6000 : 0;
+      await r.run(day(1));
+      expect(r.paused()).toEqual(["pause:tiktok:tiktok-c1"]);
+      expect((await r.rs())!.paused.meta).toBeUndefined();
+    });
+});

@@ -5,6 +5,7 @@
 // step, starts work, or is whole. No step waits on a person of ours.
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
+import { lessonsNote } from "./result-lessons-job";
 import {
   barLinesFor, fileChannelFigures, fileHandOver, openClientRecord,
 } from "./client-memory";
@@ -80,6 +81,9 @@ const memory = (e: JobEnv): Pick<SearchPorts, "handedOver"
         "search", m);
     }
     const lines = await barLinesFor(e.records, o.client, at.slice(0, 7));
+    // the month's results teach the agents (4wl); never fails the report
+    await lessonsNote(e, o.client, "search", at.slice(0, 7), at,
+      ["search"]);
     return lines.length ? `Against last period: ${lines.join("; ")}.` : "";
   } });
 

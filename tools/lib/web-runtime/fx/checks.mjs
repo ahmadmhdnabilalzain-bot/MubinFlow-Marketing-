@@ -46,13 +46,27 @@ function pictures(d, props, inner, files) {
       `${d.id}: the picture "${s}" is not a file of this order`)];
 }
 
+const INPUT_MODES = {
+  squish: /<input\b(?=[^>]*type\s*=\s*["']?checkbox)/i,
+  scrub: /<input\b(?=[^>]*type\s*=\s*["']?range)/i,
+};
+
 const RULES = {
   'live-cursors': (d, p) => p.on === true ? []
     : [`${d.id}: it is off by default; set props.on to true when the `
       + 'order asks for live cursors, or take the block out'],
-  'micro-tactile': (d, p) => /^[/\\]|:|\.\./.test(p.href ?? '')
+  'micro-tactile': (d, p, i) => /^[/\\]|:|\.\./.test(p.href ?? '')
     ? [`${d.id}: href must be a page of this order, written without a `
-      + 'leading slash, scheme or ..'] : [],
+      + 'leading slash, scheme or ..']
+    : INPUT_MODES[p.mode] && !INPUT_MODES[p.mode].test(i)
+      ? [`${d.id}: ${p.mode} needs the mount to hold its own `
+        + `${p.mode === 'squish' ? '<input type="checkbox">'
+          : '<input type="range" min max step>'}; its words are the label`]
+      : [],
+  'bg-liquid': (d, p, i) => p.kind === 'metal'
+    && !i.replace(/<[^>]*>/g, '').trim()
+    ? [`${d.id}: metal paints the mount's own words; write the word or `
+      + 'name to paint inside the mount'] : [],
   'text-swap': (d, p, i) => count(i, /<(li|span)\b/gi) ? []
     : [`${d.id}: the mount must hold its phrases, one <li> or <span> `
       + 'each'],
@@ -60,7 +74,9 @@ const RULES = {
     && !i.replace(/<[^>]*>/g, '').trim()
     ? [`${d.id}: keys needs the mount to name the shortcuts in words `
       + '(for example "J and K move down and up"), so visitors can read '
-      + 'them'] : [],
+      + 'them'] : p.mode === 'exit' && !i.replace(/<[^>]*>/g, '').trim()
+    ? [`${d.id}: exit needs the mount to hold the prompt's own words, `
+      + 'short and calm, with no countdown and no pressure'] : [],
   'text-marks': (d, p, i) => p.mode === 'mark' && !count(i, /<em\b/gi)
     ? [`${d.id}: mark needs each phrase to mark wrapped in <em>`] : [],
   'paper-fx': (d, p, i) => p.mode === 'corner' && isBeige(p.flap ?? '')

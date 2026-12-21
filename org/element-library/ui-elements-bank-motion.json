@@ -1,0 +1,1055 @@
+{
+ "kind": "ui-elements",
+ "records": [
+  {
+   "id": "bank-motion.ld-ring",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-arc",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-twin",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-tri",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-dash",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-half",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-dots",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-fade",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-grow",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-type",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-chase",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-bars",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-wave",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-rows",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-slide",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-pill",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-orbit",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-square",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-diamond",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-grid",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-corners",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-clock",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-pendulum",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-morph",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-sweep",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-ticks",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.ld-big",
+   "kind": "ui-elements",
+   "family": "loaders-more",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-rise",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-fade",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-drop",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-slide",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-zoom",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-blur",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-mask",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-wipe",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-turn",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-swing",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-grow",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-late",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-quick",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-type",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-line",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-mark",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-strike",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-hover",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-accent",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-weight",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-dim",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-shift",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "bank-motion.tx-cycle",
+   "kind": "ui-elements",
+   "family": "text-motion",
+   "madeBy": "code: packages/ui-library/src/elements/bank-motion",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  }
+ ]
+}

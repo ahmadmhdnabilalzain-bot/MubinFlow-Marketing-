@@ -6,13 +6,16 @@
 // seen, by whom, over what period; name what is not known; an estimate
 // says it is one, with its range and method; "brought", "returned" and
 // "paid for" are never written, and no return figure is ever given.
-import { attribute, type Credit, type Journey, type Method }
+import type { Credit, Journey, Method }
   from "@payroll/marketing-attribution";
 import { check, ConversionEvent } from "@payroll/marketing-conversions";
 import { addDays, gulfDate } from "./ads-core";
 import type { Words } from "./ads-order-texts";
 import type { AdsPlatform } from "./ads-ports";
 import { roiWords } from "./ads-roi-words";
+import {
+  attributeSafe, platformFigures, type PlatformFigure,
+} from "./ads-roi-return";
 import type { JobEnv } from "./jobs";
 
 /** The client's recorded conversions and customer paths of one order. */
@@ -31,6 +34,9 @@ export type RoiBlock = {
   purchases: number; enquiries: number;
   /** Value of the purchases recorded in dirhams; null when none is. */
   valueAed: number | null;
+  /** Value the client's records give their enquiries, in dirhams;
+   * null when none is. */
+  enquiryValueAed: number | null;
   /** Purchases recorded in another currency, left out of the value. */
   otherCurrency: number;
   /** Records left out: not valid, outside the month, or repeated. */
@@ -41,6 +47,9 @@ export type RoiBlock = {
   paths: number;
   /** Per place, whole per cent of those paths, across the methods. */
   share: { place: string; low: number; high: number }[];
+  /** Per platform of the order: cost of each result, and its credit
+   * by Markov and Shapley with the value credited for each dirham. */
+  platforms: PlatformFigure[];
   /** The day after the report, from which recording is asked. */
   recordFrom: string;
   words: Words;
@@ -78,7 +87,7 @@ const readPaths = (raw: unknown[]): Journey[] => raw.flatMap((r) => {
  * and the high, in whole per cent. Places that are not an ad platform of
  * the order are one, "other places". */
 function shares(js: Journey[], platforms: string[]) {
-  const rep = attribute(js), total = rep.conversions;
+  const rep = attributeSafe(js, platforms), total = rep.conversions;
   const place = (c: string) => platforms.includes(c) ? c : "other";
   const sums = METHODS.map((m) => {
     const credit: Credit = rep.methods[m], sum: Record<string, number> = {};
@@ -99,7 +108,8 @@ function shares(js: Journey[], platforms: string[]) {
 }
 
 type Base = { client: string; order: string; from: string; to: string;
-  rows: { platform: AdsPlatform; now: { results: number } }[] };
+  rows: { platform: AdsPlatform;
+    now: { spendAed: number; results: number } }[] };
 
 /** The block for one month: from the order's recorded conversions and
  * paths, beside what the platforms showed. */
@@ -110,19 +120,29 @@ Promise<RoiBlock> {
   const { ok, left } = readEvents(rec?.events ?? [], rep.from, rep.to);
   const sale = ok.filter((x) => x.name === "purchase");
   const dirham = sale.filter((x) => x.currency === "AED");
-  const enquiries = ok.filter((x) => x.name === "lead"
-    || x.name === "signup").length;
+  const asked = ok.filter((x) => x.name === "lead" || x.name === "signup");
+  const enquiries = asked.length;
+  const askedAed = asked.filter((x) => x.currency === "AED"
+    && x.value !== undefined);
   const js = readPaths(rec?.journeys ?? []);
   const paths = js.filter((j) => j.converted).length;
   const platforms = rep.rows.map((r) => r.platform as string);
   const counted = sale.length + enquiries;
   const state = counted === 0 ? "none" : counted < ENOUGH ? "few" : "enough";
+  const valueAed = dirham.length === 0 ? null
+    : dirham.reduce((t, x) => t + (x.value ?? 0), 0);
+  const enquiryValueAed = askedAed.length === 0 ? null
+    : askedAed.reduce((t, x) => t + (x.value ?? 0), 0);
+  const worth = valueAed === null && enquiryValueAed === null ? null
+    : (valueAed ?? 0) + (enquiryValueAed ?? 0);
+  const share = paths >= SHARE_FROM ? shares(js, platforms) : [];
+  const rank = paths >= SHARE_FROM ? attributeSafe(js, platforms) : null;
   const block = { state, from: rep.from, to: rep.to, purchases: sale.length,
-    enquiries, valueAed: dirham.length === 0 ? null
-      : dirham.reduce((t, x) => t + (x.value ?? 0), 0),
+    enquiries, valueAed, enquiryValueAed,
     otherCurrency: sale.length - dirham.length, left,
     platformResults: rep.rows.reduce((t, r) => t + r.now.results, 0), paths,
-    share: paths >= SHARE_FROM ? shares(js, platforms) : [],
+    share, platforms: platformFigures(rep.rows.map((r) => ({
+      platform: r.platform, now: r.now })), rank, worth),
     recordFrom: addDays(gulfDate(at), 1) } as Omit<RoiBlock, "words">;
   return { ...block, words: roiWords(block) };
 }

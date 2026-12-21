@@ -20558,18 +20558,16 @@
   },
   {
    "id": "packages/connect-zernio/src/accounts.ts",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// client's own profile, never through an account of ours. ",
     "Pure: the ⏎ /** Why a post may not go to these targets, or ",
     "null: each must be one"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-zernio/tests/zernio-ads-docs.test.ts"
    ]
   },
   {
@@ -20588,7 +20586,7 @@
   },
   {
    "id": "packages/connect-zernio/src/campaign.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// Silence never approves a budget. Every rule is a ",
@@ -20618,11 +20616,12 @@
   },
   {
    "id": "packages/connect-zernio/src/insights.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* hour needing at least two posts. Under 20 posts in all: ",
-    "none, and"
+    "/** The rows' metrics, added up (a null metric is nothing, ",
+    "never a guess). */ ⏎ * hour needing at least two posts. ",
+    "Under 20 posts in all: none, and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -20648,12 +20647,12 @@
   },
   {
    "id": "packages/connect-zernio/src/rules.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "* the consent screen never asks for ad rights unprompted. ",
-    "*/ ⏎ * would sit as a draft and never post: the quiet ",
-    "failure. */"
+    "* never sent to an ads connection. The older `GET ",
+    "/connect/{platform}` ⏎ * would sit as a draft and never ",
+    "post: the quiet failure. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26254,7 +26253,7 @@
   },
   {
    "id": "packages/host-prod/src/ads-accounts.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// own page); an account that is not the client's own is ",
@@ -28101,6 +28100,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/marketing/tests/marketing/concept-pick-bank.test.ts",
     "packages/marketing/tests/marketing/concept-pick.test.ts"
    ]
   },
@@ -34225,12 +34225,12 @@
   },
   {
    "id": "packages/runner/src/social-agents.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* plan.mjs refuses what it cannot make, in words, before ",
-    "any call). */ ⏎ * being made. Never a contact sheet or a ",
-    "frame (LEDGER 4or). */"
+    "any call). */ ⏎ * never written by the model ",
+    "(W-PLAN-TRACE). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -38738,6 +38738,51 @@
    ]
   },
   {
+   "id": "packages/ui-library/src/elements/bank-motion/css-text.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Words that arrive: each look moves whole words, never ",
+    "letters, so"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/ui-library/src/elements/bank-motion/kinds.tsx",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A line of words with a motion look; words, never ",
+    "letters, so the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/ui-library/src/elements/charts/css-charts.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* words or in the key, never by colour alone. Every motion ",
+    "stops when"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/ui-library/src/elements/feedback/css-feedback.ts",
    "rules": 1,
    "kinds": "all",
@@ -39755,7 +39800,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-report.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// reports. A platform with no earlier figures shows none, ",
@@ -39765,7 +39810,33 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-report.test.ts",
-    "packages/worker-service/tests/ads-roi.test.ts"
+    "packages/worker-service/tests/ads-roi-proof.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-roi-return.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// null, never a guess: the words say \"not recorded\". ⏎ * ",
+    "platforms is one place, \"other\", so it never fails. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-roi-return.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-roi-words.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* for each dirham spent. Not recorded is said, never ",
+    "filled in. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-roi-return.test.ts"
    ]
   },
   {
@@ -39778,13 +39849,13 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-roi.test.ts",
-    "packages/worker-service/tests/review-ads-roi.test.ts"
+    "packages/worker-service/tests/ads-roi-proof.test.ts",
+    "packages/worker-service/tests/ads-roi-return.test.ts"
    ]
   },
   {
    "id": "packages/worker-service/src/ads-run.ts",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "// change it ever makes is a pause: it raises no limit, ",
@@ -39807,7 +39878,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/client-memory.test.ts"
+    "packages/worker-service/tests/client-memory.test.ts",
+    "packages/worker-service/tests/result-lessons-job.test.ts"
    ]
   },
   {
@@ -40038,10 +40110,25 @@
    ]
   },
   {
-   "id": "packages/worker-service/src/schedule-campaign.ts",
-   "rules": 1,
+   "id": "packages/worker-service/src/result-lessons-job.ts",
+   "rules": 2,
    "kinds": "all",
    "words": [
+    "* the ones the pacing watch files. Never fails a report. ",
+    "*/ ⏎ * for the month: written from the second day, and ",
+    "again only when the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/result-lessons-job.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/schedule-campaign.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// campaign whose platform is not known is never started ⏎ ",
     "// a pause that did not happen is never recorded as one"
    ],
    "check": "review",
@@ -40200,10 +40287,12 @@
   },
   {
    "id": "packages/worker-service/src/search-jobs.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* service); the same id is never started twice. */"
+    "* service); the same id is never started twice. */ ⏎ // ",
+    "the month's results teach the agents (4wl); never fails ",
+    "the report"
    ],
    "check": "code",
    "evidence": [
@@ -94983,7 +95072,7 @@
     "skills/social-media-manager/playbooks/generated-film-for",
     "-reels.md"
    ],
-   "rules": 9,
+   "rules": 12,
    "kinds": "social-content",
    "words": [
     "reel. Do not answer it with a text `motion`: a text ",
@@ -95673,6 +95762,21 @@
    ]
   },
   {
+   "id": "skills/sound-designer/frameworks/ad-mix-recipes-and-ducking.md",
+   "rules": 8,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "music-led for the viewer who turns sound on. Never let the ",
+    "sound ⏎ carry a fact the picture and captions do not."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/sound-designer/frameworks/beat-grid-and-sync.md",
    "rules": 11,
    "kinds": "ugc-photo-video",
@@ -95730,6 +95834,22 @@
     "person must listen before one reaches a client. ⏎ licensed ",
     "effect for anything that must sound physical (a pour, a ",
     "door)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/sound-designer/frameworks/foley-and-spot-kits-uae.md",
+   "rules": 6,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "track: keep it only for room feel, never for speech or ",
+    "music. ⏎ keyboard tap at reception; a warm welcome chime ",
+    "only if the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95835,6 +95955,21 @@
    ]
   },
   {
+   "id": "skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md",
+   "rules": 10,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "must follow a beat, or when a bed must be fitted to a new ",
+    "length. It ⏎ the bpm, never the film."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/sound-designer/frameworks/pace-and-breath.md",
    "rules": 6,
    "kinds": "ugc-photo-video",
@@ -95856,6 +95991,61 @@
    "words": [
     "kHz at volume. Sources differ on the exact figure; test, ",
     "do not"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/sound-designer/frameworks/platform-loudness-and-s",
+    "ound-off.md"
+   ],
+   "rules": 7,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "choice (the delivery profiles hold it). Never write it as ",
+    "\"the ⏎ - LUD9. Peaks: after the loudness is right, the ",
+    "true peak must be -1"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/sound-designer/frameworks/sfx-whooshes-risers-imp",
+    "acts.md"
+   ],
+   "rules": 6,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "and fall) must carry the sense alone. ⏎ - SFX10. One ",
+    "whoosh per 3 s at most; more reads as a cartoon. Two"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/sound-designer/frameworks/sound-prompt-patterns-b",
+    "y-model.md"
+   ],
+   "rules": 12,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "trim, never ask for 30 s for a 2 s need. ⏎ - PRM7. ",
+    "Negatives do not exist as a field. Say what the sound is"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97157,7 +97347,7 @@
   },
   {
    "id": "skills/studio-catalogue/reel-summary.md",
-   "rules": 6,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Generated by `npm run gen` from the studio catalogue. Do ",

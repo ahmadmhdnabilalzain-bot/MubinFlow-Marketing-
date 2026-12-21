@@ -1,16 +1,23 @@
 ROLE: WORKER
 
-# W-OWN-SITE-3: our own website's concept previews, made and judged
+# W-OWN-SITE-3: our own website's concept previews, owner-judged
 
 Read `docs/briefs/attachments/lean-rules.md` first and follow it.
 
 ## Why
 
 The owner's first case study is the upgrade of our own website, order
-`mubinflow-ae-site` (LEDGER 4vi; judging allowed for this order by
-4pq). The pool is done, so the visual work resumes through the coded
-flow only (4lc): the order, its lifecycle, the step loop, the flow
-tools. No hand-written prompt or side script makes or judges anything.
+`mubinflow-ae-site` (LEDGER 4vi, 4wq, 4xd). The visual work goes
+through the coded flow only (4lc): the order, its lifecycle, the step
+loop, the flow tools. No hand-written prompt or side script makes
+anything.
+
+The owner rules (4xe): "for my website i dont want the judge to work.
+because i wanna be the judge". So for this order no model judges:
+no creative director seat mark, no floor judge against rival sites,
+no pass or reject verdict from any model. The flow makes the concepts,
+runs its hard checks, and stops at the owner, who picks, rejects with
+reasons, or asks for changes.
 
 ## Where it stopped
 
@@ -18,42 +25,63 @@ lab/w-site-mubinflow/preview/run3.txt: all five concepts held because
 the floor judge could not capture three floor sites: every capture
 failed with "page.evaluate: ReferenceError" (likely a helper name the
 TypeScript loader injects into the function passed to page.evaluate).
+The floor judge is off for this order now, but the capture is used by
+the website service for every client, so the bug is still fixed.
 
 ## Goal
 
 1. Fix the capture at its cause (tools/capture.mjs and what it calls),
-   with a test that the floor capture of a local fixture page works
-   under the same loader the run uses.
-2. Run the order's preflight, then the concept-preview step through
+   with a test that the capture of a local fixture page works under
+   the same loader the run uses.
+2. Owner as judge (4xe), as code, not as a skipped step:
+   - the order (jobs/mubinflow-ae-site/order.json) carries
+     `"judgeBy": "owner"`; every other order keeps today's default;
+   - the concept-preview step and the later site steps read it: with
+     "owner" they never call the judge seat or the floor judge, and
+     each concept ends in the state `awaiting-owner` with its pictures
+     and its hard-check results;
+   - the owner's answer comes back through the order's existing review
+     path (pick, reject with reasons, change) and feeds the next loop
+     the same way judge reasons do (4kz, 4lb);
+   - a test, tools/own-site-owner-judge.test.mjs, fails if for an order
+     with judgeBy "owner" any judge seat or floor-judge call is made,
+     or a concept is marked passed without an owner answer; and shows
+     that an order without judgeBy still calls the judge.
+3. Hard checks still run and are never skipped: the 4sd bans, and for
+   the built site dead links, covered or unclickable controls, console
+   errors, accessibility and speed (the FIX-SITE-QA gate). These are
+   bug checks, not taste.
+4. Run the order's preflight, then the concept-preview step through
    the same command that wrote run3.txt (tools/concept-preview-run.
-   test.mjs and tools/lib/preview-run.mjs show it). Nano Banana 3 via
-   fal (the key is on the environment), the creative director's seat
-   judges (seat calls only, no Anthropic API key, 4us).
-3. Repeat the step loop as the flow allows (rejected concepts go back
-   with the judge's reasons, 4kz, 4lb) until five concepts pass the
-   creative director, or the spend reaches USD 30 for this unit (hard
-   stop; 4la records every paid call).
-4. Do not call any visual good yourself (4tr): report the judge's
-   marks and reasons only.
+   test.mjs and tools/lib/preview-run.mjs show it): five concepts,
+   Nano Banana 3 via fal (the key is on the environment). One pass,
+   then stop at the owner. Spend cap USD 30 for this unit (hard stop;
+   4la records every paid call).
+5. Do not call any visual good or bad yourself (4tr). Report facts:
+   what each concept is, its picture paths, its hard-check results.
 
 ## Done when
 
-The capture test passes; the run files (run4.txt and on) are in
+The capture test and the owner-judge test pass; run4.txt is in
 lab/w-site-mubinflow/preview/; jobs/mubinflow-ae-site/docs/
-concept-preview.json is written by the flow; docs/verification/
-w-own-site-3.txt lists each concept, the judge's mark and reasons, the
-picture paths, and the spend. check-lines ok.
+concept-preview.json is written by the flow with five concepts in
+`awaiting-owner`; docs/verification/w-own-site-3.txt lists each
+concept, its picture paths, the hard-check results and the spend.
+check-lines ok; vitest and tsc clean in every package you touch.
 
 ## Files
 
-In scope: tools/capture.mjs and its helpers, tools/lib/preview-*.mjs
-and floor-gate (fixes only, with tests), lab/w-site-mubinflow/**,
-jobs/mubinflow-ae-site/**. Out of scope: the judge's standards and the
-pool (report only), apps/web, LEDGER.md, HANDOVER.md, docs/briefs.
+In scope: tools/capture.mjs and its helpers, tools/lib/preview-*.mjs,
+tools/lib/concept-*.mjs, tools/lib/make-concept*.mjs and floor-gate
+(fixes and the judgeBy switch only, with tests),
+lab/w-site-mubinflow/**, jobs/mubinflow-ae-site/**. Out of scope: the
+judge's standards and the pool (report only), apps/web, LEDGER.md,
+HANDOVER.md, docs/briefs.
 
 ## Branch and report
 
 Branch `claude/w-own-site-3`, from
 `origin/claude/magical-wright-yhgtbn`; push there only; no pull
-request. Time limit 3 hours. Report: the fix, the concepts with marks
-and picture paths, spend.
+request. Time limit 3 hours. Report: the capture fix, the judgeBy
+switch and its test, the five concepts with picture paths and
+hard-check results, spend.

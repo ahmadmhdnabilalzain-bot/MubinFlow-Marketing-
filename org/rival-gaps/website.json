@@ -4484,24 +4484,19 @@
     "one catalogue."
    ],
    "gap": [
-    "Library breadth: the form elements stood at 9 in 4 families;",
-    "23 new element specs in 16 new families (navigation, cards,",
-    "galleries, carousels, accordions, buttons, text-effects,",
-    "section-transitions, steppers, status, tooltips, toasts,",
-    "meters, assistants, skeletons, chips) now stand at 32 in 20,",
-    "asked by family and mood through pickElements; the maker's",
-    "picker is built (concept-pick.ts, kind-generic; the website",
-    "pictures maker passes the picks in its input). Proof:",
-    "docs/verification/gap-lib-ui, gap-lib-pick. Still far below",
-    "their 354; judging waits for green (4vx)."
+    "Library breadth: 358 elements in 43 families, past their 354.",
+    "The 32 earlier elements gained 326 CSS-driven ones in 23 new",
+    "families (buttons, links, chips, switches, tick boxes, fields,",
+    "segments, progress, sliders, loaders, word motion, cards,",
+    "surfaces, badges, dividers, figures, quotes, notes, lists,",
+    "breadcrumbs, people, timelines), each checked in Chromium",
+    "(bans, Arabic, 390 and 1440, reduced motion) and reached",
+    "through the maker's picker. Counted by family and mood; quality",
+    "stays held (judging waits for green, 4vx)."
    ],
    "unit": "owner:4tr",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Library breadth: 32 elements in 20 families, far from their",
-    "354."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-lib-ui.txt"
   },
   {
    "id": "website.horizonx.cap48",
@@ -4534,13 +4529,18 @@
     "of day only), placed by an order through block env-scene. Props",
     "stay at 310 and scenes at 20: model count is still far below",
     "theirs. Proof docs/verification/gap-lib-3d.txt. Judging waits",
-    "for green (4vx)."
+    "for green (4vx).",
+    "Grown again 2026-12-21 (gs-lib-3d): four staged sets (oasis,",
+    "creek, fort, gallery) from one parts table: 13 families (was",
+    "9). Proof docs/verification/gs-lib-3d.txt."
    ],
    "unit": "owner:4tr",
    "status": "open",
    "needs": "build",
    "needsNote": [
-    "Models still 310 props and 20 scenes, far below theirs."
+    "Still 310 props, 20 scenes and 13 worlds, far below theirs. The",
+    "renderer is 11 gzip bytes under its 9000 cap: more worlds need",
+    "a split bundle, which is a lead call."
    ]
   },
   {
@@ -4758,18 +4758,19 @@
    },
    "ours": "packages/ui-library: about 15 components; cursor-library.",
    "gap": [
-    "Element families: 4 before, 20 now (16 new, 23 elements),",
-    "each checked in Chromium (bans, Arabic, 390 and 1440, reduced",
-    "motion), with a test and a capture in docs/verification/",
-    "gap-lib-ui; the maker's picker is built (gap-lib-pick).",
-    "Charts beyond meters and 3D orbs are not built (orbs are",
-    "banned code-drawn). Judging waits for green (4vx)."
+    "Element families: 4 before, 32 now (13 chart elements",
+    "in 12 chart families), each checked in Chromium (bans,",
+    "Arabic, 390 and 1440, reduced motion), with a test and a",
+    "capture in docs/verification/gap-lib-charts; the maker's",
+    "picker reaches them (live run: gs-lib-charts.txt). Orbs",
+    "stay banned code-drawn. Judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open",
-   "needs": "build",
+   "needs": "judged",
    "needsNote": [
-    "Charts beyond meters are not built."
+    "Charts are built and pass every check; quality is held",
+    "for the owner's judging (4tr)."
    ]
   },
   {
@@ -5554,9 +5555,7 @@
    ],
    "unit": "cap-figma-assets",
    "status": "exception",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T19"
-   ],
+   "proof": "docs/plan/cap-map/web-a.md",
    "exception": {
     "ledger": "4ti",
     "kind": "figma-chatgpt-apps",
@@ -7300,7 +7299,10 @@
    "status": "open",
    "needs": "build",
    "needsNote": [
-    "Page cannot carry the eval the transcoder needs."
+    "Needs a KTX2 fixture (toktx or a Basis encoder) and a same-",
+    "origin worker file: the transcoder needs no unsafe-eval (proved",
+    "in docs/verification/parity-ktx2-reach.txt); three's Blob worker",
+    "is the blocker."
    ]
   },
   {
@@ -7318,19 +7320,18 @@
     ]
    },
    "ours": [
-    "Audit 2026-12-21: see docs/plan/parity/web-b.md row I07b."
+    "hover.ts on the explode block; proof file lists the live",
+    "pixel differences at three hover points."
    ],
    "gap": [
-    "Open: The explode block has no cage or per-part hover;",
-    "docs/verification/cm-b-explode.txt lists them as not built. Unit",
-    "parity-explode-hover in docs/plan/parity/web-b.md."
+    "Closed 2026-12-21: explode-product takes hover true; a ray",
+    "lights one part, dims the rest, draws a cage; tap on touch; no",
+    "pulse under reduced motion. Tests web-b-explode-hover and",
+    "tools/web-parity-explode.test.mjs."
    ],
    "unit": "parity-explode-hover",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Explode block has no cage or per-part hover."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-explode-hover.txt"
   },
   {
    "id": "website.apple.parity-alpha-hevc",
@@ -7347,19 +7348,18 @@
     ]
    },
    "ours": [
-    "Audit 2026-12-21: see docs/plan/parity/web-b.md row A05b."
+    "tools/lib/web-reach-alpha.mjs makes the files at build time."
    ],
    "gap": [
-    "Open: The mov prop exists but no step makes the file; no encoder",
-    "in the Linux runner. VP9 and the image sequence are the floor.",
-    "Unit parity-alpha-hevc in docs/plan/parity/web-b.md."
+    "Closed 2026-12-21 with a limit: the order's frames become a",
+    "VP9 alpha WebM, an alpha image sequence and, only where",
+    "hevc_videotoolbox exists (macOS), a HEVC alpha mov. No Linux",
+    "encoder exists, so the mov step was not run here; WebM and the",
+    "sequence are the floor. Test tools/web-parity-alpha.test.mjs."
    ],
    "unit": "parity-alpha-hevc",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "No step makes the mov file; no encoder on Linux."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-alpha-hevc.txt"
   },
   {
    "id": "website.reactbits.parity-marks-strike",
@@ -7406,16 +7406,14 @@
     "Audit 2026-12-21: see docs/plan/parity/web-c.md row BG07b."
    ],
    "gap": [
-    "Open: glyphs.ts is built, not in the bg-retro enum; held out by",
-    "capc-wire. A lead ruling is needed. Unit parity-bg-glyphs in",
-    "docs/plan/parity/web-c.md."
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-enums.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
    ],
    "unit": "parity-bg-glyphs",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Add glyphs.ts to the bg-retro enum; lead ruling."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-web-enums.txt"
   },
   {
    "id": "website.reactbits.parity-bg-metal",
@@ -7435,16 +7433,14 @@
     "Audit 2026-12-21: see docs/plan/parity/web-c.md row BG08b."
    ],
    "gap": [
-    "Open: metal-paint.ts is built, not in the bg-liquid enum; it needs",
-    "a mask the order does not supply. Unit parity-bg-metal in",
-    "docs/plan/parity/web-c.md."
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-enums.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
    ],
    "unit": "parity-bg-metal",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Add metal-paint to bg-liquid; needs a mask."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-web-enums.txt"
   },
   {
    "id": "website.reactbits.parity-micro-squish",
@@ -7464,16 +7460,14 @@
     "Audit 2026-12-21: see docs/plan/parity/web-c.md row CP06b."
    ],
    "gap": [
-    "Open: squish.ts and scrub.ts are built, not in the micro-tactile",
-    "enum; held out for want of a script. Unit parity-micro-squish in",
-    "docs/plan/parity/web-c.md."
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-enums.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
    ],
    "unit": "parity-micro-squish",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Add squish and scrub to micro-tactile enum."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-web-enums.txt"
   },
   {
    "id": "website.reactbits.parity-paper-peel",
@@ -7547,16 +7541,14 @@
     "Audit 2026-12-21: see docs/plan/parity/web-c.md row CP13c."
    ],
    "gap": [
-    "Open: exit.ts is built, not in the site-utils enum. A lead ruling",
-    "is needed first. Unit parity-utils-exit in",
-    "docs/plan/parity/web-c.md."
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-enums.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
    ],
    "unit": "parity-utils-exit",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Add exit.ts to the site-utils enum; lead ruling."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-web-enums.txt"
   }
  ]
 }

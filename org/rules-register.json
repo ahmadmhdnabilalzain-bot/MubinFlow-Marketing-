@@ -27215,7 +27215,9 @@
    ],
    "also": [
     "packages/marketing/tests/marketing/services/result-lessons.test.ts",
-    "tools/result-lessons.test.mjs"
+    "tools/result-lessons.test.mjs",
+    "packages/worker-service/tests/result-lessons-job.test.ts",
+    "packages/host-prod/tests/result-lessons-clock.test.ts"
    ],
    "kinds": "all"
   },
@@ -27597,6 +27599,56 @@
     "no code check fails on a breach yet (ledger map: partial). ",
     "Plan and scripts first, 2 working days to approve, first ",
     "day 5 UAE working days after payment."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xc",
+   "source": {
+    "ledger": "4xc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea i left them on purpose to check the connection button ",
+    "in the app\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Staging run: connect TikTok and Facebook through the app ",
+    "connect button, owner approving on the phone."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xd",
+   "source": {
+    "ledger": "4xd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"once you finish the current running tasks. we should ",
+    "finish website upgrade first. \\\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "After the green suite: mubinflow.ae made through the coded ",
+    "flow and judged, before the Fable units."
    ],
    "also": [
     "tools/rules-4up.test.mjs"

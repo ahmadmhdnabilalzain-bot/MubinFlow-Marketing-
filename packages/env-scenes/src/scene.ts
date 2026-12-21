@@ -4,6 +4,7 @@ import { buildArcade } from "./arcade";
 import { buildCoast } from "./coast";
 import { buildDunes } from "./dunes";
 import { buildInterior } from "./interior";
+import { buildSet, SETS } from "./sets";
 import { buildSky } from "./sky";
 import { buildSkyline } from "./skyline";
 import { buildStudio } from "./studio";
@@ -11,10 +12,13 @@ import { buildTerrain } from "./terrain";
 import { FAMILY_IDS, FINISH_IDS, RIG_IDS, TIME_IDS, type EnvOptions,
   type EnvScene, type FamilyId, type Three } from "./types";
 
-const BUILDERS: Record<FamilyId, (T: Three, o: EnvOptions) => EnvScene> = {
+const BUILDERS = {
   sky: buildSky, coast: buildCoast, terrain: buildTerrain,
   interior: buildInterior, abstract: buildAbstract, dunes: buildDunes,
-  skyline: buildSkyline, studio: buildStudio, arcade: buildArcade };
+  skyline: buildSkyline, studio: buildStudio, arcade: buildArcade,
+  ...Object.fromEntries(Object.keys(SETS).map((id) =>
+    [id, (T: Three, o: EnvOptions) => buildSet(T, o, id)])) } as
+  Record<FamilyId, (T: Three, o: EnvOptions) => EnvScene>;
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 

@@ -1,0 +1,47 @@
+gs-lib-3d: live proof (row website.horizonx.cap48)
+run 2026-12-21T10:55:45Z
+Tool: packages/env-scenes (envRenderer over three.js 0.187), headless
+Chromium with software WebGL2 (SwiftShader, CPU), real renderer.
+Spend: USD 0 (no model, picture or voice call).
+Files: lab/gs-lib-3d/ (frames, 6 s phone clips, run.json)
+Command: ENV_SCENES_OUT=../../../lab/gs-lib-3d \
+  pnpm --filter @payroll/marketing-env-scenes live
+
+What was added
+  four staged sets: oasis, creek, fort, gallery, built by one parts
+  table (src/sets.ts) so each costs a few lines of data. All four are
+  procedural three.js shapes: no outside asset, no picture, no model.
+  scene families 9 -> 13 (every one placed by the env-scene block's
+  family enum, reached through the coded assembler).
+  A fifth set (souk) was built and dropped: the renderer would pass
+  its declared 9000 gzip bytes. The cap was not raised.
+
+Renderer size (gzip, minified, three external)
+  before 7830, after 8989, declared cap 9000.
+
+family    frame(960x540)     tris(desk)  colours  tris(phone)  frame_ms
+oasis     oasis-dusk.png          9804     433        1852        17
+creek     creek-dawn.png          2196     560        1316        16
+fort      fort-dusk.png           1392     427        1168        19
+gallery   gallery-noon.png        4488     544         904         8
+Phone form: 390x844 css at ratio 3, canvas 526x1139 (599114 px, cap
+600000).
+
+Times of day, mean luminance 0..255:
+  oasis    dawn 57.1  noon 138.9  dusk 41.3  night 3.9
+  creek    dawn 58.5  noon 101.1  dusk 45    night 4.4
+  fort     dawn 65.2  noon 125.2  dusk 54.5  night 4
+  gallery  dawn 121.9 noon 195.7  dusk 115.2 night 80.9
+
+Counts reached, not claimed as parity
+  scene families 13 (was 9), 6 rigs, 6 finishes, 20 three.js scenes
+  (tools/lib/scenes), 310 props (tools/lib/asset-3d/props). The prop
+  count did not move: props follow the catalogue rows one for one, and
+  the renderer has no room left for more families. Judging waits for
+  the owner (4tr).
+
+Tests
+  packages/env-scenes: vitest, all files pass (new: tests/sets.test.ts;
+  every family test and the real-browser draw run over all 13).
+  tools/env-scene-library.test.mjs: an order's page reaches every family
+  through the assembler; the renderer fits its declared gzip budget.

@@ -105,12 +105,29 @@ export const boostedCampaign = (j: Job): string | null => {
  * active|paused, campaigns: [{ platformCampaignId, platform }] }`, an
  * idempotency key, and a `202` job whose result has one row each. */
 export const pauseRequest = (key: string, campaignId: string,
-  platform = "facebook"): Req => ({ method: "POST", url:
+  platform: string): Req => ({ method: "POST", url:
   `${ZERNIO_API}/campaigns/status-changes`,
 headers: { ...auth(key), "content-type": "application/json",
   "idempotency-key": `pause:${campaignId}` },
 body: JSON.stringify({ status: "paused", campaigns: [{
   platformCampaignId: campaignId, platform }] }) });
+
+/** The `platform` values the status change takes. Docs: https://docs.
+ * zernio.com/ad-campaigns/update-ad-campaign-status (read 2026-12-21):
+ * Meta ads are `facebook` or `instagram`, X is `twitter`. */
+export const STATUS_PLATFORMS = ["facebook", "instagram", "tiktok",
+  "linkedin", "pinterest", "google", "twitter", "openai", "reddit",
+  "microsoft", "amazon", "tradedesk", "snapchat", "apple"] as const;
+
+/** The status-change platform of a linked account's platform name (the
+ * ads connection `metaads`, `tiktokads`, `googleads`, or a plain one),
+ * or null when it is none the service pauses: never a guess. */
+export function statusPlatformOf(platform: string): string | null {
+  const s = platform.toLowerCase().replace(/-?ads$/, "");
+  const p = ({ meta: "facebook", x: "twitter" } as Record<string,
+    string>)[s] ?? s;
+  return (STATUS_PLATFORMS as readonly string[]).includes(p) ? p : null;
+}
 
 /** The pause answered well: the row updated or was already paused. */
 export function pausedOk(j: Job): boolean {

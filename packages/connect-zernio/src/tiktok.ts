@@ -8,6 +8,11 @@ import { auth, ZERNIO_API, type Req } from "./rules";
 export type CreatorInfo = { privacyLevels: string[]; comment: boolean;
   duet: boolean; stitch: boolean };
 
+/** [v1 only] The openapi-v2.yaml of 2026-12-21 holds no creator-info
+ * route: `POST /v2/posts/validations` answers `tiktokDirectPost` (can
+ * it publish today) but not the privacy levels. Until Zernio names the
+ * route, a failed read is `null`, and a TikTok post is then refused
+ * (`tiktokSettingsFor`): nothing is posted on a guess. */
 export const creatorInfoRequest = (key: string, accountId: string): Req =>
   ({ method: "GET", headers: auth(key), url: `${ZERNIO_API}/accounts/${
     encodeURIComponent(accountId)}/tiktok/creator-info` });

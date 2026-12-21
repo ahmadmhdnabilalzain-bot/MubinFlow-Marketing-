@@ -114,8 +114,14 @@ export async function diskFile(path: string, name: string,
   return { name, contentType, path, size, sha256: h.digest("hex") };
 }
 
+/** The upload address of one file. Docs: https://docs.zernio.com/v2
+ * (`POST /v2/media/uploads`, openapi-v2.yaml `createMediaUpload`, read
+ * 2026-12-21): body `{ filename, contentType, size }`; the answer is
+ * `201 { id, uploadUrl, url, expiresIn }`: PUT the bytes to
+ * `uploadUrl`, use `url` in `mediaItems`. (v1's `/media/presign` is
+ * gone.) */
 export const presignRequest = (key: string, f: MediaFile): Req =>
-  ({ method: "POST", url: `${ZERNIO_API}/media/presign`, headers: {
+  ({ method: "POST", url: `${ZERNIO_API}/media/uploads`, headers: {
     ...auth(key), "content-type": "application/json" },
   body: JSON.stringify({ filename: f.name, contentType: f.contentType,
     size: sizeOf(f) }) });
@@ -126,8 +132,7 @@ export type Presigned = { uploadUrl: string; publicUrl: string;
 export function readPresign(body: unknown): Presigned | null {
   const b = (body ?? {}) as Record<string, unknown>;
   const s = (v: unknown) => typeof v === "string" && v ? v : null;
-  const [uploadUrl, publicUrl, k] = [s(b.uploadUrl), s(b.publicUrl),
-    s(b.key)];
+  const [uploadUrl, publicUrl, k] = [s(b.uploadUrl), s(b.url), s(b.id)];
   return uploadUrl && publicUrl && k ? { uploadUrl, publicUrl, key: k }
     : null;
 }

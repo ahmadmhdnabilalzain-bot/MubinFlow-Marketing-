@@ -74,6 +74,8 @@ export type ScheduleState = { step: Step; since: string;
    * client was shown, to be the file that is sent. */
   shown: Record<string, string>;
   reminded: string[]; campaign?: { plan: CampaignPlan; id?: string;
+    /** The platform it runs on, kept at the launch: it is paused there. */
+    platform?: string;
     warned?: boolean; stopped?: boolean }; reports: string[] };
 
 export const HOUR = 3_600_000;

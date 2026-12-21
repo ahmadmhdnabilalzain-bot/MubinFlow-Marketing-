@@ -193,3 +193,58 @@ A reranker able to reach 85% needs an instruction-tuned model; that is a
 model call, which is paid, so nothing further was built.
 Time per query: meaning fusion about 190 ms, with rerank about 500 ms
 (BM25 over 49,378 sections + query embedding + 30 rerank pairs, 4 cores).
+
+================ ROUND 4 (2026-12-21): aiming at 85% ================
+Changes: (1) bge-reranker-base (multilingual, 8-bit onnx) first, MiniLM as
+the logged fallback; (2) every section carries its own context (pack, file
+title, heading path, service, segment, the file's first summary line)
+before embedding and reranking, index rebuilt (49,599 texts, 19.0 MB, 935 s);
+(3) the agent's search is a loop: the ask plus up to 3 rewrites (the step's
+own words, synonym-map words, the ask's rarest words; never any answer),
+each searched by words and meaning, fused, 50 reranked against the ask as
+given; a weak best match adds a line telling the agent to ask again in other
+words (up to 3 searches per doubt, said in the tool text for maker and
+reviewer); (4) rerank pool 50. BGE reads 192 tokens: that length was chosen
+for time (2.7 s a query, under the 3 s bar), 256 tokens cost 3.2 to 3.4 s.
+
+== What the agent really sees ==
+knowledge_search returns 5 sections by default (1 to 8 allowed), with the
+best lines of the top 3. So the recall the agent truly sees is R@5; R@3 is
+the excerpted part; R@10 only if it asks for 8 and reads on.
+
+== Held-out hard asks, the agent's loop as shipped (never tuned on) ==
+retrieval score: plain BM25 + filter + label + loop, the agent's loop: ask + rewrites, meaning, rerank 50 (2728 ms a query)
+hard held-out (set 1) n= 32  R@3  65.6  R@5  68.8  R@10  68.8  MRR 0.578
+hard HELD-OUT (set 2) n= 53  R@3  73.6  R@5  77.4  R@10  83.0  MRR 0.600
+(set 1: 32 asks; set 2: 53 asks)  Time 2.7 s a query on 4 cores.
+Exact asks, every ask of the 72 (earlier run, 256-token reranker): R@3 97.2,
+R@5 97.2, R@10 97.2; the floor test checks every third exact ask.
+
+== The choice of configuration was made on TRAIN asks only (161) ==
+Same four candidates on the training asks, R@3 / R@5 / R@10:
+  MiniLM, ask only, pool 30       51.6 / 54.7 / 59.6
+  MiniLM, ask + rewrites, pool 50 53.4 / 57.8 / 61.5
+  BGE,    ask only, pool 30       54.7 / 59.0 / 62.7
+  BGE,    ask + rewrites, pool 50 55.9 / 60.2 / 66.5   <- shipped
+On the held-out asks the same four (85 asks) came out 69.4/72.9/78.8,
+65.9/71.8/76.5, 68.2/75.3/82.4 and 65.9/72.9/80.0 (256 tokens): rewrites do
+not help held-out R@3 (they helped on train). The held-out numbers were
+reported and not used to choose; with 85 asks one ask is 1.2 points, so the
+differences between these four are mostly noise.
+
+== The weak-match line ==
+Threshold: best rerank score under -1. Set from training asks only: it
+flags 52% of wrong first hits and 13% of right ones. On held-out asks it
+flags 13 of 46 wrong first hits (28%) and 8 of 39 right ones (21%): it
+generalises poorly; treat it as a hint, not a gate.
+
+== 85% floor: NOT REACHED ==
+Held-out set 2 (53 asks): R@3 73.6, R@5 77.4, R@10 83.0. The floor test
+keeps the 85 bar and stays todo. Even R@10 is under 85, and the fused
+pool of 50 holds the section for about 87% of held-out asks (74 of 85):
+the ceiling of this pipeline is the pool, not only the ranker.
+Next levers, in order: (a) a trained or distilled reranker on our own 318
+labelled asks (free, CPU, a day's work, but it would train on labels we
+need for testing: needs a fresh held-out set first); (b) per-section
+question lists written once at ingest by a model (paid: needs the owner);
+(c) more labelled asks from real orders once they exist.

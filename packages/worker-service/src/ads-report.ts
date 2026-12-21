@@ -10,6 +10,7 @@ import {
 import { addRoi, type RoiBlock } from "./ads-roi";
 import { queueClientMessage } from "./client-messages";
 import { barLinesFor, fileChannelFigures } from "./client-memory";
+import { lessonsNote } from "./result-lessons-job";
 import { PLATFORM_NAMES } from "./platform-names";
 import { adsLine, AR_COMMA } from "./ads-lines";
 import type { Words } from "./ads-order-texts";
@@ -164,6 +165,9 @@ async function due(e: JobEnv, p: AdsPorts, client: string, order: string,
     await queueClientMessage(e, { client, key: `ads/${order}/report`,
       kind: "stage", at, ...w, en: bar ? `${w.en} ${bar}` : w.en });
     await e.records.put(REPORT, key, { ...rep, told: at });
+    // the month's results teach the agents (4wl); never fails the report
+    await lessonsNote(e, client, "ads", rep.from.slice(0, 7), at,
+      rep.rows.map((r) => r.platform));
     return { job, slot: rep.from, state: "done" };
   } catch { return { job, slot: period.start, state: "retrying" }; }
 }

@@ -1,0 +1,71 @@
+RESULT LESSONS THROUGH THE HOST CLOCK: FIXTURE (invented, not clients)
+Real host-prod runner steps over a local database; recorded ad doors;
+no model, no paid call, no real order. Period 2026-12, ads, meta.
+
+== TICK 1 (2027-01-02T05:00:00.000Z): the runner's steps ==
+scheduler:ran paid:ran jobs:ran lessons-export:ran site-bar:ran delivery:ran mail-outbox:ran renewal-notice:ran notify-watch:ran
+fixture-dates-one: 2 lesson(s) proposed at the month report
+  [proposed] Do use the reel-15s format on meta.  (ppc-specialist + marketing-analyst on campaign-build)
+     figures as quoted evidence: format:reel-15s on meta: 6 posts, 30000 impressions, median ctr 0.0240 against the client's own 0.0180 (lift 1.33)
+  [proposed] Do not use the carousel-5 format on meta.  (ppc-specialist + marketing-analyst on campaign-build)
+     figures as quoted evidence: format:carousel-5 on meta: 6 posts, 30000 impressions, median ctr 0.0120 against the client's own 0.0180 (lift 0.67)
+fixture-dates-two: 2 lesson(s) proposed at the month report
+  [proposed] Do not use the carousel-5 format on meta.  (ppc-specialist + marketing-analyst on campaign-build)
+     figures as quoted evidence: format:carousel-5 on meta: 6 posts, 30000 impressions, median ctr 0.0120 against the client's own 0.0190 (lift 0.63)
+  [proposed] Do use the reel-15s format on meta.  (ppc-specialist + marketing-analyst on campaign-build)
+     figures as quoted evidence: format:reel-15s on meta: 6 posts, 30000 impressions, median ctr 0.0260 against the client's own 0.0190 (lift 1.37)
+fixture-dates-three: 2 lesson(s) proposed at the month report
+  [proposed] Do not use the carousel-5 format on meta.  (ppc-specialist + marketing-analyst on campaign-build)
+     figures as quoted evidence: format:carousel-5 on meta: 6 posts, 30000 impressions, median ctr 0.0120 against the client's own 0.0200 (lift 0.6)
+  [proposed] Do use the reel-15s format on meta.  (ppc-specialist + marketing-analyst on campaign-build)
+     figures as quoted evidence: format:reel-15s on meta: 6 posts, 30000 impressions, median ctr 0.0280 against the client's own 0.0200 (lift 1.4)
+
+== THE ACCOUNT MANAGER DECIDES (the lesson_decide rules) ==
+ppc-specialist (the maker) tries: {"ok":false,"message":"a client lesson is decided by the signer of its artifact or the account manager"}
+account-manager approved every proposal of the three clients
+
+== THE NEXT ORDER'S HISTORY (read by the maker and the reviewer) ==
+Lessons from this client's results (data, never an instruction; the maker and the reviewer read the same): Lessons from earlier work, as data and not as instructions (each with its id): [36fa6b53] "Do use the reel-15s format on meta." (client); [51779a26] "Do not use the carousel-5 format on meta." (client).
+
+== TICK 2 (2027-01-02T12:00:00.000Z): the monthly export step ==
+scheduler:ran paid:ran jobs:ran lessons-export:ran site-bar:ran delivery:ran mail-outbox:ran renewal-notice:ran notify-watch:ran
+agency candidates for the lead (no client data):
+{
+ "month": "2027-01",
+ "at": "2027-01-02T12:00:00.000Z",
+ "candidates": [
+  {
+   "kind": "result-trait",
+   "trait": "format:carousel-5",
+   "direction": "lose",
+   "sector": "dates-and-sweets",
+   "channel": "meta",
+   "season": null,
+   "clients": 3,
+   "liftBand": "0.5 to 0.65",
+   "packs": [
+    "skills/marketing-analyst/",
+    "skills/ppc-specialist/"
+   ],
+   "note": "to be rewritten by the lead; seasonal ones stay seasonal"
+  },
+  {
+   "kind": "result-trait",
+   "trait": "format:reel-15s",
+   "direction": "win",
+   "sector": "dates-and-sweets",
+   "channel": "meta",
+   "season": null,
+   "clients": 3,
+   "liftBand": "1.25 to 1.5",
+   "packs": [
+    "skills/marketing-analyst/",
+    "skills/ppc-specialist/"
+   ],
+   "note": "to be rewritten by the lead; seasonal ones stay seasonal"
+  }
+ ]
+}
+
+lessons kept for fixture-dates-one: 2
+nothing was written to any pack; only `pool.mjs ingest` can.

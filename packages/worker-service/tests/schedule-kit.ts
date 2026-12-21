@@ -51,7 +51,8 @@ export function rig(o: { accounts?: LinkedAccount[]; pieces?: ContentPiece[];
       return { how: "silence", at, fingerprint: state.pieces.find((x) =>
         x.id === id)!.fingerprint };
     },
-    zernio: createZernio({ apiKey: "k", http: fake.http }),
+    zernio: createZernio({ apiKey: "k", http: fake.http,
+      wait: async () => {} }),
     connectUrl: async (_c, _o, p) => `https://link.example/${p}`,
     enqueue: async (u) => { if (!queue.some((q) => q.uniqueKey
       === u.uniqueKey)) queue.push(u); },

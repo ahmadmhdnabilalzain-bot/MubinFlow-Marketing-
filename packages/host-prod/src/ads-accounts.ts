@@ -7,7 +7,8 @@ import type { AdsAccountsPort, AdsLinked, AdsPlatform }
   from "@payroll/marketing-worker-service";
 import type { MarketingAdsForm } from "@payroll/contract";
 import {
-  adsConnectIn, adsPlatformOf, createZernio, ownsAds, type Http,
+  adsConnectIn, adsPlatformOf, createZernio, ownsAds, statusPlatformOf,
+  type Http,
   type LinkedAccount,
 } from "@payroll/marketing-connect-zernio";
 import type { ProdHost } from "./build";
@@ -22,6 +23,10 @@ const MARKS = "ads-linked";
 export type AdsZernio = {
   connect(i: ReturnType<typeof adsConnectIn>): Promise<string>;
   accounts(profileId: string): Promise<LinkedAccount[]>;
+  /** The ad accounts the profile's connections reach, by Zernio's own
+   * platform name (Meta is `facebook`). */
+  adAccounts?(profileId: string, platform: string): Promise<{ id: string;
+    platformAdAccountId: string }[]>;
 };
 
 export type AdsAccountsDeps = {
@@ -57,6 +62,21 @@ export type AdsConnectButton = { platform: AdsPlatform; url: string };
 /** What the platform's return brings: the profile and the account. */
 export type AdsReturn = { profileId: string; accountId: string };
 
+/** The Zernio ad account of a linked ads account: the one the client
+ * named on the form (the platform's own id, `act_...`), else the only
+ * one the profile reaches; with several and none named, none is chosen
+ * (never a guess). Zernio's id is what the metrics and the boosts take
+ * (docs.zernio.com/v2, `GET /v2/ad-accounts`). */
+async function adAccountOf(d: AdsAccountsDeps, profileId: string,
+  platform: AdsPlatform, chosen: string | null): Promise<string | undefined> {
+  if (!d.zernio.adAccounts) return undefined;
+  const all = await d.zernio.adAccounts(profileId,
+    statusPlatformOf(platform) ?? platform).catch(() => []);
+  const hit = chosen ? all.find((x) => x.platformAdAccountId === chosen)
+    : all.length === 1 ? all[0] : undefined;
+  return hit?.id;
+}
+
 /** The accounts door over the host's Zernio client and form record. */
 export function adsAccountsPort(d: AdsAccountsDeps): AdsAccountsPort & {
   /** One button for each ticked platform, in the form's order. */
@@ -85,12 +105,19 @@ export function adsAccountsPort(d: AdsAccountsDeps): AdsAccountsPort & {
       const marked = await d.marks?.get(profileId) ?? [];
       const rows = (await d.zernio.accounts(profileId)).map((a) =>
         marked.includes(a.accountId) ? { ...a, ads: true } : a);
-      return rows.flatMap((a) => {
+      const f = await d.form(order);
+      const out: AdsLinked[] = [];
+      for (const a of rows) {
         const platform = adsPlatformOf(a) as AdsPlatform | null;
-        return platform ? [{ platform, accountId: a.accountId,
-          username: a.username,
-          owned: ownsAds(a, profileId, agency) }] : [];
-      });
+        if (!platform) continue;
+        const owned = ownsAds(a, profileId, agency);
+        const adAccountId = owned ? await adAccountOf(d, profileId,
+          platform, f?.platforms.find((p) => p.platform === platform)
+            ?.adAccount ?? null) : undefined;
+        out.push({ platform, accountId: a.accountId, username: a.username,
+          owned, ...(adAccountId ? { adAccountId } : {}) });
+      }
+      return out;
     },
     async returned(client, r) {
       for (const order of await d.ordersOf?.(client) ?? []) {

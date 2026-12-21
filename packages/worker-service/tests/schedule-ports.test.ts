@@ -112,7 +112,8 @@ describe("the real doors, over fakes", () => {
         platforms: [{ platform: "instagram", accountId: "ig1" }],
         mediaItems: [{ type: "image", url: "https://cdn.test/a" }],
         scheduledFor: "2026-12-22T15:30:00Z" })).rejects.toThrow(/live/);
-      await expect(p.zernio.pauseCampaign("c")).rejects.toThrow(/live/);
+      await expect(p.zernio.pauseCampaign("c", "facebook"))
+        .rejects.toThrow(/live/);
       expect(t.seen.some((x) => x.method === "POST")).toBe(false);
       expect(await p.zernio.accounts("p1")).toHaveLength(2); // reading ok
     });
@@ -254,10 +255,11 @@ describe("the chain: social order to clock to handler to the account",
         unknown as { payload: unknown }).payload } as never;
       await postHandler(e, p, () => NOW).run(unit, {} as never);
       const sent = t.fake.calls.find((c) => c.url.includes("/posts"))!
-        .body as { platforms: { platformSpecificData?: Record<string,
+        .body as { platforms: { platformOptions?: Record<string,
         unknown> }[] };
-      expect(sent.platforms[0]!.platformSpecificData).toEqual({
-        is_aigc: true });
+      // TikTok's own settings travel with it; the label is one more key
+      expect(sent.platforms[0]!.platformOptions).toMatchObject({
+        videoMadeWithAi: true, contentPreviewConfirmed: true });
     });
   });
 
@@ -349,13 +351,17 @@ describe("the files of a post (the media route)", () => {
       .pathname.replace(/^\/v\d+/, "")}`);
     const i = urls.indexOf("GET /accounts/tt1/tiktok/creator-info");
     expect(i).toBeGreaterThan(-1);
-    const posts = t.fake.calls.filter((c) => c.url.endsWith("/posts"))
-      .map((c) => c.body as { dryRun?: boolean; tiktokSettings: Record<
-        string, unknown>; mediaItems: { type: string }[] });
-    expect(posts.map((b) => b.dryRun === true)).toEqual([true, false]);
-    expect(posts[1]!.tiktokSettings).toMatchObject({
-      content_preview_confirmed: true, express_consent_given: true,
-      privacy_level: "PUBLIC_TO_EVERYONE", allow_duet: false });
+    // v2: the dry run is POST /posts/validations, then POST /posts, the
+    // settings inside the TikTok destination's platformOptions
+    const posts = t.fake.calls.filter((c) => /\/posts(\/validations)?$/
+      .test(c.url)).map((c) => ({ dry: c.url.endsWith("/validations"),
+      ...(c.body as { platforms: { platform: string; platformOptions:
+        Record<string, unknown> }[]; mediaItems: { type: string }[] }) }));
+    expect(posts.map((b) => b.dry)).toEqual([true, false]);
+    const tt = posts[1]!.platforms.find((d) => d.platform === "tiktok")!;
+    expect(tt.platformOptions).toMatchObject({
+      contentPreviewConfirmed: true, expressConsentGiven: true,
+      privacyLevel: "PUBLIC_TO_EVERYONE", allowDuet: false });
     expect(posts[1]!.mediaItems[0]!.type).toBe("video");
     expect(t.fake.posts.size).toBe(1); // the dry run saved nothing
   });
@@ -439,9 +445,10 @@ describe("the platforms are the client's own, from the form (4uk)", () => {
         unknown as { payload: unknown }).payload } as never;
       await postHandler(e, p, () => NOW).run(unit, {} as never);
       const sent = t.fake.calls.find((c) => c.url.endsWith("/posts"))!
-        .body as { platforms: { accountId: string; contentType?: string;
-        customContent?: string }[] };
-      expect(sent.platforms.map((x) => [x.accountId, x.contentType]))
+        .body as { platforms: { accountId: string; platformOptions?: {
+        contentType?: string }; customContent?: string }[] };
+      expect(sent.platforms.map((x) => [x.accountId,
+        x.platformOptions?.contentType]))
         .toEqual([["ig1", undefined], ["ig1", "story"]]);
       expect(sent.platforms[1]!.customContent).toBeUndefined();
     });

@@ -50,6 +50,10 @@ export const EXCEPTIONS_4WD = ['app-edits', 'studio-meetings'];
  * they are separate services and we don't offer them" (naming, brand
  * strategy, packaging design, digital business-card platforms). */
 export const EXCEPTIONS_4WY = ['logo-scope'];
+/** 4wz: "Yea exclude human call." We offer no monthly review call or
+ * other human call in the ads package; the client has the live
+ * dashboard and the written monthly report. */
+export const EXCEPTIONS_4WZ = ['human-calls'];
 export const IDS_4UE = ['website.wix.cap43', 'website.lovable.cap23',
   'website.wix.cap46', 'website.figma.cap31'];
 const SKIPPED = new RegExp('game assets?|weapons|sprites|courses?|\\blabs?\\b'
@@ -158,14 +162,19 @@ export function rowProblems(row, known, service) {
   const kinds = { '4so': EXCEPTIONS, '4ti': EXCEPTIONS_4TI,
     '4tj': EXCEPTIONS_4TJ, '4tk': EXCEPTIONS_4TK,
     '4ue': EXCEPTIONS_4UE, '4wb': EXCEPTIONS_4WB,
-    '4wd': EXCEPTIONS_4WD, '4wy': EXCEPTIONS_4WY }[x?.ledger];
+    '4wd': EXCEPTIONS_4WD, '4wy': EXCEPTIONS_4WY,
+    '4wz': EXCEPTIONS_4WZ }[x?.ledger];
   if (x !== undefined && (!kinds || !kinds.includes(x.kind)
     || !str(x.why))) {
-    p.push(`${at}: an exception names 4so, 4ti, 4tj, 4tk, 4ue, 4wb, 4wd`
-      + ' or 4wy, a kind and why');
+    p.push(`${at}: an exception names 4so, 4ti, 4tj, 4tk, 4ue, 4wb, 4wd,`
+      + ' 4wy or 4wz, a kind and why');
   }
   if (x?.ledger === '4wy' && service !== undefined && service !== 'logo') {
     p.push(`${at}: 4wy covers the logo service only`);
+  }
+  if (x?.ledger === '4wz' && service !== undefined
+    && service !== 'social-campaigns') {
+    p.push(`${at}: 4wz covers the social-campaigns service only`);
   }
   if (x?.ledger === '4ue' && !IDS_4UE.includes(row.id)) {
     p.push(`${at}: 4ue covers only ${IDS_4UE.join(', ')}`);

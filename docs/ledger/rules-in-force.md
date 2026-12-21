@@ -1770,3 +1770,11 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   place of the 72 hours of 4wm. The script window of 4xa fits inside it: plan
   and scripts at once, 2 working days to approve, then the videos are made, then
   the client reviews the finished content before the...
+- 4xc: nothing connects them from outside the app; the app's own connect button
+  is tested with them in the staging run. Reads against the live account are
+  allowed; no post, connect, move or disconnect without the owner's word.
+- 4xd: the order of work changes: the running units finish and merge, the full
+  suite goes green (4vx), then our own site (mubinflow.ae, order
+  mubinflow-ae-site, 4wq) is made through the coded flow before the Fable pool
+  and whole-code audit. No new build unit starts that is not needed for the site
+  or already running.

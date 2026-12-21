@@ -43,15 +43,15 @@ Nothing here judges a picture (4tr). No spend.
 | CU07b | Travelling border light | BARRED | E:CU07b | - |
 | CU10 | Cursor burns a halftone or dither image | BUILT | cursor-image | - |
 | BG07 | CRT, radar, dither backgrounds | BUILT | bg-retro | - |
-| BG07b | Glyph columns | BUILT-UNREACHED | bg-retro | parity-bg-glyphs |
+| BG07b | Glyph columns | BUILT | bg-retro | parity-bg-glyphs |
 | BG08 | Metaballs and ferrofluid fields | BUILT | bg-liquid | - |
-| BG08b | Liquid-metal paint | BUILT-UNREACHED | bg-liquid | parity-bg-metal |
+| BG08b | Liquid-metal paint | BUILT | bg-liquid | parity-bg-metal |
 | BG10 | Lightning and electric arcs | BUILT | electric | - |
 | CP03 | SVG path drawn or followed by scroll | BUILT | path-scrub | - |
 | CP04 | Dock, gooey and flowing menus | BUILT | nav-fx | - |
 | CP05 | Masonry, expand, accordion panels | BUILT | gallery-fx | - |
 | CP06 | Hold and slide-to-confirm controls | BUILT | micro-tactile | - |
-| CP06b | Squish/scrub | BUILT-UNREACHED | micro-tactile | parity-micro-squish |
+| CP06b | Squish/scrub | BUILT | micro-tactile | parity-micro-squish |
 | CP06c | Confetti burst | BARRED | E:CP06c | - |
 | CP09 | Dotted globe and UAE map with arcs | BUILT | globe | - |
 | CP10 | Hanging badge on a physics rope | BUILT | lanyard | - |
@@ -60,7 +60,7 @@ Nothing here judges a picture (4tr). No spend.
 | CP12 | Webcam pixel grid with consent | BUILT | webcam-grid | - |
 | CP13 | Progress, hide on scroll, share, squircle | BUILT | site-utils | - |
 | CP13b | Key shortcuts | BUILT | site-utils | parity-utils-keys |
-| CP13c | Exit prompt | BUILT-UNREACHED | site-utils | parity-utils-exit |
+| CP13c | Exit prompt | BUILT | site-utils | parity-utils-exit |
 | OB07 | Portrait-only guard on phones | BARRED | E:OB07 | - |
 | CP16 | Developer-only parts (code, CLI docs) | BARRED | E:CP16 | - |
 
@@ -151,9 +151,9 @@ evidence follows.
   tools/web-assemble-fx.test.mjs, tools/web-fx-browser.test.mjs,
   tools/web-orders.test.mjs. Proof: docs/verification/capc-bg-retro.txt.
 - BG07b Glyph columns: Code packages/site-runtime/src/fx/bg-retro/glyphs.ts is
-  built; the plan has kind glyphs but the enum is crt, radar, dither. Held out
-  by capc-wire as code rain. No ban text names it (4sd s2 names neon and laser
-  grids). A lead ruling is needed before building.
+  built; closed 21 December (gs-web-enums, the lead ruled yes): kind glyphs is
+  in the bg-retro enum, in cool grey and paper only. Test:
+  tools/web-parity-enums.test.mjs. Proof: docs/verification/gs-web-enums.txt.
 - BG08 Metaballs and ferrofluid fields: Code
   packages/site-runtime/src/fx/bg-liquid/{metaballs,ferro,sim}.ts. Block
   bg-liquid, adapter fx/backgrounds.ts bgLiquid. Tests:
@@ -162,8 +162,9 @@ evidence follows.
   docs/verification/capc-bg-liquid.txt.
 - BG08b Liquid-metal paint: Code
   packages/site-runtime/src/fx/bg-liquid/metal-paint.ts (test beside it, proof
-  shows metal-en and metal-ar). The enum is metaballs and ferro; metal needs a
-  mask the order does not supply.
+  shows metal-en and metal-ar). Closed 21 December (gs-web-enums): kind metal
+  is in the bg-liquid enum; the mask is the mount's own words. Test:
+  tools/web-parity-enums.test.mjs. Proof: docs/verification/gs-web-enums.txt.
 - BG10 Lightning and electric arcs: Ban-fit form: hairline at most 1.25 px, no
   blur, paper or grey colour. Code packages/site-runtime/src/fx/electric/.
   Block electric, adapter fx/electric.ts. Tests:
@@ -195,8 +196,10 @@ evidence follows.
   docs/verification/capc-micro-tactile.txt.
 - CP06b Squish/scrub: Code
   packages/site-runtime/src/fx/micro-tactile/{squish,scrub}.ts is built and
-  proved in docs/verification/capc-micro-tactile.txt; the enum is hold and
-  slide. Held out by capc-wire: nothing for them to act on without a script.
+  proved in docs/verification/capc-micro-tactile.txt. Closed 21 December
+  (gs-web-enums): modes squish and scrub drive the checkbox or range the
+  mount holds. Test: tools/web-parity-enums.test.mjs. Proof:
+  docs/verification/gs-web-enums.txt.
 - CP06c Confetti burst: Code
   packages/site-runtime/src/fx/micro-tactile/confetti.ts exists, not in the
   enum. Rule 4sh: ui-bans-3.md #186, no confetti explosions in a high-trust
@@ -245,9 +248,10 @@ evidence follows.
   screen, / the search field; the mount's words are the help line. Test:
   tools/web-parity-fx.test.mjs. Proof: docs/verification/parity-fx.txt.
 - CP13c Exit prompt: Code packages/site-runtime/src/fx/site-utils/exit.ts
-  (prompts only after a consent choice). Not in the enum. No ban text names
-  it; an exit prompt is a pressure pattern, so the lead should rule before
-  building.
+  (prompts only after a consent choice). Closed 21 December (gs-web-enums,
+  the lead ruled yes): site-utils mode exit, once, calm, never on touch.
+  Test: tools/web-parity-enums.test.mjs. Proof:
+  docs/verification/gs-web-enums.txt.
 - OB07 Portrait-only guard on phones: Map state OUT: blocks visitors; we adapt
   the layout. No ledger id; the lead should confirm this stays out.
 - CP16 Developer-only parts (code, CLI docs): Map state OUT: aimed at
@@ -326,6 +330,6 @@ Group G5, after parity-bg-metal. Needs a lead ruling (see row). Files: the
 
 ## Counts
 
-Rows audited 36: BARRED 6, BUILT 26, BUILT-UNREACHED 4. DEFERRED rows 0
+Rows audited 36: BARRED 6, BUILT 30, BUILT-UNREACHED 0. DEFERRED rows 0
 (Arabic words on globe and webcam-grid are noted inside their BUILT rows under
 4wa).
