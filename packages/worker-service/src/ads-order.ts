@@ -11,8 +11,9 @@ import {
 import { queueClientMessage } from "./client-messages";
 import { fileHandOver, openClientRecord } from "./client-memory";
 import {
-  addDays, COLL, fresh, gulfDate, HOLDS, HOUR, makePlan, MAX_TRIES, NO_FORM,
-  ORDERS, tell, type AdsOrderRecord, type AdsRun, type AdsState,
+  addDays, COLL, fresh, gulfDate, HOLDS, HOUR, makePlan, markDone,
+  MAX_TRIES, NO_FORM, ORDERS, replanned, tell, type AdsOrderRecord,
+  type AdsRun, type AdsState,
   type AdsStep,
 } from "./ads-core";
 import * as say from "./ads-order-texts";
@@ -126,6 +127,7 @@ async function plan(r: AdsRun): Promise<Go> {
   delete r.s.link; delete r.s.moneyAsked; delete r.s.money;
   delete r.s.held.money;
   r.s.plan = next; r.s.planNo = no + 1;
+  replanned(r.s, r.at);
   return "next";
 }
 
@@ -152,7 +154,8 @@ async function acts(r: AdsRun): Promise<void> {
       const v = await r.p.preview.revise(r.client, r.order, a.creative,
         a.note, a.id);
       if (v.ok) { Object.assign(c, { rounds: v.round, status: "shown",
-        shownAt: a.at }); r.s.lastRoundAt = a.at; }
+        shownAt: a.at }); r.s.lastRoundAt = a.at;
+      (r.s.changes ??= []).push({ creative: a.creative, at: a.at }); }
       else r.s.held[a.creative] = [v.why];
     } else if (a.kind === "approve-money") money(r, a);
   }
@@ -188,6 +191,9 @@ async function creatives(r: AdsRun): Promise<Go> {
       `${c.id}: ${requiredScriptReasons(c.shape, c.script)
         .join("; ")}`).join(" | "));
     r.s.link = shown.link;
+    // ads shown before their time was kept: the earliest one held
+    r.s.shownAt ??= Object.values(r.s.creatives)
+      .map((c) => c.shownAt).filter(Boolean).sort()[0] ?? r.at;
     for (const c of shown.creatives) r.s.creatives[c.id] ??= { creative: c,
       shownAt: r.at, status: "shown", rounds: 0 };
   }
@@ -315,12 +321,14 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   const r: AdsRun = { e, p, client, order, at, s,
     cfg: { ...cfg, form: cfg.form } };
   const began = s.step;
+  const had = { plan: !!s.plan, build: Object.keys(s.built).length > 0 };
   let waiting: AdsStep | "" = "";
   try {
     for (const [name, fn] of STEPS) {
       s.step = name;
       if (await fn(r) === "wait") { waiting = name; break; }
       delete s.held[name]; delete s.failures[name];
+      markDone(s, began, name, at, had);
     }
   } catch (x) { return failed(r, x); }
   if (s.step !== began) s.since = at;

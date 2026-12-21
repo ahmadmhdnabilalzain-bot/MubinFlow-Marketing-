@@ -60,6 +60,8 @@ export type PieceStatus = "held" | "waiting" | "revising" | "approved";
 export type PieceState = SocialPiece & { status: PieceStatus;
   shownAt?: string; stage: "first" | "final"; reminded: boolean;
   approvedBy?: "client" | "silence"; revised: number;
+  /** When it was approved, by either. */
+  approvedAt?: string;
   /** Times the slot moved because it was not approved in time. */
   moved?: number;
   request?: string;
@@ -96,6 +98,8 @@ export type SocialRecord = { step: string; since: string;
     /** The earliest day a video may be placed (4xa). */
     videoFrom: string };
   closed?: boolean; made?: boolean; delivered?: boolean; done?: boolean;
+  /** When the last post was approved, by the client or by silence. */
+  allApprovedAt?: string;
   pieces: PieceState[] };
 
 /** What the order stands on, read from the flow's own records. */

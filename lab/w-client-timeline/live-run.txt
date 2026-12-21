@@ -1,0 +1,32 @@
+
+social
+  2026-12-03T11:00:00.000Z  social-delivered
+  2026-12-03T11:00:00.000Z  social-settled
+  2026-12-03T11:00:00.000Z  social-silence
+  2026-12-03T11:00:00.000Z  social-silence
+  2026-12-01T10:00:00.000Z  social-approved
+  2026-12-01T09:00:00.000Z  social-shown
+  2026-12-01T08:00:00.000Z  paid
+  2026-12-01T07:00:00.000Z  social-briefed
+
+logo
+  2026-12-01T13:00:00.000Z  logo-delivered
+  2026-12-01T12:00:00.000Z  logo-accepted
+  2026-12-01T11:00:00.000Z  logo-checked
+  2026-12-01T11:00:00.000Z  logo-files
+  2026-12-01T10:00:00.000Z  logo-picked
+  2026-12-01T09:00:00.000Z  logo-shown
+  2026-12-01T09:00:00.000Z  logo-named
+  2026-12-01T08:00:00.000Z  paid
+  2026-12-01T07:00:00.000Z  logo-briefed
+
+logo, second store
+  2026-12-01T08:00:00.000Z  paid
+
+ads
+  2026-12-01T12:00:00.000Z  ads-built
+  2026-12-01T09:00:00.000Z  ads-changed
+  2026-12-01T08:00:00.000Z  ads-shown
+  2026-12-01T08:00:00.000Z  ads-planned
+  2026-12-01T08:00:00.000Z  ads-linked
+  2026-12-01T07:00:00.000Z  paid
