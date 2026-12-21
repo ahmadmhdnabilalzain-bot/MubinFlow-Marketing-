@@ -8,6 +8,9 @@ import {
   Bm25, hashOf, queryTerms, sectionsOf, tagsOf, terms,
 } from "../../../tools/lib/knowledge-search.mjs";
 import { INDEX_DIR, indexPath } from "../../../tools/lib/knowledge-index.mjs";
+import { passes, type Filter, type Meta }
+  from "../../../tools/lib/knowledge-meta.mjs";
+import { corpusLookup } from "../../../tools/lib/retrieval-corpus.mjs";
 import type { AgentPack } from "./definition";
 
 /** The pack that holds the agent's own role file. */
@@ -21,6 +24,8 @@ export class KnowledgeRefusal extends Error {}
 export type Section = {
   path: string; heading: string; tags: string[]; text: string;
   start: number; end: number;
+  /** The section's id, metadata and free label (W-RETRIEVAL). */
+  id?: string; meta?: Meta; label?: string;
 };
 
 type IndexFile = { file: string; hash: string; tags: string[];
@@ -79,6 +84,16 @@ export function roleSections(body: string): Section[] {
     .filter((s: Section) => s.text.trim() !== "");
 }
 
+/** Gives each section its id, metadata and free label, read from the
+ * same index by the shared corpus (tools/lib/retrieval-corpus.mjs). */
+function labelled(root: string, secs: Section[]): Section[] {
+  const by = corpusLookup(root);
+  return secs.map((s) => {
+    const d = by.get(`${s.path}:${s.start}`);
+    return d ? { ...s, id: d.id, meta: d.meta, label: d.label } : s;
+  });
+}
+
 // Sections of a pack are read once per process, whatever the agent.
 const CACHE = new Map<string, Section[]>();
 // The ranked index of an agent (its packs and role file) is built once
@@ -91,11 +106,13 @@ export class Knowledge {
   private readonly docs: Section[];
   private readonly bm: Bm25<Section>;
   readonly hits_ = new Set<string>();
+  private readonly secs = new Map<string, string>();
+  private scope: Filter | undefined;
 
   constructor(root: string, packs: AgentPack[], roleBody: string) {
     const docs = packs.flatMap((p) => {
       const k = `${root}\u0000${p.dir}`;
-      const got = CACHE.get(k) ?? packSections(root, p);
+      const got = CACHE.get(k) ?? labelled(root, packSections(root, p));
       CACHE.set(k, got);
       return got;
     });
@@ -114,12 +131,32 @@ export class Knowledge {
   /** The files a search has put in front of the model. */
   filesHit(): string[] { return [...this.hits_].sort(); }
 
+  /** The sections a search has put in front of the model, as
+   * { id, sha }: what the step's record keeps, and what its reviewer
+   * is given (LEDGER 4vc). */
+  sectionsHit(): { id: string; sha: string }[] {
+    return [...this.secs].map(([id, sha]) => ({ id, sha }))
+      .sort((a, b) => (a.id < b.id ? -1 : 1));
+  }
+
+  /** Limits every search to the sections that pass the filter the
+   * order and the step give (service, segment, channel, asset kind). */
+  setScope(f: Filter | undefined): void { this.scope = f; }
+
+  private keep = (s: Section): boolean => !s.meta || !this.scope
+    || passes(s.meta, this.scope);
+
+  private seen(d: Section): void {
+    this.hits_.add(d.path);
+    if (d.id) this.secs.set(d.id, hashOf(d.text));
+  }
+
   /** The best sections that pass `keep`, for the host's own use. */
   rank(query: string, keep: (s: Section) => boolean, limit: number):
     Section[] {
-    const docs = this.docs.filter(keep);
+    const docs = this.docs.filter((d) => keep(d) && this.keep(d));
     return new Bm25(docs).search(query, limit).map((h) => {
-      this.hits_.add(h.doc.path);
+      this.seen(h.doc);
       return h.doc;
     });
   }
@@ -138,10 +175,10 @@ export class Knowledge {
       throw new KnowledgeRefusal(`no such skill: ${pack}`);
     }
     const hits = (pack ? new Bm25(where) : this.bm).search(query,
-      Math.min(Math.max(limit, 1), 8));
+      Math.min(Math.max(limit, 1), 8), this.keep);
     if (hits.length === 0) return "(no section matches; try other words)";
     return hits.map((h, i) => {
-      this.hits_.add(h.doc.path);
+      this.seen(h.doc);
       const head = `${i + 1}. ${h.doc.path}:${h.doc.start}-${h.doc.end}`
         + `${h.doc.heading ? ` | ${h.doc.heading}` : ""}`;
       return i < 3 ? `${head}\n${excerpt(h.doc, query)}` : head;

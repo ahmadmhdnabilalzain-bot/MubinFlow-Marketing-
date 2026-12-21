@@ -14,6 +14,8 @@ import { lifecycleOf } from "../../../tools/lib/gen-loop-lifecycle.mjs";
 import { Budget, costFlag } from "./budget";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
+import { filterOf } from "../../../tools/lib/knowledge-meta.mjs";
+import { resolve } from "../../../tools/lib/pool-packs.mjs";
 import { packsInScope } from "./pack-scope";
 import { PackAccess } from "./packs";
 import { stepPreload, type ArtifactInfo } from "./preload";
@@ -177,6 +179,12 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
   return marketingGuard(port, "unavailable");
 }
 
+/** The search filter a job's services give: its pool services. */
+function scopeOf(services: readonly string[]) {
+  const pool = resolve([...services]);
+  return pool.length ? filterOf({ service: pool }) : undefined;
+}
+
 async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   agent: AgentFile, t: MarketingTask,
   host: Parameters<MarketingRunner["run"]>[1]["tools"],
@@ -189,6 +197,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   };
   const packs = new PackAccess(agent.packs, agent.body);
   const know = new Knowledge(cfg.root, agent.packs, agent.body);
+  know.setScope(scopeOf(services));
   const system = buildSystemPrompt(agent) + sharedBlock(cfg.shared);
   const first = `${cfg.preamble ? `${cfg.preamble}\n\n` : ""}${
     buildFirstMessage(cfg.root, t, stepPreload(know, t,
@@ -274,6 +283,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     cacheWriteTokens: end.cacheWriteTokens ?? 0,
     ...(end.batch ? { batch: true as const } : {}),
     packFilesRead: packs.filesRead(), knowledgeHits: know.filesHit(),
+    knowledgeSections: know.sectionsHit(),
     seconds: secs });
   await chain;
   return MarketingAgentRun.parse({ id: cfg.ids(), client: t.client,

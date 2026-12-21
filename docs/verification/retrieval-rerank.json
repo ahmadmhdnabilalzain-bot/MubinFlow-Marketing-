@@ -1,0 +1,17 @@
+{
+  "ledger": ["W-RETRIEVAL"],
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2, 8-bit onnx, CPU",
+  "script": "tools/rerank.py",
+  "candidates": 30,
+  "pairTokens": 128,
+  "recallAt3Before": 62.9,
+  "recallAt3After": 72.9,
+  "gainPoints": 10.0,
+  "msPerQueryMean": 306,
+  "msPerQueryRange": "279 to 306 in three runs, p95 341 to 350",
+  "limitMs": 300,
+  "minGainPoints": 5,
+  "kept": false,
+  "why": "the gain is enough, the time is not: no run keeps",
+  "why2": "a margin under 300 ms on four cores; opt-in tool only"
+}

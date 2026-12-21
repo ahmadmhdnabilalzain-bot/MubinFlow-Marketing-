@@ -1,0 +1,30 @@
+order dry-order-1: social-content, step social-calendar (make), channel instagram, asset reel
+ask: how long can I reply privately to a comment on our reel and what window applies to messages
+
+1. social-media-manager/frameworks/response-matrix.md#Response matrix: who answers what > Worked mini-example
+   label: social-content | social media manager | social-media-manager | Response matrix: who answers what > Worked mini-example | a framework on how to make the work | craft
+   score 30.40
+2. social-media-manager/frameworks/api-limits.md#API and automation limits by platform > Limits by platform (read first) > Comments and messages
+   label: social-content | social media manager | social-media-manager | API and automation limits by platform > Limits by platform (read first) > Comments and messages | a framework on how to make the work | craft
+   score 30.17
+3. social-media-manager/frameworks/response-matrix.md#Response matrix: who answers what > The matrix
+   label: social-content | social media manager | social-media-manager | Response matrix: who answers what > The matrix | a framework on how to make the work | craft
+   score 29.12
+4. social-media-manager/playbooks/platform-instagram.md#Playbook: Instagram > Automation (Graph API)
+   label: social-content | social media manager | social-media-manager | Playbook: Instagram > Automation (Graph API) | a playbook on how to make the work | craft | instagram
+   score 27.12
+5. social-media-manager/frameworks/response-matrix.md#Response matrix: who answers what > Platform limits on who may answer (read 2026-12-14)
+   label: social-content | social media manager | social-media-manager | Response matrix: who answers what > Platform limits on who may answer (read 2026-12-14) | a framework on how to make the work | craft
+   score 25.59
+
+maker record keeps 5 sections:
+  48e2b0a23a social-media-manager/frameworks/response-matrix.md#Response matrix: who answers what > Worked mini-example
+  662db504e4 social-media-manager/frameworks/api-limits.md#API and automation limits by platform > Limits by platform (read first) > Comments and messages
+  ca7ef96ea0 social-media-manager/frameworks/response-matrix.md#Response matrix: who answers what > The matrix
+  94b71c3199 social-media-manager/playbooks/platform-instagram.md#Playbook: Instagram > Automation (Graph API)
+  48fc64da84 social-media-manager/frameworks/response-matrix.md#Response matrix: who answers what > Platform limits on who may answer (read 2026-12-14)
+
+reviewer block: 6030 characters, holding 5 of the maker's sections
+reviewer read the same: problems []
+done with the same sections: []
+reviewer read fewer: ["social-calendar: the reviewer did not read the same sections as the maker (4vc)"]
