@@ -61,3 +61,8 @@ Lead's decisions done, each with a test:
 Counts: runner vitest 296 passed + 1 skipped, tsc clean; tools node tests
 (review-*, social-genfilm*, reframe*, captions*, social-order-seams,
 social-motion*) 180 pass, 0 fail, 1 skipped; check-lines ok.
+
+ROUND 3: `repair` and `revise` in social-order-seams.mjs now go through
+madeFilm (a refused render goes back to the writer), like senior. Tests in
+tools/review-film-seat.test.mjs (2 new; both fail without the fix).
+social-order*, review-film*, social-genfilm-reach: 35 pass, 0 fail.
