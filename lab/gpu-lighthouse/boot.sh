@@ -35,3 +35,6 @@ if [ "$(cat /srv/gpuok)" = "yes" ]; then
   for v in new old before; do node lh.mjs $v /srv/sites/$v $OUT; echo "done $v $(date -u +%T)"; done
 fi
 echo finished > /srv/pub/$TOKEN/done.txt
+# the container ends when this script ends, and RunPod then restarts it
+# from the top (a loop of 502s): stay up until the pod is terminated
+tail -f /dev/null

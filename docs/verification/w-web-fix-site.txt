@@ -97,3 +97,21 @@ Tests added (each fails on the code before the fix)
   tools/site-qa.test.mjs             the 44 px floor and the 8 px gap
   tools/web-b-adapters.test.mjs      no loader block on a page
 
+GPU measure of the fonts and the largest-paint time
+------------------------------------------------------------
+Pending GPU run. The figures above were taken with a software GL, where
+a page that draws WebGL holds the main thread for about five seconds, so
+the largest-paint time of the pages that draw is not representative.
+The kit for a measure on a real GPU (an NVIDIA L4, the WebGL renderer
+string read first, Lighthouse three times a page, three font variants:
+none of the new fonts, the Latin face with its 400 weight preloaded, and
+the earlier set with the Arabic face and two weights preloaded) is in
+lab/gpu-lighthouse. Its results are filed here when the run is done.
+
+  site    perf (before / new / earlier)   LCP ms (before / new / earlier)
+  fx      pending GPU run                 pending GPU run
+  hero    pending GPU run                 pending GPU run
+  ktx2    pending GPU run                 pending GPU run
+  media   pending GPU run                 pending GPU run
+  stage   pending GPU run                 pending GPU run
+  ui      pending GPU run                 pending GPU run

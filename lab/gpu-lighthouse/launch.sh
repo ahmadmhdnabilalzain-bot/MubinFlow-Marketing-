@@ -23,7 +23,7 @@ q = ('mutation { podFindAndDeployOnDemand(input: { cloudType: SECURE, '
  ' ports: "8000/http", networkVolumeId: "2qtxvyv65x", dataCenterId: '
  '"EU-RO-1", volumeMountPath: "/workspace", dockerArgs: %s, env: [{key: '
  '"TOKEN", value: "%s"}, {key: "NVIDIA_DRIVER_CAPABILITIES", value: '
- '"all"}] }) { id costPerHr } }' % (json.dumps(args), t))
+ '"compute,utility,graphics"}] }) { id costPerHr } }' % (json.dumps(args), t))
 print(json.dumps({"query": q}))
 PY
 echo "token: $TOKEN"
