@@ -104,8 +104,7 @@ export const OWNER_TERM_PATTERNS: Record<string,
       + "بن",
     flags: "" },
   BRAND: {
-    source: "mubin\\s*flow(?![\\w@/-]|\\.[a-z]|\u0020is\u0020ma"
-      + "de\u0020by\u0020)",
+    source: "mubin\\s*flow(?![\\w@/-]|\\.[a-z])",
     flags: "gi" },
 };
 

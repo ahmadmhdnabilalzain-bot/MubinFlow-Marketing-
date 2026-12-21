@@ -3,6 +3,7 @@
 // only: the signed intake, the signed client brief, the suite record and
 // the picked concept. Nothing here is guessed; what is absent stays so.
 import fs from 'node:fs';
+import path from 'node:path';
 import { conceptOf } from './website-makers.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { currentWords } from './site-current.mjs';
@@ -42,20 +43,31 @@ export const versionsOf = (order) => Object.fromEntries(
 
 /** A product's screens: every picture the client sent, when the signed
  * brief's inventory files screenshots under that product. */
-function screensIn(src, product, uploads) {
-  if (!src.screensFor.some((a) => a.includes(shortOf(product)))) return [];
-  return [...new Set(uploads.map((u) => u.name)
+function screensIn(src, product, uploads, assets) {
+  const own = list(assets).filter((a) => a.product === product)
+    .map((a) => path.basename(a.file));
+  if (!src.screensFor.some((a) => a.includes(shortOf(product)))) return own;
+  return [...new Set([...own, ...uploads.map((u) => u.name)
     .filter((n) => /\.(webp|jpe?g|png)$/i.test(n)
-      && !/icon|logo|wordmark/i.test(n)))];
+      && !/icon|logo|wordmark/i.test(n))])];
+}
+
+/** The screen files the picked concept names, in its own words. */
+function usedIn(concept, screens) {
+  const { corrections: _old, ...own } = concept ?? {};
+  const text = JSON.stringify(own);
+  return screens.filter((n) => new RegExp(`(?<![\\w-])${
+    n.replace(/\.\w+$/, '')}(?![\\w-])`).test(text));
 }
 
 function proofOf(products, intake) {
   const day = (v) => String(v ?? '').slice(0, 10);
   const uploads = list(intake?.uploads);
-  const rows = products.filter((p) => p.screens.length).map((p) => ({
+  const rows = products.filter((p) => p.screens
+    .some((n) => uploads.some((u) => u.name === n))).map((p) => ({
     item: `Demo screens of ${p.name} (fictional data): ${
       p.screens.length} files on file`, bringer: 'client',
-    arrives: day(uploads.find((u) => u.name === p.screens[0])?.at) }));
+    arrives: day(uploads.find((u) => p.screens.includes(u.name))?.at) }));
   const licence = val(intake, 'licence');
   return [...rows, ...(licence ? [{ item: licence, bringer: 'client',
     arrives: day(intake.clientConfirmedAt) }] : [])]
@@ -67,8 +79,11 @@ function proofOf(products, intake) {
 function sourced(order, intake, brief, live, concept) {
   const src = sourceOf({ brief, order, live,
     deliverables: list(intake?.deliverables?.list) });
-  const products = src.products.map((p) => ({ ...p, screens:
-    screensIn(src, p.name, list(intake?.uploads)) }));
+  const products = src.products.map((p) => {
+    const screens = screensIn(src, p.name, list(intake?.uploads),
+      order.screenAssets);
+    return { ...p, screens, used: usedIn(concept, screens) };
+  });
   return { ...src, products, proof: proofOf(products, intake),
     pages: src.pages.length ? src.pages : pagesOf(intake) };
 }

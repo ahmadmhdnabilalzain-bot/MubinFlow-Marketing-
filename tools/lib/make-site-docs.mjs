@@ -67,6 +67,21 @@ async function ensureBuilt(w, order, artifact, base, deps) {
   return { doc: await docOf(w, artifact) };
 }
 
+/** A sign-off writes the signer's open items over the maker's: the
+ * maker's (what still waits for the client) are put back. */
+async function keepOpen(w, artifact, before, signed) {
+  const now = signed.record.envelope;
+  const have = new Set((now.openItems ?? []).map((o) => o.item));
+  const lost = (before.record.envelope.openItems ?? [])
+    .filter((o) => !have.has(o.item));
+  if (lost.length === 0) return signed;
+  const put = await w.store.replace(w.client, 'document', { ...signed.record,
+    envelope: { ...now, openItems: [...now.openItems ?? [], ...lost] } },
+  signed.version);
+  if (!put.ok) throw new Error(`open items: ${put.message}`);
+  return docOf(w, artifact);
+}
+
 const makerRun = (artifact) => ({ role: PRODUCER[artifact], kind: 'make',
   model: artifact === 'website-copy' ? 'claude-sonnet-5-6' : 'code',
   version: 1, costUsd: 0, run: { startedAt: new Date().toISOString(),
@@ -100,6 +115,7 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
   const made = await loop.makeDoc(w, artifact, { ...life,
     signer: SIGNER[artifact] }, base, deps);
   if (!made.doc) return refuse([made.why]);
-  await loop.file(w, fileName, order, artifact, { ...made,
+  const doc = await keepOpen(w, artifact, got.doc, made.doc);
+  await loop.file(w, fileName, order, artifact, { ...made, doc,
     runs: [makerRun(artifact), ...made.runs] }, life, deps);
 }

@@ -1,14 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ownerTermsFaults } from './lib/owner-terms-gate.mjs';
+import { withoutMakerLine } from './lib/maker-line.mjs';
 
 const ids = (t) => ownerTermsFaults(t, ['4sv']).map((f) => f.id);
+const LINE = 'MubinFlow is made by QuotesDone Technologies.';
 
-test('the maker credit of a signed footer may name the brand alone', () => {
-  assert.deepEqual(ids('MubinFlow is made by QuotesDone Technologies.'), []);
+test('the signed maker line, taken out by its holder, passes', () => {
+  assert.deepEqual(ids(withoutMakerLine(`Words.\n${LINE}`, LINE)), []);
 });
 
-test('every other bare use of the brand is still refused', () => {
-  for (const line of ['MubinFlow is the best.', 'Try MubinFlow today.',
-    'MubinFlow is made for you.']) assert.deepEqual(ids(line), ['4sv']);
+test('without it every bare use of the brand is refused', () => {
+  for (const line of [LINE, 'MubinFlow is the best.',
+    'Try MubinFlow today.']) assert.deepEqual(ids(line), ['4sv']);
 });

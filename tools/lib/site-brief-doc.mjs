@@ -55,9 +55,10 @@ async function audiencesOf(f, ctx) {
 }
 
 const limitsOf = async (f, ctx) => {
+  // each footer line stands alone: only so is the maker line exempt
   const footer = f.footer?.lines?.length
-    ? ` Footer on every page, exactly: ${f.footer.lines
-      .map((l) => `"${l}"`).join(' ')} ${f.footer.note}` : '';
+    ? `\nFooter on every page, exactly:\n${f.footer.lines.join('\n')}\n${
+      f.footer.note}` : '';
   const out = [];
   for (const [n, ban] of list(f.bans ?? f.forbidden).entries()) {
     out.push(await sized(ctx, f, { field: `ban-${n}`, max: 200,

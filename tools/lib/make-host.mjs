@@ -4,6 +4,7 @@
 // package runner that runs one agent step against both. Nothing here
 // judges: it runs the producing role's agent and reads what the host
 // kept. Run under tsx; the packages' TypeScript loads on first use.
+import { signedMakerLine } from './maker-line.mjs';
 import { inScope } from './scope-languages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -84,7 +85,8 @@ export async function openMakeHost(file, order) {
   const stepGates = (artifact, body) => gates.get(artifact)?.(body) ?? [];
   return { m, e, host, env, store: env.store, client, job, gates,
     clock, tools: m.marketingToolHost(ports, flagger, { stepGates,
-      checkFirst: checkFirstOf(process.env) }),
+      checkFirst: checkFirstOf(process.env),
+      makerLine: signedMakerLine(order) ?? undefined }),
     close: () => host.close() };
 }
 

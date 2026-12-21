@@ -1,6 +1,6 @@
 
 $ concept 
-picked card-s-3: "See complete business systems built for the work you do."
+the signed website-concept is used as it stands
 
 $ make website-brief held
 WAITING website-brief: held (4ua): the review and sign-off of website-brief v2 waits for an entry in org/gen-loop.json reviewHold.lifts: {"lifted_by":"owner","order":"mubinflow-ae-site","artifact":"website-brief","version":2,"agent":"operations-manager"} with `ledger`, `words` and `date` quoting the owner
@@ -12,7 +12,7 @@ seat calls: 0; agent runs: none
 
 $ make arabic-brand-sheet held
 WAITING arabic-brand-sheet: held (4ua): the review and sign-off of arabic-brand-sheet v1 waits for an entry in org/gen-loop.json reviewHold.lifts: {"lifted_by":"owner","order":"mubinflow-ae-site","artifact":"arabic-brand-sheet","version":1,"agent":"creative-director"} with `ledger`, `words` and `date` quoting the owner
-seat calls: 1; agent runs: none
+seat calls: 0; agent runs: none
 
 $ make website-copy held
 REFUSED make-needs: website-copy: arabic-brand-sheet is not signed off
@@ -42,7 +42,7 @@ seat calls: 0; agent runs: sign arabic-brand-sheet
 
 $ make website-copy crash
 REFUSED make-run-failed: website-copy: the process died at website-copy-contact-ar
-seat calls: 10; agent runs: none
+seat calls: 9; agent runs: none
 
 $ make website-copy lifted
 RECORDED website-copy make by copywriter (USD 0.0000)
@@ -64,7 +64,7 @@ seat calls: 0; agent runs: none
 $ needs 
 website-design: needs still open: website-visuals
 website-build: needs still open: website-visuals, website-design, website-motion-choice
-signed: assessment-website, council-record, client-brief, website-concept, website-concept-pictures, website-concept, measurement-plan, website-brief, arabic-brand-sheet, website-copy
+signed: assessment-website, council-record, client-brief, website-concept, website-concept-pictures, measurement-plan, website-brief, arabic-brand-sheet, website-copy
 needs met by signed sources: marketing-strategy<-website-brief, access-checklist<-measurement-plan, agency-recommendation<-measurement-plan
 
-Copy of the order: /tmp/w-site-docs-COPY/order
+Copy of the order: /tmp/w-site-docs-nYBlo4/order

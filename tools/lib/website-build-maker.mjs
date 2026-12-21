@@ -24,7 +24,8 @@ import { scanText } from '../check-ui-bans.mjs';
 import { GATES } from './ui-bans.mjs';
 import { withUsage } from './usage.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
-import { clientTextFaults } from './owner-terms-gate.mjs';
+import { clientTextFaults, visibleText } from './owner-terms-gate.mjs';
+import { signedMakerLine, withoutMakerLine } from './maker-line.mjs';
 import { dirOf, uae } from './make-util.mjs';
 import { applyPageBasics, applyTechnicalLayer }
   from './site-layer-apply.mjs';
@@ -94,7 +95,8 @@ const SYSTEM = 'You are the Web Developer of a UAE marketing agency. '
 // a line over 2000 characters is skipped by the scanner (minified
 // code): the page is broken into lines first, so none can hide
 /** The owner terms a page's words must keep (the brand written right). */
-export const termFaults = (html) => clientTextFaults(html, 'page-text')
+export const termFaults = (html, maker) => clientTextFaults(
+  withoutMakerLine(visibleText(html), maker), 'page-text')
   .map((f) => `${f.id}: ${f.term}: "${f.line}"`);
 
 export const banFaults = (html) => scanText('index.html',
@@ -237,7 +239,7 @@ export function buildMaker(deps = {}) {
     for (let round = 0; round < 2; round += 1) {
       const html = promptOf(said.content);
       bad = [...pageFaults(html), ...banFaults(html),
-        ...termFaults(html)];
+        ...termFaults(html, signedMakerLine(ctx.order))];
       if (bad.length === 0) {
         // 4vy: the mounts become the vetted runtime, after the model's
         // own page is checked and before the technical layer

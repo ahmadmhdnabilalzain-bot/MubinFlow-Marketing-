@@ -40,7 +40,8 @@ export function standInSeat(log, dieAt = null) {
         descriptionEn: `The ${page} page.` });
     }
     const ar = AR;
-    const h1 = page === 'Home' ? ar : AR.split('،')[0];
+    const h1 = task.match(/picked Arabic headline "([^"]+)"/)?.[1]
+      ?? (page === 'Home' ? ar : AR.split('،')[0]);
     return json({ arabic: pageText(h1, '', AR_BLOCK, 'القسم'),
       gloss: 'A fixture line standing in.',
       ctaLabelAr: ar, ctaLabel2Ar: ar, titleAr: ar.slice(0, 60), descriptionAr: ar });

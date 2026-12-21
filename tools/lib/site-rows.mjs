@@ -61,7 +61,9 @@ const clip = (xs) => xs.map((x) => String(x).trim()).filter(Boolean);
 
 function sectionsOf(name, f) {
   const own = productOf(name, f);
-  const layout = list(f.concept.layout);
+  // a concept's own line may name the brand bare: never carried on
+  const layout = list(f.concept.layout).map((l) => String(l)
+    .replace(new RegExp(`\\b${f.client} is\\b`, 'g'), 'the company is'));
   if (name.toLowerCase() === 'home') return clip(layout);
   if (own) return clip([`What ${own.name} covers`,
     ...layout.filter((l) => l.includes(own.name) && /tour/i.test(l)),
@@ -74,13 +76,28 @@ function sectionsOf(name, f) {
   return clip(['What the company is', ...named]);
 }
 
+/** `names` after `head`, in as many rows of 300 characters as needed. */
+const rowsOf = (head, names) => names.reduce((rows, n) => {
+  const last = rows.at(-1);
+  if (last && `${last}, ${n}`.length <= 300) rows[rows.length - 1] += `, ${n}`;
+  else rows.push(`${head}: ${n}`);
+  return rows;
+}, []);
+
+function screenRows(p) {
+  const used = list(p.used);
+  const rest = p.screens.filter((s) => !used.includes(s));
+  const head = `${p.name} (demo, fictional data)`;
+  if (!used.length) return rowsOf(`${head}, supplied`, rest);
+  return [...rowsOf(`${head}, used by the concept`, used),
+    ...rowsOf(`${head}, also available`, rest)];
+}
+
 function screensOf(name, f) {
   const own = productOf(name, f);
   const of = own ? [own] : name.toLowerCase() === 'home'
     ? list(f.products) : [];
-  return of.filter((p) => p.screens?.length).map((p) => `${p.name}: ${
-    p.screens.length} supplied screens, demo with fictional data: ${
-    p.screens.join(', ')}`);
+  return of.filter((p) => p.screens?.length).flatMap(screenRows);
 }
 
 export async function pageRows(f, ctx) {

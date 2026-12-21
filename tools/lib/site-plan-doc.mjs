@@ -4,6 +4,7 @@
 // and no baseline is invented; the one baseline is a counted fact.
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { sized } from './site-sentences.mjs';
+import { consentOf, privacyOf } from './site-privacy.mjs';
 
 const unknown = (what) => ({ notKnown: `Not known: ${what}` });
 
@@ -92,9 +93,8 @@ export async function measurementPlan(order, f, ctx) {
       channelQuestion: 'Which source sent them?', campaignQuestion:
       'Which link sent them?', tolerances: 'No model: counts as they '
         + 'arrive.' },
-    consentPrivacy: { banner: 'No marketing cookie is set by the site '
-      + 'without the visitor\'s choice.', modellingExpected: false,
-    retentionMonths: 12, personalDataRule: 'No personal data is put in '
+    consentPrivacy: { ...consentOf(f.legal), modellingExpected: false,
+    personalDataRule: 'No personal data is put in '
       + 'events or links.', contentReview: { notApplicable:
       'No regulated content in this order.' } },
     reportingRhythm: { weeklyReportDay: 'monday', monthlyReportDay: 3,
@@ -104,8 +104,9 @@ export async function measurementPlan(order, f, ctx) {
       owner: 'web-developer', due: today(), verifiedBy:
       'marketing-analyst', howVerified: 'A test request arrives' }] };
   const open = ['Value of a contact request is not stated: 0.00 means '
-    + 'no value is given to it.', 'Data is kept 12 months unless you '
-    + 'say otherwise (a proposed setting).',
+    + 'no value is given to it.', ...(privacyOf(f.legal).months ? []
+    : ['How long data is kept is not known: 12 months is a proposed '
+      + 'setting until your Privacy text states it.']),
   'The inbox address for requests is set in the order account.'];
   return { document: { envelope: envelopeOf('measurement-plan', order,
     open.map((o) => openItem(o)), f.versions), body } };

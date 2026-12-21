@@ -19,10 +19,13 @@ export function marketingBodyStrings(v: unknown): string[] {
 }
 
 /** The refusal for a brief that breaks an owner term, or null. */
-export function marketingTermsCheck(i: MarketingArtifactSubmitInput) {
+export function marketingTermsCheck(i: MarketingArtifactSubmitInput,
+  makerLine?: string) {
   if (!BRIEFS.includes(i.document.envelope.artifact)) return null;
-  const why = marketingOwnerTermProblem(
-    marketingBodyStrings(i.document.body).join("\n"), "brief");
+  // the signed maker credit, as its own line, names the company
+  const text = marketingBodyStrings(i.document.body).join("\n")
+    .split("\n").filter((l) => l.trim() !== makerLine).join("\n");
+  const why = marketingOwnerTermProblem(text, "brief");
   return why === null ? null
     : marketingToolNo("not-ready", `owner terms: ${why}`);
 }

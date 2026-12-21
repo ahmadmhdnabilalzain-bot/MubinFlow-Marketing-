@@ -13,7 +13,8 @@ export const SIGNER = { 'website-brief': 'operations-manager',
 export const REVIEWERS = { 'website-brief': ['marketing-strategist'],
   'website-copy': ['arabic-editor', 'gulf-reader'] };
 const BUILT_FROM = {
-  'website-brief': ['assessment-website', 'client-brief'],
+  'website-brief': ['assessment-website', 'client-brief',
+    'website-concept'],
   'measurement-plan': ['client-brief'],
   'arabic-brand-sheet': ['client-brief'],
   'website-copy': ['website-concept', 'arabic-brand-sheet'] };

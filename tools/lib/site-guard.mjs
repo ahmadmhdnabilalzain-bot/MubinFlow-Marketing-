@@ -5,6 +5,9 @@ import fs from 'node:fs';
 import { intakeFile } from './need-sources.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { briefPages, shortOf } from './site-source.mjs';
+import { versionsOf } from './site-facts.mjs';
+import { legalOf } from './site-legal.mjs';
+import { privacyFaults } from './site-privacy.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const flat = (t) => String(t).toLowerCase().replace(/\s+/g, ' ');
@@ -41,6 +44,11 @@ const cuts = (body) => strings(body).filter((s) => /…\s*$/.test(s))
 
 /** A ban is held when a row keeps most of its words. */
 const held = (ban, rows) => {
+  const whole = flat(ban.replace(/\bheadline\b/gi, 'lead'));
+  if (whole.length <= 200) {
+    return rows.some((r) => flat(r.replace(/\bheadline\b/gi, 'lead'))
+      .includes(whole));
+  }
   const want = [...words(ban.replace(/\bheadline\b/gi, 'lead'))];
   return rows.some((r) => {
     const has = words(r);
@@ -64,6 +72,9 @@ function briefFaults(body, e) {
       .filter((g) => !list(body.goals).some((x) => !x.primary
         && flat(x.goal).includes(flat(g))))
       .map((g) => `site-guard: goal "${g}" is not a second goal`),
+    ...list(body.pages).filter((p) => p.priority === 'later'
+      && !/^(privacy|terms)/i.test(p.name))
+      .map((p) => `site-guard: ${p.name} is put off to later`),
     ...list(body.pages).filter((p) => !/[.!?]$/.test(p.purpose ?? ''))
       .map((p) => `site-guard: the purpose of ${p.name} is cut`)];
 }
@@ -83,15 +94,28 @@ const copyPagesFaults = (body, e, skip) => {
     .map((n) => `site-guard: home has no action for ${n}`)];
 };
 
+const startsFaults = (body, e) => e.products.filter((n) => /marketing/i
+  .test(n) && !list(body.events?.list).some((x) => /_start_clicked$/
+  .test(x.event))).map((n) => `site-guard: the start of ${n} has no event`);
+
 const OF = {
   'website-brief': briefFaults,
   'measurement-plan': (body, e) => [...missing('page', e.pages,
     body.events?.expected ?? ''), ...missing('product', e.products,
     JSON.stringify(body)), ...e.products.filter(() => e.goals.length > 1)
     .length && !/client app/i.test(JSON.stringify(body.kpiMap))
-    ? ['site-guard: the client app start is not measured'] : []],
+    ? ['site-guard: the client app start is not measured'] : [],
+  ...startsFaults(body, e)],
   'arabic-brand-sheet': (body, e) => missing('product', e.products,
     JSON.stringify(body.namesAndTerms ?? [])),
+};
+
+/** A version older or other than the signed one it claims to be from. */
+const staleFaults = (order, document) => {
+  const now = versionsOf(order);
+  return list(document.envelope?.builtFrom).filter((b) => now[b.artifact]
+    && b.version !== now[b.artifact]).map((b) => `site-guard: built from ${
+    b.artifact} v${b.version}; the signed one is v${now[b.artifact]}`);
 };
 
 /** Why `document` leaves out what the signed brief names; [] when not.
@@ -101,5 +125,8 @@ export function guardFaults(order, artifact, document, skip = []) {
   if (e.pages.length === 0) return cuts(document.body);
   const own = artifact === 'website-copy'
     ? copyPagesFaults(document.body, e, skip) : OF[artifact](document.body, e);
-  return [...own, ...cuts(document.body)];
+  const privacy = artifact === 'measurement-plan'
+    ? privacyFaults(document.body, legalOf(order)) : [];
+  return [...own, ...privacy, ...staleFaults(order, document),
+    ...cuts(document.body)];
 }
